@@ -12,7 +12,8 @@ export type RepositoryTreeFile = {
   size?: number;
 };
 
-export type EvidenceFileKind = "readme" | "manifest" | "delivery" | "test" | "source";
+export type EvidenceFileKind =
+  "readme" | "manifest" | "delivery" | "test" | "source";
 
 export type EvidenceExclusionReason =
   | "not_a_file"
@@ -58,7 +59,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 1;
+export const EVIDENCE_SELECTION_VERSION = 2;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -162,6 +163,7 @@ const SOURCE_EXTENSIONS = new Set([
   ".gql",
   ".h",
   ".hpp",
+  ".ipynb",
   ".java",
   ".js",
   ".jsx",
@@ -214,6 +216,8 @@ const ROLE_SIGNALS: Record<string, readonly string[]> = {
   ],
   "data-ai": [
     "analytics",
+    "collect",
+    "extract",
     "dataset",
     "etl",
     "evaluation",
@@ -242,18 +246,24 @@ const ROLE_SIGNALS: Record<string, readonly string[]> = {
   ],
 };
 
+/**
+ * 설계 §11.2 는 README·설정 파일만 인용한 `strong_signal` 을 서버가 자동으로
+ * `needs_confirmation` 으로 낮춘다고 정해 뒀다. 즉 강한 근거를 만들 수 있는 것은
+ * 구현 코드와 테스트뿐이다. 그런데 전에는 readme 100 · manifest 88 이 source 35 를
+ * 크게 앞서서, 강한 근거를 만들 수 없는 파일이 예산을 먼저 가져갔다.
+ */
 const KIND_BASE_SCORE: Record<EvidenceFileKind, number> = {
-  readme: 100,
-  manifest: 88,
-  delivery: 80,
-  test: 68,
-  source: 35,
+  source: 70,
+  test: 58,
+  readme: 62,
+  manifest: 52,
+  delivery: 50,
 };
 
 const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
-  ["source", 3],
+  ["source", 4],
   ["readme", 1],
-  ["manifest", 2],
+  ["manifest", 1],
   ["delivery", 1],
   ["test", 1],
 ];
@@ -282,8 +292,16 @@ function pathSegments(path: string): string[] {
 }
 
 function isSafePath(path: string): boolean {
-  if (!path || path.startsWith("/") || path.includes("\\") || path.includes("\0")) return false;
-  return !path.split("/").some((segment) => segment === "" || segment === "." || segment === "..");
+  if (
+    !path ||
+    path.startsWith("/") ||
+    path.includes("\\") ||
+    path.includes("\0")
+  )
+    return false;
+  return !path
+    .split("/")
+    .some((segment) => segment === "" || segment === "." || segment === "..");
 }
 
 function isSensitivePath(path: string): boolean {
@@ -300,8 +318,14 @@ function isGeneratedOrBinaryPath(path: string): boolean {
   const name = basename(lower);
   const segments = pathSegments(lower);
   if (segments.some((segment) => EXCLUDED_SEGMENTS.has(segment))) return true;
-  if (LOCKFILE_NAMES.has(name) || BINARY_EXTENSIONS.has(extension(name))) return true;
-  if (name.endsWith(".min.js") || name.endsWith(".min.css") || name.endsWith(".map")) return true;
+  if (LOCKFILE_NAMES.has(name) || BINARY_EXTENSIONS.has(extension(name)))
+    return true;
+  if (
+    name.endsWith(".min.js") ||
+    name.endsWith(".min.css") ||
+    name.endsWith(".map")
+  )
+    return true;
   return name.endsWith(".generated.ts") || name.endsWith(".generated.js");
 }
 
@@ -343,8 +367,9 @@ function isTestFile(path: string): boolean {
   const name = basename(lower);
   const segments = pathSegments(lower);
   return (
-    segments.some((segment) => ["test", "tests", "__tests__", "spec", "specs"].includes(segment)) ||
-    /(?:^|[._-])(?:test|spec)\.[^.]+$/.test(name)
+    segments.some((segment) =>
+      ["test", "tests", "__tests__", "spec", "specs"].includes(segment),
+    ) || /(?:^|[._-])(?:test|spec)\.[^.]+$/.test(name)
   );
 }
 
@@ -370,14 +395,44 @@ export function evidenceExclusionReason(
   return null;
 }
 
+/**
+ * 직무 신호는 **이름이 있는 자리에서만** 셉니다 — 파일명과 그 바로 위 폴더입니다.
+ *
+ * 전에는 경로 전체에서 부분일치를 봤습니다. 그래서 `imageserver/...` 로 시작하는
+ * 곁다리 서비스가 backend 신호 `server` 에 걸려, 1KB 짜리 보일러플레이트가 본체
+ * 컨트롤러(4.8KB)를 이겼습니다. 조상 디렉터리 이름은 그 파일이 무엇인지 말해 주지
+ * 않습니다.
+ */
 function roleSignalScore(path: string, roleId: string): number {
-  const lower = path.toLowerCase();
+  const segments = pathSegments(path.toLowerCase());
+  const named = segments.slice(-2).join("/");
   const signals = ROLE_SIGNALS[roleId] ?? [];
-  const matches = signals.filter((signal) => lower.includes(signal)).length;
-  return Math.min(matches, 5) * 10;
+  const matches = signals.filter((signal) => named.includes(signal)).length;
+  return Math.min(matches, 3) * 10;
 }
 
-function compareFiles(a: SelectedEvidenceFile, b: SelectedEvidenceFile): number {
+/**
+ * 구현의 두께. 23바이트짜리 배럴 파일(`export * from "./x"`)과 16KB 짜리 구현이
+ * 경로만으로는 같은 점수를 받던 문제를 메웁니다. 로그로 눌러서 아주 큰 파일 하나가
+ * 목록을 독차지하지 않게 합니다.
+ *
+ * 설정·README 에는 주지 않습니다 — 긴 설정 파일이 길다고 더 강한 근거가 되지는
+ * 않습니다.
+ */
+function substanceScore(
+  kind: EvidenceFileKind,
+  size: number | undefined,
+): number {
+  if (kind !== "source" && kind !== "test") return 0;
+  if (!size || size <= 0) return 0;
+  const steps = Math.log2(size / 400);
+  return Math.max(0, Math.min(24, Math.round(steps * 5)));
+}
+
+function compareFiles(
+  a: SelectedEvidenceFile,
+  b: SelectedEvidenceFile,
+): number {
   return b.score - a.score || a.path.localeCompare(b.path);
 }
 
@@ -394,18 +449,29 @@ export function rankEvidenceFile(
   const lower = file.path.toLowerCase();
   const name = basename(lower);
   const depth = file.path.split("/").length - 1;
-  let score = KIND_BASE_SCORE[kind] + roleSignalScore(file.path, roleId);
+  let score =
+    KIND_BASE_SCORE[kind] +
+    roleSignalScore(file.path, roleId) +
+    substanceScore(kind, file.size);
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
   if (
     pathSegments(lower).some((segment) =>
-      ["example", "examples", "sample", "samples", "fixture", "fixtures"].includes(segment),
+      [
+        "example",
+        "examples",
+        "sample",
+        "samples",
+        "fixture",
+        "fixtures",
+      ].includes(segment),
     )
   ) {
     score -= 30;
   }
-  if (kind === "readme" || kind === "manifest" || kind === "delivery") score -= depth * 3;
+  if (kind === "readme" || kind === "manifest" || kind === "delivery")
+    score -= depth * 3;
 
   return { ...file, kind, score };
 }
@@ -430,18 +496,22 @@ export function selectRepositoryEvidenceFiles(
   const chosenPaths = new Set<string>();
 
   const add = (file: SelectedEvidenceFile) => {
-    if (selected.length >= limits.maxFiles || chosenPaths.has(file.path)) return;
+    if (selected.length >= limits.maxFiles || chosenPaths.has(file.path))
+      return;
     selected.push(file);
     chosenPaths.add(file.path);
   };
 
   for (const [kind, quota] of KIND_QUOTAS) {
-    for (const file of ranked.filter((candidate) => candidate.kind === kind).slice(0, quota)) {
+    for (const file of ranked
+      .filter((candidate) => candidate.kind === kind)
+      .slice(0, quota)) {
       add(file);
     }
   }
   for (const kind of FALLBACK_KIND_ORDER) {
-    for (const file of ranked.filter((candidate) => candidate.kind === kind)) add(file);
+    for (const file of ranked.filter((candidate) => candidate.kind === kind))
+      add(file);
   }
 
   return selected.sort(compareFiles);
@@ -454,7 +524,12 @@ function looksBinary(content: string): boolean {
   let controls = 0;
   for (const character of sample) {
     const code = character.charCodeAt(0);
-    if (code < 32 && character !== "\n" && character !== "\r" && character !== "\t") {
+    if (
+      code < 32 &&
+      character !== "\n" &&
+      character !== "\r" &&
+      character !== "\t"
+    ) {
       controls += 1;
     }
   }
@@ -482,7 +557,10 @@ export function maskPotentialSecrets(content: string): string {
     );
 }
 
-function fairCharacterBudgets(lengths: readonly number[], maximum: number): number[] {
+function fairCharacterBudgets(
+  lengths: readonly number[],
+  maximum: number,
+): number[] {
   const budgets = lengths.map(() => 0);
   let remainingBudget = Math.max(0, maximum);
   let remaining = lengths.map((length, index) => ({ length, index }));
@@ -512,7 +590,10 @@ function fairCharacterBudgets(lengths: readonly number[], maximum: number): numb
   return budgets;
 }
 
-function truncateAtLine(content: string, maximum: number): { content: string; truncated: boolean } {
+function truncateAtLine(
+  content: string,
+  maximum: number,
+): { content: string; truncated: boolean } {
   if (content.length <= maximum) return { content, truncated: false };
   const candidate = content.slice(0, maximum);
   const lastNewline = candidate.lastIndexOf("\n");
@@ -535,7 +616,8 @@ export function prepareEvidenceFiles(
   files: readonly RepositoryTextFile[],
   limits: EvidenceContentLimits = DEFAULT_CONTENT_LIMITS,
 ): PreparedEvidenceFile[] {
-  if (limits.maxTotalCharacters <= 0 || limits.maxCharactersPerFile <= 0) return [];
+  if (limits.maxTotalCharacters <= 0 || limits.maxCharactersPerFile <= 0)
+    return [];
 
   const cleaned = files
     .map((file) => ({
@@ -547,7 +629,10 @@ export function prepareEvidenceFiles(
   const desiredLengths = cleaned.map((file) =>
     Math.min(file.content.length, limits.maxCharactersPerFile),
   );
-  const budgets = fairCharacterBudgets(desiredLengths, limits.maxTotalCharacters);
+  const budgets = fairCharacterBudgets(
+    desiredLengths,
+    limits.maxTotalCharacters,
+  );
 
   return cleaned.flatMap((file, index) => {
     const budget = budgets[index];
@@ -558,7 +643,8 @@ export function prepareEvidenceFiles(
         ...file,
         content: prepared.content,
         lineCount: countLines(prepared.content),
-        truncated: prepared.truncated || prepared.content.length < file.content.length,
+        truncated:
+          prepared.truncated || prepared.content.length < file.content.length,
       },
     ];
   });

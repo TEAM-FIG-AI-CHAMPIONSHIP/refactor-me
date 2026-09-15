@@ -164,20 +164,37 @@ describe("현재 수집기 성능 (기준선)", () => {
   it("기준선을 기록한다 — 점수 체계를 바꾸면 이 숫자가 움직여야 한다", () => {
     const result = runBenchmark(samples, labels, DEFAULT_SELECTION_LIMITS);
 
-    const rows = result.samples.map(
-      (sample) =>
-        `  ${sample.slug.padEnd(42)} ${sample.roleId.padEnd(9)}` +
-        ` 재현율 ${sample.met}/${sample.total}` +
-        ` (${(sample.recall * 100).toFixed(0).padStart(3)}%)` +
-        `  낭비 ${sample.wasted.length}/${sample.selectedCount}` +
-        ` (${(sample.wasteRate * 100).toFixed(0).padStart(3)}%)`,
-    );
+    const mean = (values: number[]) =>
+      values.length === 0
+        ? 0
+        : values.reduce((sum, value) => sum + value, 0) / values.length;
+
+    const block = (setName: "tuning" | "holdout") => {
+      const rows = result.samples.filter((sample) => sample.set === setName);
+      return [
+        `  [${setName}] ${rows.length}건`,
+        ...rows.map(
+          (sample) =>
+            `    ${sample.slug.padEnd(42)} ${sample.roleId.padEnd(9)}` +
+            ` 재현율 ${sample.met}/${sample.total}` +
+            ` (${(sample.recall * 100).toFixed(0).padStart(3)}%)` +
+            `  낭비 ${sample.wasted.length}/${sample.selectedCount}` +
+            ` (${(sample.wasteRate * 100).toFixed(0).padStart(3)}%)`,
+        ),
+        `    → 재현율 ${(mean(rows.map((r) => r.recall)) * 100).toFixed(1)}%` +
+          ` · 낭비율 ${(mean(rows.map((r) => r.wasteRate)) * 100).toFixed(1)}%`,
+      ];
+    };
+
     console.log(
       [
         "",
         `현재 기준(파일 ${DEFAULT_SELECTION_LIMITS.maxFiles}개)`,
-        ...rows,
-        `  평균 재현율 ${(result.meanRecall * 100).toFixed(1)}% · 평균 낭비율 ${(result.meanWasteRate * 100).toFixed(1)}%`,
+        ...block("tuning"),
+        "",
+        ...block("holdout"),
+        "",
+        `  전체 재현율 ${(result.meanRecall * 100).toFixed(1)}% · 낭비율 ${(result.meanWasteRate * 100).toFixed(1)}%`,
         "",
       ].join("\n"),
     );

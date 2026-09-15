@@ -6,7 +6,13 @@ import {
   previewRepositoryEvidence,
 } from "./github-repository";
 
-type MockFile = { path: string; sha: string; size: number; type: "blob"; content: string };
+type MockFile = {
+  path: string;
+  sha: string;
+  size: number;
+  type: "blob";
+  content: string;
+};
 
 function githubFixture(files: MockFile[]) {
   return vi.fn(async (input: string | URL | Request): Promise<Response> => {
@@ -18,7 +24,10 @@ function githubFixture(files: MockFile[]) {
       return Response.json({ TypeScript: 1_000, CSS: 100 });
     }
     if (url.endsWith("/repos/acme/demo/commits/main")) {
-      return Response.json({ sha: "commit-sha", commit: { tree: { sha: "tree-sha" } } });
+      return Response.json({
+        sha: "commit-sha",
+        commit: { tree: { sha: "tree-sha" } },
+      });
     }
     if (url.endsWith("/repos/acme/demo/git/trees/tree-sha?recursive=1")) {
       return Response.json({
@@ -28,7 +37,9 @@ function githubFixture(files: MockFile[]) {
       });
     }
 
-    const file = files.find((candidate) => url.endsWith(`/git/blobs/${candidate.sha}`));
+    const file = files.find((candidate) =>
+      url.endsWith(`/git/blobs/${candidate.sha}`),
+    );
     if (file) {
       return Response.json({
         content: Buffer.from(file.content).toString("base64"),
@@ -46,10 +57,19 @@ afterEach(() => {
 describe("fetchPublicRepositorySnapshot", () => {
   it("pins the recursive tree to the current commit and canonicalizes the URL", async () => {
     const fetcher = githubFixture([
-      { path: "src/server.ts", sha: "source-sha", size: 20, type: "blob", content: "code" },
+      {
+        path: "src/server.ts",
+        sha: "source-sha",
+        size: 20,
+        type: "blob",
+        content: "code",
+      },
     ]);
 
-    const snapshot = await fetchPublicRepositorySnapshot("github.com/acme/demo.git/", { fetcher });
+    const snapshot = await fetchPublicRepositorySnapshot(
+      "github.com/acme/demo.git/",
+      { fetcher },
+    );
 
     expect(snapshot).toMatchObject({
       commitSha: "commit-sha",
@@ -69,8 +89,11 @@ describe("fetchPublicRepositorySnapshot", () => {
   it("rejects invalid URLs before performing a network request", async () => {
     const fetcher = vi.fn();
 
-    await expect(fetchPublicRepositorySnapshot("https://example.com/acme/demo", { fetcher }))
-      .rejects.toMatchObject({ reason: "invalid_url" });
+    await expect(
+      fetchPublicRepositorySnapshot("https://example.com/acme/demo", {
+        fetcher,
+      }),
+    ).rejects.toMatchObject({ reason: "invalid_url" });
     expect(fetcher).not.toHaveBeenCalled();
   });
 
@@ -82,8 +105,11 @@ describe("fetchPublicRepositorySnapshot", () => {
   ])("maps GitHub status %i to %s", async (status, reason) => {
     const fetcher = vi.fn(async () => Response.json({}, { status }));
 
-    await expect(fetchPublicRepositorySnapshot("https://github.com/acme/demo", { fetcher }))
-      .rejects.toMatchObject({ reason });
+    await expect(
+      fetchPublicRepositorySnapshot("https://github.com/acme/demo", {
+        fetcher,
+      }),
+    ).rejects.toMatchObject({ reason });
   });
 
   it("maps aborted requests to a timeout without leaking the original error", async () => {
@@ -91,8 +117,15 @@ describe("fetchPublicRepositorySnapshot", () => {
       throw Object.assign(new Error("aborted"), { name: "AbortError" });
     });
 
-    await expect(fetchPublicRepositorySnapshot("https://github.com/acme/demo", { fetcher }))
-      .rejects.toEqual(expect.objectContaining<Partial<GithubRepositoryError>>({ reason: "timeout" }));
+    await expect(
+      fetchPublicRepositorySnapshot("https://github.com/acme/demo", {
+        fetcher,
+      }),
+    ).rejects.toEqual(
+      expect.objectContaining<Partial<GithubRepositoryError>>({
+        reason: "timeout",
+      }),
+    );
   });
 });
 
@@ -111,7 +144,8 @@ describe("collectRepositoryEvidence", () => {
         sha: "source-sha",
         size: 80,
         type: "blob",
-        content: 'const password = "super-secret-value";\nexport const app = true;\n',
+        content:
+          'const password = "super-secret-value";\nexport const app = true;\n',
       },
       {
         path: "package.json",
@@ -132,27 +166,44 @@ describe("collectRepositoryEvidence", () => {
       },
     );
 
-    expect(evidence.selectionVersion).toBe(1);
+    expect(evidence.selectionVersion).toBe(2);
     expect(evidence.repository.commitSha).toBe("commit-sha");
     expect(evidence.selectedFileCount).toBe(2);
     expect(evidence.omittedFileCount).toBe(0);
-    expect(evidence.files.map((file) => file.path)).toEqual(["README.md", "src/server.ts"]);
-    expect(evidence.files[0]).toMatchObject({
+    // 선별 버전 2부터 구현 코드가 README 를 앞섭니다 — 설계 §11.2 는 README 만 인용한
+    // 근거를 needs_confirmation 으로 낮추므로, 강한 근거를 만들 수 있는 쪽이 먼저입니다.
+    expect(evidence.files.map((file) => file.path)).toEqual([
+      "src/server.ts",
+      "README.md",
+    ]);
+    expect(evidence.files[1]).toMatchObject({
       startLine: 1,
       endLine: 2,
       sourceUrl: "https://github.com/acme/demo/blob/commit-sha/README.md#L1-L2",
     });
-    expect(evidence.files[1].sourceUrl).toBe(
+    expect(evidence.files[0].sourceUrl).toBe(
       "https://github.com/acme/demo/blob/commit-sha/src/server.ts#L1-L2",
     );
-    expect(evidence.files[1].content).toContain("[REDACTED_SECRET]");
-    expect(evidence.files[1].content).not.toContain("super-secret-value");
+    expect(evidence.files[0].content).toContain("[REDACTED_SECRET]");
+    expect(evidence.files[0].content).not.toContain("super-secret-value");
   });
 
   it("keeps partial results when one selected blob cannot be read", async () => {
     const files: MockFile[] = [
-      { path: "README.md", sha: "readme-sha", size: 20, type: "blob", content: "overview" },
-      { path: "src/server.ts", sha: "missing", size: 20, type: "blob", content: "code" },
+      {
+        path: "README.md",
+        sha: "readme-sha",
+        size: 20,
+        type: "blob",
+        content: "overview",
+      },
+      {
+        path: "src/server.ts",
+        sha: "missing",
+        size: 20,
+        type: "blob",
+        content: "code",
+      },
     ];
     const fetcher = githubFixture(files);
     fetcher.mockImplementation(async (input: string | URL | Request) => {
@@ -162,9 +213,13 @@ describe("collectRepositoryEvidence", () => {
       return githubFixture(files)(input);
     });
 
-    const evidence = await collectRepositoryEvidence("https://github.com/acme/demo", "backend", {
-      fetcher,
-    });
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      {
+        fetcher,
+      },
+    );
 
     expect(evidence.selectedFileCount).toBe(2);
     expect(evidence.omittedFileCount).toBe(1);
@@ -188,31 +243,65 @@ describe("collectRepositoryEvidence", () => {
       },
     ];
 
-    const evidence = await collectRepositoryEvidence("https://github.com/acme/demo", "backend", {
-      fetcher: githubFixture(files),
-      selectionLimits: { maxFiles: 8, maxFileBytes: 100 },
-    });
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      {
+        fetcher: githubFixture(files),
+        selectionLimits: { maxFiles: 8, maxFileBytes: 100 },
+      },
+    );
 
     expect(evidence.selectedFileCount).toBe(1);
     expect(evidence.omittedFileCount).toBe(1);
     expect(evidence.files).toEqual([]);
-    expect(evidence.omittedFiles.map((file) => file.path)).toEqual(["src/server.ts"]);
+    expect(evidence.omittedFiles.map((file) => file.path)).toEqual([
+      "src/server.ts",
+    ]);
   });
 });
 
 describe("previewRepositoryEvidence", () => {
   it("summarizes exact exclusion reasons and files left out by the selection limit", async () => {
     const files: MockFile[] = [
-      { path: "README.md", sha: "readme", size: 20, type: "blob", content: "overview" },
-      { path: "src/server.ts", sha: "source", size: 20, type: "blob", content: "code" },
-      { path: "docs/notes.md", sha: "notes", size: 20, type: "blob", content: "notes" },
-      { path: "src/large.ts", sha: "large", size: 200, type: "blob", content: "large" },
+      {
+        path: "README.md",
+        sha: "readme",
+        size: 20,
+        type: "blob",
+        content: "overview",
+      },
+      {
+        path: "src/server.ts",
+        sha: "source",
+        size: 20,
+        type: "blob",
+        content: "code",
+      },
+      {
+        path: "docs/notes.md",
+        sha: "notes",
+        size: 20,
+        type: "blob",
+        content: "notes",
+      },
+      {
+        path: "src/large.ts",
+        sha: "large",
+        size: 200,
+        type: "blob",
+        content: "large",
+      },
     ];
 
-    const preview = await previewRepositoryEvidence("https://github.com/acme/demo", "backend", {
-      fetcher: githubFixture(files),
-      selectionLimits: { maxFiles: 1, maxFileBytes: 100 },
-    });
+    const preview = await previewRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      {
+        fetcher: githubFixture(files),
+        selectionLimits: { maxFiles: 1, maxFileBytes: 100 },
+      },
+    );
 
     expect(preview.files.map((file) => file.path)).toEqual(["src/server.ts"]);
     expect(preview.diagnostics).toEqual({

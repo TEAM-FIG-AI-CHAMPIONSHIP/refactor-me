@@ -45,6 +45,8 @@ export type Requirement = {
 export type SampleLabels = {
   /** 트리 파일 이름. 생략하면 라벨 slug 와 같은 이름을 씁니다. */
   tree?: string;
+  /** 점수를 맞추는 데 쓰는 표본인지(tuning), 그 결과를 확인하는 표본인지(holdout). */
+  set?: "tuning" | "holdout";
   /** 트리에 적힌 roleId 를 덮어씁니다 — 같은 모노레포를 직무별로 여러 번 재는 데 씁니다. */
   roleId?: string;
   requirements: Requirement[];
@@ -61,6 +63,7 @@ export type LabelFile = {
 export type SampleResult = {
   slug: string;
   roleId: string;
+  set: "tuning" | "holdout";
   /** 충족된 요구사항 수 / 전체 요구사항 수 */
   met: number;
   total: number;
@@ -114,6 +117,7 @@ export function measureSample(
   return {
     slug,
     roleId,
+    set: labels.set ?? "tuning",
     met,
     total: labels.requirements.length,
     recall:
