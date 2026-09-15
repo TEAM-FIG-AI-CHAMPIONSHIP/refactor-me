@@ -1,0 +1,4036 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/woowacourse-teams/2022-sokdak",
+  "commitSha": "4b79989e4854d9f64e2204fb4357218c4760afeb",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "type": "blob",
+      "sha": "0334717f7c8fd9b898bc116dfa9e5fc899dc2b14",
+      "size": 25
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "type": "blob",
+      "sha": "7dc61a6a4ede56efd0b171c1cb63dfb55556d48d",
+      "size": 540
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "type": "blob",
+      "sha": "f058b1e6db3a27e588fba693c66c401af58de121",
+      "size": 269
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/refactor-template.md",
+      "type": "blob",
+      "sha": "e427aa231b25a80243ffffecf7c6c19e04facd1f",
+      "size": 189
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "type": "blob",
+      "sha": "dbe4111bea01281377061c3e0df5ded33ee983d3",
+      "size": 61
+    },
+    {
+      "path": ".github/workflows/backend.yml",
+      "type": "blob",
+      "sha": "854718e08144d9aeae27ff26256b08f538fd2319",
+      "size": 1363
+    },
+    {
+      "path": ".github/workflows/frontend.yml",
+      "type": "blob",
+      "sha": "5ce1a382eee55fc7ff602aaab097b1a2e788448f",
+      "size": 596
+    },
+    {
+      "path": ".github/workflows/lighthouseci.yml",
+      "type": "blob",
+      "sha": "264099d7bf7bbc7bfafc3af701550a3000622850",
+      "size": 3693
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "5c182117ef9c12f800b3d44682fb9b85abdce817",
+      "size": 47
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "caa5feff541398a737931fdf962a0f525d9d82b5",
+      "size": 6424
+    },
+    {
+      "path": "backend/README.md",
+      "type": "blob",
+      "sha": "6ca255f419d8d887851b9477329438e7a8bd547a",
+      "size": 74
+    },
+    {
+      "path": "backend/sokdak/.github/workflows/backend.yml",
+      "type": "blob",
+      "sha": "5d1add68c2b2ac185ddd3edf4b7a4b93569fce18",
+      "size": 2449
+    },
+    {
+      "path": "backend/sokdak/.github/workflows/frontend.yml",
+      "type": "blob",
+      "sha": "5ce1a382eee55fc7ff602aaab097b1a2e788448f",
+      "size": 596
+    },
+    {
+      "path": "backend/sokdak/.gitignore",
+      "type": "blob",
+      "sha": "23c2a32f542482e24f1ecd29b63c39475eade193",
+      "size": 516
+    },
+    {
+      "path": "backend/sokdak/build.gradle",
+      "type": "blob",
+      "sha": "a136c7ba618aa119e487d6edc44a747b8e83cb78",
+      "size": 3265
+    },
+    {
+      "path": "backend/sokdak/gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "41d9927a4d4fb3f96a785543079b8df6723c946b",
+      "size": 59821
+    },
+    {
+      "path": "backend/sokdak/gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "00e33edef6936b1ada8721cff42201db8c9d8675",
+      "size": 202
+    },
+    {
+      "path": "backend/sokdak/gradlew",
+      "type": "blob",
+      "sha": "1b6c787337ffb79f0e3cf8b1e9f00f680a959de1",
+      "size": 8070
+    },
+    {
+      "path": "backend/sokdak/gradlew.bat",
+      "type": "blob",
+      "sha": "107acd32c4e687021ef32db511e8a206129b88ec",
+      "size": 2674
+    },
+    {
+      "path": "backend/sokdak/settings.gradle",
+      "type": "blob",
+      "sha": "180835e2b08446a86006effc8aa7548bcf3f596f",
+      "size": 28
+    },
+    {
+      "path": "backend/sokdak/src/docs/asciidoc/index.adoc",
+      "type": "blob",
+      "sha": "0e74ca0945671c651e4f1d4bcc5e281f4a6bdfa0",
+      "size": 9104
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/SokdakApplication.java",
+      "type": "blob",
+      "sha": "fa16f310f35432cfbd5bbfaf42319f8a8a221654",
+      "size": 321
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/controller/AdminController.java",
+      "type": "blob",
+      "sha": "c08926630f9d6ad63c7ffb77d11ebf280db6d33f",
+      "size": 3486
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/dto/EmailsAddRequest.java",
+      "type": "blob",
+      "sha": "656640398f5901b763e21ff5567a31ac2afcee36",
+      "size": 407
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/dto/PostReportElement.java",
+      "type": "blob",
+      "sha": "7b21f14140534b84cdc76603d3e4b7cb8d66ce55",
+      "size": 1114
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/dto/PostReportsResponse.java",
+      "type": "blob",
+      "sha": "f00823127776510880b019e1516d36d7241bbff1",
+      "size": 496
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/dto/TicketElement.java",
+      "type": "blob",
+      "sha": "92617449133d91c85a8b25aa7f0217698faedc3c",
+      "size": 728
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/dto/TicketRequest.java",
+      "type": "blob",
+      "sha": "05701b51ee5427a5a705561694fc06019ede00fb",
+      "size": 976
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/dto/TicketsResponse.java",
+      "type": "blob",
+      "sha": "f6d19997f33fdf76ff825794107fdd452d09a0e9",
+      "size": 426
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/exception/NoAdminException.java",
+      "type": "blob",
+      "sha": "8c7a04c36ecb9000278d1eadb9e590f91ee1ae59",
+      "size": 306
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/service/AdminService.java",
+      "type": "blob",
+      "sha": "a8cd3f9605448fc0eb37ecd07211dcd551dc6c0f",
+      "size": 5769
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/BadRequestException.java",
+      "type": "blob",
+      "sha": "ab80c7dc748c9e24ca9ad3d8d31072d33c9ca836",
+      "size": 179
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/BusinessException.java",
+      "type": "blob",
+      "sha": "b8eb7f7dc973376cf7bac6a7e3ef33c9b5be2f83",
+      "size": 174
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/ControllerAdvice.java",
+      "type": "blob",
+      "sha": "45badfa5ec8e442d67b37afb68c2744f7f9c646d",
+      "size": 2066
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/ErrorResponse.java",
+      "type": "blob",
+      "sha": "026bffa4d72e84b8773dee98e0189bc0d566d3b9",
+      "size": 215
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/ForbiddenException.java",
+      "type": "blob",
+      "sha": "90b400308555a8a3eeadc6632d59208b528eaf4c",
+      "size": 177
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/InternalException.java",
+      "type": "blob",
+      "sha": "a92499951d2fef78811699b88ccd6acde47fbd90",
+      "size": 175
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/NotFoundException.java",
+      "type": "blob",
+      "sha": "611fce5b488ce355b6db72a51efa74726819d309",
+      "size": 175
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/advice/UnauthorizedException.java",
+      "type": "blob",
+      "sha": "2462359a405c4c5578ef6a6760d60afdcded093f",
+      "size": 183
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/aspect/logging/LoggingAspect.java",
+      "type": "blob",
+      "sha": "1529b55936d3f85a050b95592a2615652615bba1",
+      "size": 4845
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/aspect/logging/NoLogging.java",
+      "type": "blob",
+      "sha": "3668c4ac5b75d0b18507f474199a260ded791aa7",
+      "size": 304
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/aspect/performance/ConnectionHandler.java",
+      "type": "blob",
+      "sha": "27286365e7b14000486c60f5501e1fec89e69611",
+      "size": 1199
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/aspect/performance/PerformanceAspect.java",
+      "type": "blob",
+      "sha": "a11ea47a3bba38e8adf61cd84588f98f9a145369",
+      "size": 1375
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/aspect/performance/QueryCounter.java",
+      "type": "blob",
+      "sha": "34dcd3d078318ad8f6a73b9d25082ef92e6e3307",
+      "size": 276
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/controller/AuthController.java",
+      "type": "blob",
+      "sha": "e3d7b104b99671f176f03a69fdbd3001e42f392d",
+      "size": 3161
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/domain/RefreshToken.java",
+      "type": "blob",
+      "sha": "715c30809d00366bb9059561ef2ca24aa092a3aa",
+      "size": 921
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/domain/encryptor/Encryptor.java",
+      "type": "blob",
+      "sha": "53f922d390aeaaf7008901bb12f046fb1da01ccd",
+      "size": 894
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/domain/encryptor/EncryptorFactory.java",
+      "type": "blob",
+      "sha": "7d9fcda058e26fcbbb4b43c0340613630951ab23",
+      "size": 302
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/domain/encryptor/EncryptorI.java",
+      "type": "blob",
+      "sha": "e5a8e3852863fb4ef602358ca4d704e16d89b91c",
+      "size": 117
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/dto/AuthInfo.java",
+      "type": "blob",
+      "sha": "0430c536a192113cd7af0a892e622ea8e315db86",
+      "size": 321
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/dto/LoginRequest.java",
+      "type": "blob",
+      "sha": "020cf8bb10759df82025e0c94bc98841f1632e2c",
+      "size": 498
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/exception/AuthorizationException.java",
+      "type": "blob",
+      "sha": "1e357a47361db2e8abdb375c153ce54b1fe9c2bf",
+      "size": 387
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/exception/LoginFailedException.java",
+      "type": "blob",
+      "sha": "9aaaf7d2efaaa26f8d80faa5faf5b6a675beaceb",
+      "size": 333
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/repository/RefreshTokenRepository.java",
+      "type": "blob",
+      "sha": "a6038dd083724e24f8afd9c84c6c7c1b101b46cf",
+      "size": 377
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/service/AuthCodeGenerator.java",
+      "type": "blob",
+      "sha": "813666b3fca8b787bf9858a6796ad093f9bdff47",
+      "size": 353
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/service/AuthService.java",
+      "type": "blob",
+      "sha": "55d963d69b0eb7741232c36b807a99a7ff63ef0d",
+      "size": 1914
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/auth/service/RefreshTokenService.java",
+      "type": "blob",
+      "sha": "9e02d54c927e1bb03ca2ff4f1121ed12bf9b229d",
+      "size": 1671
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/controller/BoardController.java",
+      "type": "blob",
+      "sha": "3ac8c281be76ef3bcea2a0c67b09103bc2042d79",
+      "size": 1843
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/domain/Board.java",
+      "type": "blob",
+      "sha": "475c3934cc0dd0d09a93e68e333afdd1c805be23",
+      "size": 1495
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/domain/BoardType.java",
+      "type": "blob",
+      "sha": "a015fc6f3be3ee53563266b8d181e7ff75383dd5",
+      "size": 95
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/domain/HotBoardEvent.java",
+      "type": "blob",
+      "sha": "162f493fb84944db34b9510ed7ec1248a8957094",
+      "size": 641
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/domain/PostBoard.java",
+      "type": "blob",
+      "sha": "1af8fa2686356023328b6d68666b0af716969713",
+      "size": 1603
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/dto/BoardContentElement.java",
+      "type": "blob",
+      "sha": "340dc4e1a36a2ccb33e2d64372d91458b9e00d5d",
+      "size": 1024
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/dto/BoardContentPostElement.java",
+      "type": "blob",
+      "sha": "570c98243dc3d51ce94e7baaa15c123023893209",
+      "size": 848
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/dto/BoardContentResponse.java",
+      "type": "blob",
+      "sha": "a6fd2f2ac3f6f8e0d8cdec6321ebbcae5f7256ce",
+      "size": 491
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/dto/BoardResponse.java",
+      "type": "blob",
+      "sha": "f267e9afbcc56d5227e096aaddd136931d96df50",
+      "size": 421
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/dto/BoardsResponse.java",
+      "type": "blob",
+      "sha": "a4fb6244e8b26f1feda864f682ba95d3bc2c5b87",
+      "size": 259
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/dto/NewBoardRequest.java",
+      "type": "blob",
+      "sha": "779cd48b9c15ad11d29863a4ccb2c7205b62e26b",
+      "size": 302
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/dto/NewBoardResponse.java",
+      "type": "blob",
+      "sha": "068dc8aec50aa8b839c45794390ce6f86f833533",
+      "size": 344
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/exception/BoardNotFoundException.java",
+      "type": "blob",
+      "sha": "afaf925fa9c08cf829d19b30b051e93a11672f03",
+      "size": 329
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/exception/BoardNotWritableException.java",
+      "type": "blob",
+      "sha": "987099df24a49b91d220230fb84ac8bc5c173718",
+      "size": 359
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/repository/BoardRepository.java",
+      "type": "blob",
+      "sha": "49d93d68080850d88702ec8a97f21545bbda57b6",
+      "size": 301
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/repository/PostBoardRepository.java",
+      "type": "blob",
+      "sha": "55695189ae8c2b13f62c2b18adad243cba904053",
+      "size": 839
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/board/service/BoardService.java",
+      "type": "blob",
+      "sha": "2012bcdcf8e07f1fba81deb4db61ea44a98c9a3e",
+      "size": 5277
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/controller/CommentController.java",
+      "type": "blob",
+      "sha": "fcae1c1a13f37e0182e6a11c5ae3c5cdc72be7c9",
+      "size": 2677
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/domain/Comment.java",
+      "type": "blob",
+      "sha": "e9ed02aa1463969af20d2b35c2cd695025bde031",
+      "size": 5306
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/domain/CommentDeletionEvent.java",
+      "type": "blob",
+      "sha": "2da55319c34b55e90b75a6c755c8dae576477ad8",
+      "size": 277
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/domain/CommentNicknameGenerator.java",
+      "type": "blob",
+      "sha": "ef4fb48c8529bb49f4275b403980a9c29ffbf3e5",
+      "size": 2307
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/domain/Message.java",
+      "type": "blob",
+      "sha": "0e31a3e2322675a74c1cc5d32b119eb6d70bc22b",
+      "size": 776
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/domain/NewCommentEvent.java",
+      "type": "blob",
+      "sha": "6c43ffc1346b2025de5d3297e879a9b4a4f1ce92",
+      "size": 842
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/domain/NewReplyEvent.java",
+      "type": "blob",
+      "sha": "eb894c169a8cd542a52ca130f0216b4af854ff17",
+      "size": 917
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/dto/CommentResponse.java",
+      "type": "blob",
+      "sha": "005f23b8e43dc3e45e3c5805856724c3a03a813c",
+      "size": 1881
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/dto/CommentsResponse.java",
+      "type": "blob",
+      "sha": "ef577006093029b25c10b2dd5b50160a873ecba2",
+      "size": 398
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/dto/NewCommentRequest.java",
+      "type": "blob",
+      "sha": "4b367c04c055629df9d29267aab6811fb85edcf3",
+      "size": 473
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/dto/NewReplyRequest.java",
+      "type": "blob",
+      "sha": "6aefb3120e79bcf85c4da7fba0c76b9f7b700262",
+      "size": 467
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/dto/ReplyResponse.java",
+      "type": "blob",
+      "sha": "379772a1060e0ed937c5265c3279faee59259d55",
+      "size": 1358
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/exception/CommentNotFoundException.java",
+      "type": "blob",
+      "sha": "86228a3ccdb42ce1787808e0ca25fc2921e17231",
+      "size": 320
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/exception/InvalidMessageException.java",
+      "type": "blob",
+      "sha": "bc64437839185cb0bb1e516b7f2a7e26028016a3",
+      "size": 340
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/exception/ReplyDepthException.java",
+      "type": "blob",
+      "sha": "b83bd1114a921dffa316e64a7d9f2bc4d4da2650",
+      "size": 324
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/repository/CommentRepository.java",
+      "type": "blob",
+      "sha": "cbd6625b2ec8e3191c6fba50d7210f41b4408c06",
+      "size": 1858
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/service/CommentService.java",
+      "type": "blob",
+      "sha": "a5e04399a9deb8daafcfa6e8e3abf51b2d6fc4d5",
+      "size": 7484
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/config/AopConfig.java",
+      "type": "blob",
+      "sha": "fd906fdc7ddf151adab61da877d8511cd69acd80",
+      "size": 234
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/config/AsyncConfig.java",
+      "type": "blob",
+      "sha": "b1c0de8524e189130c5f1e98eb3afa274baf7625",
+      "size": 1008
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/config/DataSourceConfig.java",
+      "type": "blob",
+      "sha": "3e880e8dc9652646909814d344a3ce50f0286b9a",
+      "size": 2608
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/config/JPAConfig.java",
+      "type": "blob",
+      "sha": "e192e39fba60e7a371f32799b6c77e86a39bd1a0",
+      "size": 232
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/config/JasyptConfig.java",
+      "type": "blob",
+      "sha": "cbbd0f9c3b47a91f47f07cb4595bf694d81f418d",
+      "size": 1084
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/config/TimeConfig.java",
+      "type": "blob",
+      "sha": "6e3f321be6783748b416968268bbabe5d579c15b",
+      "size": 303
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/config/WebMvcConfig.java",
+      "type": "blob",
+      "sha": "7a9c02b900c253ca73f941c334cb9910db774e87",
+      "size": 2640
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/event/NotificationEvent.java",
+      "type": "blob",
+      "sha": "6fdc1ed6b52641efa233555cfac9f76bea59ab6a",
+      "size": 750
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/controller/HashtagController.java",
+      "type": "blob",
+      "sha": "da38670ad4f11add5b179e2225e72f8fdd072085",
+      "size": 1967
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/domain/Hashtag.java",
+      "type": "blob",
+      "sha": "a86dd2f1ac8a45c1b06eeadadd417335181d0789",
+      "size": 988
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/domain/Hashtags.java",
+      "type": "blob",
+      "sha": "b0395c9b332cc6c1d76449381f9cc32b165640ae",
+      "size": 1009
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/domain/PostHashtag.java",
+      "type": "blob",
+      "sha": "55343d41511ad19af75cee6498b4062c4cbf7008",
+      "size": 960
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/dto/HashtagResponse.java",
+      "type": "blob",
+      "sha": "576a935b2d6a8a9c225754455d7ecd8670ea5fa6",
+      "size": 411
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/dto/HashtagSearchElementResponse.java",
+      "type": "blob",
+      "sha": "35801afe73c1d9249d6c551670f24027b9e0e5f5",
+      "size": 619
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/dto/HashtagsSearchRequest.java",
+      "type": "blob",
+      "sha": "1657d86f750aaea6792477045b9702e5689ee540",
+      "size": 399
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/dto/HashtagsSearchResponse.java",
+      "type": "blob",
+      "sha": "209fffa36ef6d9e52e18176a91e998e29a0282c5",
+      "size": 321
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/exception/HashtagNotFoundException.java",
+      "type": "blob",
+      "sha": "ad64e01e0069cda6e5eafdc27b055e332c2d30ff",
+      "size": 343
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/repository/HashtagRepository.java",
+      "type": "blob",
+      "sha": "8bc37d02e5000f51af7ff7931c1588748f86f2db",
+      "size": 390
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/repository/PostHashtagRepository.java",
+      "type": "blob",
+      "sha": "ad92f86d90da11269ad306f19344a28b3bf42bb7",
+      "size": 1170
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/service/HashtagService.java",
+      "type": "blob",
+      "sha": "8b69a023489f0bfddfd6e978e953684718f4c526",
+      "size": 3783
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/controller/LikeController.java",
+      "type": "blob",
+      "sha": "ad3b56a914516ad31fe3c9a8e53c7d35b356251b",
+      "size": 1400
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/domain/CommentLike.java",
+      "type": "blob",
+      "sha": "7fd6e412ed1ecead729e55c44495bf7998746afb",
+      "size": 1159
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/domain/PostLike.java",
+      "type": "blob",
+      "sha": "2d7822ee46fd29e1bc12cfeec0c0bbba92b152a7",
+      "size": 1108
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/dto/LikeFlipResponse.java",
+      "type": "blob",
+      "sha": "6a7e8fc9b2aefb269886ba41ae2261e624e3be5d",
+      "size": 324
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/exception/CommentLikeNotFoundException.java",
+      "type": "blob",
+      "sha": "d9e273a92425f7933caa062d0162e91e4cdc8bbd",
+      "size": 354
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/exception/PostLikeNotFoundException.java",
+      "type": "blob",
+      "sha": "ca3e2e3c09df1b70eb367fea3516beca54d04cda",
+      "size": 348
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/repository/CommentLikeRepository.java",
+      "type": "blob",
+      "sha": "74da4d3f6d18786e4cc5dc6744f24b587e256854",
+      "size": 519
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/repository/PostLikeRepository.java",
+      "type": "blob",
+      "sha": "dc4211e9765d5e539d07cf09037bcf9e74f41acd",
+      "size": 599
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/like/service/LikeService.java",
+      "type": "blob",
+      "sha": "97fa3dfb30b488f25fbad0c04406eab6e42c9a60",
+      "size": 5389
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/controller/MemberController.java",
+      "type": "blob",
+      "sha": "e65b11959a15c45ae08388c4aa06ce6cdd1672d5",
+      "size": 4028
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/domain/Member.java",
+      "type": "blob",
+      "sha": "2fbcc8f55dadef8952cf7fe4bf516c69bc459409",
+      "size": 2119
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/domain/Nickname.java",
+      "type": "blob",
+      "sha": "a44cfd41892ee7be56c30e85761c1058021212f5",
+      "size": 1350
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/domain/Password.java",
+      "type": "blob",
+      "sha": "306fcea30f1b96eca1f8c67e4a091768e1b4a9f3",
+      "size": 1413
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/domain/RoleType.java",
+      "type": "blob",
+      "sha": "e6914ba318d07e2e1ed74e711a759203965f544f",
+      "size": 366
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/domain/Username.java",
+      "type": "blob",
+      "sha": "2f122a654e4b2c54d38f406ac98a2559c9ad7505",
+      "size": 1335
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/dto/EmailRequest.java",
+      "type": "blob",
+      "sha": "898ba5fba763017898bd6432e57968fdc1d424cc",
+      "size": 298
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/dto/NicknameResponse.java",
+      "type": "blob",
+      "sha": "f544c35189c2fa79ddef553458a88612d549a729",
+      "size": 431
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/dto/NicknameUpdateRequest.java",
+      "type": "blob",
+      "sha": "2ebf28a04870970a0741be77bec1bb337a0b039f",
+      "size": 395
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/dto/SignupRequest.java",
+      "type": "blob",
+      "sha": "b04f68c2294c972993b80ec53b63bb2832136fbe",
+      "size": 698
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/dto/UniqueResponse.java",
+      "type": "blob",
+      "sha": "3081d5eb4600d2950d47f898615f5313d3c1b226",
+      "size": 250
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/dto/VerificationRequest.java",
+      "type": "blob",
+      "sha": "26f57174c9a7e9f19b4aa0feabb412a1969d287f",
+      "size": 493
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/DuplicateNicknameException.java",
+      "type": "blob",
+      "sha": "ec24f446508ec9137554efdbd0bfa2fad65f2d6d",
+      "size": 332
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/ExternalLibraryException.java",
+      "type": "blob",
+      "sha": "788a231e016fe848ae4a98e158324b3bcacde363",
+      "size": 378
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/InvalidAuthCodeException.java",
+      "type": "blob",
+      "sha": "8c13e6b00bf4c6f55d5f9b0cda23b4400d411142",
+      "size": 321
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/InvalidNicknameException.java",
+      "type": "blob",
+      "sha": "b8c7ad8c5401ac460d19d1e5049cc4f22ef7eef9",
+      "size": 325
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/InvalidPasswordFormatException.java",
+      "type": "blob",
+      "sha": "a919ae87b979d13d866b864eb1ed9b7a83322113",
+      "size": 347
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/InvalidSignupFlowException.java",
+      "type": "blob",
+      "sha": "c6d63c9329c8602877575f2bb6f76f9ae2e1da1d",
+      "size": 338
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/InvalidUsernameException.java",
+      "type": "blob",
+      "sha": "5a2ff04b4fd6847cf62cd1cb4b4772439fc70149",
+      "size": 326
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/MemberNotFoundException.java",
+      "type": "blob",
+      "sha": "c326d90b9fd0b873783556bacc3cb0fd2adb4d33",
+      "size": 319
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/NotWootecoMemberException.java",
+      "type": "blob",
+      "sha": "178ff1f88d2c6b8b4958b89c39b28b762a471ff4",
+      "size": 336
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/PasswordConfirmationException.java",
+      "type": "blob",
+      "sha": "11c222f9b6fc6a81aa38ff3c06c1ddfc5d9853de",
+      "size": 364
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/SerialNumberNotFoundException.java",
+      "type": "blob",
+      "sha": "db164b9cae27d5041318d939eb69715d2de63ee3",
+      "size": 354
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/exception/TicketUsedException.java",
+      "type": "blob",
+      "sha": "6ca8a334fa551028c9df8b9006056f4dca22f54a",
+      "size": 312
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/repository/AuthCodeRepository.java",
+      "type": "blob",
+      "sha": "f981cdaff7b85aa82bdbed04cb6f43419cdbfc08",
+      "size": 386
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/repository/MemberRepository.java",
+      "type": "blob",
+      "sha": "68556563f24cb9112354d7e429907d15dfcd2a19",
+      "size": 871
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/repository/TicketRepository.java",
+      "type": "blob",
+      "sha": "a1a2d6509680daf5a7a7c5bad43712b77a2a1090",
+      "size": 378
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/service/EmailSender.java",
+      "type": "blob",
+      "sha": "695cd0627641eaed90dadd3bc21c05a4542b136c",
+      "size": 124
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/service/EmailSenderImpl.java",
+      "type": "blob",
+      "sha": "07e029750460a667b8759c6eb851b95859a8b200",
+      "size": 1051
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/service/EmailService.java",
+      "type": "blob",
+      "sha": "71a5f3813bcbcf7e1ae2963066a876ab9888ab68",
+      "size": 2247
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/service/MemberService.java",
+      "type": "blob",
+      "sha": "d93a1104ac2fe98748d5a002155cdf72553a2c8c",
+      "size": 5839
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/member/util/RandomNicknameGenerator.java",
+      "type": "blob",
+      "sha": "1806f26983db6ee4f0617568701959a630aae2a4",
+      "size": 1379
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/controller/NotificationController.java",
+      "type": "blob",
+      "sha": "d91f55e66acc6e5c40bc90f13c09539220fdf2e0",
+      "size": 1941
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/domain/Notification.java",
+      "type": "blob",
+      "sha": "b5e2305d993c41eb1bb5294226273b145a194b15",
+      "size": 1571
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/domain/NotificationType.java",
+      "type": "blob",
+      "sha": "1c444aa8bbf69b6fab04d5b8341dd469a510b9cb",
+      "size": 185
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/dto/NewNotificationCheckResponse.java",
+      "type": "blob",
+      "sha": "ed8377a14e8d0215d901ec482161ade25c799a2a",
+      "size": 310
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/dto/NotificationResponse.java",
+      "type": "blob",
+      "sha": "887c2a03fc83e8444d25a59268c2bb5bd27553d2",
+      "size": 590
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/dto/NotificationsResponse.java",
+      "type": "blob",
+      "sha": "71a4f4ffa23acf536a478f5be3fc0a8af676328a",
+      "size": 448
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/excpetion/InvalidNotificationException.java",
+      "type": "blob",
+      "sha": "98cc2372679dfa1f5fbf561d674cb56220d8e5b2",
+      "size": 342
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/excpetion/NotificationNotFoundException.java",
+      "type": "blob",
+      "sha": "7222fdec522b562123411343735d4b40054f8f6d",
+      "size": 335
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/handler/NewNotificationEventHandler.java",
+      "type": "blob",
+      "sha": "dd37d91dd413326591fab616f9c8ed203ee7b047",
+      "size": 1466
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/handler/NotificationDeletionEventHandler.java",
+      "type": "blob",
+      "sha": "e76457035d3d70ef0b21b506ad99e9ce2dba5567",
+      "size": 1075
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/repository/NotificationRepository.java",
+      "type": "blob",
+      "sha": "6955f48f59043d318ea41527a7b38955acc68b90",
+      "size": 1150
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/service/NotificationService.java",
+      "type": "blob",
+      "sha": "ea730786a8ff9e1814baa4555ac70e4fca688225",
+      "size": 4261
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/controller/PostController.java",
+      "type": "blob",
+      "sha": "cb834a45e3793c38474c8c915225b20b034a0caa",
+      "size": 4814
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/domain/Content.java",
+      "type": "blob",
+      "sha": "1b48dbd4b45e874ae82bbc0ea2ee2bc60af92326",
+      "size": 1207
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/domain/Post.java",
+      "type": "blob",
+      "sha": "2315327bdc283b5b09695715e3582698e120f6c0",
+      "size": 6130
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/domain/PostDeletionEvent.java",
+      "type": "blob",
+      "sha": "73347a9dcf99a54552ec55ea749b7bc8fbec2c3d",
+      "size": 250
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/domain/SearchQuery.java",
+      "type": "blob",
+      "sha": "66046503357c5fdac574337e10a1feefa9215520",
+      "size": 1041
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/domain/Title.java",
+      "type": "blob",
+      "sha": "993a5e9193a45a5c7b01463a4b61a28e4a02106d",
+      "size": 1139
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/domain/ViewCountManager.java",
+      "type": "blob",
+      "sha": "2eb992baeebcf842ff69a8f0f1a2bbf6f8a4f51e",
+      "size": 2585
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/dto/NewPostRequest.java",
+      "type": "blob",
+      "sha": "d95a7424ae16288e55ceff04db88c488a4ac1262",
+      "size": 784
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/dto/PagePostsResponse.java",
+      "type": "blob",
+      "sha": "ea5e3fec1b2fb2fcf9275be87b0cd3934f2a4d3e",
+      "size": 959
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/dto/PostDetailResponse.java",
+      "type": "blob",
+      "sha": "505dbd5c4bb3ed1378973f9b0a3afbd50212a8c8",
+      "size": 2819
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/dto/PostUpdateRequest.java",
+      "type": "blob",
+      "sha": "a09791ce898a2f6ad4b7b9429bfcc3188c15b9ff",
+      "size": 677
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/dto/PostsCountResponse.java",
+      "type": "blob",
+      "sha": "2f968e97b56e546bb17466067a45762d39d1a83a",
+      "size": 407
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/dto/PostsElementResponse.java",
+      "type": "blob",
+      "sha": "4d75c1d69648a7aba6243b12538dfdffe0d10236",
+      "size": 1535
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/dto/PostsResponse.java",
+      "type": "blob",
+      "sha": "680561c5b07d3ae20243bfcee6343ee2e2c613c5",
+      "size": 843
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/exception/InvalidContentException.java",
+      "type": "blob",
+      "sha": "3730aa3a7a67faeb89a13e93370198a63aaf3f1c",
+      "size": 338
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/exception/InvalidTitleException.java",
+      "type": "blob",
+      "sha": "2d3cd2ce7c486d6c43f4b30412c4b654ab2bdafa",
+      "size": 332
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/exception/PostBoardNotFoundException.java",
+      "type": "blob",
+      "sha": "387d039413d36d326389fbed3ec11a5f3b2f6459",
+      "size": 343
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/exception/PostNotFoundException.java",
+      "type": "blob",
+      "sha": "7ac0fceab9696674723688707ac5931aeb8f0551",
+      "size": 314
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/repository/PostRepository.java",
+      "type": "blob",
+      "sha": "7c66afea8d8caac2cba2c3f1d7fbdcd111424403",
+      "size": 1759
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/post/service/PostService.java",
+      "type": "blob",
+      "sha": "2a565eebdffb45208c7608016e7a26b9473bcb63",
+      "size": 8765
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/controller/CommentReportController.java",
+      "type": "blob",
+      "sha": "4006e9c17c325dfbb89bc99e2d63320a2186f677",
+      "size": 1295
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/controller/PostReportController.java",
+      "type": "blob",
+      "sha": "8ff5ae4ce9fa6994bcaffa6e01b16f12a41a8bfc",
+      "size": 1250
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/domain/CommentReport.java",
+      "type": "blob",
+      "sha": "4748a7f60faff58afcc24cc98ae02673b715bfaa",
+      "size": 2110
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/domain/CommentReportEvent.java",
+      "type": "blob",
+      "sha": "744cc6d1e399afdd4a052e9a8f146583725a00b0",
+      "size": 749
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/domain/PostReport.java",
+      "type": "blob",
+      "sha": "5e1679a70b195ac6618e425a9b3a3f81f203be83",
+      "size": 1964
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/domain/PostReportEvent.java",
+      "type": "blob",
+      "sha": "07fbfef61272cb90f4bec1beecd416c8ebe84e6d",
+      "size": 648
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/domain/ReportMessage.java",
+      "type": "blob",
+      "sha": "2b5e801c72ffc62189d5e525798c80c564efcaf5",
+      "size": 817
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/dto/ReportRequest.java",
+      "type": "blob",
+      "sha": "fdbe85d3f9b002e5eaf1194ec22738e5bc33138c",
+      "size": 381
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/exception/AlreadyReportCommentException.java",
+      "type": "blob",
+      "sha": "f3cc01a2abea257b9edcfbc9864742b45a9cd1e3",
+      "size": 332
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/exception/AlreadyReportPostException.java",
+      "type": "blob",
+      "sha": "c98a28066b6c3468a958e4955f92728083225c9c",
+      "size": 329
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/exception/InvalidReportMessageException.java",
+      "type": "blob",
+      "sha": "accc3af714e5bf4c655a974cf19e71538de34ec6",
+      "size": 357
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/repository/CommentReportRepository.java",
+      "type": "blob",
+      "sha": "866fec52c735cb13bcde2409c8859317282a1ba2",
+      "size": 439
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/repository/PostReportRepository.java",
+      "type": "blob",
+      "sha": "d230e1466038103d11c0794c6f91cfe664c11df0",
+      "size": 846
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/service/CommentReportService.java",
+      "type": "blob",
+      "sha": "5d3fd34491b103ff9c7a1187559aeb81529161c0",
+      "size": 3492
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/report/service/PostReportService.java",
+      "type": "blob",
+      "sha": "2137fe1ef1579041d054f0829799feda4eb0d04f",
+      "size": 3444
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/AuthInterceptor.java",
+      "type": "blob",
+      "sha": "20969afe92e4899cdbb3940c6eb059a31b799ffc",
+      "size": 2719
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/datasource/RoutingCircular.java",
+      "type": "blob",
+      "sha": "4b5223ab0a536818356665a3a7e820b7a15a3c06",
+      "size": 484
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/datasource/RoutingDataSource.java",
+      "type": "blob",
+      "sha": "8e06dc69b02ad65e7935d0c4ddf63c5749cce85b",
+      "size": 1165
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/AuthenticationPrincipalArgumentResolver.java",
+      "type": "blob",
+      "sha": "b0fbd8e84979aaf6aa256c9d20c162a754b51c02",
+      "size": 1461
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/AuthorizationExtractor.java",
+      "type": "blob",
+      "sha": "427d1ebfba6afee2354a0704632e9fa3cf798a55",
+      "size": 1323
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/InvalidRefreshTokenException.java",
+      "type": "blob",
+      "sha": "c7da08ea232645611c68405a8341243f788958cd",
+      "size": 347
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/InvalidTokenException.java",
+      "type": "blob",
+      "sha": "e8844c17433199ad82b21a4167746197db77d872",
+      "size": 320
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/JwtTokenProvider.java",
+      "type": "blob",
+      "sha": "6fbcf4f6b600d47ced55c0afe78f0fb353eeda6a",
+      "size": 3991
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/Login.java",
+      "type": "blob",
+      "sha": "3c471a2e21ecb57582cd5a78f8ff4d126c65afde",
+      "size": 300
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/TokenManager.java",
+      "type": "blob",
+      "sha": "49902c5455c563a0c9a8d908386c1f68506b273a",
+      "size": 408
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/support/token/TokenNotFoundException.java",
+      "type": "blob",
+      "sha": "5174d045a90032a19a41f634f2b3b51e620637ed",
+      "size": 322
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/ticket/controller/RegisterController.java",
+      "type": "blob",
+      "sha": "925d1e9fafb5a72900524714ab486f527855d88e",
+      "size": 933
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/ticket/domain/AuthCode.java",
+      "type": "blob",
+      "sha": "af833ae9a6ade7e2465325c5d147b5686c43679f",
+      "size": 1659
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/ticket/domain/Ticket.java",
+      "type": "blob",
+      "sha": "180952c380721f99e8e609dc0914203a7cb30d9f",
+      "size": 794
+    },
+    {
+      "path": "backend/sokdak/src/main/java/com/wooteco/sokdak/ticket/service/RegisterService.java",
+      "type": "blob",
+      "sha": "16aa9013b5b437a12cea724e678a96f16faedde2",
+      "size": 2752
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/application-dev.yml",
+      "type": "blob",
+      "sha": "72b7e52925a9e35888b422f4cb61d27e61fee673",
+      "size": 1104
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/application-local.yml",
+      "type": "blob",
+      "sha": "672a247ca795a57617baa992430085f54ba185d7",
+      "size": 1013
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/application.yml",
+      "type": "blob",
+      "sha": "83b77b61ff04898fd0fe3d30e1e5d46cd0d45bc1",
+      "size": 85
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback-access.xml",
+      "type": "blob",
+      "sha": "7ac1040dec2a3d95135d481e4d8bac5226a5f199",
+      "size": 411
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback-spring.xml",
+      "type": "blob",
+      "sha": "930b45b3d6d89b264fe2a24ddda7f01308667c0e",
+      "size": 2462
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback/console-access-logger.xml",
+      "type": "blob",
+      "sha": "132662c8f4ea550a34026b41d30eebc78d7669e8",
+      "size": 387
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback/console-logger.xml",
+      "type": "blob",
+      "sha": "03455c62d33c3fb109b5b7c05e0c3c8ec2307434",
+      "size": 276
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback/file-access-logger.xml",
+      "type": "blob",
+      "sha": "7e3d5e4519708b0a1ccad15cc9465b65e7903f0d",
+      "size": 956
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback/file-db-logger.xml",
+      "type": "blob",
+      "sha": "9d3c502bb34279fe9af9f5a12af557694dfd3d21",
+      "size": 595
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback/file-logger.xml",
+      "type": "blob",
+      "sha": "7dcb3f165a1a0b18ace1dbb8d289889864c14dd1",
+      "size": 590
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/logback/slack-logger.xml",
+      "type": "blob",
+      "sha": "047d8f4ca123616b79ab705c9e6dd6029c359d63",
+      "size": 2364
+    },
+    {
+      "path": "backend/sokdak/src/main/resources/static/index.html",
+      "type": "blob",
+      "sha": "ab0eead90977482f9b64084bac1308d0275f6f78",
+      "size": 126253
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/admin/acceptance/AdminAcceptanceTest.java",
+      "type": "blob",
+      "sha": "bd0f170fb04731b3fb6ab6653cad4026870aaaa1",
+      "size": 4738
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/admin/controller/AdminControllerTest.java",
+      "type": "blob",
+      "sha": "da309eb62fc4678c474b1fa9eafdc29bd3b31acc",
+      "size": 11521
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/admin/service/AdminServiceTest.java",
+      "type": "blob",
+      "sha": "b013a7f381c70cd2f857d85145a9ae7131d82e1e",
+      "size": 11508
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/auth/acceptance/AuthAcceptanceTest.java",
+      "type": "blob",
+      "sha": "d3cce64e7d527c82cb37aa03ec75805a9e94ed96",
+      "size": 4929
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/auth/controller/AuthControllerTest.java",
+      "type": "blob",
+      "sha": "630c15ef846fcf849df7def2bf6d3da4710e60ad",
+      "size": 3264
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/auth/domain/AuthCodeTest.java",
+      "type": "blob",
+      "sha": "f5e5982f5e78e1a1ad261fb370ab89801f477b16",
+      "size": 1529
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/auth/service/AuthServiceTest.java",
+      "type": "blob",
+      "sha": "e8d6843ec5f414d5b786e841790a1dbcf3cfe245",
+      "size": 2570
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/board/acceptance/BoardAcceptanceTest.java",
+      "type": "blob",
+      "sha": "647d7972e3c21d2dfe8637b5fd87ea54ac093719",
+      "size": 11047
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/board/controller/BoardControllerTest.java",
+      "type": "blob",
+      "sha": "cea26c5f2437bda1d2cefe4417d66f1d89e260e9",
+      "size": 2488
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/board/service/BoardServiceTest.java",
+      "type": "blob",
+      "sha": "c127e8b8f16b9e3790b629dca157175da2e3b4dd",
+      "size": 7795
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/comment/acceptance/CommentAcceptanceTest.java",
+      "type": "blob",
+      "sha": "a78854f5313121916a2a12df195e6a7481748ebe",
+      "size": 9217
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/comment/controller/CommentControllerTest.java",
+      "type": "blob",
+      "sha": "7f42dc08cbe056db9c88149e098e662acd84186c",
+      "size": 4522
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/comment/domain/CommentNicknameGeneratorTest.java",
+      "type": "blob",
+      "sha": "4366d95f1af419b680659c06fafe7cae09f35721",
+      "size": 4925
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/comment/domain/CommentTest.java",
+      "type": "blob",
+      "sha": "64fccc13d7e59cf9651d8998663abf96ab80c68f",
+      "size": 6561
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/comment/domain/MessageTest.java",
+      "type": "blob",
+      "sha": "67ca45274b787fed7998a68977478b367d7307ff",
+      "size": 1055
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/comment/repository/CommentRepositoryTest.java",
+      "type": "blob",
+      "sha": "1b8f57ed708f828e9369e3b954cb1e9c00934a99",
+      "size": 2581
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/comment/service/CommentServiceTest.java",
+      "type": "blob",
+      "sha": "61ef9d22ea04e027b07224b723a03e5105972df8",
+      "size": 23649
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/config/AsyncTestConfig.java",
+      "type": "blob",
+      "sha": "1de85411adf12977557b8970319eca0f4c734476",
+      "size": 867
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/hashtag/acceptance/HashtagAcceptanceTest.java",
+      "type": "blob",
+      "sha": "41113c0504abbcdb1d2e8bbc422c3026fe112b1a",
+      "size": 10311
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/hashtag/controller/HashtagControllerTest.java",
+      "type": "blob",
+      "sha": "e913f6b64068c78106654046b5c7e6350671b6d8",
+      "size": 3907
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/hashtag/repository/HashtagRepositoryTest.java",
+      "type": "blob",
+      "sha": "e081d5c595004d7d80eae1d5ca70d2038a87abea",
+      "size": 2395
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/hashtag/repository/PostHashtagRepositoryTest.java",
+      "type": "blob",
+      "sha": "cef79e28965d9f54736046925d6ad64308ce9b1d",
+      "size": 3448
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/hashtag/service/HashtagServiceTest.java",
+      "type": "blob",
+      "sha": "eb281c9bdf835282b9a9636a7eb2ae77c0707551",
+      "size": 9967
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/like/acceptance/LikeAcceptanceTest.java",
+      "type": "blob",
+      "sha": "c3cb95e5c4bd5ba8ff6d8ac65c8405b63ff7ca06",
+      "size": 5544
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/like/controller/PostLikeControllerTest.java",
+      "type": "blob",
+      "sha": "20f6aec1e5ac801f70cdf3c948f16520335b317b",
+      "size": 1775
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/like/domain/CommentLikeTest.java",
+      "type": "blob",
+      "sha": "214452da6f14238f5f0866ffc248060728815e1e",
+      "size": 1507
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/like/domain/PostLikeTest.java",
+      "type": "blob",
+      "sha": "7fc21d0bf84e0d1e024a11b7e3e57d25bd44a379",
+      "size": 1770
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/like/service/LikeServiceTest.java",
+      "type": "blob",
+      "sha": "1b11ef3d28f46c37413f55f399480b980700ea80",
+      "size": 15163
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/acceptance/MemberAcceptanceTest.java",
+      "type": "blob",
+      "sha": "0fe74ab86341a510cd3b30f1f0e4b0248ca9dadf",
+      "size": 5310
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/controller/MemberControllerTest.java",
+      "type": "blob",
+      "sha": "e7f06ea05621c95233c52c38cf8ae4da92b90ff2",
+      "size": 14784
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/domain/NicknameTest.java",
+      "type": "blob",
+      "sha": "c1ba38cb082267bf71a3ee2e610d2764e59283b5",
+      "size": 797
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/domain/PasswordTest.java",
+      "type": "blob",
+      "sha": "2969d5dd438a2f3102e93a0f100c55b2b362a5a7",
+      "size": 1072
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/domain/UsernameTest.java",
+      "type": "blob",
+      "sha": "c95d65636e38800d1ced7470d08babfe44cb477d",
+      "size": 868
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/repository/MemberRepositoryTest.java",
+      "type": "blob",
+      "sha": "ab298c47ba2fb45fef262e76a7e42aa3c2cf41fc",
+      "size": 1567
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/service/EmailServiceTest.java",
+      "type": "blob",
+      "sha": "a90c350a7f37ba894284b62400fcd098a1c692c4",
+      "size": 1282
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/service/MemberServiceTest.java",
+      "type": "blob",
+      "sha": "1744a6ad47f4e69d41012850309af7d1701af9d5",
+      "size": 4678
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/util/EncryptorTest.java",
+      "type": "blob",
+      "sha": "28d1a43af51d38f425df1489b264749f95d0b62b",
+      "size": 1019
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/member/util/RandomNicknameGeneratorTest.java",
+      "type": "blob",
+      "sha": "9db8786166b81cef4c118db2539770cc190bef58",
+      "size": 1599
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/acceptance/NotificationAcceptanceTest.java",
+      "type": "blob",
+      "sha": "b3bd8f695d471a5f811d64a9901bae44257ff32d",
+      "size": 13277
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/controller/NotificationControllerTest.java",
+      "type": "blob",
+      "sha": "332e12e19ededfc1a36282ad377b8a0aee96d9cb",
+      "size": 3159
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/domain/NotificationTest.java",
+      "type": "blob",
+      "sha": "5b7976a5fd5232e3731c375dde78143c3fcbe1f2",
+      "size": 792
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/fixture/NotificationFixture.java",
+      "type": "blob",
+      "sha": "4b9f5bce79b8dca2ee4500e9e86077a93007fad3",
+      "size": 388
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/handler/NewNotificationEventHandlerTest.java",
+      "type": "blob",
+      "sha": "7eece4209d42e78bc0c1aeafd47c94e1232b6e41",
+      "size": 2555
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/handler/NotificationDeletionEventHandlerTest.java",
+      "type": "blob",
+      "sha": "8a9248f711320214542385863b9d86de958213fc",
+      "size": 2458
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/repository/NotificationRepositoryTest.java",
+      "type": "blob",
+      "sha": "35e62751f4c313e9a0bc328abc66aa6e10d3b893",
+      "size": 3706
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/notification/service/NotificationServiceTest.java",
+      "type": "blob",
+      "sha": "28ae1e647faf34d7047e26db99fe56fd0d082943",
+      "size": 6603
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/acceptance/PostAcceptanceTest.java",
+      "type": "blob",
+      "sha": "d68005633b4746c5cea791bef1ac3ed16b69de76",
+      "size": 23525
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/controller/PostControllerTest.java",
+      "type": "blob",
+      "sha": "12b8fceb9df0854150b42e85ea99503789b2c56e",
+      "size": 14272
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/domain/ContentTest.java",
+      "type": "blob",
+      "sha": "92662408fd9323ff788806f0b5dc8af1be4b3323",
+      "size": 1059
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/domain/PostTest.java",
+      "type": "blob",
+      "sha": "cb6f078be086e037ab5280215882b9bd7a12af2c",
+      "size": 9623
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/domain/TitleTest.java",
+      "type": "blob",
+      "sha": "8550c5a96a7d72606dcd5ccbf6070dedaa1a782a",
+      "size": 1043
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/domain/ViewCountManagerTest.java",
+      "type": "blob",
+      "sha": "b0eaafcc8154ce384e0539cda58726fb2daedb38",
+      "size": 2296
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/repository/PostRepositoryTest.java",
+      "type": "blob",
+      "sha": "4f3ee61dd95a749030936c0417871201391aaff6",
+      "size": 4805
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/post/service/PostServiceTest.java",
+      "type": "blob",
+      "sha": "99174db47825da8d55c3415d75f365f3d89d0fbe",
+      "size": 24855
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/acceptance/CommentReportAcceptanceTest.java",
+      "type": "blob",
+      "sha": "32ff7b2d88030e4ec3f97988381d85a8a4f81013",
+      "size": 3064
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/acceptance/PostReportAcceptanceTest.java",
+      "type": "blob",
+      "sha": "908b86bc0b3ecb80b15c1e07d2ac75067b05e63e",
+      "size": 2165
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/controller/CommentReportControllerTest.java",
+      "type": "blob",
+      "sha": "0c3ad8f9e63cd9cdd77e75e899d04249fedc3f76",
+      "size": 2770
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/controller/PostReportControllerTest.java",
+      "type": "blob",
+      "sha": "f7f088a5e2dc697ddaf0f09db6bd50de26283cd6",
+      "size": 2731
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/domain/CommentReportTest.java",
+      "type": "blob",
+      "sha": "29183e61532de66bfc3c57cfb0cb0afb6fe3fa8f",
+      "size": 3584
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/domain/PostReportTest.java",
+      "type": "blob",
+      "sha": "3e29f8c1086bb513d33e5c6e9740a75797bf9a41",
+      "size": 3153
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/repository/CommentReportRepositoryTest.java",
+      "type": "blob",
+      "sha": "08886e41776cb6d708a21a81940a565485c21c6e",
+      "size": 2483
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/repository/PostReportRepositoryTest.java",
+      "type": "blob",
+      "sha": "4a4f72d0db18d1535ce0990ffe8b1ee4df96732d",
+      "size": 3118
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/service/CommentReportServiceTest.java",
+      "type": "blob",
+      "sha": "70e335e88d229ff413142d075aa76368da8f274e",
+      "size": 9080
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/report/service/PostReportServiceTest.java",
+      "type": "blob",
+      "sha": "62ddf2ae1c3e888bb51027584ca047beade7ad0c",
+      "size": 8262
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/support/token/JwtTokenProviderTest.java",
+      "type": "blob",
+      "sha": "000e5e6068858199691174e4f7fa24b6bc4bfc23",
+      "size": 1500
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/ticket/controller/RegisterControllerTest.java",
+      "type": "blob",
+      "sha": "779883ab43631b70eea93e9cc2caa62c501f0c6e",
+      "size": 2095
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/ticket/service/RegisterServiceTest.java",
+      "type": "blob",
+      "sha": "1b12eb9ecd9e2b2fc9516b089da09f90739562b6",
+      "size": 3638
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/AcceptanceTest.java",
+      "type": "blob",
+      "sha": "ccb5ad3a6e139636ece22a3bc260aa4363085040",
+      "size": 1074
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/ControllerTest.java",
+      "type": "blob",
+      "sha": "cac26584e8a4f6fe1b5dd5ab9601b61885137024",
+      "size": 5169
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/DatabaseCleaner.java",
+      "type": "blob",
+      "sha": "817fc253db844c232405c3afa7382791ac63b26a",
+      "size": 7729
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/RepositoryTest.java",
+      "type": "blob",
+      "sha": "668d953190ecf07f630c8fcc49398179944afb1e",
+      "size": 1367
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/ServiceTest.java",
+      "type": "blob",
+      "sha": "420a4ac2294ab3f0e386b810810461936eed02cb",
+      "size": 2284
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/fixture/BoardFixture.java",
+      "type": "blob",
+      "sha": "5143a6d4c8efe30690cf47f18a42bed00ab9a93c",
+      "size": 827
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/fixture/CommentFixture.java",
+      "type": "blob",
+      "sha": "c578768ebc2160c07ad2b46547bf3c7dc5576382",
+      "size": 2766
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/fixture/HttpMethodFixture.java",
+      "type": "blob",
+      "sha": "79a2f900e992f9ff8bd6f3413f39008f3f59a77c",
+      "size": 3997
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/fixture/MemberFixture.java",
+      "type": "blob",
+      "sha": "35db34b732ec1e0d5228cbacb8d0c236f437702a",
+      "size": 2678
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/fixture/PostFixture.java",
+      "type": "blob",
+      "sha": "c0fbe622bf4a632811541e9edf9df483c34bd1f1",
+      "size": 1861
+    },
+    {
+      "path": "backend/sokdak/src/test/java/com/wooteco/sokdak/util/fixture/TokenFixture.java",
+      "type": "blob",
+      "sha": "f03e95081951e8e61868d9de878e598c8e2512f6",
+      "size": 1121
+    },
+    {
+      "path": "backend/sokdak/src/test/resources/application.yml",
+      "type": "blob",
+      "sha": "c5bc18c4a4612c494ee04d8f1886f45e32e98624",
+      "size": 1107
+    },
+    {
+      "path": "frontend/.eslintrc.json",
+      "type": "blob",
+      "sha": "020339af6f2149a5fb71a3be9eab46a95b393eab",
+      "size": 1476
+    },
+    {
+      "path": "frontend/.lighthouserc.js",
+      "type": "blob",
+      "sha": "9028f12226445cbf1b0af9319c41219eea45dd82",
+      "size": 312
+    },
+    {
+      "path": "frontend/.storybook/main.js",
+      "type": "blob",
+      "sha": "6ea0f6ded0cb00de04f9893cb4355d9e73e264ca",
+      "size": 898
+    },
+    {
+      "path": "frontend/.storybook/preview-body.html",
+      "type": "blob",
+      "sha": "e424ac24b66930f5e49217d2b95e26b32a9ccd59",
+      "size": 87
+    },
+    {
+      "path": "frontend/.storybook/preview.js",
+      "type": "blob",
+      "sha": "de3619a433a8f877eee6f0ab2d5190765037580f",
+      "size": 1047
+    },
+    {
+      "path": "frontend/README.md",
+      "type": "blob",
+      "sha": "bb565a4724fc54a6b03448c53bd64c937f8cc47a",
+      "size": 40
+    },
+    {
+      "path": "frontend/__mock__/fileMock.ts",
+      "type": "blob",
+      "sha": "f053ebf7976e3726d11f3c03fade2170903889a5",
+      "size": 21
+    },
+    {
+      "path": "frontend/babel.config.js",
+      "type": "blob",
+      "sha": "9f0a214ed42c4a3237e502c6c812c17b53d99b4e",
+      "size": 335
+    },
+    {
+      "path": "frontend/jest.config.ts",
+      "type": "blob",
+      "sha": "1ccf8d889023cab9e0a2a7722d629d9936a94e37",
+      "size": 569
+    },
+    {
+      "path": "frontend/lhci_reports/_-2022_08_16_04_42_31-report.html",
+      "type": "blob",
+      "sha": "c13a0920582b855d5e1afdf1934a1db8e0572990",
+      "size": 432674
+    },
+    {
+      "path": "frontend/lhci_reports/_-2022_08_16_04_42_31-report.json",
+      "type": "blob",
+      "sha": "86b8ae0a0cd0bae7af362b24582d37359b7aa002",
+      "size": 245777
+    },
+    {
+      "path": "frontend/lhci_reports/manifest.json",
+      "type": "blob",
+      "sha": "298bcc50c8d2f181d06a1308705233e09ac9ab00",
+      "size": 491
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "type": "blob",
+      "sha": "ee488c43f3040a449d515ca4a7565fef99b30fc2",
+      "size": 2302992
+    },
+    {
+      "path": "frontend/package.json",
+      "type": "blob",
+      "sha": "80309827a2f301a1288bde69e02f84a3fe093b22",
+      "size": 3684
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-114x114.png",
+      "type": "blob",
+      "sha": "78b12b8fcd8705e347eb9a799cf4504f58026c05",
+      "size": 2223
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-120x120.png",
+      "type": "blob",
+      "sha": "937b6bc6bfc2b7c201a880255a02e5b34680bd14",
+      "size": 2410
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-144x144.png",
+      "type": "blob",
+      "sha": "d8efbea8e3d4ee091ff317a7f27c09dcd8f254e5",
+      "size": 3005
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-152x152.png",
+      "type": "blob",
+      "sha": "6e7d1c3fd27b43bdbe902c6d280d1b1f9014925f",
+      "size": 3257
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-57x57.png",
+      "type": "blob",
+      "sha": "111029c22e27276cb8e4bdd6856b5fdf2baf50d5",
+      "size": 1043
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-60x60.png",
+      "type": "blob",
+      "sha": "79e95fca98c55e08975fc1d253ca56dc1fc272a6",
+      "size": 1132
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-72x72.png",
+      "type": "blob",
+      "sha": "1f4321bfe844e95050f8ca6d1c7e23e6d1cb3721",
+      "size": 1349
+    },
+    {
+      "path": "frontend/public/icons/apple-touch-icon-76x76.png",
+      "type": "blob",
+      "sha": "4fcc5ca521b407e16a40452d5d815520c7c5e316",
+      "size": 1479
+    },
+    {
+      "path": "frontend/public/icons/code.txt",
+      "type": "blob",
+      "sha": "9940c02e33b0c949c2a2ca387630494a6c828fa2",
+      "size": 1614
+    },
+    {
+      "path": "frontend/public/icons/favicon-128.png",
+      "type": "blob",
+      "sha": "b76c3e8312f6e0249525c0db6255af29c3590546",
+      "size": 2593
+    },
+    {
+      "path": "frontend/public/icons/favicon-16x16.png",
+      "type": "blob",
+      "sha": "9ba3d1340f8496cebb4ed7a064d2322db4809b93",
+      "size": 325
+    },
+    {
+      "path": "frontend/public/icons/favicon-196x196.png",
+      "type": "blob",
+      "sha": "99e517ea94b0c0952892c21ad451d1502a500df6",
+      "size": 4356
+    },
+    {
+      "path": "frontend/public/icons/favicon-32x32.png",
+      "type": "blob",
+      "sha": "7344c845a4f18a15a78ac73e152c27dc1b4325f0",
+      "size": 572
+    },
+    {
+      "path": "frontend/public/icons/favicon-96x96.png",
+      "type": "blob",
+      "sha": "907dbfbb002b22c6837c5a627af5cac1b1edd9eb",
+      "size": 1883
+    },
+    {
+      "path": "frontend/public/icons/favicon.ico",
+      "type": "blob",
+      "sha": "903ac6bbc930bca0ac2a7a8e700e70d76f995805",
+      "size": 34494
+    },
+    {
+      "path": "frontend/public/icons/mstile-144x144.png",
+      "type": "blob",
+      "sha": "d8efbea8e3d4ee091ff317a7f27c09dcd8f254e5",
+      "size": 3005
+    },
+    {
+      "path": "frontend/public/icons/mstile-150x150.png",
+      "type": "blob",
+      "sha": "da54fe87aeb060127b950cacdafaa886bf6afdec",
+      "size": 6651
+    },
+    {
+      "path": "frontend/public/icons/mstile-310x150.png",
+      "type": "blob",
+      "sha": "e85ed27aa28c80514708beea776e3e97b78fa92f",
+      "size": 6896
+    },
+    {
+      "path": "frontend/public/icons/mstile-310x310.png",
+      "type": "blob",
+      "sha": "ed0cbb4f6b37cf21e265c1c58371c98755839296",
+      "size": 13161
+    },
+    {
+      "path": "frontend/public/icons/mstile-70x70.png",
+      "type": "blob",
+      "sha": "b76c3e8312f6e0249525c0db6255af29c3590546",
+      "size": 2593
+    },
+    {
+      "path": "frontend/public/images/sokdak_image.png",
+      "type": "blob",
+      "sha": "08eefde953135a2af4dd7eb984fc5c23599a9ba6",
+      "size": 15305
+    },
+    {
+      "path": "frontend/public/index.html",
+      "type": "blob",
+      "sha": "31993c4df8d744393b5f171bd6be783f2cd53dc7",
+      "size": 3196
+    },
+    {
+      "path": "frontend/public/manifest.json",
+      "type": "blob",
+      "sha": "a7e33555f7ad5d8f439fbc7518a38212c76cc0c5",
+      "size": 1224
+    },
+    {
+      "path": "frontend/public/mockServiceWorker.js",
+      "type": "blob",
+      "sha": "78d040b380bce8aee2be3ed5ff207e18c26128e0",
+      "size": 8133
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "type": "blob",
+      "sha": "909d412a008845beae73879eae5f58e4272d0930",
+      "size": 4287
+    },
+    {
+      "path": "frontend/src/__test__/Member.test.tsx",
+      "type": "blob",
+      "sha": "da37c09e449ae6dbfe73360c816be56fbf353b3c",
+      "size": 7107
+    },
+    {
+      "path": "frontend/src/__test__/NotFound.test.tsx",
+      "type": "blob",
+      "sha": "4879b91bb0ef4c08070d2eb90703c7c3f59e8871",
+      "size": 962
+    },
+    {
+      "path": "frontend/src/__test__/Post.test.tsx",
+      "type": "blob",
+      "sha": "9de70a8bd9fb1406faafa4132787fb727d665c65",
+      "size": 3132
+    },
+    {
+      "path": "frontend/src/__test__/fixture.ts",
+      "type": "blob",
+      "sha": "af0a4a824e6622ff53b78c002dd1e7fcc012f78b",
+      "size": 354
+    },
+    {
+      "path": "frontend/src/api/boards.ts",
+      "type": "blob",
+      "sha": "a71576bff69442fe5137672a86e200bc29506297",
+      "size": 277
+    },
+    {
+      "path": "frontend/src/api/comment.ts",
+      "type": "blob",
+      "sha": "0e72398cf54c55f9f2223b64cae94cf59b977eb2",
+      "size": 1653
+    },
+    {
+      "path": "frontend/src/api/fetcher/auth.ts",
+      "type": "blob",
+      "sha": "99b7e5ecc0699418a7322a32e25f973d63ae50b3",
+      "size": 1898
+    },
+    {
+      "path": "frontend/src/api/fetcher/index.ts",
+      "type": "blob",
+      "sha": "389e99e20cf2bcec1406053996c6f1a3f1352343",
+      "size": 185
+    },
+    {
+      "path": "frontend/src/api/hashtag.ts",
+      "type": "blob",
+      "sha": "9833de3c4573f57241997d9be43f32433cde584f",
+      "size": 341
+    },
+    {
+      "path": "frontend/src/api/member.ts",
+      "type": "blob",
+      "sha": "76ffcfc43045e33f769d9289d833584e315265ac",
+      "size": 2043
+    },
+    {
+      "path": "frontend/src/api/notification.ts",
+      "type": "blob",
+      "sha": "004f1917bb7e50b4eacc95b4595115d07a2d7661",
+      "size": 805
+    },
+    {
+      "path": "frontend/src/api/post.ts",
+      "type": "blob",
+      "sha": "01cb521b9901ac99174ebc6bd9c2162fc23d5655",
+      "size": 3653
+    },
+    {
+      "path": "frontend/src/api/util/extractor.ts",
+      "type": "blob",
+      "sha": "74818b852aa8af5a466808db2e56561835deee62",
+      "size": 211
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMHANNAAir/BMHANNAAir.ttf",
+      "type": "blob",
+      "sha": "4294db79930dc6a115bb128f95fec0d348bcc3c0",
+      "size": 777340
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMHANNAAir/BMHANNAAir.woff",
+      "type": "blob",
+      "sha": "7a6fb71149fe075622b886decd569f10642cb8d7",
+      "size": 285124
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMHANNAAir/BMHANNAAir.woff2",
+      "type": "blob",
+      "sha": "eb27322c8a13fe20f961658c7b4aebc2b54896d0",
+      "size": 164648
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMHANNAPro/BMHANNAPro.ttf",
+      "type": "blob",
+      "sha": "a9cb718ddd020e1d9d1067f8ebb713d906271037",
+      "size": 1063060
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMHANNAPro/BMHANNAPro.woff",
+      "type": "blob",
+      "sha": "0b8e56dde0eeb52682cc658a5e235d8dc50089e9",
+      "size": 455852
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMHANNAPro/BMHANNAPro.woff2",
+      "type": "blob",
+      "sha": "c44d342421e3de043708af17a2c1825c7135c63f",
+      "size": 294156
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMYEONSUNG/BMYEONSUNG.ttf",
+      "type": "blob",
+      "sha": "07aa8b03ba4d465552640e62aec8d30228a65278",
+      "size": 1898404
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMYEONSUNG/BMYEONSUNG.woff",
+      "type": "blob",
+      "sha": "80c603ba78b8d60328d10f01c2850ddb77d31a9c",
+      "size": 747252
+    },
+    {
+      "path": "frontend/src/assets/fonts/BMYEONSUNG/BMYEONSUNG.woff2",
+      "type": "blob",
+      "sha": "58fa5e197576cfd1aff1ce32e2f67d2db85a6ea3",
+      "size": 432764
+    },
+    {
+      "path": "frontend/src/assets/images/camera.svg",
+      "type": "blob",
+      "sha": "3a92d439796f24c75afce33a848c3e258529ed21",
+      "size": 1377
+    },
+    {
+      "path": "frontend/src/assets/images/chevron-down.svg",
+      "type": "blob",
+      "sha": "dd824b653db2f566728af5eba325c87027caa252",
+      "size": 278
+    },
+    {
+      "path": "frontend/src/assets/images/comment.svg",
+      "type": "blob",
+      "sha": "6b0f3948337150ea0c79a2328a0eed646918f400",
+      "size": 659
+    },
+    {
+      "path": "frontend/src/assets/images/dropdown-caret.svg",
+      "type": "blob",
+      "sha": "8d66238010aec04d3521087feb4baf90d5b3c173",
+      "size": 333
+    },
+    {
+      "path": "frontend/src/assets/images/heart.svg",
+      "type": "blob",
+      "sha": "33988a44695c86da8dd9ba57953531beda1f1722",
+      "size": 458
+    },
+    {
+      "path": "frontend/src/assets/images/logo.svg",
+      "type": "blob",
+      "sha": "73533d12dc806235e40eabe7502faba5a2c8d53e",
+      "size": 4100
+    },
+    {
+      "path": "frontend/src/assets/images/notification-icon.svg",
+      "type": "blob",
+      "sha": "553be851bc6b30ed9e4bc05d6fce6d01f68f3f31",
+      "size": 924
+    },
+    {
+      "path": "frontend/src/assets/images/panda_logo.svg",
+      "type": "blob",
+      "sha": "1896adbdcb146a45bc8f2fb55ec6d666a6cd147e",
+      "size": 2272
+    },
+    {
+      "path": "frontend/src/assets/images/search.svg",
+      "type": "blob",
+      "sha": "77fd7ff570636985804bf0973c0c93c3707b27c2",
+      "size": 752
+    },
+    {
+      "path": "frontend/src/components/@shared/Dropdown/index.stories.tsx",
+      "type": "blob",
+      "sha": "193fc523ffc549f05255e8f613fcbe642da02a0d",
+      "size": 763
+    },
+    {
+      "path": "frontend/src/components/@shared/Dropdown/index.styles.ts",
+      "type": "blob",
+      "sha": "5cf09bdc2196912b26b1d1b0795d94f59b8c94ab",
+      "size": 483
+    },
+    {
+      "path": "frontend/src/components/@shared/Dropdown/index.tsx",
+      "type": "blob",
+      "sha": "e3c1327c1a707bd5b32c778ddbb8aadeac150645",
+      "size": 1821
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/components/ErrorMessage/index.styles.ts",
+      "type": "blob",
+      "sha": "f0c79dcf48a26b805d18d81986f92adaca1aefe4",
+      "size": 239
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/components/ErrorMessage/index.tsx",
+      "type": "blob",
+      "sha": "c4f576de7f123ad5677d4c4d7750b2b85198bc49",
+      "size": 321
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/components/Input/index.styles.ts",
+      "type": "blob",
+      "sha": "f01e2b42ba5e8d2c3d23531b0569e1d4319da289",
+      "size": 476
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/components/Input/index.tsx",
+      "type": "blob",
+      "sha": "e49d09f015b52d59b8e8f71516ac989026041613",
+      "size": 1453
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/components/SubmitButton/index.styles.ts",
+      "type": "blob",
+      "sha": "dc178c1d88ea85d74534b8e7f1ffdf40fbfd5a88",
+      "size": 364
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/components/SubmitButton/index.tsx",
+      "type": "blob",
+      "sha": "7466dc9ab00772db4734bdd718fec768ee54ffb5",
+      "size": 407
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/index.stories.tsx",
+      "type": "blob",
+      "sha": "4008b120d75a8f981157c4af12b3e8dd6c7b4207",
+      "size": 1343
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/index.style.ts",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/index.tsx",
+      "type": "blob",
+      "sha": "ffbf0c297e24db6f3c98a5491b35bc89b5a1429e",
+      "size": 911
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/useInput.ts",
+      "type": "blob",
+      "sha": "4598d5d85009976df1b4a76be2910f20d8584984",
+      "size": 327
+    },
+    {
+      "path": "frontend/src/components/@shared/InputBox/useInputContext.tsx",
+      "type": "blob",
+      "sha": "62a9ba9e7876cafebcfa0ee19c00edfc7a292983",
+      "size": 727
+    },
+    {
+      "path": "frontend/src/components/@shared/Modal/index.stories.tsx",
+      "type": "blob",
+      "sha": "e1b22e50d8adf5af34cfa84131bca61f46fababf",
+      "size": 634
+    },
+    {
+      "path": "frontend/src/components/@shared/Modal/index.styles.ts",
+      "type": "blob",
+      "sha": "c4f9cfe4250fc1892805bbae63696bad2ef06062",
+      "size": 359
+    },
+    {
+      "path": "frontend/src/components/@shared/Modal/index.tsx",
+      "type": "blob",
+      "sha": "b08d41fe88eca538848f45cb0389c2feb539c60e",
+      "size": 676
+    },
+    {
+      "path": "frontend/src/components/@styled/Divider/index.tsx",
+      "type": "blob",
+      "sha": "0ecd4851b67de2f1c9578d3d18078407e956791f",
+      "size": 508
+    },
+    {
+      "path": "frontend/src/components/@styled/Layout/index.tsx",
+      "type": "blob",
+      "sha": "d2855b1db04d05552bdebcf2c0079b38dc5b4e80",
+      "size": 250
+    },
+    {
+      "path": "frontend/src/components/CheckBox/index.stories.tsx",
+      "type": "blob",
+      "sha": "f3224f1bbb9d7856814435f82f0a965735feca64",
+      "size": 541
+    },
+    {
+      "path": "frontend/src/components/CheckBox/index.styles.ts",
+      "type": "blob",
+      "sha": "ad3d19d9c137ca05e9780f8f3894862587a8c219",
+      "size": 906
+    },
+    {
+      "path": "frontend/src/components/CheckBox/index.tsx",
+      "type": "blob",
+      "sha": "eca68d4a531b59a0a1816eac46d0fef80d1a4537",
+      "size": 696
+    },
+    {
+      "path": "frontend/src/components/ConfirmModal/index.stories.tsx",
+      "type": "blob",
+      "sha": "6957657bab6a1da26cc187e0982be9d0d2646502",
+      "size": 743
+    },
+    {
+      "path": "frontend/src/components/ConfirmModal/index.styles.ts",
+      "type": "blob",
+      "sha": "80a0fdcc02c8f080e96a4323cca9cecdcf30280c",
+      "size": 1267
+    },
+    {
+      "path": "frontend/src/components/ConfirmModal/index.tsx",
+      "type": "blob",
+      "sha": "eb2810e9bca33832e9a8f916fc58e672e8b9f762",
+      "size": 944
+    },
+    {
+      "path": "frontend/src/components/FAB/index.stories.tsx",
+      "type": "blob",
+      "sha": "2a0bf91fde57db8478c7c5092f1b0d5cd82338a5",
+      "size": 325
+    },
+    {
+      "path": "frontend/src/components/FAB/index.styles.ts",
+      "type": "blob",
+      "sha": "b3413d6b5a8373e0a50b6b51ecc884251d59b47d",
+      "size": 568
+    },
+    {
+      "path": "frontend/src/components/FAB/index.tsx",
+      "type": "blob",
+      "sha": "2669eaca27a457c463687c99f55169998fa6ff9b",
+      "size": 353
+    },
+    {
+      "path": "frontend/src/components/HashTag/index.stories.tsx",
+      "type": "blob",
+      "sha": "5b43bb0441ad212640b81b0e105590c10a438c1c",
+      "size": 440
+    },
+    {
+      "path": "frontend/src/components/HashTag/index.styles.ts",
+      "type": "blob",
+      "sha": "5355cb6636493957824852362ecc94dc7708a051",
+      "size": 811
+    },
+    {
+      "path": "frontend/src/components/HashTag/index.tsx",
+      "type": "blob",
+      "sha": "05ab16b6901f89fd2e5eefef4b226b09234d28a9",
+      "size": 470
+    },
+    {
+      "path": "frontend/src/components/Header/Notification/index.stories.tsx",
+      "type": "blob",
+      "sha": "e5dc521b2bdbf7307d1fd947eedc753df2056662",
+      "size": 451
+    },
+    {
+      "path": "frontend/src/components/Header/Notification/index.styles.ts",
+      "type": "blob",
+      "sha": "7d45611392298d1581ce016a5136ad0edd01f830",
+      "size": 806
+    },
+    {
+      "path": "frontend/src/components/Header/Notification/index.tsx",
+      "type": "blob",
+      "sha": "241df19c1f4e3bc517f13c8868af990d04e18344",
+      "size": 492
+    },
+    {
+      "path": "frontend/src/components/Header/SearchWeb/index.stories.tsx",
+      "type": "blob",
+      "sha": "c7efc7c810e56716ab19018ed87de15b1dd88ed6",
+      "size": 473
+    },
+    {
+      "path": "frontend/src/components/Header/SearchWeb/index.styles.ts",
+      "type": "blob",
+      "sha": "5669f38d2899def3ec43c49e37bbbfcc717c026b",
+      "size": 634
+    },
+    {
+      "path": "frontend/src/components/Header/SearchWeb/index.tsx",
+      "type": "blob",
+      "sha": "f9aa00cd0375f9028073811009b5dcdff1333f4f",
+      "size": 438
+    },
+    {
+      "path": "frontend/src/components/Header/index.stories.tsx",
+      "type": "blob",
+      "sha": "c966bb1afb85f2bbce1ba3b61efa346ca116592c",
+      "size": 600
+    },
+    {
+      "path": "frontend/src/components/Header/index.styles.ts",
+      "type": "blob",
+      "sha": "f44acae6f0d3923eab4ac9cdae8aaacf23272c06",
+      "size": 2667
+    },
+    {
+      "path": "frontend/src/components/Header/index.tsx",
+      "type": "blob",
+      "sha": "bbb8d6697fcb1157e7769b2a2a1686bb97bc5c89",
+      "size": 2814
+    },
+    {
+      "path": "frontend/src/components/LikeButton/index.stories.tsx",
+      "type": "blob",
+      "sha": "a69604c78a231cef42f3c25ec1503b117fde4d59",
+      "size": 736
+    },
+    {
+      "path": "frontend/src/components/LikeButton/index.styles.ts",
+      "type": "blob",
+      "sha": "b12f11f0b319dbd10c5dc162a118db0ed9107863",
+      "size": 553
+    },
+    {
+      "path": "frontend/src/components/LikeButton/index.tsx",
+      "type": "blob",
+      "sha": "42d8a0579809651943a75a92f2706d76a134f3d0",
+      "size": 834
+    },
+    {
+      "path": "frontend/src/components/Pagination/index.stories.tsx",
+      "type": "blob",
+      "sha": "02c0c557cbf435fa8764a852bb0878c29378228e",
+      "size": 575
+    },
+    {
+      "path": "frontend/src/components/Pagination/index.styles.ts",
+      "type": "blob",
+      "sha": "d1bc5485404460e7e272df3d69e8743ea3bb1779",
+      "size": 433
+    },
+    {
+      "path": "frontend/src/components/Pagination/index.tsx",
+      "type": "blob",
+      "sha": "047832f64dcdd68fa73a18ab99d09b2923fbaf82",
+      "size": 1759
+    },
+    {
+      "path": "frontend/src/components/PostCountInfo/index.stories.tsx",
+      "type": "blob",
+      "sha": "486fac1d8d814fc60863177c6109436ced6950d4",
+      "size": 442
+    },
+    {
+      "path": "frontend/src/components/PostCountInfo/index.styles.ts",
+      "type": "blob",
+      "sha": "d66da3186b4ef7199f638d8f137c2cd00e9faf1d",
+      "size": 810
+    },
+    {
+      "path": "frontend/src/components/PostCountInfo/index.tsx",
+      "type": "blob",
+      "sha": "b5a45f2bfdcbddb47ad0ce73ccf38fd6237f6b9e",
+      "size": 696
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/HashTagInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "21c060250d9f63f85abf6f4aed8e9ec8230db79c",
+      "size": 644
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/HashTagInput/index.styles.ts",
+      "type": "blob",
+      "sha": "a5dafb82bdd7f66b0145703190100ff48028d7a0",
+      "size": 1032
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/HashTagInput/index.tsx",
+      "type": "blob",
+      "sha": "32fc395fe495931531909cabe02f6949c27dc667",
+      "size": 1232
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/HashTagInput/useHashTagInput.ts",
+      "type": "blob",
+      "sha": "120d5f5c60fb9ecb8a7fcc6ad66ee0c98a8ec667",
+      "size": 1591
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/ImagePreview/index.styles.ts",
+      "type": "blob",
+      "sha": "abdcd874991e26b70eea78c7b72e7954a8e66989",
+      "size": 930
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/ImagePreview/index.tsx",
+      "type": "blob",
+      "sha": "f16fb255974302ef800e142053455ebb724e472e",
+      "size": 753
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/ImageUpload/index.styles.ts",
+      "type": "blob",
+      "sha": "cc864dd8635b403ae09f3cdfca78b87b671fb4af",
+      "size": 332
+    },
+    {
+      "path": "frontend/src/components/PostForm/components/ImageUpload/index.tsx",
+      "type": "blob",
+      "sha": "1d0708f0721b5c535b24a00cefcc5b2bf93bb8f3",
+      "size": 1809
+    },
+    {
+      "path": "frontend/src/components/PostForm/index.stories.tsx",
+      "type": "blob",
+      "sha": "92c2b6225061ac2ae14a59a832504b8c18a84866",
+      "size": 700
+    },
+    {
+      "path": "frontend/src/components/PostForm/index.styles.ts",
+      "type": "blob",
+      "sha": "c2bddddd398f7623c8420c6a6e7f5181cf4a2db4",
+      "size": 1907
+    },
+    {
+      "path": "frontend/src/components/PostForm/index.tsx",
+      "type": "blob",
+      "sha": "542e78fff55bf0513d5a659827de2510d6d8a712",
+      "size": 4012
+    },
+    {
+      "path": "frontend/src/components/PostList/index.styles.ts",
+      "type": "blob",
+      "sha": "5dd8ce46750c976a72164dae88e6f729739b7d2c",
+      "size": 479
+    },
+    {
+      "path": "frontend/src/components/PostList/index.tsx",
+      "type": "blob",
+      "sha": "18baba3fc02cdcc73c29066f6d087964d758d6db",
+      "size": 1951
+    },
+    {
+      "path": "frontend/src/components/PostListItem/index.stories.tsx",
+      "type": "blob",
+      "sha": "0934a3a1a7e71cc3dce8aff61ed6fc8e0cdf878a",
+      "size": 582
+    },
+    {
+      "path": "frontend/src/components/PostListItem/index.styles.ts",
+      "type": "blob",
+      "sha": "476808832cfc99080d726f093ae1470ff1ac10b8",
+      "size": 2678
+    },
+    {
+      "path": "frontend/src/components/PostListItem/index.tsx",
+      "type": "blob",
+      "sha": "89f14bd2716e9716ff5dbd82efd78c4d243be30f",
+      "size": 2364
+    },
+    {
+      "path": "frontend/src/components/Prompt/index.stories.tsx",
+      "type": "blob",
+      "sha": "2f99848283dca34ffb863110fe0f51f023b67456",
+      "size": 459
+    },
+    {
+      "path": "frontend/src/components/Prompt/index.styles.ts",
+      "type": "blob",
+      "sha": "cf9de47dd140c5ff6b7427e7ad502b0975359ab7",
+      "size": 1491
+    },
+    {
+      "path": "frontend/src/components/Prompt/index.tsx",
+      "type": "blob",
+      "sha": "0a7c1387993e97272c4856322c66c06e3e05cdbf",
+      "size": 1694
+    },
+    {
+      "path": "frontend/src/components/SearchModal/components/SearchedHashtag/index.styles.ts",
+      "type": "blob",
+      "sha": "5241505a6c44ee7309a80e77b2fdfd82dd438e19",
+      "size": 745
+    },
+    {
+      "path": "frontend/src/components/SearchModal/components/SearchedHashtag/index.tsx",
+      "type": "blob",
+      "sha": "2d94a033ea935f98302fc3ea7b93e15df9f27cc0",
+      "size": 692
+    },
+    {
+      "path": "frontend/src/components/SearchModal/components/SearchedPost/components/Post/index.stories.tsx",
+      "type": "blob",
+      "sha": "83c02641424cc6ed5fb4605804a2a4d568ac0860",
+      "size": 596
+    },
+    {
+      "path": "frontend/src/components/SearchModal/components/SearchedPost/components/Post/index.styles.ts",
+      "type": "blob",
+      "sha": "236d06973b51faf72e894b54bdb9bd62afe44eee",
+      "size": 902
+    },
+    {
+      "path": "frontend/src/components/SearchModal/components/SearchedPost/components/Post/index.tsx",
+      "type": "blob",
+      "sha": "f696a6f14ddfee012f0bdb5d872872efc554c336",
+      "size": 1232
+    },
+    {
+      "path": "frontend/src/components/SearchModal/components/SearchedPost/index.styles.ts",
+      "type": "blob",
+      "sha": "5e5b63b4e37cd0ca333867cce9b3aeca1cb5a012",
+      "size": 466
+    },
+    {
+      "path": "frontend/src/components/SearchModal/components/SearchedPost/index.tsx",
+      "type": "blob",
+      "sha": "33c283b598bc7c8819488d0063cc876606295f18",
+      "size": 1172
+    },
+    {
+      "path": "frontend/src/components/SearchModal/index.stories.tsx",
+      "type": "blob",
+      "sha": "f40d7b6c09d7b3da94bbb187b80749253d69ef45",
+      "size": 512
+    },
+    {
+      "path": "frontend/src/components/SearchModal/index.styles.ts",
+      "type": "blob",
+      "sha": "bf623a49284e3ade046e471564a7c160fe9c5c02",
+      "size": 1532
+    },
+    {
+      "path": "frontend/src/components/SearchModal/index.tsx",
+      "type": "blob",
+      "sha": "8924f7d57b38105f62cb234dd3ccb3c2ca2f135e",
+      "size": 2434
+    },
+    {
+      "path": "frontend/src/components/SearchModal/useModalHistory.ts",
+      "type": "blob",
+      "sha": "ffe528efa01a08ec4a00ccc9f618d7ed41deceb0",
+      "size": 462
+    },
+    {
+      "path": "frontend/src/components/Snackbar/index.stories.tsx",
+      "type": "blob",
+      "sha": "ec09dcd5ebe56c62001b2c27693eece93bcd94a9",
+      "size": 450
+    },
+    {
+      "path": "frontend/src/components/Snackbar/index.styles.ts",
+      "type": "blob",
+      "sha": "9cc6d6cb370e3c5caae8a2cd2f0f679fb241a8b2",
+      "size": 1032
+    },
+    {
+      "path": "frontend/src/components/Snackbar/index.tsx",
+      "type": "blob",
+      "sha": "68f156665fec9a0c1dfc9c803cf20f1e78e80864",
+      "size": 341
+    },
+    {
+      "path": "frontend/src/components/Spinner/index.stories.tsx",
+      "type": "blob",
+      "sha": "1d7eb26c9011bff6a17665d669016e77b3e44fd0",
+      "size": 400
+    },
+    {
+      "path": "frontend/src/components/Spinner/index.styles.ts",
+      "type": "blob",
+      "sha": "db8b389ff08a60d326da2e319ae1792f72129c20",
+      "size": 1246
+    },
+    {
+      "path": "frontend/src/components/Spinner/index.tsx",
+      "type": "blob",
+      "sha": "bf449f45402fe52eada7632200a48fe6d7ec1273",
+      "size": 223
+    },
+    {
+      "path": "frontend/src/components/Timer/index.stories.tsx",
+      "type": "blob",
+      "sha": "457424c5e6ba608543bc102678f52f3dc4a1b7e3",
+      "size": 398
+    },
+    {
+      "path": "frontend/src/components/Timer/index.styles.ts",
+      "type": "blob",
+      "sha": "306741c799db4ab28a475c3daffc6bda81b5e350",
+      "size": 173
+    },
+    {
+      "path": "frontend/src/components/Timer/index.tsx",
+      "type": "blob",
+      "sha": "06b3c7501ad68d9946c1016df523320bcd542a80",
+      "size": 763
+    },
+    {
+      "path": "frontend/src/constants/AD.ts",
+      "type": "blob",
+      "sha": "2f5076952ce561e4faa456a980dc6d4f145795c7",
+      "size": 664
+    },
+    {
+      "path": "frontend/src/constants/api.ts",
+      "type": "blob",
+      "sha": "a0240f9669950bb81281c994af633f8334da7ece",
+      "size": 49
+    },
+    {
+      "path": "frontend/src/constants/board.ts",
+      "type": "blob",
+      "sha": "8cb5b3f5a9ad25a20e4c7b30e5da23e02bdaad67",
+      "size": 313
+    },
+    {
+      "path": "frontend/src/constants/localStorage.ts",
+      "type": "blob",
+      "sha": "402319895642c46da062c9f95af60c64e951fbf7",
+      "size": 96
+    },
+    {
+      "path": "frontend/src/constants/path.ts",
+      "type": "blob",
+      "sha": "f5dd21edf1a36ab8a4b3ac9bce3117dc01781cee",
+      "size": 302
+    },
+    {
+      "path": "frontend/src/constants/queries.ts",
+      "type": "blob",
+      "sha": "fc3ae851f98bdd68c5ca1556109cbf95dfc2e8d7",
+      "size": 838
+    },
+    {
+      "path": "frontend/src/constants/scroll.ts",
+      "type": "blob",
+      "sha": "5ea332dcdf76397696970cd8656bd4f208719c18",
+      "size": 93
+    },
+    {
+      "path": "frontend/src/constants/signUp.ts",
+      "type": "blob",
+      "sha": "afd5ef1d62f13856185a0e882795002c7d130198",
+      "size": 1244
+    },
+    {
+      "path": "frontend/src/constants/snackbar.ts",
+      "type": "blob",
+      "sha": "dbe1a8629762070e88b40e17717ffb8acba3b287",
+      "size": 1528
+    },
+    {
+      "path": "frontend/src/context/Auth.tsx",
+      "type": "blob",
+      "sha": "e1ffffe3245934847acc3fea0bb11e825543dec8",
+      "size": 971
+    },
+    {
+      "path": "frontend/src/context/Pagination.tsx",
+      "type": "blob",
+      "sha": "6b8b784bd6705e9aa4b838942ee6b40197026fdf",
+      "size": 494
+    },
+    {
+      "path": "frontend/src/context/Snackbar.tsx",
+      "type": "blob",
+      "sha": "92cb8eedf1031933cd7c733577ef292386035fb4",
+      "size": 915
+    },
+    {
+      "path": "frontend/src/dummy.ts",
+      "type": "blob",
+      "sha": "3a80a3fd35daf3320690834ea08f52743b3f21ce",
+      "size": 22869
+    },
+    {
+      "path": "frontend/src/hooks/queries/board/useBoards.ts",
+      "type": "blob",
+      "sha": "dbfbbdcfcbef614c8610d9280ec84dc81819b3dd",
+      "size": 452
+    },
+    {
+      "path": "frontend/src/hooks/queries/comment/useComments.ts",
+      "type": "blob",
+      "sha": "79e066c1e6cf6085a58274e9358c09185c80d403",
+      "size": 589
+    },
+    {
+      "path": "frontend/src/hooks/queries/comment/useCreateReply.ts",
+      "type": "blob",
+      "sha": "4f416a9dff17e8c7c4cc03bc217f7ccc6f80c1b9",
+      "size": 1068
+    },
+    {
+      "path": "frontend/src/hooks/queries/comment/useDeleteComment.ts",
+      "type": "blob",
+      "sha": "d7aedd02608c00508b80430443e7c6d5cfe6173f",
+      "size": 953
+    },
+    {
+      "path": "frontend/src/hooks/queries/comment/useLikeComment.ts",
+      "type": "blob",
+      "sha": "621e9b0ce1da439e4451a682d0ab32ee431897ac",
+      "size": 1676
+    },
+    {
+      "path": "frontend/src/hooks/queries/comment/usePostComments.ts",
+      "type": "blob",
+      "sha": "9174f1b1c99fbbf337559a8230514389c977a931",
+      "size": 1052
+    },
+    {
+      "path": "frontend/src/hooks/queries/comment/useReportComment.ts",
+      "type": "blob",
+      "sha": "9fd9b57270fa1adccb48ee26a53465758e5b3325",
+      "size": 944
+    },
+    {
+      "path": "frontend/src/hooks/queries/hashtag/useSearchHashtags.ts",
+      "type": "blob",
+      "sha": "e4581d47a9ca38944e56d76c955c58964b0a84a7",
+      "size": 755
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useEmailCheck.ts",
+      "type": "blob",
+      "sha": "6a583caae9936006c67e7d54fccd23110e81b8ac",
+      "size": 481
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useIDCheck.ts",
+      "type": "blob",
+      "sha": "fafb02d2088807d1db22176413784275921671fb",
+      "size": 597
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useLogin.ts",
+      "type": "blob",
+      "sha": "3cfaaaa4b7978e958a8d7abe52f708725d791017",
+      "size": 1805
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useLogout.ts",
+      "type": "blob",
+      "sha": "7d1c71856a5af11ca72d1862c6039733c9eecd35",
+      "size": 1222
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useNicknameCheck.ts",
+      "type": "blob",
+      "sha": "5a9b8cf7872e8f957819b4fc6d46f2d552ad1f75",
+      "size": 640
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useSignUp.ts",
+      "type": "blob",
+      "sha": "6f2e64a60cbdeb72b86a1a4ca811c06651991a0c",
+      "size": 606
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useUpdateNickname.ts",
+      "type": "blob",
+      "sha": "73424f6368a5e93dd66afec9944ca801f66d5e27",
+      "size": 1657
+    },
+    {
+      "path": "frontend/src/hooks/queries/member/useVerificationCodeCheck.ts",
+      "type": "blob",
+      "sha": "d1f70b2552cb23d33c1b887aab7a9c4d57c5b8d3",
+      "size": 521
+    },
+    {
+      "path": "frontend/src/hooks/queries/notification/useDeleteNotification.ts",
+      "type": "blob",
+      "sha": "b2984a17fea06f80c78a9e9c2dff71a1c4600d4f",
+      "size": 801
+    },
+    {
+      "path": "frontend/src/hooks/queries/notification/useNotificationExists.ts",
+      "type": "blob",
+      "sha": "dcda5d1205f3475b32c467ca0f73f948584364bc",
+      "size": 567
+    },
+    {
+      "path": "frontend/src/hooks/queries/notification/useNotifications.ts",
+      "type": "blob",
+      "sha": "4704c6e0d5c983165a9e3afa6aa2cbd652e5c5a9",
+      "size": 1263
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useCreatePost.ts",
+      "type": "blob",
+      "sha": "9f6da533b51786d2da7186e78767b86d75005ba9",
+      "size": 1412
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useDeletePost.ts",
+      "type": "blob",
+      "sha": "002e6fbc5ab60923a02cd3b4998500ecd7292278",
+      "size": 1044
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useHotPosts.ts",
+      "type": "blob",
+      "sha": "a9eea233dc36054443b5e623fb04fe8cc17ae0b5",
+      "size": 575
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useLike.ts",
+      "type": "blob",
+      "sha": "09d085b83d997e713c00fec99217ace6458217d1",
+      "size": 778
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useMyPosts.ts",
+      "type": "blob",
+      "sha": "9565753eb4d67b147947ca7d3b159b47d5fe9e87",
+      "size": 663
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/usePost.ts",
+      "type": "blob",
+      "sha": "5073dfcac82a2cd122568f54aa3b488127c9aea5",
+      "size": 509
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/usePosts.ts",
+      "type": "blob",
+      "sha": "b757c8ac0ca8435e1207a8a5e4e55767490234c1",
+      "size": 1074
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/usePostsByBoard.ts",
+      "type": "blob",
+      "sha": "0b4c3e3888777f791d57ade95f9205dec863d0f2",
+      "size": 623
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/usePostsByHashTag.ts",
+      "type": "blob",
+      "sha": "2206dfaf06e0eba0c880d0d8a0f458b69e2afaf5",
+      "size": 1149
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useReportPost.ts",
+      "type": "blob",
+      "sha": "1339b6e15e2a77d8732d746f891e069ceb58b270",
+      "size": 567
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useSearchPostCount.ts",
+      "type": "blob",
+      "sha": "7c977f4fe9ca45dd8a0ea465724325e71428ed5e",
+      "size": 560
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useSearchPosts.ts",
+      "type": "blob",
+      "sha": "cfcc3eecf2a75d7e20ec5445190012515ee2f256",
+      "size": 1035
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useUpdatePost.ts",
+      "type": "blob",
+      "sha": "ad4088dadd604194fccbea9571901b4f50288804",
+      "size": 1368
+    },
+    {
+      "path": "frontend/src/hooks/queries/post/useUploadImage.ts",
+      "type": "blob",
+      "sha": "7f99264eebc8edc4a6d0f65d9870272c21932733",
+      "size": 1073
+    },
+    {
+      "path": "frontend/src/hooks/queries/useQueryDebounce.ts",
+      "type": "blob",
+      "sha": "cec1cf23e45f5af933edd0e1cb3b42451e779266",
+      "size": 428
+    },
+    {
+      "path": "frontend/src/hooks/useDebounce.ts",
+      "type": "blob",
+      "sha": "0d38a743f4f7ee90cdeeb5f66a570987e56628bc",
+      "size": 357
+    },
+    {
+      "path": "frontend/src/hooks/useInfiniteScroll.ts",
+      "type": "blob",
+      "sha": "f9d1bc21446ea29804426d858a6a0ebb845c719e",
+      "size": 769
+    },
+    {
+      "path": "frontend/src/hooks/useInstallApp.ts",
+      "type": "blob",
+      "sha": "afa2c7cff27b7bcfd54bae7a0fcceeb801d2e416",
+      "size": 1208
+    },
+    {
+      "path": "frontend/src/hooks/useResponsive.ts",
+      "type": "blob",
+      "sha": "f119af3c02ce57de34933d943becf28526464c3c",
+      "size": 627
+    },
+    {
+      "path": "frontend/src/hooks/useSnackbar.ts",
+      "type": "blob",
+      "sha": "cce2314350340e7e8823d10c35168232f6dc9fb1",
+      "size": 272
+    },
+    {
+      "path": "frontend/src/hooks/useThrottle.ts",
+      "type": "blob",
+      "sha": "dd6e045ec50ff6a29b2a296beee28ee19d435600",
+      "size": 381
+    },
+    {
+      "path": "frontend/src/index.tsx",
+      "type": "blob",
+      "sha": "205d6345015e47ef1337fa64aa19bc8635b67689",
+      "size": 1881
+    },
+    {
+      "path": "frontend/src/jenniferFront.ts",
+      "type": "blob",
+      "sha": "edfd4ff7c78f74c7073bc8320bc57df188b161b6",
+      "size": 423
+    },
+    {
+      "path": "frontend/src/mocks/handlers/comments/index.ts",
+      "type": "blob",
+      "sha": "7511ac948863585d8d1b3dc4f1ab47cd0153c8a9",
+      "size": 5644
+    },
+    {
+      "path": "frontend/src/mocks/handlers/hashtags/index.ts",
+      "type": "blob",
+      "sha": "24cb0492d349934c52275a934f58165867625f41",
+      "size": 645
+    },
+    {
+      "path": "frontend/src/mocks/handlers/members/index.ts",
+      "type": "blob",
+      "sha": "07d3398a5a706db3fdf153a3923b90b3ec16b8f4",
+      "size": 5636
+    },
+    {
+      "path": "frontend/src/mocks/handlers/notifications/index.ts",
+      "type": "blob",
+      "sha": "541991a53ccee9517563fe22136ed8a22fdefdaf",
+      "size": 1617
+    },
+    {
+      "path": "frontend/src/mocks/handlers/posts/index.ts",
+      "type": "blob",
+      "sha": "cbfd4cf3e21ff6a343503740197b7e46f1bdf63a",
+      "size": 9499
+    },
+    {
+      "path": "frontend/src/mocks/worker.ts",
+      "type": "blob",
+      "sha": "8a6d52a8587be6e48c6b6178b7643c3067f8bba3",
+      "size": 443
+    },
+    {
+      "path": "frontend/src/pages/BoardPage/components/BoardCategory/index.styles.ts",
+      "type": "blob",
+      "sha": "b02435131b1a5cfd5de7915e3208494dbbb1990e",
+      "size": 2393
+    },
+    {
+      "path": "frontend/src/pages/BoardPage/components/BoardCategory/index.tsx",
+      "type": "blob",
+      "sha": "e022279dc9a0521e3846af777265f597c2eecbfc",
+      "size": 1673
+    },
+    {
+      "path": "frontend/src/pages/BoardPage/components/Notice/index.styles.ts",
+      "type": "blob",
+      "sha": "ee5f7cd0d29d74e716a0a5384301bbd1bae7eb61",
+      "size": 801
+    },
+    {
+      "path": "frontend/src/pages/BoardPage/components/Notice/index.tsx",
+      "type": "blob",
+      "sha": "f8e8166a26ed8ff6f929bb0986162f01940176ac",
+      "size": 929
+    },
+    {
+      "path": "frontend/src/pages/BoardPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "1c2ac3219dcc16b6dd38ed8b378c5f86ebb3f9cf",
+      "size": 565
+    },
+    {
+      "path": "frontend/src/pages/BoardPage/index.styles.ts",
+      "type": "blob",
+      "sha": "85894bc819cb27274857341fdaa6759de6a35304",
+      "size": 385
+    },
+    {
+      "path": "frontend/src/pages/BoardPage/index.tsx",
+      "type": "blob",
+      "sha": "8506b61acbed4635394a501c910cbd4868b0b6f4",
+      "size": 1111
+    },
+    {
+      "path": "frontend/src/pages/CreatePostPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "3e5f3efba381e207c5c74760d64e70e728b38982",
+      "size": 647
+    },
+    {
+      "path": "frontend/src/pages/CreatePostPage/index.styles.ts",
+      "type": "blob",
+      "sha": "9ae0accb4d9b45d259e5b727b60e49d5194f9166",
+      "size": 185
+    },
+    {
+      "path": "frontend/src/pages/CreatePostPage/index.tsx",
+      "type": "blob",
+      "sha": "58326061c52a1d59594c8e97a89e859ea0c4498c",
+      "size": 822
+    },
+    {
+      "path": "frontend/src/pages/HashTagPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "ae3f2bdc10b5a80fe36d62d84cc521cb22a660c3",
+      "size": 592
+    },
+    {
+      "path": "frontend/src/pages/HashTagPage/index.styles.ts",
+      "type": "blob",
+      "sha": "9c07892c3d7e230dde710d2321dd90d19623ade3",
+      "size": 659
+    },
+    {
+      "path": "frontend/src/pages/HashTagPage/index.tsx",
+      "type": "blob",
+      "sha": "7834946848528acba4e37084b00fcb5e064f0f3d",
+      "size": 946
+    },
+    {
+      "path": "frontend/src/pages/LoginPage/components/IDInput/index.tsx",
+      "type": "blob",
+      "sha": "f2204b81060dd310a7ebf5dddd07b4605548ce56",
+      "size": 937
+    },
+    {
+      "path": "frontend/src/pages/LoginPage/components/PasswordInput/index.tsx",
+      "type": "blob",
+      "sha": "7b29ca059d1b7807c23984225a33f0b9eb9a45b8",
+      "size": 984
+    },
+    {
+      "path": "frontend/src/pages/LoginPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "8f1ceb15ef1328189144b286d1b6fdde16e7c2f0",
+      "size": 447
+    },
+    {
+      "path": "frontend/src/pages/LoginPage/index.styles.ts",
+      "type": "blob",
+      "sha": "56807a3ad00f9359b38e29a022b3a18b901efc94",
+      "size": 1218
+    },
+    {
+      "path": "frontend/src/pages/LoginPage/index.tsx",
+      "type": "blob",
+      "sha": "b32a6cab6878c891f73f67a14c7eedb4defe67ab",
+      "size": 1811
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Banner/index.stories.tsx",
+      "type": "blob",
+      "sha": "498bd5bf2d62f1933995f530a2aff2cbea43aa4c",
+      "size": 483
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Banner/index.styles.ts",
+      "type": "blob",
+      "sha": "e6c5fbffc2af73bad7623c36a19a728258850f13",
+      "size": 3245
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Banner/index.tsx",
+      "type": "blob",
+      "sha": "ec282045ce93ff9c60fad789939f51f5f8d8092f",
+      "size": 1499
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/BoardItem/index.stories.tsx",
+      "type": "blob",
+      "sha": "5c1ce5a20b195024efd5ba65ab1436b3912eae95",
+      "size": 840
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/BoardItem/index.styles.ts",
+      "type": "blob",
+      "sha": "63616645539d341d9258a01ee355d981ad460029",
+      "size": 2015
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/BoardItem/index.tsx",
+      "type": "blob",
+      "sha": "973e8223b82f28e0a4130324110b321fc65de437",
+      "size": 971
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Carousel/index.stories.tsx",
+      "type": "blob",
+      "sha": "e544c09352a5cbbd200324c93b514aa08d8d5721",
+      "size": 499
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Carousel/index.styles.ts",
+      "type": "blob",
+      "sha": "0c6a9ea802433008c21a3f3985d806a5b0400439",
+      "size": 1453
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Carousel/index.tsx",
+      "type": "blob",
+      "sha": "36f0b79260f1e0a105f9e7f86bad092abccf6907",
+      "size": 2015
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Footer/index.styles.ts",
+      "type": "blob",
+      "sha": "b8ac31c371ab6a0821c6cb9866bb1c1964a6d5f2",
+      "size": 546
+    },
+    {
+      "path": "frontend/src/pages/MainPage/components/Footer/index.tsx",
+      "type": "blob",
+      "sha": "11fd022ad48eabbc05136cd2eb287200a274fe10",
+      "size": 692
+    },
+    {
+      "path": "frontend/src/pages/MainPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "f04a62ccec4953a232abe83ecb32eccc3a6807c2",
+      "size": 491
+    },
+    {
+      "path": "frontend/src/pages/MainPage/index.styles.ts",
+      "type": "blob",
+      "sha": "52e19f58f21a143f61f7c557bf0f1bde8b32d45c",
+      "size": 536
+    },
+    {
+      "path": "frontend/src/pages/MainPage/index.tsx",
+      "type": "blob",
+      "sha": "9032b8ddb0abf3db007ce11df5d12cc8dd1f7d7d",
+      "size": 965
+    },
+    {
+      "path": "frontend/src/pages/NotFoundPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "703e3907af53a1bfb44e5add78246e87c953632c",
+      "size": 439
+    },
+    {
+      "path": "frontend/src/pages/NotFoundPage/index.styles.ts",
+      "type": "blob",
+      "sha": "6823ac22db4ef16d0dbd2e42d1d622a2228e0dd7",
+      "size": 1370
+    },
+    {
+      "path": "frontend/src/pages/NotFoundPage/index.tsx",
+      "type": "blob",
+      "sha": "92e30ca1a7b73fade6cc316db00a442513f77ab0",
+      "size": 822
+    },
+    {
+      "path": "frontend/src/pages/NotificationPage/components/NotificationItem/index.stories.tsx",
+      "type": "blob",
+      "sha": "b9b6f1accba13dce8d8aa5b537ece3e56ffb6845",
+      "size": 678
+    },
+    {
+      "path": "frontend/src/pages/NotificationPage/components/NotificationItem/index.styles.ts",
+      "type": "blob",
+      "sha": "eb355f294c546acb3f8c8f22c13fc21622384b70",
+      "size": 1052
+    },
+    {
+      "path": "frontend/src/pages/NotificationPage/components/NotificationItem/index.tsx",
+      "type": "blob",
+      "sha": "e05fdf4a4de20770b1d08c278e492f048a47f748",
+      "size": 2710
+    },
+    {
+      "path": "frontend/src/pages/NotificationPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "963c4661a8881a1396f982a3b4a016f831fc34c8",
+      "size": 503
+    },
+    {
+      "path": "frontend/src/pages/NotificationPage/index.styles.ts",
+      "type": "blob",
+      "sha": "2938d748c2b8ecd5bc4abcbbcf908f7c33949639",
+      "size": 1015
+    },
+    {
+      "path": "frontend/src/pages/NotificationPage/index.tsx",
+      "type": "blob",
+      "sha": "6e1a188a6e1a08f3a5c47566ab7dbe654d20bfa7",
+      "size": 2250
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentBox/index.stories.tsx",
+      "type": "blob",
+      "sha": "aa5b631fd2f12d4d53a1069858c2d4ddff839923",
+      "size": 843
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentBox/index.styles.ts",
+      "type": "blob",
+      "sha": "4d99759a57a3c30838b8af261461329793726052",
+      "size": 2445
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentBox/index.tsx",
+      "type": "blob",
+      "sha": "b3daab770ecdce2ed08b840c6210ddaed3ea17a4",
+      "size": 4424
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "d016794857ba41d289a117b57e18ffbe2432a2b9",
+      "size": 592
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentInput/index.styles.ts",
+      "type": "blob",
+      "sha": "2058e555b8498f9b85ed3fd3daab25c838dfd604",
+      "size": 852
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentInput/index.tsx",
+      "type": "blob",
+      "sha": "63059ba27dbc9df5e24ef036c9ba4a6b0f6cb7d0",
+      "size": 1656
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentList/index.styles.ts",
+      "type": "blob",
+      "sha": "b24623758d2205f9ba946a9bfce31562a48113f7",
+      "size": 502
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/CommentList/index.tsx",
+      "type": "blob",
+      "sha": "1d7cd377f6f2bf243f44bc191e579c3dd27b1277",
+      "size": 1156
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/PostContent/index.styles.ts",
+      "type": "blob",
+      "sha": "58e5ad1570395a15b1fe7601a93a45a490a9ac41",
+      "size": 676
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/PostContent/index.tsx",
+      "type": "blob",
+      "sha": "66b336b42c0f0e7963937a5b4b7f1ccbdc0a6a8d",
+      "size": 804
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/PostHeader/index.stories.tsx",
+      "type": "blob",
+      "sha": "45bd55c8c0a6eb5e8733e5b9e0f51af6aba74db0",
+      "size": 713
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/PostHeader/index.styles.ts",
+      "type": "blob",
+      "sha": "33cf182cf74e4404789dc366de5f0263ee4588bc",
+      "size": 1915
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/PostHeader/index.tsx",
+      "type": "blob",
+      "sha": "0df19604bf9d8836c3c630ca7cec11a2448c3061",
+      "size": 3199
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/ReplyForm/index.stories.tsx",
+      "type": "blob",
+      "sha": "408a74798cb311c5148358cc4b0b0a6e01b3629d",
+      "size": 570
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/ReplyForm/index.styles.ts",
+      "type": "blob",
+      "sha": "cb64dea18266c3f833cb03bd673daa362f6d2b6a",
+      "size": 1366
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/ReplyForm/index.tsx",
+      "type": "blob",
+      "sha": "d7dcfeb0e6103ff4538302122b770f46f9f02295",
+      "size": 2194
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/ReportModal/index.stories.tsx",
+      "type": "blob",
+      "sha": "d37f823aa6ba703911a4848ee5d934dcfce27dbc",
+      "size": 681
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/ReportModal/index.styles.ts",
+      "type": "blob",
+      "sha": "0a0a245c9dd028a8d02b52f6aa32f73577beb2d3",
+      "size": 1204
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/ReportModal/index.tsx",
+      "type": "blob",
+      "sha": "e97a1a0ff7a6902c5f6781d8ec6e507623ec510a",
+      "size": 1180
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/Sidebar/components/SidebarContainer/index.styles.ts",
+      "type": "blob",
+      "sha": "57f54eb5555d67f1e0c5a7a15f802171129b9163",
+      "size": 425
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/Sidebar/components/SidebarContainer/index.tsx",
+      "type": "blob",
+      "sha": "418121f577055abf8014c4dc2380bd1403afb38a",
+      "size": 784
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/Sidebar/components/SidebarContainer/useAnimateContainer.ts",
+      "type": "blob",
+      "sha": "2a73a4e94da16c6b4a99bd0bd9ea61267ce9dd16",
+      "size": 1052
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/Sidebar/index.stories.tsx",
+      "type": "blob",
+      "sha": "a877777e835a192f8ea18e49e3fa2918373cf554",
+      "size": 669
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/Sidebar/index.styles.ts",
+      "type": "blob",
+      "sha": "e229ccabcf1d6cb004bf3177a3583747d39ab42d",
+      "size": 1052
+    },
+    {
+      "path": "frontend/src/pages/PostPage/components/Sidebar/index.tsx",
+      "type": "blob",
+      "sha": "a4ece892bd10407ea0c230df6d6eb64e3691e962",
+      "size": 937
+    },
+    {
+      "path": "frontend/src/pages/PostPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "bf3c0fa90aefe6e3bdc81e82c8df325e904f2ba2",
+      "size": 557
+    },
+    {
+      "path": "frontend/src/pages/PostPage/index.styles.ts",
+      "type": "blob",
+      "sha": "55c7a3043fd63679340bfcb69ac7d46db3a61a06",
+      "size": 2675
+    },
+    {
+      "path": "frontend/src/pages/PostPage/index.tsx",
+      "type": "blob",
+      "sha": "755d19e7119e5a346f954322b247d9eca955f8b8",
+      "size": 3967
+    },
+    {
+      "path": "frontend/src/pages/ProfilePage/components/PostItem/index.stories.tsx",
+      "type": "blob",
+      "sha": "505555d956d82154efc9783d2a04128ebbfac75d",
+      "size": 704
+    },
+    {
+      "path": "frontend/src/pages/ProfilePage/components/PostItem/index.styles.ts",
+      "type": "blob",
+      "sha": "ae769696ab9b006838b19c5b98e245b094cbcbec",
+      "size": 1002
+    },
+    {
+      "path": "frontend/src/pages/ProfilePage/components/PostItem/index.tsx",
+      "type": "blob",
+      "sha": "babf90e45ef61e8e35105420a994b4c7d70f4591",
+      "size": 906
+    },
+    {
+      "path": "frontend/src/pages/ProfilePage/index.stories.tsx",
+      "type": "blob",
+      "sha": "dcd924b63a3cb036b24924634fe08a269828d750",
+      "size": 468
+    },
+    {
+      "path": "frontend/src/pages/ProfilePage/index.styles.ts",
+      "type": "blob",
+      "sha": "c71c3bde45ceb241a0510f48e4eae25c07c0b38f",
+      "size": 2845
+    },
+    {
+      "path": "frontend/src/pages/ProfilePage/index.tsx",
+      "type": "blob",
+      "sha": "146d32684ce452dbd0378903f81bd25f3dfb248c",
+      "size": 3083
+    },
+    {
+      "path": "frontend/src/pages/SearchedPostPage/components/NoResult/index.styles.ts",
+      "type": "blob",
+      "sha": "ffd5b3a12a5f65a451e8f21588aecc354d259548",
+      "size": 404
+    },
+    {
+      "path": "frontend/src/pages/SearchedPostPage/components/NoResult/index.tsx",
+      "type": "blob",
+      "sha": "a6c93cc619260bb8f1e9ac380aca0b7127faf637",
+      "size": 761
+    },
+    {
+      "path": "frontend/src/pages/SearchedPostPage/index.styles.ts",
+      "type": "blob",
+      "sha": "099148c8d2193c51781dcfe25bfb8ce393a0a899",
+      "size": 369
+    },
+    {
+      "path": "frontend/src/pages/SearchedPostPage/index.tsx",
+      "type": "blob",
+      "sha": "9cc8d4aa455944774afd18cf60992669fded09bb",
+      "size": 1181
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/EmailInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "e56273bae9418ba8a8f9d7bfd802145287c7d71b",
+      "size": 972
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/EmailInput/index.tsx",
+      "type": "blob",
+      "sha": "ae5ca4c6fe3c434b7938a10e85927a1ed9fba4be",
+      "size": 2709
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/IDInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "35e74d8865dee445bf59f75922c44909f61941e8",
+      "size": 808
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/IDInput/index.tsx",
+      "type": "blob",
+      "sha": "5986c69af54a93eff288df504616b8e7aa2d4d65",
+      "size": 2486
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/NicknameInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "cbbcbb5eabc10157bb4dd5c065cec105026b4540",
+      "size": 844
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/NicknameInput/index.tsx",
+      "type": "blob",
+      "sha": "cb64ec5f9a761df6553ebd104b00504149061719",
+      "size": 2736
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/PasswordConfirmationInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "1a5eaff2ba4a03397ad14e6ab022be9ab8437d5e",
+      "size": 854
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/PasswordConfirmationInput/index.tsx",
+      "type": "blob",
+      "sha": "d06056590e58f1d8146ab62e14af51e3e3e70b64",
+      "size": 1524
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/PasswordInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "79046357de0803f8a9406981bbd60f0ba5715c64",
+      "size": 753
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/PasswordInput/index.tsx",
+      "type": "blob",
+      "sha": "0646fc57e4df0590c707fc00d0739aa07cf820b2",
+      "size": 1688
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/VerificationCodeInput/index.stories.tsx",
+      "type": "blob",
+      "sha": "23e1d603b91ccd1f28a7840318602d963235ba4b",
+      "size": 1132
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/components/VerificationCodeInput/index.tsx",
+      "type": "blob",
+      "sha": "c54dfccc5fbb61ef32858687377ebd3a3af8f723",
+      "size": 2437
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "87e6595d8b0d63efb06d5b24bf9146e9f7230ca4",
+      "size": 455
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/index.styles.ts",
+      "type": "blob",
+      "sha": "327ad4045d9b8b82725dd75969a64ce162273902",
+      "size": 2692
+    },
+    {
+      "path": "frontend/src/pages/SignUpPage/index.tsx",
+      "type": "blob",
+      "sha": "c7dccac8b9db748e31cb439f7fd1260cbf8b6d06",
+      "size": 3840
+    },
+    {
+      "path": "frontend/src/pages/UpdatePostPage/index.stories.tsx",
+      "type": "blob",
+      "sha": "34f65605b1ac1c49394d45bb0906cbb31593237e",
+      "size": 755
+    },
+    {
+      "path": "frontend/src/pages/UpdatePostPage/index.styles.ts",
+      "type": "blob",
+      "sha": "9ae0accb4d9b45d259e5b727b60e49d5194f9166",
+      "size": 185
+    },
+    {
+      "path": "frontend/src/pages/UpdatePostPage/index.tsx",
+      "type": "blob",
+      "sha": "0610cbc87ef00ef2958ea5f556de52ed8c434246",
+      "size": 1268
+    },
+    {
+      "path": "frontend/src/routes/PrivateRoute.tsx",
+      "type": "blob",
+      "sha": "de4e1e929859e2b092baa89728fb087b9d7eec1d",
+      "size": 570
+    },
+    {
+      "path": "frontend/src/routes/PublicRoute.tsx",
+      "type": "blob",
+      "sha": "a0d2fec34214520a5d77e7b86d0d9d46202b17b0",
+      "size": 548
+    },
+    {
+      "path": "frontend/src/setupTests.ts",
+      "type": "blob",
+      "sha": "36e31b5ea236af7c30229ff6e0b1b3cfa818113e",
+      "size": 1401
+    },
+    {
+      "path": "frontend/src/style/GlobalStyle.tsx",
+      "type": "blob",
+      "sha": "8217880281024f30f4ad2b830f8822d960e9a324",
+      "size": 2621
+    },
+    {
+      "path": "frontend/src/style/theme.ts",
+      "type": "blob",
+      "sha": "3b4d5eb1ed20ea84cad5a8b3681f653fca6612d3",
+      "size": 455
+    },
+    {
+      "path": "frontend/src/types/api.d.ts",
+      "type": "blob",
+      "sha": "74f78eb036aa855b11b55923a6a9aa3bf65ead71",
+      "size": 47
+    },
+    {
+      "path": "frontend/src/types/boards.d.ts",
+      "type": "blob",
+      "sha": "de4b8339bc6c762dbd22933deeb20e8a87487673",
+      "size": 51
+    },
+    {
+      "path": "frontend/src/types/comment.d.ts",
+      "type": "blob",
+      "sha": "66e30c0ce23adf9160f42a3ca60abe843fc18a8a",
+      "size": 189
+    },
+    {
+      "path": "frontend/src/types/file.d.ts",
+      "type": "blob",
+      "sha": "f481248eebffc267f4e3738b58f08b27ce9ad154",
+      "size": 286
+    },
+    {
+      "path": "frontend/src/types/member.d.ts",
+      "type": "blob",
+      "sha": "f0abc47b0bdd82040f5afb053b0d84dd2a48450f",
+      "size": 61
+    },
+    {
+      "path": "frontend/src/types/notification.d.ts",
+      "type": "blob",
+      "sha": "bd4b37474a80ecee4eede43283a28be8aefa3f9b",
+      "size": 327
+    },
+    {
+      "path": "frontend/src/types/post.d.ts",
+      "type": "blob",
+      "sha": "952a1abbda04fe5d6e9ce3873afc70c6f2261ae2",
+      "size": 471
+    },
+    {
+      "path": "frontend/src/types/style.d.ts",
+      "type": "blob",
+      "sha": "cefb61ee02bc540d3885688daf7f6da30fed73ef",
+      "size": 181
+    },
+    {
+      "path": "frontend/src/utils/countFormatter.ts",
+      "type": "blob",
+      "sha": "8aeb2d4293015d197321dee0026e305de42bcb35",
+      "size": 538
+    },
+    {
+      "path": "frontend/src/utils/decodeJwt.ts",
+      "type": "blob",
+      "sha": "6a8d5dc78f2601e7c40cd032b73ae2963bdc2c3c",
+      "size": 1061
+    },
+    {
+      "path": "frontend/src/utils/regExp.ts",
+      "type": "blob",
+      "sha": "ae03fd1d86307ccb614331498e69494665b0275b",
+      "size": 727
+    },
+    {
+      "path": "frontend/src/utils/scrollToCurrent.ts",
+      "type": "blob",
+      "sha": "0fe7f36ea8cfb3379e902929591d8755f6fbf880",
+      "size": 312
+    },
+    {
+      "path": "frontend/src/utils/timeConverter.ts",
+      "type": "blob",
+      "sha": "5ffd5f0f405820f8f7ffb259f22d1427bfb245ff",
+      "size": 1863
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "type": "blob",
+      "sha": "30ed9ba6f13389f2ed63f71537114299305c6198",
+      "size": 11227
+    },
+    {
+      "path": "frontend/webpack/webpack.config.js",
+      "type": "blob",
+      "sha": "2930c01080cf83919cc5253c59a7f83102234b75",
+      "size": 1896
+    },
+    {
+      "path": "frontend/webpack/webpack.dev.js",
+      "type": "blob",
+      "sha": "7967f891c9907fb9c06d971b0f5413a3fafa4463",
+      "size": 934
+    },
+    {
+      "path": "frontend/webpack/webpack.local.js",
+      "type": "blob",
+      "sha": "32855d12f005ae44d313bac8d53d579737926f02",
+      "size": 880
+    },
+    {
+      "path": "frontend/webpack/webpack.prod.js",
+      "type": "blob",
+      "sha": "2553dc972e49177cb9822a415375c3b2a3d1b79a",
+      "size": 699
+    },
+    {
+      "path": "imageserver/README.md",
+      "type": "blob",
+      "sha": "98c6a0228848617bd6dc7ced5211d3bed4dd4653",
+      "size": 28
+    },
+    {
+      "path": "imageserver/sokdakimageserver/.gitignore",
+      "type": "blob",
+      "sha": "c2065bc26202b2d072aca3efc3d1c2efad3afcbf",
+      "size": 444
+    },
+    {
+      "path": "imageserver/sokdakimageserver/README.md",
+      "type": "blob",
+      "sha": "98c6a0228848617bd6dc7ced5211d3bed4dd4653",
+      "size": 28
+    },
+    {
+      "path": "imageserver/sokdakimageserver/build.gradle",
+      "type": "blob",
+      "sha": "f1c32f69d2e719808cf0741cd18e2ec5f28d981b",
+      "size": 789
+    },
+    {
+      "path": "imageserver/sokdakimageserver/gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "249e5832f090a2944b7473328c07c9755baa3196",
+      "size": 60756
+    },
+    {
+      "path": "imageserver/sokdakimageserver/gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "8049c684f04fdf584869d8eed0bc9168b401e403",
+      "size": 200
+    },
+    {
+      "path": "imageserver/sokdakimageserver/gradlew",
+      "type": "blob",
+      "sha": "a69d9cb6c20655813e44515156e7253a2a239138",
+      "size": 8188
+    },
+    {
+      "path": "imageserver/sokdakimageserver/gradlew.bat",
+      "type": "blob",
+      "sha": "f127cfd49d4024c3e1e0d08ba56399221b4fb25d",
+      "size": 2747
+    },
+    {
+      "path": "imageserver/sokdakimageserver/settings.gradle",
+      "type": "blob",
+      "sha": "180835e2b08446a86006effc8aa7548bcf3f596f",
+      "size": 28
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/SokdakApplication.java",
+      "type": "blob",
+      "sha": "2f78de219b370e8b55a997fa0853650aa4b5be12",
+      "size": 311
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/advice/ControllerAdvice.java",
+      "type": "blob",
+      "sha": "8f64064b619d289a7673b058d757dc74b4ef039f",
+      "size": 829
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/advice/ErrorResponse.java",
+      "type": "blob",
+      "sha": "026bffa4d72e84b8773dee98e0189bc0d566d3b9",
+      "size": 215
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/advice/InternalException.java",
+      "type": "blob",
+      "sha": "defc3517ffa2cf9790cde3229d3d686bc06958dc",
+      "size": 173
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/config/WebMvcConfig.java",
+      "type": "blob",
+      "sha": "a35484769975978f395379c350ef584b8dfd8fb4",
+      "size": 1431
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/controller/ImageController.java",
+      "type": "blob",
+      "sha": "3a50871ef17319b0adbba452aadfb3616fe077e5",
+      "size": 1084
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/domain/Extension.java",
+      "type": "blob",
+      "sha": "65874d00040c75d0ed8d07847a0b9d354eec6f3b",
+      "size": 649
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/domain/Image.java",
+      "type": "blob",
+      "sha": "08fdb8d706e6136c387b87d14b93bf2bd08d2568",
+      "size": 1568
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/dto/ImageResponse.java",
+      "type": "blob",
+      "sha": "b9673f106169edad3d43b30593ce2446cf768995",
+      "size": 263
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/exception/FileIOException.java",
+      "type": "blob",
+      "sha": "1198bc79e7c86c2a73d101e1156b7f1f284e31d6",
+      "size": 313
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/exception/ImageReadException.java",
+      "type": "blob",
+      "sha": "f93e5cfdb37d98ce25c50c3e8b0cbf5d36fbe27e",
+      "size": 276
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/exception/NotSupportedExtensionException.java",
+      "type": "blob",
+      "sha": "3d53f9f05b28b99d82ce643309d4b9999786b0bb",
+      "size": 281
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/service/ImageService.java",
+      "type": "blob",
+      "sha": "65fa467921f0010f0ad77d7adce234172223d8f9",
+      "size": 945
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/java/com/wooteco/sokdak/image/util/ImageCompressor.java",
+      "type": "blob",
+      "sha": "5f56ecd49575912ef6334a1cd8aa9369c3e43d5d",
+      "size": 3126
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/resources/application-local.yml",
+      "type": "blob",
+      "sha": "2057d9c608519dbd94a8f93ebb7ec6726e281c94",
+      "size": 52
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/main/resources/application.yml",
+      "type": "blob",
+      "sha": "315342742c45d0096ab60af49d8bdf05744bb6d3",
+      "size": 120
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/test/java/com/wooteco/sokdak/SokdakApplicationTests.java",
+      "type": "blob",
+      "sha": "45ad6c80541eecb31da9b4b4071cabd102719583",
+      "size": 210
+    },
+    {
+      "path": "imageserver/sokdakimageserver/src/test/java/com/wooteco/sokdak/image/domain/ExtensionTest.java",
+      "type": "blob",
+      "sha": "91ec55fd7e4e708f7d338ad4bbd013ed4a130216",
+      "size": 1058
+    }
+  ]
+}

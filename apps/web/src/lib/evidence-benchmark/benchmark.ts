@@ -1,0 +1,151 @@
+import {
+  selectRepositoryEvidenceFiles,
+  type EvidenceFileKind,
+  type EvidenceSelectionLimits,
+  type RepositoryTreeFile,
+  DEFAULT_SELECTION_LIMITS,
+} from "@/lib/repository-evidence";
+
+/**
+ * 근거 수집기가 "볼 가치가 있는 파일"을 실제로 고르는지 재는 자.
+ *
+ * 선별은 파일 트리에 대한 순수 함수라 네트워크가 필요 없습니다. 그래서 표본
+ * 저장소의 트리를 `samples/` 에 받아 두고 오프라인에서 반복 측정합니다 — 점수를
+ * 바꿔 가며 몇 번을 돌려도 GitHub API 도 Claude 도 쓰지 않습니다.
+ *
+ * 재는 것은 두 가지입니다.
+ *
+ *  - **재현율**: 사람이 "반드시 봐야 한다"고 적은 요구사항 중 몇 개가 8칸 안에
+ *    들어왔는가. 놓친 요구사항은 Claude 가 아무리 좋아도 판단할 근거 자체가
+ *    없다는 뜻입니다.
+ *  - **낭비율**: 고른 파일 중 어느 요구사항에도 해당하지 않는 비율. 이 파일들은
+ *    그대로 입력 토큰 값으로 나갑니다(설계 §11.4 기준 저장소당 $0.02~0.07).
+ *
+ * 요구사항은 파일 하나가 아니라 `anyOf` 묶음입니다. 라우터 3개처럼 서로 바꿔 봐도
+ * 같은 판단이 나오는 파일들을 한 묶음으로 두고, 그중 하나만 뽑혀도 충족으로
+ * 셉니다 — 대체 가능한 형제 파일을 놓쳤다고 깎으면 점수가 거짓이 됩니다.
+ */
+
+export type SampleRepository = {
+  roleId: string;
+  url: string;
+  commitSha: string;
+  treeTruncated: boolean;
+  languages: Record<string, number>;
+  fetchedAt: string;
+  files: RepositoryTreeFile[];
+};
+
+export type Requirement = {
+  anyOf: string[];
+  why: string;
+  supports: string[];
+};
+
+export type SampleLabels = {
+  /** 트리 파일 이름. 생략하면 라벨 slug 와 같은 이름을 씁니다. */
+  tree?: string;
+  /** 트리에 적힌 roleId 를 덮어씁니다 — 같은 모노레포를 직무별로 여러 번 재는 데 씁니다. */
+  roleId?: string;
+  requirements: Requirement[];
+  notes?: string;
+};
+
+export type LabelFile = {
+  labelVersion: number;
+  labeledAt: string;
+  method: string;
+  samples: Record<string, SampleLabels>;
+};
+
+export type SampleResult = {
+  slug: string;
+  roleId: string;
+  /** 충족된 요구사항 수 / 전체 요구사항 수 */
+  met: number;
+  total: number;
+  recall: number;
+  /** 어느 요구사항에도 해당하지 않는 선별 파일 */
+  wasted: string[];
+  selectedCount: number;
+  wasteRate: number;
+  missed: Requirement[];
+  selectedByKind: Record<EvidenceFileKind, number>;
+};
+
+export type BenchmarkResult = {
+  samples: SampleResult[];
+  /** 저장소마다 같은 무게를 주는 평균 — 파일이 많은 저장소가 결과를 끌고 가지 않게 */
+  meanRecall: number;
+  meanWasteRate: number;
+};
+
+const EMPTY_KIND_COUNTS: Record<EvidenceFileKind, number> = {
+  readme: 0,
+  manifest: 0,
+  delivery: 0,
+  test: 0,
+  source: 0,
+};
+
+export function measureSample(
+  slug: string,
+  sample: SampleRepository,
+  labels: SampleLabels,
+  limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
+): SampleResult {
+  const roleId = labels.roleId ?? sample.roleId;
+  const selected = selectRepositoryEvidenceFiles(sample.files, roleId, limits);
+  const selectedPaths = new Set(selected.map((file) => file.path));
+
+  const missed = labels.requirements.filter(
+    (requirement) => !requirement.anyOf.some((path) => selectedPaths.has(path)),
+  );
+  const met = labels.requirements.length - missed.length;
+
+  const labeledPaths = new Set(labels.requirements.flatMap((r) => r.anyOf));
+  const wasted = selected
+    .map((file) => file.path)
+    .filter((path) => !labeledPaths.has(path));
+
+  const selectedByKind = { ...EMPTY_KIND_COUNTS };
+  for (const file of selected) selectedByKind[file.kind] += 1;
+
+  return {
+    slug,
+    roleId,
+    met,
+    total: labels.requirements.length,
+    recall:
+      labels.requirements.length === 0 ? 1 : met / labels.requirements.length,
+    wasted,
+    selectedCount: selected.length,
+    wasteRate: selected.length === 0 ? 0 : wasted.length / selected.length,
+    missed,
+    selectedByKind,
+  };
+}
+
+export function runBenchmark(
+  samples: Record<string, SampleRepository>,
+  labelFile: LabelFile,
+  limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
+): BenchmarkResult {
+  const results = Object.entries(labelFile.samples).map(([slug, labels]) => {
+    const sample = samples[labels.tree ?? slug];
+    if (!sample)
+      throw new Error(`표본 파일이 없습니다: ${labels.tree ?? slug}`);
+    return measureSample(slug, sample, labels, limits);
+  });
+
+  const mean = (values: number[]) =>
+    values.length === 0
+      ? 0
+      : values.reduce((sum, value) => sum + value, 0) / values.length;
+
+  return {
+    samples: results,
+    meanRecall: mean(results.map((r) => r.recall)),
+    meanWasteRate: mean(results.map((r) => r.wasteRate)),
+  };
+}

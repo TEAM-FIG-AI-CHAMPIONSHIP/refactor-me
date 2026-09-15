@@ -1,0 +1,337 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/UltiRequiem/nodejs-expressjs-api-rest-platzi",
+  "commitSha": "acb9c64d078ea3b890351a1b26d3221704250cf9",
+  "treeTruncated": false,
+  "languages": {
+    "JavaScript": 26212,
+    "HTML": 129
+  },
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "type": "blob",
+      "sha": "ff9b6fc9d58054a83c572ef4e2043bd8a6fd02e2",
+      "size": 193
+    },
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "4ae0fcf9449900235d1118fe3abdd4cd516797b3",
+      "size": 67
+    },
+    {
+      "path": ".eslintrc.cjs",
+      "type": "blob",
+      "sha": "daa992509748046d2f0ce51a7efeba8a9ac8dd18",
+      "size": 310
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "bd885d2a7e8da0782c82dc7ca39cfcb3b5fd2f97",
+      "size": 61
+    },
+    {
+      "path": ".sequelizerc",
+      "type": "blob",
+      "sha": "064fc53da3579067133455a20b54994c80a3cad5",
+      "size": 182
+    },
+    {
+      "path": "cover.png",
+      "type": "blob",
+      "sha": "6269398909bd1b1fae0251c9b7d6b70e268c1d43",
+      "size": 48462
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "blob",
+      "sha": "ce477bd99bf927074a2dfc9d256b177c5f321cfd",
+      "size": 811
+    },
+    {
+      "path": "license",
+      "type": "blob",
+      "sha": "1ba453d0d8ec9ab270d8572064f6c23a159bdb3f",
+      "size": 1072
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "f894087cce52de957bf8712ac23dad38164b21ee",
+      "size": 1129
+    },
+    {
+      "path": "prettier.config.cjs",
+      "type": "blob",
+      "sha": "a9dfd50e5b7ad38b0405e9a8b814766cce946f4f",
+      "size": 99
+    },
+    {
+      "path": "readme.md",
+      "type": "blob",
+      "sha": "8bb7bd3cd235e9be832195d456ef79a8418a1763",
+      "size": 756
+    },
+    {
+      "path": "src",
+      "type": "tree",
+      "sha": "018e299a48c09cdd948ff65c898486fda7111614"
+    },
+    {
+      "path": "src/config.js",
+      "type": "blob",
+      "sha": "4bb3dd1679396aa9ecc26a9aafa739a0fb1bd143",
+      "size": 415
+    },
+    {
+      "path": "src/db",
+      "type": "tree",
+      "sha": "9a6e7ef0fa1bfdb0ac4fd43296e40538313eee5c"
+    },
+    {
+      "path": "src/db/config.js",
+      "type": "blob",
+      "sha": "23067fe79f93c25c1eaf0b83ef7990b8200d309f",
+      "size": 264
+    },
+    {
+      "path": "src/db/migrations",
+      "type": "tree",
+      "sha": "f8e7657c40ffa5d1b0569deb805808b68426d67e"
+    },
+    {
+      "path": "src/db/migrations/first.js",
+      "type": "blob",
+      "sha": "4572ef9ee17cf5a15ff8718f712a1ef50dc80f6c",
+      "size": 5684
+    },
+    {
+      "path": "src/db/models",
+      "type": "tree",
+      "sha": "1263e38d0bc3bb5dd3bd1c31d4e342db30ac8018"
+    },
+    {
+      "path": "src/db/models/category.js",
+      "type": "blob",
+      "sha": "675035908529746640a6788d406a6a655fdd17df",
+      "size": 910
+    },
+    {
+      "path": "src/db/models/costumer.js",
+      "type": "blob",
+      "sha": "a8ceda0de09a8208a40ad79cfd90a22c370f3803",
+      "size": 1294
+    },
+    {
+      "path": "src/db/models/index.js",
+      "type": "blob",
+      "sha": "7a71cb71d3237d278e3c72a712d2d6f4aef927fa",
+      "size": 936
+    },
+    {
+      "path": "src/db/models/order-product.js",
+      "type": "blob",
+      "sha": "d3c586c6f4dbf5c67a413cb2f5f90c51d3ca6fe8",
+      "size": 1316
+    },
+    {
+      "path": "src/db/models/order.js",
+      "type": "blob",
+      "sha": "76a2a9b46be83aedebd7d50858fd4c3e2608d452",
+      "size": 1412
+    },
+    {
+      "path": "src/db/models/product.js",
+      "type": "blob",
+      "sha": "e24cbdcb9ddcc03c6e211e2b1df5e3100e86cc19",
+      "size": 1251
+    },
+    {
+      "path": "src/db/models/user.js",
+      "type": "blob",
+      "sha": "345a7b8549ea3e4c42c8d53567ff41e13f92bc7e",
+      "size": 979
+    },
+    {
+      "path": "src/index.js",
+      "type": "blob",
+      "sha": "5eb1c060650cc20b98e2a3e5e4ee53702616b4f0",
+      "size": 619
+    },
+    {
+      "path": "src/libs",
+      "type": "tree",
+      "sha": "8e98705df3b4b3cfad7df4f7b219bf0fb7226642"
+    },
+    {
+      "path": "src/libs/postgres.js",
+      "type": "blob",
+      "sha": "01295cf5a562914ab2802aa190a48927437e9290",
+      "size": 429
+    },
+    {
+      "path": "src/libs/postgres.pool.js",
+      "type": "blob",
+      "sha": "bf99fad94730a735667871501d52197e0095a7a5",
+      "size": 236
+    },
+    {
+      "path": "src/libs/sequelize.js",
+      "type": "blob",
+      "sha": "0af070a4c08369fb386395a7183370f8df3d7863",
+      "size": 340
+    },
+    {
+      "path": "src/middlewares",
+      "type": "tree",
+      "sha": "dc415db9559984fd45b3a3d2ba66ea825829ab5a"
+    },
+    {
+      "path": "src/middlewares/error.js",
+      "type": "blob",
+      "sha": "8e40475acbdf8ad8206ed510ed30574d265bedbb",
+      "size": 739
+    },
+    {
+      "path": "src/middlewares/validator.js",
+      "type": "blob",
+      "sha": "6c6d1f6634715ceeaac8f06b0cb04df00274d5f9",
+      "size": 361
+    },
+    {
+      "path": "src/querys",
+      "type": "tree",
+      "sha": "cc8079b3e29ea890873f816abe276624bcb66b1f"
+    },
+    {
+      "path": "src/querys/add.sql",
+      "type": "blob",
+      "sha": "0f6758e593959e25360221d045021ad7db883f6d",
+      "size": 77
+    },
+    {
+      "path": "src/routes",
+      "type": "tree",
+      "sha": "0b61e7b363b4b4f43c1746346505dd6b3b7e2050"
+    },
+    {
+      "path": "src/routes/index.js",
+      "type": "blob",
+      "sha": "a5798bb1ab4e4549d80a3c961ab884d763af8241",
+      "size": 348
+    },
+    {
+      "path": "src/routes/v1",
+      "type": "tree",
+      "sha": "720cc2dcc6e8d31869b0b2b431f871c3336320dd"
+    },
+    {
+      "path": "src/routes/v1/categories.js",
+      "type": "blob",
+      "sha": "4b412c95d7b3a5fd5bd23cfcc93e4f41d264239e",
+      "size": 611
+    },
+    {
+      "path": "src/routes/v1/index.js",
+      "type": "blob",
+      "sha": "f75f95393c42fcae1cc782da1c9dcca3cd6dcb46",
+      "size": 175
+    },
+    {
+      "path": "src/routes/v1/products.js",
+      "type": "blob",
+      "sha": "c79bea24e378af0c65f124b4b2f88f8182c38421",
+      "size": 1188
+    },
+    {
+      "path": "src/routes/v1/users.js",
+      "type": "blob",
+      "sha": "0d6c8d9c0e87afd856c3288068eff9fb5e5394ad",
+      "size": 1449
+    },
+    {
+      "path": "src/schemas",
+      "type": "tree",
+      "sha": "7cd4daebc5b3e7a27197e3efdfcfdd6fa760b58d"
+    },
+    {
+      "path": "src/schemas/category.js",
+      "type": "blob",
+      "sha": "73877f704b18648f366b8273277174c8b6a491aa",
+      "size": 405
+    },
+    {
+      "path": "src/schemas/product.js",
+      "type": "blob",
+      "sha": "f58a042cce8b94f09fe2a4952bcff691bb81bc7e",
+      "size": 464
+    },
+    {
+      "path": "src/schemas/user.js",
+      "type": "blob",
+      "sha": "102b956170e07cd9a1cc064a6001853d1c5bcb36",
+      "size": 465
+    },
+    {
+      "path": "src/services",
+      "type": "tree",
+      "sha": "34bfa92a25c13a1712e83e18b61fad8e77e8ccbf"
+    },
+    {
+      "path": "src/services/category.js",
+      "type": "blob",
+      "sha": "6960af2b94629099751be8a23737470e14eef3d9",
+      "size": 629
+    },
+    {
+      "path": "src/services/order.js",
+      "type": "blob",
+      "sha": "fad61a0ae179ed77c3b79f644c219050177502c3",
+      "size": 820
+    },
+    {
+      "path": "src/services/product.js",
+      "type": "blob",
+      "sha": "70aeac8ee8d1bd6f4978c8d3a28133e3279e0f02",
+      "size": 566
+    },
+    {
+      "path": "src/services/user.js",
+      "type": "blob",
+      "sha": "844128527d67cda56795952fc337ede64d5308f8",
+      "size": 703
+    },
+    {
+      "path": "src/utils.js",
+      "type": "blob",
+      "sha": "25157623053d0399c9a644f4e936035e42becc0b",
+      "size": 613
+    },
+    {
+      "path": "ui",
+      "type": "tree",
+      "sha": "ca535ff0b85fd684a1d1717e76453dc840e87d59"
+    },
+    {
+      "path": "ui/index.html",
+      "type": "blob",
+      "sha": "f6338d16ae45222ff1e51c84247f8bf688b7855e",
+      "size": 129
+    },
+    {
+      "path": "vercel.json",
+      "type": "blob",
+      "sha": "453a71452ab64ddd1dd1a8bcc1f5e71b49441aa7",
+      "size": 489
+    },
+    {
+      "path": "yarn.lock",
+      "type": "blob",
+      "sha": "48ff85368a0959fe778ebb8e2ebf4020fc282b9c",
+      "size": 150362
+    }
+  ]
+}

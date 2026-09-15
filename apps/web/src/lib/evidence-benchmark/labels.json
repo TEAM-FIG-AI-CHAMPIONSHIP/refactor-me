@@ -1,0 +1,522 @@
+{
+  "labelVersion": 2,
+  "labeledAt": "2026-09-15",
+  "method": "저장소 파일 트리를 사람이 읽고, '이 사람이 무엇을 해 봤는지 판단하려면 반드시 봐야 하는 파일'을 요구사항 단위로 적었습니다. 서로 바꿔 봐도 같은 판단이 나오는 파일들(라우터 3개, 모델 4개 같은)은 anyOf 한 묶음으로 두고, 그중 하나만 뽑혀도 충족으로 셉니다. supports 는 그 파일이 근거가 되는 data/experience.json 의 경험 id 입니다 — 표본 전체가 경험 46개를 얼마나 덮는지 재는 데 씁니다. 팀 검토 전이라 이 라벨 자체가 확정은 아닙니다.",
+  "sampleSelection": "표본은 '현실적인 저장소'가 아니라 '경험 id 공간을 넓게 덮는 저장소'로 고릅니다. 최종 추천이 맞으려면 저장소→근거→경험 id 연결이 4개 직무 전부에서 되어야 하고, 그러려면 표본이 그 공간을 덮어야 합니다. 부트캠프 팀 프로젝트(우테코)를 중심에 두고, 극단적으로 작은 저장소와 iOS 네이티브처럼 빠지기 쉬운 유형을 일부러 넣었습니다. 모노레포는 roleId 를 바꿔 여러 번 재고 트리는 한 번만 저장합니다.",
+  "samples": {
+    "chongchong-backend": {
+      "tree": "chongchong",
+      "roleId": "backend",
+      "requirements": [
+        {
+          "anyOf": [
+            "backend/src/main/java/withoutc/chongchong/study/service/StudyService.java",
+            "backend/src/main/java/withoutc/chongchong/assignment/service/AssignmentService.java",
+            "backend/src/main/java/withoutc/chongchong/notice/service/NoticeService.java"
+          ],
+          "why": "도메인 서비스 계층(9~10KB). 무엇을 구현했는지가 여기 있음",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": [
+            "backend/src/main/java/withoutc/chongchong/notice/controller/NoticeController.java",
+            "backend/src/main/java/withoutc/chongchong/study/controller/StudyController.java",
+            "backend/src/main/java/withoutc/chongchong/assignment/controller/AssignmentController.java"
+          ],
+          "why": "REST 엔드포인트 정의",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": ["backend/src/main/resources/db/migration/V1__baseline.sql"],
+          "why": "Flyway 마이그레이션(7.6KB). 스키마를 직접 설계했다는 가장 강한 근거",
+          "supports": ["db-design"]
+        },
+        {
+          "anyOf": [
+            "backend/src/main/java/withoutc/chongchong/auth/service/AuthTokenService.java",
+            "backend/src/main/java/withoutc/chongchong/auth/config/SecurityConfig.java"
+          ],
+          "why": "JWT 발급·검증과 시큐리티 설정 — 카카오 소셜 로그인을 직접 붙임",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": [
+            "backend/src/main/java/withoutc/chongchong/global/exception/handler/GlobalExceptionHandler.java"
+          ],
+          "why": "공통 예외 처리 설계",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": [
+            "deploy/docker-compose.yml",
+            "buildspec.yml",
+            "appspec.yml"
+          ],
+          "why": "AWS CodeDeploy 기반 배포 구성",
+          "supports": ["infra-devops", "cloud-infra"]
+        },
+        {
+          "anyOf": ["backend/build.gradle"],
+          "why": "스택 식별(Spring Boot, JPA, Flyway)",
+          "supports": ["crud"]
+        }
+      ],
+      "notes": "우테코 팀 프로젝트. backend/frontend/app 세 덩어리가 한 저장소에 있어 roleId 별로 세 번 잽니다."
+    },
+    "chongchong-frontend": {
+      "tree": "chongchong",
+      "roleId": "frontend",
+      "requirements": [
+        {
+          "anyOf": ["frontend/src/features/landing/App.tsx"],
+          "why": "가장 큰 화면 구현(27KB)",
+          "supports": ["component-ui"]
+        },
+        {
+          "anyOf": [
+            "frontend/src/features/study/components/StudyDetailContent.tsx",
+            "frontend/src/features/landing/components/FeatureScreen.tsx"
+          ],
+          "why": "기능 단위 컴포넌트 구현",
+          "supports": ["component-ui"]
+        },
+        {
+          "anyOf": [
+            "frontend/src/features/assignment/mocks/handlers.ts",
+            "frontend/src/features/study/mocks/handlers.ts"
+          ],
+          "why": "MSW 로 API 계약을 모킹 — 테스트 환경을 직접 구성",
+          "supports": ["testing-fe"]
+        },
+        {
+          "anyOf": [
+            "frontend/src/features/assignment/pages/tests/AssignmentSubmission.test.tsx",
+            "frontend/src/features/member/components/tests/MemberListContent.test.tsx"
+          ],
+          "why": "컴포넌트 테스트를 직접 작성",
+          "supports": ["testing-fe"]
+        },
+        {
+          "anyOf": [
+            "frontend/src/styles/global.ts",
+            "frontend/src/shared/ui/date-time-picker/dateTimePicker.styles.ts"
+          ],
+          "why": "공통 스타일·디자인 토큰 정의",
+          "supports": ["design-system"]
+        },
+        {
+          "anyOf": ["frontend/src/shared/api/error.test.ts"],
+          "why": "API 에러 처리 규약",
+          "supports": ["state-management"]
+        },
+        {
+          "anyOf": ["frontend/package.json"],
+          "why": "스택 식별",
+          "supports": ["component-ui"]
+        }
+      ],
+      "notes": "frontend/src 에서 가장 큰 파일들은 전부 폰트·SVG 에셋(최대 2MB)입니다. 제외 규칙이 제 역할을 하는지 보는 시험대입니다."
+    },
+    "chongchong-app": {
+      "tree": "chongchong",
+      "roleId": "mobile",
+      "requirements": [
+        {
+          "anyOf": [
+            "app/src/app/notifications.tsx",
+            "app/src/features/notices/ReminderSheet.tsx"
+          ],
+          "why": "알림 화면과 리마인더 — 푸시 알림을 붙인 근거",
+          "supports": ["push-noti"]
+        },
+        {
+          "anyOf": ["app/src/app/login.tsx", "app/src/app/account.tsx"],
+          "why": "로그인·계정 화면 — 모바일 인증 흐름",
+          "supports": ["mobile-auth"]
+        },
+        {
+          "anyOf": [
+            "app/src/app/_layout.tsx",
+            "app/src/app/study/index.tsx",
+            "app/src/app/studies.tsx"
+          ],
+          "why": "Expo Router 기반 화면 구성",
+          "supports": ["cross-platform"]
+        },
+        {
+          "anyOf": ["app/src/features/entry/EntryProvider.tsx"],
+          "why": "앱 전역 상태 제공",
+          "supports": ["cross-platform"]
+        },
+        {
+          "anyOf": ["app/package.json", "app/app.json"],
+          "why": "Expo 설정과 스택 식별",
+          "supports": ["cross-platform", "store-release"]
+        }
+      ],
+      "notes": "React Native(Expo) 앱. mobile 직무인데 파일이 전부 .tsx 라, 직무 신호가 확장자가 아니라 경로로 작동하는지 봅니다."
+    },
+    "sokdak": {
+      "tree": "sokdak",
+      "roleId": "backend",
+      "requirements": [
+        {
+          "anyOf": [
+            "backend/sokdak/src/main/java/com/wooteco/sokdak/post/service/PostService.java",
+            "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/service/CommentService.java"
+          ],
+          "why": "게시글·댓글 도메인 서비스",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": [
+            "backend/sokdak/src/main/java/com/wooteco/sokdak/post/controller/PostController.java",
+            "backend/sokdak/src/main/java/com/wooteco/sokdak/board/controller/BoardController.java"
+          ],
+          "why": "REST 엔드포인트",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": [
+            "backend/sokdak/src/main/java/com/wooteco/sokdak/hashtag/service/HashtagService.java",
+            "backend/sokdak/src/main/java/com/wooteco/sokdak/post/repository/PostRepository.java"
+          ],
+          "why": "해시태그 기반 조회 — 검색 기능을 직접 구현",
+          "supports": ["search"]
+        },
+        {
+          "anyOf": [
+            "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/service/NotificationService.java"
+          ],
+          "why": "알림 도메인",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": [
+            "backend/sokdak/src/test/java/com/wooteco/sokdak/post/acceptance/PostAcceptanceTest.java",
+            "backend/sokdak/src/test/java/com/wooteco/sokdak/post/service/PostServiceTest.java"
+          ],
+          "why": "인수 테스트를 직접 작성 — 우테코 특유의 테스트 문화",
+          "supports": ["rest-api"]
+        }
+      ],
+      "notes": "이 저장소에서 가장 큰 파일은 전부 테스트(24KB)입니다. '크면 중요하다'는 단순한 크기 규칙을 넣으면 테스트만 뽑히게 되는 적대적 사례입니다."
+    },
+    "tempo": {
+      "tree": "tempo",
+      "roleId": "mobile",
+      "requirements": [
+        {
+          "anyOf": [
+            "tempo/tempo/Views/Interval/IntervalRunView.swift",
+            "tempo/tempo/Views/TimerView.swift"
+          ],
+          "why": "SwiftUI 화면 구현(15~20KB)",
+          "supports": ["native-ios"]
+        },
+        {
+          "anyOf": ["tempo/tempo/Timing/IntervalRunner.swift"],
+          "why": "타이머 엔진 — 정확한 시간 처리를 직접 구현",
+          "supports": ["native-ios", "mobile-perf"]
+        },
+        {
+          "anyOf": ["tempo/tempo/Data/SoundRecorder.swift"],
+          "why": "오디오 녹음 — 디바이스 API 를 직접 다룸",
+          "supports": ["device-api"]
+        },
+        {
+          "anyOf": [
+            "tempo/tempoTests/TimerEngineTests.swift",
+            "tempo/tempoTests/IntervalRunnerTests.swift"
+          ],
+          "why": "단위 테스트를 직접 작성",
+          "supports": ["native-ios"]
+        },
+        {
+          "anyOf": ["tempo/TempoWatch Watch App/ContentView.swift"],
+          "why": "watchOS 확장 — 멀티 타깃 구성",
+          "supports": ["native-ios"]
+        }
+      ],
+      "notes": "표본 중 유일한 iOS 네이티브입니다. Swift 저장소에는 manifest 가 없어(SPM/Xcode 프로젝트) manifest 할당량 2칸이 어떻게 쓰이는지 보는 사례이기도 합니다."
+    },
+    "nodejs-expressjs-api-rest-platzi": {
+      "tree": "nodejs-expressjs-api-rest-platzi",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/routes/v1/users.js",
+            "src/routes/v1/products.js",
+            "src/routes/v1/categories.js"
+          ],
+          "why": "REST 라우팅. 세 파일 구조가 같아 하나만 봐도 방식 판단 가능",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": [
+            "src/services/order.js",
+            "src/services/user.js",
+            "src/services/product.js",
+            "src/services/category.js"
+          ],
+          "why": "라우터와 분리된 비즈니스 로직 계층",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": [
+            "src/db/models/order.js",
+            "src/db/models/order-product.js",
+            "src/db/models/costumer.js",
+            "src/db/models/product.js",
+            "src/db/models/user.js",
+            "src/db/models/category.js"
+          ],
+          "why": "Sequelize 모델 정의 — 연관관계를 여기서 판단",
+          "supports": ["db-design"]
+        },
+        {
+          "anyOf": ["src/db/migrations/first.js"],
+          "why": "마이그레이션(5.7KB). 스키마를 직접 설계했다는 근거",
+          "supports": ["db-design"]
+        },
+        {
+          "anyOf": ["docker-compose.yml"],
+          "why": "Postgres·pgadmin 컨테이너 구성",
+          "supports": ["infra-devops"]
+        },
+        {
+          "anyOf": ["package.json"],
+          "why": "스택 식별(express, sequelize, joi)",
+          "supports": ["rest-api"]
+        }
+      ],
+      "notes": "강의(Platzi) 프로젝트. 부트캠프 수료생이 내놓는 결과물과 성격이 가깝습니다."
+    },
+    "interactive-portfolio-2026": {
+      "tree": "interactive-portfolio-2026",
+      "requirements": [
+        {
+          "anyOf": ["src/App.tsx"],
+          "why": "라우터 구성",
+          "supports": ["routing-ssr"]
+        },
+        {
+          "anyOf": ["src/pages/Contact.tsx"],
+          "why": "폼 처리와 제출. 이 저장소에서 form-validation 을 판단할 수 있는 유일한 파일",
+          "supports": ["form-validation"]
+        },
+        {
+          "anyOf": ["src/components/Navbar.tsx"],
+          "why": "가장 큰 상호작용 컴포넌트(9.7KB)",
+          "supports": ["component-ui"]
+        },
+        {
+          "anyOf": ["src/hooks/useTheme.tsx"],
+          "why": "직접 만든 상태 훅",
+          "supports": ["state-management"]
+        },
+        {
+          "anyOf": [
+            "src/pages/Home.tsx",
+            "src/pages/Projects.tsx",
+            "src/pages/About.tsx"
+          ],
+          "why": "페이지 구현. 셋 중 하나면 충분",
+          "supports": ["component-ui"]
+        },
+        {
+          "anyOf": ["package.json"],
+          "why": "스택 식별(vite, react-router, tailwind)",
+          "supports": ["component-ui"]
+        }
+      ],
+      "notes": "개인 포트폴리오 사이트. src/components/ui/{button,input,textarea}.tsx 는 383~459바이트짜리 shadcn 복사본이라 경로 점수는 높지만 근거 가치가 없습니다."
+    },
+    "scenic_hiking": {
+      "tree": "scenic_hiking",
+      "requirements": [
+        {
+          "anyOf": [
+            "app/src/main/java/com/kpit/scenichiking/ui/map/MapActivity.kt",
+            "app/src/main/java/com/kpit/scenichiking/ui/map/MapViewModel.kt"
+          ],
+          "why": "지도 화면 구현과 ViewModel",
+          "supports": ["native-android", "mobile-app"]
+        },
+        {
+          "anyOf": [
+            "app/src/main/java/com/kpit/scenichiking/util/location/LocationEngineLiveData.kt",
+            "app/src/main/java/com/kpit/scenichiking/util/location/NavigationRouteBuilder.kt"
+          ],
+          "why": "위치·경로 기능을 직접 다룬 코드",
+          "supports": ["device-api"]
+        },
+        {
+          "anyOf": [
+            "app/src/main/java/com/kpit/scenichiking/util/permission/AbstractPermissionDispatcher.kt",
+            "app/src/main/java/com/kpit/scenichiking/base/PermissionActivity.kt"
+          ],
+          "why": "런타임 권한 처리 구현",
+          "supports": ["device-api"]
+        },
+        {
+          "anyOf": [
+            "app/src/test/java/com/kpit/scenichiking/MapViewModelTest.kt",
+            "app/src/test/java/com/kpit/scenichiking/LocationEngineLiveDataTest.kt"
+          ],
+          "why": "테스트 작성 여부",
+          "supports": ["native-android"]
+        },
+        {
+          "anyOf": ["app/build.gradle.kts"],
+          "why": "Mapbox·Dagger 등 스택 식별",
+          "supports": ["native-android"]
+        }
+      ],
+      "notes": "Android 네이티브. di/module, util/ext 아래 200~900바이트짜리 보일러플레이트가 40개 넘습니다."
+    },
+    "custom-object-detection-using-python-ope": {
+      "tree": "custom-object-detection-using-python-ope",
+      "requirements": [
+        {
+          "anyOf": ["Custom Object Detection/main.py"],
+          "why": "유일한 구현 파일. 학습된 모델을 불러와 추론하는 코드",
+          "supports": ["model-serving"]
+        },
+        {
+          "anyOf": ["README.md"],
+          "why": "7KB. 여기서는 README 가 프로젝트 설명의 대부분",
+          "supports": ["model-serving"]
+        }
+      ],
+      "notes": "blob 4개짜리 저장소. 예산 8칸보다 작아서 '무엇을 고를까'가 아니라 '있는 걸 다 넣는가' 문제가 됩니다. keras_model.h5(2.4MB)는 제외돼야 정상입니다."
+    },
+    "etl-pipeline": {
+      "tree": "etl-pipeline",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/extract/get_players.py",
+            "src/extract/get_masteries.py"
+          ],
+          "why": "외부 API에서 데이터를 끌어오는 수집 코드",
+          "supports": ["etl", "data-pipeline-ai"]
+        },
+        {
+          "anyOf": ["src/extract/extraction_db_helper.py"],
+          "why": "적재 대상 DB 조작 계층(28KB)",
+          "supports": ["etl", "warehouse"]
+        },
+        {
+          "anyOf": ["src/extract/verify_integrity.py"],
+          "why": "수집 결과 무결성 검증 — 데이터 품질을 직접 다룬 근거",
+          "supports": ["data-quality"]
+        },
+        {
+          "anyOf": ["sandbox/transform_and_plot.py"],
+          "why": "변환과 시각화(99KB). 이 저장소에서 가장 큰 파일",
+          "supports": ["visualization", "sql-analytics"]
+        },
+        {
+          "anyOf": ["src/load/ingest_players.ipynb"],
+          "why": "적재 노트북 — 데이터 직무 저장소 특유의 형식",
+          "supports": ["data-pipeline-ai"]
+        },
+        {
+          "anyOf": ["src/extract/tests/test_multi_threading.py"],
+          "why": "멀티스레드 수집 테스트 — 동시 처리를 직접 다룸",
+          "supports": ["data-quality"]
+        }
+      ],
+      "notes": "ETL 파이프라인. 노트북(.ipynb)이 포함돼 있어 데이터 직무 저장소의 형식 다양성을 봅니다."
+    },
+    "lakehouse": {
+      "tree": "lakehouse",
+      "requirements": [
+        {
+          "anyOf": [
+            "reporting_platform/ingest/conform.py",
+            "reporting_platform/ingest/ingest_feed.py"
+          ],
+          "why": "수집·정규화 단계 구현",
+          "supports": ["etl", "data-pipeline-ai"]
+        },
+        {
+          "anyOf": ["dbt/macros/engine.sql"],
+          "why": "dbt 매크로(34KB) — 웨어하우스 모델링을 직접 작성",
+          "supports": ["warehouse", "sql-analytics"]
+        },
+        {
+          "anyOf": ["reporting_platform/retention/retention.py"],
+          "why": "리텐션 분석 로직(56KB)",
+          "supports": ["sql-analytics"]
+        },
+        {
+          "anyOf": [
+            "reporting_platform/ui/app.py",
+            "reporting_platform/ui/registry.py"
+          ],
+          "why": "리포팅 대시보드 UI",
+          "supports": ["visualization"]
+        },
+        {
+          "anyOf": ["tests/test_scd2_incremental.py", "tests/test_conform.py"],
+          "why": "SCD2 증분 적재 테스트 — 웨어하우스 기법을 실제로 구현했다는 근거",
+          "supports": ["warehouse", "data-quality"]
+        },
+        {
+          "anyOf": ["reporting_platform/ingest/sniff.py"],
+          "why": "스키마 추론(42KB)",
+          "supports": ["data-quality"]
+        }
+      ],
+      "notes": "로컬 레이크하우스 플랫폼. dbt·SCD2 같은 데이터 엔지니어링 기법이 실제로 들어 있어 warehouse·sql-analytics 근거가 됩니다."
+    },
+    "rpchat-backend": {
+      "tree": "rpchat",
+      "roleId": "backend",
+      "requirements": [
+        {
+          "anyOf": ["apps/server/src/routes/chat.ts"],
+          "why": "채팅 라우트(69KB). 이 저장소의 핵심이자 실시간 처리의 근거",
+          "supports": ["realtime", "rest-api"]
+        },
+        {
+          "anyOf": [
+            "apps/server/src/routes/conversations.ts",
+            "apps/server/src/routes/stories.ts",
+            "apps/server/src/routes/characters.ts"
+          ],
+          "why": "도메인별 라우트 — 하나만 봐도 방식 판단 가능",
+          "supports": ["rest-api", "crud"]
+        }
+      ],
+      "notes": "Fastify + SQLite 서버. 같은 저장소의 웹은 rpchat-frontend 로 따로 잽니다."
+    },
+    "rpchat-frontend": {
+      "tree": "rpchat",
+      "roleId": "frontend",
+      "requirements": [
+        {
+          "anyOf": ["apps/web/src/pages/ChatPage.tsx"],
+          "why": "실시간 대화 UI(40KB)",
+          "supports": ["realtime-ui"]
+        },
+        {
+          "anyOf": [
+            "apps/web/src/components/StoryEditor.tsx",
+            "apps/web/src/components/CharacterEditor.tsx"
+          ],
+          "why": "복잡한 편집기 컴포넌트",
+          "supports": ["component-ui", "form-validation"]
+        }
+      ],
+      "notes": "React 웹. bench/ 아래 테스트가 25~33KB 로 커서 소스와 경쟁합니다."
+    }
+  },
+  "catalogGaps": [
+    "backend 그룹에 인증·보안 항목이 없습니다 — JWT·OAuth 는 주니어 포트폴리오에 흔한데, auth-client(인증·인가 UI)는 frontend 전용입니다.",
+    "data-pipeline(backend)과 data-pipeline-ai(data-ai)의 라벨이 '데이터 파이프라인'으로 같습니다. 직무별로 다른 id 를 써야 해서 헷갈립니다.",
+    "data-ai 그룹에 스키마·DB 설계 항목이 없습니다 — warehouse 모델링을 하려면 필요한데 db-design 은 backend 전용입니다."
+  ]
+}

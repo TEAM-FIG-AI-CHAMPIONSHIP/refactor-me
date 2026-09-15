@@ -1,0 +1,574 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/Pedro-Iaki/league-specialization-etl",
+  "commitSha": "cafd2c618e61ca2491a4bd43614395c18e280603",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".agents/skills/neon-ai-gateway/SKILL.md",
+      "type": "blob",
+      "sha": "bac2f5483e7ea3c2647a011084b198cac68373e5",
+      "size": 20660
+    },
+    {
+      "path": ".agents/skills/neon-functions/SKILL.md",
+      "type": "blob",
+      "sha": "ec24b2e3f289b735deb0cd1860917e374703ac9f",
+      "size": 43679
+    },
+    {
+      "path": ".agents/skills/neon-functions/references/ai-sdk.md",
+      "type": "blob",
+      "sha": "2e317539f163ad2719394c06bf74421097357ef6",
+      "size": 6772
+    },
+    {
+      "path": ".agents/skills/neon-functions/references/mastra-studio.md",
+      "type": "blob",
+      "sha": "414a0773bc22c1e45d5d7c8c233c735095d8c415",
+      "size": 6355
+    },
+    {
+      "path": ".agents/skills/neon-functions/references/mcp.md",
+      "type": "blob",
+      "sha": "e31d3ada12516a44ebb69a28f8ae121854dc93cd",
+      "size": 9138
+    },
+    {
+      "path": ".agents/skills/neon-functions/references/sentry.md",
+      "type": "blob",
+      "sha": "6d8ab7a172004c743ca50fb4c4a22d8b66cbce30",
+      "size": 15424
+    },
+    {
+      "path": ".agents/skills/neon-functions/references/sse.md",
+      "type": "blob",
+      "sha": "3ab1b5a910e5108b08b10278240e6a33edd31fe4",
+      "size": 8310
+    },
+    {
+      "path": ".agents/skills/neon-object-storage/SKILL.md",
+      "type": "blob",
+      "sha": "d0c608d28d04fb2db574da438b5c66967658747a",
+      "size": 14164
+    },
+    {
+      "path": ".agents/skills/neon-postgres-branches/SKILL.md",
+      "type": "blob",
+      "sha": "38c1c827a30a45ce41907e338ba1addd18ceb775",
+      "size": 13704
+    },
+    {
+      "path": ".agents/skills/neon-postgres-egress-optimizer/SKILL.md",
+      "type": "blob",
+      "sha": "fc4284ad88f4cd7d3451d1fc38d50a82c6f3b345",
+      "size": 10258
+    },
+    {
+      "path": ".agents/skills/neon-postgres/SKILL.md",
+      "type": "blob",
+      "sha": "2c30c9fa8a892b6c141c62a5e78de89171cf4c23",
+      "size": 16545
+    },
+    {
+      "path": ".agents/skills/neon-postgres/references/full-text-search.md",
+      "type": "blob",
+      "sha": "9f90b7f55a7107b690cdabc957cb33ceea608a1f",
+      "size": 3901
+    },
+    {
+      "path": ".agents/skills/neon-postgres/references/hybrid-search.md",
+      "type": "blob",
+      "sha": "309bd343daf02d40120375324d90d97456d6f0cd",
+      "size": 4451
+    },
+    {
+      "path": ".agents/skills/neon-postgres/references/vector-search.md",
+      "type": "blob",
+      "sha": "813f06739ebd51c925102e54b8c05dc9dd7e9919",
+      "size": 6244
+    },
+    {
+      "path": ".agents/skills/neon/SKILL.md",
+      "type": "blob",
+      "sha": "aa74ef693661d44149c8b0f987ff31c4d47ecb4c",
+      "size": 32773
+    },
+    {
+      "path": ".agents/skills/neon/references/claimable-neon.md",
+      "type": "blob",
+      "sha": "d0f8df76c714cd34b3609aa98552c658b3ebca4d",
+      "size": 7788
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "fc32764f8481b4537f9290bf4e7372b7aae3567e",
+      "size": 4768
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "6409b1e2ace056b78ee115e3ea763409d978e819",
+      "size": 1067
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "c2649d800b9ec3c138b10e761f98c1b05db69eb9",
+      "size": 10997
+    },
+    {
+      "path": "config/DATABRICKS_CONFIG.env.example",
+      "type": "blob",
+      "sha": "316feaaf654a52d89157c06c26a91234ea4ec881",
+      "size": 23
+    },
+    {
+      "path": "config/EXTRACTION_CONFIG.env.example",
+      "type": "blob",
+      "sha": "0a0a34af6ac3b8a256a010364edfd120e403fb63",
+      "size": 225
+    },
+    {
+      "path": "extraction_layer.drawio",
+      "type": "blob",
+      "sha": "95e5ea29e2a58fc8136822b28687235939c3ad05",
+      "size": 24841
+    },
+    {
+      "path": "league_pipeline/.gitignore",
+      "type": "blob",
+      "sha": "550ad2be4cd077b8cc1d4ae7a4c3e84f258796f1",
+      "size": 34
+    },
+    {
+      "path": "league_pipeline/analyses/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "league_pipeline/dbt_project.yml",
+      "type": "blob",
+      "sha": "3cb911aeb913c9f0c1575acfa72a58d3466a9482",
+      "size": 534
+    },
+    {
+      "path": "league_pipeline/macros/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "league_pipeline/macros/get_custom_schema.sql",
+      "type": "blob",
+      "sha": "9490247cf6c3c744835311d6d31ce6c0b894fc85",
+      "size": 268
+    },
+    {
+      "path": "league_pipeline/models/bronze/bronze_masteries.sql",
+      "type": "blob",
+      "sha": "ac227c9514dd13f5af66afac5d2e93c7b051221a",
+      "size": 674
+    },
+    {
+      "path": "league_pipeline/models/bronze/bronze_players.sql",
+      "type": "blob",
+      "sha": "2db044cca83f866b6549495f95617e13555f2eeb",
+      "size": 725
+    },
+    {
+      "path": "league_pipeline/models/bronze/schema.yml",
+      "type": "blob",
+      "sha": "3408dc91219d7fdf90706456ea694e4704955ce0",
+      "size": 1805
+    },
+    {
+      "path": "league_pipeline/models/gold/dim_players_pool_profile_lifetime.sql",
+      "type": "blob",
+      "sha": "70740262aa2626101991fa9491be6c43bbe1443b",
+      "size": 4384
+    },
+    {
+      "path": "league_pipeline/models/gold/fct_players_champion_delta.sql",
+      "type": "blob",
+      "sha": "adc4ab20049babf94cb48ba8bf10d1846711f294",
+      "size": 429
+    },
+    {
+      "path": "league_pipeline/models/gold/schema.yml",
+      "type": "blob",
+      "sha": "7ba7fa3b4b54c9dcce8c77cc72c7a7fa4be8e310",
+      "size": 380
+    },
+    {
+      "path": "league_pipeline/models/silver/dim_champions.sql",
+      "type": "blob",
+      "sha": "69ee8ba2fc5efc00822eef48384d43b89fbdd479",
+      "size": 496
+    },
+    {
+      "path": "league_pipeline/models/silver/masteries/fct_masteries_current.sql",
+      "type": "blob",
+      "sha": "a5ed338427ee2ffafb31344ef386cf5ede75380c",
+      "size": 145
+    },
+    {
+      "path": "league_pipeline/models/silver/masteries/fct_masteries_history.sql",
+      "type": "blob",
+      "sha": "503b1fc712b6bf0b99bb214912946cf11b4546e3",
+      "size": 1480
+    },
+    {
+      "path": "league_pipeline/models/silver/masteries/fct_masteries_periods.sql",
+      "type": "blob",
+      "sha": "2711ea2f5663ebde6e7bd9f9bde0c0ece3073a1e",
+      "size": 201
+    },
+    {
+      "path": "league_pipeline/models/silver/players/dim_players_current.sql",
+      "type": "blob",
+      "sha": "4674c572b6c87bf676b8c610bb9b507acbd72eb7",
+      "size": 143
+    },
+    {
+      "path": "league_pipeline/models/silver/players/dim_players_history.sql",
+      "type": "blob",
+      "sha": "be7ccb64bc7c91f12ca954960e82a6062023bfe8",
+      "size": 1983
+    },
+    {
+      "path": "league_pipeline/models/silver/players/dim_players_periods.sql",
+      "type": "blob",
+      "sha": "a746ac8fabb49b6ef875cd24f74b791c38c124e6",
+      "size": 185
+    },
+    {
+      "path": "league_pipeline/models/silver/schema.yml",
+      "type": "blob",
+      "sha": "5c35aabf2c3939a8f76fb519ce6fe416ec2b0e5f",
+      "size": 489
+    },
+    {
+      "path": "league_pipeline/models/staging/sources.yml",
+      "type": "blob",
+      "sha": "4d64a31f3186a9ad28fdcd9719a343f486259472",
+      "size": 378
+    },
+    {
+      "path": "league_pipeline/package-lock.yml",
+      "type": "blob",
+      "sha": "f6e6d52a408cb313d2cae8ee5dcdde222492553e",
+      "size": 133
+    },
+    {
+      "path": "league_pipeline/packages.yml",
+      "type": "blob",
+      "sha": "05f1d6dd1819eb9b7e8ef5dd0259a5b4fed5435f",
+      "size": 152
+    },
+    {
+      "path": "league_pipeline/profiles_sample.yml",
+      "type": "blob",
+      "sha": "2be84442129335fa41b4e727612727f831fe8d9c",
+      "size": 481
+    },
+    {
+      "path": "league_pipeline/seeds/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "league_pipeline/snapshots/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "league_pipeline/tests/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "neon.ts",
+      "type": "blob",
+      "sha": "22b8e2046e45395037ac9c58b63eeee4ffd9c4f6",
+      "size": 550
+    },
+    {
+      "path": "package-lock.json",
+      "type": "blob",
+      "sha": "0c69c4cc22fe5496e49e12759c6751a330a60493",
+      "size": 16461
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "91d196252a06acb65c8d1fdea236ee6f217b3009",
+      "size": 84
+    },
+    {
+      "path": "pyproject.toml",
+      "type": "blob",
+      "sha": "421238b825bb1eb3604928ed5b308e8002790c88",
+      "size": 75
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "c6a22facd062577f9ca4a8e16b7d9d4182129783",
+      "size": 3872
+    },
+    {
+      "path": "sandbox/get_champion_positions.py",
+      "type": "blob",
+      "sha": "2d171e9450b4cefeaf9a8455260bc74c0ac03077",
+      "size": 4060
+    },
+    {
+      "path": "sandbox/get_clean_data.py",
+      "type": "blob",
+      "sha": "94ef954bf4ad6a04b302345fa2ce0b2cf752021a",
+      "size": 5327
+    },
+    {
+      "path": "sandbox/transform_and_plot.py",
+      "type": "blob",
+      "sha": "29740da885a6a5d4e196ce341fa49e58779d1d52",
+      "size": 99872
+    },
+    {
+      "path": "skills-lock.json",
+      "type": "blob",
+      "sha": "7a0a0a48f2a61023c1f8b1cefd7f0e9ae823ae5b",
+      "size": 1811
+    },
+    {
+      "path": "src/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/extract/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/extract/api_client.py",
+      "type": "blob",
+      "sha": "e04668f631f37d8875311aadd1bd9076ac939cf8",
+      "size": 5022
+    },
+    {
+      "path": "src/extract/api_client_protocol.py",
+      "type": "blob",
+      "sha": "0f8c67a0f7a5c68e0b6a725270baed0e5f7fdf6e",
+      "size": 145
+    },
+    {
+      "path": "src/extract/compact_parquets.py",
+      "type": "blob",
+      "sha": "f75993515b86c3f21c2eb79b50a755d14bdbc932",
+      "size": 5827
+    },
+    {
+      "path": "src/extract/extraction_db_helper.py",
+      "type": "blob",
+      "sha": "cc752f7c2d6b23dc498ad21a6d3845405041c38d",
+      "size": 27992
+    },
+    {
+      "path": "src/extract/extraction_schemas.sql",
+      "type": "blob",
+      "sha": "e8cd8524b9db6c71f6ea1199d807d34efff0cf04",
+      "size": 4182
+    },
+    {
+      "path": "src/extract/get_champions.py",
+      "type": "blob",
+      "sha": "9497c58ec6f114ad3078b93408a8b6e76cba1547",
+      "size": 4221
+    },
+    {
+      "path": "src/extract/get_masteries.py",
+      "type": "blob",
+      "sha": "55801e378f932206ec79cb5b3cfb3843bcb50408",
+      "size": 6211
+    },
+    {
+      "path": "src/extract/get_players.py",
+      "type": "blob",
+      "sha": "28f5307d1c5aaaa41d8b904021bac6a0bc7ba6b3",
+      "size": 8901
+    },
+    {
+      "path": "src/extract/init_extraction_db.py",
+      "type": "blob",
+      "sha": "48c60ee451dd5766dbe261a76a8109a60469d611",
+      "size": 1918
+    },
+    {
+      "path": "src/extract/output_helper.py",
+      "type": "blob",
+      "sha": "75d88f4c6cbc0c49de41e0356b14ca44b8a72326",
+      "size": 600
+    },
+    {
+      "path": "src/extract/reset_extraction_state.py",
+      "type": "blob",
+      "sha": "2f8a99a3d8d7fbab051f3d25b9fd9b0edc290134",
+      "size": 232
+    },
+    {
+      "path": "src/extract/run_pipeline.py",
+      "type": "blob",
+      "sha": "0356a5600a1f6983be13c2a9dc9797fed7b58f04",
+      "size": 4918
+    },
+    {
+      "path": "src/extract/tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/extract/tests/conftest.py",
+      "type": "blob",
+      "sha": "3a0e38b89b3ea64f005ccb7840abc44f1b76b6e6",
+      "size": 3245
+    },
+    {
+      "path": "src/extract/tests/t_utilities.py",
+      "type": "blob",
+      "sha": "f0861e40a4a498b4f0649eef97de50d9e4842577",
+      "size": 17345
+    },
+    {
+      "path": "src/extract/tests/test_cleanup_behavior.py",
+      "type": "blob",
+      "sha": "bae7cffbdb521b0b93b0a7c369a9e96c699c7b16",
+      "size": 5658
+    },
+    {
+      "path": "src/extract/tests/test_db_operators.py",
+      "type": "blob",
+      "sha": "2c405de637f2c8b72721834b31d7fdcd9db659b4",
+      "size": 11827
+    },
+    {
+      "path": "src/extract/tests/test_env_variables.py",
+      "type": "blob",
+      "sha": "504521cf28e6810bdd8ffe51a6bd8359f9d32f79",
+      "size": 3426
+    },
+    {
+      "path": "src/extract/tests/test_file_naming_partitioning.py",
+      "type": "blob",
+      "sha": "a17d51efe33141d7536a4c803ee4d4be78ba255d",
+      "size": 2644
+    },
+    {
+      "path": "src/extract/tests/test_file_outputs.py",
+      "type": "blob",
+      "sha": "91be95dd125a23372fc1c3931c5b0d9eb649040a",
+      "size": 10337
+    },
+    {
+      "path": "src/extract/tests/test_global_paths.py",
+      "type": "blob",
+      "sha": "ed2845a30998f49489329323c8adc5fb39472070",
+      "size": 2299
+    },
+    {
+      "path": "src/extract/tests/test_multi_threading.py",
+      "type": "blob",
+      "sha": "1b3a06a23afde1c44c2982ff8f5694f8049fc80d",
+      "size": 8309
+    },
+    {
+      "path": "src/extract/tests/test_players_division_paging.py",
+      "type": "blob",
+      "sha": "85e2d05fe8e7a1ebfac2d5bc07fbc20b441f6911",
+      "size": 6712
+    },
+    {
+      "path": "src/extract/tests/test_verification_check.py",
+      "type": "blob",
+      "sha": "006d43c7679d0608f04cec65e3237d7c31c6b797",
+      "size": 6592
+    },
+    {
+      "path": "src/extract/verify_integrity.py",
+      "type": "blob",
+      "sha": "d29f224ccf66665b9d283697299df4b797053c7b",
+      "size": 16635
+    },
+    {
+      "path": "src/load/databricks_helper.py",
+      "type": "blob",
+      "sha": "d1e004f646630cf60fcefd50cd7353a828fc1200",
+      "size": 2597
+    },
+    {
+      "path": "src/load/ingest_players.ipynb",
+      "type": "blob",
+      "sha": "9eaa42b65f3221ea4980309482b1b283f5a0c28c",
+      "size": 6435
+    },
+    {
+      "path": "src/load/load_champions_to_databricks.py",
+      "type": "blob",
+      "sha": "eaae0cd48971993e4de7d83adad827b95c17fa4f",
+      "size": 1524
+    },
+    {
+      "path": "src/load/load_compacted_to_databricks.py",
+      "type": "blob",
+      "sha": "7d4ad7a2e2bb8ea68035226966cbacc4b56741a2",
+      "size": 2882
+    },
+    {
+      "path": "src/load/player_registry.py",
+      "type": "blob",
+      "sha": "eb15f85e11d3ead5df6c920019c53d74f499d2cd",
+      "size": 3510
+    },
+    {
+      "path": "src/load/player_registry_schema.sql",
+      "type": "blob",
+      "sha": "ce38d903e55772db184ac2234570f69361b656b6",
+      "size": 247
+    },
+    {
+      "path": "src/load/tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/load/tests/conftest.py",
+      "type": "blob",
+      "sha": "68be7403dcc4e83bf2531c976ca6cf3c6d6c2b79",
+      "size": 224
+    },
+    {
+      "path": "src/load/tests/test_player_registry.py",
+      "type": "blob",
+      "sha": "4b3729a9e955bceda6885ccb51650bb570ff0a13",
+      "size": 2027
+    },
+    {
+      "path": "src/pydantic_models.py",
+      "type": "blob",
+      "sha": "987b6add48613e60d17d7c2503cdb8f51fc3110e",
+      "size": 1384
+    }
+  ]
+}
