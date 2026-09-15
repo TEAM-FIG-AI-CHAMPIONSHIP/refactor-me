@@ -533,6 +533,152 @@
         }
       ],
       "notes": "React 웹. bench/ 아래 테스트가 25~33KB 로 커서 소스와 경쟁합니다."
+    },
+    "notification-system": {
+      "tree": "notification-system",
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchClaimService.java",
+            "src/main/java/liveklass/notification/domain/notification/repository/NotificationDispatchClaimRepositoryImpl.java"
+          ],
+          "why": "여러 워커가 같은 알림을 중복 발송하지 않도록 선점(claim)하는 구현 — 동시성 제어의 직접 근거",
+          "supports": ["concurrency"]
+        },
+        {
+          "anyOf": [
+            "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchWorker.java",
+            "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchScheduler.java"
+          ],
+          "why": "큐에서 꺼내 보내는 워커와 스케줄러 — 비동기 발송 구조",
+          "supports": ["messaging-queue"]
+        },
+        {
+          "anyOf": [
+            "src/main/java/liveklass/notification/domain/notification/service/NotificationService.java",
+            "src/main/java/liveklass/notification/domain/notification/service/NotificationCreationService.java"
+          ],
+          "why": "알림 도메인 서비스 계층",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": [
+            "src/main/java/liveklass/notification/domain/notification/controller/NotificationController.java"
+          ],
+          "why": "REST 엔드포인트",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": [
+            "src/main/java/liveklass/notification/domain/notification/entity/Notification.java"
+          ],
+          "why": "상태 전이를 담은 엔티티(7.5KB)",
+          "supports": ["db-design"]
+        },
+        {
+          "anyOf": [
+            "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationStuckRecoveryWorker.java",
+            "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationStuckRecoveryService.java"
+          ],
+          "why": "멈춘 발송을 되살리는 복구 워커 — 운영 중 문제를 직접 다룬 근거",
+          "supports": ["monitoring"]
+        },
+        {
+          "anyOf": [
+            "src/test/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchWorkerTest.java"
+          ],
+          "why": "발송 워커 테스트(7.3KB)",
+          "supports": ["messaging-queue"]
+        }
+      ],
+      "notes": "팀원(DaeunSon)의 채용 과제 저장소. dispatch/claim 구조라 동시성·메시징 큐의 실제 근거가 있습니다. 테스트가 소스보다 큽니다."
+    },
+    "trafficlens": {
+      "tree": "trafficlens",
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": ["model/layers.py", "model/models.py"],
+          "why": "모델 구조를 직접 정의(11KB)",
+          "supports": ["ml-training"]
+        },
+        {
+          "anyOf": ["run_model.py"],
+          "why": "학습·평가 실행부",
+          "supports": ["ml-training", "experiment"]
+        },
+        {
+          "anyOf": ["ipynb/analyze.ipynb"],
+          "why": "분석 노트북 — 데이터 직무 저장소 특유의 형식",
+          "supports": ["visualization"]
+        },
+        {
+          "anyOf": ["script/dataloader.py"],
+          "why": "데이터 적재",
+          "supports": ["etl"]
+        },
+        {
+          "anyOf": ["script/earlystopping.py", "script/opt.py"],
+          "why": "학습 최적화·조기 종료 — 실험 설정을 직접 다룸",
+          "supports": ["experiment"]
+        }
+      ],
+      "notes": "팀원(DaeunSon)의 교통사고 분석 팀프로젝트. blob 11개짜리 작은 저장소이고 노트북이 섞여 있습니다."
+    },
+    "rust-wasm-api": {
+      "tree": "rust-wasm-api",
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": ["src/db.rs"],
+          "why": "DB 접근 계층(13KB) — 이 저장소에서 가장 큰 구현",
+          "supports": ["db-design"]
+        },
+        {
+          "anyOf": ["src/lib.rs"],
+          "why": "Worker 진입점과 라우팅",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": ["src/domain.rs"],
+          "why": "도메인 규칙",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": ["migrations/0001_init.sql"],
+          "why": "스키마 정의",
+          "supports": ["db-design"]
+        }
+      ],
+      "notes": "표본 중 유일한 Rust 저장소(Cloudflare Worker). 매니페스트가 Cargo.toml 이고 파일 수가 적습니다."
+    },
+    "django-board": {
+      "tree": "django-board",
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": ["polls/views.py"],
+          "why": "게시판 동작 구현 — 이 저장소의 본체",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": ["polls/models.py"],
+          "why": "모델 정의",
+          "supports": ["db-design"]
+        },
+        {
+          "anyOf": ["board/urls.py", "polls/urls.py"],
+          "why": "URL 라우팅",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": ["polls/forms.py"],
+          "why": "폼 정의",
+          "supports": ["crud"]
+        }
+      ],
+      "notes": "입문 단계 Django 게시판. db.sqlite3 와 __pycache__ 가 커밋돼 있고 0바이트 __init__.py 가 여러 개라, 제외 규칙의 시험대입니다."
     }
   },
   "catalogGaps": [

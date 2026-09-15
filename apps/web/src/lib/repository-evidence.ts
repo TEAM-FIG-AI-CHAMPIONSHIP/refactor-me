@@ -19,6 +19,7 @@ export type EvidenceExclusionReason =
   | "not_a_file"
   | "unsafe_path"
   | "oversized"
+  | "empty"
   | "sensitive_path"
   | "generated_or_binary"
   | "unsupported_file_type";
@@ -59,7 +60,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 3;
+export const EVIDENCE_SELECTION_VERSION = 4;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -189,9 +190,11 @@ const ROLE_SIGNALS: Record<string, readonly string[]> = {
   backend: [
     "api",
     "controller",
+    "entity",
     "handler",
     "middleware",
     "migration",
+    "model",
     "queue",
     "repository",
     "route",
@@ -389,6 +392,9 @@ export function evidenceExclusionReason(
   if (file.type !== "blob") return "not_a_file";
   if (!isSafePath(file.path)) return "unsafe_path";
   if ((file.size ?? 0) > limits.maxFileBytes) return "oversized";
+  // 빈 파일은 근거가 될 수 없습니다. Python 의 `__init__.py` 처럼 0바이트로 존재만
+  // 하는 파일이 예산 한 칸을 가져가고 있었습니다.
+  if (file.size === 0) return "empty";
   if (isSensitivePath(file.path)) return "sensitive_path";
   if (isGeneratedOrBinaryPath(file.path)) return "generated_or_binary";
   if (!kindOf(file.path)) return "unsupported_file_type";
