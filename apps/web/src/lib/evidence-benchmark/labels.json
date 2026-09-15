@@ -1,8 +1,8 @@
 {
-  "labelVersion": 2,
+  "labelVersion": 3,
   "labeledAt": "2026-09-15",
-  "method": "저장소 파일 트리를 사람이 읽고, '이 사람이 무엇을 해 봤는지 판단하려면 반드시 봐야 하는 파일'을 요구사항 단위로 적었습니다. 서로 바꿔 봐도 같은 판단이 나오는 파일들(라우터 3개, 모델 4개 같은)은 anyOf 한 묶음으로 두고, 그중 하나만 뽑혀도 충족으로 셉니다. supports 는 그 파일이 근거가 되는 data/experience.json 의 경험 id 입니다 — 표본 전체가 경험 46개를 얼마나 덮는지 재는 데 씁니다. 팀 검토 전이라 이 라벨 자체가 확정은 아닙니다.",
-  "sampleSelection": "표본은 '현실적인 저장소'가 아니라 '경험 id 공간을 넓게 덮는 저장소'로 고릅니다. 최종 추천이 맞으려면 저장소→근거→경험 id 연결이 4개 직무 전부에서 되어야 하고, 그러려면 표본이 그 공간을 덮어야 합니다. 부트캠프 팀 프로젝트(우테코)를 중심에 두고, 극단적으로 작은 저장소와 iOS 네이티브처럼 빠지기 쉬운 유형을 일부러 넣었습니다. 모노레포는 roleId 를 바꿔 여러 번 재고 트리는 한 번만 저장합니다.",
+  "method": "저장소 파일 트리를 사람이 읽고, '이 사람이 무엇을 해 봤는지 판단하려면 반드시 봐야 하는 파일'을 요구사항 단위로 적었습니다. 서로 바꿔 봐도 같은 판단이 나오는 파일들(라우터 3개, 모델 4개 같은)은 anyOf 한 묶음으로 두고, 그중 하나만 뽑혀도 충족으로 셉니다. shows 는 그 파일이 보여주는 것을 도구 이름 없이 행동으로 적은 자유 서술입니다 — 여기 모인 서술이 경험 카탈로그 초안의 재료가 됩니다. 팀 검토 전이라 이 라벨 자체가 확정은 아닙니다.",
+  "sampleSelection": "표본은 '현실적인 저장소'가 아니라 '직무와 저장소 유형을 넓게 덮는 저장소'로 고릅니다. 최종 추천이 맞으려면 저장소→근거→경험 연결이 4개 직무 전부에서 되어야 하고, 그러려면 표본이 그 공간을 덮어야 합니다. 부트캠프 팀 프로젝트(우테코)를 중심에 두고, 극단적으로 작은 저장소와 iOS 네이티브처럼 빠지기 쉬운 유형을 일부러 넣었습니다. 모노레포는 roleId 를 바꿔 여러 번 재고 트리는 한 번만 저장합니다.",
   "samples": {
     "chongchong-backend": {
       "tree": "chongchong",
@@ -16,7 +16,9 @@
             "backend/src/main/java/withoutc/chongchong/notice/service/NoticeService.java"
           ],
           "why": "도메인 서비스 계층(9~10KB). 무엇을 구현했는지가 여기 있음",
-          "supports": ["crud"]
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -25,12 +27,18 @@
             "backend/src/main/java/withoutc/chongchong/assignment/controller/AssignmentController.java"
           ],
           "why": "REST 엔드포인트 정의",
-          "supports": ["rest-api"]
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         },
         {
-          "anyOf": ["backend/src/main/resources/db/migration/V1__baseline.sql"],
+          "anyOf": [
+            "backend/src/main/resources/db/migration/V1__baseline.sql"
+          ],
           "why": "Flyway 마이그레이션(7.6KB). 스키마를 직접 설계했다는 가장 강한 근거",
-          "supports": ["db-design"]
+          "shows": [
+            "데이터 스키마를 직접 설계하고 바꿔 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -38,14 +46,19 @@
             "backend/src/main/java/withoutc/chongchong/auth/config/SecurityConfig.java"
           ],
           "why": "JWT 발급·검증과 시큐리티 설정 — 카카오 소셜 로그인을 직접 붙임",
-          "supports": ["rest-api"]
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다",
+            "외부 서비스 계정으로 로그인하게 연동해 봤다"
+          ]
         },
         {
           "anyOf": [
             "backend/src/main/java/withoutc/chongchong/global/exception/handler/GlobalExceptionHandler.java"
           ],
           "why": "공통 예외 처리 설계",
-          "supports": ["rest-api"]
+          "shows": [
+            "실패와 예외를 한 곳에서 처리하는 규약을 만들어 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -54,12 +67,16 @@
             "appspec.yml"
           ],
           "why": "AWS CodeDeploy 기반 배포 구성",
-          "supports": ["infra-devops", "cloud-infra"]
+          "shows": [
+            "배포를 자동으로 굴러가게 구성해 봤다"
+          ]
         },
         {
-          "anyOf": ["backend/build.gradle"],
+          "anyOf": [
+            "backend/build.gradle"
+          ],
           "why": "스택 식별(Spring Boot, JPA, Flyway)",
-          "supports": ["crud"]
+          "shows": []
         }
       ],
       "notes": "우테코 팀 프로젝트. backend/frontend/app 세 덩어리가 한 저장소에 있어 roleId 별로 세 번 잽니다."
@@ -70,9 +87,13 @@
       "roleId": "frontend",
       "requirements": [
         {
-          "anyOf": ["frontend/src/features/landing/App.tsx"],
+          "anyOf": [
+            "frontend/src/features/landing/App.tsx"
+          ],
           "why": "가장 큰 화면 구현(27KB)",
-          "supports": ["component-ui"]
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -80,7 +101,9 @@
             "frontend/src/features/landing/components/FeatureScreen.tsx"
           ],
           "why": "기능 단위 컴포넌트 구현",
-          "supports": ["component-ui"]
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -88,7 +111,9 @@
             "frontend/src/features/assignment/components/AssignmentSubmissionForm.tsx"
           ],
           "why": "과제 제출 폼 — 입력 검증과 제출 처리를 직접 구현",
-          "supports": ["form-validation"]
+          "shows": [
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -96,7 +121,9 @@
             "frontend/src/features/study/mocks/handlers.ts"
           ],
           "why": "MSW 로 API 계약을 모킹 — 테스트 환경을 직접 구성",
-          "supports": ["testing-fe"]
+          "shows": [
+            "서버 없이 API 응답을 흉내 내 개발·테스트 환경을 만들어 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -104,7 +131,9 @@
             "frontend/src/features/member/components/tests/MemberListContent.test.tsx"
           ],
           "why": "컴포넌트 테스트를 직접 작성",
-          "supports": ["testing-fe"]
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -112,17 +141,25 @@
             "frontend/src/shared/ui/date-time-picker/dateTimePicker.styles.ts"
           ],
           "why": "공통 스타일·디자인 토큰 정의",
-          "supports": ["design-system"]
+          "shows": [
+            "색·간격 같은 시각 규칙을 공통으로 묶어 봤다"
+          ]
         },
         {
-          "anyOf": ["frontend/src/shared/api/error.test.ts"],
+          "anyOf": [
+            "frontend/src/shared/api/error.test.ts"
+          ],
           "why": "API 에러 처리 규약",
-          "supports": ["state-management"]
+          "shows": [
+            "실패와 예외를 한 곳에서 처리하는 규약을 만들어 봤다"
+          ]
         },
         {
-          "anyOf": ["frontend/package.json"],
+          "anyOf": [
+            "frontend/package.json"
+          ],
           "why": "스택 식별",
-          "supports": ["component-ui"]
+          "shows": []
         }
       ],
       "notes": "frontend/src 에서 가장 큰 파일들은 전부 폰트·SVG 에셋(최대 2MB)입니다. 제외 규칙이 제 역할을 하는지 보는 시험대입니다. 폼 요구사항은 v2 측정 뒤에 더했습니다 — 수집기가 고른 파일이 실제로 좋은 근거인데 정답지에 빠져 있어 낭비로 세고 있었습니다."
@@ -138,12 +175,19 @@
             "app/src/features/notices/ReminderSheet.tsx"
           ],
           "why": "알림 화면과 리마인더 — 푸시 알림을 붙인 근거",
-          "supports": ["push-noti"]
+          "shows": [
+            "알림을 보내고 받는 것을 붙여 봤다"
+          ]
         },
         {
-          "anyOf": ["app/src/app/login.tsx", "app/src/app/account.tsx"],
+          "anyOf": [
+            "app/src/app/login.tsx",
+            "app/src/app/account.tsx"
+          ],
           "why": "로그인·계정 화면 — 모바일 인증 흐름",
-          "supports": ["mobile-auth"]
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -152,17 +196,29 @@
             "app/src/app/studies.tsx"
           ],
           "why": "Expo Router 기반 화면 구성",
-          "supports": ["cross-platform"]
+          "shows": [
+            "화면 간 이동 규칙을 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["app/src/features/entry/EntryProvider.tsx"],
+          "anyOf": [
+            "app/src/features/entry/EntryProvider.tsx"
+          ],
           "why": "앱 전역 상태 제공",
-          "supports": ["cross-platform"]
+          "shows": [
+            "여러 화면이 함께 쓰는 상태를 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["app/package.json", "app/app.json"],
+          "anyOf": [
+            "app/package.json",
+            "app/app.json"
+          ],
           "why": "Expo 설정과 스택 식별",
-          "supports": ["cross-platform", "store-release"]
+          "shows": [
+            "앱을 스토어에 올릴 수 있게 구성해 봤다",
+            "여러 기기 유형에서 도는 앱을 하나의 코드로 만들어 봤다"
+          ]
         }
       ],
       "notes": "React Native(Expo) 앱. mobile 직무인데 파일이 전부 .tsx 라, 직무 신호가 확장자가 아니라 경로로 작동하는지 봅니다."
@@ -178,7 +234,9 @@
             "backend/sokdak/src/main/java/com/wooteco/sokdak/comment/service/CommentService.java"
           ],
           "why": "게시글·댓글 도메인 서비스",
-          "supports": ["crud"]
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -186,7 +244,9 @@
             "backend/sokdak/src/main/java/com/wooteco/sokdak/board/controller/BoardController.java"
           ],
           "why": "REST 엔드포인트",
-          "supports": ["rest-api"]
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -194,14 +254,18 @@
             "backend/sokdak/src/main/java/com/wooteco/sokdak/post/repository/PostRepository.java"
           ],
           "why": "해시태그 기반 조회 — 검색 기능을 직접 구현",
-          "supports": ["search"]
+          "shows": [
+            "조건으로 찾아 주는 기능을 만들어 봤다"
+          ]
         },
         {
           "anyOf": [
             "backend/sokdak/src/main/java/com/wooteco/sokdak/notification/service/NotificationService.java"
           ],
           "why": "알림 도메인",
-          "supports": ["crud"]
+          "shows": [
+            "알림을 보내고 받는 것을 붙여 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -209,7 +273,9 @@
             "backend/sokdak/src/test/java/com/wooteco/sokdak/post/service/PostServiceTest.java"
           ],
           "why": "인수 테스트를 직접 작성 — 우테코 특유의 테스트 문화",
-          "supports": ["rest-api"]
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         }
       ],
       "notes": "이 저장소에서 가장 큰 파일은 전부 테스트(24KB)입니다. '크면 중요하다'는 단순한 크기 규칙을 넣으면 테스트만 뽑히게 되는 적대적 사례입니다."
@@ -225,17 +291,27 @@
             "tempo/tempo/Views/TimerView.swift"
           ],
           "why": "SwiftUI 화면 구현(15~20KB)",
-          "supports": ["native-ios"]
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
         },
         {
-          "anyOf": ["tempo/tempo/Timing/IntervalRunner.swift"],
+          "anyOf": [
+            "tempo/tempo/Timing/IntervalRunner.swift"
+          ],
           "why": "타이머 엔진 — 정확한 시간 처리를 직접 구현",
-          "supports": ["native-ios", "mobile-perf"]
+          "shows": [
+            "정확한 시간·타이밍 처리를 직접 구현해 봤다"
+          ]
         },
         {
-          "anyOf": ["tempo/tempo/Data/SoundRecorder.swift"],
+          "anyOf": [
+            "tempo/tempo/Data/SoundRecorder.swift"
+          ],
           "why": "오디오 녹음 — 디바이스 API 를 직접 다룸",
-          "supports": ["device-api"]
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -243,12 +319,18 @@
             "tempo/tempoTests/IntervalRunnerTests.swift"
           ],
           "why": "단위 테스트를 직접 작성",
-          "supports": ["native-ios"]
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         },
         {
-          "anyOf": ["tempo/TempoWatch Watch App/ContentView.swift"],
+          "anyOf": [
+            "tempo/TempoWatch Watch App/ContentView.swift"
+          ],
           "why": "watchOS 확장 — 멀티 타깃 구성",
-          "supports": ["native-ios"]
+          "shows": [
+            "같은 앱을 여러 기기 폼팩터로 확장해 봤다"
+          ]
         }
       ],
       "notes": "표본 중 유일한 iOS 네이티브입니다. Swift 저장소에는 manifest 가 없어(SPM/Xcode 프로젝트) manifest 할당량 2칸이 어떻게 쓰이는지 보는 사례이기도 합니다."
@@ -264,7 +346,9 @@
             "src/routes/v1/categories.js"
           ],
           "why": "REST 라우팅. 세 파일 구조가 같아 하나만 봐도 방식 판단 가능",
-          "supports": ["rest-api"]
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -274,7 +358,9 @@
             "src/services/category.js"
           ],
           "why": "라우터와 분리된 비즈니스 로직 계층",
-          "supports": ["crud"]
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -286,22 +372,34 @@
             "src/db/models/category.js"
           ],
           "why": "Sequelize 모델 정의 — 연관관계를 여기서 판단",
-          "supports": ["db-design"]
+          "shows": [
+            "데이터 사이의 관계를 모델로 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["src/db/migrations/first.js"],
+          "anyOf": [
+            "src/db/migrations/first.js"
+          ],
           "why": "마이그레이션(5.7KB). 스키마를 직접 설계했다는 근거",
-          "supports": ["db-design"]
+          "shows": [
+            "데이터 스키마를 직접 설계하고 바꿔 봤다"
+          ]
         },
         {
-          "anyOf": ["docker-compose.yml"],
+          "anyOf": [
+            "docker-compose.yml"
+          ],
           "why": "Postgres·pgadmin 컨테이너 구성",
-          "supports": ["infra-devops"]
+          "shows": [
+            "실행 환경을 컨테이너로 재현 가능하게 만들어 봤다"
+          ]
         },
         {
-          "anyOf": ["package.json"],
+          "anyOf": [
+            "package.json"
+          ],
           "why": "스택 식별(express, sequelize, joi)",
-          "supports": ["rest-api"]
+          "shows": []
         }
       ],
       "notes": "강의(Platzi) 프로젝트. 부트캠프 수료생이 내놓는 결과물과 성격이 가깝습니다."
@@ -311,24 +409,40 @@
       "set": "holdout",
       "requirements": [
         {
-          "anyOf": ["src/App.tsx"],
+          "anyOf": [
+            "src/App.tsx"
+          ],
           "why": "라우터 구성",
-          "supports": ["routing-ssr"]
+          "shows": [
+            "화면 간 이동 규칙을 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["src/pages/Contact.tsx"],
+          "anyOf": [
+            "src/pages/Contact.tsx"
+          ],
           "why": "폼 처리와 제출. 이 저장소에서 form-validation 을 판단할 수 있는 유일한 파일",
-          "supports": ["form-validation"]
+          "shows": [
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
         },
         {
-          "anyOf": ["src/components/Navbar.tsx"],
+          "anyOf": [
+            "src/components/Navbar.tsx"
+          ],
           "why": "가장 큰 상호작용 컴포넌트(9.7KB)",
-          "supports": ["component-ui"]
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
         },
         {
-          "anyOf": ["src/hooks/useTheme.tsx"],
+          "anyOf": [
+            "src/hooks/useTheme.tsx"
+          ],
           "why": "직접 만든 상태 훅",
-          "supports": ["state-management"]
+          "shows": [
+            "여러 화면이 함께 쓰는 상태를 설계해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -337,12 +451,16 @@
             "src/pages/About.tsx"
           ],
           "why": "페이지 구현. 셋 중 하나면 충분",
-          "supports": ["component-ui"]
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
         },
         {
-          "anyOf": ["package.json"],
+          "anyOf": [
+            "package.json"
+          ],
           "why": "스택 식별(vite, react-router, tailwind)",
-          "supports": ["component-ui"]
+          "shows": []
         }
       ],
       "notes": "개인 포트폴리오 사이트. src/components/ui/{button,input,textarea}.tsx 는 383~459바이트짜리 shadcn 복사본이라 경로 점수는 높지만 근거 가치가 없습니다."
@@ -357,7 +475,9 @@
             "app/src/main/java/com/kpit/scenichiking/ui/map/MapViewModel.kt"
           ],
           "why": "지도 화면 구현과 ViewModel",
-          "supports": ["native-android", "mobile-app"]
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -365,7 +485,9 @@
             "app/src/main/java/com/kpit/scenichiking/util/location/NavigationRouteBuilder.kt"
           ],
           "why": "위치·경로 기능을 직접 다룬 코드",
-          "supports": ["device-api"]
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -373,7 +495,9 @@
             "app/src/main/java/com/kpit/scenichiking/base/PermissionActivity.kt"
           ],
           "why": "런타임 권한 처리 구현",
-          "supports": ["device-api"]
+          "shows": [
+            "사용자 권한 요청 흐름을 다뤄 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -381,12 +505,16 @@
             "app/src/test/java/com/kpit/scenichiking/LocationEngineLiveDataTest.kt"
           ],
           "why": "테스트 작성 여부",
-          "supports": ["native-android"]
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         },
         {
-          "anyOf": ["app/build.gradle.kts"],
+          "anyOf": [
+            "app/build.gradle.kts"
+          ],
           "why": "Mapbox·Dagger 등 스택 식별",
-          "supports": ["native-android"]
+          "shows": []
         }
       ],
       "notes": "Android 네이티브. di/module, util/ext 아래 200~900바이트짜리 보일러플레이트가 40개 넘습니다."
@@ -396,14 +524,20 @@
       "set": "holdout",
       "requirements": [
         {
-          "anyOf": ["Custom Object Detection/main.py"],
+          "anyOf": [
+            "Custom Object Detection/main.py"
+          ],
           "why": "유일한 구현 파일. 학습된 모델을 불러와 추론하는 코드",
-          "supports": ["model-serving"]
+          "shows": [
+            "학습한 모델을 불러와 예측을 내놓게 해 봤다"
+          ]
         },
         {
-          "anyOf": ["README.md"],
+          "anyOf": [
+            "README.md"
+          ],
           "why": "7KB. 여기서는 README 가 프로젝트 설명의 대부분",
-          "supports": ["model-serving"]
+          "shows": []
         }
       ],
       "notes": "blob 4개짜리 저장소. 예산 8칸보다 작아서 '무엇을 고를까'가 아니라 '있는 걸 다 넣는가' 문제가 됩니다. keras_model.h5(2.4MB)는 제외돼야 정상입니다."
@@ -418,32 +552,56 @@
             "src/extract/get_masteries.py"
           ],
           "why": "외부 API에서 데이터를 끌어오는 수집 코드",
-          "supports": ["etl", "data-pipeline-ai"]
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
         },
         {
-          "anyOf": ["src/extract/extraction_db_helper.py"],
+          "anyOf": [
+            "src/extract/extraction_db_helper.py"
+          ],
           "why": "적재 대상 DB 조작 계층(28KB)",
-          "supports": ["etl", "warehouse"]
+          "shows": [
+            "분석하기 좋은 형태로 데이터 모델을 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["src/extract/verify_integrity.py"],
+          "anyOf": [
+            "src/extract/verify_integrity.py"
+          ],
           "why": "수집 결과 무결성 검증 — 데이터 품질을 직접 다룬 근거",
-          "supports": ["data-quality"]
+          "shows": [
+            "데이터가 맞는지 검증하는 장치를 만들어 봤다"
+          ]
         },
         {
-          "anyOf": ["sandbox/transform_and_plot.py"],
+          "anyOf": [
+            "sandbox/transform_and_plot.py"
+          ],
           "why": "변환과 시각화(99KB). 이 저장소에서 가장 큰 파일",
-          "supports": ["visualization", "sql-analytics"]
+          "shows": [
+            "데이터를 집계해 질문에 답해 봤다",
+            "결과를 그림·대시보드로 보여 줘 봤다"
+          ]
         },
         {
-          "anyOf": ["src/load/ingest_players.ipynb"],
+          "anyOf": [
+            "src/load/ingest_players.ipynb"
+          ],
           "why": "적재 노트북 — 데이터 직무 저장소 특유의 형식",
-          "supports": ["data-pipeline-ai"]
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
         },
         {
-          "anyOf": ["src/extract/tests/test_multi_threading.py"],
+          "anyOf": [
+            "src/extract/tests/test_multi_threading.py"
+          ],
           "why": "멀티스레드 수집 테스트 — 동시 처리를 직접 다룸",
-          "supports": ["data-quality"]
+          "shows": [
+            "여러 작업이 같은 자원을 건드릴 때 충돌을 막아 봤다",
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         }
       ],
       "notes": "ETL 파이프라인. 노트북(.ipynb)이 포함돼 있어 데이터 직무 저장소의 형식 다양성을 봅니다."
@@ -458,17 +616,27 @@
             "reporting_platform/ingest/ingest_feed.py"
           ],
           "why": "수집·정규화 단계 구현",
-          "supports": ["etl", "data-pipeline-ai"]
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
         },
         {
-          "anyOf": ["dbt/macros/engine.sql"],
+          "anyOf": [
+            "dbt/macros/engine.sql"
+          ],
           "why": "dbt 매크로(34KB) — 웨어하우스 모델링을 직접 작성",
-          "supports": ["warehouse", "sql-analytics"]
+          "shows": [
+            "분석하기 좋은 형태로 데이터 모델을 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["reporting_platform/retention/retention.py"],
+          "anyOf": [
+            "reporting_platform/retention/retention.py"
+          ],
           "why": "리텐션 분석 로직(56KB)",
-          "supports": ["sql-analytics"]
+          "shows": [
+            "데이터를 집계해 질문에 답해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -476,17 +644,29 @@
             "reporting_platform/ui/registry.py"
           ],
           "why": "리포팅 대시보드 UI",
-          "supports": ["visualization"]
+          "shows": [
+            "결과를 그림·대시보드로 보여 줘 봤다"
+          ]
         },
         {
-          "anyOf": ["tests/test_scd2_incremental.py", "tests/test_conform.py"],
+          "anyOf": [
+            "tests/test_scd2_incremental.py",
+            "tests/test_conform.py"
+          ],
           "why": "SCD2 증분 적재 테스트 — 웨어하우스 기법을 실제로 구현했다는 근거",
-          "supports": ["warehouse", "data-quality"]
+          "shows": [
+            "변경분만 반영하는 적재를 구현해 봤다",
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         },
         {
-          "anyOf": ["reporting_platform/ingest/sniff.py"],
+          "anyOf": [
+            "reporting_platform/ingest/sniff.py"
+          ],
           "why": "스키마 추론(42KB)",
-          "supports": ["data-quality"]
+          "shows": [
+            "데이터가 맞는지 검증하는 장치를 만들어 봤다"
+          ]
         }
       ],
       "notes": "로컬 레이크하우스 플랫폼. dbt·SCD2 같은 데이터 엔지니어링 기법이 실제로 들어 있어 warehouse·sql-analytics 근거가 됩니다."
@@ -497,9 +677,14 @@
       "roleId": "backend",
       "requirements": [
         {
-          "anyOf": ["apps/server/src/routes/chat.ts"],
+          "anyOf": [
+            "apps/server/src/routes/chat.ts"
+          ],
           "why": "채팅 라우트(69KB). 이 저장소의 핵심이자 실시간 처리의 근거",
-          "supports": ["realtime", "rest-api"]
+          "shows": [
+            "실시간으로 주고받는 통신을 구현해 봤다",
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -508,7 +693,9 @@
             "apps/server/src/routes/characters.ts"
           ],
           "why": "도메인별 라우트 — 하나만 봐도 방식 판단 가능",
-          "supports": ["rest-api", "crud"]
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         }
       ],
       "notes": "Fastify + SQLite 서버. 같은 저장소의 웹은 rpchat-frontend 로 따로 잽니다."
@@ -519,9 +706,13 @@
       "roleId": "frontend",
       "requirements": [
         {
-          "anyOf": ["apps/web/src/pages/ChatPage.tsx"],
+          "anyOf": [
+            "apps/web/src/pages/ChatPage.tsx"
+          ],
           "why": "실시간 대화 UI(40KB)",
-          "supports": ["realtime-ui"]
+          "shows": [
+            "실시간으로 갱신되는 화면을 만들어 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -529,7 +720,10 @@
             "apps/web/src/components/CharacterEditor.tsx"
           ],
           "why": "복잡한 편집기 컴포넌트",
-          "supports": ["component-ui", "form-validation"]
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다",
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
         }
       ],
       "notes": "React 웹. bench/ 아래 테스트가 25~33KB 로 커서 소스와 경쟁합니다."
@@ -544,7 +738,9 @@
             "src/main/java/liveklass/notification/domain/notification/repository/NotificationDispatchClaimRepositoryImpl.java"
           ],
           "why": "여러 워커가 같은 알림을 중복 발송하지 않도록 선점(claim)하는 구현 — 동시성 제어의 직접 근거",
-          "supports": ["concurrency"]
+          "shows": [
+            "여러 작업이 같은 자원을 건드릴 때 충돌을 막아 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -552,7 +748,9 @@
             "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchScheduler.java"
           ],
           "why": "큐에서 꺼내 보내는 워커와 스케줄러 — 비동기 발송 구조",
-          "supports": ["messaging-queue"]
+          "shows": [
+            "오래 걸리는 일을 큐로 분리해 처리해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -560,21 +758,27 @@
             "src/main/java/liveklass/notification/domain/notification/service/NotificationCreationService.java"
           ],
           "why": "알림 도메인 서비스 계층",
-          "supports": ["crud"]
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
         },
         {
           "anyOf": [
             "src/main/java/liveklass/notification/domain/notification/controller/NotificationController.java"
           ],
           "why": "REST 엔드포인트",
-          "supports": ["rest-api"]
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         },
         {
           "anyOf": [
             "src/main/java/liveklass/notification/domain/notification/entity/Notification.java"
           ],
           "why": "상태 전이를 담은 엔티티(7.5KB)",
-          "supports": ["db-design"]
+          "shows": [
+            "상태가 단계별로 바뀌는 흐름을 설계해 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -582,14 +786,18 @@
             "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationStuckRecoveryService.java"
           ],
           "why": "멈춘 발송을 되살리는 복구 워커 — 운영 중 문제를 직접 다룬 근거",
-          "supports": ["monitoring"]
+          "shows": [
+            "실패한 작업을 되살리는 장치를 만들어 봤다"
+          ]
         },
         {
           "anyOf": [
             "src/test/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchWorkerTest.java"
           ],
           "why": "발송 워커 테스트(7.3KB)",
-          "supports": ["messaging-queue"]
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         }
       ],
       "notes": "팀원(DaeunSon)의 채용 과제 저장소. dispatch/claim 구조라 동시성·메시징 큐의 실제 근거가 있습니다. 테스트가 소스보다 큽니다."
@@ -599,29 +807,51 @@
       "set": "holdout",
       "requirements": [
         {
-          "anyOf": ["model/layers.py", "model/models.py"],
+          "anyOf": [
+            "model/layers.py",
+            "model/models.py"
+          ],
           "why": "모델 구조를 직접 정의(11KB)",
-          "supports": ["ml-training"]
+          "shows": [
+            "모델 구조를 직접 정의해 봤다"
+          ]
         },
         {
-          "anyOf": ["run_model.py"],
+          "anyOf": [
+            "run_model.py"
+          ],
           "why": "학습·평가 실행부",
-          "supports": ["ml-training", "experiment"]
+          "shows": [
+            "모델을 학습시키고 성능을 비교해 봤다"
+          ]
         },
         {
-          "anyOf": ["ipynb/analyze.ipynb"],
+          "anyOf": [
+            "ipynb/analyze.ipynb"
+          ],
           "why": "분석 노트북 — 데이터 직무 저장소 특유의 형식",
-          "supports": ["visualization"]
+          "shows": [
+            "데이터를 집계해 질문에 답해 봤다"
+          ]
         },
         {
-          "anyOf": ["script/dataloader.py"],
+          "anyOf": [
+            "script/dataloader.py"
+          ],
           "why": "데이터 적재",
-          "supports": ["etl"]
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
         },
         {
-          "anyOf": ["script/earlystopping.py", "script/opt.py"],
+          "anyOf": [
+            "script/earlystopping.py",
+            "script/opt.py"
+          ],
           "why": "학습 최적화·조기 종료 — 실험 설정을 직접 다룸",
-          "supports": ["experiment"]
+          "shows": [
+            "실험 설정을 바꿔 가며 결과를 비교해 봤다"
+          ]
         }
       ],
       "notes": "팀원(DaeunSon)의 교통사고 분석 팀프로젝트. blob 11개짜리 작은 저장소이고 노트북이 섞여 있습니다."
@@ -631,24 +861,40 @@
       "set": "holdout",
       "requirements": [
         {
-          "anyOf": ["src/db.rs"],
+          "anyOf": [
+            "src/db.rs"
+          ],
           "why": "DB 접근 계층(13KB) — 이 저장소에서 가장 큰 구현",
-          "supports": ["db-design"]
+          "shows": [
+            "데이터 사이의 관계를 모델로 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["src/lib.rs"],
+          "anyOf": [
+            "src/lib.rs"
+          ],
           "why": "Worker 진입점과 라우팅",
-          "supports": ["rest-api"]
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         },
         {
-          "anyOf": ["src/domain.rs"],
+          "anyOf": [
+            "src/domain.rs"
+          ],
           "why": "도메인 규칙",
-          "supports": ["crud"]
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
         },
         {
-          "anyOf": ["migrations/0001_init.sql"],
+          "anyOf": [
+            "migrations/0001_init.sql"
+          ],
           "why": "스키마 정의",
-          "supports": ["db-design"]
+          "shows": [
+            "데이터 스키마를 직접 설계하고 바꿔 봤다"
+          ]
         }
       ],
       "notes": "표본 중 유일한 Rust 저장소(Cloudflare Worker). 매니페스트가 Cargo.toml 이고 파일 수가 적습니다."
@@ -658,24 +904,41 @@
       "set": "tuning",
       "requirements": [
         {
-          "anyOf": ["polls/views.py"],
+          "anyOf": [
+            "polls/views.py"
+          ],
           "why": "게시판 동작 구현 — 이 저장소의 본체",
-          "supports": ["crud"]
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
         },
         {
-          "anyOf": ["polls/models.py"],
+          "anyOf": [
+            "polls/models.py"
+          ],
           "why": "모델 정의",
-          "supports": ["db-design"]
+          "shows": [
+            "데이터 사이의 관계를 모델로 설계해 봤다"
+          ]
         },
         {
-          "anyOf": ["board/urls.py", "polls/urls.py"],
+          "anyOf": [
+            "board/urls.py",
+            "polls/urls.py"
+          ],
           "why": "URL 라우팅",
-          "supports": ["rest-api"]
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
         },
         {
-          "anyOf": ["polls/forms.py"],
+          "anyOf": [
+            "polls/forms.py"
+          ],
           "why": "폼 정의",
-          "supports": ["crud"]
+          "shows": [
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
         }
       ],
       "notes": "입문 단계 Django 게시판. db.sqlite3 와 __pycache__ 가 커밋돼 있고 0바이트 __init__.py 가 여러 개라, 제외 규칙의 시험대입니다."
@@ -690,7 +953,9 @@
             "src/engine/interpretation/detectors/combos.ts"
           ],
           "why": "사주 판정 로직 — 표가 아니라 규칙을 직접 구현한 부분",
-          "supports": ["component-ui"]
+          "shows": [
+            "복잡한 규칙을 코드로 옮겨 계산 엔진을 만들어 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -698,7 +963,9 @@
             "src/engine/interpretation/report.ts"
           ],
           "why": "해석 결과를 화면용으로 만드는 렌더링 계층",
-          "supports": ["component-ui"]
+          "shows": [
+            "계산 결과를 사람이 읽을 형태로 바꿔 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -707,7 +974,9 @@
             "src/engine/qimen/index.ts"
           ],
           "why": "기능 모듈 진입점",
-          "supports": ["state-management"]
+          "shows": [
+            "기능 단위로 코드를 모듈로 나눠 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -715,12 +984,16 @@
             "packages/myeong-engine/regression.test.mjs"
           ],
           "why": "회귀 테스트를 직접 작성",
-          "supports": ["testing-fe"]
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         },
         {
-          "anyOf": ["package.json"],
+          "anyOf": [
+            "package.json"
+          ],
           "why": "스택 식별",
-          "supports": ["component-ui"]
+          "shows": []
         }
       ],
       "notes": "무작위 검증에서 가져온 저장소. hanja-data.ts(197KB)·tojeong/data-*.ts 처럼 확장자는 .ts 인데 내용은 표인 파일이 많습니다 — 크기 점수만 보면 구현보다 위로 올라오는지 보는 시험대입니다. 데이터 파일은 일부러 요구사항에 넣지 않았습니다."
@@ -730,9 +1003,13 @@
       "set": "tuning",
       "requirements": [
         {
-          "anyOf": ["src/cgv_imax_watcher/cgv_api.py"],
+          "anyOf": [
+            "src/cgv_imax_watcher/cgv_api.py"
+          ],
           "why": "CGV API 연동 — 외부 API 를 직접 다룬 근거",
-          "supports": ["rest-api"]
+          "shows": [
+            "남이 만든 API 를 호출해 내 서비스에 엮어 봤다"
+          ]
         },
         {
           "anyOf": [
@@ -742,31 +1019,39 @@
             "src/cgv_imax_watcher/subscriber_mailer.py"
           ],
           "why": "구독자 메일 발송. 판본이 넷인데 **하나만 보면 판단이 끝납니다** — 나머지는 자리 낭비입니다",
-          "supports": ["messaging-queue"]
+          "shows": [
+            "사용자에게 메일·알림을 보내 봤다"
+          ]
         },
         {
-          "anyOf": ["run_multi_special.py"],
+          "anyOf": [
+            "run_multi_special.py"
+          ],
           "why": "감시 실행 진입점",
-          "supports": ["crud"]
+          "shows": [
+            "주기적으로 도는 작업을 만들어 봤다"
+          ]
         },
         {
-          "anyOf": ["tests/test_subscriber_atomic_delivery.py"],
+          "anyOf": [
+            "tests/test_subscriber_atomic_delivery.py"
+          ],
           "why": "원자적 발송 테스트 — 중복 발송을 막았다는 근거",
-          "supports": ["concurrency"]
+          "shows": [
+            "여러 작업이 같은 자원을 건드릴 때 충돌을 막아 봤다",
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
         },
         {
-          "anyOf": ["pyproject.toml"],
+          "anyOf": [
+            "pyproject.toml"
+          ],
           "why": "스택 식별",
-          "supports": ["rest-api"]
+          "shows": []
         }
       ],
       "notes": "무작위 검증에서 가져온 저장소. subscriber_mailer 가 _v2·_v3·_targeted 로 네 판본 있습니다 — 수집기가 구버전을 구분하는지 보는 시험대입니다."
     }
   },
-  "catalogGaps": [
-    "backend 그룹에 인증·보안 항목이 없습니다 — JWT·OAuth 는 주니어 포트폴리오에 흔한데, auth-client(인증·인가 UI)는 frontend 전용입니다.",
-    "data-pipeline(backend)과 data-pipeline-ai(data-ai)의 라벨이 '데이터 파이프라인'으로 같습니다. 직무별로 다른 id 를 써야 해서 헷갈립니다.",
-    "data-ai 그룹에 스키마·DB 설계 항목이 없습니다 — warehouse 모델링을 하려면 필요한데 db-design 은 backend 전용입니다."
-  ],
   "splitNote": "표본을 튜닝용과 검증용으로 나눕니다. 전부로 점수를 맞추면 그 표본에만 잘 맞는 규칙이 나옵니다. 튜닝용으로 고치고 검증용으로 확인합니다 — 검증용 숫자가 따라 오르지 않으면 과적합입니다. 같은 트리를 쓰는 표본(모노레포)은 한쪽 집합에 몰아 둡니다. 한쪽에서 그 저장소 구조를 이미 봤다면 다른 쪽은 검증이 아닙니다."
 }

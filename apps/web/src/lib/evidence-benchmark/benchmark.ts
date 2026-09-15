@@ -39,7 +39,22 @@ export type SampleRepository = {
 export type Requirement = {
   anyOf: string[];
   why: string;
-  supports: string[];
+  /**
+   * 이 파일이 "그 사람이 무엇을 해 봤는지"에 대해 보여주는 것. 경험 카탈로그 id 가
+   * 아니라 자유 서술입니다.
+   *
+   * 예전에는 `data/experience.json` 의 id 를 적었는데, 그 카탈로그 자체가 근거 없는
+   * 임시값이라(`data/README-experience.md`) 맞는 칸이 없으면 억지로 끼워 넣게
+   * 됐습니다 — 소셜 로그인 구현이 `rest-api` 로, 규칙 엔진이 `component-ui` 로
+   * 들어갔습니다. 여기서 모인 서술이 거꾸로 카탈로그 초안이 됩니다.
+   *
+   * 도구 이름이 아니라 행동으로 씁니다. "Spring Security 로 인증" 이 아니라
+   * "로그인과 권한 부여를 직접 붙여 봤다" 입니다 — 도구 이름으로 적으면 매니페스트만
+   * 보고도 체크되는 항목이 되어, 설계 §6 이 거부한 키워드 매핑으로 되돌아갑니다.
+   *
+   * 스택 식별용으로만 뽑는 매니페스트처럼 보여주는 것이 없으면 빈 배열입니다.
+   */
+  shows: string[];
 };
 
 export type SampleLabels = {

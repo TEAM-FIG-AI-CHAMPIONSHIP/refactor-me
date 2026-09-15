@@ -8,7 +8,6 @@ import {
   runBenchmark,
   type SampleRepository,
 } from "./benchmark";
-import { getExperienceCatalog } from "@/lib/data";
 import { loadLabels, loadSamples } from "./samples";
 
 function tree(paths: string[]): SampleRepository {
@@ -38,7 +37,7 @@ describe("measureSample", () => {
           {
             anyOf: ["src/routes/users.js", "src/routes/products.js"],
             why: "라우팅",
-            supports: ["rest-api"],
+            shows: ["HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"],
           },
         ],
       },
@@ -53,7 +52,7 @@ describe("measureSample", () => {
   it("어느 요구사항에도 없는 파일을 낭비로 센다", () => {
     const result = measureSample("x", tree(["README.md", "src/server.js"]), {
       requirements: [
-        { anyOf: ["src/server.js"], why: "구현", supports: ["crud"] },
+        { anyOf: ["src/server.js"], why: "구현", shows: ["도메인 규칙을 계층으로 분리해 구현해 봤다"] },
       ],
     });
 
@@ -64,7 +63,7 @@ describe("measureSample", () => {
   it("놓친 요구사항을 이유와 함께 돌려준다", () => {
     const result = measureSample("x", tree(["README.md"]), {
       requirements: [
-        { anyOf: ["src/missing.js"], why: "구현", supports: ["crud"] },
+        { anyOf: ["src/missing.js"], why: "구현", shows: ["도메인 규칙을 계층으로 분리해 구현해 봤다"] },
       ],
     });
 
@@ -101,64 +100,54 @@ describe("현재 수집기 성능 (기준선)", () => {
     expect(broken).toEqual([]);
   });
 
-  it("supports 가 그 표본의 직무에서 실제로 보이는 경험만 가리킨다", () => {
-    // 경험 그룹은 appliesTo 로 직무가 묶여 있습니다. backend 저장소를 frontend 전용
-    // 경험의 근거라고 적으면, 그 경험은 그 사용자에게 보이지도 않으므로 커버리지가
-    // 거짓으로 올라갑니다.
-    const groupOf = new Map<string, string[] | undefined>();
-    for (const group of getExperienceCatalog().groups) {
-      for (const item of group.items) groupOf.set(item.id, group.appliesTo);
-    }
+  it("표본이 보여주는 경험 서술을 모은다 — 경험 카탈로그 초안의 재료", () => {
+    // data/experience.json 은 화면을 먼저 완주시키려고 만든 임시값이라
+    // (data/README-experience.md) 그것을 얼마나 덮는지는 잴 의미가 없습니다.
+    // 대신 표본이 실제로 보여주는 것을 모읍니다 — 여러 저장소에서 반복해서
+    // 나오는 서술이 카탈로그 항목 후보입니다.
+    const byRole = new Map<string, Map<string, number>>();
+    let blank = 0;
 
-    const wrong: string[] = [];
     for (const [slug, label] of Object.entries(labels.samples)) {
       const roleId = label.roleId ?? samples[label.tree ?? slug].roleId;
+      const counts = byRole.get(roleId) ?? new Map<string, number>();
+      byRole.set(roleId, counts);
       for (const requirement of label.requirements) {
-        for (const support of requirement.supports) {
-          const appliesTo = groupOf.get(support);
-          if (appliesTo && !appliesTo.includes(roleId)) {
-            wrong.push(
-              `${slug}(${roleId}) → ${support} [${appliesTo.join(",")} 전용]`,
-            );
-          }
+        if (requirement.shows.length === 0) blank += 1;
+        for (const shows of requirement.shows) {
+          counts.set(shows, (counts.get(shows) ?? 0) + 1);
         }
       }
     }
-    expect(wrong).toEqual([]);
-  });
 
-  it("표본 전체가 경험 카탈로그를 얼마나 덮는지 남긴다", () => {
-    // 최종 추천이 맞으려면 저장소→근거→경험 id 연결이 네 직무 전부에서 되어야 하고,
-    // 그러려면 표본이 그 경험 공간을 덮어야 합니다. 빈칸은 "그 경험은 아직 한 번도
-    // 시험해 본 적 없다"는 뜻입니다.
-    const covered = new Set(
-      Object.values(labels.samples).flatMap((label) =>
-        label.requirements.flatMap((requirement) => requirement.supports),
-      ),
+    const lines = [...byRole.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .flatMap(([roleId, counts]) => [
+        `  [${roleId}]`,
+        ...[...counts.entries()]
+          .sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
+          .map(([shows, count]) => `    ${String(count).padStart(2)}회  ${shows}`),
+      ]);
+
+    const distinct = new Set(
+      [...byRole.values()].flatMap((counts) => [...counts.keys()]),
     );
 
-    const lines: string[] = [];
-    let total = 0;
-    let hit = 0;
-    for (const group of getExperienceCatalog().groups) {
-      const marks = group.items.map((item) => {
-        total += 1;
-        if (covered.has(item.id)) hit += 1;
-        return `${covered.has(item.id) ? "O" : "·"} ${item.label}`;
-      });
-      lines.push(`  ${marks.join("  |  ")}`);
-    }
     console.log(
-      ["", `경험 카탈로그 커버리지 ${hit}/${total}`, ...lines, ""].join("\n"),
+      [
+        "",
+        `표본이 보여주는 경험 서술 ${distinct.size}종`,
+        `(보여주는 것이 없는 요구사항 ${blank}건 — 스택 식별용 매니페스트 등)`,
+        ...lines,
+        "",
+      ].join("\n"),
     );
 
-    // 라벨에 카탈로그에 없는 id 를 적으면 커버리지가 거짓으로 올라갑니다.
-    const catalogIds = new Set(
-      getExperienceCatalog().groups.flatMap((group) =>
-        group.items.map((item) => item.id),
-      ),
-    );
-    expect([...covered].filter((id) => !catalogIds.has(id))).toEqual([]);
+    // 행동이 아니라 도구 이름으로 적으면 매니페스트만 보고도 체크되는 항목이 되어,
+    // 설계 §6 이 거부한 키워드 매핑으로 되돌아갑니다.
+    const toolNames =
+      /\b(spring|react|vue|django|express|kafka|redis|docker|kubernetes|pytorch|tensorflow|swiftui|jwt|graphql|mysql|postgres|mongodb)\b/i;
+    expect([...distinct].filter((shows) => toolNames.test(shows))).toEqual([]);
   });
 
   it("기준선을 기록한다 — 점수 체계를 바꾸면 이 숫자가 움직여야 한다", () => {
