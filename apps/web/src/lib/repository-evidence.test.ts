@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  detectSubProjects,
   evidenceExclusionReason,
   maskPotentialSecrets,
   prepareEvidenceFiles,
@@ -58,15 +59,30 @@ describe("rankEvidenceFile", () => {
     ).toBeNull();
   });
 
-  it("raises scores only for signals relevant to the selected role", () => {
-    const frontend = treeFile("src/components/ProfilePage.tsx");
-    const backend = treeFile("src/server/UserController.ts");
+  it("직무는 파일 이름이 아니라 하위 프로젝트 소유로 가린다", () => {
+    // 선별 v6 에서 이름 신호(ProfilePage 는 프론트, UserController 는 백엔드)를
+    // 걷어냈습니다. 이름은 그 파일이 무엇을 하는지가 아니라 어떤 종류인지만 말해서,
+    // PageLayout 같은 껍데기가 세 배 큰 구현을 밀어냈습니다. 직무를 실제로 가리는
+    // 것은 자기 매니페스트를 가진 디렉터리입니다.
+    const subProjects = detectSubProjects([
+      treeFile("web/package.json"),
+      treeFile("api/build.gradle"),
+    ]);
+    const webFile = treeFile("web/src/Profile.tsx", 4_000);
 
-    expect(rankEvidenceFile(frontend, "frontend")!.score).toBeGreaterThan(
-      rankEvidenceFile(frontend, "backend")!.score,
+    expect(
+      rankEvidenceFile(webFile, "frontend", undefined, subProjects)!.score,
+    ).toBeGreaterThan(
+      rankEvidenceFile(webFile, "backend", undefined, subProjects)!.score,
     );
-    expect(rankEvidenceFile(backend, "backend")!.score).toBeGreaterThan(
-      rankEvidenceFile(backend, "frontend")!.score,
+  });
+
+  it("같은 종류라면 두꺼운 구현이 껍데기를 앞선다", () => {
+    const thin = treeFile("src/app/HomePageLayout.tsx", 1_100);
+    const thick = treeFile("src/core/SurveyFunnel.tsx", 5_500);
+
+    expect(rankEvidenceFile(thick, "frontend")!.score).toBeGreaterThan(
+      rankEvidenceFile(thin, "frontend")!.score,
     );
   });
 

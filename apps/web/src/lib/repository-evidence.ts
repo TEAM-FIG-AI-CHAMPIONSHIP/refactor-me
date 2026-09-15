@@ -60,7 +60,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 5;
+export const EVIDENCE_SELECTION_VERSION = 6;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -186,68 +186,6 @@ const SOURCE_EXTENSIONS = new Set([
   ".vue",
 ]);
 
-const ROLE_SIGNALS: Record<string, readonly string[]> = {
-  backend: [
-    "api",
-    "controller",
-    "entity",
-    "handler",
-    "middleware",
-    "migration",
-    "model",
-    "queue",
-    "repository",
-    "route",
-    "schema",
-    "server",
-    "service",
-    "worker",
-  ],
-  frontend: [
-    "client",
-    "component",
-    "form",
-    "frontend",
-    "hook",
-    "layout",
-    "page",
-    "router",
-    "state",
-    "store",
-    "ui",
-    "view",
-  ],
-  "data-ai": [
-    "analytics",
-    "collect",
-    "extract",
-    "dataset",
-    "etl",
-    "evaluation",
-    "feature",
-    "ingest",
-    "model",
-    "pipeline",
-    "serving",
-    "train",
-    "transform",
-    "warehouse",
-  ],
-  mobile: [
-    "activity",
-    "android",
-    "deeplink",
-    "fragment",
-    "ios",
-    "mobile",
-    "networking",
-    "push",
-    "screen",
-    "swiftui",
-    "viewmodel",
-    "widget",
-  ],
-};
 
 /**
  * 설계 §11.2 는 README·설정 파일만 인용한 `strong_signal` 을 서버가 자동으로
@@ -480,22 +418,17 @@ function subProjectPenalty(
   return owner.roleId === roleId ? 0 : -30;
 }
 
-function roleSignalScore(path: string, roleId: string): number {
-  const segments = pathSegments(path.toLowerCase());
-  const named = segments.slice(-2).join("/");
-  const signals = ROLE_SIGNALS[roleId] ?? [];
-  const matches = signals.filter((signal) => named.includes(signal)).length;
-  return Math.min(matches, 3) * 10;
-}
-
 /**
  * 구현의 두께. 23바이트짜리 배럴 파일(`export * from "./x"`)과 16KB 짜리 구현이
  * 경로만으로는 같은 점수를 받던 문제를 메웁니다. 로그로 눌러서 아주 큰 파일 하나가
  * 목록을 독차지하지 않게 합니다.
  *
  * 설정·README 에는 주지 않습니다 — 긴 설정 파일이 길다고 더 강한 근거가 되지는
- * 않습니다. 상한 36 은 60KB 안팎에서 걸립니다. 표본에서는 30 이상이면 결과가 같아
- * 사실상 작동하지 않고, 아주 큰 파일 하나가 목록을 독차지하는 것만 막습니다.
+ * 않습니다.
+ *
+ * 선별 v6 에서 직무 신호를 걷어내며 이 자가 순위를 정하는 주된 신호가 됐습니다.
+ * 계수를 5→10, 상한을 36→60 으로 올렸습니다. 상한을 45 로 낮추면 재현율이 4.6%p
+ * 떨어지고 0% 표본이 다시 생기므로, 60 은 실측으로 고른 값입니다.
  */
 function substanceScore(
   kind: EvidenceFileKind,
@@ -504,7 +437,7 @@ function substanceScore(
   if (kind !== "source" && kind !== "test") return 0;
   if (!size || size <= 0) return 0;
   const steps = Math.log2(size / 400);
-  return Math.max(0, Math.min(36, Math.round(steps * 5)));
+  return Math.max(0, Math.min(60, Math.round(steps * 10)));
 }
 
 /**
@@ -600,7 +533,6 @@ export function rankEvidenceFile(
   const depth = file.path.split("/").length - 1;
   let score =
     KIND_BASE_SCORE[kind] +
-    roleSignalScore(file.path, roleId) +
     substanceScore(kind, file.size) +
     subProjectPenalty(file.path, roleId, subProjects);
 
