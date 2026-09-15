@@ -84,6 +84,14 @@
         },
         {
           "anyOf": [
+            "frontend/src/features/assignment/components/AssignmentForm.tsx",
+            "frontend/src/features/assignment/components/AssignmentSubmissionForm.tsx"
+          ],
+          "why": "과제 제출 폼 — 입력 검증과 제출 처리를 직접 구현",
+          "supports": ["form-validation"]
+        },
+        {
+          "anyOf": [
             "frontend/src/features/assignment/mocks/handlers.ts",
             "frontend/src/features/study/mocks/handlers.ts"
           ],
@@ -117,7 +125,7 @@
           "supports": ["component-ui"]
         }
       ],
-      "notes": "frontend/src 에서 가장 큰 파일들은 전부 폰트·SVG 에셋(최대 2MB)입니다. 제외 규칙이 제 역할을 하는지 보는 시험대입니다."
+      "notes": "frontend/src 에서 가장 큰 파일들은 전부 폰트·SVG 에셋(최대 2MB)입니다. 제외 규칙이 제 역할을 하는지 보는 시험대입니다. 폼 요구사항은 v2 측정 뒤에 더했습니다 — 수집기가 고른 파일이 실제로 좋은 근거인데 정답지에 빠져 있어 낭비로 세고 있었습니다."
     },
     "chongchong-app": {
       "tree": "chongchong",

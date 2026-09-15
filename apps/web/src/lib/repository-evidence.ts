@@ -59,7 +59,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 2;
+export const EVIDENCE_SELECTION_VERSION = 3;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -403,6 +403,77 @@ export function evidenceExclusionReason(
  * 컨트롤러(4.8KB)를 이겼습니다. 조상 디렉터리 이름은 그 파일이 무엇인지 말해 주지
  * 않습니다.
  */
+/**
+ * 모노레포에서 하위 프로젝트가 어느 직무의 것인지 짐작하는 이름들.
+ *
+ * 디렉터리 이름 하나로 단정하지 않고, **그 디렉터리에 자기 매니페스트가 있을 때만**
+ * 하위 프로젝트로 봅니다. Next.js 의 `app/` 라우트 폴더나 Rails 의 `app/` 처럼 이름만
+ * 겹치는 경우를 걸러내기 위해서입니다.
+ */
+const PROJECT_ROLE_HINTS: Record<string, string> = {
+  api: "backend",
+  backend: "backend",
+  server: "backend",
+  client: "frontend",
+  frontend: "frontend",
+  web: "frontend",
+  android: "mobile",
+  app: "mobile",
+  ios: "mobile",
+  mobile: "mobile",
+};
+
+const PROJECT_MANIFEST_NAMES = new Set([
+  ...MANIFEST_NAMES,
+  "settings.gradle",
+  "settings.gradle.kts",
+]);
+
+/**
+ * 하위 디렉터리에 자기 매니페스트를 둔 프로젝트들을 찾습니다. 하나도 없으면 단일
+ * 프로젝트 저장소라 아무 판단도 하지 않습니다.
+ */
+export function detectSubProjects(
+  files: readonly RepositoryTreeFile[],
+): { directory: string; roleId: string }[] {
+  const roots = new Set<string>();
+  for (const file of files) {
+    if (file.type !== "blob") continue;
+    const name = basename(file.path).toLowerCase();
+    if (!PROJECT_MANIFEST_NAMES.has(name)) continue;
+    const directory = file.path.includes("/")
+      ? file.path.slice(0, file.path.lastIndexOf("/"))
+      : "";
+    if (directory !== "") roots.add(directory);
+  }
+
+  return [...roots].flatMap((directory) => {
+    const hint = pathSegments(directory)
+      .map((segment) => PROJECT_ROLE_HINTS[segment])
+      .find((role) => role !== undefined);
+    return hint ? [{ directory, roleId: hint }] : [];
+  });
+}
+
+/**
+ * 고른 직무와 다른 하위 프로젝트의 파일을 뒤로 보냅니다.
+ *
+ * 모노레포에서는 `backend/` `frontend/` `app/` 이 사실상 서로 다른 저장소인데,
+ * 점수는 그 경계를 몰라서 프론트엔드를 고른 사용자에게 서버 코드를, 서버를 고른
+ * 사용자에게 모바일 앱의 `package.json` 을 근거로 내밀었습니다.
+ */
+function subProjectPenalty(
+  path: string,
+  roleId: string,
+  subProjects: readonly { directory: string; roleId: string }[],
+): number {
+  const owner = subProjects
+    .filter((project) => path.startsWith(`${project.directory}/`))
+    .sort((a, b) => b.directory.length - a.directory.length)[0];
+  if (!owner) return 0;
+  return owner.roleId === roleId ? 0 : -30;
+}
+
 function roleSignalScore(path: string, roleId: string): number {
   const segments = pathSegments(path.toLowerCase());
   const named = segments.slice(-2).join("/");
@@ -417,7 +488,8 @@ function roleSignalScore(path: string, roleId: string): number {
  * 목록을 독차지하지 않게 합니다.
  *
  * 설정·README 에는 주지 않습니다 — 긴 설정 파일이 길다고 더 강한 근거가 되지는
- * 않습니다.
+ * 않습니다. 상한 36 은 60KB 안팎에서 걸립니다. 표본에서는 30 이상이면 결과가 같아
+ * 사실상 작동하지 않고, 아주 큰 파일 하나가 목록을 독차지하는 것만 막습니다.
  */
 function substanceScore(
   kind: EvidenceFileKind,
@@ -426,7 +498,7 @@ function substanceScore(
   if (kind !== "source" && kind !== "test") return 0;
   if (!size || size <= 0) return 0;
   const steps = Math.log2(size / 400);
-  return Math.max(0, Math.min(24, Math.round(steps * 5)));
+  return Math.max(0, Math.min(36, Math.round(steps * 5)));
 }
 
 function compareFiles(
@@ -440,6 +512,7 @@ export function rankEvidenceFile(
   file: RepositoryTreeFile,
   roleId: string,
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
+  subProjects: readonly { directory: string; roleId: string }[] = [],
 ): SelectedEvidenceFile | null {
   if (evidenceExclusionReason(file, limits)) return null;
 
@@ -452,7 +525,8 @@ export function rankEvidenceFile(
   let score =
     KIND_BASE_SCORE[kind] +
     roleSignalScore(file.path, roleId) +
-    substanceScore(kind, file.size);
+    substanceScore(kind, file.size) +
+    subProjectPenalty(file.path, roleId, subProjects);
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
@@ -487,8 +561,9 @@ export function selectRepositoryEvidenceFiles(
 ): SelectedEvidenceFile[] {
   if (limits.maxFiles <= 0 || limits.maxFileBytes <= 0) return [];
 
+  const subProjects = detectSubProjects(files);
   const ranked = files
-    .map((file) => rankEvidenceFile(file, roleId, limits))
+    .map((file) => rankEvidenceFile(file, roleId, limits, subProjects))
     .filter((file): file is SelectedEvidenceFile => file !== null)
     .sort(compareFiles);
 
