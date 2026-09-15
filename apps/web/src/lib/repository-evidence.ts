@@ -60,7 +60,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 4;
+export const EVIDENCE_SELECTION_VERSION = 5;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -507,6 +507,76 @@ function substanceScore(
   return Math.max(0, Math.min(36, Math.round(steps * 5)));
 }
 
+/**
+ * 이름으로 자기가 데이터라고 밝히는 파일. 확장자는 코드인데 안에는 표가 들어 있어,
+ * 크기 점수만 보면 구현보다 위로 올라옵니다.
+ *
+ * `mock`·`fixture` 는 넣지 않습니다 — MSW 핸들러처럼 API 계약을 직접 짠 근거가 되는
+ * 경우가 있습니다.
+ */
+const DATA_FILE_MARKERS = [
+  "constants",
+  "dataset",
+  "dictionary",
+  "dump",
+  "seed",
+];
+
+function looksLikeDataFile(path: string): boolean {
+  const name = basename(path.toLowerCase());
+  const stem = name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name;
+  if (DATA_FILE_MARKERS.some((marker) => stem.includes(marker))) return true;
+  return /(?:^|[-_.])data(?:[-_.]|$)|[-_.]data\d*$/.test(stem);
+}
+
+/**
+ * `x_v2.py` `x_old.ts` 처럼 같은 것의 다른 판본임을 이름으로 밝히는 파일.
+ *
+ * 한 저장소에서 같은 줄기의 판본을 여럿 뽑으면 자리만 낭비합니다 — 하나만 봐도
+ * 무엇을 구현했는지는 같기 때문입니다.
+ */
+const VERSION_SUFFIX =
+  /[-_.](?:v\d+|old|new|bak|backup|copy|legacy|deprecated|prev)$/;
+
+function versionedStem(path: string): string | null {
+  const stem = fileStem(path);
+  return VERSION_SUFFIX.test(stem) ? stem.replace(VERSION_SUFFIX, "") : null;
+}
+
+/**
+ * 이미 고른 파일의 **변종**인지 봅니다 — 같은 폴더에서 이름이 구분자까지 포함해
+ * 접두 관계이거나(`subscriber_mailer` / `subscriber_mailer_targeted`), 판본 꼬리표만
+ * 다른 경우(`_v2` / `_v3`)입니다. 하나만 봐도 무엇을 구현했는지는 같아서, 나머지는
+ * 예산만 먹습니다.
+ *
+ * 구분자를 요구하는 이유는 `user` 가 `users` 를 삼키지 않게 하기 위해서입니다.
+ */
+function isVariantOfChosen(
+  path: string,
+  chosen: readonly SelectedEvidenceFile[],
+): boolean {
+  const stem = fileStem(path);
+  const directory = path.slice(0, path.lastIndexOf("/") + 1);
+  const base = versionedStem(path);
+
+  return chosen.some((file) => {
+    if (!file.path.startsWith(directory)) return false;
+    if (file.path.slice(directory.length).includes("/")) return false;
+    const other = fileStem(file.path);
+    if (base !== null && base === versionedStem(file.path)) return true;
+    const [shorter, longer] =
+      stem.length < other.length ? [stem, other] : [other, stem];
+    return (
+      longer.startsWith(shorter) && /^[-_.]/.test(longer.slice(shorter.length))
+    );
+  });
+}
+
+function fileStem(path: string): string {
+  const name = basename(path.toLowerCase());
+  return name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name;
+}
+
 function compareFiles(
   a: SelectedEvidenceFile,
   b: SelectedEvidenceFile,
@@ -533,6 +603,8 @@ export function rankEvidenceFile(
     roleSignalScore(file.path, roleId) +
     substanceScore(kind, file.size) +
     subProjectPenalty(file.path, roleId, subProjects);
+
+  if (looksLikeDataFile(file.path)) score -= 25;
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
@@ -579,6 +651,7 @@ export function selectRepositoryEvidenceFiles(
   const add = (file: SelectedEvidenceFile) => {
     if (selected.length >= limits.maxFiles || chosenPaths.has(file.path))
       return;
+    if (isVariantOfChosen(file.path, selected)) return;
     selected.push(file);
     chosenPaths.add(file.path);
   };

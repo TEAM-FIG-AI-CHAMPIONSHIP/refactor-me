@@ -106,10 +106,23 @@ export function measureSample(
   );
   const met = labels.requirements.length - missed.length;
 
-  const labeledPaths = new Set(labels.requirements.flatMap((r) => r.anyOf));
+  /**
+   * 요구사항 하나를 채우는 데 쓰인 파일 **한 개만** 유용으로 셉니다.
+   *
+   * 전에는 `anyOf` 에 적힌 파일이면 전부 유용으로 셌습니다. 그래서 같은 것의 판본
+   * 넷(`_v2` `_v3` …)을 한 묶음에 적어 두면, 수집기가 셋을 뽑아 자리를 낭비해도
+   * 낭비율이 오르지 않았습니다 — 재는 자가 문제를 가리고 있었습니다.
+   */
+  const useful = new Set<string>();
+  for (const requirement of labels.requirements) {
+    const hit = selected.find(
+      (file) => requirement.anyOf.includes(file.path) && !useful.has(file.path),
+    );
+    if (hit) useful.add(hit.path);
+  }
   const wasted = selected
     .map((file) => file.path)
-    .filter((path) => !labeledPaths.has(path));
+    .filter((path) => !useful.has(path));
 
   const selectedByKind = { ...EMPTY_KIND_COUNTS };
   for (const file of selected) selectedByKind[file.kind] += 1;

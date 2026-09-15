@@ -679,6 +679,88 @@
         }
       ],
       "notes": "입문 단계 Django 게시판. db.sqlite3 와 __pycache__ 가 커밋돼 있고 0바이트 __init__.py 가 여러 개라, 제외 규칙의 시험대입니다."
+    },
+    "manse-engine": {
+      "tree": "manse-engine",
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/engine/saju/yongsin.ts",
+            "src/engine/interpretation/detectors/combos.ts"
+          ],
+          "why": "사주 판정 로직 — 표가 아니라 규칙을 직접 구현한 부분",
+          "supports": ["component-ui"]
+        },
+        {
+          "anyOf": [
+            "src/engine/interpretation/html.ts",
+            "src/engine/interpretation/report.ts"
+          ],
+          "why": "해석 결과를 화면용으로 만드는 렌더링 계층",
+          "supports": ["component-ui"]
+        },
+        {
+          "anyOf": [
+            "src/engine/naming/index.ts",
+            "src/engine/daeyukim/index.ts",
+            "src/engine/qimen/index.ts"
+          ],
+          "why": "기능 모듈 진입점",
+          "supports": ["state-management"]
+        },
+        {
+          "anyOf": [
+            "packages/myeong-engine/interpretation.test.mjs",
+            "packages/myeong-engine/regression.test.mjs"
+          ],
+          "why": "회귀 테스트를 직접 작성",
+          "supports": ["testing-fe"]
+        },
+        {
+          "anyOf": ["package.json"],
+          "why": "스택 식별",
+          "supports": ["component-ui"]
+        }
+      ],
+      "notes": "무작위 검증에서 가져온 저장소. hanja-data.ts(197KB)·tojeong/data-*.ts 처럼 확장자는 .ts 인데 내용은 표인 파일이 많습니다 — 크기 점수만 보면 구현보다 위로 올라오는지 보는 시험대입니다. 데이터 파일은 일부러 요구사항에 넣지 않았습니다."
+    },
+    "cgv-watcher": {
+      "tree": "cgv-watcher",
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": ["src/cgv_imax_watcher/cgv_api.py"],
+          "why": "CGV API 연동 — 외부 API 를 직접 다룬 근거",
+          "supports": ["rest-api"]
+        },
+        {
+          "anyOf": [
+            "src/cgv_imax_watcher/subscriber_mailer_v3.py",
+            "src/cgv_imax_watcher/subscriber_mailer_targeted.py",
+            "src/cgv_imax_watcher/subscriber_mailer_v2.py",
+            "src/cgv_imax_watcher/subscriber_mailer.py"
+          ],
+          "why": "구독자 메일 발송. 판본이 넷인데 **하나만 보면 판단이 끝납니다** — 나머지는 자리 낭비입니다",
+          "supports": ["messaging-queue"]
+        },
+        {
+          "anyOf": ["run_multi_special.py"],
+          "why": "감시 실행 진입점",
+          "supports": ["crud"]
+        },
+        {
+          "anyOf": ["tests/test_subscriber_atomic_delivery.py"],
+          "why": "원자적 발송 테스트 — 중복 발송을 막았다는 근거",
+          "supports": ["concurrency"]
+        },
+        {
+          "anyOf": ["pyproject.toml"],
+          "why": "스택 식별",
+          "supports": ["rest-api"]
+        }
+      ],
+      "notes": "무작위 검증에서 가져온 저장소. subscriber_mailer 가 _v2·_v3·_targeted 로 네 판본 있습니다 — 수집기가 구버전을 구분하는지 보는 시험대입니다."
     }
   },
   "catalogGaps": [

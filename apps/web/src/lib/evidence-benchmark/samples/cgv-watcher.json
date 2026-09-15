@@ -1,0 +1,526 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/LIM-AIT/cgv-api-watcher",
+  "commitSha": "d6eb8bfada786bb7b00fb5032d79c6925ad95ee9",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "0e5af0f1dce9f6004e6de8ceb9080749968c7945",
+      "size": 608
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "type": "blob",
+      "sha": "17a7e1f19e23704f60222903f4beb0eaf489c004",
+      "size": 219
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "type": "blob",
+      "sha": "c7c0756e0309c6f0623de08764cbe91cc4fb09b0",
+      "size": 162
+    },
+    {
+      "path": ".github/secure/alert-private-key.enc.json",
+      "type": "blob",
+      "sha": "24c67e99076de626bcce43b6be376836cee7148b",
+      "size": 3526
+    },
+    {
+      "path": ".github/secure/mailer-proof.enc.json",
+      "type": "blob",
+      "sha": "521babdd5bc41929560f98755b6d261d047cb3e1",
+      "size": 582
+    },
+    {
+      "path": ".github/workflows/bump-cache-guard-v3-once.yml",
+      "type": "blob",
+      "sha": "da47f67c89f08a330efd2523f40670ca59851b31",
+      "size": 772
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "type": "blob",
+      "sha": "6a9c10549e94177acc66fdedd3bac0d26a92f672",
+      "size": 474
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "type": "blob",
+      "sha": "7fdc3235431859396e0622f58a78b205722b6feb",
+      "size": 1087
+    },
+    {
+      "path": ".github/workflows/restart-dates.yml",
+      "type": "blob",
+      "sha": "8dd8c388a27a86133bdba7568ff4f15fb09c17dd",
+      "size": 869
+    },
+    {
+      "path": ".github/workflows/subscriber-mailer-watchdog.yml",
+      "type": "blob",
+      "sha": "8e87a4ba072a37a0012868cecfbe3f313164c42a",
+      "size": 361
+    },
+    {
+      "path": ".github/workflows/subscriber-mailer.yml",
+      "type": "blob",
+      "sha": "d800d00d3df3e5201a03033880b23296423e6374",
+      "size": 4904
+    },
+    {
+      "path": ".github/workflows/ui-cache-version.yml",
+      "type": "blob",
+      "sha": "670e5b83f400ff3380b1cb00c3f3b3fd46eaa4fb",
+      "size": 1027
+    },
+    {
+      "path": ".github/workflows/watch.yml",
+      "type": "blob",
+      "sha": "cf8b6693160ef11af629a1c11cd881bcbc89c94e",
+      "size": 3087
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "299f99cfe3cb3507429f41eb7d987e4c971321ee",
+      "size": 106
+    },
+    {
+      "path": "CHANGELOG.md",
+      "type": "blob",
+      "sha": "0e952cd4a2e14c2aa85a3b20740d5c7b3ad262f1",
+      "size": 3438
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "blob",
+      "sha": "d8adc4598a742c7fb452ab255ebf0c56e8570523",
+      "size": 3299
+    },
+    {
+      "path": "DISTRIBUTION.md",
+      "type": "blob",
+      "sha": "12b0f0b72c93486174abf2f5e6acf08a2c9bba4f",
+      "size": 2265
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "b1c916579638ea7c56aa7a7443f9b8bb16d0700e",
+      "size": 1068
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "eb98b9d8d3f5c916d51847c1fcaf9e87fcb77ff7",
+      "size": 8805
+    },
+    {
+      "path": "SECURITY.md",
+      "type": "blob",
+      "sha": "fb7dbb82f4eb0813298f3f983c69626a31fdaae2",
+      "size": 3757
+    },
+    {
+      "path": "docs/alert-count.js",
+      "type": "blob",
+      "sha": "41d7875ba05663339adb19edcf6dff3c3c599087",
+      "size": 3841
+    },
+    {
+      "path": "docs/alert-public-key.jwk",
+      "type": "blob",
+      "sha": "56c83eec1b540c0992ae9fa29c2745c9f2c66c65",
+      "size": 631
+    },
+    {
+      "path": "docs/alerts-target-batch.js",
+      "type": "blob",
+      "sha": "d08d8d8675a66857867b62b5cf5c10d33b3365ed",
+      "size": 2608
+    },
+    {
+      "path": "docs/alerts-verified-ui.js",
+      "type": "blob",
+      "sha": "b520c85744bf136335e6d67e590087cb9bd1f98a",
+      "size": 4613
+    },
+    {
+      "path": "docs/alerts.css",
+      "type": "blob",
+      "sha": "fe1414c97f4a9316b26ca20ef467213c39273fc7",
+      "size": 8392
+    },
+    {
+      "path": "docs/alerts.js",
+      "type": "blob",
+      "sha": "9bf512b03f80db66527262b494d6297db92b1336",
+      "size": 24033
+    },
+    {
+      "path": "docs/app-cache-guard.js",
+      "type": "blob",
+      "sha": "462cf1d68f1f156bbfd0d4a9a87c3d436a608fd2",
+      "size": 12298
+    },
+    {
+      "path": "docs/app-version.json",
+      "type": "blob",
+      "sha": "23811b8e5ee96261b35aa9bc33370d295e1144bc",
+      "size": 32
+    },
+    {
+      "path": "docs/app.html",
+      "type": "blob",
+      "sha": "91792b224a681e005f3086aea0209d7a1cb08890",
+      "size": 80747
+    },
+    {
+      "path": "docs/architecture.md",
+      "type": "blob",
+      "sha": "316b56a4151c45dbaa76f7cf6d7f5611f4238079",
+      "size": 8178
+    },
+    {
+      "path": "docs/chat-admin-minimal-style.js",
+      "type": "blob",
+      "sha": "50511b338937d24c3a6128591f57345ac47786c0",
+      "size": 1003
+    },
+    {
+      "path": "docs/chat-content-filter.js",
+      "type": "blob",
+      "sha": "f7a6c94f46836bc5348175510185ce2d96a2321b",
+      "size": 1860
+    },
+    {
+      "path": "docs/chat-identity-guard.js",
+      "type": "blob",
+      "sha": "444fc681a404b9c3a57805b27d22bd2b60ab712f",
+      "size": 11671
+    },
+    {
+      "path": "docs/chat-official-admin-direct.js",
+      "type": "blob",
+      "sha": "f32773d6f70d36dad713785a24076d58e9f2308a",
+      "size": 3349
+    },
+    {
+      "path": "docs/chat.css",
+      "type": "blob",
+      "sha": "060c3f9d107dd92ed0eb3375f45a564423c94d65",
+      "size": 8176
+    },
+    {
+      "path": "docs/chat.js",
+      "type": "blob",
+      "sha": "d316593d7cef6017152783ccb8bd7ab80f7b51f9",
+      "size": 19184
+    },
+    {
+      "path": "docs/header-instagram.js",
+      "type": "blob",
+      "sha": "10510c6fdeab5dfbf0cce2329999413ba4698f5f",
+      "size": 3886
+    },
+    {
+      "path": "docs/index.html",
+      "type": "blob",
+      "sha": "433dc13690c16ee294e975d5a4922422fbae3642",
+      "size": 1047
+    },
+    {
+      "path": "docs/layout-order.js",
+      "type": "blob",
+      "sha": "c6727adb789b3125e394200093bee1f664fd551c",
+      "size": 8978
+    },
+    {
+      "path": "docs/movie-switcher.js",
+      "type": "blob",
+      "sha": "c9be740bd2dbde8ca56ff7892d71072b45154146",
+      "size": 12306
+    },
+    {
+      "path": "docs/operations.md",
+      "type": "blob",
+      "sha": "bf9d8ff59de209b55ddd5dbfd0f29e6fd6f246c9",
+      "size": 9433
+    },
+    {
+      "path": "docs/reaction-leaderboard.js",
+      "type": "blob",
+      "sha": "d777763c5dcd475957b08ff2e43f30c3e833f612",
+      "size": 5521
+    },
+    {
+      "path": "docs/refresh-icon-ui.js",
+      "type": "blob",
+      "sha": "0b18ccad01d046c729beb279069affd508037038",
+      "size": 4512
+    },
+    {
+      "path": "docs/status.json",
+      "type": "blob",
+      "sha": "5061b8134e9ac32310157513b55a267202338563",
+      "size": 12442
+    },
+    {
+      "path": "docs/sw.js",
+      "type": "blob",
+      "sha": "36bdb942413c9d7432d6b3abe8fb315aa92b9b55",
+      "size": 1032
+    },
+    {
+      "path": "docs/unsubscribe.html",
+      "type": "blob",
+      "sha": "8d241fab50dd956807623958b2ebc8dee335f3c8",
+      "size": 1747
+    },
+    {
+      "path": "pyproject.toml",
+      "type": "blob",
+      "sha": "3677924f8b2d2843bf95e51dccefe44846103353",
+      "size": 324
+    },
+    {
+      "path": "requirements-dev.txt",
+      "type": "blob",
+      "sha": "2ab3fc3525d130f9c01a722eda823f9ccc9ec0f7",
+      "size": 27
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "3fc721a52f9984454a23bc2a6874eb29a497b916",
+      "size": 75
+    },
+    {
+      "path": "run.py",
+      "type": "blob",
+      "sha": "57250e0b64f3507d78c1ab6704a080921cd260e1",
+      "size": 100
+    },
+    {
+      "path": "run_multi_special.py",
+      "type": "blob",
+      "sha": "85764d872f73191e5e286655e5f168ac366d844d",
+      "size": 11424
+    },
+    {
+      "path": "run_multi_special_current.py",
+      "type": "blob",
+      "sha": "d1ad50128b51634cacaa644fe00876f7e70f1ffb",
+      "size": 1628
+    },
+    {
+      "path": "run_subscriber_mailer.py",
+      "type": "blob",
+      "sha": "6bf29304288a10c68ce146c4d85b82c76f3bafee",
+      "size": 2645
+    },
+    {
+      "path": "scripts/macos/check_once.sh",
+      "type": "blob",
+      "sha": "b6f71d3e3410c010e77a667d0e732f8f04defba0",
+      "size": 77
+    },
+    {
+      "path": "scripts/macos/reset_state.sh",
+      "type": "blob",
+      "sha": "dec577392cb92df9d6e0877c8c967ecbc780708f",
+      "size": 84
+    },
+    {
+      "path": "scripts/macos/run.sh",
+      "type": "blob",
+      "sha": "e653d6bdc3e0e57b746464f0b8c79cde08780ab4",
+      "size": 75
+    },
+    {
+      "path": "scripts/macos/setup.sh",
+      "type": "blob",
+      "sha": "2376e54dc4fd5d6a1bfcdb30fec4cc42b8d42f6b",
+      "size": 430
+    },
+    {
+      "path": "scripts/macos/test_email.sh",
+      "type": "blob",
+      "sha": "efeb860a35fcb0ce03a1418b6d109361ea2586bd",
+      "size": 83
+    },
+    {
+      "path": "scripts/macos/verify.sh",
+      "type": "blob",
+      "sha": "b25c2e2e2ade509598a504030129f1a558476330",
+      "size": 73
+    },
+    {
+      "path": "scripts/macos/verify_with_email.sh",
+      "type": "blob",
+      "sha": "78d94fd567ee79996457fa2af99c596323b20d05",
+      "size": 86
+    },
+    {
+      "path": "scripts/windows/check_once.bat",
+      "type": "blob",
+      "sha": "25907772514013c8e086a177b7c06f3661692f45",
+      "size": 139
+    },
+    {
+      "path": "scripts/windows/reset_state.bat",
+      "type": "blob",
+      "sha": "35695602681274eef5a3c3a2e35e403ddbb5d154",
+      "size": 143
+    },
+    {
+      "path": "scripts/windows/run.bat",
+      "type": "blob",
+      "sha": "e3240702ba9a0ca6eea244fbc72cf45d93063a71",
+      "size": 115
+    },
+    {
+      "path": "scripts/windows/setup.bat",
+      "type": "blob",
+      "sha": "a5ff6fba9b12f0f6f86ff9f1ddca703f5aa42114",
+      "size": 420
+    },
+    {
+      "path": "scripts/windows/test_email.bat",
+      "type": "blob",
+      "sha": "c6a562261a03d57dc8f2dd42f590be5ce8ad4465",
+      "size": 141
+    },
+    {
+      "path": "scripts/windows/verify.bat",
+      "type": "blob",
+      "sha": "cc6f21786878b7801a4a4f3da45ca3906aae8774",
+      "size": 127
+    },
+    {
+      "path": "scripts/windows/verify_with_email.bat",
+      "type": "blob",
+      "sha": "b58e0812a62612bb6486f9d9d247afaafba931be",
+      "size": 151
+    },
+    {
+      "path": "src/cgv_imax_watcher/__init__.py",
+      "type": "blob",
+      "sha": "5c4105cd39cc4181c773f21fc007b4d120968c8b",
+      "size": 22
+    },
+    {
+      "path": "src/cgv_imax_watcher/cgv_api.py",
+      "type": "blob",
+      "sha": "bab993cacac2dfdcb2a3634b8f389e8c279a0316",
+      "size": 4644
+    },
+    {
+      "path": "src/cgv_imax_watcher/config.py",
+      "type": "blob",
+      "sha": "13f4b068da6d1be929b2365bcc0f9c2ad9e05284",
+      "size": 2882
+    },
+    {
+      "path": "src/cgv_imax_watcher/dashboard.py",
+      "type": "blob",
+      "sha": "6984bca592c045d020172270421a09d5fa2260f1",
+      "size": 3387
+    },
+    {
+      "path": "src/cgv_imax_watcher/email_service.py",
+      "type": "blob",
+      "sha": "978a795f11b9a53e862502889fab8096293873fe",
+      "size": 933
+    },
+    {
+      "path": "src/cgv_imax_watcher/main.py",
+      "type": "blob",
+      "sha": "28e40fee0aaa01d166b5287d2004d7aa1e9b97fa",
+      "size": 3264
+    },
+    {
+      "path": "src/cgv_imax_watcher/models.py",
+      "type": "blob",
+      "sha": "6e7697f00881cf2db3f7b14d0fdb5c63230c1098",
+      "size": 632
+    },
+    {
+      "path": "src/cgv_imax_watcher/notifier.py",
+      "type": "blob",
+      "sha": "36b7ba257edb144763b662519149eeeff3468598",
+      "size": 2986
+    },
+    {
+      "path": "src/cgv_imax_watcher/state.py",
+      "type": "blob",
+      "sha": "a928f076838fa56fe77148633602bdb0ba8a437f",
+      "size": 886
+    },
+    {
+      "path": "src/cgv_imax_watcher/status_exporter.py",
+      "type": "blob",
+      "sha": "8e82c5296154238bed0c6ede2ed981b79ffda98d",
+      "size": 2796
+    },
+    {
+      "path": "src/cgv_imax_watcher/subscriber_mailer.py",
+      "type": "blob",
+      "sha": "02058911e223e572e8bc08fc6f82d688349bbd55",
+      "size": 13480
+    },
+    {
+      "path": "src/cgv_imax_watcher/subscriber_mailer_targeted.py",
+      "type": "blob",
+      "sha": "7515d57326474be3ab98056c069c38bbc5ff15cc",
+      "size": 21304
+    },
+    {
+      "path": "src/cgv_imax_watcher/subscriber_mailer_v2.py",
+      "type": "blob",
+      "sha": "e3f03703f164dd70b5898fda066a02e042585087",
+      "size": 16693
+    },
+    {
+      "path": "src/cgv_imax_watcher/subscriber_mailer_v3.py",
+      "type": "blob",
+      "sha": "565c770c693131c1fd01a525e606234b25b0a4e6",
+      "size": 20368
+    },
+    {
+      "path": "tests/test_cgv_api.py",
+      "type": "blob",
+      "sha": "780dc49cfce2a9bbb490c66c5beb5350a28cd699",
+      "size": 421
+    },
+    {
+      "path": "tests/test_config.py",
+      "type": "blob",
+      "sha": "d8bb606dc5cb43481c9cb8f89c8c91734062a3c9",
+      "size": 684
+    },
+    {
+      "path": "tests/test_subscriber_atomic_delivery.py",
+      "type": "blob",
+      "sha": "6cde6f7f48d1aaccc4e85abdb50c1ac234e672fe",
+      "size": 3379
+    },
+    {
+      "path": "tests/test_subscriber_mailer_guards.py",
+      "type": "blob",
+      "sha": "98c760c042f882cecdbd04ea254592bb98bd72d2",
+      "size": 1343
+    },
+    {
+      "path": "verify.py",
+      "type": "blob",
+      "sha": "6553a7eb1a3ee58a890edbae0d5d9dbb4d84f023",
+      "size": 5714
+    }
+  ]
+}
