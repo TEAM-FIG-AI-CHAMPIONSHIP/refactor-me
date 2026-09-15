@@ -16,6 +16,9 @@
 [`architecture/adr-001-route-structure.md`](./architecture/adr-001-route-structure.md)를
 기준으로 합니다.
 
+저장소 근거 수집기와 그 검증 방법은
+[`repository-evidence.md`](./repository-evidence.md) 에 있습니다.
+
 화면의 디자인 규칙은 [`design-system.md`](./design-system.md), 지금 어디까지
 되어 있고 다음에 무엇을 할지는 [`work-status.md`](./work-status.md) 를 봅니다.
 
