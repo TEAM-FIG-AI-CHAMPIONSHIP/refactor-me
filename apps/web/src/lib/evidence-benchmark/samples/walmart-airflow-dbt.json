@@ -1,0 +1,490 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/anshlambagit/Walmart_Airflow_DBT_Project",
+  "commitSha": "1a2b6a8897c2ccadc2e944e7492bfb9d1a19420e",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": "Notes.png",
+      "type": "blob",
+      "sha": "32d558adfbf4bf7cfdbb9ef89d823e52854846ac",
+      "size": 1123036
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "22af2b9eba5b02bcf9ac36d0e0bde0c3c6c982ce",
+      "size": 123
+    },
+    {
+      "path": "airflow_dbt_project/.env",
+      "type": "blob",
+      "sha": "1c2da4d3c6a17497b4d4e41d123374507b8c47d3",
+      "size": 19
+    },
+    {
+      "path": "airflow_dbt_project/Dockerfile",
+      "type": "blob",
+      "sha": "e8d2243b38f9d06028fb6c1b44e30ea2fde4b5f4",
+      "size": 191
+    },
+    {
+      "path": "airflow_dbt_project/config/airflow.cfg",
+      "type": "blob",
+      "sha": "4d1a06e3d6b91d86874a722f349ff1bb2f4f130f",
+      "size": 145093
+    },
+    {
+      "path": "airflow_dbt_project/dags/orchestrate.py",
+      "type": "blob",
+      "sha": "6b5db7bbf5d23792db6453aed926970c431e118c",
+      "size": 2937
+    },
+    {
+      "path": "airflow_dbt_project/docker-compose.yaml",
+      "type": "blob",
+      "sha": "51392bd88d27febd10e0d31a410647a12d16fb4d",
+      "size": 13058
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T17\\357\\200\\27246\\357\\200\\27204.755887+00\\357\\200\\27200/task_id=ingest_cdc/attempt=1.log\"",
+      "type": "blob",
+      "sha": "3e57c13ed7ccf48b4d848dd97a3de520b571cb9a",
+      "size": 3818
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T17\\357\\200\\27246\\357\\200\\27204.755887+00\\357\\200\\27200/task_id=source_freshness/attempt=1.log\"",
+      "type": "blob",
+      "sha": "800b9ee674c815829d3995daa3c643965dc8d64a",
+      "size": 6134
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27200\\357\\200\\27252.383396+00\\357\\200\\27200/task_id=ingest_cdc/attempt=1.log\"",
+      "type": "blob",
+      "sha": "d28ad5f1b89197b3f6bdbe64d32f1b8c7e8731f1",
+      "size": 3819
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27200\\357\\200\\27252.383396+00\\357\\200\\27200/task_id=source_freshness/attempt=1.log\"",
+      "type": "blob",
+      "sha": "922bf57efe2621e35dc38a0236e5f3436498dd2a",
+      "size": 24758
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27207\\357\\200\\27240.307547+00\\357\\200\\27200/task_id=ingest_cdc/attempt=1.log\"",
+      "type": "blob",
+      "sha": "061f54310a82454e27a6a4c7be69dd8afdcff086",
+      "size": 3819
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27207\\357\\200\\27240.307547+00\\357\\200\\27200/task_id=source_freshness/attempt=1.log\"",
+      "type": "blob",
+      "sha": "40120aba01a9c2f827c60e059a7af41ad74ec344",
+      "size": 7860
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27209\\357\\200\\27246.260810+00\\357\\200\\27200/task_id=clean_target/attempt=1.log\"",
+      "type": "blob",
+      "sha": "0abfe68b50e3defb83c2508cc0d4a7ccf778287e",
+      "size": 5105
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27209\\357\\200\\27246.260810+00\\357\\200\\27200/task_id=ingest_cdc/attempt=1.log\"",
+      "type": "blob",
+      "sha": "12035c5b5c4076033c5164922123dc03f69b588a",
+      "size": 3819
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27209\\357\\200\\27246.260810+00\\357\\200\\27200/task_id=source_freshness/attempt=1.log\"",
+      "type": "blob",
+      "sha": "4ad846c1c29c4c15897258b239b4154f2708f39c",
+      "size": 7815
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=clean_target/attempt=1.log\"",
+      "type": "blob",
+      "sha": "31cb74a22e2b989bac40a33c6d14e0ecd24fa434",
+      "size": 5106
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=gold_dimensions/attempt=1.log\"",
+      "type": "blob",
+      "sha": "a9aed3ef7a81c389bf44e8dcfff60fab5bcd11fe",
+      "size": 15123
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=gold_ephermeral/attempt=1.log\"",
+      "type": "blob",
+      "sha": "7c2e5a772125d4f38b6abae4521842c22faae0dd",
+      "size": 7353
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=gold_facts/attempt=1.log\"",
+      "type": "blob",
+      "sha": "6760f6ed74a4b4e9aded981e712267c06de1a47c",
+      "size": 7251
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=ingest_cdc/attempt=1.log\"",
+      "type": "blob",
+      "sha": "ca4a121abc2a4d3e627a455fdea2d8ea32c1944f",
+      "size": 3820
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=silver_business/attempt=1.log\"",
+      "type": "blob",
+      "sha": "7edb5a4838da02b1dfb247c5e05ec533b107569a",
+      "size": 11165
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=silver_business_tests/attempt=1.log\"",
+      "type": "blob",
+      "sha": "efdd1c2055b926599e109264ddaea8ef758db72a",
+      "size": 11322
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=silver_technical/attempt=1.log\"",
+      "type": "blob",
+      "sha": "81894f72dd391c0fd591dd34126603688870a7a9",
+      "size": 16175
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=silver_technical_tests/attempt=1.log\"",
+      "type": "blob",
+      "sha": "5ff6b9eef044d18a3f008ebec7f4b64c39daabfa",
+      "size": 14382
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-16T18\\357\\200\\27224\\357\\200\\27242.826958+00\\357\\200\\27200/task_id=source_freshness/attempt=1.log\"",
+      "type": "blob",
+      "sha": "070912a777420b05169ea6dc5fb9136b6996162c",
+      "size": 7816
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=clean_target/attempt=1.log\"",
+      "type": "blob",
+      "sha": "9518f14090e2a0adaa8fa8ef619739cfd3e611dd",
+      "size": 5106
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=gold_dimensions/attempt=1.log\"",
+      "type": "blob",
+      "sha": "4fb80343d55c1b2a5d42f5315ea7397e8dc587fe",
+      "size": 15123
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=gold_ephermeral/attempt=1.log\"",
+      "type": "blob",
+      "sha": "e30fc3aab3c3bc5505e4daed1080ac2ce96abca6",
+      "size": 7352
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=gold_facts/attempt=1.log\"",
+      "type": "blob",
+      "sha": "d575521ba15e2ef2c510ba6e563ee8447a3eaef9",
+      "size": 7250
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=ingest_cdc/attempt=1.log\"",
+      "type": "blob",
+      "sha": "66482c43f5bf6bc3d4cba6bf0ad2e362502201f6",
+      "size": 3946
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=silver_business/attempt=1.log\"",
+      "type": "blob",
+      "sha": "83303bc23d0d421f8c3973ffa19bf82b816ef244",
+      "size": 11166
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=silver_business_tests/attempt=1.log\"",
+      "type": "blob",
+      "sha": "69058658392306bd5a1853e22d4f73854f4ce502",
+      "size": 11322
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=silver_technical/attempt=1.log\"",
+      "type": "blob",
+      "sha": "619cb68871f97da6514f059f047e8a41e1acf57a",
+      "size": 16180
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=silver_technical_tests/attempt=1.log\"",
+      "type": "blob",
+      "sha": "006d6041759472e3d117bd4cbb4d0292bf273dae",
+      "size": 14382
+    },
+    {
+      "path": "\"airflow_dbt_project/logs/dag_id=orchestrate/run_id=manual__2026-06-17T13\\357\\200\\27236\\357\\200\\27235.752678+00\\357\\200\\27200/task_id=source_freshness/attempt=1.log\"",
+      "type": "blob",
+      "sha": "4e174a8cf7aac3067aa32d269d722a4b250720c6",
+      "size": 7816
+    },
+    {
+      "path": "airflow_dbt_project/logs/dag_processor/2026-06-16/dags-folder/orchestrate.py.log",
+      "type": "blob",
+      "sha": "b02742ba9e5bf2216978e30671de70b442018208",
+      "size": 64355
+    },
+    {
+      "path": "airflow_dbt_project/logs/dag_processor/2026-06-17/dags-folder/orchestrate.py.log",
+      "type": "blob",
+      "sha": "d0e9c18c1e30560c179907ab0d8d545684365c51",
+      "size": 84544
+    },
+    {
+      "path": "airflow_dbt_project/requirements.txt",
+      "type": "blob",
+      "sha": "4200b9c6f68eab9eb092a105542384f22ea86629",
+      "size": 184
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/.gitignore",
+      "type": "blob",
+      "sha": "49f147cb98ac4e372f0e8f973221aad8f87b1057",
+      "size": 29
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/.user.yml",
+      "type": "blob",
+      "sha": "5b547a7c797db22074d9bdf30faedbd7e7d8367d",
+      "size": 41
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/README.md",
+      "type": "blob",
+      "sha": "7874ac842b282e6d65e006caf4e1746d00d36b8f",
+      "size": 571
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/analyses/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/analyses/scratch.sql",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/dbt_project.yml",
+      "type": "blob",
+      "sha": "18a2ed130e84391bc7f3d65d1ca7db14190025ba",
+      "size": 1458
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/macros/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/macros/custom_schema.sql",
+      "type": "blob",
+      "sha": "d9bb818d099caf13762797b970c508570683b60b",
+      "size": 274
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_customers.sql",
+      "type": "blob",
+      "sha": "c844c51ec9121326de71520a71a6c4e1e4119844",
+      "size": 388
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_employees.sql",
+      "type": "blob",
+      "sha": "72312101b9c668a4787ed12bb5a2193a6715f4be",
+      "size": 345
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_orders.sql",
+      "type": "blob",
+      "sha": "dff9ce023bb59a54a7bfa64c15a56b34184529f4",
+      "size": 319
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_products.sql",
+      "type": "blob",
+      "sha": "d4d3c1fc93f6b2853d8cb460411acd10bab3ebbe",
+      "size": 283
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_stores.sql",
+      "type": "blob",
+      "sha": "f2e1a5a8c3a7066dba449a1889ae5e3556714edd",
+      "size": 288
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/gold/fact/fact_orders.sql",
+      "type": "blob",
+      "sha": "fb22a11e61bdb5f0804e7e7fe6bafc4bb2db320e",
+      "size": 197
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_b/obt_b.sql",
+      "type": "blob",
+      "sha": "6f7da7feeb4626b2aa928716e5f27d521f040f2f",
+      "size": 4698
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_t/customers_t.sql",
+      "type": "blob",
+      "sha": "2a9687ca72a959c08cfcf837863cfdb5657e6465",
+      "size": 348
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_t/employees_t.sql",
+      "type": "blob",
+      "sha": "e3be5ab4dc6aa9f227d43c3cf807efc06953e074",
+      "size": 348
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_t/order_items_t.sql",
+      "type": "blob",
+      "sha": "4540f6f7a45e5deebb3c0fcb9341907742f635ec",
+      "size": 352
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_t/orders_t.sql",
+      "type": "blob",
+      "sha": "bad293f0caf66589bb3b0487306aacd5f1aa333d",
+      "size": 342
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_t/products_t.sql",
+      "type": "blob",
+      "sha": "1cebc50a2e73a483b774d60a08ba1338ee782c8e",
+      "size": 346
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_t/properties.yml",
+      "type": "blob",
+      "sha": "1ac78e9e24ac1af9b160e3939486133e7d45ac09",
+      "size": 314
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/silver_t/stores_t.sql",
+      "type": "blob",
+      "sha": "1cfbc3cb92d96c13d249f9050ec3688f96c58b3d",
+      "size": 342
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/models/source/sources.yml",
+      "type": "blob",
+      "sha": "f5316ad8a07f82ea7b5164402296d41c5821fe49",
+      "size": 235
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/profiles.yml",
+      "type": "blob",
+      "sha": "9279f8dd55a3654b3078bcb683831bf270d1d7ad",
+      "size": 250
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/seeds/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/snapshots/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/snapshots/dim_customers.yml",
+      "type": "blob",
+      "sha": "0c252ace872f5be80a0258ac8916c0c54a3bdaf7",
+      "size": 378
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/snapshots/dim_employees.yml",
+      "type": "blob",
+      "sha": "3cf97e28059ee4a07267b7715a721c4c7c9e95fc",
+      "size": 378
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/snapshots/dim_orders.yml",
+      "type": "blob",
+      "sha": "bd93b607c634b59edc42409e3ea80c8a4f41fb79",
+      "size": 366
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/snapshots/dim_products.yml",
+      "type": "blob",
+      "sha": "2df7ba65757b05418537dd275156417c3c3eb013",
+      "size": 374
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/snapshots/dim_stores.yml",
+      "type": "blob",
+      "sha": "b207ed5fe5c0abfeff466172a9423a85503b9548",
+      "size": 366
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/tests/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "airflow_dbt_project/walmart_project/tests/test_obt.sql",
+      "type": "blob",
+      "sha": "8826db006ec248a94973e468271314be3c3f4c7d",
+      "size": 262
+    },
+    {
+      "path": "walmart_dataset/data/customers.csv",
+      "type": "blob",
+      "sha": "72b12b454c21e648954eb28b64076aad992f14f7",
+      "size": 260129
+    },
+    {
+      "path": "walmart_dataset/data/employees.csv",
+      "type": "blob",
+      "sha": "6572fd64b0a8c6f65dc04ee7cea2cdccf3399bed",
+      "size": 29088
+    },
+    {
+      "path": "walmart_dataset/data/order_items.csv",
+      "type": "blob",
+      "sha": "70cb8b32a8ea38855b726c99fa718ced5a13c031",
+      "size": 2160613
+    },
+    {
+      "path": "walmart_dataset/data/orders.csv",
+      "type": "blob",
+      "sha": "a46562ae1f8cdb25cd6a7c966485299e0601041d",
+      "size": 998380
+    },
+    {
+      "path": "walmart_dataset/data/products.csv",
+      "type": "blob",
+      "sha": "f8020f9cf19ac9604a7c16ca07552cce7a860a8a",
+      "size": 40339
+    },
+    {
+      "path": "walmart_dataset/data/stores.csv",
+      "type": "blob",
+      "sha": "e07eb98a00212d49954aa2387ad7a2c5ffc8b23c",
+      "size": 2372
+    },
+    {
+      "path": "walmart_dataset/ddl/walmart_schema.sql",
+      "type": "blob",
+      "sha": "ad8cf465edac3e94058bb59cfe97042e5a07c43d",
+      "size": 1749
+    },
+    {
+      "path": "walmart_dataset/load_data.py",
+      "type": "blob",
+      "sha": "5a6759ec92ff9fa5745c8a343871c956e6cd3d1f",
+      "size": 1280
+    }
+  ]
+}

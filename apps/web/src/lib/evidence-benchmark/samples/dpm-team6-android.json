@@ -1,0 +1,4090 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/depromeet/17th-team6-android",
+  "commitSha": "17b219843acc94d6c0f5aef75cb37bea98f88ab0",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "type": "blob",
+      "sha": "fa8820f597b29aa46d7c00fac56a40cd1a508297",
+      "size": 346
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/default_issue_template.md",
+      "type": "blob",
+      "sha": "861ab71c5980c25e3dbec4326de85b1906237fb1",
+      "size": 229
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "type": "blob",
+      "sha": "fa047ea1aa59094660fd11d2e3d7c97c69d07168",
+      "size": 509
+    },
+    {
+      "path": ".github/workflows/ci_ktlint_to_develop.yml",
+      "type": "blob",
+      "sha": "90f39f7bcae7f05af64511e722d7ceddbf99514e",
+      "size": 457
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "c190d4ebe0ea260bb0f33aaceb1772691dd5699a",
+      "size": 3337
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "8a22fa526d15efed35a9804a8f113c53160977d9",
+      "size": 4547
+    },
+    {
+      "path": "app/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "app/AGENTS.md",
+      "type": "blob",
+      "sha": "a49c8edd173b189eddbe14819eb0c529905b91e7",
+      "size": 13423
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "type": "blob",
+      "sha": "fd82494b909f8f37056c7cdda7eab42f6791e447",
+      "size": 1139
+    },
+    {
+      "path": "app/proguard-rules.pro",
+      "type": "blob",
+      "sha": "481bb434814107eb79d7a30b676d344b0df2f8ce",
+      "size": 750
+    },
+    {
+      "path": "app/src/androidTest/java/com/dpm/sixpack/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "ce36e081055163d55e4ac06462e3b0075d564aed",
+      "size": 667
+    },
+    {
+      "path": "app/src/debug/res/values/strings.xml",
+      "type": "blob",
+      "sha": "30b0b3ad6b20829c13b9c64716319e3b09954ef6",
+      "size": 78
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "acb81a7833c88493908229e2e99ee47b2717b642",
+      "size": 4065
+    },
+    {
+      "path": "app/src/main/ic_launcher-playstore.png",
+      "type": "blob",
+      "sha": "41f32ac15693e7c9783b0d812e6e1d8d0de4e9c4",
+      "size": 12381
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/SixPackApp.kt",
+      "type": "blob",
+      "sha": "5dc4136a005f26ab23161032ebce267978afff19",
+      "size": 3213
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/SixPackAppState.kt",
+      "type": "blob",
+      "sha": "0e1320071b9a7d1c8a9ed49cc9df07bb3429cb1e",
+      "size": 1914
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/MainActivity.kt",
+      "type": "blob",
+      "sha": "90697ee43937583e3160cce2759c63ef4499c18a",
+      "size": 5549
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/MainIntent.kt",
+      "type": "blob",
+      "sha": "0978497530d008bd6fea5b3ff29dec52449e6477",
+      "size": 165
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/MainScreen.kt",
+      "type": "blob",
+      "sha": "e14c9ab6886ca87bf07ea016d9c8b5bd942aebf0",
+      "size": 4239
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/MainSideEffect.kt",
+      "type": "blob",
+      "sha": "062384ad88d91feb043cce7740f56d1a487e273d",
+      "size": 233
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/MainState.kt",
+      "type": "blob",
+      "sha": "e8004c546f080733baca0d1b79eb6d54c75bb93a",
+      "size": 239
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/MainViewModel.kt",
+      "type": "blob",
+      "sha": "41dbc99e83e17e1818aa7ddd4ba12d92a3157561",
+      "size": 3346
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/navigation/MainNavHost.kt",
+      "type": "blob",
+      "sha": "0884abb0f75fb9cbd2523f986875012fea13f98e",
+      "size": 9497
+    },
+    {
+      "path": "app/src/main/java/com/dpm/sixpack/main/navigation/MainNavigator.kt",
+      "type": "blob",
+      "sha": "9ff33da5814bbd56569e37d3733daa1fa7e65574",
+      "size": 5267
+    },
+    {
+      "path": "app/src/main/res/animator/splash_alpha.xml",
+      "type": "blob",
+      "sha": "ea0b770399011f65b6f16497aa2b00761f47213b",
+      "size": 297
+    },
+    {
+      "path": "app/src/main/res/animator/splash_scale_x.xml",
+      "type": "blob",
+      "sha": "04866be37edfd5f0e7348d8d1897d12aae234a08",
+      "size": 288
+    },
+    {
+      "path": "app/src/main/res/animator/splash_scale_y.xml",
+      "type": "blob",
+      "sha": "12c9d79a4f89b32ad30f9dcdcedc3eef702efcc4",
+      "size": 288
+    },
+    {
+      "path": "app/src/main/res/animator/splash_translate_y.xml",
+      "type": "blob",
+      "sha": "927315ae091188513f7358e218c04b17f109feaa",
+      "size": 290
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_animated.xml",
+      "type": "blob",
+      "sha": "5e6086c64927eecf766d012881f5ae6c7834e8f0",
+      "size": 597
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_background.xml",
+      "type": "blob",
+      "sha": "07d5da9cbf141911847041df5d7b87f0dd5ef9d4",
+      "size": 5606
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "type": "blob",
+      "sha": "bf9683e0430223dbccbced944234f64319bee926",
+      "size": 2730
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_splash.xml",
+      "type": "blob",
+      "sha": "922c55cc7832873d351075791419ea706584ff7f",
+      "size": 3441
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "type": "blob",
+      "sha": "7353dbd1fd82487df2d06121f85f7994728f1070",
+      "size": 267
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "type": "blob",
+      "sha": "7353dbd1fd82487df2d06121f85f7994728f1070",
+      "size": 267
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "e824347fae181f73925e606c31916cae25773162",
+      "size": 1046
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "fd77044f8c6d3e1c14aa8f59a2b30da08387f1ea",
+      "size": 2808
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ill_splash_character_foreground.webp",
+      "type": "blob",
+      "sha": "9f2cfc979acf2dbb644b6bb0db5bfdf0071908ac",
+      "size": 3452
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "0451281512f93ea6daf189a2b20aa7c4987750ef",
+      "size": 794
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "8534349ccd6d22b8b6bcb34cff1c11212f2f60a7",
+      "size": 1808
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ill_splash_character_foreground.webp",
+      "type": "blob",
+      "sha": "dfb6167ca1a93063fcafab695c98d806324e1b8e",
+      "size": 2226
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "d35ee86f069e3c5c8c0c5f27bb62a1d55722edd3",
+      "size": 1556
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "9d6ed55a055cfeff3e5598e3f9893a64fba2b5f5",
+      "size": 3998
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ill_splash_character_foreground.webp",
+      "type": "blob",
+      "sha": "7ab97c4bb1bb4c4ab08cd3350010929646602ee1",
+      "size": 4706
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "11d9c8f7dc0d1abb2793735692e704886d1df68a",
+      "size": 2268
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "8c225e62b0099bc204e14a3c861a0392ace5c1e2",
+      "size": 6132
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ill_splash_character_foreground.webp",
+      "type": "blob",
+      "sha": "a908737aeb03610cf960fb46871b5246d2a29f45",
+      "size": 7702
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "127e06b2431c3edec9a4534a8979e60340d7b8f5",
+      "size": 2912
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "aefadcdd14f152f5f189e7520cfc852f365aa924",
+      "size": 8528
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ill_splash_character_foreground.webp",
+      "type": "blob",
+      "sha": "af047b9eeacdd2c88fd76f0de8aee4c4e2d89996",
+      "size": 11542
+    },
+    {
+      "path": "app/src/main/res/values/colors.xml",
+      "type": "blob",
+      "sha": "8dea1ee31c51a4b06b0e25be36f3e9498c6aa994",
+      "size": 422
+    },
+    {
+      "path": "app/src/main/res/values/ic_launcher_background.xml",
+      "type": "blob",
+      "sha": "22722f52c4b803fa125f21f7d307346bfa2b3ed3",
+      "size": 120
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "866f8180c02e57b7645edbf94e8a0c71ecf14d84",
+      "size": 163
+    },
+    {
+      "path": "app/src/main/res/values/themes.xml",
+      "type": "blob",
+      "sha": "ca4bd63c6ed67cbf7ef750e1fb63330cea0b9bc3",
+      "size": 525
+    },
+    {
+      "path": "app/src/main/res/xml/backup_rules.xml",
+      "type": "blob",
+      "sha": "4df925582478cf0d469c4cff9a4bb50859f3230a",
+      "size": 478
+    },
+    {
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "type": "blob",
+      "sha": "9ee9997b0b4726e57c27b2f7b21462b604ff8a88",
+      "size": 551
+    },
+    {
+      "path": "app/src/main/res/xml/provider_paths.xml",
+      "type": "blob",
+      "sha": "67629d3cb331313e6d7df4bc1b78b61486fcb86a",
+      "size": 261
+    },
+    {
+      "path": "app/src/test/java/com/dpm/sixpack/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "e4f845349aa1c9e9b64b60b47efcf719c4e4bda0",
+      "size": 350
+    },
+    {
+      "path": "background/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "background/AGENTS.md",
+      "type": "blob",
+      "sha": "6f374771f86131a6613a360d302f1529b2b0e6d6",
+      "size": 17885
+    },
+    {
+      "path": "background/build.gradle.kts",
+      "type": "blob",
+      "sha": "06ad1368ff80f9a621bcd4594f8078f8a208b798",
+      "size": 496
+    },
+    {
+      "path": "background/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "background/proguard-rules.pro",
+      "type": "blob",
+      "sha": "481bb434814107eb79d7a30b676d344b0df2f8ce",
+      "size": 750
+    },
+    {
+      "path": "background/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "5f99cad809b6541724dc8e0272e325f92476ec7a",
+      "size": 834
+    },
+    {
+      "path": "background/src/main/java/com/dpm/sixpack/fcm/FcmService.kt",
+      "type": "blob",
+      "sha": "970843275783c3bea1ae9ae98ff3b18128fede5c",
+      "size": 6474
+    },
+    {
+      "path": "background/src/main/java/com/dpm/sixpack/fcm/NotificationChannelIds.kt",
+      "type": "blob",
+      "sha": "e6d13ee9cc1c570ea1c35fabc27085d7c5b3c1a4",
+      "size": 393
+    },
+    {
+      "path": "background/src/main/java/com/dpm/sixpack/runningservice/Constants.kt",
+      "type": "blob",
+      "sha": "df554b92af02a26f5bc96489c18ae21391100c9c",
+      "size": 198
+    },
+    {
+      "path": "background/src/main/java/com/dpm/sixpack/runningservice/RunningActions.kt",
+      "type": "blob",
+      "sha": "85e1065e77277611f6ce11bbad428b4ed045e054",
+      "size": 198
+    },
+    {
+      "path": "background/src/main/java/com/dpm/sixpack/runningservice/RunningService.kt",
+      "type": "blob",
+      "sha": "cdc126b76bb6b63424ce0bad3094551e2c76ba45",
+      "size": 6948
+    },
+    {
+      "path": "background/src/main/java/com/dpm/sixpack/runningservice/di/ServiceModule.kt",
+      "type": "blob",
+      "sha": "eb4088067d5bb191f6ab805068718836a84f1dc0",
+      "size": 1024
+    },
+    {
+      "path": "background/src/main/res/drawable/ic_notification.xml",
+      "type": "blob",
+      "sha": "ed057b82befe78b3dbe398f8c341886dc7d8f1fc",
+      "size": 1521
+    },
+    {
+      "path": "background/src/main/res/drawable/ill_loading_overlay.xml",
+      "type": "blob",
+      "sha": "7ce73f4b50aec3c47cc218cf528656c090f948c0",
+      "size": 5170
+    },
+    {
+      "path": "background/src/main/res/drawable/ill_logo.xml",
+      "type": "blob",
+      "sha": "e4299ad30eeeee7d2d9286e010ad4db87b67eaa0",
+      "size": 2947
+    },
+    {
+      "path": "build-logic/convention/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "build-logic/convention/build.gradle.kts",
+      "type": "blob",
+      "sha": "efb2b9b7634cd47957a19c61c59da0453e9cf740",
+      "size": 1604
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/AndroidApplicationPlugin.kt",
+      "type": "blob",
+      "sha": "5aac247f35058d29d6da139829e61467cc22f815",
+      "size": 3810
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/AndroidComposePlugin.kt",
+      "type": "blob",
+      "sha": "621fe6d1e49f92f783c9d41edaca21e5be4e11ac",
+      "size": 1105
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/AndroidLibraryPlugin.kt",
+      "type": "blob",
+      "sha": "5850d09cbcce01155954875160f2bc8aa2ccb3c6",
+      "size": 1234
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/HiltPlugin.kt",
+      "type": "blob",
+      "sha": "f01aafa5ea7d15914fa6ec06d6ba00e9b6d05fcc",
+      "size": 1136
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/JavaLibraryPlugin.kt",
+      "type": "blob",
+      "sha": "8c54adda9f2d10fdab16f29849d6c514b418bf43",
+      "size": 1257
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/SixPackDataPlugin.kt",
+      "type": "blob",
+      "sha": "bcbc28b51c97337ce1c850a40628109233c66823",
+      "size": 1146
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/SixPackPresentationPlugin.kt",
+      "type": "blob",
+      "sha": "212b999730a26065a2ec451355138d8c711e9b84",
+      "size": 1131
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/extensions/ComposeAndroid.kt",
+      "type": "blob",
+      "sha": "dce92f0afb16efe599082046733d309833f16dc2",
+      "size": 813
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/extensions/DependencyHandlerScopeExtension.kt",
+      "type": "blob",
+      "sha": "73d45fc3378f4c3a0ccff9bc1336fc4cbd09e1e9",
+      "size": 1503
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/extensions/KotlinAndroid.kt",
+      "type": "blob",
+      "sha": "1b6dcf5d66b04494bcd399e5c7861fdbb6a2cb92",
+      "size": 1429
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/extensions/KotlinCoroutine.kt",
+      "type": "blob",
+      "sha": "46123b9882ca71007e12c817380c230451e5ef43",
+      "size": 368
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/extensions/ProjectExtension.kt",
+      "type": "blob",
+      "sha": "6c453e68fd4e4647ed7a28d7c183677d2e730fc8",
+      "size": 329
+    },
+    {
+      "path": "build-logic/convention/src/main/java/com/dpm/sixpack/convention/extensions/VersionCatalogExtension.kt",
+      "type": "blob",
+      "sha": "e7020ba969fe54baae63a134baffc5a47c2f3727",
+      "size": 1287
+    },
+    {
+      "path": "build-logic/gradle.properties",
+      "type": "blob",
+      "sha": "c6cd2a7e2f146d9ed89db0cb1f4de21ac673e9fd",
+      "size": 83
+    },
+    {
+      "path": "build-logic/settings.gradle.kts",
+      "type": "blob",
+      "sha": "c55e37ec2fc01fa8b9589359d24c098c6b996af4",
+      "size": 277
+    },
+    {
+      "path": "build.gradle.kts",
+      "type": "blob",
+      "sha": "708488adf9524ccaa2ccf935b3f4172315b5a1fe",
+      "size": 945
+    },
+    {
+      "path": "core/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "core/AGENTS.md",
+      "type": "blob",
+      "sha": "fd1870aa5df468e03b8b4b7cc154d480c89c6b5b",
+      "size": 14736
+    },
+    {
+      "path": "core/build.gradle.kts",
+      "type": "blob",
+      "sha": "97cfc151e47256fea49da7ce7e08548343f7a887",
+      "size": 962
+    },
+    {
+      "path": "core/proguard-rules.pro",
+      "type": "blob",
+      "sha": "481bb434814107eb79d7a30b676d344b0df2f8ce",
+      "size": 750
+    },
+    {
+      "path": "core/src/androidTest/java/com/dpm/sixpack/core/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "1e65fc0a05ce64f0a3f164604c25671b17f8f499",
+      "size": 682
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/configs/BuildConfigProvider.kt",
+      "type": "blob",
+      "sha": "39146db556af2f7cddc35b3ae087a01497a96354",
+      "size": 514
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/configs/ConfigModule.kt",
+      "type": "blob",
+      "sha": "ec7c786c93e30d230480d355bdd5128c425b1383",
+      "size": 385
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/di/MonitorModule.kt",
+      "type": "blob",
+      "sha": "1f199a4c2df54db9a8ef82f25b6b5766ddb4a1e7",
+      "size": 697
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/network/SixPackDispatchers.kt",
+      "type": "blob",
+      "sha": "7001b79cd0370c2792f80a04a3d0f57b1397b4f6",
+      "size": 280
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/network/di/CoroutineScopesModule.kt",
+      "type": "blob",
+      "sha": "cc368cdb5bc6bfca191bf71702dd5ced7490f3f7",
+      "size": 860
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/network/di/DispatchersModule.kt",
+      "type": "blob",
+      "sha": "d68c1261112e31cf215188aabcb9b8bc0c3fbec5",
+      "size": 685
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/network/di/NetworkModule.kt",
+      "type": "blob",
+      "sha": "eb5ab6736a720e96bb4155bfde5f0804bbae07a3",
+      "size": 1168
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/permission/PermissionUtil.kt",
+      "type": "blob",
+      "sha": "16a7b60fdbabb4c2a0f5c8a53efd800aed69496f",
+      "size": 2589
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/permission/SixPackPermissions.kt",
+      "type": "blob",
+      "sha": "b7f73c1d4f03e81069957f90060be705e3f0bc3d",
+      "size": 4372
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/util/ConnectivityManagerNetworkMonitor.kt",
+      "type": "blob",
+      "sha": "ecbb4f92918a89dfbe2b25c4c8bcad4e0c906434",
+      "size": 2646
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/util/NetworkMonitor.kt",
+      "type": "blob",
+      "sha": "91696f683ca3bb08303c3b7e4c06adc01d38bdc3",
+      "size": 190
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/util/TimeUtil.kt",
+      "type": "blob",
+      "sha": "df7c051ea5b67f6cc036f6107ee290be290a8f05",
+      "size": 3876
+    },
+    {
+      "path": "core/src/main/java/com/dpm/sixpack/core/util/TimeZoneMonitor.kt",
+      "type": "blob",
+      "sha": "dec6ffd03d8d5f0c10ecb62c89a0627098b0ad15",
+      "size": 4076
+    },
+    {
+      "path": "core/src/test/java/com/dpm/sixpack/core/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "49526de7e74fa491a5867d2d26c3fdc132edab4a",
+      "size": 355
+    },
+    {
+      "path": "data/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "data/build.gradle.kts",
+      "type": "blob",
+      "sha": "561b1265b0ae7f277c1d765cefc79b40f99beee2",
+      "size": 604
+    },
+    {
+      "path": "data/consumer-rules.pro",
+      "type": "blob",
+      "sha": "335f7f21b70bfd28c3640af424e250a5eaf631f8",
+      "size": 61
+    },
+    {
+      "path": "data/proguard-rules.pro",
+      "type": "blob",
+      "sha": "481bb434814107eb79d7a30b676d344b0df2f8ce",
+      "size": 750
+    },
+    {
+      "path": "data/src/androidTest/java/com/dpm/sixpack/data/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "8e04078c034aac82990db3673c7c51116b46f4be",
+      "size": 682
+    },
+    {
+      "path": "data/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "611d9abc4f1b3f773dc6d01b0fc0a4efb2656b5a",
+      "size": 201
+    },
+    {
+      "path": "data/src/main/java/AGENTS.md",
+      "type": "blob",
+      "sha": "da8a25896e46c90ede49776347ba7388879477a4",
+      "size": 13932
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/cache/TokenMemoryCache.kt",
+      "type": "blob",
+      "sha": "cb834afb3435537b0defe9bd49fcd071356ec54a",
+      "size": 1163
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/paging/FeedPagingSource.kt",
+      "type": "blob",
+      "sha": "e6450fa83f19ce735710068571a7fa6a1927b49e",
+      "size": 2376
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/AuthRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "3463540b9d4dd00a376a210725fd932bbfb76e69",
+      "size": 8085
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/FeedRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "d46b11bd0afe0f432348113a7ca76d2b6b74098c",
+      "size": 9683
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/FileRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "9af2eeff3c642a230bb0a35293ddd291c03f3068",
+      "size": 1025
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/FriendRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "2e0fd12b7d6744bc3b0381c6b1c334b13c03f144",
+      "size": 5116
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/GpsRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "28bc91399d058be2b00dcc8d07cb2cd669270f34",
+      "size": 1011
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/MockPostRepository.kt",
+      "type": "blob",
+      "sha": "c78f8c7b2ffaac2103ae21d039dc27fcf7c02114",
+      "size": 2955
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/RunningSessionRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "4f31807d14c69e9837c22475617e0077b69003fa",
+      "size": 11801
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/SensorRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "a6f46daa4091038870f130fa29fdba2e33853690",
+      "size": 1055
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/SessionDetailRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "d8d82b9782459059af64a349e433e4315e9e2bf1",
+      "size": 1543
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/UserPreferenceRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "a8c9f30085b6ebd2d81768c6f6b4806d93524b7e",
+      "size": 4099
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/UserRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "34c8e658fa89b923fc7fa9810b9f7636d6f9c133",
+      "size": 9098
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/di/DeviceDataRepositoryModule.kt",
+      "type": "blob",
+      "sha": "a09a42bc2b7295e9536b8756936047116e8d871c",
+      "size": 1352
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/di/RepositoryModule.kt",
+      "type": "blob",
+      "sha": "c48b875f74cd9d3bb1c44b61b3486a532c393dca",
+      "size": 2478
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/mock/MockGpsRepository.kt",
+      "type": "blob",
+      "sha": "4572e44cd1f92aec32eec0d76cd7f4d923344c9a",
+      "size": 7086
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/mock/MockLocationData.kt",
+      "type": "blob",
+      "sha": "4349e538ac5cb85e7472a69cd5d62363a6951c25",
+      "size": 13637
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/repository/mock/MockSensorRepository.kt",
+      "type": "blob",
+      "sha": "03d7bca7cb3a745578023893af6df88a57a91750",
+      "size": 695
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/database/DatabaseMapper.kt",
+      "type": "blob",
+      "sha": "e7ab363db3ef198503af85e01cf001ffef344b8a",
+      "size": 1392
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/database/LocalRunningDataSource.kt",
+      "type": "blob",
+      "sha": "1aeb5ed4559ec9200eae5e419e63400b1857bf09",
+      "size": 972
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/database/RunningDatabase.kt",
+      "type": "blob",
+      "sha": "f3b2971795c553af3fab8693dfe2ff9dea57ba67",
+      "size": 468
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/database/dao/RunningSessionDao.kt",
+      "type": "blob",
+      "sha": "720940643ae901416fde36f9f77b785cf89baef8",
+      "size": 1402
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/database/di/DataBaseModule.kt",
+      "type": "blob",
+      "sha": "c9035402ef5fcd25801cd2420a5f7a87b4089ed4",
+      "size": 948
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/database/entity/RunningTrackPointEntity.kt",
+      "type": "blob",
+      "sha": "2f21d0a1a612f77ec4b9ae48d6b14c700ccf7c61",
+      "size": 878
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/datastore/UserPreferenceDataSourceImpl.kt",
+      "type": "blob",
+      "sha": "89d3e3ca671e42c4ea548ed90c9b698b6635586b",
+      "size": 3043
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/datastore/api/UserPreferenceDataSource.kt",
+      "type": "blob",
+      "sha": "d8574c8f8cb17cf39d26fe9e93150f9d1220259f",
+      "size": 644
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/datastore/di/DataSourceModule.kt",
+      "type": "blob",
+      "sha": "9f8f52f8f0e8e89b40abbb9ea7974c456aebdd4e",
+      "size": 766
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/datastore/di/DataStoreModule.kt",
+      "type": "blob",
+      "sha": "9e7c49242cc61d9ead2edfe0f1131c400c6a582d",
+      "size": 855
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/file/FileDataSourceImpl.kt",
+      "type": "blob",
+      "sha": "2594c9569b4ecc171d4d3d678205640455bd51f1",
+      "size": 5577
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/file/api/FileDataSource.kt",
+      "type": "blob",
+      "sha": "3292182e6a2ddafacb0bbba5c142ed28edd64686",
+      "size": 201
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/gps/GpsDataSource.kt",
+      "type": "blob",
+      "sha": "0b1be3c3da892ece6019a867e5ecf28cc1925e76",
+      "size": 2012
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/gps/di/LocationModule.kt",
+      "type": "blob",
+      "sha": "b122e1dfe74396b2ac68a5b5eeef0ccdc7938019",
+      "size": 699
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/sensor/SensorDataSource.kt",
+      "type": "blob",
+      "sha": "32b9bf3506afd928c7e21bde473e1fa6218891c7",
+      "size": 2882
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/local/sensor/di/SensorModule.kt",
+      "type": "blob",
+      "sha": "afbc54df85868fa8cf4e54752c7f92a4996e292e",
+      "size": 749
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/AuthDataSourceImpl.kt",
+      "type": "blob",
+      "sha": "7c11e62778556922d68ead54de95be3f15b88640",
+      "size": 3891
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/FeedDataSource.kt",
+      "type": "blob",
+      "sha": "6e83f7a675f21719b0a664d110f75c2f478013ca",
+      "size": 2845
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/FriendDataSource.kt",
+      "type": "blob",
+      "sha": "6501a16d511bbcc66fc5262fb849fdd6b0cd6681",
+      "size": 2077
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/FriendStatusPagingSource.kt",
+      "type": "blob",
+      "sha": "a69c71386f157b32fb9f0d5090a2e955e128db85",
+      "size": 3219
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/MockAuthDataSource.kt",
+      "type": "blob",
+      "sha": "56c3f252ea7595c7f57bfd367508a69414a4567f",
+      "size": 4765
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/RunningSessionDataSource.kt",
+      "type": "blob",
+      "sha": "0b1628a599287fe5968f5c50cdca22eca9619ad9",
+      "size": 4653
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/api/AuthDataSource.kt",
+      "type": "blob",
+      "sha": "e349421d5d3e95dd9e20d4dae81bae506873d568",
+      "size": 1125
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasoruce/di/RemoteDataSourceModule.kt",
+      "type": "blob",
+      "sha": "cd709284d9f33b2c7549e871ae0a8dd2aa6043b6",
+      "size": 706
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/datasource/UserDataSource.kt",
+      "type": "blob",
+      "sha": "1ee92501eb95a7c453675d60eb8a508966497c34",
+      "size": 2661
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/di/ContentResolverModule.kt",
+      "type": "blob",
+      "sha": "207c7f340dcf0c949025c26906941ed14fa9c192",
+      "size": 563
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/di/RetrofitModule.kt",
+      "type": "blob",
+      "sha": "e0364a6b348b739c93325b44f369a380004883ce",
+      "size": 2389
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/AddFriendRequestDto.kt",
+      "type": "blob",
+      "sha": "c74dbb111ba06f991822a63fc30e1b136deb3651",
+      "size": 233
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/ConsentDto.kt",
+      "type": "blob",
+      "sha": "649a5c1ceb9e2f7ca3ca523c20cf1ea05076eeaf",
+      "size": 386
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/CreateSelfieRequestDto.kt",
+      "type": "blob",
+      "sha": "9f0cbd227862ab89872267d44a703d7d1523df2c",
+      "size": 303
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/FinishRunningRequestDto.kt",
+      "type": "blob",
+      "sha": "0dd406ee7427ecaae29e1870a46217362396eed2",
+      "size": 254
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/FriendDeleteRequestDto.kt",
+      "type": "blob",
+      "sha": "6c98186165a0e0ccbc32a42b25d5f0ffe516b077",
+      "size": 250
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/FriendNotificationRequestDto.kt",
+      "type": "blob",
+      "sha": "2682bcb421eca0414485ad6e116af2b467f38454",
+      "size": 244
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/MyProfileUpdateRequestDto.kt",
+      "type": "blob",
+      "sha": "ce3b5d3b3f02e782b18e9bf7b05611b02d641fea",
+      "size": 418
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/NewFcmTokenRequestDto.kt",
+      "type": "blob",
+      "sha": "cc09259faf61b79f03dd0ab0e5778dddf5f58f23",
+      "size": 300
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/ReactionRequestDto.kt",
+      "type": "blob",
+      "sha": "fde1f156e6267296ad6a05c309516c8c2db9e6f9",
+      "size": 290
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/RefreshTokenRequestDto.kt",
+      "type": "blob",
+      "sha": "de412ee750562b443c942622e83c1ee189443dbf",
+      "size": 248
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/RunningSessionResultDto.kt",
+      "type": "blob",
+      "sha": "8bba2b474d76d1f9a7f0f62107231107afb479e7",
+      "size": 2351
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/SaveSegmentDataRequestDto.kt",
+      "type": "blob",
+      "sha": "75cdd93c10add0643f967c6dbf7a50202437fff0",
+      "size": 1614
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/SendSmsRequestDto.kt",
+      "type": "blob",
+      "sha": "f19a3abccbf3ed458934c46e48a5c4cb383a78cb",
+      "size": 241
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/SignUpRequestDto.kt",
+      "type": "blob",
+      "sha": "b7b4df6083a9dd4f518e729277e493179ec20c3c",
+      "size": 399
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/UpdateSelfieRequestDto.kt",
+      "type": "blob",
+      "sha": "7f0b9285f3b64c5ff58ee6f6f3b87b4dc8d6e7fe",
+      "size": 364
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/request/VerifySmsRequestDto.kt",
+      "type": "blob",
+      "sha": "2e07f38cc31aced055f51e780abbbac89a2bf51e",
+      "size": 309
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/AddFriendResponseDto.kt",
+      "type": "blob",
+      "sha": "cc1fda857c54e731a829345ad6ed96531cc3ddef",
+      "size": 243
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/CertifiedUsersDto.kt",
+      "type": "blob",
+      "sha": "8dc35043ac7517791856063892e7f244ff6a2135",
+      "size": 1065
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/DeleteFriendResponseDto.kt",
+      "type": "blob",
+      "sha": "47613a456d839205191673fb61a7d526fbaf92e1",
+      "size": 284
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/FeedResponseDto.kt",
+      "type": "blob",
+      "sha": "45f41522d1159b11c5d9d628606381b9e983f7ca",
+      "size": 5316
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/FinishRunningResponseDto.kt",
+      "type": "blob",
+      "sha": "223bd6191a4e2c846056d233b5198d2c60c11721",
+      "size": 1513
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/FriendCodeResponseDto.kt",
+      "type": "blob",
+      "sha": "8291742336f86f255eb4c3094a3ae67d83184aa0",
+      "size": 236
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/FriendNotifyResponseDto.kt",
+      "type": "blob",
+      "sha": "f996239a61a5841b83f74efa3bc82c11737f0edd",
+      "size": 178
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/FriendsRunningStatusResponseDto.kt",
+      "type": "blob",
+      "sha": "794f92660f59f4e9ee149c8f720cd5d207aff5b9",
+      "size": 2377
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/MyProfileUpdateResponseDto.kt",
+      "type": "blob",
+      "sha": "325dc16a12991fdb04123aded1b119baace53d7d",
+      "size": 496
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/ReactionResultDto.kt",
+      "type": "blob",
+      "sha": "dbff4cda4e6311bedd50bfb9e8208bb4971425ba",
+      "size": 690
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/RefreshTokenResponseDto.kt",
+      "type": "blob",
+      "sha": "5c9904f0e37ab21b6a686a94944967f05ad33726",
+      "size": 489
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/RunSessionListResponseDto.kt",
+      "type": "blob",
+      "sha": "c21afde5ccc0333e2d5fcf91a493ea51aebbe47a",
+      "size": 1197
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/SaveSegmentResponseDto.kt",
+      "type": "blob",
+      "sha": "23d04aa697407d68fd2c58d50e40f45ac914e5e6",
+      "size": 537
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/SelfieCountDto.kt",
+      "type": "blob",
+      "sha": "91d6ca2f5dbe4063ee2165a3a258b3a7467fddd7",
+      "size": 809
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/SessionDetailResponseDto.kt",
+      "type": "blob",
+      "sha": "54150e902eda513fb0fc065c103fb9a920fc0b71",
+      "size": 2424
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/SignUpResponseDto.kt",
+      "type": "blob",
+      "sha": "50562ed9c3d9d1a82e34c998ebd0832b2e2b27bb",
+      "size": 1078
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/StartRunningResponseDto.kt",
+      "type": "blob",
+      "sha": "2f4a418566a6f3c50afd335c1416adae7204452a",
+      "size": 246
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/UploadableResponseDto.kt",
+      "type": "blob",
+      "sha": "2a15071792166de85fe18434b0ebd0b69281a014",
+      "size": 570
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/UserProfileResponseDto.kt",
+      "type": "blob",
+      "sha": "dd0ab6dc1ea1c6b3f59f7a3801a591bea25ebf6e",
+      "size": 917
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/dto/response/VerifySmsResponseDto.kt",
+      "type": "blob",
+      "sha": "00b1a278fec44926ec00e4ec99ee676a08dfc17b",
+      "size": 717
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/interceptor/AuthInterceptor.kt",
+      "type": "blob",
+      "sha": "bc8a371b5f0fa6e56dfba42f3eb0b45ce5cd4734",
+      "size": 3301
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/interceptor/TokenAuthenticator.kt",
+      "type": "blob",
+      "sha": "2dd72ba969ccd7c4f7bff0e8e7b31c2162c1a57b",
+      "size": 12135
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/AuthService.kt",
+      "type": "blob",
+      "sha": "766e6118349ab88420df851e8706bc41ac6cc842",
+      "size": 1718
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/FeedService.kt",
+      "type": "blob",
+      "sha": "cf8805922c5826228801a98eec1194b93bc8b23b",
+      "size": 2867
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/FriendServiceApi.kt",
+      "type": "blob",
+      "sha": "237d3ac8fd7c62c5e23d709ddc95bc587a75ff17",
+      "size": 1866
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/MockFeedService.kt",
+      "type": "blob",
+      "sha": "500fbee11224dab9bafc16b0c591eaac016f9805",
+      "size": 8347
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/MockRunningSessionServiceApi.kt",
+      "type": "blob",
+      "sha": "cdb4e7cf7e94350fa5bceb0847e34314aa5ce974",
+      "size": 9168
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/RunningSessionServiceApi.kt",
+      "type": "blob",
+      "sha": "0943508f0e4137c4b10f08f39951745eb59fd792",
+      "size": 2220
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/UserService.kt",
+      "type": "blob",
+      "sha": "9c22b9bd382de6dab44633e3cc04ac1b810864a6",
+      "size": 1636
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/service/di/ServiceModule.kt",
+      "type": "blob",
+      "sha": "56be94dc7ce1bb0084ce3a05ab7a06e334d96fe0",
+      "size": 1524
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/util/ContentUriRequestBody.kt",
+      "type": "blob",
+      "sha": "8420aeeec053e6bb2e2eb2b8b61dd011dc9f7f6f",
+      "size": 4158
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/util/base/BaseResponse.kt",
+      "type": "blob",
+      "sha": "257af7bea779abf8faa4d9c69656d177c6a395c3",
+      "size": 388
+    },
+    {
+      "path": "data/src/main/java/com/dpm/sixpack/data/source/remote/util/constant/ApiConstants.kt",
+      "type": "blob",
+      "sha": "3223035bfd8ad975bcc61e7b501e092a842c51d0",
+      "size": 437
+    },
+    {
+      "path": "data/src/test/java/com/dpm/sixpack/data/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "a9cafbed20bdcbee8274939933f5995ccf614b60",
+      "size": 355
+    },
+    {
+      "path": "domain/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "domain/build.gradle.kts",
+      "type": "blob",
+      "sha": "fbd95beba5afd2af4892e86983c3116bed692669",
+      "size": 355
+    },
+    {
+      "path": "domain/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "domain/proguard-rules.pro",
+      "type": "blob",
+      "sha": "481bb434814107eb79d7a30b676d344b0df2f8ce",
+      "size": 750
+    },
+    {
+      "path": "domain/src/androidTest/java/com/dpm/sixpack/domain/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "35488ff8f8612464eba45a26b27c18efff303707",
+      "size": 686
+    },
+    {
+      "path": "domain/src/main/java/AGENTS.md",
+      "type": "blob",
+      "sha": "a11fb00fc2639b7f9bb7f70204c62a5e8ae8f121",
+      "size": 16207
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/constants/FeedConstants.kt",
+      "type": "blob",
+      "sha": "935ceacfb6ba5b67a893c9169f8e2668d537baca",
+      "size": 160
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/event/FeedUpdateEvent.kt",
+      "type": "blob",
+      "sha": "fc36f39753591949bd0339dcdbd6b6d58a1c7d12",
+      "size": 722
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/exception/DoRunException.kt",
+      "type": "blob",
+      "sha": "b96dc9b912c1a8ead9d680daf2e49cf442b62cee",
+      "size": 2678
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/AuthEvent.kt",
+      "type": "blob",
+      "sha": "25cf5e9cd23fc74fac6172866771c36b5f1b292a",
+      "size": 283
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/AuthToken.kt",
+      "type": "blob",
+      "sha": "ea722e831f16259498b8445dac86670442114eb7",
+      "size": 121
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/AuthUser.kt",
+      "type": "blob",
+      "sha": "8b23e52d9e9903c49ee22c09298c5ac608bbaa7e",
+      "size": 105
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/CertifiedUser.kt",
+      "type": "blob",
+      "sha": "350e88356004d8b072b22c9507f6879757bf4951",
+      "size": 115
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/Feed.kt",
+      "type": "blob",
+      "sha": "023c37eca215cecb2766183a92c7d9b135b9966a",
+      "size": 1452
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/Friend.kt",
+      "type": "blob",
+      "sha": "054eaae8fe1f990d13152a2e1311c42ed9365b97",
+      "size": 391
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/Post.kt",
+      "type": "blob",
+      "sha": "8f38f23b3bd5906f332558c5cb789704000290cf",
+      "size": 381
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/ProfileImageOption.kt",
+      "type": "blob",
+      "sha": "4dc3f42bbac19577b1305a3ce370b0509d8b009d",
+      "size": 248
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/ProfileUpdate.kt",
+      "type": "blob",
+      "sha": "483488ccbd987ae7ea68504d3027775a60595ce6",
+      "size": 352
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/ReactionResult.kt",
+      "type": "blob",
+      "sha": "f6d30abc23f2f5d8d59f34344e585c08d5d40a4b",
+      "size": 198
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/RealtimeRunningData.kt",
+      "type": "blob",
+      "sha": "a6182776e9848c8d5cf3ed1b79fa2d215b814180",
+      "size": 729
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/RunSession.kt",
+      "type": "blob",
+      "sha": "abf98ebf1c5cd95c9491643355f96da37b7ac211",
+      "size": 330
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/RunningSessionResult.kt",
+      "type": "blob",
+      "sha": "754f3c9cf6335d4b391b8bec323cb45bfe514f53",
+      "size": 605
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/Segment.kt",
+      "type": "blob",
+      "sha": "7ae3bd6f93e77569608ef08bbf2213cd88849044",
+      "size": 337
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/SelfieCounts.kt",
+      "type": "blob",
+      "sha": "a672034b930382695de4fc1d7abbb8d08787a543",
+      "size": 175
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/SessionDetail.kt",
+      "type": "blob",
+      "sha": "2b4bc501128af0e30872fc4687746e6db52e5a0c",
+      "size": 790
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/SignUpResult.kt",
+      "type": "blob",
+      "sha": "9a64a81cdf487d54179a836f8f041e387d4a0183",
+      "size": 115
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/SimpleLocation.kt",
+      "type": "blob",
+      "sha": "32d4e61dc121b275f14363cc59c9a1eaec8b5bf4",
+      "size": 120
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/SmsVerificationResult.kt",
+      "type": "blob",
+      "sha": "558be384cc92ab2b836b808a4a130abe776dbac2",
+      "size": 188
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/Uploadable.kt",
+      "type": "blob",
+      "sha": "82ece8101e09b9c1b0282bb678b0557e04274501",
+      "size": 631
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/User.kt",
+      "type": "blob",
+      "sha": "621f463fc5d9f88fe0ec9edf02d9c01ddef62cba",
+      "size": 228
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/model/UserProfile.kt",
+      "type": "blob",
+      "sha": "a928e125ae2f12648a53815250a34439b5868207",
+      "size": 274
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/AuthRepository.kt",
+      "type": "blob",
+      "sha": "4d1fb0382d40a182704e252a4284e740f129c439",
+      "size": 946
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/FeedRepository.kt",
+      "type": "blob",
+      "sha": "52bb8f6574ba6713d3ca34ffc4df4cf7fa3c136e",
+      "size": 1985
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/FileRepository.kt",
+      "type": "blob",
+      "sha": "b4cd53f9ae26efb145dbdb156c7b6369a7db278a",
+      "size": 252
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/FriendRepository.kt",
+      "type": "blob",
+      "sha": "c46e3137f075f3318aad1dc99e860c255c2bab3e",
+      "size": 587
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/GpsRepository.kt",
+      "type": "blob",
+      "sha": "98e36f4c502f0345a614738ac4a4379ac68ab469",
+      "size": 238
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/PostRepository.kt",
+      "type": "blob",
+      "sha": "2ffd1a8d3e727d781e364b7e57dfdf29d8f5ddd6",
+      "size": 475
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/RunningSessionRepository.kt",
+      "type": "blob",
+      "sha": "0b47f9b6472c0523a7e2edc9146328b2cf35cd73",
+      "size": 1157
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/SensorRepository.kt",
+      "type": "blob",
+      "sha": "d3cd809c847ea277433fe916142b0fe5afe2173c",
+      "size": 200
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/SessionDetailRepository.kt",
+      "type": "blob",
+      "sha": "aa50809adc6fa242048b5da0d7e735777608e999",
+      "size": 257
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/UserPreferenceRepository.kt",
+      "type": "blob",
+      "sha": "7eaae4757b2bde4e3ec43d9132934a760b6257b9",
+      "size": 1114
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/repository/UserRepository.kt",
+      "type": "blob",
+      "sha": "44fbf6e22f1eb8d8ff38b5190fe1e6b515686076",
+      "size": 2298
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/CheckUserLoggedInUseCase.kt",
+      "type": "blob",
+      "sha": "6675702f9f2ccdc145722f26f744a476e551c9dd",
+      "size": 866
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/ConvertUriToFileUseCase.kt",
+      "type": "blob",
+      "sha": "8737cad8909ee8df13699379cc47fbaefac7f11c",
+      "size": 514
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/GetMyUserFeedsUseCase.kt",
+      "type": "blob",
+      "sha": "2c48036bf27ec3af5983413448f7fc7b6a22e0d3",
+      "size": 1922
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/GetPostsUseCase.kt",
+      "type": "blob",
+      "sha": "6eb8e189e6dc9d1c766d4feb6b54d06d4cf59440",
+      "size": 783
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/GetRunSessionsUseCase.kt",
+      "type": "blob",
+      "sha": "2db0b3a26ecc9ffef036e4f698ccc6b9ca4e511f",
+      "size": 1741
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/GetUserFeedsUseCase.kt",
+      "type": "blob",
+      "sha": "f8c65a686fec0f2063f4dd8a329695ae45095245",
+      "size": 766
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/GetUserSummaryUseCase.kt",
+      "type": "blob",
+      "sha": "c8a2d9fb0346e4b8e15f76dd778694e9f5ab77fc",
+      "size": 1131
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/LogoutUseCase.kt",
+      "type": "blob",
+      "sha": "387dbd31c681706d924ad739edb9f111a3f7aa99",
+      "size": 847
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/SendSmsCodeUseCase.kt",
+      "type": "blob",
+      "sha": "de9b7975b75e0ddb8f4e87f3b8733d95a4be2ba4",
+      "size": 385
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/SignUpUseCase.kt",
+      "type": "blob",
+      "sha": "19e6da3d8c7c3f36d4584ee2c6e388547a4d7781",
+      "size": 1649
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/VerifySmsCodeUseCase.kt",
+      "type": "blob",
+      "sha": "10a131e28b8a72cbc638022256fb67857a8255df",
+      "size": 1926
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/WithdrawUseCase.kt",
+      "type": "blob",
+      "sha": "d1b11650e1960d783e0579cf5a8acedad200c20c",
+      "size": 918
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/feed/GetFeedUploadableUseCase.kt",
+      "type": "blob",
+      "sha": "5cc6f91e5c4e8f37b90486e6c5ce4e74facaee62",
+      "size": 445
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/feed/GetFeedsByDateUseCase.kt",
+      "type": "blob",
+      "sha": "b96fcbbb769546e2b524745828722a8162ed4c04",
+      "size": 778
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/friend/AddFriendByCodeUseCase.kt",
+      "type": "blob",
+      "sha": "ad7de87931f58ffe69042cd1254a3b834401b781",
+      "size": 396
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/friend/DeleteFriendUseCase.kt",
+      "type": "blob",
+      "sha": "8574a1103d20965741b7b128d482acba0aef042f",
+      "size": 424
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/friend/GetFriendRunningStatusUseCase.kt",
+      "type": "blob",
+      "sha": "fc29f5abf723fef45dfa91e80c24d53a443e32b5",
+      "size": 312
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/friend/GetMyFriendCodeUseCase.kt",
+      "type": "blob",
+      "sha": "b2681a0b41b55034f6238fc3800abc51292a72f1",
+      "size": 380
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/friend/PostFriendNotificationUseCase.kt",
+      "type": "blob",
+      "sha": "4c3f8c31d80a1098a45ab919efa07ada7a3f04b3",
+      "size": 432
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/running/CollectAndSaveRunningDataUseCase.kt",
+      "type": "blob",
+      "sha": "b96e85a37f8a77ee7d964b1621213282b2b01960",
+      "size": 4471
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/running/FinishRunningSessionUseCase.kt",
+      "type": "blob",
+      "sha": "a2eddb927f14280bb49a5a64e1bff7e719fa837d",
+      "size": 1084
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/running/GetSessionDetailUseCase.kt",
+      "type": "blob",
+      "sha": "3b935416b900d3955e12b65039d6b659655b9dae",
+      "size": 500
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/running/RunningStateTracker.kt",
+      "type": "blob",
+      "sha": "636b55eba1b739f1f9da6463f8811d70e066fb67",
+      "size": 7158
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/running/StartRunningUseCase.kt",
+      "type": "blob",
+      "sha": "fbe20cd19399ef6ac685dcb048d1d61f5a968c92",
+      "size": 985
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/running/SyncRunningDataUseCase.kt",
+      "type": "blob",
+      "sha": "a23646e97b4ba1b5b1cda967a691d41a6e8dcdf2",
+      "size": 903
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/user/GetUserProfileUseCase.kt",
+      "type": "blob",
+      "sha": "1778b26e432b961aaefcf462727c8f917df83ae1",
+      "size": 615
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/user/SaveFcmTokenUseCase.kt",
+      "type": "blob",
+      "sha": "a6735c7a2ec5ca7c278dc198de6eaaeb3c8de1f7",
+      "size": 322
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/usecase/user/UpdateProfileUseCase.kt",
+      "type": "blob",
+      "sha": "7131d7b46651e64ced37cbd6c3f6cb5935caf67a",
+      "size": 1162
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/util/DoRunResult.kt",
+      "type": "blob",
+      "sha": "d190f9ff92eab3b589caf6303778a1db1ba9b4fe",
+      "size": 1800
+    },
+    {
+      "path": "domain/src/main/java/com/dpm/sixpack/domain/util/RunningGoalConstants.kt",
+      "type": "blob",
+      "sha": "198a2bacb607c961a4047da23c8c4bb29716b18c",
+      "size": 171
+    },
+    {
+      "path": "domain/src/test/java/com/dpm/sixpack/domain/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "cfb40b2203894d1f153797d2f15439dec169e386",
+      "size": 357
+    },
+    {
+      "path": "gradle.properties",
+      "type": "blob",
+      "sha": "20e2a01520742aff4ec9ce578ed4fe5f3a76fe77",
+      "size": 1346
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "type": "blob",
+      "sha": "d287cf6c03ebcbbfbd584702f291d03de55fbb35",
+      "size": 11185
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "e708b1c023ec8b20f512888fe07c5bd3ff77bb8f",
+      "size": 59203
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "cc39cad5f535722d2fda03a727f1a0abcfc584a6",
+      "size": 231
+    },
+    {
+      "path": "gradlew",
+      "type": "blob",
+      "sha": "4f906e0c811fc9e230eb44819f509cd0627f2600",
+      "size": 5766
+    },
+    {
+      "path": "gradlew.bat",
+      "type": "blob",
+      "sha": "107acd32c4e687021ef32db511e8a206129b88ec",
+      "size": 2674
+    },
+    {
+      "path": "presentation/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "presentation/build.gradle.kts",
+      "type": "blob",
+      "sha": "afa8bd88f157043609c7f6641c8879a585af4412",
+      "size": 679
+    },
+    {
+      "path": "presentation/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "presentation/proguard-rules.pro",
+      "type": "blob",
+      "sha": "481bb434814107eb79d7a30b676d344b0df2f8ce",
+      "size": 750
+    },
+    {
+      "path": "presentation/src/androidTest/java/com/dpm/sixpack/presentation/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "5f85f295db2bc45c5e55a7f70a1cece38a052695",
+      "size": 698
+    },
+    {
+      "path": "presentation/src/debug/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "88cdb64ee3c0c1ff46c6c255d4928d1e6d434e33",
+      "size": 201
+    },
+    {
+      "path": "presentation/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "23f90c5e765947827e9df7da21d5c4f694a73892",
+      "size": 592
+    },
+    {
+      "path": "presentation/src/main/java/AGENTS.md",
+      "type": "blob",
+      "sha": "ac74f9963aa1ff5575b93a15dcf047cb6608b035",
+      "size": 69537
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/base/BaseViewModel.kt",
+      "type": "blob",
+      "sha": "6401fbae1890ec83ddc27ad82b90b1b5d1830651",
+      "size": 526
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/base/SideEffect.kt",
+      "type": "blob",
+      "sha": "376aab7569bbab6092832f524d4e8aacd00d3b62",
+      "size": 71
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/base/UiIntent.kt",
+      "type": "blob",
+      "sha": "7a169d04acf94b17a3468db79f17e9bd01d5a31a",
+      "size": 69
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/base/UiState.kt",
+      "type": "blob",
+      "sha": "68af54d3238736564ea06f0616586f189711745d",
+      "size": 111
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/DoRunDefaultAsynkImage.kt",
+      "type": "blob",
+      "sha": "95310d7c4ad21813818eab069cea0d83f0d05265",
+      "size": 2017
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/DoRunDefaultButton.kt",
+      "type": "blob",
+      "sha": "d0365a6677366f8304bc6575d649536034784b97",
+      "size": 4043
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/DoRunSnackBar.kt",
+      "type": "blob",
+      "sha": "339bb4c7b44630c94f6c38c9126602b62f8a7b3f",
+      "size": 1857
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/FullScreenLoadingIndicator.kt",
+      "type": "blob",
+      "sha": "65ac1e30c6ab34237d4a9ca242f7318dfce739fb",
+      "size": 1147
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/auth/AuthClickableTextLink.kt",
+      "type": "blob",
+      "sha": "5edda51a28b098cc46f1f3e0dc886d8def284c89",
+      "size": 2033
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/auth/AuthPhoneNumberInput.kt",
+      "type": "blob",
+      "sha": "6d8fab989ebba7b364d6047ae2761ecfccf0ddc5",
+      "size": 2584
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/auth/AuthScreen.kt",
+      "type": "blob",
+      "sha": "f181238722321da4ba4afe38728a4bee7fc66a4b",
+      "size": 6712
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/auth/AuthVerificationCodeInput.kt",
+      "type": "blob",
+      "sha": "e038d73ba3ffb8e9adf8d0530b1128934b3b82a7",
+      "size": 4209
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/bottomsheet/DoRunBottomSheetDefaults.kt",
+      "type": "blob",
+      "sha": "46ee6699689f7bc34c35d8fb5e057ca40291188d",
+      "size": 2149
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/bottomsheet/DoRunDefaultBottomSheet.kt",
+      "type": "blob",
+      "sha": "094a561113b84d4be5d3b88b45f1365b4a7f8157",
+      "size": 4638
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/bottomsheet/EmojiSelectionBottomSheet.kt",
+      "type": "blob",
+      "sha": "f6cf163c9534872833a8339e987e3624edc6bd1f",
+      "size": 3196
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/bottomsheet/ReactionUsersBottomSheet.kt",
+      "type": "blob",
+      "sha": "8ae33254bcfe987596c7231055c91b47bb7747ef",
+      "size": 12559
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/dialog/DoRunDefaultDialog.kt",
+      "type": "blob",
+      "sha": "81b853ab6e8ffd5399eba1b2787a4735a4180bec",
+      "size": 7137
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/dialog/DoRunDialog.kt",
+      "type": "blob",
+      "sha": "823198c7dba2afff19a638da442106e898fb2bff",
+      "size": 5717
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/dialog/DoRunErrorDialog.kt",
+      "type": "blob",
+      "sha": "4cc62e110aaa06ef1725d7ac372de1e96682fa75",
+      "size": 3345
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/dialog/DoRunErrorScreen.kt",
+      "type": "blob",
+      "sha": "9a80ad81a93f59e8c910fa5c43a0ef0cfbb6fed5",
+      "size": 3429
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/image/DoRunAsyncImage.kt",
+      "type": "blob",
+      "sha": "b4c8325dc767e2b1145136ca2737e13daca99354",
+      "size": 1880
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/post/EditablePostImage.kt",
+      "type": "blob",
+      "sha": "76a405c598e6533b56db4d29b29fb2d8afb7ff18",
+      "size": 2265
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/post/FeedPostCard.kt",
+      "type": "blob",
+      "sha": "ccb63b895410bb9452efa1439cc255e60746640e",
+      "size": 8225
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/post/PostDropDownMenuIcon.kt",
+      "type": "blob",
+      "sha": "860860abd93078e5f250faca320d00c02750df43",
+      "size": 7374
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/post/PostGridContent.kt",
+      "type": "blob",
+      "sha": "8562c5b4af230a1b165b572904a91e0630028d87",
+      "size": 5027
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/post/PostImageWithRecord.kt",
+      "type": "blob",
+      "sha": "6feebcdac56e6a79bbc06e3bd303492a7631c128",
+      "size": 7750
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/post/PostReactionRow.kt",
+      "type": "blob",
+      "sha": "572dc28fe11925c42d17803c1a0c0387c55548ba",
+      "size": 8416
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/post/PostUserInfo.kt",
+      "type": "blob",
+      "sha": "7405f6264f05668503c0af416928f46f5acfcf0a",
+      "size": 4291
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/preview/DoRunPreviewWrapper.kt",
+      "type": "blob",
+      "sha": "c455c13fcdd623a7e0b24e31d2e214715b4cb5bf",
+      "size": 404
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/progressbar/DoRunLoading.kt",
+      "type": "blob",
+      "sha": "9c3f13caba7927975c0917c3e5f7204dc90c1cb3",
+      "size": 680
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/record/RecordItem.kt",
+      "type": "blob",
+      "sha": "820b098ccc0ec13cd37420945561f1818b8a4c09",
+      "size": 1366
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/record/RecordListComponent.kt",
+      "type": "blob",
+      "sha": "52c919f53a98efe7aafeb287941db1c2a66dc8fb",
+      "size": 8757
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/settings/NotificationSettingItem.kt",
+      "type": "blob",
+      "sha": "d44a140b3b8bf3afcef2eb4ad55b9db9216972ad",
+      "size": 3316
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/settings/SettingsDivider.kt",
+      "type": "blob",
+      "sha": "919a40e468032bcf9e7cdc4f1a7143b74db04d90",
+      "size": 1054
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/settings/SettingsMenuItem.kt",
+      "type": "blob",
+      "sha": "4489036b474ef087825c99a8fc51f35990f1ac7a",
+      "size": 3079
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/skeleton/ShimmerBox.kt",
+      "type": "blob",
+      "sha": "8077837c1919a9fd7ab6a8341271cadaaf24449a",
+      "size": 2959
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/textfield/DoRunSignInputField.kt",
+      "type": "blob",
+      "sha": "7a146f02608ba07bc3c2aa4239f251dd495446dc",
+      "size": 8986
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/topbar/DoRunTitleTopBar.kt",
+      "type": "blob",
+      "sha": "6d5c15f14ac6114d2e6b3fa114cb027697785b4a",
+      "size": 3392
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/components/topbar/DoRunTopBarSlot.kt",
+      "type": "blob",
+      "sha": "2c7ce2b51fac7f0d3c4364d45339589188261645",
+      "size": 1386
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/FriendItem.kt",
+      "type": "blob",
+      "sha": "c5340bdb709988914c41e239d4b2247e55e7be07",
+      "size": 1359
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/NetworkErrorType.kt",
+      "type": "blob",
+      "sha": "4d0d09b009f9995a2edad100c61a7ccc56c992d5",
+      "size": 1798
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/PhoneAuthStep.kt",
+      "type": "blob",
+      "sha": "85cf59c54a2bed2f0ffc6f14e2d9edcd619dbc21",
+      "size": 121
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/PostReaction.kt",
+      "type": "blob",
+      "sha": "1c5f4b0ee5cbbda72122f5af757d675df623917a",
+      "size": 1868
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/PostResource.kt",
+      "type": "blob",
+      "sha": "600b394e86d79ac443ad51f09729b7832ebb86ee",
+      "size": 1726
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/RecordItem.kt",
+      "type": "blob",
+      "sha": "9c59f873ba774fae97c0c6295a70c10213f08eb7",
+      "size": 1780
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/RunningSummary.kt",
+      "type": "blob",
+      "sha": "a7d4252a1988ebcadb7752090b1f59712482ee65",
+      "size": 1252
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/model/UserInfo.kt",
+      "type": "blob",
+      "sha": "f2251dcf1bf53c031d6767fb43988148c921b761",
+      "size": 530
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/BackgroundPermissionHandler.kt",
+      "type": "blob",
+      "sha": "84265611e71a1af2bd08c765eaa34d112dbc0938",
+      "size": 4776
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/LastestRunningTimeUtil.kt",
+      "type": "blob",
+      "sha": "851feef4ccd2b3de6697fde645dc615710c578b6",
+      "size": 2787
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/MockLocationClient.kt",
+      "type": "blob",
+      "sha": "15664718e537ed38f488b1d642bcb3c4b583b290",
+      "size": 4256
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/MockLocationData.kt",
+      "type": "blob",
+      "sha": "a4007a6deeab422c9914ef69d496abdaa310e286",
+      "size": 12094
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/PermissionHandler.kt",
+      "type": "blob",
+      "sha": "4518c1faf544e56e096942b5e6d75b9ca13ff660",
+      "size": 2534
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/UiStateMapperUtil.kt",
+      "type": "blob",
+      "sha": "efe35c64c9077b12cbd33933477000daedacd1bd",
+      "size": 1458
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/capture/CapturableModifier.kt",
+      "type": "blob",
+      "sha": "69ec244ef1128af34bb641b7bcfb7afed8671d45",
+      "size": 1177
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/capture/CaptureController.kt",
+      "type": "blob",
+      "sha": "c54a3013d238aba30d8b9f89fc274616a093e10c",
+      "size": 6148
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/capture/ImageSaver.kt",
+      "type": "blob",
+      "sha": "a928e56adcf1e0c134eb14d042cac702e44f0328",
+      "size": 6855
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/compose/GridUtils.kt",
+      "type": "blob",
+      "sha": "2af3a803a5eb6fdd8b705dbcbef40d23c6c5d8a2",
+      "size": 1276
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/compose/ThrottleUtil.kt",
+      "type": "blob",
+      "sha": "dd1888c97060328f192994f8f9fe797510588caa",
+      "size": 1547
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/constant/DeepLinks.kt",
+      "type": "blob",
+      "sha": "b4950e07b621ca60563c8c9fdfc39a219b1c80fb",
+      "size": 2493
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/constant/Url.kt",
+      "type": "blob",
+      "sha": "165b0d7cb2b90499da3dbf0a461fabd3d8f0636b",
+      "size": 325
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/context/UrlRedirection.kt",
+      "type": "blob",
+      "sha": "119fe70d378b739908c54940d75db72aa6602b63",
+      "size": 360
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/format/FormatExt.kt",
+      "type": "blob",
+      "sha": "b17403deee0c084d8d4e5847b5f95ba26283ec43",
+      "size": 3919
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/format/LocalDateExt.kt",
+      "type": "blob",
+      "sha": "f4b60f6dbf65c79c8f08e44be7a2eea1c8cd3068",
+      "size": 216
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/format/PhoneNumberVisualTransformation.kt",
+      "type": "blob",
+      "sha": "423b2b4a5aa78353d94819249e038e32cc432b31",
+      "size": 2340
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/modifier/ModifierExt.kt",
+      "type": "blob",
+      "sha": "83a4d35c71551e205c3b0d2313d820d5c9b3aaf5",
+      "size": 1344
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/navermap/NaverMapInitializer.kt",
+      "type": "blob",
+      "sha": "5a42a3d49875313d4aa27477f18cf9e6d7889b41",
+      "size": 777
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/navermap/di/MapInitializerModule.kt",
+      "type": "blob",
+      "sha": "effe3117cecd9741949dc7ecf6ad028acd215472",
+      "size": 670
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/FeedRoute.kt",
+      "type": "blob",
+      "sha": "986b526126c00339e72e526e31db3eaba67ccd6c",
+      "size": 539
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/FriendRoute.kt",
+      "type": "blob",
+      "sha": "cca3d16c4514b745ab6a70888067ed551d61e417",
+      "size": 564
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/MainRoute.kt",
+      "type": "blob",
+      "sha": "9f08e7c9c875f9e429094367f469f02f3a5f7b32",
+      "size": 400
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/OnboardingRoute.kt",
+      "type": "blob",
+      "sha": "057d050291204940604a3421731300cb424481f4",
+      "size": 144
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/PostUploadRoute.kt",
+      "type": "blob",
+      "sha": "a382cba7e79f2bf68a71b1988e88efb3e48a1139",
+      "size": 291
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/ProfileCreationRoute.kt",
+      "type": "blob",
+      "sha": "131c629b05a01d51054214f3fafaf17efbd9b35c",
+      "size": 180
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/Route.kt",
+      "type": "blob",
+      "sha": "fe20fd5e07fcde27c939e28c3aa20b980dcf6faf",
+      "size": 131
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/SessionReportRoute.kt",
+      "type": "blob",
+      "sha": "d1258b6c31cdb342f2057ac1aed8c4f5001d0b73",
+      "size": 174
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/SettingsRoute.kt",
+      "type": "blob",
+      "sha": "f29bbdd79d8ac24a4a4968c9aea65ae5c6675e74",
+      "size": 401
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/SignInRoute.kt",
+      "type": "blob",
+      "sha": "afedfbaf67c7b738b7baaa2b40535a9ee73e1ca1",
+      "size": 140
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/SignUpRoute.kt",
+      "type": "blob",
+      "sha": "128054ca12bba92b0994d366603642e3070dee28",
+      "size": 140
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/destinations/TermsRoute.kt",
+      "type": "blob",
+      "sha": "5c22002e52a1e9678fa998a97924400af73958f6",
+      "size": 139
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/navigation/BottomNavTabItem.kt",
+      "type": "blob",
+      "sha": "0bd7f57c60fd31ad397971900de7185d6fc8ba85",
+      "size": 2258
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/navigation/MainBottomBar.kt",
+      "type": "blob",
+      "sha": "448e7e1819a1106661cc1ccca183a588dfffe4d1",
+      "size": 3398
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/navigation/MainNavTab.kt",
+      "type": "blob",
+      "sha": "dc9cf7766ab17c8063e01cb2935fb34c8dca487d",
+      "size": 1171
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/navigation/util/navigationTypeUtil.kt",
+      "type": "blob",
+      "sha": "fbbc568a1828b5783d457773b35d844bb8746d98",
+      "size": 1593
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/FEED_ANALYSIS.md",
+      "type": "blob",
+      "sha": "ac06baf9eb3cce7b924d0256546fdee10afa938b",
+      "size": 16337
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/FeedRoute.kt",
+      "type": "blob",
+      "sha": "f344924d4c83dd99da2a6733dc65e4a15c4a0bfa",
+      "size": 3119
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/FeedViewModel.kt",
+      "type": "blob",
+      "sha": "c2cd6563a86aa2755d05b9174cde7c61b9320ca9",
+      "size": 31505
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiablerecord/CertifiableRecordRoute.kt",
+      "type": "blob",
+      "sha": "c872e3af4080caa6bb28d90afe1ffaaf4ed7c3c8",
+      "size": 2013
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiablerecord/CertifiableRecordViewModel.kt",
+      "type": "blob",
+      "sha": "1222f1a62306a215f216c448fd62ced6a88514d1",
+      "size": 4815
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiablerecord/contract/CertifiableRecordIntent.kt",
+      "type": "blob",
+      "sha": "8be4c7969a53946e9f090eb359f74e1bd1ebf7a5",
+      "size": 457
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiablerecord/contract/CertifiableRecordSideEffect.kt",
+      "type": "blob",
+      "sha": "d66c563b5c33cb2cd37d1e8d5b8c9f3e4c4f15b7",
+      "size": 497
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiablerecord/contract/CertifiableRecordUiState.kt",
+      "type": "blob",
+      "sha": "c79e930928ad06af29ee5c7cc38d6255d7bf89a6",
+      "size": 508
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiablerecord/ui/CertifiableRecordScreen.kt",
+      "type": "blob",
+      "sha": "8c53c5488cc9eed42e36e62145ae9d4f00904e06",
+      "size": 11413
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiedusers/CertifiedUsersRoute.kt",
+      "type": "blob",
+      "sha": "056d4fc4f9612aa42e569ccba5c43ca0ccb8e850",
+      "size": 1197
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiedusers/CertifiedUsersViewModel.kt",
+      "type": "blob",
+      "sha": "14f8d3540f6524d5c2daeda5448f1009b6b19559",
+      "size": 3282
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiedusers/contract/CertifiedUsersIntent.kt",
+      "type": "blob",
+      "sha": "2209c232ecb7736698dd1e82a82aa8a2f1411da2",
+      "size": 358
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiedusers/contract/CertifiedUsersSideEffect.kt",
+      "type": "blob",
+      "sha": "324916a1ef688c811f077f0732b97f52cd9162e7",
+      "size": 405
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiedusers/contract/CertifiedUsersUiState.kt",
+      "type": "blob",
+      "sha": "bf404437b8bf0fc08ea788f33e3aed14800617cb",
+      "size": 418
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiedusers/ui/CertifiedUserItem.kt",
+      "type": "blob",
+      "sha": "d3d15bc3cbb100e7f88ae45dac7dee97a1c2a433",
+      "size": 3623
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/certifiedusers/ui/CertifiedUsersScreen.kt",
+      "type": "blob",
+      "sha": "7db32aeadfaf59bae7d820afc28a4f4ab626974c",
+      "size": 4462
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/CertificationCountView.kt",
+      "type": "blob",
+      "sha": "586a2804953b80e738b0668895780d1c1fb02e88",
+      "size": 5802
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/FeedFTAButton.kt",
+      "type": "blob",
+      "sha": "560a95c5ad322d3afe3bc72da211dd00a6f5592c",
+      "size": 1810
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/FeedPostCardShimmer.kt",
+      "type": "blob",
+      "sha": "e14496fb1c25b2df6273abe69be37cfc37149fe8",
+      "size": 3736
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/FeedTopBar.kt",
+      "type": "blob",
+      "sha": "9c3bb4e7f7236f0e31eab4530a8584a1a7785e3b",
+      "size": 2976
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/calender/FeedWeeklyCalender.kt",
+      "type": "blob",
+      "sha": "eaa5b755b3b23b3d810b5223186ccc26a4c5baeb",
+      "size": 17154
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/calender/FeedWeeklyCalenderDefaults.kt",
+      "type": "blob",
+      "sha": "8a8290bb3d88b7431323d5a33154522617dcdf39",
+      "size": 8222
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/dialog/PostDeleteDialog.kt",
+      "type": "blob",
+      "sha": "9a07ee1f272dbbaf10096d5818a4a02ae9f01cf7",
+      "size": 1251
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/dialog/PostReportDialog.kt",
+      "type": "blob",
+      "sha": "62b527bf191dc1cdd86e42342c97fae7054d7a93",
+      "size": 1251
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/FeedIntent.kt",
+      "type": "blob",
+      "sha": "ed105a6c809551f9f8e3c9e8ea093c6dfdf06c85",
+      "size": 2271
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/FeedSideEffect.kt",
+      "type": "blob",
+      "sha": "c2cf9048dd1f733687495af1a65940bbde309aa5",
+      "size": 988
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/FeedUiState.kt",
+      "type": "blob",
+      "sha": "7ad2f4d1574cfbff0b695f110dc733c86728f5cd",
+      "size": 1720
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/uistate/FeedBottomSheetState.kt",
+      "type": "blob",
+      "sha": "1b06d5b320b8ea7944224ffb690dbd9c6c26b2e1",
+      "size": 272
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/uistate/FeedCalenderUiState.kt",
+      "type": "blob",
+      "sha": "2b42dd445a860f1fbd1e2fcaa0c3d37cde17f3ad",
+      "size": 472
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/uistate/FeedDateUiState.kt",
+      "type": "blob",
+      "sha": "c1f8ca6c294e18304c19bd0d53314a7f97338b16",
+      "size": 397
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/uistate/FeedDialogState.kt",
+      "type": "blob",
+      "sha": "3ff4c5dae25759f6ae5bce7f4ca5541f761b96df",
+      "size": 415
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/contract/uistate/ReactionDetailsUiState.kt",
+      "type": "blob",
+      "sha": "dc9d3c689031d4c5ea97fcd2607408b9a1a7c3fb",
+      "size": 674
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/navigation/FeedNavigation.kt",
+      "type": "blob",
+      "sha": "6e390966590421e1f30118842a0ca19e1e842a20",
+      "size": 2579
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/ui/FeedContentComponents.kt",
+      "type": "blob",
+      "sha": "b35d38df784d148f26779ab2a3baed07073f9567",
+      "size": 12349
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/ui/FeedScreen.kt",
+      "type": "blob",
+      "sha": "4af46cf0101d32c28596b92f9d6decf6742f304c",
+      "size": 18749
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/AddFriendRoute.kt",
+      "type": "blob",
+      "sha": "000730ff54eff42825f880871943276691e4e23d",
+      "size": 1732
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/FriendListRoute.kt",
+      "type": "blob",
+      "sha": "178373057abd7307d71f5324cbafcf33902715e2",
+      "size": 2649
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/FriendViewModel.kt",
+      "type": "blob",
+      "sha": "3111c1bc4389dee3540d62e03ea8b95202bcb60f",
+      "size": 8783
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/SampleFriendList.kt",
+      "type": "blob",
+      "sha": "c3ac2005753790b41aeaee5b0a6eede3e8477068",
+      "size": 3357
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/components/FriendBottomBar.kt",
+      "type": "blob",
+      "sha": "353ade33939b287627727a6e2c514d86d1722279",
+      "size": 1991
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/components/FriendListItem.kt",
+      "type": "blob",
+      "sha": "40aeec9ce43696ea02974ae9ad56b7de0179ff5e",
+      "size": 5516
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/components/FriendListLazyColumn.kt",
+      "type": "blob",
+      "sha": "77a93af1399d290b6990f88e1123005f3e85d48f",
+      "size": 8399
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/contract/FriendIntent.kt",
+      "type": "blob",
+      "sha": "2351f8ccfba5de43ad1d22bc5b0a6f0283fa3a6f",
+      "size": 1111
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/contract/FriendSideEffect.kt",
+      "type": "blob",
+      "sha": "a97cd1a88fb5e3f95af96316b675d5080f4387df",
+      "size": 629
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/contract/FriendUiState.kt",
+      "type": "blob",
+      "sha": "fa91cda1546b077919551d69787b036c43244aa2",
+      "size": 521
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/navigation/FriendNavigation.kt",
+      "type": "blob",
+      "sha": "1fb9bb0f3978dd5ff930feab5fe6a3ef80740521",
+      "size": 3570
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/screen/AddFriendScreen.kt",
+      "type": "blob",
+      "sha": "9a14091b71efed3dd51a2aae129250bced22c106",
+      "size": 5735
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friend/screen/FriendListScreen.kt",
+      "type": "blob",
+      "sha": "f26d4228f2e5c31d7caa3a077bd535c5e56d02d1",
+      "size": 5144
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friendprofile/FriendProfilePostTabViewModel.kt",
+      "type": "blob",
+      "sha": "ced0d4fb345e621e81d871ac7e0cfb0f719b1be1",
+      "size": 4822
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friendprofile/FriendProfileRoute.kt",
+      "type": "blob",
+      "sha": "7f27d250b3566156293ec25ef50627f5277bd929",
+      "size": 1730
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friendprofile/FriendProfileViewModel.kt",
+      "type": "blob",
+      "sha": "96eda786754c4a41a485efba0282cd3e5e24f879",
+      "size": 5268
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friendprofile/contract/FriendProfileIntent.kt",
+      "type": "blob",
+      "sha": "48d520f1f6781539bc9b2f04ba851fda05e5d328",
+      "size": 574
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friendprofile/contract/FriendProfileSideEffect.kt",
+      "type": "blob",
+      "sha": "d88bd517b7b39ea718fc838b2387c7689b00387d",
+      "size": 491
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friendprofile/contract/FriendProfileState.kt",
+      "type": "blob",
+      "sha": "784c0e4e8e8ab06bb71b5a9d45a8adc85ab3c0f7",
+      "size": 571
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/friendprofile/ui/screen/FriendProfileScreen.kt",
+      "type": "blob",
+      "sha": "fb9d97545c64130318a6e73d8ede3bfb2e6f5b50",
+      "size": 4990
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/MyPagePostTabViewModel.kt",
+      "type": "blob",
+      "sha": "38139767bb6648ea5954eb59bba60d8a8a0110c7",
+      "size": 4617
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/MyPageRecordTabViewModel.kt",
+      "type": "blob",
+      "sha": "63ade2f95f365e1574ad935063ad051caa13c47e",
+      "size": 6067
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/MyPageRoute.kt",
+      "type": "blob",
+      "sha": "da249f82112786a7afddb35f0156e72f00aee386",
+      "size": 2207
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/MyPageViewModel.kt",
+      "type": "blob",
+      "sha": "a8d39863abc4ca3eafb243c3aa7acb5288a045f8",
+      "size": 4939
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPageIntent.kt",
+      "type": "blob",
+      "sha": "f1c818b29e83d56b04b69e14d3e2a7a9736895d4",
+      "size": 332
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPagePostTabIntent.kt",
+      "type": "blob",
+      "sha": "0a9fc8e248cf2c873207bfe511e599ae519ccb70",
+      "size": 305
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPagePostTabSideEffect.kt",
+      "type": "blob",
+      "sha": "93b36b708594eb477f7139c33022dd4c08454ce1",
+      "size": 274
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPagePostTabState.kt",
+      "type": "blob",
+      "sha": "a8a461619af3cb5ccc409618b956bc3cd1c148be",
+      "size": 319
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPageRecordTabIntent.kt",
+      "type": "blob",
+      "sha": "03c3f44a0f6f83289986592c2a83ca2b11fa2595",
+      "size": 486
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPageRecordTabSideEffect.kt",
+      "type": "blob",
+      "sha": "5ab580b6852ce5bfefafd8b678455fbe25246c65",
+      "size": 282
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPageRecordTabState.kt",
+      "type": "blob",
+      "sha": "402ff572bbc4f8185e320853ee6f135549bb3735",
+      "size": 507
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPageSideEffect.kt",
+      "type": "blob",
+      "sha": "13f2729b03cddb267dfac7f03a144dca0f16eb7e",
+      "size": 226
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/contract/MyPageState.kt",
+      "type": "blob",
+      "sha": "12350c29dbcc5280787631bdb4ba8b26fe2cacb5",
+      "size": 2037
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/navigation/MyPageNavigation.kt",
+      "type": "blob",
+      "sha": "d87307946edb77270b7178619d5a9087a830c68b",
+      "size": 894
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/EmptyState.kt",
+      "type": "blob",
+      "sha": "a794e7c08b548b000d41c8437724eeead7797fe2",
+      "size": 2322
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/ErrorState.kt",
+      "type": "blob",
+      "sha": "5ac6a6e89e891e57b622b315835eafcfc18a0beb",
+      "size": 2628
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/MonthNavigation.kt",
+      "type": "blob",
+      "sha": "540a75291cb95b18d1f87b68c5e5d140ac41f1bf",
+      "size": 3719
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/MyPageTabText.kt",
+      "type": "blob",
+      "sha": "d409f203c8365795e0708a827e701208c01c7c66",
+      "size": 1302
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/PostGrid.kt",
+      "type": "blob",
+      "sha": "89d94b62bd957726ebab291779dc52800b7dc959",
+      "size": 7266
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/PostTabLoadingState.kt",
+      "type": "blob",
+      "sha": "2069a648b70889d28f0da9c2c686ce01ba5eb44a",
+      "size": 1958
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/ProfileSection.kt",
+      "type": "blob",
+      "sha": "6c2aabd01ee978acf39291fcfe1d70f9c05ed4db",
+      "size": 4228
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/RecordCard.kt",
+      "type": "blob",
+      "sha": "99ce8e9c359ecb6a04f3cfea236a801d00298448",
+      "size": 6282
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/RecordCardSkeleton.kt",
+      "type": "blob",
+      "sha": "a8c42da1f7f0c022127cdd9702ccd369c4eb974b",
+      "size": 2371
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/component/RecordTabLoadingState.kt",
+      "type": "blob",
+      "sha": "5a25ecedbd8a455a359521be4c25a699c6d2ba74",
+      "size": 2763
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/content/PostTabContent.kt",
+      "type": "blob",
+      "sha": "78d2a08ee9a8ba73cdb4f991b96b7c49bc2415a8",
+      "size": 4972
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/content/RecordTabContent.kt",
+      "type": "blob",
+      "sha": "52160bcf93602381e5d39149226cf2f12992c048",
+      "size": 6819
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/ui/screen/MyPageScreen.kt",
+      "type": "blob",
+      "sha": "6adb716e5ef6678c3a5c283441955690e0b53b36",
+      "size": 14114
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/mypage/util/RunSessionMapper.kt",
+      "type": "blob",
+      "sha": "76fbc93e24af3bb56b3744cc82bf28a99565d637",
+      "size": 3637
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/OnboardingRoute.kt",
+      "type": "blob",
+      "sha": "3e75534bc56765ddd3ba6f3e4b3e425b7c863749",
+      "size": 408
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/navigation/OnboardingNavigation.kt",
+      "type": "blob",
+      "sha": "ddb50531d9bf60b77eea598bfaf687a76eed03b7",
+      "size": 594
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/ui/component/navigation/OnboardingNavigationComponent.kt",
+      "type": "blob",
+      "sha": "1ccaf942d3fbc839d69332a601d712db7180a037",
+      "size": 2022
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/ui/component/pager/OnboardingPagerComponent.kt",
+      "type": "blob",
+      "sha": "374bd6ca55f516bdb44fdbcfe68dfe2b59e16cdd",
+      "size": 2705
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/ui/component/pager/item/OnboardingPagerIndicator.kt",
+      "type": "blob",
+      "sha": "aa836edbb15cf3987783cf34113da824c953a08d",
+      "size": 1947
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/ui/component/pager/item/OnboardingPagerItem.kt",
+      "type": "blob",
+      "sha": "e667695f189a983cef74aa730629464c72f7ccf9",
+      "size": 2687
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/ui/model/OnboardingPage.kt",
+      "type": "blob",
+      "sha": "a86b072a89c10613876084ab7ceadf1a333bba55",
+      "size": 707
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/ui/screen/OnboardingScreen.kt",
+      "type": "blob",
+      "sha": "14029ec37ffd3153d01f85047066e26907912f31",
+      "size": 1646
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/onboarding/util/OnboardingConstants.kt",
+      "type": "blob",
+      "sha": "d0047a0393ff6f6fa4d5532d06f8440ec98d0df6",
+      "size": 143
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/POSTDETAIL_ANALYSIS.md",
+      "type": "blob",
+      "sha": "9c177a36d2437cee27abf326c149f2b87d196ffe",
+      "size": 17453
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/PostDetailRoute.kt",
+      "type": "blob",
+      "sha": "d5f86a9eccd98d090e1e19613915a8a31223f7ec",
+      "size": 2466
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/PostDetailViewModel.kt",
+      "type": "blob",
+      "sha": "73e1f5367254ca2e130f9cd2d7cd7ab9f4c60bd7",
+      "size": 15241
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/contract/PostDetailIntent.kt",
+      "type": "blob",
+      "sha": "ee1ebe9ba9ced16b62cba2a4c9d66e6e726e8ff7",
+      "size": 1701
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/contract/PostDetailSideEffect.kt",
+      "type": "blob",
+      "sha": "48a2c1ef65c7884145e4a20cf3c40d02b36a611d",
+      "size": 558
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/contract/PostDetailUiState.kt",
+      "type": "blob",
+      "sha": "b2a4a64d18b214c686b818ff5f46d2c8e0f1ee52",
+      "size": 1015
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/navigation/PostDetailNavigation.kt",
+      "type": "blob",
+      "sha": "83373ec12c1eab83323f7d72d6af8c9aee334e46",
+      "size": 2704
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/ui/PostDetailScreen.kt",
+      "type": "blob",
+      "sha": "0935dd7999a7359ff47f62dc439335eea56f2e0b",
+      "size": 11317
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postedit/PostEditRoute.kt",
+      "type": "blob",
+      "sha": "ee0767442d708d4df936bb258648512d8b82ab97",
+      "size": 8978
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postedit/PostEditViewModel.kt",
+      "type": "blob",
+      "sha": "f36677535b1fb9c0ae7c70226f08372104babc4c",
+      "size": 5643
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postedit/contract/PostEditIntent.kt",
+      "type": "blob",
+      "sha": "d9ca793bc2a93a20933b58bb44ec4017bf103739",
+      "size": 566
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postedit/contract/PostEditSideEffect.kt",
+      "type": "blob",
+      "sha": "44b1f84f679d096eac0265ce792b5c354996af47",
+      "size": 600
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postedit/contract/PostEditUiState.kt",
+      "type": "blob",
+      "sha": "56a32b1fcc96716b7f38ce1429149edb0e797830",
+      "size": 508
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postedit/navigation/PostEditNavigation.kt",
+      "type": "blob",
+      "sha": "07b7d3c2fc832b3c544cc10a65e129812bf4b31b",
+      "size": 956
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postedit/ui/PostEditScreen.kt",
+      "type": "blob",
+      "sha": "735c4730766bf96494abb5c53f8a03e0b565c422",
+      "size": 4827
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/POST_UPLOAD_TASK.md",
+      "type": "blob",
+      "sha": "5d692134bac2ffe2807634a49d64a0769c2df448",
+      "size": 4307
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/PostUploadRoute.kt",
+      "type": "blob",
+      "sha": "39c23e225e66af27900d29c5648ab710eedde902",
+      "size": 4540
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/PostUploadViewModel.kt",
+      "type": "blob",
+      "sha": "7658c3648e226d0997b2c735223e1fc72f24983a",
+      "size": 4116
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/contract/PostUploadIntent.kt",
+      "type": "blob",
+      "sha": "eee7ef39bfc048741fb67095d7aa836edd96648f",
+      "size": 540
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/contract/PostUploadSideEffect.kt",
+      "type": "blob",
+      "sha": "b22515f23536d0954c639ef6c9faee44145be95c",
+      "size": 576
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/contract/PostUploadUiState.kt",
+      "type": "blob",
+      "sha": "ab7680b282c8cc3a98d73b60faa2e839a721fc15",
+      "size": 584
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/navigation/PostUploadNavigation.kt",
+      "type": "blob",
+      "sha": "31f98a328c9d3557a3da9da2afba5287cd7fb23b",
+      "size": 1245
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postupload/ui/PostUploadScreen.kt",
+      "type": "blob",
+      "sha": "d9126eb9b9c0df0da1c743b737a5e5f0ad0e021a",
+      "size": 4340
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/profilecreation/ProfileCreationRoute.kt",
+      "type": "blob",
+      "sha": "c603d95f1db5e76ffb4652da8d470a68e620ed65",
+      "size": 1862
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/profilecreation/ProfileCreationViewModel.kt",
+      "type": "blob",
+      "sha": "fc8c15326f5ac16b59d4c1fed76d4ea266a41268",
+      "size": 5059
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/profilecreation/contract/ProfileCreationIntent.kt",
+      "type": "blob",
+      "sha": "9e3ffc9f01ff2324105f50bde8e445bdfb7f353f",
+      "size": 556
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/profilecreation/contract/ProfileCreationSideEffect.kt",
+      "type": "blob",
+      "sha": "284a2db4dfdeaf5b5f2269fa910a3c2325b08270",
+      "size": 370
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/profilecreation/contract/ProfileCreationState.kt",
+      "type": "blob",
+      "sha": "39c42a1c9e6b6d584034cfc7b4a9b68a1e46da11",
+      "size": 657
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/profilecreation/navigation/ProfileCreationNavigation.kt",
+      "type": "blob",
+      "sha": "510a7614f8831be17498cdc3c339a17751bc47d7",
+      "size": 897
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/profilecreation/ui/screen/ProfileCreationScreen.kt",
+      "type": "blob",
+      "sha": "458263d4ecd638afb1b1b4ff8cc629fd2a390ec2",
+      "size": 4671
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/ReportRoute.kt",
+      "type": "blob",
+      "sha": "5126b4270b722203109f714df92c0f708605c368",
+      "size": 1984
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/SessionReportViewModel.kt",
+      "type": "blob",
+      "sha": "18fc758c6a4728ae474794afbad15655f111b674",
+      "size": 5442
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/component/ReportBottomBar.kt",
+      "type": "blob",
+      "sha": "a3fec940ffad6dcfbea1e9ae4b7f69a87288e18f",
+      "size": 7467
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/component/ReportErrorScreen.kt",
+      "type": "blob",
+      "sha": "d230297409cb28e25b9fe5917e9ad4232297e710",
+      "size": 1191
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/contract/ReportIntent.kt",
+      "type": "blob",
+      "sha": "e2f48599a0a5af7f6fc3cbb69cd42482ec2d1edd",
+      "size": 402
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/contract/ReportSideEffect.kt",
+      "type": "blob",
+      "sha": "c4760869273cfc0b82b62fdcfc762c1ea5ec3cd2",
+      "size": 765
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/contract/ReportState.kt",
+      "type": "blob",
+      "sha": "74f123c9b034e1095b8fcc5dba4c9c51be63b81c",
+      "size": 919
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/navigation/SessionRepostNavigator.kt",
+      "type": "blob",
+      "sha": "f83e546a6f284256642b643b7e127d46bcc7c64d",
+      "size": 1335
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/screen/SessionReportScreen.kt",
+      "type": "blob",
+      "sha": "a3d69415929ac3d3e4841a4f3ee2fbae7decbe9f",
+      "size": 6322
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/report/screen/SessionReportScreenSuccesContent.kt",
+      "type": "blob",
+      "sha": "baeca2efa34b4e9809b25b97f09d23afc4ec879a",
+      "size": 7030
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/RunningContract.kt",
+      "type": "blob",
+      "sha": "ff5b663fad6f3aa307910a08fc2c8cc862116a50",
+      "size": 354
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/RunningRoute.kt",
+      "type": "blob",
+      "sha": "ffc7e3e8dd64a19692a399f966f974f165f84f15",
+      "size": 1518
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/MapConstants.kt",
+      "type": "blob",
+      "sha": "b2b1f3a60ec4286cb7688ad95731cbfb9e5fd81c",
+      "size": 999
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/MapViewModel.kt",
+      "type": "blob",
+      "sha": "5a8782c1aa9e2b96bd2c2933756a4b94a600e4b6",
+      "size": 15964
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/PaceColorCalculator.kt",
+      "type": "blob",
+      "sha": "ddbc6e537230189ee41b3843f2d02e8af7696ddd",
+      "size": 2500
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/RunningMapScreen.kt",
+      "type": "blob",
+      "sha": "8a0b249db0e7ca5dde5b874f179929417ce72ddb",
+      "size": 24892
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/component/DoRunMarker.kt",
+      "type": "blob",
+      "sha": "f78f9453d00131422a97b81e916de2f2ded3c530",
+      "size": 8197
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/component/LocationTrackingButton.kt",
+      "type": "blob",
+      "sha": "62fbaeb84d23f3fa8eda789ff633098ac13c9dc9",
+      "size": 2248
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/component/SheetDragState.kt",
+      "type": "blob",
+      "sha": "d67700165e4b7e0e10f8b791a40784e2817add00",
+      "size": 157
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/contract/MapIntent.kt",
+      "type": "blob",
+      "sha": "527607cb64a1dcdf5fb71bd362a4fb5a86a5da87",
+      "size": 1689
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/contract/MapSideEffect.kt",
+      "type": "blob",
+      "sha": "311c0d7f033ed564b628fa79d51f75c247d3b15b",
+      "size": 803
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/contract/MapUiState.kt",
+      "type": "blob",
+      "sha": "437716d3ec54ba19306a653a039d1cab5066576b",
+      "size": 1250
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/contract/PathColorState.kt",
+      "type": "blob",
+      "sha": "b49f885d73325c2f49ca5b3a832ad1dfacaebb13",
+      "size": 2171
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/DraggableFriendBottomSheet.kt",
+      "type": "blob",
+      "sha": "d59be3f7e3acde1a6bb8add00243223a817cc0c2",
+      "size": 4729
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/FriendAwakeButton.kt",
+      "type": "blob",
+      "sha": "15c7a12cedd9d406ffc0ec45f33ff03e8136545e",
+      "size": 2154
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/FriendSheetLazyColumn.kt",
+      "type": "blob",
+      "sha": "a7ae3a50fb8964c731d5a5adc8b18247fc787257",
+      "size": 9789
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/FriendSheetListItem.kt",
+      "type": "blob",
+      "sha": "b1259734546de32f5a39db5b432f1e571de76a23",
+      "size": 11634
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/FriendSheetTitle.kt",
+      "type": "blob",
+      "sha": "239fc4eea4d86da3183c12cb83ca855cda3c3227",
+      "size": 1463
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/FriendSheetViewModel.kt",
+      "type": "blob",
+      "sha": "275e174abf25ad032a6d28e7e1a85390d933704b",
+      "size": 3916
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/InactiveLabel.kt",
+      "type": "blob",
+      "sha": "63eedbda845a2c77ce89f8f282e6570dc3fb2f0f",
+      "size": 1024
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/contract/FriendSheetIntent.kt",
+      "type": "blob",
+      "sha": "fb76ae48f8a0a226f8562239862f17655626853d",
+      "size": 77
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/contract/FriendSheetSideEffect.kt",
+      "type": "blob",
+      "sha": "fb76ae48f8a0a226f8562239862f17655626853d",
+      "size": 77
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/friendsheet/contract/FriendSheetUiState.kt",
+      "type": "blob",
+      "sha": "d091321a078e72ca1eb5d658ac682ce761ffb78d",
+      "size": 275
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/navigation/RunningNavigation.kt",
+      "type": "blob",
+      "sha": "eb06d2574616da0cfb6312db9ef03197ff321210",
+      "size": 1421
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/RunningSessionScreen.kt",
+      "type": "blob",
+      "sha": "1389d7da138e645fba557a1e514f3948e23c8aee",
+      "size": 5478
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/RunningSessionViewModel.kt",
+      "type": "blob",
+      "sha": "0a17d2feb9265a264b70d14310ee0030f58b2693",
+      "size": 11180
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/dialog/RunningDialog.kt",
+      "type": "blob",
+      "sha": "5e0bbddc20392fc9dc26d23f28a60a2db89b8843",
+      "size": 4371
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/dialog/RunningStopDialog.kt",
+      "type": "blob",
+      "sha": "c28a1505649cc009d1b5ba117fa5086ae27d94ad",
+      "size": 1287
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/panel/RecordGrid.kt",
+      "type": "blob",
+      "sha": "86dfd6d6cdd93c5ce743b34c0dc63c715b825a59",
+      "size": 3276
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/panel/RecordPanel.kt",
+      "type": "blob",
+      "sha": "d53aad2211581c213dccbed09d13cb7f24cff7a2",
+      "size": 4952
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/panel/RecordStopButton.kt",
+      "type": "blob",
+      "sha": "8c369aefb6fa13e77523609d3321e82b52a00eb9",
+      "size": 1263
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/panel/SessionInfo.kt",
+      "type": "blob",
+      "sha": "c6c7101e7ec4a1852cc793efaa428990b25a0d11",
+      "size": 1607
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/ready/BaseReadyOverlay.kt",
+      "type": "blob",
+      "sha": "114c5551de3532bd4c63ac6211d5fff7be77631a",
+      "size": 3960
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/component/ready/ReadyOverlay.kt",
+      "type": "blob",
+      "sha": "acc83d3139844a0fc962fb5c6efe7e65e5b5f18b",
+      "size": 940
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/contract/RunningSessionIntent.kt",
+      "type": "blob",
+      "sha": "9f95d78fceca97389751d7c8f912c3964ca8b386",
+      "size": 532
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/contract/RunningSessionSideEffect.kt",
+      "type": "blob",
+      "sha": "ba657886f90ca9616d9858c2aaaa74b6a32d40e0",
+      "size": 594
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/contract/RunningSessionUiState.kt",
+      "type": "blob",
+      "sha": "6614b45641d90f1dacfe06c0bc8fd42c0727d751",
+      "size": 1841
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/contract/state/PathState.kt",
+      "type": "blob",
+      "sha": "862d8207e5af7d27bb5cf9146fda1ee8263a5c4e",
+      "size": 1515
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/session/contract/state/RecordState.kt",
+      "type": "blob",
+      "sha": "74199222f632d6e8f69c89de99356c7321c3ff7c",
+      "size": 348
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/SettingsRoute.kt",
+      "type": "blob",
+      "sha": "3e41d1fff42a79ea003292369a66641ba7d4c720",
+      "size": 3005
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/SettingsViewModel.kt",
+      "type": "blob",
+      "sha": "0aa36407a4729773b134fc2a7b5eb2bfe30d0f60",
+      "size": 5965
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/accountinfo/AccountInfoRoute.kt",
+      "type": "blob",
+      "sha": "e2331e3cc680784847ef5f260dfbf7b7a09c641e",
+      "size": 1098
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/accountinfo/AccountInfoViewModel.kt",
+      "type": "blob",
+      "sha": "13deb0d5f8f9c854171c08b1bfe949025d619ca2",
+      "size": 3509
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/accountinfo/contract/AccountInfoIntent.kt",
+      "type": "blob",
+      "sha": "2856dd0f0cdcb94213f4e833779f5936700ee2a8",
+      "size": 237
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/accountinfo/contract/AccountInfoSideEffect.kt",
+      "type": "blob",
+      "sha": "225a6a4a18912be512b4aeb0652678c394b3ddae",
+      "size": 244
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/accountinfo/contract/AccountInfoState.kt",
+      "type": "blob",
+      "sha": "8f6d52e40d52774dc758118052edd5e823b86864",
+      "size": 487
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/accountinfo/ui/screen/AccountInfoScreen.kt",
+      "type": "blob",
+      "sha": "0d1a89b51813ea3d0c609530736f96becb01717d",
+      "size": 4550
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/contract/SettingsIntent.kt",
+      "type": "blob",
+      "sha": "62c3757b1486d11e165152ddf4eae8951d9ce3dc",
+      "size": 799
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/contract/SettingsSideEffect.kt",
+      "type": "blob",
+      "sha": "275a0774b559aa62301c5ff3cd2616caa26e36bc",
+      "size": 712
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/contract/SettingsState.kt",
+      "type": "blob",
+      "sha": "e51cd93e6cb552bfe9f06cc5ebe6b5cccf15e6a8",
+      "size": 361
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/navigation/SettingsNavigation.kt",
+      "type": "blob",
+      "sha": "963d990330dbf62c98072894e7751604f99132c0",
+      "size": 2550
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/profileedit/ProfileEditRoute.kt",
+      "type": "blob",
+      "sha": "adf2b9ee5862981c1ee3e5f5b44be1e6cc232857",
+      "size": 2814
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/profileedit/ProfileEditViewModel.kt",
+      "type": "blob",
+      "sha": "399777382547407369fc1e9a4ff0793fdb36dc0c",
+      "size": 6232
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/profileedit/contract/ProfileEditIntent.kt",
+      "type": "blob",
+      "sha": "4c448f33d60dff74989a0b893304dbc71fd6fc2e",
+      "size": 530
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/profileedit/contract/ProfileEditSideEffect.kt",
+      "type": "blob",
+      "sha": "6c8cc0470c37a8055e39c723aaab4a37bc542126",
+      "size": 483
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/profileedit/contract/ProfileEditState.kt",
+      "type": "blob",
+      "sha": "a9545b23cdbe6a28ef5b3ba13b034aa01188ad10",
+      "size": 655
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/profileedit/ui/screen/ProfileEditScreen.kt",
+      "type": "blob",
+      "sha": "4a4a816a908c048802042c615b1485688157adba",
+      "size": 4408
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/pushnotification/PushNotificationRoute.kt",
+      "type": "blob",
+      "sha": "d6c7f0e08aade769f5be1052681c365e1d355fb9",
+      "size": 2314
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/pushnotification/PushNotificationViewModel.kt",
+      "type": "blob",
+      "sha": "b34689207c0d0784370003fd73f83a84cf296ccd",
+      "size": 3197
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/pushnotification/contract/PushNotificationIntent.kt",
+      "type": "blob",
+      "sha": "db66333d170539709e03ac257159b6c6af9e7f53",
+      "size": 451
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/pushnotification/contract/PushNotificationSideEffect.kt",
+      "type": "blob",
+      "sha": "4eb867ef8df97613d2b1ba050be596d5a8a36732",
+      "size": 527
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/pushnotification/contract/PushNotificationState.kt",
+      "type": "blob",
+      "sha": "3822ad1981d986f55692739c772f4cd8b85d477e",
+      "size": 376
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/pushnotification/ui/screen/PushNotificationScreen.kt",
+      "type": "blob",
+      "sha": "c9471cfb242f59fd26d35d0a87b6453cd2be490d",
+      "size": 3769
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/ui/screen/SettingsScreen.kt",
+      "type": "blob",
+      "sha": "afb88672d5e9fcff9d26b3a30c16db2b32063ab4",
+      "size": 6021
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signin/SignInRoute.kt",
+      "type": "blob",
+      "sha": "bc152f1db293c0d46d7311273983ffd530249187",
+      "size": 2822
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signin/SignInViewModel.kt",
+      "type": "blob",
+      "sha": "66815be7f5010c0bc4f65efe0c8d467d07334225",
+      "size": 12939
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signin/contract/SignInIntent.kt",
+      "type": "blob",
+      "sha": "8ec2da5466cf9017219e741c2d525c88ded48b81",
+      "size": 1566
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signin/contract/SignInSideEffect.kt",
+      "type": "blob",
+      "sha": "e698e15f85c91f1dee2dbd49a727847a453d5b15",
+      "size": 834
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signin/contract/SignInState.kt",
+      "type": "blob",
+      "sha": "3001884a06b17f52dbdcf050188b518541909526",
+      "size": 1596
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signin/navigation/SignInNavigation.kt",
+      "type": "blob",
+      "sha": "f0724dd33303b564247e7f90b95970d3599a5f41",
+      "size": 935
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signin/ui/screen/SignInScreen.kt",
+      "type": "blob",
+      "sha": "b0474260acea6e591d9116ac7c32767f21904d87",
+      "size": 5111
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/SignUpRoute.kt",
+      "type": "blob",
+      "sha": "e726d9ef15ae1afa1406261d158014801e186cc7",
+      "size": 2726
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/SignUpViewModel.kt",
+      "type": "blob",
+      "sha": "547863d85701e7da23d689522c6fb8c349dac0fc",
+      "size": 12709
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/contract/SignUpIntent.kt",
+      "type": "blob",
+      "sha": "884f1e2ce11a5d1760008d0fceccd3d52e4c9b6d",
+      "size": 1388
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/contract/SignUpSideEffect.kt",
+      "type": "blob",
+      "sha": "87c3beedf29c53365aadf1874adb0bff7148e60b",
+      "size": 792
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/contract/SignUpState.kt",
+      "type": "blob",
+      "sha": "cfda9ffc189b3530a7a3a0655654ea74ca878946",
+      "size": 1592
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/navigation/SignUpNavigation.kt",
+      "type": "blob",
+      "sha": "735d377ab15006380e973ad66dbee5580323c843",
+      "size": 866
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/ui/component/profile/ProfileCreationComponent.kt",
+      "type": "blob",
+      "sha": "4acf7646a80d2a95cf062258406c09be74a9b334",
+      "size": 5308
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/signup/ui/screen/SignUpScreen.kt",
+      "type": "blob",
+      "sha": "73d3efab54716af49018a6f3622d7766ba4f60c8",
+      "size": 4258
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/TermsRoute.kt",
+      "type": "blob",
+      "sha": "47e2c3a3f19475cb2e44ed567a3f2e0a82e2b934",
+      "size": 1325
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/TermsViewModel.kt",
+      "type": "blob",
+      "sha": "02710b728196740c884237deafc431388cedbbf7",
+      "size": 3207
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/contract/TermsIntent.kt",
+      "type": "blob",
+      "sha": "0ef33a4fd18f34a759cdc09f806a5ee4359a6fe7",
+      "size": 613
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/contract/TermsSideEffect.kt",
+      "type": "blob",
+      "sha": "bffdaa08a3e1f0d5a052debf3451af02fb24bedb",
+      "size": 347
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/contract/TermsState.kt",
+      "type": "blob",
+      "sha": "55362091fa0292143f1ad77bc2a72b4caac06512",
+      "size": 723
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/navigation/TermsNavigation.kt",
+      "type": "blob",
+      "sha": "541130005109f3a794c61de59a64d4244fb0f3ac",
+      "size": 736
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/ui/component/AgreeAllTermsRow.kt",
+      "type": "blob",
+      "sha": "04d99c01108324ead6dd039ef0b2f28972451e72",
+      "size": 1416
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/ui/component/CheckToggle.kt",
+      "type": "blob",
+      "sha": "cd1d47cc10e0ed63c5aefa4f47b80235f294bd9c",
+      "size": 1424
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/ui/component/TermRow.kt",
+      "type": "blob",
+      "sha": "cb564d3bbe582e5460f7a2030a881e743332ba90",
+      "size": 2752
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/ui/component/TermsAgreementComponent.kt",
+      "type": "blob",
+      "sha": "b57d7718c8799427d2285e6007dd5b7c84302d0a",
+      "size": 2424
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/ui/component/model/TermType.kt",
+      "type": "blob",
+      "sha": "174b00f90758a796bf1833ba2637ba1823f5abca",
+      "size": 760
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/routes/terms/ui/screen/TermsAgreementScreen.kt",
+      "type": "blob",
+      "sha": "7042c4cffa553012ed0ec1d9f62cbea61c9ca6c5",
+      "size": 4093
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/theme/SixPackColors.kt",
+      "type": "blob",
+      "sha": "af4d432f18b97afe1650b59528e92a80d291c02e",
+      "size": 2854
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/theme/SixPackDebugMaterialColor.kt",
+      "type": "blob",
+      "sha": "c4205303b3687b4fb7fe31eccae3411aaa82d5d2",
+      "size": 1819
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/theme/SixPackDimen.kt",
+      "type": "blob",
+      "sha": "bf4fed4fc277c723a13bd1bd614363bf81eed691",
+      "size": 138
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/theme/SixPackShapes.kt",
+      "type": "blob",
+      "sha": "2595b32a72b50b258aac804d4afa400b03e0faf9",
+      "size": 782
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/theme/SixPackTheme.kt",
+      "type": "blob",
+      "sha": "4dba1872656fd48a36aeb2f2919349d574a2466f",
+      "size": 1503
+    },
+    {
+      "path": "presentation/src/main/java/com/dpm/sixpack/presentation/theme/SixPackTypography.kt",
+      "type": "blob",
+      "sha": "a5c0e889a288cf97ad12608376da7f60ec798241",
+      "size": 6906
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_add_reaction.xml",
+      "type": "blob",
+      "sha": "8c36535060cb3a08219958144dcb66ca18d9bc9d",
+      "size": 1971
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_alarm.xml",
+      "type": "blob",
+      "sha": "f0ba6bcdfee5f66e0301fcfefe8adcb435677cef",
+      "size": 2118
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_arrow_left.xml",
+      "type": "blob",
+      "sha": "7418257ab6553ed2bee7a70bd2b2034f208c4c60",
+      "size": 476
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_arrow_right.xml",
+      "type": "blob",
+      "sha": "7e6a680f5a45d34fd776e4d626e4a21ed3c8a19d",
+      "size": 478
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_camera.xml",
+      "type": "blob",
+      "sha": "c10af517f8e960059adf54f8226aa45adc823755",
+      "size": 1715
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_check.xml",
+      "type": "blob",
+      "sha": "cbdfa5ea2b7d7c97a5c5503107251c506e1aea16",
+      "size": 747
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_check_fill.xml",
+      "type": "blob",
+      "sha": "1a50238c99ce6f298c3b2275a3bb773fa8da0380",
+      "size": 851
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_check_s.xml",
+      "type": "blob",
+      "sha": "7fb507bd7b8c8b45308ffeee1b489a560dcc94f4",
+      "size": 476
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_close.xml",
+      "type": "blob",
+      "sha": "7d1450390cc2535540ccb1d69a959326177181b6",
+      "size": 654
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_distance.xml",
+      "type": "blob",
+      "sha": "23863ae93a4a06a543368818d9104dd8e9fa37b9",
+      "size": 676
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_duration.xml",
+      "type": "blob",
+      "sha": "e1a6528e2631c0f9fe51745a727d2de84ebe7f30",
+      "size": 829
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_edit.xml",
+      "type": "blob",
+      "sha": "b0f04fd9e593fa40b9caaf054bfd4d5d7477ed45",
+      "size": 925
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_feed.xml",
+      "type": "blob",
+      "sha": "fe37694fabac714c7544bdd6ec0448eb481625ba",
+      "size": 919
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_friend.xml",
+      "type": "blob",
+      "sha": "cfafb40d4e565568a4efc8a69a6b1c57a01c6b50",
+      "size": 1699
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_friend_awake.xml",
+      "type": "blob",
+      "sha": "b7737740ccf2b04d9700eddd8aebb8f421464354",
+      "size": 1261
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_group.xml",
+      "type": "blob",
+      "sha": "6bc8ae16c1c996518307ad0b9ac429ae5f58b13e",
+      "size": 1657
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_happy_dorun_with_smile.xml",
+      "type": "blob",
+      "sha": "bd21ee2e864d461d8192860a526aa6d570cd2fdc",
+      "size": 6896
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_home_nav.xml",
+      "type": "blob",
+      "sha": "eb440e4349b1689c59e8e270fd4406c0b51860b8",
+      "size": 1212
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_input_clear.xml",
+      "type": "blob",
+      "sha": "519989db0cf04835e9d4814ca265664070d08352",
+      "size": 974
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_meatball_menu.xml",
+      "type": "blob",
+      "sha": "00e8602c9a6994ac977ec1211eed2d7ba501eaa5",
+      "size": 674
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_mypage_nav.xml",
+      "type": "blob",
+      "sha": "aa98c06862cf2446c4e464408c2dec6274e27bc9",
+      "size": 984
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_pace.xml",
+      "type": "blob",
+      "sha": "8be821ab843be84a252b47dab5b0822319718fd3",
+      "size": 497
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_plus.xml",
+      "type": "blob",
+      "sha": "6cd197e3ff118e38d1ef05309decbb46daf653a4",
+      "size": 656
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_profile.xml",
+      "type": "blob",
+      "sha": "fcf2c113d3609e335c5488a57dc536048ec42807",
+      "size": 406
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_congrats.xml",
+      "type": "blob",
+      "sha": "550d86434d138dea8ab5b680bc3dc868af831f4a",
+      "size": 3557
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_congrats_small.xml",
+      "type": "blob",
+      "sha": "ecb5b135a5071803702be7278df503d55ecc7e0b",
+      "size": 3511
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_fire.xml",
+      "type": "blob",
+      "sha": "3e2d03a49d8126c58e376dc42dee8e65e06dda1f",
+      "size": 2910
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_fire_small.xml",
+      "type": "blob",
+      "sha": "024cf069162791bb77978855678acdf4ae8cdc35",
+      "size": 2840
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_heart.xml",
+      "type": "blob",
+      "sha": "8556583953101713eff5e862f66d8d45a97a56c2",
+      "size": 4691
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_heart_small.xml",
+      "type": "blob",
+      "sha": "5293ee8f64134fb0576e0282204d3e1f61f829a3",
+      "size": 4828
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_surprise.xml",
+      "type": "blob",
+      "sha": "b792d9e4393b4ec12f2f60504ae3b730abb264b5",
+      "size": 3278
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_surprise_small.xml",
+      "type": "blob",
+      "sha": "2f64e4852157525c896f57efc662ae9e82835960",
+      "size": 3404
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_thumbs_up.xml",
+      "type": "blob",
+      "sha": "a6803cab22d6c31ba5846611d03026355a1ce1dc",
+      "size": 6317
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_reaction_thumbs_up_small.xml",
+      "type": "blob",
+      "sha": "422e8d2dd8d69a921c58b413d4de6e7214cd8196",
+      "size": 6164
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_record_nav.xml",
+      "type": "blob",
+      "sha": "c541e1047823b3c6e83f8503d7e69d76d92641f1",
+      "size": 1183
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_running_nav.xml",
+      "type": "blob",
+      "sha": "0c3ebab449bcf8335bc42578d7c4ca38f3fdc52b",
+      "size": 761
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_save.xml",
+      "type": "blob",
+      "sha": "301971fda0f875b22f53211f9099729fdf67f199",
+      "size": 1072
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_settings.xml",
+      "type": "blob",
+      "sha": "5ada1556bd96af35a2edc669e2bf53e35434fdd6",
+      "size": 1185
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ic_tracking.xml",
+      "type": "blob",
+      "sha": "6de67b18ea7fd2001200b0c89292f69152f47cc3",
+      "size": 1730
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_character_success.xml",
+      "type": "blob",
+      "sha": "af8a918bf9b2fc46c3c1fd5cbe1d8471002a9da8",
+      "size": 5870
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_congratulation.xml",
+      "type": "blob",
+      "sha": "c7ade77a0907233b31671fe34d907c40116022c2",
+      "size": 1421
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_empty_2.xml",
+      "type": "blob",
+      "sha": "d5ee831a7dbd287eba9a137400ade85ff505575b",
+      "size": 4584
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_endurance.xml",
+      "type": "blob",
+      "sha": "3014087209f588654a7006a9923e519711f04697",
+      "size": 897
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_feed_certification.xml",
+      "type": "blob",
+      "sha": "22bc69b2c039ba8dd9c2a636db5187c03a7c96ec",
+      "size": 1389
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_goal_character.xml",
+      "type": "blob",
+      "sha": "c0455c1d68086f812367e7c132ac6b0ffb83184d",
+      "size": 4265
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_goal_character_2.xml",
+      "type": "blob",
+      "sha": "63e69ef750345a331a34c4a2155ea0de0f7232f7",
+      "size": 2547
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_goal_edit_character.xml",
+      "type": "blob",
+      "sha": "a00344749a4e62f27810df66597030cef01288ec",
+      "size": 3610
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_loading_overlay.xml",
+      "type": "blob",
+      "sha": "7ce73f4b50aec3c47cc218cf528656c090f948c0",
+      "size": 5170
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_marker_background.xml",
+      "type": "blob",
+      "sha": "3b6dc295e66f020db681a911aff74668b978ae8a",
+      "size": 500
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_onboarding_1.xml",
+      "type": "blob",
+      "sha": "320cc3956a0c1d47217d351f9f1b16bf79b04c18",
+      "size": 17288
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_onboarding_2.xml",
+      "type": "blob",
+      "sha": "ce2dcfcdc3bd35b9fdf2cc46ff257e53df3f7a57",
+      "size": 12786
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_onboarding_3.xml",
+      "type": "blob",
+      "sha": "2e1f672da78816ca96f7b9e45ce11f305e22322d",
+      "size": 10723
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_previous_session_running.xml",
+      "type": "blob",
+      "sha": "459f72d550ac6ba810413e8189c100c65d232d81",
+      "size": 649
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_profile_placeholder.xml",
+      "type": "blob",
+      "sha": "cdcf48b2723dff8bedf1c6c3729608fce4f1de44",
+      "size": 2252
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_session_completed.xml",
+      "type": "blob",
+      "sha": "8bfd7c64f008d0d2defc76baf52ed0f75c3e59eb",
+      "size": 652
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_session_uncompleted.xml",
+      "type": "blob",
+      "sha": "0db0e759f955ce187a0397c0cef8a70fd1d51b83",
+      "size": 652
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_stamina.xml",
+      "type": "blob",
+      "sha": "fcba3fe6c68a208c08a4a4d8e9df3e984a40a503",
+      "size": 1130
+    },
+    {
+      "path": "presentation/src/main/res/drawable/ill_warning.xml",
+      "type": "blob",
+      "sha": "9005a2671ff53ebc280e991fdbb08a1f015a8cd2",
+      "size": 952
+    },
+    {
+      "path": "presentation/src/main/res/drawable/img_error.png",
+      "type": "blob",
+      "sha": "9db850a7725a5c94b834902817070aa998e49505",
+      "size": 11694
+    },
+    {
+      "path": "presentation/src/main/res/drawable/img_feed_empty_certifiable.xml",
+      "type": "blob",
+      "sha": "8223318e6fc8105e239842c7e47923b32b1bd7d1",
+      "size": 2247
+    },
+    {
+      "path": "presentation/src/main/res/drawable/img_feed_empty_expired.xml",
+      "type": "blob",
+      "sha": "dbdb7d27022d57d1c07078baa0f5db3f18c94e77",
+      "size": 4584
+    },
+    {
+      "path": "presentation/src/main/res/values/colors.xml",
+      "type": "blob",
+      "sha": "f8c6127d327620c93d2b2d00342a68e97b98a48d",
+      "size": 378
+    },
+    {
+      "path": "presentation/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "872efb1f50042839cec1430199805a9a4493f5e0",
+      "size": 21800
+    },
+    {
+      "path": "presentation/src/main/res/values/themes.xml",
+      "type": "blob",
+      "sha": "070c9f9c05a4d731493472c3884a68ce1d14e050",
+      "size": 149
+    },
+    {
+      "path": "presentation/src/test/java/com/dpm/sixpack/presentation/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "23a007dc731dadfa04b99ba8a9afd2c708d99b94",
+      "size": 363
+    },
+    {
+      "path": "settings.gradle.kts",
+      "type": "blob",
+      "sha": "0f1d3f28b282a53e609f6f770e8444cf0682f47a",
+      "size": 876
+    },
+    {
+      "path": "test_data/sample_path1.gpx",
+      "type": "blob",
+      "sha": "2d5a59178f44ecf1644101b1a53480175e023f17",
+      "size": 4612
+    },
+    {
+      "path": "test_data/sample_path1.json",
+      "type": "blob",
+      "sha": "bbff1942825aa0b3fa6cddcaf8a3039a4fdc8aa1",
+      "size": 5798
+    },
+    {
+      "path": "test_data/sample_path2.gpx",
+      "type": "blob",
+      "sha": "815fb17ae12afb82b799babd144621a65388d513",
+      "size": 3016
+    },
+    {
+      "path": "test_data/sample_path2.json",
+      "type": "blob",
+      "sha": "3e0e24fdee648fcde5b9384ce2f64c52dc8d485c",
+      "size": 3726
+    }
+  ]
+}

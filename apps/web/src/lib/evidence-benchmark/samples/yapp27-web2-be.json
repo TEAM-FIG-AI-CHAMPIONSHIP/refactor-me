@@ -1,0 +1,1120 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/YAPP-Github/27th-Web-Team-2-BE",
+  "commitSha": "a11db6f71382013db9a169f3d7bb114a5d790eeb",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".claude/settings.json",
+      "type": "blob",
+      "sha": "e01167bf4379512dc58ef8a1c1860e1e2824213e",
+      "size": 483
+    },
+    {
+      "path": ".claude/settings.local.json",
+      "type": "blob",
+      "sha": "f22d4aadaf89155aba28fa246916de120474bfb5",
+      "size": 678
+    },
+    {
+      "path": ".editorconfig",
+      "type": "blob",
+      "sha": "2276b340cf479d8eb0df004fab5d37b068ea0f29",
+      "size": 4280
+    },
+    {
+      "path": ".gitattributes",
+      "type": "blob",
+      "sha": "8af972cded0d3e3ccb3c6e801150168bcc93150a",
+      "size": 54
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "type": "blob",
+      "sha": "90dd9c28e780705e8e5cde7ca93b887bd201897b",
+      "size": 21
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "type": "blob",
+      "sha": "d72ed99c3c0ee0d05b2a985a5f7f99d2b24104dd",
+      "size": 311
+    },
+    {
+      "path": ".github/workflows/add-project-to-issue.yml",
+      "type": "blob",
+      "sha": "f0be7df697c1c370d05f608f977e6ae7a7b44000",
+      "size": 316
+    },
+    {
+      "path": ".github/workflows/link-issue.yml",
+      "type": "blob",
+      "sha": "8db671e5e7619d057689ec8134705f230461782b",
+      "size": 2778
+    },
+    {
+      "path": ".github/workflows/prod-deploy-lambda.yml",
+      "type": "blob",
+      "sha": "7ddbb533eb7712ec557fa101f21771e74063c7f5",
+      "size": 7881
+    },
+    {
+      "path": ".github/workflows/prod-deploy.yml",
+      "type": "blob",
+      "sha": "5d399060b108c69adb6530738a7f988f5050dd5b",
+      "size": 5659
+    },
+    {
+      "path": ".github/workflows/sandbox-deploy.yml",
+      "type": "blob",
+      "sha": "a17660b0a16b9725eecec23779e37b3ff632e2b3",
+      "size": 5668
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "e5963d3a9739fdb1e23d457e46a1e59d16185776",
+      "size": 3891
+    },
+    {
+      "path": ".idea/codeStyles/codeStyleConfig.xml",
+      "type": "blob",
+      "sha": "a55e7a179bde3e4e772c29c0c85e53354aa54618",
+      "size": 149
+    },
+    {
+      "path": "Claude.md",
+      "type": "blob",
+      "sha": "b87f741e0999e8ce4177354829a0f03512a86875",
+      "size": 1233
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "acaac59d574197cb963d086edacaa5e29a73327b",
+      "size": 1705
+    },
+    {
+      "path": "adapter/oauth/build.gradle.kts",
+      "type": "blob",
+      "sha": "0de2ac38db635376b22e23f423ed17f45bb25fe0",
+      "size": 714
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/client/GoogleOAuthClient.kt",
+      "type": "blob",
+      "sha": "988709f7292d995fafc1c2c1dccb7426e7ba4586",
+      "size": 2914
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/client/KakaoCalendarApiClient.kt",
+      "type": "blob",
+      "sha": "435b0023343ad2fa21a7c98410b76d7cde912c6a",
+      "size": 2486
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/client/KakaoOAuthClient.kt",
+      "type": "blob",
+      "sha": "ca029c81f7b8ba8c9db2c46d8f0e2dea264c3017",
+      "size": 5386
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/config/GoogleOAuthProperties.kt",
+      "type": "blob",
+      "sha": "d8b4ac459fbc44b9cc153d87faa01aee9ffa8d90",
+      "size": 252
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/config/KakaoOAuthProperties.kt",
+      "type": "blob",
+      "sha": "3b4050c06d5a04c1744364f362ba242013348437",
+      "size": 250
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/config/OAuthConfig.kt",
+      "type": "blob",
+      "sha": "57dd64037a10422929e24e8445ff242f94a0fb6f",
+      "size": 470
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/dto/GoogleTokenResponse.kt",
+      "type": "blob",
+      "sha": "b826867189e6bd7ffd1e82e773130331b078d0e2",
+      "size": 299
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/dto/GoogleUserInfoResponse.kt",
+      "type": "blob",
+      "sha": "e779bf5b565fcedbd9f5913de6fadc6a40948720",
+      "size": 162
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/dto/KakaoCreateCalendarEventResponse.kt",
+      "type": "blob",
+      "sha": "b950612c0eb378b8c688ad89e35b608c2652efaf",
+      "size": 187
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/dto/KakaoTokenResponse.kt",
+      "type": "blob",
+      "sha": "864465231290a6d45fbd483161a6690c041ad495",
+      "size": 503
+    },
+    {
+      "path": "adapter/oauth/src/main/kotlin/com/nomoney/oauth/dto/KakaoUserInfoResponse.kt",
+      "type": "blob",
+      "sha": "8644edb7f864791313f48cbca6ffd79734301318",
+      "size": 481
+    },
+    {
+      "path": "adapter/oauth/src/main/resources/application-oauth.yml",
+      "type": "blob",
+      "sha": "5ed91334423fce50100e84204da1d6e944e0e205",
+      "size": 548
+    },
+    {
+      "path": "adapter/oauth/src/test/kotlin/com/nomoney/oauth/client/KakaoOAuthClientTest.kt",
+      "type": "blob",
+      "sha": "e737dc8d286516d0716dee13a34a96b867fa0edc",
+      "size": 10319
+    },
+    {
+      "path": "adapter/rdb/Claude.md",
+      "type": "blob",
+      "sha": "848849e5f6650f5519a1e757c31a11a4dfdc3026",
+      "size": 1711
+    },
+    {
+      "path": "adapter/rdb/build.gradle.kts",
+      "type": "blob",
+      "sha": "12e578cb77c1043100cf43480cc275d6754acf6c",
+      "size": 1036
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/adapter/AuthTokenAdapter.kt",
+      "type": "blob",
+      "sha": "30bd0d4cb328ade017d21349872e5a619c55fc4a",
+      "size": 1481
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/adapter/RefreshTokenAdapter.kt",
+      "type": "blob",
+      "sha": "ab81875d138ef807b64155775f321d36821895f3",
+      "size": 1996
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/adapter/SocialLinkTokenAdapter.kt",
+      "type": "blob",
+      "sha": "29d26b0035dab63daca3ea760500a555f09dd2b6",
+      "size": 1565
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/adapter/SocialLoginAdapter.kt",
+      "type": "blob",
+      "sha": "694315022ef720e80947d721f372b47c8e721011",
+      "size": 2946
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/adapter/SocialOAuthTokenAdapter.kt",
+      "type": "blob",
+      "sha": "8f670705ee7d29fd14c85dffa18c8b67c098aef7",
+      "size": 2701
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/adapter/UserAdapter.kt",
+      "type": "blob",
+      "sha": "03220055c0d3a3e37bca1eef3d983927215ae4a8",
+      "size": 1096
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/entity/AuthTokenJpaEntity.kt",
+      "type": "blob",
+      "sha": "a1dec95a2b9bcb60f30a2d523112ac497cc3f47d",
+      "size": 1250
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/entity/RefreshTokenJpaEntity.kt",
+      "type": "blob",
+      "sha": "f18f56cf24bc4a201c669c09cecbd32f9f459ae9",
+      "size": 1442
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/entity/SocialLinkTokenJpaEntity.kt",
+      "type": "blob",
+      "sha": "e1bcefd77abbb5163071c1059494c72c11b53e4b",
+      "size": 1315
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/entity/SocialLoginJpaEntity.kt",
+      "type": "blob",
+      "sha": "80dd07121fc0199a7439f7a3618bce323bc0d76a",
+      "size": 1622
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/entity/SocialOAuthTokenJpaEntity.kt",
+      "type": "blob",
+      "sha": "e61b0e6ccd304abfe0da979a17aa7ab7e6e534e8",
+      "size": 2082
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/entity/UserJpaEntity.kt",
+      "type": "blob",
+      "sha": "6297c8847cf46a06b21a4f2504b02940b7e6d53f",
+      "size": 758
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/repository/AuthTokenJpaRepository.kt",
+      "type": "blob",
+      "sha": "0834665b13ed7fed75f66a04fea28adff5c44a2c",
+      "size": 294
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/repository/RefreshTokenJpaRepository.kt",
+      "type": "blob",
+      "sha": "0bd351d043b83a4aac9a48878095b3e6c49265b2",
+      "size": 306
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/repository/SocialLinkTokenJpaRepository.kt",
+      "type": "blob",
+      "sha": "9b119f35cd92e0ad890887b138d754b05f5be4d1",
+      "size": 582
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/repository/SocialLoginJpaRepository.kt",
+      "type": "blob",
+      "sha": "994245c0daf9a0f33cb73441b20a3422e4befdab",
+      "size": 930
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/repository/SocialOAuthTokenJpaRepository.kt",
+      "type": "blob",
+      "sha": "84dde29dfeb8dd23f9e6b399ff88bc5e5ae81cd3",
+      "size": 341
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/auth/repository/UserJpaRepository.kt",
+      "type": "blob",
+      "sha": "d421d6e11e082d7f8ddf64e6f76b084b6be72f24",
+      "size": 209
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/base/BaseJpaEntity.kt",
+      "type": "blob",
+      "sha": "d62a0fa9fda510acf32140fcbb5d52dd5cf1c486",
+      "size": 683
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/config/JpaConfig.kt",
+      "type": "blob",
+      "sha": "704926037f255b2da6d659f4717d1066d6366b26",
+      "size": 466
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/adapter/MeetingAdapter.kt",
+      "type": "blob",
+      "sha": "095c61d8648c54ad97c9181d0e62a1baaddc95b0",
+      "size": 14507
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/entity/MeetingDateJpaEntity.kt",
+      "type": "blob",
+      "sha": "034bb468cb73f049aa522487bce8f3c3dde1a5a6",
+      "size": 1187
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/entity/MeetingJpaEntity.kt",
+      "type": "blob",
+      "sha": "b4c3f3f41c5769cee68ce536f42cd1e143e51834",
+      "size": 3477
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/entity/ParticipantJpaEntity.kt",
+      "type": "blob",
+      "sha": "0981e3e0543b1950b9816d9f7cc458334bc380c7",
+      "size": 1952
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/entity/ParticipantVoteDateJpaEntity.kt",
+      "type": "blob",
+      "sha": "9808ed24ac46c2bd0908d4b84b2aa3f497871490",
+      "size": 1534
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/entity/ParticipantVoteTimeSlotJpaEntity.kt",
+      "type": "blob",
+      "sha": "2fd47091b01180d8bb42982e950f54d133cadbbc",
+      "size": 1657
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/repository/MeetingJpaRepository.kt",
+      "type": "blob",
+      "sha": "2165841068940a07769bcf190ec3c4f7decd9230",
+      "size": 2812
+    },
+    {
+      "path": "adapter/rdb/src/main/kotlin/com/nomoney/meeting/repository/MeetingSummaryProjection.kt",
+      "type": "blob",
+      "sha": "006655cc77f86f97a8a6941b5538fdb0dc82f9a3",
+      "size": 290
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/application-rdb.yml",
+      "type": "blob",
+      "sha": "1e6e2a39495f5b99b639506ee58038532db17799",
+      "size": 782
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V10_CREATE_SOCIAL_OAUTH_TOKENS.sql",
+      "type": "blob",
+      "sha": "3e11a900aeb2053e6657fdcd108e8bd09ec81d19",
+      "size": 944
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V11_ADD_MEETINGS_HOST_STATUS_FINALIZED_DATE_INDEX.sql",
+      "type": "blob",
+      "sha": "55628ec3e880e50a38442546644091011a6fa542",
+      "size": 122
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V12_ALTER_MEETINGS_ADD_TIME_RANGE_AND_FINALIZED_TIME.sql",
+      "type": "blob",
+      "sha": "afd0d2dd67685b2a2f0ca2cda62660f630d44085",
+      "size": 312
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V13_CREATE_PARTICIPANT_VOTE_TIME_SLOTS.sql",
+      "type": "blob",
+      "sha": "78478411a60ec4863981e06db4b41c3339252a64",
+      "size": 319
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V1_TRIGGER_UPDATEDAT.sql",
+      "type": "blob",
+      "sha": "835465198ec6a219e9d81253a8c00899b22ebadf",
+      "size": 211
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V2_CREATE_MEETING_PARTICIPANTS.sql",
+      "type": "blob",
+      "sha": "db844d09e1ba859a6dc2da3c33fbe4256973ed1c",
+      "size": 3265
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V3_CREATE_AUTH_TOKENS.sql",
+      "type": "blob",
+      "sha": "fa1c55003d5336410070cec19e22af24fdd75a16",
+      "size": 1812
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V4_CREATE_USERS.sql",
+      "type": "blob",
+      "sha": "b19614c79b956d7f29a07e0c82638db736aee229",
+      "size": 575
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V5_ALTER_MEETINGS_ADD_STATUS_AND_FINALIZED_DATE.sql",
+      "type": "blob",
+      "sha": "d905d6a00f59eb4c522697c5322917c59710a595",
+      "size": 173
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V6_ALTER_MEETINGS_ADD_MAX_PARTICIPANT_COUNT.sql",
+      "type": "blob",
+      "sha": "d85be6eaf265b713cffecfe0c9dc6959d6392ba3",
+      "size": 86
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V7_ALTER_MEETINGS_ADD_HOST_USER_ID.sql",
+      "type": "blob",
+      "sha": "57a1d00a321f60d4d45c3736a3c96f3da94253a3",
+      "size": 157
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V8_ALTER_MEETINGS_ADD_MEMO.sql",
+      "type": "blob",
+      "sha": "245a939a307f80ccb7a69ce4c5a8edf288a55409",
+      "size": 75
+    },
+    {
+      "path": "adapter/rdb/src/main/resources/sql.ddl/V9_CREATE_SOCIAL_LOGINS.sql",
+      "type": "blob",
+      "sha": "9ecc2a4ec772e431e9e49f0df1b067b2d7657795",
+      "size": 2237
+    },
+    {
+      "path": "adapter/rdb/src/test/kotlin/com/nomoney/auth/adapter/RefreshTokenAdapterTest.kt",
+      "type": "blob",
+      "sha": "ceeb0cb0c57ac49586d575233d0f83e1d9f9f9cc",
+      "size": 5212
+    },
+    {
+      "path": "app/api/Claude.md",
+      "type": "blob",
+      "sha": "fea81c8e55b7782b34ef93f3d3bdd610bb7ec8f8",
+      "size": 535
+    },
+    {
+      "path": "app/api/Dockerfile",
+      "type": "blob",
+      "sha": "d99e3a85220662b3fbb27c7d55b0207853185a98",
+      "size": 1084
+    },
+    {
+      "path": "app/api/Dockerfile.lambda",
+      "type": "blob",
+      "sha": "01fbc1d051bb64e922e441b0179d67a09ca6bf30",
+      "size": 1072
+    },
+    {
+      "path": "app/api/build.gradle.kts",
+      "type": "blob",
+      "sha": "c759748eca91c96213a738216b73b44a842022cc",
+      "size": 1038
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/ApiApplication.kt",
+      "type": "blob",
+      "sha": "a030a7e70433a7677522300a26458c00036056b4",
+      "size": 300
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/EmptyResponse.kt",
+      "type": "blob",
+      "sha": "2dfa3369177d9f6330cab1b1adef289739c0c49f",
+      "size": 46
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/HealthCheckController.kt",
+      "type": "blob",
+      "sha": "c1b733d52d33e5686bc131a37f7c84eafd7c07bd",
+      "size": 303
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/TestController.kt",
+      "type": "blob",
+      "sha": "d36873aaad0a02838cfbc13a6b010865467a8200",
+      "size": 333
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/auth/AuthConfig.kt",
+      "type": "blob",
+      "sha": "89ef2c32673cdfae3ecd3e8082375b8785f5c2d6",
+      "size": 321
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/auth/AuthController.kt",
+      "type": "blob",
+      "sha": "7f4785fa3948728116bce4a547b4d2e2f84c9f22",
+      "size": 14467
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/auth/SecurityConfig.kt",
+      "type": "blob",
+      "sha": "3b156777b43e593efd679f60b1ab22a8e7b2833c",
+      "size": 2175
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/auth/SecurityUtils.kt",
+      "type": "blob",
+      "sha": "fdb0435a30e7996d196e4237397277a8e00f8f1f",
+      "size": 1025
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/auth/TokenAuthenticationFilter.kt",
+      "type": "blob",
+      "sha": "6f5a6703ab453afa41bced43d63b6db67bb12f75",
+      "size": 2350
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/auth/model/AuthHttp.kt",
+      "type": "blob",
+      "sha": "2a4db1b3f6a3fb9840b823086b00c08051770817",
+      "size": 1722
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/auth/model/TokenAuthentication.kt",
+      "type": "blob",
+      "sha": "26be6bde0a5446f50a0fac060644dd72c178ba14",
+      "size": 908
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/calendar/KakaoCalendarController.kt",
+      "type": "blob",
+      "sha": "fa5faf38efc90bfc5f526e560fa8e28a05cd1d7a",
+      "size": 2457
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/calendar/model/CreateKakaoCalendarEventHttp.kt",
+      "type": "blob",
+      "sha": "9e7d16287d1763ec14cff99804bc9bc4b131a12b",
+      "size": 869
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/config/OAuthRedirectProperties.kt",
+      "type": "blob",
+      "sha": "493e150cf9b3af3637496a0231a2a4320a7cba0e",
+      "size": 305
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/config/WebMvcConfig.kt",
+      "type": "blob",
+      "sha": "0b00be4277c8f71b4214ae60b49150391239beb4",
+      "size": 220
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/exception/ErrorResponse.kt",
+      "type": "blob",
+      "sha": "f16f004afb1081467564693d2f9e0513656ba430",
+      "size": 149
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/exception/GlobalExceptionHandler.kt",
+      "type": "blob",
+      "sha": "0f82e99515f82cf3e96015766a7487da815fa774",
+      "size": 6443
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/MeetingVoteController.kt",
+      "type": "blob",
+      "sha": "fec084679206ab2b046c8fff441e71856d846635",
+      "size": 13300
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/CreateMeetingHttp.kt",
+      "type": "blob",
+      "sha": "7fd22df17fd424e018c698e49a5cf49d1e4f891e",
+      "size": 1358
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/HostMeetingDetailHttp.kt",
+      "type": "blob",
+      "sha": "8b05c1f20eebc011d0c42be0579da5e62653c349",
+      "size": 2192
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/IsExistNameResponse.kt",
+      "type": "blob",
+      "sha": "460294fb5b556bb10ce4c95c83085614a1cfe8a5",
+      "size": 100
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/MeetingDashboardHttp.kt",
+      "type": "blob",
+      "sha": "67e5ee6fd76c9a4fd55205569f62842b3e0b48f5",
+      "size": 3479
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/MeetingFinalizeConflictHttp.kt",
+      "type": "blob",
+      "sha": "8ce3285cceeedd251afd30c0e5ca0063e67f5c5d",
+      "size": 1064
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/MeetingInfoResponse.kt",
+      "type": "blob",
+      "sha": "b74da5b9158539780f65b9da7f973c0ce0b1992c",
+      "size": 3545
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/MeetingMemoHttp.kt",
+      "type": "blob",
+      "sha": "26a13b4bb8e8f9ff54170922c1ea8bf12a0fad67",
+      "size": 664
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/MeetingStatusHttp.kt",
+      "type": "blob",
+      "sha": "7f1c052f071d65646f0d0e6e2e2c421108f64b77",
+      "size": 3144
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/MeetingSummaryResponse.kt",
+      "type": "blob",
+      "sha": "440d2f2bc733bac65b42c7064be160837ce387fa",
+      "size": 1334
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/UpdateMeetingHttp.kt",
+      "type": "blob",
+      "sha": "6c4f457a246fd0dd763971a6d6fedb5ba11fd2cc",
+      "size": 1860
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/meetvote/model/VoteHttp.kt",
+      "type": "blob",
+      "sha": "8e4871674d4f35f4c55c76e1a0222726790adc3c",
+      "size": 1041
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/swagger/SwaggerApiOperation.kt",
+      "type": "blob",
+      "sha": "b8fb4ee347bb5146bd6872987556cf2d3aaf8a63",
+      "size": 4298
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/swagger/SwaggerApiTag.kt",
+      "type": "blob",
+      "sha": "dd83d84c8185bc4ff92cfb545615d5a15bf38dcf",
+      "size": 563
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/swagger/SwaggerConfig.kt",
+      "type": "blob",
+      "sha": "2e3b474d4e05a0aa62268d85c8324e13294b9bb6",
+      "size": 1519
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/user/UserController.kt",
+      "type": "blob",
+      "sha": "1d298e6b02c5c7691f2e4314ca6a61ad3c9c1b2e",
+      "size": 1010
+    },
+    {
+      "path": "app/api/src/main/kotlin/com/nomoney/api/user/model/UserInfoResponse.kt",
+      "type": "blob",
+      "sha": "030f022c654429a050660d8bf5411be6a9597be9",
+      "size": 335
+    },
+    {
+      "path": "app/api/src/main/resources/application.yml",
+      "type": "blob",
+      "sha": "a37f902e8d9ce72724661901b2c5fe184a167264",
+      "size": 1217
+    },
+    {
+      "path": "app/api/src/test/kotlin/com/nomoney/api/auth/AuthControllerTest.kt",
+      "type": "blob",
+      "sha": "64db7965077ba0e3fe02e80bce45b268008c99f6",
+      "size": 15953
+    },
+    {
+      "path": "app/api/src/test/kotlin/com/nomoney/api/meetvote/MeetingVoteControllerTest.kt",
+      "type": "blob",
+      "sha": "50d1708d29fdf3b8e7acb56c43784c457be0ef33",
+      "size": 17325
+    },
+    {
+      "path": "build.gradle.kts",
+      "type": "blob",
+      "sha": "f365e8293cd0ee702a0dc763d32b195cf571ef92",
+      "size": 2199
+    },
+    {
+      "path": "core/CLAUDE.md",
+      "type": "blob",
+      "sha": "e223db5432be4d1ffec5d8867188867e8c042d6a",
+      "size": 514
+    },
+    {
+      "path": "core/build.gradle.kts",
+      "type": "blob",
+      "sha": "66d8e1ed7b1b6effb7984abfa7cd72b13e1b1700",
+      "size": 608
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/auth/service/AnonymousAuthService.kt",
+      "type": "blob",
+      "sha": "64ff840468bf32b07e3f262f74dbbdec066e22b4",
+      "size": 453
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/auth/service/AuthService.kt",
+      "type": "blob",
+      "sha": "1cdd7b5e428875cf6147262d75385f09060a28be",
+      "size": 3650
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/auth/service/SocialAuthService.kt",
+      "type": "blob",
+      "sha": "518e25fd91a40613c5d1429e90230c1ee400489d",
+      "size": 4569
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/auth/service/SocialLinkService.kt",
+      "type": "blob",
+      "sha": "2bfccbac0ca3b727d68b6b1f7c8574e682a0d208",
+      "size": 3337
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/auth/service/SocialLinkTokenService.kt",
+      "type": "blob",
+      "sha": "7ba563b13d3b40a8934594e94fc1a5436280c0e9",
+      "size": 1509
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/auth/service/SocialOAuthClientRegistry.kt",
+      "type": "blob",
+      "sha": "08c1949a227fa955cb186caf004144ba60264772",
+      "size": 582
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/auth/service/UserService.kt",
+      "type": "blob",
+      "sha": "f39e790757bc67f172783e360264ecfdd23c48b5",
+      "size": 528
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/calendar/service/KakaoCalendarService.kt",
+      "type": "blob",
+      "sha": "d74e65ffa81025686b28f900f7062701e768030a",
+      "size": 4745
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/exception/NoMoneyException.kt",
+      "type": "blob",
+      "sha": "4476dc13e51f8b94ae8543ec88553aae8d255754",
+      "size": 1815
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/meeting/service/MeetingDashboard.kt",
+      "type": "blob",
+      "sha": "c55e183679c3f85b0c5aec15cb3a46d30443307d",
+      "size": 854
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/meeting/service/MeetingFinalizePreview.kt",
+      "type": "blob",
+      "sha": "8188274fe9cb413778902161ee65ab2f202a5855",
+      "size": 276
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/meeting/service/MeetingHostDetail.kt",
+      "type": "blob",
+      "sha": "ce2cd0d64747e83d126b1306f889c229960335c3",
+      "size": 177
+    },
+    {
+      "path": "core/src/main/kotlin/com/nomoney/meeting/service/MeetingService.kt",
+      "type": "blob",
+      "sha": "1ff28c89295a45bbfe598db7d8a76ca9bc4981ca",
+      "size": 24959
+    },
+    {
+      "path": "core/src/test/kotlin/com/nomoney/auth/service/AuthServiceTest.kt",
+      "type": "blob",
+      "sha": "f95705783c63dd5f084682960e3a3b240fa3e029",
+      "size": 9949
+    },
+    {
+      "path": "core/src/test/kotlin/com/nomoney/meeting/service/MeetingServiceTest.kt",
+      "type": "blob",
+      "sha": "05db0ed5338b79d8c5cf483a8998f8889c7ad77d",
+      "size": 37841
+    },
+    {
+      "path": "docs/a.puml",
+      "type": "blob",
+      "sha": "d737f13fe77f6d6adb1d7e4bf9322ea567a88778",
+      "size": 406
+    },
+    {
+      "path": "docs/superpowers/plans/2026-04-17-time-voting.md",
+      "type": "blob",
+      "sha": "610ef80abdb07259d0496bbf2eb62dfaa4cd0688",
+      "size": 64652
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-17-time-voting-design.md",
+      "type": "blob",
+      "sha": "6aac98f5589ab2426c3c64d4e77a7a2ecbaf894a",
+      "size": 5904
+    },
+    {
+      "path": "domain/CLAUDE.md",
+      "type": "blob",
+      "sha": "d00d63b3d1d1e2a08d3f2a3a7a4f120a4f6b33be",
+      "size": 444
+    },
+    {
+      "path": "domain/build.gradle.kts",
+      "type": "blob",
+      "sha": "a1d258cd42d5ace3a4e6f3adb2b2c75246cc8e8d",
+      "size": 170
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/AuthToken.kt",
+      "type": "blob",
+      "sha": "62bdba369bbaf386f644488634a35f3ed20ba515",
+      "size": 304
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/KakaoOAuthToken.kt",
+      "type": "blob",
+      "sha": "c05725e954590a47e7e3a0cb2afde2b2b268ef01",
+      "size": 271
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/RefreshToken.kt",
+      "type": "blob",
+      "sha": "83bc060275a6d6fef67dbddc959b5b1c34a3864b",
+      "size": 414
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/SocialLinkToken.kt",
+      "type": "blob",
+      "sha": "85a0d7eb0bbed8debab562691eb42890eed03461",
+      "size": 278
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/SocialLogin.kt",
+      "type": "blob",
+      "sha": "165aec3e6beba3e4c0c633de89d204e8c9c59bfc",
+      "size": 226
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/SocialOAuthToken.kt",
+      "type": "blob",
+      "sha": "d1ea6568e1aeab9a0e44e886272e1aea4594fce0",
+      "size": 456
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/SocialProvider.kt",
+      "type": "blob",
+      "sha": "3328229bc7622df22163083b34c9146742bf31ce",
+      "size": 393
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/SocialUserInfo.kt",
+      "type": "blob",
+      "sha": "ac2af4148c5bf34aa4b3a6832dc38bf6f26de1dc",
+      "size": 203
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/TokenPair.kt",
+      "type": "blob",
+      "sha": "23448ec3448c250ad8437493c6d8c12e505c0a2f",
+      "size": 125
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/auth/domain/User.kt",
+      "type": "blob",
+      "sha": "ca73416d9eef7bfdfb0f3bac17ba7ae3cc6e49ad",
+      "size": 150
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/calendar/domain/KakaoCalendarEvent.kt",
+      "type": "blob",
+      "sha": "30432b5ea9230856139823d4dd17b985ccb66130",
+      "size": 95
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/calendar/domain/KakaoCalendarEventCreateCommand.kt",
+      "type": "blob",
+      "sha": "8451db9f6e43015795e6c86b13abebd563b9b570",
+      "size": 249
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/meeting/domain/Meeting.kt",
+      "type": "blob",
+      "sha": "6aba30848e9d1b0b6f3223078c448be0b67947e9",
+      "size": 872
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/meeting/domain/MeetingSummary.kt",
+      "type": "blob",
+      "sha": "731365b4f4d8a1fb640a6bd232d578cc4d736147",
+      "size": 232
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/meeting/domain/MeetingTimeRange.kt",
+      "type": "blob",
+      "sha": "8fdcc4bdd376c596c8dd50d036621762a180109d",
+      "size": 724
+    },
+    {
+      "path": "domain/src/main/kotlin/com/nomoney/meeting/domain/Participant.kt",
+      "type": "blob",
+      "sha": "9c6b1bf059e076061cb0d0e6558d911c0c234261",
+      "size": 403
+    },
+    {
+      "path": "domain/src/test/kotlin/com/nomoney/auth/domain/RefreshTokenTest.kt",
+      "type": "blob",
+      "sha": "24a6294b35877c93504b9d69dee029f513527a85",
+      "size": 3158
+    },
+    {
+      "path": "domain/src/test/kotlin/com/nomoney/meeting/domain/MeetingTimeRangeTest.kt",
+      "type": "blob",
+      "sha": "0a008984741774d37aa49be5931bb878db13b891",
+      "size": 2097
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "1b33c55baabb587c669f562ae36f953de2481846",
+      "size": 43764
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "d4081da476bb3ee087bb538a0bb6718958af29a4",
+      "size": 253
+    },
+    {
+      "path": "gradlew",
+      "type": "blob",
+      "sha": "23d15a9367071145e9c79bb4ddf879d1fbe78b5d",
+      "size": 8733
+    },
+    {
+      "path": "gradlew.bat",
+      "type": "blob",
+      "sha": "db3a6ac207e507b0bc1635a9f2c18d3b174e682e",
+      "size": 2843
+    },
+    {
+      "path": "port/CLAUDE.md",
+      "type": "blob",
+      "sha": "918a75ecf8c89c8408d738e3d0eb46e7d63f3df3",
+      "size": 386
+    },
+    {
+      "path": "port/build.gradle.kts",
+      "type": "blob",
+      "sha": "39a48036943afd3bcf31cb96a0861bc86350c888",
+      "size": 198
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/AuthTokenRepository.kt",
+      "type": "blob",
+      "sha": "76bdf4fd2581513a7df3986dcbc2efba76a3fb26",
+      "size": 210
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/KakaoOAuthRepository.kt",
+      "type": "blob",
+      "sha": "f43dc080287f5aa291b0c6b2e2b5ce5d2a60d86e",
+      "size": 282
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/RefreshTokenRepository.kt",
+      "type": "blob",
+      "sha": "d08556b0dabc381dd033698d391adb0908847346",
+      "size": 267
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/SocialLinkTokenRepository.kt",
+      "type": "blob",
+      "sha": "24df2946f271a561e192a7a9b72d957ecb6b4ffd",
+      "size": 382
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/SocialLoginRepository.kt",
+      "type": "blob",
+      "sha": "fcf69441c96bf150d6f831fc4dcd5b20cc883de0",
+      "size": 824
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/SocialOAuthClient.kt",
+      "type": "blob",
+      "sha": "c2f6d7c33b23d00adb38e41a6c46695216eccde0",
+      "size": 360
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/SocialOAuthTokenRepository.kt",
+      "type": "blob",
+      "sha": "e04ffae206fa1c1667467acfb3e416de5d258ce0",
+      "size": 356
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/auth/port/UserRepository.kt",
+      "type": "blob",
+      "sha": "7b9a5d5d3c513e1658c76c5ab7d8f407598c9c67",
+      "size": 259
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/calendar/port/KakaoCalendarRepository.kt",
+      "type": "blob",
+      "sha": "9d80a6798e198fc4be65c69229321c4e5a3a6ec8",
+      "size": 298
+    },
+    {
+      "path": "port/src/main/kotlin/com/nomoney/meeting/port/MeetingRepository.kt",
+      "type": "blob",
+      "sha": "30fb1e05ea29fd8d178b369f89e1d74c16fd9cca",
+      "size": 756
+    },
+    {
+      "path": "settings.gradle.kts",
+      "type": "blob",
+      "sha": "8a1702dca609f28731aa063c86e4fe6fe1e2a841",
+      "size": 174
+    },
+    {
+      "path": "support/logging/build.gradle.kts",
+      "type": "blob",
+      "sha": "b74888ad362a0dbe5e167d22b26c571a2dac9a38",
+      "size": 560
+    },
+    {
+      "path": "support/logging/src/main/kotlin/com/nomoney/support/logging/ApiLoggingFilter.kt",
+      "type": "blob",
+      "sha": "17adcc6cbe542650c948a286de8ec63b79bad509",
+      "size": 2150
+    },
+    {
+      "path": "support/logging/src/main/kotlin/com/nomoney/support/logging/Logger.kt",
+      "type": "blob",
+      "sha": "ac38cabbcf731b41bd543c555624de673a571f91",
+      "size": 781
+    },
+    {
+      "path": "support/logging/src/main/kotlin/com/nomoney/support/logging/NoMoneyJsonLayout.kt",
+      "type": "blob",
+      "sha": "7272cabcb356a0fb849792b8370b55823518e452",
+      "size": 1036
+    },
+    {
+      "path": "support/logging/src/main/resources/application-logging.yml",
+      "type": "blob",
+      "sha": "f44b2453349bff3f6e3c56a382d476750edae3db",
+      "size": 269
+    },
+    {
+      "path": "support/logging/src/main/resources/logback-appender.xml",
+      "type": "blob",
+      "sha": "2ddc03ce97b87dcfd7d59cb5e92a3d3c506c5c46",
+      "size": 3877
+    },
+    {
+      "path": "support/logging/src/main/resources/logback-local.xml",
+      "type": "blob",
+      "sha": "da45e2dca9a47749650195998062d49cddf973f5",
+      "size": 452
+    },
+    {
+      "path": "support/logging/src/main/resources/logback-prod.xml",
+      "type": "blob",
+      "sha": "7493dd6d6c88bf3910bf7ac1eb230699628cc9ab",
+      "size": 562
+    },
+    {
+      "path": "support/logging/src/main/resources/logback-sandbox.xml",
+      "type": "blob",
+      "sha": "7493dd6d6c88bf3910bf7ac1eb230699628cc9ab",
+      "size": 562
+    },
+    {
+      "path": "support/yaml/build.gradle.kts",
+      "type": "blob",
+      "sha": "60b9bc9464f4a16c45975f1bb2db93291ec41329",
+      "size": 327
+    },
+    {
+      "path": "support/yaml/src/main/kotlin/com/nomoney/support/yaml/YamlEnvironmentPostProcessor.kt",
+      "type": "blob",
+      "sha": "4083f4ebd91171f89fef60d4074f1e0e36cb9b7e",
+      "size": 2313
+    },
+    {
+      "path": "support/yaml/src/main/resources/META-INF/spring.factories",
+      "type": "blob",
+      "sha": "ccd7696dad3d7e76492987be0b2a5387e75b6935",
+      "size": 114
+    }
+  ]
+}

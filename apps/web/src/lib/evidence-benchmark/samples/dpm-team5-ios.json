@@ -1,0 +1,4876 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/depromeet/18th-team5-iOS",
+  "commitSha": "72c23330d3c565f980adba6ad72283e533885512",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".bundle/config",
+      "type": "blob",
+      "sha": "2369228816d4670ce70d83e414bf1a7b8f30a9de",
+      "size": 33
+    },
+    {
+      "path": ".claude/CLAUDE.md",
+      "type": "blob",
+      "sha": "bc00fa3bb9518671722fcc4df1f5ba244551e5df",
+      "size": 5059
+    },
+    {
+      "path": ".claude/skills/auto-pull-request/SKILL.md",
+      "type": "blob",
+      "sha": "3687be2bacc2d66e3a03ed8d5850ecd730a06cfc",
+      "size": 3991
+    },
+    {
+      "path": ".claude/skills/emoji-commit/SKILL.md",
+      "type": "blob",
+      "sha": "1574e34105c49fddb7c09bc4fbcc425033845538",
+      "size": 1929
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "type": "blob",
+      "sha": "9a6cf6293ca80188294d72fa06f84a3ce062bed4",
+      "size": 89
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/Issue_template.md",
+      "type": "blob",
+      "sha": "a8136379a81061fe3c6ff09ca53472c5075dc55f",
+      "size": 443
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "type": "blob",
+      "sha": "1a00fc30964dbe03a06f42765d151700ed71cc51",
+      "size": 519
+    },
+    {
+      "path": ".github/workflows/ios-cd.yml",
+      "type": "blob",
+      "sha": "1238ed3c3ffacabec571d3f1c9b0bf371d9d2d3d",
+      "size": 3335
+    },
+    {
+      "path": ".github/workflows/ios-ci.yml",
+      "type": "blob",
+      "sha": "1fa61f9ec37eecd63c44b489bd312f2dd3eb69dc",
+      "size": 3236
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "2e816f7342290b02df4927269dc31c43740a9954",
+      "size": 1383
+    },
+    {
+      "path": ".husky/pre-commit",
+      "type": "blob",
+      "sha": "dcd9518617b732b32873ff0e1084fc911b5faa64",
+      "size": 1448
+    },
+    {
+      "path": ".husky/prepare-commit-msg",
+      "type": "blob",
+      "sha": "783c0701f8789bd8478c393cc2bc2bf92bc7a333",
+      "size": 86
+    },
+    {
+      "path": ".swiftformat",
+      "type": "blob",
+      "sha": "37869143376db6d6263ac70f9aa2122d9bd53cf9",
+      "size": 1139
+    },
+    {
+      "path": ".swiftlint.yml",
+      "type": "blob",
+      "sha": "97a4fa58c6f92ac210d08b2ca9a26d6c5fa8a0be",
+      "size": 3557
+    },
+    {
+      "path": "Configs/Dev.xcconfig",
+      "type": "blob",
+      "sha": "2e16aef716b09307f9a53ad9fb835364dcf44a6c",
+      "size": 174
+    },
+    {
+      "path": "Configs/Prod.xcconfig",
+      "type": "blob",
+      "sha": "b65add3bae0f7eae2d6db324f67de7bcad2480e3",
+      "size": 168
+    },
+    {
+      "path": "Configs/Shared.xcconfig",
+      "type": "blob",
+      "sha": "0180d9a323846eab7fcc36de031b6c018f90be84",
+      "size": 114
+    },
+    {
+      "path": "Example/Example/App/ExampleApp.swift",
+      "type": "blob",
+      "sha": "5ff257af641a0c12d33123d275a6ed38a62c400e",
+      "size": 285
+    },
+    {
+      "path": "Example/Example/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "type": "blob",
+      "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+      "size": 123
+    },
+    {
+      "path": "Example/Example/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "2305880107db52fdcc2a49e2cd1cd14ced699c85",
+      "size": 607
+    },
+    {
+      "path": "Example/Example/Assets.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Example/Example/Data/DTO/DTOMappingError.swift",
+      "type": "blob",
+      "sha": "2f7added975487b24e2bc94b37893f83a1e145e2",
+      "size": 276
+    },
+    {
+      "path": "Example/Example/Data/DTO/ExampleRequestDTO.swift",
+      "type": "blob",
+      "sha": "aadf95fad205fffdfbbe730251f29ed06a19b20d",
+      "size": 448
+    },
+    {
+      "path": "Example/Example/Data/DTO/ExampleResponseDTO.swift",
+      "type": "blob",
+      "sha": "0672f61bbfb7ad1d0444ae802f9cb57d8a603b71",
+      "size": 474
+    },
+    {
+      "path": "Example/Example/Data/Endpoint/ExampleEndpoint.swift",
+      "type": "blob",
+      "sha": "e3bc73db74109533342052c0a2fd24fd65ca5bd3",
+      "size": 1305
+    },
+    {
+      "path": "Example/Example/Data/Network/APIEndpoint.swift",
+      "type": "blob",
+      "sha": "248b3a30a82ca3342dce6202f7d148e3e0db4d53",
+      "size": 2397
+    },
+    {
+      "path": "Example/Example/Data/Network/Error+DomainError.swift",
+      "type": "blob",
+      "sha": "84d64fcf9b83a8bbfd0f7df292cd11afa9252825",
+      "size": 1911
+    },
+    {
+      "path": "Example/Example/Data/Network/NetworkClient.swift",
+      "type": "blob",
+      "sha": "d652b259a11b11c2e2aa7a5fb533ea432dc549e7",
+      "size": 2804
+    },
+    {
+      "path": "Example/Example/Data/Network/NetworkError.swift",
+      "type": "blob",
+      "sha": "3c7cdeb24d72dac2e685650c60bff23d10e8e5b9",
+      "size": 350
+    },
+    {
+      "path": "Example/Example/Data/Repository/ExampleRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "093ea64c0b9b4a834840f4bfb78f6c4174833563",
+      "size": 3677
+    },
+    {
+      "path": "Example/Example/Data/Repository/LaunchConfigRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "2a58d62dc79d3870de73eaa383d46f119359694e",
+      "size": 1955
+    },
+    {
+      "path": "Example/Example/Domain/Entity/CategoryGroup.swift",
+      "type": "blob",
+      "sha": "92693eae394c110a2b207a8943e27615d244046d",
+      "size": 233
+    },
+    {
+      "path": "Example/Example/Domain/Entity/ExampleDetail.swift",
+      "type": "blob",
+      "sha": "641fa8ff945068c430781e6b7e198f55f4712e4c",
+      "size": 364
+    },
+    {
+      "path": "Example/Example/Domain/Entity/ExampleItem.swift",
+      "type": "blob",
+      "sha": "9a1c85d68febd09e725d0ecd11d4fac74875a1d8",
+      "size": 117
+    },
+    {
+      "path": "Example/Example/Domain/Error/DomainError.swift",
+      "type": "blob",
+      "sha": "14770d4c260ecc39ef605e1f3b55fe3f7e26a030",
+      "size": 247
+    },
+    {
+      "path": "Example/Example/Domain/Repository/ExampleRepository.swift",
+      "type": "blob",
+      "sha": "17fb2ecb9f63ab4a3fa5be3e6d7baf8c3fc74661",
+      "size": 3819
+    },
+    {
+      "path": "Example/Example/Domain/Repository/LaunchConfigRepository.swift",
+      "type": "blob",
+      "sha": "1e5a81461e8e08227e8703773f381ec64e87ef44",
+      "size": 181
+    },
+    {
+      "path": "Example/Example/Presentation/Archive/ArchiveFeature.swift",
+      "type": "blob",
+      "sha": "21a5bf13ac1ca1f885f905e9e617cdd14c5fce60",
+      "size": 576
+    },
+    {
+      "path": "Example/Example/Presentation/Archive/ArchiveView.swift",
+      "type": "blob",
+      "sha": "dbe440d2e2fb1d3a354da79ba1ace937c8a2544e",
+      "size": 571
+    },
+    {
+      "path": "Example/Example/Presentation/Example/ExampleFeature.swift",
+      "type": "blob",
+      "sha": "79b4dbcdbdfeba3839d8a5906d68ec1b1aa5de7e",
+      "size": 5356
+    },
+    {
+      "path": "Example/Example/Presentation/Example/ExampleView.swift",
+      "type": "blob",
+      "sha": "328cda369c736cb827c9df0b3309f0725671a858",
+      "size": 4756
+    },
+    {
+      "path": "Example/Example/Presentation/Home/HomeFeature.swift",
+      "type": "blob",
+      "sha": "f2275048819cb9306b1cf07843092811eb75a89a",
+      "size": 1052
+    },
+    {
+      "path": "Example/Example/Presentation/Home/HomeView.swift",
+      "type": "blob",
+      "sha": "64ed19b5cec630b795f7aa98460703268cc2ee85",
+      "size": 1363
+    },
+    {
+      "path": "Example/Example/Presentation/Main/MainFeature.swift",
+      "type": "blob",
+      "sha": "23109056ce33947cbd84e7a667f25f4534b2be42",
+      "size": 1271
+    },
+    {
+      "path": "Example/Example/Presentation/Main/MainView.swift",
+      "type": "blob",
+      "sha": "a3300d8b72d74f6adbf6a2de680979cee86d7a45",
+      "size": 1589
+    },
+    {
+      "path": "Example/Example/Presentation/Mission/MissionFeature.swift",
+      "type": "blob",
+      "sha": "e62adcd99300a73b4618f1fef5352660c51e77e2",
+      "size": 375
+    },
+    {
+      "path": "Example/Example/Presentation/Mission/MissionView.swift",
+      "type": "blob",
+      "sha": "ca558258ebbb9b52239bc7005cf49fc5ad413c46",
+      "size": 430
+    },
+    {
+      "path": "Example/Example/Presentation/MyPage/MyPageFeature.swift",
+      "type": "blob",
+      "sha": "cdba85f7b2e3ad72c8c1ea1ee9a69a7fd68e0d81",
+      "size": 573
+    },
+    {
+      "path": "Example/Example/Presentation/MyPage/MyPageView.swift",
+      "type": "blob",
+      "sha": "0dcf25ed7dcc937e651071ceb661c58cd49508a7",
+      "size": 570
+    },
+    {
+      "path": "Example/Example/Presentation/Notification/NotificationFeature.swift",
+      "type": "blob",
+      "sha": "f54d52a4158d23dbc8e72fd27d8be6cb9628a67d",
+      "size": 385
+    },
+    {
+      "path": "Example/Example/Presentation/Notification/NotificationView.swift",
+      "type": "blob",
+      "sha": "c21535f6c3f495268a526cd5f805e1bd41063b7a",
+      "size": 494
+    },
+    {
+      "path": "Example/Example/Presentation/Root/RootFeature.swift",
+      "type": "blob",
+      "sha": "bde273313676e2e1aeee9637d5de18912d3fa5ce",
+      "size": 1039
+    },
+    {
+      "path": "Example/Example/Presentation/Root/RootView.swift",
+      "type": "blob",
+      "sha": "db122fdf27729ebec09ea555b046d76ee0db6724",
+      "size": 614
+    },
+    {
+      "path": "Example/Example/Presentation/SignIn/OnboardingFeature.swift",
+      "type": "blob",
+      "sha": "5317096a15348595a776595a672ce59685d879ca",
+      "size": 416
+    },
+    {
+      "path": "Example/Example/Presentation/SignIn/OnboardingView.swift",
+      "type": "blob",
+      "sha": "f09dbdf009724ed4dc9f11140e886fba2d1c5774",
+      "size": 599
+    },
+    {
+      "path": "Example/Example/Presentation/Splash/SplashFeature.swift",
+      "type": "blob",
+      "sha": "ca1a3b660576bed8c271af4959b68eaca7bc9517",
+      "size": 1124
+    },
+    {
+      "path": "Example/Example/Presentation/Splash/SplashView.swift",
+      "type": "blob",
+      "sha": "12f04d0d03d9e52dc4764acb9848719adb0682b2",
+      "size": 545
+    },
+    {
+      "path": "Example/Example/SampleCommunication/Delegate/SampleDelegateChildFeature.swift",
+      "type": "blob",
+      "sha": "da54c038e4265f720d2700292ae47808f70aef40",
+      "size": 1206
+    },
+    {
+      "path": "Example/Example/SampleCommunication/Delegate/SampleDelegateParentFeature.swift",
+      "type": "blob",
+      "sha": "4d8fd479ba8573f62df6b320b12584c16eac8558",
+      "size": 1150
+    },
+    {
+      "path": "Example/Example/SampleCommunication/ParentToChild/SampleCounterFeature.swift",
+      "type": "blob",
+      "sha": "f58997d2ffa970b10b3930f2ee5968716d502e0b",
+      "size": 899
+    },
+    {
+      "path": "Example/Example/SampleCommunication/ParentToChild/SampleParentControlFeature.swift",
+      "type": "blob",
+      "sha": "0702cee341746998dcd402b9c6ff0deee04d99a5",
+      "size": 1319
+    },
+    {
+      "path": "Example/Example/SampleCommunication/Sibling/SampleReceiverFeature.swift",
+      "type": "blob",
+      "sha": "aee0a6edd9b466d19c05179305ca5581fe295d2c",
+      "size": 686
+    },
+    {
+      "path": "Example/Example/SampleCommunication/Sibling/SampleSenderFeature.swift",
+      "type": "blob",
+      "sha": "344255814859d91bdc8accab4d57eb8e49a2ef6c",
+      "size": 1051
+    },
+    {
+      "path": "Example/Example/SampleCommunication/Sibling/SampleSiblingParentFeature.swift",
+      "type": "blob",
+      "sha": "23bbd3be4ecd0721b34378026711fc8ea9ade2d8",
+      "size": 1230
+    },
+    {
+      "path": "Example/ExampleTests/ExampleAppTests.swift",
+      "type": "blob",
+      "sha": "caa3fcd14d02cbd3a2b64156e4e650b7531b11ee",
+      "size": 1224
+    },
+    {
+      "path": "Example/ExampleUITests/ExampleAppUITests.swift",
+      "type": "blob",
+      "sha": "5c349c377ca054b3941742e9add9cdbb4272041e",
+      "size": 1306
+    },
+    {
+      "path": "Example/ExampleUITests/ExampleAppUITestsLaunchTests.swift",
+      "type": "blob",
+      "sha": "e2bd3b14129a27ca9155bed86d01aea71aa3734e",
+      "size": 815
+    },
+    {
+      "path": "Example/Info.plist",
+      "type": "blob",
+      "sha": "6099d49af1bc19bef48c533a65148bffccf7b999",
+      "size": 338
+    },
+    {
+      "path": "Gemfile",
+      "type": "blob",
+      "sha": "1e2d27c9374d50d13a82d63005d904f108bd24d7",
+      "size": 45
+    },
+    {
+      "path": "Gemfile.lock",
+      "type": "blob",
+      "sha": "1761a047f480accde0ed601249d50743bd7729f0",
+      "size": 15864
+    },
+    {
+      "path": "Makefile",
+      "type": "blob",
+      "sha": "58dc26b61c0a22f3c54d56a05637eb073c156ae4",
+      "size": 1902
+    },
+    {
+      "path": "Projects/App/App.entitlements",
+      "type": "blob",
+      "sha": "903def2af53062463744294d5ad4c4ef8d9a4381",
+      "size": 246
+    },
+    {
+      "path": "Projects/App/Info.plist",
+      "type": "blob",
+      "sha": "12784b7325fab57ebef53872192239551166ac7b",
+      "size": 2154
+    },
+    {
+      "path": "Projects/App/Project.swift",
+      "type": "blob",
+      "sha": "f7b86b1da7033171dd49f7f423114580fba9983a",
+      "size": 165
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "type": "blob",
+      "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+      "size": 123
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Autumn.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "52a06e74830c3b1c50f6ca0d04007be5106609c7",
+      "size": 210
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Autumn.appiconset/autumn.png",
+      "type": "blob",
+      "sha": "fd7ff35a6da7c606c40b33748cb84120bdc4ca31",
+      "size": 575838
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/LaunchScreen.colorset/Contents.json",
+      "type": "blob",
+      "sha": "48c34a814b8b6175625854d1a8ab616a0f24262f",
+      "size": 689
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Spring.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "efa6f3b3740ee3304e387a7a514c328371b8defa",
+      "size": 210
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Spring.appiconset/spring.png",
+      "type": "blob",
+      "sha": "e9fa1e02067583c7ebd579b59df8d1dc8e01b2d5",
+      "size": 563611
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Summer.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "c1f5279be1bd6f5ad64a2ca125033e9762ae0273",
+      "size": 210
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Summer.appiconset/summer.png",
+      "type": "blob",
+      "sha": "34dee4db7810de4dfb1d0357bd1ffb4efe92944f",
+      "size": 699079
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Winter.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "5641f690e9a57995871b10f85840136f0438b9cc",
+      "size": 210
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Winter.appiconset/winter.png",
+      "type": "blob",
+      "sha": "926805c28545b93fc150f663131a99c7d34ae689",
+      "size": 573220
+    },
+    {
+      "path": "Projects/App/Sources/App.swift",
+      "type": "blob",
+      "sha": "298cc7fdf11aa80e5b234d56ddcdcc1f01544e47",
+      "size": 592
+    },
+    {
+      "path": "Projects/App/Sources/AppDelegate.swift",
+      "type": "blob",
+      "sha": "95ebc399a2beba0cc6ea2ba8fe4d591fcb327d3d",
+      "size": 3130
+    },
+    {
+      "path": "Projects/Camera/Demo/Sources/App.swift",
+      "type": "blob",
+      "sha": "9949764d3a5c1c077e0655ba29b4a94c530fd3da",
+      "size": 428
+    },
+    {
+      "path": "Projects/Camera/Demo/Sources/CameraDemoFeature.swift",
+      "type": "blob",
+      "sha": "daa92f6cf4e6f52835115efb4cd76aa4d566e10e",
+      "size": 1305
+    },
+    {
+      "path": "Projects/Camera/Demo/Sources/CameraDemoView.swift",
+      "type": "blob",
+      "sha": "02f965cbdf5f3dddd682a143054262755d4830c7",
+      "size": 7764
+    },
+    {
+      "path": "Projects/Camera/Project.swift",
+      "type": "blob",
+      "sha": "b385bb275f439a02b479177e7c4a57eaa0e17a7c",
+      "size": 164
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraAction.swift",
+      "type": "blob",
+      "sha": "cb94da3faf4cd79a38c2696289d01a41f8cfc1d6",
+      "size": 2160
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraController+FocusExposure.swift",
+      "type": "blob",
+      "sha": "ccaa8d5578cb572bffd756d1e36efc1e0509a20d",
+      "size": 3677
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraController+Helpers.swift",
+      "type": "blob",
+      "sha": "25ec173f4a84680ae6af3e56752f1a416e4652a2",
+      "size": 1799
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraController+PhotoCapture.swift",
+      "type": "blob",
+      "sha": "bd67c363cb01b10ab6d864c88864bcec5ce75efb",
+      "size": 2931
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraController+Session.swift",
+      "type": "blob",
+      "sha": "de0dee11f83d81268765b8b422b02845c007f6f0",
+      "size": 5643
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraController+Zoom.swift",
+      "type": "blob",
+      "sha": "b9ffa41992acae9bb77b386b44715d5e20798a98",
+      "size": 1085
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraController.swift",
+      "type": "blob",
+      "sha": "683ea44380de5500465eb5a46c2d8c4656f77f4a",
+      "size": 6487
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraError.swift",
+      "type": "blob",
+      "sha": "f59e8ef970ccb5c8ba88ee783544fad7baa3c233",
+      "size": 1253
+    },
+    {
+      "path": "Projects/Camera/Sources/CameraRepresentableView.swift",
+      "type": "blob",
+      "sha": "8f63cd91978f4af5d32378821184ba81934b08f5",
+      "size": 10658
+    },
+    {
+      "path": "Projects/Camera/Sources/CapturedResult.swift",
+      "type": "blob",
+      "sha": "4f96541f109c25633fff08aea58e8f68f8c70a79",
+      "size": 732
+    },
+    {
+      "path": "Projects/Camera/Sources/ZoomLevel.swift",
+      "type": "blob",
+      "sha": "8ddf9c3f378c0474e26753540a57b5cfac686716",
+      "size": 1780
+    },
+    {
+      "path": "Projects/Core/Project.swift",
+      "type": "blob",
+      "sha": "f4cb0f812a1952b8f0dfe6c865f2247cd38dd5e3",
+      "size": 166
+    },
+    {
+      "path": "Projects/Core/Sources/Collection+Ext.swift",
+      "type": "blob",
+      "sha": "593a0ee27134ff080e60d089b1604218275bc606",
+      "size": 322
+    },
+    {
+      "path": "Projects/Core/Sources/KeychainHelper.swift",
+      "type": "blob",
+      "sha": "24d8d5bb10702b8c6ddbb10667b7541b16346d33",
+      "size": 2056
+    },
+    {
+      "path": "Projects/Core/Sources/Logger/DebugLogHandler.swift",
+      "type": "blob",
+      "sha": "2fd5ad95e9c9876ed774ddedc2e2ced910628fcb",
+      "size": 1705
+    },
+    {
+      "path": "Projects/Core/Sources/Logger/LogHandler.swift",
+      "type": "blob",
+      "sha": "7467f9eeb7e0de62812ab29ed579dcd94363c502",
+      "size": 362
+    },
+    {
+      "path": "Projects/Core/Sources/Logger/LogLevel.swift",
+      "type": "blob",
+      "sha": "b3fb9a3ccaee5a9e6c5386bc6f56ba0d09b721a5",
+      "size": 379
+    },
+    {
+      "path": "Projects/Core/Sources/Logger/Logger.swift",
+      "type": "blob",
+      "sha": "357b7c8819640a8acc24aefa7a3a9f0826af3611",
+      "size": 3249
+    },
+    {
+      "path": "Projects/Core/Sources/Logger/MetaValue.swift",
+      "type": "blob",
+      "sha": "6b8f54141e5ecad93714a0a5d05b921cdf028e6f",
+      "size": 321
+    },
+    {
+      "path": "Projects/Core/Sources/Notification/NotificationName+.swift",
+      "type": "blob",
+      "sha": "5836258fc7868ef60c32da59d6bb8899e61f4990",
+      "size": 341
+    },
+    {
+      "path": "Projects/Core/Sources/Util/Bundle+.swift",
+      "type": "blob",
+      "sha": "04a7cd3a1fb91c3984b4064a3ff86fb51985260c",
+      "size": 294
+    },
+    {
+      "path": "Projects/Core/Sources/Util/Constant.swift",
+      "type": "blob",
+      "sha": "6a406a6c73b1a646103ed85129ee2dd9a6143cee",
+      "size": 548
+    },
+    {
+      "path": "Projects/Core/Sources/Util/Data+.swift",
+      "type": "blob",
+      "sha": "c3a2607acd9635eca5bec2ab6e7ec9a22fb678b0",
+      "size": 502
+    },
+    {
+      "path": "Projects/Core/Sources/Util/Date+.swift",
+      "type": "blob",
+      "sha": "ff8c4146214565a760d9ff643c1c15cfb71b6cfd",
+      "size": 1098
+    },
+    {
+      "path": "Projects/Core/Sources/Util/DateFormatter+.swift",
+      "type": "blob",
+      "sha": "254166df75c46965e3de0d27239e6eb8296d59df",
+      "size": 1047
+    },
+    {
+      "path": "Projects/Core/Sources/Util/Encodable+.swift",
+      "type": "blob",
+      "sha": "33298c82d9f8b2c07bd82db71bd105e8475f84c5",
+      "size": 560
+    },
+    {
+      "path": "Projects/Core/Sources/Util/URLRequest+.swift",
+      "type": "blob",
+      "sha": "47459868cadac5dc2e3bd9ce50262c1e98c36cfc",
+      "size": 726
+    },
+    {
+      "path": "Projects/Core/Tests/Source.swift",
+      "type": "blob",
+      "sha": "e85808408494512a1c7736d0e4c2bf05be5718e6",
+      "size": 146
+    },
+    {
+      "path": "Projects/Data/Project.swift",
+      "type": "blob",
+      "sha": "f2367a273c5983161ad188e85ef5195a089ddfa0",
+      "size": 166
+    },
+    {
+      "path": "Projects/Data/Resources/solar_term_2023.json",
+      "type": "blob",
+      "sha": "3f94a40c2679adafd7c175b2317027bc33aef61d",
+      "size": 1264
+    },
+    {
+      "path": "Projects/Data/Resources/solar_term_2024.json",
+      "type": "blob",
+      "sha": "99d689bc0ce38912e9bc574840624c906758c54f",
+      "size": 1264
+    },
+    {
+      "path": "Projects/Data/Resources/solar_term_2025.json",
+      "type": "blob",
+      "sha": "1c704a595cb150467fe0a876c4b43e2c9ced4bda",
+      "size": 1264
+    },
+    {
+      "path": "Projects/Data/Resources/solar_term_2026.json",
+      "type": "blob",
+      "sha": "9a345a0231fdbabca8b783feb3b5c0cb4639be56",
+      "size": 1264
+    },
+    {
+      "path": "Projects/Data/Sources/Analytics/RecordMethod.swift",
+      "type": "blob",
+      "sha": "676f48da4a52a09284f4c5675518ea75228a2236",
+      "size": 665
+    },
+    {
+      "path": "Projects/Data/Sources/Client/DeviceIDClient.swift",
+      "type": "blob",
+      "sha": "ec88752c597bd1c581225ff30ecaddaf972a7dc8",
+      "size": 2115
+    },
+    {
+      "path": "Projects/Data/Sources/Client/NetworkClient.swift",
+      "type": "blob",
+      "sha": "7c2784e767cbfe3c869b66c34642335477a1e2da",
+      "size": 5834
+    },
+    {
+      "path": "Projects/Data/Sources/Client/S3Client.swift",
+      "type": "blob",
+      "sha": "5be0a84c29605d6716cb73fc2233974804911514",
+      "size": 2147
+    },
+    {
+      "path": "Projects/Data/Sources/Client/TokenClient.swift",
+      "type": "blob",
+      "sha": "db1bec1e3c1b3570740a1cc0e113cfa93ff745c1",
+      "size": 3154
+    },
+    {
+      "path": "Projects/Data/Sources/ClientImplements/FirebaseAnalyticsClientImpl.swift",
+      "type": "blob",
+      "sha": "3fc794e70a58fdfebdf97fe29d4360643742350e",
+      "size": 13753
+    },
+    {
+      "path": "Projects/Data/Sources/ClientImplements/MissionSearchGuideClientImpl.swift",
+      "type": "blob",
+      "sha": "424259405bda8a7fd1ab6b992d1dbe99cf5451cd",
+      "size": 849
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/MissionDTO.swift",
+      "type": "blob",
+      "sha": "3ce3adba69a886446074921575eb9c4e67787f02",
+      "size": 799
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Request/MissionSearchRequestDTO.swift",
+      "type": "blob",
+      "sha": "1d318eebe7ae84ae6567714407cbd4f9234f6fae",
+      "size": 510
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Request/NotificationSettingsRequestDTO.swift",
+      "type": "blob",
+      "sha": "8c43e86352c93eb6aee3bbe281a18c9513cccb10",
+      "size": 515
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Request/OnboardingRequestDTO.swift",
+      "type": "blob",
+      "sha": "4f1264c5faf401ecdbcc9fd369f93e77afd88215",
+      "size": 1309
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/AnnouncementResponseDTO.swift",
+      "type": "blob",
+      "sha": "8fcc5e324898fad12abfdddfc347b8564d049dae",
+      "size": 754
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/AuthTokenDTO.swift",
+      "type": "blob",
+      "sha": "e823007df1d29ed39c129d652b84776841b95edd",
+      "size": 266
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/CalendarFreeRecordRequestDTO.swift",
+      "type": "blob",
+      "sha": "06b29f1eba222c32cf286c116e903c3773301c4c",
+      "size": 1006
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/CalendarResponseDTO.swift",
+      "type": "blob",
+      "sha": "553be478c80f6aff929528de2f444365dd819c0b",
+      "size": 945
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/DateRecordResponseDTO.swift",
+      "type": "blob",
+      "sha": "d910019b7e4d3c10291d2bcdb471cb07d87084da",
+      "size": 832
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/DocumentResponseDTO.swift",
+      "type": "blob",
+      "sha": "348e0ebfbc9717b5d7e7ea237d77febc6be8eabf",
+      "size": 415
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/HomeResponseDTO.swift",
+      "type": "blob",
+      "sha": "061014aa9d7c33b4590e5273889fb02b97ab50f7",
+      "size": 2628
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/LaunchConfigResponseDTO.swift",
+      "type": "blob",
+      "sha": "a7819e5e4f33564dd2a09d3801c5dc06396f2797",
+      "size": 848
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/MissionAvailabilityResponseDTO.swift",
+      "type": "blob",
+      "sha": "7208f542aa5b5805f0e48da10baadd0e608011b0",
+      "size": 471
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/MissionResponseDTO.swift",
+      "type": "blob",
+      "sha": "41e44b8c3160c9aabb45e819660ad03f1241db9a",
+      "size": 1318
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/NotificationSettingsResponseDTO.swift",
+      "type": "blob",
+      "sha": "575bf5ae7cd4e4f0bf21f9556e85fa13fbce0130",
+      "size": 694
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/OnboardingResponseDTO.swift",
+      "type": "blob",
+      "sha": "0804f7f2997a86d787561e5ef7031ed1d507aa40",
+      "size": 239
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/RecommendedMissionResponseDTO.swift",
+      "type": "blob",
+      "sha": "b113925ebfab72544719d4ac97c55fa2d9f5d9b3",
+      "size": 845
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/SearchedMissionResponseDTO.swift",
+      "type": "blob",
+      "sha": "64a9b0368a29f53414b0d876baa9335ca0f22cab",
+      "size": 256
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/SolarTermFileDTO.swift",
+      "type": "blob",
+      "sha": "c10e07c5cdea9b0a6f07ecc92fe371bcb9407bdc",
+      "size": 356
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/SolarTermIntroFileDTO.swift",
+      "type": "blob",
+      "sha": "05834df3ceccf7231d98c094945edb5e3d9de83c",
+      "size": 1628
+    },
+    {
+      "path": "Projects/Data/Sources/DTO/Response/UserInfoResponseDTO.swift",
+      "type": "blob",
+      "sha": "865bcfa5cf40b00a654db49bd40630a5255f15a6",
+      "size": 284
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/AnnouncementEndpoint.swift",
+      "type": "blob",
+      "sha": "c02ad33a98ba7e4c635a167804ab308a164068ee",
+      "size": 517
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/AuthEndpoint.swift",
+      "type": "blob",
+      "sha": "c72d6fe7cddfb0d2f13631f681150f77728e77f0",
+      "size": 1025
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/CalendarEndpoint.swift",
+      "type": "blob",
+      "sha": "358a8e18d2c02794bb37605b746f4cd8ffbfda9e",
+      "size": 2876
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/HomeEndpoint.swift",
+      "type": "blob",
+      "sha": "9d8dab6a6e5213e8fbe5a9856625dffdafc7b689",
+      "size": 662
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/MissionEndpoint.swift",
+      "type": "blob",
+      "sha": "b94d3e9537c96746cb0446ecd9fcf42dceec0cf3",
+      "size": 2264
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/NotificationEndpoint.swift",
+      "type": "blob",
+      "sha": "f5f9eb82eb295bc62355128df45bd65698117496",
+      "size": 796
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/S3Endpoint.swift",
+      "type": "blob",
+      "sha": "316cbed2d0da03ef421dd61270b49c635a4cf842",
+      "size": 782
+    },
+    {
+      "path": "Projects/Data/Sources/Endpoint/UserEndpoint.swift",
+      "type": "blob",
+      "sha": "3137c9d2b0f6a4a02fa6199386839bf2ecb402a0",
+      "size": 833
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/ActivityStyle+.swift",
+      "type": "blob",
+      "sha": "ce15bddada25cabed77d8bcf03131784ee8b5e7b",
+      "size": 310
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/ActivityTheme+.swift",
+      "type": "blob",
+      "sha": "3f99646a00ea956a41c040954104f451b7b770e3",
+      "size": 337
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/EngagementLevel+.swift",
+      "type": "blob",
+      "sha": "5a42625c597668e8adad95a9ae696eca1070f084",
+      "size": 312
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/LocationType+.swift",
+      "type": "blob",
+      "sha": "b4e5d4430ca1b45957314b470c07fb64a749d2e4",
+      "size": 512
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/Mission+.swift",
+      "type": "blob",
+      "sha": "0f0cfb026ead1b30d08f3e7ee962269572b048e8",
+      "size": 331
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/MissionCardNavigation+.swift",
+      "type": "blob",
+      "sha": "7a2e8dfefc3a7c6d9dfee067da42e165acb53461",
+      "size": 536
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/MissionCategory+.swift",
+      "type": "blob",
+      "sha": "992654b94dd72b9bd51cfb2865d6590cb7b2e262",
+      "size": 857
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/MissionTheme+.swift",
+      "type": "blob",
+      "sha": "a533768d883ea57e2a62c194c0bea5045c16aced",
+      "size": 651
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/NotificationType+.swift",
+      "type": "blob",
+      "sha": "b266e7e79c7b0f873c168b13e9451463fe04c5c4",
+      "size": 654
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/ParticipationType+.swift",
+      "type": "blob",
+      "sha": "3d58c9dccae1dcb1d2640de44452d5753e8a49c2",
+      "size": 526
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/PicturePermissionKind+.swift",
+      "type": "blob",
+      "sha": "70578ae66c18849ecf3c8acef653d9ef87a91b2e",
+      "size": 331
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/RecordCardType+.swift",
+      "type": "blob",
+      "sha": "d75aa43753a0bc97326fbbf1861683a89a511bfc",
+      "size": 549
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/SolarTerm+.swift",
+      "type": "blob",
+      "sha": "645afe9f2ed60fdcb51c60ccf01d2482822ec0e6",
+      "size": 396
+    },
+    {
+      "path": "Projects/Data/Sources/EntityExtensions/UserType+.swift",
+      "type": "blob",
+      "sha": "fd3b726533565b5556c55a54e7b01b9d48dd893a",
+      "size": 716
+    },
+    {
+      "path": "Projects/Data/Sources/LocalStorage/KeyValueStore.swift",
+      "type": "blob",
+      "sha": "47e8bd1604993726c96a126e75203da595b24854",
+      "size": 382
+    },
+    {
+      "path": "Projects/Data/Sources/LocalStorage/RegisterMemoryCache.swift",
+      "type": "blob",
+      "sha": "7a963be59b9c61316655cd95ca7bc30da008b8d1",
+      "size": 491
+    },
+    {
+      "path": "Projects/Data/Sources/LocalStorage/SingleValueStore.swift",
+      "type": "blob",
+      "sha": "807d354d465ecee194f724ba403b3fa8b50b3b92",
+      "size": 322
+    },
+    {
+      "path": "Projects/Data/Sources/Network/APIEndpoint.swift",
+      "type": "blob",
+      "sha": "8a1a882be916813d7fd620c36fbac1c0a76ec10a",
+      "size": 2492
+    },
+    {
+      "path": "Projects/Data/Sources/Network/AuthInterceptor.swift",
+      "type": "blob",
+      "sha": "5f08c27113ff4aa3f880644a62a995392855a4f6",
+      "size": 4493
+    },
+    {
+      "path": "Projects/Data/Sources/Network/BaseResponse.swift",
+      "type": "blob",
+      "sha": "23257a956877f666a34438ae25fb369409872e68",
+      "size": 225
+    },
+    {
+      "path": "Projects/Data/Sources/Network/DTOMappingError.swift",
+      "type": "blob",
+      "sha": "32211c22853bc7999de32822a32c0176f649495f",
+      "size": 306
+    },
+    {
+      "path": "Projects/Data/Sources/Network/Error+DomainError.swift",
+      "type": "blob",
+      "sha": "5a72b62480f5c75877b11510d9c3427b7c8c5d45",
+      "size": 2521
+    },
+    {
+      "path": "Projects/Data/Sources/Network/NetworkError.swift",
+      "type": "blob",
+      "sha": "3c7cdeb24d72dac2e685650c60bff23d10e8e5b9",
+      "size": 350
+    },
+    {
+      "path": "Projects/Data/Sources/Network/ServerDomainError.swift",
+      "type": "blob",
+      "sha": "a082231d9a098e6b62f659aac2e4a4d9962fa8d3",
+      "size": 2283
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/AuthRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "18958310e3aa78e021dd8b1edc258151cf5d5e4c",
+      "size": 1849
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/CalendarRecordRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "4f1e684889bbc2a12f4c72852ade1dcadff95902",
+      "size": 9710
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/HomeRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "71e50fe567137abf3c0421c26ea813eec849dde3",
+      "size": 1596
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/ImageUploadRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "9bfcdf631e8ac26f79c24085d7a9b1a1cecbda4e",
+      "size": 875
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/LaunchConfigRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "67b195ff488877119f62adb57fcb3f88037a3b68",
+      "size": 1829
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/MissionRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "0f1de1053fe965db381f60236c7079287fb58878",
+      "size": 6132
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/MyPageRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "942bbe15b50a0620ff7e38bdf886676279609a4d",
+      "size": 3435
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/NotificationClientImpl.swift",
+      "type": "blob",
+      "sha": "84c4bc577c5edc2b2f5e29da2c8d1c6224d6097b",
+      "size": 1665
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/NotificationRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "303634216b961d4f5bdd38b6c69e959e058c1593",
+      "size": 2629
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/OnboardingRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "ce2d13eaaefdb1f23fa641eb8bcce851c8d68198",
+      "size": 1537
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/PhotoLibraryClientImpl.swift",
+      "type": "blob",
+      "sha": "ef192fb95f9d80ba05350c0d60fb164aa296d2ad",
+      "size": 7506
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/PicturePermissionClientImpl.swift",
+      "type": "blob",
+      "sha": "8868ca441f338344d86564a66a7d4529a76575b8",
+      "size": 2219
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/SolarTermIntroRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "8f78cbfd2eaf548a6e66e3b267b94fdb97557bee",
+      "size": 2726
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/SolarTermRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "27f5ac9ab8db99c3e90ee61b6d207162da4f1525",
+      "size": 4742
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/TokenRepositoryImpl.swift",
+      "type": "blob",
+      "sha": "d3274efc24c8b4241d94aa50865f44e1cd365b74",
+      "size": 1038
+    },
+    {
+      "path": "Projects/Data/Tests/SolarTermRepositoryTests.swift",
+      "type": "blob",
+      "sha": "d445a8d7ca1d7b047ae52394d0f1f698c09e88c8",
+      "size": 1664
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/Alert/AlertDemoView.swift",
+      "type": "blob",
+      "sha": "3d89b5041df2d4996872a53a7ed526e9aea52346",
+      "size": 703
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/App.swift",
+      "type": "blob",
+      "sha": "9381e51b3b2a70a44b4652a6991247875ad8ca7d",
+      "size": 279
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/CardStack/CardStackDemoView.swift",
+      "type": "blob",
+      "sha": "cceb7ba15d4ada08f616b8382b35aed2e8cee62a",
+      "size": 1752
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/Carousel/CarouselDemoView.swift",
+      "type": "blob",
+      "sha": "c037a5ac192afadbb37d6e7172bb62e99ddb728e",
+      "size": 980
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/CircularWheelPicker/CircularWheelPickerDemoView.swift",
+      "type": "blob",
+      "sha": "12f56dc3e45d9f4962954e84b4b5d97b0cff0593",
+      "size": 672
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/Font/FontDemoView.swift",
+      "type": "blob",
+      "sha": "4a3ecd7f69876e6e3df1355dc6fb275234804ac6",
+      "size": 820
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/Root/Menu.swift",
+      "type": "blob",
+      "sha": "33f7ce5fc6f0e37654d29677514e00b725ad53e4",
+      "size": 566
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/Root/RootView.swift",
+      "type": "blob",
+      "sha": "9064919f47764dedcfe16dd68b2055580cdc9e43",
+      "size": 1122
+    },
+    {
+      "path": "Projects/DesignSystem/Demo/Sources/Toggle/ToggleDemoView.swift",
+      "type": "blob",
+      "sha": "6cc73cc2f74305dcf96fc2b5f0b8f45b324dd700",
+      "size": 593
+    },
+    {
+      "path": "Projects/DesignSystem/Project.swift",
+      "type": "blob",
+      "sha": "71006dcbcbfd7ae36ac4a52e0903ae4094faa5d8",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blackAlpha100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "dc91552c845b854749ff5363374b69bdc3a48b85",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blackAlpha200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "628509da652549fa2227ac7c3047c15ca90cb141",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blackAlpha300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "9a4db83b76ebcdc270d36c4168195d548c8e509e",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blackAlpha400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "55cf57e64ec0d29391d0c3abbc94bb8b3cad1c06",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blackAlpha500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "2e70bf2d9328401b93ff62a1c012e40f958fa082",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blackAlpha600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "f742516e5cd64223757ac56461203dbee4708cdf",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blackAlpha700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "f454eb08c5b9844d185ce0af1288b90e517f4bf5",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "c927c47be9d3f336e983c00185b38e062af21128",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "a2b2aff57a7d71c274597ea7946ba5ba39fb57e7",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "57650beef902d6166e8aae0dc63afdcad4f193c9",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "f9084e85777beba510317e70d6a3d1b5014c1650",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "ee5b4390cd798e3aa051081a5e8fc4c60fc31414",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "58027cd738f95677688a547882164d8f0dd528c9",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "aff6cdcb765fb37855658ea7eb9ce8d5fbae09fe",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "62a69b95195d7f3d01e89f3ed29e0bcb8181de3a",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "f7a5bf233241bd5368157f6d9b1b4b83f97365fb",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/blue900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "07ac0c01ff26b04264b3b71a5a161d2b506c3745",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "b47033def8e2d9d92b51d770ba2ef0ea9b1b55f9",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "bc7ac4ee98b88edac3d7271e580e67e3e8e1430e",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "7a8dd1029084f811b7f74a162b6a4600fe778e38",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "302b74d42605020965a678890e3f2f51367beba4",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "ed9dae1ce624e9c0ae33a36a3463f75d422ae907",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "e60ebcf8b9c8ea98fd939741b07b5912acb845dc",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "4c05f494e1d37f6a04cc6b38216753e1114b5711",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "0d93ba696f2f27da0933ad2edfae5948153dd23b",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "48c34a814b8b6175625854d1a8ab616a0f24262f",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/gray900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "3ad694b53128969cd298ac8d2de564a9d229e7fa",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "af210e270c977171a3a89845b1da314fb2b177ca",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "e4ccf5615486df109e1e8fd81df12009ec65e074",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "4fd5ef13cdc797b5210c8cb8b00f7f4ecfcc61af",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "5a39c6251cb2dbc6e134a80be756264d6c0d9187",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "f203be8183a6537eacff26d4d7dfa7aff19a171f",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "6ef4751c42b125349d5d9006b17d5693c854b385",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "71544ebbd03004798f8d8853ac483c646f181548",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "b1ab7c37726e98fcae97f2f44b81feed6e072d84",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "e2d8147c530d1595452d3f4390900abc437b4341",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/green900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "ede3e7cb83353e1d8a4c1a73f7cd3bffead855f7",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/monoBlack.colorset/Contents.json",
+      "type": "blob",
+      "sha": "be9d677bbdd059e356a7ec76827123126ad229cd",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/monoWhite.colorset/Contents.json",
+      "type": "blob",
+      "sha": "2536dc2d132d22289d47c9d8cf19526afb490661",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "beb950295a5f636a949ee9a5f8ccb1632464dec5",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "a645151b19160c4f12db2c2a9d120503ba12678b",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "b3e6add78009ab5753868c0cb14c57dc321bdf3f",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "44ce289e7910be936d200b33f13f3e4d37fd687f",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "210ad1143a40cae8833a28f8c4c750c4d271f79b",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "e326aa43a06600111a3469479952dc66fe68848e",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "75409413b1e7ed9b0c328db7d649a58386fb8d1e",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "2f4a1edcfdb8a4d6832890fc54f9bc6c6d19350d",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "1ee3fb6622c96222c48651b59cac240b5c2abad0",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/orange900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "51858b94a1d563c70cbdfd2b02fed77f27c5ee91",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "0a1f33e7335e6bafc1db533326733659295eaf2e",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "26fe619b24bdcf2acd0e198bfbb6dc809d0e813e",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "16344695cedf883bf7b6179757069a4e808d2691",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "9605a107aa53297b90b98c4dad821808ce84bdf6",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "548a761a6babfd843794eb692fb377384bd3517e",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "e958746bdd9d7590c6015be415dd8c82eaa54118",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "5df1059e05c00ad15a30b52f433aaee5faa22b59",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "20c413d193cf4dd6de4c95af903848cafd84dd84",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "e198502857bc09e41eaee484cb99c9e4db533ed7",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/pink900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "2aaaaa82f54580dfdc011d3cb8cb2c64e13d3aac",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/systemGreen.colorset/Contents.json",
+      "type": "blob",
+      "sha": "493ca9a471b154f392fad4cc81ddc07a5d0b8f69",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/systemRed.colorset/Contents.json",
+      "type": "blob",
+      "sha": "785468b266443695d70576c6c728030d540ddac7",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/whiteAlpha100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "28b78abdd55f3d6dda5a6a1f6d3d10262c860fb4",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/whiteAlpha200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "5389730cc0a38a1d8c384fefcee0365037c6ded1",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/whiteAlpha300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "c30e53393ab57a71a6c390a936332c0fbf092e16",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/whiteAlpha400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "ca1e13f1fd9db1f57b71069bc2150772cc0fcea9",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/whiteAlpha500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "220341c8ce53fd78d4729e2186bbfc525e948c80",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/whiteAlpha600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "bcd93ed6f787af327ca83d17a3d0c0afea60b2cf",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Colors.xcassets/whiteAlpha700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "af7445451c68d421a920b74203c2010fa73ea2ff",
+      "size": 689
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/calendar_future_term_image.imageset/Contents.json",
+      "type": "blob",
+      "sha": "96ba31e4bd5ff368da72588f116bbbcbe032848e",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/calendar_future_term_image.imageset/calendar_future_term_image.pdf",
+      "type": "blob",
+      "sha": "22bf05268b52dc353078f75e55e142b78acfde62",
+      "size": 80281
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/calendar_no_record_current_term_image.imageset/Contents.json",
+      "type": "blob",
+      "sha": "857b2df9b0b98d35d81b6367e2b0366170ba8ac6",
+      "size": 187
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/calendar_no_record_current_term_image.imageset/calendar_no_record_current_term_image.pdf",
+      "type": "blob",
+      "sha": "94fd17631657b3773a5b84c7d7954b650130699b",
+      "size": 81598
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/calendar_no_record_passed_term_image.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ccac8456977c88d1a2baa5e85ca9df90f86d1263",
+      "size": 186
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/calendar_no_record_passed_term_image.imageset/calendar_no_record_passed_term_image.pdf",
+      "type": "blob",
+      "sha": "904b3e15a011e3d9a7740cc66587156bb8ee56b7",
+      "size": 43264
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/home_season_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "bac9e885a896bee1e4e2c5075b1b565d573d8ca4",
+      "size": 235
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/home_season_card.imageset/home_season_card.pdf",
+      "type": "blob",
+      "sha": "b490f84e9ec1e77a37e49387f0fcae2bce87c0f8",
+      "size": 54526
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_2d_camera.imageset/Contents.json",
+      "type": "blob",
+      "sha": "bec1419ec410b77a61a43258b720be323e6afd02",
+      "size": 159
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_2d_camera.imageset/ic_camera.pdf",
+      "type": "blob",
+      "sha": "a6de6135c80197f17848ef75ae0b932283fd2ad2",
+      "size": 7362
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_2d_photo.imageset/Contents.json",
+      "type": "blob",
+      "sha": "39c7135a48d9edea3bf7bd013c456012983ebb4a",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_2d_photo.imageset/ic_photo.pdf",
+      "type": "blob",
+      "sha": "94f5c258770a5ae50d430dc62447c98f50877c13",
+      "size": 5811
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_alarm.imageset/Contents.json",
+      "type": "blob",
+      "sha": "81cf67045a8c5b1174c820ec6af6e8fbf3c1a206",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_alarm.imageset/ic_alarm.pdf",
+      "type": "blob",
+      "sha": "54eb6db509b110ba33f3c4cb1bd18d69151bbf0c",
+      "size": 7886
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_alarm_clock.imageset/Contents.json",
+      "type": "blob",
+      "sha": "0fb42144f34d29227d92e1eb24979b0525c10d75",
+      "size": 164
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_alarm_clock.imageset/ic_alarm_clock.pdf",
+      "type": "blob",
+      "sha": "2b237f3e06e0d447b14c56bcaf888357321eb161",
+      "size": 8671
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_back.imageset/Contents.json",
+      "type": "blob",
+      "sha": "89da891c25c58932a0d6585935450b2a9cbed929",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_back.imageset/ic_arrow_back.pdf",
+      "type": "blob",
+      "sha": "d0f101fbd2511d4e59d595c2af404118bf145c24",
+      "size": 5655
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_left.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d380d1d380addb791963a592b0c250df97ddf6e5",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_left.imageset/ic_arrow_left.pdf",
+      "type": "blob",
+      "sha": "ec3f4945983393eebe3dcfa27b6e97300ee61ef7",
+      "size": 6030
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_right.imageset/Contents.json",
+      "type": "blob",
+      "sha": "446d7b3d95bd763145e5d16b988c35d5f5e85e10",
+      "size": 233
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_right.imageset/ic_arrow_right.pdf",
+      "type": "blob",
+      "sha": "ee7fc4a8709ed2424b7fc545d2bf8fcdf685e0ea",
+      "size": 5791
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_up.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e1059dba82395850dfdc5e761bd8477ce316a693",
+      "size": 161
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_arrow_up.imageset/ic_arrow_up.pdf",
+      "type": "blob",
+      "sha": "cf2da70e72278e428101573e822ccd0f5b8eba30",
+      "size": 5965
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_calendar_tab.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b59cb6bae2667973bd06c82b6148ed4038432a9b",
+      "size": 165
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_calendar_tab.imageset/ic_calendar_tab.pdf",
+      "type": "blob",
+      "sha": "55b8ba35d2104a00205b996608d22bd0b1245de4",
+      "size": 6271
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_camera.imageset/Contents.json",
+      "type": "blob",
+      "sha": "bec1419ec410b77a61a43258b720be323e6afd02",
+      "size": 159
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_camera.imageset/ic_camera.pdf",
+      "type": "blob",
+      "sha": "26b7864b81725230c77024daeb41675c824fc2f9",
+      "size": 5662
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_camera_flip.imageset/Contents.json",
+      "type": "blob",
+      "sha": "97f3ee3e3b6782cfa4632d69f4d32cc78c7639b4",
+      "size": 164
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_camera_flip.imageset/ic_camera_flip.pdf",
+      "type": "blob",
+      "sha": "a2afa052ca85dbb891b92e954d88534688b032db",
+      "size": 7086
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_car.imageset/Contents.json",
+      "type": "blob",
+      "sha": "046f8029df064433a22e571b7f48022dc1cd2998",
+      "size": 156
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_car.imageset/ic_car.pdf",
+      "type": "blob",
+      "sha": "47fc44afc3b10dd292907f0c18c292e94a89a01a",
+      "size": 6295
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_check.imageset/Contents.json",
+      "type": "blob",
+      "sha": "0d23d517d7b3093e4a3ff5ec2c70e131402574ab",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_check.imageset/ic_check.pdf",
+      "type": "blob",
+      "sha": "9a7bd666a9db731db8cad3def76f8ad5081fd2dd",
+      "size": 5924
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_close.imageset/Contents.json",
+      "type": "blob",
+      "sha": "90e642f04d8b21994b3e13befe29a482967474fa",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_close.imageset/ic_close.pdf",
+      "type": "blob",
+      "sha": "66fa3512a8fa72f9b2922c64418679f1f6d3dc34",
+      "size": 7129
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_dashed_border_square.imageset/Contents.json",
+      "type": "blob",
+      "sha": "32379f052817965801ed82a0963db2075df912fb",
+      "size": 173
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_dashed_border_square.imageset/ic_dashed_border_square.pdf",
+      "type": "blob",
+      "sha": "0210df7a2888df143a9e4d70beed1b87b93de82e",
+      "size": 8182
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_edit.imageset/Contents.json",
+      "type": "blob",
+      "sha": "67c92eaf35a69f9e49e6da60397733920e0fae2a",
+      "size": 157
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_edit.imageset/ic_edit.pdf",
+      "type": "blob",
+      "sha": "25c7a04593324591174f72a7c9c42c10f04def3b",
+      "size": 5700
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_expand.imageset/Contents.json",
+      "type": "blob",
+      "sha": "09dae6dc1de5cf17b336b4cd369e037a8236e772",
+      "size": 159
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_expand.imageset/ic_expand.pdf",
+      "type": "blob",
+      "sha": "7e44f97dd37e1dd4b4bca07d182018e509b5b6e8",
+      "size": 6146
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_file_tab.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ace835aa281c1e380b4eab8e2dbbf2ecdda565df",
+      "size": 161
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_file_tab.imageset/ic_file_tab.pdf",
+      "type": "blob",
+      "sha": "ba50762a466b42f43ac35b4e7887634e204e111a",
+      "size": 6186
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_flash.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ed562821d2520853ed11a1f2aa60c398bf12d370",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_flash.imageset/ic_flash.pdf",
+      "type": "blob",
+      "sha": "217ffb3b7542bbd96a9a0a67a01f33131abbbc55",
+      "size": 7074
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_flash_off.imageset/Contents.json",
+      "type": "blob",
+      "sha": "018274fd563bea5e7b82d848f52d8ca37c049dc1",
+      "size": 162
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_flash_off.imageset/ic_flash_off.pdf",
+      "type": "blob",
+      "sha": "34ce8342bb060a6608021de1dc3ffc11f92b9ef3",
+      "size": 6923
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_food.imageset/Contents.json",
+      "type": "blob",
+      "sha": "bc3fe6c2af0dfc0b94d64c7718245ae61fa15934",
+      "size": 157
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_food.imageset/ic_food.pdf",
+      "type": "blob",
+      "sha": "785f39b2d6e850bd83d3cc5d86430d840c10c28b",
+      "size": 5750
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_footsteps.imageset/Contents.json",
+      "type": "blob",
+      "sha": "5dbcc0b2388a9b8e8ddc8e07717a25fb02b95753",
+      "size": 162
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_footsteps.imageset/ic_footsteps.pdf",
+      "type": "blob",
+      "sha": "8241e4f6dc9eb48d8bfd86db2772e52b71bcbdcd",
+      "size": 6523
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_home.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3ab54283e45fe582843302a6cdf624250a040bd6",
+      "size": 157
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_home.imageset/ic_home.pdf",
+      "type": "blob",
+      "sha": "5a67bd62cf7283a28e5b88b5f7bdfd4dd7d72eb5",
+      "size": 6884
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_home_tab.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3059dd911b5ce047b5cf16e96fb68bafa1a65f8e",
+      "size": 161
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_home_tab.imageset/ic_home_tab.pdf",
+      "type": "blob",
+      "sha": "ebbc5d80141c777e4cfd977a0e2e7222ad34e67d",
+      "size": 5993
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_location.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b0e6019e6f4d723bb47fb79dfaa6351913d8e732",
+      "size": 161
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_location.imageset/ic_location.pdf",
+      "type": "blob",
+      "sha": "e502b0eacb803b087242494fd122516b3ef74bae",
+      "size": 6147
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_mail_tab.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e8573b3443a930427299cda2a6a7a91e9d3311a4",
+      "size": 161
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_mail_tab.imageset/ic_mail_tab.pdf",
+      "type": "blob",
+      "sha": "69a25765feef4a97e89c55c26b2f6f7326bbc36f",
+      "size": 6081
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_megaphone.imageset/Contents.json",
+      "type": "blob",
+      "sha": "4fc83f5dea2a7f213ac42b35c93d834a8dad6605",
+      "size": 162
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_megaphone.imageset/ic_megaphone.pdf",
+      "type": "blob",
+      "sha": "5f63e7dd656d13f409cbbb74ffab9258da525b99",
+      "size": 6926
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_menu.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ea800b33f63628cddc0257d78fb532ab543040c9",
+      "size": 156
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_menu.imageset/icMenu.pdf",
+      "type": "blob",
+      "sha": "7d0e2cefa86b40d353b52294fb98306a3039c699",
+      "size": 6284
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_mission.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c90e9abc4a0cd900de928064d0e3f8247e93b817",
+      "size": 160
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_mission.imageset/ic_mission.pdf",
+      "type": "blob",
+      "sha": "c1ce31784e4f615a8743b8f67fc7b9d1b27c2db2",
+      "size": 7176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_mountain.imageset/Contents.json",
+      "type": "blob",
+      "sha": "8a05264d7a2483bbae507ae4df9735e9a9f05a11",
+      "size": 161
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_mountain.imageset/ic_mountain.pdf",
+      "type": "blob",
+      "sha": "79ca8c343f4d38f09bdbd5e8d2cd1ca5e259ece3",
+      "size": 7188
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_music.imageset/Contents.json",
+      "type": "blob",
+      "sha": "39ba45bddc4366da192df7eadf58acbdd8edd983",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_music.imageset/ic_music.pdf",
+      "type": "blob",
+      "sha": "689579c9c14860831b258d666b813679274369f3",
+      "size": 6615
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_person.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a8fd90a889fad3bc403b3c458b28d96f31beeaad",
+      "size": 159
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_person.imageset/ic_person.pdf",
+      "type": "blob",
+      "sha": "1af29604a2cfbe0bc8cea7535b79cb39c40e48ba",
+      "size": 5740
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_photo.imageset/Contents.json",
+      "type": "blob",
+      "sha": "39c7135a48d9edea3bf7bd013c456012983ebb4a",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_photo.imageset/ic_photo.pdf",
+      "type": "blob",
+      "sha": "e3c89ae85693f081bdd177022ed36a3762855521",
+      "size": 5755
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_plus.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b5295c5207a572836213d2ef1877defc36490ab5",
+      "size": 157
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_plus.imageset/ic_plus.pdf",
+      "type": "blob",
+      "sha": "78cbe25dfb77c8c066afa5f843f3ad8082157fe5",
+      "size": 5645
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_rounded_triangle.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a9fb6530dbee3851476d2165df56b1ce3c09bcd9",
+      "size": 169
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_rounded_triangle.imageset/ic_rounded_triangle.pdf",
+      "type": "blob",
+      "sha": "9f465ac2ab57c2f0400c59448eaafc1e8e1f86e1",
+      "size": 5407
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_shrink.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ae706ffbac8d72e8950f5be47c7517ef222089b8",
+      "size": 159
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_shrink.imageset/ic_shrink.pdf",
+      "type": "blob",
+      "sha": "38b937a1ac389ef2336ea52b4d8a8c67c8a8d83a",
+      "size": 6145
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_slate.imageset/Contents.json",
+      "type": "blob",
+      "sha": "40911956468286e4b0410933d0c9f1738eb5db37",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_slate.imageset/ic_slate.pdf",
+      "type": "blob",
+      "sha": "804eb82c14c1c75bbae994a40b056843725463a6",
+      "size": 5862
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_star.imageset/Contents.json",
+      "type": "blob",
+      "sha": "90ba6b0f1443212d9ed1467efa7c7c2e5a4fba67",
+      "size": 157
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_star.imageset/ic_star.pdf",
+      "type": "blob",
+      "sha": "608978fdae433e4933eb244b09ecf49275125d56",
+      "size": 5926
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_trash.imageset/Contents.json",
+      "type": "blob",
+      "sha": "85da3f7628c99ca39c718a52095a959e47c69f96",
+      "size": 158
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_trash.imageset/ic_trash.pdf",
+      "type": "blob",
+      "sha": "7b293b240a1296033a372e07c32500d29bad4b92",
+      "size": 5907
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_tree.imageset/Contents.json",
+      "type": "blob",
+      "sha": "474ee30ff8e37529f9c0333e96e8f66b5fe40a89",
+      "size": 157
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_tree.imageset/ic_tree.pdf",
+      "type": "blob",
+      "sha": "c9879cbb5b20937995c62f45152c3a862d813abe",
+      "size": 5755
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_user.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e98703b0393b6766e1a408973de2f7f55657c70d",
+      "size": 157
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_user.imageset/ic_user.pdf",
+      "type": "blob",
+      "sha": "8722bee4d7ff7446e00a0d5e77369f88b4ae4cff",
+      "size": 5891
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_user_multiple.imageset/Contents.json",
+      "type": "blob",
+      "sha": "6312a2fa71a66ba299ec5ee00f1fb8b807c3cea6",
+      "size": 166
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_user_multiple.imageset/ic_user_multiple.pdf",
+      "type": "blob",
+      "sha": "a5b81bc263f006ad9d1ed55c3be8dcd990b9fe87",
+      "size": 5695
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_warning.imageset/Contents.json",
+      "type": "blob",
+      "sha": "f5a6174d190b6f5a4ae1888e0251aa7794f45fc1",
+      "size": 160
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/ic_warning.imageset/ic_warning.pdf",
+      "type": "blob",
+      "sha": "7a7cd93cf2b7884fd88ffa723db66aee3b73aa89",
+      "size": 5896
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/icon_arrow_down.imageset/Contents.json",
+      "type": "blob",
+      "sha": "fd4c1154bb65a4043c85136b743ceb8ee3ed3e7c",
+      "size": 165
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/icon_arrow_down.imageset/icon_arrow_down.pdf",
+      "type": "blob",
+      "sha": "920d30f8539831ecbf1f3f2103a4933b57ae2565",
+      "size": 5934
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/icon_arrow_up.imageset/Contents.json",
+      "type": "blob",
+      "sha": "366f74b71e672f9bf7aefd624b199347bbada77a",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/icon_arrow_up.imageset/icon_arrow_up.pdf",
+      "type": "blob",
+      "sha": "d36fd9b4eeeb9eec07b7b33c4832359022ea13f3",
+      "size": 5948
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_aesthete.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3392afa2627e8037b2f0ef399b8e9bff34dd5b3c",
+      "size": 162
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_aesthete.imageset/img_aesthete.pdf",
+      "type": "blob",
+      "sha": "84d1f18c486ee9c7a0488e62245ba54f2a5cb696",
+      "size": 55017
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_baengno_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "cb422901d6695702ff0b165f276ae2034b44d561",
+      "size": 171
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_baengno_home_card.imageset/img_baengno_home_card.pdf",
+      "type": "blob",
+      "sha": "7bb9bb6b73dbff9b4afa24c7a4e7376e2d91f009",
+      "size": 285070
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_baengno_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "4ac01a7ee9553ae8a5f5b1c4ee8e9da202dc9d9f",
+      "size": 177
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_baengno_solar_term_card.imageset/img_baengno_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "698c010283175f5af3fc4bc48df592b5eebb5df5",
+      "size": 309405
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera.imageset/Contents.json",
+      "type": "blob",
+      "sha": "164502e8fb672138b96867e5bad709f6b371be86",
+      "size": 160
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera.imageset/img_camera.pdf",
+      "type": "blob",
+      "sha": "2dbf91c58211df94993b91996f5ad3301a3fd884",
+      "size": 11669
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_autumn.imageset/Contents.json",
+      "type": "blob",
+      "sha": "4706e5d7a6be8c5989443b8401061506823a3193",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_autumn.imageset/img_camera_button_autumn.pdf",
+      "type": "blob",
+      "sha": "f54dccffc3a4fc597a90e1253c0471c3e2c48678",
+      "size": 6589
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_spring.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d84f045254bac762f727d97d5e13514560731893",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_spring.imageset/img_camera_button_spring.pdf",
+      "type": "blob",
+      "sha": "dcb51763c9b29263a9a7eb50e851d8fee611ed6d",
+      "size": 6589
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_summer.imageset/Contents.json",
+      "type": "blob",
+      "sha": "9d2d7e09563eeb099e1ff5cf586ab060b1aee662",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_summer.imageset/img_camera_button_summer.pdf",
+      "type": "blob",
+      "sha": "42ae7caee20c0f116b30497a5bd2544dec50eb9e",
+      "size": 6584
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_winter.imageset/Contents.json",
+      "type": "blob",
+      "sha": "0f3bbbefbf0e6e6b6241e1ff198327eaa3682e04",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_button_winter.imageset/img_camera_button_winter.pdf",
+      "type": "blob",
+      "sha": "f4a2a108a0620b4026c3cb3515cf29a441b44e7e",
+      "size": 6587
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_with_sparkles.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3c260893bd8287e67470b0131573487af1cdd9c9",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_camera_with_sparkles.imageset/img_camera_with_sparkles.pdf",
+      "type": "blob",
+      "sha": "5a5b525ac78a067b9e22b1f0d20424c919f9fde3",
+      "size": 67715
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheongmyeong_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "1f4fcbe9627a4ddeac3cdc622e71d99bfb8ecfa1",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheongmyeong_home_card.imageset/img_cheongmyeong_home_card.pdf",
+      "type": "blob",
+      "sha": "6a34b41be16184ccc09cf1abdef03e786d7a460d",
+      "size": 127934
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheongmyeong_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "cc3b3d1b7666cfb4ac6bf96e2d329506598848be",
+      "size": 182
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheongmyeong_solar_term_card.imageset/img_cheongmyeong_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "aabe574e6143ce82ab5aa162137ecf40b7857d13",
+      "size": 54798
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheoseo_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "129c111f6c44d928d04bbf892537d1dbd25c0cdf",
+      "size": 171
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheoseo_home_card.imageset/img_cheoseo_home_card.pdf",
+      "type": "blob",
+      "sha": "7900e0d34191eb344d714a2ce964bf62a9985012",
+      "size": 146499
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheoseo_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "234bc42db0c74ca2a5ed23294bec45249d3f318e",
+      "size": 177
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_cheoseo_solar_term_card.imageset/img_cheoseo_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "824ff82794bf5f7e3820b18c3492232bd0b23d84",
+      "size": 148531
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chubun_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ef4fa83392079c5e1a5a4acc3f2c68aca484620a",
+      "size": 170
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chubun_home_card.imageset/img_chubun_home_card.pdf",
+      "type": "blob",
+      "sha": "f71f772a1901c3047eb5cc3df5c77daf2b6232c4",
+      "size": 76682
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chubun_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3675e74802f27fdd71b0235507058d845bd4f16f",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chubun_solar_term_card.imageset/img_chubun_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "4eb86b96847242a886806d907227ece8bb54de97",
+      "size": 44856
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chunbun_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "315688be42b627a9941d565d5af91f574734db9f",
+      "size": 171
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chunbun_home_card.imageset/img_chunbun_home_card.pdf",
+      "type": "blob",
+      "sha": "fcc58945683afb9e6b7089a34b8581d5353fb2a9",
+      "size": 140615
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chunbun_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "7d341bd0ba450ab1abffd6dedaec1d55edb8325c",
+      "size": 177
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_chunbun_solar_term_card.imageset/img_chunbun_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "6173bf0f7723f3c0f22222ad4dca8d45d37c0345",
+      "size": 77691
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_congratulation.imageset/Contents.json",
+      "type": "blob",
+      "sha": "61e4b07cb8e1911d18fb8076cba619d8932d6814",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_congratulation.imageset/img_congratulation.pdf",
+      "type": "blob",
+      "sha": "7ec17b5aa6e028c0ebcf9e6683b006818c6684a4",
+      "size": 24030
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daehan_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3fb5c219ca39bee0e013faeef740e5c2274ba792",
+      "size": 170
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daehan_home_card.imageset/img_daehan_home_card.pdf",
+      "type": "blob",
+      "sha": "cc50a741f418d515711e5f9a031b43a7b9b27fcb",
+      "size": 95031
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daehan_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d6c2c6d30b3592cbe3e34df41486f58eeb0d0830",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daehan_solar_term_card.imageset/img_daehan_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "22796ecb8b007583158c7dafa7a1fe5b9e1902cc",
+      "size": 40459
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseo_01_1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e5c7ae7eb9e197d53fc4ffd2f9eba8f18822e36c",
+      "size": 165
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseo_01_1.imageset/img_daeseo_01_1.pdf",
+      "type": "blob",
+      "sha": "efd2f6e1a7afbc25b8e04ee70dbc3794b1da0feb",
+      "size": 204982
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseo_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "fd073766fcf4eeb10a61b61a129a224598883fbd",
+      "size": 170
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseo_home_card.imageset/img_daeseo_home_card.pdf",
+      "type": "blob",
+      "sha": "c86c0662ce9d9146c0ef7c2e98dcf3287807cc16",
+      "size": 31414
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseo_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "6d4c259811acf9c73c9a9b171ce2f959c0a1bed7",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseo_solar_term_card.imageset/img_daeseo_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "6fb6e92442df716c1d034019053d057968834714",
+      "size": 90821
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseol_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b90d90f9ec4386a0193b073810d6d1edccd2ff98",
+      "size": 171
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseol_home_card.imageset/img_daeseol_home_card.pdf",
+      "type": "blob",
+      "sha": "55e68822ec9407495433e0e44420abd63783fb02",
+      "size": 183025
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseol_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "8a619eb575a15ecd27557f30de32ccf83402b020",
+      "size": 177
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_daeseol_solar_term_card.imageset/img_daeseol_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "03560ab3a25da4c9528b8f56728f345655018b5d",
+      "size": 151336
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_dongji_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "7aabfc0caa1a174db039a1a2540fda4e019a9ac1",
+      "size": 170
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_dongji_home_card.imageset/img_dongji_home_card.pdf",
+      "type": "blob",
+      "sha": "6cd266c1c34bac6ed67525bd7d23d891bc32af7f",
+      "size": 316355
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_dongji_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "975f20ca217fb8d9200b0af075f776bb687133c8",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_dongji_solar_term_card.imageset/img_dongji_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "c706be631ae0b8847f2e761bed0b7e5a9ca98fb7",
+      "size": 168217
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_empty_record.imageset/Contents.json",
+      "type": "blob",
+      "sha": "285a71fa325f654748ba2c18cb8c0fac1c238d4e",
+      "size": 166
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_empty_record.imageset/img_empty_record.pdf",
+      "type": "blob",
+      "sha": "97df7599ec26f13aab2e21d715f91ec9dfa11a77",
+      "size": 61995
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_explorer.imageset/Contents.json",
+      "type": "blob",
+      "sha": "493cdec1e51e196adb60db496a3be0bb2c368e2c",
+      "size": 162
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_explorer.imageset/img_explorer.pdf",
+      "type": "blob",
+      "sha": "b52c78dc1385b52857546fac3e60e71db927d647",
+      "size": 35217
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_fall_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3dbfed86a21fc41a1415f8bc1d6e9a55360b79aa",
+      "size": 232
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_fall_card.imageset/img_fall_card.pdf",
+      "type": "blob",
+      "sha": "1d410b0a26664b0e78a9fdba89e5daf6550e4ab1",
+      "size": 54677
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gogu_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "825249a89e05566ef539beb70aa3e693c5ae46a1",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gogu_home_card.imageset/img_gogu_home_card.pdf",
+      "type": "blob",
+      "sha": "a06ca05a99847345de8ee756bc1a36499c33cd3b",
+      "size": 2416372
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gogu_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e7a7e2edcaba335d252bb761dcab36825dd6b3d5",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gogu_solar_term_card.imageset/img_gogu_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "e8f39948676bb35d611948f1f6925524b3b28016",
+      "size": 160717
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_autumn.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b1dd91d05fe6d45aa007b4c9bcdf1f4a1680b839",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_autumn.imageset/img_graphic_autumn.pdf",
+      "type": "blob",
+      "sha": "7ceeadfab1d2ffb00395d95e5bc70fb130ce10ab",
+      "size": 39757
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_spring.imageset/Contents.json",
+      "type": "blob",
+      "sha": "85e39b1c2ee2ff4eb1817aca23769c78eb921620",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_spring.imageset/img_graphic_spring.pdf",
+      "type": "blob",
+      "sha": "b1092cb2da3f521e33e8cff13d37543e4e6d3c0d",
+      "size": 43893
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_summer.imageset/Contents.json",
+      "type": "blob",
+      "sha": "fcd604634c690578c21a76cc5aff197996826ff6",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_summer.imageset/img_graphic_summer.pdf",
+      "type": "blob",
+      "sha": "f23887262a6bd28b78e3dd905287d257b00c8547",
+      "size": 46909
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_winter.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ebb8592b0147599ad57a1edacc8ddf4bdc86e882",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_graphic_winter.imageset/img_graphic_winter.pdf",
+      "type": "blob",
+      "sha": "9a80137433940db98c5f509a4a2b5d22059421b9",
+      "size": 67414
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gyeongchip_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3dee2500079b7833d96f8b1a4b430d84deeeb792",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gyeongchip_home_card.imageset/img_gyeongchip_home_card.pdf",
+      "type": "blob",
+      "sha": "d136e1d1cdb140b14e4dfc406eff84fe7fdf283e",
+      "size": 92114
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gyeongchip_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c9b13dfefb49caf5e436569a22ed82a3d6398a00",
+      "size": 180
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_gyeongchip_solar_term_card.imageset/img_gyeongchip_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "43d15f3c06fe6b1aed93ed5592181cf432cc412d",
+      "size": 58016
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_haji_01_1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "8c40cce1917a362e7cc43fad8136d1ba086633e3",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_haji_01_1.imageset/img_haji_01_1.pdf",
+      "type": "blob",
+      "sha": "e5bae68cf279e2474c6fe595ee5001bb79d9cd75",
+      "size": 241444
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_haji_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "aba5e700584c8b1d55a1418951a9da89ade99af3",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_haji_home_card.imageset/img_haji_home_card.pdf",
+      "type": "blob",
+      "sha": "72dd632d12b608f4aafd71d73124c9cb60d361a0",
+      "size": 54430
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_haji_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "9ac1c91709cd94229124683b52170d6c941873d6",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_haji_solar_term_card.imageset/img_haji_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "269227b5e22b824bb4bef481edca93bec776b864",
+      "size": 86876
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_hanro_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "4cf194666450c0ceb0b18eea02d11f26b6024752",
+      "size": 169
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_hanro_home_card.imageset/img_hanro_home_card.pdf",
+      "type": "blob",
+      "sha": "84a49a298e18dc79b5c732df6ed1e800a10154c6",
+      "size": 66332
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_hanro_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a6e7377d3350600b09ab44ee89bec9428d0243b5",
+      "size": 175
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_hanro_solar_term_card.imageset/img_hanro_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "3147a843590f8188122c5a177b7717410259dc7f",
+      "size": 38461
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibchu_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "82b73ceddb880858dcf3f489d7c17237f9cacae4",
+      "size": 169
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibchu_home_card.imageset/img_ibchu_home_card.pdf",
+      "type": "blob",
+      "sha": "23ff026eaa7ec4fc47119821a62a0a38c4a7a34a",
+      "size": 146987
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibchu_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ee87959e0783ec7b5cb04a6acccadd9aea47358e",
+      "size": 175
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibchu_solar_term_card.imageset/img_ibchu_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "2fcdb2893a368fd17647a77ea9bee3c1097b0d3c",
+      "size": 149842
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibdong_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "7b1c4e7c1ae2667ab47b3d6cee8c67eb6b1f9d63",
+      "size": 170
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibdong_home_card.imageset/img_ibdong_home_card.pdf",
+      "type": "blob",
+      "sha": "8305b66e53d46f4ce30ec41b99c31eea192c8a29",
+      "size": 251822
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibdong_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "1eb8fcc28935172fe8da1c36f4dc0b805b6ca2ff",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibdong_solar_term_card.imageset/img_ibdong_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "b7bdceba063bb9d2afb121c65d523e33360dc1e0",
+      "size": 87032
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_01_1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "6a2de582f1b69b7db8fc936e293b12cc8a2b5e23",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_01_1.imageset/img_ibha_01_1.pdf",
+      "type": "blob",
+      "sha": "6b0eab248cd4b51fba49719b84d48869cfcb8ff6",
+      "size": 57693
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_01_2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ab8ace29f33283d10536aa124b0a8bda3950a398",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_01_2.imageset/img_ibha_01_2.pdf",
+      "type": "blob",
+      "sha": "c5ca1dbeff13cc0cf838b8ad88c6bf6fb7fc5120",
+      "size": 75704
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_01_3.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e8e39a649e18f65357a93869029292ca86fdecc9",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_01_3.imageset/img_ibha_01_3.pdf",
+      "type": "blob",
+      "sha": "28ca3348f415d40386c8e7d4b27d90c4f52c78f8",
+      "size": 228163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_02_1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "fbc6ac4a748533f8023d252c263c99d87eae4598",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_02_1.imageset/img_ibha_02_1.pdf",
+      "type": "blob",
+      "sha": "8cbcb3148fccb95078f23442af2aed1335ef57eb",
+      "size": 100244
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d83bd0139ab6e7c28063aaeb5ddd6db2159885ae",
+      "size": 168
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_home_card.imageset/img_ibha_home_card.pdf",
+      "type": "blob",
+      "sha": "2292ba3c68f9a43cdb3913747e9ed1928c12f1a5",
+      "size": 48688
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "5e6da34889c5d0889d0e90d3202358ecacdc1167",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ibha_solar_term_card.imageset/img_ibha_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "3f1df3e1fe6532d35e0c20a6ec1803d51dbb3143",
+      "size": 87456
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ipchun_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "30f2022bc5844b15de1cc837f8c64b20b8333d90",
+      "size": 170
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ipchun_home_card.imageset/img_ipchun_home_card.pdf",
+      "type": "blob",
+      "sha": "aaf17554d7366f9a079e54af3272076b9d31ad21",
+      "size": 175973
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ipchun_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d27358e7e902cef35f4a1c14800ee9ba867fc1aa",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_ipchun_solar_term_card.imageset/img_ipchun_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "38dec0d44fa2bc73108efc5232ed7440ef97a056",
+      "size": 98641
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_life_creator.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a0ff6d4709f9b1ba34b1ed0caff61bf6695913f5",
+      "size": 166
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_life_creator.imageset/img_life_creator.pdf",
+      "type": "blob",
+      "sha": "d75219e9b70cf7d7b55ad51e7e4c16e0aac55035",
+      "size": 57690
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_mangjong_01_1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c5ce19a2f612c25c5f3caaedb5a7ad0daf3300ed",
+      "size": 167
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_mangjong_01_1.imageset/img_mangjong_01_1.pdf",
+      "type": "blob",
+      "sha": "af10e07f9691ca039c3a5c1f9afd80a4d25eb587",
+      "size": 200614
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_mangjong_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "2de852de16d8164f1bb9513f6bbd5cd0dbbd0e83",
+      "size": 172
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_mangjong_home_card.imageset/img_mangjong_home_card.pdf",
+      "type": "blob",
+      "sha": "03b8be7ccd5f4af1d852a8e218eabb81608753c8",
+      "size": 123180
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_mangjong_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c6c31476149189772dc7a0f5146bafd92fb168e9",
+      "size": 178
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_mangjong_solar_term_card.imageset/img_mangjong_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "06d1bcd827ec2fa0c773732a520113759632e60e",
+      "size": 54690
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_no_record.imageset/Contents.json",
+      "type": "blob",
+      "sha": "6f36566faaaf6c5d0812db2ecc6c4c3ae5191df4",
+      "size": 163
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_no_record.imageset/img_no_record.pdf",
+      "type": "blob",
+      "sha": "c736b6af1082dbed2c895526861bc504c3aebe0b",
+      "size": 33544
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_notification_guide.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c8e1c8c879c1a74c8488d366bfd50c1c2f89183b",
+      "size": 172
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_notification_guide.imageset/img_notification_guide.pdf",
+      "type": "blob",
+      "sha": "1c8ba8f45485629ab3855b7122c24270d6aec3b9",
+      "size": 360187
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_peaktime_home_logo.imageset/Contents.json",
+      "type": "blob",
+      "sha": "af0361777f09d293305a02d3ca8c31978984c16c",
+      "size": 172
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_peaktime_home_logo.imageset/img_peaktime_home_logo.pdf",
+      "type": "blob",
+      "sha": "6db156a2e2af0b2c35d2c9d3567f0ec7896997b4",
+      "size": 10528
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_peaktime_splash_logo.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a298dcf11a2da931ece2d1d22ba0c61aa7837f0b",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_peaktime_splash_logo.imageset/img_peaktime_splash_logo.pdf",
+      "type": "blob",
+      "sha": "987e9d51537f71e115a84df1962124b9600f4029",
+      "size": 16352
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sanggang_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "20cc0115cf087b2c686858be6606400fa261a7c9",
+      "size": 172
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sanggang_home_card.imageset/img_sanggang_home_card.pdf",
+      "type": "blob",
+      "sha": "09a6c27c8b353352e285b06ef8078f3501d629e1",
+      "size": 203622
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sanggang_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "877cf8d85be0ca47a7f6a3976265dd5f80606f95",
+      "size": 178
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sanggang_solar_term_card.imageset/img_sanggang_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "82bdbd839c9f84ee42233ae0f923c6ca554cf97c",
+      "size": 105576
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sohan_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d0267b2dc9e29473b2f9070117e97585e846a27a",
+      "size": 169
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sohan_home_card.imageset/img_sohan_home_card.pdf",
+      "type": "blob",
+      "sha": "fbc5db4373260e842d7e28cf6118f1b22471a30d",
+      "size": 77869
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sohan_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "774c8a24a644a7eaf7c4f7f807d6bff1843195b5",
+      "size": 175
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sohan_solar_term_card.imageset/img_sohan_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "91b59a39cabb9e3a98aa73fba95094d323eb774b",
+      "size": 77413
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_solar_term_card_default.imageset/Contents.json",
+      "type": "blob",
+      "sha": "f8e30a6e817d4caf2338efd8bf2c5a7c6c9a72d8",
+      "size": 177
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_solar_term_card_default.imageset/img_solar_term_card_default.pdf",
+      "type": "blob",
+      "sha": "3f1df3e1fe6532d35e0c20a6ec1803d51dbb3143",
+      "size": 87456
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_solar_term_gradation.imageset/Contents.json",
+      "type": "blob",
+      "sha": "445b6f7ad65dd51e559a94d0400084f6ccfc5aef",
+      "size": 174
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_solar_term_gradation.imageset/img_solar_term_gradation.pdf",
+      "type": "blob",
+      "sha": "41c915ca792f4fff4582c22461343f1d8a092e61",
+      "size": 34455
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soman_01_1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "827f65f425df6213d403591821d901d0e4d26176",
+      "size": 164
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soman_01_1.imageset/img_soman_01_1.pdf",
+      "type": "blob",
+      "sha": "a730bfdc3470fab7bd2084603ba1763c83fbbd9d",
+      "size": 53183
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soman_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "789ddb136d93d77cd76121d7a8acdf29510a8d1c",
+      "size": 169
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soman_home_card.imageset/img_soman_home_card.pdf",
+      "type": "blob",
+      "sha": "2606f7a6da1491d37ff0b0cb8a562ee48c1012fa",
+      "size": 41328
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soman_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "65e2fd08e01f01fe08275ed1b82f8a7b9e4fca18",
+      "size": 175
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soman_solar_term_card.imageset/img_soman_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "1265503d8c987817bd84fb6f3321918fd433ff95",
+      "size": 60041
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseo_01_1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e71d7facc2affefd4ff0151f6dc87a19e4a71d99",
+      "size": 164
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseo_01_1.imageset/img_soseo_01_1.pdf",
+      "type": "blob",
+      "sha": "06f92dfb4084ece54a72ffeea8cda5e2e071a64f",
+      "size": 151101
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseo_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "368490332f6dc429985027700f1b5df1ef0a24c1",
+      "size": 169
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseo_home_card.imageset/img_soseo_home_card.pdf",
+      "type": "blob",
+      "sha": "3ce8b18f73db49c12db438e24e0e4c6a6949f26a",
+      "size": 29094
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseo_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a9c8fa12ed87dd759721167f97d269fff4c3a7d6",
+      "size": 175
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseo_solar_term_card.imageset/img_soseo_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "23723c06f483afc0f067ee638e126d7345e050e7",
+      "size": 54978
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseol_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3df9b02727bf94ac57b48c4c54636004f1c67e21",
+      "size": 170
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseol_home_card.imageset/img_soseol_home_card.pdf",
+      "type": "blob",
+      "sha": "bc961e84c1c41643e4f64dc7273e4127de277ef1",
+      "size": 425810
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseol_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "721f8e86924589cc6fc6e8782990e4c384238328",
+      "size": 176
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_soseol_solar_term_card.imageset/img_soseol_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "982c3d65dfdbc25c9695afd1ce85a0d0823c1f28",
+      "size": 163302
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sparkles.imageset/Contents.json",
+      "type": "blob",
+      "sha": "08f19261065f9fd9a0f36fabec4302158022c4aa",
+      "size": 162
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_sparkles.imageset/img_sparkles.pdf",
+      "type": "blob",
+      "sha": "f0290206372b8e892b01becf688ace15108c0b5b",
+      "size": 107472
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_spring_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b18a012a1a910f157ddeee9d4261fb69dff541a3",
+      "size": 234
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_spring_card.imageset/img_spring_card.pdf",
+      "type": "blob",
+      "sha": "4ea2e40aa706f30b32498ea74836225ad76781d7",
+      "size": 53408
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_summer_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ecaaa403852247039da2734d01dd76cb6c6680ec",
+      "size": 245
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_summer_solar_term_card.imageset/img_summer_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "a6fbb2adf610d46e09b3192955996add15ce4559",
+      "size": 98970
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_usu_home_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "595d622b5133af9cddceb44ae3d33345e698b288",
+      "size": 167
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_usu_home_card.imageset/img_usu_home_card.pdf",
+      "type": "blob",
+      "sha": "1ddcdedb3c7fbf8be926bb7d90d48a88bc3e7daa",
+      "size": 274070
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_usu_solar_term_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ffaeee127b99e6a879cdc7259e7113e876e3f2fe",
+      "size": 173
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_usu_solar_term_card.imageset/img_usu_solar_term_card.pdf",
+      "type": "blob",
+      "sha": "9abf602d20053bf0c8f057687ee819fba6087c23",
+      "size": 171742
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_walker.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e4681f21bebbfd4e3191a3be2f2cf93f457e23e3",
+      "size": 160
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_walker.imageset/img_walker.pdf",
+      "type": "blob",
+      "sha": "9a02cba6f053111c6fa1ef5009153295a419d822",
+      "size": 72832
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_winter_card.imageset/Contents.json",
+      "type": "blob",
+      "sha": "0205d34fdc643a208568016a92ef08479988ff00",
+      "size": 234
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/img_winter_card.imageset/img_winter_card.pdf",
+      "type": "blob",
+      "sha": "c556094722103e47ad504e35570364ee7234f7b3",
+      "size": 51970
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/lamp.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ff7bc2c86757796753818b053bb9edf77bf47587",
+      "size": 154
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Images.xcassets/lamp.imageset/lamp.pdf",
+      "type": "blob",
+      "sha": "bec19c586a242e06a4caca9534bd644d9cc865eb",
+      "size": 6335
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/Lottie/loading.lottie",
+      "type": "blob",
+      "sha": "ff090b119d08730210193d381fe5b7388266ef67",
+      "size": 8461
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-Black.ttf",
+      "type": "blob",
+      "sha": "d0c1db81faeeae35197608e5f408177ea78f25b9",
+      "size": 2665004
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-Bold.ttf",
+      "type": "blob",
+      "sha": "fb07fc65e8e568c60dfd985fb6fcdfd114da4d64",
+      "size": 2661752
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-ExtraBold.ttf",
+      "type": "blob",
+      "sha": "9d5fe072877c2f8bbec95f9ca99a5e4f43eb84f6",
+      "size": 2669648
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-ExtraLight.ttf",
+      "type": "blob",
+      "sha": "09e6542842287348f8f562dfd69f1b149233d005",
+      "size": 2838808
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-Light.ttf",
+      "type": "blob",
+      "sha": "2e8541d699c937146bd1422d3624e94e53e2d589",
+      "size": 2813692
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-Medium.ttf",
+      "type": "blob",
+      "sha": "1db67c68fbd6922637bda59b917ae2d8721971c3",
+      "size": 2701192
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-Regular.ttf",
+      "type": "blob",
+      "sha": "01147e9991c91198235e8deefe9c3145dfad8d2a",
+      "size": 2725828
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-SemiBold.ttf",
+      "type": "blob",
+      "sha": "9f2690f0979cfcbf1492fc3927536284e346d065",
+      "size": 2671468
+    },
+    {
+      "path": "Projects/DesignSystem/Resources/fonts/Pretendard-Thin.ttf",
+      "type": "blob",
+      "sha": "fe9825f1bba8a714e6a4f2f08f10386ae5f5c9a0",
+      "size": 2868924
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Alert/CustomAlertModifier.swift",
+      "type": "blob",
+      "sha": "8684c6b6d1809b4c94408796ddfaae3c1866b34d",
+      "size": 1673
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Alert/CustomAlertView.swift",
+      "type": "blob",
+      "sha": "6faaaf8c59fcde76ebdff704235e6f650fef3520",
+      "size": 3955
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Button/BottomButton.swift",
+      "type": "blob",
+      "sha": "3f7300b050e449914f27c9b27e8878fa7f3c5a9d",
+      "size": 1134
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Button/MasterButtonStyle.swift",
+      "type": "blob",
+      "sha": "0bfb1746bd906822419ffefc42ee91f0838b5776",
+      "size": 3560
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Button/SeasonGradientButtonStyle.swift",
+      "type": "blob",
+      "sha": "d3aee1a1fda7b23ce2cec7cceff225f5caf5fd51",
+      "size": 1406
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Calendar/CalendarComponents.swift",
+      "type": "blob",
+      "sha": "d27ce1fb0512579123818167b08539311a3c96bc",
+      "size": 3457
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Calendar/CalendarPhotoShape.swift",
+      "type": "blob",
+      "sha": "9e6d51abab4e04f51b30f08096d18a0b656cca7b",
+      "size": 2467
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/CardStack/CardStackView.swift",
+      "type": "blob",
+      "sha": "2c3b9af9a7d7218a5e3beba00f8d065f0501fa56",
+      "size": 11099
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Carousel/Carousel.swift",
+      "type": "blob",
+      "sha": "8031a8093de5bc99fe2a6082faf217e81724dac8",
+      "size": 2306
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Chip/Chip.swift",
+      "type": "blob",
+      "sha": "cb6d4d74c3dc36ece3c7c76d7663e6e275e3e4b0",
+      "size": 1529
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/CircularWheelPicker/CircularWheelPicker.swift",
+      "type": "blob",
+      "sha": "c7501648e7355fc978ec53081d31f29f85e8ebec",
+      "size": 8677
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/CircularWheelPicker/CircularWheelPickerConfiguration.swift",
+      "type": "blob",
+      "sha": "813fb74572f9b519f6b3ff5bd00c1445c50ac258",
+      "size": 1131
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/CornerRadius.swift",
+      "type": "blob",
+      "sha": "5e9884686f2ed8e02e9108b6c7211e475e24307f",
+      "size": 452
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/CustomAlert/AlertInfo.swift",
+      "type": "blob",
+      "sha": "44c89b382d87a1034ed1d05b74d90779119f2a2a",
+      "size": 889
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/CustomAlert/NewCustomAlertView.swift",
+      "type": "blob",
+      "sha": "dc5a33d5386150f167bf9b702c3baebd27c5512f",
+      "size": 2960
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/DeviceShake/DeviceShakeViewModifier.swift",
+      "type": "blob",
+      "sha": "e593009861f8f121cbae345f07e180a5d0429575",
+      "size": 1019
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/FloatingButton/WeakFloatingButton.swift",
+      "type": "blob",
+      "sha": "bf5f0a308ff8bbbb6e9c1918f4d7168b1edeb59c",
+      "size": 1437
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Font/FontFamily.swift",
+      "type": "blob",
+      "sha": "3521f5dab8bab8877db97b92a6fa4b6f59d7b3cd",
+      "size": 924
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Font/FontStyle.swift",
+      "type": "blob",
+      "sha": "bcd7ac58bcc683a647a695e57b9eac805ccdb4da",
+      "size": 1205
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Font/FontViewModifier.swift",
+      "type": "blob",
+      "sha": "876c7165c308b449b9f93597d70abd3497345ed0",
+      "size": 1643
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Font/FontWeight.swift",
+      "type": "blob",
+      "sha": "f3bedb8dbbbbbebc25b655a63ca2908acdbac9e9",
+      "size": 227
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Font/Typography.swift",
+      "type": "blob",
+      "sha": "c0eb3b6bf75bef101d125135aa4d98543360ac5e",
+      "size": 3445
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Gradient/EllipticalGradient+.swift",
+      "type": "blob",
+      "sha": "1ee622889d4567350a41c2708381785c547f0607",
+      "size": 405
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Gradient/LinearGradient+.swift",
+      "type": "blob",
+      "sha": "15478d2b4769777f6c46f5d2d76208a76861c820",
+      "size": 982
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Image/RemoteImage.swift",
+      "type": "blob",
+      "sha": "5d0a4b6adb256f36137f23ed9070166b409e470a",
+      "size": 1182
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Indicator/ImageIndicator.swift",
+      "type": "blob",
+      "sha": "11c7bd86293e308c4c38ef3bd242e8c14d6a2ae1",
+      "size": 995
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Layout/FlowLayout.swift",
+      "type": "blob",
+      "sha": "c1aceef623e012da08f20fc79187fdf60aaa7003",
+      "size": 2687
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Loading/LoadingViewModifier.swift",
+      "type": "blob",
+      "sha": "271c45d6d896302cfcf6fc6546841907beaa0961",
+      "size": 822
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Lottie/LottieView+.swift",
+      "type": "blob",
+      "sha": "1b527259272070b44912c566dbd814e3f730ec34",
+      "size": 590
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/NavigationBar/NavigationBarViewModifier.swift",
+      "type": "blob",
+      "sha": "dce75e5b9b86ef38e5cfbdb4b8f1de42736ca374",
+      "size": 2608
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/SwipeBack/SwipeBackController.swift",
+      "type": "blob",
+      "sha": "757a77d5be7de6213db1f0259b7a7c7489edc19e",
+      "size": 2452
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/SwipeBack/SwipeBackGestureDelegate.swift",
+      "type": "blob",
+      "sha": "c385bdcbb569ff6bf6a23543f4cfa39811b4a00d",
+      "size": 2655
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Toast/ToastModel.swift",
+      "type": "blob",
+      "sha": "d9cd1ee6c2800212fc9b80566b51a634a1f50de9",
+      "size": 1020
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Toast/ToastView.swift",
+      "type": "blob",
+      "sha": "4e58fa6241e6df94f2fe414c647e21619558dda0",
+      "size": 4147
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Toggle/CustomToggle.swift",
+      "type": "blob",
+      "sha": "8540fb1eccfc7060f1e57b04deac5f51a7b788d1",
+      "size": 1722
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Tooltip/Tooltip.swift",
+      "type": "blob",
+      "sha": "1c2699016b968b7c6c3571fcc2a3f47b274bd4e7",
+      "size": 2489
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Util/BackgroundBlurView.swift",
+      "type": "blob",
+      "sha": "86f1ea8acd91f10b7b983922d5765d1a7d68cc50",
+      "size": 1762
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Util/Color+.swift",
+      "type": "blob",
+      "sha": "e93a92a4fb18247b2bcb9c716055bd8edf3f6d93",
+      "size": 462
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Util/RenderedIf.swift",
+      "type": "blob",
+      "sha": "99dd0e5e69c2f0afdf12bd5293ff646379ec3c91",
+      "size": 519
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Util/ScrollOffset/ScrollOffsetReader.swift",
+      "type": "blob",
+      "sha": "5acc40b9d02479ad59e58c48d8556a080b145553",
+      "size": 1893
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Util/UIScreen+.swift",
+      "type": "blob",
+      "sha": "a4ad6e03bd26dd8f15d11c246088c7f53757b7d4",
+      "size": 494
+    },
+    {
+      "path": "Projects/DesignSystem/Sources/Util/View+.swift",
+      "type": "blob",
+      "sha": "946b29940650d7e2d6c2eab286eafa40ea91f8c8",
+      "size": 350
+    },
+    {
+      "path": "Projects/Domain/Project.swift",
+      "type": "blob",
+      "sha": "ac4225b35c0f64aa3578a725edaee1d11ea9113d",
+      "size": 168
+    },
+    {
+      "path": "Projects/Domain/Sources/Clients/AnalyticsClient.swift",
+      "type": "blob",
+      "sha": "ba2474675d449dc068f7351530fb847dca64781c",
+      "size": 2829
+    },
+    {
+      "path": "Projects/Domain/Sources/Clients/MissionSearchGuideClient.swift",
+      "type": "blob",
+      "sha": "b1bbd234cc53961a6acefc6f40973a372d1c12b2",
+      "size": 741
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Calendar/CalendarTermRecordsResponse.swift",
+      "type": "blob",
+      "sha": "1aeaf2dec7412a651cadded5c50d44127e16a091",
+      "size": 1410
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Calendar/DateRecordCard.swift",
+      "type": "blob",
+      "sha": "6facd9bd3ae760a2ed5e64e4a06ea4a03b2a04bd",
+      "size": 2009
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/CommonSolarTerm/Season.swift",
+      "type": "blob",
+      "sha": "7b6cba42b30f7ce4403c4c4d2997ca2d24b04d13",
+      "size": 761
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/CommonSolarTerm/SolarTerm.swift",
+      "type": "blob",
+      "sha": "9c36d6a7341a615d51d849c261d21e25fd124779",
+      "size": 3269
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/CommonSolarTerm/SolarTermInfo.swift",
+      "type": "blob",
+      "sha": "66a131a758620cc54835071517b72f103ad6b683",
+      "size": 1308
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/CommonSolarTerm/SolarTermYear.swift",
+      "type": "blob",
+      "sha": "fcfc0d82a19a243bf7adc75cf9afc57328f2aa0b",
+      "size": 820
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Home/CurrentMissionCard.swift",
+      "type": "blob",
+      "sha": "6cdeb0068a9900d76388d2876bc44b5bcdf6978f",
+      "size": 796
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Home/HomeCard.swift",
+      "type": "blob",
+      "sha": "d66088c33586f45fa5c922db96a3456a5caa2435",
+      "size": 1108
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Home/SeasonRecord.swift",
+      "type": "blob",
+      "sha": "359c21a4510d16bb9fb6f7709ce3050475b60c82",
+      "size": 1358
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Home/SolarTermCard.swift",
+      "type": "blob",
+      "sha": "7d57620dc6cf89518ef243c31a92a6f9cea2fdc9",
+      "size": 675
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Launch/AppVersion.swift",
+      "type": "blob",
+      "sha": "0520cb2d255131974cce847c01ed3b4ad3320571",
+      "size": 2019
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Launch/LaunchConfig.swift",
+      "type": "blob",
+      "sha": "cbd7e138b99887d18b291e71af56d1cdc697bed4",
+      "size": 682
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Launch/LaunchConfigError.swift",
+      "type": "blob",
+      "sha": "f8a4df653f161b88d41ededa8302f76900288e94",
+      "size": 244
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/LocationType.swift",
+      "type": "blob",
+      "sha": "5c3834c42a5bd1c4cb6317f75a9f927b4dcf9a1c",
+      "size": 340
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/Mission.swift",
+      "type": "blob",
+      "sha": "51c3e32c48b68898b5ca042aac382a14a45e348a",
+      "size": 785
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/MissionAttribute.swift",
+      "type": "blob",
+      "sha": "2f10c01eba575ad9c58e10ccb4613ba2fff379f6",
+      "size": 624
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/MissionAvailability.swift",
+      "type": "blob",
+      "sha": "a1d47498f5542484d9adc69a3fb4d7dd957d2086",
+      "size": 384
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/MissionCardNavigation.swift",
+      "type": "blob",
+      "sha": "ce0f757bc311b77523db0046b676e3d0d2333dac",
+      "size": 835
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/MissionCategory.swift",
+      "type": "blob",
+      "sha": "c9ebe76dbc2051b013c7a8fb1ba0187d1e15cd46",
+      "size": 482
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/MissionCompletion.swift",
+      "type": "blob",
+      "sha": "7677152dbd5d3bc343553a1ba4c632ff6ac0ad93",
+      "size": 1009
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/MissionTheme.swift",
+      "type": "blob",
+      "sha": "97a8bd00ba17855f2ff745b6f3b3fac4d1270235",
+      "size": 533
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/MissionType.swift",
+      "type": "blob",
+      "sha": "c3b83e78dcaec3040e352ca2e1753a1f9132ad31",
+      "size": 308
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/ParticipationType.swift",
+      "type": "blob",
+      "sha": "82988db31adb19674edc2b7804a728c84cdedbdd",
+      "size": 350
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Mission/RecommendedMission.swift",
+      "type": "blob",
+      "sha": "c967147a3619a1fadcd04b03bed429b7750822f2",
+      "size": 514
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/MyPage/Announcement.swift",
+      "type": "blob",
+      "sha": "be1255ba0cc63890fd02af670ea24cdf3eb4dc24",
+      "size": 747
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/MyPage/DocumentInfo.swift",
+      "type": "blob",
+      "sha": "ecb489b7e4a9cbec13e753ae7c55e7ed6adc2982",
+      "size": 350
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/MyPage/MyPageConfig.swift",
+      "type": "blob",
+      "sha": "5f4ff8cbebdddc424ff8be671882e1bf351352ea",
+      "size": 579
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Notification/NotificationType.swift",
+      "type": "blob",
+      "sha": "62b9a49198343be9247f5de6754b7cc5f7bf2738",
+      "size": 251
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Onboarding/UserPreference.swift",
+      "type": "blob",
+      "sha": "91072118bd553a54d8688611ac7c1926a6d4c8ac",
+      "size": 823
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/Onboarding/UserType.swift",
+      "type": "blob",
+      "sha": "9b6f10ed4f3d8a0c41888b154e563fd58d6c58b0",
+      "size": 983
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/SolarTermIntro/SolarTermIntro.swift",
+      "type": "blob",
+      "sha": "09a773f6b508d70bea574b361991e5b2d8d5c127",
+      "size": 5147
+    },
+    {
+      "path": "Projects/Domain/Sources/Entity/SolarTermIntro/SolarTermIntroContent.swift",
+      "type": "blob",
+      "sha": "b0b3246888e7c74c428bb4631dbcc314372004ab",
+      "size": 663
+    },
+    {
+      "path": "Projects/Domain/Sources/Error/DomainError.swift",
+      "type": "blob",
+      "sha": "cd3571623d44788845d778525415efc016c6806d",
+      "size": 952
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/AuthRepository.swift",
+      "type": "blob",
+      "sha": "a7796cd73a4b1a5e9fdfc7070a2e28ca1f01d312",
+      "size": 732
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/CalendarRecordRepository.swift",
+      "type": "blob",
+      "sha": "d52cbe673f6aed820cb5d85371e8037463c90758",
+      "size": 2779
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/HomeRepository.swift",
+      "type": "blob",
+      "sha": "f07759ff3a002e9939e1c238ee2f495c1d61d42c",
+      "size": 842
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/ImageUploadRepository.swift",
+      "type": "blob",
+      "sha": "0380ee59b0f3db2a8b3e59ba8e19df3379b0ddc8",
+      "size": 714
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/LaunchConfigRepository.swift",
+      "type": "blob",
+      "sha": "02f49a99a980e921dffb76dd42a8cee3246b2900",
+      "size": 1095
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/MissionRepository.swift",
+      "type": "blob",
+      "sha": "c63e731d7e0436bae69e73a6c5611308fb56d37f",
+      "size": 1212
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/MyPageRepository.swift",
+      "type": "blob",
+      "sha": "205cca82f0f8b743ba8bb1a1f82da5589ef38f5c",
+      "size": 1127
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/NotificationClient.swift",
+      "type": "blob",
+      "sha": "e613cd5f076ea1daf6246631aafe83a255f5a2ac",
+      "size": 1053
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/NotificationRepository.swift",
+      "type": "blob",
+      "sha": "9f04eaf18a620a75dcccb6ec0867624f62400a78",
+      "size": 1145
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/OnboardingRepository.swift",
+      "type": "blob",
+      "sha": "96b663a4aca9b3635f37e4c326e2101c52f77885",
+      "size": 745
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/PhotoLibraryClient.swift",
+      "type": "blob",
+      "sha": "0bf09715d5beb3f506c516bc65d8a5e69265bc99",
+      "size": 1338
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/PicturePermissionClient.swift",
+      "type": "blob",
+      "sha": "133217f269b661822162633500173d975677a685",
+      "size": 1147
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/SolarTermIntroRepository.swift",
+      "type": "blob",
+      "sha": "aa0f230bec912efc5519c4d9e8bd645eeb832f84",
+      "size": 1758
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/SolarTermRepository.swift",
+      "type": "blob",
+      "sha": "9237846ac05adfe09ea605ded2740d49799a3c97",
+      "size": 816
+    },
+    {
+      "path": "Projects/Domain/Sources/Repository/TokenRepository.swift",
+      "type": "blob",
+      "sha": "bfe2a014ca7f044e0347b642f0db0822e6e83b6d",
+      "size": 615
+    },
+    {
+      "path": "Projects/Domain/Tests/Sources.swift",
+      "type": "blob",
+      "sha": "3b246001581507d0440977aaec05815bdd4dc9a3",
+      "size": 127
+    },
+    {
+      "path": "Projects/Presentation/Demo/Sources/App.swift",
+      "type": "blob",
+      "sha": "aa00cc7502bade0fd752ea48ba1c2f422df82906",
+      "size": 820
+    },
+    {
+      "path": "Projects/Presentation/Demo/Sources/Root/RootFeature.swift",
+      "type": "blob",
+      "sha": "221999cee3f515ead42df7702f420111a28d3042",
+      "size": 228
+    },
+    {
+      "path": "Projects/Presentation/Demo/Sources/Root/RootView.swift",
+      "type": "blob",
+      "sha": "9aa8521366fbe54ba474f800a931484ad3f52e85",
+      "size": 330
+    },
+    {
+      "path": "Projects/Presentation/Project.swift",
+      "type": "blob",
+      "sha": "e0e085c0466655852a666cc89fcd73accd19af17",
+      "size": 174
+    },
+    {
+      "path": "Projects/Presentation/Sources/Alert/CustomAlertFeature.swift",
+      "type": "blob",
+      "sha": "43c1d7cc5515923407f2eb604aa2061d2c8ff308",
+      "size": 623
+    },
+    {
+      "path": "Projects/Presentation/Sources/Alert/NewCustomAlertViewModifier.swift",
+      "type": "blob",
+      "sha": "1facaae1a90019552419abb78ea06283c5082e8f",
+      "size": 1531
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/CalendarAnchorMetrics.swift",
+      "type": "blob",
+      "sha": "722b9058ee15df53e5c52163ea939bab1284d985",
+      "size": 810
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/CalendarView.swift",
+      "type": "blob",
+      "sha": "9d52f3944fc5a3444ece1492a82b9c4970f15ee7",
+      "size": 10642
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/CalendarDetailView.swift",
+      "type": "blob",
+      "sha": "5793b2855ebc6e54ed3044c2f5977067ca990c35",
+      "size": 6018
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/CardImageRenderer.swift",
+      "type": "blob",
+      "sha": "bd155698b0003da54c456e9a08cfe54eccbcfe97",
+      "size": 3085
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Feature/CalendarDetailFeature+FetchDate.swift",
+      "type": "blob",
+      "sha": "9d56afe142c609b241593b897b2728ddc3193cc0",
+      "size": 2417
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Feature/CalendarDetailFeature+Image.swift",
+      "type": "blob",
+      "sha": "80403b43bd7d93b16e786906cb8c55f082952c64",
+      "size": 2414
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Feature/CalendarDetailFeature.swift",
+      "type": "blob",
+      "sha": "1ed7df7940560d63d510a401b3e22e438f16220f",
+      "size": 8427
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Model/CardDetailType.swift",
+      "type": "blob",
+      "sha": "54458e1a7c046ce43693d5144885867d9adec0e2",
+      "size": 307
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Model/MoveToCurrentTermButtonType.swift",
+      "type": "blob",
+      "sha": "92efaa6fe60169b6963b7a9aa8d85cc9c281ed5c",
+      "size": 227
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Subviews/ActivityView.swift",
+      "type": "blob",
+      "sha": "a088627df2bacf999864f44dd27c0920a4001bc8",
+      "size": 1550
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Subviews/CalendarDetailView+Card.swift",
+      "type": "blob",
+      "sha": "830f747ffe33d1ebfae8f0906a740f5574525dbd",
+      "size": 1556
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Subviews/CalendarDetailView+NoRecord.swift",
+      "type": "blob",
+      "sha": "28eeb0e977ea3451a51d169acd58eb727b2d6676",
+      "size": 3155
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Subviews/CardCountBadge.swift",
+      "type": "blob",
+      "sha": "a6d99fceb986555e94635b35f7b3451086a6f171",
+      "size": 781
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Subviews/ContextMenuModifier.swift",
+      "type": "blob",
+      "sha": "a6cb0e2d9747b6d748aba6065cc614aad253a5f2",
+      "size": 4470
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Subviews/RecordCardBody.swift",
+      "type": "blob",
+      "sha": "27f255ec042e91bda28d9554c3ce169ec309d370",
+      "size": 5527
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Detail/Subviews/RecordCardContentView.swift",
+      "type": "blob",
+      "sha": "668f79f91c155139b7d393e8cedaeae6a92d3951",
+      "size": 3617
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature+AnchorChanged.swift",
+      "type": "blob",
+      "sha": "cd6f1462d46d3cbc9f81379317706ff335dc3335",
+      "size": 1366
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature+DateDetail.swift",
+      "type": "blob",
+      "sha": "e39bfe75a36375e9becb868c3a95ce9c5136d8dd",
+      "size": 6960
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature+Mapping.swift",
+      "type": "blob",
+      "sha": "c7ab165a1d64fbae290bb6221ade99c373d70af7",
+      "size": 4434
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature+Paging.swift",
+      "type": "blob",
+      "sha": "9a12fe3b4c74e0bb61cf2561c683dcb76109cb8c",
+      "size": 4983
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature+TermRecordData.swift",
+      "type": "blob",
+      "sha": "03a8ebd506117217f7b989c74253365824eea211",
+      "size": 3306
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature+Utils.swift",
+      "type": "blob",
+      "sha": "037cafaa16ccdc8476858c566e56513ba49c3c93",
+      "size": 1205
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature+initialTask.swift",
+      "type": "blob",
+      "sha": "401743a3a7df971665832d15ed737c99ceab355a",
+      "size": 930
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature.swift",
+      "type": "blob",
+      "sha": "6749446c76c7790b8d9d9e32c040ec2cf07fce58",
+      "size": 13745
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Model/CalendarAnchor.swift",
+      "type": "blob",
+      "sha": "ba3b78796639cd45facb104eb3cb318bdfb2360e",
+      "size": 252
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Model/CalendarHeader.swift",
+      "type": "blob",
+      "sha": "293a9feaa85c7f39de5e4b8a2661e05282cacf39",
+      "size": 245
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Model/CalendarTermRecordData.swift",
+      "type": "blob",
+      "sha": "8f9a7bb27e13f10d0d225875018a73a809df64a5",
+      "size": 1030
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Model/SolarTermGroup.swift",
+      "type": "blob",
+      "sha": "a1069bf4e5dfe00f4ea48e79b587846eca8f7d05",
+      "size": 1048
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Subviews/CalendarCellImageShape.swift",
+      "type": "blob",
+      "sha": "638cb1de76c0f886eab8115258300f4f124538b9",
+      "size": 1661
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Subviews/CalendarDateCell.swift",
+      "type": "blob",
+      "sha": "5585e9558bee886830fcc1908e28e39503cb44c6",
+      "size": 4410
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Subviews/HostingTableViewCell.swift",
+      "type": "blob",
+      "sha": "5ee45c958681cc3ef2c607b6941143f9ddc65ecc",
+      "size": 1729
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Subviews/PagingTableView.swift",
+      "type": "blob",
+      "sha": "d2ee4e94f5068078a6625d559c948ccc05ba53f8",
+      "size": 16269
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Subviews/TermSectionView.swift",
+      "type": "blob",
+      "sha": "dffa93411e744d086ca5d54930a8bb5c4081de84",
+      "size": 2843
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Subviews/UIBridge.swift",
+      "type": "blob",
+      "sha": "88de72ac30531786a67822c0255f306a14acf40a",
+      "size": 2926
+    },
+    {
+      "path": "Projects/Presentation/Sources/Calendar/Subviews/WeekdayLabelRow.swift",
+      "type": "blob",
+      "sha": "f3d676a2d47cd2319b75387ebf63eed4a61dee48",
+      "size": 648
+    },
+    {
+      "path": "Projects/Presentation/Sources/Camera/CameraFeature.swift",
+      "type": "blob",
+      "sha": "2a0c1597a7edd26babd7e597168125c66d35895b",
+      "size": 1554
+    },
+    {
+      "path": "Projects/Presentation/Sources/Camera/CameraView.swift",
+      "type": "blob",
+      "sha": "2af0bc020d48ba71d2f38031e28814c117bef3db",
+      "size": 19289
+    },
+    {
+      "path": "Projects/Presentation/Sources/Components/LinearGradient+Season.swift",
+      "type": "blob",
+      "sha": "0784f7d03ec60cfa7a9970562eed380f789e55a4",
+      "size": 870
+    },
+    {
+      "path": "Projects/Presentation/Sources/Components/Season+ButtonStyle.swift",
+      "type": "blob",
+      "sha": "4c0bf54c25678b490217fab9501f5d7e22c23902",
+      "size": 485
+    },
+    {
+      "path": "Projects/Presentation/Sources/Components/Season+Color.swift",
+      "type": "blob",
+      "sha": "b6d30f6cfa7e53fe7963255cfc48e548f3411c9a",
+      "size": 2333
+    },
+    {
+      "path": "Projects/Presentation/Sources/Components/SolarTerm+CardImage.swift",
+      "type": "blob",
+      "sha": "c60dbf70f4d45be32ecbd32b6d5cfee7e92aa9bb",
+      "size": 2462
+    },
+    {
+      "path": "Projects/Presentation/Sources/DebugToken/DebugTokenSettingFeature.swift",
+      "type": "blob",
+      "sha": "bf4018fffcb88d9429061c6d1187e3b3cd2e38fd",
+      "size": 1290
+    },
+    {
+      "path": "Projects/Presentation/Sources/DebugToken/DebugTokenSettingView.swift",
+      "type": "blob",
+      "sha": "38a30c2503a174b27d164b7ed8d75f4716a70f41",
+      "size": 1088
+    },
+    {
+      "path": "Projects/Presentation/Sources/FreeRecord/FreeRecordDateSelectionSheet.swift",
+      "type": "blob",
+      "sha": "faaa0b9be193f951a936801014f03f3aefe055cd",
+      "size": 13074
+    },
+    {
+      "path": "Projects/Presentation/Sources/FreeRecord/FreeRecordFeature.swift",
+      "type": "blob",
+      "sha": "ae654fbaa0a54859f06b17ce8a82e9bbe7f9f4bf",
+      "size": 10512
+    },
+    {
+      "path": "Projects/Presentation/Sources/FreeRecord/FreeRecordView.swift",
+      "type": "blob",
+      "sha": "d872c150a7f426c94c0d5ae2a8b1c528aff89f0e",
+      "size": 6848
+    },
+    {
+      "path": "Projects/Presentation/Sources/Home/Components/HomeHeaderView.swift",
+      "type": "blob",
+      "sha": "3de7dc320a8e91d2e44ccca7b3bc295c34ad3623",
+      "size": 1360
+    },
+    {
+      "path": "Projects/Presentation/Sources/Home/Components/MissionRecommendBannerView.swift",
+      "type": "blob",
+      "sha": "53ee352bf36e2fb398018de83c9fef6fb700e818",
+      "size": 1424
+    },
+    {
+      "path": "Projects/Presentation/Sources/Home/Components/SeasonRecordSectionView.swift",
+      "type": "blob",
+      "sha": "a4c20d51e291145cc0dc3090c3c393166f5ef98d",
+      "size": 8356
+    },
+    {
+      "path": "Projects/Presentation/Sources/Home/Components/SolarTermCardView.swift",
+      "type": "blob",
+      "sha": "7206c8a13fdb68dc06a8044ff00d78bccdffc3e0",
+      "size": 5659
+    },
+    {
+      "path": "Projects/Presentation/Sources/Home/HomeFeature.swift",
+      "type": "blob",
+      "sha": "bfb51e71bf7437e33c6ad35eca01ab96024bfd57",
+      "size": 5634
+    },
+    {
+      "path": "Projects/Presentation/Sources/Home/HomeView.swift",
+      "type": "blob",
+      "sha": "f0967cad1e88b3a79c11b99be14a2d9068ee0c68",
+      "size": 3517
+    },
+    {
+      "path": "Projects/Presentation/Sources/Launch/ForceUpdate/ForceUpdateFeature.swift",
+      "type": "blob",
+      "sha": "6c9b7d33ca63eaf65d363c2662eb53c9240140c3",
+      "size": 479
+    },
+    {
+      "path": "Projects/Presentation/Sources/Launch/ForceUpdate/ForceUpdateView.swift",
+      "type": "blob",
+      "sha": "364b1b04cdb515c323e443cf8b591f5c9bbe88f8",
+      "size": 683
+    },
+    {
+      "path": "Projects/Presentation/Sources/Launch/Maintenance/MaintenanceFeature.swift",
+      "type": "blob",
+      "sha": "86310aaef89920278f74536bf230e1bab62d7918",
+      "size": 576
+    },
+    {
+      "path": "Projects/Presentation/Sources/Launch/Maintenance/MaintenanceView.swift",
+      "type": "blob",
+      "sha": "72d99075928afd6df9617d1e8dee13335fbac65a",
+      "size": 702
+    },
+    {
+      "path": "Projects/Presentation/Sources/Launch/Splash/SplashFeature.swift",
+      "type": "blob",
+      "sha": "ab07c98f53a2bc29922edee14978c84389fa805d",
+      "size": 1648
+    },
+    {
+      "path": "Projects/Presentation/Sources/Launch/Splash/SplashView.swift",
+      "type": "blob",
+      "sha": "67ef8439a6da977af0740d8e0f75eb01fe99954e",
+      "size": 1292
+    },
+    {
+      "path": "Projects/Presentation/Sources/Main/MainFeature.swift",
+      "type": "blob",
+      "sha": "9be4c19cd0ca637743f346a09cbc0b044a780d89",
+      "size": 12021
+    },
+    {
+      "path": "Projects/Presentation/Sources/Main/MainView.swift",
+      "type": "blob",
+      "sha": "28511b3376b43a8f990a0e9ba0177ffd534fa2b7",
+      "size": 3327
+    },
+    {
+      "path": "Projects/Presentation/Sources/Main/Path/MainFeature+Path.swift",
+      "type": "blob",
+      "sha": "4491d8e2be171b44d5e1f52501b0cef33e14d6f5",
+      "size": 480
+    },
+    {
+      "path": "Projects/Presentation/Sources/Main/Path/MainView+Path.swift",
+      "type": "blob",
+      "sha": "3d96e132e3a9e0a08e214cc6059c03ff301c1b08",
+      "size": 619
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/Components/Indicator.swift",
+      "type": "blob",
+      "sha": "ef36d977e4ecdf5388b3e0739ddfdcb3f5949968",
+      "size": 5212
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/Components/MissionCompleteView.swift",
+      "type": "blob",
+      "sha": "a6033f67bad27b074475cbca210bcc6589d4b5e7",
+      "size": 2192
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/Components/PickerMissionCardView.swift",
+      "type": "blob",
+      "sha": "f720cfa258811415f7484a599d626dc906ba45da",
+      "size": 4714
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/Components/SearchCategoryChipView.swift",
+      "type": "blob",
+      "sha": "81c337c1326934790a4de110ebf3c63ce01b32e8",
+      "size": 1597
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/Components/SearchMissionButton.swift",
+      "type": "blob",
+      "sha": "bc9ffa21157cef981dcd507f75e4e70904bb41b3",
+      "size": 1186
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/MissionListFeature.swift",
+      "type": "blob",
+      "sha": "3ce6d4168e8a57ba35507c6a68e46a0037fe01af",
+      "size": 10851
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/MissionListView.swift",
+      "type": "blob",
+      "sha": "caecd11e797eec023679c7c5fdd0701fc89a7b96",
+      "size": 7551
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/MissionSearch/Components/SearchCategoryGridView.swift",
+      "type": "blob",
+      "sha": "ee08777000f96222f47f695654622862eaeecdb1",
+      "size": 1595
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/MissionSearch/MissionSearchFeature.swift",
+      "type": "blob",
+      "sha": "cc7f1b152ef93556114eb0b27cc671e122a9ba28",
+      "size": 1781
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/MissionSearch/MissionSearchView.swift",
+      "type": "blob",
+      "sha": "d4928700652e9e14b1b23a39795c3ccc5686c5fd",
+      "size": 5061
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/MissionSearchResult/MissionSearchResultFeature.swift",
+      "type": "blob",
+      "sha": "1befeaf13ae46528f2d962774a41a086e3a07c45",
+      "size": 2996
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionList/MissionSearchResult/MissionSearchResultView.swift",
+      "type": "blob",
+      "sha": "3c191b2acf8c8178303db2e9641526ab7a8c255e",
+      "size": 7231
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionRecord/MissionRecordFeature.swift",
+      "type": "blob",
+      "sha": "c0a6de167bb15a5c98e3ca0f2b95a8b105664402",
+      "size": 9018
+    },
+    {
+      "path": "Projects/Presentation/Sources/MissionRecord/MissionRecordView.swift",
+      "type": "blob",
+      "sha": "3f65e06c2c7da0d35c37290fac503893fe4b17b1",
+      "size": 5321
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/Announcements/AnnoucementDetail/AnnouncementDetailFeature.swift",
+      "type": "blob",
+      "sha": "1a36036eb595faf135e9399c9d7c2eee1d12daab",
+      "size": 2459
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/Announcements/AnnoucementDetail/AnnouncementDetailView.swift",
+      "type": "blob",
+      "sha": "59848befd79f643e58d68ca30dc160dc73600891",
+      "size": 2357
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/Announcements/AnnouncementListFeature.swift",
+      "type": "blob",
+      "sha": "3ee150549dcdf0e133d40d4d9986bdff0a19603f",
+      "size": 2868
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/Announcements/AnnouncementListView.swift",
+      "type": "blob",
+      "sha": "f933885144f8dc3f96867ba00521bab3a3ec95bb",
+      "size": 4928
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/Components/MenuListView.swift",
+      "type": "blob",
+      "sha": "6467ed1ee1f32cd6cef16ecd53598be1d55a8f5b",
+      "size": 2639
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/DevMode/DevModeFeature.swift",
+      "type": "blob",
+      "sha": "c7e658885867dc2ac3d17dcf6e08b82e26378649",
+      "size": 761
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/DevMode/DevModeView.swift",
+      "type": "blob",
+      "sha": "3c00de3e1138551a8f5d5c0a33bdabaab9e46d71",
+      "size": 1522
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/MyPageFeature.swift",
+      "type": "blob",
+      "sha": "ec56cafa315fdebfd00034a6167a4c089b837cda",
+      "size": 9337
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/MyPageView.swift",
+      "type": "blob",
+      "sha": "afa01750084a84c876469fd0289f69afec7aa8a5",
+      "size": 4410
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/NotificationSettings/Components/NotificationBanner.swift",
+      "type": "blob",
+      "sha": "85625393bdbb3bebc49005ef803e134e6838c536",
+      "size": 2071
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/NotificationSettings/NotificationSettingsFeature.swift",
+      "type": "blob",
+      "sha": "919dad931cde0c42efa10cced625617b7a903c95",
+      "size": 5218
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/NotificationSettings/NotificationSettingsView.swift",
+      "type": "blob",
+      "sha": "7195257351247ce85287a0ef93b8b74a3e07ea21",
+      "size": 3949
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/Path/MyPageFeature+Path.swift",
+      "type": "blob",
+      "sha": "a25b5b6221968d3af3991c349db7e0fe15367373",
+      "size": 509
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/Path/MyPageView+Path.swift",
+      "type": "blob",
+      "sha": "28581b999dbc8cf75a21ea20f680967e58bdbcb5",
+      "size": 650
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/PrivacyPolicy/PrivacyPolicyFeature.swift",
+      "type": "blob",
+      "sha": "ab86905d317acdf54ce2a14eb4db3253cec0c284",
+      "size": 2132
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/PrivacyPolicy/PrivacyPolicyView.swift",
+      "type": "blob",
+      "sha": "049470233d0305f5ccf4b7d78fd14a0bb8b8d255",
+      "size": 2285
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/TermsOfService/TermsOfServiceFeature.swift",
+      "type": "blob",
+      "sha": "ab18b21f9cc94a3c7bbc355686c7ba5eb7e7a553",
+      "size": 2121
+    },
+    {
+      "path": "Projects/Presentation/Sources/MyPage/TermsOfService/TermsOfServiceView.swift",
+      "type": "blob",
+      "sha": "a62e393d7719c5dcd533e3488bd10b70ddf3a9b9",
+      "size": 2259
+    },
+    {
+      "path": "Projects/Presentation/Sources/NotificationConsent/NotificationConsentFeature.swift",
+      "type": "blob",
+      "sha": "68830921613b0c199efa69aa1675d5ecf0cd08fa",
+      "size": 2077
+    },
+    {
+      "path": "Projects/Presentation/Sources/NotificationConsent/NotificationConsentView.swift",
+      "type": "blob",
+      "sha": "c7bca7e53daabdb2436eddd37c560f4ef7bf3045",
+      "size": 2186
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/OnboardingSurveyFeature.swift",
+      "type": "blob",
+      "sha": "a48aaa450c96ce3218a7afba3c0cfc7b4eb87cce",
+      "size": 3611
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/OnboardingSurveyView.swift",
+      "type": "blob",
+      "sha": "0d5afb193ea4a8d09ba93f01179cd0b718bd5f15",
+      "size": 8209
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/UIComponents/OnboardingInitialView.swift",
+      "type": "blob",
+      "sha": "1743fda26c54da476665b4f7a726c4dbf02ead74",
+      "size": 1836
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/UIComponents/OnboardingProgressView.swift",
+      "type": "blob",
+      "sha": "a0b996486496fd35f21f8ecc6a01373d1a63e407",
+      "size": 1052
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/UIComponents/OnboardingRankingView.swift",
+      "type": "blob",
+      "sha": "6cc64e1e95bee0cc4c0b6ca0b0193eed803dbace",
+      "size": 3981
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/UIComponents/OnboardingResultView.swift",
+      "type": "blob",
+      "sha": "c1773ca1df89fda680003c9a1f25d6f371694bd9",
+      "size": 2707
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/UIComponents/OnboardingSelectionView.swift",
+      "type": "blob",
+      "sha": "7a0adda3a8dd00ebbf99f5756ec33489c7e30c43",
+      "size": 2785
+    },
+    {
+      "path": "Projects/Presentation/Sources/OnboardingSurvey/ViewState/OnboardingViewState.swift",
+      "type": "blob",
+      "sha": "68b026288a145496e8afb57a12f99b36b5618b0c",
+      "size": 259
+    },
+    {
+      "path": "Projects/Presentation/Sources/PhotoPicker/PhotoPickerFeature.swift",
+      "type": "blob",
+      "sha": "65825b6e47f9bc6e51444329be64b7d872921115",
+      "size": 4285
+    },
+    {
+      "path": "Projects/Presentation/Sources/PhotoPicker/PhotoPickerView.swift",
+      "type": "blob",
+      "sha": "e242b051719225128927049e9623d79a07ad4541",
+      "size": 8290
+    },
+    {
+      "path": "Projects/Presentation/Sources/RecordPhoto/RecordMemoSection.swift",
+      "type": "blob",
+      "sha": "8593aa98790999e6d1c5afa3c2bd7c942c20db0b",
+      "size": 2523
+    },
+    {
+      "path": "Projects/Presentation/Sources/RecordPhoto/RecordPhotoAreaView.swift",
+      "type": "blob",
+      "sha": "98aaa9ba004a409662adf9526deb89226e9b90ca",
+      "size": 6793
+    },
+    {
+      "path": "Projects/Presentation/Sources/RecordPhoto/RecordPhotoFeature.swift",
+      "type": "blob",
+      "sha": "3c5d4cfd153b241abe43b9bd534ab50736e943a6",
+      "size": 5036
+    },
+    {
+      "path": "Projects/Presentation/Sources/Root/RootFeature.swift",
+      "type": "blob",
+      "sha": "351e399505d09d4d284937bf4577dc0c24cbe52a",
+      "size": 11538
+    },
+    {
+      "path": "Projects/Presentation/Sources/Root/RootView.swift",
+      "type": "blob",
+      "sha": "40b918f386c3101111d0b935933fdb31275e63dd",
+      "size": 2000
+    },
+    {
+      "path": "Projects/Presentation/Sources/SharedState/SharedKey+.swift",
+      "type": "blob",
+      "sha": "efc9e45b74c306d22d0b5ff4f68dd94f3e5117ef",
+      "size": 327
+    },
+    {
+      "path": "Projects/Presentation/Sources/SolarTermIntro/SolarTermIntroCardView.swift",
+      "type": "blob",
+      "sha": "3cadf30544ee1dcb0b85883a56c5e9e243a6c040",
+      "size": 5181
+    },
+    {
+      "path": "Projects/Presentation/Sources/SolarTermIntro/SolarTermIntroContentFeature.swift",
+      "type": "blob",
+      "sha": "7ab6c150c9daa419c432df9771563f251962cc06",
+      "size": 4616
+    },
+    {
+      "path": "Projects/Presentation/Sources/SolarTermIntro/SolarTermIntroContentView.swift",
+      "type": "blob",
+      "sha": "ec0140085886e6652d2f16725b52f70d6b1eccc1",
+      "size": 8929
+    },
+    {
+      "path": "Projects/Presentation/Sources/SolarTermIntro/SolarTermIntroFeature.swift",
+      "type": "blob",
+      "sha": "3ea2052196b3fdd234b87e6a92dc9645f6efdf7c",
+      "size": 7372
+    },
+    {
+      "path": "Projects/Presentation/Sources/SolarTermIntro/SolarTermIntroView.swift",
+      "type": "blob",
+      "sha": "c28df7f4d5f7d208faff35c1307dbf35c684203e",
+      "size": 3789
+    },
+    {
+      "path": "Projects/Presentation/Sources/Utils/TabBarVisibilityKey.swift",
+      "type": "blob",
+      "sha": "0acc8472b311a998c20db7a3816ec53e96057ed7",
+      "size": 322
+    },
+    {
+      "path": "Projects/Presentation/Tests/NotificationConsentFeatureTests.swift",
+      "type": "blob",
+      "sha": "da477c614a2d27401014ee7f98c8c12190379a03",
+      "size": 1374
+    },
+    {
+      "path": "Projects/Presentation/Tests/RootFeatureTests.swift",
+      "type": "blob",
+      "sha": "f66692575c423f72a2553539eb843a511eeebde0",
+      "size": 6862
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "dd63a1e800a39b9971a19220d1b18c2b2984b3d0",
+      "size": 77
+    },
+    {
+      "path": "Tools/ci/check-required-tests.sh",
+      "type": "blob",
+      "sha": "8d95afc865b473e562ba33c06dbbd3fa5e52464e",
+      "size": 1722
+    },
+    {
+      "path": "Tools/ci/run-xcode-tests.sh",
+      "type": "blob",
+      "sha": "7b92d39d3bdbd50f65ac86df91735e10f1fa9c76",
+      "size": 335
+    },
+    {
+      "path": "Tools/ci/select-ios-simulator.sh",
+      "type": "blob",
+      "sha": "f5cf4b86987fee73766f5796941c3055ed5aa5b6",
+      "size": 1312
+    },
+    {
+      "path": "Tools/ci/xcodebuild-test.sh",
+      "type": "blob",
+      "sha": "718427ffe9cb0d979dd2ac951eed5ce845fcd88c",
+      "size": 326
+    },
+    {
+      "path": "Tools/code-review/create-review-result.py",
+      "type": "blob",
+      "sha": "12b743d89fb6b2f2f6653cfc5fb2dd2ebc573e24",
+      "size": 8234
+    },
+    {
+      "path": "Tools/code-review/custom-review-guide.md",
+      "type": "blob",
+      "sha": "52fce5e8bfe986f91d5028a4353d644dd3ad2ea3",
+      "size": 1454
+    },
+    {
+      "path": "Tools/code-review/get-pr-diff.py",
+      "type": "blob",
+      "sha": "c01018f7e769b5b2a23af6efdb7b8e9e7bfae7d1",
+      "size": 3921
+    },
+    {
+      "path": "Tools/code-review/start-code-review.py",
+      "type": "blob",
+      "sha": "f5121a1d018932a0d86043139e68515f2e473d32",
+      "size": 4709
+    },
+    {
+      "path": "Tools/secrets/common.sh",
+      "type": "blob",
+      "sha": "a5f29565141c04dae3b14e96375da49cd2677eed",
+      "size": 5411
+    },
+    {
+      "path": "Tools/secrets/pull-secrets.sh",
+      "type": "blob",
+      "sha": "29471d6db22ac4d773c9ed324ccbd6da1540ba0f",
+      "size": 836
+    },
+    {
+      "path": "Tools/secrets/push-secrets.sh",
+      "type": "blob",
+      "sha": "4e2a48be291acaecda9c78222169bd1098d2a1e5",
+      "size": 3502
+    },
+    {
+      "path": "Tuist.swift",
+      "type": "blob",
+      "sha": "ebf9894116481d6b438bb2ebd0c1dfaa2807e409",
+      "size": 63
+    },
+    {
+      "path": "Tuist/Package.resolved",
+      "type": "blob",
+      "sha": "8f8e68ea0528dc41eb76fb7dc62e198876d3a207",
+      "size": 8834
+    },
+    {
+      "path": "Tuist/Package.swift",
+      "type": "blob",
+      "sha": "40596c5a9ab615d5d6173244ccdc532e7fda52b5",
+      "size": 891
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Configuration.swift",
+      "type": "blob",
+      "sha": "7536a5324c4001b567dfaac5c786136cd0d3b468",
+      "size": 1001
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Dependency.swift",
+      "type": "blob",
+      "sha": "930326c14a978364dc95211679bca2f44581fcb3",
+      "size": 2235
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Environment.swift",
+      "type": "blob",
+      "sha": "63051159e45048955dc7844ee441690e475f0567",
+      "size": 265
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Module/ExternalModule.swift",
+      "type": "blob",
+      "sha": "b76982a87b091c2a9a67f7121ce0c40f8153cc63",
+      "size": 1164
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Module/Module.swift",
+      "type": "blob",
+      "sha": "adff1d5e264b4c86ae15cd04297b33dcaba1b62a",
+      "size": 752
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Module/Project.swift",
+      "type": "blob",
+      "sha": "2b9efb31d4eff6ba42b840d38534e48c16f5f476",
+      "size": 1931
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Module/Scheme.swift",
+      "type": "blob",
+      "sha": "3f041fe6c3a01268f7fe384f50f2f8e7c0e41a9c",
+      "size": 1734
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Module/Target.swift",
+      "type": "blob",
+      "sha": "7d5a3f919d1d7572c3b51d4c46d0af927d1606e4",
+      "size": 6329
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/ProjectInfo.swift",
+      "type": "blob",
+      "sha": "548ac1080383a30146f35c22b29f07c30cf1db5e",
+      "size": 397
+    },
+    {
+      "path": "Tuist/ResourceSynthesizers/Colors.stencil",
+      "type": "blob",
+      "sha": "e9c50fbabe45a3a5ee664cf412c8970bc7ccee06",
+      "size": 441
+    },
+    {
+      "path": "Tuist/ResourceSynthesizers/Images.stencil",
+      "type": "blob",
+      "sha": "96e3065734783935cccf82a47fbd6df2a9052d06",
+      "size": 442
+    },
+    {
+      "path": "Tuist/ResourceSynthesizers/Lottie.stencil",
+      "type": "blob",
+      "sha": "aa0e299166154286c91311b48ca392f728749fc5",
+      "size": 908
+    },
+    {
+      "path": "Workspace.swift",
+      "type": "blob",
+      "sha": "49245d2306c4544f28325c3e99beb1447ec3af98",
+      "size": 291
+    },
+    {
+      "path": "fastlane/Appfile",
+      "type": "blob",
+      "sha": "e9bdbc3b8c49d7cf4b7c370a97d8c35e63957ed9",
+      "size": 240
+    },
+    {
+      "path": "fastlane/Fastfile",
+      "type": "blob",
+      "sha": "afb8d8eeace71e74c1de0c2dbd4958a40d065623",
+      "size": 4219
+    },
+    {
+      "path": "mise.toml",
+      "type": "blob",
+      "sha": "dbf252616787dc7a28f20d2460348e2011f89f52",
+      "size": 70
+    },
+    {
+      "path": "package-lock.json",
+      "type": "blob",
+      "sha": "04246754ec67459c2d780ae6b0b9666cf852222c",
+      "size": 87291
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "3156ac49b14811b90836a3dbe76a6efc5a05b255",
+      "size": 161
+    }
+  ]
+}

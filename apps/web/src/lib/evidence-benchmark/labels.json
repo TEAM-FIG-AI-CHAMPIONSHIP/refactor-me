@@ -1051,6 +1051,1152 @@
         }
       ],
       "notes": "무작위 검증에서 가져온 저장소. subscriber_mailer 가 _v2·_v3·_targeted 로 네 판본 있습니다 — 수집기가 구버전을 구분하는지 보는 시험대입니다."
+    },
+    "dpm-team6-server": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/main/kotlin/depromeet/hotsix/obrit/item/service/ItemService.kt",
+            "src/main/kotlin/depromeet/hotsix/obrit/admin/service/AdminBackofficeService.kt"
+          ],
+          "why": "핵심 도메인 서비스 계층(16~25KB). 무엇을 구현했는지가 여기 있음",
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/main/kotlin/depromeet/hotsix/obrit/admin/controller/AdminBackofficeController.kt",
+            "src/main/kotlin/depromeet/hotsix/obrit/home/controller/HomeController.kt"
+          ],
+          "why": "REST 엔드포인트 정의",
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/main/kotlin/depromeet/hotsix/obrit/notification/service/NotificationDispatchService.kt"
+          ],
+          "why": "기기 등록부터 발송까지 알림을 직접 붙임",
+          "shows": [
+            "알림을 보내고 받는 것을 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/main/kotlin/depromeet/hotsix/obrit/global/config/AdminSecurityConfig.kt"
+          ],
+          "why": "관리자 접근 제어 설정",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "infra/monitoring/alerts.yml",
+            "infra/monitoring/docker-compose.yml"
+          ],
+          "why": "운영 지표 수집과 알람 규칙을 직접 구성 — 대시보드 json 이 아니라 규칙 쪽이 근거",
+          "shows": [
+            "서비스가 도는 상태를 지표로 지켜보게 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            ".github/workflows/ci-cd.yml"
+          ],
+          "why": "배포 파이프라인",
+          "shows": [
+            "배포를 자동으로 굴러가게 구성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/test/kotlin/depromeet/hotsix/obrit/item/service/ItemServiceTest.kt",
+            "src/test/kotlin/depromeet/hotsix/obrit/admin/service/AdminBackofficeServiceTest.kt"
+          ],
+          "why": "서비스 계층 테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "build.gradle"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "infra/monitoring/grafana/dashboards/spring-boot.json 은 86KB 지만 생성된 대시보드 정의라 근거가 아닙니다."
+    },
+    "yapp27-web2-be": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "core/src/main/kotlin/com/nomoney/meeting/service/MeetingService.kt"
+          ],
+          "why": "핵심 도메인 서비스(25KB). 시간 투표 로직의 본체",
+          "shows": [
+            "도메인 규칙을 계층으로 분리해 구현해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/api/src/main/kotlin/com/nomoney/api/meetvote/MeetingVoteController.kt",
+            "app/api/src/main/kotlin/com/nomoney/api/auth/AuthController.kt"
+          ],
+          "why": "REST 엔드포인트",
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "adapter/oauth/src/main/kotlin/com/nomoney/oauth/client/KakaoOAuthClient.kt",
+            "core/src/main/kotlin/com/nomoney/auth/service/SocialAuthService.kt"
+          ],
+          "why": "소셜 로그인과 토큰 재발급을 직접 구현",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다",
+            "외부 서비스 계정으로 로그인하게 연동해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "adapter/rdb/src/main/kotlin/com/nomoney/meeting/adapter/MeetingAdapter.kt",
+            "adapter/rdb/src/main/kotlin/com/nomoney/meeting/entity/MeetingJpaEntity.kt"
+          ],
+          "why": "저장 계층을 어댑터로 분리 — 영속성 모델이 여기 있음",
+          "shows": [
+            "데이터 사이의 관계를 모델로 설계해 봤다",
+            "바깥 기술을 갈아 끼울 수 있게 경계를 나눠 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "core/src/test/kotlin/com/nomoney/meeting/service/MeetingServiceTest.kt",
+            "app/api/src/test/kotlin/com/nomoney/api/meetvote/MeetingVoteControllerTest.kt"
+          ],
+          "why": "도메인 테스트(38KB) — 구현보다 테스트가 큼",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            ".github/workflows/prod-deploy.yml",
+            "app/api/Dockerfile"
+          ],
+          "why": "배포와 실행 환경 구성",
+          "shows": [
+            "배포를 자동으로 굴러가게 구성해 봤다",
+            "실행 환경을 컨테이너로 재현 가능하게 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "core/src/main/kotlin/com/nomoney/calendar/service/KakaoCalendarService.kt"
+          ],
+          "why": "외부 캘린더 연동",
+          "shows": [
+            "남이 만든 API 를 호출해 내 서비스에 엮어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "build.gradle.kts",
+            "app/api/build.gradle.kts"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "모듈이 app/adapter/core/support 로 나뉜 헥사고날 구조입니다. 한 직무 안에서 여러 모듈에 근거가 흩어지는 경우를 봅니다."
+    },
+    "spotify-pipeline": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "operators/main.py"
+          ],
+          "why": "수집 본체(15KB)",
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다",
+            "남이 만든 API 를 호출해 내 서비스에 엮어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "dags/spotify_dag.py"
+          ],
+          "why": "작업 순서와 스케줄 정의",
+          "shows": [
+            "여러 단계를 순서대로 돌리는 작업 흐름을 짜 봤다",
+            "주기적으로 도는 작업을 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "operators/copy_to_postgres.py"
+          ],
+          "why": "적재 단계",
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "operators/dbt/models/marts/analytical/fct_listening_activity_trends.sql",
+            "operators/dbt/models/marts/analytical/fct_listening_activity.sql"
+          ],
+          "why": "분석용 팩트 테이블을 직접 설계",
+          "shows": [
+            "분석하기 좋은 형태로 데이터 모델을 설계해 봤다",
+            "데이터를 집계해 질문에 답해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "operators/reauth.py",
+            "operators/refresh.py"
+          ],
+          "why": "토큰 만료 처리 — 수집이 끊기지 않게 직접 다룸",
+          "shows": [
+            "만료되는 인증을 갱신해 가며 오래 도는 작업을 유지해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "tests/test_main.py",
+            "tests/test_dag_helpers.py"
+          ],
+          "why": "테스트 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "operators/dbt/dbt_project.yml"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "spotify_data/ 아래 json·csv 는 수집 결과물입니다. slack_bot/ 은 같은 저장소의 곁가지입니다."
+    },
+    "walmart-airflow-dbt": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "airflow_dbt_project/dags/orchestrate.py"
+          ],
+          "why": "수집→변환 단계를 순서대로 엮은 DAG",
+          "shows": [
+            "여러 단계를 순서대로 돌리는 작업 흐름을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "airflow_dbt_project/walmart_project/models/silver_b/obt_b.sql"
+          ],
+          "why": "가장 큰 변환 모델(4.7KB)",
+          "shows": [
+            "분석하기 좋은 형태로 데이터 모델을 설계해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "walmart_dataset/ddl/walmart_schema.sql"
+          ],
+          "why": "원천 스키마 정의",
+          "shows": [
+            "데이터 스키마를 직접 설계하고 바꿔 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "walmart_dataset/load_data.py"
+          ],
+          "why": "초기 적재 스크립트",
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "airflow_dbt_project/walmart_project/snapshots/dim_customers.yml",
+            "airflow_dbt_project/walmart_project/snapshots/dim_orders.yml",
+            "airflow_dbt_project/walmart_project/snapshots/dim_products.yml"
+          ],
+          "why": "변경 이력 스냅샷 설정 — 하나만 봐도 방식 판단 가능",
+          "shows": [
+            "변경분만 반영하는 적재를 구현해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "airflow_dbt_project/docker-compose.yaml"
+          ],
+          "why": "실행 환경 구성",
+          "shows": [
+            "실행 환경을 컨테이너로 재현 가능하게 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "airflow_dbt_project/walmart_project/dbt_project.yml"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "Airflow 실행 로그가 logs/ 아래 수십 개 커밋돼 있습니다. 근거가 아닌데 크기가 커서 뽑히기 쉽습니다. airflow.cfg 145KB 도 생성된 설정입니다."
+    },
+    "movie-recsys": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/build_recommender.py"
+          ],
+          "why": "추천 모델을 만드는 본체",
+          "shows": [
+            "모델 구조를 직접 정의해 봤다",
+            "모델을 학습시키고 성능을 비교해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/models.py",
+            "src/baselines.py"
+          ],
+          "why": "모델과 비교 기준 정의",
+          "shows": [
+            "모델을 학습시키고 성능을 비교해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/metrics.py"
+          ],
+          "why": "평가 지표를 직접 구현",
+          "shows": [
+            "실험 설정을 바꿔 가며 결과를 비교해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/recommend.py",
+            "src/persistence.py"
+          ],
+          "why": "학습 결과를 불러와 추천을 내놓는 부분",
+          "shows": [
+            "학습한 모델을 불러와 예측을 내놓게 해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "data/load_movielens.py"
+          ],
+          "why": "데이터 적재",
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "tests/test_metrics_and_recommendations.py",
+            "tests/test_pipeline_e2e.py"
+          ],
+          "why": "테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/plots.py",
+            "src/reporting.py"
+          ],
+          "why": "결과 리포팅",
+          "shows": [
+            "결과를 그림·대시보드로 보여 줘 봤다"
+          ]
+        }
+      ],
+      "notes": "outputs/model.json 2.1MB 와 data/ratings.csv 628KB 는 산출물·데이터입니다."
+    },
+    "diet-workout-rec": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "app/backend.py"
+          ],
+          "why": "추천 로직 전체가 든 단일 파일(73KB)",
+          "shows": [
+            "복잡한 규칙을 코드로 옮겨 계산 엔진을 만들어 봤다",
+            "학습한 모델을 불러와 예측을 내놓게 해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/streamlit_app.py"
+          ],
+          "why": "입력을 받아 결과를 보여주는 화면",
+          "shows": [
+            "결과를 그림·대시보드로 보여 줘 봤다",
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Diet recommendation system.ipynb"
+          ],
+          "why": "모델을 만든 과정",
+          "shows": [
+            "모델을 학습시키고 성능을 비교해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "scripts/fetch_images.py"
+          ],
+          "why": "외부에서 이미지를 끌어오는 스크립트",
+          "shows": [
+            "남이 만든 API 를 호출해 내 서비스에 엮어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "requirements.txt"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "구현이 73KB 단일 파일에 몰려 있습니다. 파일 수가 아니라 한 파일 안 내용이 근거인 사례입니다."
+    },
+    "studysync-eda": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "Untitled3.ipynb"
+          ],
+          "why": "저장소의 유일한 구현. 2.5MB 라 크기 상한에 걸리는데, 빠지면 남는 근거가 없음",
+          "shows": [
+            "데이터를 집계해 질문에 답해 봤다",
+            "모델을 학습시키고 성능을 비교해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "README.md"
+          ],
+          "why": "무엇을 한 프로젝트인지 설명",
+          "shows": []
+        }
+      ],
+      "notes": "파일 4개짜리 극단 사례. 노트북 하나가 크기 상한을 넘어 아무것도 못 고르는지 보는 표본입니다."
+    },
+    "dpm-team4-web": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/components/pages/Chat/Container.tsx"
+          ],
+          "why": "가장 큰 화면 구현(17KB)",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/components/pages/Main/CalendarView.tsx",
+            "src/components/pages/Main/MonthCalendar.tsx"
+          ],
+          "why": "달력을 직접 그림 — 라이브러리가 아니라 날짜 계산을 짬",
+          "shows": [
+            "날짜·시간 계산을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/lib/api/http/httpBase.ts",
+            "src/lib/api/services/chat/chat.client.ts"
+          ],
+          "why": "서버 통신 계층을 직접 설계",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/lib/api/http/serverAuthHttp.ts",
+            "src/lib/api/http/clientAuthHttp.ts",
+            "src/app/actions/auth.ts"
+          ],
+          "why": "인증 토큰을 서버·클라이언트 양쪽에서 다룸",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/lib/schemas/auth.ts"
+          ],
+          "why": "입력 스키마 검증",
+          "shows": [
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/components/common/TabView/TabView.tsx",
+            "src/components/common/Header/Header.tsx"
+          ],
+          "why": "공통 컴포넌트",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/lib/stores/useAuthStore.ts"
+          ],
+          "why": "전역 상태",
+          "shows": [
+            "여러 화면이 함께 쓰는 상태를 설계해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "package.json"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "src/assets/common/webps/ 아래 그라디언트 webp 가 600KB 씩 여러 개 있습니다."
+    },
+    "ssolv-web": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "apps/web/src/app/survey/_components/core/SurveyFunnel.tsx"
+          ],
+          "why": "여러 단계를 넘나드는 설문 흐름의 본체",
+          "shows": [
+            "여러 단계로 나뉜 입력 흐름을 설계해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/web/src/app/survey/_components/step/SurveyCuisineStep.tsx"
+          ],
+          "why": "단계별 입력 화면",
+          "shows": [
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/web/src/app/events/[eventId]/_components/RestaurantCardContent/index.tsx"
+          ],
+          "why": "결과 화면 구현",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/web/src/app/meetings/create/_components/TimePickerScroll.tsx"
+          ],
+          "why": "시간 선택기를 직접 만듦",
+          "shows": [
+            "날짜·시간 계산을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/web/src/app/events/[eventId]/result_refact/_components/animations/CardStackAnimation.tsx"
+          ],
+          "why": "애니메이션 구현",
+          "shows": [
+            "움직임·전환을 직접 구현해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/web/src/app/_components/layout/TopNavigation.tsx"
+          ],
+          "why": "화면 간 이동",
+          "shows": [
+            "화면 간 이동 규칙을 설계해 봤다"
+          ]
+        }
+      ],
+      "notes": "apps/web 아래로 한 겹 들어간 구조이고, public/images/menu 아래 한글 이름 SVG 가 큽니다."
+    },
+    "yapp27-web2-fe": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/features/host-range-selector/ui/ReactDatepickerAdapter.tsx",
+            "src/features/vote-results-calendar/ui/ReactDatepicker.tsx"
+          ],
+          "why": "외부 달력을 우리 규칙에 맞게 감싼 어댑터(10KB) — 이 저장소의 핵심 구현",
+          "shows": [
+            "남이 만든 컴포넌트를 우리 규칙에 맞게 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/features/host-range-selector/lib/dateUtils.ts"
+          ],
+          "why": "날짜 계산 로직",
+          "shows": [
+            "날짜·시간 계산을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/features/host-range-selector/lib/dateUtils.test.ts"
+          ],
+          "why": "날짜 계산 테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/features/participant-register-date/model/useParticipantRegisterDate.ts",
+            "src/features/participant-edit-date/model/useParticipantEditDate.ts"
+          ],
+          "why": "참여자 입력 상태를 다루는 훅 — 둘 중 하나면 방식 판단 가능",
+          "shows": [
+            "여러 화면이 함께 쓰는 상태를 설계해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/features/meet-create/ui/MeetCreatePage.tsx",
+            "src/features/meet-create-date/ui/DateSelectPage.tsx"
+          ],
+          "why": "생성 흐름 화면",
+          "shows": [
+            "여러 단계로 나뉜 입력 흐름을 설계해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/shared/ui/input/Input.tsx",
+            "src/shared/ui/dropdown/Dropdown.tsx"
+          ],
+          "why": "공통 UI 컴포넌트",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/app/meet/[meetingId]/page.tsx"
+          ],
+          "why": "라우팅 진입점",
+          "shows": [
+            "화면 간 이동 규칙을 설계해 봤다"
+          ]
+        }
+      ],
+      "notes": "상위 크기를 .claude/·.specify/·specs/ 아래 스펙 문서와 셸 스크립트가 차지합니다(25KB 짜리 bash 포함). 코드가 아닌 문서가 근거를 밀어내는지 보는 표본입니다."
+    },
+    "yapp26-web3-fe": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "app/(main)/_components/physics/index.tsx",
+            "shared/utils/physics-utils.ts"
+          ],
+          "why": "직접 구현한 물리 기반 상호작용(11KB)",
+          "shows": [
+            "움직임·전환을 직접 구현해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/(sub)/capsule-detail/_components/write-modal/index.tsx"
+          ],
+          "why": "편지 작성 모달 — 입력 처리",
+          "shows": [
+            "입력을 검증하고 제출 결과를 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "shared/api/api-client.ts",
+            "shared/api/queries/capsule.ts",
+            "shared/api/mutations/letter.ts"
+          ],
+          "why": "서버 통신 계층",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/(auth)/login/page.tsx",
+            "shared/utils/oauth.ts"
+          ],
+          "why": "소셜 로그인 흐름",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다",
+            "외부 서비스 계정으로 로그인하게 연동해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "shared/ui/dropdown/index.tsx"
+          ],
+          "why": "공통 UI 컴포넌트",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/(sub)/capsule-detail/[invite-code]/[id]/page.tsx"
+          ],
+          "why": "동적 라우팅 화면",
+          "shows": [
+            "화면 간 이동 규칙을 설계해 봤다"
+          ]
+        }
+      ],
+      "notes": "*.stories.tsx 와 shared/mock/ 이 섞여 있습니다. 스토리북 파일은 컴포넌트 사용례라 구현 근거로는 약합니다."
+    },
+    "dpm-team1-fe": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/features/calendar-share/ui/CalendarShareDateDrawer.tsx",
+            "src/features/calendar-share/ui/CalendarShareCardDrawer.tsx"
+          ],
+          "why": "공유 카드 생성 화면(13KB) — 이 저장소에서 가장 큰 구현",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/widgets/calendar/ui/CalendarWidget.tsx"
+          ],
+          "why": "달력 위젯",
+          "shows": [
+            "날짜·시간 계산을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/shared/api/http-client.ts"
+          ],
+          "why": "서버 통신 계층",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/widgets/report/model/useEmotionCloud.ts"
+          ],
+          "why": "기록을 집계해 시각화 데이터로 바꾸는 로직",
+          "shows": [
+            "데이터를 집계해 질문에 답해 봤다",
+            "결과를 그림·대시보드로 보여 줘 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/features/emotion-select/ui/SentenceTypeStep.tsx",
+            "src/features/emotion-select/ui/EmotionBookStep.tsx"
+          ],
+          "why": "단계별 선택 화면",
+          "shows": [
+            "여러 단계로 나뉜 입력 흐름을 설계해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/shared/ui/tokens.css",
+            "src/shared/ui/dropdown-menu.tsx"
+          ],
+          "why": "공통 토큰과 UI 컴포넌트",
+          "shows": [
+            "색·간격 같은 시각 규칙을 공통으로 묶어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/widgets/discover-search-results/ui/DiscoverSearchResults.tsx"
+          ],
+          "why": "검색 결과 화면",
+          "shows": [
+            "조건으로 찾아 주는 기능을 만들어 봤다"
+          ]
+        }
+      ],
+      "notes": "features/*/assets/ 아래 Lottie json 이 60~76KB 로 소스보다 큽니다. 확장자는 데이터인데 소스 폴더 안에 있습니다."
+    },
+    "dpm-team5-ios": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "Projects/Presentation/Sources/Camera/CameraView.swift",
+            "Projects/Camera/Sources/CameraRepresentableView.swift"
+          ],
+          "why": "카메라 화면(19KB) — 기기 기능을 직접 붙인 근거",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Presentation/Sources/Calendar/Feature/CalendarFeature.swift",
+            "Projects/Presentation/Sources/Main/MainFeature.swift"
+          ],
+          "why": "화면 상태와 동작을 분리한 Feature 계층",
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Data/Sources/Repository/CalendarRecordRepositoryImpl.swift"
+          ],
+          "why": "서버·로컬 데이터를 다루는 저장소 구현",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Data/Sources/Repository/PicturePermissionClientImpl.swift"
+          ],
+          "why": "사진 접근 권한 처리",
+          "shows": [
+            "사용자 권한 요청 흐름을 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Presentation/Sources/MyPage/NotificationSettings/NotificationSettingsFeature.swift"
+          ],
+          "why": "알림 설정과 동의 흐름",
+          "shows": [
+            "알림을 보내고 받는 것을 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Presentation/Tests/RootFeatureTests.swift",
+            "Projects/Data/Tests/SolarTermRepositoryTests.swift"
+          ],
+          "why": "테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/DesignSystem/Sources/CardStack/CardStackView.swift"
+          ],
+          "why": "공통 디자인 컴포넌트",
+          "shows": [
+            "색·간격 같은 시각 규칙을 공통으로 묶어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Tuist/ProjectDescriptionHelpers/Module/Target.swift"
+          ],
+          "why": "모듈 구성 정의 — 스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "Projects/{Domain,Data,Presentation,DesignSystem} 로 나뉜 모듈 구조입니다. Demo 타깃이 섞여 있습니다."
+    },
+    "yapp27-app1-ios": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "Projects/Features/FollowFeature/Sources/PlaceDetail/PlaceDetailViewController.swift"
+          ],
+          "why": "가장 큰 화면 구현(24KB)",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Features/FollowFeature/Sources/FollowDetailInteractor.swift"
+          ],
+          "why": "화면과 분리된 동작 계층",
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Modules/Networks/Sources/Extensions/MoyaProvider+Async.swift"
+          ],
+          "why": "네트워크 호출을 비동기로 감싼 공통 계층",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Features/FollowFeature/Sources/Views/TravelMapView.swift"
+          ],
+          "why": "지도 화면",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Modules/DSKit/Sources/Component/BottomSheetViewController.swift",
+            "Projects/Modules/DSKit/Sources/Component/NDGLBtn.swift"
+          ],
+          "why": "공통 디자인 컴포넌트",
+          "shows": [
+            "색·간격 같은 시각 규칙을 공통으로 묶어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Modules/Networks/Tests/AuthServiceTests.swift"
+          ],
+          "why": "테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Projects/Features/SearchFeature/Sources/SearchViewController.swift"
+          ],
+          "why": "검색 화면",
+          "shows": [
+            "조건으로 찾아 주는 기능을 만들어 봤다"
+          ]
+        }
+      ],
+      "notes": "경로에 공백이 든 폴더가 있습니다(UserTravel /)."
+    },
+    "dpm-team5-android": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/RetrospectScreen.kt",
+            "features/principlegroupdetail/src/main/java/com/depromeet/team5/features/principlegroupdetail/screen/PrincipleDetailScreen.kt"
+          ],
+          "why": "가장 큰 화면 구현(37~42KB)",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "core/data/src/main/java/com/depromeet/team5/core/data/repositoryimpl/HedgeRepositoryImpl.kt",
+            "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/RemoteDataSourceImpl.kt"
+          ],
+          "why": "서버 통신과 저장소 구현",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/component/HedgeButton.kt"
+          ],
+          "why": "공통 디자인 컴포넌트(22KB)",
+          "shows": [
+            "색·간격 같은 시각 규칙을 공통으로 묶어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "features/feedback/src/main/java/com/depromeet/team5/features/feedback/screen/AiFeedbackScreen.kt"
+          ],
+          "why": "AI 피드백 화면 — 모델 응답을 받아 보여주는 부분",
+          "shows": [
+            "학습한 모델을 불러와 예측을 내놓게 해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "core/localdatasource/src/test/java/com/depromeet/team5/core/LoginDataStoreTest.kt",
+            "core/ui/src/test/java/com/depromeet/team5/core/ui/BaseCollectTest.kt"
+          ],
+          "why": "테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/InterceptorModule.kt",
+            "core/data/src/main/java/com/depromeet/team5/core/data/di/RepositoryModule.kt"
+          ],
+          "why": "의존성 주입 구성 — 모듈 경계를 직접 그음",
+          "shows": [
+            "바깥 기술을 갈아 끼울 수 있게 경계를 나눠 봤다"
+          ]
+        }
+      ],
+      "notes": "features/feedback/src/main/res/drawable/img_chart.xml 26KB 처럼 확장자가 .xml 인 벡터 에셋이 소스만큼 큽니다."
+    },
+    "ndgl-android": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/TravelDetailViewModel.kt"
+          ],
+          "why": "가장 큰 화면 로직(44KB)",
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/TravelDetailScreen.kt"
+          ],
+          "why": "가장 큰 화면 구현(42KB)",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/UserTravelRepository.kt"
+          ],
+          "why": "서버 통신과 저장소 구현",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/TravelMap.kt",
+            "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/SearchPlaceMap.kt"
+          ],
+          "why": "지도와 장소 검색",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/CurrencyCalculatorSection.kt"
+          ],
+          "why": "환율 계산 기능",
+          "shows": [
+            "복잡한 규칙을 코드로 옮겨 계산 엔진을 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "data/core/src/main/java/com/yapp/ndgl/data/core/di/NetworkModule.kt",
+            "data/auth/src/main/java/com/yapp/ndgl/data/auth/di/AuthNetworkModule.kt"
+          ],
+          "why": "의존성 주입과 인증 헤더 구성",
+          "shows": [
+            "바깥 기술을 갈아 끼울 수 있게 경계를 나눠 봤다",
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
+        }
+      ],
+      "notes": "app/src/release/generated/baselineProfiles/*.txt 가 2.8MB 씩 두 개 있습니다(생성물). core/ui res/drawable 의 벡터 xml 도 43KB 입니다."
+    },
+    "dpm-team6-android": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/RunningMapScreen.kt",
+            "presentation/src/main/java/com/dpm/sixpack/presentation/routes/running/map/MapViewModel.kt"
+          ],
+          "why": "달리기 경로 지도(25KB) — 위치를 계속 받아 그리는 핵심 기능",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/FeedViewModel.kt"
+          ],
+          "why": "가장 큰 화면 로직(31KB)",
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "data/src/main/java/com/dpm/sixpack/data/repository/RunningSessionRepositoryImpl.kt"
+          ],
+          "why": "달리기 기록 저장·조회 구현",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/BackgroundPermissionHandler.kt",
+            "core/src/main/java/com/dpm/sixpack/core/permission/SixPackPermissions.kt"
+          ],
+          "why": "백그라운드 위치 권한 처리",
+          "shows": [
+            "사용자 권한 요청 흐름을 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "presentation/src/main/java/com/dpm/sixpack/presentation/routes/settings/pushnotification/PushNotificationViewModel.kt"
+          ],
+          "why": "푸시 알림 설정",
+          "shows": [
+            "알림을 보내고 받는 것을 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "data/src/main/java/com/dpm/sixpack/data/source/remote/di/RetrofitModule.kt",
+            "data/src/main/java/com/dpm/sixpack/data/repository/di/RepositoryModule.kt"
+          ],
+          "why": "의존성 주입 구성",
+          "shows": [
+            "바깥 기술을 갈아 끼울 수 있게 경계를 나눠 봤다"
+          ]
+        }
+      ],
+      "notes": "소스 폴더 안에 AGENTS.md 가 69KB·17KB·16KB 로 흩어져 있고 *_ANALYSIS.md 도 섞여 있습니다. 문서가 소스보다 큰 경우입니다. MockLocationData.kt 13KB 는 이름 그대로 목 데이터입니다."
     }
   },
   "splitNote": "표본을 튜닝용과 검증용으로 나눕니다. 전부로 점수를 맞추면 그 표본에만 잘 맞는 규칙이 나옵니다. 튜닝용으로 고치고 검증용으로 확인합니다 — 검증용 숫자가 따라 오르지 않으면 과적합입니다. 같은 트리를 쓰는 표본(모노레포)은 한쪽 집합에 몰아 둡니다. 한쪽에서 그 저장소 구조를 이미 봤다면 다른 쪽은 검증이 아닙니다."

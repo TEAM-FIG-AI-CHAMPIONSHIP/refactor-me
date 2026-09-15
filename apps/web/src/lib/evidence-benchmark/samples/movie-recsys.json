@@ -1,0 +1,286 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/AmirhosseinHonardoust/Movie-Recommendation-System",
+  "commitSha": "0765ae72423de7e2034b45ef6169d92ef0f4ef02",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "type": "blob",
+      "sha": "97dbde483c5f72b70f352deae66a4426d38197a7",
+      "size": 6612
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "1742266c3ade70e37df8e907ad3bc75b17bd6625",
+      "size": 1061
+    },
+    {
+      "path": "MODEL_CARD.md",
+      "type": "blob",
+      "sha": "137e1877db9c75c34e4eecbd2ffa20f1a1f4e4cd",
+      "size": 3321
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "7d8192afc1a603a8ffb7d5de152ceaaa70ccf140",
+      "size": 24805
+    },
+    {
+      "path": "data/generate_ratings.py",
+      "type": "blob",
+      "sha": "7c1ea838b92140d8cf6611fb8c12d534ae91ec85",
+      "size": 6361
+    },
+    {
+      "path": "data/load_movielens.py",
+      "type": "blob",
+      "sha": "3506642442111255d82441621c2eafdfdd309d3f",
+      "size": 3726
+    },
+    {
+      "path": "data/movies.csv",
+      "type": "blob",
+      "sha": "6fa131743ecadedb909d23f692711d62240d7cbd",
+      "size": 39227
+    },
+    {
+      "path": "data/ratings.csv",
+      "type": "blob",
+      "sha": "51c0276c0632cc83501d0e8081e3870d687bf931",
+      "size": 628091
+    },
+    {
+      "path": "outputs/alpha_sweep.csv",
+      "type": "blob",
+      "sha": "fabc725d017f959326e045088a3ba8c736c566b8",
+      "size": 1226
+    },
+    {
+      "path": "outputs/alpha_sweep.png",
+      "type": "blob",
+      "sha": "8900d4e9b3ec35531100fcd11be27414c1bacfcc",
+      "size": 63521
+    },
+    {
+      "path": "outputs/baseline_comparison.csv",
+      "type": "blob",
+      "sha": "1cbbdb76f3ddf672534e48a4d867d5932632e646",
+      "size": 971
+    },
+    {
+      "path": "outputs/metrics.json",
+      "type": "blob",
+      "sha": "1a9007029f1ecc3188433346b291d439c1a50bc0",
+      "size": 2196
+    },
+    {
+      "path": "outputs/model.json",
+      "type": "blob",
+      "sha": "00bea0815c07b58de02bbe8e7a5cc86869c4ee69",
+      "size": 2185206
+    },
+    {
+      "path": "outputs/ratings_hist.png",
+      "type": "blob",
+      "sha": "598028d43e4ee7465bffdeef584b455c6a1f56a3",
+      "size": 28289
+    },
+    {
+      "path": "outputs/recs_user_1.csv",
+      "type": "blob",
+      "sha": "495bd80493e9d7b57f39709b3cb460251af9855a",
+      "size": 960
+    },
+    {
+      "path": "outputs/recs_user_1.txt",
+      "type": "blob",
+      "sha": "2154a469bbdd246ff994c47b522a0943227ad2e3",
+      "size": 887
+    },
+    {
+      "path": "outputs/recs_user_2.csv",
+      "type": "blob",
+      "sha": "e6c968e6f519d35ceff796fcfa5e3756b1740b88",
+      "size": 936
+    },
+    {
+      "path": "outputs/recs_user_2.txt",
+      "type": "blob",
+      "sha": "275f7247c65a1f321a1be33f272aef56d3674a55",
+      "size": 870
+    },
+    {
+      "path": "outputs/recs_user_3.csv",
+      "type": "blob",
+      "sha": "90770c6847995b180e6c6102a4f2b236cf62d59d",
+      "size": 1030
+    },
+    {
+      "path": "outputs/recs_user_3.txt",
+      "type": "blob",
+      "sha": "9f4c81504edb5e29eddd190691da7b71a5e3d517",
+      "size": 950
+    },
+    {
+      "path": "outputs/top_movies.png",
+      "type": "blob",
+      "sha": "b0078385ace18822826acfdfdbfdb0906913f3cb",
+      "size": 80813
+    },
+    {
+      "path": "pyproject.toml",
+      "type": "blob",
+      "sha": "330611af059d2ad508b2ee2b022bed3e3a2fd51b",
+      "size": 651
+    },
+    {
+      "path": "requirements-dev.txt",
+      "type": "blob",
+      "sha": "40e62f547f11b8a02ef0e15e1114e3f36072ad0f",
+      "size": 60
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "106a5b1b5fe68c9f45adc5001843adf40c5e3b87",
+      "size": 94
+    },
+    {
+      "path": "src/baselines.py",
+      "type": "blob",
+      "sha": "cd4bbc335ccea5f2f6606b6501c142ee24b8697d",
+      "size": 3524
+    },
+    {
+      "path": "src/build_recommender.py",
+      "type": "blob",
+      "sha": "52d971b5b3fb7328ed13f2e2b39b5460816ff000",
+      "size": 7287
+    },
+    {
+      "path": "src/io_utils.py",
+      "type": "blob",
+      "sha": "8dc5cc1973047d375cb6d085da1f8cf2091395b9",
+      "size": 964
+    },
+    {
+      "path": "src/metrics.py",
+      "type": "blob",
+      "sha": "33891aa2748a5a41c04fa4de049165287ee0fe8f",
+      "size": 3909
+    },
+    {
+      "path": "src/models.py",
+      "type": "blob",
+      "sha": "c888cea1101deae2cd73e543b6753ce80370ce1f",
+      "size": 3609
+    },
+    {
+      "path": "src/persistence.py",
+      "type": "blob",
+      "sha": "31349bfc29c77c3fc9b1ad43bdf0d22f1c4a5dae",
+      "size": 3077
+    },
+    {
+      "path": "src/plots.py",
+      "type": "blob",
+      "sha": "f4098a161d3497ec482b1b9a59392b64a7c43b0a",
+      "size": 1961
+    },
+    {
+      "path": "src/recommend.py",
+      "type": "blob",
+      "sha": "825c8518f4039ad19f4a17add9538184e6847e09",
+      "size": 4001
+    },
+    {
+      "path": "src/reporting.py",
+      "type": "blob",
+      "sha": "55c2468a08e099a58ed874b108d6769582d02371",
+      "size": 2992
+    },
+    {
+      "path": "src/train.py",
+      "type": "blob",
+      "sha": "f0686b0843d1fbf697359c1a5df9118d97de7976",
+      "size": 1319
+    },
+    {
+      "path": "src/utils.py",
+      "type": "blob",
+      "sha": "a4b13b62f49971c94e136635ffd261669fca9fe7",
+      "size": 1204
+    },
+    {
+      "path": "tests/test_alpha_sweep.py",
+      "type": "blob",
+      "sha": "770bda292b0a6d85df3c5968e808fef85eabc5f5",
+      "size": 2618
+    },
+    {
+      "path": "tests/test_baselines.py",
+      "type": "blob",
+      "sha": "f45ffbb721b4e2948e0a06a81ab6bff4d6c6a4f8",
+      "size": 2276
+    },
+    {
+      "path": "tests/test_collaborative_scoring.py",
+      "type": "blob",
+      "sha": "439c94c5d9af4749efc66c37b74a836378ce145e",
+      "size": 2779
+    },
+    {
+      "path": "tests/test_data_generation.py",
+      "type": "blob",
+      "sha": "003bd741d4f65d480834f6216495876584797da7",
+      "size": 1858
+    },
+    {
+      "path": "tests/test_metrics_and_recommendations.py",
+      "type": "blob",
+      "sha": "1bf563453534a229506b5fb50569536ef2383883",
+      "size": 3096
+    },
+    {
+      "path": "tests/test_movielens_loader.py",
+      "type": "blob",
+      "sha": "c4334b4419ab1f45af6bcf0af29cacc56ae343f7",
+      "size": 2125
+    },
+    {
+      "path": "tests/test_persistence.py",
+      "type": "blob",
+      "sha": "3c637b23c160032a4f2126e22d6c33e1faec405a",
+      "size": 2598
+    },
+    {
+      "path": "tests/test_pipeline_e2e.py",
+      "type": "blob",
+      "sha": "92a9f8bbb4f55b74bafc0182746dbf305028f90d",
+      "size": 3067
+    },
+    {
+      "path": "tests/test_recommend.py",
+      "type": "blob",
+      "sha": "5f70eb7e448d25207cdebdced9ab4572f3775013",
+      "size": 1597
+    },
+    {
+      "path": "tests/test_recommendation_outputs.py",
+      "type": "blob",
+      "sha": "f0b47495f7bed18de495fca8b4eaa288bedf25cb",
+      "size": 2936
+    },
+    {
+      "path": "tests/test_split_and_matrix.py",
+      "type": "blob",
+      "sha": "ed0ef1e3a17be14782494a75eb73e63f684052fa",
+      "size": 2663
+    }
+  ]
+}
