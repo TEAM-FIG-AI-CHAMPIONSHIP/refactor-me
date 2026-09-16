@@ -112,18 +112,21 @@ describe("rankEvidenceFile", () => {
 });
 
 describe("selectRepositoryEvidenceFiles", () => {
-  it("selects at most eight files while reserving a balanced set of evidence kinds", () => {
+  it("구현 후보가 넉넉하면 예산을 구현이 가져간다", () => {
+    // 선별 v7 에서 README 와 배포 설정의 예약석을 없앴습니다. 저장소가 무엇이든
+    // 두 칸이 거기 나가던 것을 멈추고, 구현 코드가 자리를 가져갑니다.
     const files = [
       treeFile("README.md"),
       treeFile("package.json"),
-      treeFile("pyproject.toml"),
       treeFile("Dockerfile"),
-      treeFile("src/server.ts"),
-      treeFile("src/routes/users.ts"),
-      treeFile("src/services/users.ts"),
-      treeFile("src/repositories/users.ts"),
-      treeFile("tests/users.test.ts"),
-      treeFile("docs/architecture.md"),
+      treeFile("src/server.ts", 6_000),
+      treeFile("src/routes/users.ts", 5_000),
+      treeFile("src/services/users.ts", 5_500),
+      treeFile("src/repositories/users.ts", 4_500),
+      treeFile("src/services/orders.ts", 5_200),
+      treeFile("src/services/payments.ts", 4_800),
+      treeFile("src/services/refunds.ts", 4_400),
+      treeFile("tests/users.test.ts", 3_000),
     ];
 
     const selected = selectRepositoryEvidenceFiles(files, "backend");
@@ -133,14 +136,24 @@ describe("selectRepositoryEvidenceFiles", () => {
     }, {});
 
     expect(selected).toHaveLength(8);
-    expect(counts).toEqual({
-      source: 4,
-      readme: 1,
-      manifest: 1,
-      delivery: 1,
-      test: 1,
-    });
-    expect(selected.map((file) => file.path)).toContain("src/server.ts");
+    expect(counts).toEqual({ source: 6, manifest: 1, test: 1 });
+  });
+
+  it("구현 후보가 모자라면 README 와 배포 설정이 남은 자리를 채운다", () => {
+    // 예약석을 없앤 것이지 금지한 것이 아닙니다. 파일이 몇 개 없는 저장소에서는
+    // 여전히 들어와야 합니다 — 거기서는 README 가 프로젝트 설명의 대부분입니다.
+    const files = [
+      treeFile("README.md"),
+      treeFile("package.json"),
+      treeFile("Dockerfile"),
+      treeFile("src/server.ts", 6_000),
+      treeFile("tests/users.test.ts", 3_000),
+    ];
+
+    const selected = selectRepositoryEvidenceFiles(files, "backend");
+
+    expect(selected.map((file) => file.path)).toContain("README.md");
+    expect(selected.map((file) => file.path)).toContain("Dockerfile");
   });
 
   it("is deterministic when scores tie", () => {

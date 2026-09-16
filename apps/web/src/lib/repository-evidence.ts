@@ -60,7 +60,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 6;
+export const EVIDENCE_SELECTION_VERSION = 7;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -201,11 +201,21 @@ const KIND_BASE_SCORE: Record<EvidenceFileKind, number> = {
   delivery: 50,
 };
 
+/**
+ * 종류별로 미리 떼어 두는 자리. 전에는 source 4 · readme 1 · manifest 1 ·
+ * delivery 1 · test 1 로 예산 8칸을 정확히 채워서, 무엇이 들어갈지가 점수가 아니라
+ * 이 표로 정해졌다 — 저장소가 무엇이든 README 한 개와 Dockerfile 한 개가 두 칸을
+ * 가져갔다.
+ *
+ * README 와 배포 설정의 자리를 뺐다. 표본 36개에서 재현율이 59.8% → 66.3% 로 오르고
+ * 낭비율이 55.0% → 50.1% 로 내려간다. 금지가 아니라 예약 해제다 — 구현 후보가 모자란
+ * 작은 저장소에서는 FALLBACK_KIND_ORDER 를 타고 여전히 들어온다.
+ *
+ * 남은 둘은 빼 보고 남겼다. 매니페스트를 빼면 64.8%, 테스트를 빼면 62.2% 로 떨어진다.
+ */
 const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
-  ["source", 4],
-  ["readme", 1],
+  ["source", 6],
   ["manifest", 1],
-  ["delivery", 1],
   ["test", 1],
 ];
 
