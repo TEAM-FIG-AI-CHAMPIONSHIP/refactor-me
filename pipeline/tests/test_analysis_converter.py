@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from career_compass_pipeline.analysis_converter import convert_to_analysis
 from career_compass_pipeline.analysis_validation import (
     AnalysisValidationError,
