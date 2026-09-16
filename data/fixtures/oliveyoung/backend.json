@@ -74,7 +74,7 @@
         ],
         "domainId": "dom-inventory-consistency",
         "coversItemIds": [
-          "messaging-queue"
+          "async-queue"
         ],
         "evidenceIds": [
           "ev-oy-kafka-out-of-stock",
@@ -93,7 +93,7 @@
         ],
         "domainId": "dom-inventory-consistency",
         "coversItemIds": [
-          "concurrency"
+          "concurrency-guard"
         ],
         "evidenceIds": [
           "ev-oy-inventory-pipeline",
@@ -111,8 +111,8 @@
         ],
         "domainId": "dom-event-driven",
         "coversItemIds": [
-          "data-pipeline",
-          "messaging-queue"
+          "incremental-load",
+          "async-queue"
         ],
         "evidenceIds": [
           "ev-oy-display-benefits-migration"
@@ -132,8 +132,8 @@
         ],
         "domainId": "dom-order-payment",
         "fromItemIds": [
-          "rest-api",
-          "crud"
+          "http-contract",
+          "data-model"
         ],
         "evidenceIds": [
           "ev-oy-offline-payment",
@@ -152,7 +152,7 @@
         ],
         "domainId": "dom-inventory-consistency",
         "fromItemIds": [
-          "rest-api"
+          "http-contract"
         ],
         "evidenceIds": [
           "ev-oy-kafka-out-of-stock"
@@ -170,7 +170,7 @@
         ],
         "domainId": "dom-observability",
         "fromItemIds": [
-          "monitoring"
+          "observability"
         ],
         "evidenceIds": [
           "ev-oy-product-monitoring"
@@ -188,7 +188,7 @@
         ],
         "domainId": "dom-event-driven",
         "fromItemIds": [
-          "crud"
+          "domain-layer"
         ],
         "evidenceIds": [
           "ev-oy-store-data-interconnection",
