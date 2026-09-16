@@ -2,7 +2,7 @@
   "company": "NHN Cloud",
   "company_id": "nhncloud",
   "match_rule": "area_name_tokens",
-  "area_source": "data/research/tech_blog_engineering_focus_29/track_b_pilot_areas.json",
+  "area_source": "data/research/tech_blog_engineering_focus_29/group5_areas.json",
   "posting_source": "data/work/job_postings/processed/nhncloud.json",
   "posting_meta": {
     "source": "custom",
