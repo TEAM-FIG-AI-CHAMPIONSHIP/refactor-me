@@ -33,11 +33,10 @@ export default async function MatchResultPage({ params }: Props) {
           <div className="flex max-w-3xl flex-col gap-3">
             <CommandLine>match --role {role}</CommandLine>
             <h1 className="text-display font-semibold text-pretty">
-              지금 경험으로 이야기가 통하는 조직부터
+              경험과 맞는 회사
             </h1>
             <p className="text-body text-ink-soft">
-              회사를 줄 세우지 않습니다. 세 갈래로 나눠 보여드리고, 어디를
-              고를지는 당신이 정합니다.
+              순위 없이 세 갈래로 나눠 보여드려요.
             </p>
           </div>
 

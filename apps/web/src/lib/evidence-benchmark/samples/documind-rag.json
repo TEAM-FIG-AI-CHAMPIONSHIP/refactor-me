@@ -1,0 +1,1096 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/SudeshDahale/DocuMind-AI",
+  "commitSha": "a2c3558acd579ee7a53e939ce3ffb2a2e639969f",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "84d618f837aa78e507b1f875b9ee6592f0f7740a",
+      "size": 29
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "96e1e3ffe5467c9cc1669d0423d69b835a172bfe",
+      "size": 9605
+    },
+    {
+      "path": "assets/cover.png",
+      "type": "blob",
+      "sha": "4c64f1b6c4169cf419e990c38ae754069b5b0941",
+      "size": 2265019
+    },
+    {
+      "path": "assets/mermaid-diagram.png",
+      "type": "blob",
+      "sha": "e370373320d3f334ab52e4e2c8b0a1bc67e5a4cb",
+      "size": 55868
+    },
+    {
+      "path": "assets/rag-pipeline.svg",
+      "type": "blob",
+      "sha": "ed85d32338f2d7d76e2a6c9789bd390f6d721cdf",
+      "size": 7515
+    },
+    {
+      "path": "backend/Procfile",
+      "type": "blob",
+      "sha": "f1f10a91b2b5d11d9a67814c2f72ac8c18fcad90",
+      "size": 49
+    },
+    {
+      "path": "backend/core/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "backend/core/config.py",
+      "type": "blob",
+      "sha": "f89cc9a1c18585be06163227810e44b730c17f61",
+      "size": 1186
+    },
+    {
+      "path": "backend/core/errors.py",
+      "type": "blob",
+      "sha": "6fa616f87b5225f24c5c9b417ca006cb95f3df27",
+      "size": 2116
+    },
+    {
+      "path": "backend/core/logger.py",
+      "type": "blob",
+      "sha": "8b09256380ea0831bc82ad9b418f7f4a96958641",
+      "size": 1494
+    },
+    {
+      "path": "backend/core/metrics.py",
+      "type": "blob",
+      "sha": "e2fdc32f968d6bc22e6f3b5a8527cb5d3774b67c",
+      "size": 1575
+    },
+    {
+      "path": "backend/core/security.py",
+      "type": "blob",
+      "sha": "11041d380c4f8fbfbfbf9a19d12b3d725cd8c90a",
+      "size": 2828
+    },
+    {
+      "path": "backend/db.py",
+      "type": "blob",
+      "sha": "59eef7be16926041eb048624d88b02f48c1f1279",
+      "size": 3298
+    },
+    {
+      "path": "backend/documind.db",
+      "type": "blob",
+      "sha": "b07463c51a1f0cec4ae4fbb45e6b7f9f9a9e1dd3",
+      "size": 389120
+    },
+    {
+      "path": "backend/evaluation/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "backend/evaluation/dataset.py",
+      "type": "blob",
+      "sha": "9ebe9ac09e8159b555c33b4eab32ce3815023b45",
+      "size": 5142
+    },
+    {
+      "path": "backend/evaluation/metrics.py",
+      "type": "blob",
+      "sha": "02a36ce5e0424c888509578b390ca05aca19556e",
+      "size": 6397
+    },
+    {
+      "path": "backend/main.py",
+      "type": "blob",
+      "sha": "aad551c83259e8c58b7d4ef5001b74750b257154",
+      "size": 1087
+    },
+    {
+      "path": "backend/requirements.txt",
+      "type": "blob",
+      "sha": "23582cd625754ec8bbd975c53b466b2010a04d18",
+      "size": 416
+    },
+    {
+      "path": "backend/routes/auth.py",
+      "type": "blob",
+      "sha": "1995f64c519c697ff5d43d93d447fe1eabe2dfe7",
+      "size": 8481
+    },
+    {
+      "path": "backend/routes/features.py",
+      "type": "blob",
+      "sha": "ca71ece584709690d20382b93a40b551959bd353",
+      "size": 9067
+    },
+    {
+      "path": "backend/routes/upload.py",
+      "type": "blob",
+      "sha": "f8dd8843690a1cd4d29f111f4fe20150d8db80c7",
+      "size": 8186
+    },
+    {
+      "path": "backend/runtime.txt",
+      "type": "blob",
+      "sha": "cd0aac54270fface569a1c79fd97a7e76b1f2d20",
+      "size": 13
+    },
+    {
+      "path": "backend/services/chunking.py",
+      "type": "blob",
+      "sha": "3c61fe59e2b70c0ffd1298f1fc5a24fa6e842996",
+      "size": 1093
+    },
+    {
+      "path": "backend/services/context.py",
+      "type": "blob",
+      "sha": "52abf25de21d7ef325226c4bd419635e50e28bf3",
+      "size": 1692
+    },
+    {
+      "path": "backend/services/embedding.py",
+      "type": "blob",
+      "sha": "ab2639253c15234757cb3512bb4fc0448a667ae0",
+      "size": 2949
+    },
+    {
+      "path": "backend/services/generation.py",
+      "type": "blob",
+      "sha": "16a90f86514fd750c3d9ebe4168e7fd42dcef720",
+      "size": 4595
+    },
+    {
+      "path": "backend/services/llm.py",
+      "type": "blob",
+      "sha": "0695631923de705dc5251f1d420414a4ef6f1c57",
+      "size": 1533
+    },
+    {
+      "path": "backend/services/pdf.py",
+      "type": "blob",
+      "sha": "6734127c396cf41cfe3cea288353233f0b70801d",
+      "size": 2923
+    },
+    {
+      "path": "backend/services/query_classifier.py",
+      "type": "blob",
+      "sha": "daf2117b2935e22329ce424c02d35a832439214c",
+      "size": 1589
+    },
+    {
+      "path": "backend/services/rag.py",
+      "type": "blob",
+      "sha": "ca18e0c90ee62a9f639d6e4bfb80ef1891ce6ed8",
+      "size": 1220
+    },
+    {
+      "path": "backend/services/reranking.py",
+      "type": "blob",
+      "sha": "b156c615a56de00d3f3d837100afebb74e7ee7fb",
+      "size": 486
+    },
+    {
+      "path": "backend/services/retrieval.py",
+      "type": "blob",
+      "sha": "17d07e40b6034e5f07cc6df77f54cc3dab88f2ce",
+      "size": 4361
+    },
+    {
+      "path": "backend/storage/afe0cc16-d5fc-41e9-8cdd-a4e9793eabf3.index",
+      "type": "blob",
+      "sha": "9b2cbd20291250d7aac130c4ca986fc0bfd0ddc2",
+      "size": 12333
+    },
+    {
+      "path": "backend/storage/chunks/0a71c64a-6a76-45cf-bb05-1ac9f5a6be3d.json",
+      "type": "blob",
+      "sha": "948819a60cb9d00a6ff898ae02f8ee9f1d472569",
+      "size": 206
+    },
+    {
+      "path": "backend/storage/chunks/0e14b197-b01f-4774-93e9-2011cda480c2.json",
+      "type": "blob",
+      "sha": "4e79b5ec2a657b7078f1350b4651caf8fb2b80f1",
+      "size": 7574
+    },
+    {
+      "path": "backend/storage/chunks/0e503a31-72d8-418c-bc54-c669901ba1d7.json",
+      "type": "blob",
+      "sha": "fa4f74f8b7ace715bd10ffdfb2979c771ee266b0",
+      "size": 748
+    },
+    {
+      "path": "backend/storage/chunks/0ea612a7-b15c-4971-b92f-fccb66339151.json",
+      "type": "blob",
+      "sha": "f5577c16b4119903e8fe2c3a223901a7bf0bc46d",
+      "size": 7574
+    },
+    {
+      "path": "backend/storage/chunks/1cb1db4d-e2cb-4423-85b0-15a4bad254db.json",
+      "type": "blob",
+      "sha": "c77193456a14d6fca0f43f731c64f98f84759af7",
+      "size": 287
+    },
+    {
+      "path": "backend/storage/chunks/21fce2fa-8749-47a8-aec4-0b52741dea34.json",
+      "type": "blob",
+      "sha": "a2dc51ae3f22a46fb7118d2514cf9fa8cfc4a87e",
+      "size": 23455
+    },
+    {
+      "path": "backend/storage/chunks/256d3ae5-acb9-444e-a8cb-c35ec0d34f86.json",
+      "type": "blob",
+      "sha": "4f146ba2031e0f2f4dbc6d50541703899dc988c7",
+      "size": 7787
+    },
+    {
+      "path": "backend/storage/chunks/2603de03-4a8f-4a42-896c-78762a891fa7.json",
+      "type": "blob",
+      "sha": "26b5e3bef0f14ef4bfa2d0bef8972fbba6a6ebfc",
+      "size": 2248
+    },
+    {
+      "path": "backend/storage/chunks/269ccab2-2429-4dfd-acb3-dacdc69323d6.json",
+      "type": "blob",
+      "sha": "43986a9cecb3b87d00ff666543b6aed2a39a4c8b",
+      "size": 9294
+    },
+    {
+      "path": "backend/storage/chunks/2b36cac0-874b-4603-8a61-59c77360374a.json",
+      "type": "blob",
+      "sha": "876e90f803a532c723a494db7fcb6746e938fa7e",
+      "size": 4730
+    },
+    {
+      "path": "backend/storage/chunks/2d44605c-2c76-468e-a96e-0a00dafe98ec.json",
+      "type": "blob",
+      "sha": "a930f34e5b1d9bd06b2a5503e06d922b8accfc8a",
+      "size": 6364
+    },
+    {
+      "path": "backend/storage/chunks/2dfbfab1-63b8-45e4-b333-8ee46a002721.json",
+      "type": "blob",
+      "sha": "5e366bea7a6ca730cafde0510c24e40ce848dfdc",
+      "size": 19745
+    },
+    {
+      "path": "backend/storage/chunks/320277f1-26b8-4a89-8568-417c1e5bad71.json",
+      "type": "blob",
+      "sha": "4b6fb81f0cb7c630ab68978040c28d7c05e45385",
+      "size": 110
+    },
+    {
+      "path": "backend/storage/chunks/32adfbf6-1a60-4601-9c6b-8410e5ab0ef1.json",
+      "type": "blob",
+      "sha": "856d256743478482418b167db51a4b28341926e5",
+      "size": 7574
+    },
+    {
+      "path": "backend/storage/chunks/37002177-f44d-4f01-af84-b3d920b6811e.json",
+      "type": "blob",
+      "sha": "fa4f74f8b7ace715bd10ffdfb2979c771ee266b0",
+      "size": 748
+    },
+    {
+      "path": "backend/storage/chunks/37466679-676b-487d-852a-2b477cc06047.json",
+      "type": "blob",
+      "sha": "ea65014e266d4ed545b9b5fe76bde54230651066",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/3bf2428f-0012-4662-a5e4-446d0ad1c1ab.json",
+      "type": "blob",
+      "sha": "865b6d3aa62446b3bf7b99e9cf9aeaa393e17289",
+      "size": 6364
+    },
+    {
+      "path": "backend/storage/chunks/3f76d0c4-946d-45ab-bf52-75d4035d17a3.json",
+      "type": "blob",
+      "sha": "1258bd36758ce0d83ced70f40d17b46dce4f6daf",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/4659c134-7726-4f62-8903-9bcda8731ffe.json",
+      "type": "blob",
+      "sha": "3000b272224d21cbec5ff1a6ee2d7329d1cc3cbc",
+      "size": 25810
+    },
+    {
+      "path": "backend/storage/chunks/48bf7ca9-d2ef-4bb0-adbd-cd581395f06e.json",
+      "type": "blob",
+      "sha": "a27f859c9715802de45d334e45d3b2ad9cd20808",
+      "size": 9296
+    },
+    {
+      "path": "backend/storage/chunks/508fa323-6f80-42fd-9789-a21621a2cd73.json",
+      "type": "blob",
+      "sha": "a88791d2e0f223cc6221c2966af17eb94e75d1f3",
+      "size": 2248
+    },
+    {
+      "path": "backend/storage/chunks/5757b23c-6e46-43ca-b12e-06bc36e94d6b.json",
+      "type": "blob",
+      "sha": "b4de0923ee756557a64b39243c3445564ae2c8d6",
+      "size": 19745
+    },
+    {
+      "path": "backend/storage/chunks/57cf52c1-32f9-4b88-bab3-cc6b91ce39fd.json",
+      "type": "blob",
+      "sha": "0c2c17d181b85cc5d86af3552b77438e13ef3194",
+      "size": 6364
+    },
+    {
+      "path": "backend/storage/chunks/5b62bb29-b595-4546-a1a1-5f373a1d6309.json",
+      "type": "blob",
+      "sha": "8e83f43a253bf8559bf827ea4971f5a42f214694",
+      "size": 555
+    },
+    {
+      "path": "backend/storage/chunks/600d5836-9b34-445b-b2d4-041bc2f85db7.json",
+      "type": "blob",
+      "sha": "1e178bd1b58fbae5ee394cffe6c479c5d200f907",
+      "size": 9647
+    },
+    {
+      "path": "backend/storage/chunks/6ed7bf56-6c64-4183-9f92-9cb63242018c.json",
+      "type": "blob",
+      "sha": "6b6581090f268dd5e826593354ab9ed379582d34",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/7c1a2409-2134-44e0-b821-ac93a3743d4a.json",
+      "type": "blob",
+      "sha": "f02c78aa542e8080d25d51445fd42f98eab51fb0",
+      "size": 2530
+    },
+    {
+      "path": "backend/storage/chunks/7dabd56e-e351-40c2-b50e-f10293ffca2b.json",
+      "type": "blob",
+      "sha": "e60b782fccf420be77a372e2206961cb3f821115",
+      "size": 9647
+    },
+    {
+      "path": "backend/storage/chunks/81d8d2c3-a4fe-4ce8-8a32-77be22282608.json",
+      "type": "blob",
+      "sha": "fb37cd47e7bb7e5668aea0498c5164a980b46192",
+      "size": 23603
+    },
+    {
+      "path": "backend/storage/chunks/829c9baf-c429-4fa6-9e1b-d69a3598da32.json",
+      "type": "blob",
+      "sha": "e5a8b8706ee0a9c61e14059f76858f7a6f42cbd4",
+      "size": 9647
+    },
+    {
+      "path": "backend/storage/chunks/87799d86-d17e-408c-9988-05f9dd89463a.json",
+      "type": "blob",
+      "sha": "813abe9ba69fa13fb534d5d5e0904f4a309a29c7",
+      "size": 964
+    },
+    {
+      "path": "backend/storage/chunks/a18662a3-43ab-420a-ac15-7ccec4a1d9ad.json",
+      "type": "blob",
+      "sha": "fa4f74f8b7ace715bd10ffdfb2979c771ee266b0",
+      "size": 748
+    },
+    {
+      "path": "backend/storage/chunks/a61b6848-8562-42fb-8b9d-8dabe9c00a89.json",
+      "type": "blob",
+      "sha": "f02c78aa542e8080d25d51445fd42f98eab51fb0",
+      "size": 2530
+    },
+    {
+      "path": "backend/storage/chunks/ab5a93f9-f5f1-4767-af66-8550f8e0cebd.json",
+      "type": "blob",
+      "sha": "52e745cee09d8bb08b9aa37ac5692f5b6111b3d8",
+      "size": 14255
+    },
+    {
+      "path": "backend/storage/chunks/b02d6282-5d35-4fc6-8731-24fbe90fe2b5.json",
+      "type": "blob",
+      "sha": "16beba35f63bea647f9eeaec33f81728c4e9ef6f",
+      "size": 7787
+    },
+    {
+      "path": "backend/storage/chunks/b49af1a7-1c4b-4de8-a7bc-d0fb4b17b7ce.json",
+      "type": "blob",
+      "sha": "427e0c3242318d321a62516b0c7d3b4c9a202aa9",
+      "size": 9294
+    },
+    {
+      "path": "backend/storage/chunks/c649280f-a893-4d4c-8de7-524e0d018075.json",
+      "type": "blob",
+      "sha": "0042633a65e3f4eb4112136b391927b4bb0a4824",
+      "size": 6364
+    },
+    {
+      "path": "backend/storage/chunks/c6cfa784-a202-4582-b06d-9246c108efee.json",
+      "type": "blob",
+      "sha": "0f0b1e128fb54bb5cd9d2e928319485cd2270eb3",
+      "size": 19745
+    },
+    {
+      "path": "backend/storage/chunks/c735815c-6477-4758-a1aa-8443036e0719.json",
+      "type": "blob",
+      "sha": "250a6a06c9965e1098e3273a597a8e0e3ba6499c",
+      "size": 5841
+    },
+    {
+      "path": "backend/storage/chunks/d89e9934-b7a9-4e76-af0d-bc591cec1412.json",
+      "type": "blob",
+      "sha": "4ed519c486ed0951d0a043a83383a20ae2449ff4",
+      "size": 962
+    },
+    {
+      "path": "backend/storage/chunks/d9fb36b0-b219-44f9-83cc-dd1053ba0989.json",
+      "type": "blob",
+      "sha": "b13555950e767b27bfb987e831c9f5877306a847",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/ddb726db-acb2-4019-89a3-48381b989f70.json",
+      "type": "blob",
+      "sha": "f02c78aa542e8080d25d51445fd42f98eab51fb0",
+      "size": 2530
+    },
+    {
+      "path": "backend/storage/chunks/df3c96b0-7aee-41b2-9031-76c30d4b7c15.json",
+      "type": "blob",
+      "sha": "4b6fb81f0cb7c630ab68978040c28d7c05e45385",
+      "size": 110
+    },
+    {
+      "path": "backend/storage/chunks/df981e2c-a348-4de8-8e64-38665a1e7f86.json",
+      "type": "blob",
+      "sha": "a73aa9d236628ab71d94c137422b1ffed195230c",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/e8331997-a007-41e1-9046-f4b8ab4bedee.json",
+      "type": "blob",
+      "sha": "dd9c966a99dfe0a714acf9c7985fea675dbf687d",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/ee3fd5aa-82b2-466a-830e-32ace84c0654.json",
+      "type": "blob",
+      "sha": "974a55f5e156852a8b614bc55869dc0bc8797a61",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/f0ef69d3-afcf-4452-8ae9-ea31dd20d02c.json",
+      "type": "blob",
+      "sha": "ff8f32270cf538c2921377867cb7f738a6cd36d2",
+      "size": 2248
+    },
+    {
+      "path": "backend/storage/chunks/f211e65c-17c0-4930-8987-ea863e15eb0a.json",
+      "type": "blob",
+      "sha": "8e6b574f3052a2aa07063ac09c4405466a796990",
+      "size": 3122
+    },
+    {
+      "path": "backend/storage/chunks/f23fb76d-9311-4255-a106-a841480bf257.json",
+      "type": "blob",
+      "sha": "41a16ba30cea86fb5def3cd4e80fdaff559203ff",
+      "size": 1554
+    },
+    {
+      "path": "backend/storage/chunks/f6157b40-df0b-4a66-8bbe-0e6ad053bdf5.json",
+      "type": "blob",
+      "sha": "b7e986c580b4afa3df096e0e29d96594f7de70ea",
+      "size": 636
+    },
+    {
+      "path": "backend/storage/chunks/f7646f55-bfb9-421b-b428-8545aa5c43f4.json",
+      "type": "blob",
+      "sha": "bb64eb8618be6d718c1f1a86e831956afb04cd90",
+      "size": 18142
+    },
+    {
+      "path": "backend/storage/chunks/fea21668-27f6-4d1a-bdf9-4731f6c9ff6b.json",
+      "type": "blob",
+      "sha": "a554699a3552fa54252b780189c9104f5628d5e4",
+      "size": 24784
+    },
+    {
+      "path": "backend/storage/indexes/0a71c64a-6a76-45cf-bb05-1ac9f5a6be3d.index",
+      "type": "blob",
+      "sha": "d029fe62fcb3d81dfa3f91fa611daadb4a8a95e6",
+      "size": 6189
+    },
+    {
+      "path": "backend/storage/indexes/0e14b197-b01f-4774-93e9-2011cda480c2.index",
+      "type": "blob",
+      "sha": "bf11998092730babdc9ee3c66f43bfe2b2bc7717",
+      "size": 116781
+    },
+    {
+      "path": "backend/storage/indexes/0e503a31-72d8-418c-bc54-c669901ba1d7.index",
+      "type": "blob",
+      "sha": "9b2cbd20291250d7aac130c4ca986fc0bfd0ddc2",
+      "size": 12333
+    },
+    {
+      "path": "backend/storage/indexes/0ea612a7-b15c-4971-b92f-fccb66339151.index",
+      "type": "blob",
+      "sha": "ff24450163f73194d213b7273ad2aa5c9248fdfb",
+      "size": 116781
+    },
+    {
+      "path": "backend/storage/indexes/1cb1db4d-e2cb-4423-85b0-15a4bad254db.index",
+      "type": "blob",
+      "sha": "921d98de322627044e27da2ac67f956a2248a68f",
+      "size": 6189
+    },
+    {
+      "path": "backend/storage/indexes/21fce2fa-8749-47a8-aec4-0b52741dea34.index",
+      "type": "blob",
+      "sha": "97afec8a2df8376e65bba380f34275da68945d2a",
+      "size": 227373
+    },
+    {
+      "path": "backend/storage/indexes/256d3ae5-acb9-444e-a8cb-c35ec0d34f86.index",
+      "type": "blob",
+      "sha": "a4522a76298943a700c1280a0f059d7a38a8bc30",
+      "size": 79917
+    },
+    {
+      "path": "backend/storage/indexes/2603de03-4a8f-4a42-896c-78762a891fa7.index",
+      "type": "blob",
+      "sha": "8e16e6ef285f2641511d1fa08bc4eb1af6ed5aa6",
+      "size": 24621
+    },
+    {
+      "path": "backend/storage/indexes/269ccab2-2429-4dfd-acb3-dacdc69323d6.index",
+      "type": "blob",
+      "sha": "9b61fe5c3b7bf52460727f4eb70e11f8a55b987f",
+      "size": 98349
+    },
+    {
+      "path": "backend/storage/indexes/2b36cac0-874b-4603-8a61-59c77360374a.index",
+      "type": "blob",
+      "sha": "f7254f97e7c4de420b2905244f4a381c2354dbda",
+      "size": 67629
+    },
+    {
+      "path": "backend/storage/indexes/2d44605c-2c76-468e-a96e-0a00dafe98ec.index",
+      "type": "blob",
+      "sha": "c30b388b82e91f0bc51492015106d76a102a372d",
+      "size": 67629
+    },
+    {
+      "path": "backend/storage/indexes/2dfbfab1-63b8-45e4-b333-8ee46a002721.index",
+      "type": "blob",
+      "sha": "48b58bc7875134d45a78d87a840c6647ed41a2e4",
+      "size": 190509
+    },
+    {
+      "path": "backend/storage/indexes/320277f1-26b8-4a89-8568-417c1e5bad71.index",
+      "type": "blob",
+      "sha": "3c9b60101f6b8666fa27ed285133567abd69d6d3",
+      "size": 6189
+    },
+    {
+      "path": "backend/storage/indexes/32adfbf6-1a60-4601-9c6b-8410e5ab0ef1.index",
+      "type": "blob",
+      "sha": "828487f4e2d8f9c90a04a2959d51ab7dfbac13a0",
+      "size": 116781
+    },
+    {
+      "path": "backend/storage/indexes/37002177-f44d-4f01-af84-b3d920b6811e.index",
+      "type": "blob",
+      "sha": "7ce94647e789910fd7c035fea75f299c7f766af3",
+      "size": 12333
+    },
+    {
+      "path": "backend/storage/indexes/37466679-676b-487d-852a-2b477cc06047.index",
+      "type": "blob",
+      "sha": "364103c84e802297ee51ba199972d622fedb7fff",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/3bf2428f-0012-4662-a5e4-446d0ad1c1ab.index",
+      "type": "blob",
+      "sha": "cab423aedf6ee7367e869d629af9ebade0d01c69",
+      "size": 67629
+    },
+    {
+      "path": "backend/storage/indexes/3f76d0c4-946d-45ab-bf52-75d4035d17a3.index",
+      "type": "blob",
+      "sha": "364103c84e802297ee51ba199972d622fedb7fff",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/4659c134-7726-4f62-8903-9bcda8731ffe.index",
+      "type": "blob",
+      "sha": "d71c187415e4afd9d3fba8b3ad4f902ac4882bf9",
+      "size": 245805
+    },
+    {
+      "path": "backend/storage/indexes/48bf7ca9-d2ef-4bb0-adbd-cd581395f06e.index",
+      "type": "blob",
+      "sha": "b6d3c60a1ab48d2933a2831a75b345929502032f",
+      "size": 98349
+    },
+    {
+      "path": "backend/storage/indexes/508fa323-6f80-42fd-9789-a21621a2cd73.index",
+      "type": "blob",
+      "sha": "8e16e6ef285f2641511d1fa08bc4eb1af6ed5aa6",
+      "size": 24621
+    },
+    {
+      "path": "backend/storage/indexes/5757b23c-6e46-43ca-b12e-06bc36e94d6b.index",
+      "type": "blob",
+      "sha": "a620bcc0ca17478a00d48aaa941feb8facac1487",
+      "size": 190509
+    },
+    {
+      "path": "backend/storage/indexes/57cf52c1-32f9-4b88-bab3-cc6b91ce39fd.index",
+      "type": "blob",
+      "sha": "db0db9d93a472ddc6d11c7f1a6e8c2294514d7fc",
+      "size": 67629
+    },
+    {
+      "path": "backend/storage/indexes/5b62bb29-b595-4546-a1a1-5f373a1d6309.index",
+      "type": "blob",
+      "sha": "61fa4e724b2ee479487f9cba73f9f6b94d28046f",
+      "size": 24621
+    },
+    {
+      "path": "backend/storage/indexes/600d5836-9b34-445b-b2d4-041bc2f85db7.index",
+      "type": "blob",
+      "sha": "8e77126572149511359c5f9daa428b2c5a3eccff",
+      "size": 104493
+    },
+    {
+      "path": "backend/storage/indexes/6ed7bf56-6c64-4183-9f92-9cb63242018c.index",
+      "type": "blob",
+      "sha": "3c056f50f94bb6e4cbee6547ff5e08605a3dedff",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/7c1a2409-2134-44e0-b821-ac93a3743d4a.index",
+      "type": "blob",
+      "sha": "1e92736f57ac2a867372de809cfb95faa4c7c004",
+      "size": 30765
+    },
+    {
+      "path": "backend/storage/indexes/7dabd56e-e351-40c2-b50e-f10293ffca2b.index",
+      "type": "blob",
+      "sha": "6d5b833351cee68266f5f8f94acc913c87c89186",
+      "size": 104493
+    },
+    {
+      "path": "backend/storage/indexes/81d8d2c3-a4fe-4ce8-8a32-77be22282608.index",
+      "type": "blob",
+      "sha": "321c534f46761af03416fab62ce08f8f42aa515e",
+      "size": 227373
+    },
+    {
+      "path": "backend/storage/indexes/829c9baf-c429-4fa6-9e1b-d69a3598da32.index",
+      "type": "blob",
+      "sha": "bd69ea11039ccca2ae6d7e34dd920f68e7e81de2",
+      "size": 104493
+    },
+    {
+      "path": "backend/storage/indexes/87799d86-d17e-408c-9988-05f9dd89463a.index",
+      "type": "blob",
+      "sha": "9b2cbd20291250d7aac130c4ca986fc0bfd0ddc2",
+      "size": 12333
+    },
+    {
+      "path": "backend/storage/indexes/a18662a3-43ab-420a-ac15-7ccec4a1d9ad.index",
+      "type": "blob",
+      "sha": "9b2cbd20291250d7aac130c4ca986fc0bfd0ddc2",
+      "size": 12333
+    },
+    {
+      "path": "backend/storage/indexes/a61b6848-8562-42fb-8b9d-8dabe9c00a89.index",
+      "type": "blob",
+      "sha": "04cc0a90fe9230248561943c00ca093e2bc05899",
+      "size": 30765
+    },
+    {
+      "path": "backend/storage/indexes/ab5a93f9-f5f1-4767-af66-8550f8e0cebd.index",
+      "type": "blob",
+      "sha": "1065520ba148e0ccdd2857a1835bd8c436e799ff",
+      "size": 172077
+    },
+    {
+      "path": "backend/storage/indexes/b02d6282-5d35-4fc6-8731-24fbe90fe2b5.index",
+      "type": "blob",
+      "sha": "f6c7d1c6485aadcfe11c67c3f956da478b813c5e",
+      "size": 79917
+    },
+    {
+      "path": "backend/storage/indexes/b49af1a7-1c4b-4de8-a7bc-d0fb4b17b7ce.index",
+      "type": "blob",
+      "sha": "673e0b5e1a4a43fa60e124653c0281a67c97a605",
+      "size": 98349
+    },
+    {
+      "path": "backend/storage/indexes/c649280f-a893-4d4c-8de7-524e0d018075.index",
+      "type": "blob",
+      "sha": "c30b388b82e91f0bc51492015106d76a102a372d",
+      "size": 67629
+    },
+    {
+      "path": "backend/storage/indexes/c6cfa784-a202-4582-b06d-9246c108efee.index",
+      "type": "blob",
+      "sha": "99ff0f467955889ebd9b08a1f73ca2c8eebce957",
+      "size": 190509
+    },
+    {
+      "path": "backend/storage/indexes/c735815c-6477-4758-a1aa-8443036e0719.index",
+      "type": "blob",
+      "sha": "d9276b2b7bdb86b2b3a681dfcdb9e6dfb13d7713",
+      "size": 61485
+    },
+    {
+      "path": "backend/storage/indexes/d89e9934-b7a9-4e76-af0d-bc591cec1412.index",
+      "type": "blob",
+      "sha": "648b4dc7022375784b4976e4badd7726b18718d5",
+      "size": 12333
+    },
+    {
+      "path": "backend/storage/indexes/d9fb36b0-b219-44f9-83cc-dd1053ba0989.index",
+      "type": "blob",
+      "sha": "364103c84e802297ee51ba199972d622fedb7fff",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/ddb726db-acb2-4019-89a3-48381b989f70.index",
+      "type": "blob",
+      "sha": "04cc0a90fe9230248561943c00ca093e2bc05899",
+      "size": 30765
+    },
+    {
+      "path": "backend/storage/indexes/df3c96b0-7aee-41b2-9031-76c30d4b7c15.index",
+      "type": "blob",
+      "sha": "3c9b60101f6b8666fa27ed285133567abd69d6d3",
+      "size": 6189
+    },
+    {
+      "path": "backend/storage/indexes/df981e2c-a348-4de8-8e64-38665a1e7f86.index",
+      "type": "blob",
+      "sha": "364103c84e802297ee51ba199972d622fedb7fff",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/e8331997-a007-41e1-9046-f4b8ab4bedee.index",
+      "type": "blob",
+      "sha": "364103c84e802297ee51ba199972d622fedb7fff",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/ee3fd5aa-82b2-466a-830e-32ace84c0654.index",
+      "type": "blob",
+      "sha": "364103c84e802297ee51ba199972d622fedb7fff",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/f0ef69d3-afcf-4452-8ae9-ea31dd20d02c.index",
+      "type": "blob",
+      "sha": "8e16e6ef285f2641511d1fa08bc4eb1af6ed5aa6",
+      "size": 24621
+    },
+    {
+      "path": "backend/storage/indexes/f211e65c-17c0-4930-8987-ea863e15eb0a.index",
+      "type": "blob",
+      "sha": "cfb3e766455b22082349367a80409cf426b392e0",
+      "size": 36909
+    },
+    {
+      "path": "backend/storage/indexes/f23fb76d-9311-4255-a106-a841480bf257.index",
+      "type": "blob",
+      "sha": "680409b2707d152b2458c9f1242001b3c6906b59",
+      "size": 18477
+    },
+    {
+      "path": "backend/storage/indexes/f6157b40-df0b-4a66-8bbe-0e6ad053bdf5.index",
+      "type": "blob",
+      "sha": "efb2905b95b4a41d3c5a38e1d510ebf54bd6c850",
+      "size": 12333
+    },
+    {
+      "path": "backend/storage/indexes/f7646f55-bfb9-421b-b428-8545aa5c43f4.index",
+      "type": "blob",
+      "sha": "4148a8acb14bb9296d4cf01bb6a2392f96b55e75",
+      "size": 190509
+    },
+    {
+      "path": "backend/storage/indexes/fea21668-27f6-4d1a-bdf9-4731f6c9ff6b.index",
+      "type": "blob",
+      "sha": "2bb9881e7d82fd2560f59d8adae1fc731624e9f1",
+      "size": 245805
+    },
+    {
+      "path": "backend/storage/metadata.json",
+      "type": "blob",
+      "sha": "5ea4ca2c215452416d236b1b870aae961824e871",
+      "size": 3269
+    },
+    {
+      "path": "backend/tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "backend/tests/test_chunking.py",
+      "type": "blob",
+      "sha": "87a60033932c2bbc8bd4dd9ded0a7698f1bf21ea",
+      "size": 1008
+    },
+    {
+      "path": "backend/tests/test_context.py",
+      "type": "blob",
+      "sha": "00cecde64a88c5f6a0de636d7a0bbfc3bed83d8c",
+      "size": 1435
+    },
+    {
+      "path": "backend/tests/test_embedding.py",
+      "type": "blob",
+      "sha": "4990d6862151dd82cde7c57e80bdc04d381d44c9",
+      "size": 2256
+    },
+    {
+      "path": "backend/tests/test_query_classifier.py",
+      "type": "blob",
+      "sha": "0ee22121d46ca442d0bfd3d436b87847738009bd",
+      "size": 1383
+    },
+    {
+      "path": "backend/tests/test_reranking.py",
+      "type": "blob",
+      "sha": "b1c5e0c4a1aa8823d69e6c75bef09b9a9221a627",
+      "size": 1362
+    },
+    {
+      "path": "backend/tests/test_retrieval.py",
+      "type": "blob",
+      "sha": "02d6f87cadf6aa8633ae3cf22c153cac89db40b1",
+      "size": 2127
+    },
+    {
+      "path": "evaluate.py",
+      "type": "blob",
+      "sha": "079403d60468a30010b0963ddac2d6ade3c2e253",
+      "size": 9091
+    },
+    {
+      "path": "frontend/.env.production",
+      "type": "blob",
+      "sha": "e4bce6cc5ab230bca965836f3c5a6c6327fea683",
+      "size": 50
+    },
+    {
+      "path": "frontend/.gitignore",
+      "type": "blob",
+      "sha": "9aa72d28d1033523ab9c5d2a884fc56a185d35c5",
+      "size": 377
+    },
+    {
+      "path": "frontend/README.md",
+      "type": "blob",
+      "sha": "70347aa81c3cba1e9e7e7f3b1a300e8eab1976fa",
+      "size": 3658
+    },
+    {
+      "path": "frontend/index.html",
+      "type": "blob",
+      "sha": "033da8fd95ca04664c35451619bc63162c98fbdd",
+      "size": 584
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "type": "blob",
+      "sha": "46478088b7558d04758f4a92a0bb55a6de44b6f9",
+      "size": 103973
+    },
+    {
+      "path": "frontend/package.json",
+      "type": "blob",
+      "sha": "f37d7e31af11a9a0bd78af5af69fe5bc39d2e982",
+      "size": 450
+    },
+    {
+      "path": "frontend/src/App.css",
+      "type": "blob",
+      "sha": "a694db269c66332431783ba7b30099241d067fcf",
+      "size": 405
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "type": "blob",
+      "sha": "18afa3d30e9893bef3f87c27e5bbf2e572ad7ce8",
+      "size": 8327
+    },
+    {
+      "path": "frontend/src/components/AuthModal.css",
+      "type": "blob",
+      "sha": "9d3260af2592fd6fa3c6504f476f124d13b8c32a",
+      "size": 5210
+    },
+    {
+      "path": "frontend/src/components/AuthModal.jsx",
+      "type": "blob",
+      "sha": "8eb643f4713525cb34f31bb1b6394a2fd51a0793",
+      "size": 6991
+    },
+    {
+      "path": "frontend/src/components/Background.css",
+      "type": "blob",
+      "sha": "226ab30e965d897b0fa35fd007913a38bc75e119",
+      "size": 1337
+    },
+    {
+      "path": "frontend/src/components/Background.jsx",
+      "type": "blob",
+      "sha": "a01dd3ce179460ea31f2f73d7f54bcbd2295c935",
+      "size": 914
+    },
+    {
+      "path": "frontend/src/components/ChatPanel.css",
+      "type": "blob",
+      "sha": "8a106ee0c3c0a444d298db54f98ffd35f968e390",
+      "size": 8698
+    },
+    {
+      "path": "frontend/src/components/ChatPanel.jsx",
+      "type": "blob",
+      "sha": "b3d436bc926330945dfe497d2f886d16acb42d1a",
+      "size": 10754
+    },
+    {
+      "path": "frontend/src/components/ComparePanel.css",
+      "type": "blob",
+      "sha": "627691a3f3478e3c45012c0402adfaa358105c03",
+      "size": 7228
+    },
+    {
+      "path": "frontend/src/components/ComparePanel.jsx",
+      "type": "blob",
+      "sha": "d9b585c789ff2a5d9613007edb09839bbfe12771",
+      "size": 8612
+    },
+    {
+      "path": "frontend/src/components/ExplainPanel.css",
+      "type": "blob",
+      "sha": "5fbb238b365b72919e42cd11e407256cdabe096c",
+      "size": 5214
+    },
+    {
+      "path": "frontend/src/components/ExplainPanel.jsx",
+      "type": "blob",
+      "sha": "41f7a523940e6c00966f68550bef4295e9291d00",
+      "size": 5623
+    },
+    {
+      "path": "frontend/src/components/FeatureBar.css",
+      "type": "blob",
+      "sha": "f36b9d2656c84c9e7df36c6b357901a45cc19be1",
+      "size": 878
+    },
+    {
+      "path": "frontend/src/components/FeatureBar.jsx",
+      "type": "blob",
+      "sha": "5ffffec93f7a244d70dfd0867be14b79d4a1324e",
+      "size": 946
+    },
+    {
+      "path": "frontend/src/components/LandingPage.css",
+      "type": "blob",
+      "sha": "03bc30ceba976b7a80ec0bd12bda95ab50171b35",
+      "size": 2424
+    },
+    {
+      "path": "frontend/src/components/LandingPage.jsx",
+      "type": "blob",
+      "sha": "4bc89a1a71c44af5078ff736adf01d46419faaca",
+      "size": 2097
+    },
+    {
+      "path": "frontend/src/components/ProfilePanel.css",
+      "type": "blob",
+      "sha": "2673978f840f9fa8f952b7bb7dda47b3b082f600",
+      "size": 8082
+    },
+    {
+      "path": "frontend/src/components/ProfilePanel.jsx",
+      "type": "blob",
+      "sha": "27ebb351cc0ef979666fbfa12db237aa286bad7a",
+      "size": 10927
+    },
+    {
+      "path": "frontend/src/components/ReportPanel.css",
+      "type": "blob",
+      "sha": "ac644acbad248cd367550b0b97eeb82c11c7fa2b",
+      "size": 6995
+    },
+    {
+      "path": "frontend/src/components/ReportPanel.jsx",
+      "type": "blob",
+      "sha": "387ee4364ffea08e2a8ac24e8c48a3175ef13fa7",
+      "size": 8078
+    },
+    {
+      "path": "frontend/src/components/Sidebar.css",
+      "type": "blob",
+      "sha": "eca86439908c18b4141a1b2d6b5a3ad85f5a70a1",
+      "size": 4538
+    },
+    {
+      "path": "frontend/src/components/Sidebar.jsx",
+      "type": "blob",
+      "sha": "561366a4ddd43b8ccc4a2d11566adc27cd606908",
+      "size": 6864
+    },
+    {
+      "path": "frontend/src/components/SourcesPanel.css",
+      "type": "blob",
+      "sha": "58243142529b6575ab0482092d8b6f359799d73f",
+      "size": 2314
+    },
+    {
+      "path": "frontend/src/components/SourcesPanel.jsx",
+      "type": "blob",
+      "sha": "30710576b3a11d3b82d6e4ed88b13a9ff2ff37ef",
+      "size": 2551
+    },
+    {
+      "path": "frontend/src/index.css",
+      "type": "blob",
+      "sha": "cf8eebb555b9b6363eda662076e5e6a7ef2f79d9",
+      "size": 1903
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "type": "blob",
+      "sha": "5cc599199a209194402afe8d3ae5ca1e39bc427c",
+      "size": 231
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "type": "blob",
+      "sha": "58a59d6251a5d5f357d3b3c0123bc203bacc565b",
+      "size": 264
+    },
+    {
+      "path": "future_features.txt",
+      "type": "blob",
+      "sha": "58f515a2b750ef069e26c350f07c1dbbb485f593",
+      "size": 3224
+    }
+  ]
+}

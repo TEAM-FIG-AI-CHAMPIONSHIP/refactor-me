@@ -1,0 +1,446 @@
+[
+  {
+    "article_id": "012b6229c8e06378",
+    "engineering_focus": "kt cloud PLATFORM IAM, 계정 관리를 넘어 정교한 보안 거버넌스로를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다."
+  },
+  {
+    "article_id": "025b2f4c1ab47be1",
+    "engineering_focus": "개발자가 인프라 세부 작업보다 제품 개발에 집중하도록 셀프서비스·표준화·자동화를 제공하는 플랫폼 엔지니어링의 역할과 내부 플랫폼 설계 방향을 다룬다."
+  },
+  {
+    "article_id": "062171146a482bc4",
+    "engineering_focus": "중단 없는 운영을 위한 클라우드를 주제로 한 웨비나의 주요 세션과 발표 내용을 소개하며 관련 인프라·운영 기술의 핵심 쟁점을 안내한다."
+  },
+  {
+    "article_id": "068fde7df703e75e",
+    "engineering_focus": "케클s피드 12월호｜기술의 변화, 실행으로 이어지다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "07c337c6712bdda1",
+    "engineering_focus": "피지컬 AI 확산으로 GPU 연산과 실시간 데이터 처리가 늘면서 요구되는 고밀도 전력·냉각·네트워크 중심 AIDC 인프라 변화를 전망한다."
+  },
+  {
+    "article_id": "088824c40ffe0288",
+    "engineering_focus": "해상 공간·해수 냉각·전력 조달을 활용하는 Floating Data Center의 구조와 장점을 살펴보고 부식·접속성·운영·규제 등 실현 과제를 분석한다."
+  },
+  {
+    "article_id": "0910765c6867fff6",
+    "engineering_focus": "육종·작물 생육·질병 탐지 등 농업 문제에 머신러닝과 스펙트럴 이미징을 적용해 관찰과 의사결정을 데이터 기반으로 전환하는 사례를 분석한다."
+  },
+  {
+    "article_id": "0ad252dbac93377d",
+    "engineering_focus": "애플리케이션을 특정 인프라에 종속시키지 않기 위해 컨테이너와 Kubernetes 기반 실행 환경을 표준화하고 배포·운영 이식성을 높이는 방법을 설명한다."
+  },
+  {
+    "article_id": "0f0f42daacfcfa76",
+    "engineering_focus": "케클s피드 8월호｜개발부터 운영까지, 일하는 방식을 재설계하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "0f353d19155aa2e3",
+    "engineering_focus": "Cloud Native 환경에서 장애가 다른 구성요소로 확산되지 않도록 장애 도메인을 정의하고 컴퓨트·네트워크·스토리지·애플리케이션 계층의 격리와 이중화를 설계하는 방법을 다룬다."
+  },
+  {
+    "article_id": "108294394ed0362d",
+    "engineering_focus": "LLM 추론 비용과 지연을 줄이기 위해 가중치·활성값 양자화, KV Cache 최적화와 전용 추론 칩이 메모리 대역폭·연산량을 줄이는 방식을 설명한다."
+  },
+  {
+    "article_id": "10d9e05e61c92240",
+    "engineering_focus": "OpenStack의 IaaS 자원 관리와 Kubernetes의 Cloud Native 운영 모델을 통합해 인프라와 플랫폼을 하나의 자동화 체계로 제공하는 NEXT 플랫폼 아키텍처를 설명한다."
+  },
+  {
+    "article_id": "138580d0d0c4efd7",
+    "engineering_focus": "GitOps 환경의 시크릿 노출 문제를 해결하기 위해 HashiCorp Vault를 중앙 저장소로 두고 External Secrets Operator와 CSI Provider를 통한 시크릿 전달 전략을 비교·적용한다."
+  },
+  {
+    "article_id": "1966041b2446f656",
+    "engineering_focus": "반복 개발·운영 업무를 줄이기 위해 AI Dev Agent가 코드와 도구를 사용해 작업을 분해·실행하도록 구성하고 실제 업무 자동화 가능성을 검증한 사례다."
+  },
+  {
+    "article_id": "19ccd5ae75efd448",
+    "engineering_focus": "대규모 Kubernetes 클러스터를 중단 없이 업그레이드·관리하기 위해 Chkk 기반 사전 호환성 분석과 변경 위험 관리, 단계적 클러스터 진화 방식을 다룬다."
+  },
+  {
+    "article_id": "19fc84e670de1246",
+    "engineering_focus": "무인 데이터센터에서 정전·전원 복구 후 냉동기가 자동으로 정상 재기동되지 않으면 IT 장비 냉각이 중단될 수 있는 문제를 자동 재시작 로직과 설비 인터록 관점에서 분석한다."
+  },
+  {
+    "article_id": "1fbe75cda20535b9",
+    "engineering_focus": "NVIDIA H200 GPU로 AI Train 인프라를 업그레이드한 뒤 학습·추론 워크로드에서 처리량, 메모리와 실행시간을 실측해 성능 향상을 검증한 사례다."
+  },
+  {
+    "article_id": "26ce9a97e0b684f8",
+    "engineering_focus": "RAG 검색 정확도와 문맥 보존을 개선하기 위해 고정 길이·문장·의미 기반 청킹과 overlap·메타데이터 설계를 비교하고 최적화 기준을 설명한다."
+  },
+  {
+    "article_id": "27bf3f806ae404f4",
+    "engineering_focus": "AI 인프라의 대규모 전력전자 부하로 역률과 무효전력 문제가 커질 때 전압 안정성과 설비 용량에 미치는 영향을 분석하고 보상·모니터링 필요성을 다룬다."
+  },
+  {
+    "article_id": "29351cf95c163245",
+    "engineering_focus": "재해 범위와 RTO·RPO 요구에 따라 Multi-AZ와 Multi-Region을 구분해 적용하고 백업·복제·전환 구조를 설계하는 DR 전략을 정리한다."
+  },
+  {
+    "article_id": "2b7e3ef87391c43e",
+    "engineering_focus": "RAG 답변 품질을 높이기 위해 TopK 조정, Re-ranking, 중복·구버전 제거와 질문 기반 압축으로 LLM에 전달되는 컨텍스트를 선별·구조화하는 방법을 다룬다."
+  },
+  {
+    "article_id": "2e01715c3bf6ada1",
+    "engineering_focus": "상용전원 상실 순간부터 UPS와 비상발전기가 부하를 끊김 없이 인계해야 하는 데이터센터 전원 절체 과정을 시간 축으로 분석하고 운영 대책을 설명한다."
+  },
+  {
+    "article_id": "328cc1ed6c8c58b9",
+    "engineering_focus": "단일 가용 영역 장애에도 서비스를 지속하기 위해 리소스를 여러 AZ에 분산하고 장애 전환과 데이터·네트워크 구성을 함께 고려하는 Multi-AZ 설계와 운영 경험을 다룬다."
+  },
+  {
+    "article_id": "371a5ba10b2cbf86",
+    "engineering_focus": "AI 서비스를 안정적으로 운영·확장하기 위한 AIDC, Cloud Platform, AI Factory, DR, 보안, 네트워크와 데이터 플랫폼의 구축·운영 사례를 다루는 기술 행사 내용을 소개한다."
+  },
+  {
+    "article_id": "4100281dcc7410d4",
+    "engineering_focus": "데이터센터 UPS 배터리의 화학 구조와 충·방전 특성을 설명하고 열폭주·화재 위험을 줄이기 위한 감시·분리·소화·운영 기준을 다룬다."
+  },
+  {
+    "article_id": "41b1dd698b4629b1",
+    "engineering_focus": "생성형 AI가 대중·기업 도구로 빠르게 보급되면서 모델 성능보다 접근성·비용·통합성과 실제 사용 경험이 산업 표준을 바꾸는 흐름을 분석한다."
+  },
+  {
+    "article_id": "45d0f2654a7318f2",
+    "engineering_focus": "데이터 주권과 글로벌 클라우드 활용을 동시에 만족시키기 위해 국내 클라우드와 Azure를 결합하는 하이브리드·소버린 클라우드 전략을 설명한다."
+  },
+  {
+    "article_id": "46613e64497316b7",
+    "engineering_focus": "데이터센터 자산 전쟁 : 투자 자본이 몰리는 AI 인프라의 현재와 미래를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+  },
+  {
+    "article_id": "4726421dbc709797",
+    "engineering_focus": "코드에서 근육으로: 피지컬 AI와 데이터센터 인프라를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+  },
+  {
+    "article_id": "4960fffadcbde254",
+    "engineering_focus": "Kubernetes Ingress API의 표현력과 확장성 한계를 분석하고 역할 분리·확장 가능한 라우팅 모델을 제공하는 Gateway API로의 전환 방향을 설명한다."
+  },
+  {
+    "article_id": "4b25bddbca292c23",
+    "engineering_focus": "대규모 GPU 클러스터에서 하드웨어 장애와 성능 저하를 정상 운영 조건으로 보고 Kubernetes 기반 Fleet Lifecycle 자동화, 텔레메트리, 스케줄링과 장애 격리로 Fault Tolerance를 확보하는 방법을 다룬다."
+  },
+  {
+    "article_id": "4de8370a5453da70",
+    "engineering_focus": "케클s피드 2월호｜AI 시대, 실행력이 경쟁력입니다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "581f0f8ee6ef6aad",
+    "engineering_focus": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결해 설명한다."
+  },
+  {
+    "article_id": "5a0bff44ec8542f5",
+    "engineering_focus": "고성능 Frontier AI와 AGI 경쟁이 커지면서 안전성·책임·평가·규제 문제가 기술 발전의 핵심 제약이 되는 이유와 거버넌스 과제를 분석한다."
+  },
+  {
+    "article_id": "5a0e082b561cafb1",
+    "engineering_focus": "개발자가 git push만으로 개인 OpenStack 샌드박스 이미지를 갱신할 수 있도록 이미지 빌드·배포 파이프라인을 자동화한 사내 개발환경 실험을 다룬다."
+  },
+  {
+    "article_id": "5a19b89371676e1a",
+    "engineering_focus": "#2 아시아 클라우드 허브, Tokyo 데이터센터 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다."
+  },
+  {
+    "article_id": "5a4313b2a1464bdd",
+    "engineering_focus": "GitOps에서 시크릿이 코드 저장소에 노출되는 위험을 줄이기 위해 HashiCorp Vault를 중심으로 시크릿 저장·주입·회전 체계를 분리하는 도입 전략을 다룬다."
+  },
+  {
+    "article_id": "5c79c2f7f79e85ec",
+    "engineering_focus": "국내 유일, AI 시대의 데이터센터를 실증하다를 주제로 한 웨비나의 주요 세션과 발표 내용을 소개하며 관련 인프라·운영 기술의 핵심 쟁점을 안내한다."
+  },
+  {
+    "article_id": "5cf5c7f0cde0eaa6",
+    "engineering_focus": "OpenStack과 Kubernetes를 결합해 Cloud Native CSP를 구축한 실제 아키텍처와 운영 경험을 OpenInfra Summit 세션 중심으로 정리한다."
+  },
+  {
+    "article_id": "6025e802b52ec2d7",
+    "engineering_focus": "Argo CD 중심 GitOps 배포를 FluxCD HelmRelease 구조로 전환하면서 소스·릴리스 선언, 의존성, 값 관리와 운영 절차를 재구성하는 방법을 다룬다."
+  },
+  {
+    "article_id": "64adfbf9d964449c",
+    "engineering_focus": "RAG의 초기 검색 결과에서 관련 없는 문서를 줄이고 정답 근거를 상위에 배치하기 위해 하이브리드 검색·후보 확장·Re-ranking 등 Retrieval Optimization 기법을 다룬다."
+  },
+  {
+    "article_id": "66f5ff9ce743187a",
+    "engineering_focus": "AI 데이터센터의 냉각수 사용량을 줄이기 위해 WUE를 지표로 관리하고 전기산화 기반 하이브리드 수처리로 농축배수·스케일·미생물 문제를 제어하는 접근을 다룬다."
+  },
+  {
+    "article_id": "67f93a982198fd6d",
+    "engineering_focus": "#5 - AI가 클라우드를 운영하려면, 데이터부터 이해해야 합니다를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다."
+  },
+  {
+    "article_id": "6ad6afb00ba0c517",
+    "engineering_focus": "케클s피드 1월호｜AI는 이미 도입됐습니다. 관건은 운영입니다.에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "6b62846b7b54c65a",
+    "engineering_focus": "고밀도 GPU 발열을 처리하기 위해 리퀴드 쿨링을 실제 데이터센터에 적용·상용화하면서 냉각 효율과 운영 구조를 검증한 사례를 소개한다."
+  },
+  {
+    "article_id": "6d2c736813e72fc1",
+    "engineering_focus": "글로벌 엣지에서 웹·API·봇 트래픽을 통합 식별·제어해 공격 표면을 줄이고 애플리케이션 보안을 강화하는 CDN 기반 방어 구조를 다룬다."
+  },
+  {
+    "article_id": "7185fa9efe0aa451",
+    "engineering_focus": "물리 서버를 재프로비저닝하지 않고 Kubernetes 버전만 갱신하기 위해 Cluster API 기반 In-place Upgrade 절차와 상태 전환·복구 가능성을 검증한 사례다."
+  },
+  {
+    "article_id": "720251946af1a32d",
+    "engineering_focus": "케클s피드 5월호｜안정적인 클라우드를 만드는 핵심 아키텍처에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "77f1c0ed02c8177b",
+    "engineering_focus": "2026 상반기 트렌드 결산: AI 활용부터 인프라 전환까지를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+  },
+  {
+    "article_id": "7907274137b1db49",
+    "engineering_focus": "AI는 버블인가?를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+  },
+  {
+    "article_id": "7a6c66b1001306de",
+    "engineering_focus": "Cloud Native 환경에서 상태 저장 워크로드의 장애 복구와 데이터 일관성을 확보하기 위해 저장소 복제, 상태 외부화와 일관성 모델을 설계 관점에서 정리한다."
+  },
+  {
+    "article_id": "7dd0d6db97e12ab9",
+    "engineering_focus": "상용 스토리지 의존성과 비용을 줄이면서 확장성·복원력을 확보하기 위해 Ceph 기반 분산 스토리지를 구축·검증하고 운영 체계를 내재화한 사례다."
+  },
+  {
+    "article_id": "7e9cbeebc989715b",
+    "engineering_focus": "#3 글로벌 데이터센터 격전지, Europe 데이터센터 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다."
+  },
+  {
+    "article_id": "8089fd9e32cfc71c",
+    "engineering_focus": "StatefulSet의 immutable 필드 제약 때문에 직접 변경하기 어려운 스토리지 용량을 Non-cascade 방식으로 리소스 연결을 보존하며 갱신해 무중단 확장을 구현하는 방법을 다룬다."
+  },
+  {
+    "article_id": "816b2bf7809e37c6",
+    "engineering_focus": "AI 데이터센터, 이론을 넘어 실증으로 검증하다를 주제로 진행된 웨비나에서 다룬 핵심 설계·운영 관점과 실제 적용 사례를 정리한 후기다."
+  },
+  {
+    "article_id": "87377dbd4021c62b",
+    "engineering_focus": "AI Agent가 실제 업무를 안정적으로 수행하도록 프롬프트만이 아니라 도구, 메모리, 권한, 검증·관측과 실행 환경 전체를 설계하는 Harness Engineering 관점을 설명한다."
+  },
+  {
+    "article_id": "8749e98b95bb45a4",
+    "engineering_focus": "kt cloud VM에서 Claude를 코드 리뷰 파이프라인에 연결해 PR 변경 내용을 자동 분석하고 리뷰 코멘트를 생성·전달하는 자동화 구성을 구현한 사례다."
+  },
+  {
+    "article_id": "87a2b9167df1b61e",
+    "engineering_focus": "여러 운영 시스템에 흩어진 데이터를 공통 플랫폼 Deck으로 통합해 검색·분석·관측의 단절을 줄이고 운영 의사결정에 활용하는 데이터 통합 구조를 다룬다."
+  },
+  {
+    "article_id": "882472ddc65f796e",
+    "engineering_focus": "EU AI Act의 위험 기반 규제 체계를 기준으로 기업이 AI 시스템의 책임·투명성·데이터·운영 통제를 어떻게 거버넌스에 반영할지 정리한다."
+  },
+  {
+    "article_id": "8d3e61f36cb2a444",
+    "engineering_focus": "kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다."
+  },
+  {
+    "article_id": "8d86d7134b6dc2ff",
+    "engineering_focus": "컨테이너 워크로드의 고정 request·limit로 생기는 과잉 할당과 자원 낭비를 줄이기 위해 사용량에 따라 CPU·메모리를 동적으로 조정하는 리소스 최적화 방식을 구현한다."
+  },
+  {
+    "article_id": "8eef0e22f92b4af6",
+    "engineering_focus": "여러 Kubernetes 애플리케이션과 하위 Helm Chart의 버전·의존성·설정 배포를 일관되게 관리하기 위한 Umbrella Helm Chart 설계 전략을 다룬다."
+  },
+  {
+    "article_id": "903a768ca29b8033",
+    "engineering_focus": "수작업 인프라 운영의 일관성·재현성 문제를 줄이기 위해 인프라 구성을 코드로 선언하고 버전 관리·자동화하는 IaC의 원리와 도입 가치를 설명한다."
+  },
+  {
+    "article_id": "90b796eb9870baaf",
+    "engineering_focus": "차단기 트립 없이도 IT 장비가 정지할 수 있는 순시 전압 강하의 원인과 민감도를 분석하고 UPS·전원 품질 관리·설비 설계 관점의 대응 방법을 다룬다."
+  },
+  {
+    "article_id": "91132f6daf925626",
+    "engineering_focus": "OVN 전환 후 테넌트별 North-South 트래픽 과금을 정확히 측정하기 위해 IPFIX와 Goflow2를 내재화하고 IP-Project 매핑·중복 제거·로컬 수집 구조를 설계한 사례다."
+  },
+  {
+    "article_id": "91697590a418d44d",
+    "engineering_focus": "대규모 AI 수요에 대응하기 위해 전국 단위 AIDC 용량을 확장하면서 전력·냉각·네트워크·입지와 운영 표준을 함께 설계하는 데이터센터 전략을 다룬다."
+  },
+  {
+    "article_id": "935b3a9f3a582518",
+    "engineering_focus": "공공 클라우드에서 요구되는 보안·운영·자동화 요구를 수용하기 위한 차세대 Cloud Platform의 공통 운영 기반과 서비스 구조를 소개한다."
+  },
+  {
+    "article_id": "93baf2f6f12eeaae",
+    "engineering_focus": "케클s피드 3월호｜AI 시대, 인프라를 다시 생각하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "95b3d5cad6fe6b01",
+    "engineering_focus": "로컬 AI 개발용 워크스테이션에서 모델 실행·개발 환경·GPU 메모리와 실제 워크로드 성능을 확인해 데이터센터 GPU와 다른 활용 지점을 검증한다."
+  },
+  {
+    "article_id": "99e876d1b1ed98e9",
+    "engineering_focus": "고밀도 AI 서버의 공랭 한계를 극복하기 위해 서버를 절연 냉각유에 직접 담그는 액침냉각의 구조, 열전달 효율, 운영·유지보수 과제를 분석한다."
+  },
+  {
+    "article_id": "99fb525354ad202b",
+    "engineering_focus": "AI GPU 랙의 전력 밀도가 MW급으로 증가하면서 계통 연계, 전력 확보, 냉각과 전력 변환 효율이 데이터센터 확장의 핵심 제약이 되는 이유를 분석한다."
+  },
+  {
+    "article_id": "9b20e6d4c1054585",
+    "engineering_focus": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결해 설명한다."
+  },
+  {
+    "article_id": "9ec92b77e204fed1",
+    "engineering_focus": "AI 데이터센터의 고전력·고밀도 부하를 안정적으로 전달하기 위해 케이블의 허용전류, 전압강하, 발열, 포설·보호 조건을 기준으로 전력 배선 설계를 설명한다."
+  },
+  {
+    "article_id": "a05cf6c907ef25ce",
+    "engineering_focus": "케클s피드 7월호｜AI 데이터센터의 새로운 기준을 말하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "a2d7641e5db5f418",
+    "engineering_focus": "Control Plane의 물리 자원 의존과 수작업 배포를 줄이기 위해 Proxmox 가상화와 Pulumi IaC를 결합해 제어 평면을 반복 가능하게 프로비저닝한 사례다."
+  },
+  {
+    "article_id": "a3d4eeac185bddf3",
+    "engineering_focus": "개발 아키텍처 설계 실무에서 Claude Code를 활용해 요구사항 분석, 설계 대안 검토와 코드 작업을 보조하는 방식과 선택 기준을 다룬다."
+  },
+  {
+    "article_id": "a5ad4d6b61ee20d1",
+    "engineering_focus": "RAG 검색에서 문서를 벡터로 표현하는 임베딩과 ANN 기반 벡터 인덱스의 원리를 설명하고 정확도·속도·메모리 간 트레이드오프를 다룬다."
+  },
+  {
+    "article_id": "a6149b9b9c29c496",
+    "engineering_focus": "AIDC UPS 전원계통에서 단락사고 시 고장전류 특성과 보호협조가 달라지는 문제를 분석하고 차단기·보호장치 선정과 계통 보호 원칙을 정리한다."
+  },
+  {
+    "article_id": "a743241c89914a1c",
+    "engineering_focus": "AI 인프라 전환 가이드를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+  },
+  {
+    "article_id": "af27fbaa99e3186f",
+    "engineering_focus": "케클s피드 6월호｜AI 시대, 인프라 운영 역량이 더 중요해진 이유에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "b186834dad2e9369",
+    "engineering_focus": "기존 클라우드 플랫폼의 구조적 제약을 해결하기 위해 서비스 경계·공통 플랫폼 기능·운영 자동화 관점에서 Cloud Platform을 재설계한 배경과 방향을 다룬다."
+  },
+  {
+    "article_id": "b35ee42112a9b9fa",
+    "engineering_focus": "AI 코딩 도구로 애플리케이션을 개발한 뒤 AI NEXUS와 Firebase 등을 이용해 모델·애플리케이션을 배포하고 서비스화하는 전체 흐름을 다룬다."
+  },
+  {
+    "article_id": "b5413cd82aee4af6",
+    "engineering_focus": "재해복구 도입에서 단순 백업보다 RTO·RPO, 비용, 운영 복잡도와 실제 전환 가능성이 핵심 의사결정 요소가 되는 이유를 분석한다."
+  },
+  {
+    "article_id": "b8ba4e766f711aef",
+    "engineering_focus": "동일한 Python API 워크로드를 FastAPI와 Rust 기반 Robyn으로 구현해 처리량·지연시간과 개발 편의성을 직접 벤치마크하고 프레임워크 성능 차이를 분석한다."
+  },
+  {
+    "article_id": "ba38573cf49b11e3",
+    "engineering_focus": "GPU·UPS·전력전자 장비가 만드는 비선형 부하로 발생하는 고조파가 데이터센터 전력 품질과 설비에 미치는 영향을 분석하고 필터·설계·모니터링 대책을 다룬다."
+  },
+  {
+    "article_id": "bd01e40f787ac2aa",
+    "engineering_focus": "AI 데이터센터의 액체 냉각 확대와 물 사용 증가를 WUE 관점에서 정량화하고 냉각 방식·기후·수처리 조건을 고려해 용수 효율을 관리하는 이유를 설명한다."
+  },
+  {
+    "article_id": "bff75a61c743bb00",
+    "engineering_focus": "데이터센터 IT 장비를 위협하는 전압강하·상승·정전·고조파 등 전력품질 문제를 ITIC 곡선으로 해석하고 설비 보호·모니터링 기준을 설명한다."
+  },
+  {
+    "article_id": "c54ab281e3785212",
+    "engineering_focus": "사내 개인 개발환경 이미지를 실제 운영 가능한 형태로 만들면서 이미지 크기, 패키지·설정 관리, 사용자 경험과 배포 과정에서 마주친 문제와 해결 과정을 다룬다."
+  },
+  {
+    "article_id": "c5928b30114851ee",
+    "engineering_focus": "대용량 VPC 트래픽의 가시성과 보안 감사를 확보하면서 로깅 부하를 줄이기 위해 OVN ACL Flow Sampling과 IPFIX·Goflow2를 이용한 VPC Flow Log 아키텍처를 구현한 사례다."
+  },
+  {
+    "article_id": "c840413105cba3fa",
+    "engineering_focus": "고밀도 AIDC의 전력·냉각·네트워크 기반과 GPUaaS의 자원 제공·스케줄링 모델을 결합해 AI 컴퓨팅 용량을 서비스화하는 구조를 분석한다."
+  },
+  {
+    "article_id": "cb040fb4e43c0940",
+    "engineering_focus": "장애를 견디는 아키텍처, 운영 안정성의 새로운 기준를 주제로 진행된 웨비나에서 다룬 핵심 설계·운영 관점과 실제 적용 사례를 정리한 후기다."
+  },
+  {
+    "article_id": "cbc7a5f1a762f0f8",
+    "engineering_focus": "OpenStack Helm의 수동·절차형 배포를 FluxCD와 Argo CD 기반 GitOps로 전환해 선언형 구성, 변경 이력, 자동 동기화와 운영 책임을 체계화한다."
+  },
+  {
+    "article_id": "ce08b48872302d69",
+    "engineering_focus": "GPU 고밀도 워크로드가 기존 데이터센터와 다른 전력·냉각·네트워크 요구를 만드는 이유를 분석하고 AIDC 운영 모델로 전환할 때 필요한 인프라 변화를 설명한다."
+  },
+  {
+    "article_id": "cef0a9bbbc122bd6",
+    "engineering_focus": "Kubernetes Gateway API에서 라우팅 리소스와 정책 객체를 분리해 타임아웃·재시도·TLS 등 트래픽 동작을 세밀하게 제어하는 모델을 분석한다."
+  },
+  {
+    "article_id": "cf9ff9c46cede023",
+    "engineering_focus": "고밀도 GPU 환경의 발열을 안정적으로 제거하기 위해 냉동기와 중앙 냉수식 냉방의 작동 원리, 운전 조건과 효율 최적화 포인트를 설명한다."
+  },
+  {
+    "article_id": "cfeaad6ef9b3d64d",
+    "engineering_focus": "Kubernetes 네트워킹에서 Calico와 Cilium이 eBPF를 활용하는 방식, 데이터 경로·정책·관측 기능의 차이를 비교해 CNI 선택 기준을 분석한다."
+  },
+  {
+    "article_id": "d50e23dbb8871192",
+    "engineering_focus": "OpenStack 변경 사항을 실제 배포 전에 검증하고 잘못된 코드의 병합을 차단하기 위해 Zuul.CI 기반 Gating System과 자동 테스트 파이프라인을 구축한 사례다."
+  },
+  {
+    "article_id": "d82345b020aed81b",
+    "engineering_focus": "대규모 분산 GPU 학습의 네트워크 병목과 손실을 줄이기 위해 RoCEv2 패브릭의 대역폭·혼잡 제어·PFC·ECN 등을 고려한 AI GPU 클러스터 네트워크 설계를 다룬다."
+  },
+  {
+    "article_id": "e0481c44110bc487",
+    "engineering_focus": "분산 클라우드와 SaaS 환경에서 경계 보안의 한계를 보완하기 위해 CDN·글로벌 엣지와 Zero Trust·SASE 관점을 결합한 통합 보안 전략을 설명한다."
+  },
+  {
+    "article_id": "e24a5484d00929af",
+    "engineering_focus": "공공 AX가 생각보다 느린 이유를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+  },
+  {
+    "article_id": "e62cb2083cb0923e",
+    "engineering_focus": "#4 동남아 데이터센터 격전지, Southeast Asia 시장 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다."
+  },
+  {
+    "article_id": "ecbed11408abfd8b",
+    "engineering_focus": "RAG 입력 품질을 높이기 위해 PDF·표·문서 구조를 정확히 파싱하고 불필요한 요소 제거·정규화·메타데이터 보강 등 전처리 단계를 최적화하는 방법을 다룬다."
+  },
+  {
+    "article_id": "f023345120d427e0",
+    "engineering_focus": "상용전원 장애 시 데이터센터 IT 부하에 장시간 전력을 공급하기 위한 비상발전기의 기동·동기·연료·정비와 이중화 운영 원리를 설명한다."
+  },
+  {
+    "article_id": "f12ee3d76c8015ae",
+    "engineering_focus": "글로벌 AI 경쟁에서 국내 클라우드 사업자가 해결해야 할 GPU·데이터·모델·전력·보안/주권 등 핵심 인프라 과제를 정리한다."
+  },
+  {
+    "article_id": "f68f034e48d56c68",
+    "engineering_focus": "산업별 AI 활용 사례를 바탕으로 데이터·모델·인프라·업무 프로세스를 단계적으로 전환하는 AX 로드맵과 도입 조건을 정리한다."
+  },
+  {
+    "article_id": "f829e3b5378d01f5",
+    "engineering_focus": "서비스 중단 가능성을 줄이기 위해 단일 장애 지점을 제거하고 이중화·자동 복구·분산 배치를 결합하는 Cloud Native 가용성 설계 원칙을 다룬다."
+  },
+  {
+    "article_id": "f8d6cabdbf573e39",
+    "engineering_focus": "Terraform 모듈을 장기적으로 재사용·유지보수하기 위해 입력·출력 인터페이스, 모듈 책임 범위, 의존성과 버전 관리 등 설계 원칙을 정리한다."
+  },
+  {
+    "article_id": "f92175b18b89ec7a",
+    "engineering_focus": "AI 서버의 전력 밀도 증가로 기존 저전압 배전에서 발생하는 전류·손실·배선 한계를 줄이기 위해 800V DC 배전 구조의 효율과 설계 변화를 분석한다."
+  },
+  {
+    "article_id": "f984811c3e0359c6",
+    "engineering_focus": "Claude가 일관된 기술 문서를 작성하도록 문체·구조·검증 절차와 도구 사용 규칙을 Skill로 패키징해 재사용 가능한 Technical Writer 워크플로를 만든 사례다."
+  },
+  {
+    "article_id": "fa472722ec78c80d",
+    "engineering_focus": "케클s피드 4월호｜AI, 더 빠르고 더 효율적인 방식으로에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+  },
+  {
+    "article_id": "fe64292a07f61962",
+    "engineering_focus": "kt cloud 2025 하반기 결산 리포트를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+  }
+]

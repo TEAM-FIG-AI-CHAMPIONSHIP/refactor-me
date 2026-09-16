@@ -1,0 +1,82 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/jlandaa/Sales-AI-Chatbot",
+  "commitSha": "47d55692618dce6fbc1b8f1830a5d2c85ad8de54",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".github/FUNDING.yml",
+      "type": "blob",
+      "sha": "c75443e255bc91ed0f49a1d75e83d4fcdf5723d0",
+      "size": 16
+    },
+    {
+      "path": ".github/workflows/keep_awake.yml",
+      "type": "blob",
+      "sha": "928c0b2a1326f01b5d4a90f8abf0006bc7a30b6a",
+      "size": 597
+    },
+    {
+      "path": ".streamlit/config.toml",
+      "type": "blob",
+      "sha": "82fa4366947239c37492716efce418a0daeab61f",
+      "size": 34
+    },
+    {
+      "path": "Dockerfile",
+      "type": "blob",
+      "sha": "c362bbee2b63c303fd345541b23745600375ae5a",
+      "size": 769
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "d3e6c955f9dc6bc94160bb18fa929e0747f44e59",
+      "size": 1074
+    },
+    {
+      "path": "Readme.md",
+      "type": "blob",
+      "sha": "386de38774364e09c6d9218c9b3746a6b41655d5",
+      "size": 15031
+    },
+    {
+      "path": "app.py",
+      "type": "blob",
+      "sha": "1263a112c0530295a887deaffb98d5fdc056d8e2",
+      "size": 7598
+    },
+    {
+      "path": "chatbot.py",
+      "type": "blob",
+      "sha": "9138b217a1983342bfa0722ec2196148ad1e367e",
+      "size": 6252
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "blob",
+      "sha": "3158c19b34ff20c96444b31662dac97d64c07442",
+      "size": 602
+    },
+    {
+      "path": "keep_awake.py",
+      "type": "blob",
+      "sha": "2dbab5eb0c2cf827c8785a8aeffb1ccf6d013cd0",
+      "size": 2009
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "579d5f6ca43b7765b6045711c6a33f86ee546e33",
+      "size": 155
+    },
+    {
+      "path": "ventas.csv",
+      "type": "blob",
+      "sha": "3f3666e5f8023ab5e3156fadb7736e2f1515b6ac",
+      "size": 113
+    }
+  ]
+}

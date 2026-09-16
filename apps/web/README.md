@@ -18,22 +18,18 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## GitHub repository evidence preview
 
-The repository evidence collector can be inspected without making a Claude API
-request. Add a GitHub personal access token to `apps/web/.env.local` to increase
-the GitHub API request limit:
+Moved to [`docs/repository-evidence.md`](../../docs/repository-evidence.md) —
+the dev preview, the selection rules, and the selection benchmark
+(`npm run bench:evidence`) are documented there.
 
-```bash
-GITHUB_TOKEN=your_github_token
-```
+## Reverse match result card preview
 
-Do not commit `.env.local` or the token. After starting the development server,
-open [http://localhost:3000/dev/repository-evidence](http://localhost:3000/dev/repository-evidence).
-The page and its API return `404` in production.
-
-The current selection logic is a baseline (`EVIDENCE_SELECTION_VERSION = 1`),
-not a validated final rule set. When changing file scores, quotas, path signals,
-or limits, validate the result against representative repositories, update the
-tests, and increment the selection version.
+`/match/{role}/result` leaves its three stages (fit/step/far) empty while
+`reverseMatch()` returns `null`, so the company cards cannot be seen there. Open
+[http://localhost:3000/dev/reverse-result](http://localhost:3000/dev/reverse-result)
+to render them with mock verdicts. Company names, logos and publish status come
+from the real `index.json`; only the verdict (which stage, and why) is made up.
+The page returns `404` in production, so the mock verdicts never reach users.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

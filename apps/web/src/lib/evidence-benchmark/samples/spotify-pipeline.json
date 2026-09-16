@@ -1,0 +1,442 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/calbergs/spotify-api",
+  "commitSha": "a2ae2d2c3fbfc2564923ffe9a58b0048033f3777",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".github/workflows/superlinter.yml",
+      "type": "blob",
+      "sha": "415760d946830d464293b613b747ce69a983c0fe",
+      "size": 601
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "530bbb7ad9ee48dcac28199f10e55cb608d440ec",
+      "size": 488
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "43c453dcfbf7f5167b5eb639cdac59215de348b1",
+      "size": 8007
+    },
+    {
+      "path": "conftest.py",
+      "type": "blob",
+      "sha": "facd1d61467ad1f28c1ed9fd0f2c4653afaed238",
+      "size": 296
+    },
+    {
+      "path": "dags/spotify_dag.py",
+      "type": "blob",
+      "sha": "03fcde7c6d0c6292cb365c1cc30505bd4bb36f78",
+      "size": 7294
+    },
+    {
+      "path": "dags/sql/create_spotify_genres.sql",
+      "type": "blob",
+      "sha": "7c60f87db14e1cc86838a532274fa1eddd06e48d",
+      "size": 580
+    },
+    {
+      "path": "dags/sql/create_spotify_saved_tracks.sql",
+      "type": "blob",
+      "sha": "38b26314d7e73ce86d14de6cb2b7378f4e16e54e",
+      "size": 703
+    },
+    {
+      "path": "dags/sql/create_spotify_songs.sql",
+      "type": "blob",
+      "sha": "957bc39accabb93e28db9eac00986f3b0bcfbb0a",
+      "size": 413
+    },
+    {
+      "path": "images/metabase_graphs.png",
+      "type": "blob",
+      "sha": "2fb1e0092df302ede49149354b07fffa634bbe6e",
+      "size": 364010
+    },
+    {
+      "path": "images/metabase_heatmap.png",
+      "type": "blob",
+      "sha": "d69fee54fd723446092bba8a2585758678069830",
+      "size": 333340
+    },
+    {
+      "path": "images/metabase_recently_played.png",
+      "type": "blob",
+      "sha": "59c27ca285b04a9fb90d89835650c7e715f50e8d",
+      "size": 527115
+    },
+    {
+      "path": "images/metabase_summary.png",
+      "type": "blob",
+      "sha": "e59e37113dfc1b83527338da39d29d3fbb5b4115",
+      "size": 240380
+    },
+    {
+      "path": "images/metabase_top_songs.png",
+      "type": "blob",
+      "sha": "97f9c027455fde8a6d585c752cd2f9b99ce49fca",
+      "size": 416295
+    },
+    {
+      "path": "images/spotify.drawio.svg",
+      "type": "blob",
+      "sha": "37dbdf0422c20053cf2961ec04aeff35e0c24f8c",
+      "size": 388448
+    },
+    {
+      "path": "images/superset_all_time_metrics.png",
+      "type": "blob",
+      "sha": "a91a3331343a03b748321c72e7fc653d9a7a704b",
+      "size": 357692
+    },
+    {
+      "path": "images/superset_all_time_top_songs.png",
+      "type": "blob",
+      "sha": "469008f9ce294e057ab53c83121f7da104bc6c7e",
+      "size": 308948
+    },
+    {
+      "path": "images/superset_heatmap.png",
+      "type": "blob",
+      "sha": "7d0e4d8222979dff7e7c2313f3fd1bc4330e428c",
+      "size": 433012
+    },
+    {
+      "path": "images/superset_listening_history.png",
+      "type": "blob",
+      "sha": "abd533ea251f1e5f6db7252c3009c674bdacc6a1",
+      "size": 363667
+    },
+    {
+      "path": "images/superset_main.png",
+      "type": "blob",
+      "sha": "6ec70d82b798ee830c76c673ba668390be14a566",
+      "size": 213944
+    },
+    {
+      "path": "images/superset_quarterly_trend.png",
+      "type": "blob",
+      "sha": "a778f1a3f2579caad1f3a68bade0a704e4ea9923",
+      "size": 119436
+    },
+    {
+      "path": "images/superset_top_metrics.png",
+      "type": "blob",
+      "sha": "7224222721cfaf856cda83fbc084dfec7f62cae5",
+      "size": 428857
+    },
+    {
+      "path": "operators/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "operators/backfill_spotify.py",
+      "type": "blob",
+      "sha": "d922ed35b9737eb587a27fbeb6877db63241eb33",
+      "size": 4091
+    },
+    {
+      "path": "operators/config.yml",
+      "type": "blob",
+      "sha": "824307cd2ad0acc72778d7334e605c4cec0bff6c",
+      "size": 289
+    },
+    {
+      "path": "operators/copy_to_postgres.py",
+      "type": "blob",
+      "sha": "a12c852f39eceaffef5cc4d852e28891549e5b8d",
+      "size": 3791
+    },
+    {
+      "path": "operators/create_year_playlists.py",
+      "type": "blob",
+      "sha": "db382059e081763d005d6f80b504662c55d9886e",
+      "size": 4571
+    },
+    {
+      "path": "operators/dag_helpers.py",
+      "type": "blob",
+      "sha": "7b7f6ac3a2940e1c041723d5798a860ec82f5dce",
+      "size": 1169
+    },
+    {
+      "path": "operators/dbt/dbt_project.yml",
+      "type": "blob",
+      "sha": "d7e6920563374b9ac024f9e8da5361bd779c1ca8",
+      "size": 1503
+    },
+    {
+      "path": "operators/dbt/macros/generate_schema_name.sql",
+      "type": "blob",
+      "sha": "d9bb818d099caf13762797b970c508570683b60b",
+      "size": 274
+    },
+    {
+      "path": "operators/dbt/models/marts/analytical/dim_genres.sql",
+      "type": "blob",
+      "sha": "30b563f1cf16496dd452386fe8cc5719df37944a",
+      "size": 315
+    },
+    {
+      "path": "operators/dbt/models/marts/analytical/dim_songs.sql",
+      "type": "blob",
+      "sha": "01dbb6d2abd5f4656bf157bbda8485751429818f",
+      "size": 560
+    },
+    {
+      "path": "operators/dbt/models/marts/analytical/fct_listening_activity.sql",
+      "type": "blob",
+      "sha": "8174f9f53c469da7a393dfc18f55f544aee41d3f",
+      "size": 1161
+    },
+    {
+      "path": "operators/dbt/models/marts/analytical/fct_listening_activity_trends.sql",
+      "type": "blob",
+      "sha": "48cc0eaa420a2e4c4a3667651054eaf5da8a73a9",
+      "size": 2836
+    },
+    {
+      "path": "operators/dbt/models/marts/analytical/schema.yml",
+      "type": "blob",
+      "sha": "3d9df2d14f66acf29ee3bac82509e4a57efd0dee",
+      "size": 2286
+    },
+    {
+      "path": "operators/dbt/models/marts/reporting/rpt_hour_of_week.sql",
+      "type": "blob",
+      "sha": "3f26cec3f8ff40b8b7120c2c9c0c08223f073096",
+      "size": 714
+    },
+    {
+      "path": "operators/dbt/models/marts/reporting/rpt_listening_streaks.sql",
+      "type": "blob",
+      "sha": "ce0184f3fbae89d31f2aa4d8b31ca03e58b697a2",
+      "size": 1061
+    },
+    {
+      "path": "operators/dbt/models/marts/reporting/rpt_most_listened.sql",
+      "type": "blob",
+      "sha": "d14cda10bb6785964631b6b05265693e7684c9b2",
+      "size": 894
+    },
+    {
+      "path": "operators/dbt/models/marts/reporting/rpt_new_discovers.sql",
+      "type": "blob",
+      "sha": "3167d54d1da94e75fd2a9d3ac03b5d0b31451ea8",
+      "size": 1043
+    },
+    {
+      "path": "operators/dbt/models/marts/reporting/rpt_recently_listened.sql",
+      "type": "blob",
+      "sha": "47bd03f3d52c98151acf487a9e64ce0c7b31f68c",
+      "size": 415
+    },
+    {
+      "path": "operators/dbt/models/marts/reporting/schema.yml",
+      "type": "blob",
+      "sha": "692281ab25b7da64412c12be2be44cb14f0276b5",
+      "size": 1245
+    },
+    {
+      "path": "operators/dbt/models/staging/spotify/schema.yml",
+      "type": "blob",
+      "sha": "07e72e4f22d31227c7f72a9e0b7479390d93f407",
+      "size": 1051
+    },
+    {
+      "path": "operators/dbt/models/staging/spotify/stg_genres.sql",
+      "type": "blob",
+      "sha": "66be0a31cbd220936dfa640f4fe21a3d85a790bf",
+      "size": 223
+    },
+    {
+      "path": "operators/dbt/models/staging/spotify/stg_saved_tracks.sql",
+      "type": "blob",
+      "sha": "654a7bbfb770d668f034834fcd7e57c633883ca7",
+      "size": 242
+    },
+    {
+      "path": "operators/dbt/models/staging/spotify/stg_songs.sql",
+      "type": "blob",
+      "sha": "5423a3007bc67c576e501e0e84c7accf5a5e16ae",
+      "size": 490
+    },
+    {
+      "path": "operators/dbt/profiles.yml",
+      "type": "blob",
+      "sha": "6a49ce0c5f1f8df148acdcc79cf1d6be6808da8d",
+      "size": 684
+    },
+    {
+      "path": "operators/dbt/tests/assert_played_at_not_in_future.sql",
+      "type": "blob",
+      "sha": "13a8f6e233ace11ac70d49dd7801e35023c342e6",
+      "size": 252
+    },
+    {
+      "path": "operators/dbt/tests/assert_positive_song_duration.sql",
+      "type": "blob",
+      "sha": "03f0a6d87028f81b2103e0a8e10680ac2956ed6a",
+      "size": 295
+    },
+    {
+      "path": "operators/main.py",
+      "type": "blob",
+      "sha": "0342d8b0cd3934e86c02cc44dbbe08529497dc31",
+      "size": 15180
+    },
+    {
+      "path": "operators/postgres_connect.py",
+      "type": "blob",
+      "sha": "6212f21a221e018e6e6e2f579cd85ac84e1ded2c",
+      "size": 641
+    },
+    {
+      "path": "operators/reauth.py",
+      "type": "blob",
+      "sha": "76e8219c78b738d7f8aa0f5aab5763519da0e025",
+      "size": 4070
+    },
+    {
+      "path": "operators/refresh.py",
+      "type": "blob",
+      "sha": "fc83fb47fb7c8c0cb5dee560ddfe909a507b8f27",
+      "size": 2018
+    },
+    {
+      "path": "operators/yaml_load.py",
+      "type": "blob",
+      "sha": "a6912a1792c9db13161cf59bc8845989a5366925",
+      "size": 158
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "5cae6c4105ead6562604b9368adeda0e06f141d5",
+      "size": 91
+    },
+    {
+      "path": "setup/airflow_docker.md",
+      "type": "blob",
+      "sha": "7f8a0c0e46219da49f2a131d63103b79e1a1622e",
+      "size": 877
+    },
+    {
+      "path": "setup/dbt.md",
+      "type": "blob",
+      "sha": "6fdab3269883e3c56eb7830a6452e02e8842a99d",
+      "size": 1451
+    },
+    {
+      "path": "setup/metabase.md",
+      "type": "blob",
+      "sha": "0757f2eaec69584977e0ecd97eb6babed38848b4",
+      "size": 815
+    },
+    {
+      "path": "setup/postgres.md",
+      "type": "blob",
+      "sha": "582b53d7450210f5530f6791c1fe0039b3abc3d9",
+      "size": 1104
+    },
+    {
+      "path": "setup/slack_notifications.md",
+      "type": "blob",
+      "sha": "53885d11821181e2f0d92c3a211c084cf2174424",
+      "size": 1053
+    },
+    {
+      "path": "setup/spotify_api_access.md",
+      "type": "blob",
+      "sha": "d6548af52258d49c3f39f3d46d4858e525df0e1a",
+      "size": 4091
+    },
+    {
+      "path": "slack_bot/README.md",
+      "type": "blob",
+      "sha": "db93a1ac24d1799800e676b1e191f5dc12acc8bb",
+      "size": 5471
+    },
+    {
+      "path": "slack_bot/__init__.py",
+      "type": "blob",
+      "sha": "504bb64527f38bb62b488ebd6fb639bb2c78ef38",
+      "size": 71
+    },
+    {
+      "path": "slack_bot/app.py",
+      "type": "blob",
+      "sha": "7e4f2121201c30d3c22126b387fea18cf94a9fa0",
+      "size": 7361
+    },
+    {
+      "path": "slack_bot/claude.py",
+      "type": "blob",
+      "sha": "86d6b8ab2c4e96b64d2b9bb435b12790dc914807",
+      "size": 7633
+    },
+    {
+      "path": "slack_bot/config.py",
+      "type": "blob",
+      "sha": "668b628480ef6679061368cd121ec557dcec48c5",
+      "size": 2038
+    },
+    {
+      "path": "slack_bot/db.py",
+      "type": "blob",
+      "sha": "25cb5e4cd2fd62707f4a548c7fbeeed72c741aa6",
+      "size": 6242
+    },
+    {
+      "path": "slack_bot/weekly_summary.py",
+      "type": "blob",
+      "sha": "c1338b642bfa536ceaf87aadfe3850bba50b1a0f",
+      "size": 2312
+    },
+    {
+      "path": "spotify_data/spotify.json",
+      "type": "blob",
+      "sha": "12a5620fdda50e254e0762f693c93e112b321cba",
+      "size": 704400
+    },
+    {
+      "path": "spotify_data/spotify_genres.csv",
+      "type": "blob",
+      "sha": "b16d1eb775ec1f4ea238cf8c397909cc502c0803",
+      "size": 1204
+    },
+    {
+      "path": "spotify_data/spotify_songs.csv",
+      "type": "blob",
+      "sha": "2707c752c5c55aaf90955662cd5c5b1d54d0990a",
+      "size": 12850
+    },
+    {
+      "path": "tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "tests/test_dag_helpers.py",
+      "type": "blob",
+      "sha": "7c58916b5ec0035f625df17a1e2aa8906a348fa6",
+      "size": 2372
+    },
+    {
+      "path": "tests/test_main.py",
+      "type": "blob",
+      "sha": "d9d25065e58d532491686a1272cdd1eb99644e42",
+      "size": 3073
+    }
+  ]
+}

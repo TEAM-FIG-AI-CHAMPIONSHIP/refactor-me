@@ -1,0 +1,1192 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/RichardFellows/reporting-platform-local",
+  "commitSha": "049dc811930ee2481b871392cf4a3651fe9cc361",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "7053eddc95dc14c7ee03331713f3c3da9e9124c3",
+      "size": 6399
+    },
+    {
+      "path": ".github/workflows/config.yml",
+      "type": "blob",
+      "sha": "4dafffed65c1631de6aaef70639423c7c1df0ac5",
+      "size": 4348
+    },
+    {
+      "path": ".github/workflows/parse.yml",
+      "type": "blob",
+      "sha": "2792174041d3fa7dea3305fea10770c17572ea6b",
+      "size": 8825
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "26598bffe725f85a0c82136f1dc270c0216bdd20",
+      "size": 1830
+    },
+    {
+      "path": "CLAUDE.md",
+      "type": "blob",
+      "sha": "0d6ddad22a93ee0d34fb88b6d8765b7b283434ef",
+      "size": 38190
+    },
+    {
+      "path": "Dockerfile.airflow",
+      "type": "blob",
+      "sha": "60b1095cc83ade1de48553ee5585364dfad2d962",
+      "size": 4873
+    },
+    {
+      "path": "Dockerfile.marquez-api",
+      "type": "blob",
+      "sha": "e3540343268a0997c80f58ac0a69b41297926fba",
+      "size": 2589
+    },
+    {
+      "path": "Dockerfile.marquez-web",
+      "type": "blob",
+      "sha": "1af88323e8b63c1ed5e23110a9f31a8c639a9881",
+      "size": 2641
+    },
+    {
+      "path": "Dockerfile.spark",
+      "type": "blob",
+      "sha": "2e4557847b7b3274fe52011685ee726e4286faad",
+      "size": 1459
+    },
+    {
+      "path": "Makefile",
+      "type": "blob",
+      "sha": "97b89dca27146e390c6d70e327b5e7a621d605cf",
+      "size": 5349
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "40a0a80636e1ea223ce5dff6180b3f2c395c3d32",
+      "size": 46439
+    },
+    {
+      "path": "airflow/dags/dbt_builds.py",
+      "type": "blob",
+      "sha": "6e90e2b6fa3b017f6ff2a4e6f5b6761c834daad6",
+      "size": 26609
+    },
+    {
+      "path": "airflow/dags/feed_ingest.py",
+      "type": "blob",
+      "sha": "b28f651c3c8ca0184c4a4f8242422b907a296eb3",
+      "size": 12173
+    },
+    {
+      "path": "airflow/dags/platform_housekeeping.py",
+      "type": "blob",
+      "sha": "e306bf67577c292f6574e4079083a9fe399c342d",
+      "size": 27876
+    },
+    {
+      "path": "conf/spark-defaults.conf",
+      "type": "blob",
+      "sha": "d340e2fc4c388180967dc8ca7fe85592ba6f98bb",
+      "size": 1482
+    },
+    {
+      "path": "dbt/.user.yml",
+      "type": "blob",
+      "sha": "06d9612540946f60065d5422ad6abe5a001e736c",
+      "size": 41
+    },
+    {
+      "path": "dbt/dbt_project.yml",
+      "type": "blob",
+      "sha": "984e2abadbe8826b7e8bcf13a957225c45e908d4",
+      "size": 5015
+    },
+    {
+      "path": "dbt/macros/engine.sql",
+      "type": "blob",
+      "sha": "544136a36e29c0679ab7b00e25e819a507b498da",
+      "size": 34700
+    },
+    {
+      "path": "dbt/macros/merge.sql",
+      "type": "blob",
+      "sha": "7aa707c401ebdce6c65862404da7b84d5c46ddcd",
+      "size": 3522
+    },
+    {
+      "path": "dbt/macros/naming.sql",
+      "type": "blob",
+      "sha": "4f8cc95ac844c6e736ba81d4a4a8b4f37f6f5619",
+      "size": 1660
+    },
+    {
+      "path": "dbt/models/prepared/_prepared.yml",
+      "type": "blob",
+      "sha": "df42ccc0c6a3e0712501dc1602d5849d43d79226",
+      "size": 7213
+    },
+    {
+      "path": "dbt/models/prepared/fo_trade.sql",
+      "type": "blob",
+      "sha": "85f53c8cf2875b062ca4481ff0af0c2edf778f13",
+      "size": 2710
+    },
+    {
+      "path": "dbt/models/prepared/ref_collateral.sql",
+      "type": "blob",
+      "sha": "48acce20a8921c8a8f88d2bcad263a16507a9691",
+      "size": 2956
+    },
+    {
+      "path": "dbt/models/prepared/ref_counterparty.sql",
+      "type": "blob",
+      "sha": "c3cbec9a03ea399d30ad21d37df67ea86a9541ff",
+      "size": 7412
+    },
+    {
+      "path": "dbt/models/prepared/ref_rating.sql",
+      "type": "blob",
+      "sha": "e340f4b1eb23c60950c3f3e34f863aedb95a74cb",
+      "size": 5316
+    },
+    {
+      "path": "dbt/models/raw/_sources.yml",
+      "type": "blob",
+      "sha": "e4d7f07e6373715e55cc533fe3fd015d133dd171",
+      "size": 2380
+    },
+    {
+      "path": "dbt/models/reporting/_reporting.yml",
+      "type": "blob",
+      "sha": "46b84999d47fa2e5027ae3ccab295f5f9a913e6e",
+      "size": 7038
+    },
+    {
+      "path": "dbt/models/reporting/counterparty_exposure.sql",
+      "type": "blob",
+      "sha": "a2a63db219e7e19badaf2c49424281a05fbd283b",
+      "size": 8214
+    },
+    {
+      "path": "dbt/models/reporting/exposure_by_country.sql",
+      "type": "blob",
+      "sha": "595582cf6bc4051d976748a7e03ffb386b4e3cd4",
+      "size": 2372
+    },
+    {
+      "path": "dbt/models/reporting/exposure_change.sql",
+      "type": "blob",
+      "sha": "4e857faee1fa555848cd0acaed27af0315975701",
+      "size": 5331
+    },
+    {
+      "path": "dbt/package-lock.yml",
+      "type": "blob",
+      "sha": "f2c24ed3144788732e0624ed236f576868cf7870",
+      "size": 113
+    },
+    {
+      "path": "dbt/packages.yml",
+      "type": "blob",
+      "sha": "b26b1ff6e17e8ac9797a5cd000325c246c09e5fe",
+      "size": 77
+    },
+    {
+      "path": "dbt/profiles.yml",
+      "type": "blob",
+      "sha": "0ef6716ee204924e076ab2ac8b3e18732e09dde1",
+      "size": 4083
+    },
+    {
+      "path": "dbt/tests/scd2_exactly_one_current_version.sql",
+      "type": "blob",
+      "sha": "842ed89e267bac3304fbe504bd9db1bff16cb918",
+      "size": 1346
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "blob",
+      "sha": "53252255cae2271e01124abf6174aa770599bc2c",
+      "size": 27277
+    },
+    {
+      "path": "docs/ADDING-A-COLUMN.md",
+      "type": "blob",
+      "sha": "a2c3655b196e651be2b6ff1b46c0d4b895fa48cc",
+      "size": 8860
+    },
+    {
+      "path": "docs/ADDING-A-FEED.md",
+      "type": "blob",
+      "sha": "340363e6c06333a39a12e124a67b4a5be5c544f5",
+      "size": 26060
+    },
+    {
+      "path": "docs/ADDING-A-MODEL.md",
+      "type": "blob",
+      "sha": "e84f754c38b9046d2b690f399669b5409b379a3f",
+      "size": 9941
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "type": "blob",
+      "sha": "3d5e0c29676b9f18130525784ff69cf2d5e063fc",
+      "size": 34981
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "type": "blob",
+      "sha": "ac8f00976ac7a58b0b679459de3fd2bd1500feb4",
+      "size": 255371
+    },
+    {
+      "path": "docs/DELIVERY-SHAPES.md",
+      "type": "blob",
+      "sha": "0fb306868bc24e265b5dd5780f8297e000a09765",
+      "size": 35965
+    },
+    {
+      "path": "docs/DELIVERY-WALKTHROUGHS.md",
+      "type": "blob",
+      "sha": "96f9ebb2c1e2b3a101e4fdb12c58144bb3faaac4",
+      "size": 49722
+    },
+    {
+      "path": "docs/DEV-PROCESS.md",
+      "type": "blob",
+      "sha": "5280ed67c1297e61b80d3cbb5085cac7271d978b",
+      "size": 14026
+    },
+    {
+      "path": "docs/FEED-UI.md",
+      "type": "blob",
+      "sha": "93e1eb101b3e5e036da9a3a422672c1906d317ff",
+      "size": 27695
+    },
+    {
+      "path": "docs/LINEAGE.md",
+      "type": "blob",
+      "sha": "70a8389c21f88968d96e603bb48764ddad55fbcb",
+      "size": 6301
+    },
+    {
+      "path": "docs/MAINTENANCE.md",
+      "type": "blob",
+      "sha": "6bb6d13c7347f566d302dcdb125563cbaf38867f",
+      "size": 10296
+    },
+    {
+      "path": "docs/MONITORING.md",
+      "type": "blob",
+      "sha": "e943aafee896b63e326171629a14c599fae3a7a3",
+      "size": 11682
+    },
+    {
+      "path": "docs/OPENSHIFT-MAPPING.md",
+      "type": "blob",
+      "sha": "247fe23af828afb2394a7ab1c9f82ed0a367678d",
+      "size": 10356
+    },
+    {
+      "path": "docs/PIPELINE.md",
+      "type": "blob",
+      "sha": "00f6cebcd82cd57c691f2bcd11e54f10c4995364",
+      "size": 12660
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "type": "blob",
+      "sha": "6cbc36f079b1546e6ac93ef4bb13da2fa81bc01a",
+      "size": 16160
+    },
+    {
+      "path": "docs/REGISTRY.md",
+      "type": "blob",
+      "sha": "bb1c25d090019c62c6502dc7ac648a5f457aa941",
+      "size": 10565
+    },
+    {
+      "path": "docs/REQUIREMENTS.md",
+      "type": "blob",
+      "sha": "341e91f46fbddf4f963a5529f7f5cd92b1c8cf87",
+      "size": 17474
+    },
+    {
+      "path": "docs/RETENTION.md",
+      "type": "blob",
+      "sha": "c7b9eab5296652d2d96e07af6c028930445de30c",
+      "size": 34355
+    },
+    {
+      "path": "docs/todo/07-supersession-delta-append.md",
+      "type": "blob",
+      "sha": "2e0de63bf508652ac5dfd7d79e50870e8680001e",
+      "size": 3944
+    },
+    {
+      "path": "docs/todo/12-inbox-one-shot-dry-run-says-empty.md",
+      "type": "blob",
+      "sha": "c39504075d51939637f9a56a3b2f31795645b3fe",
+      "size": 2314
+    },
+    {
+      "path": "docs/todo/13-undated-file-sniff-prefills-an-unsaveable-form.md",
+      "type": "blob",
+      "sha": "e3af0097db3a79c49a0994a810268b00982653d9",
+      "size": 3353
+    },
+    {
+      "path": "docs/todo/14-decisions-preamble-cites-a-missing-amended-block.md",
+      "type": "blob",
+      "sha": "a2fd0460ae4911041bde7f8d8fe49e59b13d9a54",
+      "size": 1895
+    },
+    {
+      "path": "docs/todo/15-next-file-version-reads-unreadable-as-version-1.md",
+      "type": "blob",
+      "sha": "9e4be7be2a86537a13b64aee74fe61e757b536a0",
+      "size": 3254
+    },
+    {
+      "path": "docs/todo/16-exposure-change-removed-never-fires.md",
+      "type": "blob",
+      "sha": "6667b8400611baa28b26f600069e3f3a522761bf",
+      "size": 2300
+    },
+    {
+      "path": "docs/todo/17-docs-say-retention-removes-superseded-versions.md",
+      "type": "blob",
+      "sha": "ae13a66d69f235b68d324729eb55a08b0960142b",
+      "size": 2045
+    },
+    {
+      "path": "docs/todo/18-adding-a-feed-sample-model-is-missing-macros.md",
+      "type": "blob",
+      "sha": "5e54ae2ccd88d9e76a39a9586093dc1bf671901f",
+      "size": 1877
+    },
+    {
+      "path": "docs/todo/19-sniffer-can-propose-a-marker-file.md",
+      "type": "blob",
+      "sha": "139b86a4ef4760807d1695dfc2be550887c4caea",
+      "size": 2162
+    },
+    {
+      "path": "docs/todo/20-mutually-exclusive-ranges-refuses-one-day-versions.md",
+      "type": "blob",
+      "sha": "70d960681912efd5351ba619f38efe5fd8c5ec31",
+      "size": 5287
+    },
+    {
+      "path": "docs/todo/21-an-empty-redelivery-cannot-supersede.md",
+      "type": "blob",
+      "sha": "944d2c940d6177783d6d52eed238f1050ac0d60f",
+      "size": 3467
+    },
+    {
+      "path": "docs/todo/22-scd2-replay-reads-pruned-raw.md",
+      "type": "blob",
+      "sha": "a3e2a966e64df49cc019d73b21610be3ca4ba22e",
+      "size": 3866
+    },
+    {
+      "path": "docs/todo/23-date-partitioned-models-rank-the-raw-key.md",
+      "type": "blob",
+      "sha": "8a63f0c5c5201c7efc4bfb301e3768d70c47e2fa",
+      "size": 2175
+    },
+    {
+      "path": "docs/todo/24-spark-workers-run-python-3-8.md",
+      "type": "blob",
+      "sha": "e7876f89a996c9a4daf2e7fa37e2610d298a589b",
+      "size": 2163
+    },
+    {
+      "path": "docs/todo/README.md",
+      "type": "blob",
+      "sha": "a4f8cd7e6908871e87e1ad2a78a28982bf116a47",
+      "size": 29723
+    },
+    {
+      "path": "inbox/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "notebooks/explore.py",
+      "type": "blob",
+      "sha": "7b2fb21bbe4817b41c5f0cc943bca340dc81fc87",
+      "size": 8014
+    },
+    {
+      "path": "reporting_platform/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "reporting_platform/common/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "reporting_platform/common/calendar_rules.py",
+      "type": "blob",
+      "sha": "9e37fdb7e2cd6b899ae7b29f735c61a9c54c49b9",
+      "size": 3813
+    },
+    {
+      "path": "reporting_platform/common/context.py",
+      "type": "blob",
+      "sha": "dc254cea553a124214de4a5dc34270d012daaa38",
+      "size": 111208
+    },
+    {
+      "path": "reporting_platform/common/filenames.py",
+      "type": "blob",
+      "sha": "0221243e930745d943f941b2fd4044a2a6a6a6cc",
+      "size": 15797
+    },
+    {
+      "path": "reporting_platform/common/layout.py",
+      "type": "blob",
+      "sha": "8d78c96d9ac667846cda269567c18145ad5eb563",
+      "size": 13017
+    },
+    {
+      "path": "reporting_platform/common/nessie.py",
+      "type": "blob",
+      "sha": "25da315312ec70ba844deafd76eabdce9f594d04",
+      "size": 8627
+    },
+    {
+      "path": "reporting_platform/common/settings.py",
+      "type": "blob",
+      "sha": "70d933ae06f5c6e98073f836539850b5cdf4d3db",
+      "size": 942
+    },
+    {
+      "path": "reporting_platform/common/spark.py",
+      "type": "blob",
+      "sha": "34eb4d2a25011b20d2eebbbed8e647d1e69aafe8",
+      "size": 7085
+    },
+    {
+      "path": "reporting_platform/common/volatility.py",
+      "type": "blob",
+      "sha": "9c0c1b0da50d6621668ded3f6bf3271c8110a5eb",
+      "size": 3940
+    },
+    {
+      "path": "reporting_platform/config/__init__.py",
+      "type": "blob",
+      "sha": "5808ec540e448a3b30257311b51ff72d6ce04c65",
+      "size": 360
+    },
+    {
+      "path": "reporting_platform/config/__main__.py",
+      "type": "blob",
+      "sha": "df5e4556e4cd630efd36e32af854a872734bb361",
+      "size": 3983
+    },
+    {
+      "path": "reporting_platform/config/feeds/_defaults.yml",
+      "type": "blob",
+      "sha": "25b0a9f4e6ffa77fb8e1effc592de8bbfaef4900",
+      "size": 2821
+    },
+    {
+      "path": "reporting_platform/config/feeds/conventions/ref_src.yml",
+      "type": "blob",
+      "sha": "53551765950c977fbe6bfd09624f5169e9468671",
+      "size": 755
+    },
+    {
+      "path": "reporting_platform/config/feeds/fo_trade.yml",
+      "type": "blob",
+      "sha": "b7968e5393f45b43583192b2a26ac0612f13df19",
+      "size": 464
+    },
+    {
+      "path": "reporting_platform/config/feeds/ref_collateral.yml",
+      "type": "blob",
+      "sha": "b7647165d8e20940ae1de09a2f9a9e7199002112",
+      "size": 1119
+    },
+    {
+      "path": "reporting_platform/config/feeds/ref_counterparty.yml",
+      "type": "blob",
+      "sha": "c908d5071a89bb976ab4dcef5733e76fb5ff4667",
+      "size": 320
+    },
+    {
+      "path": "reporting_platform/config/feeds/ref_rating.yml",
+      "type": "blob",
+      "sha": "3bdbef8f3dc492bf8b0237fb1227669bf76a362d",
+      "size": 624
+    },
+    {
+      "path": "reporting_platform/config/maintenance.yml",
+      "type": "blob",
+      "sha": "360f5cedf3fd3622ff794600767bbc3cacc8854d",
+      "size": 1251
+    },
+    {
+      "path": "reporting_platform/config/retention.yml",
+      "type": "blob",
+      "sha": "747d0e3b44b39d22a88b07252468dde93621d28b",
+      "size": 21156
+    },
+    {
+      "path": "reporting_platform/ingest/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "reporting_platform/ingest/arrival.py",
+      "type": "blob",
+      "sha": "96b1568456634c627717c4a27e94ad73046b5300",
+      "size": 11507
+    },
+    {
+      "path": "reporting_platform/ingest/conform.py",
+      "type": "blob",
+      "sha": "4cd7085266920242c1604c86772825b0858d0989",
+      "size": 41486
+    },
+    {
+      "path": "reporting_platform/ingest/control.py",
+      "type": "blob",
+      "sha": "caee2cd5f2f6918acf063a69280a332e3ef30645",
+      "size": 8058
+    },
+    {
+      "path": "reporting_platform/ingest/inbox.py",
+      "type": "blob",
+      "sha": "cfe6d2ee9bd8e7964fa8ef71f2f50f834264b313",
+      "size": 27440
+    },
+    {
+      "path": "reporting_platform/ingest/ingest_feed.py",
+      "type": "blob",
+      "sha": "489fd01a8631fd3f9a88145ded8cf54ebacb51fe",
+      "size": 32372
+    },
+    {
+      "path": "reporting_platform/ingest/migrate_raw.py",
+      "type": "blob",
+      "sha": "7b02a6f5ed9268f4e7735bbff6f643799c60a68b",
+      "size": 5952
+    },
+    {
+      "path": "reporting_platform/ingest/normalize.py",
+      "type": "blob",
+      "sha": "f98981af9b352c9d741113288e0b8414b4d07586",
+      "size": 28597
+    },
+    {
+      "path": "reporting_platform/ingest/sniff.py",
+      "type": "blob",
+      "sha": "6942875ee190b8a9f34fbe60d33dc57de32da350",
+      "size": 42300
+    },
+    {
+      "path": "reporting_platform/lineage/__init__.py",
+      "type": "blob",
+      "sha": "5b8996b2ce9d3b531381aff361643756c98c060e",
+      "size": 750
+    },
+    {
+      "path": "reporting_platform/lineage/__main__.py",
+      "type": "blob",
+      "sha": "eae91ed3ae8ec74ed2f84a68f91f80ac974dfbb5",
+      "size": 7556
+    },
+    {
+      "path": "reporting_platform/lineage/columns.py",
+      "type": "blob",
+      "sha": "9e2119d89a846d2233329da23ccb4817d740cc07",
+      "size": 15150
+    },
+    {
+      "path": "reporting_platform/lineage/extractor.py",
+      "type": "blob",
+      "sha": "9a39fbccef1339a69706ccc5c2e71092b9514aed",
+      "size": 10881
+    },
+    {
+      "path": "reporting_platform/lineage/graph.py",
+      "type": "blob",
+      "sha": "2905c085490d6606bfbea2591af5ada85b48bbf4",
+      "size": 5372
+    },
+    {
+      "path": "reporting_platform/lineage/schemas.py",
+      "type": "blob",
+      "sha": "69176f6de33e56b1eb467dc3e672a08cfb661d21",
+      "size": 5102
+    },
+    {
+      "path": "reporting_platform/maintenance/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "reporting_platform/maintenance/maintain.py",
+      "type": "blob",
+      "sha": "4df7c8517499ef48dc2e0a267f51304323da939a",
+      "size": 12740
+    },
+    {
+      "path": "reporting_platform/monitoring/__init__.py",
+      "type": "blob",
+      "sha": "19832916318a1be08d3723037bdb1dd7b77fd074",
+      "size": 76
+    },
+    {
+      "path": "reporting_platform/monitoring/completeness.py",
+      "type": "blob",
+      "sha": "c2bfecff1249ac3849596ce5952edddc8ecb04b2",
+      "size": 11517
+    },
+    {
+      "path": "reporting_platform/monitoring/evidence.py",
+      "type": "blob",
+      "sha": "ae854dfa701fc43ef3da099099240e7618e8c7c8",
+      "size": 10757
+    },
+    {
+      "path": "reporting_platform/monitoring/lateness.py",
+      "type": "blob",
+      "sha": "e07bf3f0eef3390363e4ba72fd8a0d7d6e15d1e2",
+      "size": 8817
+    },
+    {
+      "path": "reporting_platform/monitoring/reproducibility.py",
+      "type": "blob",
+      "sha": "02d84b36f53d8a1b4562f680f14cda1ce30de830",
+      "size": 21595
+    },
+    {
+      "path": "reporting_platform/monitoring/watchdog.py",
+      "type": "blob",
+      "sha": "5b5ebb9c83d4eb1f188b1927c02471fc4db31693",
+      "size": 28954
+    },
+    {
+      "path": "reporting_platform/registry/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "reporting_platform/registry/__main__.py",
+      "type": "blob",
+      "sha": "86cd3c18572b1f624a6eb47f81169941e2bb018b",
+      "size": 10989
+    },
+    {
+      "path": "reporting_platform/registry/db.py",
+      "type": "blob",
+      "sha": "1e10bd0bcf5ca3a4c65263e7b1746199187ccf70",
+      "size": 20934
+    },
+    {
+      "path": "reporting_platform/registry/deliveries.py",
+      "type": "blob",
+      "sha": "4f016987d92eab9515bcb141cca117846e9570c9",
+      "size": 24069
+    },
+    {
+      "path": "reporting_platform/registry/inputs.py",
+      "type": "blob",
+      "sha": "44e0dd6e2ca023fbe506ac18bc4f9ae167d54529",
+      "size": 5762
+    },
+    {
+      "path": "reporting_platform/registry/lifecycle.py",
+      "type": "blob",
+      "sha": "e1b86a10810ba71ab92eefdc0e5c1291f03f7154",
+      "size": 18964
+    },
+    {
+      "path": "reporting_platform/registry/rejections.py",
+      "type": "blob",
+      "sha": "9a32508ed0b92b5d3df6ea7590247378e29e7b00",
+      "size": 8316
+    },
+    {
+      "path": "reporting_platform/registry/runs.py",
+      "type": "blob",
+      "sha": "6ed9f0bf44819f470734ffe751c3530f251c4762",
+      "size": 21499
+    },
+    {
+      "path": "reporting_platform/retention/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "reporting_platform/retention/landing.py",
+      "type": "blob",
+      "sha": "9638d0f207b3f3493facbadcb02e84ab362427d5",
+      "size": 12994
+    },
+    {
+      "path": "reporting_platform/retention/orphan_storage.py",
+      "type": "blob",
+      "sha": "b358f60dddc13752a8c6d3586d92807e458cffa4",
+      "size": 11466
+    },
+    {
+      "path": "reporting_platform/retention/quarantine.py",
+      "type": "blob",
+      "sha": "194c81254dda6585fd18c020393117d3459317a8",
+      "size": 7118
+    },
+    {
+      "path": "reporting_platform/retention/ready.py",
+      "type": "blob",
+      "sha": "cc7e3cadbd2ce42c734ea0a044de844f678318e0",
+      "size": 9221
+    },
+    {
+      "path": "reporting_platform/retention/retention.py",
+      "type": "blob",
+      "sha": "eb70077742bb6cd0970e3951c12388af2dee9d79",
+      "size": 56373
+    },
+    {
+      "path": "reporting_platform/ui/__init__.py",
+      "type": "blob",
+      "sha": "6f0e7c17507bf214e4aace9ca288d6e28a216e5c",
+      "size": 1139
+    },
+    {
+      "path": "reporting_platform/ui/__main__.py",
+      "type": "blob",
+      "sha": "009813f0f9d1696b576a6bd5ec5c6dc409b12abf",
+      "size": 847
+    },
+    {
+      "path": "reporting_platform/ui/app.py",
+      "type": "blob",
+      "sha": "9a87c58acb1b8e069429156173d5fa170e2bc65c",
+      "size": 33489
+    },
+    {
+      "path": "reporting_platform/ui/arrivals.py",
+      "type": "blob",
+      "sha": "8dcc888bd95052b9e11d708f3d8dd4e4351c92ee",
+      "size": 24625
+    },
+    {
+      "path": "reporting_platform/ui/dbt_check.py",
+      "type": "blob",
+      "sha": "47d93053c7592b18bceb8f5113814f08b79e5415",
+      "size": 4456
+    },
+    {
+      "path": "reporting_platform/ui/feeddata.py",
+      "type": "blob",
+      "sha": "59f32f5140a9fca0b45e703f5188c99bd9beb007",
+      "size": 11683
+    },
+    {
+      "path": "reporting_platform/ui/feedtest.py",
+      "type": "blob",
+      "sha": "6d0fec4ee9a0d506be58f27a165ab16d93b9a617",
+      "size": 5129
+    },
+    {
+      "path": "reporting_platform/ui/jobs.py",
+      "type": "blob",
+      "sha": "507998340783ef6757f4b4d8655dba884f825d9f",
+      "size": 10740
+    },
+    {
+      "path": "reporting_platform/ui/orchestration.py",
+      "type": "blob",
+      "sha": "d5314f08f3516d8eb2adf112186e03dde9fe91fb",
+      "size": 7441
+    },
+    {
+      "path": "reporting_platform/ui/registry.py",
+      "type": "blob",
+      "sha": "b49338c947e8d8b2d8c7ee5b631de2c4333e320b",
+      "size": 41838
+    },
+    {
+      "path": "reporting_platform/ui/sampledata.py",
+      "type": "blob",
+      "sha": "1ad029e97706470dc72a940868759a4dab7a1426",
+      "size": 12273
+    },
+    {
+      "path": "reporting_platform/ui/scaffold.py",
+      "type": "blob",
+      "sha": "212bc98ca03d980f9cef2b20ca343b2d780fdca0",
+      "size": 18894
+    },
+    {
+      "path": "reporting_platform/ui/static/index.html",
+      "type": "blob",
+      "sha": "9a2ac5f05253ae3b7bfa5af904cee0b2c6cdc233",
+      "size": 119874
+    },
+    {
+      "path": "scripts/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "scripts/_ingest_chunk.py",
+      "type": "blob",
+      "sha": "34310a3e954105dca9529dffdfe3118afa93c528",
+      "size": 1827
+    },
+    {
+      "path": "scripts/_open_build_branch.py",
+      "type": "blob",
+      "sha": "23533484b27c9d44e327b49f0bc57d20dbc4458a",
+      "size": 1080
+    },
+    {
+      "path": "scripts/_retention_probe.py",
+      "type": "blob",
+      "sha": "a9f7816288e749b8b8ee08633c614ca607666efa",
+      "size": 6490
+    },
+    {
+      "path": "scripts/_spark_task.py",
+      "type": "blob",
+      "sha": "4121bcfb6f101474e7c9bd7b510d38bc6fc8af46",
+      "size": 6935
+    },
+    {
+      "path": "scripts/bulk_ingest.py",
+      "type": "blob",
+      "sha": "9aa7869aeb007f94fc00250eca4ab2e77c4dae72",
+      "size": 2413
+    },
+    {
+      "path": "scripts/check_dag_imports.py",
+      "type": "blob",
+      "sha": "88d4cbf7be30f46a243871202d182626620a4068",
+      "size": 4431
+    },
+    {
+      "path": "scripts/duckdb_console.py",
+      "type": "blob",
+      "sha": "f32f82a3835f45a2751db81dede554b66ad50a03",
+      "size": 7245
+    },
+    {
+      "path": "scripts/generate_feeds.py",
+      "type": "blob",
+      "sha": "92908f0ff421333333d607f1a5d7f7fa2e450f86",
+      "size": 20482
+    },
+    {
+      "path": "scripts/init-postgres.sql",
+      "type": "blob",
+      "sha": "983525751d69ea6e690563b20c6edcbf6c8dd819",
+      "size": 1048
+    },
+    {
+      "path": "scripts/land_feeds.py",
+      "type": "blob",
+      "sha": "efd98c4d76112582bed22ddb1c2104b480bf6864",
+      "size": 1779
+    },
+    {
+      "path": "spike/duckdb-wap/README.md",
+      "type": "blob",
+      "sha": "27e1769e56287636ec4be2626cb6997f5da0adbf",
+      "size": 19254
+    },
+    {
+      "path": "spike/duckdb-wap/cleanup.py",
+      "type": "blob",
+      "sha": "3ec4aa560d19d20f7a18c0897d8d58616f5e200f",
+      "size": 3627
+    },
+    {
+      "path": "spike/duckdb-wap/constraints.py",
+      "type": "blob",
+      "sha": "c698e2e9d3e6ffefefe2a452f430b02bd93b2bb7",
+      "size": 8969
+    },
+    {
+      "path": "spike/duckdb-wap/nessie_ref_proxy.py",
+      "type": "blob",
+      "sha": "73975f7b2cbe74fbd08a8720fb7a1b3a11e76f18",
+      "size": 4056
+    },
+    {
+      "path": "spike/duckdb-wap/poc.sql",
+      "type": "blob",
+      "sha": "31e4436029590bbdc123b961aaedae035d39b97c",
+      "size": 5602
+    },
+    {
+      "path": "spike/duckdb-wap/run.py",
+      "type": "blob",
+      "sha": "1faeb19b7428cdef53f275f9bd6209dcb5e83b83",
+      "size": 6810
+    },
+    {
+      "path": "tests/README.md",
+      "type": "blob",
+      "sha": "bbf946948180f1d3a46d2412f1392aa46e7dc84b",
+      "size": 9617
+    },
+    {
+      "path": "tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "tests/fakes3.py",
+      "type": "blob",
+      "sha": "62279708dad584408f2c0e64b49c355d1c442159",
+      "size": 4003
+    },
+    {
+      "path": "tests/run.py",
+      "type": "blob",
+      "sha": "1873dcbb395b7e02c297afa4f19d14184b2cb1de",
+      "size": 3790
+    },
+    {
+      "path": "tests/support.py",
+      "type": "blob",
+      "sha": "be508838a8ca15bb56ca9e14f7348156d063e3d3",
+      "size": 10519
+    },
+    {
+      "path": "tests/test_archive.py",
+      "type": "blob",
+      "sha": "77dd311bfdda09edeec711faa39a5c28ab9e5346",
+      "size": 15147
+    },
+    {
+      "path": "tests/test_arrivals.py",
+      "type": "blob",
+      "sha": "d70a0f891e66b8d3fc8cfe15b0e0e19a1853d932",
+      "size": 14997
+    },
+    {
+      "path": "tests/test_calendar_rules.py",
+      "type": "blob",
+      "sha": "18208d861b2839c2f3c5ce56b90a87280a3e44a2",
+      "size": 7007
+    },
+    {
+      "path": "tests/test_ci_pins.py",
+      "type": "blob",
+      "sha": "ae0d64795989cf4507186598d452b8c7c33a6e6f",
+      "size": 10462
+    },
+    {
+      "path": "tests/test_completeness.py",
+      "type": "blob",
+      "sha": "a22cadc55482f67acad8acf6a486e2320d6fe12c",
+      "size": 7957
+    },
+    {
+      "path": "tests/test_conform.py",
+      "type": "blob",
+      "sha": "21258060ccde9ef1a32944cafd3c9b53dc4b0e42",
+      "size": 45310
+    },
+    {
+      "path": "tests/test_control.py",
+      "type": "blob",
+      "sha": "44d6efef705bd7d513d1d3f75b69c5bb6de45fcb",
+      "size": 14748
+    },
+    {
+      "path": "tests/test_control_format.py",
+      "type": "blob",
+      "sha": "6afef19151235d2e876e9ffc197f47864a1ccb5b",
+      "size": 15007
+    },
+    {
+      "path": "tests/test_conventions.py",
+      "type": "blob",
+      "sha": "2e327ecd23846e265fb13bbc2fd0cb11e8607b0e",
+      "size": 6376
+    },
+    {
+      "path": "tests/test_dedupe_rank.py",
+      "type": "blob",
+      "sha": "ed1a86b95026bf82d7d45dfe862b280d211f07b9",
+      "size": 18617
+    },
+    {
+      "path": "tests/test_delivery_form.py",
+      "type": "blob",
+      "sha": "0d39544d3a9a09473c3bf2232b71b4340cf33bee",
+      "size": 37628
+    },
+    {
+      "path": "tests/test_doc_claims.py",
+      "type": "blob",
+      "sha": "f47a5418d8bdfefde1a818d9712a29b002083923",
+      "size": 7290
+    },
+    {
+      "path": "tests/test_filenames.py",
+      "type": "blob",
+      "sha": "eb5c7cb5c4d35c8627176187fd7abbc9e7a378fe",
+      "size": 8457
+    },
+    {
+      "path": "tests/test_find_pending.py",
+      "type": "blob",
+      "sha": "2b30e0418a60a61dead59d8372697bc189684bcd",
+      "size": 4558
+    },
+    {
+      "path": "tests/test_inbox.py",
+      "type": "blob",
+      "sha": "ea4927542af2da5d030d4375d01d26c4fac8292c",
+      "size": 11141
+    },
+    {
+      "path": "tests/test_layout.py",
+      "type": "blob",
+      "sha": "93cc6c06d382d8202fe47a5e35d30d6c40e6e7d2",
+      "size": 7371
+    },
+    {
+      "path": "tests/test_lifecycle.py",
+      "type": "blob",
+      "sha": "7bf1e8b64bc8368e7bd52d5b84d6c19c14a87422",
+      "size": 8497
+    },
+    {
+      "path": "tests/test_lineage.py",
+      "type": "blob",
+      "sha": "e5420eedfc58b2315c84f614888c8e4729c62adc",
+      "size": 24895
+    },
+    {
+      "path": "tests/test_maintenance_decisions.py",
+      "type": "blob",
+      "sha": "6ddce6a739a0b07ed32800ecbbc28b1454598f0b",
+      "size": 4890
+    },
+    {
+      "path": "tests/test_normalize.py",
+      "type": "blob",
+      "sha": "c445cee7b2e71740c6ecab44bcd83bb1e32a334d",
+      "size": 7432
+    },
+    {
+      "path": "tests/test_orphan_storage.py",
+      "type": "blob",
+      "sha": "ac3fe21a6568336002e48365481e6a467a81a129",
+      "size": 9760
+    },
+    {
+      "path": "tests/test_provenance.py",
+      "type": "blob",
+      "sha": "72e23025269431d6341a205dbc3e602bad449097",
+      "size": 6257
+    },
+    {
+      "path": "tests/test_raw_schema.py",
+      "type": "blob",
+      "sha": "9cfcb7f30da6c016f05a2973ac279377254fb25c",
+      "size": 5190
+    },
+    {
+      "path": "tests/test_ready_retention.py",
+      "type": "blob",
+      "sha": "519753a9f7cb36e1a4ffec840b6b7e8122cf558d",
+      "size": 4814
+    },
+    {
+      "path": "tests/test_registry.py",
+      "type": "blob",
+      "sha": "31f893ba61d90ae4e1c54bdef346d327caa7e91d",
+      "size": 17297
+    },
+    {
+      "path": "tests/test_registry_roundtrip.py",
+      "type": "blob",
+      "sha": "f6e1cb47caea04d063656b9097edc4d718811461",
+      "size": 4523
+    },
+    {
+      "path": "tests/test_reproducibility.py",
+      "type": "blob",
+      "sha": "a586b6b6ba96bae45623ebf9883c2e09b5bbc166",
+      "size": 3840
+    },
+    {
+      "path": "tests/test_retention_classes.py",
+      "type": "blob",
+      "sha": "45e0bd4ac463b02fcf5d28a2d2b00f380d9e1cac",
+      "size": 11164
+    },
+    {
+      "path": "tests/test_runs.py",
+      "type": "blob",
+      "sha": "ae76c385ec339cf72690f5ac628e81122f83f594",
+      "size": 9557
+    },
+    {
+      "path": "tests/test_scd2_incremental.py",
+      "type": "blob",
+      "sha": "619bfc09bb945984ab0563eede4f999b214e8e33",
+      "size": 34311
+    },
+    {
+      "path": "tests/test_sniff.py",
+      "type": "blob",
+      "sha": "df8e2bb92fac50415c5b665a393f3dff02d48fce",
+      "size": 29513
+    },
+    {
+      "path": "tests/test_supersession.py",
+      "type": "blob",
+      "sha": "55b38cd9e4e83ccaa6b9a2b9c52d50e20f25778c",
+      "size": 6364
+    },
+    {
+      "path": "tests/test_tag_retention.py",
+      "type": "blob",
+      "sha": "375953fa81e152142c383c7c9d33d23fddb1d69d",
+      "size": 23313
+    },
+    {
+      "path": "tests/test_value_checks.py",
+      "type": "blob",
+      "sha": "74a7e563d0f7e87479265d570d91dcac13a0175b",
+      "size": 6494
+    },
+    {
+      "path": "tests/test_versions.py",
+      "type": "blob",
+      "sha": "af422b1a37628f8c63602d403b428ff8830c2a31",
+      "size": 7819
+    }
+  ]
+}

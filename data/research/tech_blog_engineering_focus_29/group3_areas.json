@@ -29,7 +29,8 @@
               "backend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "20년치 이질적 포맷의 사내 문서를 RAG에 넣기 위해 소스별 connector와 Temporal 워크플로로 수집하고, PII 스크럽과 다단계 중복제거, 보안 위반만 하드 차단하는 검수 게이트(QUARANTINE/REJECT/HOLD/PROCEED)를 설계한 사례"
           },
           {
             "article_id": "088f0fd3dd7d8107",
@@ -40,7 +41,8 @@
               "backend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "문서 검색 정확도(RAG Score)와 실제 사용자에게 답이 되는지(Answer Readiness)를 구분해, Query Expansion과 장기 기억 기반 대화 재작성·조직별 우선순위 라우팅으로 멀티턴 사내 지식봇의 실사용 품질을 높인 사례"
           },
           {
             "article_id": "569c8941488ddaf3",
@@ -51,7 +53,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "사람이 지식베이스를 수동 선택하던 RAG를, 대화 맥락과 사용자 권한으로 KB scope를 동적으로 고르는 멀티인텐트 AgenticRAG(intent classifier + Supervisor 패턴 + Temporal 워크플로)로 전환하고 KB 선택 점수 포화로 인한 회귀 버그를 롤백·격리 분석으로 해결한 사례"
           },
           {
             "article_id": "3cffcc5b274e7be5",
@@ -63,7 +66,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "벡터 DB 컬렉션 통합으로 사라진 문서 격리를 복원하기 위해 payload 필터 기반 4-tier RBAC(GLOBAL/BU/TEAM/PERSONAL)와 무필터 검색을 거부하는 fail-closed 정책을 검색 엔진에 구현하고, 부서 매칭을 이름 대신 안정적인 조직 코드로 바꾼 사례"
           },
           {
             "article_id": "11886ba25cf13f3e",
@@ -74,7 +78,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "KB마다 벡터 DB 컬렉션이 늘어나는 문제를 해결하기 위해 OpenSearch에서 Qdrant로 옮기고, named vector와 payload 기반 멀티테넌시로 통합 컬렉션을 설계했으며 결정적 point ID와 blue/green alias 전환으로 무중단 재색인을 구현한 사례"
           }
         ],
         "roles": [
@@ -116,7 +121,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "자연어 문장형 쇼핑 질의를 속성으로 구조화하기 위해 Claude Haiku tool use로 Query Understanding을 만들고, BGE-M3 임베딩과 OpenSearch 하이브리드(BM25+벡터+속성 facet) 검색을 결합해 자연어 검색 MVP를 구현한 사례"
           },
           {
             "article_id": "3cb9f49e8245015e",
@@ -126,7 +132,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "영상에서 추출한 소구 포인트 임베딩(OpenSearch)과 사용자 클릭·시청 행동 기반 선호 신호(Redis, 반감기 적용)를 결합해 숏폼 추천의 최종 점수를 산출하는 온라인 서빙 구조를 만든 사례"
           },
           {
             "article_id": "b99913fc4b0ae232",
@@ -136,7 +143,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "홈쇼핑·숏폼 영상에서 의미를 추출하기 위해 TwelveLabs Pegasus로 영상을 설명 텍스트로 변환하고 Claude로 소구 포인트 키워드를 뽑은 뒤 Cohere 임베딩과 OpenSearch 인덱싱으로 추천 후보 검색 가능한 형태를 만든 파이프라인 구축 사례"
           }
         ],
         "roles": [
@@ -173,7 +181,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "자체 앱 대신 여러 협업 채널(Teams, Google Chat, A2A)에 얇게 연결하는 Thin 플랫폼 구조로 사내 AI 봇을 확장하며, 채널별로 다른 OIDC/OBO 인증 어댑터와 카드 렌더링 검증 파이프라인을 구축한 사례"
           },
           {
             "article_id": "679a73dc984d345f",
@@ -182,7 +191,8 @@
             "similarity": 0.8697,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "비개발자가 노코드 GEN AI 워크플로우 플랫폼(MISO)으로 설계봇·진행봇·분석봇 3단 에이전트를 구성해 인터뷰 기반 정성 리서치의 질문 설계·진행·분석 전 과정을 자동화한 사례"
           }
         ],
         "roles": [
@@ -234,7 +244,8 @@
             "similarity": 0.9172,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "야간·악천후에서 카메라 단일 모달의 블랙아이스 감지 정확도가 떨어지는 문제를, 주행 음향과 영상 feature를 Late Fusion하고 온도·습도를 입력받는 Environmental Attention Layer로 모달별 신뢰도 가중치를 동적으로 조정해 해결하고 공공기관 평가에서 정검지율 96.7%로 검증한 사례"
           },
           {
             "article_id": "865b36cc72a61f32",
@@ -244,7 +255,8 @@
             "roles": [
               "frontend",
               "mobile"
-            ]
+            ],
+            "engineering_focus": "앱 설치가 필요한 Native AR의 진입 장벽을 없애기 위해 WebRTC 카메라 스트리밍과 A-Frame, Vue 컴포넌트 기반 SPA로 Web AR 마케팅 솔루션을 구현하고, 마커 기반 추적·쉐이더 최적화·디바이스별 프레임 속도 조정·프로그레시브 로딩으로 저사양 환경의 렌더링 성능과 초기 로딩을 개선한 사례"
           }
         ],
         "roles": [
@@ -285,7 +297,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "비개발 직군의 SQL 의존과 데이터 추출 요청 사이클 지연을 해소하기 위해 Python·LangChain/LangGraph로 Text2SQL 에이전트를 설계하고, Vector Store 검색에 Reranker를 결합한 RAG로 스키마·코드값·정답 쿼리를 근거로 공급해 쿼리 생성 품질을 끌어올린 사례"
           },
           {
             "article_id": "412e605a49e39197",
@@ -297,7 +310,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "대화형 LLM 서비스의 단방향 응답 특성을 고려해 WebSocket 대신 SSE와 ReadableStream 파싱으로 실시간 스트리밍을 구현하고, 비활성 탭 Throttling으로 인한 출력 지연은 Buffer로, 대화 누적에 따른 DOM 증가는 react-window 기반 리스트 가상화로 해결한 React 프런트엔드 성능 최적화 사례"
           },
           {
             "article_id": "c0184f23ba89d782",
@@ -308,7 +322,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "마케터가 데이터 구조를 이해해야만 세그먼트 조건을 조합할 수 있던 DMP의 진입 장벽을, LLM으로 세그먼트 메타의 동의·상하위·연관 의미를 확장하고 임베딩해 Elasticsearch 벡터 DB에 적재(비용·운영 부담은 Batch API로 완화)한 뒤, 자연어 질의를 세그먼트 조건 로직으로 변환하는 DIA API로 해결한 사례"
           },
           {
             "article_id": "54074a67e41f7667",
@@ -317,7 +332,8 @@
             "similarity": 0.9067,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "SQL Assistant의 쿼리 생성 지연과 토큰 비용을 줄이기 위해 AWS Bedrock Prompt Caching을 변하지 않는 system·tools 프롬프트에만 cachePoint로 적용하고, API Gateway+Lambda 구조의 타임아웃·SSE 미지원·Throttling 제약과 최소 토큰 수·prefix 일치·TTL 5분이라는 캐시 히트 조건을 정리한 사례"
           }
         ],
         "roles": [
@@ -356,7 +372,8 @@
             "title": "2026 SKP-11번가 첫 판교 세미나 with OpenAI",
             "url": "https://techtopic.skplanet.com/att-openai/",
             "similarity": 0.8881,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "OpenAI API Platform 기반의 엔터프라이즈 AX 오퍼링과 커머스 적용 사례, Agentic Commerce 대응 방향 및 Codex로 구현한 MVP 시연을 사내외 구성원 대상 기술 세미나로 공유한 사례"
           },
           {
             "article_id": "c85744c3300adbee",
@@ -366,7 +383,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "GA4 분석 결과를 토대로 발행 주기와 콘텐츠 카테고리를 확대하고 로딩 속도·접근성·SEO/AEO를 개선해 기술 블로그의 아티클 수와 월간 PV를 끌어올린 3년간의 운영 회고"
           },
           {
             "article_id": "bf70edc62cc5bb94",
@@ -376,7 +394,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "자체 LLM 개발 대신 외부 모델(GPT-4o 계열, Llama 3.3 70B 양자화 등)을 활용해 자동 댓글봇, Text2SQL, 상담 답변 초안 생성, MAB 강화학습 기반 광고 단가·노출 가중치 최적화, LSTM 기반 타겟 확장 등을 구축하고 Multi-stage RAG 지식베이스와 피드백 루프로 데이터 품질을 누적 자산화한 개발조직 AI 구현 사례 정리"
           },
           {
             "article_id": "d07b08a6f92f2f17",
@@ -385,7 +404,8 @@
             "similarity": 0.8868,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "입력 음성의 내용·리듬을 유지하면서 목표 화자의 음색으로 변환하기 위해 Semantic/Style Encoder, Timbre Extractor(음색 누출 완화), Length Regulator, U-DiT 기반 Diffusion Decoder, BigVGAN Vocoder로 Voice Conversion 파이프라인을 구성하고 Speaker Similarity와 F₀ 기반 Correlation·RMSE로 음색 일관성·음정 유사도를 평가한 사례"
           },
           {
             "article_id": "ee2cf3ca841284a4",
@@ -395,7 +415,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "사내 온라인 도서관의 개발도서 신간 업로드 지연과 코드 가독성 한계를 보완하기 위해, 자동화나 시스템 구축 없이 수기 대장 기반의 최소 운영 규칙으로 오프라인 기술 미니 도서관을 베타 운영한 사례"
           },
           {
             "article_id": "d8aa5ef21a715518",
@@ -407,7 +428,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "쏟아지는 AI 개발 패러다임을 실제 업무 프로세스에 반영하기 위해 RAG·AI Agent 개발, Docker/Kubernetes 배포·모니터링, Redis 장애 대응 등 실습 중심 Upskilling/Reskilling 교육과 기술 세미나·블로그 기고를 개발조직 주도로 기획·운영한 회고"
           },
           {
             "article_id": "fa6616518157ddb3",
@@ -417,7 +439,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "기술 블로그의 지속적인 개발자 유입을 확보하기 위해 포스팅 주기를 주 1회로 바꾼 구간별 반응 실험과 GA4 유입 경로 분석을 진행하고, 접속 속도 개선과 헤딩 구조화·요약문·스키마 마크업 등 SEO/AEO 최적화를 병행 적용한 사례"
           }
         ],
         "roles": [
@@ -472,7 +495,8 @@
             "similarity": 0.8883,
             "roles": [
               "mobile"
-            ]
+            ],
+            "engineering_focus": "외부 라이브러리 업데이트로 AndroidManifest에 의도치 않은 변경이 생기는 문제를 사전에 감지하기 위해, Baseline 기반 방어 체계(Manifest Shield)를 AI를 활용해 구축한 세션"
           },
           {
             "article_id": "0a8c471e63d7025e",
@@ -483,7 +507,8 @@
               "backend",
               "frontend",
               "mobile"
-            ]
+            ],
+            "engineering_focus": "네이버 통합검색 AI 요약 기능(AIB) 도입 후 LCP p95가 목표(2.5초)를 넘어 3.1초까지 악화된 원인을 서버 응답이 아닌 클라이언트 렌더링에서 찾아, 채팅 UI의 어절 단위 텍스트 애니메이션과 하이라이트 인터랙션을 위한 DOM 재구성 로직이 LCP 측정 시점을 실제 사용자 경험보다 늦추고 있음을 규명한 사례"
           },
           {
             "article_id": "e7e8fbdc61a4c351",
@@ -494,7 +519,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "네이버 전사 로그를 실시간 처리하는 Logiss 파이프라인에서 Traffic-Controller의 단일 Storm 토폴로지 구조로 인한 무중단 배포 불가(배포 시 3~8분 지연), 낮/새벽 트래픽 5배 차이로 인한 야간 자원 낭비, 급증 트래픽 시 로그 중요도 구분 없는 처리 등의 문제를 지능형 파이프라인으로 해결한 사례"
           },
           {
             "article_id": "c961c5529d3c348d",
@@ -504,7 +530,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "웹툰 콘텐츠 불법 유출 추적과 생성형 AI 무단 학습 방지를 위해, 비가시성·강인성·삽입량을 동시에 만족하는 AI 기반 워터마킹 모델과 원본 이미지에 보호 왜곡(protective perturbation)을 삽입해 AI 학습 결과를 의도대로 나오지 않게 만드는 IMPASTO 학습방지 기술을, 국내외 불법 유출 사이트의 신호처리·기하학적·편집 공격 유형을 분석해 설계한 사례"
           },
           {
             "article_id": "01dde3c76b0837d0",
@@ -514,7 +541,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "네이버 PersonA의 LLM 기반 사용자 메모리 구축과 실시간 로그 반영, 검색 서비스 특화 LLM 학습 데이터 최적화와 AuthGR·AI briefing 적용, 하루 수백억 건 로그를 처리하는 Logiss 파이프라인의 무중단 배포·트래픽 분산 개선 사례 등 DAN25 컨퍼런스 참여율 상위 5개 기술 세션을 소개한 영상 공개 안내"
           },
           {
             "article_id": "7af78d03b40210c4",
@@ -524,7 +552,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "네이버 통합검색 장애 대응 프로세스를 개선하기 위해 LLM 기반 Devops Agent를 v1에서 v2로 발전시키며, Trigger Queue 기반 이상 탐지 방식과 알람·컨텍스트 확대, 액션 추천 기능을 추가해 경험이 쌓일수록 더 정확해지도록 설계한 사례"
           },
           {
             "article_id": "40441941d5aea15c",
@@ -533,7 +562,8 @@
             "similarity": 0.8814,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "로컬 환경에서 Ollama LLM과 오픈소스 mcp-agent를 연결해 빌드 실패 원인 분석, 크래시 로그 요약, Slack 자동 리포트까지 자동화한 프로젝트 자동화 사례"
           },
           {
             "article_id": "4270af42e0b96596",
@@ -542,7 +572,8 @@
             "similarity": 0.8722,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "네이버 통합검색의 클릭 로그를 히트맵과 히스토그램으로 시각화해 사용자 행동을 직관적으로 파악하는 기술을, 실시간으로 계속 변하는 검색 UI에 맞춰 대응해온 시행착오와 함께 정리한 세션"
           },
           {
             "article_id": "97fe077c1e0c31a0",
@@ -551,7 +582,8 @@
             "similarity": 0.8633,
             "roles": [
               "mobile"
-            ]
+            ],
+            "engineering_focus": "태블릿·폴더블 같은 Large Screen 기기 대응을 위한 품질 가이드라인을 세우고, 글로벌웹툰 안드로이드 앱을 View와 Jetpack Compose 두 UI 환경 모두에서 Large Screen에 맞게 최적화한 사례"
           }
         ],
         "roles": [
@@ -593,28 +625,32 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Hugging Face 모델을 vLLM으로 변환하는 반복 작업을 Claude Code Skill(convert-vllm)로 자동화하며 모델 개발자와 MLOps 사이의 지식 격차를 메우기 위해 5단계 하위 스킬로 나누고, plan.md 승인 게이트와 구현/검증 컨텍스트 분리로 완전자동화 대신 사람 승인 지점을 설계해 호출당 토큰을 6,900개에서 170개로 97% 줄인 사례"
           },
           {
             "article_id": "656380f79e5f57c1",
             "title": "AI 에이전트 회사 차리기: 설립부터 어디서든 동기화까지",
             "url": "https://d2.naver.com/helloworld/3897377",
             "similarity": 0.8757,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "Claude Code를 매일 켤 때마다 맥락이 초기화되는 문제를 풀기 위해, 비서실장과 10개 부서로 조직화한 AI 에이전트 회사(NaverMadCat)를 만들어 라이프사이클 훅으로 자동화하고 어느 기기에서 접속해도 같은 구성원·목표가 동기화되도록 설계한 세션"
           },
           {
             "article_id": "7f5737ed36ec3719",
             "title": "End to End 유저 모니터링 RUM 으로 한방에 해결!!",
             "url": "https://d2.naver.com/helloworld/9227131",
             "similarity": 0.8627,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "외부 상용 RUM 솔루션 없이 내부 솔루션만으로 End-to-End 사용자 모니터링을 별도 설정 작업 없이 제공하고 AI 분석 리포트까지 붙인 nFront RUM 서비스를 소개한 세션"
           },
           {
             "article_id": "d29247449890e158",
             "title": "Kelos - 쿠버네티스 네이티브 자율 코딩 에이전트 프레임워크",
             "url": "https://d2.naver.com/helloworld/3015479",
             "similarity": 0.8908,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "코딩 에이전트와 그 실행 환경을 쿠버네티스 네이티브 방식으로 API화하고 관리할 수 있게 하는 오픈소스 프레임워크 Kelos를 소개한 세션"
           },
           {
             "article_id": "7f67977ea0da7a12",
@@ -624,7 +660,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "수천 개 서비스가 한정된 GPU 자원을 효율적으로 나눠 쓰도록 Manual Sharding의 한계를 분석해 Automatic Sharding 알고리즘을 설계하고, 모델 로딩 오버헤드를 제거해 서빙을 안정화한 뒤 실제 인프라에 자동 반영하는 배포 전략까지 다룬 세션"
           },
           {
             "article_id": "d7ec3a40fe1a5f93",
@@ -633,7 +670,8 @@
             "similarity": 0.9013,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "팀 내 AI 에이전트가 데이터·서빙 레이어 맥락을 몰라 엉뚱한 답을 내던 문제를, 팀의 데이터/서빙 자산을 자동 수집해 제공하는 Agentic Context Provider 플랫폼을 구축해 해결한 세션"
           },
           {
             "article_id": "037151ef501fe071",
@@ -642,14 +680,16 @@
             "similarity": 0.8788,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "입력 스펙이 자주 바뀌는 쇼핑 에이전트 답변 생성 모델에서, 변경된 스펙만 입력하면 결함 탐지·프롬프트 최적화·SFT 학습 데이터 생성을 에이전트가 폐쇄 루프로 자동 수행하는 파이프라인을 설계한 세션"
           },
           {
             "article_id": "1fcd6d6bac70356c",
             "title": "도구에서 동료로 — AI 에이전트 자율 성장 프레임워크",
             "url": "https://d2.naver.com/helloworld/4399330",
             "similarity": 0.8905,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "세션마다 기억이 초기화되는 AI 에이전트의 한계를 넘기 위해, 3-Loop 구조와 5층 기억 체계, 13개 공리·17개 메커니즘으로 경험을 축적하고 스스로 성장하며 수학적 안전성을 보장하는 에이전트 프레임워크 GNOSIS를 설계한 세션"
           },
           {
             "article_id": "e4579006c87a8d88",
@@ -659,7 +699,8 @@
             "roles": [
               "backend",
               "frontend"
-            ]
+            ],
+            "engineering_focus": "광고 SDK 같은 서드파티 SDK 환경에서 Sentry 등 범용 에러 모니터링 도구 연동이 구조적으로 한계에 부딪힌 문제를, AI 에이전트를 활용해 전용 자바스크립트 에러 모니터링 시스템(glog)을 직접 구축해 해결한 세션"
           },
           {
             "article_id": "8f18abb60dc88041",
@@ -668,7 +709,8 @@
             "similarity": 0.8742,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AI 에이전트가 작성한 코드의 신뢰성을 검증하기 위해 Playwright 기반 E2E 테스트 하네스를 구축하고, 에이전트가 직접 테스트 코드를 작성·실행·검증하며 실패 시 스스로 고치게 만드는 워크플로우를 설계한 세션"
           },
           {
             "article_id": "a12bafdb9bb97a55",
@@ -678,7 +720,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "KV Cache 인지 라우팅·Prefix Cache·분산 멀티노드 서빙 같은 LLM 추론 최적화 기술을 쿠버네티스 프로덕션에 도입하는 과정에서 Istio 서비스 메시, 스케줄러, GroupDisruptionBudget 같은 Pod 보호 정책과 충돌한 문제를 진단하고 해결한 세션"
           },
           {
             "article_id": "f2591e1e77a7a2e1",
@@ -687,7 +730,8 @@
             "similarity": 0.8674,
             "roles": [
               "frontend"
-            ]
+            ],
+            "engineering_focus": "공공 서비스 접근성 개선을 위한 AI국민비서 에이전트를 HyperClovaX 기반으로 개발하며, 모델 선택·문제 난이도 낮추기·속도 최적화·Safety 대응·평가 체계 구축까지의 과정에서 얻은 노하우를 정리한 세션"
           },
           {
             "article_id": "5c3bccda349c5fde",
@@ -696,7 +740,8 @@
             "similarity": 0.8943,
             "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "학계 SOTA 대비 EWMA에 머물러 있던 hls.js의 ABR 로직을 개선하기 위해 Karpathy의 AutoResearch 방법론을 적용해 AI 에이전트가 코드를 자율 수정·빌드·실험·판정하는 9-Phase 루프(Regression Guard로 통계적 엄격성과 Context Rot 방지, 3중 기억장치 포함)를 구축해 라이브 스트리밍 QoE를 17% 개선한 세션"
           },
           {
             "article_id": "ea422b014c8bb33c",
@@ -705,7 +750,8 @@
             "similarity": 0.8697,
             "roles": [
               "frontend"
-            ]
+            ],
+            "engineering_focus": "네이버파이낸셜 디자인시스템의 디자인 토큰과 컴포넌트 구조를 Figma Code Connect와 instruction으로 AI에 학습시켜 FE 개발 착수 가능한 수준의 마크업을 자동 생성했지만, 복잡한 레이아웃과 반응형 처리는 여전히 사람 개입이 필요했다는 경험을 공유한 세션"
           },
           {
             "article_id": "1d4fd3b6f78ab213",
@@ -715,7 +761,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Kubeflow 같은 파이프라인 전체 버전 관리 없이 학습·평가·배포를 Typed Message 단위로 정의하고 Event Sensor가 감지해 자율 실행하는 Event-driven MLOps 구조를 설계하고, 여러 엔진·벤치마크를 통합하는 Omni-Evaluator와 실시간 모니터링 대시보드로 평가·배포 시스템 간 느슨한 결합과 클라우드 간 호환성을 확보한 사례"
           },
           {
             "article_id": "42e28aa06ee7b27c",
@@ -724,7 +771,8 @@
             "similarity": 0.8963,
             "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "GPU 서비스 개발을 위한 CI/CD 인프라를 Actions Runner Controller(ARC)로 쿠버네티스 클러스터 위에서 확장 가능하게 구축해 GPU 테스팅 파이프라인을 자동화한 SNOW의 사례"
           },
           {
             "article_id": "aca18fd9fae6433d",
@@ -735,7 +783,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "API 간 의존 관계가 강한 검색엔진(Noir)의 E2E 테스트 공백을 메우기 위해, API 문서로부터 테스트 시나리오·코드 생성·PR까지 개발자 개입 없이 수행하는 멀티 에이전트 파이프라인(MAFT)을 AutoGen 프레임워크(도구 기반 책임 분리)로 구현해 API당 평균 10개 이상의 테스트 케이스를 생성하고 버그 2개 이상을 찾아낸 사례"
           }
         ],
         "roles": [
@@ -777,7 +826,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Airflow 2.10에서 3.0으로 업그레이드 PoC 중 발견한 fork 방식 멀티프로세싱 문제를 이해하기 위해, task 실행에 필요한 병렬성·격리성 요구사항을 분석하고 Python의 fork(Copy-on-Write 기반)와 spawn 방식의 프로세스 생성 시간·메모리 사용량을 실측 비교한 사례"
           },
           {
             "article_id": "fa27328b742787cc",
@@ -787,7 +837,8 @@
             "roles": [
               "backend",
               "frontend"
-            ]
+            ],
+            "engineering_focus": "비개발직군 담당자가 한 달 만에 프로덕션 서비스의 백엔드·프론트엔드를 직접 개발하며, 프롬프트를 구체적으로 쓰고 여러 창을 병렬로 굴리고 MCP로 AI에게 도구를 붙이고 Skill·Harness로 세션 간 지식을 유지하며 두 창이 서로 검증하는 closed-loop(pairloop) 자동화까지 구축한 경험"
           },
           {
             "article_id": "8979cd8313db9af0",
@@ -797,7 +848,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "malloc()으로 할당받은 메모리를 구조체 포인터로 캐스팅해 바로 접근하는 관행적 C++ 코드가 C++17까지 미정의 동작이었던 이유를, C++의 객체 수명(object lifetime) 개념과 저장 기간(storage duration)의 차이, placement new의 역할로 설명하고 C++20 암묵적 객체 생성이 이 관행을 어떻게 합법화했는지 정리한 사례"
           },
           {
             "article_id": "066ec43873ebbabb",
@@ -807,7 +859,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "디스크에서 읽은 바이트 패턴을 float 등으로 재해석하는 타입 퍼닝을, reinterpret_cast와 union 캐스팅이 왜 엄격한 앨리어싱 규칙 위반의 미정의 동작인지 분석하고 memcpy 기반의 std::bit_cast(C++20)가 값 대 값 복사로 안전하게 이를 대체함을 실무 코드 리뷰 경험을 바탕으로 정리한 사례"
           },
           {
             "article_id": "3350114853f526f7",
@@ -817,7 +870,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "하나의 HTTP 요청 안에서 여러 서비스가 같은 외부 API(프로필 조회 등)를 중복 호출하는 문제를, 응답 객체를 계속 파라미터로 넘기는 방식 대신 RequestAttribute(ThreadLocal) 기반으로 요청 범위 캐싱을 하는 @RequestCache Spring 커스텀 애너테이션을 만들어 해결하고 요청 종료 시 FrameworkServlet이 자동으로 캐시를 정리하도록 생명주기를 설계한 사례"
           },
           {
             "article_id": "de3f394feeafa984",
@@ -826,14 +880,16 @@
             "similarity": 0.8657,
             "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "기존 Kafka Consumer Group Protocol(v1)의 특징과 문제점을 분석하고, 새로운 Protocol v2의 장점과 성능 개선점, 설정 방법과 마이그레이션 절차를 정리한 세션"
           },
           {
             "article_id": "5995d7259ef2d101",
             "title": "API 호출식 웜업의 부작용을 넘어서 : 라이브러리만 데우는 JVM 웜업",
             "url": "https://d2.naver.com/helloworld/1580651",
             "similarity": 0.8767,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "JVM 애플리케이션의 JIT 컴파일러 웜업을 위해 API를 직접 호출하는 기존 방식의 부작용을 분석하고, 라이브러리 코드만 데우는 대안적 웜업 방식을 구현해 검증한 사례"
           }
         ],
         "roles": [
@@ -874,7 +930,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "17명이 각자 엑셀로 관리하던 다국가·다통화 출자 현황 관리를 LLM·MCP 플랫폼으로 전환하려다, 단순 취합이 아니라 현재 지분율이 어떤 거래 이력을 거쳐 만들어졌는지 신뢰성 있게 설명하기 어렵다는 문제로 재정의하고 거래 이력 기반 계산과 내외부 자료 대조 검증 흐름을 설계한 사례"
           },
           {
             "article_id": "b6f09c98aeb77d09",
@@ -884,7 +941,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "장비 증설 없이 vmselect OOM(카디널리티 폭증으로 인한 Slow Query)을 해결하기 위해 IndexDB와 Data 영역 분리 구조를 분석해 쿼리 분할 전략을 세우고, vmstorage 저장구조 기반 RetentionPeriod 재설계와 비서비스 컨테이너 메트릭 수집 제외로 조회·저장·수집 3개 레이어를 최적화한 사례"
           },
           {
             "article_id": "9b03c20a45c4c5a0",
@@ -893,7 +951,8 @@
             "similarity": 0.8862,
             "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "VictoriaMetrics의 수집(vmagent)-라우팅(vminsert)-저장(vmstorage)-쿼리(vmselect) 전체 파이프라인 내부 구조를 단계별로 분석해 좋은 수집 구조의 원리를 정리한 세션"
           },
           {
             "article_id": "969059796a49f4b7",
@@ -903,7 +962,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "네이버 검색의 12.5억 개 활성 시계열, 555조 개 데이터포인트 규모 VictoriaMetrics 클러스터를 5년간 운영하며 쿠버네티스 전환에 따른 메트릭 카디널리티 폭증에 대응하기 위해, 조회 성능과 장기보관 비용의 균형을 맞추는 Hot(SSD)/Warm(HDD) 2계층 아키텍처와 vmagent 이중 쓰기, 시간 범위 기반 쿼리 분기 구조를 설계한 사례"
           },
           {
             "article_id": "28c809f1f6d7c582",
@@ -914,7 +974,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "10년 이상 운영된 스마트스토어 회원 파트의 Oracle DB를 리소스 경합과 라이선스 비용 부담 때문에 MySQL로 무중단 전환하며, JPA CUD 쿼리를 datasource-proxy로 가로채 이중 쓰기(dual write)하되 MySQL 쪽 실패는 트랜잭션에 영향을 주지 않도록 TransactionSynchronizationManager로 커밋 이후에 일괄 처리하게 설계한 사례"
           },
           {
             "article_id": "eaa27ba5c7b19f6c",
@@ -924,7 +985,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "실시간 거래 리포트를 다양한 다차원 필터 조건으로 빠르게 조회하기 위해, Spark·Iceberg·StarRocks를 조합해 Iceberg 테이블 위에 저지연 Materialized View를 구성하고 데이터 최신성(Freshness)과 응답 속도, 확장성을 함께 확보하는 아키텍처를 설계한 사례"
           },
           {
             "article_id": "c741ed9c5f22ffdc",
@@ -934,7 +996,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "과거 데이터 파이프라인의 문제를 해결하기 위해 DBT와 Airflow를 조합한 사용자 중심의 온디맨드 데이터 계보(lineage) 파이프라인 서비스 Flow.er를 구축하고, 개인 인스턴스·모델 관리 페이지·CI/CD 파이프라인에 이어 Partition Checker로 정합성을 높이며 여러 데이터 조직으로 확장한 사례"
           },
           {
             "article_id": "3eaa8b102f9f8044",
@@ -946,7 +1009,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "네이버페이 주문의 DB 간 복제를 담당하던 mig-data(양방향 복제 지원으로 인한 스키마 변경 순서 제약, 단일 레코드 실패 시 전체 지연 등 문제)를 백엔드 개발자가 유지보수할 수 있는 단방향 복제 전용 도구 ergate로 재개발하며 Apache Flink를 세션 모드로 구성해 모니터링·배포 효율을 확보하고 연간 수십조 규모 트래픽을 6개월 만에 무중단·무장애로 전환한 사례"
           }
         ],
         "roles": [
@@ -1040,7 +1104,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "팀별로 흩어진 카테고리 정의와 Kafka 이벤트 전용 Golang 컨슈머가 대용량 배치·백필·품질 검증을 지원하지 못하던 문제를, 택소노미를 중앙에서 관리하고 Dataflow(Beam)로 스트림과 배치를 동일 로직으로 병렬 처리하며 LLM 분류 결과의 카테고리·속성 품질을 지속 모니터링하는 Taxonomy Management System으로 재구축한 사례"
           },
           {
             "article_id": "905ea0bb68b92abf",
@@ -1051,7 +1116,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "중단이 어려운 Job 워크로드 때문에 전용 EKS Node Group을 고정 노드 수로 운영하며 비용과 처리 지연 사이에서 균형을 잡아야 했던 문제를, Bin-packing으로 Job Pod를 소수 노드에 집중시켜 Scale-in이 가능하게 만들고 실행 중인 Job이 강제 중단되지 않도록 보호하는 방식으로 오토스케일링을 적용한 사례"
           },
           {
             "article_id": "0e4d257161a6ccd5",
@@ -1060,7 +1126,8 @@
             "similarity": 0.9101,
             "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "Pod마다 클러스터 네트워크에서 IP를 할당받느라 IP가 고갈되고 Job Pod 생성이 느려지던 문제를, DaemonSet과 Job Pod에 hostNetwork와 dnsPolicy ClusterFirstWithHostNet을 적용해 수천 개 IP를 절약하고 생성 속도를 높이되 호스트 포트 충돌 가능성이라는 트레이드오프를 함께 검토한 사례"
           },
           {
             "article_id": "6891e53d7432d54d",
@@ -1070,7 +1137,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "DAU·MAU 같은 단일 지표로는 변화의 원인을 설명할 수 없어 팀마다 ad hoc 쿼리로 Activation 로직을 따로 정의하면서 멱등성과 최신성이 깨지던 문제를, New/Retained/Reactivated/Inactive 활동 상태와 상태 전이를 전사 표준으로 규정한 공용 Activation Layer로 만들어 여러 팀이 동일 기준을 재사용하도록 한 사례"
           }
         ],
         "id": "daangn-01"
@@ -1112,7 +1180,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "월 290여 개로 늘어난 A/B 테스트 운영에서 YAML·SQL PR 기반 지표 등록이 만들던 리뷰 병목을 UI 기반 no-code 지표 정의·테스트로 옮기고, 같은 지면의 동시 실험이 서로 간섭해 인과 추론이 흐려지는 문제를 상호배제 그룹으로 분리했으며, 실험 사이클의 반복 작업을 Experiment MCP로 LLM에 위임한 실험 플랫폼 개선 사례"
           },
           {
             "article_id": "a9d6e3afe08d48ce",
@@ -1124,7 +1193,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "모놀리스에서 분리한 커뮤니티 시스템이 100 RPS에서 20,000 RPS로 커지는 동안 동네생활·모임·카페·아파트마다 다른 지역성과 인증 정책이라는 본질적 복잡성과 코드 중복·결합도라는 우발적 복잡성을 구분해, 반복되는 구성 요소를 모듈과 계약으로 경계 지우고 전사 플랫폼 모델을 내부 모델로 변환하는 공유 플랫폼 모듈로 외부 변화의 전파를 차단한 아키텍처 사례"
           },
           {
             "article_id": "a5c45c0e9e861f45",
@@ -1135,7 +1205,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "200여 개 DB의 ELT 파이프라인 정의가 실행 코드와 한 레포에 강결합돼 테이블 추가마다 PR과 리뷰 병목이 생기던 문제를, 대규모 테이블 Sync 속도 한계로 Airbyte를 배제하고 기존 Airflow+Spark(EMR on EKS) 실행 레이어 위에 UI 기반 선언적 정의 계층을 얹어 S3의 JSON DSL을 Synchronizer DAG가 읽어 Dynamic DAG Generation으로 실행하도록 분리한 사내 ELT 플랫폼 구축 사례"
           },
           {
             "article_id": "1d810734338642f7",
@@ -1146,7 +1217,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "배포 내역이 git log와 PR에만 남아 비개발자 문의마다 커뮤니케이션 비용이 발생하던 문제를, 배포 시점 rake task가 gh CLI로 PR description을 수집해 Notion 배포/PR DB에 relation으로 적재하고 CronJob이 이를 읽어 사내 GenAI 플랫폼 Prompt Studio 프롬프트로 요약하게 하는 파이프라인으로 해결했으며, 토큰 비용과 재해석을 피하려 diff 대신 CodeRabbit이 정제한 PR description을 입력으로 쓴 사례"
           }
         ],
         "id": "daangn-02"
@@ -1189,7 +1261,8 @@
               "backend",
               "frontend",
               "mobile"
-            ]
+            ],
+            "engineering_focus": "전화번호 SMS 점유 인증만으로는 번호 변경 시 계정 승계와 다중 번호 기반 사기 계정을 막을 수 없어 본인확인기관 CI 기반 본인인증을 도입하고, 모바일 웹의 낮은 인증 전환율은 앱 리다이렉트 로그인으로, 도메인별로 흩어진 토큰 처리는 OAuth 2.0/OIDC 표준 기반 accounts 단일 인증 도메인으로 통합한 사례"
           },
           {
             "article_id": "9428f45e8013a873",
@@ -1201,7 +1274,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "웹뷰 화면의 네트워크 기반 초기 로딩 비용을 SSR이나 서비스 워커 캐싱으로는 근본적으로 없앨 수 없다고 보고, 런타임 초기화 비용이 낮은 PrimJS(QuickJS)와 메인/백그라운드 이중 스레드 구조의 IFR을 제공하는 Lynx를 평가해 Rspeedy 툴체인과 CDN 번들 분리 배포, LynxView 기반 Brownfield 점진 도입으로 프로덕션 앱에 적용한 기술 선택 사례"
           },
           {
             "article_id": "7c4adef4ea09dfd8",
@@ -1212,7 +1286,8 @@
               "backend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "송금 서비스가 프로모션·빌링·포인트로 확장되며 Service 계층 간 순환 참조와 강한 결합, Spring 기술의 코드베이스 침투가 생긴 문제를, 계층형 아키텍처에서 헥사고날 아키텍처로 옮겨 유스케이스 경계와 의존성 역전을 세우고 이후 클린 아키텍처·모노레포로 수십 개 서비스를 한 프로젝트에서 운영하도록 확장한 사례"
           },
           {
             "article_id": "e1e59a0b88c24bcb",
@@ -1223,7 +1298,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "카드·통장 출시로 표시 정보가 늘어나면서 서버 드리븐 UI가 디자인 변경마다 서버 인터페이스 협의를 요구하던 문제를, 클라이언트가 필요한 데이터를 스키마에서 직접 선택하는 GraphQL 기반 구조로 전환하되 금융 서비스 안정성을 위해 처음에는 GraphQL을 REST처럼 쓰는 단계적 도입 방식을 택한 사례"
           },
           {
             "article_id": "c547f9471257e079",
@@ -1234,7 +1310,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "팀마다 제공 업체 계정과 API 키를 따로 발급받아 프로비저닝 병목·불균등한 rate limit·분산된 비용 가시성이 생긴 문제를, 서비스 ID만으로 인증하고 모든 호출을 단일 게이트웨이로 모으는 LLM Router와 Prompt Studio, KarrotChat으로 구성된 사내 GenAI 플랫폼을 구축해 여러 제공 업체와 vLLM 자체 호스팅 모델을 하나의 인터페이스로 추상화한 사례"
           },
           {
             "article_id": "520a54257b136b7a",
@@ -1244,7 +1321,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "별도 단말기나 VAN사 개별 연동 없이 오프라인 결제를 빠르게 출시하기 위해, 고객이 QR을 제시하는 CPM 방식을 택하고 기존 카드 결제망(단말기→VAN→카드사→자사 서버)을 경유하도록 흐름을 설계했으며 단말기 수정 없이 인식되도록 TLV 구조의 EMV QR 표준 포맷을 채택해 최종 승인 판단만 자사 서버가 맡게 한 사례"
           }
         ],
         "id": "daangn-03"
@@ -1287,7 +1365,8 @@
             "similarity": 0.874,
             "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "금융권 클라우드 인프라의 WEB-WAS 구간에 IDC와 동등한 방화벽 통제가 없다는 ISMS 심사 지적을, 별도 Inspection VPC 없이 TGW에 바로 붙는 TGW Native Network Firewall로 중앙집중형 구성하고 보안 그룹 규칙을 역으로 분석해 방화벽 정책을 수립했으며, TGW 라우팅 테이블의 static 경로 우선순위를 활용해 propagated 경로를 건드리지 않고 전환·롤백하는 Lambda 자동화로 안전하게 트래픽을 전환하고 Splunk로 실시간 모니터링까지 구축한 사례"
           },
           {
             "article_id": "21ed3fe846623783",
@@ -1298,7 +1377,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "여러 프로젝트에 흩어진 Cloud SQL 인스턴스의 HA 구성 여부와 실제 디스크 사용량(프로비저닝 용량이 아닌 Cloud Monitoring 기준)을 GUI 콘솔 클릭 없이 빠르게 확인하기 위해, Cloud Asset Inventory와 gcloud sql 명령어, 쉘 스크립트로 자동 점검 도구를 만든 사례"
           },
           {
             "article_id": "d70569387d6131b7",
@@ -1309,7 +1389,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Tencent Cloud WAND의 텍스트·이미지·영상 AIGC API를 팀에서 평가할 때 키 관리와 멀티모달 테스트가 파편화되고 비용 파악이 어려운 문제를, FastAPI 백엔드로 통합한 Playground에서 이미지·영상 생성의 비동기 태스크(Create→Describe 폴링, 최대 폴링 횟수+지수 백오프)를 처리하고, username을 반환하지 않는 Tencent 토큰 API 대신 로컬 레지스트리로 사용자-토큰 매핑을 관리하며 SQLite로 토큰별 사용량을 추적하도록 구축한 사례"
           },
           {
             "article_id": "e3116cf2381f7d40",
@@ -1320,7 +1401,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AWS 서울 리전에 GPT-5.6 3종이 bedrock-runtime 엔드포인트로 열렸지만 실제 추론은 Global CRIS 전용이라 서울에서 처리된다는 보장이 없다는 점을, 프롬프트 캐싱이 Responses API의 명시적 breakpoint뿐 아니라 문서화되지 않은 Converse의 implicit 자동 캐싱으로도 동작함을 실측(cacheReadInputTokens/cacheWriteInputTokens 필드)으로 확인하고 Anthropic 전용인 cachePoint 블록은 GPT 모델에서 거부됨을 검증한 사례"
           },
           {
             "article_id": "161ac6d3d2ea1a96",
@@ -1330,7 +1412,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "서울 리전에서 Grok 4.6이 GPT-5.6과 같은 global.* 전용 제약을 갖지만 세부 동작은 다르다는 것을, cachePoint 거부·Guardrails 미지원·reasoning effort 기본값(none)이 어려운 문제에서 요청 1,000건당 비용을 $4.35에서 $25.28까지 튀게 만드는 현상과, Converse의 response_format이 스키마에 없는 필드까지 섞인 마크다운 펜스 JSON을 반환하는 반면 toolSpec의 tool-use 방식으로는 정확한 구조화 출력이 나오는 차이를 실측으로 확인한 사례"
           },
           {
             "article_id": "6fa939d262bcd35d",
@@ -1340,7 +1423,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "국내 의료·유전체 데이터의 해외 반출 규제 문제를 서울 리전에 출시된 AWS HealthOmics Private Workflows로 해결할 수 있음을 소개하며, Nextflow/WDL/CWL 파이프라인을 코드 수정 없이 그대로 실행하는 서버리스 자동 확장 구조와 VCF 데이터를 Athena/Redshift로 SQL 조회하는 방법을, 실제 26개 Task로 구성된 워크플로우를 18분 45초·약 $0.076에 실행한 과금 예시와 함께 정리한 사례"
           },
           {
             "article_id": "2523ec7a5a36da2e",
@@ -1350,7 +1434,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "수십 페이지 문서를 요구사항 추출부터 PPTX 생성까지 11단계로 자동화하는 LLM 파이프라인에서 특정 시간대 비용이 급증한 문제를, 반복 호출 상한 카운터로 무효 재실행을 95% 줄이고 캐시 구조를 재배치해 입력 비용을 91% 절감하며, 리뷰 도구에 재검토 페이지 지정 입력값을 추가해 1페이지 수정 시 리뷰 호출을 55회에서 1회로 줄인 뒤, 낭비를 걷어낸 상태에서 출력 비용 비중이 큰 품질 리뷰 단계만 블라인드 품질 비교로 검증한 저가 모델로 교체해 완주 1회 비용을 71% 낮춘 사례"
           },
           {
             "article_id": "b58ef030b2ff6949",
@@ -1359,7 +1444,8 @@
             "similarity": 0.8768,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Google Cloud Model Armor가 남기는 SanitizeOperation 감사 로그의 복잡한 JSON 구조(필터별 matchState·confidenceLevel 등)를 사람이 바로 읽기 어려운 문제를, Log Router→Pub/Sub→Cloud Run(Python)으로 이어지는 파이프라인에서 판결·탐지 필터·입력 문구를 파싱해 한 줄 요약 로그로 재출력하고 이를 Cloud Logging에서 다시 캡처해 실시간 위협 알림 체계를 구축한 사례"
           }
         ],
         "roles": [
@@ -1399,7 +1485,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Claude Code, Codex, Kiro CLI 세 AI 에이전트 CLI의 headless 호출 방식을 비교 정리하고, 이를 스킬/에이전트로 감싸 한 CLI 안에서 다른 프로바이더의 에이전트를 서로 호출하도록 만든(/ask-codex, /ask-kiro) 멀티 프로바이더 오케스트레이션 구조와 도구 권한·샌드박스·스트리밍 출력 형식 관련 주의점을 정리한 사례"
           },
           {
             "article_id": "89ef5c36a1682929",
@@ -1410,7 +1497,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AWS 공식 LLM Gateway 가이드가 전제하는 IAM Identity Center 조직 인스턴스를 쓸 수 없는 계정(SAML 커스텀 앱 호스팅 불가한 계정 인스턴스)에서, Amazon Cognito User Pool을 단독 신원 소스로 삼아 LiteLLM Proxy 기반 Claude Code Bedrock 게이트웨이의 AuthStack을 재설계하고, 그룹 클레임의 다양한 응답 형태(JSON 배열/리스트/쉼표 문자열)를 모두 받아내는 헬퍼와 변경 불가능한 sub 기반 가상키 캐싱으로 구현한 사례"
           },
           {
             "article_id": "c4417c372c7af3d3",
@@ -1421,14 +1509,16 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "코딩 에이전트를 반복 실행할 때 사람이 매번 다음 지시를 내려야 하는 병목을, 트리거·목표·실행·검증·정지 조건 5요소로 구성된 Loop 명세와 Prompt/Context/Harness/Loop 4계층에서 오류가 얼마나 오래 살아남는지를 분석해 정리한 Loop Engineering 개념 해설"
           },
           {
             "article_id": "09e649481afb32e7",
             "title": "Understanding is the new bottleneck – MegazoneCloud TechBlog",
             "url": "https://blog.megazone.io/2026/07/31/understanding-is-the-new-bottleneck/",
             "similarity": 0.8744,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "AI 코딩 에이전트가 쏟아내는 코드를 사람이 따라가지 못하는 문제의 본질이 '검증'이 아니라 '참여(다음 아이디어를 떠올릴 수 있는 이해)'에 있다고 보고, 에이전트가 작업마다 배경지식·직관·인터랙티브 시각화를 담은 설명 문서(explain-diff)를 자동 생성하고 이를 통과해야 코드를 공유하게 하는 퀴즈, 직접 디버깅 도구를 만들어 시스템에 '거주'하며 직관을 얻는 마이크로월드 기법을 소개한 Notion 엔지니어의 발표 요약"
           },
           {
             "article_id": "85c68c2f3bbb89e6",
@@ -1439,7 +1529,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "PoC 저장소의 화면 컴포넌트가 1,065줄까지 비대해지고 에이전트가 한 턴에 파일 하나씩만 고치며 요청마다 평균 39만 토큰을 재전송하는 비용 문제를, Functional Core/Imperative Shell 원칙에 따라 3곳 이상에서 같이 바뀌는 코드만 통합하고 데이터 조립은 순수 함수 어댑터로 분리해 계약 테스트를 붙이며 관심사 4종 이상+300줄 이상인 컴포넌트만 분리 대상으로 삼는 세 가지 코드 규칙을 만들어 수정 지점을 13.1배 줄인 사례(Claude Code 스킬로 공개)"
           }
         ],
         "roles": [
@@ -1479,7 +1570,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Vertex AI Agent Engine에서 VPC 외부의 온프레미스 MCP 서버에 접근하기 위해 PSC-Interface(Private Service Connect)와 network-attachment, VPN을 구성하고, Python으로 작성한 커스텀 Agent 클래스가 소켓·HTTP 요청으로 MCP 서버 상태를 조회해 Gemini 모델 응답에 결합하도록 배포한 사례"
           },
           {
             "article_id": "d76b019f4f45464f",
@@ -1489,7 +1581,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "온프레미스에서 VPN·Interconnect와 PSC를 통해 사설망으로 GCP Agent Engine에 접근하고, Agent Engine은 다시 VPN을 거쳐 외부 MCP 서버와 통신하도록 왕복 연결 아키텍처를 설계하고, DNS 오버라이드(oauth2·aiplatform 엔드포인트를 PSC IP로 변경)까지 포함해 구현한 사례"
           },
           {
             "article_id": "d6c6f87f2176491c",
@@ -1499,7 +1592,8 @@
             "roles": [
               "backend",
               "frontend"
-            ]
+            ],
+            "engineering_focus": "온프레미스에서 GCP 계정 인증 트래픽이 공인 인터넷이 아닌 사설망을 거치도록, oauth2.googleapis.com을 PSC 엔드포인트의 사설 IP로 /etc/hosts에서 오버라이드해 Cloud VPN+PSC 경로로 OAuth 인증이 개인 계정과 조직 계정 모두에서 정상 동작하는지 검증한 사례"
           },
           {
             "article_id": "ed3415f591b17de2",
@@ -1510,7 +1604,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "수백 GB에 달하는 전장 유전체(WGS) 원시 데이터 처리로 온프레미스 HPC가 병목에 빠지는 문제를, AWS Batch·ECS의 Spot 인스턴스(중단 시 자동 재할당)와 코드 수정 없이 Nextflow/WDL 파이프라인을 그대로 이식하는 AWS HealthOmics로 하이브리드 확장하고, 환자 식별정보는 UUID 해시로 가명화해 S3로 전송하며 VCF 데이터는 HealthOmics Analytics Store와 Athena로 SQL 조회 가능하게 만든 하이브리드 클라우드 아키텍처 설계 사례"
           },
           {
             "article_id": "152d4c2e9f69699d",
@@ -1521,7 +1616,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "온프레미스 서버 스토리지만 클라우드로 옮기려는 요구를 위해 S3 Files(NFS)로 EC2에 마운트한 S3 버킷을 IDC로 재공유하려 했으나 S3 Files의 큰 file handle이 NFS의 128바이트 제한을 초과해 Stale file handle 오류가 발생하는 구조적 한계를 발견하고, 자체 VFS 레이어로 file handle을 서버 내부에서만 다루는 Samba(SMB)로 전환해 S3 Files→EC2→Samba→IDC 브릿지 구조를 검증한 PoC 사례"
           },
           {
             "article_id": "738dabbbebf90888",
@@ -1530,7 +1626,8 @@
             "similarity": 0.9075,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "IAM 권한이 있어도 승인되지 않은 네트워크에서의 API 호출이나 데이터 유출을 막기 위한 컨텍스트 기반 경계 보안(VPC Service Controls)을 정리하며, VPC-SC의 인그레스/이그레스 정책이 API 단위 제어일 뿐 네트워크 자체를 차단하지 않는다는 점과, VPN으로 들어오는 온프레미스 트래픽은 Access Level로 네트워크단 제어가 안 되어 온프레미스 측 방화벽에서 PSC Endpoint IP로의 Egress를 차단하고 GCP 측에서는 승인된 서비스 계정만 Vertex AI API를 호출하도록 인그레스 정책을 상호 보완적으로 적용해야 한다는 것을 실제 차단 결과로 검증한 사례"
           }
         ],
         "roles": [
@@ -1583,7 +1680,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AI 에이전트가 데이터를 스스로 탐색하지만 조직의 암묵적 맥락은 모른다는 문제를 풀기 위해, 컬럼 단위로 규칙 기반 패턴과 Microsoft Presidio PII 탐지, 학습된 분류 모델을 결합해 민감정보를 자동 식별하고 AWS Lake Formation의 Tag-Based Access Control로 접근 범위를 강제하는 AI-Ready Data Platform의 Context·Governance·Interface 구조를 설계한 사례"
           },
           {
             "article_id": "a6ae8dae0a407190",
@@ -1594,7 +1692,8 @@
               "backend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "여러 대출 상품을 비교하는 화면에서 고객이 이탈하는 문제를, 순위·수수료·월 상환액 계산은 백엔드가 전담하고 AI는 한 줄짜리 문구와 추천 질문만 생성하는 '카드 우선 지시 엔진'으로 재설계해 AI가 숫자를 지어내지 못하게 구조적으로 막고, 세션 토큰만으로 두 DB에서 고객 ID를 풀어내는 방식으로 데이터 접근을 격리한 해커톤 프로젝트(Hambal)"
           },
           {
             "article_id": "205345a7ba14d5cd",
@@ -1604,7 +1703,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "PM·개발자·리스크팀이 같은 lifecycle 정의를 공유하지 못해 스펙 확인·개발 범위 산정이 어긋나는 문제를, 실제 라이브 코드베이스와 레거시 스펙, SQL 데이터 근거를 AI가 함께 읽어 만든 Financial Product Lifecycle Map으로 해결하고, underwriting 리팩토링에서도 AI가 실제 실행 경로를 읽어 문제 정의 자체를 바꾼 사례"
           },
           {
             "article_id": "80fe4d0b580a54ce",
@@ -1615,14 +1715,16 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "전사 48시간 해커톤에서 나온 실제 운영 자동화 사례들 — 소프트 풀(신용점수 영향 없는 조회)로 상환 전 다음 대출 가능 금액을 미리 보장하는 리텐션 엔진, 대출 약관을 평이한 언어로 즉시 번역하는 투명성 레이어, 직원 프롬프트가 외부 LLM에 닿기 전 PII를 자동 비식별화하는 제로 트러스트 방어 레이어 — 를 소개한 글"
           },
           {
             "article_id": "3283f8f5181d1d67",
             "title": "AI 시대에 PM은 정말 대체될까? – 문과 출신 주니어 개발자가 슬랙봇으로 팀을 운영해본 3개월",
             "url": "https://blog.afinit.com/ai-시대에-pm은-정말-대체될까-문과-출신-주니어-개발자가-슬랙봇으로-팀을-운영해본-3개월-201615",
             "similarity": 0.8768,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "AI 세션이 끝날 때마다 팀의 맥락이 사라지는 문제를, GitHub 커밋·Jira 티켓·구글 캘린더를 자동으로 훑어 주간 KR과 매핑 초안을 먼저 제시하고 사람은 검수만 하게 만드는 슬랙봇(손석희 봇)으로 해결하고, 회의 진행도 봇이 리포트를 KR별로 묶어 보여주되 최종 판단은 사람에게 남기도록 역할을 분리한 사례"
           },
           {
             "article_id": "0802da6d8f843386",
@@ -1631,7 +1733,8 @@
             "similarity": 0.8926,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "PM의 반복 업무(SQL 확인, UAT 쿼리, Dynamic Rule 변경, requirement 작성)를 재현 가능한 AI Sidekick 워크플로우로 만들기 위해 CLAUDE.md와 팀 공용 skills를 코드베이스처럼 관리하고, 심사 시스템의 Dynamic Rule 변경은 AI가 변경안을 비활성 상태로 production에 먼저 반영한 뒤 사람이 수동 활성화하는 Closed System 구조로 설계한 사례"
           },
           {
             "article_id": "52ca07acf192ab43",
@@ -1643,7 +1746,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "VS Code에서 지시한 AI 작업을 이동 중에 확인하기 어려운 문제를, Claude Agent SDK와 통신하는 서버 앱과 UI만 담당하는 클라이언트 앱을 분리해 어디서든 실시간 스트리밍과 개입이 가능하게 만들고, 매일 git diff·Slack·Jira·캘린더를 자동 수집해 팀 요약을 공유하며 AI가 작업 중 겪은 비효율을 메모리 파일에 기록해 반복 실수를 줄이는 구조를 만든 사례"
           },
           {
             "article_id": "dd4464f3ac60b919",
@@ -1652,7 +1756,8 @@
             "similarity": 0.8697,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "비개발자 직군의 AI 전환이 개발자보다 뒤처지는 문제를 폐쇄형 SaaS와 활용 불가능한 데이터라는 원인으로 진단하고, RM팀의 MUW cutoff 결정을 정상 범위(Normal Range) 예측과 시간별 이상 탐지로 자동화해 AI가 제안하고 사람이 최종 승인만 하는 구조로 위임한 Forward Deployed Engineer(FDE) 사례"
           },
           {
             "article_id": "3112f606ccd10f60",
@@ -1661,7 +1766,8 @@
             "similarity": 0.8802,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "복잡한 금융 퍼널의 매출 하락을 하루 뒤가 아니라 30분 안에 감지하기 위해, SQL 결과를 Slack으로 배달하는 X-ray(실시간 알림) AI 에이전트와 Kibana·Tableau 기반 MRI(정밀 대시보드)를 이중으로 구축하고, Gemini로 까다로운 Kibana TimeLion 쿼리를 생성해 PM이 직접 모니터링 시스템을 구축한 사례"
           },
           {
             "article_id": "7bd57762b81ecff1",
@@ -1673,7 +1779,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "슬랙을 경량 업무 단말로 확장하기 위해 파일 탐색기, Git PR 뷰어, Jupyter 연동 같은 전문 Skills를 붙이고, 프로젝트 문서(비즈니스 로직·스키마·Task 문서)만 구조화해 제공하면 전체 DB 스키마 없이도 150줄짜리 복잡한 Text2SQL을 생성할 수 있음을 확인했으며, 심야 장애를 스마트폰만으로 분석해 Jupyter Notebook 리포트를 생성하게 한 사례"
           },
           {
             "article_id": "0c812d6a416e6095",
@@ -1684,7 +1791,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "업무 도구마다 AI와의 맥락이 끊기는 문제를, 로컬 PC 대신 모든 두뇌와 작업공간을 단일 서버에 두고 여러 단말이 이를 호출하는 구조로 해결했으며, 여러 AI 에이전트가 동시에 코드를 수정할 때는 동일 저장소를 병렬 복제해 서로 다른 브랜치에서 독립적으로 작업하게 하는 병렬 실행 아키텍처를 설계한 사례"
           },
           {
             "article_id": "a2bf8cf25e83b207",
@@ -1694,7 +1802,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "조직의 AI 전환 정도를 객관적으로 측정하기 위해 테슬라 FSD 레벨 개념을 차용해 업무 개입 정도에 따른 5단계(Manual~Fully Autonomous) 프레임워크와 ANTI(AI-Native Transformation Index) 지표를 설계하고, AI에게 업무를 위임하는 과정 자체가 암묵지를 코드·문서로 자동 체계화하게 만든 사례"
           },
           {
             "article_id": "9978290eef81e38e",
@@ -1704,7 +1813,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "DB 변경 제3자 승인 정책처럼 민감한 정책을 Markdown+Git 버전관리로 살아있는 문서화하고, 코드를 모르는 CS팀이 n8n으로 앱 리뷰 답변 자동화를 직접 만들고, PM이 Claude Code로 Jupyter SQL 결과를 파싱해 40% 이상 지표 급락을 감지하는 슬랙 모니터링 봇을 바이브 코딩으로 직접 구축했으며, 정책 문서를 Neo4j 지식 그래프에 저장해 자연어 질의로 검색 가능하게 만든 사례"
           },
           {
             "article_id": "20dfc9a97d1928ec",
@@ -1715,7 +1825,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "여러 사용자가 같은 서버·파일시스템을 공유해 작업이 서로 간섭되던 JupyterHub 환경을, DockerSpawner로 사용자별 컨테이너와 전용 볼륨·UID/GID를 부여해 격리하고, Athena 연결 불안정·Spark Livy 세션 중복·Zombie Container·OAuth Redirect 충돌 등을 하나씩 해결해 IAM Role과 Secrets Manager 기반 보안 모델로 완성한 사례"
           },
           {
             "article_id": "bca09b6f1f0d0dd7",
@@ -1727,7 +1838,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "사내 여러 AI 에이전트(Slack, Cursor, Jupyter)가 각기 다른 방식으로 사내 도구에 접근하던 문제를, 인증·권한·라우팅을 메인 MCP가 전담하고 서비스별 MCP는 실행만 위임받는 허브-스포크 구조로 표준화하고, LangGraph로 Prompt-LLM-Tools-Fallback-Approval 순환 그래프를 구성해 SQL 실행 같은 민감 작업은 사용자 승인을 거치도록 설계한 사례"
           }
         ],
         "roles": [
@@ -1768,7 +1880,8 @@
             "similarity": 0.917,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "인도 대출 심사에서 안정성을 유지한 채 규칙 기반 심사 정책을 데이터 기반 학습 정책으로 전환하기 위해, 운영 로그로 결정을 모사하는 Behavior Cloning(XGBoost, 99.25% 결정 일치)부터 시작해 승인 권한을 안전 조건 충족 시에만 점진 확장하는 3단계 전환 프레임워크(서울대 산학협력, 특허 출원)를 설계한 사례"
           },
           {
             "article_id": "d36fd5e2d1a53d69",
@@ -1779,7 +1892,8 @@
               "backend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "고객이 재신청 없이 확정된 금액을 받을 수 있도록, 기존 거래·외부 신용 데이터를 분석해 신청 즉시 그대로 실행 가능한 사전 승인 대출 오퍼를 계산하고 상환 완료 시점에 바로 다음 오퍼를 이어붙이는 기능을 Claude Opus·Cursor 등 AI 도구로 해커톤 기간 내 설계·구현한 사례"
           },
           {
             "article_id": "66ed37b3ad6fddbc",
@@ -1789,7 +1903,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "대출 신청 전 과정을 WhatsApp 대화로 옮기기 위해 OpenAI+LangChain/LangGraph로 대화형 엔진을 만들고, 자유 형식 사용자 입력에서 현재 단계에 필요한 정보만 골라내는 AI 정보 추출 레이어와 검증 레이어를 분리했으며, LLM 비용 폭증을 막기 위한 유연한 Rate-Limiting 메커니즘을 구축한 해커톤 프로젝트(Loan Rangers)"
           },
           {
             "article_id": "108c814f97c24a99",
@@ -1799,7 +1914,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "도메인 중심 설계(DDD)로 금융 도메인 로직을 마이크로서비스 단위로 쪼개 확장성을 확보하고, Application과 Offer 엔티티를 분리해 여러 파트너의 Business Rule Engine을 동시 실행해 다수 오퍼를 생성하며, 모든 사용자 행동을 추적 가능한 이벤트로 저장하고 파트너 오퍼 진행 중에도 리다이렉션 없이 인앱에서 완결되도록 설계한 금융 매칭 플랫폼 아키텍처(FPJR)"
           },
           {
             "article_id": "b52b320850007002",
@@ -1808,7 +1924,8 @@
             "similarity": 0.8998,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "인도 신용조회기관 데이터의 약 36%만 EMI(월 상환액) 정보가 제공되는 문제를, Scheduled Amortization(계획된 원금 상각) 개념으로 대출 잔액·상환 이력에서 상환기간과 금리를 역산하는 해석적·수치해석적 방법론(특허 출원)을 개발하고, 그 추정값을 ML 모델의 초기값으로 결합해 ACS 모델 성능을 끌어올린 사례"
           },
           {
             "article_id": "4a48f56690f499fa",
@@ -1817,7 +1934,8 @@
             "similarity": 0.8877,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "GenAI의 대출 심사 답변이 텍스트(승인/거절)로만 나와 위험도를 정량적으로 구분하지 못하는 문제를, 응답 토큰의 로그확률(logprobs)을 시그모이드로 거절 확률(PoN)로 변환하고 실제 연체 데이터로 보정(calibration)해 도메인에 맞는 연체확률(PD)을 산출하는 6단계 프로세스(특허 출원)를 개발한 사례"
           }
         ],
         "roles": [
@@ -1858,7 +1976,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Hive 테이블의 파티션 단위 접근·UPDATE/DELETE 부재 한계를 해결하기 위해 도입한 Apache Iceberg가 실제 운영 데이터에서 얼마나 효율적인지 검증하려고, 동일 SQL을 Iceberg·Hive 양쪽에 던져 스캔량을 비교하고 부분 마이그레이션(작은 테이블만 Iceberg)이 거의 효과가 없다는 것과 조인 테이블 모두에 시간 조건을 걸어야 완전한 절감(최대 3.45배)이 실현된다는 것을 실측으로 규명한 사례"
           },
           {
             "article_id": "e0f5a532b0ff8bf5",
@@ -1869,7 +1988,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "350개 규모로 늘어난 Iceberg 테이블에서 시간 단위 Incremental Merge가 스냅샷을 무한히 쌓아 스토리지 비용과 Small File로 인한 S3 API 타임아웃을 유발하던 문제를, 일간 마감 스냅샷만 EOD 태그로 14일 보호하고 나머지는 3일 뒤 만료시키는 정책과 write.distribution-mode=hash·rewrite_data_files 기반 Compaction으로 해결해 스냅샷을 798,873개에서 16,031개로, 스토리지를 500TB에서 50TB로 줄인 사례"
           },
           {
             "article_id": "b7c38fc67588acd4",
@@ -1880,7 +2000,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Athena의 DPU 제한으로 인한 대기 지연 문제를 서버 자원 기반 Pyiceberg 조회로 우회하며, 하루 한 번만 바뀌는 매니페스트를 캐싱하고 유저 ID-파일 경로를 1:1로 매핑해 불필요한 Row Group 스캔을 없애 조회 시간을 90초에서 5.2초로 단축하고, 컴팩션 전략의 성능-비용 트레이드오프를 조정해 월 비용을 $18,357에서 $1,554로 91.5% 절감한 사례"
           },
           {
             "article_id": "7a2b96c7cafcf3c6",
@@ -1890,7 +2011,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "80TB 규모 사용자 신용 데이터의 실시간 단건 조회를 DynamoDB보다 저렴하게 제공하기 위해, Parquet Rowgroup을 32MB로 잘게 쪼개고 사용자 ID 기준 버킷팅과 5분 단위 Compaction으로 당일 테이블을 관리하며, 연도별·전체·당일 테이블을 합쳐 유저 한 명 조회 시 최대 11개 파일만 병렬로 읽도록 설계한 S3/Iceberg 마이그레이션 사례"
           },
           {
             "article_id": "cc18cfcc5fb08e6f",
@@ -1900,7 +2022,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Zeppelin 사용자의 %sql 문법을 유지하면서 대용량 쿼리의 OOM을 막기 위해 결과를 LIMIT 1000 단위로 스트리밍하는 %%sql 매직을 PyAthena 기반으로 재구현하고, 쿼리 실행 전 예상 스캔 비용을 계산해 Slack으로 알리는 기능과, 개별 GitHub 계정 없이 OAuth 이메일 기반으로 브랜치·PR을 자동 생성하는 협업 구조를 JupyterHub 위에 만든 사례"
           }
         ],
         "roles": [
@@ -1952,7 +2075,8 @@
             "roles": [
               "backend",
               "frontend"
-            ]
+            ],
+            "engineering_focus": "여러 앱이 리버스 프록시로 묶인 MFE 환경에서 공통 헤더를 앱쉘 한 벌로 통합하면서, Module Federation fallback 스켈레톤이 req에 접근할 수 없고 쿠키 기반 조건부 렌더링이 하이드레이션 에러를 유발하는 제약을 html data attribute와 CSS 변수·속성 셀렉터로 우회해 스냅샷 스켈레톤을 구현하고 스크롤 모션을 reflow 대신 GPU composite 기반으로 바꾼 사례"
           },
           {
             "article_id": "f691508707d3b92f",
@@ -1963,7 +2087,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "강의실에서 진도율·완강 시점에 연쇄 실행되는 모달들이 handleClose에서 다음 모달을 직접 호출해 강하게 결합되던 문제를, condition과 fire/cleanup을 갖는 FunnelStep 배열과 startFunnel·nextStep API의 React useFunnel hook으로 선언적 순차 실행 구조로 리팩터링한 사례"
           }
         ],
         "roles": [
@@ -2003,7 +2128,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "영상 화면 속 텍스트를 인코딩 없이 번역해 보여주기 위해 OCR로 검출한 텍스트 박스를 XY Cut으로 사전 분할한 뒤 VLM이 문단으로 묶도록 하고, 프레임 간 겹치는 영역은 이전 결과를 재사용해 비용과 오버레이 깜빡임을 줄이며, k-means로 글자·배경색을 추출하고 LLM에 주변 맥락과 함께 일괄 번역을 요청해 오버레이로 렌더링한 파이프라인 구축 사례"
           },
           {
             "article_id": "256f073fb240b1e8",
@@ -2013,7 +2139,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "서른 곳이 넘는 사내 서비스가 제공 업체 API 키로 직접 LLM을 호출하면서 생긴 키 관리·모델 교체·사용량 관측 문제를 해결하기 위해, Envoy AI Gateway를 쿠버네티스 리소스(AIGatewayRoute/AIServiceBackend/BackendSecurityPolicy)로 선언해 중앙 라우팅하고 모델명 대신 비용 상한 기반 low/medium/high 등급을 노출해 GitOps로 교체하며 서비스·기능 축의 사용량 대시보드를 구축한 사례"
           },
           {
             "article_id": "bf8d35d06e55dca0",
@@ -2024,7 +2151,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "SSE 스트리밍으로 수십 초간 연결을 유지하는 LLM 채팅 트래픽에서 쓰레드 고갈을 피하기 위해 Spring MVC + Virtual Thread를 선택하고, 의도 분류·RAG 검색·응답 생성 등 다단계 파이프라인과 유저 메모리를 Spring AI Advisor로 횡단 관심사 분리해 구현했으며, Golden Dataset 기반 LLM-as-a-Judge 품질 검증 워크플로우와 Gemini 명시적 프롬프트 캐싱으로 품질·비용을 함께 관리한 백엔드 설계 사례"
           },
           {
             "article_id": "983c86bd67a0a6b2",
@@ -2034,7 +2162,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "학습 에이전트가 수업 맥락을 이해한 답변을 하도록 커리큘럼·자막·진도율·유저 메모리 등 컨텍스트를 설계하되, 컨텍스트 과다로 인한 Lost in the Middle과 토큰 비용을 피하기 위해 화면 캡처·수업 벡터 검색·학습 내역 조회 같은 Tool로 필요할 때만 컨텍스트를 로드하도록 한 기획·설계 사례"
           },
           {
             "article_id": "4dc891a90dc184ed",
@@ -2046,7 +2175,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "VOD 파이프라인 산출물과 로그 누적으로 증가하는 S3 보관 비용을 PutObject·CopyObject·Lifecycle rule로 Intelligent-Tiering을 점진 적용(S3 Inventory와 Athena로 객체 크기 분포 분석)해 38% 절감하고, Lambda@Edge 리사이저에 AVIF 변환과 GIF→MP4 변환을 추가해 이미지 응답 크기 P90과 LCP를 개선한 CDN 트래픽 최적화 사례"
           }
         ],
         "roles": [
@@ -2090,7 +2220,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "npm lifecycle scripts(postinstall)를 악용해 간접 의존성 트리를 오염시키는 공급망 공격을 막기 위해, pnpm 11의 minimumReleaseAge 기반 Cool-Down과 strictDepBuilds 등 빌드 스크립트 차단 설정을 적용하고 패키지 매니저를 pnpm으로 통합하며 메이저 버전을 단계별로 올려 마이그레이션한 설치 시점 방어 구축 사례"
           },
           {
             "article_id": "fa91e90d0c65243d",
@@ -2100,7 +2231,8 @@
             "roles": [
               "backend",
               "frontend"
-            ]
+            ],
+            "engineering_focus": "20여 개 애플리케이션이 의존하는 Mantine v6 래핑 디자인시스템을 v8로 옮기는 대규모 마이그레이션을, 공식 문서를 md와 manifest.json 색인으로 로컬 1차 출처화하고 변환·테스트·검증 절차를 커맨드(스킬) 파일로 고정해 AI 에이전트가 일관되게 수행하게 하며, v6·v8 공존 Provider와 프리뷰 스토리북, codemod로 리스크를 쪼개 검증한 사례"
           },
           {
             "article_id": "6e4cc639b7967b6a",
@@ -2111,7 +2243,8 @@
               "backend",
               "frontend",
               "mobile"
-            ]
+            ],
+            "engineering_focus": "shaka-packager가 여러 입력 파일을 스레드로 병렬 패키징할 때 간헐적으로 발생하던 Cannot open file to write 오류를 strace로 시스템콜(newfstatat·mkdirat)을 추적해 8μs 차이의 디렉토리 생성 경합과 create_directories의 EEXIST 반환값을 에러로 처리하는 코드 결함으로 규명하고, 출력 디렉토리 사전 생성으로 우회한 디버깅 사례"
           },
           {
             "article_id": "f3de48af92e5da7d",
@@ -2122,7 +2255,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "develop 브랜치 단일 QA 환경 때문에 생기던 배포 순번 대기와 병목을 없애기 위해, Kubernetes 전환 기반 위에서 Argo CD가 GitHub PR 웹훅과 preview 라벨을 감지해 PR별 Application을 생성하도록 하고 Helm 템플릿으로 Ingress 제외·리소스 축소를 적용하며 HTTPRoute 쿠키 값 라우팅으로 동일 URL에서 병렬 Preview 환경에 접속하게 한 사례"
           }
         ],
         "roles": [
@@ -2151,7 +2285,7 @@
   },
   {
     "company": "채널코퍼레이션 / 채널톡",
-    "article_count": 52,
+    "article_count": 45,
     "areas": [
       {
         "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
@@ -2178,14 +2312,16 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "OpenAI 엔지니어를 초청한 사내 세션 내용을 정리해, 에이전틱 프로그래밍에서 위임·관찰·개입·검토 단계별 작업 구조와 AGENTS.md 기반 컨텍스트 제공, Skills·Plugin·MCP를 통한 정확도 향상, 기존 Claude Code 설정을 Codex로 마이그레이션하는 방법을 소개한 글"
           },
           {
             "article_id": "cc3fb30e1174b64d",
             "title": "채널콘 2026 디자인 비하인드",
             "url": "https://tech.channel.io/kr/articles/204ed27e",
             "similarity": 0.8699,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "AI-비즈니스 컨퍼런스 채널콘의 브랜드 경험을 6개월간 설계하며 AI로 시안을 빠르게 테스트하고 모객용 랜딩 페이지를 Framer로 개발팀 도움 없이 5일 만에 제작해 시간·소통 비용을 50% 이상 줄인 디자인 운영 사례"
           },
           {
             "article_id": "92a5ba02f1eb3609",
@@ -2195,7 +2331,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AI 에이전트가 코드를 직접 작성하는 환경에서 디자인 시스템 컴포넌트(ListItem)를 목적별(DropdownMenu, NavigationList 등)로 분리하고 BaseItem 공통화로 접근성·상호작용 규칙을 타입과 구조로 강제해, 프롬프트로 규칙을 설명하는 대신 규칙을 어길 수 없게 만든 리디자인 사례"
           },
           {
             "article_id": "bb28d0e7e479be5b",
@@ -2206,7 +2343,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "SDK 형태 메신저의 boot/shutdown 인터페이스가 중첩 호출될 때 소켓 연결이 무한 실패하는 버그를, RxJS 기반 상태 관리·사이드 이펙트 구조로 전면 재설계해 mergeMap/switchMap 등 연산자로 비동기 흐름을 선언적으로 통제하고 구독 해제 책임을 명확히 해 메모리 누수까지 해결한 사례"
           },
           {
             "article_id": "ff2fd8377845cdb7",
@@ -2216,7 +2354,8 @@
             "roles": [
               "backend",
               "mobile"
-            ]
+            ],
+            "engineering_focus": "채팅 API가 없는 외부 서비스의 이메일 문의를 채널톡 유저챗으로 연결하기 위해 메일 권한과 라우팅 경계를 App Store가 소유하고 도메인 로직은 연동 앱이 소유하는 Mail Relay Extension 구조를 설계하고, SNS-SQS-DLQ로 재시도 가능한 비동기 처리 파이프라인을 구축한 사례"
           },
           {
             "article_id": "a375b29449450009",
@@ -2227,7 +2366,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AI가 생성한 미검증 코드를 프로덕션 서버에서 실행해야 하는 문제를 풀기 위해, 인증·권한·실행 환경 수명을 관리하는 Kernel 제어 계층과 실제 DB 접속 정보를 갖지 않는 샌드박스 실행 환경을 분리하고 세션 상태를 실행 환경 밖에 저장해 복구 가능하게 설계한 사례"
           },
           {
             "article_id": "33808c9dff896a82",
@@ -2238,7 +2378,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "사내 AI 에이전트(채널랩스)의 컨텍스트 비용을 줄이기 위해 파일 본문을 DB 대신 S3+메타데이터로 분리하고 read_file/search_file 같은 범위 제한 lazy-loading 도구를 만들어, tool response를 사후 압축하는 대신 처음부터 작게 들어오게 설계한 사례"
           },
           {
             "article_id": "059d0e0b54903aef",
@@ -2249,7 +2390,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AI Native 레포 위에서도 사람이 여러 도구를 오가며 AI를 오케스트레이션해야 하는 병목을 줄이기 위해, 팀챗을 공용 인터페이스로 삼아 실행 harness와 세션 밖에 남는 메모리 계층을 얹어 보안 대응·배포 관측·코드 수정이 같은 스레드에서 이어지는 조직 전체 AI 실행 시스템(hollon-ai)을 구축한 사례"
           },
           {
             "article_id": "58832fb0042aad14",
@@ -2259,7 +2401,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "개발자 우선순위에 밀려 방치되는 사소한 UI 버그를, 프로덕트 디자이너가 Codex와 Cursor Agent로 직접 수정 PR을 올리는 '가드닝' 워크플로우(Linear 티켓 컨텍스트 작성 → Plan 모드 → Agent 실행 → PR 리뷰 요청)로 해결한 비개발자의 바이브 코딩 실전 사례"
           },
           {
             "article_id": "99581b9a1c820609",
@@ -2268,7 +2411,8 @@
             "similarity": 0.8965,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "프로덕트 디자이너가 PRD 작성부터 Cursor 프로토타입 제작까지 AI로 처리해 이해관계자 논의 기간을 단축하고, AI가 제안한 분류 체계를 사용자 액션 기준으로 재정의하거나 커스텀 리포트의 목데이터를 Cursor로 현지화 생성하는 등 실무에 AI를 적용한 세 가지 사례"
           },
           {
             "article_id": "d2644428ad6b1b71",
@@ -2278,7 +2422,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AI가 실행을 담당하는 오퍼레이션 레이어가 되면서 디자이너의 역할이 안목(Taste)과 판단력(Judgement)으로 옮겨가야 한다고 보고, 팀 전체 AI 세팅을 디자인 팀 Repo + Claude Code CLI로 통합하고 디자인 시스템을 AI가 더 정확히 구현하도록 돕는 근간으로 재정의한 조직 차원의 AI 워크플로우 재설계 사례"
           },
           {
             "article_id": "022253ebf0dd90d2",
@@ -2290,7 +2435,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "6개월간 직접 코드를 작성하지 않고 560개 이상의 PR을 병렬로 처리하기 위해, commit 훅과 PR 생성 Skill, 커스텀 Go AST 아키텍처 정적 분석, 서비스 의존성 지식 그래프 MCP 서버로 LLM의 반복 실수를 시스템적으로 차단한 AI Native 개발 환경 구축 경험"
           },
           {
             "article_id": "309f0c55753235f1",
@@ -2300,7 +2446,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "CLAUDE.md에 적은 아키텍처 규칙(모듈 간 의존 금지 등)을 AI가 자주 무시하는 문제를, DDD 기반 리팩토링(Saga 패턴, Public Service, alias.go 진입점)으로 코드 구조를 재정비하고 ~105K줄 규모의 커스텀 Go AST 아키텍처 테스트를 CI에 걸어 위반 시 자동 실패하도록 강제한 사례"
           },
           {
             "article_id": "40093360baa5299f",
@@ -2312,7 +2459,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "MSA 환경에서 AI 코딩 도구가 단일 레포만 보고 숨은 서비스 간 의존성을 놓치는 문제를, 코드 분석과 도메인 지식을 Neo4j 그래프(Service·APIEndpoint·DomainEntity 등 9개 노드 타입, CALLS_API 등 멀티홉 관계)로 구축하고 MCP 서버로 AI가 실시간 조회하게 만든 Channel Knowledge 시스템 구축 사례"
           },
           {
             "article_id": "98ad60d061a18805",
@@ -2323,14 +2471,16 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "디자인 목업에 들어갈 더미 데이터를 매번 새로 만드는 비효율을, 비개발자 디자이너가 Notion DB에 데이터셋을 저장하고 Figma 플러그인으로 클릭 한 번에 적용하는 구조로 해결하며, CORS 문제를 Supabase Edge Function 프록시로, AI 데이터 생성 시 포맷 불일치를 필드별 명시적 제약으로 해결한 바이브 코딩 사례"
           },
           {
             "article_id": "bb45dd56f034dd7a",
             "title": "채널콘 2025 디자인 비하인드",
             "url": "https://tech.channel.io/kr/articles/4831fd41",
             "similarity": 0.8711,
-            "roles": []
+            "roles": [],
+            "engineering_focus": "대규모 오프라인 컨퍼런스의 연사 프로필 이미지 톤을 통일하기 위해 서로 다른 화질·톤의 사진 20장을 AI 이미지 보정(나노바나나)으로 일괄 처리하고, 랜딩페이지 히어로 비주얼은 미드저니로 초안을 잡은 뒤 사람이 디테일을 다듬는 방식으로 시간 효율을 높인 디자인 운영 사례"
           },
           {
             "article_id": "69df9a89b647010a",
@@ -2341,7 +2491,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "팀메신저에 올라온 버그 제보에서 담당 판단·멘션·Linear 티켓 생성까지의 반복 작업을 자동화하기 위해, Notion으로 팀 매핑을 관리하고 n8n으로 이벤트를 연결하며 LLM이 판단·문서화만 맡고 confidence 0.8 이상일 때만 Cursor Agent가 PR을 생성하도록 제한한 킬버그(Kill Bug) 워크플로우 구축 사례"
           },
           {
             "article_id": "8b4f4c4ed9e7687b",
@@ -2351,7 +2502,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "코드를 모르는 브랜드 디자이너가 Claude·Midjourney·Cursor로 키비주얼 그래픽과 업무 성향 테스트 웹사이트를 직접 만들며, Firebase 연동 같은 막힌 지점은 동료 도움을 받고 raw image 태그·구체적 키워드로 AI 결과물을 원하는 방향으로 제어한 바이브 코딩 실전 사례"
           },
           {
             "article_id": "fa28a8205c5730c0",
@@ -2362,7 +2514,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "채널톡 프로덕트 디자이너들이 마케팅 통계 UI를 만들 때 핵심 지표를 못 정한 고객군을 인터뷰로 검증하고, 프론트엔드 리디자인 시 Mom 테스트로 '메인 챗' 개념과 CTA 시인성 문제를 발견해 개선한 사용성 검증 프로세스를 소개하는 인터뷰"
           }
         ],
         "roles": [
@@ -2394,7 +2547,7 @@
           "Grafana Mimir",
           "Kafka ingest-storage"
         ],
-        "article_count": 7,
+        "article_count": 6,
         "evidence": [
           {
             "article_id": "8759bdc3be00844a",
@@ -2405,7 +2558,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "모니터링 스택의 안정성을 높이기 위해 Grafana Mimir에 Kafka 기반 ingest-storage 아키텍처를 도입하면서, ingester pod ordinal과 Kafka partition이 1:1로 고정되는 특수한 컨슈머 모델과 min_partition_owners_count 설정, zone-aware 3-zone 구성의 제약을 파악해 운영에 반영한 사례"
           },
           {
             "article_id": "779aeac5547171d2",
@@ -2415,7 +2569,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Istio Ambient mode 운영 중 마주친 507 Insufficient Storage(대용량 payload의 retry buffer limit 초과)와 istiod와의 xDS 연결 끊김을 탐지하기 어려운 문제를, Envoy retry buffer 한계 분석과 control_plane.connected_state 메트릭 기반 커스텀 readinessProbe로 대응한 트러블슈팅 사례"
           },
           {
             "article_id": "ddee0874890209ed",
@@ -2425,7 +2580,8 @@
             "roles": [
               "backend",
               "frontend"
-            ]
+            ],
+            "engineering_focus": "Istio Ambient mode의 istio-cni/ztunnel 버전 업그레이드를 무중단으로 하기 위해 istio-cni는 in-place 업그레이드하되 ztunnel은 노드 단위 blue-green 방식으로 점진 drain하는 업그레이드 런북을 설계한 사례"
           },
           {
             "article_id": "026ef3526a0b92c7",
@@ -2435,7 +2591,8 @@
             "roles": [
               "backend",
               "frontend"
-            ]
+            ],
+            "engineering_focus": "istio-cni/ztunnel이 준비되기 전에 Pod가 스케줄되어 mesh에 불완전하게 편입되는 partially enrolled 문제를 분석하고, retry에만 의존하지 않기 위해 node startup taint와 untaint-controller(PILOT_ENABLE_NODE_UNTAINT_CONTROLLERS)로 Pod 스케줄 순서를 강제한 해결 사례"
           },
           {
             "article_id": "c11c826ccb4e0433",
@@ -2446,7 +2603,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "workload 재시작 중 간헐적으로 발생하는 503 에러의 원인을, Envoy connection pool이 IP:Port 키로 stale connection을 재사용하고 ztunnel이 종료된 Pod의 connection을 graceful close하지 않는 조합으로 로그·pcap·소켓 분석을 통해 규명하고 waypoint reset retry로 해결한 사례"
           },
           {
             "article_id": "14159fadaee03b36",
@@ -2457,18 +2615,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
-          },
-          {
-            "article_id": "3d98df90703d6366",
-            "title": "Istio 1편: 왜 Istio Ambient mode인가?",
-            "url": "https://tech.channel.io/kr/articles/30cdf79a",
-            "similarity": 0.8736,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ]
+            ],
+            "engineering_focus": "Istio Ambient mode의 HBONE 터널링과 traffic redirection이 실제로 Envoy의 internal listener, transport_socket_match, tunneling_config, iptables REDIRECT로 어떻게 구현되는지 Envoy config를 직접 추적해 해부한 사례"
           }
         ],
         "roles": [
@@ -2477,9 +2625,9 @@
           "frontend"
         ],
         "role_counts": {
-          "backend": 7,
-          "frontend": 6,
-          "data-ai": 5
+          "backend": 6,
+          "frontend": 5,
+          "data-ai": 4
         },
         "id": "channel-02"
       },
@@ -2508,7 +2656,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AWS DynamoDB 설계 세션을 정리해 API 서버와 백엔드를 분리하는 분산 컴퓨팅 매니페스토, 셔플 샤딩 기반 셀 아키텍처로 장애 범위를 최소화하는 방식, 리퀘스트 라우터의 커넥션 풀·AZ 기반 가용성 설계를 소개한 기술 세션 정리 글"
           },
           {
             "article_id": "d9b89cbae2217c68",
@@ -2518,7 +2667,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "위지윅 에디터의 NodeView 전체 리렌더링으로 인한 입력 지연 문제를, Andrej Karpathy의 Auto Research(점수 오르면 keep, 안 오르면 revert하는 자율 실험 루프) 패턴을 적용해 50회 루프 중 5개 변경을 머지하고 INP·Long Task 등 실사용 벤치마크 지표를 설계해 해결한 성능 개선 사례"
           },
           {
             "article_id": "d36ef86b16167499",
@@ -2529,7 +2679,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "실시간 채팅 SaaS(Desk)의 렌더링 지연을 React DevTools Profiler가 보지 못하는 Redux saga·Worker postMessage 영역까지 포함해 Chrome DevTools flame chart로 추적하고, O(n²) 배열 순회를 Map 기반 O(1) 조회로 바꾸고 불필요한 소켓 이벤트를 dedup/filter/batch로 걸러 하루 만에 개선한 사례"
           },
           {
             "article_id": "e3933c28d1508ec2",
@@ -2539,7 +2690,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "내부 백오피스 서비스의 1000만 건 이상 테이블 검색이 LOWER() 함수로 인덱스를 못 타 Full Table Scan이 발생하던 문제를, 사용자 인터뷰로 실제 조회 패턴(채널ID 필터 강제 가능)을 확인한 뒤 SearchRequest 추상화와 인덱스 히트를 보장하는 IndexedDAO 패턴을 도입해 8초 쿼리를 200ms대로 줄인 사례"
           },
           {
             "article_id": "62fe0d8e89c5ce8c",
@@ -2550,7 +2702,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "16억 8천만 레코드 User 테이블에서 Badge 필드만 분리하는 마이그레이션을, DynamoDB Export를 S3로 내려 AWS Glue ETL로 변환하고 DynamoDB Import로 새 테이블을 생성한 뒤 Dual Write와 TmpUserBadge 병합으로 온라인 전환한 실행 사례와 성능·비용 결과"
           },
           {
             "article_id": "0b6290932d145420",
@@ -2560,7 +2713,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "B2B SaaS의 대량 벌크 요청(벌크액션)을 처리하는 Worker 수를 Spike 트래픽에 맞춰 안정적으로 조절하기 위해 Per-Worker Queue Depth(PWQD)라는 상대적 부하 지표를 도출하고, Exponential Scale Up과 Time Decay 기반 보수적 Scale Down을 결합해 Oscillation 없는 동적 스케일링 알고리즘을 완성한 사례"
           },
           {
             "article_id": "4e449e45411b4e35",
@@ -2571,7 +2725,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "커머스 연동 고객 행동 데이터(장바구니, 미사용 쿠폰 등)를 정교하게 타게팅하기 위해 PostgreSQL/Druid/BigQuery/StarRocks와 비교해 ClickHouse를 OLAP 시스템으로 도입하고, ReplacingMergeTree의 갱신 지연과 대규모 워크로드에서의 파일 스캔 한계를 Key-Value Store와 병행하는 하이브리드 아키텍처로 우회한 사례"
           },
           {
             "article_id": "17836ca7cc4860cd",
@@ -2582,7 +2737,8 @@
               "backend",
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "채널톡 부트 기능을 마비시키는 User 테이블 쓰로틀링의 원인을 예측 불가능한 스파이크성 Badge 쓰기 트래픽과 GSI 백프레셔 두 가지로 분석하고, Badge를 별도 UserBadge 테이블로 분리하기로 결정한 뒤 16억 건 규모를 안전하게 옮기기 위해 DynamoDB Export/Import와 AWS Glue를 결합한 온라인 마이그레이션 파이프라인을 설계한 사례"
           },
           {
             "article_id": "831bcec5f9a6db12",
@@ -2593,7 +2749,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "화상회의 배경 블러 기능이 저사양 기기에서 CPU 50~60%를 잡아먹던 문제를, MediaPipe 세그멘테이션 마스크를 CPU 픽셀 순회 대신 WebGL 프래그먼트 쉐이더로 병렬 처리하고 GPU 텍스처를 CPU로 복사하지 않고 직접 접근하도록 바꿔 CPU 사용률을 5~15%로 낮춘 사례"
           },
           {
             "article_id": "f42494a07ccbe533",
@@ -2603,7 +2760,8 @@
             "roles": [
               "frontend",
               "mobile"
-            ]
+            ],
+            "engineering_focus": "동적으로 변하는 참여자 수·화면 공유·디바이스 비율 조건에서 화면 표시 인원과 총 면적을 최대화하는 화상회의 레이아웃을, 그리드 조합 완전 탐색과 화면 공유를 별도 처리하는 재귀적 FlexNode 트리 구조로 설계하고 횡/종 배치를 시뮬레이션해 최적해를 선택하는 알고리즘을 구현한 사례"
           }
         ],
         "roles": [
@@ -2644,7 +2802,8 @@
             "similarity": 0.8997,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "전화 상담에서 AI가 언제 답해야 할지 판단하는 문제를 풀기 위해 907개 발화를 말끝남/말하는중/맞장구 3종으로 라벨링하고 사후 정보를 활용한 자동 라벨러로 대량 데이터를 만든 뒤, 오디오 인코더 모델의 텍스트 생성 헤드를 분류 헤드로 교체해 100ms대 실시간 추론이 가능한 Turn Detection 모델을 학습하고 사내 주문 전화에 연결한 사례"
           },
           {
             "article_id": "b159516533a98c5d",
@@ -2654,7 +2813,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "가격이 크게 내려간 신규 LLM으로 상담 에이전트의 메인 모델을 교체할지 판단하기 위해 공개 벤치마크 대신 자체 워크로드 기반 벤치마크(5가지 능력 지표, 대표 케이스/재발방지 케이스 통과율, 비용·레이턴시)를 만들어 다각도로 평가하고 점진적 A/B 배포로 전환한 사례"
           },
           {
             "article_id": "843a615245abe9ac",
@@ -2663,7 +2823,8 @@
             "similarity": 0.9054,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "AI 음성 상담(보이스 ALF) 도입을 가로막던 콜센터 통계 공백을 메우기 위해 실시간 모니터링·커스텀 리포트·엑셀 다운로드 세 경로별로 필요한 지표(응답률, 서비스레벨, 통화·후처리 시간 등)를 재정의하고 엣지 케이스를 개발자와 교차 검증한 지표 설계 사례"
           },
           {
             "article_id": "8fff0851cc993ec9",
@@ -2673,7 +2834,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "채널톡 AI팀이 RAG 문서 구조 기반 청킹과 계층적 progressive disclosure 검색, BM25와 벡터 검색의 역할 분담, ReAct 기반 자체 상담 에이전트 구현, pass@1/pass@k 재현성 평가와 게이트를 둔 지식 반영 같은 실전 운영 노하우를 Q&A로 정리한 글"
           },
           {
             "article_id": "cad35eadc7ced51b",
@@ -2683,7 +2845,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "비결정적 AI 상담 태스크를 수십 가지 시나리오로 자동 QA하기 위해 태스크 그래프에서 DFS로 경로를 뽑아 시나리오를 생성하고, 사용자 역할을 흉내내는 LLM과 봇을 대화시키며 외부 API 호출은 결정론적으로 주입한 기대값으로 대체하고 webhook 기반 이벤트로 폴링을 없앤 자동 QA 에이전트 개발 사례"
           },
           {
             "article_id": "7b4e5cda2b1d3d5b",
@@ -2692,7 +2855,8 @@
             "similarity": 0.9242,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "고객사 ALF 도입 초기 세팅 전 단계인 상담 프로세스 정의를 자동화하기 위해 상담 데이터를 임베딩+클러스터링으로 재현 가능하게 분류하고 RFC 2119 키워드 기반 Agent SOP 문서로 AI 동작 규칙을 구조화해, 상담 흐름을 ALF의 7가지 대화 유형으로 자동 매핑하는 파이프라인을 만든 사례"
           },
           {
             "article_id": "5b453441e082713e",
@@ -2703,7 +2867,8 @@
               "frontend",
               "mobile",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "고객 응대 AI 에이전트에 Ralph Loop·OpenClaw류의 무한 자율 루프 패턴을 그대로 쓸 수 없다고 판단해, 질문-답변용 Stateless Agent Loop와 다단계 액션(환불 등)을 위한 Stateful Task(TaskMemory, 노드별 재실행, 승인 대기)를 분리하고 maxTurns 같은 공통 종료 조건을 설계한 에이전틱 워크플로우 아키텍처 사례"
           },
           {
             "article_id": "c4c27d489f9a3e0a",
@@ -2713,7 +2878,8 @@
             "roles": [
               "backend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "ALF 상담 에이전트의 문서(PDF·엑셀·웹사이트) 전처리(파싱-청킹-임베딩) 파이프라인이 FastAPI background tasks 기반으로 불안정했던 문제를, Airflow·Temporal·Prefect과 비교해 에셋 중심 DAG 표현과 K8sRunLauncher 기반 파드별 리소스 격리를 제공하는 dagster로 재구성해 하루 1만 건 이상의 전처리를 안정적으로 처리하게 만든 사례"
           },
           {
             "article_id": "c7f6f03d30b41b63",
@@ -2723,7 +2889,8 @@
             "roles": [
               "frontend",
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "외부 벤치마크 점수가 ALF 성능 향상을 보장하지 않는다는 문제의식으로 자체 리트리벌 벤치마크를 구축하며, 실제 고객 쿼리에서 후보 문서를 뽑아 LLM이 cue sentence로 silver label을 만들고 사람이 보정한 데이터셋으로 Hit@k/Recall@k/nDCG@k를 측정해 hybrid search가 vector·BM25 단독보다 우수함을 검증한 사례"
           },
           {
             "article_id": "29751e7437fb43bd",
@@ -2732,7 +2899,8 @@
             "similarity": 0.8781,
             "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "상용 TTS의 상담사향 프로소디 일관성 부족과 한국어 특화 발화 처리 한계를 풀기 위해, 오픈소스 모델에 한국어 continual pre-training을 하고 실제 상담사 16시간 음성으로 화자 일관성을 확보한 뒤 CER 기반 GRPO로 명료도를, 선호쌍 기반 Iterative DPO로 단조로운 발화를 개선한 자체 TTS(Channel-TTS) 개발 사례"
           }
         ],
         "roles": [
@@ -2753,10 +2921,10 @@
     "unassigned_count": 6,
     "unassigned_diagnostic": [],
     "role_counts": {
-      "data-ai": 44,
-      "frontend": 35,
-      "backend": 32,
-      "mobile": 10
+      "frontend": 28,
+      "data-ai": 39,
+      "backend": 27,
+      "mobile": 7
     }
   }
 ]

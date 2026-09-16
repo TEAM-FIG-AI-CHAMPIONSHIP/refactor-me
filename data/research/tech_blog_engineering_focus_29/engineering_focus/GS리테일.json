@@ -1,0 +1,54 @@
+[
+  {
+    "article_id": "088f0fd3dd7d8107",
+    "engineering_focus": "문서 검색 정확도(RAG Score)와 실제 사용자에게 답이 되는지(Answer Readiness)를 구분해, Query Expansion과 장기 기억 기반 대화 재작성·조직별 우선순위 라우팅으로 멀티턴 사내 지식봇의 실사용 품질을 높인 사례"
+  },
+  {
+    "article_id": "0c9c9a8791ff4b9c",
+    "engineering_focus": "자연어 문장형 쇼핑 질의를 속성으로 구조화하기 위해 Claude Haiku tool use로 Query Understanding을 만들고, BGE-M3 임베딩과 OpenSearch 하이브리드(BM25+벡터+속성 facet) 검색을 결합해 자연어 검색 MVP를 구현한 사례"
+  },
+  {
+    "article_id": "11886ba25cf13f3e",
+    "engineering_focus": "KB마다 벡터 DB 컬렉션이 늘어나는 문제를 해결하기 위해 OpenSearch에서 Qdrant로 옮기고, named vector와 payload 기반 멀티테넌시로 통합 컬렉션을 설계했으며 결정적 point ID와 blue/green alias 전환으로 무중단 재색인을 구현한 사례"
+  },
+  {
+    "article_id": "3cb9f49e8245015e",
+    "engineering_focus": "영상에서 추출한 소구 포인트 임베딩(OpenSearch)과 사용자 클릭·시청 행동 기반 선호 신호(Redis, 반감기 적용)를 결합해 숏폼 추천의 최종 점수를 산출하는 온라인 서빙 구조를 만든 사례"
+  },
+  {
+    "article_id": "3cffcc5b274e7be5",
+    "engineering_focus": "벡터 DB 컬렉션 통합으로 사라진 문서 격리를 복원하기 위해 payload 필터 기반 4-tier RBAC(GLOBAL/BU/TEAM/PERSONAL)와 무필터 검색을 거부하는 fail-closed 정책을 검색 엔진에 구현하고, 부서 매칭을 이름 대신 안정적인 조직 코드로 바꾼 사례"
+  },
+  {
+    "article_id": "4534051287df1408",
+    "engineering_focus": "AI 코딩 에이전트로 추천 후보군 실험을 빠르게 구현했지만 병목이 판단으로 이동한 문제를, 공통 평가 조건과 order_NDCG 기반 leakage 검증, STOP/PARK/KEEP_SOURCE 판단 라벨 체계로 관리한 사례"
+  },
+  {
+    "article_id": "569c8941488ddaf3",
+    "engineering_focus": "사람이 지식베이스를 수동 선택하던 RAG를, 대화 맥락과 사용자 권한으로 KB scope를 동적으로 고르는 멀티인텐트 AgenticRAG(intent classifier + Supervisor 패턴 + Temporal 워크플로)로 전환하고 KB 선택 점수 포화로 인한 회귀 버그를 롤백·격리 분석으로 해결한 사례"
+  },
+  {
+    "article_id": "679a73dc984d345f",
+    "engineering_focus": "비개발자가 노코드 GEN AI 워크플로우 플랫폼(MISO)으로 설계봇·진행봇·분석봇 3단 에이전트를 구성해 인터뷰 기반 정성 리서치의 질문 설계·진행·분석 전 과정을 자동화한 사례"
+  },
+  {
+    "article_id": "87bc83c0b592e853",
+    "engineering_focus": "실제 게시글 본문 없이 채용공고 목록만 포함된 페이지로, 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "97419c83be6e1db4",
+    "engineering_focus": "20년치 이질적 포맷의 사내 문서를 RAG에 넣기 위해 소스별 connector와 Temporal 워크플로로 수집하고, PII 스크럽과 다단계 중복제거, 보안 위반만 하드 차단하는 검수 게이트(QUARANTINE/REJECT/HOLD/PROCEED)를 설계한 사례"
+  },
+  {
+    "article_id": "b99913fc4b0ae232",
+    "engineering_focus": "홈쇼핑·숏폼 영상에서 의미를 추출하기 위해 TwelveLabs Pegasus로 영상을 설명 텍스트로 변환하고 Claude로 소구 포인트 키워드를 뽑은 뒤 Cohere 임베딩과 OpenSearch 인덱싱으로 추천 후보 검색 가능한 형태를 만든 파이프라인 구축 사례"
+  },
+  {
+    "article_id": "ba425c3f796513e5",
+    "engineering_focus": "실제 게시글 본문 없이 채용공고 목록만 포함된 페이지로, 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "f60c745f7e035f87",
+    "engineering_focus": "자체 앱 대신 여러 협업 채널(Teams, Google Chat, A2A)에 얇게 연결하는 Thin 플랫폼 구조로 사내 AI 봇을 확장하며, 채널별로 다른 OIDC/OBO 인증 어댑터와 카드 렌더링 검증 파이프라인을 구축한 사례"
+  }
+]

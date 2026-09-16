@@ -1,0 +1,2476 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/YAPP-Github/NDGL-android",
+  "commitSha": "c2428acf12ff2a3f11656f4b079a2c2a7e6297a3",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".coderabbit.yaml",
+      "type": "blob",
+      "sha": "0f60c56cc0c1525219e231cc0ab8243d50bd412e",
+      "size": 304
+    },
+    {
+      "path": ".editorconfig",
+      "type": "blob",
+      "sha": "468898403253a48096f6194c8dad5d1f6c1bdabd",
+      "size": 317
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE.md",
+      "type": "blob",
+      "sha": "a2e885e087afa1525ab8ee0b3702e228635bb2c4",
+      "size": 187
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "type": "blob",
+      "sha": "933639644fc2bb7d2e7229d03771b2113cee8478",
+      "size": 295
+    },
+    {
+      "path": ".github/actions/ci-setup/action.yml",
+      "type": "blob",
+      "sha": "eb671b99c16a8d38dffccca01e3dfce2348433a7",
+      "size": 524
+    },
+    {
+      "path": ".github/auto_assign.yml",
+      "type": "blob",
+      "sha": "f8bb04e93208cf89402c1bf572c46f952bcba0e6",
+      "size": 629
+    },
+    {
+      "path": ".github/workflows/android_ci.yml",
+      "type": "blob",
+      "sha": "a52306f8109dceeebb6a6edfe7f56e502691a385",
+      "size": 2174
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "915ccc3aedb19a8c3ddd2e43ed818b6469eaa483",
+      "size": 6512
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "36e2189818707486c59265d39d345b447c8fab48",
+      "size": 1339
+    },
+    {
+      "path": "app/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "type": "blob",
+      "sha": "d875703e8281660c55dbf6b96266cd73f168ed90",
+      "size": 2619
+    },
+    {
+      "path": "app/proguard-rules.pro",
+      "type": "blob",
+      "sha": "b3eafd38d3ed2e1907283fd4876805c4a05ee152",
+      "size": 913
+    },
+    {
+      "path": "app/src/debug/res/values/strings.xml",
+      "type": "blob",
+      "sha": "5901189be18dfa8f73b68bcd9f55362db8fff74c",
+      "size": 73
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "662c759c0d168197f4ea9da0f5c6edf4dd2e38b0",
+      "size": 1301
+    },
+    {
+      "path": "app/src/main/ic_launcher-playstore.png",
+      "type": "blob",
+      "sha": "b35f9ba239ed90789d6460518f510f8757d14275",
+      "size": 20578
+    },
+    {
+      "path": "app/src/main/java/com/yapp/ndgl/MainActivity.kt",
+      "type": "blob",
+      "sha": "5f4a63c2f1699662e815899fc32baae5d2be0ed3",
+      "size": 2341
+    },
+    {
+      "path": "app/src/main/java/com/yapp/ndgl/NDGLApplication.kt",
+      "type": "blob",
+      "sha": "c1c5f7bd09c8a30c00a3a84317f8d77ba861fddc",
+      "size": 583
+    },
+    {
+      "path": "app/src/main/java/com/yapp/ndgl/di/AppNetworkModule.kt",
+      "type": "blob",
+      "sha": "9874ae669e77a020f0ca660247a10ca4eb3c08e6",
+      "size": 574
+    },
+    {
+      "path": "app/src/main/java/com/yapp/ndgl/navigation/BottomNavTab.kt",
+      "type": "blob",
+      "sha": "85293112da020176a973de264743b52193f678a6",
+      "size": 568
+    },
+    {
+      "path": "app/src/main/java/com/yapp/ndgl/ui/BottomNavigationBar.kt",
+      "type": "blob",
+      "sha": "cdd63b723588a242cc8e7e2bbebc3e10037f660b",
+      "size": 5384
+    },
+    {
+      "path": "app/src/main/java/com/yapp/ndgl/ui/NDGLApp.kt",
+      "type": "blob",
+      "sha": "2255ba69e9964baf674813247c6f95926e7e402d",
+      "size": 1968
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_background.xml",
+      "type": "blob",
+      "sha": "07d5da9cbf141911847041df5d7b87f0dd5ef9d4",
+      "size": 5606
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "type": "blob",
+      "sha": "4c4ee7d90d4cf0c03297f7d71efdc126eeeaaa9d",
+      "size": 2048
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "type": "blob",
+      "sha": "7353dbd1fd82487df2d06121f85f7994728f1070",
+      "size": 267
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "type": "blob",
+      "sha": "7353dbd1fd82487df2d06121f85f7994728f1070",
+      "size": 267
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "3d18d88586ea05dac338a22564dcb7d0dd017fb4",
+      "size": 1556
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "3f689161fee68e4514337cab81eb1eeb70229d8d",
+      "size": 3388
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "674653c51985151bcb54ad2e3245dd406c7df924",
+      "size": 1040
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "6c0dffec7ff662bb62ebe2289af5513e9ef414d9",
+      "size": 2076
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "c0ddc0299e0173acdeb5d52cd3d5e77cf5da9c81",
+      "size": 2142
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "3dfe0f7c1ddcb7a0ad263b421c1433003bf7dec9",
+      "size": 4660
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "ec900dc999ef0962d5be275e6d0161282e481917",
+      "size": 3138
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "27bc2e5c2abf9166490fd57bd435e9a0f7accddd",
+      "size": 7050
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "c2ceb70bc1839f87239fc8fe3860df0017439567",
+      "size": 4188
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "d4fcb543fc22f864b5b9149557a4b27ce97c6637",
+      "size": 9890
+    },
+    {
+      "path": "app/src/main/res/values/colors.xml",
+      "type": "blob",
+      "sha": "7ecc8b9cd6778c29bad6ed9ebc26b1f41f731d65",
+      "size": 425
+    },
+    {
+      "path": "app/src/main/res/values/ic_launcher_background.xml",
+      "type": "blob",
+      "sha": "03496a9a71e6bfba39487638659208098bf19eab",
+      "size": 120
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "d86bd2b11c69662271e178f2dc77a13550577d25",
+      "size": 75
+    },
+    {
+      "path": "app/src/main/res/values/themes.xml",
+      "type": "blob",
+      "sha": "50bf98a5b4bf900d6d20b6919fc23d2196531932",
+      "size": 355
+    },
+    {
+      "path": "app/src/main/res/xml/backup_rules.xml",
+      "type": "blob",
+      "sha": "90529f8308df85b28292e3fbe783198efe9f8dfc",
+      "size": 479
+    },
+    {
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "type": "blob",
+      "sha": "0c4f95cab912665e8bfd0f0856471908c4d10d5b",
+      "size": 552
+    },
+    {
+      "path": "app/src/release/generated/baselineProfiles/baseline-prof.txt",
+      "type": "blob",
+      "sha": "5d84b93d8ed36f79bb6b86927c26d79a86bf23c7",
+      "size": 2855999
+    },
+    {
+      "path": "app/src/release/generated/baselineProfiles/startup-prof.txt",
+      "type": "blob",
+      "sha": "5d84b93d8ed36f79bb6b86927c26d79a86bf23c7",
+      "size": 2855999
+    },
+    {
+      "path": "baselineProfile/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "baselineProfile/build.gradle.kts",
+      "type": "blob",
+      "sha": "a3210de034b135aa5d680b52411bafe9bf0636e3",
+      "size": 1340
+    },
+    {
+      "path": "baselineProfile/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "227314eeb7de02d1c239d424a61782c61120c7ef",
+      "size": 12
+    },
+    {
+      "path": "baselineProfile/src/main/java/com/yapp/ndgl/baselineprofile/BaselineProfileGenerator.kt",
+      "type": "blob",
+      "sha": "141945f8d816c2c55538fc14e4d9a7455fc8a7d0",
+      "size": 2899
+    },
+    {
+      "path": "baselineProfile/src/main/java/com/yapp/ndgl/baselineprofile/StartupBenchmarks.kt",
+      "type": "blob",
+      "sha": "3a73766d473d6874c249152bacad6ef67ae2ec9f",
+      "size": 3292
+    },
+    {
+      "path": "build-logic/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "build-logic/build.gradle.kts",
+      "type": "blob",
+      "sha": "20fd4a12513a11311f1b9c57e19697d7fd45b567",
+      "size": 903
+    },
+    {
+      "path": "build-logic/settings.gradle.kts",
+      "type": "blob",
+      "sha": "011684d1fede841d14e9a151b97e4277dc659b7c",
+      "size": 282
+    },
+    {
+      "path": "build-logic/src/main/kotlin/Configuration.kt",
+      "type": "blob",
+      "sha": "b0fc1275259301aeb08118481d0a264be82f4bb2",
+      "size": 344
+    },
+    {
+      "path": "build-logic/src/main/kotlin/NDGLAndroidLibraryPlugin.kt",
+      "type": "blob",
+      "sha": "9c384868e235643cc95526db98afd60f7459bc7b",
+      "size": 892
+    },
+    {
+      "path": "build-logic/src/main/kotlin/NDGLApplicationPlugin.kt",
+      "type": "blob",
+      "sha": "cb818833444dc40fef18389c9840443ffbb5f293",
+      "size": 545
+    },
+    {
+      "path": "build-logic/src/main/kotlin/NDGLDataPlugin.kt",
+      "type": "blob",
+      "sha": "ab876365dd70711ba833dc0ca15113ac79ecf215",
+      "size": 1303
+    },
+    {
+      "path": "build-logic/src/main/kotlin/NDGLFeaturePlugin.kt",
+      "type": "blob",
+      "sha": "e01d5770da900696e98f015fedb1babe7735017c",
+      "size": 1260
+    },
+    {
+      "path": "build-logic/src/main/kotlin/NDGLKotlinLibraryPlugin.kt",
+      "type": "blob",
+      "sha": "b48db923ed6957b1aa854b052a076573defcea64",
+      "size": 1052
+    },
+    {
+      "path": "build-logic/src/main/kotlin/convention/Compose.kt",
+      "type": "blob",
+      "sha": "8584411ded4843d880fcc72615b81703cb211546",
+      "size": 957
+    },
+    {
+      "path": "build-logic/src/main/kotlin/convention/Coroutine.kt",
+      "type": "blob",
+      "sha": "8162cb4aeabf97e31adb34b423352bc588430b8a",
+      "size": 452
+    },
+    {
+      "path": "build-logic/src/main/kotlin/convention/Firebase.kt",
+      "type": "blob",
+      "sha": "d845e0079130fe68c78384d2dfa3b83f98ecc751",
+      "size": 399
+    },
+    {
+      "path": "build-logic/src/main/kotlin/convention/Hilt.kt",
+      "type": "blob",
+      "sha": "80a9acd25dcc31ff945288db06a431ffaee6c86a",
+      "size": 685
+    },
+    {
+      "path": "build-logic/src/main/kotlin/convention/KotlinAndroid.kt",
+      "type": "blob",
+      "sha": "b0753b0c16300550c4304e61e158244dbceefd83",
+      "size": 1806
+    },
+    {
+      "path": "build-logic/src/main/kotlin/convention/Timber.kt",
+      "type": "blob",
+      "sha": "9fc7950fb868daabe9d9f57dd3a3bc6a7183464c",
+      "size": 237
+    },
+    {
+      "path": "build-logic/src/main/kotlin/util/Extensions.kt",
+      "type": "blob",
+      "sha": "b0fa6fedd137dbf61f431f8e735cc1adc34c5260",
+      "size": 980
+    },
+    {
+      "path": "build.gradle.kts",
+      "type": "blob",
+      "sha": "f5625da7418e6694136c282158e83db6518e4d1e",
+      "size": 1698
+    },
+    {
+      "path": "core/base/.gitignore",
+      "type": "blob",
+      "sha": "796b96d1c402326528b4ba3c12ee9d92d0e212e9",
+      "size": 7
+    },
+    {
+      "path": "core/base/build.gradle.kts",
+      "type": "blob",
+      "sha": "cfa33d55ad491b6625ef12a411f0b5431b8c3fa8",
+      "size": 98
+    },
+    {
+      "path": "core/base/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "core/base/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8072ee00dbf16d9161b7464ef3d2194a7d659bcc",
+      "size": 52
+    },
+    {
+      "path": "core/base/src/main/java/com/yapp/ndgl/core/base/BaseContract.kt",
+      "type": "blob",
+      "sha": "2c4baa4f1159b49be47882a27285056ea0cde3ba",
+      "size": 95
+    },
+    {
+      "path": "core/base/src/main/java/com/yapp/ndgl/core/base/BaseViewModel.kt",
+      "type": "blob",
+      "sha": "61fb39786bc02eef0c81abb030f4a207db9f2844",
+      "size": 2457
+    },
+    {
+      "path": "core/ui/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "core/ui/build.gradle.kts",
+      "type": "blob",
+      "sha": "072b7a50b61bd5729ee4a56cb32d2c0c5f7b093e",
+      "size": 245
+    },
+    {
+      "path": "core/ui/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "core/ui/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/CommonErrorView.kt",
+      "type": "blob",
+      "sha": "9c93ef4452f41cd4eca13a0fd94aaeff10c62256",
+      "size": 2267
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLBottomSheet.kt",
+      "type": "blob",
+      "sha": "58160b4d273ed99a0cbe0485c53a96d5c38d56dc",
+      "size": 4660
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLCTAButton.kt",
+      "type": "blob",
+      "sha": "0d405d7ffd95c526b295d615c43e62043369129b",
+      "size": 6494
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLCheckBox.kt",
+      "type": "blob",
+      "sha": "78ccba6748f7c620de89be8f983c24de0ecfd602",
+      "size": 2023
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLChipTab.kt",
+      "type": "blob",
+      "sha": "bc609e4fa7d1397d3ec7752f1ce85409881c0ae3",
+      "size": 4838
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLInputModal.kt",
+      "type": "blob",
+      "sha": "01b01944836b30f0e302f8a704488aca255712db",
+      "size": 8744
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLModal.kt",
+      "type": "blob",
+      "sha": "599b01d55337c89cfe460c947e46fb6e481baa07",
+      "size": 5794
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLNavigationBar.kt",
+      "type": "blob",
+      "sha": "87c04cd2ab21418b2edbcdb84ff2883370ea6d18",
+      "size": 5384
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLNonModalBottomSheet.kt",
+      "type": "blob",
+      "sha": "df0f5dfa65d5fac0c9fbf3b23da26ca117cce50f",
+      "size": 3150
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLOutlinedButton.kt",
+      "type": "blob",
+      "sha": "387db28ee96171a32367140697b9c60938470047",
+      "size": 4002
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLSearchNavigationBar.kt",
+      "type": "blob",
+      "sha": "d5f93030836eebfca910825713578fe768fbef77",
+      "size": 5217
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLSnackbar.kt",
+      "type": "blob",
+      "sha": "c9326ea0dc6fc31b780e1e6c856d1850fe33f42c",
+      "size": 2428
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/designsystem/NDGLUserGuideModal.kt",
+      "type": "blob",
+      "sha": "bb0b47eda4f5bc4d2d998e0fc4ed5533607b1403",
+      "size": 3854
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/theme/Color.kt",
+      "type": "blob",
+      "sha": "57f3c6353117c987eee531729657adf4bbefb9c7",
+      "size": 3121
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/theme/Theme.kt",
+      "type": "blob",
+      "sha": "554850f5186ffa430949db89542486acab6b2895",
+      "size": 1869
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/theme/Typography.kt",
+      "type": "blob",
+      "sha": "8fb3e3e35ca904823037155624a21a3f827b3dd6",
+      "size": 3820
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/util/DropShadow.kt",
+      "type": "blob",
+      "sha": "b1d5ce3d675df9a0c5d448629d95b48afad229af",
+      "size": 742
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/util/ModifierUtil.kt",
+      "type": "blob",
+      "sha": "c89d7480b945ef857535ed98652fa25e6d4a93b6",
+      "size": 488
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/util/NestedScrollConnection.kt",
+      "type": "blob",
+      "sha": "883c8e13f03aae8362cd1bcc16df6cd07f46388e",
+      "size": 2615
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/util/ReorderableList.kt",
+      "type": "blob",
+      "sha": "a26018e5dc6f74ce5443214f83ebe699b03c4252",
+      "size": 7162
+    },
+    {
+      "path": "core/ui/src/main/java/com/yapp/ndgl/core/ui/util/WebUtil.kt",
+      "type": "blob",
+      "sha": "2aae33a7fb95dc0b8f1a1c652614d5cbc94e2e79",
+      "size": 399
+    },
+    {
+      "path": "core/ui/src/main/res/drawable-xxxhdpi/bg_place_tip_card.webp",
+      "type": "blob",
+      "sha": "7d516ccb67d9cf11bc7fe6813804b5ee3a5c5fe6",
+      "size": 45522
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_14_airplane.xml",
+      "type": "blob",
+      "sha": "1eb3878e16b9ba70a93eb082e4e36c62d111e5c9",
+      "size": 1682
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_14_car.xml",
+      "type": "blob",
+      "sha": "143b03c5440424d1377fed41dc5f79d74cc26111",
+      "size": 2753
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_14_coffee.xml",
+      "type": "blob",
+      "sha": "79054363a4e5ec7f44a0c98d25da7ce9d8b866e9",
+      "size": 3116
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_14_flag.xml",
+      "type": "blob",
+      "sha": "10b47d7b188aa949f6201b052157638c2581881c",
+      "size": 517
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_14_home.xml",
+      "type": "blob",
+      "sha": "b2419e19b9106aae4f1a5a02b1631693d3f51d0f",
+      "size": 1931
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_14_restaurant.xml",
+      "type": "blob",
+      "sha": "91c9f21b01efeea3a0e76ac343e2c5972606f8dd",
+      "size": 1215
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_16_coffee.xml",
+      "type": "blob",
+      "sha": "12e8f695ab06a24a664f4c18c8bd671eeb6312b2",
+      "size": 3140
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_16_flag.xml",
+      "type": "blob",
+      "sha": "d4f9a33b549b7be755582c6c7eecddbfc86d5595",
+      "size": 465
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_16_home.xml",
+      "type": "blob",
+      "sha": "608ba3e1d3b7bda02554fb314cde71bea8c1fa4d",
+      "size": 1816
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_16_restaurant.xml",
+      "type": "blob",
+      "sha": "9378c0857b8e4d6a673ce15e2210b6a50668a6eb",
+      "size": 1110
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_bus.xml",
+      "type": "blob",
+      "sha": "a740388cf526c6184ae0c6a82ae53e7ffc0488a0",
+      "size": 1140
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_car.xml",
+      "type": "blob",
+      "sha": "c1b68b63451a6a06f167b3fa25966413d8792275",
+      "size": 1134
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_card.xml",
+      "type": "blob",
+      "sha": "034c063fdd08d701eedbca931f6fe5c82ad977e3",
+      "size": 710
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_check.xml",
+      "type": "blob",
+      "sha": "c78668168fca5be324c454af1248562d83abea20",
+      "size": 544
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_chevron_down.xml",
+      "type": "blob",
+      "sha": "882833bcc87b3a25003a01aed43bb07ecf3ee0e2",
+      "size": 514
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_chevron_left.xml",
+      "type": "blob",
+      "sha": "132d9c5a91761b07efb2fe760aeefb8128c1e86b",
+      "size": 524
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_chevron_right.xml",
+      "type": "blob",
+      "sha": "a65fb8e117af528aea08e9eb650bc42a8e4822ff",
+      "size": 512
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_chevron_up.xml",
+      "type": "blob",
+      "sha": "5e78beca92f1b3da2b978d1e3c95b5988cd2d161",
+      "size": 523
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_clipboard.xml",
+      "type": "blob",
+      "sha": "b0a7e6d2d207c8f986b7c4dd82d975369c66a5f3",
+      "size": 1452
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_clock.xml",
+      "type": "blob",
+      "sha": "90e5a432446e40ee25bd4b4f3cc990c828201be3",
+      "size": 887
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_edit.xml",
+      "type": "blob",
+      "sha": "5b9a2ca6df5b2e5c994c8644bcf041dc44a809d8",
+      "size": 1824
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_magic.xml",
+      "type": "blob",
+      "sha": "833898c6aa442c2e109b3c2d76a5a663c7fd5fed",
+      "size": 2787
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_pen.xml",
+      "type": "blob",
+      "sha": "3520f97e732ea48247ede7b434a671190abd3638",
+      "size": 1356
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_piggybank.xml",
+      "type": "blob",
+      "sha": "ddfb655c408ffd387b348bbdfd817cb0794218b4",
+      "size": 3124
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_refresh.xml",
+      "type": "blob",
+      "sha": "cd8b72f9f6347592991fe8323f4bc424d5a26c0b",
+      "size": 2428
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_search.xml",
+      "type": "blob",
+      "sha": "257eadbdd94ec76814bd8038afad4a550e0402e1",
+      "size": 907
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_train.xml",
+      "type": "blob",
+      "sha": "b950ae2c99f14ab41cf74e6ad8a6182fac7b5b83",
+      "size": 1058
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_tv.xml",
+      "type": "blob",
+      "sha": "4e8c5774adf49bae5ae5459e2ac5d3d4217439c2",
+      "size": 1104
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_video.xml",
+      "type": "blob",
+      "sha": "1ffdfc8a500797ce599fa626dfc680c362f7cbdd",
+      "size": 4140
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_20_walk.xml",
+      "type": "blob",
+      "sha": "a4c7864eb67cfaab313a2533b9ea786af30c347b",
+      "size": 1848
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_airplane.xml",
+      "type": "blob",
+      "sha": "8490066767fd60c63a81a7f163a57fb1fbd20775",
+      "size": 1542
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_arrow_up_right.xml",
+      "type": "blob",
+      "sha": "baf09a6d7fb12aa8123c0fe417b340e96c6709a0",
+      "size": 671
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_bag.xml",
+      "type": "blob",
+      "sha": "a06efc00fcb48b9288f7514cb9a8dda0e202cce8",
+      "size": 1268
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_bicycle.xml",
+      "type": "blob",
+      "sha": "1bb540e7c9da216cbbd5ef8f6f646d74eb716a22",
+      "size": 2866
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_book.xml",
+      "type": "blob",
+      "sha": "917559ef00cf3cce37db2725b711cf0f53f62634",
+      "size": 1271
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_bus.xml",
+      "type": "blob",
+      "sha": "88f588ef67d4a3c4293c5162d989fde3ca727601",
+      "size": 890
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_car.xml",
+      "type": "blob",
+      "sha": "18bf01041a9a67f27bea9037ed64d86c92d321f4",
+      "size": 984
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_change.xml",
+      "type": "blob",
+      "sha": "884f8b89f488431b5ef3c6022713723e94a5769d",
+      "size": 1717
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_chevron_down.xml",
+      "type": "blob",
+      "sha": "b9b9fc6082f6a118d9c41e1d9e9ba6dfb2a1fe11",
+      "size": 500
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_chevron_left.xml",
+      "type": "blob",
+      "sha": "c20cddaf9362ec83f8be5220378f0f51157b8ac3",
+      "size": 509
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_chevron_right.xml",
+      "type": "blob",
+      "sha": "00499d8d988585b5f1fde9d4175b1b62b128990f",
+      "size": 500
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_chevron_up.xml",
+      "type": "blob",
+      "sha": "06690f3f9213552a97f8aeb6ef1bf247eaba5516",
+      "size": 509
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_clock.xml",
+      "type": "blob",
+      "sha": "b0555515049874f69eef6be552dd0881ac323a0f",
+      "size": 898
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_close.xml",
+      "type": "blob",
+      "sha": "314826aaa55bfa0b7a1ed1e05d986cb69c0c4c52",
+      "size": 716
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_edit.xml",
+      "type": "blob",
+      "sha": "c24e7ef4c2edfde3d79fc7ee46556ffa05a7b835",
+      "size": 1535
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_ferry.xml",
+      "type": "blob",
+      "sha": "3201635836e7308b5a7df2102cbecbb1ca3f89b1",
+      "size": 871
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_home.xml",
+      "type": "blob",
+      "sha": "0704a983888ae24829f76a9ffb75576386e942d5",
+      "size": 1135
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_map.xml",
+      "type": "blob",
+      "sha": "58ef741d119e1d9cd46d222cf2c65efc63c84e97",
+      "size": 854
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_menu.xml",
+      "type": "blob",
+      "sha": "03ea7398d12527b4c0374898c19031101d07a6db",
+      "size": 1222
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_phone.xml",
+      "type": "blob",
+      "sha": "0e858d3d06c9ec5190a2a7a02a6f5d0727b83d75",
+      "size": 2549
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_pin.xml",
+      "type": "blob",
+      "sha": "769095aaf5615829019d14d04d90a72a7348e9c5",
+      "size": 1953
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_plus.xml",
+      "type": "blob",
+      "sha": "e3acda347e5ea42e5db1436eb9c9b4631c701093",
+      "size": 621
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_sliders.xml",
+      "type": "blob",
+      "sha": "d570a9b1ca041bb940a5b3dfc3dbf537fc5e393f",
+      "size": 1918
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_smarrow_down.xml",
+      "type": "blob",
+      "sha": "bbaeb4f10bb47626ee442bdbf4a3599a74625cc4",
+      "size": 304
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_star.xml",
+      "type": "blob",
+      "sha": "010e7a2e2e24896fa168af8d604fa725d57ba304",
+      "size": 1713
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_star_fill.xml",
+      "type": "blob",
+      "sha": "abd1af7117ad716fc7ba9896417f3212dd2a191d",
+      "size": 2333
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_taxi.xml",
+      "type": "blob",
+      "sha": "217916f04ddc90398c67a0c1864c99f01ef61ae7",
+      "size": 2047
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_tool.xml",
+      "type": "blob",
+      "sha": "f3c431e5fcb8c2ffe99273cb6f93a15c42477160",
+      "size": 2095
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_train.xml",
+      "type": "blob",
+      "sha": "343512384ce87797cd9ffbffb5c6add528847a96",
+      "size": 838
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_trash.xml",
+      "type": "blob",
+      "sha": "e5c55f4a1d3daa9cddd22da42ac651ab7c4e8306",
+      "size": 1866
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_two_wheeler.xml",
+      "type": "blob",
+      "sha": "32102da7bb1f754b5572a4e8c0eb231dd917a719",
+      "size": 1499
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_24_walk.xml",
+      "type": "blob",
+      "sha": "51b8994d6003404ee916616d0eb577021c00d8b1",
+      "size": 1754
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_chevron_down.xml",
+      "type": "blob",
+      "sha": "9a4b75374caa0525fddf895e6bbb9e3be9fa9304",
+      "size": 527
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_chevron_left.xml",
+      "type": "blob",
+      "sha": "b8eb71f30548d36a22c91a076449960bc9c9b4ad",
+      "size": 527
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_chevron_right.xml",
+      "type": "blob",
+      "sha": "ec1d32e11218e3b2b032dcf11d640397df7b1438",
+      "size": 527
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_chevron_up.xml",
+      "type": "blob",
+      "sha": "49f2bd2fdd0d2d29de6b6b8bc3f01fc9c8068380",
+      "size": 528
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_close.xml",
+      "type": "blob",
+      "sha": "598d2e72a64d9e791d6e691a7f171d3a2b020b87",
+      "size": 682
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_menu.xml",
+      "type": "blob",
+      "sha": "d1a070025949381c6a2ae6ab6ca79f1a9b85f119",
+      "size": 1259
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_plus.xml",
+      "type": "blob",
+      "sha": "28f7e25f6a86a7c87a2f8e41bb6a503749d241ec",
+      "size": 635
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_search.xml",
+      "type": "blob",
+      "sha": "f06e2e02da7ea6145a12e03e2d9428c8d7f4816e",
+      "size": 910
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_settings.xml",
+      "type": "blob",
+      "sha": "9d20b3d0a0584efd3ae6573df89f692604b4e385",
+      "size": 8263
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_share.xml",
+      "type": "blob",
+      "sha": "8f6834db9d5e561f66d6ad3e76c1eb5701f1ea1e",
+      "size": 1397
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_star.xml",
+      "type": "blob",
+      "sha": "0772b8fff7c8266a739a7b20913c736703d7ed52",
+      "size": 1171
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_28_star_fill.xml",
+      "type": "blob",
+      "sha": "024d5a42f91955472f053d1b4bcb6c3c607f2ff0",
+      "size": 2398
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_splash.xml",
+      "type": "blob",
+      "sha": "553107c3699d8b73ab6748b545232fed0a8cffbc",
+      "size": 1869
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_empty_browser.xml",
+      "type": "blob",
+      "sha": "7244e74e70ad31e7ea8fe58b059edd8fe8dc2a82",
+      "size": 11272
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_empty_calendar.xml",
+      "type": "blob",
+      "sha": "b2a289c759aa6d48de6c918bc16c1e70ad062ee7",
+      "size": 43493
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_empty_suitcase.xml",
+      "type": "blob",
+      "sha": "9199bd7ece765ed5ea32b30e5c786ae0b24dbd94",
+      "size": 21494
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_no_schedule_calendar.xml",
+      "type": "blob",
+      "sha": "b2a289c759aa6d48de6c918bc16c1e70ad062ee7",
+      "size": 43493
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_search.xml",
+      "type": "blob",
+      "sha": "7244e74e70ad31e7ea8fe58b059edd8fe8dc2a82",
+      "size": 11272
+    },
+    {
+      "path": "core/ui/src/main/res/font/pretendard.ttf",
+      "type": "blob",
+      "sha": "32b0811eae2cbfeb5f6ddaf34015ecaa726b006a",
+      "size": 6739336
+    },
+    {
+      "path": "core/ui/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "5f067cb413d4575a7f47136da7986697b33c9857",
+      "size": 8461
+    },
+    {
+      "path": "core/util/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "core/util/build.gradle.kts",
+      "type": "blob",
+      "sha": "562ec342ac700d12ca12d56ee442548647bf73ea",
+      "size": 109
+    },
+    {
+      "path": "core/util/src/main/java/com/yapp/ndgl/core/util/DurationUtil.kt",
+      "type": "blob",
+      "sha": "592875667c24441fbf104c9f97579eb734b5423b",
+      "size": 1723
+    },
+    {
+      "path": "core/util/src/main/java/com/yapp/ndgl/core/util/FlagEmojiUtil.kt",
+      "type": "blob",
+      "sha": "d069cc55ecb541861f60389e86ca0108b3c9ab7e",
+      "size": 406
+    },
+    {
+      "path": "core/util/src/main/java/com/yapp/ndgl/core/util/IntUtil.kt",
+      "type": "blob",
+      "sha": "a8c1f663fdc69e0e2a0be5ab6b7e2c64414b2308",
+      "size": 527
+    },
+    {
+      "path": "core/util/src/main/java/com/yapp/ndgl/core/util/ResultUtil.kt",
+      "type": "blob",
+      "sha": "61e77e2a9f63badd948c293e2d55f2c5981af307",
+      "size": 361
+    },
+    {
+      "path": "data/auth/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "data/auth/build.gradle.kts",
+      "type": "blob",
+      "sha": "cca52f8f3d6842dcbe18459b606a3f2bb943f77b",
+      "size": 452
+    },
+    {
+      "path": "data/auth/consumer-rules.pro",
+      "type": "blob",
+      "sha": "1b2ed7783241f0c3f7983992d2ad1b3b59065649",
+      "size": 106
+    },
+    {
+      "path": "data/auth/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/api/AuthApi.kt",
+      "type": "blob",
+      "sha": "c57469009560f0bb0fd41bf83c45bfd7c9ac351b",
+      "size": 582
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/di/AuthModule.kt",
+      "type": "blob",
+      "sha": "7d1af3ae1fbca7405107429d59872eb5bf779a9a",
+      "size": 479
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/di/AuthNetworkModule.kt",
+      "type": "blob",
+      "sha": "e32310b29fe66745b178922a3819080bd58a4155",
+      "size": 1172
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/local/LocalAuthDataSource.kt",
+      "type": "blob",
+      "sha": "0e630920ca23d6fef88bf218b08e0926a847ff48",
+      "size": 2310
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/local/di/DataStoreModule.kt",
+      "type": "blob",
+      "sha": "e3283ff92d49c6cc3308bc5d47724d253084baf3",
+      "size": 870
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/local/security/CryptoManager.kt",
+      "type": "blob",
+      "sha": "2edf6dc40d5453ce95949fe3756a1b7fcfb782f4",
+      "size": 2995
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/local/util/DataStoreUtil.kt",
+      "type": "blob",
+      "sha": "da2fce151ff4763aa98b0e11db16008739071731",
+      "size": 498
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/model/AuthResponse.kt",
+      "type": "blob",
+      "sha": "839093864aec26b0c9dfbe531966d3c6dc3fea54",
+      "size": 200
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/model/CreateUserRequest.kt",
+      "type": "blob",
+      "sha": "50a8e52a8045e7589d56e6c29fa2f3454664487f",
+      "size": 270
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/model/LoginRequest.kt",
+      "type": "blob",
+      "sha": "86d07ffbbb89c3ab5686c2f9672a3f07d7e56766",
+      "size": 145
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/repository/AuthRepository.kt",
+      "type": "blob",
+      "sha": "447577cf5146e99f50930006b7cd93d0e7ed63c1",
+      "size": 2514
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/token/TokenManagerImpl.kt",
+      "type": "blob",
+      "sha": "faf7056eee08412f41bc8ba3c88ac4411d9fe4bc",
+      "size": 1262
+    },
+    {
+      "path": "data/auth/src/main/java/com/yapp/ndgl/data/auth/util/DeviceInfoUtil.kt",
+      "type": "blob",
+      "sha": "ba043d7faafeee4aec7e15590a4a6cbc8c42bd2a",
+      "size": 231
+    },
+    {
+      "path": "data/core/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "data/core/build.gradle.kts",
+      "type": "blob",
+      "sha": "c2df373f628ceb8e3a40935bd21b8a7dd2f082d1",
+      "size": 211
+    },
+    {
+      "path": "data/core/consumer-rules.pro",
+      "type": "blob",
+      "sha": "a3b1173a5023a5e84d4ae98e873093af1bdb3ac5",
+      "size": 109
+    },
+    {
+      "path": "data/core/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/adapter/NDGLCallAdapterFactory.kt",
+      "type": "blob",
+      "sha": "c565936e09edfa886e0ef30a63ac87c354afa1e1",
+      "size": 3505
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/authenticator/NDGLAuthenticator.kt",
+      "type": "blob",
+      "sha": "e0573624343424788ed1951dde4da88cd76b0039",
+      "size": 1581
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/di/NetworkModule.kt",
+      "type": "blob",
+      "sha": "249515df929702a220d282d763b3060da9f4a744",
+      "size": 5683
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/interceptor/AndroidCredentialInterceptor.kt",
+      "type": "blob",
+      "sha": "2cdbc7084df9b7bd7ec91299cfb997e7f0e14874",
+      "size": 1405
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/interceptor/ApiKeyInterceptor.kt",
+      "type": "blob",
+      "sha": "3369f4498067d9235f24e1387371c09c66345675",
+      "size": 495
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/interceptor/ApiKeyQueryInterceptor.kt",
+      "type": "blob",
+      "sha": "3fca8267381a8ee5a32c17f3ae513a5bbfb2aa71",
+      "size": 443
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/interceptor/NDGLInterceptor.kt",
+      "type": "blob",
+      "sha": "2b988a4ed7caa6f4cdb617b44099f931d4c5f456",
+      "size": 1023
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/interceptor/RouteInterceptor.kt",
+      "type": "blob",
+      "sha": "c7794fb926b2be317d510e447e44e64cf152358c",
+      "size": 593
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/model/BaseResponse.kt",
+      "type": "blob",
+      "sha": "6a9c45f270ecbba50d97af65d2d44cb3d98cedec",
+      "size": 313
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/model/error/ErrorResponse.kt",
+      "type": "blob",
+      "sha": "79c3c61878440f76d5d1f1b23706f5d9d9fea343",
+      "size": 307
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/model/error/HttpResponseException.kt",
+      "type": "blob",
+      "sha": "93ca5b5c79cdb2a0da48d47ba77538e036097723",
+      "size": 201
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/serializer/LocalDateSerializer.kt",
+      "type": "blob",
+      "sha": "f4f3447582aab41242c167e3438d7d36e8514d7a",
+      "size": 945
+    },
+    {
+      "path": "data/core/src/main/java/com/yapp/ndgl/data/core/token/TokenManager.kt",
+      "type": "blob",
+      "sha": "f25d62cf94770d47262ca491aeadf8151c8e53be",
+      "size": 270
+    },
+    {
+      "path": "data/travel/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "data/travel/build.gradle.kts",
+      "type": "blob",
+      "sha": "f36a5c7e01edd8ac6291b7ca1061a9f8a755657f",
+      "size": 946
+    },
+    {
+      "path": "data/travel/consumer-rules.pro",
+      "type": "blob",
+      "sha": "c0bef1d2989b3eb32667d2f4787d8b384a4dc232",
+      "size": 110
+    },
+    {
+      "path": "data/travel/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/ExchangeRateApi.kt",
+      "type": "blob",
+      "sha": "1ba2730baf7da111e5b82d7c9297a15bd28a0b27",
+      "size": 356
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/GeocodingApi.kt",
+      "type": "blob",
+      "sha": "b82ff0c33d6de61cedabfebb8d64992f8d94fd6e",
+      "size": 305
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/PlaceApi.kt",
+      "type": "blob",
+      "sha": "4319ac3b7ae3c1ef4a14d4ff8789a57c2282f894",
+      "size": 1470
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/RouteApi.kt",
+      "type": "blob",
+      "sha": "1543ef06de04fa4236856953de91d4d5b4296c4c",
+      "size": 384
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/TravelProgramApi.kt",
+      "type": "blob",
+      "sha": "e6e43acd98447b52c006352ce1b3d777b7ecadc1",
+      "size": 304
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/TravelTemplateApi.kt",
+      "type": "blob",
+      "sha": "dc26bfeafd95012c598f21c55c3e32d63dc36f7f",
+      "size": 1949
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/UserTravelApi.kt",
+      "type": "blob",
+      "sha": "035f974d21280515b4fa7cb25a1015f9f0fc25a0",
+      "size": 2405
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/api/WeatherApi.kt",
+      "type": "blob",
+      "sha": "2ed4bfc83a863b572002b765492640a2663bb584",
+      "size": 427
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/di/TravelNetworkModule.kt",
+      "type": "blob",
+      "sha": "41bbe31c2d47d77559f78081454739c78399261d",
+      "size": 5416
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/exception/DuplicateTravelPeriodException.kt",
+      "type": "blob",
+      "sha": "304134933d11fbc5201244a06304bb79bd505fe0",
+      "size": 134
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/AddItineraryRequest.kt",
+      "type": "blob",
+      "sha": "56b9ca91b1e040062e8b4a5b15b9db3c64c16ece",
+      "size": 488
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/AddItineraryResponse.kt",
+      "type": "blob",
+      "sha": "c4188df37023b2ab293ae40f67e4800cb7da9de6",
+      "size": 1285
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/AddPlaceEvent.kt",
+      "type": "blob",
+      "sha": "da85c5586d021d60627256fe901cd5e217a8ff2a",
+      "size": 367
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/BulkUpdateStartTimeRequest.kt",
+      "type": "blob",
+      "sha": "64212cb5bf4275f7f82825e0e0a4a4a544fc4149",
+      "size": 277
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/ChangePlaceEvent.kt",
+      "type": "blob",
+      "sha": "deaf910886b03d4d50f770f02bada6f2620eb72f",
+      "size": 209
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/ComputeRoutesRequest.kt",
+      "type": "blob",
+      "sha": "66f2be766c6afeb59fbf8d4511387c676759d2b9",
+      "size": 454
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/ComputeRoutesResponse.kt",
+      "type": "blob",
+      "sha": "385e7e645c74afb054964db02551df5a96a4ab3b",
+      "size": 286
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/CreateTravelFromTemplateRequest.kt",
+      "type": "blob",
+      "sha": "47e1284a95c1c113b5a83717525934c8b58961c0",
+      "size": 222
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/CreateTravelFromTemplateResponse.kt",
+      "type": "blob",
+      "sha": "95db5c97ea13619e66a5f2c9330fedcb0ba09eb9",
+      "size": 173
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/ExchangeRateResponse.kt",
+      "type": "blob",
+      "sha": "52efd934c905783757884813f5b12419d540350b",
+      "size": 419
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/GeocodingResponse.kt",
+      "type": "blob",
+      "sha": "137ae668a1b5e8c75d9f0068bc1442fadeef73ea",
+      "size": 416
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/GetBookmarkedPlacesResponse.kt",
+      "type": "blob",
+      "sha": "2468420c4572d961be48005736e9bb1689e228b7",
+      "size": 581
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/GetPlacePhotosResponse.kt",
+      "type": "blob",
+      "sha": "316b3a6db92f59c37625da93db65560bb985d431",
+      "size": 280
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/PlaceCategory.kt",
+      "type": "blob",
+      "sha": "a8247df168511908c40d88b9092d4e090b71122b",
+      "size": 434
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/PlaceDetailResponse.kt",
+      "type": "blob",
+      "sha": "91c5339076d3bfccbec3ea13161bcf6320d67308",
+      "size": 1074
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/PopularTravelTemplates.kt",
+      "type": "blob",
+      "sha": "c0946a48f0cf306f38bbd1b342598e9e978beb28",
+      "size": 207
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/ProgramType.kt",
+      "type": "blob",
+      "sha": "f3b4e968ece7f11a713e95b972e579f4f4380006",
+      "size": 236
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/RecommendTravelTemplates.kt",
+      "type": "blob",
+      "sha": "410072f1ce2c1f8676a0ea5327eaa66c3907d7e2",
+      "size": 209
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/SavePlaceRequest.kt",
+      "type": "blob",
+      "sha": "e6cf4a37947a7051b7a698b86abd7f62ba470176",
+      "size": 160
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/SearchKeywordResponse.kt",
+      "type": "blob",
+      "sha": "50a3d3af977d7857764055bbf2f4d31f710bb492",
+      "size": 266
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/SearchTravelTemplates.kt",
+      "type": "blob",
+      "sha": "50848257cd6acd5cf082ac9c5239f18b6fcd5a59",
+      "size": 206
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TransportCategory.kt",
+      "type": "blob",
+      "sha": "a6d6d0a3acab736a180746484758990dc2ee9874",
+      "size": 498
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TransportationItem.kt",
+      "type": "blob",
+      "sha": "8ffc7380c8cb96acfc63005c4cec08b9eed119fd",
+      "size": 186
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TravelCreatedEvent.kt",
+      "type": "blob",
+      "sha": "4327b951312c4337db4f52959f67820c901a5321",
+      "size": 128
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TravelMode.kt",
+      "type": "blob",
+      "sha": "a2fe4d7307faccad5d216823b5737e6238a2ada1",
+      "size": 366
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TravelProgram.kt",
+      "type": "blob",
+      "sha": "4f5fed21d432fd80a76831839499c7772ed54ff6",
+      "size": 231
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TravelTemplateContentInfo.kt",
+      "type": "blob",
+      "sha": "5c5d8f8e07d96c70ce7541ff835c77d4f86058d9",
+      "size": 713
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TravelTemplateItinerary.kt",
+      "type": "blob",
+      "sha": "8132db1594a597bac650f18760190e45ee27dc54",
+      "size": 1263
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/TravelTemplateSummary.kt",
+      "type": "blob",
+      "sha": "786adc09fb7490f74e4d6b723a197f97a51d804e",
+      "size": 423
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/UpcomingTravelList.kt",
+      "type": "blob",
+      "sha": "248810c2debb1b733bf420fba6f342a244fb15aa",
+      "size": 787
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/UpcomingTravelResponse.kt",
+      "type": "blob",
+      "sha": "31317918f4a6eeff96d6e0d0ddd898c897dc589e",
+      "size": 680
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/UpdateItineraryRequest.kt",
+      "type": "blob",
+      "sha": "07958df40eb01aba17efa1372ac06fd5e87bb1de",
+      "size": 588
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/UpdateTravelPlaceRequest.kt",
+      "type": "blob",
+      "sha": "cbefbc3d827ad054de5707ed542927c5c6d0c144",
+      "size": 260
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/UserTravelPlace.kt",
+      "type": "blob",
+      "sha": "42a840ae5fc5ce52606a2cf00830b7cc5c27be25",
+      "size": 533
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/UserTravelTemplateContentInfo.kt",
+      "type": "blob",
+      "sha": "4406afcd9bfb71fe87ceeec8e5c7ad95a5b6a5b9",
+      "size": 799
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/UserTravelTemplateItinerary.kt",
+      "type": "blob",
+      "sha": "d996bcada13b8c4757e84b47d7b25f834238054f",
+      "size": 1441
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/model/WeatherForecastResponse.kt",
+      "type": "blob",
+      "sha": "c229b2d1a809e46318b16ab7cbaeea6fd5b621c9",
+      "size": 924
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/ExchangeRateRepository.kt",
+      "type": "blob",
+      "sha": "b1a39dd0641e6432a159dddb293311ed2f460c80",
+      "size": 705
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/PlaceRepository.kt",
+      "type": "blob",
+      "sha": "71a96f474a45fa8326bb1b779d50af372e3a6e1d",
+      "size": 3127
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/RouteRepository.kt",
+      "type": "blob",
+      "sha": "e3e008b667ae6f677cfeb9fb3deffd516197de01",
+      "size": 1529
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/TravelProgramRepository.kt",
+      "type": "blob",
+      "sha": "6d6e13c1b246466527e5941e1b35399634ffe224",
+      "size": 497
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/TravelTemplateRepository.kt",
+      "type": "blob",
+      "sha": "7bcfa65c691ac38e2550c3e9837b4d3b2a3ba40e",
+      "size": 2737
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/UserTravelRepository.kt",
+      "type": "blob",
+      "sha": "b8867285a39a239edb5f3399c8b9a54137aa04ef",
+      "size": 5349
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/repository/WeatherRepository.kt",
+      "type": "blob",
+      "sha": "fdaac25b9b21a5f00f2726f718ab33dc39e8739e",
+      "size": 1392
+    },
+    {
+      "path": "data/travel/src/main/java/com/yapp/ndgl/data/travel/util/CurrencyInfoResolver.kt",
+      "type": "blob",
+      "sha": "8407de623f46aee03ba1906d83614d3c092ab0a3",
+      "size": 1168
+    },
+    {
+      "path": "detekt-config.yml",
+      "type": "blob",
+      "sha": "11a8f1b807733ee2a8a36f93861b5b5144b43ad1",
+      "size": 2033
+    },
+    {
+      "path": "feature/home/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "feature/home/build.gradle.kts",
+      "type": "blob",
+      "sha": "a2ea21f9163d7b7a1893ebce3e1668095d91e835",
+      "size": 197
+    },
+    {
+      "path": "feature/home/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "feature/home/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/component/TravelTemplate.kt",
+      "type": "blob",
+      "sha": "a29ab659d63b024914548a098a1f910f6792f98a",
+      "size": 3999
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/main/HomeContract.kt",
+      "type": "blob",
+      "sha": "ab292400507f9f2a3e8599577738eabd2514fbf2",
+      "size": 3176
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/main/HomeScreen.kt",
+      "type": "blob",
+      "sha": "373f840fa2a1956b3b32bf70e006475b48b7eb56",
+      "size": 9044
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/main/HomeViewModel.kt",
+      "type": "blob",
+      "sha": "5984d7d672f46beee867d2e681d4b08b185cad98",
+      "size": 9384
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/main/PopularTravelSection.kt",
+      "type": "blob",
+      "sha": "7b22a0cbc2f0cd55526d034ece3b70db5ee14202",
+      "size": 7125
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/main/RecommendedContentSection.kt",
+      "type": "blob",
+      "sha": "d60f9240855a2606e38782e242e4d41c89487136",
+      "size": 7439
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/main/UpcomingTravelCardSection.kt",
+      "type": "blob",
+      "sha": "6c0757e4475ad5e983346e17c70bc724417e98fd",
+      "size": 14095
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/model/TravelContent.kt",
+      "type": "blob",
+      "sha": "a293df1d32ae9ebcba25416179e4c1645ad8ccf9",
+      "size": 428
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/model/TravelProgramTab.kt",
+      "type": "blob",
+      "sha": "6aaf6b44fbdbeed5e7fabf8fc3566ed6df05f5ef",
+      "size": 306
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/navigation/HomeEntry.kt",
+      "type": "blob",
+      "sha": "fabe41198f5dec5ab208e9d523c2ef13811ace3f",
+      "size": 2286
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/popular/PopularTravelListContract.kt",
+      "type": "blob",
+      "sha": "9737aaf6b1774a31c2ca6b7fcb4e55262814644f",
+      "size": 2613
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/popular/PopularTravelListScreen.kt",
+      "type": "blob",
+      "sha": "d1992b6c1a8cf421b59cf54d796d2ae25b40261c",
+      "size": 11858
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/popular/PopularTravelListViewModel.kt",
+      "type": "blob",
+      "sha": "7c5fc18b255187d0cb7b886ca01bde8e73351841",
+      "size": 8608
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/search/TemplateSearchContract.kt",
+      "type": "blob",
+      "sha": "3c173080fc4e1f250ee9321fa4d0837937483d9a",
+      "size": 1085
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/search/TemplateSearchScreen.kt",
+      "type": "blob",
+      "sha": "3b8b435446af59f6c8c9a857d1d45905d1cbc9ee",
+      "size": 10057
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/search/TemplateSearchViewModel.kt",
+      "type": "blob",
+      "sha": "4e5a7218f6247d59b87c151812c7d7947cb3114d",
+      "size": 3098
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/settings/SettingsContract.kt",
+      "type": "blob",
+      "sha": "3d1e4b1528c4e8e7f109fb9ecc9acc08d3b3d484",
+      "size": 2344
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/settings/SettingsScreen.kt",
+      "type": "blob",
+      "sha": "13b03f73e4de58239d751a7c9d1acf0401c53562",
+      "size": 6029
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/settings/SettingsViewModel.kt",
+      "type": "blob",
+      "sha": "f1b8dd6a987b0fe5cab47f3e09b685b6f81aef51",
+      "size": 1816
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/util/AppVersionProvider.kt",
+      "type": "blob",
+      "sha": "7a9d05ebdd8c82462fabe4be620aadc0cd4936b0",
+      "size": 457
+    },
+    {
+      "path": "feature/home/src/main/java/com/yapp/ndgl/feature/home/util/ResourceUtil.kt",
+      "type": "blob",
+      "sha": "c6060c67a82082d787eda8486a6983de2965714c",
+      "size": 772
+    },
+    {
+      "path": "feature/home/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "0d5e6cfd6f42f36c6244b7a2fd7c8a16d6640839",
+      "size": 2297
+    },
+    {
+      "path": "feature/splash/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "feature/splash/build.gradle.kts",
+      "type": "blob",
+      "sha": "0d5955a1bc574b4e1a5dd8ed5b347268a6b0fa63",
+      "size": 152
+    },
+    {
+      "path": "feature/splash/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "feature/splash/src/main/java/com/yapp/ndgl/feature/splash/SplashContract.kt",
+      "type": "blob",
+      "sha": "f520fb24a14645c5cf3ba08460745840ab8d610b",
+      "size": 363
+    },
+    {
+      "path": "feature/splash/src/main/java/com/yapp/ndgl/feature/splash/SplashScreen.kt",
+      "type": "blob",
+      "sha": "5a50bfe5f96d74cbdd0d162b4680bccae162b416",
+      "size": 2275
+    },
+    {
+      "path": "feature/splash/src/main/java/com/yapp/ndgl/feature/splash/SplashViewModel.kt",
+      "type": "blob",
+      "sha": "d90d25ee55c3e991b42bcbdef7baf79d90f16b98",
+      "size": 986
+    },
+    {
+      "path": "feature/travel-helper/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "feature/travel-helper/build.gradle.kts",
+      "type": "blob",
+      "sha": "12b7cd75885373bd1413ae402417555643dc1af4",
+      "size": 163
+    },
+    {
+      "path": "feature/travel-helper/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "feature/travel-helper/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/CurrencyCalculatorSection.kt",
+      "type": "blob",
+      "sha": "aa971f9e87e311eb9c2a20d21773c7e6005f1ac2",
+      "size": 18258
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/TravelHelperContract.kt",
+      "type": "blob",
+      "sha": "e50ec536cccb6f49b0071014156050a7b404fc3b",
+      "size": 3640
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/TravelHelperScreen.kt",
+      "type": "blob",
+      "sha": "16db2d059219668452e690865e4f3ee723d38227",
+      "size": 12219
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/TravelHelperViewModel.kt",
+      "type": "blob",
+      "sha": "4e00ad6b1cdf31c01baf85995a3863ed340f8dec",
+      "size": 13741
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/UpcomingTravelCardSection.kt",
+      "type": "blob",
+      "sha": "883cd8d1deb40519087718c8f55ba56cff5161c3",
+      "size": 14851
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/WeatherSection.kt",
+      "type": "blob",
+      "sha": "38c96b3223cea49e0ee51da2d56f3907b654f37e",
+      "size": 7891
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/navigation/TravelHelperEntry.kt",
+      "type": "blob",
+      "sha": "062b583073fc29e212c9f1b68589b8fd3f9840f9",
+      "size": 871
+    },
+    {
+      "path": "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/util/ResourceUtil.kt",
+      "type": "blob",
+      "sha": "45225b6d3583760adf8fd7a7008e039f6e6cf910",
+      "size": 991
+    },
+    {
+      "path": "feature/travel-helper/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "870f29f42ef27f7cdd1b011e459aa3433dd6e2c0",
+      "size": 1684
+    },
+    {
+      "path": "feature/travel/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "feature/travel/build.gradle.kts",
+      "type": "blob",
+      "sha": "98e7823a16fb7c30d4b0edca8899aaf4765c881b",
+      "size": 281
+    },
+    {
+      "path": "feature/travel/consumer-rules.pro",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "feature/travel/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "8bdb7e14b389ac727ace50011a73f8902a4b705a",
+      "size": 122
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/AddItineraryContract.kt",
+      "type": "blob",
+      "sha": "4e4f71c83d2c8b86f45f4873320f77a861a69039",
+      "size": 3512
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/AddItineraryScreen.kt",
+      "type": "blob",
+      "sha": "d3645ea1b9e7c8905160ee5e0272d22d5c765341",
+      "size": 12974
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/AddItineraryViewModel.kt",
+      "type": "blob",
+      "sha": "7f1c2751404a5edbc6ba1c570324206c9bb106db",
+      "size": 14911
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/AddItineraryBottomSheet.kt",
+      "type": "blob",
+      "sha": "61be23a17ee0a2758ebae3ee240fdd3e96ab1bf5",
+      "size": 11426
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/AddItineraryButton.kt",
+      "type": "blob",
+      "sha": "0d087ed5c24d5a34ab1e1a422e56ba53b00e0e6d",
+      "size": 1372
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/AddItineraryTopBar.kt",
+      "type": "blob",
+      "sha": "e87082ab038b0282b471f6cb3563f5f07d91266c",
+      "size": 6658
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/SearchComponents.kt",
+      "type": "blob",
+      "sha": "cde6e293700587e0533b6f41b1197a1bbcdb4488",
+      "size": 4660
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/SearchPlaceMap.kt",
+      "type": "blob",
+      "sha": "94366b18888e24be6a0e363615aa00de34e4ef96",
+      "size": 3200
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/SearchedPlaceBottomSheet.kt",
+      "type": "blob",
+      "sha": "dae58252e9e6b8cbc6e6ac98ef372d53c7cdda3a",
+      "size": 17006
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/addplace/AddPlaceContract.kt",
+      "type": "blob",
+      "sha": "bd3df45d6e81f380b57e460eaf861d9c918375f3",
+      "size": 997
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/addplace/AddPlaceScreen.kt",
+      "type": "blob",
+      "sha": "2ec35713fb29fdf64f9c569379150e1f9e78204b",
+      "size": 13521
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/addplace/AddPlaceViewModel.kt",
+      "type": "blob",
+      "sha": "739cfb65eeec968d3e5091a5a7186ca01bcae377",
+      "size": 3146
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/component/AlternativePlaceContent.kt",
+      "type": "blob",
+      "sha": "3a8ff8751cb1aa244d0927863d7d2e4258b385ab",
+      "size": 5119
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/component/PlaceDetailTabRow.kt",
+      "type": "blob",
+      "sha": "433280359edf2a4ddf60cd6fdaf94325056a0fa6",
+      "size": 2783
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/component/PlaceInfoTab.kt",
+      "type": "blob",
+      "sha": "fdc7e6379d21a85044afd0d5460277c45503d9ac",
+      "size": 7578
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/component/PlacePhotoTab.kt",
+      "type": "blob",
+      "sha": "c5e9fc0434defe5a00563424eb68e7bbd6eb7bea",
+      "size": 3638
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/component/PlaceTipCard.kt",
+      "type": "blob",
+      "sha": "2536b03afcbf7606aee73fac8cc0bdb01258b556",
+      "size": 5583
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/datepicker/DatePickerContract.kt",
+      "type": "blob",
+      "sha": "df7729451d9797c92718d4298b4896e24118b487",
+      "size": 2028
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/datepicker/DatePickerScreen.kt",
+      "type": "blob",
+      "sha": "1471c840e11e8bceacf51d53ad0ac8d17099e8c0",
+      "size": 7858
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/datepicker/DatePickerViewModel.kt",
+      "type": "blob",
+      "sha": "e0bf7ee4aac6ff18d25e2765cfa83320c4f267da",
+      "size": 6317
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/datepicker/component/CalendarView.kt",
+      "type": "blob",
+      "sha": "d0d19d1f61ffa417bbf313e688eabe6d34c9f5c2",
+      "size": 11905
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/FollowTravelContract.kt",
+      "type": "blob",
+      "sha": "abc25da3599eb4e49e37b6342462e6a62b681e36",
+      "size": 1521
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/FollowTravelScreen.kt",
+      "type": "blob",
+      "sha": "991cb3180096845913d5a17091b9e19ede63540a",
+      "size": 9686
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/FollowTravelViewModel.kt",
+      "type": "blob",
+      "sha": "d51e4ee9864b4681afb1913cf23f2bdc8d22fd29",
+      "size": 6470
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/component/ContentCard.kt",
+      "type": "blob",
+      "sha": "d0d49a42bc2c4dff69902572b55e1706ba18de6b",
+      "size": 10411
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/component/PlaceItem.kt",
+      "type": "blob",
+      "sha": "e4754e7d9a3f99e2a787185e29309fd150b565ca",
+      "size": 6350
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/component/TransportSegment.kt",
+      "type": "blob",
+      "sha": "c5d8b5eb52b86c0902af5cd27402fa5cf6a3fccc",
+      "size": 2081
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/component/TravelMap.kt",
+      "type": "blob",
+      "sha": "3072cf8e83ddae962d686166e54aca8281c44b9f",
+      "size": 5606
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/placedetail/FollowPlaceDetailContract.kt",
+      "type": "blob",
+      "sha": "283b8eb40462c25393933f11efe7a323c3321b98",
+      "size": 1127
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/placedetail/FollowPlaceDetailScreen.kt",
+      "type": "blob",
+      "sha": "bdb8697f19da75049a8bd85814bd79ffbfebf524",
+      "size": 14592
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/placedetail/FollowPlaceDetailViewModel.kt",
+      "type": "blob",
+      "sha": "813ee74aca5677054e73c9ce72fe60d0f61bbc7e",
+      "size": 4221
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/AlternativePlace.kt",
+      "type": "blob",
+      "sha": "ebae92c0b2dfc2a9aa10d5d58e98f03de9965b3a",
+      "size": 198
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/ContentInfo.kt",
+      "type": "blob",
+      "sha": "6fd0dc99d7f0013e77949bcda9902dcd56b2a97e",
+      "size": 892
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/PlaceDetailTab.kt",
+      "type": "blob",
+      "sha": "466ff2e09648bc7c1866e181c785d26a7e631c61",
+      "size": 263
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/PlaceInfo.kt",
+      "type": "blob",
+      "sha": "3809be7b9824face6d2f78679f0b62191edefaaa",
+      "size": 3183
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/PlacePhoto.kt",
+      "type": "blob",
+      "sha": "28a4a0a38b42b411802aa91bc4057d173b6639ae",
+      "size": 213
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/PlaceType.kt",
+      "type": "blob",
+      "sha": "a539edc72e4195924d75801c7ccb454a4121aa8b",
+      "size": 2121
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/PriceRange.kt",
+      "type": "blob",
+      "sha": "fdf1ced99cae9418f78de341e38c7936908fae9f",
+      "size": 335
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/TipContent.kt",
+      "type": "blob",
+      "sha": "92e38b7379af773fd97c5801fdc82968d1b7eaa6",
+      "size": 139
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/TransportSegment.kt",
+      "type": "blob",
+      "sha": "87a8642ee38dd54c7aedd6251b438c247b79a353",
+      "size": 1041
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/TransportType.kt",
+      "type": "blob",
+      "sha": "f138a5fabf18dcff2669703a02bf84570ae66b1c",
+      "size": 1395
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/model/TravelModeMapper.kt",
+      "type": "blob",
+      "sha": "ab0887b1b2b03f27fe754a6acccece099dd4c902",
+      "size": 1513
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/mytravel/MyTravelContract.kt",
+      "type": "blob",
+      "sha": "f4a6c5db4ea4fe45eecec963a9ba36e5b4a032fc",
+      "size": 3337
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/mytravel/MyTravelScreen.kt",
+      "type": "blob",
+      "sha": "ee286f07093f2e212efee50eafff3e17e1569149",
+      "size": 6049
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/mytravel/MyTravelViewModel.kt",
+      "type": "blob",
+      "sha": "57ae711f16736cf760e47228fdcfb52147d8c52b",
+      "size": 7659
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/mytravel/RecommendedTravelSection.kt",
+      "type": "blob",
+      "sha": "ad43f3be7e921660ed1c7b92166a7ac6ddf3ddb8",
+      "size": 7590
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/mytravel/UpcomingTravelCardSection.kt",
+      "type": "blob",
+      "sha": "f4fd271a1cfa19a45a48e93ac947d19d33cda82a",
+      "size": 12649
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/mytravel/UpcomingTravelListSection.kt",
+      "type": "blob",
+      "sha": "a70fdafd0ed6462e58e299112456d4b64e21ce78",
+      "size": 10001
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/navigation/TravelEntry.kt",
+      "type": "blob",
+      "sha": "100201de5aefba94719356ad4ffacec5f0bf2d34",
+      "size": 8781
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/placedetail/PlaceDetailContract.kt",
+      "type": "blob",
+      "sha": "af73b013bfdc4cae44c9c3204b56df27d7ccc945",
+      "size": 1476
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/placedetail/PlaceDetailScreen.kt",
+      "type": "blob",
+      "sha": "d177e8a8fa76a53f1f557a81121cd4fc7d8d1d1c",
+      "size": 16047
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/placedetail/PlaceDetailViewModel.kt",
+      "type": "blob",
+      "sha": "8f552c3f3fff0140706be077739152891f140d2e",
+      "size": 6135
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/TravelDetailContract.kt",
+      "type": "blob",
+      "sha": "06b1dbb1f16dc4b0299dcd13b53bdccb2cac584b",
+      "size": 7240
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/TravelDetailScreen.kt",
+      "type": "blob",
+      "sha": "661e6fa686f5ca0104aaacea425d1c75848aa8ea",
+      "size": 42256
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/TravelDetailViewModel.kt",
+      "type": "blob",
+      "sha": "e889420150198ae79a219177d137076fc120d6d8",
+      "size": 44222
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/ContentCard.kt",
+      "type": "blob",
+      "sha": "af2a2b472ee18b9e87875c0e750d0f7952ba6d14",
+      "size": 10451
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/DurationPickerContent.kt",
+      "type": "blob",
+      "sha": "f3f7e8e6af4009ac435df7d36f4f4debd54e34be",
+      "size": 8499
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/EditControlBar.kt",
+      "type": "blob",
+      "sha": "765a45570ddc1258ba768274db146a120f5e06e7",
+      "size": 2850
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/PlaceBottomSheet.kt",
+      "type": "blob",
+      "sha": "7a0b288d5db3dfe1f21da25826810f0e91c6fdd9",
+      "size": 13387
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/PlaceItem.kt",
+      "type": "blob",
+      "sha": "cbc4bb989018abb21d80eb54ea6cb59ac6b22c7d",
+      "size": 10475
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/TimelineContent.kt",
+      "type": "blob",
+      "sha": "1c78aefa065252d839951c3cddeaf298d1670d62",
+      "size": 11645
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/TransportBottomSheet.kt",
+      "type": "blob",
+      "sha": "8c02c070df1bf8b626101d3e22fc902f311629bb",
+      "size": 7854
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/TransportSegment.kt",
+      "type": "blob",
+      "sha": "1f835e4bbcfe36db5be17830a4e4b5585769da45",
+      "size": 2510
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/TravelDetailToolBar.kt",
+      "type": "blob",
+      "sha": "a2985bb9f64906aea774acf688e0ae9afbbfb0a1",
+      "size": 2956
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/traveldetail/component/TravelMap.kt",
+      "type": "blob",
+      "sha": "ae5e80a1e4f3cf85bb9b7a0165ad5790fa851c3e",
+      "size": 5615
+    },
+    {
+      "path": "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/util/ResourceUtil.kt",
+      "type": "blob",
+      "sha": "009329812ccca6483d38173d1b422a615f8fc69e",
+      "size": 1183
+    },
+    {
+      "path": "feature/travel/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "375928e35db1e526953c76ef5312bd34f808dddb",
+      "size": 1686
+    },
+    {
+      "path": "gradle.properties",
+      "type": "blob",
+      "sha": "7ba5563c78ed898d9478487c8a133e2a00c48728",
+      "size": 255
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "type": "blob",
+      "sha": "9a1d1ca543cd32460d3451a46a292969a53a1113",
+      "size": 8645
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "8bdaf60c75ab801e22807dde59e12a8735a34077",
+      "size": 45457
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "48e569f62e51f42318d3457f0f2031aa0feb3069",
+      "size": 281
+    },
+    {
+      "path": "gradlew",
+      "type": "blob",
+      "sha": "ef07e0162b183eb9d19a2c9ba7035c283af9f8dd",
+      "size": 8728
+    },
+    {
+      "path": "gradlew.bat",
+      "type": "blob",
+      "sha": "5eed7ee8452842305a18a4eb967442683808226a",
+      "size": 2937
+    },
+    {
+      "path": "navigation/.gitignore",
+      "type": "blob",
+      "sha": "42afabfd2abebf31384ca7797186a27a4b7dbee8",
+      "size": 6
+    },
+    {
+      "path": "navigation/build.gradle.kts",
+      "type": "blob",
+      "sha": "518d303e9e126b8df56630868584d0299f6cec72",
+      "size": 282
+    },
+    {
+      "path": "navigation/consumer-rules.pro",
+      "type": "blob",
+      "sha": "50ffbfa0027cf1c7f4304158f76ac0fc65a8d410",
+      "size": 47
+    },
+    {
+      "path": "navigation/src/main/java/com/yapp/ndgl/navigation/AppScreen.kt",
+      "type": "blob",
+      "sha": "c7bfa4cd9cb440784fb894446bc03408d76b03ec",
+      "size": 81
+    },
+    {
+      "path": "navigation/src/main/java/com/yapp/ndgl/navigation/NavigationState.kt",
+      "type": "blob",
+      "sha": "3ae555b4c0f3edb2b40aec11df1fa474d45fb5c4",
+      "size": 2392
+    },
+    {
+      "path": "navigation/src/main/java/com/yapp/ndgl/navigation/Navigator.kt",
+      "type": "blob",
+      "sha": "903fb4b8a6cae9a80c0a9cfc502080978d36d0c0",
+      "size": 1449
+    },
+    {
+      "path": "navigation/src/main/java/com/yapp/ndgl/navigation/Route.kt",
+      "type": "blob",
+      "sha": "6c2d7ceeed413fa711999308ded176d8ecb3bd57",
+      "size": 1787
+    },
+    {
+      "path": "navigation/src/main/java/com/yapp/ndgl/navigation/model/RouteAlternativePlace.kt",
+      "type": "blob",
+      "sha": "ceeeeecd5ef09d87d28dfaf76b67e2d69270cce8",
+      "size": 230
+    },
+    {
+      "path": "navigation/src/main/java/com/yapp/ndgl/navigation/model/RouteTipContent.kt",
+      "type": "blob",
+      "sha": "585c4923a507608caf91fd20fc70cc93852bbac6",
+      "size": 184
+    },
+    {
+      "path": "settings.gradle.kts",
+      "type": "blob",
+      "sha": "e6d15bd32ac5e9d0bf2869a0e5caab8d595e112c",
+      "size": 908
+    }
+  ]
+}

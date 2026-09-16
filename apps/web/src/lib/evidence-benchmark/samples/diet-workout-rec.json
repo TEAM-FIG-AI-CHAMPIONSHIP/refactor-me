@@ -1,0 +1,424 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/m-rishab/Diet-and-workout-Recommendation",
+  "commitSha": "c578baa8841a16f3846b98a4a94bbfe0bcf76759",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "361c051eacc39e59290e0c0f17d19b08418ac49c",
+      "size": 100
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "67695d889e9f18b9b6c12e7cd7e9eb9b81c8721a",
+      "size": 150
+    },
+    {
+      "path": ".python-version",
+      "type": "blob",
+      "sha": "0d9339e0fad0cd06d1a075f992f1707555255387",
+      "size": 7
+    },
+    {
+      "path": "Diet recommendation system.ipynb",
+      "type": "blob",
+      "sha": "55dbcbcd01aa546e9496d35e186c94232444a8df",
+      "size": 9205
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "size": 11357
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "8736e44337d95c90b8d93e8c1ffc0fbb36619a2c",
+      "size": 3906
+    },
+    {
+      "path": "app/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/backend.py",
+      "type": "blob",
+      "sha": "ba7aa992bc52f26169bb3d709fc7ec7bc7ab2686",
+      "size": 73262
+    },
+    {
+      "path": "app/streamlit_app.py",
+      "type": "blob",
+      "sha": "99a97c5ae5d7232e160d7a8d0dd1422ddc5331f2",
+      "size": 20634
+    },
+    {
+      "path": "assets/images/breakfast_0.jpg",
+      "type": "blob",
+      "sha": "e9f6af8c4c3a3ea5bd970dc3fcd907ea5a971288",
+      "size": 137163
+    },
+    {
+      "path": "assets/images/breakfast_1.jpg",
+      "type": "blob",
+      "sha": "748fddeed921b7ad61d35dfbf21c8a1954881950",
+      "size": 557011
+    },
+    {
+      "path": "assets/images/breakfast_2.jpg",
+      "type": "blob",
+      "sha": "223cbfbe8e33863b5248c03948e557dc85b17145",
+      "size": 663779
+    },
+    {
+      "path": "assets/images/cardio_0.jpg",
+      "type": "blob",
+      "sha": "c6bc8fd5d88683552c8b86533ba738f3b35d6e52",
+      "size": 143204
+    },
+    {
+      "path": "assets/images/cardio_1.jpg",
+      "type": "blob",
+      "sha": "69112e9a060a0a125551cd81f338ec793d3ac0ff",
+      "size": 169901
+    },
+    {
+      "path": "assets/images/cardio_2.jpg",
+      "type": "blob",
+      "sha": "c93b21322e5101231714f6c2ba3aca354513334f",
+      "size": 240803
+    },
+    {
+      "path": "assets/images/dinner_0.jpg",
+      "type": "blob",
+      "sha": "50c81a41e451e46e14c10bfe3154bf82651fa7e5",
+      "size": 78727
+    },
+    {
+      "path": "assets/images/dinner_1.jpg",
+      "type": "blob",
+      "sha": "4b6f8855ed435fd192781e7486aea371a34f386e",
+      "size": 34875
+    },
+    {
+      "path": "assets/images/dinner_2.jpg",
+      "type": "blob",
+      "sha": "39d1f475206a630edf711f9d6583ead5d49db2ce",
+      "size": 103094
+    },
+    {
+      "path": "assets/images/hero_0.jpg",
+      "type": "blob",
+      "sha": "026fde17f0c017bcbb7379a3b547d6fc9eb6ab82",
+      "size": 207404
+    },
+    {
+      "path": "assets/images/hero_1.jpg",
+      "type": "blob",
+      "sha": "1831acafe895af245b1afcb6ddf6b340ffdd9126",
+      "size": 89463
+    },
+    {
+      "path": "assets/images/hero_2.jpg",
+      "type": "blob",
+      "sha": "e9b45d256bed829bea71c010db59ca77b6f403d8",
+      "size": 177836
+    },
+    {
+      "path": "assets/images/lunch_0.jpg",
+      "type": "blob",
+      "sha": "2f98ac7c8ef42b03c9cc733580fd20dbddcb817d",
+      "size": 445200
+    },
+    {
+      "path": "assets/images/lunch_1.jpg",
+      "type": "blob",
+      "sha": "9a7e5b2f44e0d98628dff1c21452711fb0dd3c81",
+      "size": 396405
+    },
+    {
+      "path": "assets/images/lunch_2.jpg",
+      "type": "blob",
+      "sha": "fa3b33045f99463e3287f4139815c329153ae114",
+      "size": 168020
+    },
+    {
+      "path": "assets/images/manifest.json",
+      "type": "blob",
+      "sha": "34b9458e1c8ba2b4ca7e03e52d4beb71f99d9e2b",
+      "size": 3862
+    },
+    {
+      "path": "assets/images/meals/boiled-eggs-with-toast.webp",
+      "type": "blob",
+      "sha": "a223a649dfd07a8265fd7c72f03bce459931c0e8",
+      "size": 242904
+    },
+    {
+      "path": "assets/images/meals/chicken-biryani.jpg",
+      "type": "blob",
+      "sha": "5f49ad5bcfe15b40b13c44561f675bb3c6148660",
+      "size": 100950
+    },
+    {
+      "path": "assets/images/meals/dal-rice-salad.jpg",
+      "type": "blob",
+      "sha": "194aa4ef5877ccf5848521059dbe518c2ce2a1c0",
+      "size": 59197
+    },
+    {
+      "path": "assets/images/meals/dal-rice.jpg",
+      "type": "blob",
+      "sha": "94cc4c15365a59f81b68f66a06384c8aaa51c86f",
+      "size": 152609
+    },
+    {
+      "path": "assets/images/meals/dal-soup-roti.jpg",
+      "type": "blob",
+      "sha": "08c9a56cc8d56ab280614571c782a5de709dfc6c",
+      "size": 63991
+    },
+    {
+      "path": "assets/images/meals/dhokla.jpg",
+      "type": "blob",
+      "sha": "0ae0b8d5439b9576788013889ff6239e55151539",
+      "size": 161253
+    },
+    {
+      "path": "assets/images/meals/egg-curry.jpg",
+      "type": "blob",
+      "sha": "0e7013bab15d40784f792846fdd9ceb309f739d7",
+      "size": 254097
+    },
+    {
+      "path": "assets/images/meals/greek-yogurt-fruit.jpg",
+      "type": "blob",
+      "sha": "1eea7cd850a0ca210b649b4d1b230938ab6236cc",
+      "size": 308385
+    },
+    {
+      "path": "assets/images/meals/grilled-paneer-veggies.jpg",
+      "type": "blob",
+      "sha": "1a62806cd55067607721c6970df03cba5e85ad5d",
+      "size": 630594
+    },
+    {
+      "path": "assets/images/meals/idli-sambar-2-pc.jpg",
+      "type": "blob",
+      "sha": "3557140134592f53ea53b37d801f1b5459099f03",
+      "size": 53562
+    },
+    {
+      "path": "assets/images/meals/idli-sambar.jpg",
+      "type": "blob",
+      "sha": "843ea63b861ebebb614a649e30857cba717d0c35",
+      "size": 132912
+    },
+    {
+      "path": "assets/images/meals/manifest.json",
+      "type": "blob",
+      "sha": "fe2c574d4cdfcdef22cff62166824959139880e5",
+      "size": 6494
+    },
+    {
+      "path": "assets/images/meals/masala-oats.jpg",
+      "type": "blob",
+      "sha": "f0d7dac527444996a2641f31b8096c1a92b26cf0",
+      "size": 447632
+    },
+    {
+      "path": "assets/images/meals/moong-dal-chilla.jpg",
+      "type": "blob",
+      "sha": "6a3aae14802f79f4ad121aa74bc23f390de154be",
+      "size": 382989
+    },
+    {
+      "path": "assets/images/meals/mushroom-curry-rice.jpg",
+      "type": "blob",
+      "sha": "365a82f0bba340e6d630662c6d26291474405107",
+      "size": 107156
+    },
+    {
+      "path": "assets/images/meals/oats.png",
+      "type": "blob",
+      "sha": "f8cd16afa8e98795d2b8931061f754e7254afa02",
+      "size": 229883
+    },
+    {
+      "path": "assets/images/meals/paneer-sandwich.jpg",
+      "type": "blob",
+      "sha": "61b22628658473f2269a431c5630fafe32dde5fe",
+      "size": 119126
+    },
+    {
+      "path": "assets/images/meals/paneer-tikka-salad.jpg",
+      "type": "blob",
+      "sha": "07a521daff65650868bd206e3f372fd0c52a8231",
+      "size": 113630
+    },
+    {
+      "path": "assets/images/meals/paneer-tikka.jpg",
+      "type": "blob",
+      "sha": "027cd67d3ad2fbf99bc1b9cd51b1a8c7113873c6",
+      "size": 109658
+    },
+    {
+      "path": "assets/images/meals/poha-with-peanuts.jpg",
+      "type": "blob",
+      "sha": "226535e6bff85be4456fa4f7f0fd1e058cb4c13c",
+      "size": 134876
+    },
+    {
+      "path": "assets/images/meals/poha.jpg",
+      "type": "blob",
+      "sha": "f715c66522d6df82072b7d9667b73d8261ee6292",
+      "size": 163934
+    },
+    {
+      "path": "assets/images/meals/roti-rajma.jpg",
+      "type": "blob",
+      "sha": "821e30fa1977e6978914badb6782d96ae159bc97",
+      "size": 603772
+    },
+    {
+      "path": "assets/images/meals/stir-fried-tofu-quinoa.png",
+      "type": "blob",
+      "sha": "ad3feeaee2f7ec2dbbd54547c778dde37242edcb",
+      "size": 2906743
+    },
+    {
+      "path": "assets/images/meals/vegetable-khichdi-curd.jpg",
+      "type": "blob",
+      "sha": "4d192ff1881a73ae67aab65766bb2f3a213cb929",
+      "size": 3966737
+    },
+    {
+      "path": "assets/images/restaurant_0.jpg",
+      "type": "blob",
+      "sha": "90e4617b221e9492131972794d980ffff00bed88",
+      "size": 111837
+    },
+    {
+      "path": "assets/images/restaurant_1.jpg",
+      "type": "blob",
+      "sha": "7dd5aa111d555662ae783c08e8a48424770d2e0d",
+      "size": 173175
+    },
+    {
+      "path": "assets/images/restaurant_2.jpg",
+      "type": "blob",
+      "sha": "2d57da761c26a5a97f5de222aa22634444a92921",
+      "size": 100833
+    },
+    {
+      "path": "assets/images/workout_0.jpg",
+      "type": "blob",
+      "sha": "25f4865b87ff8ebbb1f98d97d51b1f7b2d53949d",
+      "size": 181965
+    },
+    {
+      "path": "assets/images/workout_1.jpg",
+      "type": "blob",
+      "sha": "eec208f1eb21f42ef52a81cfced718d07c3b9de0",
+      "size": 91975
+    },
+    {
+      "path": "assets/images/workout_2.jpg",
+      "type": "blob",
+      "sha": "4e989a0d0522ef9a350125a5d4fa779f7fa7dd30",
+      "size": 260550
+    },
+    {
+      "path": "assets/images/workouts/calf-raises.png",
+      "type": "blob",
+      "sha": "1751087e8d146f943c7d01f8dcefea8fda47c2dc",
+      "size": 193976
+    },
+    {
+      "path": "assets/images/workouts/dumbbell-rows.jpg",
+      "type": "blob",
+      "sha": "1a7c572c22fdf6d9e35713a83660c3f1a2424265",
+      "size": 123525
+    },
+    {
+      "path": "assets/images/workouts/glute-bridge.jpg",
+      "type": "blob",
+      "sha": "3c839056efe5ebbfc864683ebbc7aafb100ec26d",
+      "size": 174899
+    },
+    {
+      "path": "assets/images/workouts/jumping-jacks.jpg",
+      "type": "blob",
+      "sha": "2012efa7eae29c4bb99bb5407fd4d0090e8cc173",
+      "size": 171038
+    },
+    {
+      "path": "assets/images/workouts/lunges.png",
+      "type": "blob",
+      "sha": "0e99bad89231176291b2388115d0bbcd1a4054d8",
+      "size": 1255656
+    },
+    {
+      "path": "assets/images/workouts/manifest.json",
+      "type": "blob",
+      "sha": "cdce6314c6cc62d182b4d954e793bb8efa06f2a5",
+      "size": 500
+    },
+    {
+      "path": "assets/images/workouts/plank.jpg",
+      "type": "blob",
+      "sha": "04bb16b4da0ebc54eb83922ace8c6e044a1ff548",
+      "size": 209334
+    },
+    {
+      "path": "assets/images/workouts/push-ups.jpg",
+      "type": "blob",
+      "sha": "88eed7af8e0e8742e5b2bdf63bc44db029e68aaf",
+      "size": 206503
+    },
+    {
+      "path": "assets/images/workouts/squats.jpg",
+      "type": "blob",
+      "sha": "ae03f4378d4b542164a25b51200ba43bb5c7c3ba",
+      "size": 116842
+    },
+    {
+      "path": "assets/images/yoga_0.jpg",
+      "type": "blob",
+      "sha": "1616d08969b23509e51a5ce7df8a669622eb8aa2",
+      "size": 310181
+    },
+    {
+      "path": "assets/images/yoga_1.jpg",
+      "type": "blob",
+      "sha": "1cfc50e5583f24f77b03397b6e351eed9998366f",
+      "size": 118201
+    },
+    {
+      "path": "assets/images/yoga_2.jpg",
+      "type": "blob",
+      "sha": "839b64589128741353b91f6fd53238948d07777b",
+      "size": 116892
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "4863214c05e3e7ba69175cc6c59fc8cf92051efe",
+      "size": 127
+    },
+    {
+      "path": "scripts/fetch_images.py",
+      "type": "blob",
+      "sha": "02446688a5afbd6f62e0790c709f0288c963931b",
+      "size": 17385
+    }
+  ]
+}

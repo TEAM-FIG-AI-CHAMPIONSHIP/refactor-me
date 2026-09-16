@@ -6,8 +6,8 @@ import { Button } from "../Button";
  * 사용자가 고른 것을 우리 쪽 실패로 날리지 않습니다.
  */
 export function ErrorState({
-  title = "개인화를 끝내지 못했습니다",
-  description = "아래 결과는 개인화 전 그대로 남아 있습니다. 입력한 내용도 그대로입니다.",
+  title = "개인화를 끝내지 못했어요",
+  description = "아래 결과는 개인화 전 그대로예요. 입력한 내용도 그대로 남아 있어요.",
   onRetry,
 }: {
   title?: string;

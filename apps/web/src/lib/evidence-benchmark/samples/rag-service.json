@@ -1,0 +1,556 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/PlVld/rag-service",
+  "commitSha": "5c2ed04863b4b70ccba870acf11033708d9741c4",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "type": "blob",
+      "sha": "dceca6ac7c5b0ffeb6e52ec05e2b0c529f07b023",
+      "size": 1234
+    },
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "0d7b833c671c7c5f97ed9efff3453b30cf43896a",
+      "size": 8857
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "type": "blob",
+      "sha": "47e715a4688c6eaaa236f112f3c88b59b272c363",
+      "size": 887
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "type": "blob",
+      "sha": "e71c3596e71320d8d94b0191dadee9b62e2f3e74",
+      "size": 688
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "type": "blob",
+      "sha": "fd4e024e0e3d1c520c70d9038916a903b0685df0",
+      "size": 1446
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "type": "blob",
+      "sha": "2461b52d71ebbd611d7f81170eefa920785e4a64",
+      "size": 1102
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "f24c8fcb2975f9350a6ec236244baf73825db48a",
+      "size": 2031
+    },
+    {
+      "path": "CHANGELOG.md",
+      "type": "blob",
+      "sha": "bbb4694eb67d36cbe94b48322d4b8a00fd8c7afe",
+      "size": 13456
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "blob",
+      "sha": "3bee6eedb0ff5556b69d1fcfef43812aa99abe93",
+      "size": 8399
+    },
+    {
+      "path": "Dockerfile",
+      "type": "blob",
+      "sha": "d2b1654ab1454be3113004813795398fc8bbafd4",
+      "size": 3890
+    },
+    {
+      "path": "Dockerfile.cpu",
+      "type": "blob",
+      "sha": "fefd592e3a450bbf23191c2997971dd5b7fae3dd",
+      "size": 4724
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "7a9ca3dcdfc2d1c0b164a3d3f0a36ea8c153cac1",
+      "size": 1081
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "63ccf50eb776164c361a6f2a6fded5f84c761f92",
+      "size": 20121
+    },
+    {
+      "path": "app/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/api/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/api/admin.py",
+      "type": "blob",
+      "sha": "1d46f40ebbfe02aa75eb2ca21f07f31e5da50f3e",
+      "size": 16006
+    },
+    {
+      "path": "app/api/categories.py",
+      "type": "blob",
+      "sha": "8ec89af192203c75e17751ef139cae279e367ad0",
+      "size": 24980
+    },
+    {
+      "path": "app/api/docs.py",
+      "type": "blob",
+      "sha": "fb163c814a9c395ff8dcc97e7aa6f71308d61223",
+      "size": 1003
+    },
+    {
+      "path": "app/api/documents.py",
+      "type": "blob",
+      "sha": "a2d69d92ac54730d552d4061443812830c010d63",
+      "size": 1560
+    },
+    {
+      "path": "app/api/documents_search.py",
+      "type": "blob",
+      "sha": "073c57e129ebf8200c082ad8d8f699d76ec4692e",
+      "size": 28153
+    },
+    {
+      "path": "app/api/documents_upload.py",
+      "type": "blob",
+      "sha": "1629ab527839ff948755eafbf4f2576564069012",
+      "size": 20649
+    },
+    {
+      "path": "app/api/documents_utils.py",
+      "type": "blob",
+      "sha": "b20e7532411cafaa7564e89e4e34ed0158cacd61",
+      "size": 6928
+    },
+    {
+      "path": "app/api/files.py",
+      "type": "blob",
+      "sha": "e8f667e919a5a56c3e700b4d11d0b4f29bdbbc0b",
+      "size": 58826
+    },
+    {
+      "path": "app/api/health.py",
+      "type": "blob",
+      "sha": "fb2aa7ecc1119e02b144969f5a3bd231baa9461c",
+      "size": 5946
+    },
+    {
+      "path": "app/auth.py",
+      "type": "blob",
+      "sha": "a305ab03adf6d33606e8eaa2a55c876d78ab0813",
+      "size": 1143
+    },
+    {
+      "path": "app/chunking.py",
+      "type": "blob",
+      "sha": "ff255d1f6f06c62b2ae3df7705cbacfdad402a9a",
+      "size": 6076
+    },
+    {
+      "path": "app/core/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/core/config.py",
+      "type": "blob",
+      "sha": "cf10fc31c92a11d69d4a39a638939a8becfb11a3",
+      "size": 7968
+    },
+    {
+      "path": "app/core/embeddings.py",
+      "type": "blob",
+      "sha": "b946150f4605ca1f4c2168b92d77fcb126aef39e",
+      "size": 15679
+    },
+    {
+      "path": "app/main.py",
+      "type": "blob",
+      "sha": "bf3af820fda8acd1e90fadecc8a4a544a1c8528d",
+      "size": 8629
+    },
+    {
+      "path": "app/mcp/__init__.py",
+      "type": "blob",
+      "sha": "1271d1c7db34cbcbe9a1150ca8a310e8297fbaab",
+      "size": 564
+    },
+    {
+      "path": "app/mcp/middlewares.py",
+      "type": "blob",
+      "sha": "dca604ca98b435ba3fd7305925712ac4d99736c0",
+      "size": 6884
+    },
+    {
+      "path": "app/mcp/proxy.py",
+      "type": "blob",
+      "sha": "3869098a752caf95e4b65036ea8dfaa966e8e7c7",
+      "size": 8768
+    },
+    {
+      "path": "app/mcp/tools.py",
+      "type": "blob",
+      "sha": "2d7663f2cff5e580d844accfb2f5f06a20c8f552",
+      "size": 9459
+    },
+    {
+      "path": "app/mcp_server.py",
+      "type": "blob",
+      "sha": "1b5c12ff1ae39b78574f5c525b301ee8578bcb8a",
+      "size": 14917
+    },
+    {
+      "path": "app/models/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/models/common.py",
+      "type": "blob",
+      "sha": "b43cc4836949cf450e82e342e269d331bd4f9db0",
+      "size": 12103
+    },
+    {
+      "path": "app/openapi_md/admin_categories_hierarchy.md",
+      "type": "blob",
+      "sha": "ce4b8b7a269140fad4744278194a39e541f1909e",
+      "size": 2382
+    },
+    {
+      "path": "app/openapi_md/admin_collections.md",
+      "type": "blob",
+      "sha": "0eaf9329e1aa0338991331f44c867d2f900ea006",
+      "size": 460
+    },
+    {
+      "path": "app/openapi_md/admin_create_payload_index.md",
+      "type": "blob",
+      "sha": "dfcec949d195f13b59df77406f2f5ae74848b1b8",
+      "size": 453
+    },
+    {
+      "path": "app/openapi_md/admin_hnsw.md",
+      "type": "blob",
+      "sha": "28119e61329769a66d03d61b30dda32338a1bdfc",
+      "size": 692
+    },
+    {
+      "path": "app/openapi_md/categories_list.md",
+      "type": "blob",
+      "sha": "600136c207969546338204bf30019a8604ed230d",
+      "size": 488
+    },
+    {
+      "path": "app/openapi_md/categories_search.md",
+      "type": "blob",
+      "sha": "5afe580c63be67359385afcfcdc0d43971db3bf8",
+      "size": 3434
+    },
+    {
+      "path": "app/openapi_md/documents_grouped_search.md",
+      "type": "blob",
+      "sha": "2698c9f9ce61dcaaddecd546381c6f6356f233ca",
+      "size": 4180
+    },
+    {
+      "path": "app/openapi_md/documents_search.md",
+      "type": "blob",
+      "sha": "d15d11972458a9a53fd8977c418023861440a8bc",
+      "size": 4169
+    },
+    {
+      "path": "app/openapi_md/documents_upload.md",
+      "type": "blob",
+      "sha": "a88dd8828354a4e1147f84e42f850bfcf34524e6",
+      "size": 1475
+    },
+    {
+      "path": "app/openapi_md/files_lookup.md",
+      "type": "blob",
+      "sha": "42c6a46364b6db756b271de11a3c922253c8f7bb",
+      "size": 1796
+    },
+    {
+      "path": "app/openapi_md/files_upload_batch.md",
+      "type": "blob",
+      "sha": "0af77e38bed73a159f2e6cee0e3649f5e30d7759",
+      "size": 2206
+    },
+    {
+      "path": "app/openapi_md/files_upload_single.md",
+      "type": "blob",
+      "sha": "3e7b716f594e1133ebdce72cbbe1a29c4194b314",
+      "size": 3865
+    },
+    {
+      "path": "app/openapi_md/loader.py",
+      "type": "blob",
+      "sha": "1297f429e6b95740557af17f918741649a7b99cd",
+      "size": 625
+    },
+    {
+      "path": "app/repository/qdrant_repository.py",
+      "type": "blob",
+      "sha": "fc645612e783667a34d0397dca3e46b4e6de8a2e",
+      "size": 12676
+    },
+    {
+      "path": "app/text_cleaning/__init__.py",
+      "type": "blob",
+      "sha": "63ad6d7b383ac3a5ee59bec9a7e2be78581c1467",
+      "size": 602
+    },
+    {
+      "path": "app/text_cleaning/base.py",
+      "type": "blob",
+      "sha": "1ba8f8afb2d9b6f1811116784ae8f63d549df85b",
+      "size": 752
+    },
+    {
+      "path": "app/text_cleaning/bundled_tools.py",
+      "type": "blob",
+      "sha": "74c74daaa49a5329f7bc711d56242e91f6cdf5ca",
+      "size": 1441
+    },
+    {
+      "path": "app/text_cleaning/doc_cleaner.py",
+      "type": "blob",
+      "sha": "5d0456a026cac3b855d84d2944cbbf195611eff3",
+      "size": 4003
+    },
+    {
+      "path": "app/text_cleaning/docling_cache.py",
+      "type": "blob",
+      "sha": "9e1eb14cc58f62edd2aac39e7251940109b39c20",
+      "size": 4064
+    },
+    {
+      "path": "app/text_cleaning/docling_cleaner.py",
+      "type": "blob",
+      "sha": "d59397df8b4a4c7cf4fdb76ad4d86e1572f5a030",
+      "size": 20266
+    },
+    {
+      "path": "app/text_cleaning/heading_splitter.py",
+      "type": "blob",
+      "sha": "d1b4dae0759f4278ec7375a9b9074c9abcf37d10",
+      "size": 5471
+    },
+    {
+      "path": "app/text_cleaning/html_cleaner.py",
+      "type": "blob",
+      "sha": "e5722f4b42fb4aa8a7baf6b07472ffa93753f5ef",
+      "size": 715
+    },
+    {
+      "path": "app/text_cleaning/image_store.py",
+      "type": "blob",
+      "sha": "358bdfc9ad46c518bfc278905e9fe5db779a0d14",
+      "size": 3729
+    },
+    {
+      "path": "app/text_cleaning/markdown_cleaner.py",
+      "type": "blob",
+      "sha": "36b7b7b41b6b64e49ea5df3cab7d9cee34ec1dbd",
+      "size": 397
+    },
+    {
+      "path": "app/text_cleaning/normalizer.py",
+      "type": "blob",
+      "sha": "cbd82708c684884d657e0f2e1744d31c94d96f43",
+      "size": 3604
+    },
+    {
+      "path": "app/text_cleaning/pdf_cleaner.py",
+      "type": "blob",
+      "sha": "8d57964879c7ec0f589dfbbf03eebf890dd1ea41",
+      "size": 14807
+    },
+    {
+      "path": "app/text_cleaning/pipeline.py",
+      "type": "blob",
+      "sha": "b6c0661bc1d04349138cb921870260363c56c36a",
+      "size": 3688
+    },
+    {
+      "path": "app/text_cleaning/russian_cleaner.py",
+      "type": "blob",
+      "sha": "9d395fed324b9937711c4f741a0d7c84c1aa726a",
+      "size": 1859
+    },
+    {
+      "path": "app/utils.py",
+      "type": "blob",
+      "sha": "73cb6aa20df237c9222ebbc36b4dabf8a42cfd5b",
+      "size": 8854
+    },
+    {
+      "path": "commit_msg.txt",
+      "type": "blob",
+      "sha": "052c2842f58d1b6ebc7d7605da09d38689e55e43",
+      "size": 51
+    },
+    {
+      "path": "docker-compose.dev.yml",
+      "type": "blob",
+      "sha": "0682ca7d7052ea84d0ba5cda596036be874e9b7a",
+      "size": 1849
+    },
+    {
+      "path": "docker-compose.offline.yml",
+      "type": "blob",
+      "sha": "153259b73f4838972430e2479e93340e0bd3a2c4",
+      "size": 2192
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "blob",
+      "sha": "ed710ca5e856763302c29d70d07143fe3665ece5",
+      "size": 1874
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "type": "blob",
+      "sha": "43da75cf047b3575e132d2e3b5ddd73bc81abc88",
+      "size": 31391
+    },
+    {
+      "path": "docs/api/README.md",
+      "type": "blob",
+      "sha": "a7525a11a122ba4095d87872c44844f8d85e01fe",
+      "size": 14197
+    },
+    {
+      "path": "docs/architecture.md",
+      "type": "blob",
+      "sha": "96e20fbd8e9f9222e7781ab449302b7bc119c30d",
+      "size": 19659
+    },
+    {
+      "path": "docs/mcp_tools.md",
+      "type": "blob",
+      "sha": "0aa74649448015f63c9f1c2c64734fa84178c13f",
+      "size": 6936
+    },
+    {
+      "path": "pytest.ini",
+      "type": "blob",
+      "sha": "ad05faee8685efedb50a3f14a9d646903ad02476",
+      "size": 214
+    },
+    {
+      "path": "requirements-cpu.lock",
+      "type": "blob",
+      "sha": "6a49e29e5fa37062aa83a9e8d9c16dd8c29b3aea",
+      "size": 11804
+    },
+    {
+      "path": "requirements-cpu.txt",
+      "type": "blob",
+      "sha": "51dc7cf0c14faa82dd216d04c38119413e2dfa7b",
+      "size": 997
+    },
+    {
+      "path": "requirements-dev.txt",
+      "type": "blob",
+      "sha": "c798e80f31c3df352ab4c34c0d5703c1e6d00666",
+      "size": 85
+    },
+    {
+      "path": "requirements.lock",
+      "type": "blob",
+      "sha": "34bc2103fc2ffe695aedbc81b4bbe488c14c30d6",
+      "size": 12085
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "39a3f0f9a58c6288ddd16ca7b931191ce1497ae9",
+      "size": 2215
+    },
+    {
+      "path": "tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "tests/conftest.py",
+      "type": "blob",
+      "sha": "6721ff6b5c91c985bacec068a9b93d32f8cedd13",
+      "size": 15940
+    },
+    {
+      "path": "tests/test_category_hierarchy_normalization.py",
+      "type": "blob",
+      "sha": "4f8939d79549bd439e1d132e424a500b5c373e9c",
+      "size": 3132
+    },
+    {
+      "path": "tests/test_category_levels.py",
+      "type": "blob",
+      "sha": "ddb1313aafadffb9884b0801be72f20c3859b186",
+      "size": 6334
+    },
+    {
+      "path": "tests/test_file_formats.py",
+      "type": "blob",
+      "sha": "f5741623496fe5146e3b190eb7da816e6f3e5d8d",
+      "size": 24722
+    },
+    {
+      "path": "tests/test_files_category_move.py",
+      "type": "blob",
+      "sha": "5267481f383739f19cdd1eec0b6132b140575fdf",
+      "size": 22065
+    },
+    {
+      "path": "tests/test_mcp_server.py",
+      "type": "blob",
+      "sha": "2ccc39a04590cc8f03828be0dd57dcafcb80c67e",
+      "size": 20452
+    },
+    {
+      "path": "tests/test_rest_api_admin.py",
+      "type": "blob",
+      "sha": "55cfda04906e2afa6524adfcca5ceb4d8891b099",
+      "size": 5618
+    },
+    {
+      "path": "tests/test_rest_api_categories.py",
+      "type": "blob",
+      "sha": "761f6432faa640bb6817e69afd7fc35382a65052",
+      "size": 5700
+    },
+    {
+      "path": "tests/test_rest_api_documents.py",
+      "type": "blob",
+      "sha": "649c682a8d77adca3b07643559d613a022411b3a",
+      "size": 2670
+    },
+    {
+      "path": "tests/test_rest_api_integration.py",
+      "type": "blob",
+      "sha": "bed70e54b990e135760c90e05393303fbfa133ed",
+      "size": 8243
+    }
+  ]
+}

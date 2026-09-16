@@ -1,0 +1,76 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/DaeunSon/TrafficLens",
+  "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "af4cc4514c1dcb8d87dd3da0818d161d6c2146c8",
+      "size": 546
+    },
+    {
+      "path": "ipynb/analyze.ipynb",
+      "type": "blob",
+      "sha": "dafb47b7b4ce0e2148bad412219734922173fb7b",
+      "size": 7592
+    },
+    {
+      "path": "model/__init__.py",
+      "type": "blob",
+      "sha": "ddcebfccd40b06f917887d83f924806b04fcc271",
+      "size": 30
+    },
+    {
+      "path": "model/layers.py",
+      "type": "blob",
+      "sha": "872a3b6c92c32eeee0debb9e713d85d3809bd058",
+      "size": 11394
+    },
+    {
+      "path": "model/models.py",
+      "type": "blob",
+      "sha": "2a1cacb30632d401299dcdd8b5fd0d514f181a5f",
+      "size": 4255
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "7a975613c9e88067da242f32a62d43402c4c7d71",
+      "size": 490
+    },
+    {
+      "path": "run_model.py",
+      "type": "blob",
+      "sha": "8a9d789c4c0e0d70df26d57942dde22217c60afc",
+      "size": 8597
+    },
+    {
+      "path": "script/dataloader.py",
+      "type": "blob",
+      "sha": "a2562109a3db4d86a4452ce336fe8f80ea250702",
+      "size": 3447
+    },
+    {
+      "path": "script/earlystopping.py",
+      "type": "blob",
+      "sha": "3eda315b9bd03efe4d32914547c06fb356c1aaf8",
+      "size": 1902
+    },
+    {
+      "path": "script/opt.py",
+      "type": "blob",
+      "sha": "eb6c16f036b5fa009428245f3cacdf90f9b67693",
+      "size": 5159
+    },
+    {
+      "path": "script/utility.py",
+      "type": "blob",
+      "sha": "95472494c08b64836e6663877104388b252e86b7",
+      "size": 5313
+    }
+  ]
+}

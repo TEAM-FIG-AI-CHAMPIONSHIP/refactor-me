@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "bench:evidence": "vitest run src/lib/evidence-benchmark/benchmark.test.ts --disable-console-intercept"
   },
   "dependencies": {
     "next": "16.3.5",

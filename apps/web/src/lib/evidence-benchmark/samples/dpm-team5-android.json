@@ -1,0 +1,2872 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/depromeet/17th-team5-Android",
+  "commitSha": "110d0e398b3adf204afc139faa0d531fbc2faa69",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".github/pull_request_template.md",
+      "type": "blob",
+      "sha": "beabec5f82a9a45570a33644de5dc11c657a0961",
+      "size": 493
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "1590c6694fc32614fda60b5899d02b7017781676",
+      "size": 1430
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "605515344465df87787f93ebbced09696315204f",
+      "size": 1377
+    },
+    {
+      "path": "ai/README.md",
+      "type": "blob",
+      "sha": "406a99dfb417d5cb0cbac0c0fce9abd6830fc45f",
+      "size": 5865
+    },
+    {
+      "path": "ai/prompt.md",
+      "type": "blob",
+      "sha": "f0d0d0c340f2e668d0d536b6a29340b3016cc1bb",
+      "size": 4072
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "type": "blob",
+      "sha": "ec6e271b9e18bd267cb75b8094f60ba1c4c5ac39",
+      "size": 3951
+    },
+    {
+      "path": "app/proguard-rules.pro",
+      "type": "blob",
+      "sha": "2c17edfeed319afa51088a1060734e4ab7c7b163",
+      "size": 1946
+    },
+    {
+      "path": "app/src/androidTest/java/com/depromeet/team5/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "5c31650faa635188140735cfc9ff0abdf0cedd43",
+      "size": 665
+    },
+    {
+      "path": "app/src/debug/java/com/depromeet/team5/TestClass.kt",
+      "type": "blob",
+      "sha": "c889a764deb6b78b31550fd67c27675ff19ed936",
+      "size": 48
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "61df57faa151bf6be2891474602585cf2370efeb",
+      "size": 1772
+    },
+    {
+      "path": "app/src/main/ic_logo-playstore.png",
+      "type": "blob",
+      "sha": "9eb0d7395c27b1c6c9a3ab368a72cd64c82872a8",
+      "size": 23007
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/DepromeetApplication.kt",
+      "type": "blob",
+      "sha": "c2cc470fdb1bcd59705d9e7b8b79cd52d887c516",
+      "size": 772
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/HedgeNavHost.kt",
+      "type": "blob",
+      "sha": "08d10ee1e8d94a5aff4d0c0e401254d91696b891",
+      "size": 8378
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/MainActivity.kt",
+      "type": "blob",
+      "sha": "dc13612270168b33276297e069e7b1dd2c480a1a",
+      "size": 4704
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/di/AppKeysModule.kt",
+      "type": "blob",
+      "sha": "d58299a9042af111f15cbb7f11ace1e12568dd03",
+      "size": 448
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/graph/PrincipleGraph.kt",
+      "type": "blob",
+      "sha": "067d20af0ca5e9b0d255f1d1cc2de444747f0c5e",
+      "size": 2156
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/splash/NavigationType.kt",
+      "type": "blob",
+      "sha": "a45fb4fe25f7eb35b783bc61620c935fcfb40519",
+      "size": 81
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/splash/SplashNavigation.kt",
+      "type": "blob",
+      "sha": "5fa6efb320bf356dffb16a697ee2a8ef16342dab",
+      "size": 749
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/splash/SplashScreen.kt",
+      "type": "blob",
+      "sha": "8990b88cbfde6115c61b5fd332cba1ffb2ea645b",
+      "size": 2758
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/splash/SplashViewModel.kt",
+      "type": "blob",
+      "sha": "573a69d59609b8a4384b445073eb406a84ba5074",
+      "size": 1867
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/ui/theme/Color.kt",
+      "type": "blob",
+      "sha": "359ea50f725284e583697cf97764427284e30c10",
+      "size": 283
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/ui/theme/Theme.kt",
+      "type": "blob",
+      "sha": "593f094a4fc8b0fb84bcdd52fbe3ae904e5383eb",
+      "size": 1696
+    },
+    {
+      "path": "app/src/main/java/com/depromeet/team5/ui/theme/Type.kt",
+      "type": "blob",
+      "sha": "61930485e5e2b1fbb9c1cd2c0fea4eb3ba5c709b",
+      "size": 988
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_background.xml",
+      "type": "blob",
+      "sha": "07d5da9cbf141911847041df5d7b87f0dd5ef9d4",
+      "size": 5606
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "type": "blob",
+      "sha": "2b068d11462a4b96669193de13a711a3a36220a0",
+      "size": 1702
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_logo.xml",
+      "type": "blob",
+      "sha": "38d66407d0025ae1b4bde3ae11f1b4e673532663",
+      "size": 257
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_logo_round.xml",
+      "type": "blob",
+      "sha": "38d66407d0025ae1b4bde3ae11f1b4e673532663",
+      "size": 257
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi/ic_launcher.xml",
+      "type": "blob",
+      "sha": "6f3b755bf50c6b03d8714a9c6184705e6a08389f",
+      "size": 343
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi/ic_launcher_round.xml",
+      "type": "blob",
+      "sha": "6f3b755bf50c6b03d8714a9c6184705e6a08389f",
+      "size": 343
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "c209e78ecd372343283f4157dcfd918ec5165bb3",
+      "size": 1404
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "b2dfe3d1ba5cf3ee31b3ecc1ced89044a1f3b7a9",
+      "size": 2898
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_logo.webp",
+      "type": "blob",
+      "sha": "6cff1816c36f8aa45b636055aec02febc6de454f",
+      "size": 1428
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_logo_foreground.webp",
+      "type": "blob",
+      "sha": "d1d9b356952c10b4cbc4f2c8493df842ae5f394e",
+      "size": 1562
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_logo_round.webp",
+      "type": "blob",
+      "sha": "ff40498c290dcaf9ca2edf5ecd7f240ddb9dd1c4",
+      "size": 2962
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "4f0f1d64e58ba64d180ce43ee13bf9a17835fbca",
+      "size": 982
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "62b611da081676d42f6c3f78a2c91e7bcedddedb",
+      "size": 1772
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_logo.webp",
+      "type": "blob",
+      "sha": "422fd85a9898635e4d846e3cf553c241563bfa58",
+      "size": 958
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_logo_foreground.webp",
+      "type": "blob",
+      "sha": "998b47dd73772b212d8e1e3d200c1334fbd5c606",
+      "size": 820
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_logo_round.webp",
+      "type": "blob",
+      "sha": "ba504ca4d8c5ccf7d1e53534052e8a81cb44c9f7",
+      "size": 1916
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "948a3070fe34c611c42c0d3ad3013a0dce358be0",
+      "size": 1900
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "1b9a6956b3acdc11f40ce2bb3f6efbd845cc243f",
+      "size": 3918
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_logo.webp",
+      "type": "blob",
+      "sha": "403186121b62aebb12e704c885a06aeb424ac4e2",
+      "size": 1986
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_logo_foreground.webp",
+      "type": "blob",
+      "sha": "bd61ef35403c88e888f421be089b675e574c59d0",
+      "size": 2054
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_logo_round.webp",
+      "type": "blob",
+      "sha": "c3568297e1fe12a9aaeafd5b99c2f4a9e07015a7",
+      "size": 3970
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "28d4b77f9f036a47549d47db79c16788749dca10",
+      "size": 2884
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "9287f5083623b375139afb391af71cc533a7dd37",
+      "size": 5914
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_logo.webp",
+      "type": "blob",
+      "sha": "3c924a9ab19ef160b3eb319020c6756a8cca9f80",
+      "size": 2748
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_logo_foreground.webp",
+      "type": "blob",
+      "sha": "2acc299d0c242f16ff8ced04fb7afe6140b65310",
+      "size": 3066
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_logo_round.webp",
+      "type": "blob",
+      "sha": "a35301448b51587bb4996aec8ce0f92c559c8879",
+      "size": 6160
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "type": "blob",
+      "sha": "aa7d6427e6fa1074b79ccd52ef67ac15c5637e85",
+      "size": 3844
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "type": "blob",
+      "sha": "9126ae37cbc3587421d6889eadd1d91fbf1994d4",
+      "size": 7778
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_logo.webp",
+      "type": "blob",
+      "sha": "9e0e8fc04f069ab2bcaebbf06b5c562c5f171dc1",
+      "size": 3886
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_logo_foreground.webp",
+      "type": "blob",
+      "sha": "8ed4a525b12b5818b5956498fa4831f97b7e993e",
+      "size": 4192
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_logo_round.webp",
+      "type": "blob",
+      "sha": "a1cf20a2118cf87e06e2539876ee6c4ca55a2223",
+      "size": 8704
+    },
+    {
+      "path": "app/src/main/res/values/colors.xml",
+      "type": "blob",
+      "sha": "f8c6127d327620c93d2b2d00342a68e97b98a48d",
+      "size": 378
+    },
+    {
+      "path": "app/src/main/res/values/ic_logo_background.xml",
+      "type": "blob",
+      "sha": "67b6ee5de9a14a76c2def922ee8bee1cc8b37a3a",
+      "size": 116
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "980bd2fc0729ce326341b44c6f41a67d1b99474a",
+      "size": 181
+    },
+    {
+      "path": "app/src/main/res/values/themes.xml",
+      "type": "blob",
+      "sha": "4bf09dab76f05540bdbd085c2043020613e8e9a9",
+      "size": 296
+    },
+    {
+      "path": "app/src/main/res/xml/backup_rules.xml",
+      "type": "blob",
+      "sha": "4df925582478cf0d469c4cff9a4bb50859f3230a",
+      "size": 478
+    },
+    {
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "type": "blob",
+      "sha": "9ee9997b0b4726e57c27b2f7b21462b604ff8a88",
+      "size": 551
+    },
+    {
+      "path": "app/src/release/java/com/depromeet/team5/TestClass.kt",
+      "type": "blob",
+      "sha": "c889a764deb6b78b31550fd67c27675ff19ed936",
+      "size": 48
+    },
+    {
+      "path": "app/src/test/java/com/depromeet/team5/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "4e746fd7572c17027cb6b7ba7af1b1799d054d90",
+      "size": 343
+    },
+    {
+      "path": "build-logic/convention/build.gradle.kts",
+      "type": "blob",
+      "sha": "dd424cd064fa895e55583851583005a801e5d70c",
+      "size": 2298
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/AndroidApplicationComposeConventionPlugin.kt",
+      "type": "blob",
+      "sha": "2d286e8a3099e854f95138d0a7a7be50b701528c",
+      "size": 450
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt",
+      "type": "blob",
+      "sha": "fd361bb1b10062c5b25e3b83bba46d0d45ce5aee",
+      "size": 637
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/AndroidFeatureConventionPlugin.kt",
+      "type": "blob",
+      "sha": "9e6cc1fbe809084ed0fa277a4ecd60e3992feee7",
+      "size": 1497
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/AndroidHiltConventionPlugin.kt",
+      "type": "blob",
+      "sha": "d013d83d9f45c4f5a772ee1617b301ddf740c691",
+      "size": 625
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/AndroidLibraryComposeConventionPlugin.kt",
+      "type": "blob",
+      "sha": "5518ddd5a1354641b067cf48094eb5ffb1da55d7",
+      "size": 438
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/AndroidLibraryConventionPlugin.kt",
+      "type": "blob",
+      "sha": "99724595cbd94e5915c66bbf4fb38beae8bd7b3c",
+      "size": 938
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/PureHiltConventionPlugin.kt",
+      "type": "blob",
+      "sha": "083a4d5fc15ffddb60de5680d50d656004bb7b02",
+      "size": 565
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/PureKotlinConventionPlugin.kt",
+      "type": "blob",
+      "sha": "c1ab78788845677f20f711b9b775405ec2c974ab",
+      "size": 1085
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/com/depromeet/team5/AndroidCompose.kt",
+      "type": "blob",
+      "sha": "811de47437e19045e480f1d83fc8139f3b2ec600",
+      "size": 873
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/com/depromeet/team5/DependencyHandlerExtensions.kt",
+      "type": "blob",
+      "sha": "94435f301efce8cd0a196b04bb3b09505ca6f821",
+      "size": 3104
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/com/depromeet/team5/KotlinAndroid.kt",
+      "type": "blob",
+      "sha": "2607013019987d8d882faae96304410bdfb831d4",
+      "size": 1759
+    },
+    {
+      "path": "build-logic/convention/src/main/kotlin/com/depromeet/team5/ProjectExtensions.kt",
+      "type": "blob",
+      "sha": "59d399be5355b2665a84c89fd8cdbbd70e29d65d",
+      "size": 312
+    },
+    {
+      "path": "build-logic/settings.gradle.kts",
+      "type": "blob",
+      "sha": "29139cc3432498f996e9e128956817bb9a89dc63",
+      "size": 276
+    },
+    {
+      "path": "build.gradle.kts",
+      "type": "blob",
+      "sha": "38e848b1030587b01869895903fbd5011b47c23a",
+      "size": 616
+    },
+    {
+      "path": "core/data/build.gradle.kts",
+      "type": "blob",
+      "sha": "69f1f157ed9bcc964ba8ad93a68ef983a20e86bb",
+      "size": 173
+    },
+    {
+      "path": "core/data/consumer-rules.pro",
+      "type": "blob",
+      "sha": "d0145f1030090ac0b59e4142be1a6f3da0886851",
+      "size": 132
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/datasource/LocalDataSource.kt",
+      "type": "blob",
+      "sha": "d420962415bd6884098bc67eb730265985867da9",
+      "size": 370
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/datasource/RemoteDataSource.kt",
+      "type": "blob",
+      "sha": "5ee59d1d9f42bf7ed349f8b06b87cbb7d45033ef",
+      "size": 2039
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/datasource/RetrospectionRemoteDataSource.kt",
+      "type": "blob",
+      "sha": "8d010e39195e9181144d289e5e28c2d18fd14369",
+      "size": 1199
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/di/RepositoryModule.kt",
+      "type": "blob",
+      "sha": "6e59c41a339d39905c831694c5ec0f3b9478e7f9",
+      "size": 1452
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/mapper/DataMapper.kt",
+      "type": "blob",
+      "sha": "71129d7df6d031ff40f7f5d179d53e7c1e38cd33",
+      "size": 111
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/mapper/Mapper.kt",
+      "type": "blob",
+      "sha": "31ad3c2f4bdb2100d6a77c20a54d678b91806846",
+      "size": 849
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/ArticleData.kt",
+      "type": "blob",
+      "sha": "2b11a314ddeafcfc70e8e5c8ac2a6ad30280b3cc",
+      "size": 462
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/BaseData.kt",
+      "type": "blob",
+      "sha": "b5a0743c98f71329718a26b73fd535c2eb8bd97e",
+      "size": 981
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/FeedbackData.kt",
+      "type": "blob",
+      "sha": "90f72c221dc28817bf8cc67963352a74d431cb03",
+      "size": 1343
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/MyPrincipleGroupsInfoData.kt",
+      "type": "blob",
+      "sha": "ba89049ac2b9fd5b180bd8c67f1077f288183971",
+      "size": 1606
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/PrincipleData.kt",
+      "type": "blob",
+      "sha": "edcf6c502b4aa31d004fd871b3dbac36e980dc69",
+      "size": 368
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/RetrospectionData.kt",
+      "type": "blob",
+      "sha": "3f0efe0ae88a806296b93d261894881246ed22a6",
+      "size": 3003
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/RetrospectionListData.kt",
+      "type": "blob",
+      "sha": "36050b9bbe55b7baa8dc47b5fa0fd0259865363e",
+      "size": 1640
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/SocialLoginData.kt",
+      "type": "blob",
+      "sha": "20723f6addcd9f8b40c41e6ce3af9ae5776c8383",
+      "size": 1343
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/StockSliceData.kt",
+      "type": "blob",
+      "sha": "c6f95ea3e24820fdcbc7418e5323a6a13369ed2e",
+      "size": 1153
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/SystemPrincipleData.kt",
+      "type": "blob",
+      "sha": "93b2b1b34786cd365782187c23419c2c4e5a7511",
+      "size": 1923
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/TokenData.kt",
+      "type": "blob",
+      "sha": "fcbcc9510749a7f77899e4b09f7b9a3c0adcca06",
+      "size": 412
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/model/UserStatsData.kt",
+      "type": "blob",
+      "sha": "103d93b7fe9806d5fa920b85447a05dacdea73b2",
+      "size": 850
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/repositoryimpl/BadgeDotRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "320c06e87211720dcfb1bc64e66df416028f3a1d",
+      "size": 586
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/repositoryimpl/HedgeRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "c37665dd8543ed6b6023859fe6b994415bee1def",
+      "size": 4327
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/repositoryimpl/LoginRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "6ffb911824edffff27ec4c76c3d2246d6725f4b6",
+      "size": 1063
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/repositoryimpl/RetrospectionRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "33e3e9e30e508d6c19b78562ad5111fbcc6597f5",
+      "size": 2384
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/request/CreateRetrospectionRequestData.kt",
+      "type": "blob",
+      "sha": "e8ffbff36d0709a5e05dbc31e4d4c0bc8d39f131",
+      "size": 521
+    },
+    {
+      "path": "core/data/src/main/java/com/depromeet/team5/core/data/request/SocialLoginRequestData.kt",
+      "type": "blob",
+      "sha": "2edfb4e3e0597c3bbb07a92c059e08a288325377",
+      "size": 214
+    },
+    {
+      "path": "core/designsystem/build.gradle.kts",
+      "type": "blob",
+      "sha": "f11ec2d44cbad79dc351cf5d33af35e01697385a",
+      "size": 578
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/component/HedgeButton.kt",
+      "type": "blob",
+      "sha": "400521e1053c3d7f4f91f6745a34f833efae8195",
+      "size": 21999
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/component/HedgeSegment.kt",
+      "type": "blob",
+      "sha": "371c62e3bdb2525063b57e9603f2afaba77a1bc7",
+      "size": 7782
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/component/HedgeSwitch.kt",
+      "type": "blob",
+      "sha": "46427d73ec6383a390f8d914171cc0a0ad69b222",
+      "size": 5462
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/component/HedgeTextField.kt",
+      "type": "blob",
+      "sha": "1dff019e70bc8bfd19b0b80f92b97edc9c1663d8",
+      "size": 11830
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/component/HedgeToast.kt",
+      "type": "blob",
+      "sha": "bd42fda0737d0989505b7c58fd328a0686818fc9",
+      "size": 5888
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/component/HedgeTopBar.kt",
+      "type": "blob",
+      "sha": "c9705bf2bf92759292fd929e3a0e098439be3449",
+      "size": 3727
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/foundation/HedgeColor.kt",
+      "type": "blob",
+      "sha": "1e48d6de4df04f9144861156a4e323798d605d55",
+      "size": 4849
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/foundation/HedgeIcon.kt",
+      "type": "blob",
+      "sha": "b0572645c770bbd1da8fcf1313eb2a1e1aade566",
+      "size": 3466
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/foundation/HedgeShadow.kt",
+      "type": "blob",
+      "sha": "523414a1ae1ae7296a5d61fb303609246ef85c43",
+      "size": 792
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/foundation/HedgeTypography.kt",
+      "type": "blob",
+      "sha": "d6a9a9389f5f5620b1d2426404d5764d717ad634",
+      "size": 4136
+    },
+    {
+      "path": "core/designsystem/src/main/java/com/depromeet/team5/core/designsystem/util/ColorUtil.kt",
+      "type": "blob",
+      "sha": "f89e07d89d023dd21ef6c157d0a23cef59a43f5c",
+      "size": 408
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_add.xml",
+      "type": "blob",
+      "sha": "9011a437ab4710008de5c77b2ff1391eddb19a63",
+      "size": 567
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_agreement_checked.xml",
+      "type": "blob",
+      "sha": "34a412f02e5f6f20599f84831d81ffa2da16b515",
+      "size": 1149
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_agreement_unchecked.xml",
+      "type": "blob",
+      "sha": "985d524b870fd50b999366b2afde15dd0d5f7244",
+      "size": 985
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_arrow_down.xml",
+      "type": "blob",
+      "sha": "d59d21c71848fe09a41925693b604d78f46c4a8b",
+      "size": 768
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_arrow_left_thick.xml",
+      "type": "blob",
+      "sha": "e74261a3c618a46f2ec0dc921d9d0b4750587f4d",
+      "size": 421
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_arrow_left_thin.xml",
+      "type": "blob",
+      "sha": "f2136b3e9169fc1eb533f48790b7d168d7f8854e",
+      "size": 525
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_arrow_right_thick.xml",
+      "type": "blob",
+      "sha": "d1b91ce800fd86e578a088300edd6e2d02a64137",
+      "size": 420
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_arrow_right_thin.xml",
+      "type": "blob",
+      "sha": "5de6c3a6622f5891e51db03f4a307980e7dbc27e",
+      "size": 516
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_arrow_up.xml",
+      "type": "blob",
+      "sha": "d478259f399dcbd5e9b628a4c9324da3ec823dfa",
+      "size": 779
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_check.xml",
+      "type": "blob",
+      "sha": "fd6d5ad0ae913845920843d4478ccb63ff5cc4d9",
+      "size": 766
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_close_fill.xml",
+      "type": "blob",
+      "sha": "c6e8d09c1a887d2b52a4f7f504809eb5356cf17f",
+      "size": 1517
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_close_thick.xml",
+      "type": "blob",
+      "sha": "7c9d6bb60776dc2158952ffd2ece2d905dd50489",
+      "size": 688
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_close_thin.xml",
+      "type": "blob",
+      "sha": "463a14a5aa23c95002a4c54ede00bbe28b9c0045",
+      "size": 712
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_company_logo.xml",
+      "type": "blob",
+      "sha": "5ecbc559eff5c7656c3bb25dab742547466b1ec1",
+      "size": 2569
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_copy.xml",
+      "type": "blob",
+      "sha": "8c1200b41f93dbf53005050bb38d3bca3f9ca3ca",
+      "size": 619
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_edit.xml",
+      "type": "blob",
+      "sha": "5673f688bd70c92f50b96be65bba01a07394b0ca",
+      "size": 644
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_error.xml",
+      "type": "blob",
+      "sha": "aedaad40c93e75425c3bb65581dca16d7ed3a991",
+      "size": 740
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_link.xml",
+      "type": "blob",
+      "sha": "7cf99ecfe2c6145842afb96137b55f3ae3b08c88",
+      "size": 1292
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_menu.xml",
+      "type": "blob",
+      "sha": "dc2ac8e6227e1ea034c379abf62adb070a404675",
+      "size": 603
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_notice.xml",
+      "type": "blob",
+      "sha": "6752f12817007d65e26124857c9602e0c7eb5c9e",
+      "size": 638
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_pencil.xml",
+      "type": "blob",
+      "sha": "38dd34cbd9286bcc66e5b8d93a664c427470fe9f",
+      "size": 657
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_search.xml",
+      "type": "blob",
+      "sha": "4c19db21740e6af0184f03f5ff67957b9565afa5",
+      "size": 785
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_setting.xml",
+      "type": "blob",
+      "sha": "c87a6748ce146ceb0e90f7504e9584a2f0a0eb57",
+      "size": 1793
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_toast_check.xml",
+      "type": "blob",
+      "sha": "39e27e881ffd0dfccf2d6cdc7be389cf4f0adbfa",
+      "size": 908
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_toast_copy.xml",
+      "type": "blob",
+      "sha": "dc9f36abc930a77df9e8c2248f51bfb14483aa23",
+      "size": 807
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_toast_error.xml",
+      "type": "blob",
+      "sha": "ddc6dca7497177f41228e0f461cbd02fd0a067d0",
+      "size": 957
+    },
+    {
+      "path": "core/designsystem/src/main/res/drawable/ds_ic_trash.xml",
+      "type": "blob",
+      "sha": "30cd94aa6d6331a6bf9884e256ee8a7f33f22c36",
+      "size": 720
+    },
+    {
+      "path": "core/designsystem/src/main/res/font/pretendard_bold.otf",
+      "type": "blob",
+      "sha": "5b82721387ef12b9d84c7b20a70e3ffa19846d59",
+      "size": 1550508
+    },
+    {
+      "path": "core/designsystem/src/main/res/font/pretendard_medium.otf",
+      "type": "blob",
+      "sha": "535f491b2808740dbc3157113760470bf5ef044f",
+      "size": 1558012
+    },
+    {
+      "path": "core/designsystem/src/main/res/font/pretendard_regular.otf",
+      "type": "blob",
+      "sha": "1ef4b2e6ad533c707231417882f930fae1aef593",
+      "size": 1547936
+    },
+    {
+      "path": "core/designsystem/src/main/res/font/pretendard_semibold.otf",
+      "type": "blob",
+      "sha": "fe81db7d334d20f0df14e17eb295d73f8a4184ad",
+      "size": 1587748
+    },
+    {
+      "path": "core/domain/build.gradle.kts",
+      "type": "blob",
+      "sha": "9c1d6cf07a09a28370510b67fee87dc0f2c95094",
+      "size": 178
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/Article.kt",
+      "type": "blob",
+      "sha": "107d30997d7c5a4ba73c861d86bd6f3a668af388",
+      "size": 225
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/BaseDomain.kt",
+      "type": "blob",
+      "sha": "0e699e0d39590d71c8a402520931974b48df4479",
+      "size": 1216
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/Feedback.kt",
+      "type": "blob",
+      "sha": "5e650adcfa5b6c09962698164b1953bc627437a8",
+      "size": 486
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/FinishType.kt",
+      "type": "blob",
+      "sha": "8f19fdf9d08b873201ebb0a9fc34d717d3bd48a1",
+      "size": 107
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/MyPrinciple.kt",
+      "type": "blob",
+      "sha": "e84de2997981d18cc5455ebfaf0451213003e063",
+      "size": 928
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/OrderType.kt",
+      "type": "blob",
+      "sha": "62598f5408884a840746d4196c840a6c876238a8",
+      "size": 600
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/Principle.kt",
+      "type": "blob",
+      "sha": "7503605d845709ec36464d14d5027f094937cb04",
+      "size": 119
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/PrincipleState.kt",
+      "type": "blob",
+      "sha": "6e5fe8b13e594f07b68902e48df1568c5309d96e",
+      "size": 1071
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/Retrospection.kt",
+      "type": "blob",
+      "sha": "c0be75a0145fd6068c7fa15c63479de9a5fe6880",
+      "size": 580
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/RetrospectionList.kt",
+      "type": "blob",
+      "sha": "8a2888274530f3cbb2a55d2dcca25f2f7e7ab004",
+      "size": 554
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/SocialLogin.kt",
+      "type": "blob",
+      "sha": "cd4fe2e9b881c671a219aba06ef31b5c8a22b12b",
+      "size": 663
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/StockSlice.kt",
+      "type": "blob",
+      "sha": "6fed2256b2d764450e3430000e191a5673f02e41",
+      "size": 364
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/SystemPrinciple.kt",
+      "type": "blob",
+      "sha": "7623edcff16078519da4074c32e677dc3c25e798",
+      "size": 582
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/Token.kt",
+      "type": "blob",
+      "sha": "8ccb187879604e4001c714cbaad416a2c6faec04",
+      "size": 126
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/model/UserStats.kt",
+      "type": "blob",
+      "sha": "c8cd9004d7656274fe50e03355f748cadf312aef",
+      "size": 478
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/monad/BaseEvent.kt",
+      "type": "blob",
+      "sha": "bc305c7b16e7bd34aa26953cb3f44968039949d7",
+      "size": 282
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/monad/HedgeUiState.kt",
+      "type": "blob",
+      "sha": "8b0a5b67b69d63d1552a6bde1a56f0d27ba042f4",
+      "size": 429
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/monad/MonadMapper.kt",
+      "type": "blob",
+      "sha": "2d6964302fa52cfa6d58ee2d0bcf793e0e6e535f",
+      "size": 408
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/repository/BadgeDotRepository.kt",
+      "type": "blob",
+      "sha": "c46183db4b864ba9c9883f7a1e5a28772c1fe17f",
+      "size": 198
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/repository/HedgeRepository.kt",
+      "type": "blob",
+      "sha": "14db845efeb370450beed7cbc4a59db7cd64e462",
+      "size": 1880
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/repository/LoginRepository.kt",
+      "type": "blob",
+      "sha": "2a6de8547e31921dccc448fb1e0b10de4c1a38a8",
+      "size": 405
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/repository/RetrospectionRepository.kt",
+      "type": "blob",
+      "sha": "756a5a86e4f78288364ded8c23ee199bcf1b37df",
+      "size": 1203
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/request/CreateRetrospectionRequest.kt",
+      "type": "blob",
+      "sha": "54a88ff2fdcf4bd3f9c57ff6311e463d620d9178",
+      "size": 985
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/AddPrincipleUseCase.kt",
+      "type": "blob",
+      "sha": "081809bd7d4afde3b0fcec6c22571ec83c74d380",
+      "size": 485
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/CheckAndConsumeBadgeDotUseCase.kt",
+      "type": "blob",
+      "sha": "f5702992b5c69143b385ae4ba8cd2f87045181db",
+      "size": 588
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/CreateFeedbackUseCase.kt",
+      "type": "blob",
+      "sha": "e67c01f7af9248ce1482c733adefab8b56f070f6",
+      "size": 350
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/CreateMemoUseCase.kt",
+      "type": "blob",
+      "sha": "10f0b4ba997df6a34078d3600afcd5c75df755ae",
+      "size": 567
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/CreatePrincipleGroupUseCase.kt",
+      "type": "blob",
+      "sha": "7b57e01dd8a8acf5d91b692bfd9d473240819daf",
+      "size": 1187
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/CreateRetrospectionUseCase.kt",
+      "type": "blob",
+      "sha": "21c7ce5fee55ba0ec694c74328eb64e8bf67b840",
+      "size": 1670
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/DeleteMemoUseCase.kt",
+      "type": "blob",
+      "sha": "6633cdb0f2a47aa9e21b0755733600bc8abb36ed",
+      "size": 514
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/DeletePrincipleGroupUseCase.kt",
+      "type": "blob",
+      "sha": "a5bf6e30b09834b8fb8ae05a959781f41fa6e9af",
+      "size": 341
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/DeletePrincipleUseCase.kt",
+      "type": "blob",
+      "sha": "f0b4e2a5a7e01e5c6f7d35d4ff9c2e8708cc2879",
+      "size": 339
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/DeleteRetrospectionUseCase.kt",
+      "type": "blob",
+      "sha": "91c865b305bb643db25d8e5d3c8bb8c133b3d88d",
+      "size": 511
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/GetAccessTokenUseCase.kt",
+      "type": "blob",
+      "sha": "bdbafee61ed6820cb54041bfea6a7f352e4c8455",
+      "size": 426
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/GetFeedbackUseCase.kt",
+      "type": "blob",
+      "sha": "e7720fcb7a1f6754cf7da74ee962834a77bc7a59",
+      "size": 337
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/GetPrincipleGroupUseCase.kt",
+      "type": "blob",
+      "sha": "3508751477b2a07457bfd5c0cca8e350a377b9c5",
+      "size": 336
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/GetPrincipleGroupsUseCase.kt",
+      "type": "blob",
+      "sha": "cf72c0840368d9012eaecd6663180aa82d30589b",
+      "size": 415
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/GetRetrospectionUseCase.kt",
+      "type": "blob",
+      "sha": "1c01637f6b1a000e3e66421fa3445e709aa03b06",
+      "size": 570
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/GetStockSliceUseCase.kt",
+      "type": "blob",
+      "sha": "e97345a34f853285a905e1f6b4fcae8b9393b48d",
+      "size": 473
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/GetSystemPrincipleUseCase.kt",
+      "type": "blob",
+      "sha": "08a305dcb5061d6deaaa13a06118ecf32eda060e",
+      "size": 427
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/LogoutUseCase.kt",
+      "type": "blob",
+      "sha": "9be82b3a1347199ddc938a523903c1bf6225c6a1",
+      "size": 373
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/ModifyPrincipleGroupUseCase.kt",
+      "type": "blob",
+      "sha": "d8118f649ed5e77920d4310cd90fa46ef6235d83",
+      "size": 541
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/ModifyPrincipleUseCase.kt",
+      "type": "blob",
+      "sha": "3644027d17e085f5c3aef021a0bc9834a331d101",
+      "size": 493
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/ParseArticleUseCase.kt",
+      "type": "blob",
+      "sha": "70a6df733f7c31c7b1f4aae80b561897f3247fa0",
+      "size": 419
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/RefreshAccessTokenUseCase.kt",
+      "type": "blob",
+      "sha": "ec811f83b9a45a05e2d69a1611c1f48d2c5fc1a7",
+      "size": 589
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/RetrospectionListUseCase.kt",
+      "type": "blob",
+      "sha": "b62a69cd7b049d0d986e0633c9dcff4ac4e3683d",
+      "size": 427
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/SetTokensUseCase.kt",
+      "type": "blob",
+      "sha": "ab9c885288b64a77af81ed78eef8681d8e9e8d0e",
+      "size": 677
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/SocialLoginUseCase.kt",
+      "type": "blob",
+      "sha": "e8e8f5349ecb7912c127784ccd838dcd0a3e4eec",
+      "size": 701
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/UpdateImageUrisUseCase.kt",
+      "type": "blob",
+      "sha": "134547f16c13f3421e49da7303e76d56141429a3",
+      "size": 863
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/UpdateMemoUseCase.kt",
+      "type": "blob",
+      "sha": "f6b6c26acc85b4e01e073728716ea74a555af90c",
+      "size": 619
+    },
+    {
+      "path": "core/domain/src/main/java/com/depromeet/team5/core/domain/usecase/UserStatsUseCase.kt",
+      "type": "blob",
+      "sha": "607d7deb28f933da2322fb64bff19ff586c752ea",
+      "size": 396
+    },
+    {
+      "path": "core/localdatasource/build.gradle.kts",
+      "type": "blob",
+      "sha": "a7ee6982f33a24f5d73dca1b2aef7c4be456efa1",
+      "size": 1847
+    },
+    {
+      "path": "core/localdatasource/src/androidTest/java/com/depromeet/team5/core/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "71c4ed0d2f1d7e8b46db20c0831954f188dbee43",
+      "size": 680
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/LocalDataSourceImpl.kt",
+      "type": "blob",
+      "sha": "3477b6e4e1c0f6fb69e27e459abc777f9ce333fe",
+      "size": 1043
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/datastore/BadgeDataStore.kt",
+      "type": "blob",
+      "sha": "d9934bdd2274c0b81512ccd8ca6b6441b3788bc7",
+      "size": 1056
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/datastore/LoginDataStore.kt",
+      "type": "blob",
+      "sha": "0840a5c1176abac38f8722cdfaa19da87187da4a",
+      "size": 1742
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/di/DataStoreModule.kt",
+      "type": "blob",
+      "sha": "5b849498b5d6ee09ab78186ce43ff30f6de38e60",
+      "size": 1528
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/di/LocalDataSourceModule.kt",
+      "type": "blob",
+      "sha": "6fd3f9b9924e99e1adb068b6ee5f900910aa147a",
+      "size": 537
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/mapper/LocalDataMapper.kt",
+      "type": "blob",
+      "sha": "9ced5e4ecdb6e169344b6f1857bb5c71e2910b3b",
+      "size": 109
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/mapper/Mapper.kt",
+      "type": "blob",
+      "sha": "4c3f0dedbbd9f6805eb01c72eb1759424a2b531d",
+      "size": 41
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/navigation/TestLocalData.kt",
+      "type": "blob",
+      "sha": "827ea703d0292d9abe8712217a5e7f2a29d82bc8",
+      "size": 219
+    },
+    {
+      "path": "core/localdatasource/src/main/java/com/depromeet/team5/core/preferencekey/PreferenceKey.kt",
+      "type": "blob",
+      "sha": "f6b5c1e8f6b6827f8d311c904689bfbc7c4fb36a",
+      "size": 448
+    },
+    {
+      "path": "core/localdatasource/src/test/java/com/depromeet/team5/core/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "bcc402df8cc269b1a88da6913f2074d46c28d690",
+      "size": 348
+    },
+    {
+      "path": "core/localdatasource/src/test/java/com/depromeet/team5/core/LoginDataStoreTest.kt",
+      "type": "blob",
+      "sha": "84e02942d90519ed09e624f4dac6632ae2dde509",
+      "size": 2031
+    },
+    {
+      "path": "core/logger/build.gradle.kts",
+      "type": "blob",
+      "sha": "d140da23a596369b34164f764ec35d0d4abdcf4f",
+      "size": 575
+    },
+    {
+      "path": "core/logger/src/main/java/com/depromeet/team5/core/logger/CrashlyticsTree.kt",
+      "type": "blob",
+      "sha": "80d61538a996f976464782bb61c43babb5034186",
+      "size": 549
+    },
+    {
+      "path": "core/logger/src/main/java/com/depromeet/team5/core/logger/Logger.kt",
+      "type": "blob",
+      "sha": "c5053f01290bb4738556faf9c1db26dc91e31ed3",
+      "size": 1146
+    },
+    {
+      "path": "core/logger/src/main/java/com/depromeet/team5/core/logger/annotation/BuildVariant.kt",
+      "type": "blob",
+      "sha": "b8ff14e6260412a38b0d30f6ff332f6bb8b8a2bf",
+      "size": 270
+    },
+    {
+      "path": "core/logger/src/main/java/com/depromeet/team5/core/logger/module/LoggerModule.kt",
+      "type": "blob",
+      "sha": "afe1e0e4a4a852d5b3cc7f3e46774e1c68b2b01b",
+      "size": 391
+    },
+    {
+      "path": "core/navigation/build.gradle.kts",
+      "type": "blob",
+      "sha": "70a328b753233964ff5e2e9913e34d601dec65de",
+      "size": 744
+    },
+    {
+      "path": "core/navigation/consumer-rules.pro",
+      "type": "blob",
+      "sha": "d76b32938d6ddcfec6dd268aa54d75775019f259",
+      "size": 73
+    },
+    {
+      "path": "core/navigation/src/androidTest/java/com/depromeet/team5/core/navigation/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "40b8bbedcb11a095d36be0fc021771f5ec0a1365",
+      "size": 695
+    },
+    {
+      "path": "core/navigation/src/main/java/com/depromeet/team5/core/navigation/Params.kt",
+      "type": "blob",
+      "sha": "b09fd2c39c0df21c98bb11e786014666073b206b",
+      "size": 375
+    },
+    {
+      "path": "core/navigation/src/main/java/com/depromeet/team5/core/navigation/SplashKey.kt",
+      "type": "blob",
+      "sha": "62058dee06be95d9351ee1b3176fb40d32402ec3",
+      "size": 116
+    },
+    {
+      "path": "core/navigation/src/main/java/com/depromeet/team5/core/navigation/graphkey/HomeKey.kt",
+      "type": "blob",
+      "sha": "450e61e82a75caa8294c1f3d127f1f85d9102d41",
+      "size": 123
+    },
+    {
+      "path": "core/navigation/src/main/java/com/depromeet/team5/core/navigation/graphkey/PrincipleGraph.kt",
+      "type": "blob",
+      "sha": "9203364d82c977fad7fd35b6c295c8a609ed3b1d",
+      "size": 315
+    },
+    {
+      "path": "core/navigation/src/main/java/com/depromeet/team5/core/navigation/request/PrincipleGraphViewModel.kt",
+      "type": "blob",
+      "sha": "36d7633487b70e21fe3fc705ee385f6b690f260f",
+      "size": 511
+    },
+    {
+      "path": "core/navigation/src/main/java/com/depromeet/team5/core/navigation/request/RequestViewModel.kt",
+      "type": "blob",
+      "sha": "347d79804318abe5158c45716f91b11f0c121905",
+      "size": 431
+    },
+    {
+      "path": "core/navigation/src/test/java/com/depromeet/team5/core/navigation/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "4faffbc5fa80ebcaa6a0a1514246161b0926843f",
+      "size": 358
+    },
+    {
+      "path": "core/remotedatasource/build.gradle.kts",
+      "type": "blob",
+      "sha": "e56a1aab975d294515da421409d0d2594382cc91",
+      "size": 862
+    },
+    {
+      "path": "core/remotedatasource/consumer-rules.pro",
+      "type": "blob",
+      "sha": "09a8603e6abee8646da578f02869b393b471a688",
+      "size": 156
+    },
+    {
+      "path": "core/remotedatasource/src/androidTest/java/com/depromeet/team5/core/remotedatasource/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "df3549ab6771cf9b85edb8fa4a72ecfa4e4b9f05",
+      "size": 724
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/RemoteDataSourceImpl.kt",
+      "type": "blob",
+      "sha": "f72223d3a2004c48e04e0691d40590a078c4d157",
+      "size": 3824
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/apisource/HedgeApiSource.kt",
+      "type": "blob",
+      "sha": "0d1b7f705025d57162b68d757a4d41ad3f984cf4",
+      "size": 2335
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/apisource/RetrospectionApiSource.kt",
+      "type": "blob",
+      "sha": "8c4cd258d60ca792bd570bc25ed6643e2df27718",
+      "size": 1235
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/datasourceimpl/RetrospectionRemoteDataSourceImpl.kt",
+      "type": "blob",
+      "sha": "e5c5c51ece17e9fdef2477a2859eb842aee238b9",
+      "size": 3229
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/di/RemoteDataSourceModule.kt",
+      "type": "blob",
+      "sha": "7690b69b8782ff3f020ca419002aa6accf3c32eb",
+      "size": 947
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/mapper/Mapper.kt",
+      "type": "blob",
+      "sha": "4ece1db27b8d4aaaa441e2058f2356e328467f80",
+      "size": 1290
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/mapper/RemoteDataMapper.kt",
+      "type": "blob",
+      "sha": "878a0da3ecb64a6f4a64909abd689efbbe6e4710",
+      "size": 127
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/BaseRemoteData.kt",
+      "type": "blob",
+      "sha": "030821661996e643c8b90275913eb4831b907027",
+      "size": 1012
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/FeedbackRemoteData.kt",
+      "type": "blob",
+      "sha": "d3b9364bae956adb7d7c38ec0f9b660163a13819",
+      "size": 1425
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/MyPrincipleGroupsInfoRemoteData.kt",
+      "type": "blob",
+      "sha": "80daffd4eb7fc2ff5da2e3c30abee45cc892526b",
+      "size": 1763
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/PrincipleRemoteData.kt",
+      "type": "blob",
+      "sha": "f6643437e873fb609eb16dd7dfd60e5395fae81e",
+      "size": 422
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/RetrospectionListRemoteData.kt",
+      "type": "blob",
+      "sha": "70faab1e686745619e89015c66bf9a68b63b8597",
+      "size": 1750
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/RetrospectionRemoteData.kt",
+      "type": "blob",
+      "sha": "c929b1dfa7e4bd2f8def67911f33a581942c15c1",
+      "size": 2785
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/SocialLoginRemoteData.kt",
+      "type": "blob",
+      "sha": "01e9e6170719f5d0bc5802f1fb7e0280ff6676bb",
+      "size": 1472
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/StockSliceRemoteData.kt",
+      "type": "blob",
+      "sha": "08cf38a094b9d4bc4dfc05085f7c29719f224dbb",
+      "size": 1263
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/SystemPrincipleRemoteData.kt",
+      "type": "blob",
+      "sha": "5c9b4214d4a5bc7fb88fe2e8303f2b501e1a7e5f",
+      "size": 1982
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/TokenRemoteData.kt",
+      "type": "blob",
+      "sha": "b0dda50b079f0ffecc63c8c2487a907f7f169b36",
+      "size": 466
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/model/UserStatsRemoteData.kt",
+      "type": "blob",
+      "sha": "b1d571ac5d3c7da7193331e18329879cd16e5987",
+      "size": 932
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/request/CreateRetrospectionRequestRemoteData.kt",
+      "type": "blob",
+      "sha": "04fd17998c479994cbba342d93eab4a0d59787d9",
+      "size": 622
+    },
+    {
+      "path": "core/remotedatasource/src/main/java/com/depromeet/team5/core/remotedatasource/request/SocialLoginRequestRemoteData.kt",
+      "type": "blob",
+      "sha": "5b6a18096eac7616c49c2b1dfc6452de3b0966d5",
+      "size": 232
+    },
+    {
+      "path": "core/remotedatasource/src/test/java/com/depromeet/team5/core/remotedatasource/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "644d4475aed72c528ec09b95b46475316549f705",
+      "size": 376
+    },
+    {
+      "path": "core/retrofit/build.gradle.kts",
+      "type": "blob",
+      "sha": "737d351ebe6700fc126da92a51174690ead46181",
+      "size": 1683
+    },
+    {
+      "path": "core/retrofit/consumer-rules.pro",
+      "type": "blob",
+      "sha": "79219848306005237b41751ec5643cd8d2b688c9",
+      "size": 69
+    },
+    {
+      "path": "core/retrofit/src/androidTest/java/com/depromeet/team5/core/retrofit/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "943306771712cfaf7a31671f9501b62df77d9eed",
+      "size": 707
+    },
+    {
+      "path": "core/retrofit/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "91333a3f93d526906f4fbaed2d0f1cdbe74528b4",
+      "size": 147
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/SessionManager.kt",
+      "type": "blob",
+      "sha": "cf166609db56fbccf1dececbd0625d41be04adfc",
+      "size": 243
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/api/HedgeApi.kt",
+      "type": "blob",
+      "sha": "3b3795daed6cacea38ebad1eb9dacb26092af164",
+      "size": 3594
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/api/RetrospectionApi.kt",
+      "type": "blob",
+      "sha": "e889e1b22dfb3caec56c7437ff8717ac1957a018",
+      "size": 2093
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/apisourceimpl/HedgeApiSourceImpl.kt",
+      "type": "blob",
+      "sha": "a4ba8ccca4701d8ee02cfa5928091ac807fedde8",
+      "size": 5477
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/apisourceimpl/RetrospectionApiSourceImpl.kt",
+      "type": "blob",
+      "sha": "010b5399978e7064c2a4da9ff3bdabc4c71b7d0c",
+      "size": 3456
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/ApiModule.kt",
+      "type": "blob",
+      "sha": "5bd36e1807d7766dff59faae454e95810d3b1656",
+      "size": 754
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/ApiSourceModule.kt",
+      "type": "blob",
+      "sha": "9d2e2db7350cf7fbd42c57e2950e6de31c55acff",
+      "size": 893
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/ConverterModule.kt",
+      "type": "blob",
+      "sha": "f7e8eb37c33c0be84ada6031fb328d92a04cecec",
+      "size": 1062
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/InterceptorModule.kt",
+      "type": "blob",
+      "sha": "eb481695823fc461c38ba47187cd50d2dae49e54",
+      "size": 2097
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/OkHttpClientModule.kt",
+      "type": "blob",
+      "sha": "22df648b2e0b1a04a55b7fad0e5270a179f6cefa",
+      "size": 1182
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/RetrofitModule.kt",
+      "type": "blob",
+      "sha": "fac945db9f19e092a8ce38fd944ba5aaf2ddd063",
+      "size": 1428
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/TokenAuthenticator.kt",
+      "type": "blob",
+      "sha": "058df6cfb0a744d7684807d57cab5cd240960c63",
+      "size": 1616
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/qualifier/RegularInterceptorQualifier.kt",
+      "type": "blob",
+      "sha": "de48836e2b86f29273a92855e9dc50f4b71a2713",
+      "size": 183
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/di/qualifier/TestInterceptorQualifier.kt",
+      "type": "blob",
+      "sha": "55961487159e66cf1b1601d60b96bc301a9770b5",
+      "size": 178
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/extensions.kt",
+      "type": "blob",
+      "sha": "2cb986519966897a98e4d4affaeaa19db29a37af",
+      "size": 200
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/mapper/Mapper.kt",
+      "type": "blob",
+      "sha": "fa86ee27bd6f301ca68c4c229de52a417e4c48ab",
+      "size": 50
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/mapper/RetrofitMapper.kt",
+      "type": "blob",
+      "sha": "67bd72e8cf7bf88157b61553cdfbd1b17b87c111",
+      "size": 123
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/BaseResponse.kt",
+      "type": "blob",
+      "sha": "8a57a7906bf01163bb52620fe95135376aa87f11",
+      "size": 1123
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/FeedbackResponse.kt",
+      "type": "blob",
+      "sha": "042bb29868eb927057f50b69a62b9a377fe93068",
+      "size": 1557
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/ImageUploadResponse.kt",
+      "type": "blob",
+      "sha": "78c4fec3855fc342cd44b08b6a95f17992fedabf",
+      "size": 238
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/MyPrincipleGroupsInfoResponse.kt",
+      "type": "blob",
+      "sha": "fe29a320a65e578d4767b6cc062606ce02eaaab1",
+      "size": 3018
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/RetrospectionListResponse.kt",
+      "type": "blob",
+      "sha": "7b62f2f6542651486772494482002ee9c5910cbe",
+      "size": 1938
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/RetrospectionResponse.kt",
+      "type": "blob",
+      "sha": "93ced75455a1954f362c7e3d37b0bad6d1376a64",
+      "size": 3120
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/SocialLoginResponse.kt",
+      "type": "blob",
+      "sha": "fd7f7a15512327d3b44a9beb029b479e4ff31652",
+      "size": 1809
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/StockSliceResponse.kt",
+      "type": "blob",
+      "sha": "99bd9ef447a1ec2222cdddd93da8b19d450dbf0a",
+      "size": 1447
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/SystemPrincipleResponse.kt",
+      "type": "blob",
+      "sha": "890d3aaf32e760d1fa3a7b9cdf050c2a62bcb635",
+      "size": 2226
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/TokenResponse.kt",
+      "type": "blob",
+      "sha": "f1421500b7fdef25b22828e46b62fdb9685ec58b",
+      "size": 487
+    },
+    {
+      "path": "core/retrofit/src/main/java/com/depromeet/team5/core/retrofit/model/UserStatsResponse.kt",
+      "type": "blob",
+      "sha": "aba7762770c5f38a76cb3f65b7ff789cc4544882",
+      "size": 1064
+    },
+    {
+      "path": "core/retrofit/src/test/java/com/depromeet/team5/core/retrofit/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "555c6abca14651d9e3a22b79d1f692ea7e05f10d",
+      "size": 367
+    },
+    {
+      "path": "core/ui/build.gradle.kts",
+      "type": "blob",
+      "sha": "bd1effe5778da80d2f54d23aeb76b80e5b61bbb2",
+      "size": 921
+    },
+    {
+      "path": "core/ui/src/androidTest/java/com/depromeet/team5/core/ui/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "7e45609a7448d15dae4703c37273d0b61b4e9368",
+      "size": 695
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/HedgeModal.kt",
+      "type": "blob",
+      "sha": "3f2aea764732a195094e726f5f80fb5351711804",
+      "size": 5823
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/component/HedgeCompanyLogo.kt",
+      "type": "blob",
+      "sha": "82fb16ded699fe82e59bf3fc006745bfdb320633",
+      "size": 690
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/component/HedgeLoadingScreen.kt",
+      "type": "blob",
+      "sha": "2959effaa339ac36bbba72f9797f55562f50abc5",
+      "size": 2490
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/component/PrincipleBottomSheetDialog.kt",
+      "type": "blob",
+      "sha": "2c654b76d94b53f15ccc712019677363c9d87970",
+      "size": 22469
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/component/PrincipleThumbnail.kt",
+      "type": "blob",
+      "sha": "d516544bd7884d092010420af7966c3a3fe2d976",
+      "size": 1805
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/extensions/CollectExtensions.kt",
+      "type": "blob",
+      "sha": "1b512f66ab7d666ef72b13c1c1fc59d2e17c0493",
+      "size": 3020
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/extensions/ComposeExtensions.kt",
+      "type": "blob",
+      "sha": "f290e6b6a6e91e6d22019f4d468fc24f7e1e678a",
+      "size": 429
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/lazy/HedgeState.kt",
+      "type": "blob",
+      "sha": "4f90b832647049cf155b4b5cb9a833cd12b2a119",
+      "size": 720
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/lazy/HedgeStateLazy.kt",
+      "type": "blob",
+      "sha": "db727bb9f638d197b99f10209844351b200bff31",
+      "size": 461
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/model/AgreementsType.kt",
+      "type": "blob",
+      "sha": "0adb94f6d1b05c573152b26fba970cd6eba11f7f",
+      "size": 933
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/model/HedgeBadge.kt",
+      "type": "blob",
+      "sha": "84031685e9036a8eda6c18800d575a353c75c0cc",
+      "size": 1643
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/model/JwtToken.kt",
+      "type": "blob",
+      "sha": "d68822d81a6d6516d200c66d1378915c1412d88e",
+      "size": 182
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/restartflow/restartStateFlow.kt",
+      "type": "blob",
+      "sha": "dfdffd89d902da8ea0a1d650d2d2bcbb90ab0a4a",
+      "size": 1542
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/util/CurrencyUtil.kt",
+      "type": "blob",
+      "sha": "e3b2439a840afdba63638805900619df2aef5f6e",
+      "size": 285
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/util/DateFormatUtil.kt",
+      "type": "blob",
+      "sha": "d2858eb7e26153a5cf418ac74dc5fe441e489afb",
+      "size": 2508
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/util/JwtParser.kt",
+      "type": "blob",
+      "sha": "6e9eb9694a6ee69fb217cdd826f044055ff5ec65",
+      "size": 747
+    },
+    {
+      "path": "core/ui/src/main/java/com/depromeet/team5/core/ui/util/openWebView.kt",
+      "type": "blob",
+      "sha": "5c232d45b5b4a15bcc890c9bdef92523009b607e",
+      "size": 276
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/ic_hedge_logo.xml",
+      "type": "blob",
+      "sha": "241e752794f77df035481ca1a2e9e8a404b82488",
+      "size": 6041
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_bronze.png",
+      "type": "blob",
+      "sha": "8289f1add609a2cd9d4bd518ac6e530f085706e9",
+      "size": 303746
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_bronze_thumbnail.png",
+      "type": "blob",
+      "sha": "ed2990501237c42a35b344231523d0fa9e8d3282",
+      "size": 11235
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_gold.png",
+      "type": "blob",
+      "sha": "4e01502b1a95ed18654b69cc933bfed61af2e5c7",
+      "size": 334866
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_gold_thumbnail.png",
+      "type": "blob",
+      "sha": "273ed24126603ccecebeca9fca7912bc2642cf70",
+      "size": 12407
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_platinum.png",
+      "type": "blob",
+      "sha": "3f1d20d2b82f3cc62329641401e3a4a2224c76dc",
+      "size": 340030
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_platinum_thumbnail.png",
+      "type": "blob",
+      "sha": "5673264fc373177f0376bbfb00993cab131758b6",
+      "size": 12361
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_silver.png",
+      "type": "blob",
+      "sha": "44d003904d072bfeead4eabccd2feb9a6b629156",
+      "size": 335898
+    },
+    {
+      "path": "core/ui/src/main/res/drawable/img_badge_silver_thumbnail.png",
+      "type": "blob",
+      "sha": "7a3de55bf26555e514bcd9b240cf9b53a4e3131c",
+      "size": 12240
+    },
+    {
+      "path": "core/ui/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "39d481ec9579f871d7a4ccb00920f8a53a56314d",
+      "size": 5460
+    },
+    {
+      "path": "core/ui/src/test/java/com/depromeet/team5/core/ui/BaseCollectTest.kt",
+      "type": "blob",
+      "sha": "ded5db66278f2d077ed777b28bc81e7008e734f3",
+      "size": 4355
+    },
+    {
+      "path": "core/ui/src/test/java/com/depromeet/team5/core/ui/HedgeStateTest.kt",
+      "type": "blob",
+      "sha": "6f147baa2f455b32e230c234802260b015bcc5b9",
+      "size": 874
+    },
+    {
+      "path": "features/feedback/build.gradle.kts",
+      "type": "blob",
+      "sha": "3ff9a4d9604e987a5f9be3cb47776aee0f5038dc",
+      "size": 665
+    },
+    {
+      "path": "features/feedback/src/androidTest/java/com/depromeet/team5/features/feedback/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "e02c56e69cf7217d7f5bbfc79e2e8ddef10473e6",
+      "size": 715
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/AiFeedbackUiState.kt",
+      "type": "blob",
+      "sha": "d24f41f255fadbc6d1a40c60271a66d44b16c937",
+      "size": 830
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/component/HedgeToast.kt",
+      "type": "blob",
+      "sha": "8480f40d05c1537d16ca609fb1e22030c3a9aaa3",
+      "size": 4737
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/component/PrincipleCounter.kt",
+      "type": "blob",
+      "sha": "791633bcce7877f3b0c067d1e7fce9e675870803",
+      "size": 1335
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/event/Event.kt",
+      "type": "blob",
+      "sha": "9faee83159158b4eb07fcd9537bbd6f500b9bf1b",
+      "size": 144
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/navigation/FeedbackNavigation.kt",
+      "type": "blob",
+      "sha": "40aad8db5ebddbbf88dcb3f12af3674a2c4d5615",
+      "size": 2312
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/screen/AiFeedbackScreen.kt",
+      "type": "blob",
+      "sha": "17dbd5f5127cf5d7ef943a371b5a7fd7042159e1",
+      "size": 23616
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/screen/AiFeedbackViewModel.kt",
+      "type": "blob",
+      "sha": "9fa47f740e27dc771392e569261bfe4b51568196",
+      "size": 5774
+    },
+    {
+      "path": "features/feedback/src/main/java/com/depromeet/team5/features/feedback/screen/PrincipleModalViewModel.kt",
+      "type": "blob",
+      "sha": "cf7318dc7da7fff2a0b87b787d4cb4312bd76d29",
+      "size": 2241
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/ic_kept.xml",
+      "type": "blob",
+      "sha": "b8542263333e5465ec8283c5e311efdb608f2db0",
+      "size": 661
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/ic_neutral.xml",
+      "type": "blob",
+      "sha": "2637b83259c25e5e256d50835b7be144c7de20a1",
+      "size": 481
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/ic_notice.xml",
+      "type": "blob",
+      "sha": "57775dfac1196c8d109010fd84cbc0f7e11e8cf1",
+      "size": 815
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/ic_notkept.xml",
+      "type": "blob",
+      "sha": "524bc08605c8960b27541e67814baf985dae8c25",
+      "size": 891
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/img_badge_bronze.png",
+      "type": "blob",
+      "sha": "8289f1add609a2cd9d4bd518ac6e530f085706e9",
+      "size": 303746
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/img_badge_gold.png",
+      "type": "blob",
+      "sha": "4e01502b1a95ed18654b69cc933bfed61af2e5c7",
+      "size": 334866
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/img_badge_platinum.png",
+      "type": "blob",
+      "sha": "3f1d20d2b82f3cc62329641401e3a4a2224c76dc",
+      "size": 340030
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/img_badge_silver.png",
+      "type": "blob",
+      "sha": "44d003904d072bfeead4eabccd2feb9a6b629156",
+      "size": 335898
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/img_chart.xml",
+      "type": "blob",
+      "sha": "988ad49ba509511d814ed827e185983b27070e12",
+      "size": 26525
+    },
+    {
+      "path": "features/feedback/src/main/res/drawable/img_star.xml",
+      "type": "blob",
+      "sha": "d950b895f91dfbcf5b515241f657159e16f08040",
+      "size": 761
+    },
+    {
+      "path": "features/feedback/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "7d3e77ea7cdfea3a1a6b6d0cc2753c715e92ff69",
+      "size": 1782
+    },
+    {
+      "path": "features/feedback/src/test/java/com/depromeet/team5/features/feedback/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "36d32cb4f555d4c67fb2578b625cd1cff3adfecb",
+      "size": 371
+    },
+    {
+      "path": "features/home/build.gradle.kts",
+      "type": "blob",
+      "sha": "6c66671f177f00008d3109a0670dd4e9304c30bb",
+      "size": 696
+    },
+    {
+      "path": "features/home/src/androidTest/java/com/depromeet/team5/features/home/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "bb7b6d875639a9e3f03fe87c17f5353dc1f84d7d",
+      "size": 698
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/HomeNavigation.kt",
+      "type": "blob",
+      "sha": "100cfeaa3a71a13fbae89f790a878c9e1c847bdf",
+      "size": 2475
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/component/DashBoardCountItem.kt",
+      "type": "blob",
+      "sha": "75bb5904af2e25813221529cad98fa5ad5476ae0",
+      "size": 1750
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/component/DashBoardDialog.kt",
+      "type": "blob",
+      "sha": "13ea9a9476c4e9f889e921f5c72b32ef653cf175",
+      "size": 3308
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/component/HomeFloatingActionButton.kt",
+      "type": "blob",
+      "sha": "1517cd226dbd009b53d9294ff710ee59ebc2ee1c",
+      "size": 6563
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/component/OrderTypeButton.kt",
+      "type": "blob",
+      "sha": "e608dc4ed3b7cb5e44c86a23bf32d165dfdc4dcd",
+      "size": 1521
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/component/PrincipleItem.kt",
+      "type": "blob",
+      "sha": "f59a11e094e04528a49acf353443c57baba8cc14",
+      "size": 2259
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/component/RecommendPrincipleItem.kt",
+      "type": "blob",
+      "sha": "9b44364bada32296bcd981d70db453b0cbb58ab8",
+      "size": 5848
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/component/RetrospectionMasterDetail.kt",
+      "type": "blob",
+      "sha": "a5d48283c8fd4caa5499c10494b4f0dfa28f70dd",
+      "size": 9907
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/screen/HomeScreen.kt",
+      "type": "blob",
+      "sha": "94804bcd09a1a3baf9c7e2888dc82fd06dda4509",
+      "size": 12130
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/screen/HomeViewModel.kt",
+      "type": "blob",
+      "sha": "fca53365bbdacdf5733442f7c24fe7986579bcab",
+      "size": 8144
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/section/DashBoardTitleRes.kt",
+      "type": "blob",
+      "sha": "684dd371a871eb373608ddaf5ad1ee6695822354",
+      "size": 843
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/section/HomeSection.kt",
+      "type": "blob",
+      "sha": "67a130f452f1a84b5607c0c9c5144ad5440af74b",
+      "size": 15525
+    },
+    {
+      "path": "features/home/src/main/java/com/depromeet/team5/features/home/section/PrincipleSection.kt",
+      "type": "blob",
+      "sha": "a991c0c5983338a0cf75d901f2b122542ef8c0ca",
+      "size": 9349
+    },
+    {
+      "path": "features/home/src/main/res/drawable/ic_close.xml",
+      "type": "blob",
+      "sha": "8d6b7d98b6dd6f1fba41a1b1a29a32b1578303e0",
+      "size": 677
+    },
+    {
+      "path": "features/home/src/main/res/drawable/ic_pencil.xml",
+      "type": "blob",
+      "sha": "6ef7fbe9761cd02f2d1da50adaa70e225c0fed0d",
+      "size": 564
+    },
+    {
+      "path": "features/home/src/main/res/drawable/ic_plus.xml",
+      "type": "blob",
+      "sha": "93129c5be45e9fc0124276b320177adbf5da7108",
+      "size": 562
+    },
+    {
+      "path": "features/home/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "89207259ca2ceef53066ee41f6dd4164a3e9333f",
+      "size": 1765
+    },
+    {
+      "path": "features/home/src/test/java/com/depromeet/team5/features/home/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "37eee5d61b1ca55a43f84af8a398104de7f42c90",
+      "size": 357
+    },
+    {
+      "path": "features/login/build.gradle.kts",
+      "type": "blob",
+      "sha": "fe35137d9061eaac4f3c8ecfca27c6e1760833a9",
+      "size": 696
+    },
+    {
+      "path": "features/login/consumer-rules.pro",
+      "type": "blob",
+      "sha": "b10fad32c60f6b269dfd9060917020f85a834c33",
+      "size": 51
+    },
+    {
+      "path": "features/login/src/androidTest/java/com/depromeet/team5/features/login/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "ba92edb19a4da659afcc2674b1bf1882e2321dee",
+      "size": 700
+    },
+    {
+      "path": "features/login/src/main/java/com/depromeet/team5/features/login/AgreementsScreen.kt",
+      "type": "blob",
+      "sha": "a3a793ea8ee7f12f682e32aaea1c68f0f6477151",
+      "size": 7504
+    },
+    {
+      "path": "features/login/src/main/java/com/depromeet/team5/features/login/KakaoLoginManager.kt",
+      "type": "blob",
+      "sha": "1e555a46ded1a51fe567a2603717abfeb9dac839",
+      "size": 3208
+    },
+    {
+      "path": "features/login/src/main/java/com/depromeet/team5/features/login/LoginNavigation.kt",
+      "type": "blob",
+      "sha": "38c090db9f6da86a14d272c4db12dddad1bed6f4",
+      "size": 1223
+    },
+    {
+      "path": "features/login/src/main/java/com/depromeet/team5/features/login/LoginScreen.kt",
+      "type": "blob",
+      "sha": "5269685bd29138e8993b2f8d05f81d90054c6e44",
+      "size": 5363
+    },
+    {
+      "path": "features/login/src/main/java/com/depromeet/team5/features/login/LoginViewModel.kt",
+      "type": "blob",
+      "sha": "d158fe1232c204068bd3101845a59149e2e71365",
+      "size": 4835
+    },
+    {
+      "path": "features/login/src/main/res/drawable/ic_kakao_logo.xml",
+      "type": "blob",
+      "sha": "8e1d72935a39c0ec1278f07a0ffabd30b62f590c",
+      "size": 515
+    },
+    {
+      "path": "features/login/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "51a4578bc34d8adf7c58cb2ffd769ee1402a2cbf",
+      "size": 488
+    },
+    {
+      "path": "features/login/src/test/java/com/depromeet/team5/features/login/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "db6003b2f5547737daf617998fedf0aaa8169742",
+      "size": 358
+    },
+    {
+      "path": "features/newprinciples/build.gradle.kts",
+      "type": "blob",
+      "sha": "3ed53af19360c47849714b4e977db1966a1c4005",
+      "size": 750
+    },
+    {
+      "path": "features/newprinciples/src/androidTest/java/com/depromeet/team5/features/newprinciples/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "78aeadd14515e2fd86e0e805c04185d8528fd6a2",
+      "size": 726
+    },
+    {
+      "path": "features/newprinciples/src/main/java/com/depromeet/team5/features/newprinciples/screen/addprinciples/AddPrincipleViewModel.kt",
+      "type": "blob",
+      "sha": "cca7abdabf41ace28a9d583d5354d411609bdd5d",
+      "size": 3909
+    },
+    {
+      "path": "features/newprinciples/src/main/java/com/depromeet/team5/features/newprinciples/screen/addprinciples/AddPrinciplesRoute.kt",
+      "type": "blob",
+      "sha": "2e339f3d85e38e4df6629eb07d1a80bee4c13810",
+      "size": 11814
+    },
+    {
+      "path": "features/newprinciples/src/main/java/com/depromeet/team5/features/newprinciples/screen/navigation/Navigation.kt",
+      "type": "blob",
+      "sha": "c7f8b319eba3acde335a40245851466ee7196cb8",
+      "size": 3065
+    },
+    {
+      "path": "features/newprinciples/src/main/java/com/depromeet/team5/features/newprinciples/screen/selectprinciples/SelectPrinciplesRoute.kt",
+      "type": "blob",
+      "sha": "ec7ed99d805611b148d8b3cf987efe6314ac5571",
+      "size": 9440
+    },
+    {
+      "path": "features/newprinciples/src/main/java/com/depromeet/team5/features/newprinciples/screen/selectprinciples/SelectPrinciplesViewModel.kt",
+      "type": "blob",
+      "sha": "3768f2a08db8b586036f8b07699fb98411a507d6",
+      "size": 1613
+    },
+    {
+      "path": "features/newprinciples/src/main/java/com/depromeet/team5/features/newprinciples/screen/state/UiState.kt",
+      "type": "blob",
+      "sha": "8b9f9db9c0d173cf66e57b2578f19183f799b1c0",
+      "size": 490
+    },
+    {
+      "path": "features/newprinciples/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "b42c31bc864c1ddc27d1396b7a582afcd3e56935",
+      "size": 355
+    },
+    {
+      "path": "features/newprinciples/src/test/java/com/depromeet/team5/features/newprinciples/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "3e731cfe2467db1e3116db056b51d1e00dce4824",
+      "size": 377
+    },
+    {
+      "path": "features/principlegroupdetail/build.gradle.kts",
+      "type": "blob",
+      "sha": "a85cb0b6b76ee120fe12d323423653216ffc42e4",
+      "size": 834
+    },
+    {
+      "path": "features/principlegroupdetail/src/androidTest/java/com/depromeet/team5/features/principlegroupdetail/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "47cc6cf4e07ad3c694080b4996d85197bda1cdac",
+      "size": 734
+    },
+    {
+      "path": "features/principlegroupdetail/src/main/java/com/depromeet/team5/features/principlegroupdetail/navigation/Navigation.kt",
+      "type": "blob",
+      "sha": "13d12052e6aedfb281783866e84d2e0f0855de23",
+      "size": 2839
+    },
+    {
+      "path": "features/principlegroupdetail/src/main/java/com/depromeet/team5/features/principlegroupdetail/screen/PrincipleDetailScreen.kt",
+      "type": "blob",
+      "sha": "0347907f56c7376cbf911143867b5085b1cb8503",
+      "size": 37363
+    },
+    {
+      "path": "features/principlegroupdetail/src/main/java/com/depromeet/team5/features/principlegroupdetail/screen/PrincipleDetailViewModel.kt",
+      "type": "blob",
+      "sha": "df606e751f8af80644a661579337912b40bf1811",
+      "size": 4277
+    },
+    {
+      "path": "features/principlegroupdetail/src/main/java/com/depromeet/team5/features/principlegroupdetail/state/ModalUiState.kt",
+      "type": "blob",
+      "sha": "66969ea95257c1a98dd6caee53a143d262ee0594",
+      "size": 286
+    },
+    {
+      "path": "features/principlegroupdetail/src/main/res/drawable/img_check_list.xml",
+      "type": "blob",
+      "sha": "5c336e4c1054ddc1663756f6e4655a1bdb030270",
+      "size": 1883
+    },
+    {
+      "path": "features/principlegroupdetail/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "f4c924cf45c55e7d5c972475b3ab184c72d763db",
+      "size": 311
+    },
+    {
+      "path": "features/principlegroupdetail/src/test/java/com/depromeet/team5/features/principlegroupdetail/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "77a8ab65538599a453d5f0a2a80de5c1913a7bb0",
+      "size": 383
+    },
+    {
+      "path": "features/principlegroupmodification/build.gradle.kts",
+      "type": "blob",
+      "sha": "220d0abb0e357c595b4160774177b88c3ab86300",
+      "size": 802
+    },
+    {
+      "path": "features/principlegroupmodification/src/androidTest/java/com/depromeet/team5/features/principlegroupmodification/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "7e14b7cbe515507f79e077ed6e63e1b3452a04ee",
+      "size": 786
+    },
+    {
+      "path": "features/principlegroupmodification/src/main/java/com/depromeet/team5/features/principlegroupmodification/navigation/Navigation.kt",
+      "type": "blob",
+      "sha": "d6d120899b165f44abf1aac2fa64d59b24727bdc",
+      "size": 4513
+    },
+    {
+      "path": "features/principlegroupmodification/src/main/java/com/depromeet/team5/features/principlegroupmodification/screen/PrincipleGroupModificationRoute.kt",
+      "type": "blob",
+      "sha": "5a5f5fbeeb9ad358efcc77ae48674f57bc13a46c",
+      "size": 14796
+    },
+    {
+      "path": "features/principlegroupmodification/src/main/java/com/depromeet/team5/features/principlegroupmodification/screen/PrincipleGroupModificationViewModel.kt",
+      "type": "blob",
+      "sha": "a1a030951317501f71690f87aa678b9dad26067e",
+      "size": 4486
+    },
+    {
+      "path": "features/principlegroupmodification/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "21b0177ab956e231cc79c174d7d913c632f7e794",
+      "size": 675
+    },
+    {
+      "path": "features/principlegroupmodification/src/test/java/com/depromeet/team5/features/principlegroupmodification/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "e64a5a1f7316c7023fe5cc6ed30c5ec3198f8c13",
+      "size": 390
+    },
+    {
+      "path": "features/principlemodification/build.gradle.kts",
+      "type": "blob",
+      "sha": "66b404c2861af3013525eb8c7f2cb76fe19e9565",
+      "size": 901
+    },
+    {
+      "path": "features/principlemodification/src/androidTest/java/com/depromeet/team5/features/principlemodification/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "7cfc2558a6dde676f13f2f8a7de4442c39fe2326",
+      "size": 775
+    },
+    {
+      "path": "features/principlemodification/src/main/java/com/depromeet/team5/features/principlemodification/navigation/Navigation.kt",
+      "type": "blob",
+      "sha": "760fd7c4aa977270a83e725967db7f17f8e6c580",
+      "size": 2191
+    },
+    {
+      "path": "features/principlemodification/src/main/java/com/depromeet/team5/features/principlemodification/screen/PrincipleModificationRoute.kt",
+      "type": "blob",
+      "sha": "8e21c345bc8376b3ea7ea000f8d11874369d1ae8",
+      "size": 11305
+    },
+    {
+      "path": "features/principlemodification/src/main/java/com/depromeet/team5/features/principlemodification/screen/PrincipleModificationViewModel.kt",
+      "type": "blob",
+      "sha": "e5f520a8868cd374de17b952e92d642186ca909c",
+      "size": 5743
+    },
+    {
+      "path": "features/principlemodification/src/test/java/com/depromeet/team5/features/principlemodification/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "0febecaa19399ac696bd648a1babb2e8d292feaf",
+      "size": 384
+    },
+    {
+      "path": "features/reasons/build.gradle.kts",
+      "type": "blob",
+      "sha": "d6b21ee310aa71118d5af9a625b2ef35074ff73a",
+      "size": 698
+    },
+    {
+      "path": "features/reasons/src/androidTest/java/com/depromeet/team5/feature/reasons/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "5138b4251655d456cd4dc9b27701afbd7523f0db",
+      "size": 702
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ImageDetailNavigation.kt",
+      "type": "blob",
+      "sha": "f2e5faa78c2f8ed83ad1d3caa9e3796a6bbdd8db",
+      "size": 832
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ImageDetailScreen.kt",
+      "type": "blob",
+      "sha": "f02861957e5fab1b1a76337c2ef4e6cb235f8e4d",
+      "size": 6680
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/Preview.kt",
+      "type": "blob",
+      "sha": "f3fe1bc0e1df94c697d3d37f55e1cfa5f9a2fcb1",
+      "size": 7412
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ReasonNavigation.kt",
+      "type": "blob",
+      "sha": "505071670dd5667306fd6295b970a2aaea4df5ca",
+      "size": 1318
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ReasonScreen.kt",
+      "type": "blob",
+      "sha": "60482751720cb72352cfa20773c5519cd5535d51",
+      "size": 27330
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ReasonViewModel.kt",
+      "type": "blob",
+      "sha": "52f5640d75ba94cb727745453e0ee29a484f2876",
+      "size": 3661
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/RetrospectionDetailNavigation.kt",
+      "type": "blob",
+      "sha": "66f727c21a704a61ffd7b0bf8a6c4ff9fef99f37",
+      "size": 1592
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/RetrospectionDetailScreen.kt",
+      "type": "blob",
+      "sha": "5719ea0bcff87a63192c2a429586a6e42434cdd0",
+      "size": 25984
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/RetrospectionDetailViewModel.kt",
+      "type": "blob",
+      "sha": "9206f8c96f665950cbacf55d72cf31688e002152",
+      "size": 6066
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/model/RestrictionAttachment.kt",
+      "type": "blob",
+      "sha": "07cfb1b411df28c09f55cb113c9e935a34567f9e",
+      "size": 158
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/model/TradeInfo.kt",
+      "type": "blob",
+      "sha": "acf4079f8b1a7b83d9c073360b47f1852727b203",
+      "size": 368
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/model/UiPrinciple.kt",
+      "type": "blob",
+      "sha": "886862246ed36ecc2af01473017e78a6223136a7",
+      "size": 3712
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/model/UiRetrospection.kt",
+      "type": "blob",
+      "sha": "c1768e6f4b32d97d13def3af483ecded5c6d7179",
+      "size": 1533
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/AutoScrollTextField.kt",
+      "type": "blob",
+      "sha": "255a5e81b2da0c38d46569170f95341c744d6964",
+      "size": 5889
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/InputToolBar.kt",
+      "type": "blob",
+      "sha": "28bda04f7a465e4b6bf701e701a2d68204e932ed",
+      "size": 5827
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/LinkModal.kt",
+      "type": "blob",
+      "sha": "e1971e43b5b8ef3dcbb223bc62b30ee424ac175b",
+      "size": 5205
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/MemoBottomSheet.kt",
+      "type": "blob",
+      "sha": "265a0e55b1d0ad02b3a57dad7ec35623d8f8242f",
+      "size": 21820
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/PrincipleAdherence.kt",
+      "type": "blob",
+      "sha": "b3a216d504f4cdb8f49332e2eead7c6aa90452bc",
+      "size": 4304
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/RestrictionIndicator.kt",
+      "type": "blob",
+      "sha": "ed8c246944dd88ddd0f92ae14fca122c2c9bc78b",
+      "size": 3901
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/Thumbnail.kt",
+      "type": "blob",
+      "sha": "0cf1986fc405cda3f5191029f499209cd6fee5d2",
+      "size": 7938
+    },
+    {
+      "path": "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ui/ZoomableContainer.kt",
+      "type": "blob",
+      "sha": "5f2150fb576fc302b543c6ac67a172fa259e473d",
+      "size": 2959
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_add_circle.xml",
+      "type": "blob",
+      "sha": "cfd42800cca5fae13008396df439e338e8456c8b",
+      "size": 795
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_circle.xml",
+      "type": "blob",
+      "sha": "b435ff79feed1ec74535471670a112da8a4fac96",
+      "size": 514
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_close_circle.xml",
+      "type": "blob",
+      "sha": "b7ab8005c7c73f5e490088d7a5cacbf637fe22f5",
+      "size": 871
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_close_fill.xml",
+      "type": "blob",
+      "sha": "502e27504fbeea9e491aa6eb228daa02c4082e12",
+      "size": 1582
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_cross.xml",
+      "type": "blob",
+      "sha": "a7f979252bc5f5cd66877fc2577417115c4708e0",
+      "size": 898
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_image.xml",
+      "type": "blob",
+      "sha": "be375f26a4071645c2c6b997bf71125c95eb9c5d",
+      "size": 957
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_memo.xml",
+      "type": "blob",
+      "sha": "b8b42d32cc3267f7ddc6f21cb0249ed7a611ae9e",
+      "size": 500
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_mention.xml",
+      "type": "blob",
+      "sha": "109ad1112622b2dd9035e389e7c48910010bf2ee",
+      "size": 1781
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_note_circle.xml",
+      "type": "blob",
+      "sha": "1de0ab2a63d8cad78ea625e321d7c67397989e13",
+      "size": 730
+    },
+    {
+      "path": "features/reasons/src/main/res/drawable/ic_triangle.xml",
+      "type": "blob",
+      "sha": "802beb6fca095b9348ad0591327717cef1d6b929",
+      "size": 385
+    },
+    {
+      "path": "features/reasons/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "41d1d3c79ea8d2a0b2344c6853666ba99206c3d3",
+      "size": 3696
+    },
+    {
+      "path": "features/reasons/src/test/java/com/depromeet/team5/feature/reasons/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "47872db25fd72400a5228ad2b565ab980c0c83b7",
+      "size": 359
+    },
+    {
+      "path": "features/retrospect/build.gradle.kts",
+      "type": "blob",
+      "sha": "864dc3bad0755f5d09f239bc8f003ab21ad31fa6",
+      "size": 731
+    },
+    {
+      "path": "features/retrospect/src/androidTest/java/com/depromeet/team5/core/features/retrospect/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "a671f6f2025543e2d4ebf86e4e57093e23a638a3",
+      "size": 713
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/annotation/CurrencyType.kt",
+      "type": "blob",
+      "sha": "675843af2856fac8d08d16ae232c1fe1802daaab",
+      "size": 563
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/annotation/ReturnSignType.kt",
+      "type": "blob",
+      "sha": "22d3d7f1b7970318ac7fbf36ba62b7b8c3872e96",
+      "size": 429
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/annotation/TextFieldType.kt",
+      "type": "blob",
+      "sha": "2cb2072220423426a2d5db62ba26ff7205c8117f",
+      "size": 587
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/PrincipleGroupViewModel.kt",
+      "type": "blob",
+      "sha": "efb1b6a1ef0ac2f5ee7a5b776bcd9b5e5eac6d0e",
+      "size": 2512
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/RetrospectNavigation.kt",
+      "type": "blob",
+      "sha": "61fff96a86fcbd1e30650715dc18aecfad9af17e",
+      "size": 1239
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/RetrospectScreen.kt",
+      "type": "blob",
+      "sha": "bd6185bb0cf4b991b6c5575f88127f5df8b35c67",
+      "size": 42670
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/component/HedgeDatePickerDialog.kt",
+      "type": "blob",
+      "sha": "c93a1a13b5e78e5e800a3984cfd1a950b3cb456b",
+      "size": 4379
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/component/HedgeTextField.kt",
+      "type": "blob",
+      "sha": "31dae533832a0e240331c2b1bf256cada681279f",
+      "size": 11959
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/model/FocusType.kt",
+      "type": "blob",
+      "sha": "d26954114d45ccfd79ec49073a80a91370c0df88",
+      "size": 129
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/visualtransmation/CurrencyVisualTransformation.kt",
+      "type": "blob",
+      "sha": "4c8efc657a5f22a0c361f9a73f72bc2771fb23e7",
+      "size": 3389
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/visualtransmation/DateVisualTransformation.kt",
+      "type": "blob",
+      "sha": "148bb62eba5a81998b3b6dee648dd86599d13b35",
+      "size": 1767
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/screen/visualtransmation/UnitVisualTransformation.kt",
+      "type": "blob",
+      "sha": "88851f8f01a9cad111c670d1ef8b070ddee5b927",
+      "size": 1217
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/state/RetrospectionState.kt",
+      "type": "blob",
+      "sha": "081adc951b75292c54dbd61532cd31f050e43e6a",
+      "size": 715
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/state/TextFieldState.kt",
+      "type": "blob",
+      "sha": "028fcbb015b28a3194c45d3e4366267da3f0006c",
+      "size": 361
+    },
+    {
+      "path": "features/retrospect/src/main/java/com/depromeet/team5/features/retrospect/state/UiState.kt",
+      "type": "blob",
+      "sha": "8a448f02ba53383422a4a9c8f8fe4a50ed1e265e",
+      "size": 346
+    },
+    {
+      "path": "features/retrospect/src/main/res/drawable/icon_arrow_left.xml",
+      "type": "blob",
+      "sha": "99f85de7f6372610b217acb920e91b47a52e99e8",
+      "size": 364
+    },
+    {
+      "path": "features/retrospect/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "d127a8f97d1e89842a2882911a67c6844b29aa7a",
+      "size": 2171
+    },
+    {
+      "path": "features/retrospect/src/test/java/com/depromeet/team5/core/features/retrospect/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "e5af9d7601f43dd1bca51ac887b0f37e5a14df4a",
+      "size": 373
+    },
+    {
+      "path": "features/search/build.gradle.kts",
+      "type": "blob",
+      "sha": "83b01d760889112433fa93d40d6bfd355a45de07",
+      "size": 673
+    },
+    {
+      "path": "features/search/src/androidTest/java/com/depromeet/team5/features/search/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "547c9316d63d46ab3c3f86e2f26ac6ea7ab46f93",
+      "size": 698
+    },
+    {
+      "path": "features/search/src/main/java/com/depromeet/team5/features/search/SearchNavigation.kt",
+      "type": "blob",
+      "sha": "ab40191cf4a887f4d06e2cc288a8faa244638cf6",
+      "size": 1082
+    },
+    {
+      "path": "features/search/src/main/java/com/depromeet/team5/features/search/SearchScreen.kt",
+      "type": "blob",
+      "sha": "9135ba3a8734094d9f8cf4c8b37a8df1695989b5",
+      "size": 10951
+    },
+    {
+      "path": "features/search/src/main/java/com/depromeet/team5/features/search/SearchViewModel.kt",
+      "type": "blob",
+      "sha": "9c3477e6d36a54eb4514253584c542b9c35262d6",
+      "size": 3125
+    },
+    {
+      "path": "features/search/src/main/java/com/depromeet/team5/features/search/StockSlicePagingSource.kt",
+      "type": "blob",
+      "sha": "9ee8dfcce268010363e4cdb2a31e0c7faa6ef65e",
+      "size": 1459
+    },
+    {
+      "path": "features/search/src/main/java/com/depromeet/team5/features/search/UiState.kt",
+      "type": "blob",
+      "sha": "5312af1d2c25f628792fa2baf196fa1553571c7d",
+      "size": 308
+    },
+    {
+      "path": "features/search/src/main/java/com/depromeet/team5/features/search/component/SearchListItem.kt",
+      "type": "blob",
+      "sha": "ac93c0a4f2739a21883768296961cde94cb18bbe",
+      "size": 1918
+    },
+    {
+      "path": "features/search/src/main/java/com/depromeet/team5/features/search/model/StockData.kt",
+      "type": "blob",
+      "sha": "035e1599820f62f99194689167954030cff0c969",
+      "size": 188
+    },
+    {
+      "path": "features/search/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "6b61848028befcb7c5bfb22b6dbd56cdc8d6ce1b",
+      "size": 578
+    },
+    {
+      "path": "features/search/src/test/java/com/depromeet/team5/features/search/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "cd4384fe097211b1b4c24b621093955ab57d641e",
+      "size": 363
+    },
+    {
+      "path": "features/setting/build.gradle.kts",
+      "type": "blob",
+      "sha": "cf54184eaaa1313a944cfa7304d147c3702912df",
+      "size": 654
+    },
+    {
+      "path": "features/setting/src/androidTest/java/com/depromeet/team5/features/setting/ExampleInstrumentedTest.kt",
+      "type": "blob",
+      "sha": "99ce8b29b19f2a5f222eb557aec4b5ec69d2a506",
+      "size": 704
+    },
+    {
+      "path": "features/setting/src/main/java/com/depromeet/team5/features/setting/SettingNavigation.kt",
+      "type": "blob",
+      "sha": "cc8c9c4e228982b0b3ed300e9f072baca072c1c9",
+      "size": 544
+    },
+    {
+      "path": "features/setting/src/main/java/com/depromeet/team5/features/setting/SettingScreen.kt",
+      "type": "blob",
+      "sha": "244ca92f6754b1eef533b880812977eeef5b7e09",
+      "size": 5654
+    },
+    {
+      "path": "features/setting/src/test/java/com/depromeet/team5/features/setting/ExampleUnitTest.kt",
+      "type": "blob",
+      "sha": "aeccfebc32a929f1a42bfbde096ca4c3eadf3571",
+      "size": 360
+    },
+    {
+      "path": "gradle.properties",
+      "type": "blob",
+      "sha": "97460225008f3de22e87116763e1f8f935b135e4",
+      "size": 1425
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "type": "blob",
+      "sha": "e7cd834ef6bbdda7027c1f4100505fd9d3ae7f0a",
+      "size": 9547
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "e708b1c023ec8b20f512888fe07c5bd3ff77bb8f",
+      "size": 59203
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "50fa060e3b2853cf5a592597e27521eb4ebb92fc",
+      "size": 230
+    },
+    {
+      "path": "gradlew",
+      "type": "blob",
+      "sha": "4f906e0c811fc9e230eb44819f509cd0627f2600",
+      "size": 5766
+    },
+    {
+      "path": "gradlew.bat",
+      "type": "blob",
+      "sha": "ac1b06f93825db68fb0c0b5150917f340eaa5d02",
+      "size": 2763
+    },
+    {
+      "path": "settings.gradle.kts",
+      "type": "blob",
+      "sha": "4503844ed30b6125b880368de2e769264a7201a6",
+      "size": 1361
+    }
+  ]
+}

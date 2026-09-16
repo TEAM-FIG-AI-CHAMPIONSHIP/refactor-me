@@ -1,0 +1,364 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/ashish7802/Jarvis",
+  "commitSha": "8ed1a708c93e4ab5986578549abcec5133e059ca",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "5fc4b683c6d654c613bf6df781cdc5ba821b5fe2",
+      "size": 1563
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "a7e3cf0a76565f186162283042f5df5d81a5899d",
+      "size": 382
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "e2be1017c4d07b8a59ad860a2b5f1fd8d2f31740",
+      "size": 15312
+    },
+    {
+      "path": "app/__init__.py",
+      "type": "blob",
+      "sha": "6d15a5c0bf8de00f26e9c3073714fa1a2152b712",
+      "size": 437
+    },
+    {
+      "path": "app/ai/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/ai/base.py",
+      "type": "blob",
+      "sha": "61fc6df68d827f4032201abfa52a2b3241dcfb94",
+      "size": 1800
+    },
+    {
+      "path": "app/ai/gemini_provider.py",
+      "type": "blob",
+      "sha": "632263da59e1d98763cf48c4bbf194641a7328c0",
+      "size": 3539
+    },
+    {
+      "path": "app/ai/mock_provider.py",
+      "type": "blob",
+      "sha": "b550c60310b4d1af45eacee285f64625a5f9f22e",
+      "size": 1743
+    },
+    {
+      "path": "app/ai/openai_provider.py",
+      "type": "blob",
+      "sha": "6b4bed56cec260ecdf48b27887d42aac613e509c",
+      "size": 1442
+    },
+    {
+      "path": "app/assistant/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/assistant/calculator.py",
+      "type": "blob",
+      "sha": "469ad17cee1dd7e2b275df6b96ad6a5f0b2d3bf2",
+      "size": 3930
+    },
+    {
+      "path": "app/assistant/commands.py",
+      "type": "blob",
+      "sha": "2716b183d5c4558d5b7dd057f061ebfa6d33bc46",
+      "size": 1248
+    },
+    {
+      "path": "app/assistant/conversation.py",
+      "type": "blob",
+      "sha": "10d06ef0d4078dd9051dd53ad6966083153623b3",
+      "size": 1742
+    },
+    {
+      "path": "app/assistant/engine.py",
+      "type": "blob",
+      "sha": "3a0e5af263777fe328f72a9687a219120bfe453b",
+      "size": 9904
+    },
+    {
+      "path": "app/assistant/states.py",
+      "type": "blob",
+      "sha": "2f4959d947e449bb07556757899dc4c692864ae8",
+      "size": 1932
+    },
+    {
+      "path": "app/audio/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/audio/recorder.py",
+      "type": "blob",
+      "sha": "ff051db44eebc1112c412f69bb5f2c769ad2c18f",
+      "size": 6791
+    },
+    {
+      "path": "app/check_gemini.py",
+      "type": "blob",
+      "sha": "e8965eed8c2d60d6e78868c996d39c0e71f6b13c",
+      "size": 1096
+    },
+    {
+      "path": "app/config.py",
+      "type": "blob",
+      "sha": "d8becb8ec31e027b5b3d588a50e5fae6e28aef0e",
+      "size": 4713
+    },
+    {
+      "path": "app/logging_config.py",
+      "type": "blob",
+      "sha": "ee98048af0dc7181b8f303d71ac105a16f14f49f",
+      "size": 3003
+    },
+    {
+      "path": "app/main.py",
+      "type": "blob",
+      "sha": "645eea4244aa0d3e293eb41bea249f7fa35be4f3",
+      "size": 6613
+    },
+    {
+      "path": "app/setup_models.py",
+      "type": "blob",
+      "sha": "40e0065fd7786ef9bd9e5f5bce333a040b9309c2",
+      "size": 569
+    },
+    {
+      "path": "app/stt/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/stt/service.py",
+      "type": "blob",
+      "sha": "4d1b0e4469202ded65f66bddffeb6dffbc69c4bc",
+      "size": 4696
+    },
+    {
+      "path": "app/system/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/system/hotkey.py",
+      "type": "blob",
+      "sha": "86e19799174e1a4d2b424855f57150392c5248a4",
+      "size": 2291
+    },
+    {
+      "path": "app/system/instance.py",
+      "type": "blob",
+      "sha": "06b244881dce1d32c8dff24cea2ce5993d5e90b3",
+      "size": 1065
+    },
+    {
+      "path": "app/system/startup.py",
+      "type": "blob",
+      "sha": "4a5b32486cfdd7f1cda37c0f4f9f2d4dffdd25db",
+      "size": 4602
+    },
+    {
+      "path": "app/tts/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/tts/service.py",
+      "type": "blob",
+      "sha": "f7ae353ed74eeb70de607fa47f37cb6ecd841181",
+      "size": 6880
+    },
+    {
+      "path": "app/wakeword/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "app/wakeword/detector.py",
+      "type": "blob",
+      "sha": "14fdbf9f46c460b9ae3bed5ddb84532ed6a0d2cd",
+      "size": 24356
+    },
+    {
+      "path": "build.bat",
+      "type": "blob",
+      "sha": "74768f600b64392b8a441542caa4579da70529bd",
+      "size": 80
+    },
+    {
+      "path": "build.log",
+      "type": "blob",
+      "sha": "6f540cf380be780ac9e580ca7060309564a7eb86",
+      "size": 37356
+    },
+    {
+      "path": "build.ps1",
+      "type": "blob",
+      "sha": "dc4631b92181a3afb11510c5d14b08e5eb4ea9f5",
+      "size": 3813
+    },
+    {
+      "path": "build_spec.log",
+      "type": "blob",
+      "sha": "b2be389da9a89c6e8edd91b5e9c216a934bc3831",
+      "size": 83324
+    },
+    {
+      "path": "desktop.ini",
+      "type": "blob",
+      "sha": "f171fcfad8fdb9927a8f2cdaabd01c00ae310856",
+      "size": 50
+    },
+    {
+      "path": "requirements-lock.txt",
+      "type": "blob",
+      "sha": "45c17bb0a01fddddbb7226e21fa5c193a0cb3f5d",
+      "size": 1320
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "a77a41e611c6cac6f8cbdd83eb8b851f6f9550af",
+      "size": 330
+    },
+    {
+      "path": "run_dev.bat",
+      "type": "blob",
+      "sha": "be00a1c455849db61afa52be9ac47bd2a392620d",
+      "size": 506
+    },
+    {
+      "path": "smoke_conversation.py",
+      "type": "blob",
+      "sha": "f1b43dd8d78deb9957adb56b0ea996ab5d3cccc7",
+      "size": 999
+    },
+    {
+      "path": "smoke_live.py",
+      "type": "blob",
+      "sha": "2e30350e827e98a66744c235e4427a4cf9bb3bcf",
+      "size": 2099
+    },
+    {
+      "path": "smoke_pipeline.py",
+      "type": "blob",
+      "sha": "29d067d7856a5ee902b0ec99971fed9ae5284ccf",
+      "size": 3141
+    },
+    {
+      "path": "start_jarvis.bat",
+      "type": "blob",
+      "sha": "a13ac7be2a594eda2474128be646db3553830770",
+      "size": 66
+    },
+    {
+      "path": "start_jarvis.ps1",
+      "type": "blob",
+      "sha": "be331552bb8415cb0a33316ab227c4fde65c1ed4",
+      "size": 1248
+    },
+    {
+      "path": "tests/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "tests/conftest.py",
+      "type": "blob",
+      "sha": "1f9bfc90a22c6e38fb9fadf2c0ca0bf6b2486751",
+      "size": 779
+    },
+    {
+      "path": "tests/test_ai_providers.py",
+      "type": "blob",
+      "sha": "c18dfee0a5325c01047e6d39f453a65545578fd8",
+      "size": 1056
+    },
+    {
+      "path": "tests/test_audio.py",
+      "type": "blob",
+      "sha": "8f1ac2dcd78765849f04e5e18356979c9e14ff5f",
+      "size": 1558
+    },
+    {
+      "path": "tests/test_config.py",
+      "type": "blob",
+      "sha": "e647f9182cb7d2a313b6c9ec3f910d67d1f51caf",
+      "size": 2509
+    },
+    {
+      "path": "tests/test_conversation.py",
+      "type": "blob",
+      "sha": "a9ab884cc2540e8856e6f4c48e396ad2f86c00cd",
+      "size": 1438
+    },
+    {
+      "path": "tests/test_engine.py",
+      "type": "blob",
+      "sha": "46831ee190ebcf4c337bba8cb2c849a8e7a969b2",
+      "size": 7441
+    },
+    {
+      "path": "tests/test_intelligence.py",
+      "type": "blob",
+      "sha": "ca50d157f171938ead8e866629d159f2e69942ab",
+      "size": 4477
+    },
+    {
+      "path": "tests/test_reliability.py",
+      "type": "blob",
+      "sha": "dd84419be7cab26964bf5c3389154cf8b3d2de6d",
+      "size": 9193
+    },
+    {
+      "path": "tests/test_setup_regressions.py",
+      "type": "blob",
+      "sha": "9ef4db67e2ffa6099b65f558ced200b5ac57c3b1",
+      "size": 2489
+    },
+    {
+      "path": "tests/test_startup.py",
+      "type": "blob",
+      "sha": "1ab7e92e10eee38a47bf1c1176c15c89a892c12d",
+      "size": 1335
+    },
+    {
+      "path": "tests/test_states.py",
+      "type": "blob",
+      "sha": "be707db1f300bc874a3abbc54e44569be62c5594",
+      "size": 1609
+    },
+    {
+      "path": "tests/test_tts.py",
+      "type": "blob",
+      "sha": "e138cb24a8fb28015111ffafb22b06be5f6d5a7c",
+      "size": 1337
+    },
+    {
+      "path": "tests/test_wakeword.py",
+      "type": "blob",
+      "sha": "632a8269f15c8b662196fd3b744a8d8bd9d1da86",
+      "size": 4957
+    }
+  ]
+}

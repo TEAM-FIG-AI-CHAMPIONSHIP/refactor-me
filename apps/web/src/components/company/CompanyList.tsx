@@ -167,10 +167,10 @@ export function CompanyList({ companies }: { companies: Company[] }) {
             })}
           >
             <h3 className="text-h3 font-semibold text-balance">
-              검색 결과가 없습니다
+              검색 결과가 없어요
             </h3>
             <p className="mt-1.5 text-body-sm text-pretty text-ink-soft">
-              다른 회사명으로 다시 검색해보세요.
+              다른 이름으로 검색해 보세요.
             </p>
             <Button
               onClick={() => {
@@ -280,12 +280,12 @@ export function CompanyList({ companies }: { companies: Company[] }) {
 
             <div className="mt-5">
               <h3 className="text-h3 font-semibold text-balance">
-                어떤 직무로 볼까요?
+                직무 선택
               </h3>
               <p className="mt-1 text-body-sm text-pretty text-ink-soft">
                 {selectedCompany.status === "published"
-                  ? "확인할 직무를 선택하세요."
-                  : "직무별 근거는 확인됐고 상세 분석을 준비하고 있습니다."}
+                  ? "확인할 직무를 골라 주세요."
+                  : "근거는 확인됐고 상세 분석을 준비하고 있어요."}
               </p>
             </div>
 
@@ -336,11 +336,10 @@ export function CompanyList({ companies }: { companies: Company[] }) {
               id="selected-company-title"
               className="mt-4 text-h3 font-semibold text-balance"
             >
-              회사를 선택하세요
+              아직 고른 회사가 없어요
             </h2>
             <p className="mt-1.5 max-w-56 break-keep text-body-sm text-pretty text-ink-soft">
-              왼쪽 회사 목록에서 관심 있는 회사를 고르면 직무를 확인할 수
-              있습니다.
+              왼쪽 목록에서 회사를 고르면 직무를 볼 수 있어요.
             </p>
           </div>
         )}

@@ -1,0 +1,46 @@
+[
+  {
+    "article_id": "0764139f4ca20e67",
+    "engineering_focus": "여러 앱이 리버스 프록시로 묶인 MFE 환경에서 공통 헤더를 앱쉘 한 벌로 통합하면서, Module Federation fallback 스켈레톤이 req에 접근할 수 없고 쿠키 기반 조건부 렌더링이 하이드레이션 에러를 유발하는 제약을 html data attribute와 CSS 변수·속성 셀렉터로 우회해 스냅샷 스켈레톤을 구현하고 스크롤 모션을 reflow 대신 GPU composite 기반으로 바꾼 사례"
+  },
+  {
+    "article_id": "256f073fb240b1e8",
+    "engineering_focus": "서른 곳이 넘는 사내 서비스가 제공 업체 API 키로 직접 LLM을 호출하면서 생긴 키 관리·모델 교체·사용량 관측 문제를 해결하기 위해, Envoy AI Gateway를 쿠버네티스 리소스(AIGatewayRoute/AIServiceBackend/BackendSecurityPolicy)로 선언해 중앙 라우팅하고 모델명 대신 비용 상한 기반 low/medium/high 등급을 노출해 GitOps로 교체하며 서비스·기능 축의 사용량 대시보드를 구축한 사례"
+  },
+  {
+    "article_id": "41a775847e7e14c1",
+    "engineering_focus": "영상 화면 속 텍스트를 인코딩 없이 번역해 보여주기 위해 OCR로 검출한 텍스트 박스를 XY Cut으로 사전 분할한 뒤 VLM이 문단으로 묶도록 하고, 프레임 간 겹치는 영역은 이전 결과를 재사용해 비용과 오버레이 깜빡임을 줄이며, k-means로 글자·배경색을 추출하고 LLM에 주변 맥락과 함께 일괄 번역을 요청해 오버레이로 렌더링한 파이프라인 구축 사례"
+  },
+  {
+    "article_id": "4dc891a90dc184ed",
+    "engineering_focus": "VOD 파이프라인 산출물과 로그 누적으로 증가하는 S3 보관 비용을 PutObject·CopyObject·Lifecycle rule로 Intelligent-Tiering을 점진 적용(S3 Inventory와 Athena로 객체 크기 분포 분석)해 38% 절감하고, Lambda@Edge 리사이저에 AVIF 변환과 GIF→MP4 변환을 추가해 이미지 응답 크기 P90과 LCP를 개선한 CDN 트래픽 최적화 사례"
+  },
+  {
+    "article_id": "6515bc5cfe94f94f",
+    "engineering_focus": "npm lifecycle scripts(postinstall)를 악용해 간접 의존성 트리를 오염시키는 공급망 공격을 막기 위해, pnpm 11의 minimumReleaseAge 기반 Cool-Down과 strictDepBuilds 등 빌드 스크립트 차단 설정을 적용하고 패키지 매니저를 pnpm으로 통합하며 메이저 버전을 단계별로 올려 마이그레이션한 설치 시점 방어 구축 사례"
+  },
+  {
+    "article_id": "6e4cc639b7967b6a",
+    "engineering_focus": "shaka-packager가 여러 입력 파일을 스레드로 병렬 패키징할 때 간헐적으로 발생하던 Cannot open file to write 오류를 strace로 시스템콜(newfstatat·mkdirat)을 추적해 8μs 차이의 디렉토리 생성 경합과 create_directories의 EEXIST 반환값을 에러로 처리하는 코드 결함으로 규명하고, 출력 디렉토리 사전 생성으로 우회한 디버깅 사례"
+  },
+  {
+    "article_id": "983c86bd67a0a6b2",
+    "engineering_focus": "학습 에이전트가 수업 맥락을 이해한 답변을 하도록 커리큘럼·자막·진도율·유저 메모리 등 컨텍스트를 설계하되, 컨텍스트 과다로 인한 Lost in the Middle과 토큰 비용을 피하기 위해 화면 캡처·수업 벡터 검색·학습 내역 조회 같은 Tool로 필요할 때만 컨텍스트를 로드하도록 한 기획·설계 사례"
+  },
+  {
+    "article_id": "bf8d35d06e55dca0",
+    "engineering_focus": "SSE 스트리밍으로 수십 초간 연결을 유지하는 LLM 채팅 트래픽에서 쓰레드 고갈을 피하기 위해 Spring MVC + Virtual Thread를 선택하고, 의도 분류·RAG 검색·응답 생성 등 다단계 파이프라인과 유저 메모리를 Spring AI Advisor로 횡단 관심사 분리해 구현했으며, Golden Dataset 기반 LLM-as-a-Judge 품질 검증 워크플로우와 Gemini 명시적 프롬프트 캐싱으로 품질·비용을 함께 관리한 백엔드 설계 사례"
+  },
+  {
+    "article_id": "f3de48af92e5da7d",
+    "engineering_focus": "develop 브랜치 단일 QA 환경 때문에 생기던 배포 순번 대기와 병목을 없애기 위해, Kubernetes 전환 기반 위에서 Argo CD가 GitHub PR 웹훅과 preview 라벨을 감지해 PR별 Application을 생성하도록 하고 Helm 템플릿으로 Ingress 제외·리소스 축소를 적용하며 HTTPRoute 쿠키 값 라우팅으로 동일 URL에서 병렬 Preview 환경에 접속하게 한 사례"
+  },
+  {
+    "article_id": "f691508707d3b92f",
+    "engineering_focus": "강의실에서 진도율·완강 시점에 연쇄 실행되는 모달들이 handleClose에서 다음 모달을 직접 호출해 강하게 결합되던 문제를, condition과 fire/cleanup을 갖는 FunnelStep 배열과 startFunnel·nextStep API의 React useFunnel hook으로 선언적 순차 실행 구조로 리팩터링한 사례"
+  },
+  {
+    "article_id": "fa91e90d0c65243d",
+    "engineering_focus": "20여 개 애플리케이션이 의존하는 Mantine v6 래핑 디자인시스템을 v8로 옮기는 대규모 마이그레이션을, 공식 문서를 md와 manifest.json 색인으로 로컬 1차 출처화하고 변환·테스트·검증 절차를 커맨드(스킬) 파일로 고정해 AI 에이전트가 일관되게 수행하게 하며, v6·v8 공존 Provider와 프리뷰 스토리북, codemod로 리스크를 쪼개 검증한 사례"
+  }
+]

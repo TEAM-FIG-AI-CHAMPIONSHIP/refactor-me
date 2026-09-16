@@ -21,16 +21,19 @@ export default function CompaniesPage() {
     <>
       <AppHeader />
 
-      <main className="grow pb-16">
-        <PageWidth>
-          <header className="flex flex-col gap-3 pt-10 pb-8 lg:pt-12 lg:pb-10">
+      {/* 세로 리듬은 /match 세 화면과 같습니다 — 제목 블록 안은 gap-3,
+          제목과 내용 사이는 gap-11. 전에는 이 화면만 header 의 pb 로 간격을
+          만들어서 흐름을 오갈 때 내용이 시작되는 높이가 달라졌습니다. */}
+      <main className="grow py-12 lg:py-14">
+        <PageWidth className="flex flex-col gap-11">
+          <header className="flex max-w-3xl flex-col gap-3">
             <CommandLine>ls ./companies</CommandLine>
             <h1 className="text-display font-semibold text-balance">
-              회사와 직무를 선택하세요
+              어떤 회사가 궁금하세요?
             </h1>
             <p className="text-body text-pretty text-ink-soft sm:text-base sm:leading-[1.8] lg:whitespace-nowrap">
-              회사와 직무를 고르면 그 조직이 반복해서 다루는 문제와, 지금 만들
-              다음 프로젝트를 근거와 함께 확인할 수 있습니다.
+              회사와 직무를 고르면 그 회사가 반복해서 다루는 문제와 다음
+              프로젝트를 근거와 함께 볼 수 있어요.
             </p>
             <p className="font-mono text-meta text-accent tabular-nums">
               근거 기준 통과 · 회사 {index.companies.length}곳 · 회사×직무{" "}
