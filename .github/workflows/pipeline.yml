@@ -6,12 +6,21 @@ on:
       - "pipeline/**"
       - "pytest.ini"
       - ".github/workflows/pipeline.yml"
+      # 검사가 읽는 데이터. analysis_validation 은 fixture 의
+      # coversItemIds/fromItemIds 를 이 카탈로그와 대조하고,
+      # test_contracts 는 스키마와 예시를 읽습니다.
+      - "data/experience.json"
+      - "data/fixtures/**"
+      - "packages/contracts/**"
   push:
     branches: [main]
     paths:
       - "pipeline/**"
       - "pytest.ini"
       - ".github/workflows/pipeline.yml"
+      - "data/experience.json"
+      - "data/fixtures/**"
+      - "packages/contracts/**"
 
 jobs:
   check:
