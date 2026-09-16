@@ -27,7 +27,6 @@ from pathlib import Path
 from generate_project_proposals import (
     AREA_FILES,
     MIN_ARTICLES_WITH_CONTENT,
-    PILOT_FILE,
     RESEARCH_DIR,
     SYSTEM_PROMPT,
     build_payload,
@@ -99,7 +98,7 @@ def build_prompt_text(company, area, articles):
 
 
 def find_targets(company_allowlist=None):
-    files = [RESEARCH_DIR / name for name in AREA_FILES] + [RESEARCH_DIR / PILOT_FILE]
+    files = [RESEARCH_DIR / name for name in AREA_FILES]
 
     targets = []
 

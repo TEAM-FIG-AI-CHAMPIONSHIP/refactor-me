@@ -108,11 +108,6 @@ def load_all_companies():
     for path in sorted(RESEARCH_DIR.glob("group*_areas.json")):
         companies.extend(load_json(path))
 
-    pilot_file = RESEARCH_DIR / "track_b_pilot_areas.json"
-
-    if pilot_file.exists():
-        companies.extend(load_json(pilot_file))
-
     return companies
 
 

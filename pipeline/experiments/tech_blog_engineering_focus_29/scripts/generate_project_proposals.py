@@ -104,9 +104,8 @@ AREA_FILES = [
     "group2_areas.json",
     "group3_areas.json",
     "group4_areas.json",
+    "group5_areas.json",
 ]
-
-PILOT_FILE = "track_b_pilot_areas.json"
 
 MODEL_NAME = "claude-sonnet-5"
 
@@ -408,7 +407,7 @@ def main():
         acquire_lock()
 
     try:
-        files = [RESEARCH_DIR / name for name in AREA_FILES] + [RESEARCH_DIR / PILOT_FILE]
+        files = [RESEARCH_DIR / name for name in AREA_FILES]
 
         for path in files:
             if not path.exists():
