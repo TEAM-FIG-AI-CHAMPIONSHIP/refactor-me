@@ -1,0 +1,185 @@
+import {
+  collectRepositoryEvidence,
+  GithubRepositoryError,
+} from "@/lib/github-repository";
+import { getExperienceCatalog } from "@/lib/data";
+import { selectableExperienceIds } from "@/lib/experience-prompt";
+import {
+  callAnalysis,
+  countInputTokens,
+  buildRequest,
+} from "@/lib/repository-analysis/client";
+import { reviewCandidates } from "@/lib/repository-analysis/candidates";
+import { readCache, writeCache } from "@/lib/repository-analysis/cache";
+import {
+  ANALYSIS_VERSION,
+  PROMPT_VERSION,
+  type AnalysisVersions,
+  type RepositoryAnalysisFailure,
+  type RepositoryAnalysisResponse,
+} from "@/lib/repository-analysis/types";
+
+/**
+ * 설계 §12 — 공개 저장소 하나를 읽고 경험 후보를 돌려줍니다.
+ *
+ * 흐름은 넷입니다. 수집(§10) → 프롬프트(§11.3) → 판정 → 검증(§11.2).
+ * 마지막 검증은 건너뛸 수 없습니다. **모델이 돌려준 것은 주장이지 사실이
+ * 아니라서**, 고를 수 있는 id 인지와 인용한 파일을 우리가 실제로 보냈는지를
+ * 서버가 다시 봅니다.
+ *
+ * 아무것도 저장하지 않습니다. 결과 캐시는 프로세스 메모리뿐이고(`cache.ts`),
+ * 확정된 경험은 브라우저에 남습니다(§13).
+ */
+
+export const runtime = "nodejs";
+/** 저장소를 실제로 훑기 때문에 빌드 때 구울 수 없습니다. */
+export const dynamic = "force-dynamic";
+
+function fail(reason: RepositoryAnalysisFailure, status: number): Response {
+  return Response.json({ ok: false, reason } satisfies RepositoryAnalysisResponse, {
+    status,
+  });
+}
+
+function githubFailureReason(
+  error: GithubRepositoryError,
+): RepositoryAnalysisFailure {
+  switch (error.reason) {
+    case "invalid_url":
+      return "invalid_url";
+    case "not_found_or_private":
+      return "not_found_or_private";
+    case "rate_limited":
+      return "github_rate_limited";
+    case "timeout":
+      return "analysis_timeout";
+    default:
+      return "not_found_or_private";
+  }
+}
+
+function statusFor(reason: RepositoryAnalysisFailure): number {
+  switch (reason) {
+    case "invalid_url":
+      return 400;
+    case "not_found_or_private":
+      return 404;
+    case "github_rate_limited":
+      return 429;
+    case "analysis_timeout":
+      return 504;
+    case "analysis_budget_exceeded":
+      return 413;
+    case "no_usable_evidence":
+      return 422;
+    default:
+      return 502;
+  }
+}
+
+type Body = { url?: unknown; roleId?: unknown; dryRun?: unknown };
+
+export async function POST(request: Request): Promise<Response> {
+  let body: Body;
+  try {
+    body = (await request.json()) as Body;
+  } catch {
+    return fail("invalid_url", 400);
+  }
+
+  const { url, roleId } = body;
+  if (typeof url !== "string" || url.trim() === "") return fail("invalid_url", 400);
+  if (typeof roleId !== "string" || roleId.trim() === "")
+    return fail("invalid_url", 400);
+
+  const catalog = getExperienceCatalog();
+  const selectableIds = selectableExperienceIds(catalog, roleId);
+  /* 고를 수 있는 항목이 없는 직무면 모델을 부를 이유가 없습니다. 불러 봐야
+     검증이 전부 버립니다. */
+  if (selectableIds.size === 0) return fail("no_usable_evidence", 422);
+
+  /* ── 1. 수집 ─────────────────────────────────────────────────────── */
+  let bundle;
+  try {
+    bundle = await collectRepositoryEvidence(url, roleId);
+  } catch (error) {
+    if (error instanceof GithubRepositoryError) {
+      const reason = githubFailureReason(error);
+      return fail(reason, statusFor(reason));
+    }
+    return fail("not_found_or_private", 404);
+  }
+
+  if (bundle.files.length === 0) return fail("no_usable_evidence", 422);
+
+  const versions: AnalysisVersions = {
+    analysisVersion: ANALYSIS_VERSION,
+    promptVersion: PROMPT_VERSION,
+    catalogVersion: catalog.version,
+    selectionVersion: bundle.selectionVersion,
+  };
+  const repository = { url: bundle.repository.url, commitSha: bundle.repository.commitSha };
+  const callInput = { catalog, roleId, repository, files: bundle.files };
+
+  /* ── 2. dryRun — 부르지 않고 무엇이 나갈지만 셉니다 ───────────────── */
+  if (body.dryRun === true) {
+    const counted = await countInputTokens(callInput);
+    return Response.json({
+      ok: true,
+      dryRun: true,
+      repository: { ...repository, fileCount: bundle.files.length },
+      versions,
+      /* count_tokens 는 과금되지 않습니다. 못 셌으면 이유가 같이 옵니다. */
+      inputTokens: counted.ok ? counted.tokens : null,
+      tokenCountError: counted.ok ? null : counted.reason,
+      /* 고정부와 변하는 부분을 갈라 보여 줍니다. 앞은 같은 직무면 저장소가
+         바뀌어도 그대로라 캐시가 먹고, 뒤만 매번 새로 나갑니다. */
+      chars: (() => {
+        const { system, message } = buildRequest(callInput);
+        return { system: system.length, message: message.length };
+      })(),
+      evidenceChars: bundle.files.reduce((sum, f) => sum + f.content.length, 0),
+      selectableIdCount: selectableIds.size,
+    });
+  }
+
+  /* ── 3. 캐시 ─────────────────────────────────────────────────────── */
+  const cacheInput = { repositoryUrl: repository.url, commitSha: repository.commitSha, roleId, versions };
+  const cached = readCache(cacheInput);
+  if (cached) {
+    return Response.json({
+      ok: true,
+      analysisVersion: ANALYSIS_VERSION,
+      repository: { ...repository, keywords: Object.keys(bundle.languages) },
+      candidates: cached,
+    } satisfies RepositoryAnalysisResponse);
+  }
+
+  /* ── 4. 판정 ─────────────────────────────────────────────────────── */
+  const call = await callAnalysis(callInput);
+  if (!call.ok) return fail(call.reason, statusFor(call.reason));
+
+  /* ── 5. 검증 ─────────────────────────────────────────────────────── */
+  const review = reviewCandidates(call.raw, {
+    repositoryUrl: repository.url,
+    commitSha: repository.commitSha,
+    files: bundle.files,
+    selectableIds,
+  });
+
+  /* 전부 버려졌다면 "후보 없음" 이 아니라 판정이 실패한 것입니다. 화면이
+     "이 저장소에서는 찾지 못했어요" 와 "다시 해 보세요" 를 갈라 말해야
+     해서, 모델이 뭔가 주긴 했는데 전부 버려진 경우를 따로 냅니다. */
+  if (review.candidates.length === 0 && Array.isArray(call.raw) && call.raw.length > 0) {
+    return fail("invalid_llm_response", 502);
+  }
+
+  writeCache(cacheInput, review.candidates);
+
+  return Response.json({
+    ok: true,
+    analysisVersion: ANALYSIS_VERSION,
+    repository: { ...repository, keywords: Object.keys(bundle.languages) },
+    candidates: review.candidates,
+  } satisfies RepositoryAnalysisResponse);
+}
