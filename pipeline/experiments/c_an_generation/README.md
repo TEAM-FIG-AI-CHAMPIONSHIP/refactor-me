@@ -13,20 +13,24 @@ gitignore 대상). 대신 압축 파일로 공유받습니다. 받은 `c_an_cont
 
 ```
 data/work/tech_blog_company_role_census/extracted/articles.json
-data/work/tech_blog_engineering_focus_29/manual_content/{회사명}.json  (7개 파일)
+data/work/tech_blog_engineering_focus_29/manual_content/{company_slug}.json  (12개 파일)
 ```
+
+`manual_content/` 파일명은 한글 회사명이 아니라 `data/fixtures/index.json`의
+**slug**입니다(예: `oliveyoung.json`, `line-plus.json`) — zip 압축이 한글
+파일명을 OS마다 다르게 깨뜨리는 문제가 있어서 slug로 통일했습니다.
 
 `export_prompts.py`가 이 두 위치를 자동으로 합쳐서 읽습니다(`load_content_cache`
 참고). 본문이 없는 회사·기사는 자동으로 `engineering_focus` 요약만으로
 진행되니 이 압축 파일이 없어도 스크립트 자체는 동작합니다 — 다만 있으면
 훨씬 구체적인 제안이 나옵니다.
 
-**라인플러스는 본문 캐시에서 빠져 있습니다.** 기존에 손으로 채워진
-`라인플러스.json`이 실제로는 인코딩이 깨진 mojibake라(한글이
-`"ì´ ê¸ì..."` 식으로 깨짐), 압축본에서 제외했고 `export_prompts.py`도
-같은 패턴을 자동으로 걸러냅니다. 라인플러스는 `engineering_focus`
-요약만으로 진행됩니다 — 품질이 다른 회사보다 낮게 나올 수 있다는 걸
-감안하세요.
+**라인플러스·CJ올리브영·컬리는 한때 본문이 깨져(mojibake) 있었는데
+재수집으로 고쳐졌습니다** — 지금 압축본에는 정상 본문이 들어있습니다
+(각각 68/32/15건). 혹시 이 압축본보다 오래된 사본을 갖고 계시다면
+새로 받으세요. `export_prompts.py`는 어차피 `_looks_corrupted()`로
+깨진 본문을 자동으로 걸러내니, 옛날 사본을 쓰셔도 결과가 틀리게
+나오지는 않습니다 — 다만 이 세 회사는 요약만으로 fallback됩니다.
 
 ## 1. 담당 분배 (112개 조합을 5명이 22~23개씩)
 
