@@ -74,7 +74,8 @@ RESPONSES_DIR = (
 
 MANIFEST_FILES = (
     MANUAL_DIR / "focus_manifest.json",
-    MANUAL_DIR / "focus_manifest_extra.json"
+    MANUAL_DIR / "focus_manifest_extra.json",
+    MANUAL_DIR / "focus_manifest_pilot.json"
 )
 
 RESULTS_FILE = (
