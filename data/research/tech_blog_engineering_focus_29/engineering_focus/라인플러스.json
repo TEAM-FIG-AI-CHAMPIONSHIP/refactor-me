@@ -1,0 +1,274 @@
+[
+  {
+    "article_id": "053eae56df51295d",
+    "engineering_focus": "고정 사용자 분할의 한계를 해결하기 위해 사용자 속성을 실시간 평가하는 동적 세그먼테이션을 A/B 테스트 할당 과정에 결합해 특정 사용자군별 실험을 지원했다."
+  },
+  {
+    "article_id": "06db977f83407f24",
+    "engineering_focus": "PR 리뷰 병목을 줄이기 위해 Claude Code 커스텀 리뷰 워크플로로 변경 영향·규칙·버그를 사전 점검하고 사내 워크숍을 병행해 AI 리뷰를 조직적으로 정착시켰다."
+  },
+  {
+    "article_id": "0742f8731dd04686",
+    "engineering_focus": "비트 연산 WHERE 조건으로 인덱스를 사용하지 못하던 MySQL 슬로우 쿼리를 함수형 인덱스와 복합 조건으로 최적화하고 표현식 일치·점진 배포 검증으로 의미 오류를 방지했다."
+  },
+  {
+    "article_id": "0f88518ee5166e38",
+    "engineering_focus": "AI를 기존 개발 단계에 덧붙이는 방식에서 벗어나 스펙·구현·검증·운영 프로세스 자체를 에이전트 전제로 재설계하고 사람의 역할을 검증·의사결정으로 이동시키는 사례들을 정리했다."
+  },
+  {
+    "article_id": "12c3be837e65ed10",
+    "engineering_focus": "복잡하게 얽힌 변수·데이터 의존성을 이상적인 중간 데이터 구조로 재구성해 처리 단계를 분리하고 가독성·테스트 가능성을 높이는 방법을 설명한다."
+  },
+  {
+    "article_id": "12e695132f428fee",
+    "engineering_focus": "Jira·PR·테스트 등 품질 이벤트에 30개 이상의 AI 워크플로를 연결해 반복 분석을 자동화하고 QA 엔지니어가 컨텍스트·검증 기준·최종 위험 판단을 설계하는 역할로 확장했다."
+  },
+  {
+    "article_id": "16275ef72e55adbc",
+    "engineering_focus": "DBaaS의 IaaS 종속성을 줄이기 위해 VM·네트워크를 Kubernetes Custom Resource로 추상화한 선언형 제어 계층을 두고 보안 경계와 마이그레이션 책임을 분리했다."
+  },
+  {
+    "article_id": "1a850b88f9497ebf",
+    "engineering_focus": "모든 엣지 케이스를 early return으로 분리하기보다 빈 값·null·Result 같은 정상 표현으로 일반 흐름에 흡수해 조건 분기와 제어 흐름 복잡도를 줄이는 방법을 설명한다."
+  },
+  {
+    "article_id": "1b464ccc3008cd6f",
+    "engineering_focus": "개인 AI 활용을 조직적 AIDD로 확장하기 위해 공통 컨텍스트·반복 가능한 개발 워크플로·검증 기준과 팀 학습 구조를 워크숍에서 실무 과제로 검증했다."
+  },
+  {
+    "article_id": "1d2cfe29ec90e6d1",
+    "engineering_focus": "부분 필드 비교를 equals에 숨겨 호출부 의미가 깨지는 문제를 방지하기 위해 객체 동등성은 전체 값 의미로 일관되게 정의하고 목적별 부분 비교는 별도 메서드로 분리해야 한다고 설명한다."
+  },
+  {
+    "article_id": "1d86f7e2ccf0bff9",
+    "engineering_focus": "Grafana 장애 분석의 수작업 데이터 탐색을 줄이기 위해 LLM 에이전트가 메트릭·Loki·Tempo를 자연어로 조회·상관 분석하고 근거가 없는 경우 답을 제한하는 SRELens를 구축했다."
+  },
+  {
+    "article_id": "22095dc9b999f659",
+    "engineering_focus": "ADK 에이전트의 context rot과 토큰 낭비를 줄이기 위해 State·include_contents·도구 필터링·sub-agent·context filter로 컨텍스트 수명과 범위를 분리해 토큰 사용량을 약 40% 절감했다."
+  },
+  {
+    "article_id": "23cf6350ff5eb6c3",
+    "engineering_focus": "1EB 이상 규모로 서로 다른 ViewFS·RBF 구조와 권한 체계를 가진 두 HDFS를 연계하기 위해 small file 병합·msync 조정으로 NameNode 병목을 줄이고 DistCp 기반 데이터 이동과 권한 경계를 설계했다."
+  },
+  {
+    "article_id": "2c140725c8dd2462",
+    "engineering_focus": "서비스별 신뢰성 관리 방식을 표준화하기 위해 CUJ 기반 SLI/SLO 프레임워크와 상태·이벤트·이력을 통합하는 LINE Status 대시보드를 구축했다."
+  },
+  {
+    "article_id": "31a118f490a40167",
+    "engineering_focus": "여러 함수에 중복된 조건으로 숨은 결합이 생기는 문제를 하나의 판정 결과에서 다른 값을 파생하는 구조로 바꿔 단일 진실 원천과 변경 일관성을 확보하는 방법을 설명한다."
+  },
+  {
+    "article_id": "36d8190c8c8e408e",
+    "engineering_focus": "명세가 부족한 레거시 시스템을 내재화하기 위해 동일 입력을 구·신 시스템에 병행 실행하고 결과 diff를 저장·시각화·알림하는 검증 파이프라인으로 기능 동등성을 증명했다."
+  },
+  {
+    "article_id": "3bfa0d87bfb39ff2",
+    "engineering_focus": "ADK에서 역할별 싱글·멀티 에이전트를 구성하고 Jira·Confluence MCP를 연결해 작업 분석→보고서 생성→번역을 순차 오케스트레이션하는 사내 업무 자동화를 구현했다."
+  },
+  {
+    "article_id": "3e331a33fd4c18ba",
+    "engineering_focus": "대규모 이미지 모더레이션에서 정책 변경과 추론 비용을 함께 감당하기 위해 사전학습 비전 표현과 경량 분류 계층을 분리하고 멀티모달 LLM을 포함한 자동 판별 방식을 검토했다."
+  },
+  {
+    "article_id": "40f038baf58fc5af",
+    "engineering_focus": "수작업 인프라 운영을 OpenTofu·Terragrunt 기반 IaC와 GitOps로 전환하고 drift 탐지와 Slack·AI 에이전트의 변경 PR 생성까지 연결해 운영 자동화를 확장했다."
+  },
+  {
+    "article_id": "4304943751d9463a",
+    "engineering_focus": "수십 개 제품·수백 개 API를 다루는 엔터프라이즈 LLM의 컨텍스트 폭증을 줄이기 위해 API 스키마·응답을 간결하게 표현하고 필요한 도구 정보만 점진적으로 노출하는 컨텍스트 엔지니어링을 적용했다."
+  },
+  {
+    "article_id": "43f99861317c7d1c",
+    "engineering_focus": "ChatGPT·Cursor를 요구사항→설계→구현→리뷰 워크플로로 연결해 프로토타입 개발 기간을 단축하되 도메인 모델·보안·운영 요구는 사람의 별도 검증이 필요함을 확인했다."
+  },
+  {
+    "article_id": "468431b8d6341b94",
+    "engineering_focus": "코드와 문서의 불일치를 줄이기 위해 소스 코드를 SSOT로 삼아 LLM이 도메인 규칙을 추출·갱신하고 사람이 모호성을 검토하는 자동 최신화 Wiki를 구축했다."
+  },
+  {
+    "article_id": "46d2696d24341575",
+    "engineering_focus": "NeurIPS 2025의 정책 문서 연결형 가드레일·추론 안전성·환각 평가 연구를 비교해 감사 가능한 근거와 다층 안전 설계가 필요한 이유를 분석했다."
+  },
+  {
+    "article_id": "4c6013a7a5627112",
+    "engineering_focus": "AI 생성 코드의 비결정성을 통제하기 위해 OpenAPI를 SSOT로 삼아 에이전트용 간결한 스펙을 제공하고 Flava API Gateway를 로컬에서 즉시 검증할 수 있는 짧은 피드백 루프를 구축했다."
+  },
+  {
+    "article_id": "55240cda3659fef2",
+    "engineering_focus": "조직별로 흩어진 AI 코드 리뷰를 표준화하기 위해 GitHub Actions·GitHub App 기반 Claude Code Action을 중앙 플랫폼화하고 프롬프트·권한·fork PR 처리를 공통 관리했다."
+  },
+  {
+    "article_id": "57acbddedaa06dc7",
+    "engineering_focus": "사용자 도메인에 종속되지 않는 채팅 플랫폼을 만들기 위해 인증 책임을 연동 서비스에 두고 연결 토큰·WebSocket 계약으로 MessagingHub를 분리하며 공통 ChatWeb UI를 제공했다."
+  },
+  {
+    "article_id": "57b5d5c29ee22548",
+    "engineering_focus": "초당 100만 건 Kafka 메시지의 기밀성을 확보하기 위해 Producer-Consumer 간 envelope encryption과 무중단 키 회전을 설계하고 실제 최대 트래픽 부하에서 E2EE 오버헤드를 검증했다."
+  },
+  {
+    "article_id": "61b374ee9d7ece39",
+    "engineering_focus": "YARN/HDFS 결합으로 인한 광고 데이터 처리 자원 경합과 확장 제약을 줄이기 위해 Spark Structured Streaming을 Kubernetes에서 실행하고 Kafka 기반 부하 테스트로 처리량과 spill 동작을 검증했다."
+  },
+  {
+    "article_id": "6629c15e9585409a",
+    "engineering_focus": "대규모 iOS 설정에서 도메인 역의존과 문자열 파싱 누수를 피하기 위해 AttributedString에서 착안한 타입 안전 설정 구조를 만들고 Swift 6 Sendable·OSAllocatedUnfairLock으로 동시성 안전성을 확보했다."
+  },
+  {
+    "article_id": "705232e2bf2451de",
+    "engineering_focus": "AI 에이전트의 교차 도메인 권한 위임에서 인증·인가 혼동을 방지하기 위해 ID-JAG의 OAuth Token Exchange·JWT grant 흐름을 실패 사례 중심으로 검증하고 scope·신뢰 경계를 명확히 했다."
+  },
+  {
+    "article_id": "732d4cb0f1da0625",
+    "engineering_focus": "단발성 프롬프트의 컨텍스트 누락과 품질 편차를 줄이기 위해 Jira·Confluence·Slack 정보 수집→구현 계획→검토→코드·테스트→PR을 연결한 AI 프런트엔드 개발 워크플로를 구축했다."
+  },
+  {
+    "article_id": "7b2ced627ac54470",
+    "engineering_focus": "개발자의 AI 활용 실험을 조직 지식으로 확산하기 위해 리포터즈가 도구·업무 적용 사례를 직접 검증하고 결과를 지속적으로 공유하는 커뮤니티 학습 구조를 운영했다."
+  },
+  {
+    "article_id": "80a653d5f3b7f721",
+    "engineering_focus": "사내 Jira·Confluence 등을 AI 에이전트에 연결할 때의 권한·민감정보 위험을 줄이기 위해 MCP 서버의 인증·허용 도구·배포 규칙을 표준화하고 Claude Code·Codex CLI에서 안전한 사용법을 검증했다."
+  },
+  {
+    "article_id": "8333f5f757073f6f",
+    "engineering_focus": "Git 릴리스 자동화를 대상으로 MCP의 외부 도구 표준화와 Agent Skills의 로컬 절차 재사용을 비교해 권한·실행 위치·유지보수·컨텍스트 비용에 따른 선택 기준을 검증했다."
+  },
+  {
+    "article_id": "85ac372029536172",
+    "engineering_focus": "장애 알림 후 사람이 여러 관측 도구를 순회하던 초동 분석을 자동화하기 위해 메트릭·로그·트레이스를 상관 분석하는 SRE Observer를 만들고 상태 변경 조치는 승인 기반으로 분리했다."
+  },
+  {
+    "article_id": "87b9bb66ba4ebb4a",
+    "engineering_focus": "대량 푸시 전송의 장애·재시도 폭주를 줄이기 위해 Kotlin·Armeria 기반 Pushsphere에 client-side LB, quota-aware retry, circuit breaker와 Central Dogma xDS proxyless routing을 적용했다."
+  },
+  {
+    "article_id": "91f7d0703240603d",
+    "engineering_focus": "시스템 프롬프트만으로 부족한 AI 안전성을 보완하기 위해 입력 차단·재작성과 출력 정책·사실성 검사를 별도 가드레일로 분리해 defense-in-depth를 구성하고 불필요한 LLM 호출 비용도 줄인다."
+  },
+  {
+    "article_id": "95ee151c23bf67aa",
+    "engineering_focus": "조직적 AI 활용 역량을 확장하기 위해 MCP·ADK·에이전틱 코딩·RAG·Agent Skills·컨텍스트 엔지니어링 실습을 단계별 ODW 학습 시리즈로 체계화했다."
+  },
+  {
+    "article_id": "9682e7e1ff73a994",
+    "engineering_focus": "대량 기술 문서를 에이전트가 효율적으로 참조하도록 ChromaDB 벡터 검색으로 RAG를 구성하고 검색 절차를 Agent Skill로 패키징해 필요한 시점에만 컨텍스트를 로딩하도록 했다."
+  },
+  {
+    "article_id": "9b4643532c35b61f",
+    "engineering_focus": "동일한 로직에 값만 다른 경우 불필요한 상속·전략 계층을 만들지 않고 값 객체와 인스턴스로 차이를 표현해 코드 구조와 변경 비용을 줄이는 설계 원칙을 설명한다."
+  },
+  {
+    "article_id": "9cf6399309a56819",
+    "engineering_focus": "수작업 프롬프트 튜닝을 자동화하기 위해 후보 생성·변이·LLM 평가와 Pareto 기반 선택을 반복하는 유전 알고리즘형 최적화 루프를 구축했다."
+  },
+  {
+    "article_id": "9f0c7187584df3a5",
+    "engineering_focus": "코드 문서가 구현 세부사항에 매몰되는 문제를 줄이기 위해 첫 문장에서 목적과 의미를 높은 추상화 수준으로 제시하고 이후 구현·제약을 설명하는 문서화 원칙을 제안한다."
+  },
+  {
+    "article_id": "9f93d4ffe8d3de12",
+    "engineering_focus": "서로 다른 두 대규모 클라우드를 통합하기 위해 Flava를 stateless·IaC 재구축 중심으로 재설계하고 VPC 격리·XDP 데이터 플레인·자원 수명 주기 자동화를 적용했다."
+  },
+  {
+    "article_id": "a04342e1e15895b2",
+    "engineering_focus": "AI 성능만이 아니라 인간의 통제·이해 가능성과 지속가능성을 함께 고려하는 IUI 2025의 인간 중심 AI 상호작용 연구 동향을 정리했다."
+  },
+  {
+    "article_id": "a1dc6e658ae1888b",
+    "engineering_focus": "가드레일 평가 데이터 부족을 해결하기 위해 코딩 에이전트가 카테고리별 공격·정상 샘플을 생성하고 API 판정·통계·오탐/미탐 분석까지 자동 반복하는 평가 파이프라인을 구축했다."
+  },
+  {
+    "article_id": "a4ac63c37eb16c78",
+    "engineering_focus": "서로 다른 API·저장 모델로 운영되던 다자간 대화와 그룹 채팅을 Group Chat 중심 모델로 통합하고 참여 방식의 차이만 남겨 기능 중복과 운영 복잡도를 줄였다."
+  },
+  {
+    "article_id": "b1326b198fcbd8fd",
+    "engineering_focus": "Jira·Confluence 과제 이해→구현 계획→사람 검토→코드·테스트→PR을 에이전틱 코딩으로 연결해 구현 자동화를 확대하면서 단계별 인간 검증을 유지했다."
+  },
+  {
+    "article_id": "b2d7ebfb743a97fe",
+    "engineering_focus": "AI 에이전트의 기업 간·서비스 간 API 위임 권한을 표현하기 위해 중앙 IdP 신뢰와 scope 기반 grant를 연결하는 ID-JAG 표준의 인증·인가 모델을 분석했다."
+  },
+  {
+    "article_id": "be7ddeff2dd41ce4",
+    "engineering_focus": "에이전트의 token stuffing으로 인한 비용·정확도 저하를 줄이기 위해 컨텍스트를 의미 단위로 저장·선택·지연 로딩·폐기하고 사용 효과를 추적하는 Semantic Context OS를 설계했다."
+  },
+  {
+    "article_id": "c05502800f7d06e0",
+    "engineering_focus": "분산된 대규모 메트릭 저장소와 운영 도구를 통합 관측 가능성 플랫폼으로 재설계하고 중앙화된 데이터 기반 AIOps·자연어 운영까지 확장하는 구조를 구축했다."
+  },
+  {
+    "article_id": "c109618f6a48b44f",
+    "engineering_focus": "48시간 AI 해커톤에서 LINE 서비스 기능과 개발 생산성 아이디어를 빠르게 프로토타이핑해 실제 적용 가능성과 사용자 가치를 검증한 사례다."
+  },
+  {
+    "article_id": "c11b5345951a8b7b",
+    "engineering_focus": "전체 Hive 덤프로 인한 대규모 재작성과 데이터 지연을 CDC·Flink·Apache Iceberg Merge-on-Read 구조로 전환하고 identifier field를 명시해 equality delete 팽창을 제어함으로써 반영 시간을 약 12배 단축했다."
+  },
+  {
+    "article_id": "c16cd0c4b15bdfb6",
+    "engineering_focus": "수천 개 서비스의 디스커버리·가중치·카나리 정책을 일관되게 관리하기 위해 Central Dogma 기반 xDS control plane과 클라이언트 측 proxyless load balancing을 구축했다."
+  },
+  {
+    "article_id": "c35040e122e74ab0",
+    "engineering_focus": "불변성과 같은 제약도 상속된다는 점을 고려해 불변·가변 타입을 직접 상속시키지 않고 읽기 전용 공통 추상화로 분리함으로써 계약 위반을 방지하는 설계를 설명한다."
+  },
+  {
+    "article_id": "c7d00573c02ce3e7",
+    "engineering_focus": "보안 반복 업무를 자동화하되 최종 판단을 사람에게 남기기 위해 SAGE에서 규정·유사 사례·컴플라이언스 정보를 에이전트가 근거와 함께 정리하고 보안 담당자가 승인하는 워크플로를 설계했다."
+  },
+  {
+    "article_id": "c815a66246add949",
+    "engineering_focus": "단일 AI 에이전트의 자기검증 한계를 줄이기 위해 제안자·검토자·오케스트레이터 역할을 분리한 멀티 에이전트 토론과 구조화된 근거 교환·진동 감지 워크플로를 설계했다."
+  },
+  {
+    "article_id": "cf27cabaf659cd52",
+    "engineering_focus": "Flutter 앱 장애 분석을 위해 Sentry에 release·environment·trace·breadcrumb·구조화 태그를 수집하고 beforeSend로 민감정보를 제거해 배포·기능 맥락까지 추적 가능한 모니터링 체계를 구축했다."
+  },
+  {
+    "article_id": "cfc971c40af32324",
+    "engineering_focus": "AI 제품의 package hallucination·prompt injection·생성 코드 실행 위험을 줄이기 위해 의존성 검증, sandbox, 최소 도구 권한과 입력·출력 가드레일을 다층으로 적용하는 대응책을 설명한다."
+  },
+  {
+    "article_id": "d1b66e8b336967f1",
+    "engineering_focus": "핵심 사용자 여정에서 성공률·지연 시간 SLI와 SLO·error budget을 정의하고 이를 온콜과 정기 신뢰성 리뷰에 연결해 사용자 중심의 운영 기준을 적용했다."
+  },
+  {
+    "article_id": "d79b592842b1ef3a",
+    "engineering_focus": "오픈챗 이름·설명의 유해성을 자동 판별하기 위해 Granite Guardian 3.1 2B를 LoRA로 학습하고 토큰 확률 기반 위반 분류와 임계값 수동 검수를 결합했다."
+  },
+  {
+    "article_id": "dbdf3a6e20e207ec",
+    "engineering_focus": "분리된 비즈니스 질문·데이터·분석 절차·도메인 지식을 분석 에이전트로 연결해 결과를 다음 분석의 컨텍스트로 재사용하고 분석가 역할을 문제 정의·검증 중심으로 전환했다."
+  },
+  {
+    "article_id": "e562248b889c4909",
+    "engineering_focus": "개인별 AI 활용 격차를 줄이기 위해 여러 도구·에이전트를 실제 개발·장애 대응 흐름으로 오케스트레이션하는 실습형 ODW를 운영해 조직적 학습과 재사용 가능한 워크플로를 만들었다."
+  },
+  {
+    "article_id": "ebd12886f6888a58",
+    "engineering_focus": "엔터프라이즈 LLM 에이전트에서 Plan-and-Execute·과도한 멀티 에이전트의 지연과 복잡성을 줄이기 위해 ReAct 루프, 점진적 도구 노출과 검색 컨텍스트 압축을 적용했다."
+  },
+  {
+    "article_id": "f3c7f0078025d943",
+    "engineering_focus": "실서비스와 최신 취약점에서 착안한 CTF 문제를 직접 설계·공격·검증하며 웹·시스템·암호·리버싱 보안 지식을 커뮤니티 학습과 실무 연구로 연결했다."
+  },
+  {
+    "article_id": "f3f7a07e40c61276",
+    "engineering_focus": "반복적인 SRE 요청을 Slack 봇의 구조화된 워크플로·권한 검증·자동 실행으로 전환해 수작업 시간을 약 10분의 1로 줄이고 처리 기록을 운영 데이터로 남겼다."
+  },
+  {
+    "article_id": "f69313e11cb88b90",
+    "engineering_focus": "Kubernetes 운영·개발·보안 지식을 체계화하기 위해 CKA·CKAD·CKS·KCNA·KCSA를 학습하며 Athenz 엔지니어의 클러스터·보안 실무 이해 범위를 확장한 경험을 정리했다."
+  },
+  {
+    "article_id": "fc584354289ef378",
+    "engineering_focus": "AI 에이전트가 대규모 Android 프로젝트를 자율적으로 빌드·테스트·UI 검증할 수 있도록 IDE 기능을 CLI로 노출하고 Compose Preview 이미지·semantics와 실제 출력 기반 성공 판정을 제공했다."
+  },
+  {
+    "article_id": "ff858639672af3af",
+    "engineering_focus": "온디바이스 이미지 캡션의 자동회귀 지연을 줄이기 위해 짧은 캡션 데이터 재구성과 다단계 knowledge distillation을 적용한 non-autoregressive 생성 모델을 설계했다."
+  }
+]

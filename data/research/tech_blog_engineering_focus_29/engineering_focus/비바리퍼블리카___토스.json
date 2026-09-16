@@ -1,0 +1,186 @@
+[
+  {
+    "article_id": "00b4548e8f723aa7",
+    "engineering_focus": "여러 팀이 반복하던 어드민 스캐폴딩·보안 정책·배포 과정을 표준화하면서 화면 코드는 AI가 등록된 API 스키마 기반으로 생성하도록 하고, esbuild-wasm 가상 파일 시스템과 패키지 사전 빌드로 브라우저 내 격리된 Preview Runtime을 구축해 렌더링 시간을 47초에서 1.3초로 단축"
+  },
+  {
+    "article_id": "00c2b0feec2d6779",
+    "engineering_focus": "필터 조작마다 서버 호출로 대기 시간이 쌓이던 광고 대시보드의 필터링·정렬·검색·페이지네이션 전체를 브라우저로 이전하고, 10만 건 데이터 연산을 Web Worker로 분리해 메인 스레드 블로킹 없이 처리하는 클라이언트 사이드 데이터 계층을 자체 구축"
+  },
+  {
+    "article_id": "0102ab769ff70586",
+    "engineering_focus": "결제 SDK의 외부 계약·도메인·기술 의존성 변경을 격리하기 위해 Public Interface·Domain·External Service Layer와 의존성 역전을 적용하고 표준 SDK와 커스텀 SDK 확장 구조를 설계했다."
+  },
+  {
+    "article_id": "098904280b132b16",
+    "engineering_focus": "100명 이상 규모로 확장된 프론트엔드 모노리포에서 의존성 버전이 파편화되던 문제를, 카탈로그(중앙 버전 참조) 도입과 버전 릴리즈·검증 프로세스로 해결해 Yarn PnP 파일 크기 84%, 의존성 설치 시간 52% 절감"
+  },
+  {
+    "article_id": "0edd0241285f160c",
+    "engineering_focus": "수십 개 세금환급 UI 시나리오의 높은 작성·유지 비용을 줄이기 위해 AI가 테스트 코드·유틸을 생성하고 실행 결과·로그·스크린샷을 메신저로 회수해 재분석·수정·재실행하는 피드백 루프를 구축했다."
+  },
+  {
+    "article_id": "11088607c183d923",
+    "engineering_focus": "여러 제품 사일로를 지원하는 겸직 QA 구조에서 고정 프로세스의 한계를 줄이기 위해 최소 공통 원칙만 유지하고 사일로별 상황에 맞춘 QA 프로세스를 제품 초기부터 설계·회고하며 갱신한다."
+  },
+  {
+    "article_id": "1449ddf55324197a",
+    "engineering_focus": "IDC·AWS 하이브리드 환경의 단일 경계 방어를 SSL/TLS 복호화·Wazuh·GuardDuty·Falco 런타임 보안과 ZTNA·EDR 기반 지속 검증으로 확장해 Defense in Depth와 제로트러스트를 구현했다."
+  },
+  {
+    "article_id": "1aed3551b553f04e",
+    "engineering_focus": "DS가 작성한 노트북 코드를 MLE가 서빙용으로 매번 재작성해야 했던 협업 비효율을, 전처리/추론/후처리 인터페이스를 정의한 추상화 클래스(commons-ml-model) 패키지로 계약화해 DS는 인터페이스만 구현하고 MLE는 pip install로 배포하는 구조로 전환"
+  },
+  {
+    "article_id": "1d92735c96b930d1",
+    "engineering_focus": "Next.js App Router/React Server Components 도입 여부를 검토하며 웹뷰 환경에서의 렌더링 지연(Suspense 스트리밍) 실측, 서버-클라이언트 동형 HTTP 클라이언트 설계, Pages Router와의 병행 운용 중 발생한 라우팅/basePath 중복 버그를 분석해 결국 Pages Router 유지를 결정"
+  },
+  {
+    "article_id": "2273f3d9ee7065b5",
+    "engineering_focus": "점진 배포 환경에서 1%라는 동일한 배포율 신호가 상황에 따라 다르게 해석되는 핫픽스 판단 모순을, 심각도 등급 대신 진행/보류 이분 판단 구조로 재설계하고 URL 기반 플랫폼 자동 판별과 규칙 기반 crash-path 분석 봇으로 재현 속도를 높이며 핫픽스 이력을 하나의 플랫폼(토션)에 표준화해 재발 방지 이행 여부를 자동 추적"
+  },
+  {
+    "article_id": "27d3cf393fb5a906",
+    "engineering_focus": "수만 가맹점의 하위 호환성을 유지하면서 결제 통신 보안을 강화하기 위해 HTTP/3→취약 Cipher Suite 단계적 제거→TLS 1.3→PQC를 순차 도입하고 최신 클라이언트가 강화된 채널을 자동 선택하도록 설계했다."
+  },
+  {
+    "article_id": "2a47bd8afbef78c5",
+    "engineering_focus": "테스트 결과와 근거가 상용 TCM/여러 도구에 흩어져 릴리즈 이력을 추적하기 어려운 문제를, 자체 QA 플랫폼(토션)에서 테스트 케이스와 테스트 런을 스냅샷으로 분리 관리하고 AI 기반 PR 위험도 분석·테스트 케이스 자동 생성·자동화/수동 테스트 결과 통합 뷰로 해결"
+  },
+  {
+    "article_id": "2eefd5404923cb92",
+    "engineering_focus": "수천 줄 분기와 레거시 파라미터에 결합된 결제창을 SessionCreationRequest·Feature 추상화와 입력별 Converter로 재작성해 코어 로직을 보호하면서 기존 가맹점 인터페이스의 하위 호환성을 유지했다."
+  },
+  {
+    "article_id": "2f98cb2f83f8092f",
+    "engineering_focus": "개발자가 문서 위치를 몰라 동료에게 직접 물어보는 경로 의존성 문제를, 대화형 챗봇(Mr. Park)과 메신저 대화를 AI로 요약해 자동 PR을 생성하는 Sillokbot을 결합해 지식이 자동으로 문서화되고 개발자에게 전달되는 시스템으로 해결"
+  },
+  {
+    "article_id": "306dc8138da3748c",
+    "engineering_focus": "사업부별로 다른 Business Customer 정의와 수치를 통합하기 위해 전사 표준 BC SSOT 데이터 마트를 구축하고 Monthly Report로 공통 지표와 비즈니스 인사이트를 반복 배포했다."
+  },
+  {
+    "article_id": "3755653e9731090b",
+    "engineering_focus": "반복적인 사내 OpenAPI 연동을 에이전트가 자동 수행하도록 Spring AI 기반 MCP 서버를 Stateless Streamable-HTTP·ASYNC 모드로 구축하고 API 스펙을 MCP Tool과 Prompt로 노출했다."
+  },
+  {
+    "article_id": "3c5a5ca9fa00f33e",
+    "engineering_focus": "공유 StarRocks에서 배치·대시보드·서비스 쿼리 간 자원 간섭을 줄이기 위해 Resource Group classifier와 cpu_weight·mem_limit·concurrency_limit·exclusive_cpu_cores·big query 제한으로 멀티테넌트 워크로드를 격리했다."
+  },
+  {
+    "article_id": "47bf9aa9c5c21614",
+    "engineering_focus": "대규모 코드의 LLM 취약점 분석에서 누락과 토큰 비용을 줄이기 위해 Semgrep으로 Source→Sink 경로를 수집하고 Supervisor·Discovery·Analysis 멀티 에이전트가 선별·분석하도록 구성해 95% 이상 정확도를 달성했다."
+  },
+  {
+    "article_id": "4befd0cc35f30d4a",
+    "engineering_focus": "배치·클러스터 기반 추천의 한계(관심사 변화 속도, 콘텐츠 다양화)를 실시간 개인화로 전환하고, 벡터 검색만으로는 키워드 질의에 약한 문제를 텍스트+벡터 하이브리드 검색과 리랭커·메타데이터 신호로 보완하는 RAG 및 그래프 RAG(Neo4j Cypher 실행계획 최적화 포함) 검색 시스템 구축"
+  },
+  {
+    "article_id": "5053c01c02c93589",
+    "engineering_focus": "20년 PG 레거시를 중단 없이 현대화하기 위해 AWS 기반 신규 개발과 IDC 레거시 점진 개선을 Two Track으로 병행하고 HTTP/3·TLS 1.3·Multi-Layer Cache 등 공통 플랫폼 기능을 단계적으로 도입했다."
+  },
+  {
+    "article_id": "50ee8b76b38008f4",
+    "engineering_focus": "단일 서버와 거대 SQL에 의존한 미션 크리티컬 정산 배치를 현대화하기 위해 Kubernetes의 exactly-once 한계를 검증한 뒤 Jenkins·Dynamic Provisioning·Job DSL 기반 코드형 배치 운영으로 전환했다."
+  },
+  {
+    "article_id": "5215549ca0263048",
+    "engineering_focus": "데이터가 분산되고 라벨과 분포가 불균형한 Federated Generalized Category Discovery를 해결하기 위해 FedLPA가 클라이언트의 Local Prior를 그래프로 추정·정렬해 원본 데이터 중앙 수집 없이 알려진·신규 클래스를 함께 학습한다."
+  },
+  {
+    "article_id": "61df834c4c3deaa8",
+    "engineering_focus": "얼굴 결제의 인식 정확도와 스푸핑 방어를 위해 딥러닝 얼굴 임베딩과 RGB·IR·Depth 센서 기반 Anti-Spoofing을 결합하고 NIST FRTE로 인식 성능을 외부 검증했다."
+  },
+  {
+    "article_id": "6b73729046316c22",
+    "engineering_focus": "코드만으로는 설계 의도와 맥락이 보존되지 않는 문제를 해결하기 위해, 메신저·IDE에서 대화형으로 질의응답 가능한 사내 문서 기반 챗봇(Mr. Park)을 구축해 문서를 사람에게 가져다주는 방식으로 지식 접근성을 개선"
+  },
+  {
+    "article_id": "6d540eefd46cd1ba",
+    "engineering_focus": "매주 수백 건 변경되는 앱의 릴리즈 품질을 지키기 위해 자체 QA 플랫폼(토션, 토스닥터, 토스체커)과 PR 분석기, AI 기반 테스트 케이스 생성을 구축했으나 도구 제공만으로는 채택되지 않는다는 것을 확인하고 QA 팀이 직접 자동화 결과를 책임지는 방향으로 전환"
+  },
+  {
+    "article_id": "7a99d5a5091dbd3c",
+    "engineering_focus": "7년 된 멀티플랫폼 컬러 시스템을 무중단 교체하기 위해 Style Dictionary 기반 토큰 코드젠, Shadow DOM·Variable Collection, 모노레포 전파와 Server Driven UI 버전별 역매핑으로 하위 호환성을 유지했다."
+  },
+  {
+    "article_id": "8a6d5671cabfd996",
+    "engineering_focus": "팀마다 개별 운영하던 테스트 실기기 환경을 API 호출 한 대로 통합 제어하는 디바이스 팜(네뷸라)으로 구축하며, Appium 대신 ADB/XCTest 기반 경량 자체 드라이버(Nebula Driver)를 만들고 scrcpy 인코딩 방식을 참고해 실시간 미러링+조작 동시 지원을 자체 구현"
+  },
+  {
+    "article_id": "8f0e2a8c9d3961b3",
+    "engineering_focus": "투자 정보 생성 LLM 서비스에서 적시성·정확성·검증 가능성 요구를 충족하기 위해, 컨텍스트 엔지니어링으로 리즈닝 친화적 정보를 배치하고 요건이 명확한 태스크는 절차형 오케스트레이션(태스크 그래프)으로 설계하며 하드 샘플 퓨샷 리트리빙으로 검증 정확도를 개선"
+  },
+  {
+    "article_id": "9a9e070286376a5d",
+    "engineering_focus": "수천 개 API·배치 서버의 복제 YAML과 JVM 설정 편차를 줄이기 위해 오버레이+템플릿 설정 체계와 Jenkins Job DSL·Groovy 테스트를 도입하고 Dynamic Provisioning으로 배치 실행 자원까지 선언형 관리했다."
+  },
+  {
+    "article_id": "9bb8e6b96e74d36e",
+    "engineering_focus": "LLM 서빙에서 기존 ML 지표(응답시간·처리량)가 무의미해진 문제를 TTFT·초당 생성 토큰 수로 전환하고, Prefix Cache Hit Rate가 0인 원인을 모델별 기본 설정 차이에서 찾아 재활성화해 TTFT를 1/10로 단축하며 vLLM/SGLang 지표와 로그 기반 발견-관찰-가설검증-반영 4단계 대응 체계를 구축"
+  },
+  {
+    "article_id": "9db17695449b06eb",
+    "engineering_focus": "Technical Writer가 문서 작성자를 넘어 제품 오너로서, 사내 지식 관리 플랫폼 todoc을 AI가 활용 가능한 SSoT 구조로 설계하고 오래된 문서를 자동 감지·알림하는 시스템을 구축"
+  },
+  {
+    "article_id": "a04d78ea98c4ddde",
+    "engineering_focus": "플랫폼 서비스의 순증 재무가치를 측정하기 위해 유사 사용자 세그먼트 내 NAU와 미경험 집단의 향후 1년 가치 차이를 계산하고 구성비로 가중한 MTVi 지표를 설계해 선택 편향을 줄였다."
+  },
+  {
+    "article_id": "a0eed95393dff642",
+    "engineering_focus": "외부 연동 SDK의 호출 순서·cleanup 휴먼 에러를 줄이기 위해 80% 공통 유즈케이스는 Facade형 high-level API로 오케스트레이션하고 특수 요구는 low-level API escape hatch로 제공했다."
+  },
+  {
+    "article_id": "a524721813882e61",
+    "engineering_focus": "가맹점 호환성과 결제 무중단을 유지하면서 결제창·SDK·Open API·원장·정산·인프라·보안을 영역별로 점진 현대화한 PG 레거시 개편 프로그램의 전체 방향을 소개한다."
+  },
+  {
+    "article_id": "b5b6b1b14b30f290",
+    "engineering_focus": "개인별 LLM 활용 격차를 줄이기 위해 Claude Code 플러그인·마켓플레이스를 Executable SSOT로 사용하고 Global·Domain·Local 컨텍스트와 Hook·HITL 규칙을 조직 공통 Harness로 배포하는 방식을 제안한다."
+  },
+  {
+    "article_id": "c1159597aca16fa3",
+    "engineering_focus": "Swagger Test API와 QA 자동화의 높은 진입 장벽을 줄이기 위해 테스트 상태 생성·자동화 실행·결과 확인을 버튼 기반 QA Platform으로 통합하고 테스트 케이스·실행 이력·커버리지 관리까지 확장했다."
+  },
+  {
+    "article_id": "c909a4ff66ba1056",
+    "engineering_focus": "여러 팀이 협업하는 커머스 도메인에서 지식이 흩어지는 문제를, TW 혼자 문서를 늘리는 방식이나 도구 자동화만으로는 해결되지 않음을 확인하고 문서 신뢰 기준(최신성, 책임자, 폐기 시점)을 정하는 도메인별 문서·지식 거버넌스 커미티 체계를 도입"
+  },
+  {
+    "article_id": "cce16e5ecc4b8ef6",
+    "engineering_focus": "lodash의 레거시 방어 코드와 ESM 미지원으로 인한 트리쉐이킹 한계를 해결하기 위해, 브라우저 네이티브 함수를 활용하고 80% 이상 사용 사례에 최적화한 경량 유틸리티 라이브러리 es-toolkit을 만들어 주당 2천만 다운로드 규모의 오픈소스로 성장시킴"
+  },
+  {
+    "article_id": "d460341a4776cb17",
+    "engineering_focus": "상용 SDK 없이 자체 광고 시스템에 게임 UA 마케팅 표준인 플레이어블 광고(MRAID)를 직접 구현하며, 표준 API와 토스 전용 확장(엔드카드)을 별도 전역 객체로 분리하고 단일 최신 mraid.js 배포 전략을 계약 기반(공개 API 추가만 허용, 미지의 커맨드 무시) 프로세스로 안전하게 운영"
+  },
+  {
+    "article_id": "d71eb87f0bc15b86",
+    "engineering_focus": "Coding Agent가 긴 세션에서 팀 코딩 컨벤션을 지키지 못하는 Lost in the Middle 문제를, AGENTS.md 정적 문서 대신 코드 작성 직후 Hook과 Agent Loop 종료 시점의 git diff 전체 검사로 규칙 위반을 실시간 피드백하는 Stylepack 구조로 해결"
+  },
+  {
+    "article_id": "daaff09cd2334345",
+    "engineering_focus": "분석 결과가 실제 실행으로 이어지지 않는 문제를 해결하기 위해 정기 Metric Review와 Metric Owner 책임 체계를 운영해 제품·사업 조직의 의사결정을 지표 변화와 실행 과제로 연결했다."
+  },
+  {
+    "article_id": "e30cf2aea7bf99b5",
+    "engineering_focus": "여러 도메인이 공유하던 Oracle 결제 원장의 결합도와 확장 한계를 해결하기 위해 MySQL+JPA 독립 원장, INSERT-only 데이터 모델과 Kafka 이벤트 구독 구조를 만들고 비동기 이중 적재로 무중단 마이그레이션했다."
+  },
+  {
+    "article_id": "e33748d0bd6b0959",
+    "engineering_focus": "복잡한 세금환급 회귀 테스트를 빠른 배포 속도에 맞추기 위해 NestJS·Playwright 기반 Functional POM, Worker Threads 병렬 실행과 HTML·비디오·스크린샷·Slack 리포팅을 갖춘 E2E 자동화 시스템을 구축했다."
+  },
+  {
+    "article_id": "e8a7120bfd539e4f",
+    "engineering_focus": "서버별 정적 라우팅과 수작업 관리가 누적된 IDC 인프라를 OpenStack·AWS 하이브리드 클라우드로 재구성하고 AWS Roles Anywhere로 장기 Access Key 없이 양쪽 환경의 자원 접근 방식을 통합했다."
+  },
+  {
+    "article_id": "f82270fa6977082b",
+    "engineering_focus": "서비스 증가로 하락한 전사 푸시 CTR을 개선하기 위해 사용자별 불필요 푸시 디타게팅 정책을 2개월 ABC 테스트로 검증하고 CTR·AU·매출 가드레일을 확인한 뒤 단계적으로 전사 롤아웃했다."
+  },
+  {
+    "article_id": "fd707c368cc0b2c5",
+    "engineering_focus": "LLM이 사내 정보를 검색해도 최신성·충돌 여부를 판단하지 못하는 문제를, 원문 근거를 보존한 채 문서-코드 관계(supported_by/contradicted_by/mentions)와 사내 용어 별칭 후보를 사람 승인 기반으로 관리하는 신뢰 컨텍스트 계층(Topic)으로 해결해 trusted/disputed 등 상태와 근거를 함께 제공"
+  }
+]

@@ -1,0 +1,246 @@
+[
+  {
+    "article_id": "022253ebf0dd90d2",
+    "engineering_focus": "6개월간 직접 코드를 작성하지 않고 560개 이상의 PR을 병렬로 처리하기 위해, commit 훅과 PR 생성 Skill, 커스텀 Go AST 아키텍처 정적 분석, 서비스 의존성 지식 그래프 MCP 서버로 LLM의 반복 실수를 시스템적으로 차단한 AI Native 개발 환경 구축 경험"
+  },
+  {
+    "article_id": "026ef3526a0b92c7",
+    "engineering_focus": "istio-cni/ztunnel이 준비되기 전에 Pod가 스케줄되어 mesh에 불완전하게 편입되는 partially enrolled 문제를 분석하고, retry에만 의존하지 않기 위해 node startup taint와 untaint-controller(PILOT_ENABLE_NODE_UNTAINT_CONTROLLERS)로 Pod 스케줄 순서를 강제한 해결 사례"
+  },
+  {
+    "article_id": "03c24f1d4be5162a",
+    "engineering_focus": "실제 게시글 본문이 디자인팀 플레이샵(워크숍) 후기로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "059d0e0b54903aef",
+    "engineering_focus": "AI Native 레포 위에서도 사람이 여러 도구를 오가며 AI를 오케스트레이션해야 하는 병목을 줄이기 위해, 팀챗을 공용 인터페이스로 삼아 실행 harness와 세션 밖에 남는 메모리 계층을 얹어 보안 대응·배포 관측·코드 수정이 같은 스레드에서 이어지는 조직 전체 AI 실행 시스템(hollon-ai)을 구축한 사례"
+  },
+  {
+    "article_id": "0b6290932d145420",
+    "engineering_focus": "B2B SaaS의 대량 벌크 요청(벌크액션)을 처리하는 Worker 수를 Spike 트래픽에 맞춰 안정적으로 조절하기 위해 Per-Worker Queue Depth(PWQD)라는 상대적 부하 지표를 도출하고, Exponential Scale Up과 Time Decay 기반 보수적 Scale Down을 결합해 Oscillation 없는 동적 스케일링 알고리즘을 완성한 사례"
+  },
+  {
+    "article_id": "14159fadaee03b36",
+    "engineering_focus": "Istio Ambient mode의 HBONE 터널링과 traffic redirection이 실제로 Envoy의 internal listener, transport_socket_match, tunneling_config, iptables REDIRECT로 어떻게 구현되는지 Envoy config를 직접 추적해 해부한 사례"
+  },
+  {
+    "article_id": "17836ca7cc4860cd",
+    "engineering_focus": "채널톡 부트 기능을 마비시키는 User 테이블 쓰로틀링의 원인을 예측 불가능한 스파이크성 Badge 쓰기 트래픽과 GSI 백프레셔 두 가지로 분석하고, Badge를 별도 UserBadge 테이블로 분리하기로 결정한 뒤 16억 건 규모를 안전하게 옮기기 위해 DynamoDB Export/Import와 AWS Glue를 결합한 온라인 마이그레이션 파이프라인을 설계한 사례"
+  },
+  {
+    "article_id": "24d02d3e58b26831",
+    "engineering_focus": "AWS DynamoDB 설계 세션을 정리해 API 서버와 백엔드를 분리하는 분산 컴퓨팅 매니페스토, 셔플 샤딩 기반 셀 아키텍처로 장애 범위를 최소화하는 방식, 리퀘스트 라우터의 커넥션 풀·AZ 기반 가용성 설계를 소개한 기술 세션 정리 글"
+  },
+  {
+    "article_id": "29751e7437fb43bd",
+    "engineering_focus": "상용 TTS의 상담사향 프로소디 일관성 부족과 한국어 특화 발화 처리 한계를 풀기 위해, 오픈소스 모델에 한국어 continual pre-training을 하고 실제 상담사 16시간 음성으로 화자 일관성을 확보한 뒤 CER 기반 GRPO로 명료도를, 선호쌍 기반 Iterative DPO로 단조로운 발화를 개선한 자체 TTS(Channel-TTS) 개발 사례"
+  },
+  {
+    "article_id": "309f0c55753235f1",
+    "engineering_focus": "CLAUDE.md에 적은 아키텍처 규칙(모듈 간 의존 금지 등)을 AI가 자주 무시하는 문제를, DDD 기반 리팩토링(Saga 패턴, Public Service, alias.go 진입점)으로 코드 구조를 재정비하고 ~105K줄 규모의 커스텀 Go AST 아키텍처 테스트를 CI에 걸어 위반 시 자동 실패하도록 강제한 사례"
+  },
+  {
+    "article_id": "320b932a8ab1b5e5",
+    "engineering_focus": "제품 번역의 용어 일관성 문제를 Vector DB 기반 Semantic Search로 풀려다, 번역 키가 사전형 데이터라 청킹·임베딩과 맞지 않는다는 걸 확인하고 LLM이 키워드를 추출해 Tolgee API를 여러 번 호출하는 키워드 검색형 에이전트로 접근을 전환해 용어 재사용 정확도를 크게 높인 사례"
+  },
+  {
+    "article_id": "33808c9dff896a82",
+    "engineering_focus": "사내 AI 에이전트(채널랩스)의 컨텍스트 비용을 줄이기 위해 파일 본문을 DB 대신 S3+메타데이터로 분리하고 read_file/search_file 같은 범위 제한 lazy-loading 도구를 만들어, tool response를 사후 압축하는 대신 처음부터 작게 들어오게 설계한 사례"
+  },
+  {
+    "article_id": "40093360baa5299f",
+    "engineering_focus": "MSA 환경에서 AI 코딩 도구가 단일 레포만 보고 숨은 서비스 간 의존성을 놓치는 문제를, 코드 분석과 도메인 지식을 Neo4j 그래프(Service·APIEndpoint·DomainEntity 등 9개 노드 타입, CALLS_API 등 멀티홉 관계)로 구축하고 MCP 서버로 AI가 실시간 조회하게 만든 Channel Knowledge 시스템 구축 사례"
+  },
+  {
+    "article_id": "4e449e45411b4e35",
+    "engineering_focus": "커머스 연동 고객 행동 데이터(장바구니, 미사용 쿠폰 등)를 정교하게 타게팅하기 위해 PostgreSQL/Druid/BigQuery/StarRocks와 비교해 ClickHouse를 OLAP 시스템으로 도입하고, ReplacingMergeTree의 갱신 지연과 대규모 워크로드에서의 파일 스캔 한계를 Key-Value Store와 병행하는 하이브리드 아키텍처로 우회한 사례"
+  },
+  {
+    "article_id": "519e4cc571857a67",
+    "engineering_focus": "실제 게시글 본문이 사내 개발자 세션 문화를 외부 개발자와 나누기 위한 밋업 기획·운영 후기로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "58832fb0042aad14",
+    "engineering_focus": "개발자 우선순위에 밀려 방치되는 사소한 UI 버그를, 프로덕트 디자이너가 Codex와 Cursor Agent로 직접 수정 PR을 올리는 '가드닝' 워크플로우(Linear 티켓 컨텍스트 작성 → Plan 모드 → Agent 실행 → PR 리뷰 요청)로 해결한 비개발자의 바이브 코딩 실전 사례"
+  },
+  {
+    "article_id": "5b453441e082713e",
+    "engineering_focus": "고객 응대 AI 에이전트에 Ralph Loop·OpenClaw류의 무한 자율 루프 패턴을 그대로 쓸 수 없다고 판단해, 질문-답변용 Stateless Agent Loop와 다단계 액션(환불 등)을 위한 Stateful Task(TaskMemory, 노드별 재실행, 승인 대기)를 분리하고 maxTurns 같은 공통 종료 조건을 설계한 에이전틱 워크플로우 아키텍처 사례"
+  },
+  {
+    "article_id": "60e00307b4aa538c",
+    "engineering_focus": "실제 게시글 본문이 AI ENGINEER NIGHT 밋업 참가 신청 안내로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "62fe0d8e89c5ce8c",
+    "engineering_focus": "16억 8천만 레코드 User 테이블에서 Badge 필드만 분리하는 마이그레이션을, DynamoDB Export를 S3로 내려 AWS Glue ETL로 변환하고 DynamoDB Import로 새 테이블을 생성한 뒤 Dual Write와 TmpUserBadge 병합으로 온라인 전환한 실행 사례와 성능·비용 결과"
+  },
+  {
+    "article_id": "69df9a89b647010a",
+    "engineering_focus": "팀메신저에 올라온 버그 제보에서 담당 판단·멘션·Linear 티켓 생성까지의 반복 작업을 자동화하기 위해, Notion으로 팀 매핑을 관리하고 n8n으로 이벤트를 연결하며 LLM이 판단·문서화만 맡고 confidence 0.8 이상일 때만 Cursor Agent가 PR을 생성하도록 제한한 킬버그(Kill Bug) 워크플로우 구축 사례"
+  },
+  {
+    "article_id": "6a513b80cf1d79a2",
+    "engineering_focus": "실제 게시글 본문이 5년간 이어온 사내 개발자 세션(Dev Session) 문화를 소개하는 글로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "6d2b005fb9f279ef",
+    "engineering_focus": "실제 게시글 본문이 사내 개발자 세션(Dev Session) 문화가 생겨난 역사에 대한 회고로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "76e231d8e3bf4056",
+    "engineering_focus": "전화 상담에서 AI가 언제 답해야 할지 판단하는 문제를 풀기 위해 907개 발화를 말끝남/말하는중/맞장구 3종으로 라벨링하고 사후 정보를 활용한 자동 라벨러로 대량 데이터를 만든 뒤, 오디오 인코더 모델의 텍스트 생성 헤드를 분류 헤드로 교체해 100ms대 실시간 추론이 가능한 Turn Detection 모델을 학습하고 사내 주문 전화에 연결한 사례"
+  },
+  {
+    "article_id": "779aeac5547171d2",
+    "engineering_focus": "Istio Ambient mode 운영 중 마주친 507 Insufficient Storage(대용량 payload의 retry buffer limit 초과)와 istiod와의 xDS 연결 끊김을 탐지하기 어려운 문제를, Envoy retry buffer 한계 분석과 control_plane.connected_state 메트릭 기반 커스텀 readinessProbe로 대응한 트러블슈팅 사례"
+  },
+  {
+    "article_id": "7b4e5cda2b1d3d5b",
+    "engineering_focus": "고객사 ALF 도입 초기 세팅 전 단계인 상담 프로세스 정의를 자동화하기 위해 상담 데이터를 임베딩+클러스터링으로 재현 가능하게 분류하고 RFC 2119 키워드 기반 Agent SOP 문서로 AI 동작 규칙을 구조화해, 상담 흐름을 ALF의 7가지 대화 유형으로 자동 매핑하는 파이프라인을 만든 사례"
+  },
+  {
+    "article_id": "831bcec5f9a6db12",
+    "engineering_focus": "화상회의 배경 블러 기능이 저사양 기기에서 CPU 50~60%를 잡아먹던 문제를, MediaPipe 세그멘테이션 마스크를 CPU 픽셀 순회 대신 WebGL 프래그먼트 쉐이더로 병렬 처리하고 GPU 텍스처를 CPU로 복사하지 않고 직접 접근하도록 바꿔 CPU 사용률을 5~15%로 낮춘 사례"
+  },
+  {
+    "article_id": "843a615245abe9ac",
+    "engineering_focus": "AI 음성 상담(보이스 ALF) 도입을 가로막던 콜센터 통계 공백을 메우기 위해 실시간 모니터링·커스텀 리포트·엑셀 다운로드 세 경로별로 필요한 지표(응답률, 서비스레벨, 통화·후처리 시간 등)를 재정의하고 엣지 케이스를 개발자와 교차 검증한 지표 설계 사례"
+  },
+  {
+    "article_id": "8759bdc3be00844a",
+    "engineering_focus": "모니터링 스택의 안정성을 높이기 위해 Grafana Mimir에 Kafka 기반 ingest-storage 아키텍처를 도입하면서, ingester pod ordinal과 Kafka partition이 1:1로 고정되는 특수한 컨슈머 모델과 min_partition_owners_count 설정, zone-aware 3-zone 구성의 제약을 파악해 운영에 반영한 사례"
+  },
+  {
+    "article_id": "8b4f4c4ed9e7687b",
+    "engineering_focus": "코드를 모르는 브랜드 디자이너가 Claude·Midjourney·Cursor로 키비주얼 그래픽과 업무 성향 테스트 웹사이트를 직접 만들며, Firebase 연동 같은 막힌 지점은 동료 도움을 받고 raw image 태그·구체적 키워드로 AI 결과물을 원하는 방향으로 제어한 바이브 코딩 실전 사례"
+  },
+  {
+    "article_id": "8f8a94ff27768fd6",
+    "engineering_focus": "실제 게시글 본문이 오프라인/온라인 밋업 참가 신청 안내로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "8fff0851cc993ec9",
+    "engineering_focus": "채널톡 AI팀이 RAG 문서 구조 기반 청킹과 계층적 progressive disclosure 검색, BM25와 벡터 검색의 역할 분담, ReAct 기반 자체 상담 에이전트 구현, pass@1/pass@k 재현성 평가와 게이트를 둔 지식 반영 같은 실전 운영 노하우를 Q&A로 정리한 글"
+  },
+  {
+    "article_id": "92a5ba02f1eb3609",
+    "engineering_focus": "AI 에이전트가 코드를 직접 작성하는 환경에서 디자인 시스템 컴포넌트(ListItem)를 목적별(DropdownMenu, NavigationList 등)로 분리하고 BaseItem 공통화로 접근성·상호작용 규칙을 타입과 구조로 강제해, 프롬프트로 규칙을 설명하는 대신 규칙을 어길 수 없게 만든 리디자인 사례"
+  },
+  {
+    "article_id": "92d29ddf50ccf5aa",
+    "engineering_focus": "실제 게시글 본문이 대학생 대상 사내 해커톤(HACKY-TALKY) 행사 진행·수상 후기로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "94ff092cdaccf10b",
+    "engineering_focus": "AI 에이전트가 여러 작업을 병렬로 만들면서 CI 피드백 속도가 병목이 된 문제를, pgtestdb로 테스트 간 공유 상태를 제거하고 자동 생성 코드 커밋·diff 분리로 반복 계산을 줄이고, prepare 단계를 테스트 노드별 중복 없이 분리한 뒤 S3 폴링으로 대기 시간을 없애 36.6분을 20.9분대로 줄인 백엔드 서버 CI 개선 사례"
+  },
+  {
+    "article_id": "98ad60d061a18805",
+    "engineering_focus": "디자인 목업에 들어갈 더미 데이터를 매번 새로 만드는 비효율을, 비개발자 디자이너가 Notion DB에 데이터셋을 저장하고 Figma 플러그인으로 클릭 한 번에 적용하는 구조로 해결하며, CORS 문제를 Supabase Edge Function 프록시로, AI 데이터 생성 시 포맷 불일치를 필드별 명시적 제약으로 해결한 바이브 코딩 사례"
+  },
+  {
+    "article_id": "99581b9a1c820609",
+    "engineering_focus": "프로덕트 디자이너가 PRD 작성부터 Cursor 프로토타입 제작까지 AI로 처리해 이해관계자 논의 기간을 단축하고, AI가 제안한 분류 체계를 사용자 액션 기준으로 재정의하거나 커스텀 리포트의 목데이터를 Cursor로 현지화 생성하는 등 실무에 AI를 적용한 세 가지 사례"
+  },
+  {
+    "article_id": "a375b29449450009",
+    "engineering_focus": "AI가 생성한 미검증 코드를 프로덕션 서버에서 실행해야 하는 문제를 풀기 위해, 인증·권한·실행 환경 수명을 관리하는 Kernel 제어 계층과 실제 DB 접속 정보를 갖지 않는 샌드박스 실행 환경을 분리하고 세션 상태를 실행 환경 밖에 저장해 복구 가능하게 설계한 사례"
+  },
+  {
+    "article_id": "a58feddea5d52a86",
+    "engineering_focus": "실제 게시글 본문이 채널 엔지니어팀 코어밸류 1.0 발표 캠페인 행사 소개로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "b159516533a98c5d",
+    "engineering_focus": "가격이 크게 내려간 신규 LLM으로 상담 에이전트의 메인 모델을 교체할지 판단하기 위해 공개 벤치마크 대신 자체 워크로드 기반 벤치마크(5가지 능력 지표, 대표 케이스/재발방지 케이스 통과율, 비용·레이턴시)를 만들어 다각도로 평가하고 점진적 A/B 배포로 전환한 사례"
+  },
+  {
+    "article_id": "b924c93bc2e53c7b",
+    "engineering_focus": "실제 게시글 본문이 사내 개발자 세션(Dev Session) 운영 디테일과 발표 보상 체계에 대한 문화 회고로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "bb28d0e7e479be5b",
+    "engineering_focus": "SDK 형태 메신저의 boot/shutdown 인터페이스가 중첩 호출될 때 소켓 연결이 무한 실패하는 버그를, RxJS 기반 상태 관리·사이드 이펙트 구조로 전면 재설계해 mergeMap/switchMap 등 연산자로 비동기 흐름을 선언적으로 통제하고 구독 해제 책임을 명확히 해 메모리 누수까지 해결한 사례"
+  },
+  {
+    "article_id": "bb45dd56f034dd7a",
+    "engineering_focus": "대규모 오프라인 컨퍼런스의 연사 프로필 이미지 톤을 통일하기 위해 서로 다른 화질·톤의 사진 20장을 AI 이미지 보정(나노바나나)으로 일괄 처리하고, 랜딩페이지 히어로 비주얼은 미드저니로 초안을 잡은 뒤 사람이 디테일을 다듬는 방식으로 시간 효율을 높인 디자인 운영 사례"
+  },
+  {
+    "article_id": "c11c826ccb4e0433",
+    "engineering_focus": "workload 재시작 중 간헐적으로 발생하는 503 에러의 원인을, Envoy connection pool이 IP:Port 키로 stale connection을 재사용하고 ztunnel이 종료된 Pod의 connection을 graceful close하지 않는 조합으로 로그·pcap·소켓 분석을 통해 규명하고 waypoint reset retry로 해결한 사례"
+  },
+  {
+    "article_id": "c1a3e08bc865b507",
+    "engineering_focus": "상담 대화에 남는 주민번호·카드번호 등 개인정보를 저장 전에 자동 마스킹하기 위해 정규식 규칙 엔진을 만들고, 최대 17개 규칙이 겹칠 때 매칭 구간을 합쳐 가리는 방식과 re2j 정규식 엔진 교체로 ReDoS성 지연을 방지하고 메시지 길이 상한으로 비용을 통제한 사례"
+  },
+  {
+    "article_id": "c23a77fb59955e8d",
+    "engineering_focus": "RxSwift와 Swift Concurrency가 한 코드베이스에서 공존하는 과도기 코드의 안전성을 이해하기 위해, GCD 블록과 async/await 태스크의 작업 단위 차이(스레드 점유 vs await 지점에서 함수를 잘라 힙 컨텍스트로 옮기는 컴파일러 변환)를 바이너리 심볼과 swift_task_alloc/swift_task_switch 호출까지 뜯어본 사례"
+  },
+  {
+    "article_id": "c4c27d489f9a3e0a",
+    "engineering_focus": "ALF 상담 에이전트의 문서(PDF·엑셀·웹사이트) 전처리(파싱-청킹-임베딩) 파이프라인이 FastAPI background tasks 기반으로 불안정했던 문제를, Airflow·Temporal·Prefect과 비교해 에셋 중심 DAG 표현과 K8sRunLauncher 기반 파드별 리소스 격리를 제공하는 dagster로 재구성해 하루 1만 건 이상의 전처리를 안정적으로 처리하게 만든 사례"
+  },
+  {
+    "article_id": "c7f6f03d30b41b63",
+    "engineering_focus": "외부 벤치마크 점수가 ALF 성능 향상을 보장하지 않는다는 문제의식으로 자체 리트리벌 벤치마크를 구축하며, 실제 고객 쿼리에서 후보 문서를 뽑아 LLM이 cue sentence로 silver label을 만들고 사람이 보정한 데이터셋으로 Hit@k/Recall@k/nDCG@k를 측정해 hybrid search가 vector·BM25 단독보다 우수함을 검증한 사례"
+  },
+  {
+    "article_id": "c960197976ff0f44",
+    "engineering_focus": "실제 게시글 본문이 사내 개발자 세션(Dev Session) 문화를 정착시킨 운영 경험담으로만 구성되어 있어 추출 가능한 엔지니어링 내용이 없음"
+  },
+  {
+    "article_id": "cad35eadc7ced51b",
+    "engineering_focus": "비결정적 AI 상담 태스크를 수십 가지 시나리오로 자동 QA하기 위해 태스크 그래프에서 DFS로 경로를 뽑아 시나리오를 생성하고, 사용자 역할을 흉내내는 LLM과 봇을 대화시키며 외부 API 호출은 결정론적으로 주입한 기대값으로 대체하고 webhook 기반 이벤트로 폴링을 없앤 자동 QA 에이전트 개발 사례"
+  },
+  {
+    "article_id": "cc3fb30e1174b64d",
+    "engineering_focus": "AI-비즈니스 컨퍼런스 채널콘의 브랜드 경험을 6개월간 설계하며 AI로 시안을 빠르게 테스트하고 모객용 랜딩 페이지를 Framer로 개발팀 도움 없이 5일 만에 제작해 시간·소통 비용을 50% 이상 줄인 디자인 운영 사례"
+  },
+  {
+    "article_id": "d2644428ad6b1b71",
+    "engineering_focus": "AI가 실행을 담당하는 오퍼레이션 레이어가 되면서 디자이너의 역할이 안목(Taste)과 판단력(Judgement)으로 옮겨가야 한다고 보고, 팀 전체 AI 세팅을 디자인 팀 Repo + Claude Code CLI로 통합하고 디자인 시스템을 AI가 더 정확히 구현하도록 돕는 근간으로 재정의한 조직 차원의 AI 워크플로우 재설계 사례"
+  },
+  {
+    "article_id": "d36ef86b16167499",
+    "engineering_focus": "실시간 채팅 SaaS(Desk)의 렌더링 지연을 React DevTools Profiler가 보지 못하는 Redux saga·Worker postMessage 영역까지 포함해 Chrome DevTools flame chart로 추적하고, O(n²) 배열 순회를 Map 기반 O(1) 조회로 바꾸고 불필요한 소켓 이벤트를 dedup/filter/batch로 걸러 하루 만에 개선한 사례"
+  },
+  {
+    "article_id": "d9b89cbae2217c68",
+    "engineering_focus": "위지윅 에디터의 NodeView 전체 리렌더링으로 인한 입력 지연 문제를, Andrej Karpathy의 Auto Research(점수 오르면 keep, 안 오르면 revert하는 자율 실험 루프) 패턴을 적용해 50회 루프 중 5개 변경을 머지하고 INP·Long Task 등 실사용 벤치마크 지표를 설계해 해결한 성능 개선 사례"
+  },
+  {
+    "article_id": "ddee0874890209ed",
+    "engineering_focus": "Istio Ambient mode의 istio-cni/ztunnel 버전 업그레이드를 무중단으로 하기 위해 istio-cni는 in-place 업그레이드하되 ztunnel은 노드 단위 blue-green 방식으로 점진 drain하는 업그레이드 런북을 설계한 사례"
+  },
+  {
+    "article_id": "e3933c28d1508ec2",
+    "engineering_focus": "내부 백오피스 서비스의 1000만 건 이상 테이블 검색이 LOWER() 함수로 인덱스를 못 타 Full Table Scan이 발생하던 문제를, 사용자 인터뷰로 실제 조회 패턴(채널ID 필터 강제 가능)을 확인한 뒤 SearchRequest 추상화와 인덱스 히트를 보장하는 IndexedDAO 패턴을 도입해 8초 쿼리를 200ms대로 줄인 사례"
+  },
+  {
+    "article_id": "e56cec027f86766a",
+    "engineering_focus": "OpenAI 엔지니어를 초청한 사내 세션 내용을 정리해, 에이전틱 프로그래밍에서 위임·관찰·개입·검토 단계별 작업 구조와 AGENTS.md 기반 컨텍스트 제공, Skills·Plugin·MCP를 통한 정확도 향상, 기존 Claude Code 설정을 Codex로 마이그레이션하는 방법을 소개한 글"
+  },
+  {
+    "article_id": "f1283a64532bac5d",
+    "engineering_focus": "iOS26 Safari 주소창 UI 변경으로 SDK 형태 메신저 하단에 고객사 사이트가 노출되는 문제를, CSS만으로 해결이 불가능함을 확인한 뒤 고객사 사이트 height를 0으로 줄이는 방법의 스크롤 유실·주소창 문제를 겪고, 최종적으로 고객사 사이트 전체에 동적 커버를 씌우는 방식으로 스크롤 위치와 주소창 상태를 모두 보존한 사례"
+  },
+  {
+    "article_id": "f42494a07ccbe533",
+    "engineering_focus": "동적으로 변하는 참여자 수·화면 공유·디바이스 비율 조건에서 화면 표시 인원과 총 면적을 최대화하는 화상회의 레이아웃을, 그리드 조합 완전 탐색과 화면 공유를 별도 처리하는 재귀적 FlexNode 트리 구조로 설계하고 횡/종 배치를 시뮬레이션해 최적해를 선택하는 알고리즘을 구현한 사례"
+  },
+  {
+    "article_id": "fa28a8205c5730c0",
+    "engineering_focus": "채널톡 프로덕트 디자이너들이 마케팅 통계 UI를 만들 때 핵심 지표를 못 정한 고객군을 인터뷰로 검증하고, 프론트엔드 리디자인 시 Mom 테스트로 '메인 챗' 개념과 CTA 시인성 문제를 발견해 개선한 사용성 검증 프로세스를 소개하는 인터뷰"
+  },
+  {
+    "article_id": "fdb9b41b7b973e78",
+    "engineering_focus": "Linear 같은 오프라인 퍼스트 UX를 구현하기 위해 로컬 DB를 화면의 기준으로 삼고 서버 동기화는 뒤따르게 하는 사내 라이브러리 hearth를 WatermelonDB/RxDB 대신 직접 만들고, LWW 기반 충돌 해소와 낙관적 쓰기, 서버 커밋 기반 커서를 이용한 delta sync 설계까지 다룬 사례"
+  },
+  {
+    "article_id": "ff2fd8377845cdb7",
+    "engineering_focus": "채팅 API가 없는 외부 서비스의 이메일 문의를 채널톡 유저챗으로 연결하기 위해 메일 권한과 라우팅 경계를 App Store가 소유하고 도메인 로직은 연동 앱이 소유하는 Mail Relay Extension 구조를 설계하고, SNS-SQS-DLQ로 재시도 가능한 비동기 처리 파이프라인을 구축한 사례"
+  }
+]

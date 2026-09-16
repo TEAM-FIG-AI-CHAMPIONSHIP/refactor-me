@@ -1,0 +1,326 @@
+[
+  {
+    "article_id": "0167b0b61491b7f4",
+    "engineering_focus": "Agentic AI 최적화를 목표로 한 Kanana-2 언어모델의 Post-training 개발기로, Pre-training과 Post-training 사이에 Mid-training 단계를 추가하고 Tool Calling·Instruction Following 성능 강화에 초점을 맞춘 학습 레시피와 별도의 Thinking 모델 훈련 파이프라인을 설계."
+  },
+  {
+    "article_id": "02fac25b2824bd74",
+    "engineering_focus": "PO/PM 교육 과정(POPM)을 제품처럼 취급해 기수별 만족도·중요도 매트릭스로 기회점수를 계산하고, 이를 기능 우선순위처럼 해석해 세션 수를 8개→6개→5개로 줄이며 반복 개선한 교육 설계 과정."
+  },
+  {
+    "article_id": "03dd1108c6d3dd1a",
+    "engineering_focus": "AI 안전성·전략·모델링 전문가들이 참여한 패널톡으로, 명세와 설계는 범용 LLM으로 진행하고 확정된 명세만 코딩 에이전트(Cursor·Claude Code)로 넘기는 단계별 도구 선택 전략과 토큰 비용 관리 노하우를 공유."
+  },
+  {
+    "article_id": "05b06daf027448ef",
+    "engineering_focus": "AI와의 협업 개발 표준을 담은 '에이전틱 코딩 가이드북'을 6가지 핵심 원칙과 29가지 실천법(A~F 섹션)으로 구조화하고, Cursor Rule·Claude Memory 같은 도구별 설정 파일과 우수 프롬프트를 중앙 저장소에서 공유하는 표준 룰셋 시스템을 구축."
+  },
+  {
+    "article_id": "05c9b8debf75e5c5",
+    "engineering_focus": "100여 명의 개발자가 참여한 AI 마일리지 프로그램 시범 운영을 통해, 연차·직군별로 AI 도구 의존도와 활용 수준(학습 가속기 vs 전략적 파트너)이 다르게 나타나는 패턴과 AI 생성 코드의 검토 부담 증가 등 실제 워크플로 개선 효과를 검증한 실험 결과."
+  },
+  {
+    "article_id": "05df38a7bc30f8bd",
+    "engineering_focus": "카카오의 모니터링 솔루션 매트릭스(MATRIX)에 LLM 기반 역할(Role) 시스템과, 외부 LLM 호출 전 DB 접속 정보 등 민감 데이터를 무작위 토큰으로 치환·역매핑하는 보안 처리를 도입하고, 에러·성능 정보를 MCP 서버로 노출해 코드 튜닝 에이전트가 야간에 PR을 자동 생성하는 구조를 설계."
+  },
+  {
+    "article_id": "07767841f45d763a",
+    "engineering_focus": "부산광역시·4대 과학기술원과 협력해 비수도권 AI 인재 양성과 창업을 지원하는 카카오 AI 돛 Summit 26 개최를 알리는 행사 안내."
+  },
+  {
+    "article_id": "09310fac6df04c7b",
+    "engineering_focus": "장문 텍스트에 교묘히 숨겨진 스팸을 잡기 위해 80억 파라미터 모델을 지시문 튜닝해 실시간 이진 분류와 JSON 기반 설명(요약·키워드·규제사유) 두 형식을 하나의 모델로 처리하도록 만들고, 데이터 불균형 해소를 위한 증강 전략 비교와 토큰 길이 최적화로 모니터링 소요 시간을 20% 이상 단축한 사례."
+  },
+  {
+    "article_id": "11ae5396ab547107",
+    "engineering_focus": "오픈소스 라이선스 관리 시스템 올리브(OLIVE)에서 수동으로 처리하던 미매핑 오픈소스 항목을 AI 에이전트가 처리해 수동 개입을 평균 95% 줄이고, LLM으로 미검토 라이선스 1,350여 건의 법적 의무사항을 분석해 리뷰 시간을 60분에서 10분으로 단축한 사례."
+  },
+  {
+    "article_id": "15d5cd7aeeeeeda7",
+    "engineering_focus": "신입 개발자 온보딩에서 물리적 FK 대신 애플리케이션 레벨에서 무결성을 책임지는 운영 모델과 소프트 딜리트 전략, GIN/GiST 등 인덱스 구조 선택 기준을 익히고, RAG를 통해 할루시네이션을 구조적으로 통제하는 접근을 배운 DB·보안·AI 회고."
+  },
+  {
+    "article_id": "1d60a50e125e4117",
+    "engineering_focus": "MySQL의 DATETIME·TIMESTAMP 데이터 타입이 정수부/소수부(Fractional Seconds)를 나눠 바이너리로 패킹해 저장하는 내부 구조와, 타임존 반영 여부 차이에 따른 저장 범위·용도 선택 기준을 분석."
+  },
+  {
+    "article_id": "251815f8d13a9033",
+    "engineering_focus": "카카오 기술 컨퍼런스 첫째 날 세션 프리뷰로, Kanana SLM 개발 노하우, Agentic Search를 위한 검색 모델링, VLM 프롬프트 어택 벤치마크(FENCE), 음성 코덱 LM-SPT 개발, 잠재 공간 압축 기반 고효율 비디오 생성 등 AI 모델·보안 관련 세션을 소개."
+  },
+  {
+    "article_id": "251a2bfccb10620c",
+    "engineering_focus": "카카오 AI 인재상을 서비스개발·생산성강화·방향성수립 3축으로 정의하고, Basic/Advanced/Intensive 등 수준별 핸즈온 교육 과정을 사내 AI 플랫폼과 연동해 설계한 전사 AI 역량 강화 교육 체계."
+  },
+  {
+    "article_id": "26976fec799a757d",
+    "engineering_focus": "카카오테크 부트캠프와 삼성 SSAFY 교육생들이 팀을 이뤄 해양 안전, 민원 접수·처리 등 실제 사회문제를 AI 기반 서비스 프로토타입으로 구현한 해커톤 결과 공유."
+  },
+  {
+    "article_id": "29fe17bdaed75bc7",
+    "engineering_focus": "텍스트-이미지 검색을 위한 멀티모달 임베딩 모델 Kanana-v-embedding 개발에서, 정답과의 유사도 임계값을 기준으로 적절한 난이도의 샘플만 골라내는 Positive-aware Hard Negative Mining 기법과 한국어 특화 데이터셋 KoEmbed를 구축한 과정."
+  },
+  {
+    "article_id": "2a6e39f79447d00e",
+    "engineering_focus": "순환 복잡도·인지 복잡도 같은 정량 지표로 코드 위험도를 예측하는 AI 정적 분석에서, 커밋 메시지의 'fix' 키워드 노이즈를 Jira 버그 레이블과 연동해 정제한 버그 이력 데이터로 예측 모델을 학습시키고, 스키마 기반 정적 분석과 AI 의미 분석을 결합한 하이브리드 구성 오류 탐지 전략을 제시."
+  },
+  {
+    "article_id": "2d6f4a0c9f5d6cac",
+    "engineering_focus": "PostgreSQL to ES CDC 파이프라인 운영 중 Debezium이 변경 없는 테이블에서 LSN 피드백을 보내지 않아 WAL이 쌓여 Disk Full이 발생하는 문제를 heartbeat 설정과 커스텀 스냅샷 쿼리(SnapshotQuery SPI)로 해결하고, ES Sink Connector의 버전 충돌 원인을 디버그 로그 레벨 전환으로 추적한 트러블슈팅기."
+  },
+  {
+    "article_id": "39e2b1f32c094f4d",
+    "engineering_focus": "비개발자가 AI 에이전트로 개인 업무 도구를 만들며 구글 스프레드시트를 경량 공유 데이터 저장소로 활용하고, 웹훅 연동 시 토큰을 코드에서 분리해 환경변수로 관리하는 보안 습관을 들이고, GA MCP와 skill 조합으로 월간 리포트 자동화를 구축한 경험기."
+  },
+  {
+    "article_id": "3a7d30b51ecfe51f",
+    "engineering_focus": "SDLC 전 과정에 AI를 통합하는 '에이전트 기반 리엔지니어링' 로드맵을, 코드 생성 가속화(1단계)→기획·리뷰까지 확장(2단계)→CI/CD 등 기존 개발 생태계와의 시스템 통합(3단계) 3단계로 구조화해 소개한 사례집 목차."
+  },
+  {
+    "article_id": "40ef27613cb7553d",
+    "engineering_focus": "비개발자도 참여하는 1시간 해커톤에서, ChatGPT로 PRD와 MVP 범위를 정리한 뒤 v0로 화면 단위를 잘게 나눠 요청하며 Next.js 웹앱을 생성·Vercel에 배포하는 바이브 코딩 워크플로를 정리."
+  },
+  {
+    "article_id": "43d1d23889b1b975",
+    "engineering_focus": "카카오 그룹사 기술 교류 행사 Krew Day의 FE 세션에서 공유된, AI 코딩 도구가 강타입 언어에서 더 안정적인 품질을 낸다는 관찰과 플래닝 중심 프롬프트 전략, 컨텍스트 소실 시 대화를 재시작하는 우회법 등 실무 노하우를 정리한 현장 스케치."
+  },
+  {
+    "article_id": "496e5d004ac1acec",
+    "engineering_focus": "카카오 x 한국정보과학회가 공동 주최하는 AI 에이전트 경진대회 개최 공지로, playMCP 등록이나 Kanana 모델 활용 시 가산점을 부여하는 조건을 안내."
+  },
+  {
+    "article_id": "49815eb68f3ef91a",
+    "engineering_focus": "예약 관리 캘린더에서 겹치는 예약 블록들을 빈 공간 없이 배치하기 위해 예약 건들을 그래프로 모델링하고 DFS로 깊이·최대거리를 계산해 위치를 정한 뒤, 남은 공간을 탐색해 연결된 블록을 확장하는 타임블록 UI 배치 알고리즘을 직접 설계한 프런트엔드 개발기."
+  },
+  {
+    "article_id": "4a9fe781b917f150",
+    "engineering_focus": "카카오 기술 컨퍼런스 둘째 날 세션 프리뷰로, FinOps 비용 가시화, LLM 기반 데이터센터 냉방 제어, CDC 기반 검색 색인 전환 검증, RAG를 활용한 장애 지식 검색, GPU 추론 처리량 최적화 등 인프라·안정성·AI-DLC 영역의 다양한 엔지니어링 세션을 소개."
+  },
+  {
+    "article_id": "4ab16da1b155377c",
+    "engineering_focus": "스팸 텍스트 라벨링 평가셋을 분석하며 매번 오래 걸리던 시각화·보고서 작성을, Claude Code에 데이터와 원하는 그래프 스타일을 대화식으로 지시해 인터랙티브 대시보드를 즉시 생성하고 데이터 갱신 시 리포트를 자동 재생성하도록 만든 바이브코딩 사례."
+  },
+  {
+    "article_id": "4c8c5baf61c7e945",
+    "engineering_focus": "사용자가 지시한 속도·스타일대로 말하는 음성을 생성하기 위해 저프레임레이트 음성 토크나이저 LM-SPT를 개발하고, 화자·문장 내용은 고정한 채 발화 스타일만 다른 쌍으로 보상모델을 학습하는 Counterfactual Preference Alignment(RLHF 기반)를 Kanana-o에 적용한 개발기."
+  },
+  {
+    "article_id": "4f2753bca7b9d680",
+    "engineering_focus": "FE 개발자들이 2년간 바닐라 자바스크립트 스터디로 기본기를 다진 경험을 공유하며, AI가 코드를 생성하는 시대일수록 언어의 근본 동작 원리를 이해해야 AI 산출물을 검증·평가할 수 있다는 논지를 전개한 패널 토크."
+  },
+  {
+    "article_id": "504aeb58b95d8acb",
+    "engineering_focus": "2주라는 촉박한 일정 안에 경진대회 시스템을 AI 프로토타이핑과 PoC 중심 애자일로 개발하며, 백엔드 개발자가 AI로 React 화면까지 만들고 사람이 로직을 검증·문서화하는 방식으로 AI 생성 코드의 유지보수성을 확보한 개발 회고."
+  },
+  {
+    "article_id": "541bae305a3f90e9",
+    "engineering_focus": "추론/비추론 응답이 한 모델에 공존하는 하이브리드 멀티모달 모델 Kanana-v-4b-hybrid 개발에서, 한국어 답변의 의미론적 동치를 판정하는 검증기를 설계하고, 온라인 강화학습 시 vLLM 추론 엔진과 FSDP 학습 엔진 간 토큰 확률 분포 불일치를 Truncated Importance Sampling(TIS)으로 보정한 사례."
+  },
+  {
+    "article_id": "57a1c50900666df8",
+    "engineering_focus": "Kanana-1.5-o-9.8b 옴니 모델을 API로 제공하는 클로즈드 베타 테스트(CBT) 공지로, 텍스트·이미지·오디오를 통합 처리하고 감정 표현이 반영된 자연스러운 한국어 발화 생성 기능을 소개."
+  },
+  {
+    "article_id": "5f148222e8a29941",
+    "engineering_focus": "Agentic AI 구현에 최적화된 언어모델 Kanana-2를 오픈소스로 공개하며, MLA(Multi-head Latent Attention)와 MoE 아키텍처 도입으로 메모리 사용량을 줄여 Long Context·대규모 동시 요청 처리량을 높이고 Multi-turn Tool Calling 성능을 기존 대비 3배 이상 개선."
+  },
+  {
+    "article_id": "63abf166800ded06",
+    "engineering_focus": "규칙 기반 필터가 단어 변형만으로 쉽게 우회되는 문제를 해결하기 위해 LLM 기반 AI 가드레일 Kanana Safeguard 시리즈를 자체 개발해 사용자 입력과 AI 출력을 모두 검사하고, 한국어 특화 데이터를 직접 구축하며 난이도별(Pass Required~Challenge) 평가셋으로 성능을 검증."
+  },
+  {
+    "article_id": "63d5e43a022b576d",
+    "engineering_focus": "VLM Kanana-V의 기능 확장을 위해 테라바이트급 Interleaved 한국어 데이터셋을 정제하고, 자체 구축한 한국어 PDF 벤치마크(KoPDFBench)로 문서 이해 능력을 끌어올렸으며, 다중 이미지·Long-Context 학습 최적화와 GUI Grounding 기반 Computer Use Agent 기술까지 다룬 개발기."
+  },
+  {
+    "article_id": "653b11f219ad7340",
+    "engineering_focus": "카카오의 MCP 기반 개방형 플랫폼 PlayMCP를 무대로 한 개발 공모전 MCP Player 10의 결과 공유로, RAG와 Vision AI를 결합한 게임 정보 에이전트 등 수상작들의 MCP 서버 구현 사례를 소개."
+  },
+  {
+    "article_id": "669439d6dde53748",
+    "engineering_focus": "실제 필요한 기능이 전체의 20%도 안 되는 MLflow 대신, Claude와의 아이디어 검증 후 Cursor·Claude Code로 SQLite+Flask 기반 경량 실험 관리 도구를 직접 설계해 개발 시간을 약 70% 단축하고 프론트엔드 경험 없이도 React/Next.js UI까지 구현한 사례."
+  },
+  {
+    "article_id": "68fcb0446a4066b1",
+    "engineering_focus": "카카오테크의 AI 도구 도입 실험 결과(개발 시간 단축 98%, 품질 향상 89% 체감)를 학계에 공유하며 AI 네이티브 전환이 기술 도입을 넘어 일하는 방식과 조직문화를 함께 바꾸는 여정이라는 메시지를 전달한 학술대회 발표."
+  },
+  {
+    "article_id": "6d94e8fcd1cc4eac",
+    "engineering_focus": "10K 해커톤에서 48시간 만에 250명 규모의 AI 심사 시스템을 구축하며 Gemini로 회의록 기반 기획서를, v0로 대화형 UI 프로토타입을, Claude Code로 API 명세와 풀스택 코드를 생성했고, 코드베이스가 커지자 AI가 기존 코드 컨텍스트를 놓쳐 중복 코드를 생성하는 문제를 상세한 지시로 완화한 사례."
+  },
+  {
+    "article_id": "72ee1caf988ab3b7",
+    "engineering_focus": "메소드 시그니처와 제어 흐름을 분석해 경계값·예외 케이스를 포함한 JUnit 테스트를 LLM이 자동 생성하고, 실패 로그를 재분석해 생성된 테스트를 스스로 수정하는 루프를 구축했으며, 코드 변경 감지부터 여러 품질 에이전트가 협업하는 에이전틱 워크플로로 Jira·카카오워크·카카오릴리즈와 연동한 자동화 파이프라인을 설계."
+  },
+  {
+    "article_id": "7713e7a014117e21",
+    "engineering_focus": "Kanana-o의 발화 표현력을 개선하기 위해 DPO 학습을 적용하고, 감정·음색별 표현력 변화를 모델 기반(Gemini) 자동 평가와 사람 평가 간 상관관계(Pearson 0.577 vs 사람 간 0.688)로 검증했으며 화자 유사도(ERes2Net-v2)까지 정량 측정한 과정."
+  },
+  {
+    "article_id": "80c858fd844ac019",
+    "engineering_focus": "Kanana-2 대규모 MoE(전문가 혼합, 32B 총파라미터/3B 활성화) 언어모델을 안정적으로 학습시키기 위해 FP8 학습 인프라 최적화, MuonClip, MoE+Muon 조합에서의 MuP 기반 Learning Rate Hyperparameter Transfer 등을 적용해 155B 규모까지 안정적인 훈련을 달성한 Pre-training 의사결정 정리."
+  },
+  {
+    "article_id": "81e2e99f3786b957",
+    "engineering_focus": "5년 된 React·Webpack 기반 서비스에서 React 19 업그레이드로 Webpack·Storybook 간 의존성 충돌이 발생하자, 설정 복잡도·호환성·생태계 활성도를 기준으로 Vite로 빌드 도구를 전환해 초기 컴파일 시간을 약 30배 단축한 마이그레이션 경험."
+  },
+  {
+    "article_id": "84d8d77e855f7fb5",
+    "engineering_focus": "사내 행사 'AI Beer Chat Day'를 기획부터 웹사이트 제작(Claude Code, GPT-4o), 홍보 영상(Veo3), 현장 추첨 앱(Flowith, 10분 제작)까지 여러 AI 모델을 단계별로 조합해 전 과정을 AI 에이전트와 함께 운영한 사례."
+  },
+  {
+    "article_id": "85a445dae8813132",
+    "engineering_focus": "비동기로 분리된 컴포넌트(API 서버-Report 서버) 간 상태 갱신 시점이 어긋나며 발생한 SMS 전송 리포트 유실(Dual Write) 문제를, 읽기/쓰기 트랜잭션 격리가 실제로 필요한지 재검토하고 Single Writer Principle로 쓰기를 직렬화해 경쟁 조건 자체를 제거하는 아키텍처로 전환한 사례."
+  },
+  {
+    "article_id": "890aa99bbe91bdfa",
+    "engineering_focus": "모바일 환경의 바이너리·메모리 제약을 만족하는 경량 형태소 분석기를 만들기 위해 Viterbi 알고리즘으로 형태소 확률을 계산하고, LOUDS 비트 시퀀스로 트라이를 포인터 없이 표현했으며, select0 연산을 비트 단위로 최적화해 처리 속도를 약 17% 단축한 개발기."
+  },
+  {
+    "article_id": "8918c21fb0889b0f",
+    "engineering_focus": "API 스펙 변경마다 반복되는 테스트 코드 유지보수 부담을 줄이기 위해, 자연어 프롬프트와 실제 요청·응답 예시를 LLM에 결합해 API 검증 코드를 자동 생성하고 스펙 변경 시 기존 테스트를 자동 패치하는 TestLAB AI의 동작 흐름을 설계."
+  },
+  {
+    "article_id": "89529b0429a4cac6",
+    "engineering_focus": "GitHub Copilot 자동완성에서 에이전틱 코딩 도구로 이어진 AI 에디터 발전 과정을 정리하며, Copilot 도입 시 코드 작성 시간 11%·웹 검색 시간 12% 감소라는 정량 연구 결과와 스택오버플로우 트래픽 급감을 근거로 개발 방식 자체의 변화를 짚은 글."
+  },
+  {
+    "article_id": "8cc59976dbf84e53",
+    "engineering_focus": "AI 윤리 원칙과 리스크 관리 프레임워크(카카오 ASI)를 4단계 생명주기·7개 항목 체크리스트로 구성하고, 공정성 지표(Fairness Metrics)와 반사실적 설명(Counterfactual Explanations) 등 XAI 기법으로 편향성을 검증·교정하는 거버넌스 체계를 정리."
+  },
+  {
+    "article_id": "95c6052d18505cd0",
+    "engineering_focus": "카카오 신입 공채 코딩테스트 1차 문제 해설로, 문자열 구간 중복 판정, 그래프 탐색(DFS/BFS) 기반 감염 시뮬레이션, BFS로 연쇄 이동을 처리하는 격자 시뮬레이션, Union-Find와 간선 가중치 정렬을 이용한 최고 속도 판별 알고리즘 등의 풀이를 정리."
+  },
+  {
+    "article_id": "9b0a70ad158e5240",
+    "engineering_focus": "MongoDB 8.0 업그레이드를 DBA 관점에서 검토하며, 기존 cursor.hint()와 Index Filter의 한계를 극복하는 Query Shape·Query Setting 기능과 샤드 클러스터에서의 _id/샤드키 설계 권장사항 등 주요 개선점을 정리."
+  },
+  {
+    "article_id": "9c0342ae9b8adc3a",
+    "engineering_focus": "카카오 CTO 키노트에서 소개된 AI 네이티브 전환 사례로, Vibe Coding으로 개발자 1인이 일주일 만에 풀스택 프로토타입을 완성하고 오픈소스 검증 시스템 Olive에 AI 도구를 적용해 생산성을 50~100% 끌어올린 실험 결과와, SDLC 전반에 AI 에이전트 역할을 확대하는 방향을 정리."
+  },
+  {
+    "article_id": "9ed173a7ced34714",
+    "engineering_focus": "AI 리팩토링에서 구조가 흔들리지 않도록, 테스트 없는 레거시는 먼저 테스트 코드를 작성해 안전망을 만들고, AI에게 작은 단위로 승인 게이트를 두어 반복 요청하는 '사람이 주도하는 개발(HDD)' 원칙과 프롬프트 설계를 제시."
+  },
+  {
+    "article_id": "9ff35bdc34b5ac10",
+    "engineering_focus": "PO/PM 대상 교육(POPM)에서 배운 문제 정의-가설-지표-검증-회고 루틴을, 참가 팀들이 실제 릴리스 후 지표 기반 회고와 백로그 우선순위 결정 프로세스에 적용해본 결과를 정리한 회고."
+  },
+  {
+    "article_id": "a0fc343f94266ebb",
+    "engineering_focus": "AI 에이전트 경진대회 FAQ로, RAG와 구분되는 에이전트의 행동 수행 특성과 오케스트레이션·상태 관리·재시도 등 아키텍처 구성 요소, 다중 에이전트 협업 프레임워크(LangChain·AutoGen·CrewAI), Kanana 모델을 추론 두뇌로 쓰고 playMCP에 도구를 등록하는 가산점 조건을 안내."
+  },
+  {
+    "article_id": "a55bd21a46034827",
+    "engineering_focus": "배포 전 코드 변경이 과거 장애 패턴과 닮았는지 판정하는 배포 리스크 감지 에이전트 KRIS를 만들며 장애일지와 장애 유발 코드를 RAG로 구성했고, 목적별로 잘게 청킹하는 방식보다 LLM이 원문을 위키로 합성하는 llm-wiki 방식이 검색 정확도가 더 높았다는 실험 결과를 얻은 개발기."
+  },
+  {
+    "article_id": "aa192f8b9a4b7563",
+    "engineering_focus": "카카오 파운데이션 모델 카나나가 유사 크기의 글로벌 모델(23T 토큰) 대비 절반 수준인 11T 토큰만으로 준하는 성능을 달성한 데이터 정제 전략과, 온디바이스 상황 이해 에이전트 및 자체 오케스트레이션 벤치마크 방향을 학계 석학들과 논의한 세미나 스케치."
+  },
+  {
+    "article_id": "ae1df0fb24c9e059",
+    "engineering_focus": "element ID 변경이나 팝업 등으로 쉽게 깨지는 기존 Appium 스크립트 자동화의 한계를 넘기 위해, 접근성 API와 스크린샷·OCR로 화면을 인식하고 LLM이 다음 행동을 판단해 실행하는 인식-결정-실행 루프의 QA 에이전트를 구축하고, APK 정적분석(상향식)과 RAG 기반 도메인 지식(하향식)을 결합해 테스트 시나리오를 자동 생성하는 방향을 제시."
+  },
+  {
+    "article_id": "b286a66f4111ca8d",
+    "engineering_focus": "PR 기반 코드 리뷰가 평균 수 시간 지연되고 리뷰 기준이 사람마다 달라 SQL 인젝션 같은 결함을 놓치는 문제를, 커밋 즉시 정적 분석과 LLM 리뷰를 실행해 인라인 코멘트로 제공하고 순환 복잡도 등 정량 지표로 품질을 리포트하는 실시간 AI 코드 리뷰 체계로 해결하려는 접근을 정리."
+  },
+  {
+    "article_id": "b4a0736a84633543",
+    "engineering_focus": "10년 넘게 유지보수되지 않은 Perl 기반 MHA를 대체하기 위해 Raft 합의 알고리즘 기반 Orchestrator로 MySQL 고가용성 표준을 전환하고, 카카오 DBaaS 연동 솔루션 Protego를 자체 개발했으며 slave_net_timeout 값 조정으로 네트워크 장애 시 페일오버 시간을 5~10초로 단축."
+  },
+  {
+    "article_id": "b4d12691e0e646f9",
+    "engineering_focus": "AI 활용 역량을 측정하는 'AI TOP 100' 문제를 단일 정답이 아닌 난이도 사다리(진입 문항-힌트 문항-킬러 문항) 구조로 설계하고, API 문제를 앞쪽에 배치해 참가자가 풀이-제출-피드백 검증까지 이어지는 자동화 파이프라인을 구축하도록 유도한 출제 설계 과정."
+  },
+  {
+    "article_id": "b837bd6cf24c941c",
+    "engineering_focus": "카카오 공동체 7개사 CTO들이 엔터테인먼트 도메인 특화 트랜스포머 파인튜닝, 온프레미스 모델 기반 AI 이체 서비스 등 각 산업 규제·도메인 제약 속에서 AI를 적용한 경험과, AI 시대 개발자에게 요구되는 아키텍처 설계·문제 정의 역량을 논의한 패널 토크."
+  },
+  {
+    "article_id": "b87b3d46a51ad94f",
+    "engineering_focus": "카카오의 연례 개발자 컨퍼런스 if(kakao)26 개최를 알리는 보도자료로, AI 방향성·거버넌스·안정성과 인프라·AI-DLC 등을 주제로 한 50여개 기술 세션 구성과 일정을 소개."
+  },
+  {
+    "article_id": "b98ebb974d73fafa",
+    "engineering_focus": "온디바이스 환경을 겨냥한 경량 SLM Kanana-2 시리즈 개발에서, Cascade Pruning & Distillation과 Staged SFT로 Tool Call 학습 중 발생하는 Catastrophic Forgetting을 완화하고, 도메인별 Parallel-RL 후 Model Merging으로 성능을 확보한 과정을 정리."
+  },
+  {
+    "article_id": "bd4eab33c640d25c",
+    "engineering_focus": "수동 검토 부담을 줄이기 위한 유해 이미지 분류 시스템을, 유사 이미지 KNN 검색으로 반복 이미지를 먼저 걸러내고 CNN 앙상블에서 EfficientNet으로 발전시켰으며, 위원회 기반 질의 대신 엔트로피 샘플링 액티브러닝으로 리소스 효율과 처리 속도의 균형을 찾고 인지부하 이론에 기반해 라벨링 UI를 재설계한 구축기."
+  },
+  {
+    "article_id": "bd88740142382818",
+    "engineering_focus": "카카오의 공격 표면 관리(ASM) 도구 YEYE에서 대규모 자산 스캔 시 발생한 네트워크 대역폭 병목을 퍼블릭 클라우드 병행 운영으로 해소하고, 대상을 단위별로 분리한 병렬 스캔 구조와 CVE 검토·요약을 돕는 AI 어시스턴트 '예냥이'를 결합해 운영한 사례."
+  },
+  {
+    "article_id": "c19b3c77f1507069",
+    "engineering_focus": "실시간 음성 대화 서비스를 위해 Thinker-Talker-VoiceBox 3단 파이프라인으로 구성된 Kanana-O를, 범용 멀티모달 서빙 프레임워크 대신 자체 서버(Kanana-Omni Server)로 구현하며 vLLM의 continuous batching에 비동기 fire-and-forget 방식으로 요청을 밀어넣고 FastAPI를 workers=1+async로 운영해 GPU 메모리를 컴포넌트별로 정밀 분배한 서빙 최적화기."
+  },
+  {
+    "article_id": "c45a0acd3f77e596",
+    "engineering_focus": "카나나 모델군의 Agentic AI 진화 방향을 소개하며, MLA(Multi-head Latent Attention)와 MoE를 적용해 추론 처리량을 높인 Kanana-2와, Kanana-v(비전)·Kanana-a(음성) 서브모델을 결합해 만든 Any-to-Any 옴니모델 Kanana-o의 개발 접근을 정리."
+  },
+  {
+    "article_id": "c92b1ade4d90fb8b",
+    "engineering_focus": "카카오 신입 공채 코딩테스트 2차 문제 해설로, 비트마스크 완전탐색과 다이나믹 프로그래밍, 단조 deque를 이용한 2차원 슬라이딩 윈도우 최솟값 계산(O(mn)), 백트래킹 기반 격자 경로 탐색 등의 알고리즘 풀이를 정리."
+  },
+  {
+    "article_id": "cbde7c31ac0afec8",
+    "engineering_focus": "신입 서버 개발자 온보딩에서 TDD로 로또 번호 생성기를 구현하며 의존성 주입(인터페이스 분리)으로 테스트 가능한 구조를 설계하고, 레거시 리팩터링 시 AI에게 맡기는 변경 범위를 작게 쪼개 검증 가능하게 만든 과정을 정리한 회고."
+  },
+  {
+    "article_id": "ce8f6a41c916873a",
+    "engineering_focus": "사용자가 지시한 속도·스타일대로 말하는 음성을 생성하기 위해 저프레임레이트 음성 토크나이저 LM-SPT를 개발하고, 화자·문장 내용은 고정한 채 발화 스타일만 다른 쌍으로 보상모델을 학습하는 Counterfactual Preference Alignment(RLHF 기반)를 Kanana-o에 적용한 개발기."
+  },
+  {
+    "article_id": "d052aae08912fdef",
+    "engineering_focus": "AI 인프라 패널 대담으로, GPU를 컨테이너 기반으로 오케스트레이션하는 백엔드.AI가 PTX·컴퓨트 캐퍼빌리티 차이로 인한 GPU 비결정성 문제까지 제어하는 방식과, 구글 검색 결과를 LLM이 재구성해 답하는 AI Overviews 아키텍처, 명세 확정 후 코딩 에이전트로 넘기는 스펙 기반 개발 방식을 논의."
+  },
+  {
+    "article_id": "d25f29fbbb6699fc",
+    "engineering_focus": "PostgreSQL 데이터를 ES에 동기화하던 복잡한 배치+RabbitMQ 파이프라인을, Debezium과 ByLogicalTableRouter로 여러 테이블의 CDC 이벤트를 단일 토픽으로 라우팅하는 Kafka Connect 기반 파이프라인으로 대체해 장애 지점을 줄이고 인덱싱 속도를 47% 개선한 구성기."
+  },
+  {
+    "article_id": "db540de4aa6a1779",
+    "engineering_focus": "카카오톡 메시징 서버의 상시 스트레스 테스트 환경(Locust 기반 부하 생성, 실 운영 스펙 서버)에서 endpoint 지표부터 JVM·객체 레벨까지 레이어별로 원인을 좁혀가며, AI에게 반복 작업을 맡기되 성공/검증 기준을 명확히 설계하지 않으면 캐시된 이미지로 잘못된 성능 비교를 하는 등의 오류가 생긴다는 것을 확인한 사례."
+  },
+  {
+    "article_id": "dc56451ceb1d4ee8",
+    "engineering_focus": "반복적인 Hadoop 기반 추천 지표 분석을 AI 에이전트로 대체하기 위해 AGENTS.md로 분석 맥락(테이블·지표 정의)을 문서화하고, MLflow 기반 E2E 파이프라인으로 에이전트를 헤드리스 실행한 뒤 LLM Judge가 툴콜·실행 트레이스까지 검증하는 회귀 테스트 체계를 구축한 사례."
+  },
+  {
+    "article_id": "df1f396a0b7aaab4",
+    "engineering_focus": "문맥을 이해하지 못하는 룰-베이스 필터링의 한계와 인간 운영자만으로는 감당할 수 없는 콘텐츠 규모 문제를 짚으며, AI가 1차 분류·이상 탐지를 맡고 사람이 애매한 판단에 집중하는 협업 모더레이션 구조로 전환한 배경을 정리한 도입부 글."
+  },
+  {
+    "article_id": "e0d304f4472a1444",
+    "engineering_focus": "MySQL JSON 데이터 타입이 Type/Key Count/Value Size/Key Entry 등으로 구성된 바이너리 구조로 저장되는 방식을 TEXT 타입과 비교 분석하고, JSON_EXTRACT() 같은 함수 처리 시에는 JSON 타입이, 단순 조회·저장에는 TEXT 타입이 유리하다는 사용 기준을 제시."
+  },
+  {
+    "article_id": "e507f7e16ec6a2d7",
+    "engineering_focus": "카카오의 AI 기술과 서비스를 체험·리뷰하는 앰배서더 프로그램 'KANANA 429'를 AI전문가·크리에이터·대학생 3개 부문으로 확대해 신규 모집한다는 공고."
+  },
+  {
+    "article_id": "e8e9576cbfe5e024",
+    "engineering_focus": "PR 단위로 격리된 개인 Airflow 테스트 환경 AirZone을, API 서버는 Kubernetes Job 생성만 담당하고 실제 배포는 Job 컨테이너 안에서 Helm 차트로 수행하는 구조로 만들어 테스트 환경 준비 부담과 장애 전파를 줄인 개발기."
+  },
+  {
+    "article_id": "e9a34c39966cafdb",
+    "engineering_focus": "카카오 공동체 데모 스테이션 현장 소개로, 실제 서비스 트래픽을 그대로 복제·재현해 벤치마크하는 DB 트래픽 복제 시스템 MRTEv3, 대규모 게임 로그 기반 이상탐지 도구 KARS, 카카오페이 결제 오픈 API를 MCP로 연동한 Agent Toolkit 등 공동체별 기술 부스 사례를 소개."
+  },
+  {
+    "article_id": "e9e3f58a19a2f193",
+    "engineering_focus": "수억 건의 보안 이벤트에서 규칙 기반 탐지의 높은 오탐률 문제를 해결하기 위해 개별 이벤트가 아닌 호스트 단위 행위 흐름 전체를 하나의 분석 단위로 재구성하고, AI에 조직 내부 맥락을 사전 주입하는 컨텍스트 설계와 표준화된 이벤트 스키마·동적 피처 구성, 멀티 모델 전략으로 판정 신뢰성을 확보한 보안 모니터링 재설계."
+  },
+  {
+    "article_id": "fc0749d937af4c49",
+    "engineering_focus": "복잡하게 연결된 서비스 환경에서 배포 리스크를 줄이기 위해 AI 기반 배포 관리 플랫폼 카카오릴리즈를 구축해, 구조화된 JSON 스키마와 퓨샷 러닝으로 배포·작업 노트를 자동 생성하고 AI가 노트를 리뷰해 위험도를 판별하며 여러 모듈의 변경을 하나의 배포 노트로 통합하는 자동화를 구현."
+  },
+  {
+    "article_id": "ffcf223d273e6229",
+    "engineering_focus": "AI에게 목적이 불분명한 요청도 그럴듯하게 답을 만들어내는 문제를 짚으며, '악마의 대변인' 페르소나로 요구사항의 숨은 가정과 엣지 케이스를 찾게 하거나 정량적 비기능 요구사항을 도출하게 하고, 답변 대신 명확화 질문부터 하도록 지시하는 프롬프트 설계 가이드."
+  }
+]

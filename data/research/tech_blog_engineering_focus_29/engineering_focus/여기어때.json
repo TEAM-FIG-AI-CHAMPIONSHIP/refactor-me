@@ -1,0 +1,206 @@
+[
+  {
+    "article_id": "185ff82ab601e39c",
+    "engineering_focus": "이벤트 쿠폰 API의 WebFlux(Netty+R2DBC) 전환 효과 '4배'가 부하 생성기와 서버의 CPU 공유, 로깅 레벨·Appender와 hibernate.show_sql 비대칭, validateConnection 설정, 2코어에 과도한 Tomcat 스레드 1,600 같은 측정 교란 요인 때문임을 규명하고, 조회 경로와 외부 호출·Redis·DB·Kafka가 얽힌 발급 경로에서 결론이 갈림을 확인한 사례."
+  },
+  {
+    "article_id": "18963507d9c62414",
+    "engineering_focus": "동의어 파편화와 롱테일 분포를 가진 고유명사 중심 검색 로그에서, 순서보다 근접성과 전역 관계가 중요하다고 판단해 무거운 언어 모델 대신 Word2Vec으로 연관 키워드 후보를 만들고, 저빈도 단어의 초기화 문제로 생긴 노이즈를 min_count 상향 대신 실제 동시 출현(Co-occurrence) 통계 필터링으로 제거한 하이브리드 파이프라인."
+  },
+  {
+    "article_id": "28441282d4888a13",
+    "engineering_focus": "Endpoint가 많지 않은 신규 서비스를 MSA로 쪼갤 때의 분산 트랜잭션·동시 배포 비용과 모놀리스의 의존 얽힘 사이에서, Spring Modulith로 모듈 경계 위반을 CI에서 차단하고 이벤트 기반 통신(@Externalized, Scenario 테스트)·자동 문서화·모듈 단위 관측성을 갖춘 Modular Monolith를 선택한 사례."
+  },
+  {
+    "article_id": "2a460c8a1f106e47",
+    "engineering_focus": "Robot Framework+Selenium의 headless 요소 탐색 실패와 Sleep 남발로 인한 Flaky Test를 Playwright auto-wait 기반으로 마이그레이션하고, 날짜·재고·필터 개수 같은 변동 데이터는 상품이 풍부한 도시 고정·캘린더 강제 이동·데이터 개수 기반 Dynamic Skip 로직으로 제어해 CI 신뢰도를 높인 사례."
+  },
+  {
+    "article_id": "2d7f9f2d4a97b32b",
+    "engineering_focus": "Figma 플러그인이 HTTPS·CORS 제약으로 사내 내부 Gateway API를 직접 호출할 수 없는 문제를, 신규 인스턴스 승인 절차를 피해 기존 CMS 인스턴스에 NestJS 프록시를 Docker로 띄우고 프라이빗 도메인·Internal ALB·게스트 전용 GET-only 화이트리스트·ECR/CodeDeploy 배포로 해결한 사례."
+  },
+  {
+    "article_id": "30c47d11467e8c71",
+    "engineering_focus": "기존 프로세스 위에 AI 툴만 얹어 개인 역량에 머물던 상태를, 솔루션 설계(요구사항→Ideation→Lo-fi→Hi-fi 고도화), 디자인 QA 자동 Flow, 리서치 텍스트 인사이트 도출, Design to Code 등 워크플로 자체를 AI 기반으로 재설계하는 트랙 체계와 교차 학습 세션으로 전환한 조직 운영 사례."
+  },
+  {
+    "article_id": "370e2f087334dc80",
+    "engineering_focus": "소개서·세일즈덱 제작에서 매번 반복되던 정보 구성과 레이아웃 판단을, 기존 Figma 자료를 Cover/Index/Intro 등 카테고리와 Type 레이아웃으로 분류하고 SOP를 AI가 해석 가능한 구조로 바꿔 입력·원클릭·수동 모드를 가진 웹 빌더로 구현했으며, 템플릿 밖 신규 내용에서는 디자인 일관성이 무너지는 확장성 한계를 UT로 확인한 사례."
+  },
+  {
+    "article_id": "45d98d0321dda514",
+    "engineering_focus": "웹 쿠키·앱 브릿지 등 환경마다 다른 인증 토큰 유입 경로를 서버 액션으로 httpOnly 쿠키에 모아 SSR 첫 렌더부터 단일 경로로 처리하고, 공용 라이브러리가 Next.js에 종속되지 않도록 인증 훅이 회원 조회·토큰 저장 함수를 주입받게 설계한 사례."
+  },
+  {
+    "article_id": "4abe9ac53dd238ab",
+    "engineering_focus": "한 문서에 전부 담기와 잘게 쪼개기를 오가며 조회가 느려지던 MongoDB 구조를, 함께 읽히는 데이터를 도메인 단위로 통합해 Read를 단일 문서로 끝내고 그 대가로 무거워진 Write는 동기화별 담당 필드만 부분 갱신(중첩 필드 set, 빈 객체 unset, bulk)하는 공용 변환 함수로 나눠 v1·v2 병행 운영으로 이행한 사례."
+  },
+  {
+    "article_id": "4af69acf0c1801e2",
+    "engineering_focus": "개발 리소스 없이 원하는 웹 인터랙션을 구현하기 위해 동일 프롬프트를 여러 LLM에 넣어 생성 코드를 비교·선택하고, Spline 3D 인터랙션의 웹 상호작용 한계를 스크롤 기반 시퀀스 애니메이션으로 전환해 Framer 웹 빌더의 디자인 패널로는 불가능한 기능을 코드로 확장한 사례."
+  },
+  {
+    "article_id": "5395a1af0d20beb4",
+    "engineering_focus": "서비스마다 제각각이던 Kafka 컨슈머 실패 처리를, Spring Kafka RetryTopicConfigurationSupport 확장으로 토픽 네이밍과 DLT payload를 표준화하고 파티션을 막지 않는 non-blocking 재시도와 opt-in 예외, 원본 좌표 보존·중복 방어·저장 실패 시 컨테이너 pause/resume·Slack 알림까지 어노테이션 한 줄로 적용되는 공통 라이브러리로 통합한 사례."
+  },
+  {
+    "article_id": "5522897539bd173e",
+    "engineering_focus": "다중 카테고리 선택·동적 필터 개발에서 QA 테스트 케이스를 개발 완료 전에 받아 실행 가능한 명세로 자동화(ATDD)하고, 에이전트에 TC 전수 대조와 반박 전담 검증을 맡겨 QA 시작 전 결함 17건을 선처리했으며, 유출 결함 분류로 테스트의 양이 아니라 검증 범위와 명세 고정 시점이 관건임을 데이터로 도출한 실험."
+  },
+  {
+    "article_id": "553eb6fe059a3b2a",
+    "engineering_focus": "파일 이름만으로는 영향 범위(삭제 가능 여부·재사용 가능 여부)를 알 수 없는 문제를, FSD 전면 도입 대신 `_`(여럿이 공유)와 `+`(해당 파일 전용) 두 기호를 어느 깊이에서든 같은 뜻으로 재귀 적용하는 폴더 규칙으로 해결한 사례."
+  },
+  {
+    "article_id": "5629e46a2a5a5e1d",
+    "engineering_focus": "LGTM 스택의 관측만으로는 완성되지 않는 장애 대응을, Grafana OnCall(API Server·RabbitMQ·Worker·External MySQL·Redis) 위에 Amazon Connect 전화 발신과 Slack 알림 제어, ALB Target Group Unhealthy 감지를 연동해 상용 솔루션 없이 담당자 식별·에스컬레이션까지 자동화한 구성."
+  },
+  {
+    "article_id": "56e09b5e7b7097c3",
+    "engineering_focus": "외부 협력사와 여러 작업자가 동시에 제작하며 그래픽 해석이 갈리는 문제를, 기존 에셋을 형태(Shape)·스타일(Style)·표현 방식(Rendering)으로 분석해 생성형 AI 프롬프트로 변환하고 반복 생성 테스트로 예외를 보완해, 완성된 에셋 대신 동일 결과를 재현하는 생성 규칙 자체를 공유하는 비주얼 시스템으로 전환한 사례."
+  },
+  {
+    "article_id": "589747c561c08e4b",
+    "engineering_focus": "브라우저 히스토리와 안드로이드 하드웨어 백키라는 원리가 다른 두 뒤로가기를 하나의 규약으로 묶기 위해, #modal 해시와 popstate 리스너를 모듈 싱글톤이 단독 소유하고 모달은 등록/해제만 하도록 소유권을 옮겨 겹친 모달·연속 개폐·페이지 이동 시 유령 히스토리 엔트리 문제를 해결한 사례."
+  },
+  {
+    "article_id": "627831b47e662c5f",
+    "engineering_focus": "운영 방식·규모·인증 정책이 제각각인 8개 도메인 Kafka 클러스터를 전사 공통 클러스터로 통합하면서, 소규모는 엔드포인트 변경으로 대규모는 MirrorMaker2의 MirrorSource/MirrorCheckpoint/MirrorHeartbeat Connector로 메시지와 Consumer Offset을 유지한 채 점진 무중단 전환한 사례."
+  },
+  {
+    "article_id": "68840bda5f8465d1",
+    "engineering_focus": "보안 정책상 외부 학습이 불가능한 팀 코드베이스를 AI가 참고하게 하기 위해, 정규식·토큰 단위 청킹 대신 ts-morph AST로 함수·클래스·타입 단위 청킹(긴 함수 재귀 분할, 노이즈가 되는 import 제외)하고 Gemini 임베딩을 500개 배치로 ChromaDB에 레포=컬렉션 단위로 적재해 RAG 기반을 구축한 사례."
+  },
+  {
+    "article_id": "6e600027fe442cc9",
+    "engineering_focus": "피크 타임 Redis CPU 100% 장애의 원인을 Spring Data Redis CrudRepository(@RedisHash)가 한 번 저장에 HMSET과 보조 인덱스용 SADD 등 다중 명령을 수행하는 구조로 규명하고, JMH 벤치마크와 MONITOR·키 구조 확인으로 단일 SET/GET을 쓰는 RedisTemplate 전환 효과를 비교한 사례."
+  },
+  {
+    "article_id": "75ef8c9e1991dc55",
+    "engineering_focus": "Figma MCP만으로는 에이전트가 복잡한 디자인 시스템 컴포넌트를 잘못 조합하거나 pending/committed 상태 분리를 틀리는 문제를, Code Connect로 Figma 속성과 코드 props를 매핑하고 사용 규칙·조합 패턴·주의사항을 담은 별도 Agent Docs 마크다운을 제공해 3회 반복 실험에서 정확성뿐 아니라 생성 결과의 일관성까지 확보한 사례."
+  },
+  {
+    "article_id": "7e8b35f5832ffad1",
+    "engineering_focus": "서버 AI의 개인정보 전송·데이터 주권 규제·네트워크 의존과 온디바이스 AI의 모델 크기 제약을 비교하고, Apple Intelligence가 온디바이스 우선 처리에 Private Cloud Compute(익명화·Secure Enclave 기반·연산 후 즉시 삭제)를 보완재로 두며 개발자에게는 Foundation Models API로 경로 선택을 추상화하는 구조를 정리한 글."
+  },
+  {
+    "article_id": "7fe89cc9c5e8b4c6",
+    "engineering_focus": "Android에서 AICore 기반 GenAI API(이미지 설명·재작성·요약)와 ML Kit 번역을 온디바이스로 적용해 네트워크·서버 비용 없이 기능을 구현하고, 지원 기기 제약·모델 다운로드 단계·한글 요약 미지원(영어 요약 후 번역)·4,000자 제한 같은 실사용 한계를 확인한 사례."
+  },
+  {
+    "article_id": "84e54d5bc3bf9eee",
+    "engineering_focus": "내부 수정이 불가능한 표준 상품 API에 제휴점 100개를 한 번에 요청해 8~10초 걸리던 지도보기 응답을, BFF(Web API)에서 제휴점 수에 따라 최대 3개 window로 동적 분할해 Coroutine async로 병렬 호출하고 결과를 병합하는 호출 구조 재설계로 개선한 사례."
+  },
+  {
+    "article_id": "8c9c58ea08549ab4",
+    "engineering_focus": "위키가 사람이 넣은 것만 기억해 바쁜 날일수록 기록이 비는 문제를, 출근·중간·퇴근·주간 네 번 도는 데일리 루프로 티켓·MR·슬랙·메일·회의록을 수집하고 미완료 항목을 맥락째 이월하며 하루 요약과 분석 페이지 링크를 위키에 자동 적재하도록 기록 습관 자체를 자동화한 사례."
+  },
+  {
+    "article_id": "8dc24c34a94f2106",
+    "engineering_focus": "MSA 환경의 Traces/Metrics/Logs 수집을 OpenTelemetry Operator 자동 계측과 정책을 중앙화한 Gateway Collector로 표준화하고, Kafka를 버퍼로 두어 autocommit 비활성·message_marking 기반 offset 커밋으로 유실을 막고 KEDA lag 기반 오토스케일링으로 트래픽 급증에 대응한 아키텍처."
+  },
+  {
+    "article_id": "90d1a9f36c984ee1",
+    "engineering_focus": "세션이 끝나면 사라지는 LLM 기억을 업무 데이터 외부 반출 없이 영속화하기 위해, 원본(raw) 불변·정리본 분리·MOC 목차 구조의 마크다운 위키를 만들고 처리 상태는 별도 대장에서만 관리하며 위키→원본→코드 순으로 검증하는 답변 규칙을 둔 사례."
+  },
+  {
+    "article_id": "93781aaa0596834b",
+    "engineering_focus": "isWebview 하나로 보였던 환경 판단이 앱 웹뷰 여부·화면 너비·포인터(hover) 가능 여부라는 서로 독립적인 세 질문임을 분리하고, 서버에서 알 수 없는 너비 때문에 생기는 하이드레이션 레이아웃 시프트를 미디어쿼리로 둘 다 그리기와 자리 확보 후 마운트 렌더링 두 방식으로 컴포넌트마다 나눠 처리한 사례."
+  },
+  {
+    "article_id": "9964d4ee82f2c620",
+    "engineering_focus": "빈 HTML만 내려주던 반쪽 SSR을 첫 페이지 서버 프리페치와 Hydration으로 바꿔 LCP·TBT를 개선하고, TanStack Query의 gcTime·refetch 억제와 sessionStorage 스크롤 복원, 빈 응답에 대한 재귀적 silent retry, 짧은 리스트의 더보기 버튼 대체, 모바일 Footer 제거로 인피니트 스크롤 엣지 케이스를 처리한 사례."
+  },
+  {
+    "article_id": "9cf2d7b3e8691009",
+    "engineering_focus": "Figma 플러그인의 UI/Main 격리 스레드 간 통신과 대량 노드 조작 병목을, requestId 매칭과 타임아웃을 갖춘 Promise 기반 메시징, findAll 단일 패스 노드 매핑과 정규식 상수화로 findOne 반복 탐색 제거, 텍스트 우선·이미지 후처리 렌더링, clientStorage 기반 탭 간 데이터 전달로 최적화한 사례."
+  },
+  {
+    "article_id": "9fbce1d9807802ff",
+    "engineering_focus": "Redshift 단일 클러스터의 재적재 비용·리소스 경합·Spectrum 조회 성능 한계와 벤더 종속을, Apache Iceberg 테이블 포맷과 BigLake Metastore 카탈로그 공유 기반의 컴퓨팅/스토리지 분리 데이터레이크로 전환해 멀티 엔진 조회, 메타데이터 기반 통계, ACID·스키마 진화·Time Travel을 확보한 사례."
+  },
+  {
+    "article_id": "a29d742da2f8f738",
+    "engineering_focus": "HikariCP \"Failed to validate connection\" WARN이 표준 MySQL idle close 모델로는 설명되지 않던 원인을, Aurora MySQL이 non-interactive 연결에도 wait_timeout과 interactive_timeout을 모두 평가해 작은 값(20초)을 적용하는 비표준 dual timeout 동작으로 규명하고 keepaliveTime(30초)과의 타이밍 어긋남을 파라미터 그룹 조정으로 해소한 사례."
+  },
+  {
+    "article_id": "a46829b60ed30762",
+    "engineering_focus": "웹·모바일웹·앱 웹뷰를 각각 만들 것인지, 로직만 공유할 것인지, 한 벌로 갈 것인지를 비교해 코드 한 벌을 선택하고, 그 전제로 공용 컴포넌트·앱 브릿지 환경 추상화·뒤로가기 제어·레이아웃 컨테이너·인증 다섯 가지를 라이브러리로 만들어 라우트 트리와 레이아웃만 분리하고 화면 구현은 공유하도록 설계한 사례."
+  },
+  {
+    "article_id": "a508dbceca8adfbb",
+    "engineering_focus": "Grafana 알림의 원인·영향 범위 파악이 온콜 담당자의 수작업 대시보드·로그 탐색에 의존하던 문제를, Slack Socket Mode 수신·알림 서식 분류·반복 알림 스레드 묶음과 RPS/에러율/HPA 교차 검증 규칙, 변경성 명령 차단과 추측 등급·unknown 강제를 갖춘 AI 분석 봇으로 자동화하고 품질을 떨어뜨린 사내 문서 RAG는 제거한 사례."
+  },
+  {
+    "article_id": "a8f3aae8cc48b476",
+    "engineering_focus": "EKS+ALB에서 Blue/Green과 기본 Canary가 Promote 시 Service selector를 변경해 ALB Readiness Gate와 충돌하며 503이 발생하는 문제를, Argo Rollouts Canary PingPong으로 selector 대신 가중치만 swap하고 Ingress backend를 use-annotation으로 바꿔 ForwardConfig가 적용되도록 해결한 사례."
+  },
+  {
+    "article_id": "a97546794239a78a",
+    "engineering_focus": "아키텍처 리뷰의 RI 비용 산정과 EKS 노드 증설 예측이 담당자마다 달라지던 문제를, AI는 회의록 파싱만 맡고 AWS Pricing API 캐시 기반 단가 계산과 Karpenter bin-packing·AZ 분산·실가용량 95% 보정·Consolidation 이후로 스냅샷 시각 고정 같은 규칙은 코드가 계산하도록 역할을 분리해 재현 가능한 결과를 만든 사례."
+  },
+  {
+    "article_id": "aad6a2edf12f05cf",
+    "engineering_focus": "앱에만 존재하는 웹뷰 브릿지를 화면마다 isApp으로 분기하던 문제를, iOS messageHandlers.postMessage와 안드로이드 주입 객체 호출 차이, null 인자 규약, 전역 응답 콜백 선등록, 타임아웃·visibility 기반 정리까지 한 모듈이 흡수하게 만들어 웹·웹뷰 구분 없이 동일 함수를 호출하도록 추상화한 사례."
+  },
+  {
+    "article_id": "ab84b982ff4e4ed1",
+    "engineering_focus": "다양한 기기·OS 환경 검증 때마다 발생하던 대여 신청·수령·반납 절차를 없애기 위해, 사전 승인 없이 상시 이용 가능하고 충전·신규 기종·OS 업데이트가 유지되는 사내 개방형 디바이스룸을 운영한 사례."
+  },
+  {
+    "article_id": "aed1c00bbaa9251f",
+    "engineering_focus": "Tailwind prefix(yf-)를 붙이자 tailwind-merge가 클래스 그룹을 인식하지 못해 className 오버라이드가 에러 없이 무시되던 문제를, 문자열에서 prefix를 떼고 다시 붙이던 1세대 방식 대신 twMergeConfig의 classGroups·conflictingClassGroups에 직접 등록해 병합 규칙 자체를 인식시키는 방식으로 해결한 사례."
+  },
+  {
+    "article_id": "b11cec448c3132b6",
+    "engineering_focus": "AI 코딩 에이전트마다 코드 스타일과 비즈니스 규칙 적용이 달라지고 정책이 흩어져 있던 문제를, Chain of Thought 기반 6단계 인지 흐름과 .claude/ 규칙 체계, 페르소나별 에이전트 분리, /start~/done 워크플로 커맨드, 복잡도 기반 모델 라우팅과 정책 회귀 테스트·품질 게이트로 고정한 사례."
+  },
+  {
+    "article_id": "c5119b19c1f9f344",
+    "engineering_focus": "공연장 정지 사진만 보유한 상태에서 3D 오브제 합성 시 어색해지는 문제를, AI 영상 생성 도구에 카메라 속도·초점 제어 키워드를 반복 보정한 프롬프트로 배경 영상을 만들고 HDRI 조명 반복 렌더링과 프레임 단위 효과음 싱크로 CGI 티저를 완성한 사례."
+  },
+  {
+    "article_id": "c85414f3307c7f69",
+    "engineering_focus": "8주 안에 사내 공통 채팅 백엔드를 구축하기 위해 구현 전체를 AI 에이전트에 위임하되, 계층적 작업 분해 패턴으로 코디네이터와 API/Core/Batch 트랙 리드 에이전트를 두어 서버 구조에 맞춘 조직을 설계하고, 사람은 API 명세·테스트 결과·ADR 검토와 DB 스키마 실행·외부 협의만 담당하도록 경계를 나눈 사례."
+  },
+  {
+    "article_id": "d63ddc5778bb5f4a",
+    "engineering_focus": "헤더·본문·하단 버튼 레이아웃 컨테이너를 웹용/웹뷰용으로 쪼개면 환경 지식이 한 파일에 누적되고 데스크톱·모바일 축까지 곱해지는 문제를 피해, 헤더 그림자 감지·safe-area 하단 여백 재계산·하단 버튼 높이 측정 전 레이아웃 시프트 방지를 각 훅과 컴포넌트가 흡수하도록 환경 분기를 분산시킨 설계."
+  },
+  {
+    "article_id": "dde8182f2744e398",
+    "engineering_focus": "Vue2 디자인 시스템을 React로 재구현하지 않고 이식할 수 있었던 조건(프레임워크 종속 UI 라이브러리 미사용, 컴포넌트 밖에 분리된 디자인 토큰, 양쪽 모두 Tailwind)을 규명해 클래스 문자열을 이식 단위로 삼고, Vue.prototype 전역 플러그인 의존 포맷터 분리와 $listeners 기반 동작 유실 같은 이식 불가 지점을 정리한 사례."
+  },
+  {
+    "article_id": "de62b204860515b9",
+    "engineering_focus": "Headless core + React/Vue adapter로 컴포넌트까지 동일 수준 지원하려던 디자인 시스템에서 변경 1건이 코어·양쪽 adapter·검증으로 번지는 동기화 비용이 커지자, 컴포넌트는 React 단일 운영축으로 두고 Vue는 토큰·타이포·시멘틱 컬러·아이콘(currentColor)·섀도 등 파운데이션 소비로 지원 범위를 레이어별로 재정의한 사례."
+  },
+  {
+    "article_id": "df4c154c2026f79c",
+    "engineering_focus": "GPU 서버 한 대와 3시간짜리 학습 주기에서 검색용 DL 모델을 만들며, 명령 생성은 에이전트가 하고 실행은 사람이 하는 분리, 세션/학습 분리·체크포인트·메모리 감시견·2분 리허설로 루프를 먼저 고정하고, 모순 데이터 제거와 LLM 합성 데이터로 성능을 만들며 verify.sh 회귀 테스트로 도구 교체를 안전하게 한 사례."
+  },
+  {
+    "article_id": "e0e47edffee87ff3",
+    "engineering_focus": "화면 규모를 근거로 전역 상태 저장소(Zustand/Recoil) 도입을 전제했다가, 상태의 소유권과 수명을 기준으로 서버 데이터는 React Query, URL 값은 nuqs, 화면 전용 값은 Context에 배치하고 전용 컴포넌트 + 루트 단일 로딩/에러 처리 조건 위에서 훅 직접 호출로 props drilling을 없앤 판단 과정."
+  },
+  {
+    "article_id": "e457dfff5f9fb2e0",
+    "engineering_focus": "AWS re:Invent 2025 키노트에서 발표된 장기 기억 기반 자율 에이전트(Bedrock AgentCore Policy·Evaluations, Kiro)와 Graviton5·Trainium3·S3 Tables 등 인프라 신규 기능을 정리하고, 에이전트가 이해할 수 있는 명세와 관측성이 아키텍처 기준이 된다는 관점을 요약한 글."
+  },
+  {
+    "article_id": "e9e41dffce0f9adc",
+    "engineering_focus": "모델을 교체해도 시스템 프롬프트·설정 튜닝값·지침 문서·에이전트 메모리는 구세대 전제에 남아 에러 없이 손해를 누적시키는 문제를, 벤더 공식 문서 대조 기반의 한 문장 검진과 정정 마커·해소된 지적 제거를 포함한 메모리 감사로 정기화하고 튜닝값 자체를 줄이는 방향으로 자산을 재설계한 사례."
+  },
+  {
+    "article_id": "ea19ae16f3d3b70e",
+    "engineering_focus": "구축한 코드 Vector DB를 소비 측에서 활용해, Figma Selection Link·경로·git diff를 입력으로 팀 컨벤션에 맞는 테스트 코드를 생성하는 npm 패키지와, MR 변경분에 유사 기존 코드와 rule.md를 함께 넣어 제한된 프롬프트로 리뷰 코멘트를 만들고 GitLab API로 등록하는 자동 리뷰 시스템을 구현한 사례."
+  },
+  {
+    "article_id": "ec7447d8661e1061",
+    "engineering_focus": "패키지·국내숙소·해외숙소·찜마다 다른 날짜/인원 정책을 하나의 달력에서 분기하면 복잡해지는 문제를, 화면(DateTravelerSelector)은 도메인별로 분리하되 월·셀·Range 계산을 CalendarRenderContext로 캡슐화하고 변경된 셀만 diff 갱신하는 SwiftUI Calendar Core와 데이터 주도 TravelerView로 공통화한 사례."
+  },
+  {
+    "article_id": "ecbc6a46fbf8a161",
+    "engineering_focus": "숙박 상품 전시 객체 생성 로직에서 카테고리·필터별 노출 조건이 팩토리 메서드와 조건 분기에 흩어져 읽히지 않던 문제를, Lambda with Receiver·Extension Function 기반 Kotlin DSL(motelRoom/buildIf 등)로 도메인 정책을 선언적으로 표현해 복잡도를 Builder 내부로 옮긴 트레이드오프."
+  }
+]
