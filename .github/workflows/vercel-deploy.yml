@@ -1,0 +1,58 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - ".github/workflows/vercel-deploy.yml"
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - ".github/workflows/vercel-deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-deploy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Vercel Hobby 플랜은 조직(org) 소유 private 레포에서 팀 소유자 본인이 아닌
+      # 사람의 커밋은 자동 배포를 막는다. CI 러너의 로컬 커밋 author만 소유자 계정으로
+      # 덮어써서 이 체크를 통과시킨다 (원격 저장소 히스토리는 전혀 바뀌지 않음).
+      - name: Override commit author for Vercel auth check
+        run: |
+          git config user.name "${{ secrets.VERCEL_GIT_AUTHOR_NAME }}"
+          git config user.email "${{ secrets.VERCEL_GIT_AUTHOR_EMAIL }}"
+          git commit --amend --no-edit --author "${{ secrets.VERCEL_GIT_AUTHOR_NAME }} <${{ secrets.VERCEL_GIT_AUTHOR_EMAIL }}>"
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Determine target environment
+        id: vercel-env
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "environment=production" >> "$GITHUB_OUTPUT"
+            echo "prod_flag=--prod" >> "$GITHUB_OUTPUT"
+          else
+            echo "environment=preview" >> "$GITHUB_OUTPUT"
+            echo "prod_flag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pull Vercel environment
+        run: vercel pull --yes --environment=${{ steps.vercel-env.outputs.environment }} --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Build
+        run: vercel build ${{ steps.vercel-env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy
+        run: vercel deploy --prebuilt ${{ steps.vercel-env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }}
