@@ -26,11 +26,11 @@ export default function CompaniesPage() {
           <header className="flex flex-col gap-3 pt-10 pb-8 lg:pt-12 lg:pb-10">
             <CommandLine>ls ./companies</CommandLine>
             <h1 className="text-display font-semibold text-balance">
-              회사와 직무를 선택하세요
+              어떤 회사가 궁금하세요?
             </h1>
             <p className="text-body text-pretty text-ink-soft sm:text-base sm:leading-[1.8] lg:whitespace-nowrap">
-              회사와 직무를 고르면 그 조직이 반복해서 다루는 문제와, 지금 만들
-              다음 프로젝트를 근거와 함께 확인할 수 있습니다.
+              회사와 직무를 고르면 그 회사가 반복해서 다루는 문제와 다음
+              프로젝트를 근거와 함께 볼 수 있어요.
             </p>
             <p className="font-mono text-meta text-accent tabular-nums">
               근거 기준 통과 · 회사 {index.companies.length}곳 · 회사×직무{" "}

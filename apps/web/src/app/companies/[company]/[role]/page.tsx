@@ -109,8 +109,8 @@ export default async function CompanyResultPage({ params }: Props) {
                 {analysis.company.name} {analysis.job.name}
               </h1>
               <p className="text-body text-pretty text-ink-soft sm:text-base">
-                이 조직이 반복해서 다루는 일입니다. 아래 제안은 모두 여기서
-                나왔습니다.
+                이 회사가 반복해서 다루는 일이에요. 아래 제안은 여기서
+                나왔어요.
               </p>
             </div>
             {analysis.domains.length > 0 && (
@@ -125,7 +125,7 @@ export default async function CompanyResultPage({ params }: Props) {
 
           {analysis.suggestions.new.length > 0 && (
             <section className="flex flex-col gap-4">
-              <GroupTitle caption="만든 게 없어도 바로 시작할 수 있습니다">
+              <GroupTitle caption="만든 게 없어도 바로 시작할 수 있어요">
                 새로 시작할 것
               </GroupTitle>
               <NewSuggestions
@@ -139,7 +139,7 @@ export default async function CompanyResultPage({ params }: Props) {
 
           {analysis.suggestions.deepen.length > 0 && (
             <section className="flex flex-col gap-4">
-              <GroupTitle caption="이미 만든 것 위에 한 겹 더 얹습니다">
+              <GroupTitle caption="먼저 만든 것이 있어야 이어갈 수 있어요">
                 이미 만든 것을 발전시킬 것
               </GroupTitle>
               <DeepenSuggestions

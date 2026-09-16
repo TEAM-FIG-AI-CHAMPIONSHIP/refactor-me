@@ -57,8 +57,8 @@ type FieldStatus =
   | { kind: "error"; message: string };
 
 const REASON_MESSAGES: Record<string, string> = {
-  not_found: "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뜁니다.",
-  private: "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뜁니다.",
+  not_found: "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뛸게요.",
+  private: "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뛸게요.",
   rate_limited:
     "지금은 GitHub 확인이 지연되고 있어요. 나중에 다시 시도해 주세요.",
   unknown: "지금은 GitHub 확인이 지연되고 있어요. 나중에 다시 시도해 주세요.",
@@ -195,7 +195,7 @@ export function RepositoryForm({
         <AnalysisTerminal
           steps={SCAN_STEPS}
           title={`refactor.me — ${role}/repository — bash`}
-          label="저장소를 살펴보고 있습니다."
+          label="저장소를 살펴보는 중이에요."
         />
       ) : (
         <TerminalWindow
@@ -216,7 +216,7 @@ export function RepositoryForm({
                 : undefined;
               const formatError =
                 trimmed !== "" && !parseGithubUrl(trimmed)
-                  ? "GitHub 저장소 링크 형태로 적어주세요."
+                  ? "GitHub 저장소 주소를 적어 주세요."
                   : status?.kind === "error"
                     ? status.message
                     : undefined;

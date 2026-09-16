@@ -6,8 +6,8 @@ import { cardStyle } from "../Card";
  * 그래서 이 화면은 "아직 없다"고 말하지, 빈 제안을 지어내지 않습니다.
  */
 export function Empty({
-  title = "아직 보여드릴 게 없습니다",
-  description = "근거가 충분히 모인 조합만 공개합니다. 근거 없이 지어낸 제안을 보여드리지 않으려는 것입니다.",
+  title = "아직 보여드릴 게 없어요",
+  description = "근거가 모인 조합만 보여드려요. 지어낸 제안은 내보내지 않아요.",
 }: {
   title?: string;
   description?: string;

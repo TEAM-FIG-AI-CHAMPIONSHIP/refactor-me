@@ -29,9 +29,8 @@ export default async function MatchRepositoryPage({ params }: Props) {
               GitHub 저장소 (선택)
             </h1>
             <p className="text-body text-ink-soft">
-              공개 저장소를 살펴 표준 기술 키워드를 찾아 보여드립니다. 찾은
-              키워드는 참고용이며, 다음 단계인 경험 입력에서 직접 고른 항목이
-              우선합니다.
+              공개 저장소에서 기술 키워드를 찾아 보여드려요. 참고용이라 다음
+              단계에서 직접 고른 것이 우선해요.
             </p>
           </div>
 

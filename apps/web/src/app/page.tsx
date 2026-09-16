@@ -48,24 +48,34 @@ export default function Home() {
               </div>
             </div>
 
+            {/* 전에는 이 절의 이름이 aria-label 에만 있어서 화면 낭독기에만
+                읽혔습니다. 눈으로 보는 사람에게는 카드 둘이 무슨 갈림길인지
+                말해 주는 것이 없었습니다. 진짜 제목으로 올려 두 쪽 모두에게
+                같은 말을 합니다 — 고르는 화면이라 질문형입니다. */}
             <section
-              aria-label="탐색 방법 선택"
-              className="grid w-full max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2"
+              aria-labelledby="entry-choice"
+              className="flex w-full max-w-4xl flex-col items-center gap-5"
             >
-              <EntryCard
-                href={routes.companies}
-                command="cd ./companies"
-                title="관심 회사 선택"
-                body="고른 조직이 실제로 하는 일과 다음 한 걸음을 봅니다."
-                action="회사부터 선택하기"
-              />
-              <EntryCard
-                href={routes.match}
-                command="cat ./my-experience"
-                title="내 경험으로 맞는 회사 찾기"
-                body="내가 만든 것부터 보여주면 맞는 회사를 찾아드립니다."
-                action="경험부터 시작하기"
-              />
+              <h2 id="entry-choice" className="text-h2 font-semibold">
+                어떻게 시작할까요?
+              </h2>
+
+              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+                <EntryCard
+                  href={routes.companies}
+                  command="cd ./companies"
+                  title="관심 회사 선택"
+                  body="고른 회사가 실제로 하는 일과 다음에 만들 것을 볼 수 있어요."
+                  action="회사부터 선택하기"
+                />
+                <EntryCard
+                  href={routes.match}
+                  command="cat ./my-experience"
+                  title="내 경험으로 회사 찾기"
+                  body="만든 것을 먼저 알려주면 맞는 회사를 찾아드려요."
+                  action="경험부터 시작하기"
+                />
+              </div>
             </section>
           </TerminalWindow>
         </div>
