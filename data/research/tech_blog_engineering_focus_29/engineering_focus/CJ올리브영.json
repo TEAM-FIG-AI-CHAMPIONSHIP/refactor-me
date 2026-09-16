@@ -1,0 +1,130 @@
+[
+  {
+    "article_id": "0532611a5ea8af51",
+    "engineering_focus": "생성형 AI를 개인 코딩 보조가 아닌 SDLC 전반의 팀 프로세스로 내재화하기 위해 AWS AI-DLC와 Kiro를 요구사항·설계·NFR·코드·리뷰 단계에 적용하고 Greenfield와 Brownfield 실무 과제로 검증했다."
+  },
+  {
+    "article_id": "08bf23d5de1d1b46",
+    "engineering_focus": "사용자 권한마다 다른 파일 보안 솔루션을 적용해야 하는 하이브리드 환경을 Strategy Pattern으로 추상화하고 Spring DI 기반 Resolver와 AOP 커스텀 어노테이션으로 적절한 보호 방식을 자동 선택·적용했다."
+  },
+  {
+    "article_id": "0be47ae8fcd34486",
+    "engineering_focus": "개편된 인시던트 레벨과 대응 절차를 구성원에게 일관되게 전달하기 위해 여러 생성형 영상 도구를 비교하고 PPT·AI STUDIOS·Vrew를 조합한 교육 영상 제작 프로세스를 구축했다."
+  },
+  {
+    "article_id": "0d5bac6d0d6b9107",
+    "engineering_focus": "멀티 센터 전환 후 특정 센터 과부하와 수동 물량 재분배를 해결하기 위해 OMS와 WMS 사이에 룰 기반 배송최적화 계층을 두고 Strategy 파이프라인, Caffeine·Redis 캐시와 Resilience4j Circuit Breaker로 자동 출고처 판단을 구현했다."
+  },
+  {
+    "article_id": "13e75ae5487ea94d",
+    "engineering_focus": "대규모 프로덕트 조직의 사일로와 협업 장벽을 낮추기 위해 이전 매칭 중복을 피하는 방식 등을 포함한 랜덤 점심 매칭 프로그램을 반복 운영해 팀 간 관계 형성을 촉진한 사례다."
+  },
+  {
+    "article_id": "23c075bca8763b3d",
+    "engineering_focus": "배달대행사 API 연동에서 Timeout·5xx·4xx를 재시도 가능성에 따라 분류하고 Read Timeout 후 재요청에서 발생하는 중복 주문 응답을 성공으로 처리하는 멱등성과 제한 재시도로 외부 장애를 제어했다."
+  },
+  {
+    "article_id": "26d836f5c20dcf1f",
+    "engineering_focus": "통합 프로덕트센터에서 도메인·직군 간 사일로가 생기는 문제를 줄이기 위해 120명 규모 워크숍에서 전략과 역할 맥락을 공유하고 협업 관계를 재구성한 사례다."
+  },
+  {
+    "article_id": "27d522907dcebfc8",
+    "engineering_focus": "글로벌 엔지니어링 조직의 생성형 AI 활용 가능성과 기술 방향을 검증하기 위해 Vertex AI 교육과 Coding Agent 기반 해커톤으로 실제 서비스 MVP를 구현하고 전략 아이디어톤으로 중장기 실행 과제를 정렬했다."
+  },
+  {
+    "article_id": "3ff2581d48ea29ee",
+    "engineering_focus": "1,300개 매장 ESL 배치의 장시간 실행과 병렬 DB 데드락을 해결하기 위해 Spring Batch Partitioning으로 PK 범위를 격리한 Lock-Free 병렬 처리를 적용하고 Serverless v2 오토스케일링으로 자원 사용을 최적화했다."
+  },
+  {
+    "article_id": "406b459df2131062",
+    "engineering_focus": "저사양 PDA 물류 단말에서 웹 스캐너 입력·포커스·물리 키패드와 작은 화면 UX 문제를 해결하기 위해 키보드형 스캔 이벤트 처리, PWA standalone 모드와 현장 테스트 기반 입력 흐름을 적용했다."
+  },
+  {
+    "article_id": "4383843a6f09baad",
+    "engineering_focus": "대규모 프론트엔드 코드베이스에서 도메인별 독립 개발·배포와 의존성 관리를 지원하기 위해 Nx 모노레포의 Affected·캐시·프로젝트 그래프와 Module Federation을 결합한 마이크로프론트엔드 구조를 검증했다."
+  },
+  {
+    "article_id": "49c86c1127091f88",
+    "engineering_focus": "독립 프론트엔드 앱의 런타임 코드 공유 가능성을 검증하기 위해 Next.js·Webpack Module Federation으로 Host·Remote·공통 UI PoC를 구성하고 원격 모듈 설정과 타입 관리의 운영상 한계를 확인했다."
+  },
+  {
+    "article_id": "519005ffbb6d159e",
+    "engineering_focus": "서브타입 관계가 없는 여러 도메인 타입에 동일 로직을 타입 안전하게 재사용하기 위해 TypeScript 제네릭의 매개변수 다형성, 타입 추론·Generic Constraints와 ApiResponse<T> 같은 추상화 방식을 설명한다."
+  },
+  {
+    "article_id": "52b0c9cd7f8f8278",
+    "engineering_focus": "SQS 비동기 알림톡 처리에서 발생한 HikariCP 커넥션 데드락을 SQS 동시 폴링 수·DB 풀 크기·REQUIRES_NEW의 중첩 커넥션 점유 관계로 분석하고 REQUIRES_NEW 제거와 폴링 동시성 제한으로 해소했다."
+  },
+  {
+    "article_id": "55ca51ad7d45cd31",
+    "engineering_focus": "수백만 종이 가격표의 수작업 갱신과 온·오프라인 가격·재고 불일치를 줄이기 위해 Kotlin·Spring Boot 기반 ESL 서비스에 MSK·SQS 메시징과 Redis·S3를 결합한 비동기 데이터 파이프라인을 구축했다."
+  },
+  {
+    "article_id": "5631bc0c578c5e14",
+    "engineering_focus": "개발·운영 앱의 동일 식별자로 인한 동시 설치 불가와 환경 혼입 위험을 Android Product Flavor·Build Variant 및 iOS Scheme·xcconfig로 식별자와 설정을 분리하고 이를 CI/CD에 고정해 해결했다."
+  },
+  {
+    "article_id": "5f08ffcb4b1a9d24",
+    "engineering_focus": "최대 45분 지연되던 다중 도메인 혜택 배치를 Kafka 기반 준실시간 파이프라인으로 전환하면서 Redis Pub/Sub·상태 플래그로 배치와 스트림의 동시성을 제어하고 Aggregation Topic·멱등 UPSERT·Shadow Table로 순서와 정합성을 검증했다."
+  },
+  {
+    "article_id": "634c660e49e7a9fa",
+    "engineering_focus": "Oracle 함수와 배치에 의존한 품절 판정의 DB 부하와 지연을 줄이기 위해 GoldenGate CDC→AWS MSK→Kafka Streams EDA로 재고 변경 이벤트를 실시간 필터링·가공하는 구조로 현대화했다."
+  },
+  {
+    "article_id": "6970678e1b6f1b4e",
+    "engineering_focus": "SDUI Backend의 고트래픽 환경에서 Redis 왕복이 응답시간 병목이 된 문제를 Caffeine 로컬 캐시→Redis→Oracle 다단 캐시와 캐시 무효화 전략으로 최적화했다."
+  },
+  {
+    "article_id": "6f93f27e59a744cf",
+    "engineering_focus": "대규모 트래픽 레거시 인증을 OAuth2로 무중단 전환하기 위해 Feature Flag와 Strategy Pattern으로 구·신 인증 경로를 병행하고 점진적 트래픽 전환, Jitter와 Resilience4j Circuit Breaker로 피크 부하와 장애 전파를 제어했다."
+  },
+  {
+    "article_id": "80123896269fcc4f",
+    "engineering_focus": "MSA에서 매장·프로모션·픽업 데이터가 여러 도메인에 흩어진 문제를 데이터의 변경 빈도·사용 패턴·라이프사이클에 따라 Redis Cache-Aside, 이벤트 연동과 API 직접 호출을 선택하는 방식으로 해결했다."
+  },
+  {
+    "article_id": "838b860e5277a08b",
+    "engineering_focus": "옴니채널 매장 재고의 대용량 기초 적재·동기식 파이프라인 병목·과도한 Pull 조회를 해결하기 위해 Spring Batch Partitioning, Kafka Fan-Out, GoldenGate CDC와 Push/Pull 분리형 EDA로 재고 파이프라인을 재설계했다."
+  },
+  {
+    "article_id": "843a07e45c0bb114",
+    "engineering_focus": "실시간 메시징 전환 후 여러 테이블·서비스 간 데이터 불일치를 자동 검증하기 위해 Postman API 비교 스크립트를 TeamCity·스케줄러에서 주기 실행하고 Datadog으로 결과와 이상 징후를 모니터링하는 정합성 QA 체계를 구축했다."
+  },
+  {
+    "article_id": "8883e43f5fabe811",
+    "engineering_focus": "실시간 상품 CDC 파이프라인의 야간 수동 장애 대응을 줄이기 위해 DLQ 재처리, Datadog Workflow 기반 APM·로그 자동 진단, Slack 리포트와 온디맨드 정합성 검증을 단계적으로 구축했다."
+  },
+  {
+    "article_id": "91f4009df2860ee2",
+    "engineering_focus": "레거시 알림톡 발송의 DB 트랜잭션과 메시지 발행 간 정합성 문제를 해결하기 위해 Spring TransactionSynchronizationManager의 afterCommit에서만 Kafka 이벤트를 발행하고 실제 발송을 전용 Consumer로 분리했다."
+  },
+  {
+    "article_id": "94fc4afb0e7713b5",
+    "engineering_focus": "주문·교환·반품 등이 얽힌 약 7,000줄 PL/SQL의 변경·디버깅 위험을 줄이기 위해 도메인 경계를 재정의해 기능별 Java 모듈로 점진 이관하고 Shadow Traffic·Feature Toggle·Fallback으로 신구 로직을 검증했다."
+  },
+  {
+    "article_id": "bf3fe69b40f3d4ea",
+    "engineering_focus": "ODI 배치로 20분~1시간 지연되던 캠페인 고객 데이터 동기화를 Oracle GoldenGate CDC로 Redo Log에서 변경분을 캡처하고 Kafka Connect·Kafka로 스트리밍하는 구조로 전환해 실시간 타겟팅을 지원했다."
+  },
+  {
+    "article_id": "c831b9ec6541118f",
+    "engineering_focus": "분산 Spring Boot 서비스의 설정 변경을 재배포 없이 일괄 반영하기 위해 Git 기반 Spring Cloud Config Server와 Spring Cloud Bus bus-refresh를 TeamCity·Amazon MQ와 연결해 동적 설정 전파를 구현했다."
+  },
+  {
+    "article_id": "c8db6f0a2b2e9e75",
+    "engineering_focus": "QA 조직이 품질을 개인 검수보다 팀 간 신뢰와 협업의 결과로 확장해 이해하도록 컨퍼런스 발표·부스·네트워킹을 통해 QA 역할과 협업 방식을 공유한 사례다."
+  },
+  {
+    "article_id": "d6e59f8e2a2fce9a",
+    "engineering_focus": "React·Vue·JSP로 분산된 백오피스의 중복 구현과 iframe 인증 제약을 해결하기 위해 Vue Web Components를 모노레포에서 빌드해 S3/CDN으로 독립 배포하고 부모 인증 컨텍스트와 Shadow DOM을 활용해 통합했다."
+  },
+  {
+    "article_id": "efb264d9e5f58c9d",
+    "engineering_focus": "선착순 쿠폰의 비동기 MQ 처리에서 Redis 검증과 DB 발급 사이 Race Condition으로 발생하던 미발급을 발급 수량 선차감과 Redis 이중 카운터로 차단하고 Lua 원자화 방식은 부하 테스트에서의 성능 저하를 근거로 제외했다."
+  },
+  {
+    "article_id": "f4ab63bc718652d4",
+    "engineering_focus": "계속 증가하는 배송센터 판별 규칙으로 if-else 로직이 복잡해지는 문제를 Strategy Pattern으로 규칙별 캡슐화·조합하고 DB 기반 On/Off와 실행 순서 최적화를 적용해 확장 가능한 구조로 전환했다."
+  }
+]
