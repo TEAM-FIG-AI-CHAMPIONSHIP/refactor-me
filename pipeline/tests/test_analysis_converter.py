@@ -92,12 +92,13 @@ def _synthetic_generator_output() -> dict:
                     "evidence": [{"article_id": "art2", "quote": "말도 안되는 근거 문장입니다"}],
                 },
                 {
-                    # quote는 유효하지만 coversItemIds가 카탈로그에 없음 → 경험 연결에서 드롭
+                    # coversItemIds가 빈 배열 → 1차 기본값(link_experience=False)에서는
+                    # 드롭되지 않고 그대로 통과한다 (이슈 #134: 1차엔 이 필드를 안 채움)
                     "title": "모니터링 대시보드 구축 실습",
                     "body": "본문3",
                     "steps": ["step1"],
                     "domainId": "test-02",
-                    "coversItemIds": ["존재하지-않는-경험-id"],
+                    "coversItemIds": [],
                     "evidence": [{"article_id": "art3", "quote": "모니터링 대시보드 구축"}],
                 },
             ],
@@ -134,7 +135,7 @@ class TestSchemaMapping:
             min_blog_evidence=0,
         )
         mapped = result["analysis"]["suggestions"]["new"]
-        assert len(mapped) == 1  # 나머지 둘은 각각 quote/경험 검증에서 드롭됨
+        assert len(mapped) == 2  # 나머지 하나(결제 재시도)는 quote 검증에서 드롭됨
         assert set(mapped[0].keys()) == set(golden_analysis["suggestions"]["new"][0].keys())
 
     def test_domain_id_gets_dom_prefix(self, experience_catalog):
@@ -167,8 +168,15 @@ class TestQuoteValidationDropsProposal:
         assert "결제 재시도 로직 실험" in dropped_titles
 
 
-class TestExperienceLinkingDropsInvalidIds:
-    def test_unknown_experience_id_drops_the_proposal(self, experience_catalog):
+class TestExperienceLinkingDefaultsOff:
+    """1차 변환기 기본값(link_experience=False) — 이슈 #134 7-② 결정.
+
+    1차 생성은 coversItemIds/fromItemIds를 채우지 않는다. linker가
+    유효 경험 id 0개인 제안을 드롭하므로, 기본값으로 이 단계를 꺼서
+    빈 배열이어도 드롭되지 않게 한다.
+    """
+
+    def test_empty_covers_item_ids_does_not_drop_by_default(self, experience_catalog):
         result = convert_to_analysis(
             _synthetic_generator_output(),
             _synthetic_areas(),
@@ -177,6 +185,26 @@ class TestExperienceLinkingDropsInvalidIds:
             window_from="2025-09-16",
             window_to="2026-09-16",
             min_blog_evidence=0,
+        )
+        titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
+        assert "모니터링 대시보드 구축 실습" in titles
+        assert result["dropped_new_experience"] == []
+
+
+class TestExperienceLinkingDropsInvalidIds:
+    def test_unknown_experience_id_drops_the_proposal_when_enabled(self, experience_catalog):
+        generator_output = _synthetic_generator_output()
+        generator_output["suggestions"]["new"][2]["coversItemIds"] = ["존재하지-않는-경험-id"]
+
+        result = convert_to_analysis(
+            generator_output,
+            _synthetic_areas(),
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+            min_blog_evidence=0,
+            link_experience=True,
         )
         titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
         assert "모니터링 대시보드 구축 실습" not in titles
