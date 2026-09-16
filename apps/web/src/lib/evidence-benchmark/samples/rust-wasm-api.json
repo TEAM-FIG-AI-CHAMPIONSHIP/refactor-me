@@ -1,0 +1,130 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/ehlung/rust-wasm-order-api",
+  "commitSha": "ffa81ef97b2d4769067861058d1f6da88df85e9b",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "b87fed9f9b30798335ddbf92fc3f23dd01cb0a21",
+      "size": 149
+    },
+    {
+      "path": "Cargo.lock",
+      "type": "blob",
+      "sha": "5656f2004ca1e88559baf02b59a0c8ddec8c6c44",
+      "size": 32075
+    },
+    {
+      "path": "Cargo.toml",
+      "type": "blob",
+      "sha": "45a57ee0b472fc6d0aeca72cd03cf736a586caf3",
+      "size": 545
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "e8a8242f9ac2036d6f5885b6af1e0cf216880b8c",
+      "size": 7574
+    },
+    {
+      "path": "docs/api.md",
+      "type": "blob",
+      "sha": "7235aba2cef33f25a1309ce54dd594d3c0bcefa0",
+      "size": 1850
+    },
+    {
+      "path": "docs/design.md",
+      "type": "blob",
+      "sha": "f35ada2f27b9ed218f0f54ba80a41cd539cbccd4",
+      "size": 3714
+    },
+    {
+      "path": "docs/sources.md",
+      "type": "blob",
+      "sha": "5009b310ec2e0062498588fa8775e70978f72fdc",
+      "size": 3111
+    },
+    {
+      "path": "docs/verification.md",
+      "type": "blob",
+      "sha": "91545bb52b4a7bb81147b6b5e761def062f03ad4",
+      "size": 2899
+    },
+    {
+      "path": "migrations/0001_init.sql",
+      "type": "blob",
+      "sha": "74ccb7e296a146ba32b02c5ee417816226ef165a",
+      "size": 1597
+    },
+    {
+      "path": "migrations/0002_seed.sql",
+      "type": "blob",
+      "sha": "9fd9252774e6ca82de0502daed691f456614e580",
+      "size": 417
+    },
+    {
+      "path": "package-lock.json",
+      "type": "blob",
+      "sha": "520e9002659bb87a1d3862ed87fba7ce082d01a7",
+      "size": 49361
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "4006689ca3599516d980a77a4bd67865bd057c97",
+      "size": 424
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "type": "blob",
+      "sha": "5d3d871d3b7c99af9c85bc2fbf92a393397fb8ad",
+      "size": 88
+    },
+    {
+      "path": "scripts/smoke-test.mjs",
+      "type": "blob",
+      "sha": "e757f6bd0975faf11cc252a3a0123ba1ad6ecd98",
+      "size": 2362
+    },
+    {
+      "path": "src/db.rs",
+      "type": "blob",
+      "sha": "818c0f67f4f7b8f23711e8bb32a196dbdb9ffd27",
+      "size": 13348
+    },
+    {
+      "path": "src/domain.rs",
+      "type": "blob",
+      "sha": "b4dd0b8db0cfc259bd0b063eb2f42d032f7cfda5",
+      "size": 4986
+    },
+    {
+      "path": "src/error.rs",
+      "type": "blob",
+      "sha": "74e6a6356c16f43812914c5accbef22e724b06e4",
+      "size": 1888
+    },
+    {
+      "path": "src/lib.rs",
+      "type": "blob",
+      "sha": "db059b001faf520e5f21e6701d94616d41ae812e",
+      "size": 5361
+    },
+    {
+      "path": "src/models.rs",
+      "type": "blob",
+      "sha": "b9bae7a58a639621d14e5ae0869a222495f261ce",
+      "size": 1724
+    },
+    {
+      "path": "wrangler.example.toml",
+      "type": "blob",
+      "sha": "07bd75a7cdecfda1118d4c36dd4651cd7062a280",
+      "size": 276
+    }
+  ]
+}

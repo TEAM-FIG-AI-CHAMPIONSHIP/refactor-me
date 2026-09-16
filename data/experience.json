@@ -1,40 +1,70 @@
 {
-  "version": 2,
+  "version": 3,
   "groups": [
     {
-      "id": "project-kind",
-      "title": "무엇을 만들어 봤나요",
-      "caption": "프로젝트 종류",
+      "id": "foundation",
+      "title": "어느 직무든 해볼 수 있는 것",
+      "caption": "직무와 상관없이 나타나는 경험입니다",
       "items": [
         {
-          "id": "crud",
-          "label": "CRUD 웹서비스",
-          "description": "생성·조회·수정·삭제가 있는 웹 서비스를 만들어 봤다"
+          "id": "write-tests",
+          "label": "테스트 작성",
+          "description": "동작을 검증하는 테스트를 직접 작성해 봤다"
         },
         {
-          "id": "realtime",
-          "label": "실시간 통신 서비스",
-          "description": "채팅, 알림, 협업처럼 실시간으로 주고받는 서비스를 만들어 봤다"
+          "id": "auth-access",
+          "label": "로그인과 권한",
+          "description": "로그인한 사용자만 접근할 수 있게 권한을 나눠 봤다"
         },
         {
-          "id": "big-data",
-          "label": "대용량 데이터 처리",
-          "description": "대량 데이터를 모으거나 가공·분석하는 작업을 해 봤다"
+          "id": "social-login",
+          "label": "외부 계정 연동",
+          "description": "외부 서비스 계정으로 로그인하게 연동해 봤다"
         },
         {
-          "id": "mobile-app",
-          "label": "모바일 앱",
-          "description": "iOS·Android 또는 크로스플랫폼 앱을 만들어 봤다"
+          "id": "error-contract",
+          "label": "실패 처리 규약",
+          "description": "실패와 예외를 한 곳에서 처리하는 규약을 만들어 봤다"
         },
         {
-          "id": "infra-devops",
-          "label": "인프라/DevOps",
-          "description": "배포, 인프라, 운영 자동화를 직접 구성해 봤다"
+          "id": "third-party-api",
+          "label": "외부 API 연동",
+          "description": "남이 만든 API 를 호출해 내 서비스에 엮어 봤다"
         },
         {
-          "id": "oss",
-          "label": "오픈소스 기여",
-          "description": "공개 저장소에 이슈·PR 등으로 기여해 봤다"
+          "id": "layer-boundary",
+          "label": "경계 나누기",
+          "description": "바깥 기술을 갈아 끼울 수 있게 경계를 나눠 봤다"
+        },
+        {
+          "id": "search-feature",
+          "label": "찾아 주는 기능",
+          "description": "조건으로 찾아 주는 기능을 만들어 봤다"
+        },
+        {
+          "id": "deploy-pipeline",
+          "label": "배포 자동화",
+          "description": "배포를 자동으로 굴러가게 구성해 봤다"
+        },
+        {
+          "id": "container-env",
+          "label": "실행 환경 재현",
+          "description": "실행 환경을 컨테이너로 재현 가능하게 만들어 봤다"
+        },
+        {
+          "id": "scheduled-job",
+          "label": "주기적으로 도는 작업",
+          "description": "정해진 때마다 스스로 도는 작업을 만들어 봤다"
+        },
+        {
+          "id": "rule-engine",
+          "label": "규칙 엔진",
+          "description": "복잡한 규칙을 코드로 옮겨 계산 엔진을 만들어 봤다"
+        },
+        {
+          "id": "datetime-logic",
+          "label": "날짜·시간 다루기",
+          "description": "날짜·시간 계산이나 정확한 타이밍을 직접 다뤄 봤다"
         }
       ]
     },
@@ -42,57 +72,59 @@
       "id": "backend",
       "title": "서버·백엔드 쪽으로 해본 것",
       "caption": "고른 직무 기준으로 항목이 바뀝니다",
-      "appliesTo": ["backend"],
+      "appliesTo": [
+        "backend"
+      ],
       "items": [
         {
-          "id": "rest-api",
-          "label": "REST API 설계",
-          "description": "엔드포인트와 요청·응답 계약을 직접 설계했다"
+          "id": "http-contract",
+          "label": "엔드포인트 설계",
+          "description": "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
         },
         {
-          "id": "db-design",
-          "label": "데이터베이스 설계",
-          "description": "테이블·인덱스·쿼리를 직접 설계했다"
+          "id": "domain-layer",
+          "label": "도메인 계층 분리",
+          "description": "도메인 규칙을 계층으로 분리해 구현해 봤다"
         },
         {
-          "id": "concurrency",
-          "label": "동시성 제어",
-          "description": "경합·락·중복 처리 같은 동시성 문제를 다뤄 봤다"
+          "id": "data-model",
+          "label": "데이터 관계 설계",
+          "description": "데이터 사이의 관계를 모델로 설계해 봤다"
         },
         {
-          "id": "messaging-queue",
-          "label": "메시징 큐",
-          "description": "큐를 넣어 비동기로 일을 나눠 봤다"
+          "id": "schema-change",
+          "label": "스키마 설계와 변경",
+          "description": "데이터 스키마를 직접 설계하고 바꿔 봤다"
         },
         {
-          "id": "search",
-          "label": "검색 시스템",
-          "description": "검색 인덱스나 검색 API를 붙여 봤다"
+          "id": "concurrency-guard",
+          "label": "동시 접근 막기",
+          "description": "여러 작업이 같은 자원을 건드릴 때 충돌을 막아 봤다"
         },
         {
-          "id": "data-pipeline",
-          "label": "데이터 파이프라인",
-          "description": "데이터를 주기적으로 모으고 가공하는 흐름을 만들어 봤다"
+          "id": "async-queue",
+          "label": "큐로 분리",
+          "description": "오래 걸리는 일을 큐로 분리해 처리해 봤다"
         },
         {
-          "id": "ml-modeling",
-          "label": "ML/AI 모델링",
-          "description": "모델을 학습하거나 서비스에 붙여 봤다"
+          "id": "state-flow",
+          "label": "상태 전이 설계",
+          "description": "상태가 단계별로 바뀌는 흐름을 설계해 봤다"
         },
         {
-          "id": "cloud-infra",
-          "label": "클라우드 인프라",
-          "description": "AWS·GCP 등에서 인프라를 구성해 봤다"
+          "id": "job-recovery",
+          "label": "실패 복구",
+          "description": "실패한 작업을 되살리는 장치를 만들어 봤다"
         },
         {
-          "id": "monitoring",
-          "label": "모니터링/관측",
-          "description": "로그·지표·트레이싱으로 문제를 찾아 봤다"
+          "id": "notify-user",
+          "label": "알림 보내기",
+          "description": "사용자에게 알림이나 메일을 보내 봤다"
         },
         {
-          "id": "microservices",
-          "label": "마이크로서비스",
-          "description": "서비스를 나눠 통신하는 구조를 만들어 봤다"
+          "id": "realtime-channel",
+          "label": "실시간 통신",
+          "description": "실시간으로 주고받는 통신을 구현해 봤다"
         }
       ]
     },
@@ -100,57 +132,54 @@
       "id": "frontend",
       "title": "웹 프론트엔드 쪽으로 해본 것",
       "caption": "고른 직무 기준으로 항목이 바뀝니다",
-      "appliesTo": ["frontend"],
+      "appliesTo": [
+        "frontend"
+      ],
       "items": [
         {
-          "id": "component-ui",
+          "id": "component-split",
           "label": "컴포넌트 설계",
-          "description": "재사용 가능한 UI 컴포넌트를 직접 설계했다"
+          "description": "화면을 재사용 가능한 단위로 쪼개 봤다"
         },
         {
-          "id": "state-management",
-          "label": "상태 관리",
-          "description": "전역·서버 상태를 나누어 관리해 봤다"
+          "id": "api-client-layer",
+          "label": "서버 통신 계층",
+          "description": "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
         },
         {
-          "id": "routing-ssr",
-          "label": "라우팅/SSR",
-          "description": "클라이언트 라우팅이나 서버 렌더링을 구성해 봤다"
+          "id": "form-submit",
+          "label": "입력과 제출",
+          "description": "입력을 검증하고 제출 결과를 다뤄 봤다"
         },
         {
-          "id": "performance-fe",
-          "label": "렌더링 성능",
-          "description": "번들·렌더 비용을 재고 줄여 봤다"
+          "id": "multi-step-flow",
+          "label": "여러 단계 입력",
+          "description": "여러 단계로 나뉜 입력 흐름을 설계해 봤다"
         },
         {
-          "id": "accessibility",
-          "label": "접근성",
-          "description": "키보드·스크린리더를 고려해 만들어 봤다"
+          "id": "shared-state",
+          "label": "공유 상태 설계",
+          "description": "여러 화면이 함께 쓰는 상태를 설계해 봤다"
         },
         {
-          "id": "design-system",
-          "label": "디자인 시스템",
-          "description": "공통 토큰·컴포넌트 체계를 만들어 봤다"
+          "id": "navigation-rule",
+          "label": "화면 이동 규칙",
+          "description": "화면 간 이동 규칙을 설계해 봤다"
         },
         {
-          "id": "form-validation",
-          "label": "폼/검증",
-          "description": "복잡한 입력과 검증 흐름을 만들어 봤다"
+          "id": "visual-tokens",
+          "label": "공통 시각 규칙",
+          "description": "색·간격 같은 시각 규칙을 공통으로 묶어 봤다"
         },
         {
-          "id": "auth-client",
-          "label": "인증·인가 UI",
-          "description": "로그인·권한에 따라 화면을 나눠 봤다"
+          "id": "motion",
+          "label": "움직임과 전환",
+          "description": "움직임·전환을 직접 구현해 봤다"
         },
         {
-          "id": "testing-fe",
-          "label": "프론트엔드 테스트",
-          "description": "컴포넌트·E2E 테스트를 붙여 봤다"
-        },
-        {
-          "id": "realtime-ui",
-          "label": "실시간 UI",
-          "description": "소켓·구독으로 화면을 갱신해 봤다"
+          "id": "live-view",
+          "label": "실시간 갱신 화면",
+          "description": "실시간으로 갱신되는 화면을 만들어 봤다"
         }
       ]
     },
@@ -158,57 +187,105 @@
       "id": "data-ai",
       "title": "데이터·AI 쪽으로 해본 것",
       "caption": "고른 직무 기준으로 항목이 바뀝니다",
-      "appliesTo": ["data-ai"],
+      "appliesTo": [
+        "data-ai"
+      ],
       "items": [
         {
-          "id": "sql-analytics",
-          "label": "SQL 분석",
-          "description": "서비스 데이터를 SQL로 집계·분석해 봤다"
+          "id": "ingest-load",
+          "label": "수집과 적재",
+          "description": "외부에서 데이터를 끌어와 적재해 봤다"
         },
         {
-          "id": "etl",
-          "label": "ETL/수집",
-          "description": "여러 소스에서 데이터를 모아 적재해 봤다"
+          "id": "pipeline-flow",
+          "label": "작업 흐름 짜기",
+          "description": "여러 단계를 순서대로 돌리는 작업 흐름을 짜 봤다"
         },
         {
-          "id": "warehouse",
-          "label": "웨어하우스 모델링",
-          "description": "분석용 테이블을 설계해 봤다"
+          "id": "analytics-model",
+          "label": "분석용 모델링",
+          "description": "분석하기 좋은 형태로 데이터 모델을 설계해 봤다"
         },
         {
-          "id": "data-pipeline-ai",
-          "label": "데이터 파이프라인",
-          "description": "주기적 가공 흐름을 운영해 봤다"
+          "id": "incremental-load",
+          "label": "변경분만 적재",
+          "description": "변경분만 반영하는 적재를 구현해 봤다"
         },
         {
-          "id": "visualization",
-          "label": "시각화/대시보드",
-          "description": "지표를 차트나 대시보드로 보여 줬다"
+          "id": "data-validation",
+          "label": "데이터 검증",
+          "description": "데이터가 맞는지 검증하는 장치를 만들어 봤다"
         },
         {
-          "id": "experiment",
-          "label": "실험/AB 테스트",
-          "description": "실험을 설계하고 결과를 해석해 봤다"
+          "id": "aggregate-answer",
+          "label": "집계로 답하기",
+          "description": "데이터를 집계해 질문에 답해 봤다"
         },
         {
-          "id": "ml-training",
-          "label": "ML 학습",
-          "description": "모델을 학습하고 성능을 평가해 봤다"
+          "id": "visualize",
+          "label": "시각화",
+          "description": "결과를 그림·대시보드로 보여 줘 봤다"
         },
         {
-          "id": "model-serving",
-          "label": "모델 서빙",
-          "description": "학습한 모델을 API나 배치로 붙여 봤다"
+          "id": "train-compare",
+          "label": "학습과 비교",
+          "description": "모델을 학습시키고 성능을 비교해 봤다"
         },
         {
-          "id": "search-ranking",
-          "label": "검색·추천",
-          "description": "검색 품질이나 추천 로직을 다뤄 봤다"
+          "id": "model-architecture",
+          "label": "모델 구조 정의",
+          "description": "모델 구조를 직접 정의해 봤다"
         },
         {
-          "id": "data-quality",
-          "label": "데이터 품질",
-          "description": "결측·이상치를 잡고 검증을 넣어 봤다"
+          "id": "predict-serve",
+          "label": "예측 내놓기",
+          "description": "학습한 모델을 불러와 예측을 내놓게 해 봤다"
+        },
+        {
+          "id": "experiment-compare",
+          "label": "실험 비교",
+          "description": "설정을 바꿔 가며 결과를 비교해 봤다"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "언어 모델로 해본 것",
+      "caption": "서버·백엔드와 데이터·AI 에 함께 보입니다",
+      "appliesTo": [
+        "backend",
+        "data-ai"
+      ],
+      "items": [
+        {
+          "id": "llm-in-service",
+          "label": "모델을 기능으로",
+          "description": "언어 모델을 불러와 서비스 기능으로 엮어 봤다"
+        },
+        {
+          "id": "context-assembly",
+          "label": "맥락 조립",
+          "description": "모델에 넣을 맥락을 직접 조립해 봤다"
+        },
+        {
+          "id": "retrieval-grounding",
+          "label": "근거 검색",
+          "description": "문서를 찾아 모델 답변의 근거로 쓰는 구조를 만들어 봤다"
+        },
+        {
+          "id": "tool-calling",
+          "label": "도구 붙이기",
+          "description": "모델이 부를 도구를 정의하고 이어 붙여 봤다"
+        },
+        {
+          "id": "agent-loop",
+          "label": "에이전트",
+          "description": "모델이 여러 단계를 스스로 돌게 만들어 봤다"
+        },
+        {
+          "id": "output-guard",
+          "label": "출력 검증",
+          "description": "모델 응답이 믿을 만한지 검증·제한하는 장치를 만들어 봤다"
         }
       ]
     },
@@ -216,57 +293,94 @@
       "id": "mobile",
       "title": "모바일 쪽으로 해본 것",
       "caption": "고른 직무 기준으로 항목이 바뀝니다",
-      "appliesTo": ["mobile"],
+      "appliesTo": [
+        "mobile"
+      ],
       "items": [
         {
-          "id": "native-ios",
-          "label": "iOS 네이티브",
-          "description": "Swift/UIKit 또는 SwiftUI로 앱을 만들어 봤다"
+          "id": "mvvm-structure",
+          "label": "화면과 로직 분리",
+          "description": "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
         },
         {
-          "id": "native-android",
-          "label": "Android 네이티브",
-          "description": "Kotlin/Java로 앱을 만들어 봤다"
+          "id": "device-capability",
+          "label": "기기 기능",
+          "description": "카메라·마이크·위치 같은 기기 기능을 직접 다뤄 봤다"
         },
         {
-          "id": "cross-platform",
-          "label": "크로스플랫폼",
-          "description": "React Native나 Flutter로 앱을 만들어 봤다"
+          "id": "runtime-permission",
+          "label": "권한 요청",
+          "description": "사용자 권한 요청 흐름을 다뤄 봤다"
         },
         {
-          "id": "offline",
-          "label": "오프라인 동작",
-          "description": "로컬 저장과 동기화를 다뤄 봤다"
-        },
-        {
-          "id": "push-noti",
+          "id": "push-notification",
           "label": "푸시 알림",
-          "description": "푸시 수신과 딥링크를 붙여 봤다"
+          "description": "알림을 보내고 받는 것을 붙여 봤다"
         },
         {
-          "id": "store-release",
+          "id": "one-codebase-apps",
+          "label": "여러 기기에서 한 코드",
+          "description": "여러 기기 유형에서 도는 앱을 하나의 코드로 만들어 봤다"
+        },
+        {
+          "id": "app-store-release",
           "label": "스토어 배포",
-          "description": "앱스토어·플레이스토어에 올려 봤다"
+          "description": "앱을 스토어에 올릴 수 있게 구성해 봤다"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "title": "운영하면서 해본 것",
+      "caption": "코드만으로는 확인할 수 없어 직접 골라 주셔야 합니다",
+      "items": [
+        {
+          "id": "perf-tuning",
+          "label": "성능 개선",
+          "description": "느린 곳을 찾아 성능을 끌어올려 봤다",
+          "githubAnalysis": false
         },
         {
-          "id": "device-api",
-          "label": "디바이스 API",
-          "description": "카메라·위치 등 기기 기능을 연동해 봤다"
+          "id": "incident-diagnosis",
+          "label": "장애 원인 규명",
+          "description": "장애가 난 원인을 추적해 규명해 봤다",
+          "githubAnalysis": false
         },
         {
-          "id": "mobile-perf",
-          "label": "앱 성능",
-          "description": "시작 시간·메모리·렌더를 개선해 봤다"
+          "id": "observability",
+          "label": "상태 관측",
+          "description": "서비스가 도는 상태를 지표로 지켜보게 만들어 봤다",
+          "githubAnalysis": false
         },
         {
-          "id": "mobile-auth",
-          "label": "모바일 인증",
-          "description": "토큰·생체인증 등 로그인 흐름을 만들어 봤다"
+          "id": "orchestration-ops",
+          "label": "컨테이너 운영",
+          "description": "컨테이너 오케스트레이션으로 서비스를 운영해 봤다",
+          "githubAnalysis": false
         },
         {
-          "id": "mobile-ci",
-          "label": "모바일 CI/CD",
-          "description": "빌드·배포 파이프라인을 구성해 봤다"
+          "id": "cost-reduction",
+          "label": "비용 절감",
+          "description": "쓰는 돈을 줄이려고 구조를 바꿔 봤다",
+          "githubAnalysis": false
+        },
+        {
+          "id": "legacy-migration",
+          "label": "레거시 이관",
+          "description": "오래된 코드를 다시 설계해 옮겨 봤다",
+          "githubAnalysis": false
+        },
+        {
+          "id": "network-boundary",
+          "label": "네트워크 경계",
+          "description": "네트워크·접근 경계를 설계해 봤다",
+          "githubAnalysis": false
+        },
+        {
+          "id": "devex-tooling",
+          "label": "개발 환경 개선",
+          "description": "빌드·개발 환경을 고쳐 개발 속도를 올려 봤다",
+          "githubAnalysis": false
         }
       ]
     }

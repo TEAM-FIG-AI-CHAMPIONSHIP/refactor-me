@@ -1,0 +1,2662 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/manofin/rpchat",
+  "commitSha": "242c71180793feb556e49e21c39870a191242840",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "0376e2794bdf8c5a79a385fc9329fb4d51a6664d",
+      "size": 1300
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "2b6d37f65c73b1bd0f4d6f8abd4773ad7463dbef",
+      "size": 360
+    },
+    {
+      "path": "BRIEF-P1-3a.md",
+      "type": "blob",
+      "sha": "af25786422efed58bfa47f400c9b3de2fdf6f13e",
+      "size": 6473
+    },
+    {
+      "path": "BRIEF-P1-3b.md",
+      "type": "blob",
+      "sha": "12825e05b3d4eb673589abc291697061ee6a5646",
+      "size": 6940
+    },
+    {
+      "path": "BRIEF-P1-3c-review.md",
+      "type": "blob",
+      "sha": "71f23aed56198ac0536c54b766099c12cce8c977",
+      "size": 2144
+    },
+    {
+      "path": "BRIEF-P1-3c.md",
+      "type": "blob",
+      "sha": "52ffe364ca5ae8234a3bd18313ae9707444f0ba3",
+      "size": 12456
+    },
+    {
+      "path": "BRIEF-P1-6-addendum.md",
+      "type": "blob",
+      "sha": "d99e64b6a01f7c28e5b82c6357d1b3fc7847a269",
+      "size": 4600
+    },
+    {
+      "path": "BRIEF-P1-6.md",
+      "type": "blob",
+      "sha": "8a85f868ce32eff8eea0ce24969d5b4125b403af",
+      "size": 9470
+    },
+    {
+      "path": "CHANGELOG.md",
+      "type": "blob",
+      "sha": "a6d7b55b1883427da2095192566598015338c25a",
+      "size": 3359
+    },
+    {
+      "path": "DESIGN-P1-3.md",
+      "type": "blob",
+      "sha": "50a80b1e3c6351890e0b281dded05cc230f8838e",
+      "size": 8946
+    },
+    {
+      "path": "DESIGN-P1-3c.md",
+      "type": "blob",
+      "sha": "c4545b011d7f2e7130f817aebc671213f49c8f1e",
+      "size": 8574
+    },
+    {
+      "path": "DESIGN-P1-6.md",
+      "type": "blob",
+      "sha": "5933d610b01a8a4bc0cce304727737bf5c64ce48",
+      "size": 6761
+    },
+    {
+      "path": "Dockerfile",
+      "type": "blob",
+      "sha": "7e1a0307c8b430c94f3f512133d3168401ce72ea",
+      "size": 1858
+    },
+    {
+      "path": "HANDOFF-P4-sketch-mac.md",
+      "type": "blob",
+      "sha": "b5b4246c7e16baf3a3a0ab261a6b272812638ee3",
+      "size": 7310
+    },
+    {
+      "path": "HANDOFF.md",
+      "type": "blob",
+      "sha": "7cd5a1239be993d3e5f7d8c550af41444af2894c",
+      "size": 17121
+    },
+    {
+      "path": "OPERATOR-NOTE.md",
+      "type": "blob",
+      "sha": "e9f0ccfab54db10f7bebde3da0dd068d62583896",
+      "size": 2480
+    },
+    {
+      "path": "OVERNIGHT-BRIEF.md",
+      "type": "blob",
+      "sha": "3184320b1b718c52b892a7d24ea38ea72605e496",
+      "size": 7595
+    },
+    {
+      "path": "PROGRESS.md",
+      "type": "blob",
+      "sha": "8f318f74e1cc553e73c7085cf9678ab9bff475b4",
+      "size": 424972
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "6579461f1aa0094a7b88c68ce8f3ec506aed2b1d",
+      "size": 7990
+    },
+    {
+      "path": "REPORT-P1-3-dogfood.md",
+      "type": "blob",
+      "sha": "0c2dcee1ced149335d7bada01001922e945a0dee",
+      "size": 3175
+    },
+    {
+      "path": "REVIEW-P1-3c.md",
+      "type": "blob",
+      "sha": "1e18ae4a8e6a0e5ccace79d597b1e7914fdb635d",
+      "size": 16154
+    },
+    {
+      "path": "apps/server/migrations/0001_init.sql",
+      "type": "blob",
+      "sha": "10e69bfdc60d09d62838d8ed39b7cb1fb1fcf228",
+      "size": 6826
+    },
+    {
+      "path": "apps/server/migrations/0002_search.sql",
+      "type": "blob",
+      "sha": "1d084ca0d7278a9f644b659a5a2df12567e366b2",
+      "size": 1202
+    },
+    {
+      "path": "apps/server/migrations/0003_lore_selective.sql",
+      "type": "blob",
+      "sha": "9b1b2c77d4fa73d2e8f781f3dc41fbe0d796bd95",
+      "size": 262
+    },
+    {
+      "path": "apps/server/migrations/0004_memory_scope.sql",
+      "type": "blob",
+      "sha": "192781e17a9000b1863331132d19119ee0135a0e",
+      "size": 333
+    },
+    {
+      "path": "apps/server/migrations/0005_summary_tiers.sql",
+      "type": "blob",
+      "sha": "8dea9ce5451e7ff2fea799f977111b424a68a5fc",
+      "size": 367
+    },
+    {
+      "path": "apps/server/migrations/0006_user_note.sql",
+      "type": "blob",
+      "sha": "db3691cc8a38daa0814844b9b58db592895c066e",
+      "size": 107
+    },
+    {
+      "path": "apps/server/migrations/0007_persona_snapshot.sql",
+      "type": "blob",
+      "sha": "15167ea9809ef69eaa8313b66925841329b7e016",
+      "size": 563
+    },
+    {
+      "path": "apps/server/migrations/0008_stories.sql",
+      "type": "blob",
+      "sha": "82b3b227a34003e4379617ff35850077dec35045",
+      "size": 791
+    },
+    {
+      "path": "apps/server/migrations/0009_conversation_story.sql",
+      "type": "blob",
+      "sha": "509db313a78a76bf7ab4fa14568274250b30d2f0",
+      "size": 478
+    },
+    {
+      "path": "apps/server/migrations/0010_scene_state.sql",
+      "type": "blob",
+      "sha": "d58f276036b1ec892f90355bd72ff85860dc6b48",
+      "size": 1114
+    },
+    {
+      "path": "apps/server/migrations/0011_scene_catalog.sql",
+      "type": "blob",
+      "sha": "055e6d24616f353dd2c59ca0d595a338ac459690",
+      "size": 1223
+    },
+    {
+      "path": "apps/server/migrations/0012_scene_beat.sql",
+      "type": "blob",
+      "sha": "03cf60feeb67ea3d2f77b22559bb42293a8cd070",
+      "size": 2005
+    },
+    {
+      "path": "apps/server/migrations/0013_story_participant_snapshot.sql",
+      "type": "blob",
+      "sha": "c24053412e55c9031ecbc5b944e8cc17ed830f69",
+      "size": 189
+    },
+    {
+      "path": "apps/server/migrations/0014_story_opening.sql",
+      "type": "blob",
+      "sha": "1dcbbb77a569646c237ea01784fe3fc2549c7674",
+      "size": 238
+    },
+    {
+      "path": "apps/server/migrations/0015_story_cover.sql",
+      "type": "blob",
+      "sha": "c86c6b4ec350efaafc90e47f6bfc40ee19a4e2dc",
+      "size": 156
+    },
+    {
+      "path": "apps/server/migrations/0016_lorebook_story_scope.sql",
+      "type": "blob",
+      "sha": "91780658e55da04874b6bf9348c95efc401ceb48",
+      "size": 219
+    },
+    {
+      "path": "apps/server/migrations/0017_story_defaults.sql",
+      "type": "blob",
+      "sha": "298e6a322d39a365b849b1c3425263d84e586e52",
+      "size": 290
+    },
+    {
+      "path": "apps/server/migrations/0018_story_stats.sql",
+      "type": "blob",
+      "sha": "827fefcc27ab2db78fa2c48eba3ee63a55487fba",
+      "size": 302
+    },
+    {
+      "path": "apps/server/migrations/0019_story_openings_extra.sql",
+      "type": "blob",
+      "sha": "3ebfbdeedce62d03f44ad3706435f5933bb4d7d0",
+      "size": 361
+    },
+    {
+      "path": "apps/server/migrations/0020_story_endings.sql",
+      "type": "blob",
+      "sha": "dcb3405d4094fe6c9a934bdf9a2dce68cf0564e2",
+      "size": 515
+    },
+    {
+      "path": "apps/server/migrations/0021_character_play_guide.sql",
+      "type": "blob",
+      "sha": "744700ae6878c0b80da53592df0dd627b91c5658",
+      "size": 217
+    },
+    {
+      "path": "apps/server/package.json",
+      "type": "blob",
+      "sha": "45fb7eecea97cb106f48c1873ae622d9c7bd4efd",
+      "size": 744
+    },
+    {
+      "path": "apps/server/src/auth.ts",
+      "type": "blob",
+      "sha": "b66801add616b838218d6ea1aff8e59f6fc35558",
+      "size": 3749
+    },
+    {
+      "path": "apps/server/src/authoring/generate.ts",
+      "type": "blob",
+      "sha": "abfb681dfecc749a3852c6cf45a3469782e3ff97",
+      "size": 3119
+    },
+    {
+      "path": "apps/server/src/cardImport.ts",
+      "type": "blob",
+      "sha": "ea61b8cb0ea6a2db58c60ec39663aa1d1d10e7f4",
+      "size": 9005
+    },
+    {
+      "path": "apps/server/src/config.ts",
+      "type": "blob",
+      "sha": "238cb80e0274fce2519f4138ae02b6a20760c9d5",
+      "size": 2815
+    },
+    {
+      "path": "apps/server/src/ctx.ts",
+      "type": "blob",
+      "sha": "e98559f643216ecec980182c35d2e5e05cebe869",
+      "size": 645
+    },
+    {
+      "path": "apps/server/src/db/generation.ts",
+      "type": "blob",
+      "sha": "ff9d2dfc0d90dfdf0c2ea61fc25d44fb857dfcc9",
+      "size": 1055
+    },
+    {
+      "path": "apps/server/src/db/index.ts",
+      "type": "blob",
+      "sha": "3793bcf55e071bc1b06c99f1a3d0f4dfddb4ecf4",
+      "size": 2357
+    },
+    {
+      "path": "apps/server/src/db/sceneBase.ts",
+      "type": "blob",
+      "sha": "ea031e1cf964c4bbe980ca425cc7b782ff06c164",
+      "size": 6176
+    },
+    {
+      "path": "apps/server/src/db/seed.ts",
+      "type": "blob",
+      "sha": "328f027975eb537165dd42caadaa0dec71b96de2",
+      "size": 5014
+    },
+    {
+      "path": "apps/server/src/db/tree.ts",
+      "type": "blob",
+      "sha": "fab1f512c4081ea2e79a17bd3e6fb1c3ee7c2e45",
+      "size": 6694
+    },
+    {
+      "path": "apps/server/src/endingEval.ts",
+      "type": "blob",
+      "sha": "6ddad810a620da6fa6e3da6c78bfa3cab3b95c9e",
+      "size": 5717
+    },
+    {
+      "path": "apps/server/src/endingJudge.ts",
+      "type": "blob",
+      "sha": "3558ab599077758431229dbb8ab44a724bcd5660",
+      "size": 9448
+    },
+    {
+      "path": "apps/server/src/index.ts",
+      "type": "blob",
+      "sha": "50523075ad1d39161c4e67efba72fa34ae1c9d3c",
+      "size": 6895
+    },
+    {
+      "path": "apps/server/src/media/assets.ts",
+      "type": "blob",
+      "sha": "2c3ebae287117487d66f47c3aeddd2b1e7789acd",
+      "size": 3248
+    },
+    {
+      "path": "apps/server/src/media/avatar.ts",
+      "type": "blob",
+      "sha": "86e370b4c31e79bdc1dc1aae3fad250ddb856ecb",
+      "size": 1955
+    },
+    {
+      "path": "apps/server/src/memory/conflict.ts",
+      "type": "blob",
+      "sha": "3ec56c6f23dcfa64631e693b777923303971329f",
+      "size": 7442
+    },
+    {
+      "path": "apps/server/src/model/adapter.ts",
+      "type": "blob",
+      "sha": "af25d39006ca95a0bcaeac25bc491795541e63d2",
+      "size": 4851
+    },
+    {
+      "path": "apps/server/src/model/queue.ts",
+      "type": "blob",
+      "sha": "c9a00dc42140ad7524bbc40a46ff2caf2a10a00b",
+      "size": 1802
+    },
+    {
+      "path": "apps/server/src/model/requestDump.ts",
+      "type": "blob",
+      "sha": "dea703ec0010af652e741f4019765ff3610ac808",
+      "size": 848
+    },
+    {
+      "path": "apps/server/src/prompt/ambient.ts",
+      "type": "blob",
+      "sha": "2d9844ab138b79c4a0c560c0b5ae03072fc17b09",
+      "size": 4086
+    },
+    {
+      "path": "apps/server/src/prompt/applySceneDelta.ts",
+      "type": "blob",
+      "sha": "09613959fa12f538557ac05a0da210064f3a6ea3",
+      "size": 16002
+    },
+    {
+      "path": "apps/server/src/prompt/approveExtras.ts",
+      "type": "blob",
+      "sha": "24080314d05dabacc59deb8e512ed461bd24443f",
+      "size": 9978
+    },
+    {
+      "path": "apps/server/src/prompt/approveStoryExtras.ts",
+      "type": "blob",
+      "sha": "cf7d5dcc49b77de6841a0d4ffb6055c8dafc3c31",
+      "size": 2242
+    },
+    {
+      "path": "apps/server/src/prompt/assignSpeakers.ts",
+      "type": "blob",
+      "sha": "cfeb2d14d67190bacf4358dc5ace8ee0423e1325",
+      "size": 3934
+    },
+    {
+      "path": "apps/server/src/prompt/beatChoices.ts",
+      "type": "blob",
+      "sha": "76bd80b0b050618c165dfccf98e2a08f0949a5f4",
+      "size": 6488
+    },
+    {
+      "path": "apps/server/src/prompt/builder.ts",
+      "type": "blob",
+      "sha": "9417773d4e44eb5f37631514d7a13fdac1294b5e",
+      "size": 24930
+    },
+    {
+      "path": "apps/server/src/prompt/cast.ts",
+      "type": "blob",
+      "sha": "613bc4fb2fc0d51c85cd214186d5d76ee6c6d292",
+      "size": 3810
+    },
+    {
+      "path": "apps/server/src/prompt/clockObserve.ts",
+      "type": "blob",
+      "sha": "020a72b1b250f219cccd4e5f883fae5d555806bd",
+      "size": 5543
+    },
+    {
+      "path": "apps/server/src/prompt/compaction.ts",
+      "type": "blob",
+      "sha": "2588a0d9e19e59c82cf612381d5fb8b10fa6c944",
+      "size": 2289
+    },
+    {
+      "path": "apps/server/src/prompt/composeBeat.ts",
+      "type": "blob",
+      "sha": "c41abe7bb9ef9799efa39c5c85a61dab68927be7",
+      "size": 16573
+    },
+    {
+      "path": "apps/server/src/prompt/composeDialog.ts",
+      "type": "blob",
+      "sha": "58a9aa4879eaa3f30feb5f6c2dbdc07bbb00064f",
+      "size": 9619
+    },
+    {
+      "path": "apps/server/src/prompt/composeHunter.ts",
+      "type": "blob",
+      "sha": "ba56ade3240eb48e6e28f49e6a52b39b72cb59c3",
+      "size": 9893
+    },
+    {
+      "path": "apps/server/src/prompt/dialogScript.ts",
+      "type": "blob",
+      "sha": "202896d0ea6bff81b962e893f094736f8b832c43",
+      "size": 9045
+    },
+    {
+      "path": "apps/server/src/prompt/dump.ts",
+      "type": "blob",
+      "sha": "7af794650c6efa339f5ab60509b55680e2a51df2",
+      "size": 937
+    },
+    {
+      "path": "apps/server/src/prompt/eligibleExtras.ts",
+      "type": "blob",
+      "sha": "d9749a1a20d1c1bb42df3530f55f96ba40affa42",
+      "size": 3268
+    },
+    {
+      "path": "apps/server/src/prompt/hunterScript.ts",
+      "type": "blob",
+      "sha": "98ff657739b84372e483524778724e48e5cd5165",
+      "size": 16492
+    },
+    {
+      "path": "apps/server/src/prompt/initScene.ts",
+      "type": "blob",
+      "sha": "418431a658770736b44e2589a843c09f1fae43bd",
+      "size": 3580
+    },
+    {
+      "path": "apps/server/src/prompt/loreMatch.ts",
+      "type": "blob",
+      "sha": "9946ff3ee50d39d313c84a96bca0c92d3c0c6a0b",
+      "size": 1805
+    },
+    {
+      "path": "apps/server/src/prompt/passes.ts",
+      "type": "blob",
+      "sha": "16c7eeda8ba6d16c3150f4e23798ad900faf977e",
+      "size": 14119
+    },
+    {
+      "path": "apps/server/src/prompt/presence.ts",
+      "type": "blob",
+      "sha": "d35182dca855d5b76b78d6df067e34866c51a480",
+      "size": 7442
+    },
+    {
+      "path": "apps/server/src/prompt/renderBeat.ts",
+      "type": "blob",
+      "sha": "6495b3bca01b5b77c55de9573e4ed3441c5e82d1",
+      "size": 10587
+    },
+    {
+      "path": "apps/server/src/prompt/renderDialog.ts",
+      "type": "blob",
+      "sha": "b331383e3bfe87d8aab8dc244d4375811ed12041",
+      "size": 8582
+    },
+    {
+      "path": "apps/server/src/prompt/renderHunter.ts",
+      "type": "blob",
+      "sha": "646caa3756504f09eff93245d7f9c565316c95aa",
+      "size": 13981
+    },
+    {
+      "path": "apps/server/src/prompt/resolveFocus.ts",
+      "type": "blob",
+      "sha": "aad4d04e2c3dd66566bd8a94ff20ae824c5b4b77",
+      "size": 12024
+    },
+    {
+      "path": "apps/server/src/prompt/resolveStory.ts",
+      "type": "blob",
+      "sha": "89d088453822c9ab97c8700b4b4cb735ef939975",
+      "size": 537
+    },
+    {
+      "path": "apps/server/src/prompt/sceneCatalog.ts",
+      "type": "blob",
+      "sha": "b0961456913325ebb1c6ff80efcf5d0b52665dc4",
+      "size": 6374
+    },
+    {
+      "path": "apps/server/src/prompt/sceneDeltaPrompt.ts",
+      "type": "blob",
+      "sha": "80f14229a2abdbf6444cf0244ee3e99c7aee2f58",
+      "size": 5983
+    },
+    {
+      "path": "apps/server/src/prompt/storyOpening.ts",
+      "type": "blob",
+      "sha": "fdac75c2835fb5c39a5c23f53c4aba341c2c83ef",
+      "size": 7084
+    },
+    {
+      "path": "apps/server/src/prompt/summaryBudget.ts",
+      "type": "blob",
+      "sha": "a85ff2e4f73dbf2dca0781aec4a8a28df23447e0",
+      "size": 4338
+    },
+    {
+      "path": "apps/server/src/prompt/tagsCatalog.ts",
+      "type": "blob",
+      "sha": "22eea6ac05d5a8ddae7b32e35d115ce77c29a3e0",
+      "size": 8805
+    },
+    {
+      "path": "apps/server/src/prompt/templates.ts",
+      "type": "blob",
+      "sha": "857b0378b08a1031acbef9f30ac077d438ae2011",
+      "size": 12997
+    },
+    {
+      "path": "apps/server/src/prompt/tokens.ts",
+      "type": "blob",
+      "sha": "108ae8609c972b6abb8741bbd05a9fee60f5c722",
+      "size": 2431
+    },
+    {
+      "path": "apps/server/src/prompt/userContextBudget.ts",
+      "type": "blob",
+      "sha": "1d01be9bf8d6c68d0d8c1e9e9a5e57dbf93e8ee7",
+      "size": 1507
+    },
+    {
+      "path": "apps/server/src/routes/characters.ts",
+      "type": "blob",
+      "sha": "c648e389b9485e2a3a9064deebeacd323ae84cbc",
+      "size": 25248
+    },
+    {
+      "path": "apps/server/src/routes/chat.ts",
+      "type": "blob",
+      "sha": "f19ea61fc725d72157df85e1f72b54937e03d4e2",
+      "size": 69241
+    },
+    {
+      "path": "apps/server/src/routes/conversations.ts",
+      "type": "blob",
+      "sha": "9d0e18d3bd846421fcb1d53d76d492a00d116b9d",
+      "size": 32470
+    },
+    {
+      "path": "apps/server/src/routes/health.ts",
+      "type": "blob",
+      "sha": "9652cd8f804fadc91a84254e72d707714a74fc75",
+      "size": 2749
+    },
+    {
+      "path": "apps/server/src/routes/media.ts",
+      "type": "blob",
+      "sha": "177a84cd2c88bc863abd0c4a41e165d58e2dc086",
+      "size": 1613
+    },
+    {
+      "path": "apps/server/src/routes/memory.ts",
+      "type": "blob",
+      "sha": "5e85bc3d86d88ac41c5032c4a0a2cb6547fda33a",
+      "size": 18218
+    },
+    {
+      "path": "apps/server/src/routes/search.ts",
+      "type": "blob",
+      "sha": "2e50ee2629c8a2d2aa1a7696d892b9da739fffe8",
+      "size": 2620
+    },
+    {
+      "path": "apps/server/src/routes/settings.ts",
+      "type": "blob",
+      "sha": "bee8d76b407f03df433253284f300015874f6d25",
+      "size": 3664
+    },
+    {
+      "path": "apps/server/src/routes/stories.ts",
+      "type": "blob",
+      "sha": "386bafcc0590a01e0aff5675f53aa5347a8bb88a",
+      "size": 37295
+    },
+    {
+      "path": "apps/server/src/routes/summarizeContract.ts",
+      "type": "blob",
+      "sha": "2ee1e73f7446c2fefa11a56317e4381ca8adf11a",
+      "size": 856
+    },
+    {
+      "path": "apps/server/src/types.ts",
+      "type": "blob",
+      "sha": "1809d65a334f197621d503d61a2e70ff78107909",
+      "size": 12649
+    },
+    {
+      "path": "apps/server/tsconfig.json",
+      "type": "blob",
+      "sha": "19d282fc627b393b5c4e9e5663888a348c717abe",
+      "size": 380
+    },
+    {
+      "path": "apps/web/index.html",
+      "type": "blob",
+      "sha": "ffda991f336124074b134c874b648937bf4da106",
+      "size": 718
+    },
+    {
+      "path": "apps/web/package.json",
+      "type": "blob",
+      "sha": "2a9d600a2fd90bc0516867fa40f55a671d5b9026",
+      "size": 616
+    },
+    {
+      "path": "apps/web/public/fonts/noto-serif-kr-400.woff2",
+      "type": "blob",
+      "sha": "f56c263835d91742913a540d08359b26327da5e0",
+      "size": 544168
+    },
+    {
+      "path": "apps/web/public/fonts/noto-serif-kr-500.woff2",
+      "type": "blob",
+      "sha": "8b77c9a41bffc3ca495506b1a3fa5c686a632e10",
+      "size": 557340
+    },
+    {
+      "path": "apps/web/public/icons/icon-192.png",
+      "type": "blob",
+      "sha": "8868a4d7edb94c67c4d50228c9013874d229dd87",
+      "size": 1156
+    },
+    {
+      "path": "apps/web/public/icons/icon-512.png",
+      "type": "blob",
+      "sha": "9ebb46c3175c41d6e849d1b895b4237d248598d7",
+      "size": 3692
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "type": "blob",
+      "sha": "59ed26e2f050fff3ddd79bc4f3a1ae183698973f",
+      "size": 3271
+    },
+    {
+      "path": "apps/web/src/app.css",
+      "type": "blob",
+      "sha": "288da43db5409278765c4cc3acf71316a3709006",
+      "size": 50644
+    },
+    {
+      "path": "apps/web/src/components/CharacterEditor.tsx",
+      "type": "blob",
+      "sha": "153e904ad6adf962edd5753d47ee018f9fcced70",
+      "size": 33858
+    },
+    {
+      "path": "apps/web/src/components/CharacterFieldGenerate.tsx",
+      "type": "blob",
+      "sha": "203d4c24ad39ea2399ed28e974bc1474f18d97f1",
+      "size": 2666
+    },
+    {
+      "path": "apps/web/src/components/LorePanel.tsx",
+      "type": "blob",
+      "sha": "d62d5fad2516ed6a9effaecadedc9ebe11df4308",
+      "size": 6222
+    },
+    {
+      "path": "apps/web/src/components/OverlayDrawer.tsx",
+      "type": "blob",
+      "sha": "1d7d35e9cca9cebbe4119471079f3d59b1ec2929",
+      "size": 3363
+    },
+    {
+      "path": "apps/web/src/components/StoryEditor.tsx",
+      "type": "blob",
+      "sha": "4fa033e14bfdc6e6de8c1424f665441b8781a971",
+      "size": 42291
+    },
+    {
+      "path": "apps/web/src/components/TopNav.tsx",
+      "type": "blob",
+      "sha": "fd91c0cac00ad7b56f9d7a207d79589f36d8833b",
+      "size": 5638
+    },
+    {
+      "path": "apps/web/src/components/settings.tsx",
+      "type": "blob",
+      "sha": "267e819b595b28748889b5e03797433f81f76456",
+      "size": 3738
+    },
+    {
+      "path": "apps/web/src/components/ui.tsx",
+      "type": "blob",
+      "sha": "cf104542c8dc1911b36d6bdddb18239a4227397b",
+      "size": 4543
+    },
+    {
+      "path": "apps/web/src/components/view.tsx",
+      "type": "blob",
+      "sha": "bdc1d4b5b472367011775bd6f5c431b0c9d52db1",
+      "size": 9319
+    },
+    {
+      "path": "apps/web/src/font.css",
+      "type": "blob",
+      "sha": "a5f2b250b11bc9bc4be9650f0974fbf1b9073cef",
+      "size": 270
+    },
+    {
+      "path": "apps/web/src/lib/api.ts",
+      "type": "blob",
+      "sha": "7cc4628e95e71ea1d3d10b1023103ab7d39784eb",
+      "size": 3825
+    },
+    {
+      "path": "apps/web/src/lib/characterAvatarStaging.ts",
+      "type": "blob",
+      "sha": "39d268ce0dc9c3f3f08c9935aa04c471ce919f88",
+      "size": 775
+    },
+    {
+      "path": "apps/web/src/lib/characterChatStats.ts",
+      "type": "blob",
+      "sha": "6cab4f395e43c5e099cb243384bfb90f36c40d2e",
+      "size": 1015
+    },
+    {
+      "path": "apps/web/src/lib/characterDraftStore.ts",
+      "type": "blob",
+      "sha": "b3aa56a549ab7794ae1c8eef979836a6855c9811",
+      "size": 3169
+    },
+    {
+      "path": "apps/web/src/lib/characterExamplePairs.ts",
+      "type": "blob",
+      "sha": "67deb57e483f43db08549367c2831be13b21d021",
+      "size": 2702
+    },
+    {
+      "path": "apps/web/src/lib/characterFieldLimits.ts",
+      "type": "blob",
+      "sha": "caf8f89ce2518ac086dda96790f86ba579cbf72f",
+      "size": 1113
+    },
+    {
+      "path": "apps/web/src/lib/characterGenerate.ts",
+      "type": "blob",
+      "sha": "6383ef8cdc90db30f8d548fc580b93f09e0fa1ee",
+      "size": 1709
+    },
+    {
+      "path": "apps/web/src/lib/characterTokenInsert.ts",
+      "type": "blob",
+      "sha": "0cd6097a7a6796791fc30d39b2d86da48742da8f",
+      "size": 2039
+    },
+    {
+      "path": "apps/web/src/lib/chatLayout.ts",
+      "type": "blob",
+      "sha": "9df2be2295a2092946b201ffcc202481f70aec92",
+      "size": 3325
+    },
+    {
+      "path": "apps/web/src/lib/choices.ts",
+      "type": "blob",
+      "sha": "980680066e83c0c6f30156b96da9591d05523f47",
+      "size": 427
+    },
+    {
+      "path": "apps/web/src/lib/conversationFont.ts",
+      "type": "blob",
+      "sha": "59e0edc77a37ab28dfaa3ee818badc723916cc53",
+      "size": 817
+    },
+    {
+      "path": "apps/web/src/lib/conversationSettings.ts",
+      "type": "blob",
+      "sha": "c70782db08b23f61e5809f77abfbacfbd5622aab",
+      "size": 5851
+    },
+    {
+      "path": "apps/web/src/lib/endingConditions.ts",
+      "type": "blob",
+      "sha": "fa563889766b478526a52e6f87de7851520a66f4",
+      "size": 3769
+    },
+    {
+      "path": "apps/web/src/lib/endingSuggestion.ts",
+      "type": "blob",
+      "sha": "1fc84a1473854c7e51f7afee8cdb902003bd35b6",
+      "size": 5141
+    },
+    {
+      "path": "apps/web/src/lib/navTabs.ts",
+      "type": "blob",
+      "sha": "5985fb3c2af82105b586767678c6bc84e98f6993",
+      "size": 778
+    },
+    {
+      "path": "apps/web/src/lib/router.ts",
+      "type": "blob",
+      "sha": "730107cb556119f9a2979f1ec2f5e23dbab5a36a",
+      "size": 1660
+    },
+    {
+      "path": "apps/web/src/lib/sceneState.ts",
+      "type": "blob",
+      "sha": "e77e454e7bc70ceb6bc6a3464b6483db705d85be",
+      "size": 7665
+    },
+    {
+      "path": "apps/web/src/lib/shortcutMacro.ts",
+      "type": "blob",
+      "sha": "fc7cc4254e697816947c90da4affed26c5582538",
+      "size": 3960
+    },
+    {
+      "path": "apps/web/src/lib/speechMarks.ts",
+      "type": "blob",
+      "sha": "a658e7cb6b2e2d7917a0935e8f0e7d22d6c22a66",
+      "size": 447
+    },
+    {
+      "path": "apps/web/src/lib/storyStartRequest.ts",
+      "type": "blob",
+      "sha": "baa35771a71a2354499f7d2e6ebfb0714166b556",
+      "size": 1191
+    },
+    {
+      "path": "apps/web/src/lib/storyStats.ts",
+      "type": "blob",
+      "sha": "33399eff5c40c99936eea2c1dd0b58d6c0667b72",
+      "size": 896
+    },
+    {
+      "path": "apps/web/src/lib/summaryBanner.ts",
+      "type": "blob",
+      "sha": "c296afa5b5839f9b108619d7ad1ee645bf63d864",
+      "size": 3901
+    },
+    {
+      "path": "apps/web/src/lib/summaryDiff.ts",
+      "type": "blob",
+      "sha": "04570e0704335f58bbaa384a990ac60dd28454a5",
+      "size": 2470
+    },
+    {
+      "path": "apps/web/src/lib/theme.ts",
+      "type": "blob",
+      "sha": "3e8b8e1018b697212546bee8e48afc252aab9a36",
+      "size": 748
+    },
+    {
+      "path": "apps/web/src/lib/useDesktopLayout.ts",
+      "type": "blob",
+      "sha": "339c157cf11b51e450df9c9f53b1b632891242a9",
+      "size": 480
+    },
+    {
+      "path": "apps/web/src/lib/viewport.ts",
+      "type": "blob",
+      "sha": "b5cef8c28e1171da91aafcc27307629a25789a73",
+      "size": 1270
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "type": "blob",
+      "sha": "4277c27c2d354a8b19ea2303a0f6e477bce2fecb",
+      "size": 553
+    },
+    {
+      "path": "apps/web/src/pages/CharacterPage.tsx",
+      "type": "blob",
+      "sha": "df68f2d343154b2149ccf3054900ce9a4e06c125",
+      "size": 9537
+    },
+    {
+      "path": "apps/web/src/pages/ChatDrawer.tsx",
+      "type": "blob",
+      "sha": "9d88f4d18c68e67ee2d872cf193663d986c7956d",
+      "size": 21667
+    },
+    {
+      "path": "apps/web/src/pages/ChatListRail.tsx",
+      "type": "blob",
+      "sha": "21556bbee3f0638784320ca9626cc3d2c8ef57b8",
+      "size": 1479
+    },
+    {
+      "path": "apps/web/src/pages/ChatPage.tsx",
+      "type": "blob",
+      "sha": "03421ae1b4becba85b29956abd79b2abcdbee89d",
+      "size": 40525
+    },
+    {
+      "path": "apps/web/src/pages/ConversationGuidePage.tsx",
+      "type": "blob",
+      "sha": "d31f74aa8fd9285f414b864319a5125cce32ba8f",
+      "size": 2282
+    },
+    {
+      "path": "apps/web/src/pages/ConversationMemoryPage.tsx",
+      "type": "blob",
+      "sha": "8c182eaf6d5a81764c1cc73af765b03836fd48f9",
+      "size": 1355
+    },
+    {
+      "path": "apps/web/src/pages/ConversationOutputPage.tsx",
+      "type": "blob",
+      "sha": "a793d33dc2f16cb0ab202f1a3430c7dc230441eb",
+      "size": 3923
+    },
+    {
+      "path": "apps/web/src/pages/ConversationProfilePage.tsx",
+      "type": "blob",
+      "sha": "3e06d2cac8e2efe9f0724de28018538a7f715c93",
+      "size": 13718
+    },
+    {
+      "path": "apps/web/src/pages/ConversationSceneStatePage.tsx",
+      "type": "blob",
+      "sha": "66b84bc0a788fa5d588f5d2696baa4a5e41887f2",
+      "size": 8490
+    },
+    {
+      "path": "apps/web/src/pages/ConversationSettingsPage.tsx",
+      "type": "blob",
+      "sha": "e54c5349f7e0a52ac243bfecc2e286e79a5d39c6",
+      "size": 5501
+    },
+    {
+      "path": "apps/web/src/pages/ConversationStylePage.tsx",
+      "type": "blob",
+      "sha": "688b8546424647146e2a23273021fa8e5f3b8a63",
+      "size": 1760
+    },
+    {
+      "path": "apps/web/src/pages/ConversationTools.tsx",
+      "type": "blob",
+      "sha": "03b02da6b6e7cb1ae59e8a36e94b82d3350eb7d8",
+      "size": 6937
+    },
+    {
+      "path": "apps/web/src/pages/ConversationUserNotePage.tsx",
+      "type": "blob",
+      "sha": "c2e25b570f74c88283835b0bedeeadaa9cbbb45b",
+      "size": 7901
+    },
+    {
+      "path": "apps/web/src/pages/HomePage.tsx",
+      "type": "blob",
+      "sha": "dde4ff975a790602bfeacf84784c7f73f7f15bae",
+      "size": 11989
+    },
+    {
+      "path": "apps/web/src/pages/LoginPage.tsx",
+      "type": "blob",
+      "sha": "682aaa9e320806e2eb61bdca1a00de1e4fed4c7d",
+      "size": 1364
+    },
+    {
+      "path": "apps/web/src/pages/SearchPage.tsx",
+      "type": "blob",
+      "sha": "50f085370b29bcf8b033865ef68d80f436959c27",
+      "size": 10282
+    },
+    {
+      "path": "apps/web/src/pages/SettingsPage.tsx",
+      "type": "blob",
+      "sha": "0d9b40a88fc933a44d6bd7192f9e377dbe867acb",
+      "size": 11927
+    },
+    {
+      "path": "apps/web/src/pages/StoryPage.tsx",
+      "type": "blob",
+      "sha": "64b3c76f33ac63dde11a4ce3e62397701c17ae29",
+      "size": 14005
+    },
+    {
+      "path": "apps/web/src/pages/useChat.ts",
+      "type": "blob",
+      "sha": "7e618de545bae2d208222859b9e55e01ab8fdc2f",
+      "size": 7881
+    },
+    {
+      "path": "apps/web/src/settings-leaf.css",
+      "type": "blob",
+      "sha": "5644211fe484ce3360f8b08953a5cdf8de416932",
+      "size": 763
+    },
+    {
+      "path": "apps/web/src/types.ts",
+      "type": "blob",
+      "sha": "1913cbe750ce7aa7061212cebd077ee0f7e68634",
+      "size": 12192
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "type": "blob",
+      "sha": "bf6e709af7f6c92feaf6c8b05d4a2cffd4e81d22",
+      "size": 480
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "type": "blob",
+      "sha": "f929a0a19f014fe25e09c255cda7edeec5d83037",
+      "size": 1524
+    },
+    {
+      "path": "bench/abortBeforeFocusLog.test.ts",
+      "type": "blob",
+      "sha": "2acd952e265c362496dfa4e805757b0c2b07720d",
+      "size": 10076
+    },
+    {
+      "path": "bench/ambient.test.ts",
+      "type": "blob",
+      "sha": "a70a3d2809d906368d98c8884edf8773ff0bc2e8",
+      "size": 11133
+    },
+    {
+      "path": "bench/approveExtras.test.ts",
+      "type": "blob",
+      "sha": "e9f1d81cf1225d3cadbff13e085f73167e03b807",
+      "size": 15997
+    },
+    {
+      "path": "bench/approveExtras/preregistration.md",
+      "type": "blob",
+      "sha": "0d3771afdd2a473fbb167390134605455209d202",
+      "size": 2953
+    },
+    {
+      "path": "bench/approveStoryExtras.test.ts",
+      "type": "blob",
+      "sha": "86470b671966d38e56c41531e7eed1d84f17a2b9",
+      "size": 5990
+    },
+    {
+      "path": "bench/assignSpeakers.test.ts",
+      "type": "blob",
+      "sha": "34051ccef4621589b155586fa1b2e38e5f7c02ae",
+      "size": 14533
+    },
+    {
+      "path": "bench/avatarCapOwner.test.ts",
+      "type": "blob",
+      "sha": "6c376dbd309c13845e04870133a6eb0fe2df2747",
+      "size": 2338
+    },
+    {
+      "path": "bench/avatarUpload.test.ts",
+      "type": "blob",
+      "sha": "0b37ca05e7f39537ab01fb43a9363be138ebfdcb",
+      "size": 2678
+    },
+    {
+      "path": "bench/beatChoices.test.ts",
+      "type": "blob",
+      "sha": "9e15b4d96a3a867be5d5724cef292dd1c361ab36",
+      "size": 25409
+    },
+    {
+      "path": "bench/beatMetrics.test.ts",
+      "type": "blob",
+      "sha": "c5a7e7cbab218a37fd84f83ca7d5f073da1e75b4",
+      "size": 13049
+    },
+    {
+      "path": "bench/beatRender.test.ts",
+      "type": "blob",
+      "sha": "94ae5661cbf76c3867df2d948f1223e6e4c895c5",
+      "size": 22267
+    },
+    {
+      "path": "bench/beatRenderWeb.test.ts",
+      "type": "blob",
+      "sha": "5f03cf1c0069a6b93cb1c0ee862b83943ec203b3",
+      "size": 10564
+    },
+    {
+      "path": "bench/budgetKind.test.ts",
+      "type": "blob",
+      "sha": "0266773d70d3a3288c4300a3306c20383f8c8953",
+      "size": 7806
+    },
+    {
+      "path": "bench/builderBudget.test.ts",
+      "type": "blob",
+      "sha": "5809321a999c32bd77ef8d6aa9af6f8c95421702",
+      "size": 3734
+    },
+    {
+      "path": "bench/builderDifferential.test.ts",
+      "type": "blob",
+      "sha": "fc731598a70c271d421e6070f93cbc96b2ad2bfa",
+      "size": 9936
+    },
+    {
+      "path": "bench/cardImport.test.ts",
+      "type": "blob",
+      "sha": "37daeca0357c436aab9180c4b8c9d484e6d477cf",
+      "size": 9213
+    },
+    {
+      "path": "bench/characterAvatarFlow.test.ts",
+      "type": "blob",
+      "sha": "74ce2c4538e297cdc3e0e40bd109f563043cc36a",
+      "size": 29378
+    },
+    {
+      "path": "bench/characterChatWebGuards.test.ts",
+      "type": "blob",
+      "sha": "1195254f7fc4c309902a408c215d62d96a35eeaa",
+      "size": 4448
+    },
+    {
+      "path": "bench/characterDraft.test.ts",
+      "type": "blob",
+      "sha": "8242eb9187923d8f0ba60e3c35253b5c94e25ccf",
+      "size": 1492
+    },
+    {
+      "path": "bench/characterDraftStore.test.ts",
+      "type": "blob",
+      "sha": "765762d08dd2bbba52ffd56c3c71229c6b2d2c5a",
+      "size": 15419
+    },
+    {
+      "path": "bench/characterEditorSheet.test.ts",
+      "type": "blob",
+      "sha": "c98df0b5cb7107f7d2fd5ea3b8be5a24cbdfb983",
+      "size": 2861
+    },
+    {
+      "path": "bench/characterEditorTabs.test.ts",
+      "type": "blob",
+      "sha": "a9fe9c1c5b7eef95bafc74664f90f3cf3d401d01",
+      "size": 6794
+    },
+    {
+      "path": "bench/characterExamplesParse.test.ts",
+      "type": "blob",
+      "sha": "7af9cbde11a68ef938314c02e5a6138188a81087",
+      "size": 33194
+    },
+    {
+      "path": "bench/characterPartyDefault.test.ts",
+      "type": "blob",
+      "sha": "5acd0636311c8d70498cc32339ad65b5c3186f34",
+      "size": 3966
+    },
+    {
+      "path": "bench/characterPlayGuide.test.ts",
+      "type": "blob",
+      "sha": "74e5b770e9504fdd5bb197e68515c6c70e9c67ef",
+      "size": 15804
+    },
+    {
+      "path": "bench/characterPromptPreview.test.ts",
+      "type": "blob",
+      "sha": "5fd228e720773e4f5750d32ededeed1576f277c0",
+      "size": 7797
+    },
+    {
+      "path": "bench/characterStories.test.ts",
+      "type": "blob",
+      "sha": "20756e9f4b876d715359b0fa4509dd179a291357",
+      "size": 20747
+    },
+    {
+      "path": "bench/characterTokenInsert.test.ts",
+      "type": "blob",
+      "sha": "7ca372ebc161aaf3fe873416755aabe5d84f0c79",
+      "size": 23114
+    },
+    {
+      "path": "bench/chatLayout.test.ts",
+      "type": "blob",
+      "sha": "2c893b3f382ae3e361e17301c30e7a97ba68c05d",
+      "size": 3443
+    },
+    {
+      "path": "bench/chatShellWeb.test.ts",
+      "type": "blob",
+      "sha": "e40acbcd87dc5c70a2838d8dac8843907c153363",
+      "size": 11496
+    },
+    {
+      "path": "bench/clockAdvanceObserve.test.ts",
+      "type": "blob",
+      "sha": "c91723bc29dc764eaf6c10d1bb0e221fa9e29c56",
+      "size": 21697
+    },
+    {
+      "path": "bench/composeBeat.test.ts",
+      "type": "blob",
+      "sha": "e7b64ccae7ffad64b07bd0a7a5bb2289ad5249c5",
+      "size": 25018
+    },
+    {
+      "path": "bench/composeDialog.test.ts",
+      "type": "blob",
+      "sha": "c3bf84c6686fc68d500a85c6b949b25529f19c56",
+      "size": 13691
+    },
+    {
+      "path": "bench/composeHunter.test.ts",
+      "type": "blob",
+      "sha": "767afb3c22409b191d4c9c060665f4a4b34cb249",
+      "size": 12329
+    },
+    {
+      "path": "bench/contextInspectorEntry.test.ts",
+      "type": "blob",
+      "sha": "c41406fe2a84d8298fff49814ac124d4148cc9d5",
+      "size": 3599
+    },
+    {
+      "path": "bench/conversationGuidePage.test.ts",
+      "type": "blob",
+      "sha": "8dca7908911aeb7c4c9662eeab02d15cfa6886ef",
+      "size": 2999
+    },
+    {
+      "path": "bench/conversationMemoryPage.test.ts",
+      "type": "blob",
+      "sha": "eee79ad3e45dcf9cca4025365af4ae81e0962383",
+      "size": 3424
+    },
+    {
+      "path": "bench/conversationOutputPage.test.ts",
+      "type": "blob",
+      "sha": "601ea42f0cc2379c577b67e594700522a4475b1d",
+      "size": 3360
+    },
+    {
+      "path": "bench/conversationProfilePage.test.ts",
+      "type": "blob",
+      "sha": "733f16dd38502bc4ba1696f144eacb64790d257b",
+      "size": 13035
+    },
+    {
+      "path": "bench/conversationRowPersonaFields.test.ts",
+      "type": "blob",
+      "sha": "fc352a0e1ff218ff0b382a4b2090049df5293965",
+      "size": 1167
+    },
+    {
+      "path": "bench/conversationStylePage.test.ts",
+      "type": "blob",
+      "sha": "97fa089609a8f26a6a0b22c1eb9a6976a2205422",
+      "size": 3359
+    },
+    {
+      "path": "bench/conversationUserNotePage.test.ts",
+      "type": "blob",
+      "sha": "f1f0da9fa6adf2cc3b4bd02d758d421165db6fe1",
+      "size": 5414
+    },
+    {
+      "path": "bench/conversationUserNoteSaveLock.test.ts",
+      "type": "blob",
+      "sha": "e055f038291417bc8f64238c6ad59d7b2c1ff0bd",
+      "size": 8759
+    },
+    {
+      "path": "bench/conversationUserNoteSaveLockLifecycle.test.ts",
+      "type": "blob",
+      "sha": "a0294391730cc0a53c7537beb0f807a08bf55a50",
+      "size": 8148
+    },
+    {
+      "path": "bench/coreRpLoop.test.ts",
+      "type": "blob",
+      "sha": "9d64d110fffd5674804ff334081142ec6b6e5a6a",
+      "size": 11629
+    },
+    {
+      "path": "bench/d1-episode-rollup-preregistration.md",
+      "type": "blob",
+      "sha": "7099dd707186131ab5be3b7882d72ee0900e9b29",
+      "size": 1845
+    },
+    {
+      "path": "bench/d1_discover.py",
+      "type": "blob",
+      "sha": "622ba1dfa6546efdde9a95e91ab32f13e976d05e",
+      "size": 3543
+    },
+    {
+      "path": "bench/d1_live_rollup.py",
+      "type": "blob",
+      "sha": "899c9680356a7813964f122ad84140b740f87838",
+      "size": 13406
+    },
+    {
+      "path": "bench/d1_verify_cleanup.py",
+      "type": "blob",
+      "sha": "b1616d1a0f00fa8d6e1c88f000ffd554731801ce",
+      "size": 2049
+    },
+    {
+      "path": "bench/designTokens.test.ts",
+      "type": "blob",
+      "sha": "ff59a9d9b217c5849bf58e3efe1dc317a5b8cf45",
+      "size": 13914
+    },
+    {
+      "path": "bench/dialogBeatContract.test.ts",
+      "type": "blob",
+      "sha": "74fdb8f91ba8b904f80048c7d567aa8c16686f8a",
+      "size": 8214
+    },
+    {
+      "path": "bench/dialogPersist.test.ts",
+      "type": "blob",
+      "sha": "2fb38809fb6230df48f53029fc383031b7c60c45",
+      "size": 12964
+    },
+    {
+      "path": "bench/dialogRender.test.ts",
+      "type": "blob",
+      "sha": "f339d03141e6c6afcaf9bc9f902a18c8d2ae2a5b",
+      "size": 9529
+    },
+    {
+      "path": "bench/dialogScript.test.ts",
+      "type": "blob",
+      "sha": "821b617a364042239de50d76c25714ae107f3808",
+      "size": 9298
+    },
+    {
+      "path": "bench/discoveryWeb.test.ts",
+      "type": "blob",
+      "sha": "1118adc9a8297b006212f63bc0917d1519108437",
+      "size": 4870
+    },
+    {
+      "path": "bench/dutyAttribution/fixtures.ts",
+      "type": "blob",
+      "sha": "81831273e47a728c6ed3e8a42b2e59fda3857c98",
+      "size": 9028
+    },
+    {
+      "path": "bench/dutyAttribution/preregistration.md",
+      "type": "blob",
+      "sha": "a2158ada9539377aa69a9e725f852442c85dbf28",
+      "size": 7586
+    },
+    {
+      "path": "bench/dutyAttribution/results/2026-09-02T11-06-39-793Z.json",
+      "type": "blob",
+      "sha": "ff9fd9904a6268e01454150d071e864e02ad7e52",
+      "size": 86966
+    },
+    {
+      "path": "bench/dutyAttribution/run.ts",
+      "type": "blob",
+      "sha": "e05b50fbfa4218f500cbbba9259a729fa490d282",
+      "size": 9208
+    },
+    {
+      "path": "bench/eligibleExtras.test.ts",
+      "type": "blob",
+      "sha": "ac808f330893b09dad25936c8602906e12c067d2",
+      "size": 9795
+    },
+    {
+      "path": "bench/embeddingBench/REPORT.md",
+      "type": "blob",
+      "sha": "4d512a03b2df223b70015d226300c08540fa5e41",
+      "size": 7258
+    },
+    {
+      "path": "bench/embeddingBench/engine.ts",
+      "type": "blob",
+      "sha": "eb2f222f5a2e650f6bfb1b311e9c86501fff987c",
+      "size": 3263
+    },
+    {
+      "path": "bench/embeddingBench/fixtures/background-corpus-v2.json",
+      "type": "blob",
+      "sha": "a2ed249d440767211ebc017ab8067c2537391e80",
+      "size": 7056
+    },
+    {
+      "path": "bench/embeddingBench/fixtures/lore-v1.json",
+      "type": "blob",
+      "sha": "435fff4c459db5671d12782c160e42b2c469d681",
+      "size": 4925
+    },
+    {
+      "path": "bench/embeddingBench/fixtures/memory-v1.json",
+      "type": "blob",
+      "sha": "7489a715d0a72763f0cb8e30498e9bbff908394f",
+      "size": 4192
+    },
+    {
+      "path": "bench/embeddingBench/preregistration-v2.md",
+      "type": "blob",
+      "sha": "a924e4a1ebb8c50abe14c7d4c43ed254b3d29fd8",
+      "size": 20003
+    },
+    {
+      "path": "bench/embeddingBench/preregistration.md",
+      "type": "blob",
+      "sha": "c452876217d3c59c1179967bfda5d96d958257b9",
+      "size": 7360
+    },
+    {
+      "path": "bench/embeddingBench/results/lore-1787528032904.json",
+      "type": "blob",
+      "sha": "3a2d8af76991f4f579654c73a9f2cd5a85773b93",
+      "size": 21319
+    },
+    {
+      "path": "bench/embeddingBench/results/lore-v2-c1-1788244095933.json",
+      "type": "blob",
+      "sha": "e6adbecd17d22b5e24e2870f9813f177cfe1ae27",
+      "size": 8080
+    },
+    {
+      "path": "bench/embeddingBench/results/memory-1787529022256.json",
+      "type": "blob",
+      "sha": "b6883e69163d302dcae1781a7d633c65728c4275",
+      "size": 14049
+    },
+    {
+      "path": "bench/embeddingBench/results/perf-1787529025260.json",
+      "type": "blob",
+      "sha": "b03226036e5dd9a7ccb74055e07ff4194cc35275",
+      "size": 314
+    },
+    {
+      "path": "bench/embeddingBench/results/perf-1787529028278.json",
+      "type": "blob",
+      "sha": "4dc33116ac077172944967ca23f9be88d49ab85b",
+      "size": 314
+    },
+    {
+      "path": "bench/embeddingBench/run-lore-v2.ts",
+      "type": "blob",
+      "sha": "bb9855a0de2265fecd8c24a8f6df4519ec48670e",
+      "size": 9308
+    },
+    {
+      "path": "bench/embeddingBench/run-lore.ts",
+      "type": "blob",
+      "sha": "c15d8172d60f3327411ce2ece1253a0ebbb07fa8",
+      "size": 6720
+    },
+    {
+      "path": "bench/embeddingBench/run-memory.ts",
+      "type": "blob",
+      "sha": "1daa17348bd11cf17779d0233df0fa07e2d2be2d",
+      "size": 4347
+    },
+    {
+      "path": "bench/embeddingBench/run-perf.ts",
+      "type": "blob",
+      "sha": "00744f2b503c159fe83af1b9b306c279ebaae68c",
+      "size": 4155
+    },
+    {
+      "path": "bench/embeddingBench/smoke-engine.ts",
+      "type": "blob",
+      "sha": "17328367a85c48aed763c9260c0be36f425314d2",
+      "size": 983
+    },
+    {
+      "path": "bench/embeddingBench/verify-fixtures.ts",
+      "type": "blob",
+      "sha": "5be84f100abcb4da3bf9bc51dd502296f10d4516",
+      "size": 2316
+    },
+    {
+      "path": "bench/focusResolve.test.ts",
+      "type": "blob",
+      "sha": "9ae80cc0b7a2fc0cdf55ad00cbaa436243ba7d01",
+      "size": 17889
+    },
+    {
+      "path": "bench/generation-orphan.test.ts",
+      "type": "blob",
+      "sha": "378328d9d02fe76f2e5e70bc8920726fbe7fa213",
+      "size": 3251
+    },
+    {
+      "path": "bench/hudStateMatrix.test.ts",
+      "type": "blob",
+      "sha": "6548a24598538ee1e3f4260392c79df29114d15d",
+      "size": 7637
+    },
+    {
+      "path": "bench/hunterPersist.test.ts",
+      "type": "blob",
+      "sha": "54d68148e7ba02d1d215727ee4fe37edadb0a1e5",
+      "size": 13361
+    },
+    {
+      "path": "bench/hunterRender.test.ts",
+      "type": "blob",
+      "sha": "fa1e18280353136c0550181d180783a6e4fd0315",
+      "size": 9642
+    },
+    {
+      "path": "bench/hunterRenderWeb.test.ts",
+      "type": "blob",
+      "sha": "1e656b4d2211a206bc2107297ca60d200d6830c6",
+      "size": 5048
+    },
+    {
+      "path": "bench/hunterScript.test.ts",
+      "type": "blob",
+      "sha": "637808c7119591193a0efcc0f480f2a22091b7d5",
+      "size": 8651
+    },
+    {
+      "path": "bench/lightTheme.test.ts",
+      "type": "blob",
+      "sha": "691b52fd54188223fecccd8055514c9300adf14b",
+      "size": 10438
+    },
+    {
+      "path": "bench/longRp/REPORT.md",
+      "type": "blob",
+      "sha": "1508447254a410808a043e94d472bd652d2b8fca",
+      "size": 3117
+    },
+    {
+      "path": "bench/longRp/beats-v1.json",
+      "type": "blob",
+      "sha": "be6994dc7066defda9cac6ddbcf3d92cd2a0175d",
+      "size": 6200
+    },
+    {
+      "path": "bench/longRp/fixtures/long-rp-fixtures-v1.json",
+      "type": "blob",
+      "sha": "7830e7eeb5377d1d6c334501b1788c628d26f59b",
+      "size": 7524
+    },
+    {
+      "path": "bench/longRp/preregistration-v2.md",
+      "type": "blob",
+      "sha": "2120b17bacf8039647f8d481229cd06cd7d1c90e",
+      "size": 3063
+    },
+    {
+      "path": "bench/longRp/preregistration.md",
+      "type": "blob",
+      "sha": "d5842fce0f45a79c9044ffb370d7d0075f632a98",
+      "size": 3266
+    },
+    {
+      "path": "bench/longRp/results/d2-run.stdout",
+      "type": "blob",
+      "sha": "f14cce3127f67b405450c73ae57b72b57b8bff37",
+      "size": 3873
+    },
+    {
+      "path": "bench/longRp/results/long-rp-1787582894376.json",
+      "type": "blob",
+      "sha": "f619bee5650061464fe09403eac2854da0e8d970",
+      "size": 16480
+    },
+    {
+      "path": "bench/longRp/results/long-rp-v2-1787628153825.json",
+      "type": "blob",
+      "sha": "347e444c64070c46f030f250f1b854c2eae814b6",
+      "size": 17057
+    },
+    {
+      "path": "bench/longRp/results/long-rp-v2-partial.json",
+      "type": "blob",
+      "sha": "3fb85ad8403a822e04bbfb415a6f7db632764864",
+      "size": 15340
+    },
+    {
+      "path": "bench/longRp/run-long-rp-v2.ts",
+      "type": "blob",
+      "sha": "72571aacf79239f2ff2841910e8df759738fc670",
+      "size": 14947
+    },
+    {
+      "path": "bench/longRp/run-long-rp.ts",
+      "type": "blob",
+      "sha": "9764b965e728c51dec3e6cc82e094a9dfc18f68a",
+      "size": 12226
+    },
+    {
+      "path": "bench/longRp/score-keys-v1.json",
+      "type": "blob",
+      "sha": "d58f09ad36cdcc3f0d9bda060a7ddbf417322e7b",
+      "size": 849
+    },
+    {
+      "path": "bench/longRp/verify-fixtures.ts",
+      "type": "blob",
+      "sha": "36bb67de0d98d93940722d6c3a55a0841179c34d",
+      "size": 3082
+    },
+    {
+      "path": "bench/longRp/verify-frost-guard.ts",
+      "type": "blob",
+      "sha": "1348106198dc01437e4fba21e9aa815fb307619a",
+      "size": 1778
+    },
+    {
+      "path": "bench/loreClone.test.ts",
+      "type": "blob",
+      "sha": "c9fe56266f9c9945b4c0904c7d5d2bfebb642a59",
+      "size": 7437
+    },
+    {
+      "path": "bench/loreMatch.test.ts",
+      "type": "blob",
+      "sha": "091994971a269495efc49e7dec7743c9b5eb8ed0",
+      "size": 2394
+    },
+    {
+      "path": "bench/narrationContinuity.test.ts",
+      "type": "blob",
+      "sha": "80a63dbfa7bec1ba08bbe7f36ce9eeb8957b7b1e",
+      "size": 12349
+    },
+    {
+      "path": "bench/necessity/preregistration.md",
+      "type": "blob",
+      "sha": "cde445f3e28cc92bfabd34f99d72f02357b6d671",
+      "size": 6460
+    },
+    {
+      "path": "bench/necessity/results/2026-09-02T11-29-48-557Z.json",
+      "type": "blob",
+      "sha": "b4623cc3f6cd52751078cb2b6ee7e270ab31d1c8",
+      "size": 66087
+    },
+    {
+      "path": "bench/necessity/run.ts",
+      "type": "blob",
+      "sha": "3a506553b8dda43b0fb8ede4dda115d998919b20",
+      "size": 8552
+    },
+    {
+      "path": "bench/onePointOneBaseline.ts",
+      "type": "blob",
+      "sha": "92128325deac1811fbab578794138fb70d37126c",
+      "size": 1606
+    },
+    {
+      "path": "bench/partyBeatFormat.test.ts",
+      "type": "blob",
+      "sha": "466239b6cf270967a2f6f033f00b587f8749204e",
+      "size": 12897
+    },
+    {
+      "path": "bench/partyBeatPersist.test.ts",
+      "type": "blob",
+      "sha": "996d4dd255dfbf88c6ed8b920805a76fed377651",
+      "size": 17489
+    },
+    {
+      "path": "bench/partyBench.latency.test.ts",
+      "type": "blob",
+      "sha": "3b07535a31703eb9d3616df7911a8d1a0e87c4db",
+      "size": 5983
+    },
+    {
+      "path": "bench/partyBench.test.ts",
+      "type": "blob",
+      "sha": "4b07eff716b818456bc1bab02de2e900e1af42f3",
+      "size": 6140
+    },
+    {
+      "path": "bench/partyBench/build-fixtures.ts",
+      "type": "blob",
+      "sha": "82e411555ee9345662b87eef970190434f53acac",
+      "size": 6126
+    },
+    {
+      "path": "bench/partyBench/cast.ts",
+      "type": "blob",
+      "sha": "28cdb499bf1f9e308fc552dbdcdbf5b29ecbdac4",
+      "size": 1581
+    },
+    {
+      "path": "bench/partyBench/fixtures/accuracy.json",
+      "type": "blob",
+      "sha": "7fab935e5feb443e9dded51fee429288658a8f00",
+      "size": 363106
+    },
+    {
+      "path": "bench/partyBench/fixtures/reach.json",
+      "type": "blob",
+      "sha": "03565f7713c0dae9d92c69e9ab7280d9175523f8",
+      "size": 168862
+    },
+    {
+      "path": "bench/partyBench/latency-lock.md",
+      "type": "blob",
+      "sha": "73fd5254a12d7a655ebcb6c02e16671e1e837d17",
+      "size": 1632
+    },
+    {
+      "path": "bench/partyBench/preregistration.md",
+      "type": "blob",
+      "sha": "a26fe906e19876730173c7b135926c182e5938e7",
+      "size": 13675
+    },
+    {
+      "path": "bench/partyBench/prompts.ts",
+      "type": "blob",
+      "sha": "292bf159c6ec83aa9503070213aa9abd3fd4b27c",
+      "size": 8218
+    },
+    {
+      "path": "bench/partyBench/results/2026-09-01T15-59-46-970Z.json",
+      "type": "blob",
+      "sha": "f1e0b576f5417b4b8bc260d03cca2db452cb156e",
+      "size": 119635
+    },
+    {
+      "path": "bench/partyBench/results/2026-09-01T16-20-36-850Z.json",
+      "type": "blob",
+      "sha": "f99ee4ffefd497ada1be65cd1e4b0e7f93410f82",
+      "size": 28881
+    },
+    {
+      "path": "bench/partyBench/results/beat-2026-09-02T14-09-25-059Z.json",
+      "type": "blob",
+      "sha": "e16ea502c4eba4ffb207c9adfba9c9c9c33cf17c",
+      "size": 4034
+    },
+    {
+      "path": "bench/partyBench/results/beat-2026-09-02T14-09-25-059Z.partial.json",
+      "type": "blob",
+      "sha": "915b0e64d598a749636a36e87c9095a02a80d603",
+      "size": 3474
+    },
+    {
+      "path": "bench/partyBench/results/beat-2026-09-02T14-10-11-104Z.json",
+      "type": "blob",
+      "sha": "da2f4cba8ecd1ff2f53cbd577c674b72b11ecf6b",
+      "size": 51824
+    },
+    {
+      "path": "bench/partyBench/results/beat-2026-09-02T14-10-11-104Z.partial.json",
+      "type": "blob",
+      "sha": "b30fa1ddee308267b505eee82fc5628da6c4ba71",
+      "size": 51087
+    },
+    {
+      "path": "bench/partyBench/results/beat-2026-09-05T07-23-43-282Z.json",
+      "type": "blob",
+      "sha": "28aa258571bf635626ff3eb95322bbf40eb87b99",
+      "size": 51853
+    },
+    {
+      "path": "bench/partyBench/results/beat-2026-09-05T07-23-43-282Z.partial.json",
+      "type": "blob",
+      "sha": "9d60806a8ebd1da497e358bb45f63af728955d0f",
+      "size": 51115
+    },
+    {
+      "path": "bench/partyBench/results/beat-choices-2026-09-05T07-32-23-602Z.json",
+      "type": "blob",
+      "sha": "e16ac853f91495a32af36a7f28a9fd7abcff33b4",
+      "size": 65048
+    },
+    {
+      "path": "bench/partyBench/results/beat-choices-2026-09-05T07-32-23-602Z.partial.json",
+      "type": "blob",
+      "sha": "d3a049f7de332fb1eacc18ccd4611e02ebf15cc0",
+      "size": 64224
+    },
+    {
+      "path": "bench/partyBench/results/choices-ab-2026-09-05T08-12-49-965Z.json",
+      "type": "blob",
+      "sha": "851c831d8d463d31a3a99b82e2979011b3a3ac83",
+      "size": 100840
+    },
+    {
+      "path": "bench/partyBench/results/narration-ab-2026-09-06T08-13-28-919Z.json",
+      "type": "blob",
+      "sha": "8eee3ce53e0b5520bf0f46c6634bed2769a03219",
+      "size": 71028
+    },
+    {
+      "path": "bench/partyBench/router.ts",
+      "type": "blob",
+      "sha": "b2c49e3408cfe6c1032c0caa4f1776738a761773",
+      "size": 2028
+    },
+    {
+      "path": "bench/partyBench/run-bench-a.ts",
+      "type": "blob",
+      "sha": "a32f4d011db02dd6f5bf6fc1af10a9806f57b7ca",
+      "size": 4015
+    },
+    {
+      "path": "bench/partyBench/run-bench-latency-beat-choices.ts",
+      "type": "blob",
+      "sha": "604a155db90d8749ef930249aead76dd1090e060",
+      "size": 14747
+    },
+    {
+      "path": "bench/partyBench/run-bench-latency-beat.ts",
+      "type": "blob",
+      "sha": "fb1d5382290042ffbabf1d7970e92c4e973c4744",
+      "size": 13820
+    },
+    {
+      "path": "bench/partyBench/run-bench-latency-choices-ab.ts",
+      "type": "blob",
+      "sha": "dfaed06458f6ee8e633fabf76ec13ff255c0563a",
+      "size": 13491
+    },
+    {
+      "path": "bench/partyBench/run-bench-latency-narration-ab.ts",
+      "type": "blob",
+      "sha": "73dc815bf52f4dba958ef2a0eac51377ad835dae",
+      "size": 15010
+    },
+    {
+      "path": "bench/partyBench/run-bench-latency.ts",
+      "type": "blob",
+      "sha": "040d88e82862513c4c344b1d9c50f099eb3e947d",
+      "size": 9480
+    },
+    {
+      "path": "bench/partyBench/score-latency.ts",
+      "type": "blob",
+      "sha": "53adfa2236af3057d90894f1e392e9f0d9ecf831",
+      "size": 1236
+    },
+    {
+      "path": "bench/partyBench/score.ts",
+      "type": "blob",
+      "sha": "84786bdbee96ce42ca2e8107d23fc262bc60e207",
+      "size": 3101
+    },
+    {
+      "path": "bench/partyBench/types.ts",
+      "type": "blob",
+      "sha": "f1850065655eff7ddb42372dd4dbd913ac6f3774",
+      "size": 1171
+    },
+    {
+      "path": "bench/partyRender.test.ts",
+      "type": "blob",
+      "sha": "b23db778dbe062ce5b23673a8d660deaad40d34d",
+      "size": 7977
+    },
+    {
+      "path": "bench/passPrompts.test.ts",
+      "type": "blob",
+      "sha": "19dd7b6a2b3231c7fd37e62ccd6b12d9dafdbef4",
+      "size": 17833
+    },
+    {
+      "path": "bench/personaPatch.test.ts",
+      "type": "blob",
+      "sha": "5dcee2123668fc07a540f9c0f672ee8f3aa0cb88",
+      "size": 6982
+    },
+    {
+      "path": "bench/personaPatchClear.test.ts",
+      "type": "blob",
+      "sha": "437da6a2da066a48b0bd8415eec2df8e4bc362ec",
+      "size": 4301
+    },
+    {
+      "path": "bench/personaPatchValidation.test.ts",
+      "type": "blob",
+      "sha": "8fb48d0bceafb676e53cdef5a2e8d7fc346cf258",
+      "size": 7154
+    },
+    {
+      "path": "bench/personaResolve.test.ts",
+      "type": "blob",
+      "sha": "16237f5d31f69e109c0ccc2d0458a6318d8e7419",
+      "size": 8607
+    },
+    {
+      "path": "bench/presenceIdResolve.test.ts",
+      "type": "blob",
+      "sha": "5b01457c6f3e23530b2b93c2d0f658e26b18d8c9",
+      "size": 11076
+    },
+    {
+      "path": "bench/presenceModel.test.ts",
+      "type": "blob",
+      "sha": "f4191e3e92610fe25e4f8f9769e643158356fae6",
+      "size": 9676
+    },
+    {
+      "path": "bench/presencePrompt.test.ts",
+      "type": "blob",
+      "sha": "dda57c66910295051e33c6f13878bcae216b2479",
+      "size": 10414
+    },
+    {
+      "path": "bench/promptDump.test.ts",
+      "type": "blob",
+      "sha": "07b30a845a7b1141c71f826da46eeac82685ba5e",
+      "size": 5383
+    },
+    {
+      "path": "bench/regenerateTurnBoundary.test.ts",
+      "type": "blob",
+      "sha": "c9a8a21973cb41bf22f8254b98b4cb53883aa65d",
+      "size": 19970
+    },
+    {
+      "path": "bench/requestDump.test.ts",
+      "type": "blob",
+      "sha": "770e1594284f1ef8d7b5396cea1df0b264072beb",
+      "size": 7048
+    },
+    {
+      "path": "bench/retired/triggerSupply/filter.ts",
+      "type": "blob",
+      "sha": "075c01e245dea0df7f5343a6d279a504062c5cb8",
+      "size": 1471
+    },
+    {
+      "path": "bench/retired/triggerSupply/fixtures.ts",
+      "type": "blob",
+      "sha": "6325d07a4beaf1a1c6401f266b1599b2fd02f15e",
+      "size": 3188
+    },
+    {
+      "path": "bench/retired/triggerSupply/preregistration-aprime.md",
+      "type": "blob",
+      "sha": "c5b47f8c1229f56d77b8847c592735cfd75d306e",
+      "size": 5367
+    },
+    {
+      "path": "bench/retired/triggerSupply/preregistration-candidate.md",
+      "type": "blob",
+      "sha": "b146f4c68e4d3f0aa57739c88ee1bb8dac1a5132",
+      "size": 6112
+    },
+    {
+      "path": "bench/retired/triggerSupply/preregistration.md",
+      "type": "blob",
+      "sha": "903980ea6abc977cfca71969c2e340d8c908a476",
+      "size": 5264
+    },
+    {
+      "path": "bench/retired/triggerSupply/results/2026-09-02T08-09-39-921Z.json",
+      "type": "blob",
+      "sha": "b1e2806bb86775ee9499ca2655cdeb1bac839230",
+      "size": 15942
+    },
+    {
+      "path": "bench/retired/triggerSupply/results/aprime-2026-09-02T08-47-20-825Z.json",
+      "type": "blob",
+      "sha": "4bc6148299b34211d10ece72ae0e54040e99b375",
+      "size": 39029
+    },
+    {
+      "path": "bench/retired/triggerSupply/results/candidate-2026-09-02T10-21-53-354Z.json",
+      "type": "blob",
+      "sha": "5b119d0990cc5e6097a0d12a0dec999b802f78cd",
+      "size": 65071
+    },
+    {
+      "path": "bench/retired/triggerSupply/retiredAuxGate.ts",
+      "type": "blob",
+      "sha": "281aa17251d613d7ed8f4829291bf89e8eb2df41",
+      "size": 5528
+    },
+    {
+      "path": "bench/retired/triggerSupply/retiredRouter.ts",
+      "type": "blob",
+      "sha": "0cb812108c27883bc708b018910b81f91bcd1acf",
+      "size": 3318
+    },
+    {
+      "path": "bench/retired/triggerSupply/run-aprime.ts",
+      "type": "blob",
+      "sha": "88df37c3047e4a0fcf5b56607c0d5abc4239ec65",
+      "size": 6105
+    },
+    {
+      "path": "bench/retired/triggerSupply/run-candidate.ts",
+      "type": "blob",
+      "sha": "780b4b002442bc19092d902f0b308007ad27a7b0",
+      "size": 8403
+    },
+    {
+      "path": "bench/retired/triggerSupply/run.ts",
+      "type": "blob",
+      "sha": "7f27047f6f309317302f5c2a115878cdc8986190",
+      "size": 4896
+    },
+    {
+      "path": "bench/retiredFreeze.test.ts",
+      "type": "blob",
+      "sha": "eaf760882f34c6e773420d0d831de98a4d9ab525",
+      "size": 4882
+    },
+    {
+      "path": "bench/routerSettings.test.ts",
+      "type": "blob",
+      "sha": "0cc37f0ed68bdc193e04df65d412c07143a435e6",
+      "size": 1928
+    },
+    {
+      "path": "bench/rpEngineR1.test.ts",
+      "type": "blob",
+      "sha": "aa05789965ca0fcdcc4fac4fa8e1c2342e3e6732",
+      "size": 8335
+    },
+    {
+      "path": "bench/rpMobilePwaR6.test.ts",
+      "type": "blob",
+      "sha": "b851291832db7d111cf790617da04c3d047e3829",
+      "size": 3487
+    },
+    {
+      "path": "bench/rpPartyCastR5.test.ts",
+      "type": "blob",
+      "sha": "482556ee369da42be4b8963b590b8bdc398602d8",
+      "size": 3857
+    },
+    {
+      "path": "bench/rpReadabilityR1.test.ts",
+      "type": "blob",
+      "sha": "355f38c81f6bdd79ad8378a366db140d0702eadd",
+      "size": 6717
+    },
+    {
+      "path": "bench/rpTurnChromeR2.test.ts",
+      "type": "blob",
+      "sha": "dfb229999240819a6e47b8de91a32b43e1c4d187",
+      "size": 4305
+    },
+    {
+      "path": "bench/sceneBranchSnapshot.test.ts",
+      "type": "blob",
+      "sha": "0cc2eded2fe731281a1a86383ab1f9ea51a9117b",
+      "size": 30910
+    },
+    {
+      "path": "bench/sceneCatalog.test.ts",
+      "type": "blob",
+      "sha": "158a12efa8f2d2bd97d253f6c433e1a0abbb9575",
+      "size": 8402
+    },
+    {
+      "path": "bench/sceneCommitOnSuccess.test.ts",
+      "type": "blob",
+      "sha": "e6ea611809133e343659c5277681eada71fdef9b",
+      "size": 23839
+    },
+    {
+      "path": "bench/sceneDeltaLive.test.ts",
+      "type": "blob",
+      "sha": "30507f7a7c5559f13d6f4fd9e454cc8f34dbcf8b",
+      "size": 10496
+    },
+    {
+      "path": "bench/sceneProgression.test.ts",
+      "type": "blob",
+      "sha": "ca1603d3d4766f89102bc9b3141911df119b4195",
+      "size": 12986
+    },
+    {
+      "path": "bench/sceneProgressionR4.test.ts",
+      "type": "blob",
+      "sha": "3f5ef22426b3ae5730646b154ae9becdf5fa8a97",
+      "size": 8524
+    },
+    {
+      "path": "bench/sceneStateSchema.test.ts",
+      "type": "blob",
+      "sha": "0681bdd9e703775cf7253bcae0b644bebd997030",
+      "size": 15680
+    },
+    {
+      "path": "bench/sceneStateSheet.test.ts",
+      "type": "blob",
+      "sha": "dfc1206007d1415d09d5f5b22c2e9cb8b57f2b65",
+      "size": 4302
+    },
+    {
+      "path": "bench/settingsHub.test.ts",
+      "type": "blob",
+      "sha": "1402964f376d04056649d7811e4300d984b9e289",
+      "size": 4424
+    },
+    {
+      "path": "bench/settingsRegression.test.ts",
+      "type": "blob",
+      "sha": "4a321c31014080974e466bd309a8b2020beb94ff",
+      "size": 3164
+    },
+    {
+      "path": "bench/settingsSheetInventory.test.ts",
+      "type": "blob",
+      "sha": "7da72ca96416543180d4d20f3ee5ef0792bd4a03",
+      "size": 8870
+    },
+    {
+      "path": "bench/settingsUi.test.ts",
+      "type": "blob",
+      "sha": "22ff853cb5d9d5508e7fd472838c110c706ce325",
+      "size": 4081
+    },
+    {
+      "path": "bench/settingsViewport.test.ts",
+      "type": "blob",
+      "sha": "bd508229de0ab4be5ebf757db169c88c28355419",
+      "size": 7397
+    },
+    {
+      "path": "bench/shortcutMacro.test.ts",
+      "type": "blob",
+      "sha": "50a206c7951066057ded66cc07b8c3eed3127ef4",
+      "size": 6554
+    },
+    {
+      "path": "bench/sketchBench/analyze.ts",
+      "type": "blob",
+      "sha": "2f561a576829377afc9bc31347c1a38fda11ba00",
+      "size": 11982
+    },
+    {
+      "path": "bench/sketchBench/lib/activePoller.ts",
+      "type": "blob",
+      "sha": "ed19bffb2b7ae71ace0a76bd04e403bcc21f21ff",
+      "size": 2601
+    },
+    {
+      "path": "bench/sketchBench/lib/chatDriver.ts",
+      "type": "blob",
+      "sha": "67d5a172ccbad4820f836e789b0d3117551cdd4c",
+      "size": 4740
+    },
+    {
+      "path": "bench/sketchBench/lib/drawThingsClient.ts",
+      "type": "blob",
+      "sha": "c0a4c2e878569cfb137a2e8102f2beeee5e3a375",
+      "size": 2804
+    },
+    {
+      "path": "bench/sketchBench/lib/macMemSampler.ts",
+      "type": "blob",
+      "sha": "4a9ac5397b00f56f66b08eda04a609fa90cb48f4",
+      "size": 4291
+    },
+    {
+      "path": "bench/sketchBench/lib/queryGenerationLog.ts",
+      "type": "blob",
+      "sha": "855e68ea013b406f9a33bb33a772cddac814901b",
+      "size": 1839
+    },
+    {
+      "path": "bench/sketchBench/lib/stats.ts",
+      "type": "blob",
+      "sha": "2528f6bf06bb79b83f967970696fcc9c6feaef49",
+      "size": 2275
+    },
+    {
+      "path": "bench/sketchBench/lib/stubDrawThingsServer.ts",
+      "type": "blob",
+      "sha": "610da50be66212aa3d64da23b99dadc0a54a8a64",
+      "size": 3725
+    },
+    {
+      "path": "bench/sketchBench/lib/types.ts",
+      "type": "blob",
+      "sha": "eb27367e8d2f3800083920f84d8ea70ad161a400",
+      "size": 3057
+    },
+    {
+      "path": "bench/sketchBench/mac-exec.sh",
+      "type": "blob",
+      "sha": "2c7941dfc04f6f4d8744524b80dd7b56e5dca7ad",
+      "size": 1425
+    },
+    {
+      "path": "bench/sketchBench/mac-smoke.sh",
+      "type": "blob",
+      "sha": "a9feb5f82f086197e330b296d960aacac1f28d9f",
+      "size": 2453
+    },
+    {
+      "path": "bench/sketchBench/preregistration.md",
+      "type": "blob",
+      "sha": "cd5f84006c28414c0c35f8440bd06c9046a214a5",
+      "size": 16467
+    },
+    {
+      "path": "bench/sketchBench/results/chat-baseline-1787541510028.json",
+      "type": "blob",
+      "sha": "f33a6226080d8192bd6debf1029cc40b0fa29c7f",
+      "size": 3921
+    },
+    {
+      "path": "bench/sketchBench/results/concurrent-TASK3-1788014610849.json",
+      "type": "blob",
+      "sha": "32d624f19ba89ee9d5be5da2a8722fa9ad3f91be",
+      "size": 1160654
+    },
+    {
+      "path": "bench/sketchBench/run-chat-baseline.ts",
+      "type": "blob",
+      "sha": "1afadcdd4a348e68a52221f44fd60d2e2d245c39",
+      "size": 4578
+    },
+    {
+      "path": "bench/sketchBench/run-concurrent.ts",
+      "type": "blob",
+      "sha": "e95999b4b901c294bc4ed78fc9ddaf5200b9d9e5",
+      "size": 14157
+    },
+    {
+      "path": "bench/sketchBench/run-image-gen.ts",
+      "type": "blob",
+      "sha": "a88b181abaf4bb5ce27dc79887356a4446ffea0b",
+      "size": 662
+    },
+    {
+      "path": "bench/sketchBench/run-worker-offline.ts",
+      "type": "blob",
+      "sha": "babdf4e6c921eaeb739b2423cd5a926a861d368b",
+      "size": 2638
+    },
+    {
+      "path": "bench/storyArchivedGate.test.ts",
+      "type": "blob",
+      "sha": "6284d8a055de83b340bebca9a5dd262334099ae5",
+      "size": 9285
+    },
+    {
+      "path": "bench/storyAuthoringUi.test.ts",
+      "type": "blob",
+      "sha": "966cddb9b879944ba5dcf9c8836ab1c4a4d2f23a",
+      "size": 6133
+    },
+    {
+      "path": "bench/storyCatalogWrite.test.ts",
+      "type": "blob",
+      "sha": "0e7a6700590b72d5b5925440216e04dbbb97eccc",
+      "size": 12889
+    },
+    {
+      "path": "bench/storyDefaults.test.ts",
+      "type": "blob",
+      "sha": "15d4879a94e1281029486a73c47a41ae65f86c85",
+      "size": 8654
+    },
+    {
+      "path": "bench/storyDetail.test.ts",
+      "type": "blob",
+      "sha": "bdda532586637a604ba0d1e76f9edd9a0efb16a7",
+      "size": 5385
+    },
+    {
+      "path": "bench/storyEndingConditions.test.ts",
+      "type": "blob",
+      "sha": "7159a0eff6388de5333ae1091f11d0c5bbc3717c",
+      "size": 11519
+    },
+    {
+      "path": "bench/storyEndingConditionsUi.test.ts",
+      "type": "blob",
+      "sha": "19eb3dc7a6a7244315cec5750af3c2501315293c",
+      "size": 5691
+    },
+    {
+      "path": "bench/storyEndingEvalLlm.test.ts",
+      "type": "blob",
+      "sha": "0b3cf0bb678504b6ac1a659930c69c505ae4acf9",
+      "size": 13899
+    },
+    {
+      "path": "bench/storyEndingEvalRule.test.ts",
+      "type": "blob",
+      "sha": "d59eee81685034cbcf7b2a7559db051355b5fcda",
+      "size": 15185
+    },
+    {
+      "path": "bench/storyEndingSuggestionUi.test.ts",
+      "type": "blob",
+      "sha": "9cb1ea1d62c74e99df85b99c2e4e1408617e2f86",
+      "size": 5135
+    },
+    {
+      "path": "bench/storyEndings.test.ts",
+      "type": "blob",
+      "sha": "b5d4ebf01fd7c3afac97b7070363ff57b8b2d3f8",
+      "size": 9728
+    },
+    {
+      "path": "bench/storyEndingsEditor.test.ts",
+      "type": "blob",
+      "sha": "ae0f96fe680d3655ea144f95eb626dc890cb20f2",
+      "size": 3891
+    },
+    {
+      "path": "bench/storyEndingsRuntime.test.ts",
+      "type": "blob",
+      "sha": "8463288834994f9ce9b885089df151dc4454b91f",
+      "size": 8879
+    },
+    {
+      "path": "bench/storyInjectBuild.test.ts",
+      "type": "blob",
+      "sha": "eef8913f12c33b0d511ab3bb727ddd21967545b4",
+      "size": 12294
+    },
+    {
+      "path": "bench/storyInjectPreview.test.ts",
+      "type": "blob",
+      "sha": "49d03c048dab09de89238aa9ac777e6d9f34ac49",
+      "size": 11154
+    },
+    {
+      "path": "bench/storyInjectSchema.test.ts",
+      "type": "blob",
+      "sha": "09379f60f3a1d954a123a60daea1605b72d793ea",
+      "size": 12324
+    },
+    {
+      "path": "bench/storyInjectUi.test.ts",
+      "type": "blob",
+      "sha": "3d3f9590bb297239d0ac6b90d275ddfaa7e3b69f",
+      "size": 3395
+    },
+    {
+      "path": "bench/storyOpening.test.ts",
+      "type": "blob",
+      "sha": "c4b80797d1b2428214ab033b2918df0822d366cd",
+      "size": 18289
+    },
+    {
+      "path": "bench/storyOpeningsEditor.test.ts",
+      "type": "blob",
+      "sha": "c7c295b12a62303996cc4af87b5003d3f2957683",
+      "size": 4212
+    },
+    {
+      "path": "bench/storyOpeningsExtra.test.ts",
+      "type": "blob",
+      "sha": "1725f3e236dbf3ffa89e18b28af25483a3068489",
+      "size": 13890
+    },
+    {
+      "path": "bench/storyOpeningsStartUi.test.ts",
+      "type": "blob",
+      "sha": "d0c1e16af5d47ef2dd6a8eeda3cd7e56622514bc",
+      "size": 5470
+    },
+    {
+      "path": "bench/storyPeerCastFocus.test.ts",
+      "type": "blob",
+      "sha": "49cf867e871a203cdb3c099817ab3adcbab37824",
+      "size": 8332
+    },
+    {
+      "path": "bench/storyPeerCastGenerate.test.ts",
+      "type": "blob",
+      "sha": "96355eab28f23a670ebb45b8e60f43857a93c4c1",
+      "size": 5972
+    },
+    {
+      "path": "bench/storyPeerCastGenerateContract.test.ts",
+      "type": "blob",
+      "sha": "ba894fdbfbbe54c7e2361a6b15fcb05df505c11b",
+      "size": 9286
+    },
+    {
+      "path": "bench/storyPeerCastSchema.test.ts",
+      "type": "blob",
+      "sha": "050a014cc25f3c10fd41d1c4e76c0e709f1a88be",
+      "size": 6443
+    },
+    {
+      "path": "bench/storyPeerCastStartUi.test.ts",
+      "type": "blob",
+      "sha": "5c5bb310c792bf24e3392acd93eebb593bdedbf8",
+      "size": 11084
+    },
+    {
+      "path": "bench/storySchema.test.ts",
+      "type": "blob",
+      "sha": "ff991b8784a77a5b1fb65ae50b7647827072d2f4",
+      "size": 15498
+    },
+    {
+      "path": "bench/storyStats.test.ts",
+      "type": "blob",
+      "sha": "bb217e566157287164f41befd5bc74846a5cfa55",
+      "size": 9682
+    },
+    {
+      "path": "bench/storyTabs.test.ts",
+      "type": "blob",
+      "sha": "e6fad612762051ec050849be801f0f15b2cdbf29",
+      "size": 3609
+    },
+    {
+      "path": "bench/summarizeContract.test.ts",
+      "type": "blob",
+      "sha": "a208037204cc95e2b10a42e6343568563f013afd",
+      "size": 1361
+    },
+    {
+      "path": "bench/summaryBannerTrigger.test.ts",
+      "type": "blob",
+      "sha": "1e0816f51e3d5a90723e96b50cb3be98aa68a5d3",
+      "size": 7562
+    },
+    {
+      "path": "bench/summaryDiff.test.ts",
+      "type": "blob",
+      "sha": "a3fa3ccd8e502c45e286e97ebc919b72627ba64e",
+      "size": 4810
+    },
+    {
+      "path": "bench/summaryWatermarkCompaction.test.ts",
+      "type": "blob",
+      "sha": "c8d9c1af436dbff596756b8043a29962f07a7703",
+      "size": 17624
+    },
+    {
+      "path": "bench/tagsCatalog.test.ts",
+      "type": "blob",
+      "sha": "3ed6be7168fbb68ddb97b6cf08f134940cb82212",
+      "size": 15274
+    },
+    {
+      "path": "bench/ttsBench/preregistration.md",
+      "type": "blob",
+      "sha": "4c61841ff60397e1eac3e5792c42a6b331d30b70",
+      "size": 104431
+    },
+    {
+      "path": "bench/userContextBudget.test.ts",
+      "type": "blob",
+      "sha": "756b3c668653dc9f77340b062bd25b6ee5a01ad2",
+      "size": 4160
+    },
+    {
+      "path": "bench/userNoteInject.test.ts",
+      "type": "blob",
+      "sha": "b8e1074ff261744b980f9df0dcc53d5d3d753fb5",
+      "size": 6155
+    },
+    {
+      "path": "bench/userNoteRequestRoundtrip.test.ts",
+      "type": "blob",
+      "sha": "edbec77894207cb7e52ee11f12ca1033613770e7",
+      "size": 10320
+    },
+    {
+      "path": "deploy/backup-host.py",
+      "type": "blob",
+      "sha": "6a566532fa28c5d4807a1c17d9e153effc2af40a",
+      "size": 4696
+    },
+    {
+      "path": "deploy/backup.sh",
+      "type": "blob",
+      "sha": "e9a41bd99665b48f0b0d80599c1e15bce66a688d",
+      "size": 963
+    },
+    {
+      "path": "deploy/docker-compose.yml",
+      "type": "blob",
+      "sha": "7818b62fc54265d4a42c37a0da985caa123ad49f",
+      "size": 1742
+    },
+    {
+      "path": "deploy/restore.sh",
+      "type": "blob",
+      "sha": "00c2ab4a56bb795ced2243daab3d89f3b233c026",
+      "size": 4523
+    },
+    {
+      "path": "deploy/rpchat-node.service",
+      "type": "blob",
+      "sha": "7c5fe2c504dc74c9bf4f30c31f22c5915e6e3902",
+      "size": 986
+    },
+    {
+      "path": "deploy/rpchat.env.example",
+      "type": "blob",
+      "sha": "2afb36f6804e3a871a24298410c95c46334626bb",
+      "size": 1561
+    },
+    {
+      "path": "deploy/rpchat.service",
+      "type": "blob",
+      "sha": "35bcc7ed9f738158e63fc6513693bf2e403aa718",
+      "size": 834
+    },
+    {
+      "path": "deploy/schema-compat.json",
+      "type": "blob",
+      "sha": "76731a5ac26c46bbbfd07c75fb81fe7d4ab68574",
+      "size": 589
+    },
+    {
+      "path": "docs/CAVEDUCK-RP-FINDINGS.md",
+      "type": "blob",
+      "sha": "2abe67e2aa95c28dbc6e085545f889f8b2fa589b",
+      "size": 10157
+    },
+    {
+      "path": "docs/GALAXY-CHECKLIST.md",
+      "type": "blob",
+      "sha": "97ebe447682b70df5acdd28e66a9bba127125440",
+      "size": 7575
+    },
+    {
+      "path": "docs/NETWORKING.md",
+      "type": "blob",
+      "sha": "1f4130c011fe7cf23e594c5f9eac6b8f7625d343",
+      "size": 3986
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "type": "blob",
+      "sha": "2116b86534758c74cb4b4b05601b896eb9a8977b",
+      "size": 9747
+    },
+    {
+      "path": "docs/RP-DEPTH-FROM-CRACK-PLAY.md",
+      "type": "blob",
+      "sha": "07c14f14ed3c11b93496717f9d6a8c22fb697020",
+      "size": 15800
+    },
+    {
+      "path": "docs/SETUP.md",
+      "type": "blob",
+      "sha": "d45abf06a15f5938a9118620c2f31cfd7bfe6f3a",
+      "size": 3891
+    },
+    {
+      "path": "docs/STORYFORGE-UX-PORT.md",
+      "type": "blob",
+      "sha": "49cea3969e89bc3a3842f82ec436a6477d22f157",
+      "size": 14108
+    },
+    {
+      "path": "docs/context/ADR-F9-scene-engine.md",
+      "type": "blob",
+      "sha": "8ef47ca0613f85901210919da4c84ca323ca8069",
+      "size": 24633
+    },
+    {
+      "path": "docs/context/ADR-F9c-clock-advance-policy.md",
+      "type": "blob",
+      "sha": "cbf6f0b9abd48d55ef9d82c3bd98ccacecfdb539",
+      "size": 30312
+    },
+    {
+      "path": "docs/context/CLAUDE.md",
+      "type": "blob",
+      "sha": "88aad8ea69b96bfda20bb8d1eaa9868ea6172ea0",
+      "size": 9925
+    },
+    {
+      "path": "docs/context/README.md",
+      "type": "blob",
+      "sha": "48ba136572676bc192caee66fbb6b4e41e587e21",
+      "size": 1956
+    },
+    {
+      "path": "docs/context/RP-Chat-PRD.md",
+      "type": "blob",
+      "sha": "db9c1b3d4adc55dfedf39c5bbc6bce6f98a7e402",
+      "size": 22282
+    },
+    {
+      "path": "docs/context/design-role-tokens-spec.md",
+      "type": "blob",
+      "sha": "5d87562ceb8917f3c2e1be5b2132e0752f2e0b1c",
+      "size": 8439
+    },
+    {
+      "path": "docs/context/party-beat-rp-review-spec.md",
+      "type": "blob",
+      "sha": "c4ee1e7fc937f9235c73634d812f3dc8df2e0a2a",
+      "size": 14623
+    },
+    {
+      "path": "package-lock.json",
+      "type": "blob",
+      "sha": "d571b5e4c534cc75edad039b671f0ed57fca0030",
+      "size": 305821
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "86a6f7a7799694b4614ba7510cc12ac3192a07d3",
+      "size": 597
+    }
+  ]
+}

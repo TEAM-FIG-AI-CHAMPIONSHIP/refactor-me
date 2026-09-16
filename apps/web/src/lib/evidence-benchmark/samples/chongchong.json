@@ -1,0 +1,5098 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/woowacourse-teams/2026-ChongChong",
+  "commitSha": "f4d84ffb0716ea37cdfdd8be5079df75375014fb",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".coderabbit.yaml",
+      "type": "blob",
+      "sha": "61ffb9912f5b0231a8d7e5d6f255f087fb9ab4c9",
+      "size": 2369
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "type": "blob",
+      "sha": "6dc6c076048fe5eb8c36579ea48527c29b0791dc",
+      "size": 36
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.md",
+      "type": "blob",
+      "sha": "6932d0263a120394677b976955c91991ba92c76e",
+      "size": 1152
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feat.md",
+      "type": "blob",
+      "sha": "48acb3c8756feaab091c946cb6b7b0c5d1de9e02",
+      "size": 1279
+    },
+    {
+      "path": ".github/labeler.yml",
+      "type": "blob",
+      "sha": "7cc4fcd570190bd3c651c6b389ad4d506eb2bd8e",
+      "size": 496
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "type": "blob",
+      "sha": "f1cc97464b2834a18378cfe2a4d07515e9716c91",
+      "size": 324
+    },
+    {
+      "path": ".github/scripts/notify-discord-pr.sh",
+      "type": "blob",
+      "sha": "e518224545cdb58ef9189678b8564be23ee7a5ca",
+      "size": 2282
+    },
+    {
+      "path": ".github/scripts/validate-branch-policy-test.sh",
+      "type": "blob",
+      "sha": "ee6777be2f87de6099ae3e50a820bc09de026209",
+      "size": 1748
+    },
+    {
+      "path": ".github/scripts/validate-branch-policy.sh",
+      "type": "blob",
+      "sha": "79370cbf78368ac895c1dabefecda785a0c9c664",
+      "size": 979
+    },
+    {
+      "path": ".github/scripts/validate-deployment-test.sh",
+      "type": "blob",
+      "sha": "0b18a6a091f71370b1b5d8bbc5e90993167c4960",
+      "size": 3354
+    },
+    {
+      "path": ".github/workflows/api-docs-pages.yml",
+      "type": "blob",
+      "sha": "fcc052f6bc5903ce2a17c44b7f0da998c032e238",
+      "size": 1973
+    },
+    {
+      "path": ".github/workflows/be-ci.yml",
+      "type": "blob",
+      "sha": "ce9bc4a3e5b4eec7d6123dc563b08ce84c295087",
+      "size": 1692
+    },
+    {
+      "path": ".github/workflows/branch-policy.yml",
+      "type": "blob",
+      "sha": "c9c32e462e077ec628d20b5ceebb30a99d06589c",
+      "size": 811
+    },
+    {
+      "path": ".github/workflows/fe-ci.yml",
+      "type": "blob",
+      "sha": "ceaef304b78e79eebe179db1b9803e7ab54b8572",
+      "size": 2158
+    },
+    {
+      "path": ".github/workflows/pr-metadata.yml",
+      "type": "blob",
+      "sha": "3f7c84a68de76b9754d4cf206de7bb4a1c88d387",
+      "size": 1883
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "4eab64fbca38cd49b1b3c32e3a824ad5c6cd8f9d",
+      "size": 255
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "8f486c90e81151683f9aa046abc9a7ea44e7dee9",
+      "size": 2127
+    },
+    {
+      "path": "app/.gitignore",
+      "type": "blob",
+      "sha": "d914c328fe1d7c235283f985f1679a330b40b565",
+      "size": 440
+    },
+    {
+      "path": "app/App.tsx",
+      "type": "blob",
+      "sha": "3ee2a84d6a4444f910e7b94b02ba264aa3a6f895",
+      "size": 45
+    },
+    {
+      "path": "app/LICENSE",
+      "type": "blob",
+      "sha": "30b20e3b5f0f470947ba9480d90587ba07c137b4",
+      "size": 1106
+    },
+    {
+      "path": "app/README.md",
+      "type": "blob",
+      "sha": "728c61d2a4fecc3f31bbf22a6e66f19426e9bfd2",
+      "size": 4904
+    },
+    {
+      "path": "app/app.json",
+      "type": "blob",
+      "sha": "7e2e45d9937c9e24f38f123b3204d32f73d36501",
+      "size": 712
+    },
+    {
+      "path": "app/assets/android-icon-background.png",
+      "type": "blob",
+      "sha": "5ffefc5bb57a3d7b39ec6ff4e96979226522cc49",
+      "size": 17549
+    },
+    {
+      "path": "app/assets/android-icon-foreground.png",
+      "type": "blob",
+      "sha": "3a9e5016dca4804f37ba410ba49e70055e1ccad2",
+      "size": 78796
+    },
+    {
+      "path": "app/assets/android-icon-monochrome.png",
+      "type": "blob",
+      "sha": "77484ebdbca253297baea4a7d416233aa47a45c0",
+      "size": 4140
+    },
+    {
+      "path": "app/assets/favicon.png",
+      "type": "blob",
+      "sha": "408bd746615785760b09e6f23fa8378d3e614331",
+      "size": 1129
+    },
+    {
+      "path": "app/assets/fonts/LICENSE",
+      "type": "blob",
+      "sha": "0134cddefdf2d544d373893d409ab8acf0b4e727",
+      "size": 4815
+    },
+    {
+      "path": "app/assets/fonts/Pretendard-Regular.otf",
+      "type": "blob",
+      "sha": "08bf4cfc2164a0bff74a4bf844128d3b843bbf87",
+      "size": 1574352
+    },
+    {
+      "path": "app/assets/fonts/Pretendard-SemiBold.otf",
+      "type": "blob",
+      "sha": "e7e36abc474796c8b6c383380ddd9f87655682ec",
+      "size": 1583704
+    },
+    {
+      "path": "app/assets/icon.png",
+      "type": "blob",
+      "sha": "7165a53c7475d846df195bc570482459d61bad67",
+      "size": 393493
+    },
+    {
+      "path": "app/assets/images/empty-study.png",
+      "type": "blob",
+      "sha": "f78ae26bb3a74fb17c5afddc74d6116ef0274280",
+      "size": 117191
+    },
+    {
+      "path": "app/assets/images/entry/rabbit.png",
+      "type": "blob",
+      "sha": "1dd0fff8400a17bc5f02e21b399f57dbb1c6c4a3",
+      "size": 60447
+    },
+    {
+      "path": "app/assets/images/entry/reminder.png",
+      "type": "blob",
+      "sha": "d1fc8c4482020e92703e3409c9bd9a7a02f2cb65",
+      "size": 19765
+    },
+    {
+      "path": "app/assets/images/entry/study-card.png",
+      "type": "blob",
+      "sha": "84eba7eaea0afae51211449dbefe46c1427fac90",
+      "size": 45804
+    },
+    {
+      "path": "app/assets/images/entry/study.png",
+      "type": "blob",
+      "sha": "82d1eb62d85bdea7e78028c8fed3b2fe016aa5dc",
+      "size": 50851
+    },
+    {
+      "path": "app/assets/images/entry/wordmark.png",
+      "type": "blob",
+      "sha": "8746c8126ffed610d189175f2dfdd3d0c5362e67",
+      "size": 113186
+    },
+    {
+      "path": "app/assets/images/home/leader.png",
+      "type": "blob",
+      "sha": "33e56335ecf4454ad51a6da43c999e57a3c053d0",
+      "size": 98439
+    },
+    {
+      "path": "app/assets/images/home/member.png",
+      "type": "blob",
+      "sha": "b4578daf8274f32c93647889fc48e4a0588e5873",
+      "size": 96641
+    },
+    {
+      "path": "app/assets/images/notices/original.png",
+      "type": "blob",
+      "sha": "adccd3822f3306d53e356e2009d07bdfa38dc0d9",
+      "size": 8680931
+    },
+    {
+      "path": "app/assets/images/notices/thumbnail.png",
+      "type": "blob",
+      "sha": "c4050bf1b450a4d238165788e1e55d85277d012c",
+      "size": 127571
+    },
+    {
+      "path": "app/assets/splash-icon.png",
+      "type": "blob",
+      "sha": "03d6f6b6c6727954aec1d8206222769afd178d8d",
+      "size": 17547
+    },
+    {
+      "path": "app/biome.json",
+      "type": "blob",
+      "sha": "08bb12d27ca1d2dbf5b23e6284a221488b4de316",
+      "size": 419
+    },
+    {
+      "path": "app/docs/DESIGN.md",
+      "type": "blob",
+      "sha": "fd75a6e138444366b7fc0904f51d567d4200ab8f",
+      "size": 10059
+    },
+    {
+      "path": "app/docs/ISSUE-317.md",
+      "type": "blob",
+      "sha": "2be3b6ab301dbd30cf04d44e6ebeafbf4723eeea",
+      "size": 10991
+    },
+    {
+      "path": "app/docs/NOTICE_UI.md",
+      "type": "blob",
+      "sha": "03b41928c0f307b34e12048a9c11bce29a399f3c",
+      "size": 9958
+    },
+    {
+      "path": "app/docs/STUDY_HOME_UI.md",
+      "type": "blob",
+      "sha": "871995fb4caffdf5a9fe563084d7ff29a2ac9f84",
+      "size": 8806
+    },
+    {
+      "path": "app/docs/UI-VERIFICATION.md",
+      "type": "blob",
+      "sha": "c89334a923a2e1acf27171b9a701e7dbce73684c",
+      "size": 12813
+    },
+    {
+      "path": "app/docs/evidence/321/code-review.md",
+      "type": "blob",
+      "sha": "adb6918c003009663f9e5b04536d2ecbadcd3f6b",
+      "size": 3265
+    },
+    {
+      "path": "app/docs/evidence/321/export.log",
+      "type": "blob",
+      "sha": "b7d6ce527d862983d913e070f2dc480bade2d243",
+      "size": 6234
+    },
+    {
+      "path": "app/docs/evidence/321/figma-assignment-icon.txt",
+      "type": "blob",
+      "sha": "eda38c12ab4d01ed94f081ea310e7250716bfa99",
+      "size": 12893
+    },
+    {
+      "path": "app/docs/evidence/321/figma-leader.jpg",
+      "type": "blob",
+      "sha": "3b2e672d15a6ae3c2838d7c87624508b82d81db9",
+      "size": 69592
+    },
+    {
+      "path": "app/docs/evidence/321/figma-member.jpg",
+      "type": "blob",
+      "sha": "6f142284bb9c01d2f48d09e09ec3629bea8b5658",
+      "size": 69770
+    },
+    {
+      "path": "app/docs/evidence/321/figma-notifications.jpg",
+      "type": "blob",
+      "sha": "1ad333fa4b7c146825d5c34da44615a2f4746b70",
+      "size": 67616
+    },
+    {
+      "path": "app/docs/evidence/321/home-empty.jpg",
+      "type": "blob",
+      "sha": "832ee16a3ddcd8b715a2b7d43fcd02ad4448a443",
+      "size": 19258
+    },
+    {
+      "path": "app/docs/evidence/321/initial-visual-review.md",
+      "type": "blob",
+      "sha": "35401a2d0d3de818a458e945fa078434796c6595",
+      "size": 6475
+    },
+    {
+      "path": "app/docs/evidence/321/leader-320.jpg",
+      "type": "blob",
+      "sha": "26cd6e32a1328f0bd95bee48751d213e0b3a0da4",
+      "size": 25590
+    },
+    {
+      "path": "app/docs/evidence/321/leader.jpg",
+      "type": "blob",
+      "sha": "32ff06a52637cd80a920c263510693ef172f45b3",
+      "size": 26888
+    },
+    {
+      "path": "app/docs/evidence/321/member-320.jpg",
+      "type": "blob",
+      "sha": "99609cbbcb5a2a436a5037ed7174079ee5d43a2f",
+      "size": 21365
+    },
+    {
+      "path": "app/docs/evidence/321/member-after-read.jpg",
+      "type": "blob",
+      "sha": "bb58c1df88a6a2348aaee5aa8d82bfa43b42a7dc",
+      "size": 20803
+    },
+    {
+      "path": "app/docs/evidence/321/member-measurements.json",
+      "type": "blob",
+      "sha": "1037522850d4ea3b12a30610bc117ab5f284464c",
+      "size": 2214
+    },
+    {
+      "path": "app/docs/evidence/321/member.jpg",
+      "type": "blob",
+      "sha": "01b587c004c5f1d2b7af53f8e5f5dbf328c46e34",
+      "size": 22713
+    },
+    {
+      "path": "app/docs/evidence/321/notification-measurements.json",
+      "type": "blob",
+      "sha": "45fd752b6e1c4701d8caa6f6649e46a802216dd0",
+      "size": 2843
+    },
+    {
+      "path": "app/docs/evidence/321/notifications-after-read.jpg",
+      "type": "blob",
+      "sha": "08df0f5686d71b30b5ccde3c8e177d8a86e73217",
+      "size": 13258
+    },
+    {
+      "path": "app/docs/evidence/321/notifications-empty.jpg",
+      "type": "blob",
+      "sha": "b14a193cfda0d8fa57a3517865e511120d348132",
+      "size": 3563
+    },
+    {
+      "path": "app/docs/evidence/321/notifications-logout-reset.jpg",
+      "type": "blob",
+      "sha": "1a06a0fbe54b372ac56089c2931d9aecace96098",
+      "size": 13357
+    },
+    {
+      "path": "app/docs/evidence/321/notifications.jpg",
+      "type": "blob",
+      "sha": "1a06a0fbe54b372ac56089c2931d9aecace96098",
+      "size": 13357
+    },
+    {
+      "path": "app/docs/evidence/321/visual-review.md",
+      "type": "blob",
+      "sha": "97dff3ba321b3dee0606bded9dd36805d75cdb20",
+      "size": 2825
+    },
+    {
+      "path": "app/docs/evidence/323/calendar.jpg",
+      "type": "blob",
+      "sha": "cfb6a35e952b1586de703dbad214a41e3723a2a2",
+      "size": 21833
+    },
+    {
+      "path": "app/docs/evidence/323/delete.jpg",
+      "type": "blob",
+      "sha": "f1f14ce880545d1d9d1e6859345c98397ed5b021",
+      "size": 21272
+    },
+    {
+      "path": "app/docs/evidence/323/editor.jpg",
+      "type": "blob",
+      "sha": "a48b54d6a9dfae07d29c642e1591f285e54a64f2",
+      "size": 27019
+    },
+    {
+      "path": "app/docs/evidence/323/empty.jpg",
+      "type": "blob",
+      "sha": "7dba2f6c76551a3e06c916eb8897bd326a88ff37",
+      "size": 12447
+    },
+    {
+      "path": "app/docs/evidence/323/figma-delete.jpg",
+      "type": "blob",
+      "sha": "a333ed0d9b41b8846119e6cf0a2320ccfbea02c4",
+      "size": 26382
+    },
+    {
+      "path": "app/docs/evidence/323/figma-read-complete-web.png",
+      "type": "blob",
+      "sha": "de50d2cccf7ea799fbe3f1ee35fb600a0bf328a6",
+      "size": 148014
+    },
+    {
+      "path": "app/docs/evidence/323/figma-read-complete.png",
+      "type": "blob",
+      "sha": "1bcbda04c653c51d4f263c1526fa12f59141870f",
+      "size": 268111
+    },
+    {
+      "path": "app/docs/evidence/323/figma-summary-web.png",
+      "type": "blob",
+      "sha": "f9e379abf4914fccfb3b905edd472cceb03dec2a",
+      "size": 34849
+    },
+    {
+      "path": "app/docs/evidence/323/figma-summary.png",
+      "type": "blob",
+      "sha": "0f7e1d45d734bce1ba7dbfa678b6d4af0107d532",
+      "size": 157928
+    },
+    {
+      "path": "app/docs/evidence/323/leader-detail.jpg",
+      "type": "blob",
+      "sha": "45ec5056e26ee3154550a6a2b3afcdd15577d4b1",
+      "size": 43663
+    },
+    {
+      "path": "app/docs/evidence/323/leader-list.jpg",
+      "type": "blob",
+      "sha": "2efb3c1442ac13e8ef4da0dd98b5d58b5d8ef141",
+      "size": 33979
+    },
+    {
+      "path": "app/docs/evidence/323/leader-summary.jpg",
+      "type": "blob",
+      "sha": "9e1e7176f862e7dbeb7092ac3e565625bcdcdf03",
+      "size": 22087
+    },
+    {
+      "path": "app/docs/evidence/323/member-list.jpg",
+      "type": "blob",
+      "sha": "05cc8d938c6f4ff626a0aaf46edd4cfc60ab70d6",
+      "size": 32794
+    },
+    {
+      "path": "app/docs/evidence/323/member-nontarget.jpg",
+      "type": "blob",
+      "sha": "6712bf9f0be311a51306ae7af44f142633941e12",
+      "size": 60100
+    },
+    {
+      "path": "app/docs/evidence/323/member-read.jpg",
+      "type": "blob",
+      "sha": "8f47a93ea4f78fb9e973e1f8330a1490a1ab9501",
+      "size": 62236
+    },
+    {
+      "path": "app/docs/evidence/323/member-reading.jpg",
+      "type": "blob",
+      "sha": "7ac9a064d7cbc7c20fe149dc77c07a87806f09b2",
+      "size": 41455
+    },
+    {
+      "path": "app/docs/evidence/323/member-single-320.jpg",
+      "type": "blob",
+      "sha": "32aa4c25dace84bfaf386c39f91e85a1abf56f5f",
+      "size": 45270
+    },
+    {
+      "path": "app/docs/evidence/323/member-toast.jpg",
+      "type": "blob",
+      "sha": "ba82f1c09b4483b9487c61b36dd9ebdf9909f033",
+      "size": 63422
+    },
+    {
+      "path": "app/docs/evidence/323/reminder-disabled.jpg",
+      "type": "blob",
+      "sha": "931f7a9e0a6e37c5312da9719236cfe50daea94f",
+      "size": 20809
+    },
+    {
+      "path": "app/docs/evidence/323/reminder-fix-code.md",
+      "type": "blob",
+      "sha": "8b1faf82ed405712b6f1dcd46174eefd31a817bf",
+      "size": 1903
+    },
+    {
+      "path": "app/docs/evidence/323/reminder-fix-qa.md",
+      "type": "blob",
+      "sha": "91ef2f08d063b617e4d17749fab09cef1443ebc7",
+      "size": 2091
+    },
+    {
+      "path": "app/docs/evidence/323/reminder-saved.jpg",
+      "type": "blob",
+      "sha": "86d33e184472d2c06c137bdb5b999ae43b0efabf",
+      "size": 42646
+    },
+    {
+      "path": "app/docs/evidence/323/review-integrity.md",
+      "type": "blob",
+      "sha": "8e56ed3593075de17870bbff7fac90dc851f852e",
+      "size": 3421
+    },
+    {
+      "path": "app/docs/evidence/323/review-visual.md",
+      "type": "blob",
+      "sha": "712792c1e1a83b58ecdd4e5a3ac53dd4c282a4d1",
+      "size": 4143
+    },
+    {
+      "path": "app/docs/evidence/323/summary.jpg",
+      "type": "blob",
+      "sha": "9e1e7176f862e7dbeb7092ac3e565625bcdcdf03",
+      "size": 22087
+    },
+    {
+      "path": "app/docs/evidence/323/time.jpg",
+      "type": "blob",
+      "sha": "cb7fde0bba50042a658a1208675c75c0d7ff0e70",
+      "size": 19665
+    },
+    {
+      "path": "app/docs/images/confirm-dialog.jpg",
+      "type": "blob",
+      "sha": "ab5b3030aa8568ed0da9a07027219d79f3943acd",
+      "size": 22620
+    },
+    {
+      "path": "app/docs/images/feedback.jpg",
+      "type": "blob",
+      "sha": "8b739e849695e51ed913223414405385080b0e7e",
+      "size": 22208
+    },
+    {
+      "path": "app/docs/images/issue-317/account-320.jpg",
+      "type": "blob",
+      "sha": "c8485baa5fc121737eb72e93be06b7287cc193e1",
+      "size": 11454
+    },
+    {
+      "path": "app/docs/images/issue-317/account-error.jpg",
+      "type": "blob",
+      "sha": "3fbf10fc1fd0ed6b9c2738fc41fece628e1b9ee0",
+      "size": 13757
+    },
+    {
+      "path": "app/docs/images/issue-317/account.jpg",
+      "type": "blob",
+      "sha": "ae35ee7e4d21d5ae477ce78de2978f0077721fad",
+      "size": 13238
+    },
+    {
+      "path": "app/docs/images/issue-317/create-error.jpg",
+      "type": "blob",
+      "sha": "f0699a2d06b45da5c4312de0acc5e3cfeb5ba9b7",
+      "size": 18862
+    },
+    {
+      "path": "app/docs/images/issue-317/create.jpg",
+      "type": "blob",
+      "sha": "774320386986be10eded13bb5bf959050c861c5b",
+      "size": 18083
+    },
+    {
+      "path": "app/docs/images/issue-317/empty.jpg",
+      "type": "blob",
+      "sha": "c5c72808223c44e94479ae0919b0274f71d92ff3",
+      "size": 12053
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/account-content.jpg",
+      "type": "blob",
+      "sha": "fd3f76b30a090a23b19f852b4912dd5ec661f9c4",
+      "size": 26113
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/account-frame-390.jpg",
+      "type": "blob",
+      "sha": "aaf0cd31186611dacc95526991ae291fe770e7f0",
+      "size": 31139
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/account-frame.jpg",
+      "type": "blob",
+      "sha": "503782794789fc2aa9e6f0a5022a67d67c053f17",
+      "size": 16796
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/account.jpg",
+      "type": "blob",
+      "sha": "529a0111d3f98c427775e8107e9a7b93839f435d",
+      "size": 81450
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/create-content.jpg",
+      "type": "blob",
+      "sha": "cb3246aadeeea226948552e15791426cc2fe0dbd",
+      "size": 32585
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/create-frame-390.jpg",
+      "type": "blob",
+      "sha": "fbc9a34028b2a48d4142251d7d31d1c84e50c611",
+      "size": 37351
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/create-frame.jpg",
+      "type": "blob",
+      "sha": "14458a43ce8493fcc6f03f5e4db8f33f2cd41940",
+      "size": 19960
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/create.jpg",
+      "type": "blob",
+      "sha": "d837443106dee1fe5f0c5d9c254be224e7b3fafa",
+      "size": 79638
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/empty-content.jpg",
+      "type": "blob",
+      "sha": "5d7590b82f4f53963964d11940ba381ee6f83c15",
+      "size": 30044
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/empty-frame-390.jpg",
+      "type": "blob",
+      "sha": "2e705df2fdd6f85425dd72b0dcabc05228f546a3",
+      "size": 33779
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/empty-frame.jpg",
+      "type": "blob",
+      "sha": "48014cc6468991ab5f01d44d45c7130c56507d37",
+      "size": 18600
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/join-content.jpg",
+      "type": "blob",
+      "sha": "237ad6917d31f82f294aa6301f1dd0929a69aab1",
+      "size": 26304
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/join-frame-390.jpg",
+      "type": "blob",
+      "sha": "37f6f62372baf6e3926749ac392f79e3fb18f5c8",
+      "size": 31035
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/join-frame.jpg",
+      "type": "blob",
+      "sha": "2ddff9a029b4012e27034ed9865f095e3e045844",
+      "size": 16845
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/join.jpg",
+      "type": "blob",
+      "sha": "b2edb4922c86f71d8ef081180f8ddcd57f73d6d4",
+      "size": 77049
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/list-content.jpg",
+      "type": "blob",
+      "sha": "e509728a3e03a8168f7b443c6b5921506ca2ca0f",
+      "size": 45623
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/list-crop.jpg",
+      "type": "blob",
+      "sha": "cae307ebf9a79dbb24dda1eda7716a538cff839c",
+      "size": 27170
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/list-frame-390.jpg",
+      "type": "blob",
+      "sha": "6de691cd307a2a0dc111d1bba784f636585b7e11",
+      "size": 50922
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/list-frame.jpg",
+      "type": "blob",
+      "sha": "cae307ebf9a79dbb24dda1eda7716a538cff839c",
+      "size": 27170
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/list.jpg",
+      "type": "blob",
+      "sha": "b8daed1e47414ecccc36dbae9de2a20139f46616",
+      "size": 80526
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/login-content.jpg",
+      "type": "blob",
+      "sha": "80acb2508d55ed4924e4c166cbe2994deed48f31",
+      "size": 35706
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/login-frame-390.jpg",
+      "type": "blob",
+      "sha": "3fb9934b14ce9947910003721ee600d23ad5167d",
+      "size": 40547
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/login-frame.jpg",
+      "type": "blob",
+      "sha": "d6c46152ef819e5b2e9b6d34ea4b94456347cd2b",
+      "size": 21011
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/login.jpg",
+      "type": "blob",
+      "sha": "a600176fb4b79827adda26a961f48d0ba4b2e207",
+      "size": 85676
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/withdraw-content.jpg",
+      "type": "blob",
+      "sha": "c29ddb3c4996afc8aec1cfe5ee865ffb8ac47bec",
+      "size": 27884
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/withdraw-frame-390.jpg",
+      "type": "blob",
+      "sha": "001b8a1c04193b4868247fc90777cfe22e90db77",
+      "size": 31356
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/withdraw-frame.jpg",
+      "type": "blob",
+      "sha": "99ed9e64bd04cb7eb19460675d928561e7b0d917",
+      "size": 16558
+    },
+    {
+      "path": "app/docs/images/issue-317/figma/withdraw.jpg",
+      "type": "blob",
+      "sha": "610f5f2044f0a6abe7ffead735e9e18dc27d3070",
+      "size": 73099
+    },
+    {
+      "path": "app/docs/images/issue-317/join.jpg",
+      "type": "blob",
+      "sha": "5fac5239531e5544e685ad26b52c298cc8faf5a4",
+      "size": 14776
+    },
+    {
+      "path": "app/docs/images/issue-317/list-320.jpg",
+      "type": "blob",
+      "sha": "7e5db234d7bcf954358b4fac36b3a29edead7f48",
+      "size": 25669
+    },
+    {
+      "path": "app/docs/images/issue-317/list.jpg",
+      "type": "blob",
+      "sha": "38add352eab0705799af17f3df788f6122ad608f",
+      "size": 25726
+    },
+    {
+      "path": "app/docs/images/issue-317/login-320.jpg",
+      "type": "blob",
+      "sha": "14775ff8e7f58ef89430ef642c12a0b10c20fe62",
+      "size": 19232
+    },
+    {
+      "path": "app/docs/images/issue-317/login.jpg",
+      "type": "blob",
+      "sha": "21dc2262df8ac84b7bb3234804980f76d3643a84",
+      "size": 20929
+    },
+    {
+      "path": "app/docs/images/issue-317/member-withdraw.jpg",
+      "type": "blob",
+      "sha": "8ef561956e3b5f636481c567cfe9fbacf541e943",
+      "size": 14555
+    },
+    {
+      "path": "app/docs/images/issue-317/permission-320.jpg",
+      "type": "blob",
+      "sha": "e975607bc25bd4a1474e096eef4c529990ae1508",
+      "size": 21762
+    },
+    {
+      "path": "app/docs/images/issue-317/permission.jpg",
+      "type": "blob",
+      "sha": "018acf586d7d16d1fcb72de73c7b9f7c0811d638",
+      "size": 20520
+    },
+    {
+      "path": "app/docs/images/issue-317/splash.jpg",
+      "type": "blob",
+      "sha": "c47d2e886fd3187139bcedcb7c195f331374d348",
+      "size": 6265
+    },
+    {
+      "path": "app/docs/images/issue-317/withdraw.jpg",
+      "type": "blob",
+      "sha": "714fb638e3e8c45b738e0f7171475cbdf30f4864",
+      "size": 14538
+    },
+    {
+      "path": "app/docs/images/members.jpg",
+      "type": "blob",
+      "sha": "c15bb06e71a8a11ed572c4ca48127b32d5e5b187",
+      "size": 13555
+    },
+    {
+      "path": "app/docs/images/showcase.jpg",
+      "type": "blob",
+      "sha": "8e395edab1c830660067c87f5274ce85daae7a61",
+      "size": 20417
+    },
+    {
+      "path": "app/index.ts",
+      "type": "blob",
+      "sha": "5b834183c79a6047d5dc1a10660762758326bd56",
+      "size": 28
+    },
+    {
+      "path": "app/package.json",
+      "type": "blob",
+      "sha": "0a39b55df3a475dcc191ce7d18556d3bfc2cf3a4",
+      "size": 1176
+    },
+    {
+      "path": "app/pnpm-lock.yaml",
+      "type": "blob",
+      "sha": "431bfd7a604d60f6861105dd111651c354aa8079",
+      "size": 270455
+    },
+    {
+      "path": "app/src/app/_layout.tsx",
+      "type": "blob",
+      "sha": "250d2f729141eca7846d1514e01106483de0c8be",
+      "size": 3077
+    },
+    {
+      "path": "app/src/app/account.tsx",
+      "type": "blob",
+      "sha": "9851c0c5bde4d825fdba61b7894b8ccc00603ea9",
+      "size": 7199
+    },
+    {
+      "path": "app/src/app/activity/[id].tsx",
+      "type": "blob",
+      "sha": "99f89192d8e12c870867d4edecc2325780d86f21",
+      "size": 1094
+    },
+    {
+      "path": "app/src/app/create-study.tsx",
+      "type": "blob",
+      "sha": "48ac8b20519a58de00313d0af9ef4e1ac2686b5c",
+      "size": 2601
+    },
+    {
+      "path": "app/src/app/index.tsx",
+      "type": "blob",
+      "sha": "32ffd803aa3a10682bcb0e004801855544ec9d18",
+      "size": 914
+    },
+    {
+      "path": "app/src/app/join-study.tsx",
+      "type": "blob",
+      "sha": "fd86a09f4101d4bc86abce24aef863b502154639",
+      "size": 3236
+    },
+    {
+      "path": "app/src/app/login.tsx",
+      "type": "blob",
+      "sha": "c502a89755abb74b02c079193bfbdd45915dc889",
+      "size": 4307
+    },
+    {
+      "path": "app/src/app/notices/[id].tsx",
+      "type": "blob",
+      "sha": "5d206b9af211d8c5e52e4b2e1c57f5d35b1985dc",
+      "size": 6692
+    },
+    {
+      "path": "app/src/app/notices/_layout.tsx",
+      "type": "blob",
+      "sha": "37d0953152532755ca864a526cecbfab2cc1c597",
+      "size": 139
+    },
+    {
+      "path": "app/src/app/notices/edit.tsx",
+      "type": "blob",
+      "sha": "cd198149becf8d4bc5b92be60044a275910a88a5",
+      "size": 6846
+    },
+    {
+      "path": "app/src/app/notifications.tsx",
+      "type": "blob",
+      "sha": "0ee03dac969a2edc390bef0d5a8c455c3a2c4903",
+      "size": 3850
+    },
+    {
+      "path": "app/src/app/scenarios.tsx",
+      "type": "blob",
+      "sha": "4507059b6c520fe8df428960594d1b5d26cb316f",
+      "size": 1292
+    },
+    {
+      "path": "app/src/app/showcase.tsx",
+      "type": "blob",
+      "sha": "988b18ee43b9c0ab98c5c45960c38d7437b7cf3a",
+      "size": 2565
+    },
+    {
+      "path": "app/src/app/studies.tsx",
+      "type": "blob",
+      "sha": "e46a66668cee11198726ea3b2f5564038e5de34d",
+      "size": 4521
+    },
+    {
+      "path": "app/src/app/study/_layout.tsx",
+      "type": "blob",
+      "sha": "0b44acb1bbc380599cfff683b0c17264f595b0f6",
+      "size": 2815
+    },
+    {
+      "path": "app/src/app/study/assignments.tsx",
+      "type": "blob",
+      "sha": "be3ed5ad1cc6563efb0ac11cd8dd5f7dc3db7d61",
+      "size": 159
+    },
+    {
+      "path": "app/src/app/study/index.tsx",
+      "type": "blob",
+      "sha": "c6cb42a163ba1e0479d7a502de79f951c2580449",
+      "size": 5861
+    },
+    {
+      "path": "app/src/app/study/members.tsx",
+      "type": "blob",
+      "sha": "fa0943005c893ad1def0a4f86bc26861dcd910d2",
+      "size": 140
+    },
+    {
+      "path": "app/src/app/study/notices.tsx",
+      "type": "blob",
+      "sha": "75448cba2188652923f78ab8bfa8e5e8d72e94ce",
+      "size": 1529
+    },
+    {
+      "path": "app/src/features/account/AccountAlert.tsx",
+      "type": "blob",
+      "sha": "f0ce287ca9ae70c57b274b18e5c568c2da6c32ba",
+      "size": 1917
+    },
+    {
+      "path": "app/src/features/activity/ActivityProvider.tsx",
+      "type": "blob",
+      "sha": "f708d65889d6c274e2951d96f9ab943e25ec2e4a",
+      "size": 3245
+    },
+    {
+      "path": "app/src/features/activity/fixtures.ts",
+      "type": "blob",
+      "sha": "18e0fa5cc85233d6d1a7235f0c25c505b31d0067",
+      "size": 2167
+    },
+    {
+      "path": "app/src/features/entry/EntryIcon.tsx",
+      "type": "blob",
+      "sha": "f6868aed4d2a354db510edd61cb7dd0799287e6a",
+      "size": 8754
+    },
+    {
+      "path": "app/src/features/entry/EntryProvider.tsx",
+      "type": "blob",
+      "sha": "0eedb97ac5500014ee64974fbbf41195c8a323aa",
+      "size": 4437
+    },
+    {
+      "path": "app/src/features/entry/assets.ts",
+      "type": "blob",
+      "sha": "50a37802caa3258ca390f351ace3e4b87a3fbc14",
+      "size": 364
+    },
+    {
+      "path": "app/src/features/home/ActivityIcon.tsx",
+      "type": "blob",
+      "sha": "9ce1fbb9405ded07b660750ffdc90b0e3dbb8a94",
+      "size": 2285
+    },
+    {
+      "path": "app/src/features/home/ActivityList.tsx",
+      "type": "blob",
+      "sha": "f64ed509b61ee18f268da72ad4d8a861a31733eb",
+      "size": 1564
+    },
+    {
+      "path": "app/src/features/home/ActivityRow.tsx",
+      "type": "blob",
+      "sha": "409c3a0b26774cf7e8422a047b5f467c97b5382f",
+      "size": 1800
+    },
+    {
+      "path": "app/src/features/home/StudyHeader.tsx",
+      "type": "blob",
+      "sha": "35b0d386da17a67af5c8c8589d9e0cee8b7d4ef4",
+      "size": 3310
+    },
+    {
+      "path": "app/src/features/home/layout.ts",
+      "type": "blob",
+      "sha": "0ead1bc13efe59ea9683cd4f39905b3651eda7f6",
+      "size": 691
+    },
+    {
+      "path": "app/src/features/notices/ImageAttachments.tsx",
+      "type": "blob",
+      "sha": "076af8347053a102df59d28e9542719022b94422",
+      "size": 2945
+    },
+    {
+      "path": "app/src/features/notices/NoticeCard.tsx",
+      "type": "blob",
+      "sha": "ae0efc01da4e47f7482d06579d7f83db8b5a6b1d",
+      "size": 3961
+    },
+    {
+      "path": "app/src/features/notices/NoticeIcon.tsx",
+      "type": "blob",
+      "sha": "2b20420cb359c32ab672a1272a1073cdc1707d41",
+      "size": 6272
+    },
+    {
+      "path": "app/src/features/notices/NoticeProvider.tsx",
+      "type": "blob",
+      "sha": "851326a8ced977c1abe74e58d8548cdcc4c8d729",
+      "size": 4253
+    },
+    {
+      "path": "app/src/features/notices/NoticeReader.tsx",
+      "type": "blob",
+      "sha": "ae2887acec87ed059fd649a65109d8581ff3dc52",
+      "size": 5128
+    },
+    {
+      "path": "app/src/features/notices/NoticeSummary.tsx",
+      "type": "blob",
+      "sha": "460537442957820536b0c84a34a094060317b701",
+      "size": 4320
+    },
+    {
+      "path": "app/src/features/notices/ReminderSheet.styles.ts",
+      "type": "blob",
+      "sha": "153b1665a04aa809662b84fe22e7943e742fd073",
+      "size": 1838
+    },
+    {
+      "path": "app/src/features/notices/ReminderSheet.tsx",
+      "type": "blob",
+      "sha": "6e50a30da965069bb21026172c77128a1360297d",
+      "size": 7951
+    },
+    {
+      "path": "app/src/features/notices/layout.ts",
+      "type": "blob",
+      "sha": "58cb3158f1c5860af2f7249d1346074d778969b8",
+      "size": 991
+    },
+    {
+      "path": "app/src/features/notices/model.ts",
+      "type": "blob",
+      "sha": "2e6509941854f3607e5f403cb0cf5217bf3819d8",
+      "size": 4317
+    },
+    {
+      "path": "app/src/features/notices/previewClock.ts",
+      "type": "blob",
+      "sha": "b298e95651503bde38dd8a06f4a84660953b1651",
+      "size": 291
+    },
+    {
+      "path": "app/src/features/studies/StudyCard.tsx",
+      "type": "blob",
+      "sha": "c80ff7d31fbbf8bc05cbf6ef65809f6a45acb861",
+      "size": 3429
+    },
+    {
+      "path": "app/src/features/studies/StudyField.tsx",
+      "type": "blob",
+      "sha": "fc5787b0bde42e6ff88ca9d68be658428bc2607a",
+      "size": 2194
+    },
+    {
+      "path": "app/src/mocks/ScenarioProvider.tsx",
+      "type": "blob",
+      "sha": "c12a5c73e3a8d23938eb2badc7417c95ac08220f",
+      "size": 1095
+    },
+    {
+      "path": "app/src/ui/AppHeader.tsx",
+      "type": "blob",
+      "sha": "e0de3b5531fc37dc323c2ca22ff80e1bff21781a",
+      "size": 2309
+    },
+    {
+      "path": "app/src/ui/RoutePreview.tsx",
+      "type": "blob",
+      "sha": "f000daf0b60642627f85da8f90d4719d4b027da2",
+      "size": 558
+    },
+    {
+      "path": "app/src/ui/Screen.tsx",
+      "type": "blob",
+      "sha": "8ea7816ff664c4844a811025338fdbfeb89e2ac6",
+      "size": 1020
+    },
+    {
+      "path": "app/src/ui/StudyTabIcon.tsx",
+      "type": "blob",
+      "sha": "c6703837955bebeaf563fa6fb9df13f1ada02368",
+      "size": 7280
+    },
+    {
+      "path": "app/src/ui/feedback.tsx",
+      "type": "blob",
+      "sha": "643ac615d20ccc9296fbfa487a80c66fa757cf2e",
+      "size": 4712
+    },
+    {
+      "path": "app/src/ui/figmaVariables.ts",
+      "type": "blob",
+      "sha": "cbd4d77ecaf623cb8134d8df1b561292e72824b4",
+      "size": 1219
+    },
+    {
+      "path": "app/src/ui/primitiveStyles.ts",
+      "type": "blob",
+      "sha": "ca3220086f7c7338522249b3f5b3b4a1a0887a22",
+      "size": 1966
+    },
+    {
+      "path": "app/src/ui/primitives.tsx",
+      "type": "blob",
+      "sha": "ec7e9c8a5c3f04d5e079a34cd8c1e4e0a696c161",
+      "size": 4509
+    },
+    {
+      "path": "app/src/ui/tokens.ts",
+      "type": "blob",
+      "sha": "24c0c04e01acffdfe491e62898d1ab5d724c6600",
+      "size": 2273
+    },
+    {
+      "path": "app/tsconfig.json",
+      "type": "blob",
+      "sha": "34e4a9ffc66f30d3829352ec7981920aa3eb7f17",
+      "size": 285
+    },
+    {
+      "path": "appspec.yml",
+      "type": "blob",
+      "sha": "965d6aa6f025e5ab13fcdac3b92da56a32aca316",
+      "size": 568
+    },
+    {
+      "path": "backend/.dockerignore",
+      "type": "blob",
+      "sha": "66b762757fbf5531a9c4d78ba4fbce15ac6268ac",
+      "size": 87
+    },
+    {
+      "path": "backend/.gitattributes",
+      "type": "blob",
+      "sha": "8af972cded0d3e3ccb3c6e801150168bcc93150a",
+      "size": 54
+    },
+    {
+      "path": "backend/.gitignore",
+      "type": "blob",
+      "sha": "1da905acbe01fcb7ffe4460e663ecba2e1c19175",
+      "size": 468
+    },
+    {
+      "path": "backend/Dockerfile",
+      "type": "blob",
+      "sha": "a2fa515d1f356582bb6bf3c5ea9e50d04992e240",
+      "size": 289
+    },
+    {
+      "path": "backend/build.gradle",
+      "type": "blob",
+      "sha": "e5e32796c71c683561594e1feaa85e2749f3537a",
+      "size": 3573
+    },
+    {
+      "path": "backend/docs/adr/0001-adopt-architecture-decision-records.md",
+      "type": "blob",
+      "sha": "e120f2cb7c27b7cf3d2731e5c349894cbc5a557b",
+      "size": 2674
+    },
+    {
+      "path": "backend/docs/adr/0002-organize-packages-by-domain.md",
+      "type": "blob",
+      "sha": "e83c9a13f0b2dc1e9b533a5922b5c5faed257f6f",
+      "size": 5287
+    },
+    {
+      "path": "backend/docs/adr/0003-define-backend-test-strategy.md",
+      "type": "blob",
+      "sha": "c3f2e695e950a5508fa1ab6a9a362788d8bcc924",
+      "size": 5560
+    },
+    {
+      "path": "backend/docs/adr/0004-standardize-error-response.md",
+      "type": "blob",
+      "sha": "8b04d5fe3829b704560d8561bb54c0acfde0b5cd",
+      "size": 5399
+    },
+    {
+      "path": "backend/docs/adr/0005-transfer-data-across-layer-boundaries.md",
+      "type": "blob",
+      "sha": "c7eaf6f30e978dd4eeb2a6f7cc0ef6a041f871df",
+      "size": 4461
+    },
+    {
+      "path": "backend/docs/adr/0006-design-common-exception-types.md",
+      "type": "blob",
+      "sha": "9ae8f7d64331166bc5c531eba4de9909f568493b",
+      "size": 7559
+    },
+    {
+      "path": "backend/docs/adr/0007-establish-access-token-authentication-boundary.md",
+      "type": "blob",
+      "sha": "917f56f8605601c684140152e5992f70e8e5506d",
+      "size": 10995
+    },
+    {
+      "path": "backend/docs/adr/0008-establish-auth-token-and-session-lifecycle.md",
+      "type": "blob",
+      "sha": "bdb1597bdd1ee840bf6938da04e6e27a2876d762",
+      "size": 15520
+    },
+    {
+      "path": "backend/docs/adr/0009-establish-provider-independent-social-login-boundary.md",
+      "type": "blob",
+      "sha": "40a95c3f4c3cf4603bbcb24e4a5117b9ce2bc675",
+      "size": 17840
+    },
+    {
+      "path": "backend/docs/adr/0010-choose-per-study-count-queries-for-my-study-list.md",
+      "type": "blob",
+      "sha": "fb1c0e0cd169523f5ede368107328324674b64d1",
+      "size": 5366
+    },
+    {
+      "path": "backend/docs/adr/0011-explicitly-delete-study-dependencies.md",
+      "type": "blob",
+      "sha": "d99e627b3b6561e9f90367feff7746d329270281",
+      "size": 5069
+    },
+    {
+      "path": "backend/docs/adr/0012-standardize-backend-code-conventions.md",
+      "type": "blob",
+      "sha": "91e79a79dd16855069cf3fe9b7795b8e486f4bd9",
+      "size": 4895
+    },
+    {
+      "path": "backend/docs/adr/0013-unify-application-time-source.md",
+      "type": "blob",
+      "sha": "b84276f24f8b69941a796118168618293971f105",
+      "size": 3491
+    },
+    {
+      "path": "backend/docs/adr/0014-introduce-cursor-page-request.md",
+      "type": "blob",
+      "sha": "cef6372c01475f7fea010056529d88adfad26d34",
+      "size": 3617
+    },
+    {
+      "path": "backend/docs/adr/0015-use-records-for-read-projections.md",
+      "type": "blob",
+      "sha": "58e2e003c5bfaaa4e1849858c6d7a5021c41308d",
+      "size": 3597
+    },
+    {
+      "path": "backend/docs/adr/0016-establish-backend-ci-cd-pipeline.md",
+      "type": "blob",
+      "sha": "5c1ba577129690ee5e79da494eb5651993f241a6",
+      "size": 11961
+    },
+    {
+      "path": "backend/docs/adr/0017-use-personal-aws-account-for-temporary-development-deployment.md",
+      "type": "blob",
+      "sha": "00de7aa393c50bcb1fde1822943f6b2e3fd698aa",
+      "size": 11299
+    },
+    {
+      "path": "backend/docs/adr/0018-define-rn-social-login-http-contract.md",
+      "type": "blob",
+      "sha": "d7d75e51056a26ef7188604c6dae8a3e9ab3583b",
+      "size": 12736
+    },
+    {
+      "path": "backend/docs/adr/0019-defer-notice-read-concurrency-strategy.md",
+      "type": "blob",
+      "sha": "7beabd2ef625a16eb59ee068e20ca3e3434bf43d",
+      "size": 4088
+    },
+    {
+      "path": "backend/docs/adr/0020-establish-web-authentication-token-boundary.md",
+      "type": "blob",
+      "sha": "0b8aafaad396203ed33403a2050bafd365098cb4",
+      "size": 23594
+    },
+    {
+      "path": "backend/docs/adr/0021-establish-kakao-authorization-code-adapter-boundary.md",
+      "type": "blob",
+      "sha": "5173001f27343a89a6187e032a4a6f9cad895fac",
+      "size": 9906
+    },
+    {
+      "path": "backend/docs/adr/0022-explicitly-delete-study-member-dependencies.md",
+      "type": "blob",
+      "sha": "4c2dacdf14b84e934c6477116043232ad243c68d",
+      "size": 8002
+    },
+    {
+      "path": "backend/docs/adr/0023-introduce-openapi-api-documentation.md",
+      "type": "blob",
+      "sha": "60453fd75e9e8a2041e8d075c26871d5cf2cee76",
+      "size": 6875
+    },
+    {
+      "path": "backend/docs/adr/0024-use-database-cascades-for-hard-delete.md",
+      "type": "blob",
+      "sha": "d4dba2fcc4cb9399e45e67616b4b9296607c0b16",
+      "size": 9329
+    },
+    {
+      "path": "backend/docs/adr/0025-own-stable-invariants-in-domain-model.md",
+      "type": "blob",
+      "sha": "18d3578eb2ef3d2dff30f915c9c6e48f7e01c62a",
+      "size": 8055
+    },
+    {
+      "path": "backend/docs/adr/0026-separate-application-service-and-access-policy-responsibilities.md",
+      "type": "blob",
+      "sha": "6eda19d21ffb189ce147af5823be7dc87ead734d",
+      "size": 9490
+    },
+    {
+      "path": "backend/docs/adr/0027-separate-study-response-assembly-from-persistence-types.md",
+      "type": "blob",
+      "sha": "e20c6e23376f9f86b285d887b4b6af460c503c84",
+      "size": 4447
+    },
+    {
+      "path": "backend/docs/adr/0028-adopt-spec-first-api-contracts.md",
+      "type": "blob",
+      "sha": "b07b4c8af384a966fdd836c7bb6b901aa1f4aa46",
+      "size": 6414
+    },
+    {
+      "path": "backend/docs/adr/0029-protect-study-membership-limits-with-row-locks.md",
+      "type": "blob",
+      "sha": "6b316f48efb78564e22142bcb66ddc052b435130",
+      "size": 10121
+    },
+    {
+      "path": "backend/docs/adr/0030-manage-push-tokens-by-installation.md",
+      "type": "blob",
+      "sha": "72ca8cba77d111a8f6b5ef639ee7f7a71d263363",
+      "size": 7680
+    },
+    {
+      "path": "backend/docs/adr/0031-run-postgresql-specific-tests-with-testcontainers.md",
+      "type": "blob",
+      "sha": "0e93133072a55a2cf3c4061c45348cf3958656a6",
+      "size": 7558
+    },
+    {
+      "path": "backend/docs/adr/README.md",
+      "type": "blob",
+      "sha": "fb6b80eedb025ab16035087dc3b56218d1be0594",
+      "size": 5909
+    },
+    {
+      "path": "backend/docs/adr/template.md",
+      "type": "blob",
+      "sha": "8bfbe71d63d3ab5064859f63d10e670df555b035",
+      "size": 795
+    },
+    {
+      "path": "backend/docs/openapi/DESIGN.md",
+      "type": "blob",
+      "sha": "baa58d0bc3db87c59a94846ad69c47e56688b1db",
+      "size": 2709
+    },
+    {
+      "path": "backend/docs/openapi/README.md",
+      "type": "blob",
+      "sha": "0dfa6882dcc035384fe7b995957ebd8c8175aa83",
+      "size": 17533
+    },
+    {
+      "path": "backend/docs/openapi/board/board.css",
+      "type": "blob",
+      "sha": "02759526da22a3c40e488451c62a110c11e18590",
+      "size": 5301
+    },
+    {
+      "path": "backend/docs/openapi/components/parameters.yaml",
+      "type": "blob",
+      "sha": "725b1f7e80cc00a15186de7aa33403ea3a829cd7",
+      "size": 1359
+    },
+    {
+      "path": "backend/docs/openapi/components/responses.yaml",
+      "type": "blob",
+      "sha": "542f5bab1f5cd154db8f0e2531ee852acb8408f8",
+      "size": 9111
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/assignment-submissions.yaml",
+      "type": "blob",
+      "sha": "2153604b6a23b69dd46157e5e18fdbd4cf860c71",
+      "size": 2754
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/assignments.yaml",
+      "type": "blob",
+      "sha": "dc4e2cd748094d76fdf7e33fce5b24f119211e54",
+      "size": 2784
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/auth.yaml",
+      "type": "blob",
+      "sha": "38ea6a25e8530bd254f17f1ad4abf05ae256a8dd",
+      "size": 888
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/common.yaml",
+      "type": "blob",
+      "sha": "bcab2797684c6b6e4ea0d606beaec3073a432b69",
+      "size": 240
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/errors.yaml",
+      "type": "blob",
+      "sha": "bc2dbada553a02b117d88cd8b75096f93c3d919a",
+      "size": 11595
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/notices.yaml",
+      "type": "blob",
+      "sha": "c8160bd83e7247835009ee23313225674d61b4c3",
+      "size": 3978
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/push-tokens.yaml",
+      "type": "blob",
+      "sha": "5c0014e5ac4cf6dbaeb96aee2414113d76aeb21d",
+      "size": 406
+    },
+    {
+      "path": "backend/docs/openapi/components/schemas/studies.yaml",
+      "type": "blob",
+      "sha": "e8c5c45d01fd59c68a7a3ba8662c4bea8eb5910c",
+      "size": 4926
+    },
+    {
+      "path": "backend/docs/openapi/components/security.yaml",
+      "type": "blob",
+      "sha": "050c64d26e6c4ea84cc6a8781ffee52397c21fe0",
+      "size": 62
+    },
+    {
+      "path": "backend/docs/openapi/openapi.yaml",
+      "type": "blob",
+      "sha": "51a81553a11e0d35b70c5da6f4feb5f38393edcb",
+      "size": 3136
+    },
+    {
+      "path": "backend/docs/openapi/package-lock.json",
+      "type": "blob",
+      "sha": "401c1352f1cd4233149f309ec3e4dfce4cda0e7e",
+      "size": 839
+    },
+    {
+      "path": "backend/docs/openapi/package.json",
+      "type": "blob",
+      "sha": "c69b5a8a49bfcf71d2ffadf44b1c172879ea6b16",
+      "size": 877
+    },
+    {
+      "path": "backend/docs/openapi/paths/assignment-submissions/collection.yaml",
+      "type": "blob",
+      "sha": "ab2a9c04786c4eb6b4d6ae6cb7b545403890e9e0",
+      "size": 2878
+    },
+    {
+      "path": "backend/docs/openapi/paths/assignment-submissions/detail.yaml",
+      "type": "blob",
+      "sha": "fb99b5b4b1ac33eac0df3cc3b8efbc4f28a6aa3f",
+      "size": 2870
+    },
+    {
+      "path": "backend/docs/openapi/paths/assignment-submissions/my-submission.yaml",
+      "type": "blob",
+      "sha": "dfdc96cf91a11d3aaf9baa402bcb93d6290a8b37",
+      "size": 1801
+    },
+    {
+      "path": "backend/docs/openapi/paths/assignments/collection.yaml",
+      "type": "blob",
+      "sha": "e82cbf3d0ee2c2ca7a9facb4aa9e117a65874872",
+      "size": 3204
+    },
+    {
+      "path": "backend/docs/openapi/paths/assignments/detail.yaml",
+      "type": "blob",
+      "sha": "41b37b4d0e84a96661cd1115bb367a87d3d38300",
+      "size": 3555
+    },
+    {
+      "path": "backend/docs/openapi/paths/assignments/status.yaml",
+      "type": "blob",
+      "sha": "dc3a7c25172d49165b0d1bf37e5d27a5bd858c74",
+      "size": 1568
+    },
+    {
+      "path": "backend/docs/openapi/paths/auth/csrf.yaml",
+      "type": "blob",
+      "sha": "5e12b57f8e4d0395cb6dcb73607f9bafa51135ea",
+      "size": 806
+    },
+    {
+      "path": "backend/docs/openapi/paths/auth/login.yaml",
+      "type": "blob",
+      "sha": "61b60207d497f6043535b4385942d5094f3d2b01",
+      "size": 1801
+    },
+    {
+      "path": "backend/docs/openapi/paths/auth/logout.yaml",
+      "type": "blob",
+      "sha": "254931c6832ce1d82da8df6e5da074bb12086562",
+      "size": 1147
+    },
+    {
+      "path": "backend/docs/openapi/paths/auth/refresh.yaml",
+      "type": "blob",
+      "sha": "2f807bcfaf6c8e22e04cdb968005b3bf4da4ca7f",
+      "size": 1588
+    },
+    {
+      "path": "backend/docs/openapi/paths/notices/collection.yaml",
+      "type": "blob",
+      "sha": "6da38e2247bdbceae34563c27d780510cb395623",
+      "size": 3074
+    },
+    {
+      "path": "backend/docs/openapi/paths/notices/detail.yaml",
+      "type": "blob",
+      "sha": "070b7494dad5414c8790c61b6adc11244539e427",
+      "size": 3739
+    },
+    {
+      "path": "backend/docs/openapi/paths/notices/mark-as-read.yaml",
+      "type": "blob",
+      "sha": "6888ebe8f953b321a0546095832075679bf3a6ac",
+      "size": 2664
+    },
+    {
+      "path": "backend/docs/openapi/paths/notices/my-status.yaml",
+      "type": "blob",
+      "sha": "3a5695907605e63ff3ba50d7ff17e1ff3c13de7c",
+      "size": 1362
+    },
+    {
+      "path": "backend/docs/openapi/paths/notices/status.yaml",
+      "type": "blob",
+      "sha": "a364229971a97fbfe4e4cd2cdcce34a5bcbba83f",
+      "size": 1482
+    },
+    {
+      "path": "backend/docs/openapi/paths/push-tokens/collection.yaml",
+      "type": "blob",
+      "sha": "cc618886d068f3cfdbeec1cfd6e464943f980d09",
+      "size": 1159
+    },
+    {
+      "path": "backend/docs/openapi/paths/push-tokens/detail.yaml",
+      "type": "blob",
+      "sha": "7b50bcee4d32bfaa95d333fdcc4efe3f363a8bce",
+      "size": 868
+    },
+    {
+      "path": "backend/docs/openapi/paths/studies/collection.yaml",
+      "type": "blob",
+      "sha": "995a836c1519022c539f2408d067f1f5adceabbe",
+      "size": 1292
+    },
+    {
+      "path": "backend/docs/openapi/paths/studies/detail.yaml",
+      "type": "blob",
+      "sha": "5fd2fa44f4d3f2603ee66c71be4d214036f86c39",
+      "size": 3916
+    },
+    {
+      "path": "backend/docs/openapi/paths/studies/info.yaml",
+      "type": "blob",
+      "sha": "580387ea3b91234b168e46e0bc31eb27ba000312",
+      "size": 1172
+    },
+    {
+      "path": "backend/docs/openapi/paths/studies/invite-link.yaml",
+      "type": "blob",
+      "sha": "ee5062d7239cd5a8266f13f1b9d9fbde2440f86c",
+      "size": 1254
+    },
+    {
+      "path": "backend/docs/openapi/paths/studies/join.yaml",
+      "type": "blob",
+      "sha": "340d19b6186f4551ed6085c2734bd94916632da1",
+      "size": 1636
+    },
+    {
+      "path": "backend/docs/openapi/paths/studies/my-studies.yaml",
+      "type": "blob",
+      "sha": "a091376aff1ee4e6c2d2b4beedbb1772e140b8a2",
+      "size": 1009
+    },
+    {
+      "path": "backend/docs/openapi/paths/study-members/collection.yaml",
+      "type": "blob",
+      "sha": "60f118141a92a6d8be79da4f7427e3dc30d4cf91",
+      "size": 1229
+    },
+    {
+      "path": "backend/docs/openapi/paths/study-members/detail.yaml",
+      "type": "blob",
+      "sha": "01aefbbdb6a4e4524c08bbf9b6cbbadb42ac9a53",
+      "size": 1013
+    },
+    {
+      "path": "backend/docs/openapi/paths/study-members/leave.yaml",
+      "type": "blob",
+      "sha": "064bbc20967670b1f564534e728dc0ac449a5abf",
+      "size": 889
+    },
+    {
+      "path": "backend/docs/openapi/redocly.yaml",
+      "type": "blob",
+      "sha": "c2373f5778e656e51488dc540c82d7c5129d71b3",
+      "size": 25
+    },
+    {
+      "path": "backend/docs/openapi/scripts/backend-metadata.mjs",
+      "type": "blob",
+      "sha": "38fc9fb530da868bc42c9dbd77731343c457c0cb",
+      "size": 2338
+    },
+    {
+      "path": "backend/docs/openapi/scripts/backend-metadata.test.mjs",
+      "type": "blob",
+      "sha": "33b2e7e5ee279837b2064420526da65709d4ab36",
+      "size": 2011
+    },
+    {
+      "path": "backend/docs/openapi/scripts/build-backend-board.mjs",
+      "type": "blob",
+      "sha": "30a1aaf3cf01a2e1a28e47ca9c2c9497600ab64f",
+      "size": 4226
+    },
+    {
+      "path": "backend/docs/openapi/scripts/build-backend-board.test.mjs",
+      "type": "blob",
+      "sha": "ed7d468a1ed06462c69b6f28d8bdd9ffc94e4c5a",
+      "size": 1380
+    },
+    {
+      "path": "backend/docs/openapi/scripts/check-backend.mjs",
+      "type": "blob",
+      "sha": "e26f420dceba09986aa585baafe9c6d3e72e8e58",
+      "size": 381
+    },
+    {
+      "path": "backend/docs/openapi/scripts/render-client-only.mjs",
+      "type": "blob",
+      "sha": "a5edf1b4e3be8f3ab25db74e4c10de95e9667570",
+      "size": 939
+    },
+    {
+      "path": "backend/docs/openapi/scripts/render-client-only.test.mjs",
+      "type": "blob",
+      "sha": "ce17d7ac771405d273663694b05e69e7a55ebbe3",
+      "size": 892
+    },
+    {
+      "path": "backend/gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "b1b8ef56b44f16b14dc800fa8103a6d89abb526f",
+      "size": 48462
+    },
+    {
+      "path": "backend/gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "df6a6ad763d4b8f7ce0f46b12ee2c38c3ec66749",
+      "size": 281
+    },
+    {
+      "path": "backend/gradlew",
+      "type": "blob",
+      "sha": "b9bb139f790567973216cd313e69ae65789c3754",
+      "size": 8654
+    },
+    {
+      "path": "backend/gradlew.bat",
+      "type": "blob",
+      "sha": "24c62d56f2d4a91975bd1aa72103d2ec628e449f",
+      "size": 2764
+    },
+    {
+      "path": "backend/settings.gradle",
+      "type": "blob",
+      "sha": "d1c66013d57ebd16f875802abb901e84e3ff9923",
+      "size": 33
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/ChongChongApplication.java",
+      "type": "blob",
+      "sha": "4de06ed41da95462f68ac6c03d97ce3ce072b873",
+      "size": 325
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/AssignmentController.java",
+      "type": "blob",
+      "sha": "53d77d0f375b1ea290f587fe9fb3a943fd8bdd7b",
+      "size": 4771
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/AssignmentSubmissionController.java",
+      "type": "blob",
+      "sha": "12fda2f6daf8000a9803dff6c0eb096513068947",
+      "size": 4006
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentCreateRequest.java",
+      "type": "blob",
+      "sha": "f77136281096cd872316f2d72bf2260b3c79690a",
+      "size": 1338
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentCreateResponse.java",
+      "type": "blob",
+      "sha": "abd792e3aa24bfb0f519d1f5be1cf22d6d6ecf2d",
+      "size": 330
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentDetailResponse.java",
+      "type": "blob",
+      "sha": "1e43bf2d3cd3c7309bf70192b2409cf7c7a50e83",
+      "size": 659
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentListResponse.java",
+      "type": "blob",
+      "sha": "29ad0eafd616501518c98f1acc69b8a656663fc4",
+      "size": 476
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentSubmissionStatusResponse.java",
+      "type": "blob",
+      "sha": "19387986d14fb61e1124cb08e279f77d8bb4aaf3",
+      "size": 1730
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentSubmitRequest.java",
+      "type": "blob",
+      "sha": "2f9f40e9aab88abf10da9cefc9939753435b1780",
+      "size": 372
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentSubmitResponse.java",
+      "type": "blob",
+      "sha": "b5095c3ee046583658d688eb092278f69eeb0d0c",
+      "size": 350
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentSummaryResponse.java",
+      "type": "blob",
+      "sha": "b928ca41fd5fb0acb271063ed664410411771378",
+      "size": 1663
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/AssignmentUpdateRequest.java",
+      "type": "blob",
+      "sha": "f467a053071a6eb56fdd7f8515406386ae84fdfa",
+      "size": 1028
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/MySubmissionDetailResponse.java",
+      "type": "blob",
+      "sha": "8f9184660c96188b3f4ee85be047e4c2555a486d",
+      "size": 781
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/SubmissionDetailResponse.java",
+      "type": "blob",
+      "sha": "1b4317c9ceacd4b26e5524f41389cfa47c27277c",
+      "size": 800
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/controller/dto/SubmissionListResponse.java",
+      "type": "blob",
+      "sha": "8c196ff2b96e34b3c9185b84abda557c69af1c77",
+      "size": 1013
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/entity/Assignment.java",
+      "type": "blob",
+      "sha": "f6d012cfbf9650fab47599ddd6a862786a6638e4",
+      "size": 6469
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/entity/AssignmentReminder.java",
+      "type": "blob",
+      "sha": "de5c0232e5ee50356fcf45dc07117f18eefa44ab",
+      "size": 2275
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/entity/AssignmentReminderStatus.java",
+      "type": "blob",
+      "sha": "d30aa5569114686abe5534369bf3a8003dcf8821",
+      "size": 123
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/entity/AssignmentSubmission.java",
+      "type": "blob",
+      "sha": "e5551e3bbca8241e57fe12277337e2262808f3b2",
+      "size": 3976
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/exception/AssignmentErrorCode.java",
+      "type": "blob",
+      "sha": "f502e0610b8741bfea2bb63607c747f73dd0839f",
+      "size": 1367
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/exception/AssignmentException.java",
+      "type": "blob",
+      "sha": "44f81987fa5ed011fc93acb53e175b34559d01d8",
+      "size": 274
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/policy/AssignmentAccessPolicy.java",
+      "type": "blob",
+      "sha": "10339d7fb1c700d7208776560bbebde43550100f",
+      "size": 1539
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/repository/AssignmentRepository.java",
+      "type": "blob",
+      "sha": "7b5d09646a86823cef9c4e25e431c5ae249141a7",
+      "size": 4144
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/repository/AssignmentSubmissionRepository.java",
+      "type": "blob",
+      "sha": "624b7ab8d1115769c28b37892e9e78a97f8cf4d9",
+      "size": 3976
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/repository/projection/AssignmentSubmissionStatusProjection.java",
+      "type": "blob",
+      "sha": "b691298f173dedb8fd56dc9ba13da0a956a2273f",
+      "size": 174
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/repository/projection/AssignmentSubmitterStatusProjection.java",
+      "type": "blob",
+      "sha": "67373db428232f21cb67f962f87dd442a5db394a",
+      "size": 293
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/repository/projection/LeaderAssignmentSummaryProjection.java",
+      "type": "blob",
+      "sha": "83642a0ff695c701369e8f51c8fb4efc5a643ba3",
+      "size": 210
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/service/AssignmentService.java",
+      "type": "blob",
+      "sha": "0a2cc01d40f42a6cac379f4bd4c37e6d70b36519",
+      "size": 9322
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/assignment/service/AssignmentSubmissionService.java",
+      "type": "blob",
+      "sha": "bf5a346d37102f3053496ca5c2cc2694b3e0f72b",
+      "size": 4796
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/JwtConfig.java",
+      "type": "blob",
+      "sha": "3c2bad9ea54fa978f99f89b6c883a263e2f53329",
+      "size": 2802
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/JwtProperties.java",
+      "type": "blob",
+      "sha": "cead76dfef3041585cf581c2797d54303c9b8cb1",
+      "size": 982
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/KakaoLoginConfig.java",
+      "type": "blob",
+      "sha": "248707312edaef63476b43200d36988d239b1c8f",
+      "size": 2089
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/KakaoLoginProperties.java",
+      "type": "blob",
+      "sha": "75bd389fa55970aaf785eb1c0b2b92c38b5af776",
+      "size": 2782
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/RefreshTokenConfig.java",
+      "type": "blob",
+      "sha": "0c0ea802a0c30a7b60e9d129cf0295ab3c8d3b15",
+      "size": 602
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/RefreshTokenProperties.java",
+      "type": "blob",
+      "sha": "55fad2c6ca0a2102af32d02f06af2d5c2efab185",
+      "size": 736
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/SecurityConfig.java",
+      "type": "blob",
+      "sha": "8995d29c7780f0307063435fbf76013076f23550",
+      "size": 5206
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/WebRefreshCookieConfig.java",
+      "type": "blob",
+      "sha": "6ae297a7cd68bc83ecccc1a20787aca52324aa97",
+      "size": 1028
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/config/WebRefreshCookieProperties.java",
+      "type": "blob",
+      "sha": "c47070538914218aec18ac3d1470b1fa3cfcd6e9",
+      "size": 2356
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/controller/AuthController.java",
+      "type": "blob",
+      "sha": "6ea817de0a9fd02d11db4c440552d4c0c308edf6",
+      "size": 3485
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/dto/SocialLoginRequest.java",
+      "type": "blob",
+      "sha": "9ce5e04e0a6f65e7780e4414eccf6a8960f91983",
+      "size": 777
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/dto/SocialLoginResponse.java",
+      "type": "blob",
+      "sha": "4f0b6c87881482b5c1f87fd061f5fd90d8c37bbe",
+      "size": 776
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/dto/WebCsrfTokenResponse.java",
+      "type": "blob",
+      "sha": "3f0054df830ec4384893907172fa8de40ffbbdc5",
+      "size": 488
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/entity/AuthSession.java",
+      "type": "blob",
+      "sha": "f484ea3933169848db3b737297abe58e5c59c970",
+      "size": 3844
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/entity/HashedRefreshTokenConverter.java",
+      "type": "blob",
+      "sha": "bfe761f397ae6142058f7c4aa54d66641b5bc3b0",
+      "size": 702
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/entity/SocialAccount.java",
+      "type": "blob",
+      "sha": "00d7949107d92b66e1211fa7877f490e4eb8cf4b",
+      "size": 3263
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/exception/AuthErrorCode.java",
+      "type": "blob",
+      "sha": "0081180c7499b23d04aa8f3f2f97086c244552cd",
+      "size": 1505
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/exception/AuthException.java",
+      "type": "blob",
+      "sha": "75f55d5838d105eb96db6a056b37527a7b8bfe82",
+      "size": 250
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/http/WebRefreshCookie.java",
+      "type": "blob",
+      "sha": "54fce4c0177ace69f84c75cf3ce2ab404558cc80",
+      "size": 522
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/http/WebRefreshCookieReader.java",
+      "type": "blob",
+      "sha": "7bcc20867881cb0bc819bf74c19718434e2cbde6",
+      "size": 965
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/http/WebRefreshCookieWriter.java",
+      "type": "blob",
+      "sha": "023104a25f54ae2d6acbdfb56516a2cf002f7a8a",
+      "size": 2251
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/repository/AuthSessionRepository.java",
+      "type": "blob",
+      "sha": "e79eac1e182f0a0605980b05aa3e4a659efe4998",
+      "size": 1005
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/repository/SocialAccountRepository.java",
+      "type": "blob",
+      "sha": "1914cb5aaf0192e81778e46072bbf6a41e1d49ee",
+      "size": 535
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/security/AuthenticatedUser.java",
+      "type": "blob",
+      "sha": "5e52ff3fd9106643c21c746afdbe92da7226c125",
+      "size": 89
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/security/AuthenticatedUserJwtAuthenticationConverter.java",
+      "type": "blob",
+      "sha": "4ebed796df2cf0007048ae37a6f85cabd4d105ce",
+      "size": 1462
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/security/RestAccessDeniedHandler.java",
+      "type": "blob",
+      "sha": "f1736aa4b28129c5278c06fe5557728acab4a236",
+      "size": 1587
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/security/RestAuthenticationEntryPoint.java",
+      "type": "blob",
+      "sha": "0080b276d249706cc47acaf1c4728a7f7d5e211e",
+      "size": 1497
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/service/AuthTokenService.java",
+      "type": "blob",
+      "sha": "f6edd7c204e1d331127f206e47e8924056586101",
+      "size": 5082
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/service/SocialLoginFacade.java",
+      "type": "blob",
+      "sha": "bcd41309d27fc4e4540a2712b820a0a8a1f43daa",
+      "size": 751
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/service/SocialLoginService.java",
+      "type": "blob",
+      "sha": "2eaec4a86f94d2f9d27d7f3637cd41876db918ef",
+      "size": 2203
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/SocialLoginClient.java",
+      "type": "blob",
+      "sha": "2a19848936ab05c500293c62adcc4f36f9962565",
+      "size": 175
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/SocialLoginClients.java",
+      "type": "blob",
+      "sha": "a33af293e5a36f9de80c776f16117f9d05ec8f4d",
+      "size": 2791
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/SocialLoginCommand.java",
+      "type": "blob",
+      "sha": "071b96a4448b75799e5794b7bc88935e4faabccd",
+      "size": 850
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/SocialProvider.java",
+      "type": "blob",
+      "sha": "a6f98d9f9a695c7944f4fb637f83f41e68e277ef",
+      "size": 107
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/SocialUserInfo.java",
+      "type": "blob",
+      "sha": "5dd6113016dcd28f4b5f67a7784f4540f5a4aa98",
+      "size": 2208
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/kakao/KakaoAccessToken.java",
+      "type": "blob",
+      "sha": "14ed3a8333d31e32cf382c6d18efeec720c6d0c8",
+      "size": 594
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/kakao/KakaoSocialLoginClient.java",
+      "type": "blob",
+      "sha": "2fe133daac7c78bfc201f5debb8efedf635708ce",
+      "size": 2924
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/kakao/KakaoTokenClient.java",
+      "type": "blob",
+      "sha": "6d7d3d473d365c425a7ba2501794324a24c6bc83",
+      "size": 2682
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/kakao/KakaoUserInfoClient.java",
+      "type": "blob",
+      "sha": "6878ad775d0586a19efeadf294d434e76c29ad1a",
+      "size": 1829
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/kakao/dto/KakaoTokenResponse.java",
+      "type": "blob",
+      "sha": "4e3b10add122b2bc8a2b9df48c4bcd7a307db9de",
+      "size": 481
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/social/kakao/dto/KakaoUserInfoResponse.java",
+      "type": "blob",
+      "sha": "8e9671e56c1d8f0287161f89cff640079b0de183",
+      "size": 778
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/token/AccessTokenIssuer.java",
+      "type": "blob",
+      "sha": "97dd8d9b169e9d0789e51ede66b8bd1cac70283a",
+      "size": 1914
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/token/HashedRefreshToken.java",
+      "type": "blob",
+      "sha": "2ca3d2d12ef8292334b37efd332eeb0de46797f5",
+      "size": 650
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/token/IssuedAccessToken.java",
+      "type": "blob",
+      "sha": "382afd48bfd3c2a94755e0db6dd59e329505ecb6",
+      "size": 792
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/token/IssuedTokenPair.java",
+      "type": "blob",
+      "sha": "fe716da5cccc1d55b669f329837001cffa7fbba8",
+      "size": 1311
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/token/RawRefreshToken.java",
+      "type": "blob",
+      "sha": "ddd46dd5640224f044c4fac383185a79ca6a015d",
+      "size": 476
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/token/RefreshTokenGenerator.java",
+      "type": "blob",
+      "sha": "eaf997b42387d58f32ea83992167997d5d954dcd",
+      "size": 959
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/auth/token/RefreshTokenHasher.java",
+      "type": "blob",
+      "sha": "706864120cc1a3dfb6f9ab6eaa87d5da40d50d4c",
+      "size": 1228
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/config/ApiPathConfig.java",
+      "type": "blob",
+      "sha": "ccfbbb3d247ad1e6c212e58a217cf91a285187e6",
+      "size": 703
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/config/CorsConfig.java",
+      "type": "blob",
+      "sha": "b9ac2b0d902b1d43271cb5946921b357f694f8f1",
+      "size": 1494
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/config/JpaAuditingConfig.java",
+      "type": "blob",
+      "sha": "8bf2b1a5f67a616dc2e64f15a2cc863e29ee133f",
+      "size": 298
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/config/TimeConfig.java",
+      "type": "blob",
+      "sha": "466c40a1e8a7ab42e9750f4bf1c888a2f7fe1c4d",
+      "size": 880
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/exception/BusinessException.java",
+      "type": "blob",
+      "sha": "a5f42c6fe32a9e4973236a58183a411d78407fe9",
+      "size": 384
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/exception/code/CommonErrorCode.java",
+      "type": "blob",
+      "sha": "a03730152e0d05e60602e6d0aa4580349a354b97",
+      "size": 1088
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/exception/code/ErrorCode.java",
+      "type": "blob",
+      "sha": "c8fbe7d53327be4714fe5a30f9d78dee1ff4463b",
+      "size": 210
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/exception/handler/GlobalExceptionHandler.java",
+      "type": "blob",
+      "sha": "f7affb211f829af6ebf0130c65ac00fa4c66db49",
+      "size": 4543
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/exception/response/ErrorResponse.java",
+      "type": "blob",
+      "sha": "db40caef10bc363d0e075856480a661d5c164f5b",
+      "size": 2294
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/pagination/CursorPageRequest.java",
+      "type": "blob",
+      "sha": "ef8ad3bfadbefa64ddcf57a8597adbc351a95206",
+      "size": 882
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/pagination/CursorPageResponse.java",
+      "type": "blob",
+      "sha": "136e5527406b0a7d55eb7a2c483adfa49f5be767",
+      "size": 902
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/global/persistence/BaseEntity.java",
+      "type": "blob",
+      "sha": "d0e09381dec6a856323c756efb6a824af4b9fc6d",
+      "size": 730
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/NoticeController.java",
+      "type": "blob",
+      "sha": "6768bc7c2b698a7733a19eca8268f91b10613811",
+      "size": 5465
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeCreateRequest.java",
+      "type": "blob",
+      "sha": "9485b4b0d2c265c08438f6c787967d49547c3b8d",
+      "size": 944
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeCreateResponse.java",
+      "type": "blob",
+      "sha": "b07af1e55d87d58fa421195781d93bb9eb7f5af6",
+      "size": 290
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeDetailResponse.java",
+      "type": "blob",
+      "sha": "6f5b69142ba7071921e738dc16047d7e92564a71",
+      "size": 532
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeListResponse.java",
+      "type": "blob",
+      "sha": "686bb7723af354e848f61a64f2720af590ac53b4",
+      "size": 440
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeReadResponse.java",
+      "type": "blob",
+      "sha": "3bd66a57b62149fd63b83ae3f8c2823d2bc5ee24",
+      "size": 363
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeReadStatusResponse.java",
+      "type": "blob",
+      "sha": "44a65f49059a403c7fe73278cc00703a8f049abf",
+      "size": 431
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeStatusesResponse.java",
+      "type": "blob",
+      "sha": "9a3a8a2729114c4bacde857f2ea5f330cd3abfda",
+      "size": 1590
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeSummaryResponse.java",
+      "type": "blob",
+      "sha": "ce9cbbce162f1d2a2d9f735abbb42b366d507da8",
+      "size": 1479
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/controller/dto/NoticeUpdateRequest.java",
+      "type": "blob",
+      "sha": "af27ab52f0d9f599a9100a21af7703845cc361dd",
+      "size": 764
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/entity/Notice.java",
+      "type": "blob",
+      "sha": "f68464e8c01d1d152a2cf501e364428abc65ec3c",
+      "size": 4773
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/entity/NoticeRecipient.java",
+      "type": "blob",
+      "sha": "a4e2c2d21e6bfebb16a14b4308093a463a0aa59f",
+      "size": 2037
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/entity/NoticeReminder.java",
+      "type": "blob",
+      "sha": "1bb77ea6d0fc1919a0150c619d0958cd208600e9",
+      "size": 2167
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/entity/NoticeReminderStatus.java",
+      "type": "blob",
+      "sha": "fe62abb7be2b26ed0ca02aca235fb9260c0da9ac",
+      "size": 115
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/exception/NoticeErrorCode.java",
+      "type": "blob",
+      "sha": "8b8191dd710bebf18a5fbc842c57234c3712a9f6",
+      "size": 994
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/exception/NoticeException.java",
+      "type": "blob",
+      "sha": "7823a196cf0025dd5a7923c9bb2c357a0227a770",
+      "size": 258
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/repository/NoticeRecipientRepository.java",
+      "type": "blob",
+      "sha": "33b706334939b20db719c699a91da78396801329",
+      "size": 3039
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/repository/NoticeRepository.java",
+      "type": "blob",
+      "sha": "9f789790f48775f3ed3d81fd4bdea7210092e55f",
+      "size": 3802
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/repository/projection/LeaderNoticeSummaryProjection.java",
+      "type": "blob",
+      "sha": "b7bf158803c83bf25b35f5ce4ecbb3e670258879",
+      "size": 202
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/repository/projection/NoticeReadStatusProjection.java",
+      "type": "blob",
+      "sha": "36914abb00ef54acb17b90136fe76c7d892661d8",
+      "size": 259
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/repository/projection/NoticeRecipientStatusProjection.java",
+      "type": "blob",
+      "sha": "c2b7c396ff02eb969325b58ec88e2ebcae88bb94",
+      "size": 280
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notice/service/NoticeService.java",
+      "type": "blob",
+      "sha": "2f94212be6e0286acf8b7e8cecb0f0b01d873ab4",
+      "size": 9595
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/controller/PushTokenController.java",
+      "type": "blob",
+      "sha": "1efae006814bbeffab8641b98a087b2d101815d3",
+      "size": 1895
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/controller/dto/PushTokenRegisterRequest.java",
+      "type": "blob",
+      "sha": "c8caeacc8925cab16290ade9382aa99ac18470ac",
+      "size": 789
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/DeliveryStatus.java",
+      "type": "blob",
+      "sha": "f8607671d31ffd886965064d5be4c369091d1447",
+      "size": 147
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/DevicePlatform.java",
+      "type": "blob",
+      "sha": "d3cdcb51cd6ddc88728b4c8e5650d64e23c35342",
+      "size": 102
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/Notification.java",
+      "type": "blob",
+      "sha": "6a6e75e8bea7f13276744d667674f1690c27cde7",
+      "size": 1618
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/NotificationDelivery.java",
+      "type": "blob",
+      "sha": "84b3516b45352e3a843b0565b76cc3763caa0ff8",
+      "size": 2672
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/NotificationResourceType.java",
+      "type": "blob",
+      "sha": "957c52e6eac3fccae11339150fefbb277654558c",
+      "size": 118
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/NotificationType.java",
+      "type": "blob",
+      "sha": "e52d8a3db3caec6f6ba06e4710b5e711e7da5898",
+      "size": 94
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/PushToken.java",
+      "type": "blob",
+      "sha": "bcb214b9607ef91eec76164ba70082075f89c9e1",
+      "size": 3406
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/entity/TokenProvider.java",
+      "type": "blob",
+      "sha": "d0a7f7ef768c3ffb0d4f7d075a321f949531f7f0",
+      "size": 108
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/exception/NotificationErrorCode.java",
+      "type": "blob",
+      "sha": "a5fe7da06a192b4d0a5dcbbeadcecf1814471efe",
+      "size": 594
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/exception/NotificationException.java",
+      "type": "blob",
+      "sha": "1fe33ee8c05242adf8371b38717a06f2b0548e62",
+      "size": 283
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/exception/PushTokenErrorCode.java",
+      "type": "blob",
+      "sha": "462c38dd38d2745d3d7b12b3c18db74afa58192f",
+      "size": 812
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/exception/PushTokenException.java",
+      "type": "blob",
+      "sha": "5c6303cebc1357784f9687c1c830e857b9999b2d",
+      "size": 274
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/repository/NotificationDeliveryRepository.java",
+      "type": "blob",
+      "sha": "a9faeaa0a4a608214fd0ad8fcbb8e16580b7d825",
+      "size": 288
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/repository/NotificationRepository.java",
+      "type": "blob",
+      "sha": "7eef44058732c9bb88629fa255cf98a58c6dee60",
+      "size": 664
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/repository/PushTokenRepository.java",
+      "type": "blob",
+      "sha": "a2d3d0ffa0c49cc299bf6589f657eb9678f4b180",
+      "size": 2101
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/notification/service/PushTokenService.java",
+      "type": "blob",
+      "sha": "feafe7232c289226997c8d4996ac9de0dc160877",
+      "size": 1638
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/StudyController.java",
+      "type": "blob",
+      "sha": "a21bb85af3fc846d6992d57ad7eaa0cb81f6e0b9",
+      "size": 4531
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/StudyMemberController.java",
+      "type": "blob",
+      "sha": "5188bf9415455cddf4892e4deeeb00f94e96c023",
+      "size": 3074
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/LeaderStudyDetailResponse.java",
+      "type": "blob",
+      "sha": "2bb05f73e4f97d487b044676a58880016ecbaa9b",
+      "size": 1369
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/MemberStudyDetailResponse.java",
+      "type": "blob",
+      "sha": "6c87aecf91f09d0193a1c6e5b2a2e57ba309199a",
+      "size": 1175
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/MyStudyListResponse.java",
+      "type": "blob",
+      "sha": "317e79feb3b65919f359eb6c3f51434a494fc788",
+      "size": 1022
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyCreateRequest.java",
+      "type": "blob",
+      "sha": "7ee582672f8c845ddc03ee8a35c2a9b858a90ef4",
+      "size": 475
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyCreateResponse.java",
+      "type": "blob",
+      "sha": "ad07652104e7eb591a7f5c0c08cb3d3699a5b35a",
+      "size": 281
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyDetailResponse.java",
+      "type": "blob",
+      "sha": "b9cbed55dee36454c59ccb3747ee6dbfa13577a9",
+      "size": 93
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyInfoResponse.java",
+      "type": "blob",
+      "sha": "5263caa60151e313b528babd2d1723857d3c2f9f",
+      "size": 228
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyInviteLinkResponse.java",
+      "type": "blob",
+      "sha": "2f018efb669c6c93730881b486b457923e2b554f",
+      "size": 123
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyInviteTokenRequest.java",
+      "type": "blob",
+      "sha": "1f8f4211e05f304b2e173d66276ce7d1cb748414",
+      "size": 231
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyMemberJoinResponse.java",
+      "type": "blob",
+      "sha": "33c3563f1f250278a3041bb69cfde3c063aebf3c",
+      "size": 404
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyMemberResponse.java",
+      "type": "blob",
+      "sha": "ba767c50b4b52f179d81e1626dcd5aa9220860ae",
+      "size": 641
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyMembersResponse.java",
+      "type": "blob",
+      "sha": "9b1dd0fdc54326378b840f03e20470332c674023",
+      "size": 554
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/controller/dto/StudyUpdateRequest.java",
+      "type": "blob",
+      "sha": "c9b6fd1b0a8e065f68cf10efe6c785b6e94de570",
+      "size": 359
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/entity/Study.java",
+      "type": "blob",
+      "sha": "ca54b0bddf307e775930cbfc0241222016390e92",
+      "size": 2159
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/entity/StudyMember.java",
+      "type": "blob",
+      "sha": "dfc4952fc57e4a626cb57952ea2256cb642c7f7d",
+      "size": 3555
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/entity/StudyMemberRole.java",
+      "type": "blob",
+      "sha": "0ed4068e1da6fb536838a0a2e14417f9ab132012",
+      "size": 98
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/exception/StudyErrorCode.java",
+      "type": "blob",
+      "sha": "f47072bc04f19499e07ada109c1134c031fea642",
+      "size": 977
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/exception/StudyException.java",
+      "type": "blob",
+      "sha": "6d81568c046151ce5130d486127761b9af879003",
+      "size": 255
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/exception/StudyMemberErrorCode.java",
+      "type": "blob",
+      "sha": "2d569ef66948f814914234cbbe00473f2312ae7e",
+      "size": 2020
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/exception/StudyMemberException.java",
+      "type": "blob",
+      "sha": "e98cc6d4bf66f2c03fc8de56a81f89832720b6db",
+      "size": 273
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/repository/StudyMemberRepository.java",
+      "type": "blob",
+      "sha": "bc72b3ca0e19ef12809c89f387e45fa1e023443a",
+      "size": 2414
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/repository/StudyRepository.java",
+      "type": "blob",
+      "sha": "633c9ff90819cbb69554ef222ce4259d1ccc2f40",
+      "size": 1220
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/repository/projection/StudyMemberSummaryProjection.java",
+      "type": "blob",
+      "sha": "32c726923797cdd80b7c9d815aa87ff09e889934",
+      "size": 265
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/service/StudyInviteLinkGenerator.java",
+      "type": "blob",
+      "sha": "6ed3edb5da80e2dd4f116a256d191f674bd5f335",
+      "size": 1047
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/service/StudyMemberService.java",
+      "type": "blob",
+      "sha": "118d26bafd6513cf6c10e22937cdb45d084db19a",
+      "size": 4220
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/service/StudyService.java",
+      "type": "blob",
+      "sha": "9f16ec9857caf7710bdcb0d3b56e356e294d97b4",
+      "size": 10520
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/study/token/StudyInviteTokenProvider.java",
+      "type": "blob",
+      "sha": "5a024f93e709c49c6f3612943547dc1f69d88192",
+      "size": 2107
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/user/entity/User.java",
+      "type": "blob",
+      "sha": "028ca63b1cd86e30b856cc06c5e691be85e1d8c4",
+      "size": 1976
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/user/exception/UserErrorCode.java",
+      "type": "blob",
+      "sha": "fe5f9be5b05dc0685630ba799bd503c3cd3568ca",
+      "size": 840
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/user/exception/UserException.java",
+      "type": "blob",
+      "sha": "33c2c34954eda579d0bb2c46f1eebe32d1ae7696",
+      "size": 251
+    },
+    {
+      "path": "backend/src/main/java/withoutc/chongchong/user/repository/UserRepository.java",
+      "type": "blob",
+      "sha": "bd501402673acfad5e65e80fa97bfce5962f2943",
+      "size": 997
+    },
+    {
+      "path": "backend/src/main/resources/application.yaml",
+      "type": "blob",
+      "sha": "8c6e65e4d3e76aaeaa134537644201669aa5f28f",
+      "size": 1414
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+      "type": "blob",
+      "sha": "b18cdf925b1a2b9e5addfb6dfc90e88e024c8039",
+      "size": 7665
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__add_study_delete_cascade.sql",
+      "type": "blob",
+      "sha": "aedb8ee502da3a593a5fc977d722550aeff4794b",
+      "size": 3432
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__enforce_unique_push_token_installation.sql",
+      "type": "blob",
+      "sha": "aac0c7be9d3d6348eb6cea243490fb0f7c3363dd",
+      "size": 354
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__create_notification_deliveries.sql",
+      "type": "blob",
+      "sha": "44ebfdef82c3ea996b4403f1f2ab245c4e82e9ee",
+      "size": 1063
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/ChongChongApplicationTests.java",
+      "type": "blob",
+      "sha": "24b922407db57574c344acb96dc6ce1e661e7200",
+      "size": 304
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/AssignmentApiTest.java",
+      "type": "blob",
+      "sha": "0834378a75253688e2e7118df2f02752374f94f6",
+      "size": 32794
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/dto/AssignmentRequestValidationTest.java",
+      "type": "blob",
+      "sha": "8555ac2f96978f711fc757de7a4efc05cb08ce88",
+      "size": 6512
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/dto/AssignmentValidationClockTest.java",
+      "type": "blob",
+      "sha": "0be1eadca6aa8a5345897e6b2065e59ded27ced2",
+      "size": 4564
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/entity/AssignmentSubmissionTest.java",
+      "type": "blob",
+      "sha": "b9cc0917f136d6151281dca1e4d3c89ab03fb6e1",
+      "size": 5789
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/entity/AssignmentTest.java",
+      "type": "blob",
+      "sha": "85e52c99bec6ffb7f57569da1567dad2847e9364",
+      "size": 13102
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/policy/AssignmentAccessPolicyTest.java",
+      "type": "blob",
+      "sha": "14582eb7784dd8d2102dffc6cfb23fdb140262ae",
+      "size": 5105
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/repository/AssignmentRepositoryTest.java",
+      "type": "blob",
+      "sha": "e0ee91f85a3648fbfef014188cb1c3a482268dd5",
+      "size": 13588
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/repository/AssignmentSubmissionRepositoryTest.java",
+      "type": "blob",
+      "sha": "e6ced4dd04328b6411c761114b361f5f0a1ec407",
+      "size": 9950
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/service/AssignmentServiceTest.java",
+      "type": "blob",
+      "sha": "5d97f74b2581e0246aee062e46fe6eb868858785",
+      "size": 23685
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/service/AssignmentSubmissionServiceTest.java",
+      "type": "blob",
+      "sha": "1bca7b993f4c6c07d9411564850d77015fa89a8d",
+      "size": 18465
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/assignment/support/AssignmentTestFixture.java",
+      "type": "blob",
+      "sha": "bb24b0049e54d0e8e540af0d4b9ddf4c7b23b512",
+      "size": 821
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/acceptance/KakaoSocialLoginAcceptanceTest.java",
+      "type": "blob",
+      "sha": "e3e89c0e7c7c712620d10b5fc266347965892400",
+      "size": 19879
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/acceptance/SocialLoginAcceptanceTest.java",
+      "type": "blob",
+      "sha": "7f9efc68311976712947486307051d4c386b1f71",
+      "size": 29838
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/config/JwtConfigTest.java",
+      "type": "blob",
+      "sha": "719ab291a95093ddf2ab27e30130465955a7dbf1",
+      "size": 5910
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/config/KakaoLoginConfigTest.java",
+      "type": "blob",
+      "sha": "62c8b93ee382749f47adccd40374c96dd321b2bf",
+      "size": 3773
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/config/KakaoLoginPropertiesTest.java",
+      "type": "blob",
+      "sha": "3345d58d1f6b548aae3bbbe52da71df6d7c16c4c",
+      "size": 6192
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/config/RefreshTokenPropertiesTest.java",
+      "type": "blob",
+      "sha": "6863bb7c2d8438569290f5a1d93fe1e376a47207",
+      "size": 1652
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/config/WebRefreshCookieConfigTest.java",
+      "type": "blob",
+      "sha": "f81fb5c8a0cbc983a280347bf1aebc1311830ce4",
+      "size": 2816
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/config/WebRefreshCookiePropertiesTest.java",
+      "type": "blob",
+      "sha": "a02f88b444eb81647964199392b58e5b8cffc158",
+      "size": 4131
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/controller/AuthControllerTest.java",
+      "type": "blob",
+      "sha": "a019d361f8ab7c0a8fbefb2bf8f981b2ab39dcd6",
+      "size": 18576
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/dto/SocialLoginRequestTest.java",
+      "type": "blob",
+      "sha": "e64e5cc5e715f75ddb4525ed316c5e7a08d0f28e",
+      "size": 1380
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/dto/SocialLoginResponseTest.java",
+      "type": "blob",
+      "sha": "1a413bab82dc03b20ee88d429a4e35d094782fe1",
+      "size": 1800
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/dto/WebCsrfTokenResponseTest.java",
+      "type": "blob",
+      "sha": "99442959600083d255f98150a7170e343533eec0",
+      "size": 898
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/entity/AuthSessionTest.java",
+      "type": "blob",
+      "sha": "9dcbeeeed2eaf3b7c12d4694f9730c5bda375c95",
+      "size": 4133
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/entity/SocialAccountTest.java",
+      "type": "blob",
+      "sha": "a725ef51b878dd62c66800c369b941579dee7245",
+      "size": 3090
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/http/WebRefreshCookieReaderTest.java",
+      "type": "blob",
+      "sha": "67d97e848d9441b0959d13454fd0661e3a3dd43a",
+      "size": 1652
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/http/WebRefreshCookieWriterTest.java",
+      "type": "blob",
+      "sha": "3c45148370356cfa4288a6baba24e3b2626425ba",
+      "size": 4376
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/repository/AuthSessionRepositoryTest.java",
+      "type": "blob",
+      "sha": "f2f2289294ce92021a9e64b2acf537746a988a68",
+      "size": 6985
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/repository/SocialAccountRepositoryTest.java",
+      "type": "blob",
+      "sha": "5ce83bfcc70531b2644c4a08ddc97927e64a8bf7",
+      "size": 6419
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/security/AuthenticatedUserAuthenticationTest.java",
+      "type": "blob",
+      "sha": "e2fa50fe5e20813619d3e9671e33bdff4673887d",
+      "size": 3779
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/security/AuthenticatedUserJwtAuthenticationConverterTest.java",
+      "type": "blob",
+      "sha": "7041f6ec238ae5d22e285863f8f999d4272c5d32",
+      "size": 2591
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/security/SecurityErrorResponseTest.java",
+      "type": "blob",
+      "sha": "5ce169ea20d9eee8efc1fe8370c1334c73a9a6fe",
+      "size": 9206
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/security/WebCsrfSecurityTest.java",
+      "type": "blob",
+      "sha": "7a34258f592cf245570f835ef1ce35d294c93305",
+      "size": 14338
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/AuthTokenServiceConcurrencyTest.java",
+      "type": "blob",
+      "sha": "b56d9077d2e39be5353c7a5a27baae2f97ec60a7",
+      "size": 3745
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/AuthTokenServiceLogoutTest.java",
+      "type": "blob",
+      "sha": "ae6f536c165a8bcdbefb2f7610a7f54e6cb10358",
+      "size": 3668
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/AuthTokenServiceRefreshConcurrencyTest.java",
+      "type": "blob",
+      "sha": "566193ec17d84aa24f335d3c2106a472091dd785",
+      "size": 5262
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/AuthTokenServiceRefreshTest.java",
+      "type": "blob",
+      "sha": "d4ae5234f818b766da4bfc0b2a6461b84912d7b7",
+      "size": 6711
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/AuthTokenServiceTest.java",
+      "type": "blob",
+      "sha": "829b0b4e959a58d00c98046c847c9140da58442b",
+      "size": 7658
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/SocialLoginFacadeTest.java",
+      "type": "blob",
+      "sha": "6f404387e93adbabb5c84bfe1c9710433edd399e",
+      "size": 5434
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/SocialLoginServiceRollbackTest.java",
+      "type": "blob",
+      "sha": "626ff92cc335e269ce358383bbd698dff5958018",
+      "size": 3564
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/service/SocialLoginServiceTest.java",
+      "type": "blob",
+      "sha": "f0fc741e3cecb85ff5837eaef671f1a3490cfe6a",
+      "size": 8301
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/social/SocialLoginClientsContextTest.java",
+      "type": "blob",
+      "sha": "accd076e0af8d15db991fbe61415d0b7f3606bbb",
+      "size": 926
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/social/SocialLoginClientsTest.java",
+      "type": "blob",
+      "sha": "b029b7f62d0f2b25ddbafd4dd73dd028cf9971d7",
+      "size": 5568
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/social/SocialLoginCommandTest.java",
+      "type": "blob",
+      "sha": "c6967a551bceeacf0626f8def74b234f3ecdd96c",
+      "size": 2204
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/social/SocialUserInfoTest.java",
+      "type": "blob",
+      "sha": "248bd38f6d1c1b631c1f511740e42d8314619d44",
+      "size": 5594
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/social/kakao/KakaoSocialLoginClientTest.java",
+      "type": "blob",
+      "sha": "21ffeece270d0cca9798c76283802ef86a9aeb59",
+      "size": 6716
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/social/kakao/KakaoTokenClientTest.java",
+      "type": "blob",
+      "sha": "ea2d39224427e66b05a78ed045897d83d9f16e0f",
+      "size": 9602
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/social/kakao/KakaoUserInfoClientTest.java",
+      "type": "blob",
+      "sha": "a04eb700a32892dbbe0c6349a3f8f0a0484e4cdf",
+      "size": 7623
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/support/FakeSocialLoginClient.java",
+      "type": "blob",
+      "sha": "067bac3b5e262df64cd49dab8b1c860b4cd8598f",
+      "size": 1509
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/support/TestAuthRequest.java",
+      "type": "blob",
+      "sha": "9541e5f65d6f0ae289dd0e909d288a504b9127fb",
+      "size": 966
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/support/TestJwtFactory.java",
+      "type": "blob",
+      "sha": "a5a607b5aa4c5ba7dde1749b735a834833e23f99",
+      "size": 4797
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/support/TestJwtSupportTest.java",
+      "type": "blob",
+      "sha": "527bd915df66bd7745d76ba948ce6717df469c43",
+      "size": 5809
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/token/AccessTokenIssuerTest.java",
+      "type": "blob",
+      "sha": "cbc3be5082d421193b6a96c70cd031c998007580",
+      "size": 5334
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/token/IssuedAccessTokenTest.java",
+      "type": "blob",
+      "sha": "e350736b901f470855552983f32accee28078468",
+      "size": 1236
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/token/RefreshTokenGeneratorTest.java",
+      "type": "blob",
+      "sha": "d1d51f8bfdcf75a04916142f09fcf60b131dce8d",
+      "size": 1898
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/auth/token/RefreshTokenHasherTest.java",
+      "type": "blob",
+      "sha": "2cc7081d654fed83183e51121cb5bc05f4cdb0e8",
+      "size": 2773
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/global/config/CorsConfigTest.java",
+      "type": "blob",
+      "sha": "a6d287fdb76be226a0e2374e74058cd41158f127",
+      "size": 1479
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/global/config/JpaAuditingConfigTest.java",
+      "type": "blob",
+      "sha": "706880fadd1459f0a14e9f3e1754b302853eaf1b",
+      "size": 1787
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/global/config/TimeConfigTest.java",
+      "type": "blob",
+      "sha": "dabc3a09f51d8dcd898f2befc1aea55a291ed941",
+      "size": 520
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/global/exception/GlobalExceptionHandlerTest.java",
+      "type": "blob",
+      "sha": "5f8540b4acd94679f83488817e07ec70ab1dd71e",
+      "size": 9449
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/global/pagination/CursorPageRequestTest.java",
+      "type": "blob",
+      "sha": "18e3f28aab090e5bfc92b214099b66c05a72cf01",
+      "size": 1881
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/global/pagination/CursorPageResponseTest.java",
+      "type": "blob",
+      "sha": "2ab7ead6ee8e6517ced88d8bee4ad634396775d8",
+      "size": 3364
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/NoticeApiTest.java",
+      "type": "blob",
+      "sha": "43d724513b156db6611b9b84cb4cca38c6bdc546",
+      "size": 30449
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/dto/NoticeRequestValidationTest.java",
+      "type": "blob",
+      "sha": "2dc7e989d511857b670a9465d3754f4bb787f8f1",
+      "size": 5108
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/dto/NoticeValidationClockTest.java",
+      "type": "blob",
+      "sha": "2af5227665933924eff611c07d3e4b7719b24018",
+      "size": 3291
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/entity/NoticeRecipientTest.java",
+      "type": "blob",
+      "sha": "f16b00a6b67a7f8375aae43186c2a1a955f09610",
+      "size": 2484
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/entity/NoticeReminderTest.java",
+      "type": "blob",
+      "sha": "43a473ffe9eaf0ef62e3b856001058521a58262e",
+      "size": 2419
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/entity/NoticeTest.java",
+      "type": "blob",
+      "sha": "dcbfa297d484aa498a09ea0326f8d8b5194dd832",
+      "size": 14061
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/repository/NoticeRecipientRepositoryTest.java",
+      "type": "blob",
+      "sha": "299619b29d015333099201b752025bbcf3d0aa88",
+      "size": 10055
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/repository/NoticeRepositoryTest.java",
+      "type": "blob",
+      "sha": "63bfeefdcfe430b608d1031a6adbab3179954046",
+      "size": 11290
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notice/service/NoticeServiceTest.java",
+      "type": "blob",
+      "sha": "3a4d6bac5e1de6ac8dcd429e16a21088daffa6f6",
+      "size": 23019
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/PushTokenApiTest.java",
+      "type": "blob",
+      "sha": "6a529b927058c696299010ea3b3bfbef0e975d84",
+      "size": 13337
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/PushTokenConcurrencyTest.java",
+      "type": "blob",
+      "sha": "92986ff2498643e488586b601cec0fc8b8aa6188",
+      "size": 4878
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/entity/NotificationDeliveryTest.java",
+      "type": "blob",
+      "sha": "469083614cab5740e6176dc639deef8e74528652",
+      "size": 1021
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/entity/PushTokenTest.java",
+      "type": "blob",
+      "sha": "603a645b1807b752041d21d034e370c365396d75",
+      "size": 4528
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/repository/NotificationDeliveryPostgresRepositoryTest.java",
+      "type": "blob",
+      "sha": "f951309abbc7f213a441eaaa0dd1dcb4fdff6950",
+      "size": 1645
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/repository/NotificationDeliveryRepositoryContractTest.java",
+      "type": "blob",
+      "sha": "db312dae0454deed14931437f1f97caf25faa059",
+      "size": 4968
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/repository/NotificationDeliveryRepositoryTest.java",
+      "type": "blob",
+      "sha": "397537c7e1b60bed9932c861509a701fa95c39ce",
+      "size": 519
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/repository/NotificationRepositoryTest.java",
+      "type": "blob",
+      "sha": "110fa0c10f7b135cec47be89947ec378d7ca939d",
+      "size": 3185
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/repository/PushTokenRepositoryTest.java",
+      "type": "blob",
+      "sha": "854e297b09e0358bebd9360ba5cdc403dc46279f",
+      "size": 7649
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/notification/service/PushTokenServiceTest.java",
+      "type": "blob",
+      "sha": "7c1bab562778e54ab8606f51a09600faba57b1c7",
+      "size": 5216
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/StudyAcceptanceTest.java",
+      "type": "blob",
+      "sha": "f199140ebe5f28aea3f174e4928d249d16abe36e",
+      "size": 36302
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/StudyMemberAcceptanceTest.java",
+      "type": "blob",
+      "sha": "df6c9d28f11aa850f6b25a043a336ff3a8ea5880",
+      "size": 23920
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/StudyMemberRemovalAcceptanceTest.java",
+      "type": "blob",
+      "sha": "36648a516b434e7ae75542d1a95e8efe8e1a5726",
+      "size": 11840
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/StudyMembershipConcurrencyTest.java",
+      "type": "blob",
+      "sha": "1840c7bb8add4552316058431c045b72524e2d4d",
+      "size": 12103
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/entity/StudyMemberTest.java",
+      "type": "blob",
+      "sha": "2ff8ef0b08dfdb2c9a65031c51c6a8a0e03d984a",
+      "size": 5621
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/entity/StudyTest.java",
+      "type": "blob",
+      "sha": "1d532a992c98d142788946475c987885dbc94c40",
+      "size": 2175
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/repository/StudyMemberRepositoryTest.java",
+      "type": "blob",
+      "sha": "311be82f016dc17a17d15f714b84849383c9900c",
+      "size": 8954
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/repository/StudyRepositoryTest.java",
+      "type": "blob",
+      "sha": "5d4e1b1f440e2b9e9ca6248618b0c24474458f4c",
+      "size": 1581
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/service/StudyInviteLinkGeneratorTest.java",
+      "type": "blob",
+      "sha": "2c9673e8bb10e5798f52a76f7d5c72162ab48fa5",
+      "size": 1447
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/service/StudyMemberServiceTest.java",
+      "type": "blob",
+      "sha": "59f6475effc8edf612b278afafb5a17af0e6d521",
+      "size": 17801
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/service/StudyServiceTest.java",
+      "type": "blob",
+      "sha": "28de22c02ad722323b983828dfbc58e3cc21962b",
+      "size": 27260
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/study/token/StudyInviteTokenProviderTest.java",
+      "type": "blob",
+      "sha": "87330b4cff748f10f34354033809922cb81653dd",
+      "size": 5330
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/PostgresContainerTest.java",
+      "type": "blob",
+      "sha": "45aaab505dcf30153d8838d1da8aa7effc4358cb",
+      "size": 1618
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/TestDatabaseCleaner.java",
+      "type": "blob",
+      "sha": "0557002b4d3bc61667697cd70032a165b45e5918",
+      "size": 2591
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/openapi/ApiOperation.java",
+      "type": "blob",
+      "sha": "8356449c0c1f17774af28166926f96bef074905b",
+      "size": 480
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/openapi/OpenApiContractFilter.java",
+      "type": "blob",
+      "sha": "4ab94ccbabc5d56daf825f3ca9a39819a476925c",
+      "size": 5653
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/openapi/OpenApiContractFilterTest.java",
+      "type": "blob",
+      "sha": "acfc429f73e268886bc9fac93a211e2c19a766eb",
+      "size": 8468
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/openapi/OpenApiCoverageTest.java",
+      "type": "blob",
+      "sha": "08c1b85977a2b46e502c31bd4933cd30d4b0f5ba",
+      "size": 999
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/openapi/OpenApiMappingContractTest.java",
+      "type": "blob",
+      "sha": "e7cf0f03c2c1eb1284d6a4b2c34a16f40aa65317",
+      "size": 2349
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/openapi/OpenApiOperationCatalog.java",
+      "type": "blob",
+      "sha": "ae9cca657d05696334a9659caa5a2dd0a246d82e",
+      "size": 4545
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/support/openapi/OpenApiOperationCatalogTest.java",
+      "type": "blob",
+      "sha": "72b9b817f19cb78e2b24b9a4653cdb7ae16a9337",
+      "size": 1469
+    },
+    {
+      "path": "backend/src/test/java/withoutc/chongchong/user/entity/UserTest.java",
+      "type": "blob",
+      "sha": "2d2cac68c72b33bf148ce5de57e3669fa91ccd47",
+      "size": 3551
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yaml",
+      "type": "blob",
+      "sha": "05b29a14fff1688562b426779e54ac1bffb28f2e",
+      "size": 1107
+    },
+    {
+      "path": "backend/src/test/resources/mock-data.sql",
+      "type": "blob",
+      "sha": "712ae7661751f6aa365194f8a04f31e2ca905b44",
+      "size": 23554
+    },
+    {
+      "path": "buildspec.yml",
+      "type": "blob",
+      "sha": "6ae8ccb0c4f242926237ec34581252a6622543cf",
+      "size": 1128
+    },
+    {
+      "path": "deploy/.env.example",
+      "type": "blob",
+      "sha": "228bb2b46ea285336d53544d716256de962c45a2",
+      "size": 1190
+    },
+    {
+      "path": "deploy/README.md",
+      "type": "blob",
+      "sha": "8f7ed096fe10cfada8183b09c36f8e710a85305b",
+      "size": 9491
+    },
+    {
+      "path": "deploy/docker-compose.yml",
+      "type": "blob",
+      "sha": "19668661ad97109a0fb5eb1c6da400844e7eb848",
+      "size": 1505
+    },
+    {
+      "path": "deploy/nginx/default.conf.template",
+      "type": "blob",
+      "sha": "8bf256e2dd9ce2377113e7640c68b41877f40e51",
+      "size": 1812
+    },
+    {
+      "path": "deploy/scripts/bootstrap-ec2.sh",
+      "type": "blob",
+      "sha": "95d8a88621c2fe0757ba07d270c26ee1b7584167",
+      "size": 3087
+    },
+    {
+      "path": "deploy/scripts/deploy.sh",
+      "type": "blob",
+      "sha": "08488908440b3b0f184ea2cf643221381009eb98",
+      "size": 1318
+    },
+    {
+      "path": "deploy/scripts/prepare.sh",
+      "type": "blob",
+      "sha": "fb9469210e49ec7cdb4b3542fabf223a9d29b375",
+      "size": 422
+    },
+    {
+      "path": "deploy/scripts/renew-certificate.sh",
+      "type": "blob",
+      "sha": "c24cda63f60bf6cb74fc8278153d8945c1ed9a21",
+      "size": 190
+    },
+    {
+      "path": "deploy/scripts/runtime.sh",
+      "type": "blob",
+      "sha": "bfc4af434fa423ea13536a9b0bd9039eca9568bb",
+      "size": 1922
+    },
+    {
+      "path": "deploy/scripts/validate.sh",
+      "type": "blob",
+      "sha": "04fa88e4cbe557cb38732e4883882f4d06e5c074",
+      "size": 613
+    },
+    {
+      "path": "deploy/systemd/chongchong-certbot-renew.service",
+      "type": "blob",
+      "sha": "5069378d539845cf5fb8bd75d5afba86983aceb5",
+      "size": 206
+    },
+    {
+      "path": "deploy/systemd/chongchong-certbot-renew.timer",
+      "type": "blob",
+      "sha": "993eae909fc552fabee9fd742a80cbdfc429055b",
+      "size": 160
+    },
+    {
+      "path": "docs/COMMIT_CONVENTION.md",
+      "type": "blob",
+      "sha": "4a2956808fd702ef03830db514a0a3d29efd9a38",
+      "size": 3901
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "type": "blob",
+      "sha": "3930b31799d633e3133f1c96bfc58361f86b675f",
+      "size": 3109
+    },
+    {
+      "path": "docs/common/PRD_V1.md",
+      "type": "blob",
+      "sha": "722418975dd388c8338aec493d83c7afde9a68e1",
+      "size": 91
+    },
+    {
+      "path": "docs/common/v1/README.md",
+      "type": "blob",
+      "sha": "f0cfcc433e865bfcb9a221f416a8394db4d82c97",
+      "size": 2627
+    },
+    {
+      "path": "docs/common/v1/assignment.md",
+      "type": "blob",
+      "sha": "5da35a947d76de35b0d2107137d2acc673f019c6",
+      "size": 2726
+    },
+    {
+      "path": "docs/common/v1/login.md",
+      "type": "blob",
+      "sha": "dbe46e227f224236878d6e5cfb786548efabaf2e",
+      "size": 463
+    },
+    {
+      "path": "docs/common/v1/member.md",
+      "type": "blob",
+      "sha": "f8a23040ba07618e726f828f84ffcbd5434e4903",
+      "size": 1087
+    },
+    {
+      "path": "docs/common/v1/notice.md",
+      "type": "blob",
+      "sha": "770225a851a302aa99e95857a0addec64e877098",
+      "size": 1601
+    },
+    {
+      "path": "docs/common/v1/roles.md",
+      "type": "blob",
+      "sha": "5a8ac33f1bf8008c00dea6cf857495fd5d90c94d",
+      "size": 915
+    },
+    {
+      "path": "docs/common/v1/scope.md",
+      "type": "blob",
+      "sha": "07e509898b4bf446d7d37196f4a9a04c5487f122",
+      "size": 1604
+    },
+    {
+      "path": "docs/common/v1/study.md",
+      "type": "blob",
+      "sha": "9fa90b9eea0098316b2c7da0f5b2084daf7c42ab",
+      "size": 2123
+    },
+    {
+      "path": "docs/common/v2/README.md",
+      "type": "blob",
+      "sha": "2189946ad1c4e7a7902fd1526e9159bb2df5a18b",
+      "size": 2782
+    },
+    {
+      "path": "docs/common/v2/account.md",
+      "type": "blob",
+      "sha": "a26a2229afc7a124434abc132859b703c89ab6a1",
+      "size": 1758
+    },
+    {
+      "path": "docs/common/v2/assignment.md",
+      "type": "blob",
+      "sha": "929e0fff9329421154b68f1d9d0324ce8ca0fab5",
+      "size": 3380
+    },
+    {
+      "path": "docs/common/v2/changes.md",
+      "type": "blob",
+      "sha": "4fc6cca3b87aa45c99c61a3eef32d026ecedc842",
+      "size": 8000
+    },
+    {
+      "path": "docs/common/v2/login.md",
+      "type": "blob",
+      "sha": "363944ee61d39de8d8280f5c2084f3ec2bb88f95",
+      "size": 1316
+    },
+    {
+      "path": "docs/common/v2/member.md",
+      "type": "blob",
+      "sha": "74979af16b5414645e2457a96ba882fb1538c5d9",
+      "size": 1862
+    },
+    {
+      "path": "docs/common/v2/notice.md",
+      "type": "blob",
+      "sha": "e8a914469c23abbc2eafc91d255308ec40363666",
+      "size": 2794
+    },
+    {
+      "path": "docs/common/v2/notification.md",
+      "type": "blob",
+      "sha": "0ce689f2786aef428475fcdb9c1aa238e8378ee7",
+      "size": 1891
+    },
+    {
+      "path": "docs/common/v2/roles.md",
+      "type": "blob",
+      "sha": "4efb9d143f9bd241f5e75dac735940d46ebaf661",
+      "size": 1578
+    },
+    {
+      "path": "docs/common/v2/scope.md",
+      "type": "blob",
+      "sha": "621e3da18e32baef32d8b45cece773c2a856c74d",
+      "size": 2271
+    },
+    {
+      "path": "docs/common/v2/settings.md",
+      "type": "blob",
+      "sha": "5c7a3d98cb5dd8c90d8c8df2f042f1b1d51dc3bd",
+      "size": 2168
+    },
+    {
+      "path": "docs/common/v2/study.md",
+      "type": "blob",
+      "sha": "59d10e9c27ffeac16e20d2e1c553f267252b3382",
+      "size": 1957
+    },
+    {
+      "path": "frontend/.nvmrc",
+      "type": "blob",
+      "sha": "60ade1ae01e833a5c291c47883bf26fb031f7727",
+      "size": 8
+    },
+    {
+      "path": "frontend/.prettierignore",
+      "type": "blob",
+      "sha": "af2774cd4daadb1490cf4d7f49eb9ae020b66c0d",
+      "size": 73
+    },
+    {
+      "path": "frontend/.prettierrc",
+      "type": "blob",
+      "sha": "959c1ce77016a9fd5efda70cd8f5399aa1db0c89",
+      "size": 153
+    },
+    {
+      "path": "frontend/babel.config.mjs",
+      "type": "blob",
+      "sha": "aa817c06b57fe85625999626da27783358c96440",
+      "size": 894
+    },
+    {
+      "path": "frontend/codebuild/buildspec.yml",
+      "type": "blob",
+      "sha": "29ab35c597e4e5aad912d2c76c26526cf766f38b",
+      "size": 3850
+    },
+    {
+      "path": "frontend/config.ts",
+      "type": "blob",
+      "sha": "781fcdfef7294034d7d73faf0ad0a45486468c69",
+      "size": 350
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "type": "blob",
+      "sha": "f0f81df837d863e335043ae33c739acc085dc2db",
+      "size": 830
+    },
+    {
+      "path": "frontend/index.html",
+      "type": "blob",
+      "sha": "c19d9a6212156db59e2719f8c607eb728e3cf6f1",
+      "size": 482
+    },
+    {
+      "path": "frontend/jest.setup.ts",
+      "type": "blob",
+      "sha": "3228a95b7c2beceeb891b7d7a9615730ad1f3c14",
+      "size": 1242
+    },
+    {
+      "path": "frontend/main.tsx",
+      "type": "blob",
+      "sha": "8c5d4a69dd932fa05fdce83dc2d43c26e2c03f31",
+      "size": 2404
+    },
+    {
+      "path": "frontend/package.json",
+      "type": "blob",
+      "sha": "d8259c7c65f17e6069b6f4d95db8fac5da3067b6",
+      "size": 2824
+    },
+    {
+      "path": "frontend/pnpm-lock.yaml",
+      "type": "blob",
+      "sha": "5728936d8c67b6676f05adeec674508ce5b3e8d4",
+      "size": 309230
+    },
+    {
+      "path": "frontend/pnpm-workspace.yaml",
+      "type": "blob",
+      "sha": "1431b70804ab19ff04a1372172a5b727adcfe773",
+      "size": 64
+    },
+    {
+      "path": "frontend/public/mockServiceWorker.js",
+      "type": "blob",
+      "sha": "51a92ef83991b7a0f8e938911e8484cd36ba0123",
+      "size": 9655
+    },
+    {
+      "path": "frontend/src/client.ts",
+      "type": "blob",
+      "sha": "89091ac9337944ff2c7de95f679f6575a277170f",
+      "size": 1330
+    },
+    {
+      "path": "frontend/src/features/assignment/api.ts",
+      "type": "blob",
+      "sha": "011099f20972127024d111e3b9a5435c3dc87901",
+      "size": 6733
+    },
+    {
+      "path": "frontend/src/features/assignment/components/AssignmentArticle.tsx",
+      "type": "blob",
+      "sha": "55c1819d163754929e2a22e18a1a30bb32f97615",
+      "size": 1551
+    },
+    {
+      "path": "frontend/src/features/assignment/components/AssignmentForm.tsx",
+      "type": "blob",
+      "sha": "2bae06a24071a3a1ba4dab2afee0ffc9cd24afc9",
+      "size": 4113
+    },
+    {
+      "path": "frontend/src/features/assignment/components/AssignmentList.tsx",
+      "type": "blob",
+      "sha": "c3e1de4bb0a0842ff29f496961aeb59c31fbbf44",
+      "size": 1904
+    },
+    {
+      "path": "frontend/src/features/assignment/components/AssignmentSubmissionDetailContent.tsx",
+      "type": "blob",
+      "sha": "99247567edb32bacd62b5688405b49ac0e420eb0",
+      "size": 2921
+    },
+    {
+      "path": "frontend/src/features/assignment/components/AssignmentSubmissionForm.tsx",
+      "type": "blob",
+      "sha": "223a957ae49cd1052bed7d9264dbfa070de3f5f0",
+      "size": 3397
+    },
+    {
+      "path": "frontend/src/features/assignment/components/CompletedAssignmentSubmission.tsx",
+      "type": "blob",
+      "sha": "6a15672392daa03762472ab09485aa9a5f651a03",
+      "size": 4097
+    },
+    {
+      "path": "frontend/src/features/assignment/components/InfoCard.tsx",
+      "type": "blob",
+      "sha": "21785b06641ee777aebb17b6666fea55f405d7b3",
+      "size": 1150
+    },
+    {
+      "path": "frontend/src/features/assignment/components/LeaderAssignmentDetailContent.tsx",
+      "type": "blob",
+      "sha": "ba2813cb8ca572fe7d453ddcd0640c42fcc88feb",
+      "size": 3005
+    },
+    {
+      "path": "frontend/src/features/assignment/components/LeaderAssignmentListContent.tsx",
+      "type": "blob",
+      "sha": "848ac3e85ec5fb2c3c6007994339f835582964ec",
+      "size": 2967
+    },
+    {
+      "path": "frontend/src/features/assignment/components/MemberAssignmentDetailContent.tsx",
+      "type": "blob",
+      "sha": "26a399e79a32a13beba9dee4c5573f61fdced1ca",
+      "size": 2332
+    },
+    {
+      "path": "frontend/src/features/assignment/components/MemberAssignmentListContent.tsx",
+      "type": "blob",
+      "sha": "c0f43410f3fbb73b633b0632b37fd9a9fe2c23a7",
+      "size": 1795
+    },
+    {
+      "path": "frontend/src/features/assignment/components/SubmissionList.tsx",
+      "type": "blob",
+      "sha": "6eae37a704679cc65a2760d885853449c609bb32",
+      "size": 3006
+    },
+    {
+      "path": "frontend/src/features/assignment/components/SubmitStatusSection.tsx",
+      "type": "blob",
+      "sha": "f3ec003bf80f1ef7a8b63e858fa957126b0c5f97",
+      "size": 4474
+    },
+    {
+      "path": "frontend/src/features/assignment/mocks/db.ts",
+      "type": "blob",
+      "sha": "b7e61eae41ddde55b4206937490b328df3540997",
+      "size": 11258
+    },
+    {
+      "path": "frontend/src/features/assignment/mocks/handlers.ts",
+      "type": "blob",
+      "sha": "2598c5094bb5197da897cacfcacc953d45f327c0",
+      "size": 12754
+    },
+    {
+      "path": "frontend/src/features/assignment/mocks/validators.ts",
+      "type": "blob",
+      "sha": "6460869c8e33fb3a01d61212f99d7aacd27815c6",
+      "size": 2218
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/AssignmentDetailPage.tsx",
+      "type": "blob",
+      "sha": "a1564677b2c191ba14cdb6a134d7f755b1c981cf",
+      "size": 1676
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/AssignmentListPage.tsx",
+      "type": "blob",
+      "sha": "2debaecc8ae773c5c197a0a15fb2ef7ff3a2d7c6",
+      "size": 2240
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/AssignmentSubmissionDetailPage.tsx",
+      "type": "blob",
+      "sha": "d66f3db595639cae9d0b919fbb6ecdddcedfd5fb",
+      "size": 1085
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/CreateAssignmentPage.tsx",
+      "type": "blob",
+      "sha": "c796042d80d6d312314e49d119f7c7a935882246",
+      "size": 2090
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/EditAssignmentPage.tsx",
+      "type": "blob",
+      "sha": "a1bfa3f102a988b73080a9a019a6e68cd9ba36e8",
+      "size": 3069
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/tests/AssignmentDetailPage.test.tsx",
+      "type": "blob",
+      "sha": "4880f4d8017da595ca91c707968591f58205de25",
+      "size": 7907
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/tests/AssignmentListPage.test.tsx",
+      "type": "blob",
+      "sha": "3a12bddff9c423cffd46faafaec61dfbce5091e1",
+      "size": 5455
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/tests/AssignmentSubmission.test.tsx",
+      "type": "blob",
+      "sha": "e1a80d46b7c3f266717e452540624b7afacae1ae",
+      "size": 16055
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/tests/AssignmentSubmissionDetailPage.test.tsx",
+      "type": "blob",
+      "sha": "ff105797eafcfb17a767c011b0bb6464388d250f",
+      "size": 2816
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/tests/CreateAssignmentPage.test.tsx",
+      "type": "blob",
+      "sha": "615e6705b46d7bbbc936ee5fdbb3151c8b178061",
+      "size": 4120
+    },
+    {
+      "path": "frontend/src/features/assignment/pages/tests/EditAssignmentPage.test.tsx",
+      "type": "blob",
+      "sha": "774994c79fbd8eca0021edb4e456b13782afb320",
+      "size": 5525
+    },
+    {
+      "path": "frontend/src/features/assignment/queries.ts",
+      "type": "blob",
+      "sha": "4e293a34c08a6c01dde393196d927fcf5549af11",
+      "size": 2222
+    },
+    {
+      "path": "frontend/src/features/assignment/responseSchemas.ts",
+      "type": "blob",
+      "sha": "fd8ee249bff764b3e1341431071ab682ff1ae9bb",
+      "size": 3995
+    },
+    {
+      "path": "frontend/src/features/assignment/routes/route.tsx",
+      "type": "blob",
+      "sha": "0460dd222ad9fa8a7a860cc162d37a85c14f82ca",
+      "size": 970
+    },
+    {
+      "path": "frontend/src/features/assignment/types.ts",
+      "type": "blob",
+      "sha": "9a1d0eb710b647cf4c2b0dbb7d030809356a9c35",
+      "size": 1772
+    },
+    {
+      "path": "frontend/src/features/landing/App.tsx",
+      "type": "blob",
+      "sha": "b9e2167f3c1dcdc81a4d68fc0cb1fc5a07dc0e15",
+      "size": 27204
+    },
+    {
+      "path": "frontend/src/features/landing/assets/DoHyeon-Regular.ttf",
+      "type": "blob",
+      "sha": "25a2bec000b834f57887fe2b64225cd076b244d3",
+      "size": 879764
+    },
+    {
+      "path": "frontend/src/features/landing/assets/PretendardVariable.woff2",
+      "type": "blob",
+      "sha": "49c54b5152a184a243e85f7281ed338b6569987e",
+      "size": 2057688
+    },
+    {
+      "path": "frontend/src/features/landing/assets/apple-mark.svg",
+      "type": "blob",
+      "sha": "102248d02b81cde56d895cfff266fc2df7b29b70",
+      "size": 665
+    },
+    {
+      "path": "frontend/src/features/landing/assets/chongchong-logo.png",
+      "type": "blob",
+      "sha": "c762b33155e770850ee890b7dfbef003e9a577b5",
+      "size": 42109
+    },
+    {
+      "path": "frontend/src/features/landing/assets/figma-assignment-uniform.png",
+      "type": "blob",
+      "sha": "5437559359c31dcc053afdf516c2cd47f78ffd9a",
+      "size": 61664
+    },
+    {
+      "path": "frontend/src/features/landing/assets/figma-home.png",
+      "type": "blob",
+      "sha": "b162745ef98bacd9ce06af116052b6e970ead2e6",
+      "size": 110114
+    },
+    {
+      "path": "frontend/src/features/landing/assets/figma-study-uniform.png",
+      "type": "blob",
+      "sha": "e196bfb38b2803f58163716b8d499aff7f5ca83b",
+      "size": 69940
+    },
+    {
+      "path": "frontend/src/features/landing/assets/google-play-mark.svg",
+      "type": "blob",
+      "sha": "39def0bc77f31cc96e9befdac60e0cf50d96d182",
+      "size": 420
+    },
+    {
+      "path": "frontend/src/features/landing/components/FeatureCarousel.styles.ts",
+      "type": "blob",
+      "sha": "5862bd73209e3414eba47bc998350b42767278cf",
+      "size": 3813
+    },
+    {
+      "path": "frontend/src/features/landing/components/FeatureCarousel.test.tsx",
+      "type": "blob",
+      "sha": "1127032be3b9d8fb6f50a5a46acd5ba1f831f782",
+      "size": 10582
+    },
+    {
+      "path": "frontend/src/features/landing/components/FeatureCarousel.tsx",
+      "type": "blob",
+      "sha": "eaf6c095acde59c2274ebb590941dfcfc4e5d7cb",
+      "size": 4818
+    },
+    {
+      "path": "frontend/src/features/landing/components/FeatureScreen.styles.ts",
+      "type": "blob",
+      "sha": "0669e86dc43444196c8e87584a89c88fe82ef066",
+      "size": 4422
+    },
+    {
+      "path": "frontend/src/features/landing/components/FeatureScreen.tsx",
+      "type": "blob",
+      "sha": "7581c5c9b8ae3990e0c1a2468afe6d961a07684a",
+      "size": 12115
+    },
+    {
+      "path": "frontend/src/features/landing/components/PreviewSubmitStatusCard.tsx",
+      "type": "blob",
+      "sha": "cd0b09b46383d0690e3ccdb8f14c05eb0ca55545",
+      "size": 4253
+    },
+    {
+      "path": "frontend/src/features/landing/previewFeatures.ts",
+      "type": "blob",
+      "sha": "b5720ce798305564f73b12c782ba903372937145",
+      "size": 1502
+    },
+    {
+      "path": "frontend/src/features/landing/useFeaturePreview.ts",
+      "type": "blob",
+      "sha": "f3aa12e5b55ef5d8dbeae06449570df90bb8fe76",
+      "size": 3368
+    },
+    {
+      "path": "frontend/src/features/login/accessToken.ts",
+      "type": "blob",
+      "sha": "d9929fa8d5a1f8f823991d4c1e4ba780475949a5",
+      "size": 235
+    },
+    {
+      "path": "frontend/src/features/login/api.ts",
+      "type": "blob",
+      "sha": "8be48f0a7e765d94ed6f88a39ad21cc6eadda836",
+      "size": 2190
+    },
+    {
+      "path": "frontend/src/features/login/authClient.ts",
+      "type": "blob",
+      "sha": "f62f4ab667f6ad2c4c1409e78638a123cf50fa9a",
+      "size": 242
+    },
+    {
+      "path": "frontend/src/features/login/components/KakaoLoginButton.tsx",
+      "type": "blob",
+      "sha": "339ee08a043755f04179a43ffd4e9e156a9104b7",
+      "size": 956
+    },
+    {
+      "path": "frontend/src/features/login/kakaoOAuth.ts",
+      "type": "blob",
+      "sha": "d2bc3469aaf48b00b102d5cecc0447715e029339",
+      "size": 1446
+    },
+    {
+      "path": "frontend/src/features/login/mocks/handlers.ts",
+      "type": "blob",
+      "sha": "7b1985aef26fad3f4c8fe0a3cde93251cce89f75",
+      "size": 812
+    },
+    {
+      "path": "frontend/src/features/login/pages/KakaoCallbackPage.tsx",
+      "type": "blob",
+      "sha": "bf44f11475bdc27f20557eaf8344a7846954c932",
+      "size": 5906
+    },
+    {
+      "path": "frontend/src/features/login/pages/LoginPage.tsx",
+      "type": "blob",
+      "sha": "75728c362c38256ad93e5b48de77099caa0762bb",
+      "size": 1955
+    },
+    {
+      "path": "frontend/src/features/login/routes/routes.tsx",
+      "type": "blob",
+      "sha": "a4a2e1f0816b940e19953c5238837ccf5f0e469b",
+      "size": 332
+    },
+    {
+      "path": "frontend/src/features/login/tests/kakaoOAuth.test.ts",
+      "type": "blob",
+      "sha": "c86506ae6c0da7881714ca7a6c1ad75b98f912ce",
+      "size": 1395
+    },
+    {
+      "path": "frontend/src/features/login/types.ts",
+      "type": "blob",
+      "sha": "9e74ffb6ba0a2eb5683a8fa47893a1cced974d2c",
+      "size": 187
+    },
+    {
+      "path": "frontend/src/features/login/urls.ts",
+      "type": "blob",
+      "sha": "fcdda0ead58ebb02528243010fe6dac869c72415",
+      "size": 130
+    },
+    {
+      "path": "frontend/src/features/member/api.ts",
+      "type": "blob",
+      "sha": "28145062487d2a3bf08b5f843aa2c6a7ae329c60",
+      "size": 1335
+    },
+    {
+      "path": "frontend/src/features/member/components/InviteStudyLinkBox.tsx",
+      "type": "blob",
+      "sha": "8bba961d065e082e16aa91d5b93d979d47376740",
+      "size": 2719
+    },
+    {
+      "path": "frontend/src/features/member/components/MemberList.tsx",
+      "type": "blob",
+      "sha": "632080698069ebe66df1796bb277e101a0f551b6",
+      "size": 1983
+    },
+    {
+      "path": "frontend/src/features/member/components/MemberListContent.tsx",
+      "type": "blob",
+      "sha": "f84d0631bccc6a949124e65d393eee2f4e258225",
+      "size": 4830
+    },
+    {
+      "path": "frontend/src/features/member/components/MemberRow.tsx",
+      "type": "blob",
+      "sha": "c28de86200ad85fcf50b4f135fa478ad4ac1d690",
+      "size": 4107
+    },
+    {
+      "path": "frontend/src/features/member/components/tests/InviteLinkBox.test.tsx",
+      "type": "blob",
+      "sha": "7c2e554b5cf187b164a1ca9e1660aba506a80563",
+      "size": 749
+    },
+    {
+      "path": "frontend/src/features/member/components/tests/MemberList.test.tsx",
+      "type": "blob",
+      "sha": "94f3d63c3a4700ce9db8190c5b08713c2d999e50",
+      "size": 10023
+    },
+    {
+      "path": "frontend/src/features/member/components/tests/MemberListContent.test.tsx",
+      "type": "blob",
+      "sha": "d8e835579ec803816b8a2d68e6ba7f4cecce0935",
+      "size": 11960
+    },
+    {
+      "path": "frontend/src/features/member/hooks/useKickMember.ts",
+      "type": "blob",
+      "sha": "151473434748730d92e5d51e4e696ee3b1700db9",
+      "size": 558
+    },
+    {
+      "path": "frontend/src/features/member/hooks/useLeaveStudyMember.ts",
+      "type": "blob",
+      "sha": "dab16f12df79aeb918140e4a5d100a8a12633ef0",
+      "size": 499
+    },
+    {
+      "path": "frontend/src/features/member/mocks/db.ts",
+      "type": "blob",
+      "sha": "0b3c2de08f5ecc5db8bc7c744e2481a301f546a2",
+      "size": 2323
+    },
+    {
+      "path": "frontend/src/features/member/mocks/handlers.ts",
+      "type": "blob",
+      "sha": "38248f3bcacf2a72f18765fa6f812cf86d8e36b9",
+      "size": 1665
+    },
+    {
+      "path": "frontend/src/features/member/pages/MemberListPage.tsx",
+      "type": "blob",
+      "sha": "5825ac5c7e43c2b2d39b9937b8e462d0853a3118",
+      "size": 1479
+    },
+    {
+      "path": "frontend/src/features/member/pages/tests/MemberListPage.test.tsx",
+      "type": "blob",
+      "sha": "16b7c04d03611028806896513b4a14a9e37dc1b3",
+      "size": 2585
+    },
+    {
+      "path": "frontend/src/features/member/queries.ts",
+      "type": "blob",
+      "sha": "928bf124fd69d28dd8ce31f7fedae52d931c3ce6",
+      "size": 445
+    },
+    {
+      "path": "frontend/src/features/member/responseSchemas.ts",
+      "type": "blob",
+      "sha": "17c2e6583bfc9dfed2ce497aa61e62a710c20125",
+      "size": 498
+    },
+    {
+      "path": "frontend/src/features/member/routes.tsx",
+      "type": "blob",
+      "sha": "feb783838b3c21f9eafeaf2a182492448728491e",
+      "size": 221
+    },
+    {
+      "path": "frontend/src/features/member/types.ts",
+      "type": "blob",
+      "sha": "dd1d7ee683c66afca9e136e48913fc2790fdb1f1",
+      "size": 212
+    },
+    {
+      "path": "frontend/src/features/member/urls.tsx",
+      "type": "blob",
+      "sha": "b5d7243419de192ef8594311492a6e20f41cc035",
+      "size": 157
+    },
+    {
+      "path": "frontend/src/features/notice/api.ts",
+      "type": "blob",
+      "sha": "195cec217de4c0ada7e9cf8c8bcb924d9dc50754",
+      "size": 4590
+    },
+    {
+      "path": "frontend/src/features/notice/components/LeaderNoticeDetailContent.tsx",
+      "type": "blob",
+      "sha": "3e54400224b50e211372b9c88b7e1bc312735418",
+      "size": 2699
+    },
+    {
+      "path": "frontend/src/features/notice/components/LeaderNoticeListContent.tsx",
+      "type": "blob",
+      "sha": "fbcea98b842b791d681ef7ad9f00219a01d74f61",
+      "size": 2362
+    },
+    {
+      "path": "frontend/src/features/notice/components/MemberNoticeDetailContent.tsx",
+      "type": "blob",
+      "sha": "5d09c66fbecb6d083a3a9cd40a74f8624de125e6",
+      "size": 4388
+    },
+    {
+      "path": "frontend/src/features/notice/components/MemberNoticeList.tsx",
+      "type": "blob",
+      "sha": "275fc47449d24b638878e8c0d1d8a8739385b042",
+      "size": 570
+    },
+    {
+      "path": "frontend/src/features/notice/components/MemberNoticeListContent.tsx",
+      "type": "blob",
+      "sha": "3cb6ad96e71f33c8bb85eff3b3f65e57044af3a6",
+      "size": 1736
+    },
+    {
+      "path": "frontend/src/features/notice/components/MemberNoticeReadState.tsx",
+      "type": "blob",
+      "sha": "0adbc8afd85e28e4f1455b2df6875c5b21f70b0f",
+      "size": 3140
+    },
+    {
+      "path": "frontend/src/features/notice/components/NoticeArticle.tsx",
+      "type": "blob",
+      "sha": "c5da57aca263a8af85b90b1b7f5cd16ef0f97922",
+      "size": 1241
+    },
+    {
+      "path": "frontend/src/features/notice/components/NoticeForm.tsx",
+      "type": "blob",
+      "sha": "99c632ed0244fb1653a80a1fdd9420749e58d947",
+      "size": 3140
+    },
+    {
+      "path": "frontend/src/features/notice/components/NoticeList.tsx",
+      "type": "blob",
+      "sha": "a3f82ab91765ca0757bf49a3d3ccf4d61b9758da",
+      "size": 1592
+    },
+    {
+      "path": "frontend/src/features/notice/components/NoticeReadStatus.tsx",
+      "type": "blob",
+      "sha": "9053de3eb5e6632ccdb9157fc48e108a26af0ae4",
+      "size": 4181
+    },
+    {
+      "path": "frontend/src/features/notice/pages/CreateNoticePage.tsx",
+      "type": "blob",
+      "sha": "a3a16135e4882a81721a2e6d84efe795c3d980e4",
+      "size": 1947
+    },
+    {
+      "path": "frontend/src/features/notice/pages/EditNoticePage.tsx",
+      "type": "blob",
+      "sha": "d81e231a26ae13f0cd1204324a7fd42f641e3eb9",
+      "size": 2806
+    },
+    {
+      "path": "frontend/src/features/notice/pages/NoticeDetailPage.tsx",
+      "type": "blob",
+      "sha": "0e362d9c922f5c072bd9ecab471d0ae0f3d9067a",
+      "size": 1703
+    },
+    {
+      "path": "frontend/src/features/notice/pages/NoticeListPage.tsx",
+      "type": "blob",
+      "sha": "5de08601903fb296785563719e3ce25ec2136bb8",
+      "size": 2203
+    },
+    {
+      "path": "frontend/src/features/notice/pages/tests/CreateNoticePage.test.tsx",
+      "type": "blob",
+      "sha": "375798442a69f164cc2f64f0f5d8fb656d25d00d",
+      "size": 4147
+    },
+    {
+      "path": "frontend/src/features/notice/pages/tests/EditNoticePage.test.tsx",
+      "type": "blob",
+      "sha": "31b02a0d9c80e10aaf29c00f840fcedc6e32bd62",
+      "size": 5282
+    },
+    {
+      "path": "frontend/src/features/notice/pages/tests/NoticeDetailPage.test.tsx",
+      "type": "blob",
+      "sha": "36ccda47191e4694a3271a52e8c24f3f5a475220",
+      "size": 10879
+    },
+    {
+      "path": "frontend/src/features/notice/pages/tests/NoticeListPage.test.tsx",
+      "type": "blob",
+      "sha": "dcf28e26c72652f47dfe568f2747cf891016c6ae",
+      "size": 5700
+    },
+    {
+      "path": "frontend/src/features/notice/pages/tests/NoticeRead.test.tsx",
+      "type": "blob",
+      "sha": "2b5b40b71eb73975b04a92ef364bd6342edf479c",
+      "size": 3586
+    },
+    {
+      "path": "frontend/src/features/notice/queries.ts",
+      "type": "blob",
+      "sha": "3efe016015f8e0db44d4dd51764ecc00913bad81",
+      "size": 1431
+    },
+    {
+      "path": "frontend/src/features/notice/responseSchemas.ts",
+      "type": "blob",
+      "sha": "92bd368c1dedc3bde035eebc16b3808991cb5678",
+      "size": 2522
+    },
+    {
+      "path": "frontend/src/features/notice/routes/route.tsx",
+      "type": "blob",
+      "sha": "2397edae864f73725fd5ae14ebb5ff6c2b69ff95",
+      "size": 676
+    },
+    {
+      "path": "frontend/src/features/notice/types.ts",
+      "type": "blob",
+      "sha": "4fc0aa0e20cfeb8c3560d920c3be47b5ad422e88",
+      "size": 1117
+    },
+    {
+      "path": "frontend/src/features/study/api.ts",
+      "type": "blob",
+      "sha": "b82bfed949d3b859ff24cd40d11bab9d047390e9",
+      "size": 3729
+    },
+    {
+      "path": "frontend/src/features/study/components/ActiveStudyCard.tsx",
+      "type": "blob",
+      "sha": "c38f1e6b99b271beb9c6a6211c09aaeb7240448a",
+      "size": 2697
+    },
+    {
+      "path": "frontend/src/features/study/components/MyStudies.tsx",
+      "type": "blob",
+      "sha": "e200fc306a26209cd2c38ffe47eeebbbf455dc54",
+      "size": 907
+    },
+    {
+      "path": "frontend/src/features/study/components/StudyDetailContent.tsx",
+      "type": "blob",
+      "sha": "54f38bdc880c9e92d8d1e5290ab69b3ff23e6ef3",
+      "size": 7555
+    },
+    {
+      "path": "frontend/src/features/study/components/StudyForm.tsx",
+      "type": "blob",
+      "sha": "c9ec085a6be64d2a325b24debd6c0a69ba7b466d",
+      "size": 3027
+    },
+    {
+      "path": "frontend/src/features/study/components/StudyList.tsx",
+      "type": "blob",
+      "sha": "0a5b932cd63e063747234b9277f8aedd0516ad21",
+      "size": 2027
+    },
+    {
+      "path": "frontend/src/features/study/components/WelcomeBanner.tsx",
+      "type": "blob",
+      "sha": "346cd0faf4e7aaf6a8245688211c1cef6693261e",
+      "size": 1884
+    },
+    {
+      "path": "frontend/src/features/study/components/tests/StudyDetailContent.test.tsx",
+      "type": "blob",
+      "sha": "699ef17dd0be7b0db7ac53905f7d49016c978175",
+      "size": 4826
+    },
+    {
+      "path": "frontend/src/features/study/components/tests/StudyForm.test.tsx",
+      "type": "blob",
+      "sha": "f7ac1e9f356451ec93e6d9454e6a9ca212e961f2",
+      "size": 5264
+    },
+    {
+      "path": "frontend/src/features/study/hooks/useDeleteStudy.ts",
+      "type": "blob",
+      "sha": "24ebb513061e1a2d9a2fa46fab3ee52f44acfc09",
+      "size": 470
+    },
+    {
+      "path": "frontend/src/features/study/hooks/useStudyJoin.ts",
+      "type": "blob",
+      "sha": "b3f4b5b800ac26914fd869ce4bef01370969c7ec",
+      "size": 264
+    },
+    {
+      "path": "frontend/src/features/study/mocks/db.ts",
+      "type": "blob",
+      "sha": "e36c1b664e47caf01a43c9ec48daf5bf7da7bcd1",
+      "size": 1825
+    },
+    {
+      "path": "frontend/src/features/study/mocks/handlers.ts",
+      "type": "blob",
+      "sha": "03de990a1d9600a8def0088c8bfccba3a982b79e",
+      "size": 6813
+    },
+    {
+      "path": "frontend/src/features/study/mocks/validators.ts",
+      "type": "blob",
+      "sha": "3a6b0a46ba61e647d5b9a4e977997cf269228c97",
+      "size": 1933
+    },
+    {
+      "path": "frontend/src/features/study/pages/CreateStudyPage.tsx",
+      "type": "blob",
+      "sha": "b3f4cd1a4b03d19ac60ac386fd2b1465ed7222db",
+      "size": 975
+    },
+    {
+      "path": "frontend/src/features/study/pages/MyStudiesPage.tsx",
+      "type": "blob",
+      "sha": "1b016d42728a2572280b6617de7f970e7f6baeae",
+      "size": 1867
+    },
+    {
+      "path": "frontend/src/features/study/pages/StudyDetailPage.tsx",
+      "type": "blob",
+      "sha": "ff4343c33f556c8139b56234299f3e9732e000bc",
+      "size": 2155
+    },
+    {
+      "path": "frontend/src/features/study/pages/StudyJoinPage.tsx",
+      "type": "blob",
+      "sha": "e22be7bb025e6198b20d757b7cc718df4d12e5fd",
+      "size": 3521
+    },
+    {
+      "path": "frontend/src/features/study/pages/tests/MyStudiesPage.test.tsx",
+      "type": "blob",
+      "sha": "a93d64811d3782f27520b1d260ee32151a1c7dd5",
+      "size": 2488
+    },
+    {
+      "path": "frontend/src/features/study/pages/tests/StudyDetailPage.test.tsx",
+      "type": "blob",
+      "sha": "320fdb1cd822290ddc1b0756aa9c3154aafe25d1",
+      "size": 6760
+    },
+    {
+      "path": "frontend/src/features/study/pages/tests/StudyJoinPage.test.tsx",
+      "type": "blob",
+      "sha": "892488feb6e790d8ff23e32710f2ea2d10dbc7d1",
+      "size": 7278
+    },
+    {
+      "path": "frontend/src/features/study/queries.ts",
+      "type": "blob",
+      "sha": "52cc2750f08ce423d25b8c7d0270b5b254c9d78c",
+      "size": 1027
+    },
+    {
+      "path": "frontend/src/features/study/responseSchemas.ts",
+      "type": "blob",
+      "sha": "3daab872071ca4252d7ea7b1087ba53102b1e639",
+      "size": 2434
+    },
+    {
+      "path": "frontend/src/features/study/routes.tsx",
+      "type": "blob",
+      "sha": "ec14dd17e8e8ce2af97107517055c3c542564785",
+      "size": 573
+    },
+    {
+      "path": "frontend/src/features/study/types.ts",
+      "type": "blob",
+      "sha": "eb478b0ea7cb34598ede207d604baf68c1ad3f89",
+      "size": 952
+    },
+    {
+      "path": "frontend/src/features/study/urls.ts",
+      "type": "blob",
+      "sha": "e7077e9fb3c38fe412c405661224fe8bf3f9dcd9",
+      "size": 244
+    },
+    {
+      "path": "frontend/src/features/user/mocks/db.ts",
+      "type": "blob",
+      "sha": "7a43c7a3ca2b288afd223ed53e4a67b6b271adb6",
+      "size": 881
+    },
+    {
+      "path": "frontend/src/mocks/auth.ts",
+      "type": "blob",
+      "sha": "0634f907ce2ffa9de81df2aeefbd9126cc021129",
+      "size": 576
+    },
+    {
+      "path": "frontend/src/mocks/errors.ts",
+      "type": "blob",
+      "sha": "ca4b9992e357fd4079cf04a6cdadc1584b862843",
+      "size": 329
+    },
+    {
+      "path": "frontend/src/mocks/handlers.ts",
+      "type": "blob",
+      "sha": "a6c13158084f99feefc0a4adf0ed753d8e399e0f",
+      "size": 446
+    },
+    {
+      "path": "frontend/src/mocks/msw-browser.ts",
+      "type": "blob",
+      "sha": "51d64fe5232c0c129533ded5df26254166c71712",
+      "size": 529
+    },
+    {
+      "path": "frontend/src/mocks/msw-node.ts",
+      "type": "blob",
+      "sha": "e52fee0a675d45a7f1764f35fa95905f9b32a09d",
+      "size": 128
+    },
+    {
+      "path": "frontend/src/mocks/pagination.ts",
+      "type": "blob",
+      "sha": "cd83faa4e9a163741c2714b81c34f3a6c58263dc",
+      "size": 888
+    },
+    {
+      "path": "frontend/src/shared/api/error.test.ts",
+      "type": "blob",
+      "sha": "5d64d0132a74fa8c6da3c1bec9c576c29944766e",
+      "size": 9571
+    },
+    {
+      "path": "frontend/src/shared/api/error.ts",
+      "type": "blob",
+      "sha": "e16cc0e389910d1497b49ccee782f8203f2f2036",
+      "size": 3778
+    },
+    {
+      "path": "frontend/src/shared/assets/Social Login/Icon/kakao.svg",
+      "type": "blob",
+      "sha": "88fa513721ea96c5e64b3406e9a550b941adb96f",
+      "size": 328
+    },
+    {
+      "path": "frontend/src/shared/assets/add.svg",
+      "type": "blob",
+      "sha": "128b2fcb9c48c677e81bfe3101428ad4d69c369b",
+      "size": 221
+    },
+    {
+      "path": "frontend/src/shared/assets/alarm.svg",
+      "type": "blob",
+      "sha": "9a4c1b190b635b85f63923c995216c3e898a1e57",
+      "size": 1136
+    },
+    {
+      "path": "frontend/src/shared/assets/alram-white.svg",
+      "type": "blob",
+      "sha": "439ea2455284e4e1baad805d08581bea8f745f6b",
+      "size": 1144
+    },
+    {
+      "path": "frontend/src/shared/assets/assign-green.svg",
+      "type": "blob",
+      "sha": "6bfa5f6215c6f8516590ac3d098923a071045aca",
+      "size": 906
+    },
+    {
+      "path": "frontend/src/shared/assets/assign.svg",
+      "type": "blob",
+      "sha": "c67af95fe03921b4be0d6139723bd10f66b20466",
+      "size": 918
+    },
+    {
+      "path": "frontend/src/shared/assets/check.svg",
+      "type": "blob",
+      "sha": "4ea945b800b459a6dcbb2a3dc55df0ae9d08fd22",
+      "size": 223
+    },
+    {
+      "path": "frontend/src/shared/assets/circle-check.svg",
+      "type": "blob",
+      "sha": "cec43aa9c7a85ef89720d5b6a484b3800402e0ad",
+      "size": 491
+    },
+    {
+      "path": "frontend/src/shared/assets/clock-black.svg",
+      "type": "blob",
+      "sha": "c5de63d42e11f8de20f1da6d47ae8b9858bed2a3",
+      "size": 405
+    },
+    {
+      "path": "frontend/src/shared/assets/clock.svg",
+      "type": "blob",
+      "sha": "9c4f36efd0caf116b6248ad9d0aec9aa4cbf781f",
+      "size": 468
+    },
+    {
+      "path": "frontend/src/shared/assets/copy.svg",
+      "type": "blob",
+      "sha": "ab15d9e3a8582364e979df51808787a2b7c57d59",
+      "size": 719
+    },
+    {
+      "path": "frontend/src/shared/assets/delete-x.svg",
+      "type": "blob",
+      "sha": "d1430d9f3236804c41bac1070047bec483d36da5",
+      "size": 1074
+    },
+    {
+      "path": "frontend/src/shared/assets/delete.svg",
+      "type": "blob",
+      "sha": "c7c2956413d1943bb35ed23ce9dd8b6e5f92b8ee",
+      "size": 260
+    },
+    {
+      "path": "frontend/src/shared/assets/green-check.webp",
+      "type": "blob",
+      "sha": "61052d514b3882b9b382ceec5cf07184bb721db2",
+      "size": 8572
+    },
+    {
+      "path": "frontend/src/shared/assets/home-green.svg",
+      "type": "blob",
+      "sha": "d6456cdc3fe23b885343f62955c5c010d285596c",
+      "size": 374
+    },
+    {
+      "path": "frontend/src/shared/assets/home.svg",
+      "type": "blob",
+      "sha": "4a1a65c1f3811cb95065fad9372c1455fe535607",
+      "size": 416
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/check-icon.svg",
+      "type": "blob",
+      "sha": "e240ef09458d52dbbfc5d758ffc87542ea556494",
+      "size": 1913936
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/empty-icon.webp",
+      "type": "blob",
+      "sha": "3b93060f3bd08974950116aa57636790eb0b41bb",
+      "size": 78914
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/error-icon.svg",
+      "type": "blob",
+      "sha": "071da89c73ec637ac1e2889f278a44980c4e4ee2",
+      "size": 231365
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/footer-icon.svg",
+      "type": "blob",
+      "sha": "8271af2e074df7f5bb0d8f9832f2fc90b74e13ae",
+      "size": 1645966
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/header-icon.svg",
+      "type": "blob",
+      "sha": "60408db9e0d2b9508a48bc5a36d7fc7cb621c06a",
+      "size": 596087
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/laptop-icon.svg",
+      "type": "blob",
+      "sha": "1dbfde1c4a1448a5749c669de239190bbe4b98ff",
+      "size": 471094
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/loading-running-rabbit.webp",
+      "type": "blob",
+      "sha": "55203a01e5c07283593a0af37ce77840aa47a7b8",
+      "size": 28908
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/no-construction-icon.svg",
+      "type": "blob",
+      "sha": "9fb7034b69426c348b3bd6031cb4d4a5b54158fa",
+      "size": 260434
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/sleep-icon.webp",
+      "type": "blob",
+      "sha": "83ce25468ed9c00c3ef079a2306c4eda51be5e6e",
+      "size": 600836
+    },
+    {
+      "path": "frontend/src/shared/assets/icons/writing-logo.webp",
+      "type": "blob",
+      "sha": "0817b66ba3654c5cc5844d7fccb83ae83d6a01bb",
+      "size": 244562
+    },
+    {
+      "path": "frontend/src/shared/assets/lead.svg",
+      "type": "blob",
+      "sha": "49b5dc908eef30f32bd42d2ea74eb79d4fd14b6b",
+      "size": 1790
+    },
+    {
+      "path": "frontend/src/shared/assets/left-arrow.svg",
+      "type": "blob",
+      "sha": "0c452cfea464e457200d8afa3a1b33d6b394cf89",
+      "size": 215
+    },
+    {
+      "path": "frontend/src/shared/assets/link-green.svg",
+      "type": "blob",
+      "sha": "799619fe3f6896d10d4c050c60216e644861c8e7",
+      "size": 606
+    },
+    {
+      "path": "frontend/src/shared/assets/link.svg",
+      "type": "blob",
+      "sha": "a7b32144ad4b65b7a05b0fe0c2ae89b628c0a789",
+      "size": 1144
+    },
+    {
+      "path": "frontend/src/shared/assets/modify.svg",
+      "type": "blob",
+      "sha": "c68bd70dd7a170779c6040fe4d194a929623503d",
+      "size": 552
+    },
+    {
+      "path": "frontend/src/shared/assets/notice-green.svg",
+      "type": "blob",
+      "sha": "58a0dfef72ecd6357a602206ba6a676898e31531",
+      "size": 694
+    },
+    {
+      "path": "frontend/src/shared/assets/notice.svg",
+      "type": "blob",
+      "sha": "00a629b7cb6a758ed98af3c7b715accbbf4433ea",
+      "size": 730
+    },
+    {
+      "path": "frontend/src/shared/assets/red-x.webp",
+      "type": "blob",
+      "sha": "7e259b6dbdeed235f288820fc0bac2f1cd7713ef",
+      "size": 9346
+    },
+    {
+      "path": "frontend/src/shared/assets/right-arrow.svg",
+      "type": "blob",
+      "sha": "db938baefa98fa004953ef7c426c8516e0fa96a8",
+      "size": 246
+    },
+    {
+      "path": "frontend/src/shared/assets/send.svg",
+      "type": "blob",
+      "sha": "3ad891ef47f56284416448caf37b1ae543944c9e",
+      "size": 252
+    },
+    {
+      "path": "frontend/src/shared/assets/unknown-profile.svg",
+      "type": "blob",
+      "sha": "92b5c1e245e95fbe8ebc48dd0ed762edd2280d9d",
+      "size": 1016
+    },
+    {
+      "path": "frontend/src/shared/assets/user-green.svg",
+      "type": "blob",
+      "sha": "4068e146d8dfd38662bc9aa418f7a66104fc893b",
+      "size": 795
+    },
+    {
+      "path": "frontend/src/shared/assets/user.svg",
+      "type": "blob",
+      "sha": "f6e5dd15d8b165478e148343eaff73dd5d4351ea",
+      "size": 1106
+    },
+    {
+      "path": "frontend/src/shared/hooks/tests/useIntegerParams.test.tsx",
+      "type": "blob",
+      "sha": "3f423a7cfe0e057dffb669eae5560e9975d70394",
+      "size": 3060
+    },
+    {
+      "path": "frontend/src/shared/hooks/useBodyScrollLock.ts",
+      "type": "blob",
+      "sha": "91ae2e4030d3e455869f61b948964bf1a3bf2169",
+      "size": 1768
+    },
+    {
+      "path": "frontend/src/shared/hooks/useBooleanState.ts",
+      "type": "blob",
+      "sha": "e23386f4c722b1859178d06424321fad758c4271",
+      "size": 415
+    },
+    {
+      "path": "frontend/src/shared/hooks/useInfiniteScroll.ts",
+      "type": "blob",
+      "sha": "9fa45066fd48e818d4ca06d3fe12d6cfcc7d8809",
+      "size": 827
+    },
+    {
+      "path": "frontend/src/shared/hooks/useInputState.ts",
+      "type": "blob",
+      "sha": "3cec254c8e4c8f11ee47018ca650d391a6d49f6d",
+      "size": 595
+    },
+    {
+      "path": "frontend/src/shared/hooks/useIntegerParams.ts",
+      "type": "blob",
+      "sha": "983ec7d1915d22fa193cac1949a8f5fe554689ab",
+      "size": 628
+    },
+    {
+      "path": "frontend/src/shared/providers/ToastProvider.test.tsx",
+      "type": "blob",
+      "sha": "9a110cdf5f93720c66c42031db61b884e9bb7c65",
+      "size": 5159
+    },
+    {
+      "path": "frontend/src/shared/providers/ToastProvider.tsx",
+      "type": "blob",
+      "sha": "de47386b684e00ed633aa79148d5ae699d09b2ea",
+      "size": 2339
+    },
+    {
+      "path": "frontend/src/shared/ui/Badge.tsx",
+      "type": "blob",
+      "sha": "c1f374e775ce05a6b80c055fa79179ec00429857",
+      "size": 1295
+    },
+    {
+      "path": "frontend/src/shared/ui/Button.tsx",
+      "type": "blob",
+      "sha": "fb7cb6f69365e1d92d7b02e18c02ba34495eb78b",
+      "size": 2134
+    },
+    {
+      "path": "frontend/src/shared/ui/EmptyContent.tsx",
+      "type": "blob",
+      "sha": "3606a4fad584d9e165c02f98eb2586cea08ab425",
+      "size": 735
+    },
+    {
+      "path": "frontend/src/shared/ui/ErrorContent.tsx",
+      "type": "blob",
+      "sha": "1866f574374bdc3cffdcc8a444f7a6e9262517e5",
+      "size": 787
+    },
+    {
+      "path": "frontend/src/shared/ui/List.tsx",
+      "type": "blob",
+      "sha": "1c40c255d369634eb5a8297f9b06ea3f7fc25e75",
+      "size": 673
+    },
+    {
+      "path": "frontend/src/shared/ui/Loading.tsx",
+      "type": "blob",
+      "sha": "57dc47bd094d97f6254b41b2060454217d407ab3",
+      "size": 466
+    },
+    {
+      "path": "frontend/src/shared/ui/Main.tsx",
+      "type": "blob",
+      "sha": "9edfa4a0286f54e9876267a35b74eb7c87f6f3eb",
+      "size": 441
+    },
+    {
+      "path": "frontend/src/shared/ui/NoConstructionPage.tsx",
+      "type": "blob",
+      "sha": "b3f62a0918262e4d7280fb8c07184218eb5c73f6",
+      "size": 846
+    },
+    {
+      "path": "frontend/src/shared/ui/Page.tsx",
+      "type": "blob",
+      "sha": "bab7c40f3ada6b58507d288727c876bcafed2325",
+      "size": 484
+    },
+    {
+      "path": "frontend/src/shared/ui/TopHeader.tsx",
+      "type": "blob",
+      "sha": "10e9d895ef57178c0919d196f5ed9dafc8f32fd5",
+      "size": 2038
+    },
+    {
+      "path": "frontend/src/shared/ui/UnderConstructionContent.tsx",
+      "type": "blob",
+      "sha": "16b7b518aa92ece9fedb7cee4e7e842158379d02",
+      "size": 782
+    },
+    {
+      "path": "frontend/src/shared/ui/card/ContentCard.tsx",
+      "type": "blob",
+      "sha": "a7ffdb5913224cce95dd5fdb1b8d96c96f0bf077",
+      "size": 4168
+    },
+    {
+      "path": "frontend/src/shared/ui/date-time-picker/BottomSheet.tsx",
+      "type": "blob",
+      "sha": "eede844c959537b75f613113e6ede3503570d7ca",
+      "size": 5207
+    },
+    {
+      "path": "frontend/src/shared/ui/date-time-picker/DatePicker.tsx",
+      "type": "blob",
+      "sha": "77b3a85b21500b38a3e8de0cf61d8012ced0dcf4",
+      "size": 4216
+    },
+    {
+      "path": "frontend/src/shared/ui/date-time-picker/DateTimePicker.tsx",
+      "type": "blob",
+      "sha": "4f94ba105c91c172c68a91a9d6c3c69473a37b10",
+      "size": 2394
+    },
+    {
+      "path": "frontend/src/shared/ui/date-time-picker/TimePicker.tsx",
+      "type": "blob",
+      "sha": "987a27b4f7698d2ba15e0ecc77ec02a1a712d3ea",
+      "size": 5989
+    },
+    {
+      "path": "frontend/src/shared/ui/date-time-picker/dateTimePicker.styles.ts",
+      "type": "blob",
+      "sha": "221b6d85d9eba857d2dc936dacf237b7d7ba14e6",
+      "size": 6816
+    },
+    {
+      "path": "frontend/src/shared/ui/date-time-picker/dateTimePicker.utils.ts",
+      "type": "blob",
+      "sha": "238d9c3dd237739d6bd15477bdc46c012b86b713",
+      "size": 2612
+    },
+    {
+      "path": "frontend/src/shared/ui/dialogs/AlertDialog.tsx",
+      "type": "blob",
+      "sha": "a9d387aeb678f3800826a8e42624f0c2ecaba590",
+      "size": 1249
+    },
+    {
+      "path": "frontend/src/shared/ui/dialogs/ConfirmDialog.tsx",
+      "type": "blob",
+      "sha": "40c55d0cfaec0cf48c46136b11d58b4af4f9e8bb",
+      "size": 1861
+    },
+    {
+      "path": "frontend/src/shared/ui/dialogs/Dialog.tsx",
+      "type": "blob",
+      "sha": "a5fe991d0a87fb05ab540ada1ac387e6267ea90b",
+      "size": 2477
+    },
+    {
+      "path": "frontend/src/shared/ui/inputs/ErrorText.tsx",
+      "type": "blob",
+      "sha": "f778f4c5f55a33c2535f05fed2d2caeb68b6d0a9",
+      "size": 372
+    },
+    {
+      "path": "frontend/src/shared/ui/inputs/Field.tsx",
+      "type": "blob",
+      "sha": "aef8a015ad996e03cd63efc58c3d645c652fa733",
+      "size": 1153
+    },
+    {
+      "path": "frontend/src/shared/ui/inputs/HelpText.tsx",
+      "type": "blob",
+      "sha": "6c899b11bebd31180785f1694b863d5764450154",
+      "size": 366
+    },
+    {
+      "path": "frontend/src/shared/ui/inputs/Input.tsx",
+      "type": "blob",
+      "sha": "99066dc695e8c0ac6b3735726f6a092a215a5d77",
+      "size": 880
+    },
+    {
+      "path": "frontend/src/shared/ui/inputs/Label.tsx",
+      "type": "blob",
+      "sha": "d186ea205cb5c7dce0443df5e80224f8943a1520",
+      "size": 595
+    },
+    {
+      "path": "frontend/src/shared/ui/inputs/TextArea.tsx",
+      "type": "blob",
+      "sha": "0503b1d70734646e16775c8f9e425c9c6f372abc",
+      "size": 907
+    },
+    {
+      "path": "frontend/src/shared/ui/toasts/StatusToast.tsx",
+      "type": "blob",
+      "sha": "84a888e104aefbd60974b72ec9beaf9a8f0c4e92",
+      "size": 795
+    },
+    {
+      "path": "frontend/src/shared/ui/toasts/Toast.tsx",
+      "type": "blob",
+      "sha": "8437b2b5be38ce964d0be3e11c6bf65ccce2049b",
+      "size": 902
+    },
+    {
+      "path": "frontend/src/shared/utils/formatDate.ts",
+      "type": "blob",
+      "sha": "1a97ada9f0d41ecaafa187fc30726b6ebfee32d7",
+      "size": 2390
+    },
+    {
+      "path": "frontend/src/shared/utils/isBlank.ts",
+      "type": "blob",
+      "sha": "e60c6983c6ac61b365a544b340139bf41b22a6cd",
+      "size": 81
+    },
+    {
+      "path": "frontend/src/shared/utils/parseParentPath.ts",
+      "type": "blob",
+      "sha": "c5ecff2b55a5037021832476ca80eb2ab385b0be",
+      "size": 414
+    },
+    {
+      "path": "frontend/src/shared/utils/tests/isBlank.test.ts",
+      "type": "blob",
+      "sha": "83efebe4efd8b767ef1fc3d1e34f3f1f8f3eb214",
+      "size": 673
+    },
+    {
+      "path": "frontend/src/shared/utils/tests/parseParentPath.test.ts",
+      "type": "blob",
+      "sha": "0ac5410995fc9f194df3aa1c494e8457db0aff48",
+      "size": 965
+    },
+    {
+      "path": "frontend/src/shared/widgets/BottomTab.tsx",
+      "type": "blob",
+      "sha": "dfad3c3f14e5ef8d0087f6cbbb77b059f685cd2a",
+      "size": 2711
+    },
+    {
+      "path": "frontend/src/shared/widgets/DetailActions.tsx",
+      "type": "blob",
+      "sha": "6fe8e4beb277c890055e9c67f5c7337ad6472133",
+      "size": 1187
+    },
+    {
+      "path": "frontend/src/shared/widgets/PrevButton.test.tsx",
+      "type": "blob",
+      "sha": "7ed50f33992f8da5dea78bfbe9b3a4b8d95892f4",
+      "size": 5962
+    },
+    {
+      "path": "frontend/src/shared/widgets/PrevButton.tsx",
+      "type": "blob",
+      "sha": "1c6311d6e6099c8a6df38041f0ff51db23e5ac53",
+      "size": 864
+    },
+    {
+      "path": "frontend/src/styles/global.ts",
+      "type": "blob",
+      "sha": "54d9cda6337c509c640aad310926131f41513738",
+      "size": 8958
+    },
+    {
+      "path": "frontend/src/styles/normalize.ts",
+      "type": "blob",
+      "sha": "81b3dac7ef707c0d5c3926a4af7c3f8886554c27",
+      "size": 3653
+    },
+    {
+      "path": "frontend/src/test/render.tsx",
+      "type": "blob",
+      "sha": "fd8aee735fb48351611e5994910d9059b67a3b8d",
+      "size": 956
+    },
+    {
+      "path": "frontend/src/test/stub.ts",
+      "type": "blob",
+      "sha": "fa0aa365ff9ad13e7384eded3d300c5eb6169372",
+      "size": 209
+    },
+    {
+      "path": "frontend/src/types/assets.d.ts",
+      "type": "blob",
+      "sha": "493a4fa49dc32ef2821cef6563b9481c243c1321",
+      "size": 356
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "type": "blob",
+      "sha": "7331648cf0beea6fbd30580ed45b5ef044eb9cdc",
+      "size": 385
+    },
+    {
+      "path": "frontend/webpack.config.js",
+      "type": "blob",
+      "sha": "aa5efde66a82196afbcf6a203b0aaf8b23a8673f",
+      "size": 2933
+    }
+  ]
+}

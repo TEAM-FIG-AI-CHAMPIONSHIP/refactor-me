@@ -1,0 +1,466 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/DaeunSon/notification-system",
+  "commitSha": "0ee00af51fb5fb7a0a49c531dd80d2538f16e3ab",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "type": "blob",
+      "sha": "8af972cded0d3e3ccb3c6e801150168bcc93150a",
+      "size": 54
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "type": "blob",
+      "sha": "ed9dccd5fb532c5c111acb11f6af38db1caa5e19",
+      "size": 557
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "type": "blob",
+      "sha": "bd772ecdb858971b5684b48062ee134d5982aafc",
+      "size": 1035
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/maintenance.md",
+      "type": "blob",
+      "sha": "893bfe8707fd0661ab3b541cace59837fd2ee894",
+      "size": 683
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "type": "blob",
+      "sha": "275999629fbe168dce525417ce9d5fd8fa02d0de",
+      "size": 951
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "495c6af8d5385c8dd03ac1de3c0b6437d0afede0",
+      "size": 497
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "51a3a665acc4f95c9a983195a90532250b1a4a7f",
+      "size": 10122
+    },
+    {
+      "path": "build.gradle",
+      "type": "blob",
+      "sha": "7ef0f29fb5e5bffe31b4a70f181879f553e394df",
+      "size": 917
+    },
+    {
+      "path": "docs/ASYNC_AND_RETRY.md",
+      "type": "blob",
+      "sha": "be5b4b9fc111ea5a6cb95275f13e53faa579a7ab",
+      "size": 3633
+    },
+    {
+      "path": "docs/REQUIREMENTS_INTERPRETATION_AND_OPINIONS.md",
+      "type": "blob",
+      "sha": "20424e5a4bf31dd439b67316fb59221745c18f50",
+      "size": 4936
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "1b33c55baabb587c669f562ae36f953de2481846",
+      "size": 43764
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "aaaabb3cb9fe5724e930d5a7f25f84afb29cfb37",
+      "size": 253
+    },
+    {
+      "path": "gradlew",
+      "type": "blob",
+      "sha": "23d15a9367071145e9c79bb4ddf879d1fbe78b5d",
+      "size": 8733
+    },
+    {
+      "path": "gradlew.bat",
+      "type": "blob",
+      "sha": "db3a6ac207e507b0bc1635a9f2c18d3b174e682e",
+      "size": 2843
+    },
+    {
+      "path": "settings.gradle",
+      "type": "blob",
+      "sha": "0e0e5ffd5c87b53c19f0e6bf1e0b8f1e84ed9d31",
+      "size": 34
+    },
+    {
+      "path": "src/main/java/liveklass/notification/NotificationApplication.java",
+      "type": "blob",
+      "sha": "82ee0053337ec47c8486c6a6556461e15491f0e5",
+      "size": 579
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/enrollment/controller/EnrollmentController.java",
+      "type": "blob",
+      "sha": "665d23da66e022c7ee66f1a7ec2ccef6549e36f6",
+      "size": 1321
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/enrollment/dto/EnrollCourseRequest.java",
+      "type": "blob",
+      "sha": "bb881fe0fbf0033e78022f595d8f7cbbe71307c2",
+      "size": 411
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/enrollment/dto/EnrollCourseResponse.java",
+      "type": "blob",
+      "sha": "2591ff5074fe66da4347373dbb09b2a83c557301",
+      "size": 557
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/enrollment/service/EnrollmentService.java",
+      "type": "blob",
+      "sha": "3bf62954e4de62803d6500ecc1f383b83ee539b7",
+      "size": 2823
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/controller/NotificationController.java",
+      "type": "blob",
+      "sha": "318a7d620681f4035ec4360259be7e3320ed0a75",
+      "size": 3348
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchClaimService.java",
+      "type": "blob",
+      "sha": "f6ea61b38a68af229640b01e19ffd202a16a7f57",
+      "size": 1997
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchConstants.java",
+      "type": "blob",
+      "sha": "ae3ad5211dcbf53067ac5a04214935b0b6c4f1ca",
+      "size": 333
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchScheduler.java",
+      "type": "blob",
+      "sha": "58704333667160cf9688935f8e9a7363cea67617",
+      "size": 997
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchService.java",
+      "type": "blob",
+      "sha": "f06cf779f5fe4704d42ea8061a50d99a77f436fc",
+      "size": 1168
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchTrigger.java",
+      "type": "blob",
+      "sha": "7b23aa662f88e67ef2224f14b5ce528a8d84ae7a",
+      "size": 493
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchWorker.java",
+      "type": "blob",
+      "sha": "74811ce57347556043705d80d64bdbc37f5d0835",
+      "size": 2243
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationStuckRecoveryService.java",
+      "type": "blob",
+      "sha": "b153ce207b96ebfb0730c486dc0cf0f04a40eaa6",
+      "size": 1346
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dispatch/NotificationStuckRecoveryWorker.java",
+      "type": "blob",
+      "sha": "bbef7ce88c74648ca9ee841636b12713fc5493f0",
+      "size": 1577
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/CreateNotificationRequest.java",
+      "type": "blob",
+      "sha": "66b00d1038cc21edbf18cadcb5743850359e22e4",
+      "size": 899
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/RenderedNotificationMessage.java",
+      "type": "blob",
+      "sha": "8e9f222d615f2432cc775dd897ee56e163c319f6",
+      "size": 151
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/response/NotificationAcceptedResponse.java",
+      "type": "blob",
+      "sha": "2308081d17c8b962646c6952f9862a41741876c7",
+      "size": 496
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/response/NotificationDetailResponse.java",
+      "type": "blob",
+      "sha": "074a9101dbc9366f691db88e7606ad5c4e77eb40",
+      "size": 1221
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/response/NotificationReadResponse.java",
+      "type": "blob",
+      "sha": "84a3fd56ede2cc5df44b9050b020fe6721a63d19",
+      "size": 450
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/response/NotificationRetryResponse.java",
+      "type": "blob",
+      "sha": "e41c865543758a4714d0ee94103079a1276c73a7",
+      "size": 616
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/response/NotificationStatusResponse.java",
+      "type": "blob",
+      "sha": "5f2b7b0d3279ccc76c7d9346ab27f88f8f106fd5",
+      "size": 549
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/dto/response/NotificationSummaryResponse.java",
+      "type": "blob",
+      "sha": "140553ce27ed78c59c6dc9c11f41b50f8bf49a88",
+      "size": 1005
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/entity/Notification.java",
+      "type": "blob",
+      "sha": "5a2e15de0b2905b7cbc2e3dc3e3d5d1cbddec1f1",
+      "size": 7536
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/entity/NotificationChannel.java",
+      "type": "blob",
+      "sha": "09bde4fce9ceb98e62d485b64ea8dd8ef5358387",
+      "size": 115
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/entity/NotificationStatus.java",
+      "type": "blob",
+      "sha": "c11ad8120d52c24bd426e5f8917471d1c033e2eb",
+      "size": 327
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/entity/NotificationType.java",
+      "type": "blob",
+      "sha": "5674a7d130f5c4cb043347fe95d0436840a73571",
+      "size": 1621
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/event/NotificationRequestedEvent.java",
+      "type": "blob",
+      "sha": "8d2af41b9370759e6a7b3c8fc59b02ea76ab34f5",
+      "size": 329
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/listener/NotificationRequestedEventListener.java",
+      "type": "blob",
+      "sha": "23e2d4d228386046dfe02ff66937e53bda07e892",
+      "size": 1652
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/repository/NotificationDispatchClaimRepository.java",
+      "type": "blob",
+      "sha": "4ad3cb5ec9ff9b646da457491de8034664a4d0f8",
+      "size": 712
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/repository/NotificationDispatchClaimRepositoryImpl.java",
+      "type": "blob",
+      "sha": "0e64b6003011041b58c6dcca2dc588be917799c6",
+      "size": 2600
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/repository/NotificationRepository.java",
+      "type": "blob",
+      "sha": "27577a7356dcc509dc965f8de72c258578edb110",
+      "size": 1527
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/sender/LoggingNotificationSender.java",
+      "type": "blob",
+      "sha": "54863fc26b458f9ed636eaa4bed00337cee7ee8d",
+      "size": 722
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/sender/NotificationSender.java",
+      "type": "blob",
+      "sha": "27b9091670f8828ca9023cc4b792442bca588fcd",
+      "size": 322
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/service/NotificationCreationService.java",
+      "type": "blob",
+      "sha": "6adb974e1279c02c295eb62060426aafb836b6a1",
+      "size": 4276
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/service/NotificationService.java",
+      "type": "blob",
+      "sha": "36a708dc04655d61d49348f16a9bde388ba987eb",
+      "size": 4805
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/notification/template/NotificationMessageFactory.java",
+      "type": "blob",
+      "sha": "f194ca98aee9ed6d02c4db6d6c35aa47a5dfe81d",
+      "size": 1361
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/user/entity/User.java",
+      "type": "blob",
+      "sha": "8f04b6fa5491b4785a3f2b621bf1ca8c614d63a4",
+      "size": 863
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/user/entity/UserRole.java",
+      "type": "blob",
+      "sha": "a482fa130b33e5b38c3728d23e24dcf28de73b95",
+      "size": 99
+    },
+    {
+      "path": "src/main/java/liveklass/notification/domain/user/repository/UserRepository.java",
+      "type": "blob",
+      "sha": "64dd75a7672346e0d3b5f0160e88f9657396e73a",
+      "size": 244
+    },
+    {
+      "path": "src/main/java/liveklass/notification/global/common/BaseEntity.java",
+      "type": "blob",
+      "sha": "df11c191f715c095ad7e114d0f28bf7aca2e96b5",
+      "size": 545
+    },
+    {
+      "path": "src/main/java/liveklass/notification/global/config/TestUserDataSeeder.java",
+      "type": "blob",
+      "sha": "bfb0fa94188f602cbac8bc6d6d22b8fc4e9ce51d",
+      "size": 1374
+    },
+    {
+      "path": "src/main/java/liveklass/notification/global/exception/BusinessException.java",
+      "type": "blob",
+      "sha": "8c3503ba7723cf761ca1e02019fcb765e50a1ab5",
+      "size": 601
+    },
+    {
+      "path": "src/main/java/liveklass/notification/global/exception/ErrorCode.java",
+      "type": "blob",
+      "sha": "03a640e80074cfe7da25529a55de7efee70c9a97",
+      "size": 965
+    },
+    {
+      "path": "src/main/java/liveklass/notification/global/exception/ErrorResponse.java",
+      "type": "blob",
+      "sha": "14da58267c0e1f1ce88c9c5c3fb4e9de5d8a2ce9",
+      "size": 821
+    },
+    {
+      "path": "src/main/java/liveklass/notification/global/exception/GlobalExceptionHandler.java",
+      "type": "blob",
+      "sha": "6b447ecfc64d385fdab5e23a419f5805330f944a",
+      "size": 1431
+    },
+    {
+      "path": "src/test/java/liveklass/notification/NotificationApplicationTests.java",
+      "type": "blob",
+      "sha": "a473cfa79a46d8139e73a2e46955c2db2f1a2e88",
+      "size": 220
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/enrollment/service/EnrollmentServiceTest.java",
+      "type": "blob",
+      "sha": "84ffee7b2c630923fb42adcf5e354ce68733f870",
+      "size": 6064
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchClaimServiceTest.java",
+      "type": "blob",
+      "sha": "5e5487ef91839319bbcef22ffca462936b688870",
+      "size": 3688
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchServiceTest.java",
+      "type": "blob",
+      "sha": "8531b32b2ae9268f181c4b73b96657285a52aa32",
+      "size": 3552
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/dispatch/NotificationDispatchWorkerTest.java",
+      "type": "blob",
+      "sha": "8cb8b42be16347370ec37b9b50917d0b9bc05ccf",
+      "size": 7313
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/dispatch/NotificationStuckRecoveryServiceTest.java",
+      "type": "blob",
+      "sha": "cba76d35bfce12e82b97df7d4c898f9e311f75bd",
+      "size": 3264
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/dispatch/NotificationStuckRecoveryWorkerTest.java",
+      "type": "blob",
+      "sha": "3012832e82809584e68a154aa9ec617664910a3f",
+      "size": 2698
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/entity/NotificationManualRetryTest.java",
+      "type": "blob",
+      "sha": "57277fa477aa261c296025fe95303553bdc04513",
+      "size": 1942
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/entity/NotificationReadTest.java",
+      "type": "blob",
+      "sha": "2302ccac846f0982c240703ebac9364b2b94ef2c",
+      "size": 1215
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/entity/NotificationScheduledDispatchTest.java",
+      "type": "blob",
+      "sha": "06c2b05096a57a2b8c139177a8c3f2d890305588",
+      "size": 1951
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/entity/NotificationStuckRecoveryTest.java",
+      "type": "blob",
+      "sha": "d5390dbab7272a0889801d010a033b212ecabf9f",
+      "size": 3320
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/sender/LoggingNotificationSenderTest.java",
+      "type": "blob",
+      "sha": "668bcb5bfaa824dcb6425e16699e30c0fb749009",
+      "size": 2503
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/service/NotificationCreationServiceTest.java",
+      "type": "blob",
+      "sha": "a3c03e8e3aafe8b1a0bc17f4854ad325d34a0c0b",
+      "size": 8231
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/service/NotificationServiceTest.java",
+      "type": "blob",
+      "sha": "ec1257683d0ee6248abdc045a258f81f74724f3a",
+      "size": 10518
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/support/NotificationTestFixtures.java",
+      "type": "blob",
+      "sha": "9f8484c46f253461feaef73f168a0f82757bf7dc",
+      "size": 1323
+    },
+    {
+      "path": "src/test/java/liveklass/notification/domain/notification/template/NotificationMessageFactoryTest.java",
+      "type": "blob",
+      "sha": "6e906c653bbf5ecd48334a3dac0b6e50dd5f2703",
+      "size": 1793
+    }
+  ]
+}

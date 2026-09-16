@@ -17,7 +17,7 @@ type Draft = { itemIds: string[]; levelId: string };
 /**
  * S5 경험 입력. 회사를 고른 흐름과 역매칭 흐름이 같은 폼을 씁니다.
  *
- * 프로젝트 종류·직무별 경험·진행 수준은 각각 하나 이상 고릅니다.
+ * 경험 항목 하나 이상과 진행 수준을 고르면 다음으로 넘어갑니다.
  * 각 칸에서 몇 개를 더 고를지는 강제하지 않습니다.
  * 입력값은 이 브라우저에만 남기고 서버로 보내지 않습니다.
  */
@@ -54,20 +54,12 @@ export function ExperienceForm({
   };
   const { itemIds, levelId } = current;
 
-  const projectKindIds = new Set(
-    groups
-      .find((group) => group.id === "project-kind")
-      ?.items.map((item) => item.id) ?? [],
-  );
-  const roleExperienceIds = new Set(
-    groups
-      .filter((group) => group.id !== "project-kind")
-      .flatMap((group) => group.items.map((item) => item.id)),
-  );
-  const hasProjectKind = itemIds.some((id) => projectKindIds.has(id));
-  const hasRoleExperience = itemIds.some((id) => roleExperienceIds.has(id));
+  // 경험을 하나 이상 고르고 진행 수준을 정하면 넘어갑니다. 예전에는 "프로젝트 종류"
+  // 그룹에서 하나를 강제했는데, 그 그룹은 프로젝트 형태지 경험이 아니라 카탈로그
+  // 버전 3 에서 없앴습니다(설계 §1).
+  const hasExperience = itemIds.length > 0;
   const hasLevel = catalog.levels.some((level) => level.id === levelId);
-  const canSubmit = hasProjectKind && hasRoleExperience && hasLevel;
+  const canSubmit = hasExperience && hasLevel;
 
   const persist = (next: Draft) => {
     const input: ExperienceInput = {
@@ -111,8 +103,13 @@ export function ExperienceForm({
         <section key={group.id} className="flex flex-col gap-3.5">
           <div className="flex flex-wrap items-baseline gap-2.5 border-b border-line-strong pb-2.5">
             <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
-              {group.id === "project-kind" ? "프로젝트 종류" : "직무별 경험"}
+              {group.title}
             </h2>
+            {group.caption ? (
+              <p className="font-mono text-caption text-ink-muted">
+                {group.caption}
+              </p>
+            ) : null}
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.items.map((item) => (
@@ -157,7 +154,7 @@ export function ExperienceForm({
 
       {!canSubmit && (
         <span className="text-[0.8125rem] leading-[1.7] text-ink-soft">
-          프로젝트 종류, 직무별 경험, 진행 수준을 각각 하나 이상 골라 주세요
+          해본 것 하나 이상과 진행 수준을 골라 주세요
         </span>
       )}
 
