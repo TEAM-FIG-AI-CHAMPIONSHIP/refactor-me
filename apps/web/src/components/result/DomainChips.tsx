@@ -19,9 +19,9 @@ export function DomainChips({ domains }: { domains: Analysis["domains"] }) {
           <Chip>
             {domain.label}
             <ChipCount>
-              블로그 {domain.counts.blog}
+              블로그 {domain.counts.blog}건
               {domain.counts.job != null && domain.counts.job > 0 && (
-                <> · 공고 {domain.counts.job}</>
+                <> · 공고 {domain.counts.job}건</>
               )}
             </ChipCount>
           </Chip>

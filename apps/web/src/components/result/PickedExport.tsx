@@ -51,7 +51,7 @@ export function PickedExport({ heading }: { heading: string }) {
               비우기
             </Button>
             <Button variant="primary" onClick={copy} className="px-4 py-2">
-              {copied ? "복사했습니다" : "복사하기"}
+              {copied ? "복사했어요" : "복사하기"}
             </Button>
           </div>
         )}
@@ -59,7 +59,7 @@ export function PickedExport({ heading }: { heading: string }) {
 
       {total === 0 ? (
         <p className="text-caption text-ink-muted">
-          &gt; 해볼 것을 골라 보세요. 체크한 항목만 여기에 모입니다.
+          &gt; 해볼 것을 골라 보세요. 체크한 항목만 여기에 모여요.
         </p>
       ) : (
         <>

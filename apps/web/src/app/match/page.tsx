@@ -56,16 +56,15 @@ export default function MatchPage() {
               어떤 직무를 찾고 있나요?
             </h1>
             <p className="text-body text-ink-soft">
-              직무를 선택하면, GitHub 저장소와 경험을 입력하고 맞는 회사를 찾을
-              수 있어요.
+              준비하는 직무를 고르면 GitHub 저장소와 경험을 입력할 수 있어요.
             </p>
           </div>
 
           {jobs.length === 0 ? (
             <div className="max-w-3xl">
               <Empty
-                title="아직 고를 직무가 없습니다"
-                description="근거가 충분히 모인 조합이 생기면 여기에 나타납니다."
+                title="아직 고를 직무가 없어요"
+                description="근거가 모이면 여기에 나타나요."
               />
             </div>
           ) : (

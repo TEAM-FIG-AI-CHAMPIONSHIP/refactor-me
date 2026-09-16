@@ -16,9 +16,9 @@ const TYPE_MS = 42;
 const HOLD_MS = 520;
 
 const DEFAULT_LABEL: Record<Status, string> = {
-  running: "분석 중입니다.",
-  done: "분석이 끝났습니다.",
-  failed: "분석에 실패했습니다.",
+  running: "분석하는 중이에요.",
+  done: "분석이 끝났어요.",
+  failed: "분석에 실패했어요.",
 };
 
 /** 깜빡이는 블록 커서. 동작 줄이기 설정에서는 켜진 채로 멈춥니다. */

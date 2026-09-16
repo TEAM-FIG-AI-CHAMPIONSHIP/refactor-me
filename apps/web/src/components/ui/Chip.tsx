@@ -23,8 +23,13 @@ const TONES: Record<Tone, string> = {
   /* 이름표. 바탕은 칩 전용 한 톤입니다 — 창 위에서도 바탕 위에서도 파인 칸
      위에서도 한 단계 떠 보입니다. 흰색·검은색을 쓰면 놓인 면에 묻힙니다. */
   neutral: "bg-chip text-ink",
-  /* 고른 것. 아직 쓰는 곳은 없지만, 칩이 고를 수 있게 되는 날의 짝입니다 —
-     그때 안 고른 것은 neutral 이 아니라 테두리만 있는 모양이어야 합니다. */
+  /* 사용자가 고른 것. 경험 입력에서 직접 체크한 항목을 되읽어 줄 때 씁니다
+     (ExperiencePanel, ReverseResult 의 "이미 한 것").
+
+     디자인 시스템이 강조색을 "누를 수 있거나 지금 켜져 있는 것" 에 쓰기로
+     정해 뒀는데, 고른 경험이 바로 그 "켜져 있는 것" 입니다. 회사가 다루는
+     영역이나 세부 트랙은 읽기만 하는 이름표라 neutral 로 남습니다 — 거기까지
+     파랗게 칠하면 강조가 화면 전체로 번져 아무것도 강조가 아니게 됩니다. */
   selected: "border border-accent bg-accent-tint text-ink",
   /* 강조 표시 — 저장소에서 찾은 키워드, 신입 공고 요구 등. */
   accent: "border border-accent-line bg-accent-tint text-accent",

@@ -9,6 +9,24 @@
 
 수집 원문과 분석 중간 결과는 raw, work, intermediate 디렉터리에 둘 수 있지만 Git에는 커밋하지 않습니다.
 
+## fixtures 와 published 중 어느 쪽을 읽는가
+
+`lib/data.ts` 의 `sourceDir()` 는 **`published` 에 회사 폴더가 있으면 그쪽을,
+없으면 `fixtures` 를 읽습니다.** 파이프라인 산출물이 들어오면 코드를 고치지
+않아도 넘어갑니다.
+
+`published` 가 비어 있는 동안에는 **`fixtures` 가 곧 실제 화면입니다.** 검증
+전 임시 자리가 아니라, 여기 넣은 값이 그대로 배포에 나갑니다.
+
+라우트는 `index.json` 이 아니라 **파일 목록**에서 생성됩니다 —
+`listCombinations()` 가 디렉터리를 읽고, `dynamicParams = false` 라서 파일이
+없는 회사×직무는 라우트 자체가 없습니다. `index.json` 의 `jobs` 와 실제 파일이
+어긋나면 목록에서는 눌리는데 404 가 납니다.
+
+어디까지 이어져 있고 무엇이 비어 있는지는 이슈
+[#134](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/134)
+에 있습니다. 숫자가 자주 바뀌어 여기 옮겨 적지 않습니다.
+
 다음 데이터는 이 저장소에 저장하지 않습니다.
 
 - 기술 블로그와 채용 공고의 본문 전체

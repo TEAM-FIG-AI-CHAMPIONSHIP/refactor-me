@@ -28,9 +28,41 @@ export type AlreadyDone = {
 
 export type Stage = "fit" | "step" | "far";
 
+/**
+ * 회사 한 곳을 어느 칸에 넣을지와, 왜 거기인지.
+ *
+ * 화면(`components/match/ReverseStages.tsx`)이 그대로 그릴 수 있는 만큼만
+ * 담습니다. 점수·퍼센트·순위는 없습니다 — 칸 안의 순서는 이 배열의 순서이고,
+ * 그 순서에 의미를 두지 않습니다.
+ */
 export type ReverseMatch = {
-  company: { slug: string; name: string; mark?: string };
+  company: {
+    slug: string;
+    name: string;
+    /** 로고가 없을 때 쓸 한 글자. */
+    mark?: string;
+    /**
+     * `index.json` 의 회사 로고 경로. 회사 선택 화면과 같은 표식을 그리려면
+     * 여기까지 와야 합니다 — 빠뜨리면 고르는 화면에선 로고가, 결과 화면에선
+     * 첫 글자가 보입니다.
+     */
+    logoSrc?: string;
+    /**
+     * 이 회사의 결과 페이지가 게시됐는지. `index.json` 의 값을 그대로 씁니다.
+     *
+     * 미게시 회사로 보내면 막다른 길입니다 — 지금은 빈 결과 화면이고,
+     * 파이프라인 산출물로 넘어가면 404 입니다. 화면이 이 값을 보고 링크를
+     * 뺍니다(`ReverseStages.tsx`).
+     */
+    status: "published" | "collecting";
+  };
+  /**
+   * 대조한 직무. 화면 URL 의 직무와 같은 값이지만 카드가 스스로 링크를
+   * 만들 수 있도록 함께 싣습니다.
+   */
+  jobSlug: string;
   stage: Stage;
+  /** 왜 이 칸인지 한 줄. */
   body: string;
   /** "한 걸음 필요해요" 일 때 그 한 걸음 */
   step?: string;
@@ -114,6 +146,11 @@ export function groundedFirst<T extends { id: string }>(
 
 /**
  * 한 직무의 회사들을 3단계로 나눕니다. 미구현 — 규칙이 정해지면 여기를 채웁니다.
+ *
+ * 화면은 이미 있습니다. 여기서 배열을 돌려주면
+ * `components/match/ReverseStages.tsx` 가 그대로 그립니다 — 그릴 자리를
+ * 만드는 일은 남아 있지 않고, 어디에 넣을지 정하는 일만 남았습니다.
+ * `null` 인 동안 화면은 세 칸을 모두 열어 둔 채 비워 둡니다.
  *
  * 채울 때 지킬 것:
  *  - 3단계를 모두 노출합니다. "지금은 거리가 있어요" 를 비우지 않습니다.
