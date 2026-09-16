@@ -60,7 +60,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 7;
+export const EVIDENCE_SELECTION_VERSION = 8;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -559,6 +559,16 @@ export function rankEvidenceFile(
         "samples",
         "fixture",
         "fixtures",
+        // 문서 폴더 안의 코드는 설명용 예제입니다. 문서 자체(.md)는 확장자에서
+        // 이미 걸리지만, docs/alerts.js 나 controller/docs/ItemControllerApi.kt
+        // 처럼 코드 확장자를 단 것은 크기까지 커서 구현을 밀어냅니다.
+        "docs",
+        "doc",
+        // 에이전트·훅 설정 폴더. 저장소 주인이 만든 제품 코드가 아닙니다.
+        ".specify",
+        ".claude",
+        ".cursor",
+        ".husky",
       ].includes(segment),
     )
   ) {
