@@ -108,12 +108,23 @@ def load_postings_match_by_name(match_index: dict) -> dict[str, dict]:
     return by_name
 
 
-def _areas_for_job(company_obj: dict, job_slug: str) -> list[dict]:
-    """해당 직무가 ``roles`` 에 있는 Area만 남깁니다.
+def evidence_matches_role(evidence: dict, role: str) -> bool:
+    """이 근거가 해당 직무 카탈로그에 실리는지.
 
-    ``roles`` 가 비어 있으면 직무에 안 걸린 것으로 보고 빼지 않습니다 —
-    그룹5 일부 Area 는 roles 가 빈 배열입니다. 입력 재료에서 빼면
-    생성기가 볼 Area 가 사라집니다.
+    ``build_domains`` / ``build_evidence_catalog`` 과 같습니다.
+    ``roles`` 가 비어 있으면 어떤 직무에도 안 걸린 것으로 봅니다.
+    """
+    return role in (evidence.get("roles") or [])
+
+
+def _areas_for_job(company_obj: dict, job_slug: str) -> list[dict]:
+    """해당 직무에 걸린 Area만 남기고, Area 안 evidence 도 직무로 거릅니다.
+
+    Area ``roles`` 가 비어 있으면 Area 자체는 빼지 않습니다 — 그룹5 일부는
+    Area roles 가 빈 배열입니다. 다만 개별 evidence 는
+    :func:`evidence_matches_role` 로 한 번 더 걸러, 게시 카탈로그에 안
+    실릴 글을 프롬프트에 넣지 않습니다. 걸러서 evidence 가 0이면 그 Area
+    는 빼입니다.
     """
     selected: list[dict] = []
     for area in company_obj.get("areas") or []:
@@ -122,7 +133,14 @@ def _areas_for_job(company_obj: dict, job_slug: str) -> list[dict]:
         roles = area.get("roles")
         if roles and job_slug not in roles:
             continue
-        selected.append(area)
+        filtered = [
+            ev
+            for ev in (area.get("evidence") or [])
+            if isinstance(ev, dict) and evidence_matches_role(ev, job_slug)
+        ]
+        if not filtered:
+            continue
+        selected.append({**area, "evidence": filtered})
     return selected
 
 

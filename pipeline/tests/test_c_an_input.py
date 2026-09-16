@@ -10,6 +10,7 @@ from career_compass_pipeline.c_an_input import (
     WARNING_NO_AREA_DATA,
     WARNING_NO_POSTINGS_MATCH,
     build_input_packs,
+    evidence_matches_role,
     load_area_companies_by_name,
     load_postings_match_by_name,
     write_packs,
@@ -65,6 +66,13 @@ def _fake_repo(tmp_path: Path) -> Path:
                         "id": "gsretail-01",
                         "area_name": "검색",
                         "roles": ["backend", "data-ai"],
+                        "evidence": [
+                            {
+                                "article_id": "gs-a1",
+                                "title": "검색",
+                                "roles": ["backend", "data-ai"],
+                            }
+                        ],
                     }
                 ],
             }
@@ -80,6 +88,13 @@ def _fake_repo(tmp_path: Path) -> Path:
                         "id": "oliveyoung-02",
                         "area_name": "백엔드",
                         "roles": ["backend"],
+                        "evidence": [
+                            {
+                                "article_id": "oy-a1",
+                                "title": "재고",
+                                "roles": ["backend"],
+                            }
+                        ],
                     }
                 ],
             }
@@ -244,3 +259,82 @@ def test_real_repo_hyphen_slugs_keep_match_company_id() -> None:
     )
     assert line["postings_company_id"] == "line"
     assert line["source_area_file"] == "group5_areas.json"
+
+
+def test_evidence_matches_role_matches_catalog_filter() -> None:
+    assert evidence_matches_role({"roles": ["backend", "mobile"]}, "backend")
+    assert not evidence_matches_role({"roles": ["backend", "mobile"]}, "frontend")
+    assert not evidence_matches_role({"roles": []}, "backend")
+    assert not evidence_matches_role({}, "backend")
+
+
+def test_pack_filters_evidence_by_job_role(tmp_path: Path) -> None:
+    """Area 는 네 직무에 걸려도, frontend 가 아닌 글은 팩에서 빠진다."""
+    repo = _fake_repo(tmp_path)
+    areas_path = (
+        repo / "data" / "research" / "tech_blog_engineering_focus_29" / "group1_areas.json"
+    )
+    _write_json(
+        areas_path,
+        [
+            {
+                "company": "GS리테일",
+                "areas": [
+                    {
+                        "id": "gsretail-01",
+                        "area_name": "검색",
+                        "roles": ["backend", "data-ai", "frontend", "mobile"],
+                        "evidence": [
+                            {
+                                "article_id": "shared",
+                                "title": "공통",
+                                "roles": ["backend", "frontend"],
+                            },
+                            {
+                                "article_id": "bt-module",
+                                "title": "블루투스 모듈",
+                                "roles": ["backend", "mobile", "data-ai"],
+                            },
+                        ],
+                    }
+                ],
+            }
+        ],
+    )
+    index_path = repo / "data" / "fixtures" / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    index["companies"][0]["jobs"].append({"slug": "frontend", "name": "웹 프론트엔드"})
+    _write_json(index_path, index)
+
+    report = build_input_packs(repo)
+    frontend = next(
+        pack
+        for pack in report["packs"]
+        if pack["company_slug"] == "gs-retail" and pack["job_slug"] == "frontend"
+    )
+    ids = [ev["article_id"] for ev in frontend["areas"][0]["evidence"]]
+    assert ids == ["shared"]
+    backend = next(
+        pack
+        for pack in report["packs"]
+        if pack["company_slug"] == "gs-retail" and pack["job_slug"] == "backend"
+    )
+    backend_ids = [ev["article_id"] for ev in backend["areas"][0]["evidence"]]
+    assert "bt-module" in backend_ids
+    assert "shared" in backend_ids
+
+
+def test_real_socar_frontend_excludes_backend_only_evidence() -> None:
+    report = build_input_packs(REPO_ROOT)
+    pack = next(
+        item
+        for item in report["packs"]
+        if item["company_slug"] == "socar" and item["job_slug"] == "frontend"
+    )
+    ids = [
+        ev.get("article_id")
+        for area in pack["areas"]
+        for ev in area.get("evidence") or []
+    ]
+    assert "0a93ce2313cbe4b3" not in ids
+    assert "c86984a9b70b3710" not in ids
