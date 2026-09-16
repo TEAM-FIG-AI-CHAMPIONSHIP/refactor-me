@@ -67,6 +67,11 @@ export function ExperiencePanel({
       done={done}
       editHref={experienceHref}
       onEdit={prepareExperienceFlow}
+      /* 이 값이 이 화면에서 무엇을 하는지 적습니다. 없으면 고른 경험이
+         화면을 바꾸고 있다는 사실 자체가 안 보여서, 왜 적어 넣었는지
+         알 수 없습니다. 역매칭 결과에서는 "이걸 기준으로 아래를 나눠요"
+         이고 여기서는 다릅니다 — 여기선 나누지 않고 표시만 붙입니다. */
+      caption="겹치는 제안에 표시를 붙여요"
     />
   );
 }

@@ -21,9 +21,12 @@ export default function CompaniesPage() {
     <>
       <AppHeader />
 
-      <main className="grow pb-16">
-        <PageWidth>
-          <header className="flex flex-col gap-3 pt-10 pb-8 lg:pt-12 lg:pb-10">
+      {/* 세로 리듬은 /match 세 화면과 같습니다 — 제목 블록 안은 gap-3,
+          제목과 내용 사이는 gap-11. 전에는 이 화면만 header 의 pb 로 간격을
+          만들어서 흐름을 오갈 때 내용이 시작되는 높이가 달라졌습니다. */}
+      <main className="grow py-12 lg:py-14">
+        <PageWidth className="flex flex-col gap-11">
+          <header className="flex max-w-3xl flex-col gap-3">
             <CommandLine>ls ./companies</CommandLine>
             <h1 className="text-display font-semibold text-balance">
               어떤 회사가 궁금하세요?

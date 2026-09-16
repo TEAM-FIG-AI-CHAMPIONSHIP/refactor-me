@@ -98,30 +98,37 @@ export default async function CompanyResultPage({ params }: Props) {
         }
       />
 
-      <main className="grow pb-16">
-        <PageWidth className="flex flex-col gap-12">
-          <header className="flex flex-col gap-4 pt-10 lg:pt-12">
-            <div className="flex max-w-3xl flex-col gap-2">
-              <CommandLine>
-                analyze {company}/{role}
-              </CommandLine>
-              <h1 className="text-display font-semibold text-balance">
-                {analysis.company.name} {analysis.job.name}
-              </h1>
-              <p className="text-body text-pretty text-ink-soft sm:text-base">
-                이 회사가 반복해서 다루는 일이에요. 아래 제안은 여기서
-                나왔어요.
-              </p>
-            </div>
-            {analysis.domains.length > 0 && (
+      <main className="grow py-12 lg:py-14">
+        {/* 세로 리듬은 /match 세 화면과 같습니다 — 제목 블록 안은 gap-3,
+            블록과 블록 사이는 gap-11. 전에는 제목·영역·내 경험이 gap-4 로
+            붙어 있어 셋이 한 덩어리로 보였습니다. */}
+        <PageWidth className="flex flex-col gap-11">
+          <div className="flex max-w-3xl flex-col gap-3">
+            <CommandLine>
+              analyze {company}/{role}
+            </CommandLine>
+            <h1 className="text-display font-semibold text-balance">
+              {analysis.company.name} {analysis.job.name}
+            </h1>
+          </div>
+
+          {/* 영역에 제목을 답니다.
+              전에는 제목 아래에 칩 넉 장만 떠 있었는데, 제안 카드에도 같은
+              모양의 영역 태그가 붙어 있어 같은 것을 두 번 보여 주는 것처럼
+              읽혔습니다. 실제로는 역할이 다릅니다 — 위는 이 회사의 영역
+              전부와 근거 건수(범례), 카드의 것은 그 제안이 어느 영역에서
+              나왔는지(꼬리표)입니다. 위쪽에 이름을 달아 주면 그 차이가
+              보이고, 아래 세 절과 머리 모양도 같아집니다. */}
+          {analysis.domains.length > 0 && (
+            <section className="flex flex-col gap-3.5">
+              <GroupTitle caption="아래 제안은 모두 여기서 나왔어요">
+                반복해서 다루는 일
+              </GroupTitle>
               <DomainChips domains={analysis.domains} />
-            )}
-            <ExperiencePanel
-              catalog={catalog}
-              role={role}
-              returnTo={returnTo}
-            />
-          </header>
+            </section>
+          )}
+
+          <ExperiencePanel catalog={catalog} role={role} returnTo={returnTo} />
 
           {analysis.suggestions.new.length > 0 && (
             <section className="flex flex-col gap-4">
