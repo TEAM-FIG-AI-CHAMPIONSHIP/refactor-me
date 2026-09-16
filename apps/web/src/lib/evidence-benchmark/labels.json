@@ -1,5 +1,5 @@
 {
-  "labelVersion": 3,
+  "labelVersion": 4,
   "labeledAt": "2026-09-15",
   "method": "저장소 파일 트리를 사람이 읽고, '이 사람이 무엇을 해 봤는지 판단하려면 반드시 봐야 하는 파일'을 요구사항 단위로 적었습니다. 서로 바꿔 봐도 같은 판단이 나오는 파일들(라우터 3개, 모델 4개 같은)은 anyOf 한 묶음으로 두고, 그중 하나만 뽑혀도 충족으로 셉니다. shows 는 그 파일이 보여주는 것을 도구 이름 없이 행동으로 적은 자유 서술입니다 — 여기 모인 서술이 경험 카탈로그 초안의 재료가 됩니다. 팀 검토 전이라 이 라벨 자체가 확정은 아닙니다.",
   "sampleSelection": "표본은 '현실적인 저장소'가 아니라 '직무와 저장소 유형을 넓게 덮는 저장소'로 고릅니다. 최종 추천이 맞으려면 저장소→근거→경험 연결이 4개 직무 전부에서 되어야 하고, 그러려면 표본이 그 공간을 덮어야 합니다. 부트캠프 팀 프로젝트(우테코)를 중심에 두고, 극단적으로 작은 저장소와 iOS 네이티브처럼 빠지기 쉬운 유형을 일부러 넣었습니다. 모노레포는 roleId 를 바꿔 여러 번 재고 트리는 한 번만 저장합니다.",
@@ -79,7 +79,11 @@
           "shows": []
         }
       ],
-      "notes": "우테코 팀 프로젝트. backend/frontend/app 세 덩어리가 한 저장소에 있어 roleId 별로 세 번 잽니다."
+      "notes": "우테코 팀 프로젝트. backend/frontend/app 세 덩어리가 한 저장소에 있어 roleId 별로 세 번 잽니다.",
+      "alsoFine": [
+        "backend/src/test/java/withoutc/chongchong/assignment/AssignmentApiTest.java",
+        "backend/src/main/java/withoutc/chongchong/assignment/entity/Assignment.java"
+      ]
     },
     "chongchong-frontend": {
       "tree": "chongchong",
@@ -221,7 +225,11 @@
           ]
         }
       ],
-      "notes": "React Native(Expo) 앱. mobile 직무인데 파일이 전부 .tsx 라, 직무 신호가 확장자가 아니라 경로로 작동하는지 봅니다."
+      "notes": "React Native(Expo) 앱. mobile 직무인데 파일이 전부 .tsx 라, 직무 신호가 확장자가 아니라 경로로 작동하는지 봅니다.",
+      "alsoFine": [
+        "app/src/app/notices/[id].tsx",
+        "backend/src/test/java/withoutc/chongchong/assignment/AssignmentApiTest.java"
+      ]
     },
     "sokdak": {
       "tree": "sokdak",
@@ -278,7 +286,14 @@
           ]
         }
       ],
-      "notes": "이 저장소에서 가장 큰 파일은 전부 테스트(24KB)입니다. '크면 중요하다'는 단순한 크기 규칙을 넣으면 테스트만 뽑히게 되는 적대적 사례입니다."
+      "notes": "이 저장소에서 가장 큰 파일은 전부 테스트(24KB)입니다. '크면 중요하다'는 단순한 크기 규칙을 넣으면 테스트만 뽑히게 되는 적대적 사례입니다.",
+      "alsoFine": [
+        "backend/sokdak/src/main/java/com/wooteco/sokdak/admin/service/AdminService.java",
+        "backend/sokdak/src/main/java/com/wooteco/sokdak/member/service/MemberService.java",
+        "backend/sokdak/src/main/java/com/wooteco/sokdak/post/domain/Post.java",
+        "backend/sokdak/src/main/java/com/wooteco/sokdak/like/service/LikeService.java",
+        "backend/sokdak/build.gradle"
+      ]
     },
     "tempo": {
       "tree": "tempo",
@@ -333,7 +348,11 @@
           ]
         }
       ],
-      "notes": "표본 중 유일한 iOS 네이티브입니다. Swift 저장소에는 manifest 가 없어(SPM/Xcode 프로젝트) manifest 할당량 2칸이 어떻게 쓰이는지 보는 사례이기도 합니다."
+      "notes": "표본 중 유일한 iOS 네이티브입니다. Swift 저장소에는 manifest 가 없어(SPM/Xcode 프로젝트) manifest 할당량 2칸이 어떻게 쓰이는지 보는 사례이기도 합니다.",
+      "alsoFine": [
+        "tempo/tempo/Views/Settings/SettingsRecordingsView.swift",
+        "tempo/tempoTests/PresetRepositoryTests.swift"
+      ]
     },
     "nodejs-expressjs-api-rest-platzi": {
       "tree": "nodejs-expressjs-api-rest-platzi",
@@ -402,7 +421,10 @@
           "shows": []
         }
       ],
-      "notes": "강의(Platzi) 프로젝트. 부트캠프 수료생이 내놓는 결과물과 성격이 가깝습니다."
+      "notes": "강의(Platzi) 프로젝트. 부트캠프 수료생이 내놓는 결과물과 성격이 가깝습니다.",
+      "alsoFine": [
+        "src/db/models/index.js"
+      ]
     },
     "interactive-portfolio-2026": {
       "tree": "interactive-portfolio-2026",
@@ -517,7 +539,10 @@
           "shows": []
         }
       ],
-      "notes": "Android 네이티브. di/module, util/ext 아래 200~900바이트짜리 보일러플레이트가 40개 넘습니다."
+      "notes": "Android 네이티브. di/module, util/ext 아래 200~900바이트짜리 보일러플레이트가 40개 넘습니다.",
+      "alsoFine": [
+        "build.gradle.kts"
+      ]
     },
     "custom-object-detection-using-python-ope": {
       "tree": "custom-object-detection-using-python-ope",
@@ -604,7 +629,11 @@
           ]
         }
       ],
-      "notes": "ETL 파이프라인. 노트북(.ipynb)이 포함돼 있어 데이터 직무 저장소의 형식 다양성을 봅니다."
+      "notes": "ETL 파이프라인. 노트북(.ipynb)이 포함돼 있어 데이터 직무 저장소의 형식 다양성을 봅니다.",
+      "alsoFine": [
+        "src/extract/tests/t_utilities.py",
+        "package.json"
+      ]
     },
     "lakehouse": {
       "tree": "lakehouse",
@@ -669,7 +698,12 @@
           ]
         }
       ],
-      "notes": "로컬 레이크하우스 플랫폼. dbt·SCD2 같은 데이터 엔지니어링 기법이 실제로 들어 있어 warehouse·sql-analytics 근거가 됩니다."
+      "notes": "로컬 레이크하우스 플랫폼. dbt·SCD2 같은 데이터 엔지니어링 기법이 실제로 들어 있어 warehouse·sql-analytics 근거가 됩니다.",
+      "alsoFine": [
+        "airflow/dags/dbt_builds.py",
+        "airflow/dags/platform_housekeeping.py",
+        "reporting_platform/ingest/inbox.py"
+      ]
     },
     "rpchat-backend": {
       "tree": "rpchat",
@@ -698,7 +732,12 @@
           ]
         }
       ],
-      "notes": "Fastify + SQLite 서버. 같은 저장소의 웹은 rpchat-frontend 로 따로 잽니다."
+      "notes": "Fastify + SQLite 서버. 같은 저장소의 웹은 rpchat-frontend 로 따로 잽니다.",
+      "alsoFine": [
+        "apps/server/src/prompt/builder.ts",
+        "apps/server/src/routes/memory.ts",
+        "package.json"
+      ]
     },
     "rpchat-frontend": {
       "tree": "rpchat",
@@ -726,7 +765,13 @@
           ]
         }
       ],
-      "notes": "React 웹. bench/ 아래 테스트가 25~33KB 로 커서 소스와 경쟁합니다."
+      "notes": "React 웹. bench/ 아래 테스트가 25~33KB 로 커서 소스와 경쟁합니다.",
+      "alsoFine": [
+        "apps/web/src/pages/ChatDrawer.tsx",
+        "apps/web/src/pages/ConversationProfilePage.tsx",
+        "apps/web/src/pages/StoryPage.tsx",
+        "package.json"
+      ]
     },
     "notification-system": {
       "tree": "notification-system",
@@ -800,7 +845,12 @@
           ]
         }
       ],
-      "notes": "팀원(DaeunSon)의 채용 과제 저장소. dispatch/claim 구조라 동시성·메시징 큐의 실제 근거가 있습니다. 테스트가 소스보다 큽니다."
+      "notes": "팀원(DaeunSon)의 채용 과제 저장소. dispatch/claim 구조라 동시성·메시징 큐의 실제 근거가 있습니다. 테스트가 소스보다 큽니다.",
+      "alsoFine": [
+        "src/test/java/liveklass/notification/domain/notification/service/NotificationServiceTest.java",
+        "src/main/java/liveklass/notification/domain/enrollment/service/EnrollmentService.java",
+        "build.gradle"
+      ]
     },
     "trafficlens": {
       "tree": "trafficlens",
@@ -854,7 +904,11 @@
           ]
         }
       ],
-      "notes": "팀원(DaeunSon)의 교통사고 분석 팀프로젝트. blob 11개짜리 작은 저장소이고 노트북이 섞여 있습니다."
+      "notes": "팀원(DaeunSon)의 교통사고 분석 팀프로젝트. blob 11개짜리 작은 저장소이고 노트북이 섞여 있습니다.",
+      "alsoFine": [
+        "script/utility.py",
+        "requirements.txt"
+      ]
     },
     "rust-wasm-api": {
       "tree": "rust-wasm-api",
@@ -897,7 +951,13 @@
           ]
         }
       ],
-      "notes": "표본 중 유일한 Rust 저장소(Cloudflare Worker). 매니페스트가 Cargo.toml 이고 파일 수가 적습니다."
+      "notes": "표본 중 유일한 Rust 저장소(Cloudflare Worker). 매니페스트가 Cargo.toml 이고 파일 수가 적습니다.",
+      "alsoFine": [
+        "src/error.rs",
+        "src/models.rs",
+        "scripts/smoke-test.mjs",
+        "Cargo.toml"
+      ]
     },
     "django-board": {
       "tree": "django-board",
@@ -941,7 +1001,10 @@
           ]
         }
       ],
-      "notes": "입문 단계 Django 게시판. db.sqlite3 와 __pycache__ 가 커밋돼 있고 0바이트 __init__.py 가 여러 개라, 제외 규칙의 시험대입니다."
+      "notes": "입문 단계 Django 게시판. db.sqlite3 와 __pycache__ 가 커밋돼 있고 0바이트 __init__.py 가 여러 개라, 제외 규칙의 시험대입니다.",
+      "alsoFine": [
+        "polls/migrations/0001_initial.py"
+      ]
     },
     "manse-engine": {
       "tree": "manse-engine",
@@ -996,7 +1059,10 @@
           "shows": []
         }
       ],
-      "notes": "무작위 검증에서 가져온 저장소. hanja-data.ts(197KB)·tojeong/data-*.ts 처럼 확장자는 .ts 인데 내용은 표인 파일이 많습니다 — 크기 점수만 보면 구현보다 위로 올라오는지 보는 시험대입니다. 데이터 파일은 일부러 요구사항에 넣지 않았습니다."
+      "notes": "무작위 검증에서 가져온 저장소. hanja-data.ts(197KB)·tojeong/data-*.ts 처럼 확장자는 .ts 인데 내용은 표인 파일이 많습니다 — 크기 점수만 보면 구현보다 위로 올라오는지 보는 시험대입니다. 데이터 파일은 일부러 요구사항에 넣지 않았습니다.",
+      "alsoFine": [
+        "src/engine/guseong/index.ts"
+      ]
     },
     "cgv-watcher": {
       "tree": "cgv-watcher",
@@ -1050,7 +1116,11 @@
           "shows": []
         }
       ],
-      "notes": "무작위 검증에서 가져온 저장소. subscriber_mailer 가 _v2·_v3·_targeted 로 네 판본 있습니다 — 수집기가 구버전을 구분하는지 보는 시험대입니다."
+      "notes": "무작위 검증에서 가져온 저장소. subscriber_mailer 가 _v2·_v3·_targeted 로 네 판본 있습니다 — 수집기가 구버전을 구분하는지 보는 시험대입니다.",
+      "alsoFine": [
+        "src/cgv_imax_watcher/main.py",
+        "src/cgv_imax_watcher/dashboard.py"
+      ]
     },
     "dpm-team6-server": {
       "set": "tuning",
@@ -1130,7 +1200,12 @@
           "shows": []
         }
       ],
-      "notes": "infra/monitoring/grafana/dashboards/spring-boot.json 은 86KB 지만 생성된 대시보드 정의라 근거가 아닙니다."
+      "notes": "infra/monitoring/grafana/dashboards/spring-boot.json 은 86KB 지만 생성된 대시보드 정의라 근거가 아닙니다.",
+      "alsoFine": [
+        "src/main/kotlin/depromeet/hotsix/obrit/admin/service/AdminUserJourneyService.kt",
+        "src/main/kotlin/depromeet/hotsix/obrit/item/dto/ItemDto.kt",
+        "src/test/kotlin/depromeet/hotsix/obrit/admin/controller/AdminBackofficeControllerTest.kt"
+      ]
     },
     "yapp27-web2-be": {
       "set": "holdout",
@@ -1215,7 +1290,10 @@
           "shows": []
         }
       ],
-      "notes": "모듈이 app/adapter/core/support 로 나뉜 헥사고날 구조입니다. 한 직무 안에서 여러 모듈에 근거가 흩어지는 경우를 봅니다."
+      "notes": "모듈이 app/adapter/core/support 로 나뉜 헥사고날 구조입니다. 한 직무 안에서 여러 모듈에 근거가 흩어지는 경우를 봅니다.",
+      "alsoFine": [
+        "core/src/main/kotlin/com/nomoney/auth/service/AuthService.kt"
+      ]
     },
     "spotify-pipeline": {
       "set": "tuning",
@@ -1288,7 +1366,14 @@
           "shows": []
         }
       ],
-      "notes": "spotify_data/ 아래 json·csv 는 수집 결과물입니다. slack_bot/ 은 같은 저장소의 곁가지입니다."
+      "notes": "spotify_data/ 아래 json·csv 는 수집 결과물입니다. slack_bot/ 은 같은 저장소의 곁가지입니다.",
+      "alsoFine": [
+        "slack_bot/app.py",
+        "slack_bot/claude.py",
+        "slack_bot/db.py",
+        "operators/create_year_playlists.py",
+        "requirements.txt"
+      ]
     },
     "walmart-airflow-dbt": {
       "set": "tuning",
@@ -1357,7 +1442,14 @@
           "shows": []
         }
       ],
-      "notes": "Airflow 실행 로그가 logs/ 아래 수십 개 커밋돼 있습니다. 근거가 아닌데 크기가 커서 뽑히기 쉽습니다. airflow.cfg 145KB 도 생성된 설정입니다."
+      "notes": "Airflow 실행 로그가 logs/ 아래 수십 개 커밋돼 있습니다. 근거가 아닌데 크기가 커서 뽑히기 쉽습니다. airflow.cfg 145KB 도 생성된 설정입니다.",
+      "alsoFine": [
+        "airflow_dbt_project/walmart_project/macros/custom_schema.sql",
+        "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_customers.sql",
+        "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_employees.sql",
+        "airflow_dbt_project/walmart_project/tests/test_obt.sql",
+        "airflow_dbt_project/requirements.txt"
+      ]
     },
     "movie-recsys": {
       "set": "holdout",
@@ -1431,7 +1523,10 @@
           ]
         }
       ],
-      "notes": "outputs/model.json 2.1MB 와 data/ratings.csv 628KB 는 산출물·데이터입니다."
+      "notes": "outputs/model.json 2.1MB 와 data/ratings.csv 628KB 는 산출물·데이터입니다.",
+      "alsoFine": [
+        "pyproject.toml"
+      ]
     },
     "diet-workout-rec": {
       "set": "tuning",
@@ -1586,7 +1681,13 @@
           "shows": []
         }
       ],
-      "notes": "src/assets/common/webps/ 아래 그라디언트 webp 가 600KB 씩 여러 개 있습니다."
+      "notes": "src/assets/common/webps/ 아래 그라디언트 webp 가 600KB 씩 여러 개 있습니다.",
+      "alsoFine": [
+        "src/components/pages/Mypage/Container.tsx",
+        "src/components/pages/Register/Body.tsx",
+        "src/components/pages/BookDetail/Container.tsx",
+        "src/components/pages/Main/Footer.tsx"
+      ]
     },
     "ssolv-web": {
       "set": "holdout",
@@ -1646,7 +1747,12 @@
           ]
         }
       ],
-      "notes": "apps/web 아래로 한 겹 들어간 구조이고, public/images/menu 아래 한글 이름 SVG 가 큽니다."
+      "notes": "apps/web 아래로 한 겹 들어간 구조이고, public/images/menu 아래 한글 이름 SVG 가 큽니다.",
+      "alsoFine": [
+        "apps/web/src/app/events/[eventId]/analysis/_components/PieChart/index.tsx",
+        "apps/web/src/app/events/[eventId]/analysis/_utils/index.tsx",
+        "package.json"
+      ]
     },
     "yapp27-web2-fe": {
       "set": "tuning",
@@ -1719,7 +1825,10 @@
           ]
         }
       ],
-      "notes": "상위 크기를 .claude/·.specify/·specs/ 아래 스펙 문서와 셸 스크립트가 차지합니다(25KB 짜리 bash 포함). 코드가 아닌 문서가 근거를 밀어내는지 보는 표본입니다."
+      "notes": "상위 크기를 .claude/·.specify/·specs/ 아래 스펙 문서와 셸 스크립트가 차지합니다(25KB 짜리 bash 포함). 코드가 아닌 문서가 근거를 밀어내는지 보는 표본입니다.",
+      "alsoFine": [
+        "package.json"
+      ]
     },
     "yapp26-web3-fe": {
       "set": "holdout",
@@ -1784,7 +1893,13 @@
           ]
         }
       ],
-      "notes": "*.stories.tsx 와 shared/mock/ 이 섞여 있습니다. 스토리북 파일은 컴포넌트 사용례라 구현 근거로는 약합니다."
+      "notes": "*.stories.tsx 와 shared/mock/ 이 섞여 있습니다. 스토리북 파일은 컴포넌트 사용례라 구현 근거로는 약합니다.",
+      "alsoFine": [
+        "app/(sub)/capsule-detail/_components/responsive-footer/index.tsx",
+        "app/(sub)/capsule-detail/[invite-code]/[id]/letters/_components/stack-layout/index.tsx",
+        "app/(sub)/capsule-detail/_components/write-modal/write-modal.css.ts",
+        "package.json"
+      ]
     },
     "dpm-team1-fe": {
       "set": "tuning",
@@ -1857,7 +1972,13 @@
           ]
         }
       ],
-      "notes": "features/*/assets/ 아래 Lottie json 이 60~76KB 로 소스보다 큽니다. 확장자는 데이터인데 소스 폴더 안에 있습니다."
+      "notes": "features/*/assets/ 아래 Lottie json 이 60~76KB 로 소스보다 큽니다. 확장자는 데이터인데 소스 폴더 안에 있습니다.",
+      "alsoFine": [
+        "src/features/sentence-share/ui/SentenceShareCardDrawer.tsx",
+        "src/shared/ui/tokens.stories.tsx",
+        "src/features/calendar-share/ui/CalendarShareTypeCard.tsx",
+        "package.json"
+      ]
     },
     "dpm-team5-ios": {
       "set": "tuning",
@@ -1936,7 +2057,12 @@
           "shows": []
         }
       ],
-      "notes": "Projects/{Domain,Data,Presentation,DesignSystem} 로 나뉜 모듈 구조입니다. Demo 타깃이 섞여 있습니다."
+      "notes": "Projects/{Domain,Data,Presentation,DesignSystem} 로 나뉜 모듈 구조입니다. Demo 타깃이 섞여 있습니다.",
+      "alsoFine": [
+        "Projects/Presentation/Sources/Calendar/Subviews/PagingTableView.swift",
+        "Projects/Data/Sources/ClientImplements/FirebaseAnalyticsClientImpl.swift",
+        "Projects/Presentation/Sources/FreeRecord/FreeRecordDateSelectionSheet.swift"
+      ]
     },
     "yapp27-app1-ios": {
       "set": "holdout",
@@ -2006,7 +2132,13 @@
           ]
         }
       ],
-      "notes": "경로에 공백이 든 폴더가 있습니다(UserTravel /)."
+      "notes": "경로에 공백이 든 폴더가 있습니다(UserTravel /).",
+      "alsoFine": [
+        "Projects/Features/FollowFeature/Sources/FollowDetailViewController.swift",
+        "Projects/Features/FollowFeature/Sources/Views/Calendar/CalendarView.swift",
+        "Projects/Features/FollowFeature/Sources/Views/Cells/PlaceCell.swift",
+        "Projects/Features/FollowFeature/Sources/Views/MediaInfoView.swift"
+      ]
     },
     "dpm-team5-android": {
       "set": "tuning",
@@ -2070,7 +2202,12 @@
           ]
         }
       ],
-      "notes": "features/feedback/src/main/res/drawable/img_chart.xml 26KB 처럼 확장자가 .xml 인 벡터 에셋이 소스만큼 큽니다."
+      "notes": "features/feedback/src/main/res/drawable/img_chart.xml 26KB 처럼 확장자가 .xml 인 벡터 에셋이 소스만큼 큽니다.",
+      "alsoFine": [
+        "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ReasonScreen.kt",
+        "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/RetrospectionDetailScreen.kt",
+        "build.gradle.kts"
+      ]
     },
     "ndgl-android": {
       "set": "holdout",
@@ -2133,7 +2270,14 @@
           ]
         }
       ],
-      "notes": "app/src/release/generated/baselineProfiles/*.txt 가 2.8MB 씩 두 개 있습니다(생성물). core/ui res/drawable 의 벡터 xml 도 43KB 입니다."
+      "notes": "app/src/release/generated/baselineProfiles/*.txt 가 2.8MB 씩 두 개 있습니다(생성물). core/ui res/drawable 의 벡터 xml 도 43KB 입니다.",
+      "alsoFine": [
+        "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/component/SearchedPlaceBottomSheet.kt",
+        "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/placedetail/PlaceDetailScreen.kt",
+        "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/UpcomingTravelCardSection.kt",
+        "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/AddItineraryViewModel.kt",
+        "build.gradle.kts"
+      ]
     },
     "dpm-team6-android": {
       "set": "tuning",
@@ -2196,7 +2340,13 @@
           ]
         }
       ],
-      "notes": "소스 폴더 안에 AGENTS.md 가 69KB·17KB·16KB 로 흩어져 있고 *_ANALYSIS.md 도 섞여 있습니다. 문서가 소스보다 큰 경우입니다. MockLocationData.kt 13KB 는 이름 그대로 목 데이터입니다."
+      "notes": "소스 폴더 안에 AGENTS.md 가 69KB·17KB·16KB 로 흩어져 있고 *_ANALYSIS.md 도 섞여 있습니다. 문서가 소스보다 큰 경우입니다. MockLocationData.kt 13KB 는 이름 그대로 목 데이터입니다.",
+      "alsoFine": [
+        "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/ui/FeedScreen.kt",
+        "presentation/src/main/java/com/dpm/sixpack/presentation/routes/feed/component/calender/FeedWeeklyCalender.kt",
+        "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/PostDetailViewModel.kt",
+        "build.gradle.kts"
+      ]
     }
   },
   "splitNote": "표본을 튜닝용과 검증용으로 나눕니다. 전부로 점수를 맞추면 그 표본에만 잘 맞는 규칙이 나옵니다. 튜닝용으로 고치고 검증용으로 확인합니다 — 검증용 숫자가 따라 오르지 않으면 과적합입니다. 같은 트리를 쓰는 표본(모노레포)은 한쪽 집합에 몰아 둡니다. 한쪽에서 그 저장소 구조를 이미 봤다면 다른 쪽은 검증이 아닙니다."

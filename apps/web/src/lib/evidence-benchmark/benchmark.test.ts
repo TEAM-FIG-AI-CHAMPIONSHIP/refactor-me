@@ -168,7 +168,8 @@ describe("현재 수집기 성능 (기준선)", () => {
             ` 재현율 ${sample.met}/${sample.total}` +
             ` (${(sample.recall * 100).toFixed(0).padStart(3)}%)` +
             `  낭비 ${sample.wasted.length}/${sample.selectedCount}` +
-            ` (${(sample.wasteRate * 100).toFixed(0).padStart(3)}%)`,
+            ` (${(sample.wasteRate * 100).toFixed(0).padStart(3)}%)` +
+            `  중복 ${sample.redundant.length} 미표시 ${sample.unlabeled.length}`,
         ),
         `    → 재현율 ${(mean(rows.map((r) => r.recall)) * 100).toFixed(1)}%` +
           ` · 낭비율 ${(mean(rows.map((r) => r.wasteRate)) * 100).toFixed(1)}%`,
@@ -184,6 +185,9 @@ describe("현재 수집기 성능 (기준선)", () => {
         ...block("holdout"),
         "",
         `  전체 재현율 ${(result.meanRecall * 100).toFixed(1)}% · 낭비율 ${(result.meanWasteRate * 100).toFixed(1)}%`,
+        `  그중 중복 ${result.samples.reduce((n, s) => n + s.redundant.length, 0)}건` +
+          ` · 미표시 ${result.samples.reduce((n, s) => n + s.unlabeled.length, 0)}건` +
+          ` — 미표시는 쓸모없다는 뜻이 아니라 정답지가 말해 주지 않는다는 뜻입니다`,
         "",
       ].join("\n"),
     );

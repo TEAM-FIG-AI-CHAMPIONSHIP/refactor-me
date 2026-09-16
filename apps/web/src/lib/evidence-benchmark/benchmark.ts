@@ -65,6 +65,17 @@ export type SampleLabels = {
   /** 트리에 적힌 roleId 를 덮어씁니다 — 같은 모노레포를 직무별로 여러 번 재는 데 씁니다. */
   roleId?: string;
   requirements: Requirement[];
+  /**
+   * 요구사항은 아니지만 근거로 뽑혀도 괜찮은 파일.
+   *
+   * 재현율과 낭비율은 서로 다른 종류의 정답을 필요로 합니다. 재현율은 **필요조건**
+   * 목록이면 되지만("이건 반드시 있어야 한다"), 낭비율은 **충분조건** 목록을
+   * 요구합니다("허용되는 것은 이게 전부다"). requirements 는 앞의 것만 씁니다.
+   *
+   * 그래서 여기 적지 않으면 좋은 구현 파일도 낭비로 셉니다. 저장소 전체를 열거할
+   * 수는 없으니, 뽑힐 만한데 요구사항으로 적기엔 필수가 아닌 것만 적습니다.
+   */
+  alsoFine?: string[];
   notes?: string;
 };
 
@@ -83,8 +94,20 @@ export type SampleResult = {
   met: number;
   total: number;
   recall: number;
-  /** 어느 요구사항에도 해당하지 않는 선별 파일 */
+  /** 요구사항을 채우지 못한 선별 파일. redundant + unlabeled 를 합친 것 */
   wasted: string[];
+  /**
+   * 이미 충족된 anyOf 묶음의 형제. 하나면 충분한데 둘을 뽑았다는 뜻이라 **확실한
+   * 낭비**입니다 — 선별기가 고칠 수 있는 몫입니다.
+   */
+  redundant: string[];
+  /**
+   * 어느 요구사항에도 안 적힌 파일. 쓸모없다는 뜻이 **아닙니다.** 정답지는 필요조건
+   * 목록이라(`labels.json` 의 method) "반드시 봐야 할 것"만 적고 "그 밖에 무엇이
+   * 허용되는지"는 적지 않습니다. alsoFine 에 적어 두지 않은 한, 이 자리에 온 파일이
+   * 좋은 근거인지 boilerplate 인지 이 자는 구분하지 못합니다.
+   */
+  unlabeled: string[];
   selectedCount: number;
   wasteRate: number;
   missed: Requirement[];
@@ -135,9 +158,18 @@ export function measureSample(
     );
     if (hit) useful.add(hit.path);
   }
-  const wasted = selected
-    .map((file) => file.path)
-    .filter((path) => !useful.has(path));
+  const inSomeRequirement = new Set(
+    labels.requirements.flatMap((requirement) => requirement.anyOf),
+  );
+  const alsoFine = new Set(labels.alsoFine ?? []);
+  const wasted: string[] = [];
+  const redundant: string[] = [];
+  const unlabeled: string[] = [];
+  for (const file of selected) {
+    if (useful.has(file.path) || alsoFine.has(file.path)) continue;
+    wasted.push(file.path);
+    (inSomeRequirement.has(file.path) ? redundant : unlabeled).push(file.path);
+  }
 
   const selectedByKind = { ...EMPTY_KIND_COUNTS };
   for (const file of selected) selectedByKind[file.kind] += 1;
@@ -151,6 +183,8 @@ export function measureSample(
     recall:
       labels.requirements.length === 0 ? 1 : met / labels.requirements.length,
     wasted,
+    redundant,
+    unlabeled,
     selectedCount: selected.length,
     wasteRate: selected.length === 0 ? 0 : wasted.length / selected.length,
     missed,
