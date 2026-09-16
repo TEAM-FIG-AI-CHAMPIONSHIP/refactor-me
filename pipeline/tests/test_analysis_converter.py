@@ -1,0 +1,263 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from career_compass_pipeline.analysis_converter import convert_to_analysis
+from career_compass_pipeline.analysis_validation import (
+    AnalysisValidationError,
+    validate_analysis,
+)
+from career_compass_pipeline.publishing_gate import check_gate
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+EXPERIENCE_PATH = REPO_ROOT / "data" / "experience.json"
+GOLDEN_PATH = REPO_ROOT / "data" / "fixtures" / "oliveyoung" / "backend.json"
+
+
+@pytest.fixture(scope="module")
+def experience_catalog() -> dict:
+    return json.loads(EXPERIENCE_PATH.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def golden_analysis() -> dict:
+    return json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
+
+
+def _synthetic_areas() -> list[dict]:
+    """근거 3건짜리 합성 Area 2개. quote 검증·경험 연결 테스트에 함께 쓴다."""
+    return [
+        {
+            "id": "test-01",
+            "area_name": "테스트 영역 1",
+            "roles": ["backend"],
+            "evidence": [
+                {
+                    "article_id": "art1",
+                    "title": "제목1 키워드",
+                    "url": "https://example.com/1",
+                    "engineering_focus": "제목1 키워드 관련 상세 설명 텍스트입니다 재고 이벤트 처리",
+                    "roles": ["backend"],
+                },
+                {
+                    "article_id": "art2",
+                    "title": "제목2 키워드",
+                    "url": "https://example.com/2",
+                    "engineering_focus": "제목2 키워드 관련 다른 설명 결제 재시도 로직",
+                    "roles": ["backend"],
+                },
+            ],
+        },
+        {
+            "id": "test-02",
+            "area_name": "테스트 영역 2",
+            "roles": ["backend"],
+            "evidence": [
+                {
+                    "article_id": "art3",
+                    "title": "제목3 키워드",
+                    "url": "https://example.com/3",
+                    "engineering_focus": "제목3 키워드 다룬 모니터링 대시보드 구축",
+                    "roles": ["backend"],
+                },
+            ],
+        },
+    ]
+
+
+def _synthetic_generator_output() -> dict:
+    return {
+        "company": {"slug": "testco", "name": "테스트컴퍼니"},
+        "job": {"slug": "backend", "name": "서버·백엔드"},
+        "suggestions": {
+            "new": [
+                {
+                    "title": "재고 이벤트 파이프라인 만들어보기",
+                    "body": "본문1",
+                    "steps": ["step1"],
+                    "domainId": "test-01",
+                    "coversItemIds": ["async-queue"],
+                    "evidence": [{"article_id": "art1", "quote": "재고 이벤트 처리"}],
+                },
+                {
+                    # quote가 원문(engineering_focus)과 무관 → 근거 검증에서 삭제 → 드롭
+                    "title": "결제 재시도 로직 실험",
+                    "body": "본문2",
+                    "steps": ["step1"],
+                    "domainId": "test-01",
+                    "coversItemIds": ["async-queue"],
+                    "evidence": [{"article_id": "art2", "quote": "말도 안되는 근거 문장입니다"}],
+                },
+                {
+                    # quote는 유효하지만 coversItemIds가 카탈로그에 없음 → 경험 연결에서 드롭
+                    "title": "모니터링 대시보드 구축 실습",
+                    "body": "본문3",
+                    "steps": ["step1"],
+                    "domainId": "test-02",
+                    "coversItemIds": ["존재하지-않는-경험-id"],
+                    "evidence": [{"article_id": "art3", "quote": "모니터링 대시보드 구축"}],
+                },
+            ],
+            "deepen": [],
+        },
+    }
+
+
+class TestSchemaMapping:
+    def test_output_has_same_top_level_keys_as_golden_sample(
+        self, experience_catalog, golden_analysis
+    ):
+        result = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+            min_blog_evidence=0,  # 합성 데이터는 근거가 3건뿐이라 게이트 임계값을 낮춤
+        )
+        assert set(result["analysis"].keys()) == set(golden_analysis.keys())
+
+    def test_new_suggestion_has_same_keys_as_golden_sample(
+        self, experience_catalog, golden_analysis
+    ):
+        result = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+            min_blog_evidence=0,
+        )
+        mapped = result["analysis"]["suggestions"]["new"]
+        assert len(mapped) == 1  # 나머지 둘은 각각 quote/경험 검증에서 드롭됨
+        assert set(mapped[0].keys()) == set(golden_analysis["suggestions"]["new"][0].keys())
+
+    def test_domain_id_gets_dom_prefix(self, experience_catalog):
+        result = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+            min_blog_evidence=0,
+        )
+        assert result["analysis"]["suggestions"]["new"][0]["domainId"] == "dom-test-01"
+
+
+class TestQuoteValidationDropsProposal:
+    def test_ungrounded_quote_drops_the_proposal(self, experience_catalog):
+        result = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+            min_blog_evidence=0,
+        )
+        titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
+        assert "결제 재시도 로직 실험" not in titles
+        dropped_titles = [p["title"] for p in result["dropped_proposals_quote"]]
+        assert "결제 재시도 로직 실험" in dropped_titles
+
+
+class TestExperienceLinkingDropsInvalidIds:
+    def test_unknown_experience_id_drops_the_proposal(self, experience_catalog):
+        result = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+            min_blog_evidence=0,
+        )
+        titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
+        assert "모니터링 대시보드 구축 실습" not in titles
+        dropped_titles = [s["title"] for s in result["dropped_new_experience"]]
+        assert "모니터링 대시보드 구축 실습" in dropped_titles
+
+
+class TestGateDecidesPublish:
+    def test_below_min_blog_evidence_does_not_publish(self, experience_catalog):
+        # 기본 게이트 임계값(blog >= 5)을 그대로 두면 합성 데이터(3건)는 게시되지 않는다.
+        result = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+        )
+        assert result["publish"] is False
+        assert "below_min_blog_evidence" in result["gate"]["reasons"]
+
+    def test_gate_publishes_below_validate_analysis_default_minimums(self, experience_catalog):
+        """게이트·검증 하한 불일치 고정 테스트.
+
+        신규 제안이 1개, 심화 제안이 0개인 조합은 ``validate_analysis``의
+        기본 하한(신규 2, 심화 3)으로는 거부되지만, 게시 여부를 결정하는
+        ``check_gate``는 신규 1개·블로그 근거 충분이면 게시로 판단한다.
+        ``convert_to_analysis``는 이 경우를 게시로 처리해야 한다
+        (analysis_converter 모듈 docstring "게이트·검증 하한 불일치" 참고).
+        """
+        areas = _synthetic_areas()
+        # 게이트의 blog 근거 하한(5)을 넘기기 위해 근거 있는 영역을 추가한다.
+        for i in range(4, 7):
+            areas.append(
+                {
+                    "id": f"test-0{i}",
+                    "area_name": f"테스트 영역 {i}",
+                    "roles": ["backend"],
+                    "evidence": [
+                        {
+                            "article_id": f"art{i}",
+                            "title": f"제목{i} 키워드",
+                            "url": f"https://example.com/{i}",
+                            "engineering_focus": f"제목{i} 키워드에 관한 추가 근거 설명입니다",
+                            "roles": ["backend"],
+                        }
+                    ],
+                }
+            )
+
+        generator_output = _synthetic_generator_output()
+        generator_output["suggestions"]["new"] = generator_output["suggestions"]["new"][:1]
+        generator_output["suggestions"]["deepen"] = []
+
+        result = convert_to_analysis(
+            generator_output,
+            areas,
+            experience_catalog,
+            generated_at="2026-09-16T00:00:00Z",
+            window_from="2025-09-16",
+            window_to="2026-09-16",
+        )
+
+        assert len(result["analysis"]["suggestions"]["new"]) == 1
+        assert len(result["analysis"]["suggestions"]["deepen"]) == 0
+        assert result["validation_errors"] == []
+        assert result["gate"]["publish"] is True
+        assert result["publish"] is True
+
+        # 같은 Analysis를 validate_analysis 기본 하한으로 직접 검증하면 실패한다 —
+        # 이것이 변환기가 min_new_suggestions=0으로 호출하는 이유다.
+        with pytest.raises(AnalysisValidationError):
+            validate_analysis(result["analysis"], experience_catalog)
+
+
+class TestGoldenSampleSmoke:
+    """실제 골든 샘플이 검증·게이트를 그대로 통과하는지 확인 (회귀 방지)."""
+
+    def test_golden_sample_passes_validate_analysis(self, golden_analysis, experience_catalog):
+        validate_analysis(golden_analysis, experience_catalog)  # raise하지 않으면 통과
+
+    def test_golden_sample_passes_gate(self, golden_analysis):
+        result = check_gate(golden_analysis)
+        assert result["publish"] is True
+        assert result["reasons"] == []
