@@ -23,6 +23,12 @@ from dateutil.relativedelta import relativedelta
 sys.path.insert(0, str(Path(__file__).parent))
 from paths import ARTICLES_FILE, COLLECT_REPORT, COMPANIES_FILE, PRIORITY_REPORT
 
+_PIPELINE_DIR = Path(__file__).resolve()
+while _PIPELINE_DIR.name != "pipeline":
+    _PIPELINE_DIR = _PIPELINE_DIR.parent
+sys.path.insert(0, str(_PIPELINE_DIR / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -158,6 +164,7 @@ def collect_kakaopay(session, source, cutoff):
         response = session.get(url, timeout=TIMEOUT)
         if not response.ok:
             break
+        fix_response_encoding(response)
         soup = BeautifulSoup(response.text, "html.parser")
         cards = soup.select("a[href*='/post/']")
         page_new = 0
@@ -195,6 +202,7 @@ def collect_kakaopay(session, source, cutoff):
 def collect_kakaomobility(session, source, cutoff):
     blog_url = source["url"]
     response = session.get(blog_url, timeout=TIMEOUT)
+    fix_response_encoding(response)
     soup = BeautifulSoup(response.text, "html.parser")
     links = []
     for anchor in soup.find_all("a", href=True):
@@ -210,6 +218,7 @@ def collect_kakaomobility(session, source, cutoff):
         time.sleep(DELAY)
         if not html_response.ok:
             continue
+        fix_response_encoding(html_response)
         published = html_published(html_response.text)
         title = html_title(html_response.text)
         if not published:
@@ -254,6 +263,8 @@ def refresh_medium_titles(session, articles, names):
             response = session.get(article["url"], timeout=TIMEOUT)
         except requests.RequestException:
             continue
+        if response.ok:
+            fix_response_encoding(response)
         title = html_title(response.text) if response.ok else ""
         if not title:
             title = title_from_slug(article["url"])

@@ -25,6 +25,12 @@ from dateutil.relativedelta import relativedelta
 
 sys.path.insert(0, str(Path(__file__).parent))
 from paths import ARTICLES_FILE, COLLECT_REPORT, COMPANIES_FILE, WAYBACK_REPORT
+
+_PIPELINE_DIR = Path(__file__).resolve()
+while _PIPELINE_DIR.name != "pipeline":
+    _PIPELINE_DIR = _PIPELINE_DIR.parent
+sys.path.insert(0, str(_PIPELINE_DIR / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
 from url_filters import looks_like_article
 
 HEADERS = {
@@ -250,6 +256,7 @@ def fetch_html(session: requests.Session, url: str, wayback_ts: str | None):
     try:
         response = session.get(url, timeout=TIMEOUT)
         if response.ok and "text/html" in response.headers.get("content-type", ""):
+            fix_response_encoding(response)
             return response.text, "live", None
         live_error = f"HTTP {response.status_code}"
     except requests.RequestException as exc:
@@ -260,6 +267,7 @@ def fetch_html(session: requests.Session, url: str, wayback_ts: str | None):
     try:
         response = session.get(snapshot, timeout=TIMEOUT)
         if response.ok:
+            fix_response_encoding(response)
             return response.text, "wayback", None
         return None, None, f"{live_error}; wayback HTTP {response.status_code}"
     except requests.RequestException as exc:

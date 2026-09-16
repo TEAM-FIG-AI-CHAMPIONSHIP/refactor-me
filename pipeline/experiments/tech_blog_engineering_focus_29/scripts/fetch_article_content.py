@@ -133,6 +133,14 @@ def fetch_via_requests(session, url):
     if not response.ok:
         return None, f"HTTP {response.status_code}"
 
+    # Content-Type 헤더에 charset이 없으면 requests는 RFC 2616 기본값인
+    # ISO-8859-1로 잘못 추측한다(예: oliveyoung.tech, 라인플러스 블로그 등
+    # "Content-Type: text/html"만 있고 charset이 없는 사이트). 실제로는 거의
+    # 항상 UTF-8이라, 헤더에 charset이 없을 때만 바이트 기반 추측
+    # (apparent_encoding)으로 덮어써 mojibake를 막는다.
+    if "charset" not in (response.headers.get("Content-Type") or "").lower():
+        response.encoding = response.apparent_encoding
+
     content = trafilatura.extract(
         response.text, include_comments=False, favor_precision=True
     )
