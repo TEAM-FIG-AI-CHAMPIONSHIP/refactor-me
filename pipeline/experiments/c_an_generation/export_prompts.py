@@ -44,7 +44,11 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS_DIR.parents[2]
 sys.path.insert(0, str(REPO_ROOT / "pipeline" / "src"))
 
-from career_compass_pipeline.c_an_input import InputPack, build_input_packs  # noqa: E402
+from career_compass_pipeline.c_an_input import (  # noqa: E402
+    InputPack,
+    build_input_packs,
+    evidence_matches_role,
+)
 
 MANUAL_DIR = REPO_ROOT / "data" / "work" / "c_an_generation" / "manual_prompts"
 PROMPT_DIR = MANUAL_DIR / "prompts"
@@ -208,11 +212,19 @@ def load_content_cache() -> dict[str, str]:
 
 
 def _pack_payload(pack: InputPack, content_by_id: dict[str, str]) -> dict:
-    """프롬프트 DATA 섹션에 넣을 회사×직무 재료(Area 목록)."""
+    """프롬프트 DATA 섹션에 넣을 회사×직무 재료(Area 목록).
+
+    Area 안의 개별 evidence 도 ``pack["job_slug"]`` 로 한 번 더 거릅니다.
+    ``build_evidence_catalog`` 과 같은 기준이라, 프롬프트에 실린 글만
+    게시 ``evidence[]`` 에 남습니다.
+    """
     areas = []
+    job_slug = pack["job_slug"]
     for area in pack["areas"]:
         evidence = []
         for ev in area.get("evidence") or []:
+            if not evidence_matches_role(ev, job_slug):
+                continue
             entry = {
                 "article_id": ev.get("article_id", ""),
                 "title": ev.get("title", ""),
@@ -222,6 +234,8 @@ def _pack_payload(pack: InputPack, content_by_id: dict[str, str]) -> dict:
             if content:
                 entry["content"] = content
             evidence.append(entry)
+        if not evidence:
+            continue
         areas.append(
             {
                 "id": area.get("id", ""),
