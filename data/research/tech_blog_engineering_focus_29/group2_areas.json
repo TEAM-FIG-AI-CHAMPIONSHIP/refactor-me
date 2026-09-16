@@ -5183,7 +5183,93 @@
             "engineering_focus": "단일 거대 LLM의 비용·지연·환각·보안 한계를 해결하기 위해 LLM·LAM·MoE·SLM·MLM·VLM·LCM·SAM을 작업 특성별로 선택·오케스트레이션하는 Composable AI 아키텍처를 분석한다."
           }
         ],
-        "id": "hancom-01"
+        "id": "hancom-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "PROGRESS.md 기반 멀티세션 코딩 에이전트 하네스 구축",
+              "description": "AGENTS.md에 프로젝트 컨벤션과 안티 패턴을 기록하고, 세션이 끝날 때마다 진행 상황을 PROGRESS.md에 남겨 다음 세션이 이어받는 구조를 직접 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "3e75a1688318a73b",
+                  "quote": "PROGRESS.md, TODO, git 커밋 같은 산출물에 무엇을 했고 다음에 무엇을 할지를 기록해 두면, 컨텍스트를 일종의 장기 기억처럼 쓸 수 있습니다."
+                }
+              ]
+            },
+            {
+              "title": "SLM 기반 Planner-Caller-Generator 경량 에이전트 서비스",
+              "description": "대형 LLM 하나가 계획·호출·생성을 모두 담당하는 대신, 경량 SLM으로 Planner·Caller·Generator 역할을 분리해 직접 만들어본 도메인 API에 적용합니다.",
+              "evidence": [
+                {
+                  "article_id": "032f7c128173bed8",
+                  "quote": "Planner는 사용자 요청을 분석해 사용할 도구와 호출 순서를 계획하고, Caller는 계획에 따라 도구 호출과 파라미터 검증을 수행하며, Generator는 중간 결과를 통합해 최종 응답을 만든다."
+                }
+              ]
+            },
+            {
+              "title": "이중 루프 LLM-as-judge 코드 리뷰 에이전트",
+              "description": "생성 모델이 만든 결과물을 별도 컨텍스트의 심사 모델이 채점하는 이중 루프 구조를 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "3e75a1688318a73b",
+                  "quote": "검토 호출에는 생성 당시의 대화 이력을 넘기지 않고, 결과물과 명세(기준)만 새 컨텍스트에 넣습니다(LLM-as-judge 패턴)."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "AGENTS.md + Pre-commit Hook 파이프라인 재현",
+              "description": "지시 문서만으로는 규칙 준수가 보장되지 않는다는 문제의식에서 출발해, AGENTS.md와 Pre-commit Hook·Custom 검증 스크립트를 실제로 연결해 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "3e75a1688318a73b",
+                  "quote": "AGENTS.md와 자동 검사 장치가 짝을 이룰 때 비로소 에이전트가 스스로 학습하며 개선되는 환경이 완성됩니다."
+                }
+              ]
+            },
+            {
+              "title": "컨텍스트 길이-성능 저하 실험 재현",
+              "description": "Chroma의 컨텍스트 부패 연구를 재현해, 관련 없는 정보 개수를 늘려가며 자신이 사용하는 모델의 응답 정확도가 어떻게 떨어지는지 직접 측정합니다.",
+              "evidence": [
+                {
+                  "article_id": "3e75a1688318a73b",
+                  "quote": "관련 없는 정보가 1개만 추가되어도 성능이 크게 하락하고, 4개 추가 시 급락한다는 것을 발견했습니다."
+                }
+              ]
+            },
+            {
+              "title": "규칙 기반+KoBART 하이브리드 맞춤법 교정기 확장",
+              "description": "규칙 교정, KoBART 모델 교정, 글자 수 기반 검증 필터로 이어지는 하이브리드 파이프라인을 재현하고, Spring Boot API로 서빙하는 백엔드를 직접 구축해 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "45c640f712f9832f",
+                  "quote": "규칙 기반 + 딥러닝 + 검증 필터를 결합한 하이브리드 구조입니다."
+                }
+              ]
+            },
+            {
+              "title": "로컬 SLM + 클라우드 LLM 하이브리드 라우팅 재현",
+              "description": "간단한 요청은 로컬 SLM으로, 복잡한 추론은 클라우드 LLM으로 위임하는 하이브리드 실행 전략을 작은 규모로 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "98555bc43cdad273",
+                  "quote": "간단한 문서 요약이나 내부 데이터 분석은 로컬 SLM(소형 언어 모델)이 처리하고, 고난도 추론이나 대규모 연산은 클라우드 LLM(대형 언어 모델)으로 위임하는 방식으로 구성할 수 있습니다."
+                }
+              ]
+            },
+            {
+              "title": "역할별 특화 모델 오케스트레이션 라우터 구현",
+              "description": "LLM, SLM, VLM 등 역할이 다른 모델들을 하나의 마스터 모델 대신 작업 유형별로 오케스트레이션하는 스케일아웃 구조를 직접 만들어 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "4e3bc98c48f41740",
+                  "quote": "서로 다른 비용·지연·정확도·보안 특성을 가진 모델을 작업에 맞게 오케스트레이션하는 스케일아웃 구조다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "문서 파일 포맷 파싱 엔지니어링",
@@ -5264,7 +5350,83 @@
             "engineering_focus": "바이너리 HWP 본문을 Python에서 추출하기 위해 OLE BodyText/Section 스트림을 zlib로 해제하고 HWPTAG_PARA_* 레코드와 제어문자를 해석해 Document–Section–Para–Control 구조로 복원한다."
           }
         ],
-        "id": "hancom-02"
+        "id": "hancom-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "HWPX 문서를 학습 데이터로 변환하는 Open Data Loader 구축",
+              "description": "HWPX가 XML 기반 구조적 문서라 PDF보다 구조와 텍스트 추출에 유리하다는 점에 착안해, 표와 개체 같은 의미 단위 정보를 함께 추출하는 데이터 로더를 Spring Boot 백엔드로 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "e123ef9a40aa0513",
+                  "quote": "향후에는 단순 텍스트 변환을 넘어 필요한 정보를 의미 단위로 추출하는 Open Data Loader 형태의 도구와 공식 오픈소스, 개발자 지원 채널을 확대해 생태계를 활성화해야 한다는 전략을 제시한다."
+                }
+              ]
+            },
+            {
+              "title": "DOCX Twip/EMU 단위 기반 레이아웃 렌더러 프로토타입",
+              "description": "WordprocessingML이 페이지 정보를 저장하지 않고 렌더링 시점에 결정한다는 설계를 참고해, document.xml의 p-r-t 계층과 sectPr을 읽어 Twip·EMU 단위를 픽셀로 환산하는 간단한 레이아웃 렌더러를 만들어 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "0546b5a16bc12eb8",
+                  "quote": "WordprocessingML도 이와 비슷하게 내용의 순서와 관계만 정의할 뿐, 페이지가 어디서 끊길지는 렌더링 시점에 결정합니다."
+                }
+              ]
+            },
+            {
+              "title": "레거시 DOC 바이너리 → DOCX XML 변환기",
+              "description": "OLE2 기반 DOC의 FIB·Clx 구조에서 텍스트를 추출한 뒤, 이를 DOCX의 document.xml 스키마로 재구성하는 변환기를 직접 만들어 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "a8bca2f32a90f6b1",
+                  "quote": "FIB는 Stream의 시작 위치(offset 0)에 있으므로, 이 위치를 기준으로 텍스트 정보의 위치가 저장된 4바이트 데이터(fcClx)와 텍스트 정보의 바이트 크기가 저장된 4바이트 데이터(lcbClx)를 읽어옵니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "DOC 포맷 Clx 구조 파서 재현",
+              "description": "MS-DOC 공식 명세를 참고해 Clx의 RgPrc와 Pcdt, PlcPcd 구조를 직접 해석하는 C++ 또는 Java 파서를 재현해 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "a8bca2f32a90f6b1",
+                  "quote": "Clx는 Prc 배열과 Pcdt 데이터로 이루어져 있고, Pcdt는 또 Pcd의 배열로 이루어져 있습니다."
+                }
+              ]
+            },
+            {
+              "title": "HWP BodyText 레코드 파서 확장",
+              "description": "olefile로 BodyText/Section 스트림을 읽고 zlib로 압축 해제한 뒤, HWPTAG_PARA_HEADER부터 HWPTAG_PARA_RANGE_TAG까지 여러 레코드를 순회하며 Document→Section→Para→Control 구조로 변환하는 파서를 재현합니다.",
+              "evidence": [
+                {
+                  "article_id": "a5642372abe3d77e",
+                  "quote": "파서는 텍스트 스트림을 순회하며 일반 문자와 인라인·확장 제어문자를 구분하고, 확장 컨트롤을 만나면 ctrl_factory에 등록한 파서로 해당 데이터 영역을 추가 해석한다."
+                }
+              ]
+            },
+            {
+              "title": "HWPX ID 참조 기반 서식 복원 로직 재현",
+              "description": "section.xml의 paraPrIDRef, charPrIDRef가 실제 서식 정의와 분리되어 header.xml의 refList에 있다는 구조를 그대로 재현해, ShapeManager 형태의 폰트·문단 모양 매핑기를 Python 또는 Java로 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "11ca269361b712d7",
+                  "quote": "section.xml의 p에는 paraPrIDRef, run에는 charPrIDRef가 들어 있지만 실제 문단·글자 모양 정의는 Contents/header.xml의 refList에 있다."
+                }
+              ]
+            },
+            {
+              "title": "기존 HWP 오픈소스 라이브러리 비교 실험",
+              "description": "HWPReader, H2Orestart, pyhwp, hwplib 등 기존 도구들이 구조적 정보를 얼마나 보존하는지 동일한 표·개체 포함 문서로 비교 실험합니다.",
+              "evidence": [
+                {
+                  "article_id": "e123ef9a40aa0513",
+                  "quote": "H2Orestart는 ODT로 변환하며 구조를 어느 정도 유지하지만 변환 과정에서 정보가 누락될 수 있다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "AI 협업 개발 도구 및 워크플로 자동화",
@@ -5376,7 +5538,93 @@
             "engineering_focus": "대규모 프론트엔드 저장소의 전체 재빌드·권한·코드베이스 복잡성을 줄이기 위해 Project A에는 Turborepo 병렬 빌드를, Project B에는 멀티레포+pnpm·Nx 하이브리드 구조와 VS Code task·CLI 자동화를 적용했다."
           }
         ],
-        "id": "hancom-03"
+        "id": "hancom-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "@DisplayName 의도 기록형 테스트 스위트 구축",
+              "description": "멀티테넌트 백엔드에서 테넌트 격리 정책을 @DisplayName에 '왜'까지 담아 표현한 방식을 참고해, Spring Boot 프로젝트에 정보 노출 방지 같은 비즈니스 규칙을 테스트 이름에 명시하는 컨벤션을 직접 적용해 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "13cac0bfda0fabc3",
+                  "quote": "정보 노출 방지를 위해 다른 테넌트의 문서는 DOCUMENT_NOT_FOUND로 숨긴다"
+                }
+              ]
+            },
+            {
+              "title": "역 추론 루프로 테스트 맥락 전달력 측정하는 도구",
+              "description": "단일 모델만 쓸 수 있는 상황을 가정해, 작성된 테스트 코드를 AI에게 주고 그 안에 담긴 비즈니스 규칙을 역으로 추론시키는 자동화 스크립트를 만들어 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "13cac0bfda0fabc3",
+                  "quote": "이 테스트가 담고 있는 비즈니스 규칙을 역으로 추론해봐"
+                }
+              ]
+            },
+            {
+              "title": "REST API + MCP 하이브리드 라우팅 게이트웨이",
+              "description": "정형적인 작업은 빠른 REST API로, 맥락 의존적인 작업은 MCP 기반 AI Agent로 분기하는 하이브리드 전략을 Spring Boot 백엔드로 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "655f591fd59c0607",
+                  "quote": "정형적이고 반복적인 작업은 빠르고 예측 가능한 API로 처리하고, 복잡하고 맥락 의존적인 작업은 MCP 기반 AI Agent에 맡기는 하이브리드 전략을 제안한다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "CLAUDE.md 200줄 이하 규칙과 JIT 전략 재현",
+              "description": "andrej-karpathy-skills처럼 65줄짜리 CLAUDE.md를 직접 작성해보고, 실제 프로젝트에 적용해 Context Rot 여부를 비교 실험합니다.",
+              "evidence": [
+                {
+                  "article_id": "3f8f44af05c1b53e",
+                  "quote": "목표는 200줄 이하"
+                }
+              ]
+            },
+            {
+              "title": "Write/Select/Compress/Isolate 컨텍스트 엔지니어링 실습",
+              "description": "컨텍스트 엔지니어링의 네 가지 전략인 Write, Select, Compress, Isolate를 각각 작은 예제로 구현해 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "3f8f44af05c1b53e",
+                  "quote": "서브 에이전트로부터 깔끔하게 정제된 1,000~2,000 토큰 요약본을 메인에 전달하면, 메인 컨텍스트를 항상 쾌적하게 유지할 수 있습니다."
+                }
+              ]
+            },
+            {
+              "title": "Kubernetes Probe 3종 재현 및 시간 옵션 튜닝",
+              "description": "Spring Boot 애플리케이션에 Liveness, Readiness, Startup Probe를 각각 구현해, 기동 시간이 긴 상황에서 불필요한 재시작이 발생하는지 재현해봅니다.",
+              "evidence": [
+                {
+                  "article_id": "e034befbc932252a",
+                  "quote": "Startup Probe는 JVM이나 Spring Boot처럼 기동 시간이 긴 애플리케이션이 준비되기 전에 Liveness가 실패해 불필요하게 재시작되는 문제를 막는다."
+                }
+              ]
+            },
+            {
+              "title": "요구사항 문서 기반 테스트 케이스 자동 생성기 구현",
+              "description": "요구사항 문서를 입력받아 표준 템플릿에 맞춘 테스트 케이스 초안을 생성하는 도구를 만들어 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "c681b3402aa80e75",
+                  "quote": "AI 결과는 완성본이 아니라 QA 엔지니어가 검증·보완해야 할 초안으로 본다."
+                }
+              ]
+            },
+            {
+              "title": "Turborepo vs Nx 모노레포 빌드 전략 비교 재현",
+              "description": "pnpm workspace만 사용하는 모노레포에서 발생하는 불필요한 전체 빌드 문제를 재현하고, Turborepo의 task pipeline과 병렬 빌드를 도입해 CI/CD 시간이 얼마나 줄어드는지 직접 측정합니다.",
+              "evidence": [
+                {
+                  "article_id": "e41a5c61b70db940",
+                  "quote": "Turborepo를 도입했다. task pipeline과 병렬 빌드로 CI/CD 시간을 줄였지만"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 3,
@@ -5576,7 +5824,93 @@
             "engineering_focus": "웹 상점의 낮은 전환과 글로벌 결제 마찰을 줄이기 위해 Hive 계정으로 커뮤니티·웹 상점·PG 결제를 연결하고 PortOne·Xsolla 및 애널리틱스로 활동·결제 데이터를 통합하는 매출 흐름을 설계한다."
           }
         ],
-        "id": "com2us-01"
+        "id": "com2us-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "테스트/QA 트래픽 자동 제외 필터링 서비스",
+              "description": "Spring Boot 기반으로 서버 ID·앱 ID를 등록·관리하는 필터 서비스를 만들어, 이벤트가 집계 파이프라인에 들어가기 전에 QA 서버나 테스트 앱에서 발생한 로그인·구매 이벤트를 자동으로 걸러내는 프로젝트다.",
+              "evidence": [
+                {
+                  "article_id": "4e09807a4a6b1e5e",
+                  "quote": "서버 ID나 앱 ID를 제외 조건으로 등록해 해당 환경의 이벤트를 차트·리텐션·퍼널·대시보드 전체에서 일괄 제외한다."
+                }
+              ]
+            },
+            {
+              "title": "이벤트 조합형 커스텀 메트릭 빌더",
+              "description": "사업·마케팅 담당자가 SQL 없이 이벤트와 속성, 집계 방식을 UI에서 조합해 KPI를 정의하고 저장할 수 있는 메트릭 관리 도구를 Spring Boot와 웹 프론트로 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "33f762a7b6fa5325",
+                  "quote": "이벤트, 속성, COUNT·COUNT DISTINCT·SUM·AVG 등의 집계 방식과 수식을 조합한 커스텀 메트릭으로 정의한다."
+                }
+              ]
+            },
+            {
+              "title": "분석 요청 중간표현(IR) 변환 파서",
+              "description": "자연어 또는 폼 형태의 분석 요청을 이벤트·차원·필터·기간 조건으로 이루어진 공통 중간 표현으로 먼저 정규화한 뒤, 이를 다시 SQL로 변환하는 백엔드 모듈을 설계한다.",
+              "evidence": [
+                {
+                  "article_id": "fd5b6e8bdb688fa0",
+                  "quote": "사용자 요청을 바로 SQL 문자열로 만들지 않고 먼저 공통 중간 표현으로 정규화한다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "ETL→ELT 전환 파이프라인 재현",
+              "description": "Hive SDK에서 Fluentd, Pub/Sub, Dataflow를 거쳐 BigQuery까지 이어지는 파이프라인을 축소판으로 재현해본다.",
+              "evidence": [
+                {
+                  "article_id": "f71d3d99d159d7a4",
+                  "quote": "Hive SDK→Fluentd→Google Cloud Pub/Sub→Dataflow→BigQuery로 적재하고, BigQuery에는 시간 기준 파티셔닝과 앱·이벤트 기준 클러스터링을 적용했다."
+                }
+              ]
+            },
+            {
+              "title": "BigQuery 스캔 비용 절감 및 입력 안전성 실험",
+              "description": "기간 조건과 필요 컬럼만 선택하는 쿼리와 전체 스캔 쿼리의 비용 차이를 직접 측정하고, 메타데이터에 등록된 필드만 SQL에 허용하는 화이트리스트 검증 로직을 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "fd5b6e8bdb688fa0",
+                  "quote": "기간 조건과 필요 컬럼만 사용해 BigQuery 스캔 비용을 줄이고, 메타데이터에 등록된 필드만 SQL에 허용해 입력 안전성을 높인다."
+                }
+              ]
+            },
+            {
+              "title": "단계별 퍼널 전환율 계산 엔진 재현",
+              "description": "콘텐츠 수락·대기·완료·실패·취소 이벤트를 정의하고, 수락부터 완료까지 단계를 연결해 단계별 전환율과 이탈률을 계산하는 퍼널 분석 엔진을 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "036415c61ef55976",
+                  "quote": "수락→진입→시작→완료 같은 단계를 연결해 단계별 전환율과 이탈률을 확인하고"
+                }
+              ]
+            },
+            {
+              "title": "MMP 연동 기반 차원별 마케팅 성과 세분화 분석",
+              "description": "국가·마켓·OS·앱 버전 등 차원으로 지표를 세분화하고, MMP에서 받은 유입 매체·캠페인 정보를 게임 내 행동 데이터와 결합해 그룹별 구매 전환 편차를 찾아내는 분석 파이프라인을 재현해본다.",
+              "evidence": [
+                {
+                  "article_id": "e02e9e3269c5dc5b",
+                  "quote": "MMP를 연동하면 유입 매체·캠페인 정보와 게임 내 행동도 같은 분석에 결합할 수 있다."
+                }
+              ]
+            },
+            {
+              "title": "제외 유저 대량 등록·자동 필터링 시스템",
+              "description": "유저 ID나 디바이스 ID를 파일 업로드로 일괄 등록하고, 이벤트 자체는 계속 수집하되 분석 지표에서만 자동으로 제외하는 필터링 로직을 Spring Boot로 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "59d757d7ca8deafa",
+                  "quote": "제외 계정이 많으면 파일 업로드를 통해 일괄 등록할 수 있다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "백엔드 인프라·시스템 엔지니어링",
@@ -5722,7 +6056,93 @@
             "engineering_focus": "PHP의 Zend Memory Manager가 emalloc/efree 경로에서 3KB 미만 small, 2MB 이하 large, 그 이상 huge 할당을 zend_mm_heap 구조체와 30개 bin의 free_slot 링크드 리스트로 관리하는 방식을 소스코드와 GDB 디버깅으로 검증함."
           }
         ],
-        "id": "com2us-02"
+        "id": "com2us-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "connect() 후킹 기반 클라이언트 사이드 로드밸런서 프로젝트",
+              "description": "Cilium이 IPTables DNAT 대신 cgroup/connect 후킹으로 서비스 IP를 백엔드 IP로 바꿔치기하는 Socket-Based Loadbalancing 개념을 참고해, Spring Boot 마이크로서비스 환경에서 클라이언트 요청 시점에 서비스 디스커버리 결과로 목적지를 교체하는 경량 클라이언트 사이드 로드밸런서를 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "b4a93d7c6d88747f",
+                  "quote": "cgroup에 붙은 eBPF가 이 connect() 시스템콜을 가로챈다."
+                }
+              ]
+            },
+            {
+              "title": "XDP_TX 기반 미니 L4 로드밸런서와 NGINX 성능 비교 프로젝트",
+              "description": "veth 페어 환경에서 직접 XDP 프로그램을 작성해 XDP_TX 액션으로 패킷을 Link Layer에서 즉시 재주입하는 로드밸런서를 만들어보고, 동일 조건에서 Spring Boot 백엔드 앞단에 붙인 NGINX L4/L7 리버스 프록시와 레이턴시·CPU 사용량을 비교 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "43f935f515169ac2",
+                  "quote": "XDP_TX 액션 값을 이용해 패킷을 Link Layer에서 처리한다"
+                }
+              ]
+            },
+            {
+              "title": "InnoDB Cluster 자동 Failover 대응 Spring Boot 애플리케이션 구축",
+              "description": "MySQL InnoDB Cluster의 Group Replication 기반 자동 Primary 승격 구조를 참고해, MySQL Router를 앞단에 둔 Spring Boot 애플리케이션을 구성하고 Primary 노드를 강제로 종료시켰을 때 커넥션 풀(HikariCP)이 새로운 Primary로 재접속하는 과정을 관찰·튜닝하는 프로젝트다.",
+              "evidence": [
+                {
+                  "article_id": "9878fe2fa32e4bb5",
+                  "quote": "Primary 노드에 장애가 발생하면 클러스터는 가용한 Secondary 노드 가운데 하나를 새로운 Primary로 자동 승격한다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "kind 클러스터에서 Cilium eBPF 데이터패스 재현 실습",
+              "description": "kind로 로컬 쿠버네티스 클러스터를 만들고 Cilium을 CNI로 설치해, IP가 아닌 Identity 기반으로 정책이 평가되는 구조를 직접 관찰한다.",
+              "evidence": [
+                {
+                  "article_id": "b4a93d7c6d88747f",
+                  "quote": "Cilium은 이 문제를 IP 대신 Identity라는 개념으로 풀어낸다."
+                }
+              ]
+            },
+            {
+              "title": "리눅스 커널 소스코드로 epoll 내부 구조 추적하기",
+              "description": "리눅스 커널 소스코드에서 epoll_create, epoll_ctl, epoll_wait의 구현부를 직접 따라가며 struct eventpoll과 rdllist, rbr 필드가 어떻게 동작하는지 학습한다.",
+              "evidence": [
+                {
+                  "article_id": "9262c468219ec336",
+                  "quote": "epoll_create는 struct eventpoll 구조체 하나를 할당하고 이를 파일로 관리한다는 것이 핵심이다."
+                }
+              ]
+            },
+            {
+              "title": "PHP-FPM scoreboard 경쟁 상태 버그 재현 및 패치 실습",
+              "description": "PHP 8.4.7에서 보고된 fpm_get_status() 세그폴트 버그를 로컬 PHP 소스 빌드 환경에서 재현하고, 부모/자식 프로세스 간 scoreboard의 request_stage 필드 초기화 타이밍 문제를 직접 확인한다.",
+              "evidence": [
+                {
+                  "article_id": "a70cc7ccdbca6460",
+                  "quote": "이는 기본적으로 부모 프로세스와 자식 프로세스 간의 경쟁 상태에서 문제가 발생한 것이다."
+                }
+              ]
+            },
+            {
+              "title": "Zend Memory Manager emalloc/efree 경로 GDB 분석 실습",
+              "description": "PHP 확장 모듈을 직접 빌드해 small/large/huge 세 가지 할당 구간의 처리 경로를 GDB로 추적하고, free_slot과 chunk의 free_map이 실제로 어떻게 갱신되는지 확인한다.",
+              "evidence": [
+                {
+                  "article_id": "679ba343145c495d",
+                  "quote": "3KB 미만의 작은(small) 할당, 2MB 이하의 큰(large) 할당, 2MB 이상의 거대(huge) 할당으로 나눌 수 있다."
+                }
+              ]
+            },
+            {
+              "title": "COTURN 기반 WebRTC TURN/STUN 서버 구축 및 Trickle ICE 검증",
+              "description": "Docker로 Coturn을 배포하고 relay 포트 범위와 external-ip 설정을 방화벽 정책과 맞춘 뒤, Symmetric NAT를 시뮬레이션한 네트워크 환경에서 relay candidate가 실제로 생성되고 연결까지 성공하는지 Trickle ICE 테스트로 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "942444a9289494c7",
+                  "quote": "STUN은 가능성을 높이고, TURN은 실패를 막는다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "행사·커뮤니티 소개성 콘텐츠",
@@ -5798,7 +6218,11 @@
             "engineering_focus": "특정 기술적 구현 사례보다는 Tableau DataFest 2025에서 컴투스 데이터전략기획팀이 발표한 AI 시대 데이터 분석 방향과 유저 데이터 활용 사례를 소개하는 참관기임."
           }
         ],
-        "id": "com2us-03"
+        "id": "com2us-03",
+        "proposals": {
+          "new": [],
+          "deep_dive": []
+        }
       }
     ],
     "unassigned_count": 2,

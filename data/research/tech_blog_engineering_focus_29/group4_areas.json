@@ -105,7 +105,83 @@
             "engineering_focus": "복잡한 금융 정보를 단순히 LLM에 통째로 입력하는 방식으로는 기업 분석이 어려운 문제를 해결하기 위해, 텍스트·수치·피처엔지니어링 데이터를 통합 활용하는 기업 분석 에이전트(GanphA)를 기반으로 Forecaster·Analyst·Decision-Maker·Journalist 역할의 멀티 에이전트 파이프라인을 구성해 매일 자동으로 주가 전망 점수와 해설 리포트를 생성하는 솔루션(EXAONE BI)을 구축"
           }
         ],
-        "id": "lg-ai-research-01"
+        "id": "lg-ai-research-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "결측치에 강건한 정형 데이터 예측 모델 개발",
+              "description": "실제 서비스 환경에서 흔히 발생하는 결측치 문제를 처음부터 고려해 합성 데이터로 사전학습된 정형 데이터 예측 모델을 만들어보는 프로젝트입니다. 인과 그래프 기반으로 결측 패턴을 인위적으로 주입한 합성 표 데이터셋을 직접 구성한다.",
+              "evidence": [
+                {
+                  "article_id": "fd2d00a4481851e1",
+                  "quote": "결측치가 포함된 상황을 함께 학습시켰기 때문에"
+                }
+              ]
+            },
+            {
+              "title": "다중 에이전트 기반 자동 리포트 생성 파이프라인",
+              "description": "하나의 거대 모델에 모든 정보를 몰아넣는 대신, 역할을 나눈 여러 에이전트가 협업해 분석 리포트를 완성하는 구조를 직접 설계·구현해 보는 프로젝트입니다.",
+              "evidence": [
+                {
+                  "article_id": "29796be1ccf980c8",
+                  "quote": "AI Economist는 뉴스, 기업 공시, 거시 지표 등 외부 데이터를 폭넓게 수집하고"
+                }
+              ]
+            },
+            {
+              "title": "결측 모달리티에 강건한 멀티모달 예측 서비스",
+              "description": "여러 종류의 입력 데이터 중 일부가 누락된 상황에서도 안정적으로 동작하는 예측 API를 만들어보는 프로젝트입니다.",
+              "evidence": [
+                {
+                  "article_id": "0291d102b8166554",
+                  "quote": "결측된 모달리티가 있어도 신뢰할 수 있는 예측을 제공하는 멀티모달 통합 프레임워크"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "CAST 어텐션 구조 재현 학습",
+              "description": "정형 데이터 파운데이션 모델에 적용된 특성축·항목축 교차 어텐션 구조를 직접 코드로 구현하며 이해도를 높이는 방향입니다.",
+              "evidence": [
+                {
+                  "article_id": "fd2d00a4481851e1",
+                  "quote": "셀(cell) 단위의 표현을 전체 네트워크에서 유지함과 동시에"
+                }
+              ]
+            },
+            {
+              "title": "VinQA의 Visual Source F1 평가지표 재현",
+              "description": "멀티모달 문서 QA에서 답변에 인용된 시각 요소의 정확도를 측정하는 평가지표를 직접 설계·구현해 보는 학습 방향입니다.",
+              "evidence": [
+                {
+                  "article_id": "122c92d856a123eb",
+                  "quote": "시각 요소 인용 정확도를 직접 측정하는 Visual Source F1"
+                }
+              ]
+            },
+            {
+              "title": "AGAPO 강화학습 알고리즘 미니 구현",
+              "description": "모든 응답이 오답인 샘플을 버리지 않고 학습 신호로 활용하는 비대칭 샘플링 방식의 강화학습 알고리즘을 간단한 문제에 직접 적용해 보는 심화 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "1cf4e103826407b0",
+                  "quote": "모두 오답인 샘플 그룹을 버리지 않고"
+                }
+              ]
+            },
+            {
+              "title": "SuperBPE 토크나이저 직접 구현",
+              "description": "자주 등장하는 단어 조합을 하나의 토큰으로 묶어 처리 효율을 높이는 SuperBPE 방식의 토크나이저를 작은 코퍼스로 직접 구현해 보는 프로젝트입니다.",
+              "evidence": [
+                {
+                  "article_id": "11abd1ab5b0c3359",
+                  "quote": "자주 등장하는 단어 조합을 하나의 토큰으로 묶는 SuperBPE 전략을 채택했습니다"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "도메인 특화 예측 모델링",
@@ -213,7 +289,83 @@
             "engineering_focus": "대규모 로봇 군집을 활용한 산업 자동화 레이아웃·제어 전략 검증에 기존 시뮬레이션 플랫폼이 수 주~수개월의 복잡한 설정 시간을 요구하는 문제를 해결하기 위해, 규칙 기반 로직·MAPPO/QMIX 등 다중 에이전트 강화학습 정책·EXAONE 기반 LLM 플래너를 모두 지원하는 빠른 프로토타이핑 시뮬레이션 플랫폼(RAPID)을 개발"
           }
         ],
-        "id": "lg-ai-research-03"
+        "id": "lg-ai-research-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "임베딩 유사도 기반 노이즈 라벨 탐지 파이프라인",
+              "description": "자동 라벨링된 데이터에 섞여 있는 오라벨을 찾아내는 시스템을 직접 구현하는 프로젝트입니다. 이미지 인코더로 시각적 특징 임베딩을 추출한 뒤, 인접 샘플과의 유사도를 비교해 주변 샘플과 특징은 비슷한데 라벨만 다른 경우를 자동으로 걸러내는 로직을 만들어봅니다.",
+              "evidence": [
+                {
+                  "article_id": "d9e90089a591356e",
+                  "quote": "시각적 특징은 주변 샘플과 거의 동일함에도 불구하고 이들과 다른 라벨이 부여된 샘플을 Noisy Label 샘플로 명확히 식별해 냅니다"
+                }
+              ]
+            },
+            {
+              "title": "에이전트 실행 로그를 그래프로 시각화하는 디버깅 도구",
+              "description": "LLM 기반 에이전트의 실행 과정을 블랙박스로 두지 않고 사람이 이해할 수 있게 만드는 디버깅 인터페이스를 Spring Boot 백엔드로 구축하는 프로젝트입니다.",
+              "evidence": [
+                {
+                  "article_id": "aa1cedacf540772a",
+                  "quote": "에이전트·태스크·도구·데이터 흐름을 하나의 그래프 구조로 재구성했다는 점입니다"
+                }
+              ]
+            },
+            {
+              "title": "전문가 피드백 기반 이상 탐지 재학습 루프",
+              "description": "AI가 이상으로 판단한 근거를 자연어로 설명하고, 사람의 피드백을 받아 점진적으로 모델을 개선하는 시스템을 만들어보는 프로젝트입니다.",
+              "evidence": [
+                {
+                  "article_id": "0beaff7410ed7e06",
+                  "quote": "전문가가 자연어로 규칙을 직접 명시할 수 있는 방식을 도입했습니다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Monte Carlo Dropout 기반 불확실성 추정 재현",
+              "description": "단순히 확률 값이 낮은 샘플만 수집하던 방식의 한계를 이해하고, MC Dropout을 이용해 예측 불확실성을 수학적으로 분해하는 기법을 직접 구현해보는 심화 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "d9e90089a591356e",
+                  "quote": "Monte Carlo Dropout(MC Dropout) 기술을 기반으로, 그림 3과 같이 불확실성을 수학적으로 분해하여 추출합니다"
+                }
+              ]
+            },
+            {
+              "title": "Action 단위 실행 경로 레드티밍 재현",
+              "description": "에이전트의 최종 답변만 안전한지 검사하는 것이 아니라, Memory 접근·Tool 호출·LLM App 실행 등 실행 경로 전체를 Action 단위로 쪼개 취약점을 찾는 방식을 소규모로 재현해보는 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "aa1cedacf540772a",
+                  "quote": "에이전트의 실행 과정을 시간 순서대로 분해하고, 모든 구성 요소를 Action 단위로 재구성합니다"
+                }
+              ]
+            },
+            {
+              "title": "PA-SFT + Reward 기반 이상 탐지 Reasoning 학습 재현",
+              "description": "이상 탐지 모델이 단순 분류를 넘어 '어디가 다른가', '왜 그렇게 판단했는가'를 설명하도록 학습시키는 두 단계 전략을 이해하고 축소된 형태로 재현해보는 방향입니다.",
+              "evidence": [
+                {
+                  "article_id": "0beaff7410ed7e06",
+                  "quote": "Consistency Reward: 생성된 답변이 정해진 형식을 준수하였는지"
+                }
+              ]
+            },
+            {
+              "title": "PettingZoo 표준 인터페이스 기반 다중 로봇 시뮬레이션 실습",
+              "description": "산업 자동화 시뮬레이션에서 레이아웃과 제어 전략을 분리해 관리하는 설계 철학을 이해하고, PettingZoo API를 준수하는 간단한 다중 로봇 환경을 직접 구축해보는 심화 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "5b03d6e5cf04f745",
+                  "quote": "PettingZoo API 준수를 통한 표준화된 인터페이스"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "LLM 알고리즘 및 서빙 인프라 연구",
@@ -286,7 +438,83 @@
             "engineering_focus": "LLM 서비스 특유의 불균일한 자원 소비로 인해 전통적인 요청/자원 지표 기반 오토스케일링이 어려운 문제를 해결하기 위해, 트래픽 감소 시간대의 유휴 Inference GPU를 Docker 이미지·스텝 기반 Argo Workflows 파이프라인으로 학습·추론 작업에 Best-effort 방식으로 재할당하는 GPU Job 스케줄링 시스템을 구축"
           }
         ],
-        "id": "lg-ai-research-04"
+        "id": "lg-ai-research-04",
+        "proposals": {
+          "new": [
+            {
+              "title": "SQL 오답 노트 기반 자가 교정 챗봇",
+              "description": "경량 언어 모델이 생성한 SQL이 실행에 실패했을 때, 오류 메시지와 정답 쿼리를 근거로 모델 스스로 문제 지점을 진단하고 교정 방향을 제시하는 오답 노트를 만들도록 하는 파이프라인을 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "2780c8e7b47d60f7",
+                  "quote": "모델이 스스로의 실수를 진단·설명하도록 유도함으로써, 오류 분석 과정 자체를 고도화된 추론(Reasoning) 데이터셋으로 치환한 것입니다"
+                }
+              ]
+            },
+            {
+              "title": "문장 구간 단위 리뷰 주제 분류 서비스",
+              "description": "상품 리뷰나 설문 데이터를 문서 전체가 아니라 문장 구간(Segment) 단위로 잘라 주제를 할당하는 서비스를 구현하는 프로젝트입니다.",
+              "evidence": [
+                {
+                  "article_id": "eab1d44e332af55f",
+                  "quote": "주제를 문서 전체가 아니라 세그먼트(Segment) — 하나의 일관된 생각을 담은 짧은 텍스트 구간(문장 또는 절) — 에 할당하는 방식을 제안"
+                }
+              ]
+            },
+            {
+              "title": "vLLM 메트릭 기반 LLM 서비스 오토스케일링 시뮬레이터",
+              "description": "CPU·메모리 사용률 같은 전통적인 지표 대신 vLLM의 실시간 처리량과 큐(Queue) 상태를 오토스케일링 지표로 활용하는 시스템을 소규모로 구현해보는 프로젝트입니다.",
+              "evidence": [
+                {
+                  "article_id": "e3b14a608bf8ed0a",
+                  "quote": "vLLM에서 제공하는 내부 메트릭을 오토 스케일링 지표로 활용했습니다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "ReSQL 폐쇄 루프 3단계 재현",
+              "description": "오류 추론 데이터 생성, LoRA 기반 자기 개선 학습, 검색 기반 추론(RAG)으로 이어지는 ReSQL의 3단계 폐쇄 루프를 소규모 Text-to-SQL 데이터셋으로 직접 재현해보는 심화 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "2780c8e7b47d60f7",
+                  "quote": "과거의 오류-추론 사례 저장소에서 현재 에러와 가장 유사한 상위 3개 사례를 찾아 Few-Shot 예시로 활용합니다"
+                }
+              ]
+            },
+            {
+              "title": "세그먼트 침입 과제(Segment Intrusion) 직접 설계",
+              "description": "같은 주제로 묶인 세그먼트 사이에 관련 없는 침입자 세그먼트를 몰래 끼워 넣고 이를 찾아내게 하는 평가 방식을 직접 구현해보는 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "eab1d44e332af55f",
+                  "quote": "같은 주제로 묶인 여러 세그먼트 사이에 관련 없는 '침입자' 세그먼트를 몰래 끼워 넣고, 사람(또는 LLM)이 그 침입자를 찾아내게 하는 방식입니다"
+                }
+              ]
+            },
+            {
+              "title": "Cluster-Aware Upcycling 초기화 기법 재현",
+              "description": "Dense 모델의 FFN Activation을 Spherical K-Means로 클러스터링한 뒤, 이를 기반으로 MoE의 각 Expert와 Router를 초기화하는 방식을 축소된 모델로 재현해보는 심화 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "74edea99cbcc4d77",
+                  "quote": "Cosine Similarity 기반의 Spherical K-means Clustering을 통해 추출된 Activation들을 정해진 개수의 Cluster로 나눕니다"
+                }
+              ]
+            },
+            {
+              "title": "Argo Workflows 기반 GPU Job 파이프라인 구축",
+              "description": "Docker 이미지 단위로 작업을 정의하고, 파라미터만 바꿔 동일한 이미지를 재사용하는 범용 GPU 작업 파이프라인을 직접 만들어보는 실습입니다.",
+              "evidence": [
+                {
+                  "article_id": "e3b14a608bf8ed0a",
+                  "quote": "모든 작업은 Docker 이미지 단위로 정의하도록 했습니다"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 1,
@@ -2253,7 +2481,83 @@
             "engineering_focus": "판교 데이터센터 화재 경험을 바탕으로 Multi-AZ 다중화 아키텍처와 업무 등급별 RTO/RPO에 맞춘 4가지 DR 유형(Active-Active/Warm Standby/Pilot Light/Backup&Restore) 선택 가이드 제시"
           }
         ],
-        "id": "kakao-cloud-01"
+        "id": "kakao-cloud-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "EOS 자산 스캐너 + 보안부채 대시보드",
+              "description": "사내 서버·미들웨어의 OS·솔루션 버전을 수집해 지원종료(EOS) 여부를 판별하고, 패치 지연 기간을 '보안부채' 점수로 환산해 대시보드로 보여주는 도구를 만든다. Spring Boot로 자산 목록을 관리하는 API 서버를 구축하고, 배치 잡으로 각 자산의 EOL 날짜를 외부 DB와 대조해 위험도를 갱신한다. 온프레미스 환경에서 업데이트 누락이 실제 침해로 이어진 사례를 재현하는 시나리오 테스트를 포함한다.",
+              "evidence": [
+                {
+                  "article_id": "8b425043bca7ac71",
+                  "quote": "EOS 제품이 여전히 폭 넓게 쓰이고 있습니다"
+                }
+              ]
+            },
+            {
+              "title": "Terraform 3-Layer 아키텍처로 IaC 배포 파이프라인 구축",
+              "description": "인프라를 네트워크/컴퓨트/애플리케이션 3개 레이어로 나눠 Terraform 모듈을 설계하고, 레이어별로 독립 배포·롤백이 가능한 CI 파이프라인을 구현한다. Spring Boot 기반 샘플 서비스를 실제 배포 대상으로 삼아 Terraform apply만으로 서버·네트워크가 구성되는 과정을 검증한다. 레이어 간 의존성을 상태 파일(state)로 분리해 관리하는 구조를 실습한다.",
+              "evidence": [
+                {
+                  "article_id": "29e7c589b99017a3",
+                  "quote": "3-Layer Terraform 아키텍처"
+                }
+              ]
+            },
+            {
+              "title": "업무 등급별 DR 전략 선택 도구",
+              "description": "기관·서비스의 업무 중요도 등급을 입력하면 그에 맞는 RTO/RPO 목표와 DR 방식을 추천해주는 웹 도구를 Spring Boot로 개발한다. Active-Active, Warm Standby, Pilot Light, Backup & Restore 각 방식의 비용과 복구 속도를 비교표로 제공하고, 간단한 시뮬레이션으로 장애 발생 시 복구 소요 시간을 계산해준다.",
+              "evidence": [
+                {
+                  "article_id": "22ff94326813fcaa",
+                  "quote": "4가지 DR 유형(Active-Active, Warm Standby, Pilot Light, Backup & Restore)"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "K-PaaS Lite 로컬 배포 재현 실습",
+              "description": "K-PaaS Lite 오픈소스를 로컬 환경에 직접 설치해 IaC 기반 자동 배포 과정을 재현해본다. Terraform Provider와 Kubespray를 결합한 자동화 파이프라인 구조를 그대로 따라가며 각 단계에서 생성되는 리소스를 확인하고, 동일 구성을 클라우드 환경으로 옮겼을 때 달라지는 점을 정리한다.",
+              "evidence": [
+                {
+                  "article_id": "29e7c589b99017a3",
+                  "quote": "로컬 설치를 자동화 및 IaaS 환경의 IaC 기반 배포를 제공"
+                }
+              ]
+            },
+            {
+              "title": "간단한 Terraform Provider 직접 구현",
+              "description": "가상의 리소스(예: 사설 API 서버)를 대상으로 최소 기능의 Terraform Provider를 직접 만들어본다. 클라우드 리소스를 코드로 정의·생성·삭제하는 흐름을 Provider SDK 수준에서 이해하고, 상태 관리와 CRUD 동작을 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "15aabeca747fd4fe",
+                  "quote": "테라폼이 특정 클라우드 서비스의 인프라를 생성하고 관리할 수 있도록 해주는 전용 연결 도구"
+                }
+              ]
+            },
+            {
+              "title": "제로 트러스트 원칙 기반 API 접근제어 구현",
+              "description": "Spring Security를 활용해 모든 요청을 기본적으로 신뢰하지 않고 매 요청마다 인증·인가를 검증하는 구조를 구현한다. 사용자·디바이스별로 접근 정책을 다르게 적용하고, 트래픽을 실시간 모니터링해 이상 접근을 탐지하는 로직을 추가로 붙여본다.",
+              "evidence": [
+                {
+                  "article_id": "036e4157e7a42121",
+                  "quote": "모든 접근을 신뢰하지 않고 검증한다는 원칙에 기반한 보안 전략인"
+                }
+              ]
+            },
+            {
+              "title": "프롬프트 인젝션 탐지 필터 구현",
+              "description": "AI 에이전트에 전달되는 사용자 입력에서 민감정보 추출을 유도하는 악의적 지시 패턴을 탐지하는 필터를 Spring Boot API로 구현한다. 알려진 인젝션 패턴 데이터셋으로 룰 기반 1차 필터를 만들고, 오탐/미탐 사례를 수집해 정책을 개선하는 과정을 반복한다.",
+              "evidence": [
+                {
+                  "article_id": "036e4157e7a42121",
+                  "quote": "악의적인 지시가 AI 모델에 주입돼 의도하지 않은 행동을 하게 만드는 공격입니다"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "클라우드 인프라 비용·성능 최적화",
@@ -2406,7 +2710,83 @@
             "engineering_focus": "GPU 인프라 도입의 초기비용·유연성 문제를 해결하기 위해 온프레미스 대비 TCO 효율을 33% 개선한 하이브리드 GPUaaS(고객 소유 GPU 서버와 클라우드 자원 결합) 모델 공개"
           }
         ],
-        "id": "kakao-cloud-02"
+        "id": "kakao-cloud-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "HPA 기반 대용량 파일 분산 처리 파이프라인 구현",
+              "description": "Spring Boot로 대용량 파일(이미지/영상 등)을 업로드받아 비동기로 변환·분석하는 API 서버를 만들고, 쿠버네티스 HPA를 적용해 부하에 따라 워커 Pod 수가 자동 조절되는 구조를 구현한다. 처리량 증가에 따른 응답 속도 변화를 직접 측정해 정량적으로 비교한다.",
+              "evidence": [
+                {
+                  "article_id": "f79ac40e1375abde",
+                  "quote": "HPA* 기술을 적극 활용해 분산 처리를 수행하고 있습니다"
+                }
+              ]
+            },
+            {
+              "title": "VM + Object Storage 조합의 경량 LMS 백엔드 구축",
+              "description": "Spring Boot 기반으로 강사·학생 관리, 과제 제출 기능을 갖춘 경량 학습관리 API를 만들고, 대용량 파일(과제, 학습자료)은 Object Storage에 저장하는 구조로 설계한다. 여러 SaaS로 파편화된 운영 방식을 하나의 자체 시스템으로 통합하는 문제 상황을 재현한다.",
+              "evidence": [
+                {
+                  "article_id": "0af2478c1903dc2c",
+                  "quote": "Object Storage는 대용량 파일과 정적 리소스를 관리하는 데 활용됩니다"
+                }
+              ]
+            },
+            {
+              "title": "A/B 리소스 단위 비교 실험용 GPU 워크로드 벤치마크 툴",
+              "description": "동일한 학습 작업을 서로 다른 GPU 리소스 단위(예: 1장 vs 다수 장 묶음 가정)로 나눠 실행하고, 실험 횟수·처리 시간·비용을 자동으로 기록·비교하는 벤치마크 대시보드를 Spring Boot로 만든다.",
+              "evidence": [
+                {
+                  "article_id": "80a8c545fddc26a1",
+                  "quote": "A100 80GB GPU를 1장 단위로 제공해, 리소스 낭비 없이 필요한 만큼만 할당할 수 있었고"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Lift & Shift vs 100% 컨테이너화 마이그레이션 실습",
+              "description": "간단한 레거시 스타일 애플리케이션을 만든 뒤, 이를 그대로 옮기는 Lift & Shift 방식과 완전히 컨테이너화·MSA로 재설계하는 방식 두 가지로 각각 배포해본다. 두 방식의 배포 시간, 장애 격리 수준, 운영 복잡도를 비교 정리한다.",
+              "evidence": [
+                {
+                  "article_id": "8158b3f056746f15",
+                  "quote": "기존 시스템을 그대로 옮기는 Lift & Shift 방식 대신, 컨테이너 기반의 마이크로서비스 아키텍처(MSA)를 적용한 클라우드 네이티브 방식을 택했다는 점입니다"
+                }
+              ]
+            },
+            {
+              "title": "인메모리 방식 통계 조회 성능 개선 재현",
+              "description": "대용량 통계성 데이터를 디스크 기반 조회와 인메모리(Redis 등) 기반 조회로 각각 구현해 응답 속도 차이를 직접 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "8158b3f056746f15",
+                  "quote": "핵심 서비스인 '범죄와 형사사법 통계정보' 시스템에 인메모리(In-Memory) 방식을 도입했습니다"
+                }
+              ]
+            },
+            {
+              "title": "TCO 관점의 온프레미스 vs 클라우드 비용 시뮬레이터",
+              "description": "서버 대수, 사용 기간, 전력 비용 등을 입력하면 온프레미스 자체 구축과 클라우드 임대 방식의 총소유비용(TCO)을 비교 계산해주는 웹 도구를 Spring Boot로 만든다.",
+              "evidence": [
+                {
+                  "article_id": "3842b6014e615728",
+                  "quote": "장기적인 총 소유비용(TCO, Total Cost of Ownership) 관점에서는 오히려 부담이 늘어날 가능성도 존재하기 때문입니다"
+                }
+              ]
+            },
+            {
+              "title": "쿠브플로우 기반 ML 파이프라인 이식 실습",
+              "description": "쿠브플로우를 로컬 또는 클라우드 쿠버네티스 환경에 직접 설치하고, 특정 벤더 설정에 종속되지 않는 오픈소스 기반 파이프라인을 구성해본다.",
+              "evidence": [
+                {
+                  "article_id": "80a8c545fddc26a1",
+                  "quote": "오픈소스 기반 '관리형 쿠브플로우' 제공"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "대규모 GPU 분산학습 인프라",
@@ -2454,7 +2834,83 @@
             "engineering_focus": "255노드 B200 GPU 클러스터에서 8-Rail Optimized Fat-Tree 네트워크와 SHARP 기술로 GPU 간 통신을 최적화하고, 네트워크 인터페이스 고정·NVMe 슬롯 매핑·자체 모니터링 등 정밀 튜닝으로 NCCL 이론치 95%(581GB/s) 통신 성능을 달성"
           }
         ],
-        "id": "kakao-cloud-03"
+        "id": "kakao-cloud-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "미니 Fat-Tree 토폴로지 시뮬레이터 제작",
+              "description": "실제 GPU 클러스터 대신 여러 개의 도커 컨테이너나 가상 노드를 이용해 Fat-Tree 구조의 네트워크 토폴로지를 흉내 내고, 노드 수를 늘려가며 통신 지연 변화를 측정하는 시뮬레이터를 만든다.",
+              "evidence": [
+                {
+                  "article_id": "c855f7d227813ce6",
+                  "quote": "노드가 늘어날수록 GPU끼리 주고받아야 할 데이터가 많아지고, 통신 경로도 복잡해져 효율이 떨어지기 쉬운 구조입니다"
+                }
+              ]
+            },
+            {
+              "title": "Kubeflow 기반 멀티테넌시 GPU 스케줄링 실험",
+              "description": "Kubeflow를 로컬 쿠버네티스 클러스터에 설치하고 여러 사용자(네임스페이스)가 제한된 GPU 자원을 나눠 쓰는 멀티테넌시 시나리오를 구성해본다.",
+              "evidence": [
+                {
+                  "article_id": "b8f414b5da3e01ed",
+                  "quote": "K8S 기반의 유연한 멀티테넌시(Multi-tenancy)를 통해 GPU 자원 활용률을 극대화"
+                }
+              ]
+            },
+            {
+              "title": "장애 자동 매핑 및 추적 대시보드 프로토타입",
+              "description": "가상의 서버 목록(물리 위치, IP, 케이블 정보 등)을 DB에 미리 매핑해두고, 장애 발생 시 어떤 자산인지 즉시 조회할 수 있는 Spring Boot 기반 CMDB 스타일 대시보드를 만든다.",
+              "evidence": [
+                {
+                  "article_id": "c855f7d227813ce6",
+                  "quote": "서버 입고 전 물리적 위치, 케이블 패치, IP 등을 사전에 매핑하여 입고 즉시 정상 동작하고장애를 추적할 수 있는 체계를 갖췄습니다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Ansible 기반 서버 일괄 자동 배포 재현",
+              "description": "여러 대의 가상 서버에 Ansible로 동일한 OS 이미지 설정과 패키지를 일괄 배포하는 파이프라인을 직접 구성해본다.",
+              "evidence": [
+                {
+                  "article_id": "c855f7d227813ce6",
+                  "quote": "Ansible(서버 배포를 도와주는 오픈소스 자동화 도구) 기반 자동화 배포: 255대 서버 전체에 동일한 OS 이미지와 필수 패키지를 일괄 자동 배포"
+                }
+              ]
+            },
+            {
+              "title": "NCCL 통신 성능 테스트 학습",
+              "description": "여러 GPU(또는 클라우드 임대 인스턴스)를 대상으로 NCCL 벤치마크를 직접 실행해보고, 통신 대역폭이 이론적 한계치 대비 몇 퍼센트에 도달하는지 측정해본다.",
+              "evidence": [
+                {
+                  "article_id": "c855f7d227813ce6",
+                  "quote": "NCCL (NVIDIA Collective Communications Library) 테스트 결과: 초당 380GB 데이터를 전송하며 이론적 한계치의 95% 수준에 도달하는 압도적인 효율을 증명했습니다"
+                }
+              ]
+            },
+            {
+              "title": "3-Tier 통합 모니터링 시스템 구축",
+              "description": "GPU 사용률, 노드 상태, 애플리케이션 로그를 각각 다른 계층으로 나눠 수집하고 하나의 대시보드로 통합해 보여주는 모니터링 시스템을 Spring Boot와 오픈소스 모니터링 도구로 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "c855f7d227813ce6",
+                  "quote": "통합 모니터링: GPU 상세 컴포넌트부터 자체 개발 모듈, 그리고 데이터센터의 항온항습/전력 관리 대시보드까지 3-Tier로 실시간 연동했습니다"
+                }
+              ]
+            },
+            {
+              "title": "HPL 벤치마크로 연산 효율성 측정 실습",
+              "description": "여러 서버나 클라우드 인스턴스를 묶어 HPL 벤치마크를 직접 돌려보고, 실측 연산 속도(Rmax)와 이론상 최대 성능(Rpeak) 사이의 효율을 계산해본다.",
+              "evidence": [
+                {
+                  "article_id": "c855f7d227813ce6",
+                  "quote": "HPL(High Performance Linpack)은 전 세계 슈퍼컴퓨터 성능을 평가할 때 사용하는 표준 벤치마크입니다"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 2,

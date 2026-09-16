@@ -74,7 +74,83 @@
         "role_counts": {
           "mobile": 1
         },
-        "id": "oliveyoung-01"
+        "id": "oliveyoung-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "무작위 매칭 기반 사내 네트워킹 매칭 서비스",
+              "description": "올리브영의 점심 매칭 프로그램처럼 이전 회차 매칭 이력을 기억해 중복을 피하고, 리더 순환·MBTI 기반 등 다양한 매칭 규칙을 선택할 수 있는 사내 네트워킹 매칭 서비스를 Spring Boot로 구현해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "13e75ae5487ea94d",
+                  "quote": "이전 회차에서 만난 사람끼리 다시 매칭되지 않도록 하는 방식, 리더 순환, MBTI·재연결 등 여러 매칭 방식을 실험했고"
+                }
+              ]
+            },
+            {
+              "title": "AI-DLC 방식을 적용한 요구사항→코드 생성 파이프라인 도구",
+              "description": "AWS AI-DLC와 Kiro 활용 사례처럼 요구사항 정의부터 사용자 스토리, 설계, 코드 생성까지 단계별 산출물을 자동으로 연결해주는 미니 도구를 만들어볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "0532611a5ea8af51",
+                  "quote": "요구사항 정의, 사용자 스토리, 애플리케이션 설계, 비기능 요구사항, 코드 생성과 리뷰까지 단계별 산출물을 만들어 보았다."
+                }
+              ]
+            },
+            {
+              "title": "AI 영상 제작 도구 조합 기반 교육 콘텐츠 자동화 파이프라인",
+              "description": "AI STUDIOS와 Vrew를 조합해 아바타·음성·영상을 만든 사례처럼, 텍스트 스크립트를 입력하면 여러 AI 영상 생성 API를 순차 호출해 초안 영상을 만들고 슬라이드 조정 이력을 관리하는 백엔드 서비스를 만들어볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "0be47ae8fcd34486",
+                  "quote": "AI STUDIOS와 Vrew 등을 조합해 아바타·음성·영상 제작을 보조하는 방식으로 파이프라인을 구성했다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Greenfield/Brownfield 과제 구분 방식 재현",
+              "description": "AI-DLC 워크숍에서 실제 업무 과제를 Greenfield와 Brownfield로 나눈 방식을 그대로 재현해, 신규 프로젝트와 기존 코드베이스 개선 과제 각각에 대해 AI 활용 개발 프로세스가 어떻게 달라지는지 직접 비교 실습해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "0532611a5ea8af51",
+                  "quote": "실제 업무 과제를 Greenfield와 Brownfield 유형으로 나누고"
+                }
+              ]
+            },
+            {
+              "title": "기존 시스템 대상 AI 리버스 엔지니어링 실습",
+              "description": "기존 시스템을 대상으로 AI를 이용한 리버스 엔지니어링과 컨텍스트 제공 방식을 실험한 사례를 참고해, 본인이 가진 레거시 코드나 오픈소스 프로젝트에 동일한 방식을 적용해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "0532611a5ea8af51",
+                  "quote": "기존 시스템을 대상으로 한 과제에서는 AI를 이용한 리버스 엔지니어링과 컨텍스트 제공 방식도 함께 실험했다."
+                }
+              ]
+            },
+            {
+              "title": "Connect the Dots 워크숍 설계 원리 분석 및 축소 재현",
+              "description": "120여 명 규모의 Connect the Dots 워크숍이 센터 전략 공유와 역할 이해를 통해 사일로를 줄이려 한 설계 의도를 분석하고, 소규모 스터디 그룹에서 적용할 수 있는 축소판 워크숍 포맷을 직접 설계해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "26d836f5c20dcf1f",
+                  "quote": "120여 명이 참여해 센터 전략을 공유하고 서로의 역할과 업무 맥락을 이해하는 활동을 수행했으며"
+                }
+              ]
+            },
+            {
+              "title": "QA Korea Conference 발표 방식 분석 및 발표 자료 재구성",
+              "description": "QA Korea Conference에서 부스 운영과 발표를 통해 QA 조직의 역할과 품질 문화를 공유한 방식을 분석하고, 본인의 QA/테스트 경험을 같은 구조로 재구성한 발표 자료를 만들어볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "c8db6f0a2b2e9e75",
+                  "quote": "부스 운영, 발표, 네트워킹을 통해 조직이 수행하는 QA 업무와 목표, 품질을 만드는 과정에서 팀워크와 신뢰가 어떤 역할을 하는지를 외부 QA 엔지니어들과 공유했다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "백엔드 아키텍처·대규모 트랜잭션 처리",
@@ -361,7 +437,83 @@
           "backend": 18,
           "data-ai": 6
         },
-        "id": "oliveyoung-02"
+        "id": "oliveyoung-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "Fan-Out 구조 기반 재고 이벤트 브로드캐스트 서비스",
+              "description": "하나의 재고 변경 이벤트를 여러 소비자가 독립적으로 처리하는 구조를 Spring Boot와 Kafka로 직접 구현해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "838b860e5277a08b",
+                  "quote": "하나의 재고 이벤트를 여러 Consumer Group이 독립 소비하는 Fan-Out 구조를 사용했으며"
+                }
+              ]
+            },
+            {
+              "title": "Redis 이중 카운터 기반 선착순 쿠폰 발급 시뮬레이터",
+              "description": "선착순 이벤트에서 발급 수와 요청 수를 별도 Redis 카운터로 관리해 초과 발급과 미발급을 동시에 막는 구조를 Spring Boot 애플리케이션으로 직접 구현하고 부하 테스트해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "efb264d9e5f58c9d",
+                  "quote": "발급 수와 요청 수를 별도 Redis 카운터로 관리하는 이중 카운터 구조를 적용해 성능 손실을 제한하면서 초과 발급과 미발급을 막았다."
+                }
+              ]
+            },
+            {
+              "title": "afterCommit 기반 트랜잭션-메시징 정합성 보장 모듈",
+              "description": "DB 트랜잭션 커밋 여부와 무관하게 메시지가 먼저 발행되는 문제를 Spring의 TransactionSynchronizationManager로 해결하는 공용 모듈을 만들어볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "91f4009df2860ee2",
+                  "quote": "afterCommit 시점에만 Kafka 이벤트를 발행하도록 해 데이터 커밋과 메시지 발행 순서를 맞췄다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "REQUIRES_NEW로 인한 HikariCP 커넥션 고갈 재현 실습",
+              "description": "각 작업이 기존 트랜잭션에 더해 REQUIRES_NEW 트랜잭션용 커넥션까지 점유하면서 커넥션 풀이 고갈되는 상황을 Spring Boot와 HikariCP로 직접 재현해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "52b0c9cd7f8f8278",
+                  "quote": "각 작업이 기존 트랜잭션에 더해 REQUIRES_NEW 트랜잭션용 커넥션까지 추가 점유하면서 HikariCP 풀이 고갈되는 구조가 원인이었다."
+                }
+              ]
+            },
+            {
+              "title": "Kafka Streams 기반 상태 계산 파이프라인 재현",
+              "description": "Kafka Streams가 원본 이벤트를 필터링·가공해 파생 상태를 계산한 뒤 조회 계층에 전달하는 구조를 축소된 도메인으로 재현해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "634c660e49e7a9fa",
+                  "quote": "Kafka Streams가 재고 이벤트를 필터링·가공해 필요한 품절 상태를 계산한 뒤 검색·조회 계층에 전달하도록 구성했다."
+                }
+              ]
+            },
+            {
+              "title": "정적/동적 데이터 분리 캐싱과 Circuit Breaker 조합 실습",
+              "description": "정적 정보는 Caffeine, 변동성이 큰 처리량 정보는 Redis로 분리해서 캐싱하고 Resilience4j Circuit Breaker로 장애 전파를 막는 조합을 Spring Boot로 재현해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "0d5bac6d0d6b9107",
+                  "quote": "정적 정보에는 Caffeine, 동적으로 변하는 처리량 정보에는 Redis를 사용하고 Resilience4j Circuit Breaker를 적용해 장애 전파를 제한했다."
+                }
+              ]
+            },
+            {
+              "title": "CDC 기반 실시간 데이터 스트리밍 파이프라인 재현",
+              "description": "Oracle Redo Log 변경 내역을 직접 캡처해 Kafka Connect를 거쳐 스트리밍하는 CDC 구조를 MySQL Binlog 등 접근 가능한 DB로 축소 재현해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "bf3fe69b40f3d4ea",
+                  "quote": "Oracle Redo Log에서 변경 내역을 직접 캡처하고 Kafka Connect를 거쳐 Kafka로 스트리밍하도록 구성했다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "사내 행사·워크숍(비-엔지니어링)",
@@ -555,7 +707,83 @@
         "role_counts": {
           "backend": 1
         },
-        "id": "nhn-cloud-02"
+        "id": "nhn-cloud-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "PR 스펙 결정-축 자동 점검기",
+              "description": "PR 설명이나 API 스펙 텍스트를 입력받아 Atomicity, Idempotency, Failure-mode, Observability, Compatibility 같은 결정 축 중 어떤 것이 문서에서 언급되지 않았는지 체크리스트로 표시해주는 Spring Boot 기반 웹 서비스를 만듭니다.",
+              "evidence": [
+                {
+                  "article_id": "8095c60f9ee8323f",
+                  "quote": "결정 축은 작업의 성격에 따라 달라집니다."
+                }
+              ]
+            },
+            {
+              "title": "GPU 클러스터 자원 활용률 시뮬레이터",
+              "description": "실제 GPU 하드웨어 없이, GPU 개수·팀별 요청량·Best-fit 빈패킹 로직을 시뮬레이션하는 미니 스케줄러를 Spring Boot로 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "a87ea5c8c8ab3536",
+                  "quote": "자원 활용률이 한 자릿수에서 30%대에 머무르는 사례가 보고되어 왔습니다."
+                }
+              ]
+            },
+            {
+              "title": "AI 코딩 에이전트용 도메인 화이트리스트 게이트웨이",
+              "description": "AI 에이전트가 실행하는 외부 네트워크 요청을 프록시 서버(Spring Boot)로 가로채, 허용된 도메인 목록에 없으면 차단하고 로그를 남기는 미니 게이트웨이를 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "0bae627a25a7bce2",
+                  "quote": "네트워크 격리: 허용된 도메인에만 접속 가능"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Outbox 패턴 재현: 커밋 이후 알림 발행 구조 구현",
+              "description": "주문 완료 트랜잭션 안에서 바로 알림을 보내는 방식(A)과, 커밋 이후 outbox 테이블에 이벤트를 저장했다가 별도 워커가 발행하는 방식(B)을 Spring Boot + JPA로 각각 구현하고 비교합니다.",
+              "evidence": [
+                {
+                  "article_id": "8095c60f9ee8323f",
+                  "quote": "// option B — commit 후 발행할 outbox만 저장"
+                }
+              ]
+            },
+            {
+              "title": "grill-me 스타일 인터뷰형 스펙 생성기 재현",
+              "description": "요구사항을 입력하면 한 번에 하나의 질문만 던지고, 관련 코드 스니펫과 추천 답을 함께 제시하는 CLI 또는 웹 도구를 직접 만들어 봅니다.",
+              "evidence": [
+                {
+                  "article_id": "8095c60f9ee8323f",
+                  "quote": "한 번에 하나의 질문만 합니다."
+                }
+              ]
+            },
+            {
+              "title": "3계층 멀티테넌시 격리 모델 미니 구현",
+              "description": "System → Organization → Project로 이어지는 3계층 구조를 Spring Boot 멀티테넌트 스키마로 설계하고, 계층별로 자원 쿼터와 접근 권한이 다르게 적용되는지 테스트합니다.",
+              "evidence": [
+                {
+                  "article_id": "a87ea5c8c8ab3536",
+                  "quote": "3계층 멀티테넌시(System → Organization → Project)로 조직 간 자원·정책·권한을 격리하고"
+                }
+              ]
+            },
+            {
+              "title": "DevContainer 기반 AI 코딩 도구 격리 환경 직접 구축",
+              "description": "devcontainer.json과 init-firewall.sh를 그대로 따라 구축해보고, iptables 화이트리스트가 실제로 허용/차단 도메인을 구분하는지 curl 테스트로 검증합니다.",
+              "evidence": [
+                {
+                  "article_id": "0bae627a25a7bce2",
+                  "quote": "최소 권한 원칙: AI가 필요한 최소한의 리소스에만 접근"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "클라우드 인프라 및 쿠버네티스 운영",
@@ -656,7 +884,83 @@
         "role_counts": {
           "backend": 2
         },
-        "id": "nhn-cloud-05"
+        "id": "nhn-cloud-05",
+        "proposals": {
+          "new": [
+            {
+              "title": "MySQL-ClickHouse 하이브리드 로그 분석 서비스",
+              "description": "MySQL에는 사용자·서비스의 트랜잭션 데이터를 저장하고 ClickHouse에는 이벤트 로그를 적재해, 동일한 서비스에서 OLTP와 OLAP을 분리하는 프로젝트를 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "baec0be2f091530e",
+                  "quote": "두 DB는 경쟁 관계가 아닙니다. 정합성이 절대적인 트랜잭션 워크로드는 MySQL이, 대량 데이터를 빠르게 집계·분석하는 워크로드는 ClickHouse가 맡는 구조로 함께 사용하는 것이 올바른 접근입니다."
+                }
+              ]
+            },
+            {
+              "title": "배치 트래픽 격리형 리소스 조회 시스템",
+              "description": "대량의 resource 목록을 주기적으로 조회하는 배치 시스템을 만들고, 서비스 트래픽과 배치 조회를 서로 다른 DB로 분리해 MySQL 부하가 서비스에 전파되지 않는 구조를 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "baec0be2f091530e",
+                  "quote": "배치 조회 트래픽을 ClickHouse로 분리하여 MySQL의 부하를 제거했습니다. 기존 API를 ClickHouse 기반 신규 API로 교체하고, 쿼리도 기존 3개에서 1개로 통합했습니다."
+                }
+              ]
+            },
+            {
+              "title": "RESP 프로토콜 기반 캐시 보안 실험",
+              "description": "Redis 또는 Valkey를 직접 구성하고 RESP의 Error·Bulk String·Array 타입을 분석한 뒤, 오류 메시지의 CRLF 처리와 클라이언트 응답 파싱을 검증하는 실험 프로젝트를 진행합니다.",
+              "evidence": [
+                {
+                  "article_id": "57ace3c961b6f955",
+                  "quote": "RESP(Redis Serialization Protocol)는 Valkey, Redis 계열에서 클라이언트↔서버가 명령/응답을 주고받을 때 사용하는 직렬화 프로토콜입니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "ClickHouse MergeTree 설계 실습",
+              "description": "5,000만 건 규모의 이벤트 로그를 생성해 ClickHouse MergeTree와 ORDER BY 정렬 키를 직접 설계하고, 날짜·서비스·이벤트 타입 조건에 따른 읽기 범위를 비교합니다.",
+              "evidence": [
+                {
+                  "article_id": "baec0be2f091530e",
+                  "quote": "ClickHouse의 PK는 개념이 다릅니다. ORDER BY로 지정한 정렬 키가 PK 역할을 하며, 고유성 보장이 아닌 데이터 탐색 범위를 줄이기 위한 용도로 사용됩니다."
+                }
+              ]
+            },
+            {
+              "title": "Materialized View 성능 비교",
+              "description": "ClickHouse에서 동일한 집계에 대해 일반 View와 Materialized View를 각각 구성하고 INSERT 시 집계를 미리 계산하는 방식의 차이를 실험합니다.",
+              "evidence": [
+                {
+                  "article_id": "baec0be2f091530e",
+                  "quote": "일반 View가 조회 시점마다 원본 테이블을 다시 읽는 반면, MV는 데이터가 INSERT 될 때 집계를 미리 계산해 별도 테이블에 저장합니다."
+                }
+              ]
+            },
+            {
+              "title": "ReplacingMergeTree 멱등성 실습",
+              "description": "동일한 토큰 인증 이력이나 통계 데이터가 중복 적재되는 상황을 만들고 ReplacingMergeTree를 사용해 보정 데이터를 추가하는 흐름을 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "baec0be2f091530e",
+                  "quote": "ReplacingMergeTree 엔진을 활용해 멱등성을 보장합니다. 기존 데이터를 삭제하지 않고도 보정 데이터를 추가할 수 있고, 중복 적재가 발생해도 문제가 없습니다."
+                }
+              ]
+            },
+            {
+              "title": "RESP 기반 DoS 실험 환경 구축",
+              "description": "Bulk String의 길이 필드를 이용해 클라이언트가 대량의 데이터를 기다리는 상황을 재현하고, 단일 커넥션과 다중 커넥션에서 서버·클라이언트의 상태 변화를 측정합니다.",
+              "evidence": [
+                {
+                  "article_id": "57ace3c961b6f955",
+                  "quote": "여러 커넥션에서 동시에 이 공격을 수행하면, 다음과 같은 메커니즘으로 인해 서버 레벨에서 DoS가 발생할 수 있습니다."
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 30,
@@ -970,7 +1274,87 @@
           "mobile": 3,
           "frontend": 4
         },
-        "id": "kt-cloud-01"
+        "id": "kt-cloud-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "Terraform 모듈 레지스트리 및 자동 검증 파이프라인",
+              "description": "Terraform 모듈의 입력·출력 인터페이스 규칙과 버전 관리 정책을 직접 정의하고, 이를 CI에서 자동으로 검증하는 파이프라인을 구축한다. LocalStack 등으로 실제 클라우드 자원 없이 모듈을 테스트하고, 모듈 간 의존성 그래프를 시각화하는 도구를 추가로 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "f8d6cabdbf573e39",
+                  "quote": "입력·출력 인터페이스, 모듈 책임 범위, 의존성과 버전 관리 등 설계 원칙을 정리한다"
+                }
+              ]
+            },
+            {
+              "title": "Multi-AZ 페일오버 및 RTO·RPO 측정 실습",
+              "description": "여러 리전/AZ를 흉내낸 토이 인프라에서 하나의 AZ를 인위적으로 다운시켜 페일오버가 실제로 동작하는지 검증하는 프로젝트를 만든다. 장애 발생 시점부터 서비스 정상화까지 걸리는 RTO와 데이터 손실 범위(RPO)를 직접 측정해 로그로 남긴다.",
+              "evidence": [
+                {
+                  "article_id": "328cc1ed6c8c58b9",
+                  "quote": "리소스를 여러 AZ에 분산하고 장애 전환과 데이터·네트워크 구성을 함께 고려하는 Multi-AZ 설계"
+                },
+                {
+                  "article_id": "29351cf95c163245",
+                  "quote": "재해 범위와 RTO·RPO 요구에 따라 Multi-AZ와 Multi-Region을 구분해 적용하고 백업·복제·전환 구조를 설계"
+                }
+              ]
+            },
+            {
+              "title": "Kubernetes 기반 애플리케이션 이식성 검증 도구",
+              "description": "하나의 Spring Boot 애플리케이션을 컨테이너화한 뒤 서로 다른 두 Kubernetes 클러스터에 동일하게 배포해보고, 인프라 종속적인 설정을 걸러내는 체크리스트/스크립트를 만든다.",
+              "evidence": [
+                {
+                  "article_id": "0ad252dbac93377d",
+                  "quote": "컨테이너와 Kubernetes 기반 실행 환경을 표준화하고 배포·운영 이식성을 높이는 방법"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "RBAC/ABAC 결합 IAM 거버넌스 모듈 재현",
+              "description": "단순 로그인·권한 체크 수준을 넘어, 역할 기반(RBAC)과 속성 기반(ABAC) 접근 제어를 결합한 IAM 모듈을 Spring Security로 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "012b6229c8e06378",
+                  "quote": "kt cloud PLATFORM IAM, 계정 관리를 넘어 정교한 보안 거버넌스로"
+                }
+              ]
+            },
+            {
+              "title": "계층별 장애 도메인 격리 재현 실습",
+              "description": "컴퓨트·네트워크·스토리지·애플리케이션 계층을 각각 별도의 장애 도메인으로 나누는 설계를 직접 적용해본다.",
+              "evidence": [
+                {
+                  "article_id": "0f353d19155aa2e3",
+                  "quote": "장애 도메인을 정의하고 컴퓨트·네트워크·스토리지·애플리케이션 계층의 격리와 이중화를 설계"
+                }
+              ]
+            },
+            {
+              "title": "단일 장애 지점 제거 및 자동 복구 재현",
+              "description": "서비스 컴포넌트를 이중화하고 인스턴스 자동 복구 로직을 직접 구현해본다. 인스턴스를 임의로 종료시켰을 때 자동 복구까지 걸리는 시간을 반복 측정해 원칙이 실제로 가용성 향상에 기여하는지 데이터로 확인한다.",
+              "evidence": [
+                {
+                  "article_id": "f829e3b5378d01f5",
+                  "quote": "단일 장애 지점을 제거하고 이중화·자동 복구·분산 배치를 결합하는 Cloud Native 가용성 설계 원칙"
+                }
+              ]
+            },
+            {
+              "title": "수작업 인프라 vs IaC 재현성 비교 실험",
+              "description": "동일한 인프라 구성을 수작업으로 한 번, Terraform 같은 IaC 코드로 다시 한 번 만들어보며 두 방식의 재현성과 소요 시간을 직접 비교한다.",
+              "evidence": [
+                {
+                  "article_id": "903a768ca29b8033",
+                  "quote": "인프라 구성을 코드로 선언하고 버전 관리·자동화하는 IaC의 원리"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "쿠버네티스·오픈스택 인프라 운영 및 플랫폼 엔지니어링",
@@ -1350,7 +1734,93 @@
           "frontend": 12,
           "mobile": 1
         },
-        "id": "kt-cloud-02"
+        "id": "kt-cloud-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "StatefulSet 스토리지 무중단 확장 시뮬레이터",
+              "description": "Kubernetes StatefulSet의 immutable 필드 제약 때문에 볼륨 크기를 직접 늘릴 수 없는 상황을 로컬 클러스터에서 재현하고, Non-cascade 방식으로 리소스 연결을 끊지 않으면서 스토리지를 확장하는 절차를 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "8089fd9e32cfc71c",
+                  "quote": "StatefulSet의 immutable 필드 제약 때문에 직접 변경하기 어려운 스토리지 용량을 Non-cascade 방식으로 리소스 연결을 보존하며 갱신"
+                }
+              ]
+            },
+            {
+              "title": "Vault 기반 시크릿 전달 파이프라인 미니 구현",
+              "description": "GitOps 저장소에 시크릿이 노출되는 문제를 직접 겪어보기 위해 HashiCorp Vault를 중앙 저장소로 두고 External Secrets Operator를 이용해 Kubernetes 시크릿으로 동기화하는 파이프라인을 만든다.",
+              "evidence": [
+                {
+                  "article_id": "5a4313b2a1464bdd",
+                  "quote": "HashiCorp Vault를 중심으로 시크릿 저장·주입·회전 체계를 분리하는 도입 전략"
+                }
+              ]
+            },
+            {
+              "title": "Calico vs Cilium 정책 성능 비교 실험",
+              "description": "동일한 마이크로서비스 구조를 두 개의 클러스터에 각각 Calico와 Cilium CNI로 배포하고, 네트워크 정책 적용 시 지연시간과 처리량 차이를 직접 측정해 비교 리포트를 작성한다.",
+              "evidence": [
+                {
+                  "article_id": "cfeaad6ef9b3d64d",
+                  "quote": "Calico와 Cilium이 eBPF를 활용하는 방식, 데이터 경로·정책·관측 기능의 차이를 비교"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "ArgoCD → FluxCD HelmRelease 전환 재현",
+              "description": "Argo CD로 운영 중인 GitOps 배포를 FluxCD의 HelmRelease 구조로 직접 옮겨보며 소스·릴리스 선언과 값 관리 방식이 어떻게 달라지는지 체험한다.",
+              "evidence": [
+                {
+                  "article_id": "6025e802b52ec2d7",
+                  "quote": "Argo CD 중심 GitOps 배포를 FluxCD HelmRelease 구조로 전환하면서 소스·릴리스 선언, 의존성, 값 관리와 운영 절차를 재구성"
+                }
+              ]
+            },
+            {
+              "title": "Ingress API에서 Gateway API로 전환 실습",
+              "description": "동일한 서비스에 대해 먼저 Kubernetes Ingress로 라우팅을 구성한 뒤, 이를 Gateway API의 라우팅 리소스와 정책 객체 분리 모델로 다시 구성해본다.",
+              "evidence": [
+                {
+                  "article_id": "cef0a9bbbc122bd6",
+                  "quote": "라우팅 리소스와 정책 객체를 분리해 타임아웃·재시도·TLS 등 트래픽 동작을 세밀하게 제어하는 모델"
+                }
+              ]
+            },
+            {
+              "title": "컨테이너 리소스 동적할당 재현",
+              "description": "고정된 request·limit로 인해 발생하는 자원 낭비 문제를 직접 재현한 뒤, 사용량 기반으로 CPU·메모리를 동적으로 조정하는 로직을 구현해 자원 사용률이 실제로 개선되는지 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "8d86d7134b6dc2ff",
+                  "quote": "사용량에 따라 CPU·메모리를 동적으로 조정하는 리소스 최적화 방식"
+                }
+              ]
+            },
+            {
+              "title": "IPFIX·Goflow2 기반 트래픽 미터링 재현",
+              "description": "네트워크 트래픽을 IPFIX 형식으로 내보내고 Goflow2로 수집해 IP 단위로 트래픽량을 집계하는 파이프라인을 직접 구축한다.",
+              "evidence": [
+                {
+                  "article_id": "91132f6daf925626",
+                  "quote": "IPFIX와 Goflow2를 내재화하고 IP-Project 매핑·중복 제거·로컬 수집 구조를 설계"
+                }
+              ]
+            },
+            {
+              "title": "Umbrella Helm Chart 설계 재현",
+              "description": "여러 개의 하위 애플리케이션을 하나의 Umbrella Helm Chart로 묶어 버전·의존성·설정을 일관되게 관리하는 구조를 직접 설계해본다.",
+              "evidence": [
+                {
+                  "article_id": "8eef0e22f92b4af6",
+                  "quote": "여러 Kubernetes 애플리케이션과 하위 Helm Chart의 버전·의존성·설정 배포를 일관되게 관리"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "데이터센터 전력·냉각 인프라",
@@ -1736,7 +2206,93 @@
           "data-ai": 32,
           "frontend": 4
         },
-        "id": "kt-cloud-03"
+        "id": "kt-cloud-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "전력 품질 이상 탐지 대시보드 구축",
+              "description": "고조파, 무효전력, 전압강하 같은 전력 품질 지표를 시계열 데이터로 가정해 수집·저장하고, ITIC 곡선 기준을 코드로 구현해 특정 구간을 벗어나면 알림을 주는 Spring Boot 기반 모니터링 서비스를 만든다.",
+              "evidence": [
+                {
+                  "article_id": "bff75a61c743bb00",
+                  "quote": "전압강하·상승·정전·고조파 등 전력품질 문제를 ITIC 곡선으로 해석하고 설비 보호·모니터링 기준을 설명한다"
+                }
+              ]
+            },
+            {
+              "title": "UPS-발전기 전원 절체 시나리오 시뮬레이터",
+              "description": "상용전원 상실부터 UPS 인계, 비상발전기 기동·동기까지 이어지는 절체 과정을 시간 축 기반 상태 머신으로 모델링하는 백엔드 애플리케이션을 만든다.",
+              "evidence": [
+                {
+                  "article_id": "2e01715c3bf6ada1",
+                  "quote": "상용전원 상실 순간부터 UPS와 비상발전기가 부하를 끊김 없이 인계해야 하는 데이터센터 전원 절체 과정"
+                }
+              ]
+            },
+            {
+              "title": "WUE(물 사용 효율) 계산·관리 API 서비스",
+              "description": "냉각 방식별로 물 사용량과 IT 부하량을 입력받아 WUE 지표를 계산하고 기간별 추이를 조회할 수 있는 API를 Spring Boot로 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "bd01e40f787ac2aa",
+                  "quote": "AI 데이터센터의 액체 냉각 확대와 물 사용 증가를 WUE 관점에서 정량화"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "냉동기 자동재기동 로직 상태 머신 재현",
+              "description": "정전 후 전원 복구 시 냉동기가 자동으로 정상 재기동되지 않는 문제를 상태 머신으로 재현하고, 설비 인터록 조건을 반영한 재시작 로직을 직접 설계해본다.",
+              "evidence": [
+                {
+                  "article_id": "19fc84e670de1246",
+                  "quote": "정전·전원 복구 후 냉동기가 자동으로 정상 재기동되지 않으면 IT 장비 냉각이 중단될 수 있는 문제를 자동 재시작 로직과 설비 인터록 관점에서 분석"
+                }
+              ]
+            },
+            {
+              "title": "800V DC 배전 vs 저전압 배전 손실 비교 계산",
+              "description": "동일한 부하 조건에서 기존 저전압 배전과 800V DC 배전의 전류·손실·배선 굵기를 계산 모델로 구현해 비교한다.",
+              "evidence": [
+                {
+                  "article_id": "f92175b18b89ec7a",
+                  "quote": "AI 서버의 전력 밀도 증가로 기존 저전압 배전에서 발생하는 전류·손실·배선 한계를 줄이기 위해 800V DC 배전 구조"
+                }
+              ]
+            },
+            {
+              "title": "UPS 배터리 열폭주 위험 감시 로직 재현",
+              "description": "UPS 배터리의 충·방전 특성 데이터를 가정해 온도·전압 이상치를 감지하고 열폭주 위험 신호를 조기에 판별하는 감시 로직을 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "4100281dcc7410d4",
+                  "quote": "열폭주·화재 위험을 줄이기 위한 감시·분리·소화·운영 기준"
+                }
+              ]
+            },
+            {
+              "title": "UPS 단락사고 보호협조 계산 재현",
+              "description": "AIDC UPS 전원계통에서 단락사고 발생 시 고장전류 특성이 기존 계통과 달라지는 이유를 조사하고, 이를 반영한 보호협조 계산 로직을 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "a6149b9b9c29c496",
+                  "quote": "AIDC UPS 전원계통에서 단락사고 시 고장전류 특성과 보호협조가 달라지는 문제"
+                }
+              ]
+            },
+            {
+              "title": "무효전력·역률 보상 시뮬레이션",
+              "description": "대규모 전력전자 부하로 역률이 저하될 때 무효전력이 전압 안정성에 미치는 영향을 계산 모델로 재현하고, 보상 설비 용량을 산정하는 로직을 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "27bf3f806ae404f4",
+                  "quote": "대규모 전력전자 부하로 역률과 무효전력 문제가 커질 때 전압 안정성과 설비 용량에 미치는 영향"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "AI 서비스화 및 LLM 인프라 최적화",
@@ -2040,7 +2596,97 @@
           "frontend": 11,
           "mobile": 3
         },
-        "id": "kt-cloud-04"
+        "id": "kt-cloud-04",
+        "proposals": {
+          "new": [
+            {
+              "title": "청킹 전략별 RAG 검색 정확도 비교 실험",
+              "description": "고정 길이·문장 기반·의미 기반 청킹을 각각 적용한 RAG 파이프라인을 Spring Boot + 벡터DB로 구축하고, overlap 설정을 바꿔가며 동일한 질의셋에 대한 검색 정확도를 비교한다.",
+              "evidence": [
+                {
+                  "article_id": "26ce9a97e0b684f8",
+                  "quote": "고정 길이·문장·의미 기반 청킹과 overlap·메타데이터 설계를 비교하고 최적화 기준을 설명한다"
+                }
+              ]
+            },
+            {
+              "title": "Re-ranking 도입 전후 RAG 답변 품질 A/B 테스트",
+              "description": "TopK로 1차 검색한 결과에 하이브리드 검색과 Re-ranking을 추가로 적용한 파이프라인과, 적용하지 않은 기본 파이프라인을 나란히 만들어 동일 질문에 대한 답변 품질을 비교한다.",
+              "evidence": [
+                {
+                  "article_id": "2b7e3ef87391c43e",
+                  "quote": "TopK 조정, Re-ranking, 중복·구버전 제거와 질문 기반 압축으로 LLM에 전달되는 컨텍스트를 선별·구조화"
+                }
+              ]
+            },
+            {
+              "title": "PR 리뷰 자동화 하네스 설계 및 구현",
+              "description": "GitHub Webhook을 받아 PR diff를 LLM에 전달하고 리뷰 코멘트를 자동 생성해 등록하는 파이프라인을 Spring Boot로 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "8749e98b95bb45a4",
+                  "quote": "kt cloud VM에서 Claude를 코드 리뷰 파이프라인에 연결해 PR 변경 내용을 자동 분석하고 리뷰 코멘트를 생성·전달하는 자동화 구성"
+                },
+                {
+                  "article_id": "87377dbd4021c62b",
+                  "quote": "도구, 메모리, 권한, 검증·관측과 실행 환경 전체를 설계하는 Harness Engineering 관점"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "임베딩·벡터 인덱스 트레이드오프 실측",
+              "description": "서로 다른 임베딩 모델과 ANN 인덱스 파라미터를 바꿔가며 검색 정확도, 응답 속도, 메모리 사용량을 직접 측정해 비교표를 만든다.",
+              "evidence": [
+                {
+                  "article_id": "a5ad4d6b61ee20d1",
+                  "quote": "정확도·속도·메모리 간 트레이드오프를 다룬다"
+                }
+              ]
+            },
+            {
+              "title": "LLM 추론 최적화 기법 재현 실험",
+              "description": "가중치 양자화를 적용한 모델과 원본 모델의 추론 지연·메모리 사용량을 비교하고, KV Cache 최적화 적용 여부에 따른 처리량 차이를 실측해본다.",
+              "evidence": [
+                {
+                  "article_id": "108294394ed0362d",
+                  "quote": "가중치·활성값 양자화, KV Cache 최적화와 전용 추론 칩이 메모리 대역폭·연산량을 줄이는 방식"
+                }
+              ]
+            },
+            {
+              "title": "RAG 데이터 파싱·전처리 파이프라인 재현",
+              "description": "PDF와 표가 섞인 문서를 대상으로 파싱 정확도를 높이는 전처리 파이프라인을 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "ecbed11408abfd8b",
+                  "quote": "PDF·표·문서 구조를 정확히 파싱하고 불필요한 요소 제거·정규화·메타데이터 보강 등 전처리 단계를 최적화"
+                }
+              ]
+            },
+            {
+              "title": "FastAPI vs Robyn 벤치마크 재현",
+              "description": "동일한 API 워크로드를 Python FastAPI와 Rust 기반 Robyn으로 각각 구현해 처리량과 지연시간을 직접 벤치마크한다.",
+              "evidence": [
+                {
+                  "article_id": "b8ba4e766f711aef",
+                  "quote": "동일한 Python API 워크로드를 FastAPI와 Rust 기반 Robyn으로 구현해 처리량·지연시간과 개발 편의성을 직접 벤치마크"
+                }
+              ]
+            },
+            {
+              "title": "AI Foundry 스타일 서비스 구축 흐름 재현",
+              "description": "모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 이어지는 흐름을 단순화한 버전으로 직접 구현해 미니 챗봇을 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "581f0f8ee6ef6aad",
+                  "quote": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "AI 트렌드 및 조직 뉴스레터(비엔지니어링 성격)",
@@ -2098,7 +2744,63 @@
           "backend": 3,
           "data-ai": 3
         },
-        "id": "kt-cloud-05"
+        "id": "kt-cloud-05",
+        "proposals": {
+          "new": [
+            {
+              "title": "DR 비용-RTO/RPO 트레이드오프 계산기",
+              "description": "재해복구 도입을 고민할 때 겪는 실제 의사결정 구조를 반영해, 백업 주기·복제 방식별로 예상 비용과 RTO·RPO 값을 입력하면 트레이드오프를 시각화해주는 서비스를 Spring Boot로 만든다.",
+              "evidence": [
+                {
+                  "article_id": "b5413cd82aee4af6",
+                  "quote": "RTO·RPO, 비용, 운영 복잡도와 실제 전환 가능성이 핵심 의사결정 요소가 되는 이유를 분석한다"
+                }
+              ]
+            },
+            {
+              "title": "기술 뉴스레터 자동 큐레이션 파이프라인",
+              "description": "여러 기술 블로그·공식 발표를 주기적으로 수집해 AI·클라우드·데이터센터·운영 기술 관련 이슈를 자동 분류하고 월간 요약본을 생성하는 백엔드 파이프라인을 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "93baf2f6f12eeaae",
+                  "quote": "당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "DR 도입 의사결정 요소 구조화 재현",
+              "description": "재해복구 도입 여부를 판단할 때 실제로 어떤 요소들이 우선순위를 갖는지 정리한 자료를 바탕으로, 이를 체크리스트나 점수화 모델로 재구성해본다.",
+              "evidence": [
+                {
+                  "article_id": "b5413cd82aee4af6",
+                  "quote": "단순 백업보다 RTO·RPO, 비용, 운영 복잡도와 실제 전환 가능성이 핵심 의사결정 요소가 되는"
+                }
+              ]
+            },
+            {
+              "title": "월간 기술 큐레이션 발행 구조 분석",
+              "description": "케클s피드 3월호가 어떤 기준으로 기술 이슈와 콘텐츠를 묶어 소개하는지 구조를 분석하고, 동일한 형식으로 다른 주제의 월간 큐레이션 문서를 직접 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "93baf2f6f12eeaae",
+                  "quote": "케클s피드 3월호｜AI 시대, 인프라를 다시 생각하다"
+                }
+              ]
+            },
+            {
+              "title": "실행력 중심 뉴스레터 콘텐츠 구조 재현",
+              "description": "케클s피드 2월호의 '실행력이 경쟁력입니다'라는 관점이 실제 콘텐츠 구성에 어떻게 반영됐는지 분석하고, 유사한 주제로 실행 중심 정보를 정리하는 뉴스레터 템플릿을 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "4de8370a5453da70",
+                  "quote": "케클s피드 2월호｜AI 시대, 실행력이 경쟁력입니다"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 21,
@@ -3087,7 +3789,87 @@
           "frontend": 3,
           "data-ai": 1
         },
-        "id": "kurly-01"
+        "id": "kurly-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "개인 지식베이스용 하이브리드 검색 시스템 구축",
+              "description": "개인 학습 노트나 사내 문서 아카이브를 대상으로, 의미 검색과 정확 검색을 결합한 하이브리드 RAG 파이프라인을 직접 구현해본다. 문서를 주제 단위로 분리하고 요약을 임베딩해 sqlite-vec로 저장하는 동시에, 약어나 고유명사 검색을 위해 SQLite FTS5 기반 BM25 검색을 병행 구성한다.",
+              "evidence": [
+                {
+                  "article_id": "af35676d951f30da",
+                  "quote": "한 문서 한 주제 원칙으로 문서를 분리하고"
+                }
+              ]
+            },
+            {
+              "title": "레거시 Webpack 프로젝트 Vite 전환 벤치마크 프로젝트",
+              "description": "공개된 Webpack 4 기반 레거시 프론트엔드 프로젝트를 하나 골라 Vite로 직접 마이그레이션하고, 설정 파일 라인 수·빌드 시간·개발 서버 시작 시간·번들 크기를 전후로 비교 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "02d6ae58ace5a00a",
+                  "quote": "Webpack 설정 538줄은 Vite 설정 121줄로 줄었고"
+                }
+              ]
+            },
+            {
+              "title": "트리셰이킹 가능한 컴포넌트 라이브러리 설계 실습",
+              "description": "작은 React 컴포넌트 라이브러리를 만들어 CommonJS/UMD 배포 방식과 ESM-only 배포 방식을 각각 구현하고, package.json exports 필드 구성 유무에 따라 번들러의 트리셰이킹 결과가 어떻게 달라지는지 실제 번들 크기로 비교한다.",
+              "evidence": [
+                {
+                  "article_id": "8710b6fe9bbf6e6d",
+                  "quote": "ESM-only 배포로 전환하고 package.json exports로 외부 모듈 범위를 명시해"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "키워드 인덱스 vs 임베딩 검색 실패 사례 재현 실험",
+              "description": "Inverted Index 기반 키워드 검색과 multilingual-e5-small 임베딩 검색을 각각 직접 구현해, 동의어 누락이나 다주제 문서의 의미 평균화 같은 한계가 실제로 어떻게 발생하는지 재현해본다.",
+              "evidence": [
+                {
+                  "article_id": "af35676d951f30da",
+                  "quote": "동의어 누락과 무관 문서 오참조, 색인 유지 부채가 발생했다"
+                },
+                {
+                  "article_id": "af35676d951f30da",
+                  "quote": "다주제 문서의 의미 평균화와 사내 약어·식별자 검색 약점이 드러났다"
+                }
+              ]
+            },
+            {
+              "title": "Bun lockfile 포맷 변화와 모노레포 호환성 학습",
+              "description": "Nx 모노레포 환경에서 bun.lockb 바이너리 포맷과 Bun 1.2.x의 텍스트 형식 bun.lock 차이를 직접 실험하며, 패키지 매니저 자동 감지 로직이 어떤 조건에서 오작동하는지 재현해본다.",
+              "evidence": [
+                {
+                  "article_id": "9c71b26a1550ca56",
+                  "quote": "Bun 1.2.x의 텍스트 형식 bun.lock으로 전환하고 Nx 21.4+로 올려 파싱 개선을 적용했다"
+                }
+              ]
+            },
+            {
+              "title": "번들 사이즈 90% 감소 사례 수치 재현 분석",
+              "description": "Kitchen 라이브러리 사례에서 보고된 parsed size 감소 수치를 참고해, 유사한 구조의 샘플 라이브러리를 만들고 번들 분석 도구로 실제 감소폭을 측정해본다.",
+              "evidence": [
+                {
+                  "article_id": "8710b6fe9bbf6e6d",
+                  "quote": "Kitchen 코드가 포함된 공통 번들의 parsed size가 1.61MB에서 162.5KB로 약 90% 감소했고"
+                }
+              ]
+            },
+            {
+              "title": "Vite 전환 시 레거시 문법 호환 플러그인 구성 실습",
+              "description": "React classic JSX runtime, legacy decorator, class property 문법을 사용하는 오래된 코드베이스를 직접 만들거나 가져와, Vite에서 이를 지원하기 위한 플러그인 조합을 구성해본다.",
+              "evidence": [
+                {
+                  "article_id": "02d6ae58ace5a00a",
+                  "quote": "React classic JSX runtime, legacy decorator·class property 지원, 일부 CommonJS 패키지와 CSS/PostCSS 호환 등 기존 프로젝트 특성을 맞추도록 플러그인과 설정을 구성했다"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "물류·검수 자동화 및 이벤트 기반 백엔드 시스템",
@@ -3172,7 +3954,83 @@
           "frontend": 3,
           "data-ai": 4
         },
-        "id": "kurly-02"
+        "id": "kurly-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "이미지 임베딩 기반 유사도 탐지 시스템 구축",
+              "description": "장소 재인식 문제를 참고해, 특정 카테고리 이미지를 대상으로 Gallery-Query 임베딩 비교 기반 이상 탐지 시스템을 직접 만들어본다. Centroid Triplet Loss 같은 contrastive learning 기법으로 인코더를 학습시킨다.",
+              "evidence": [
+                {
+                  "article_id": "28c5d3f6886a300b",
+                  "quote": "이미지 인코더가 과거 정상 배송 사진 Gallery와 현재 사진 Query의 임베딩을 생성하고"
+                }
+              ]
+            },
+            {
+              "title": "Outbox 패턴 기반 이벤트 발행 안정성 프로젝트",
+              "description": "DB 저장과 메시지 발행 사이의 원자성 문제를 재현하기 위해, 애플리케이션 트랜잭션 내에서 DB 커밋과 Kafka 발행을 함께 처리하는 구조를 먼저 만들고 장애 상황을 주입해 불일치를 확인한다.",
+              "evidence": [
+                {
+                  "article_id": "22149a05582521a1",
+                  "quote": "인터페이스 데이터와 outbox 레코드를 같은 DB 트랜잭션에서 저장한 뒤 별도 poller가 Kafka를 발행하도록 했다"
+                }
+              ]
+            },
+            {
+              "title": "Kafka Streams 윈도우 집계 기반 스파이크 처리 시스템",
+              "description": "특정 시간대에 몰리는 스파이크성 이벤트 데이터를 그대로 적재하지 않고, Kafka Streams의 Tumbling Window로 구간별 집계 후 한 번만 저장하는 파이프라인을 직접 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "2e83f687543a1a91",
+                  "quote": "TimeWindows.ofSizeAndGrace로 5분 윈도우와 1분 grace를 설정하고"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "On-device ONNX 패키징 재현 실습",
+              "description": "서버 Python 전처리와 모바일 전처리 차이가 임베딩 오차를 키우는 문제를 이해하기 위해, 이미지 전처리부터 특징 추출까지 하나의 End-to-End ONNX 파일로 패키징하는 과정을 직접 실습한다.",
+              "evidence": [
+                {
+                  "article_id": "28c5d3f6886a300b",
+                  "quote": "이미지 전처리부터 특징 추출까지 하나의 End-to-End ONNX 파일로 패키징해 배송매니저 기기에서 별도 추론 서버 없이 On-device 실행하도록 구성했다"
+                }
+              ]
+            },
+            {
+              "title": "Retry Topic·DLT 기반 메시지 재처리 흐름 분석",
+              "description": "메인 토픽에서 즉시 실패 처리하면 뒤 메시지를 막는 문제를 재현하고, 실패 메시지를 별도 retry topic으로 분리해 일정 간격으로 재시도한 뒤 최종 실패는 DLT로 보내는 구조를 직접 구현한다.",
+              "evidence": [
+                {
+                  "article_id": "22149a05582521a1",
+                  "quote": "실패 메시지를 재시도 토픽에서 10분 간격으로 최대 24시간, 총 144회 처리하고 최종 실패는 DLT로 보내"
+                }
+              ]
+            },
+            {
+              "title": "Data-Centric Active Learning 데이터 엔진 재현",
+              "description": "라벨이 없는 이미지에 기존 모델로 pseudo label을 생성하고, 검증자가 정상·오류를 분류한 뒤 오류 라벨만 수정해 재학습하는 active learning 루프를 직접 구축해본다.",
+              "evidence": [
+                {
+                  "article_id": "0841ba1d0bac23a7",
+                  "quote": "라벨이 없는 배송 사진에 기존 모델로 pseudo label을 생성하고, 검증자가 결과를 정상·오류로 분류한 뒤 오류 라벨만 세부 수정자가 bounding box를 고쳤다"
+                }
+              ]
+            },
+            {
+              "title": "Redis 캐시 기반 조회 최적화 및 배치 동기화 실습",
+              "description": "매 요청마다 외부 데이터소스를 조회하면 지연이 발생하는 상황을 재현하고, 이를 Redis 캐시로 옮겨 조회 속도를 개선하는 구조를 직접 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "c71736f602da0310",
+                  "quote": "BigQuery를 매 요청마다 조회하면 수백 ms 지연이 발생할 수 있어 최종 조회는 Redis 캐시에서 수행하도록 하고"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "AI 코딩 에이전트 활용 생산성 워크플로우",
@@ -3261,7 +4119,83 @@
           "backend": 2,
           "data-ai": 1
         },
-        "id": "kurly-03"
+        "id": "kurly-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "다단계 파이프라인 기반 AI 업무 자동화 봇 제작",
+              "description": "Slack이나 Jira 같은 협업 도구의 데이터를 대상으로, 수집→요약→생성→업로드처럼 여러 단계로 나눈 AI 자동화 파이프라인을 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "d7a62003e5bdad96",
+                  "quote": "수집→사람·과제별 요약→브리핑 생성→업로드의 네 단계로 분리해"
+                }
+              ]
+            },
+            {
+              "title": "Task DAG 기반 병렬 에이전트 오케스트레이션 실습",
+              "description": "여러 하위 작업 간 의존성을 Task DAG로 표현하고, 같은 레이어에 속한 작업들을 병렬로 실행하는 오케스트레이션 도구를 직접 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "382b5718424ac290",
+                  "quote": "Task DAG로 의존성을 표현하고 같은 레이어의 작업을 병렬 실행한다"
+                }
+              ]
+            },
+            {
+              "title": "역할별 컨텍스트 지연 로딩 구조 설계",
+              "description": "여러 역할이 함께 쓰는 프로젝트에서 CLAUDE.md 같은 컨텍스트 인덱스 파일을 만들고, 역할에 따라 필요한 문서만 지연 로딩하거나 완전 로딩하는 전략을 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "61e797aa8668e65f",
+                  "quote": "PO와 Infra는 필요한 문서를 지연 로딩하고, Backend·Frontend는 담당 서비스의 기술 문서를 완전히 로딩하도록 전략을 구분했다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Branch Hunt 방식 디버깅 세션 재현",
+              "description": "부모 세션이 코드베이스를 DFS로 탐색하다가 이슈를 발견할 때마다 독립적인 디버깅 세션을 생성하는 Branch Hunt 방식을 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "382b5718424ac290",
+                  "quote": "부모가 코드베이스를 DFS로 계속 탐색하면서 발견한 이슈마다 독립 세션을 만드는 Branch Hunt를 사용한다"
+                }
+              ]
+            },
+            {
+              "title": "Explore-Plan-Decompose-Implement-Verify-Record 워크플로 실습",
+              "description": "AI 기반 개발 작업을 Explore→Plan→Decompose→Implement→Verify→Record의 여섯 단계로 고정한 실무 흐름을 그대로 따라 하며, 각 단계에 실제로 걸리는 시간과 산출물을 기록해본다.",
+              "evidence": [
+                {
+                  "article_id": "e2d3d50cb0d14d29",
+                  "quote": "Explore→Plan→Decompose→Implement→Verify→Record의 여섯 단계로 고정했다"
+                }
+              ]
+            },
+            {
+              "title": "Ralph Loop 방식 자동 빌드-검증 루프 구현",
+              "description": "Build·Type Check·Test를 자동으로 수행하고 실패 시 수정 후 재검증하되 일정 횟수 연속 실패하면 중단하는 자동화 루프를 직접 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "382b5718424ac290",
+                  "quote": "Build·Type Check·Test를 자동 수행하며 실패 시 수정·재검증하고 3회 연속 실패하면 중단하도록 했다"
+                }
+              ]
+            },
+            {
+              "title": "Plan 모드 기반 승인형 바이브 코딩 절차 실습",
+              "description": "긴 요구사항을 한 번에 AI에 맡기지 않고, Plan 모드에서 먼저 변경 계획을 작성해 사람이 승인한 뒤에만 구현을 진행하는 절차를 직접 따라 해본다.",
+              "evidence": [
+                {
+                  "article_id": "2ac79c5a055f73a9",
+                  "quote": "복잡한 작업은 Plan 모드에서 먼저 변경 계획을 작성하게 해 잘못된 가정이 코드에 반영되기 전에 사람의 승인을 받는다"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 3,
