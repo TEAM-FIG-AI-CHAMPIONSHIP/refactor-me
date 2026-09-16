@@ -9,11 +9,10 @@ export_proposal_prompts.py(#124, Area 단위)와 같은 패턴이지만 단위�
   1. 이 스크립트가 회사×직무별로 프롬프트 .txt 파일과 manifest를 만든다.
      입력 재료는 ``c_an_input.build_input_packs``(#138)가 조립하는,
      그 직무에 걸린 Area들(이름·설명·evidence·기존 Area 단위 proposals)
-     이다. ``data/work/tech_blog_company_role_census/extracted/articles.json``
-     (다른 실험에서 이미 수집해 둔 본문 캐시, gitignored)에 article_id가
-     있으면 본문 전체를 맥락으로 함께 싣는다 — 없으면 engineering_focus
-     요약만으로 진행한다. quote 근거는 본문이 있어도 항상
-     engineering_focus 기준으로만 뽑게 한다 — 그게 실제로
+     이다. 본문 캐시 두 곳을 합쳐서 article_id가 있으면 본문 전체를
+     맥락으로 함께 싣는다(``load_content_cache`` 참고) — 없으면
+     engineering_focus 요약만으로 진행한다. quote 근거는 본문이 있어도
+     항상 engineering_focus 기준으로만 뽑게 한다 — 그게 실제로
      analysis_converter.py(#113)가 대조하는 대상이기 때문이다(본문
      전체는 대조 대상이 아니다).
   2. 각 프롬프트 파일을 그대로 복사해 새 대화에 붙여넣는다.
@@ -37,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -58,6 +58,30 @@ CONTENT_CACHE_PATH = (
     / "extracted"
     / "articles.json"
 )
+
+MANUAL_CONTENT_DIR = (
+    REPO_ROOT / "data" / "work" / "tech_blog_engineering_focus_29" / "manual_content"
+)
+"""회사별로 손으로 채워 넣는 본문 캐시. 파일명은 회사명이고 내용은
+``[{"article_id": ..., "content": ...}, ...]``. 예: 라인플러스가 이
+경로로 채워졌었는데, 실제로는 UTF-8이 Latin-1로 잘못 디코딩된
+mojibake였다 — 그래서 ``load_content_cache``가 이런 파일은 자동으로
+걸러낸다."""
+
+_HANGUL_RE = re.compile(r"[가-힣]")
+_MOJIBAKE_CHARS = set("ìíîïðñòóôõöùúûüýþÿãäåæçèéêëÃ")
+
+
+def _looks_corrupted(text: str) -> bool:
+    """UTF-8 본문이 Latin-1로 잘못 디코딩된 mojibake처럼 보이는지 확인한다.
+
+    한글 음절이 거의 없고 라틴 확장 문자(예: ``ì``, ``ê``)가 많으면
+    깨진 것으로 본다. 앞쪽 500자만 본다 — 전체를 볼 필요는 없다.
+    """
+    sample = text[:500]
+    hangul = len(_HANGUL_RE.findall(sample))
+    mojibake = sum(1 for c in sample if c in _MOJIBAKE_CHARS)
+    return mojibake > 20 and hangul < 5
 
 OUTPUT_FORMAT_SPEC = (
     '{"company": {"slug": "...", "name": "..."}, '
@@ -134,16 +158,53 @@ def safe_filename(company_slug: str, job_slug: str) -> str:
 
 
 def load_content_cache() -> dict[str, str]:
-    """``tech_blog_company_role_census`` 실험이 이미 수집해 둔 본문 캐시.
+    """본문 캐시 두 곳을 합쳐 article_id → 본문 전체(``content``)를 돌려준다.
 
-    article_id → 본문 전체(``content``). 다른 실험의 gitignored 산출물이라
-    없을 수도 있다 — 그때는 빈 dict를 돌려주고, 호출부는 engineering_focus
-    요약만으로 프롬프트를 만든다.
+    1. ``tech_blog_company_role_census`` 실험이 수집해 둔 자동 크롤링 캐시
+       (``CONTENT_CACHE_PATH``) — 우선순위가 높다.
+    2. ``manual_content/{company}.json`` — 자동 크롤링이 실패한 회사를
+       손으로 채워 넣은 보충 캐시 (``MANUAL_CONTENT_DIR``). 1번에 이미
+       있는 article_id는 건드리지 않는다.
+
+    둘 다 gitignored 산출물이라 없을 수도 있다 — 그때는 있는 것만으로
+    합치고, 아예 없으면 빈 dict를 돌려준다(호출부는 engineering_focus
+    요약만으로 프롬프트를 만든다).
+
+    ``_looks_corrupted``로 깨진(mojibake) 본문은 자동으로 걸러낸다 —
+    라인플러스가 이렇게 걸러진 실제 사례다.
     """
-    if not CONTENT_CACHE_PATH.exists():
-        return {}
-    articles = json.loads(CONTENT_CACHE_PATH.read_text(encoding="utf-8"))
-    return {a["article_id"]: a["content"] for a in articles if a.get("content")}
+    content_by_id: dict[str, str] = {}
+    skipped_corrupted = 0
+
+    if CONTENT_CACHE_PATH.exists():
+        articles = json.loads(CONTENT_CACHE_PATH.read_text(encoding="utf-8"))
+        for a in articles:
+            content = a.get("content")
+            article_id = a.get("article_id")
+            if not content or not article_id:
+                continue
+            if _looks_corrupted(content):
+                skipped_corrupted += 1
+                continue
+            content_by_id[article_id] = content
+
+    if MANUAL_CONTENT_DIR.exists():
+        for path in sorted(MANUAL_CONTENT_DIR.glob("*.json")):
+            items = json.loads(path.read_text(encoding="utf-8"))
+            for item in items:
+                content = item.get("content")
+                article_id = item.get("article_id")
+                if not content or not article_id or article_id in content_by_id:
+                    continue
+                if _looks_corrupted(content):
+                    skipped_corrupted += 1
+                    continue
+                content_by_id[article_id] = content
+
+    if skipped_corrupted:
+        print(f"(본문 깨짐(mojibake) 감지로 건너뜀: {skipped_corrupted}건)")
+
+    return content_by_id
 
 
 def _pack_payload(pack: InputPack, content_by_id: dict[str, str]) -> dict:
@@ -226,7 +287,7 @@ def main() -> None:
     print("no_area_data:", report["stats"]["no_area_data"])
     print(
         "본문 캐시:",
-        f"{len(content_by_id)}건 (tech_blog_company_role_census, 없으면 engineering_focus만 사용)",
+        f"{len(content_by_id)}건 (census + manual_content 병합, 없으면 engineering_focus만 사용)",
     )
 
     PROMPT_DIR.mkdir(parents=True, exist_ok=True)
