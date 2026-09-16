@@ -132,8 +132,8 @@ export default async function CompanyResultPage({ params }: Props) {
 
           {analysis.suggestions.new.length > 0 && (
             <section className="flex flex-col gap-4">
-              <GroupTitle caption="만든 게 없어도 바로 시작할 수 있어요">
-                새로 시작할 것
+              <GroupTitle caption="이 회사가 겪은 문제를 내 프로젝트로 만들어요">
+                직접 풀어 볼 문제
               </GroupTitle>
               <NewSuggestions
                 suggestions={analysis.suggestions.new}
@@ -146,8 +146,8 @@ export default async function CompanyResultPage({ params }: Props) {
 
           {analysis.suggestions.deepen.length > 0 && (
             <section className="flex flex-col gap-4">
-              <GroupTitle caption="먼저 만든 것이 있어야 이어갈 수 있어요">
-                이미 만든 것을 발전시킬 것
+              <GroupTitle caption="이 회사가 실제로 쓴 방법을 재현하고 넓혀 봐요">
+                따라 해 볼 사례
               </GroupTitle>
               <DeepenSuggestions
                 suggestions={analysis.suggestions.deepen}
