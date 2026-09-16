@@ -34,19 +34,24 @@ data/work/tech_blog_engineering_focus_29/manual_content/{company_slug}.json  (12
 
 ## 1. 담당 분배 (112개 조합을 5명이 22~23개씩)
 
+**6개 회사(oliveyoung, com2us, hancom, kt-cloud, line-plus, kurly)는 이 분배에서 빠졌습니다** —
+#145에서 발견된 mojibake 오염 때문에 Area 단위 제안을 다시 만드는 중입니다
+(PR #144·#135). 그 작업이 끝나고 merge된 뒤에 따로 배분합니다. 지금은
+나머지 27개 회사·90개 조합만 대상입니다.
+
 회사 단위로 나눴습니다(직무는 한 회사 안에서 같이 처리하는 게 자연스러워서).
 조합 수가 균등하도록 나눴습니다.
 
 | 담당 | 회사 (slug) | 조합 수 |
 |---|---|---|
-| **1** | oliveyoung, nextree, samsung, kakao, buzzvil, kurly | 22 |
-| **2** | gs-retail, daangn, afinit, com2us, samsung-semiconductor, hancom | 22 |
-| **3** | kt-cloud, line-plus, yeogieotdae, lg-ai-research, nds, socar, ahnlab-cloudmate | 23 |
-| **4** | nhn-cloud, myrealtrip, baemin, sk-planet, rapportlabs, imweb, kakao-cloud | 23 |
-| **5** | naver, toss, channel, gabia, megazone, inflab, upstage | 22 |
+| **1** | gs-retail, myrealtrip, baemin, rapportlabs, imweb | 18 |
+| **2** | nhn-cloud, toss, channel, megazone, inflab | 18 |
+| **3** | naver, samsung, kakao, buzzvil, ahnlab-cloudmate, kakao-cloud | 19 |
+| **4** | nextree, afinit, lg-ai-research, gabia, samsung-semiconductor, upstage | 18 |
+| **5** | daangn, yeogieotdae, sk-planet, nds, socar | 17 |
 
-담당 3(kt-cloud, line-plus)과 담당 5(naver, channel)는 본문 캐시가 큰 회사를
-포함하고 있어 프롬프트가 깁니다 — claude.ai에 붙여넣을 때 참고하세요.
+담당 3(naver, kakao)은 본문 캐시가 큰 회사를 포함하고 있어 프롬프트가
+깁니다 — claude.ai에 붙여넣을 때 참고하세요.
 
 ## 2. 실행 순서 (본인 담당 회사만)
 
@@ -56,8 +61,8 @@ data/work/tech_blog_engineering_focus_29/manual_content/{company_slug}.json  (12
 ```bash
 # 예: 담당 1
 PYTHONPATH=pipeline/src python3 pipeline/experiments/c_an_generation/export_prompts.py \
-  --company "CJ올리브영" --company "넥스트리" --company "삼성" \
-  --company "카카오" --company "버즈빌" --company "컬리"
+  --company "GS리테일" --company "마이리얼트립" --company "우아한형제들 / 배달의민족" \
+  --company "라포랩스 / 퀸" --company "아임웹"
 ```
 
 `data/work/c_an_generation/manual_prompts/prompts/{company}__{job}.txt`
