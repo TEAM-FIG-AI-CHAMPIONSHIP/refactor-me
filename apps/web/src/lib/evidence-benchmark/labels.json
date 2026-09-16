@@ -1,5 +1,5 @@
 {
-  "labelVersion": 4,
+  "labelVersion": 5,
   "labeledAt": "2026-09-15",
   "method": "저장소 파일 트리를 사람이 읽고, '이 사람이 무엇을 해 봤는지 판단하려면 반드시 봐야 하는 파일'을 요구사항 단위로 적었습니다. 서로 바꿔 봐도 같은 판단이 나오는 파일들(라우터 3개, 모델 4개 같은)은 anyOf 한 묶음으로 두고, 그중 하나만 뽑혀도 충족으로 셉니다. shows 는 그 파일이 보여주는 것을 도구 이름 없이 행동으로 적은 자유 서술입니다 — 여기 모인 서술이 경험 카탈로그 초안의 재료가 됩니다. 팀 검토 전이라 이 라벨 자체가 확정은 아닙니다.",
   "sampleSelection": "표본은 '현실적인 저장소'가 아니라 '직무와 저장소 유형을 넓게 덮는 저장소'로 고릅니다. 최종 추천이 맞으려면 저장소→근거→경험 연결이 4개 직무 전부에서 되어야 하고, 그러려면 표본이 그 공간을 덮어야 합니다. 부트캠프 팀 프로젝트(우테코)를 중심에 두고, 극단적으로 작은 저장소와 iOS 네이티브처럼 빠지기 쉬운 유형을 일부러 넣었습니다. 모노레포는 roleId 를 바꿔 여러 번 재고 트리는 한 번만 저장합니다.",
@@ -716,9 +716,9 @@
       ]
     },
     "rpchat-backend": {
-      "tree": "rpchat",
       "set": "holdout",
       "roleId": "backend",
+      "tree": "rpchat",
       "requirements": [
         {
           "anyOf": [
@@ -732,6 +732,77 @@
         },
         {
           "anyOf": [
+            "apps/server/src/prompt/builder.ts",
+            "apps/server/src/prompt/composeBeat.ts"
+          ],
+          "why": "프롬프트를 조립하는 본체(25KB). 무엇을 어떤 순서로 모델에 넣을지 직접 설계",
+          "shows": [
+            "모델에 넣을 맥락을 직접 조립해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/server/src/prompt/passes.ts"
+          ],
+          "why": "여러 번에 나눠 모델을 부르는 단계 정의 — 한 번에 안 되는 일을 쪼갬",
+          "shows": [
+            "모델을 여러 단계로 나눠 부르는 흐름을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/server/src/model/adapter.ts",
+            "apps/server/src/model/queue.ts"
+          ],
+          "why": "모델 호출을 감싼 계층과 대기열 — 벤더 호출을 직접 다룬 근거",
+          "shows": [
+            "언어 모델을 불러와 서비스 기능으로 엮어 봤다",
+            "오래 걸리는 일을 큐로 분리해 처리해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/server/src/routes/memory.ts"
+          ],
+          "why": "대화 기억 — 지난 맥락을 골라 다음 요청에 싣는 구현",
+          "shows": [
+            "모델에 넣을 맥락을 직접 조립해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "apps/server/src/endingJudge.ts",
+            "apps/server/src/endingEval.ts"
+          ],
+          "why": "모델 출력이 조건을 만족하는지 코드로 판정",
+          "shows": [
+            "모델 응답이 믿을 만한지 검증·제한하는 장치를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "bench/storyEndingEvalLlm.test.ts",
+            "bench/beatChoices.test.ts",
+            "bench/composeBeat.test.ts"
+          ],
+          "why": "모델 출력 품질을 재는 벤치 — 프롬프트를 바꿔 가며 결과를 비교한 근거",
+          "shows": [
+            "실험 설정을 바꿔 가며 결과를 비교해 봤다",
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "bench/partyBench/run-bench-latency-beat.ts",
+            "bench/partyBench/run-bench-latency-beat-choices.ts"
+          ],
+          "why": "응답 지연을 재는 벤치 — 느린 곳을 찾으려 한 근거",
+          "shows": [
+            "느린 곳을 찾아 성능을 끌어올려 봤다"
+          ]
+        },
+        {
+          "anyOf": [
             "apps/server/src/routes/conversations.ts",
             "apps/server/src/routes/stories.ts",
             "apps/server/src/routes/characters.ts"
@@ -740,16 +811,29 @@
           "shows": [
             "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
           ]
+        },
+        {
+          "anyOf": [
+            "apps/server/src/auth.ts"
+          ],
+          "why": "인증 처리",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
         }
       ],
-      "notes": "Fastify + SQLite 서버. 같은 저장소의 웹은 rpchat-frontend 로 따로 잽니다.",
       "alsoFine": [
-        "apps/server/src/prompt/builder.ts",
-        "apps/server/src/routes/memory.ts",
-        "package.json",
-        "apps/server/src/prompt/composeBeat.ts",
-        "apps/server/src/types.ts"
-      ]
+        "apps/server/src/types.ts",
+        "apps/server/src/index.ts",
+        "apps/server/src/cardImport.ts",
+        "apps/server/src/prompt/templates.ts",
+        "apps/server/src/prompt/applySceneDelta.ts",
+        "apps/server/src/prompt/hunterScript.ts",
+        "apps/server/src/prompt/renderHunter.ts",
+        "apps/server/src/prompt/resolveFocus.ts",
+        "package.json"
+      ],
+      "notes": "LLM 롤플레이 챗 서버입니다. prompt/ 아래 34개 파일과 bench/ 의 품질·지연 벤치가 이 저장소의 본론인데, 처음 라벨에서는 라우트 두 개만 적어 LLM 관련 근거를 통째로 놓쳤습니다."
     },
     "rpchat-frontend": {
       "tree": "rpchat",
@@ -2370,6 +2454,416 @@
         "presentation/src/main/java/com/dpm/sixpack/presentation/routes/postdetail/PostDetailViewModel.kt",
         "build.gradle.kts"
       ]
+    },
+    "sales-rag-bot": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "chatbot.py"
+          ],
+          "why": "검색·프롬프트·응답을 엮은 본체",
+          "shows": [
+            "문서를 찾아 모델 답변의 근거로 쓰는 구조를 만들어 봤다",
+            "언어 모델을 불러와 서비스 기능으로 엮어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app.py"
+          ],
+          "why": "입력을 받아 대화를 보여주는 화면",
+          "shows": [
+            "입력을 검증하고 제출 결과를 다뤄 봤다",
+            "결과를 그림·대시보드로 보여 줘 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "Dockerfile",
+            "docker-compose.yml"
+          ],
+          "why": "실행 환경 구성",
+          "shows": [
+            "실행 환경을 컨테이너로 재현 가능하게 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "requirements.txt"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "alsoFine": [
+        "keep_awake.py",
+        "Readme.md"
+      ],
+      "notes": "파일 12개짜리 소형 RAG 챗봇. 구현이 두 파일에 몰려 있습니다."
+    },
+    "turing-agent": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "main.py"
+          ],
+          "why": "모델에게 도구를 넘기고 결과를 되먹이는 순환의 본체",
+          "shows": [
+            "여러 단계를 스스로 도는 에이전트를 만들어 봤다",
+            "언어 모델을 불러와 서비스 기능으로 엮어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "tools/registry.py"
+          ],
+          "why": "모델이 부를 수 있는 도구를 등록하는 구조",
+          "shows": [
+            "모델이 부를 도구를 정의하고 이어 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "memory.py",
+            "tools/memory_tool.py"
+          ],
+          "why": "지난 대화를 남겨 다음 요청에 싣는 구현",
+          "shows": [
+            "모델에 넣을 맥락을 직접 조립해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "tools/web_search.py",
+            "tools/weather.py"
+          ],
+          "why": "바깥 서비스를 도구로 붙인 근거",
+          "shows": [
+            "남이 만든 API 를 호출해 내 서비스에 엮어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "requirements.txt"
+          ],
+          "why": "스택 식별",
+          "shows": []
+        }
+      ],
+      "notes": "파일 14개짜리 최소 에이전트. 도구 파일이 200~1000바이트라 크기 점수로는 뽑히기 어렵습니다.",
+      "alsoFine": [
+        "tools/calculator.py",
+        "tools/time.py"
+      ]
+    },
+    "loco-agent": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "src/locoagent/runtime.py"
+          ],
+          "why": "에이전트 순환의 본체(5.4KB)",
+          "shows": [
+            "여러 단계를 스스로 도는 에이전트를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/locoagent/tools.py",
+            "src/locoagent/tool_context.py"
+          ],
+          "why": "도구 정의와 호출 맥락",
+          "shows": [
+            "모델이 부를 도구를 정의하고 이어 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/locoagent/providers/clients.py"
+          ],
+          "why": "여러 모델 공급자를 한 겹으로 감쌈",
+          "shows": [
+            "언어 모델을 불러와 서비스 기능으로 엮어 봤다",
+            "바깥 기술을 갈아 끼울 수 있게 경계를 나눠 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/locoagent/prompt_prefix.py"
+          ],
+          "why": "고정 지시문 정의",
+          "shows": [
+            "모델에 넣을 맥락을 직접 조립해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/locoagent/workspace.py"
+          ],
+          "why": "에이전트가 건드릴 수 있는 범위를 제한",
+          "shows": [
+            "모델 응답이 믿을 만한지 검증·제한하는 장치를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/locoagent/session_store.py"
+          ],
+          "why": "세션 저장",
+          "shows": [
+            "모델에 넣을 맥락을 직접 조립해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "src/tests/test_cli.py",
+            "src/tests/test_config.py",
+            "src/tests/test_clients.py"
+          ],
+          "why": "테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        }
+      ],
+      "notes": "docs/Implementation_order.md 가 31KB 로 어떤 소스보다 큽니다.",
+      "alsoFine": [
+        "src/locoagent/cli.py",
+        "pyproject.toml"
+      ]
+    },
+    "jarvis-voice": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "app/assistant/engine.py"
+          ],
+          "why": "음성 입력을 뜻으로 바꿔 동작으로 잇는 본체",
+          "shows": [
+            "언어 모델을 불러와 서비스 기능으로 엮어 봤다",
+            "여러 단계를 스스로 도는 에이전트를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/wakeword/detector.py"
+          ],
+          "why": "호출어 인식(24KB) — 이 저장소에서 가장 큰 구현",
+          "shows": [
+            "소리·영상 같은 신호를 코드로 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/stt/service.py",
+            "app/tts/service.py"
+          ],
+          "why": "음성↔텍스트 변환 계층",
+          "shows": [
+            "소리·영상 같은 신호를 코드로 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/audio/recorder.py"
+          ],
+          "why": "마이크 입력 처리",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "tests/test_reliability.py",
+            "tests/test_engine.py",
+            "tests/test_wakeword.py"
+          ],
+          "why": "신뢰성 테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/main.py"
+          ],
+          "why": "실행 진입점",
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
+        }
+      ],
+      "alsoFine": [
+        "app/config.py",
+        "app/system/startup.py",
+        "app/assistant/calculator.py",
+        "requirements.txt"
+      ]
+    },
+    "rag-service": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "app/core/embeddings.py"
+          ],
+          "why": "문서를 벡터로 바꾸는 계층",
+          "shows": [
+            "문서를 찾아 모델 답변의 근거로 쓰는 구조를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/api/documents_search.py"
+          ],
+          "why": "벡터 검색 엔드포인트(28KB)",
+          "shows": [
+            "문서를 찾아 모델 답변의 근거로 쓰는 구조를 만들어 봤다",
+            "조건으로 찾아 주는 기능을 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/api/documents_upload.py",
+            "app/api/files.py"
+          ],
+          "why": "문서 수집·적재",
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/text_cleaning/docling_cleaner.py",
+            "app/text_cleaning/pdf_cleaner.py"
+          ],
+          "why": "원문을 검색 가능한 형태로 다듬는 전처리",
+          "shows": [
+            "데이터가 맞는지 검증하는 장치를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/mcp_server.py"
+          ],
+          "why": "도구 규약으로 바깥에 노출",
+          "shows": [
+            "모델이 부를 도구를 정의하고 이어 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "tests/test_mcp_server.py",
+            "tests/test_file_formats.py"
+          ],
+          "why": "테스트를 직접 작성",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "app/api/admin.py",
+            "app/api/categories.py"
+          ],
+          "why": "관리·분류 엔드포인트",
+          "shows": [
+            "HTTP 엔드포인트를 설계하고 규약을 맞춰 봤다"
+          ]
+        }
+      ],
+      "alsoFine": [
+        "app/main.py",
+        "app/repository/qdrant_repository.py",
+        "requirements.txt"
+      ]
+    },
+    "documind-rag": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "backend/services/retrieval.py"
+          ],
+          "why": "검색 단계 구현",
+          "shows": [
+            "문서를 찾아 모델 답변의 근거로 쓰는 구조를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "backend/services/generation.py"
+          ],
+          "why": "검색 결과로 답을 만드는 단계",
+          "shows": [
+            "언어 모델을 불러와 서비스 기능으로 엮어 봤다",
+            "모델에 넣을 맥락을 직접 조립해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "backend/services/embedding.py"
+          ],
+          "why": "벡터화 계층",
+          "shows": [
+            "문서를 찾아 모델 답변의 근거로 쓰는 구조를 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "backend/evaluation/metrics.py",
+            "evaluate.py",
+            "backend/evaluation/dataset.py"
+          ],
+          "why": "답변 품질을 재는 평가 장치 — 이 저장소의 차별점",
+          "shows": [
+            "모델 응답이 믿을 만한지 검증·제한하는 장치를 만들어 봤다",
+            "실험 설정을 바꿔 가며 결과를 비교해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "backend/services/pdf.py",
+            "backend/routes/upload.py"
+          ],
+          "why": "문서 수집·파싱",
+          "shows": [
+            "외부에서 데이터를 끌어와 적재해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "backend/core/security.py",
+            "backend/routes/auth.py"
+          ],
+          "why": "인증",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "frontend/src/components/ChatPanel.jsx",
+            "frontend/src/components/ComparePanel.jsx"
+          ],
+          "why": "대화·비교 화면",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        }
+      ],
+      "alsoFine": [
+        "backend/db.py",
+        "backend/routes/features.py",
+        "frontend/src/App.jsx",
+        "backend/tests/test_embedding.py",
+        "backend/requirements.txt"
+      ],
+      "notes": "backend/storage/indexes/*.index 와 backend/documind.db 가 커밋돼 있습니다 — 생성된 벡터 인덱스라 근거가 아닌데 100~245KB 로 큽니다."
     }
   },
   "splitNote": "표본을 튜닝용과 검증용으로 나눕니다. 전부로 점수를 맞추면 그 표본에만 잘 맞는 규칙이 나옵니다. 튜닝용으로 고치고 검증용으로 확인합니다 — 검증용 숫자가 따라 오르지 않으면 과적합입니다. 같은 트리를 쓰는 표본(모노레포)은 한쪽 집합에 몰아 둡니다. 한쪽에서 그 저장소 구조를 이미 봤다면 다른 쪽은 검증이 아닙니다."

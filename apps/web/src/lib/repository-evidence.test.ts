@@ -78,6 +78,25 @@ describe("rankEvidenceFile", () => {
     );
   });
 
+  it("backend 폴더의 파일을 data-ai 사용자에게 깎지 않는다", () => {
+    // RAG 서비스의 검색·임베딩 코드는 대개 backend/ 아래 삽니다. 폴더 이름만 보고
+    // 깎으면 그 저장소의 본론이 통째로 뒤로 밀립니다.
+    const subProjects = detectSubProjects([
+      treeFile("backend/requirements.txt"),
+      treeFile("frontend/package.json"),
+    ]);
+    const service = treeFile("backend/services/retrieval.py", 4_000);
+
+    expect(
+      rankEvidenceFile(service, "data-ai", undefined, subProjects)!.score,
+    ).toBe(rankEvidenceFile(service, "backend", undefined, subProjects)!.score);
+    expect(
+      rankEvidenceFile(service, "data-ai", undefined, subProjects)!.score,
+    ).toBeGreaterThan(
+      rankEvidenceFile(service, "frontend", undefined, subProjects)!.score,
+    );
+  });
+
   it("같은 종류라면 두꺼운 구현이 껍데기를 앞선다", () => {
     const thin = treeFile("src/app/HomePageLayout.tsx", 1_100);
     const thick = treeFile("src/core/SurveyFunnel.tsx", 5_500);

@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 10;
+export const EVIDENCE_SELECTION_VERSION = 11;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -381,6 +381,9 @@ export function evidenceExclusionReason(
  * 하위 프로젝트로 봅니다. Next.js 의 `app/` 라우트 폴더나 Rails 의 `app/` 처럼 이름만
  * 겹치는 경우를 걸러내기 위해서입니다.
  */
+/** 서로의 폴더를 나눠 쓰는 직무들. 이 사이에는 하위 프로젝트 벌점을 주지 않습니다. */
+const SERVER_SIDE_ROLES = new Set(["backend", "data-ai"]);
+
 const PROJECT_ROLE_HINTS: Record<string, string> = {
   api: "backend",
   backend: "backend",
@@ -442,7 +445,13 @@ function subProjectPenalty(
     .filter((project) => path.startsWith(`${project.directory}/`))
     .sort((a, b) => b.directory.length - a.directory.length)[0];
   if (!owner) return 0;
-  return owner.roleId === roleId ? 0 : -30;
+  if (owner.roleId === roleId) return 0;
+  // backend 와 data-ai 는 같은 자리에서 삽니다. RAG 서비스의 검색·임베딩 코드는
+  // 대개 `backend/` 아래 있는데, 폴더 이름만 보고 data-ai 사용자에게 깎으면 그
+  // 저장소의 본론이 통째로 뒤로 밀립니다(documind-rag 재현율 29% → 43%).
+  if (SERVER_SIDE_ROLES.has(owner.roleId) && SERVER_SIDE_ROLES.has(roleId))
+    return 0;
+  return -30;
 }
 
 /**
