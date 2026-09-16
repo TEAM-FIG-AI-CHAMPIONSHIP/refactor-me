@@ -9,7 +9,13 @@ export_proposal_prompts.py(#124, Area 단위)와 같은 패턴이지만 단위�
   1. 이 스크립트가 회사×직무별로 프롬프트 .txt 파일과 manifest를 만든다.
      입력 재료는 ``c_an_input.build_input_packs``(#138)가 조립하는,
      그 직무에 걸린 Area들(이름·설명·evidence·기존 Area 단위 proposals)
-     이다.
+     이다. ``data/work/tech_blog_company_role_census/extracted/articles.json``
+     (다른 실험에서 이미 수집해 둔 본문 캐시, gitignored)에 article_id가
+     있으면 본문 전체를 맥락으로 함께 싣는다 — 없으면 engineering_focus
+     요약만으로 진행한다. quote 근거는 본문이 있어도 항상
+     engineering_focus 기준으로만 뽑게 한다 — 그게 실제로
+     analysis_converter.py(#113)가 대조하는 대상이기 때문이다(본문
+     전체는 대조 대상이 아니다).
   2. 각 프롬프트 파일을 그대로 복사해 새 대화에 붙여넣는다.
   3. 응답으로 나온 JSON을 manifest의 expected_response_file 경로 그대로
      저장한다.
@@ -43,6 +49,15 @@ from career_compass_pipeline.c_an_input import InputPack, build_input_packs  # n
 MANUAL_DIR = REPO_ROOT / "data" / "work" / "c_an_generation" / "manual_prompts"
 PROMPT_DIR = MANUAL_DIR / "prompts"
 MANIFEST_FILE = MANUAL_DIR / "prompt_manifest.json"
+
+CONTENT_CACHE_PATH = (
+    REPO_ROOT
+    / "data"
+    / "work"
+    / "tech_blog_company_role_census"
+    / "extracted"
+    / "articles.json"
+)
 
 OUTPUT_FORMAT_SPEC = (
     '{"company": {"slug": "...", "name": "..."}, '
@@ -85,10 +100,12 @@ SYSTEM_PROMPT = """
 - domainId: 아래 DATA의 areas 중 이 제안이 속한 Area의 "id"를 그대로
   쓰세요. DATA에 없는 id를 새로 만들지 마세요.
 - evidence: {article_id, quote} 배열, 최소 1개. article_id는 그
-  Area의 evidence 목록에 있는 것만 쓰세요. quote는 그 article의
-  engineering_focus에 실제로 있는 구절을 그대로 옮기세요 — 지어내거나
-  요약하지 마세요. 나중에 코드로 대조해서 없으면 그 제안이 통째로
-  버려집니다.
+  Area의 evidence 목록에 있는 것만 쓰세요. article에 content(본문
+  전체)가 실려 있으면 내용 파악·steps 작성에는 자유롭게 쓰되,
+  quote는 반드시 그 article의 engineering_focus 필드에 실제로 있는
+  구절만 그대로 옮기세요 — content에만 있고 engineering_focus에는
+  없는 구절은 코드 대조에서 걸러집니다. 지어내거나 요약하지 마세요.
+  나중에 코드로 대조해서 없으면 그 제안이 통째로 버려집니다.
 - coversItemIds(신규)/fromItemIds(심화): 지금 단계에서는 채우지
   않습니다. 항상 빈 배열 []로 두세요.
 
@@ -116,23 +133,40 @@ def safe_filename(company_slug: str, job_slug: str) -> str:
     return f"{company_slug}__{job_slug}.txt"
 
 
-def _pack_payload(pack: InputPack) -> dict:
+def load_content_cache() -> dict[str, str]:
+    """``tech_blog_company_role_census`` 실험이 이미 수집해 둔 본문 캐시.
+
+    article_id → 본문 전체(``content``). 다른 실험의 gitignored 산출물이라
+    없을 수도 있다 — 그때는 빈 dict를 돌려주고, 호출부는 engineering_focus
+    요약만으로 프롬프트를 만든다.
+    """
+    if not CONTENT_CACHE_PATH.exists():
+        return {}
+    articles = json.loads(CONTENT_CACHE_PATH.read_text(encoding="utf-8"))
+    return {a["article_id"]: a["content"] for a in articles if a.get("content")}
+
+
+def _pack_payload(pack: InputPack, content_by_id: dict[str, str]) -> dict:
     """프롬프트 DATA 섹션에 넣을 회사×직무 재료(Area 목록)."""
     areas = []
     for area in pack["areas"]:
+        evidence = []
+        for ev in area.get("evidence") or []:
+            entry = {
+                "article_id": ev.get("article_id", ""),
+                "title": ev.get("title", ""),
+                "engineering_focus": ev.get("engineering_focus", ""),
+            }
+            content = content_by_id.get(ev.get("article_id", ""))
+            if content:
+                entry["content"] = content
+            evidence.append(entry)
         areas.append(
             {
                 "id": area.get("id", ""),
                 "area_name": area.get("area_name", ""),
                 "area_description": area.get("area_description", ""),
-                "evidence": [
-                    {
-                        "article_id": ev.get("article_id", ""),
-                        "title": ev.get("title", ""),
-                        "engineering_focus": ev.get("engineering_focus", ""),
-                    }
-                    for ev in area.get("evidence") or []
-                ],
+                "evidence": evidence,
                 "existing_proposals": area.get("proposals"),
             }
         )
@@ -143,8 +177,8 @@ def _pack_payload(pack: InputPack) -> dict:
     }
 
 
-def build_prompt_text(pack: InputPack) -> str:
-    payload = _pack_payload(pack)
+def build_prompt_text(pack: InputPack, content_by_id: dict[str, str]) -> str:
+    payload = _pack_payload(pack, content_by_id)
 
     header_lines = [
         (
@@ -187,12 +221,19 @@ def main() -> None:
     company_allowlist = set(args.company) if args.company else None
 
     report = build_input_packs(REPO_ROOT)
+    content_by_id = load_content_cache()
     print("packs:", report["stats"]["packs"])
     print("no_area_data:", report["stats"]["no_area_data"])
+    print(
+        "본문 캐시:",
+        f"{len(content_by_id)}건 (tech_blog_company_role_census, 없으면 engineering_focus만 사용)",
+    )
 
     PROMPT_DIR.mkdir(parents=True, exist_ok=True)
     manifest = []
     skipped_empty = 0
+    articles_with_content = 0
+    articles_total = 0
 
     for pack in report["packs"]:
         if company_allowlist and pack["company_name"] not in company_allowlist:
@@ -204,7 +245,18 @@ def main() -> None:
 
         filename = safe_filename(pack["company_slug"], pack["job_slug"])
         file_path = PROMPT_DIR / filename
-        file_path.write_text(build_prompt_text(pack), encoding="utf-8")
+        file_path.write_text(build_prompt_text(pack, content_by_id), encoding="utf-8")
+
+        article_ids = sorted(
+            {
+                ev.get("article_id", "")
+                for a in pack["areas"]
+                for ev in (a.get("evidence") or [])
+                if ev.get("article_id")
+            }
+        )
+        articles_total += len(article_ids)
+        articles_with_content += sum(1 for aid in article_ids if aid in content_by_id)
 
         manifest.append(
             {
@@ -213,14 +265,7 @@ def main() -> None:
                 "job_slug": pack["job_slug"],
                 "job_name": pack["job_name"],
                 "area_ids": [a.get("id", "") for a in pack["areas"]],
-                "article_ids": sorted(
-                    {
-                        ev.get("article_id", "")
-                        for a in pack["areas"]
-                        for ev in (a.get("evidence") or [])
-                        if ev.get("article_id")
-                    }
-                ),
+                "article_ids": article_ids,
                 "prompt_file": str(file_path.relative_to(REPO_ROOT)),
                 "expected_response_file": f"responses/{filename.replace('.txt', '.json')}",
             }
@@ -233,6 +278,10 @@ def main() -> None:
     print("=" * 60)
     print("프롬프트 수:", len(manifest))
     print("Area 데이터 없어 건너뜀:", skipped_empty)
+    print(
+        f"본문 있는 article: {articles_with_content}/{articles_total} "
+        f"(나머지는 engineering_focus 요약만)"
+    )
     print("저장 위치:", PROMPT_DIR)
     print("매니페스트:", MANIFEST_FILE)
     print()
