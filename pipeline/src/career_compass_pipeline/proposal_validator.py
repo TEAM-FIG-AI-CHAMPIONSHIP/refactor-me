@@ -199,8 +199,12 @@ def is_engineering_focus_valid(
     """
     title: str = ev.get("title", "")
     focus: str = ev.get("engineering_focus", "")
-    if not title or not focus:
+    # focus가 없으면 대조 불가 → 드롭
+    if not focus:
         return False
+    # title이 없으면 검증할 기준이 없으므로 통과(드롭하지 않음)
+    if not title:
+        return True
     title_tokens = _tokenize(title)
     return _overlap_ratio(title_tokens, focus) >= min_title_overlap
 

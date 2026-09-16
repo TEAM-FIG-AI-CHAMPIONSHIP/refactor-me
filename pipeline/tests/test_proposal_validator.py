@@ -70,9 +70,10 @@ def _ev_ref(article_id: str, quote: str) -> dict:
 # ── _tokenize (내부 함수 간접 검증) ───────────────────────────────────────────
 
 
-def test_is_engineering_focus_valid_returns_false_on_empty_title() -> None:
+def test_is_engineering_focus_valid_returns_true_on_empty_title() -> None:
+    # title이 없으면 검증 기준이 없으므로 통과(드롭하지 않음)
     ev = {"title": "", "engineering_focus": "디자인 시스템"}
-    assert is_engineering_focus_valid(ev) is False
+    assert is_engineering_focus_valid(ev) is True
 
 
 def test_is_engineering_focus_valid_returns_false_on_empty_focus() -> None:
