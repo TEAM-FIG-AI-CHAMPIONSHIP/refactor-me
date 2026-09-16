@@ -122,7 +122,7 @@ export default async function CompanyResultPage({ params }: Props) {
           {analysis.domains.length > 0 && (
             <section className="flex flex-col gap-3.5">
               <GroupTitle caption="아래 제안은 모두 여기서 나왔어요">
-                반복해서 다루는 일
+                이 팀이 글로 여러 번 다룬 주제
               </GroupTitle>
               <DomainChips domains={analysis.domains} />
             </section>

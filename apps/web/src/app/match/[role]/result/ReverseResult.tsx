@@ -74,7 +74,7 @@ export function ReverseResult({
       <ExperienceSummary
         done={done}
         editHref={experienceHref}
-        caption="이걸 기준으로 아래를 나눠요"
+        caption="이 경험으로 아래 회사를 나눠요"
       />
 
       <ReverseStages matches={matches} />
