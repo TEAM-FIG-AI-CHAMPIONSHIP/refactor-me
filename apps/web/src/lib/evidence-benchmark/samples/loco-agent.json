@@ -1,0 +1,160 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/Skyltliu/LocoAgent",
+  "commitSha": "15ce78b0e90d755d32d60002f36b868db2bfa41a",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".env.example",
+      "type": "blob",
+      "sha": "99a660a3b8def356b49bfc7e7d7833926a6e1b17",
+      "size": 99
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "2664956d3e068609a142288649c1c8182ba07a37",
+      "size": 111
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "4bb119bcb2fed5f660a365542460820ef696b660",
+      "size": 1065
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "docs/Implementation_order.md",
+      "type": "blob",
+      "sha": "6b6f94c37c7e7539baa8f7964e5c9258b2582756",
+      "size": 31345
+    },
+    {
+      "path": "pyproject.toml",
+      "type": "blob",
+      "sha": "7bd143523be119fa699fdc0e60b2329df19b2d65",
+      "size": 384
+    },
+    {
+      "path": "src/locoagent/__init__.py",
+      "type": "blob",
+      "sha": "3d49d068396c9c1778574929976f65da4b6a79e6",
+      "size": 184
+    },
+    {
+      "path": "src/locoagent/__main__.py",
+      "type": "blob",
+      "sha": "0ef3024d4f453164e3c18fc0dbc5cc12867973aa",
+      "size": 78
+    },
+    {
+      "path": "src/locoagent/agent_loop.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/locoagent/cli.py",
+      "type": "blob",
+      "sha": "b31c85d56d0c2b5af353725ac785178485bf27c9",
+      "size": 3307
+    },
+    {
+      "path": "src/locoagent/config.py",
+      "type": "blob",
+      "sha": "e1c991f02215cb03e3076f36d16ede3a198f046e",
+      "size": 1513
+    },
+    {
+      "path": "src/locoagent/features/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/locoagent/features/memory.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/locoagent/prompt_prefix.py",
+      "type": "blob",
+      "sha": "75506e95713d49f65f1fffffb7e9d16a891c95f4",
+      "size": 1337
+    },
+    {
+      "path": "src/locoagent/providers/__init__.py",
+      "type": "blob",
+      "sha": "a003fc2e3eed372d35331aa40c9768b1e919075b",
+      "size": 129
+    },
+    {
+      "path": "src/locoagent/providers/clients.py",
+      "type": "blob",
+      "sha": "1879545c4177df21ddf499aed02b30711f947861",
+      "size": 1495
+    },
+    {
+      "path": "src/locoagent/runtime.py",
+      "type": "blob",
+      "sha": "99dd1bfda12928eff378675c2e7d144f8cdb030f",
+      "size": 5380
+    },
+    {
+      "path": "src/locoagent/session_store.py",
+      "type": "blob",
+      "sha": "e761f77e74afc0bbfd5e925e37ad51cdd3a7695e",
+      "size": 693
+    },
+    {
+      "path": "src/locoagent/tool_context.py",
+      "type": "blob",
+      "sha": "a87e789c83e97b55df2274d36e2bd6fad403270d",
+      "size": 501
+    },
+    {
+      "path": "src/locoagent/tool_executor.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/locoagent/tools.py",
+      "type": "blob",
+      "sha": "8673d44f5f42ec2db9e58c7a81935b7708c2a63b",
+      "size": 2817
+    },
+    {
+      "path": "src/locoagent/workspace.py",
+      "type": "blob",
+      "sha": "85b0a480c90afce685d78bf4cbbadb88b77707bf",
+      "size": 4289
+    },
+    {
+      "path": "src/tests/test_cli.py",
+      "type": "blob",
+      "sha": "b61af290021d2caef4611a0fd53cb3f5f6ad99de",
+      "size": 2485
+    },
+    {
+      "path": "src/tests/test_clients.py",
+      "type": "blob",
+      "sha": "a6e2f8202435ed3d10728f4405bd2ef6d8e3d93d",
+      "size": 689
+    },
+    {
+      "path": "src/tests/test_config.py",
+      "type": "blob",
+      "sha": "87dac7f72c7c84c7176181b89f6cfa7955cd6749",
+      "size": 989
+    }
+  ]
+}

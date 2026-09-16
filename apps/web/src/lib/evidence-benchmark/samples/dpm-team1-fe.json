@@ -1,0 +1,2494 @@
+{
+  "roleId": "frontend",
+  "url": "https://github.com/depromeet/18th-team1-FE",
+  "commitSha": "093bdbaeccf82f245b6522025a9f461c351f0e16",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".claude/skills/create-story/SKILL.md",
+      "type": "blob",
+      "sha": "4d502f66a575da90c898fb269d86600508a62f2e",
+      "size": 5144
+    },
+    {
+      "path": ".claude/skills/review-and-commit/SKILL.md",
+      "type": "blob",
+      "sha": "165db47633b4f6011c3dca871e1ee07e07dd82be",
+      "size": 4358
+    },
+    {
+      "path": ".coderabbit.yaml",
+      "type": "blob",
+      "sha": "0a948f34d417d557f5d5dd3b242d72ff1d3c94af",
+      "size": 649
+    },
+    {
+      "path": ".dockerignore",
+      "type": "blob",
+      "sha": "bd24881d7d678976dbf980798d9c5db2d8461950",
+      "size": 219
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/chore.yml",
+      "type": "blob",
+      "sha": "47949e64669f25cdab78a3b31e20b9115f1b9a61",
+      "size": 292
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature.yml",
+      "type": "blob",
+      "sha": "2cc1977e036981aee76697c1ee7dbbaad446d909",
+      "size": 274
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/fix.yml",
+      "type": "blob",
+      "sha": "4c0e2971d4534baea72194bed2c7fd48bb699edf",
+      "size": 260
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/refactor.yml",
+      "type": "blob",
+      "sha": "5fbac43c2914dd7af66b2b65368d372c125f8e70",
+      "size": 279
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "type": "blob",
+      "sha": "2146ddb1066f65556ea8dfd3dcfaeeb5aeb1a432",
+      "size": 494
+    },
+    {
+      "path": ".github/workflows/deploy-prod.yml",
+      "type": "blob",
+      "sha": "582562727f18fffb82bb3c02c2d43c39dd9d2eb7",
+      "size": 4038
+    },
+    {
+      "path": ".github/workflows/deploy-storybook.yml",
+      "type": "blob",
+      "sha": "c2daa5fd72738064134cb27ab42e6a83003828fa",
+      "size": 3440
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "294ee45c8cfa85cf7f51c7b8ebef4e4acc72cfaf",
+      "size": 508
+    },
+    {
+      "path": ".husky/commit-msg",
+      "type": "blob",
+      "sha": "2e6b87e2fc0235402b4ba5e262a1ffc3fb330cb4",
+      "size": 33
+    },
+    {
+      "path": ".husky/pre-commit",
+      "type": "blob",
+      "sha": "5ee7abd87c6fd21a951755c1a73e539d8390a50c",
+      "size": 22
+    },
+    {
+      "path": ".husky/prepare-commit-msg",
+      "type": "blob",
+      "sha": "fdba5adc9c6d6f48be041eb3ca9e7e32775ae0f8",
+      "size": 1549
+    },
+    {
+      "path": ".lintstagedrc.json",
+      "type": "blob",
+      "sha": "0c4b5e05894d3fe4807d4c5d2ca5ad414a542935",
+      "size": 174
+    },
+    {
+      "path": ".nvmrc",
+      "type": "blob",
+      "sha": "2bd5a0a98a36cc08ada88b804d3be047e6aa5b8a",
+      "size": 3
+    },
+    {
+      "path": ".storybook/main.ts",
+      "type": "blob",
+      "sha": "edc5b759e2e44840e24c5d1d80d41d903dd5a960",
+      "size": 710
+    },
+    {
+      "path": ".storybook/preview-head.html",
+      "type": "blob",
+      "sha": "bf319ecbf894c9e7266dbb1f6c90648d481afc7a",
+      "size": 824
+    },
+    {
+      "path": ".storybook/preview.ts",
+      "type": "blob",
+      "sha": "40b313ee4b5b7e341ab520b027f28bfae5a4b812",
+      "size": 403
+    },
+    {
+      "path": ".vscode/extensions.json",
+      "type": "blob",
+      "sha": "699ed73319bc2151d50e5b1b2802e55c2f513119",
+      "size": 43
+    },
+    {
+      "path": ".vscode/settings.json",
+      "type": "blob",
+      "sha": "ff07e2922def536c13dc28b8cb87ee40e3c53ef6",
+      "size": 375
+    },
+    {
+      "path": "CLAUDE.md",
+      "type": "blob",
+      "sha": "fc3016b557bbffdfe03c776bbc71d93921a4b1fc",
+      "size": 3380
+    },
+    {
+      "path": "Dockerfile",
+      "type": "blob",
+      "sha": "b59969b741e29b750c0f85a72095d96d5827f875",
+      "size": 1904
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "d28378e769773a392fe91e9a15e104d4704086b4",
+      "size": 1789
+    },
+    {
+      "path": "biome.json",
+      "type": "blob",
+      "sha": "96561f28d8dcc2e03c9f633ddb50483558c69c65",
+      "size": 2003
+    },
+    {
+      "path": "commitlint.config.js",
+      "type": "blob",
+      "sha": "53fccf6135172a8090a8664341110c0039648c0d",
+      "size": 942
+    },
+    {
+      "path": "components.json",
+      "type": "blob",
+      "sha": "b9d28792fb2aff9eba579f37b49305f07a68918b",
+      "size": 447
+    },
+    {
+      "path": "docs/api-specification.md",
+      "type": "blob",
+      "sha": "ff6844c29e1abe3453f3a7fa5bf368111811863a",
+      "size": 3205
+    },
+    {
+      "path": "docs/commit-convention.md",
+      "type": "blob",
+      "sha": "60a9837c66fb5aa436274340f0f9918abf9af074",
+      "size": 1939
+    },
+    {
+      "path": "docs/folder-structure.md",
+      "type": "blob",
+      "sha": "e1b797d5161c5913f6c5afa08cbc9cf2e1effd1e",
+      "size": 5730
+    },
+    {
+      "path": "docs/icon-guide.md",
+      "type": "blob",
+      "sha": "2e3785437f03d57c0c209f455b14684ef1d66150",
+      "size": 2961
+    },
+    {
+      "path": "docs/naming-convention.md",
+      "type": "blob",
+      "sha": "1a38e8f734e4896092d5033cf9a0740b2468cafc",
+      "size": 3851
+    },
+    {
+      "path": "docs/packages.md",
+      "type": "blob",
+      "sha": "b04e58f8eface4cd9fb4e260739d5ac6d51e5bbd",
+      "size": 4094
+    },
+    {
+      "path": "docs/plans/calendar-share.md",
+      "type": "blob",
+      "sha": "00ed1a3ca024a867fbc46f0d531de0e3983c3c3e",
+      "size": 9941
+    },
+    {
+      "path": "docs/plans/discover-tab-api.md",
+      "type": "blob",
+      "sha": "c49a4e179749adcf5c9456281a1cd1c5e98b83f6",
+      "size": 19220
+    },
+    {
+      "path": "docs/plans/discover-tab.md",
+      "type": "blob",
+      "sha": "5df6d2e6040130491fa2c3dd6db623de321285c4",
+      "size": 13215
+    },
+    {
+      "path": "docs/plans/project-setup.md",
+      "type": "blob",
+      "sha": "514d377c80b9aa65f6567167fe0fd1718db4c07f",
+      "size": 12445
+    },
+    {
+      "path": "docs/ui-markup-guide.md",
+      "type": "blob",
+      "sha": "48243d2e85420e9788b05064c8de767812404cb8",
+      "size": 6647
+    },
+    {
+      "path": "next.config.ts",
+      "type": "blob",
+      "sha": "ea193ebd7a9ba205531210ef1abd7970522497ca",
+      "size": 790
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "8a2d739e7fb17b39b63092d10cb879f1ec3aa52a",
+      "size": 1749
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "type": "blob",
+      "sha": "cf0c7c3dde4a403a1735b39a8c44aae1a13508ba",
+      "size": 354822
+    },
+    {
+      "path": "postcss.config.mjs",
+      "type": "blob",
+      "sha": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+      "size": 94
+    },
+    {
+      "path": "public/fonts/GT-Pressura-Bold-Trial.otf",
+      "type": "blob",
+      "sha": "649995b269c9f24f268ed00ed37763f0970a67a5",
+      "size": 42536
+    },
+    {
+      "path": "public/fonts/GT-Pressura-Regular-Trial.otf",
+      "type": "blob",
+      "sha": "99324d288f77ca8f861ab3b21ae511ee6a4493f2",
+      "size": 42132
+    },
+    {
+      "path": "public/fonts/MillingTrial-Triplex1,5mm.otf",
+      "type": "blob",
+      "sha": "edd2b6a7c6cd89ca7a73f0efbca08195fad69632",
+      "size": 26912
+    },
+    {
+      "path": "public/fonts/subset-PretendardVariable.woff2",
+      "type": "blob",
+      "sha": "49c54b5152a184a243e85f7281ed338b6569987e",
+      "size": 2057688
+    },
+    {
+      "path": "public/images/book-ex.jpeg",
+      "type": "blob",
+      "sha": "7c8926ff1285957ecf26695e1e6ca1e4d24d6073",
+      "size": 156815
+    },
+    {
+      "path": "public/images/book-ex2.jpg",
+      "type": "blob",
+      "sha": "fd33b917d5c42bd11de4dcea0fdabaeca89f530b",
+      "size": 50364
+    },
+    {
+      "path": "public/images/book-spine-left.png",
+      "type": "blob",
+      "sha": "63df39400405c15a5fdb62e490651d0beefb0f3d",
+      "size": 2611
+    },
+    {
+      "path": "public/images/book-spine-right.png",
+      "type": "blob",
+      "sha": "a460c7ac5fd93c9faa18f23d09ec0f7d622f05ee",
+      "size": 1246
+    },
+    {
+      "path": "public/images/book.webp",
+      "type": "blob",
+      "sha": "a57820d057ceb9141f395835d52ebdedc3b7ab5f",
+      "size": 39856
+    },
+    {
+      "path": "public/images/card-background.png",
+      "type": "blob",
+      "sha": "d4bc3431c7b7065d79de12803d337a88e30d8303",
+      "size": 5225
+    },
+    {
+      "path": "public/images/diary-write.png",
+      "type": "blob",
+      "sha": "540c6dcdeb4ac43cfd0fcb981461ef6b50409f7d",
+      "size": 11399
+    },
+    {
+      "path": "public/images/diary.png",
+      "type": "blob",
+      "sha": "3631290423b6a049419f407271e185e202660c45",
+      "size": 36610
+    },
+    {
+      "path": "public/images/emotion/book-0-apple.png",
+      "type": "blob",
+      "sha": "b8cddb4ad633b19046a875ca64f2a449112a1eca",
+      "size": 26683
+    },
+    {
+      "path": "public/images/emotion/book-0.png",
+      "type": "blob",
+      "sha": "322d8b2f905b34a8084a7f3b2d6a4d069ea8bce1",
+      "size": 66207
+    },
+    {
+      "path": "public/images/emotion/book-1.png",
+      "type": "blob",
+      "sha": "e8b63ce6541b355a8c0b47a272be7f331929ebce",
+      "size": 63855
+    },
+    {
+      "path": "public/images/emotion/book-2.png",
+      "type": "blob",
+      "sha": "eb7310e2e39278f2781fffa8f4cac4ce0fa55d6f",
+      "size": 40246
+    },
+    {
+      "path": "public/images/emotion/book-3.png",
+      "type": "blob",
+      "sha": "d8c50d788573a0ca66e72221bfdfb9f881c5687c",
+      "size": 60695
+    },
+    {
+      "path": "public/images/emotion/book-4.png",
+      "type": "blob",
+      "sha": "f6d7ed5730bc6cb1df9c46bee01c34f903746db1",
+      "size": 39589
+    },
+    {
+      "path": "public/images/emotion/book-5.png",
+      "type": "blob",
+      "sha": "51109e97a670c1ad013bbd4ee56109f81a51f6e5",
+      "size": 62365
+    },
+    {
+      "path": "public/images/emotion/book-6.png",
+      "type": "blob",
+      "sha": "29088714abb620f137e844197d21f4a3c48f2889",
+      "size": 39296
+    },
+    {
+      "path": "public/images/emotion/book-7.png",
+      "type": "blob",
+      "sha": "854542ca2d848aeb4c723cf939f982bdf5b09556",
+      "size": 60262
+    },
+    {
+      "path": "public/images/emotion/book-8.png",
+      "type": "blob",
+      "sha": "9ac55a9dfb4bd78b79d60661422465e7d2cc7eaf",
+      "size": 42135
+    },
+    {
+      "path": "public/images/emotion/book-placeholder-thick.png",
+      "type": "blob",
+      "sha": "e0d1ae25f0ee46e9fb793b7567310b18861ff1ca",
+      "size": 62491
+    },
+    {
+      "path": "public/images/emotion/book-placeholder-thin.png",
+      "type": "blob",
+      "sha": "0178d47c12a06f7fa554c1478e831422dcedd510",
+      "size": 39698
+    },
+    {
+      "path": "public/images/error.png",
+      "type": "blob",
+      "sha": "88c76ab2310bc5ffb965358fe23982aff3252b30",
+      "size": 40361
+    },
+    {
+      "path": "public/images/og_image.png",
+      "type": "blob",
+      "sha": "9d766f73bd61c9575db88e9f3e821550b8e1b48c",
+      "size": 222900
+    },
+    {
+      "path": "public/images/scrap-empty.png",
+      "type": "blob",
+      "sha": "caace5adcad7f4f7692a27e840890fcbdab72b22",
+      "size": 40349
+    },
+    {
+      "path": "public/lottie/card-skeleton.json",
+      "type": "blob",
+      "sha": "e6dc296c707a71eb7e9a440ef34bcdd8e94057b1",
+      "size": 9477
+    },
+    {
+      "path": "src/app/(nav)/calendar/layout.tsx",
+      "type": "blob",
+      "sha": "61e6ba4a0f982c135fbdd6077a4f69e08ebb13d6",
+      "size": 543
+    },
+    {
+      "path": "src/app/(nav)/calendar/page.tsx",
+      "type": "blob",
+      "sha": "134daed99b1905e9329c8011138d7521ce748e7a",
+      "size": 202
+    },
+    {
+      "path": "src/app/(nav)/discover/page.tsx",
+      "type": "blob",
+      "sha": "f99c18ba8f68f9f1846bbe6ecc038f19849496fa",
+      "size": 790
+    },
+    {
+      "path": "src/app/(nav)/layout.tsx",
+      "type": "blob",
+      "sha": "0e3a27135e877935fe771331451220ccdc2f3004",
+      "size": 738
+    },
+    {
+      "path": "src/app/(nav)/page.tsx",
+      "type": "blob",
+      "sha": "b8bd16c4b754d2eca06c742a16c54e1dee2fdacd",
+      "size": 2601
+    },
+    {
+      "path": "src/app/diary/[id]/layout.tsx",
+      "type": "blob",
+      "sha": "47886cea2593550bc83c44f5a51a7e5e1dd9e8cc",
+      "size": 1962
+    },
+    {
+      "path": "src/app/diary/[id]/page.tsx",
+      "type": "blob",
+      "sha": "6f80910ba6d2f59101fab15088cfb06394fc8330",
+      "size": 157
+    },
+    {
+      "path": "src/app/emotion/page.tsx",
+      "type": "blob",
+      "sha": "aa74657a89e2b813179932038bb8f24f322b5797",
+      "size": 231
+    },
+    {
+      "path": "src/app/error.tsx",
+      "type": "blob",
+      "sha": "4f8d676455514a2abf280d763756d4647253b306",
+      "size": 146
+    },
+    {
+      "path": "src/app/favicon.ico",
+      "type": "blob",
+      "sha": "bfff02f68ece247cf9dc5e207b1290ace7a4c554",
+      "size": 4286
+    },
+    {
+      "path": "src/app/global-error.tsx",
+      "type": "blob",
+      "sha": "079eca9862f2763e22e0afc0e042063760a69416",
+      "size": 609
+    },
+    {
+      "path": "src/app/globals.css",
+      "type": "blob",
+      "sha": "e5fac840189075e57d08e15a16a83060fd92d797",
+      "size": 764
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "type": "blob",
+      "sha": "f9738ba1f435c816cf7b3fbea6652d925cd8ec7b",
+      "size": 2753
+    },
+    {
+      "path": "src/app/login/callback/page.tsx",
+      "type": "blob",
+      "sha": "eeb3eb0c6c45d17994726418aa22633aea96c00f",
+      "size": 865
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "type": "blob",
+      "sha": "21f943613b712bd249627630a5a28e00e5f80ca7",
+      "size": 126
+    },
+    {
+      "path": "src/app/my-page/layout.tsx",
+      "type": "blob",
+      "sha": "368292ea7d88680498d8a02e127502f4ed5f54f3",
+      "size": 976
+    },
+    {
+      "path": "src/app/my-page/nickname-edit/page.tsx",
+      "type": "blob",
+      "sha": "8701f123a44fa41e970439cdb2381cd95801e6ec",
+      "size": 276
+    },
+    {
+      "path": "src/app/my-page/page.tsx",
+      "type": "blob",
+      "sha": "12b983f599ccbaae5e41788319fc8f0e805bb978",
+      "size": 124
+    },
+    {
+      "path": "src/app/my-page/settings/page.tsx",
+      "type": "blob",
+      "sha": "95751ab738d60715701ad863c73aa7b1563367cb",
+      "size": 261
+    },
+    {
+      "path": "src/app/posthog-provider.tsx",
+      "type": "blob",
+      "sha": "f86453613c85d59ffb4744ab2e92e2923845c1f5",
+      "size": 1202
+    },
+    {
+      "path": "src/app/providers.tsx",
+      "type": "blob",
+      "sha": "dd17155ff13f30450dc2343c91fc720251653e24",
+      "size": 1147
+    },
+    {
+      "path": "src/app/report/layout.tsx",
+      "type": "blob",
+      "sha": "082fc93aaedf5936ba3b6da870b5ba99da28ce98",
+      "size": 1367
+    },
+    {
+      "path": "src/app/report/page.tsx",
+      "type": "blob",
+      "sha": "60ed2b4fcdad6e4cb529e5fe64c80ea953c4565c",
+      "size": 172
+    },
+    {
+      "path": "src/app/sentence/layout.tsx",
+      "type": "blob",
+      "sha": "db0e4e89947a5af7e78c3dc586f9b31595cdb6f6",
+      "size": 1493
+    },
+    {
+      "path": "src/app/sentence/list/page.tsx",
+      "type": "blob",
+      "sha": "d4980b1e5aa7f1a027e2a2d5377dd7b80a85080a",
+      "size": 560
+    },
+    {
+      "path": "src/app/sentence/page.tsx",
+      "type": "blob",
+      "sha": "3943ff3e70deabd23302de42b248a92cca99193f",
+      "size": 540
+    },
+    {
+      "path": "src/app/sentence/today/layout.tsx",
+      "type": "blob",
+      "sha": "de50506ef0710f6a7f29abbfa8e4ed10d64a4af4",
+      "size": 568
+    },
+    {
+      "path": "src/app/sentence/today/page.tsx",
+      "type": "blob",
+      "sha": "5278e618d78962f286f44c8368bc99e3db8c806d",
+      "size": 394
+    },
+    {
+      "path": "src/entities/diary/api/diaryApi.ts",
+      "type": "blob",
+      "sha": "32d7cca1f88fcd1a586e5f6c824be5f20b041b3b",
+      "size": 901
+    },
+    {
+      "path": "src/entities/diary/api/diaryQueries.ts",
+      "type": "blob",
+      "sha": "6b79534cf853aec1d5cf0c36d042a5a2a31c6750",
+      "size": 1178
+    },
+    {
+      "path": "src/entities/diary/index.ts",
+      "type": "blob",
+      "sha": "d9cf0fcce05a472da16de505c606dd8e41389ed2",
+      "size": 922
+    },
+    {
+      "path": "src/entities/diary/lib/getChipStyle.ts",
+      "type": "blob",
+      "sha": "9bfb4c0ad5c6ed0caf42c4906550d75d837825c6",
+      "size": 259
+    },
+    {
+      "path": "src/entities/diary/model/diary.types.ts",
+      "type": "blob",
+      "sha": "140a9ce46aa758f8f54363b8744d53a2e2f903e6",
+      "size": 1198
+    },
+    {
+      "path": "src/entities/diary/model/useDiaryStore.ts",
+      "type": "blob",
+      "sha": "3e4a06266d19f10538ca51bab8c33cff1de893d1",
+      "size": 582
+    },
+    {
+      "path": "src/entities/diary/ui/DiaryBookSection.tsx",
+      "type": "blob",
+      "sha": "1be5278f7cb208c16d4c9b218baf893f473b8068",
+      "size": 1391
+    },
+    {
+      "path": "src/entities/diary/ui/DiaryDetailCard.tsx",
+      "type": "blob",
+      "sha": "cac259c1b201ebb875fe85b0abee742695575217",
+      "size": 1337
+    },
+    {
+      "path": "src/entities/diary/ui/DiaryEmotionSection.tsx",
+      "type": "blob",
+      "sha": "33639a0c3d3527d9e49009168c1e10ff3533d61b",
+      "size": 1152
+    },
+    {
+      "path": "src/entities/diary/ui/DiaryPurposeSection.tsx",
+      "type": "blob",
+      "sha": "81af4da986af170f7253e960e7784251a4a1adda",
+      "size": 510
+    },
+    {
+      "path": "src/entities/diary/ui/DiaryQuoteSection.tsx",
+      "type": "blob",
+      "sha": "fce688f1c28cc20e00eaccc90068a8f7663d2d33",
+      "size": 320
+    },
+    {
+      "path": "src/entities/diary/ui/DiaryTagChip.tsx",
+      "type": "blob",
+      "sha": "185f2f50a469ef615d84888309a7d1ddf1e031c4",
+      "size": 458
+    },
+    {
+      "path": "src/entities/diary/ui/DiaryTagSection.tsx",
+      "type": "blob",
+      "sha": "82fb7a05173110c3c186a7af4e7c6c2168f907be",
+      "size": 987
+    },
+    {
+      "path": "src/entities/emotion-tag/api/emotionTagApi.ts",
+      "type": "blob",
+      "sha": "3e112f09c387702f2b04df2669c888a402c0b65f",
+      "size": 575
+    },
+    {
+      "path": "src/entities/emotion-tag/api/queries.ts",
+      "type": "blob",
+      "sha": "c5e4cf1503e18bc29bbc907f8cf2e26d8b1c37c9",
+      "size": 1136
+    },
+    {
+      "path": "src/entities/emotion-tag/index.ts",
+      "type": "blob",
+      "sha": "3a4d7078464521bac7e3617827acdbb75aa4da50",
+      "size": 439
+    },
+    {
+      "path": "src/entities/emotion-tag/model/emotionTag.types.ts",
+      "type": "blob",
+      "sha": "ce37aae6a3673102a80ffca107c725a3b3b4ff00",
+      "size": 473
+    },
+    {
+      "path": "src/entities/emotion-tag/ui/TagChip.tsx",
+      "type": "blob",
+      "sha": "50da882d49f7b62581d64f741599801d2364314e",
+      "size": 1494
+    },
+    {
+      "path": "src/entities/post/api/postApi.ts",
+      "type": "blob",
+      "sha": "b0e535c97aec37175be6fe665b68326f71222537",
+      "size": 2477
+    },
+    {
+      "path": "src/entities/post/api/postQueries.ts",
+      "type": "blob",
+      "sha": "38aa4b0f87019d52beec61da2c2770e29e0cbc2d",
+      "size": 2901
+    },
+    {
+      "path": "src/entities/post/index.ts",
+      "type": "blob",
+      "sha": "259a647cfa943feec9af2c43ebd2de8e729b6dc6",
+      "size": 770
+    },
+    {
+      "path": "src/entities/post/model/mock.ts",
+      "type": "blob",
+      "sha": "9991e45bfa7f21de57feec0e12dbd6f0b40a7815",
+      "size": 1744
+    },
+    {
+      "path": "src/entities/post/model/post.types.ts",
+      "type": "blob",
+      "sha": "264b52cfdf46a9072cbaf407229e893e1d1ff383",
+      "size": 2052
+    },
+    {
+      "path": "src/entities/post/ui/PostAuthorProfile.stories.tsx",
+      "type": "blob",
+      "sha": "57864cf1d9aa55b3abe91c74f4ac3f1a64ef6ac4",
+      "size": 876
+    },
+    {
+      "path": "src/entities/post/ui/PostAuthorProfile.tsx",
+      "type": "blob",
+      "sha": "c71e5b3addb4738b578ede3ec5deac022fb96713",
+      "size": 1004
+    },
+    {
+      "path": "src/entities/post/ui/PostListItem.stories.tsx",
+      "type": "blob",
+      "sha": "44f161fcf2d11ccf5670790757aae53b0ecb83a5",
+      "size": 2134
+    },
+    {
+      "path": "src/entities/post/ui/PostListItem.tsx",
+      "type": "blob",
+      "sha": "508920537a24356de2beb043bb132a7fead27216",
+      "size": 3092
+    },
+    {
+      "path": "src/entities/post/ui/PostShareCard.tsx",
+      "type": "blob",
+      "sha": "ce486f45f526498a9ff69fd770d11775f57f4d21",
+      "size": 1058
+    },
+    {
+      "path": "src/entities/post/ui/PostTag.stories.tsx",
+      "type": "blob",
+      "sha": "8ac495846d9e34291cfc61b3c1c3e0b0f6505380",
+      "size": 1208
+    },
+    {
+      "path": "src/entities/post/ui/PostTag.tsx",
+      "type": "blob",
+      "sha": "43aadc4bc1554aff58e204ec633c5fd5c949e026",
+      "size": 626
+    },
+    {
+      "path": "src/entities/report/api/reportApi.ts",
+      "type": "blob",
+      "sha": "b6f6f0fbe0fbb14c35535741717c8590ac9b8452",
+      "size": 534
+    },
+    {
+      "path": "src/entities/report/api/reportQueries.ts",
+      "type": "blob",
+      "sha": "cdebcc71ee2f9cca3f62ca687994d601c55fde7b",
+      "size": 1185
+    },
+    {
+      "path": "src/entities/report/index.ts",
+      "type": "blob",
+      "sha": "310d15c28765b961dd1e48344a5eb99d99cc60bf",
+      "size": 353
+    },
+    {
+      "path": "src/entities/report/model/report.types.ts",
+      "type": "blob",
+      "sha": "83b34bfffd5b1951bede78c2073f3df2f3bfb1e3",
+      "size": 641
+    },
+    {
+      "path": "src/entities/report/model/useReportData.ts",
+      "type": "blob",
+      "sha": "f5f171b48ff9722ad08dd21b8b62c521b6ae38a8",
+      "size": 964
+    },
+    {
+      "path": "src/entities/report/model/useReportRouteContext.ts",
+      "type": "blob",
+      "sha": "2a479066b6724ee43185afc14e7bc721a52b6990",
+      "size": 898
+    },
+    {
+      "path": "src/entities/sentence/api/queries.ts",
+      "type": "blob",
+      "sha": "40550f22aeef96786337b527171f9f7c1796da1c",
+      "size": 1366
+    },
+    {
+      "path": "src/entities/sentence/api/sentenceApi.ts",
+      "type": "blob",
+      "sha": "f914df9d90f27e3fdd142578d4a53965767d7d24",
+      "size": 1364
+    },
+    {
+      "path": "src/entities/sentence/index.ts",
+      "type": "blob",
+      "sha": "35fdff659525ef3b6702db6d170108da829ddc14",
+      "size": 550
+    },
+    {
+      "path": "src/entities/sentence/model/sentence.types.ts",
+      "type": "blob",
+      "sha": "a0501c821196bfb69eb62378376022848f90fcf7",
+      "size": 1348
+    },
+    {
+      "path": "src/entities/sentence/ui/TodaysSentenceCard.tsx",
+      "type": "blob",
+      "sha": "a1f867eb6d5e88f3d9032dfc21b2af9339bcf9af",
+      "size": 5791
+    },
+    {
+      "path": "src/entities/user/api/queries.ts",
+      "type": "blob",
+      "sha": "2ddc2f430f4a4ad7d6b2e31912225ae7725aeca2",
+      "size": 1356
+    },
+    {
+      "path": "src/entities/user/api/userApi.ts",
+      "type": "blob",
+      "sha": "fbdbebb9005147accea43e117d6671a3cf585a08",
+      "size": 629
+    },
+    {
+      "path": "src/entities/user/index.ts",
+      "type": "blob",
+      "sha": "cfc238ffcafb4c0cf5df00684ef9d33116b3df60",
+      "size": 268
+    },
+    {
+      "path": "src/entities/user/model/user.types.ts",
+      "type": "blob",
+      "sha": "e4d189c8b36a3b5aaecd31106cd667f92b174858",
+      "size": 372
+    },
+    {
+      "path": "src/features/auth/api/authApi.ts",
+      "type": "blob",
+      "sha": "cf629e083553da4f24b677bd8f41ee8f96526641",
+      "size": 1146
+    },
+    {
+      "path": "src/features/auth/index.ts",
+      "type": "blob",
+      "sha": "25d1e8d6815a9e1a2b2b53b250d67e1a9c2ee981",
+      "size": 213
+    },
+    {
+      "path": "src/features/auth/model/useLastLoginProvider.ts",
+      "type": "blob",
+      "sha": "c87ae269879d27e7206d1f09025276f0813aee6e",
+      "size": 884
+    },
+    {
+      "path": "src/features/auth/ui/AuthGuard.tsx",
+      "type": "blob",
+      "sha": "03109f1f224718ae6783481e4ca4886a01741589",
+      "size": 2785
+    },
+    {
+      "path": "src/features/auth/ui/LoginView.tsx",
+      "type": "blob",
+      "sha": "54a3c670040735fd7ad506c302d3000aace1eec1",
+      "size": 2402
+    },
+    {
+      "path": "src/features/calendar-share/api/calendarShareApi.ts",
+      "type": "blob",
+      "sha": "6942397396fa2368e5d312944a17441b86cf71b3",
+      "size": 395
+    },
+    {
+      "path": "src/features/calendar-share/index.ts",
+      "type": "blob",
+      "sha": "f38f7e3d72fd672d8aba4949bc56abd1fc0f1e87",
+      "size": 458
+    },
+    {
+      "path": "src/features/calendar-share/model/calendar-share.types.ts",
+      "type": "blob",
+      "sha": "c9ebddc9c467f9fb5f71eb59d631b79490d73c6d",
+      "size": 440
+    },
+    {
+      "path": "src/features/calendar-share/model/useCalendarShareFlow.ts",
+      "type": "blob",
+      "sha": "f961e02722824bce2311fe9146c62388ce611e54",
+      "size": 1101
+    },
+    {
+      "path": "src/features/calendar-share/ui/CalendarShareCardDrawer.stories.tsx",
+      "type": "blob",
+      "sha": "f2fa57b32e2770e3868ef49a571bcc0985649c06",
+      "size": 713
+    },
+    {
+      "path": "src/features/calendar-share/ui/CalendarShareCardDrawer.tsx",
+      "type": "blob",
+      "sha": "fa3a9940d9319c42f7aed8d88b90502fb7822a87",
+      "size": 9456
+    },
+    {
+      "path": "src/features/calendar-share/ui/CalendarShareDateDrawer.stories.tsx",
+      "type": "blob",
+      "sha": "7afce5041ca7b093552ecab0e8529367a62ceaee",
+      "size": 4271
+    },
+    {
+      "path": "src/features/calendar-share/ui/CalendarShareDateDrawer.tsx",
+      "type": "blob",
+      "sha": "a4b7b18ec9c69eeab76c511e2a678ef501c34380",
+      "size": 13446
+    },
+    {
+      "path": "src/features/calendar-share/ui/CalendarShareTypeCard.tsx",
+      "type": "blob",
+      "sha": "021db19edb89335534d373524f0602c80860cbf7",
+      "size": 9988
+    },
+    {
+      "path": "src/features/calendar-share/ui/CalendarShareTypeSheet.stories.tsx",
+      "type": "blob",
+      "sha": "ce4a2afd51efd85f77ee5d5865e20a37a7e5b8ce",
+      "size": 1171
+    },
+    {
+      "path": "src/features/calendar-share/ui/CalendarShareTypeSheet.tsx",
+      "type": "blob",
+      "sha": "a0382e26eb394983098786fdbd6698913fac0083",
+      "size": 3203
+    },
+    {
+      "path": "src/features/calendar-view/index.ts",
+      "type": "blob",
+      "sha": "ffedffc4a9fb36a49f1369fb1a03b4c7f3b4b855",
+      "size": 158
+    },
+    {
+      "path": "src/features/calendar-view/model/useCalendar.ts",
+      "type": "blob",
+      "sha": "2498cdbc1f4284923c5ebd46fbf4e46338fbbff5",
+      "size": 2129
+    },
+    {
+      "path": "src/features/calendar-view/model/useMonthSwipe.ts",
+      "type": "blob",
+      "sha": "ed64e4fd199411503a1a269a1208172aca8c0f33",
+      "size": 1128
+    },
+    {
+      "path": "src/features/calendar-view/ui/CalendarBoard.tsx",
+      "type": "blob",
+      "sha": "e17238a8c36f0b8a9862c7053e6768258f6f59bf",
+      "size": 3042
+    },
+    {
+      "path": "src/features/calendar-view/ui/CalendarDay.tsx",
+      "type": "blob",
+      "sha": "e9daa1a65b418bc37c33c43051ba283afb69c572",
+      "size": 2628
+    },
+    {
+      "path": "src/features/calendar-view/ui/CalendarDayEmotion.tsx",
+      "type": "blob",
+      "sha": "d72c32fca28a70dc174c839e0b9a234ae36ba697",
+      "size": 1079
+    },
+    {
+      "path": "src/features/diary-actions/index.ts",
+      "type": "blob",
+      "sha": "fe690c0842ed942d83474ddd5a3e02aa2db8690a",
+      "size": 240
+    },
+    {
+      "path": "src/features/diary-actions/model/useDiaryDeleteModal.ts",
+      "type": "blob",
+      "sha": "4b388d95dd33276577d9439b62c280a45a9e44a2",
+      "size": 625
+    },
+    {
+      "path": "src/features/diary-actions/model/useDiaryOptions.ts",
+      "type": "blob",
+      "sha": "9a5de0aa9e5974f67d47b25fd39f4a5d3e19a8a5",
+      "size": 600
+    },
+    {
+      "path": "src/features/diary-actions/ui/DiaryDeleteModal.tsx",
+      "type": "blob",
+      "sha": "eb763382efcc69a3118bbc265112739fbf355dcb",
+      "size": 925
+    },
+    {
+      "path": "src/features/diary-actions/ui/DiaryOptionMenu.tsx",
+      "type": "blob",
+      "sha": "edbb008981050d054a1c708c0ad190b5298079c3",
+      "size": 1584
+    },
+    {
+      "path": "src/features/discover-filter/index.ts",
+      "type": "blob",
+      "sha": "13c5d2c27b53df7604a863003bc86a3321eadcd3",
+      "size": 185
+    },
+    {
+      "path": "src/features/discover-filter/model/useDiscoverFilter.ts",
+      "type": "blob",
+      "sha": "a2154691f407246a3a329b0a4f30bf2761c7ef87",
+      "size": 219
+    },
+    {
+      "path": "src/features/discover-filter/ui/GenreFilterChips.stories.tsx",
+      "type": "blob",
+      "sha": "dec9cb541b99b39111b1d9c1661e3f6f5285bae9",
+      "size": 1538
+    },
+    {
+      "path": "src/features/discover-filter/ui/GenreFilterChips.tsx",
+      "type": "blob",
+      "sha": "c7bb8647192bc1eb7b7cbf6a777d41702ab735bf",
+      "size": 1254
+    },
+    {
+      "path": "src/features/discover-filter/ui/GenreFilterDropdown.stories.tsx",
+      "type": "blob",
+      "sha": "443f173eaa9dfcbc28b34ede09d4988d04813847",
+      "size": 1461
+    },
+    {
+      "path": "src/features/discover-filter/ui/GenreFilterDropdown.tsx",
+      "type": "blob",
+      "sha": "2aeb46c0709295d49c0851d039b94302d5e42931",
+      "size": 2015
+    },
+    {
+      "path": "src/features/discover-search/index.ts",
+      "type": "blob",
+      "sha": "021fbf2732a02b7d217d9d0c746ae55aad5e63e9",
+      "size": 244
+    },
+    {
+      "path": "src/features/discover-search/model/useDiscoverSearch.ts",
+      "type": "blob",
+      "sha": "28e539a395f16e56a2073cdef743d21f34e64b45",
+      "size": 269
+    },
+    {
+      "path": "src/features/discover-search/model/useSearchHistory.ts",
+      "type": "blob",
+      "sha": "6674bfc2818c8b3df15111491a1560d359a61752",
+      "size": 266
+    },
+    {
+      "path": "src/features/discover-search/ui/DiscoverSearchBar.stories.tsx",
+      "type": "blob",
+      "sha": "d965a9b186adc75efb51450d808f40ebd8a21fda",
+      "size": 602
+    },
+    {
+      "path": "src/features/discover-search/ui/DiscoverSearchBar.tsx",
+      "type": "blob",
+      "sha": "d61b53bf2f26651a2bacdd6b2d19c57d10e8b8fb",
+      "size": 1139
+    },
+    {
+      "path": "src/features/discover-search/ui/SearchHistoryList.stories.tsx",
+      "type": "blob",
+      "sha": "4a151bd525bd6a9f004926567a261e24aee2504e",
+      "size": 1135
+    },
+    {
+      "path": "src/features/discover-search/ui/SearchHistoryList.tsx",
+      "type": "blob",
+      "sha": "7f24594eaa416ae956018591da8096312d663710",
+      "size": 970
+    },
+    {
+      "path": "src/features/emotion-select/config/sentenceType.ts",
+      "type": "blob",
+      "sha": "b5c1272ec7c9229adebfdff66bdb7493f9a5e402",
+      "size": 593
+    },
+    {
+      "path": "src/features/emotion-select/index.ts",
+      "type": "blob",
+      "sha": "46467cc431094893d3be7588b9feb5fd57445ba9",
+      "size": 562
+    },
+    {
+      "path": "src/features/emotion-select/model/emotion.ts",
+      "type": "blob",
+      "sha": "5394dfe2b55b87b24bd6fa354ede0f82a351f99a",
+      "size": 1323
+    },
+    {
+      "path": "src/features/emotion-select/model/useCharLimit.ts",
+      "type": "blob",
+      "sha": "8110be60fda43d8ea6e2732219b49524ce86a194",
+      "size": 1729
+    },
+    {
+      "path": "src/features/emotion-select/model/useEmotionBookDrag.ts",
+      "type": "blob",
+      "sha": "a383b880ebc918c0015352861d0d5be01a0b1f55",
+      "size": 4669
+    },
+    {
+      "path": "src/features/emotion-select/model/useEmotionNavigation.ts",
+      "type": "blob",
+      "sha": "4737c057234b9dcb072ea7a814c343743fbf6252",
+      "size": 1281
+    },
+    {
+      "path": "src/features/emotion-select/model/useEmotionStep.ts",
+      "type": "blob",
+      "sha": "0bd7013133528b27e4915e1d960d374fabd9f539",
+      "size": 2364
+    },
+    {
+      "path": "src/features/emotion-select/model/useEmotionTutorial.ts",
+      "type": "blob",
+      "sha": "1975169115507cffde47ab3d5ead2e0ada110e68",
+      "size": 1832
+    },
+    {
+      "path": "src/features/emotion-select/model/useOverlayPosition.ts",
+      "type": "blob",
+      "sha": "7c7565ad9a04f12539ce1517f6ee5a1fa860bb87",
+      "size": 735
+    },
+    {
+      "path": "src/features/emotion-select/model/usePlaceholderCycle.ts",
+      "type": "blob",
+      "sha": "1d5b3f0083e108c092559e8b2ea35cf9ea3a747a",
+      "size": 1593
+    },
+    {
+      "path": "src/features/emotion-select/model/useSentenceTypeStep.ts",
+      "type": "blob",
+      "sha": "e67aff0e93246d191c904be80ff598a42211106b",
+      "size": 154
+    },
+    {
+      "path": "src/features/emotion-select/ui/AnimatedPlaceholder.tsx",
+      "type": "blob",
+      "sha": "639917044a5bcf5131a1d25bd9e60986c1cb2b05",
+      "size": 678
+    },
+    {
+      "path": "src/features/emotion-select/ui/DirectInputBar.tsx",
+      "type": "blob",
+      "sha": "3cd5a644ac7cfdfe0f619f3b14dc21a3cf18bd2e",
+      "size": 2144
+    },
+    {
+      "path": "src/features/emotion-select/ui/EmotionBookBadge.tsx",
+      "type": "blob",
+      "sha": "90332085aabe17367ec4d70005e038834050bd40",
+      "size": 809
+    },
+    {
+      "path": "src/features/emotion-select/ui/EmotionBookItem.tsx",
+      "type": "blob",
+      "sha": "673d63e49d8521592d0b8a1461bf68fb19cbbe33",
+      "size": 2747
+    },
+    {
+      "path": "src/features/emotion-select/ui/EmotionBookStep.tsx",
+      "type": "blob",
+      "sha": "62ea091fedf81cf5bda992184109fdbe01c5b42f",
+      "size": 5658
+    },
+    {
+      "path": "src/features/emotion-select/ui/EmotionTutorialOverlay.tsx",
+      "type": "blob",
+      "sha": "b2176c786b4eaaf204a2253dd6f6a24833bc27ae",
+      "size": 3476
+    },
+    {
+      "path": "src/features/emotion-select/ui/OpenBook.tsx",
+      "type": "blob",
+      "sha": "0449af5860ca532ca032a95009694a4e34b368f5",
+      "size": 2373
+    },
+    {
+      "path": "src/features/emotion-select/ui/SentenceTypeChip.tsx",
+      "type": "blob",
+      "sha": "89b83dfa3275c15cc3e11c3234512cf5884ff69f",
+      "size": 773
+    },
+    {
+      "path": "src/features/emotion-select/ui/SentenceTypeStep.tsx",
+      "type": "blob",
+      "sha": "70e7fcab23950fbefeada6a5060531ef0b51f646",
+      "size": 6369
+    },
+    {
+      "path": "src/features/emotion-select/ui/SituationDescriptionStep.tsx",
+      "type": "blob",
+      "sha": "66f57b860a62dc577ba2be6e08331dfb083ef44e",
+      "size": 3043
+    },
+    {
+      "path": "src/features/emotion-select/ui/SituationStep.tsx",
+      "type": "blob",
+      "sha": "97345b7ff498f352a559048e6375168f5992ed9b",
+      "size": 2002
+    },
+    {
+      "path": "src/features/emotion-select/ui/TagList.tsx",
+      "type": "blob",
+      "sha": "fc9d07af1d6e498ddaf33a74e705f6593cd9d413",
+      "size": 2911
+    },
+    {
+      "path": "src/features/home/api/homeApi.ts",
+      "type": "blob",
+      "sha": "1013781e5ccd015a0769ba4591193874a8b5ce20",
+      "size": 375
+    },
+    {
+      "path": "src/features/home/api/queries.ts",
+      "type": "blob",
+      "sha": "5f55533f021c524ca1c8c6b7f1a9fb3f8d84620a",
+      "size": 897
+    },
+    {
+      "path": "src/features/home/index.ts",
+      "type": "blob",
+      "sha": "c5647fe410c8152c6e67d1dac3869c10b7e9d68e",
+      "size": 360
+    },
+    {
+      "path": "src/features/home/model/home.types.ts",
+      "type": "blob",
+      "sha": "044a4599db23f80a874862c7c33dabcd52063f8b",
+      "size": 438
+    },
+    {
+      "path": "src/features/home/model/useInfiniteSlider.ts",
+      "type": "blob",
+      "sha": "c4b784dbddf06329010f4dfeaa7df12eb1d7fd96",
+      "size": 2287
+    },
+    {
+      "path": "src/features/home/ui/HomeBanner.tsx",
+      "type": "blob",
+      "sha": "9dbd1353f02b5265e7f068f5d64730e8acc5ad71",
+      "size": 813
+    },
+    {
+      "path": "src/features/home/ui/HomeSentenceItem.tsx",
+      "type": "blob",
+      "sha": "70f00853148f228c2c46c4cdfb023ef3c326f898",
+      "size": 1199
+    },
+    {
+      "path": "src/features/home/ui/HomeSentenceSection.tsx",
+      "type": "blob",
+      "sha": "9fdf5e10c02972aa4fc68c3004d37b19d31397eb",
+      "size": 2030
+    },
+    {
+      "path": "src/features/home/ui/PlaybackControlChip.tsx",
+      "type": "blob",
+      "sha": "4997753ebb76475c560e74090df3729f034810eb",
+      "size": 2256
+    },
+    {
+      "path": "src/features/home/ui/RandomSentenceBanner.tsx",
+      "type": "blob",
+      "sha": "bd8f992b2491e0e1c80a399df47234f9f4aba99b",
+      "size": 4161
+    },
+    {
+      "path": "src/features/month-picker/index.ts",
+      "type": "blob",
+      "sha": "a36dacd9d473c1ba6d86c950b28005f1ee3ce6a8",
+      "size": 48
+    },
+    {
+      "path": "src/features/month-picker/model/useMonthPicker.ts",
+      "type": "blob",
+      "sha": "acda26aa090ad9cd876d6beeceea1264bf6249c6",
+      "size": 2433
+    },
+    {
+      "path": "src/features/month-picker/ui/MonthPicker.tsx",
+      "type": "blob",
+      "sha": "8836f5540c8837cecc5b0946172051fffa13898f",
+      "size": 3743
+    },
+    {
+      "path": "src/features/my-profile/index.ts",
+      "type": "blob",
+      "sha": "450d625f23c419995b8df10e4802f19c8c75490f",
+      "size": 179
+    },
+    {
+      "path": "src/features/my-profile/model/useNicknameEdit.ts",
+      "type": "blob",
+      "sha": "45c1484b2b24b51f8446327a7ee1e1625ddebbb4",
+      "size": 677
+    },
+    {
+      "path": "src/features/my-profile/ui/MyProfileSection.tsx",
+      "type": "blob",
+      "sha": "a7527fae12aaf48546d34820c69709b167aa197c",
+      "size": 1487
+    },
+    {
+      "path": "src/features/my-profile/ui/NicknameInputField.tsx",
+      "type": "blob",
+      "sha": "4cf6078016edd5eacd6512dd917fe9712b4a05b5",
+      "size": 2381
+    },
+    {
+      "path": "src/features/post-bookmark/api/scrapApi.ts",
+      "type": "blob",
+      "sha": "f052c942653b43269a1cc77cc9365311ac72e8dc",
+      "size": 278
+    },
+    {
+      "path": "src/features/post-bookmark/api/toggleBookmark.ts",
+      "type": "blob",
+      "sha": "996f05502c5612fc16215f51cb261c38fcbf9e47",
+      "size": 169
+    },
+    {
+      "path": "src/features/post-bookmark/index.ts",
+      "type": "blob",
+      "sha": "9e5ef9ba892f3adc18cf570f8baf1df056be3da4",
+      "size": 229
+    },
+    {
+      "path": "src/features/post-bookmark/model/useScrapMutation.ts",
+      "type": "blob",
+      "sha": "5293f7b86944aef64785efc4a09aa581db847386",
+      "size": 2461
+    },
+    {
+      "path": "src/features/post-bookmark/ui/BookmarkButton.stories.tsx",
+      "type": "blob",
+      "sha": "eb85ed282a2e9c24e73bf8bd14c2c78221130bd8",
+      "size": 601
+    },
+    {
+      "path": "src/features/post-bookmark/ui/BookmarkButton.tsx",
+      "type": "blob",
+      "sha": "dd5462a5a91feef25e301c14b299f2d500d4f310",
+      "size": 1255
+    },
+    {
+      "path": "src/features/post-share/index.ts",
+      "type": "blob",
+      "sha": "a20fdf21bb43703518b882a403634f03cf083599",
+      "size": 46
+    },
+    {
+      "path": "src/features/post-share/ui/ShareScrap.tsx",
+      "type": "blob",
+      "sha": "19bbf39f5f23a217f95e5710ae92ac6bcc74053b",
+      "size": 813
+    },
+    {
+      "path": "src/features/report-share/index.ts",
+      "type": "blob",
+      "sha": "3aa45c12fb3d245515e37a64d0472a53123d6ab3",
+      "size": 57
+    },
+    {
+      "path": "src/features/report-share/model/useReportShare.ts",
+      "type": "blob",
+      "sha": "f7361a92fe890cd5a420fa3639da15be5790719d",
+      "size": 1093
+    },
+    {
+      "path": "src/features/scrap-list/api/queries.ts",
+      "type": "blob",
+      "sha": "283346d59d2329f1168dbefc9e99ced7af141813",
+      "size": 1521
+    },
+    {
+      "path": "src/features/scrap-list/api/scrapApi.ts",
+      "type": "blob",
+      "sha": "39d073bcf7cf4311c5f435de90a924ed5273c2a3",
+      "size": 588
+    },
+    {
+      "path": "src/features/scrap-list/index.ts",
+      "type": "blob",
+      "sha": "84df4b100e7e5175138cbdbe38af72d1e462f81d",
+      "size": 301
+    },
+    {
+      "path": "src/features/scrap-list/model/scrap.types.ts",
+      "type": "blob",
+      "sha": "bc709e0493a2ef3a2c50493000985f7a47618a12",
+      "size": 348
+    },
+    {
+      "path": "src/features/scrap-list/ui/ScrapActionSheet.tsx",
+      "type": "blob",
+      "sha": "5c3822c3ac5379f2d3b3c31152c99029f74a31fb",
+      "size": 5046
+    },
+    {
+      "path": "src/features/scrap-list/ui/ScrapBookCard.tsx",
+      "type": "blob",
+      "sha": "f1fa4176dfd5b603a106d9273ad88932b4539e2c",
+      "size": 2797
+    },
+    {
+      "path": "src/features/scrap-list/ui/ScrapSentenceSection.tsx",
+      "type": "blob",
+      "sha": "65b36384ba153363f9a4beca8ded404192d4845f",
+      "size": 7087
+    },
+    {
+      "path": "src/features/sentence-select/assets/books-open.json",
+      "type": "blob",
+      "sha": "c38cc5ce85e924413d5a0b996b0640fadc11d7e7",
+      "size": 76087
+    },
+    {
+      "path": "src/features/sentence-select/index.ts",
+      "type": "blob",
+      "sha": "833ce66ac2bc02b1acc3a2ea38c0a3ce5d21dd29",
+      "size": 373
+    },
+    {
+      "path": "src/features/sentence-select/model/useSentenceList.ts",
+      "type": "blob",
+      "sha": "42dd75cd50977dcb2ae5d21083c2529480395ce4",
+      "size": 408
+    },
+    {
+      "path": "src/features/sentence-select/ui/HomeRedirect.tsx",
+      "type": "blob",
+      "sha": "ab671dd8bf9d2dff30e23e96f53ccb2626d8a78f",
+      "size": 426
+    },
+    {
+      "path": "src/features/sentence-select/ui/SentenceCardPhase.stories.tsx",
+      "type": "blob",
+      "sha": "73b0df4004a369870267c58da2cf659f2c6eb4fb",
+      "size": 1900
+    },
+    {
+      "path": "src/features/sentence-select/ui/SentenceCardPhase.tsx",
+      "type": "blob",
+      "sha": "1ba75653d0e04313571aa11bbb8d1e2267e6739b",
+      "size": 6842
+    },
+    {
+      "path": "src/features/sentence-select/ui/SentenceDatePhase.stories.tsx",
+      "type": "blob",
+      "sha": "dff75acf9f1bb1995bbb14b49914462599473316",
+      "size": 616
+    },
+    {
+      "path": "src/features/sentence-select/ui/SentenceDatePhase.tsx",
+      "type": "blob",
+      "sha": "6e06f3598d3d1cb466ebe981791a0dffe2f8e7f8",
+      "size": 2291
+    },
+    {
+      "path": "src/features/sentence-select/ui/SentenceErrorBoundary.tsx",
+      "type": "blob",
+      "sha": "ecc0e04c9017ae24184445ca55dbb13970d935d6",
+      "size": 744
+    },
+    {
+      "path": "src/features/sentence-select/ui/SentenceLoadingView.tsx",
+      "type": "blob",
+      "sha": "2bad5aa6d756434077593cb582b0f5fd5f5001ca",
+      "size": 480
+    },
+    {
+      "path": "src/features/sentence-select/ui/SentenceSelectCard.tsx",
+      "type": "blob",
+      "sha": "449e938ba5ef2adbe1ae8d571e465b92356ec5f1",
+      "size": 1716
+    },
+    {
+      "path": "src/features/sentence-share/api/sentenceShareApi.ts",
+      "type": "blob",
+      "sha": "27730a195f875177c3a382da452535aea4a96d24",
+      "size": 696
+    },
+    {
+      "path": "src/features/sentence-share/index.ts",
+      "type": "blob",
+      "sha": "c4b34a2e4de5c051cf62d7b1afbe360df5c371e5",
+      "size": 440
+    },
+    {
+      "path": "src/features/sentence-share/model/useSentenceShareCardDrawer.ts",
+      "type": "blob",
+      "sha": "a3070cf49df112acd7f5d1a6643b3cad98e5a846",
+      "size": 391
+    },
+    {
+      "path": "src/features/sentence-share/ui/SentenceShareCardDrawer.stories.tsx",
+      "type": "blob",
+      "sha": "337d8c99267a281b5a17c569b522df7265d98b22",
+      "size": 918
+    },
+    {
+      "path": "src/features/sentence-share/ui/SentenceShareCardDrawer.tsx",
+      "type": "blob",
+      "sha": "f47f480d3b501f0750db775e97e8971990472ec4",
+      "size": 11115
+    },
+    {
+      "path": "src/features/sentence-share/ui/SentenceShareDrawerRoot.tsx",
+      "type": "blob",
+      "sha": "d1027a1f530e6ce015a8667f58ac608e0708996e",
+      "size": 519
+    },
+    {
+      "path": "src/mock.ts",
+      "type": "blob",
+      "sha": "ff4fa34e03185cb12fbad4a9e5ed08acc8e61395",
+      "size": 2865
+    },
+    {
+      "path": "src/shared/api/error.ts",
+      "type": "blob",
+      "sha": "9b74c585640d161f35b527eeffb96cac1a2fe79e",
+      "size": 326
+    },
+    {
+      "path": "src/shared/api/http-client.ts",
+      "type": "blob",
+      "sha": "6391a32ea0a255d582e8173fe30dcb2a77085367",
+      "size": 5136
+    },
+    {
+      "path": "src/shared/api/image-upload.ts",
+      "type": "blob",
+      "sha": "2d90a3b40a9eb3d423748ce5a41d75fd0ae8cd48",
+      "size": 833
+    },
+    {
+      "path": "src/shared/api/query-client.ts",
+      "type": "blob",
+      "sha": "3e82fefb6672267b83d6e3aceee544f2eb3f95f2",
+      "size": 712
+    },
+    {
+      "path": "src/shared/config/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/shared/hooks/useClickOutside.ts",
+      "type": "blob",
+      "sha": "66c6dc70bade49db351a4a4fcf413cdf0aa93390",
+      "size": 723
+    },
+    {
+      "path": "src/shared/hooks/useDebounce.ts",
+      "type": "blob",
+      "sha": "5a230b2dacd6a5a6a96dae77b18af135ff0a8064",
+      "size": 371
+    },
+    {
+      "path": "src/shared/hooks/useImageDominantColor.ts",
+      "type": "blob",
+      "sha": "9c6e043eb1d40eb073245d02f92c591bbc0f91a2",
+      "size": 2938
+    },
+    {
+      "path": "src/shared/hooks/useInfiniteScroll.ts",
+      "type": "blob",
+      "sha": "ece07502b9524ce141d3ef9268d409a3f52837a6",
+      "size": 735
+    },
+    {
+      "path": "src/shared/hooks/useLongPress.ts",
+      "type": "blob",
+      "sha": "d075500e01873e33e615be502d29495d52dfca3a",
+      "size": 1143
+    },
+    {
+      "path": "src/shared/hooks/useToast.ts",
+      "type": "blob",
+      "sha": "876f93e1fe151f613ff6dfd5f927e306e232e1c5",
+      "size": 846
+    },
+    {
+      "path": "src/shared/hooks/useViewportHeight.ts",
+      "type": "blob",
+      "sha": "109e654050658e4fc9cda1f9ab86cdba42a1a53e",
+      "size": 3642
+    },
+    {
+      "path": "src/shared/lib/formatDate.ts",
+      "type": "blob",
+      "sha": "a73700791764157149e1b5575f82b257e0c3fd0a",
+      "size": 243
+    },
+    {
+      "path": "src/shared/lib/utils.ts",
+      "type": "blob",
+      "sha": "28b83f78eb718cca82c7cc8b00af7adbd94b6b41",
+      "size": 299
+    },
+    {
+      "path": "src/shared/types/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/shared/types/assets.d.ts",
+      "type": "blob",
+      "sha": "3bc254310479449f5d5eb3820f0404bddf457813",
+      "size": 70
+    },
+    {
+      "path": "src/shared/ui/button.stories.tsx",
+      "type": "blob",
+      "sha": "fe4aa7158345c5486b0c3e5fc5a90b85a6937e9f",
+      "size": 958
+    },
+    {
+      "path": "src/shared/ui/button.tsx",
+      "type": "blob",
+      "sha": "e08b492adf9daadfda97b06e72764636f5485cb2",
+      "size": 684
+    },
+    {
+      "path": "src/shared/ui/checkbox.stories.tsx",
+      "type": "blob",
+      "sha": "ffbc2cf4b985f8c49c3a3f66e391f2190b39d8bc",
+      "size": 1629
+    },
+    {
+      "path": "src/shared/ui/checkbox.tsx",
+      "type": "blob",
+      "sha": "72d1d47ad04c6dba778a6831eb27c85185ba35b9",
+      "size": 1169
+    },
+    {
+      "path": "src/shared/ui/confirm-modal.tsx",
+      "type": "blob",
+      "sha": "da9cce03a2cbed90c67021e985ba6c11de8de674",
+      "size": 1950
+    },
+    {
+      "path": "src/shared/ui/dialog.stories.tsx",
+      "type": "blob",
+      "sha": "09d77afd666dbe943db1cef38a00512bc0a5fc8c",
+      "size": 2507
+    },
+    {
+      "path": "src/shared/ui/dialog.tsx",
+      "type": "blob",
+      "sha": "ef95011d0be1c2dcb333c2c8fdfa35025836da3c",
+      "size": 3626
+    },
+    {
+      "path": "src/shared/ui/double-button.tsx",
+      "type": "blob",
+      "sha": "6f7744406b36b1ba787650d387c167121a6074a1",
+      "size": 1055
+    },
+    {
+      "path": "src/shared/ui/drawer.tsx",
+      "type": "blob",
+      "sha": "0ebb731f69ba56273a11d55c1ed19d3c40312b6c",
+      "size": 4277
+    },
+    {
+      "path": "src/shared/ui/dropdown-menu.stories.tsx",
+      "type": "blob",
+      "sha": "6b9bc6475a57e9d509f965f35beb4a0e06afe7db",
+      "size": 3729
+    },
+    {
+      "path": "src/shared/ui/dropdown-menu.tsx",
+      "type": "blob",
+      "sha": "17f88a39679d69edc0287e42c4e35e00f02f7057",
+      "size": 8143
+    },
+    {
+      "path": "src/shared/ui/error-fallback.tsx",
+      "type": "blob",
+      "sha": "d7f6d9d28f7188d734c3ac08e141b6a82be68e08",
+      "size": 424
+    },
+    {
+      "path": "src/shared/ui/icon-button.tsx",
+      "type": "blob",
+      "sha": "0801eedebf4b1b832319bc57487971b1525f778f",
+      "size": 481
+    },
+    {
+      "path": "src/shared/ui/icons/BaseIcon.tsx",
+      "type": "blob",
+      "sha": "3db9d644c7f1503b73111f0b3d12c29e28d2c635",
+      "size": 490
+    },
+    {
+      "path": "src/shared/ui/icons/IcArrowUp.tsx",
+      "type": "blob",
+      "sha": "88ba34cac4540ff6ec55ea10e517ee67e03aff5d",
+      "size": 1282
+    },
+    {
+      "path": "src/shared/ui/icons/IcBack.tsx",
+      "type": "blob",
+      "sha": "e3e229bc4bd702dc215e05d8456e9bba9ad70934",
+      "size": 383
+    },
+    {
+      "path": "src/shared/ui/icons/IcBookmark.tsx",
+      "type": "blob",
+      "sha": "9a2084df3c73c134e4fd1612aa109b379f83863f",
+      "size": 1298
+    },
+    {
+      "path": "src/shared/ui/icons/IcCalBack.tsx",
+      "type": "blob",
+      "sha": "fbc1be85129b7beb500a26ab3481aa5accc4b0d9",
+      "size": 360
+    },
+    {
+      "path": "src/shared/ui/icons/IcCalNext.tsx",
+      "type": "blob",
+      "sha": "b41958df5ebe8892bc66faee774122bc03ef6540",
+      "size": 359
+    },
+    {
+      "path": "src/shared/ui/icons/IcCalendar.tsx",
+      "type": "blob",
+      "sha": "6af0cdf80f8b0eea4d562f03791505410ebf3dca",
+      "size": 1685
+    },
+    {
+      "path": "src/shared/ui/icons/IcCameraAdd.tsx",
+      "type": "blob",
+      "sha": "81ef0fb5e42dfe58b5a991a1bb5f99d66f4ab072",
+      "size": 861
+    },
+    {
+      "path": "src/shared/ui/icons/IcCheck.tsx",
+      "type": "blob",
+      "sha": "da8e51e157ef01299ea24b5b907d03eb3397e0b8",
+      "size": 657
+    },
+    {
+      "path": "src/shared/ui/icons/IcCheckCircleFill.tsx",
+      "type": "blob",
+      "sha": "df0645cf006abe03a4c102ac9e344639b4194923",
+      "size": 460
+    },
+    {
+      "path": "src/shared/ui/icons/IcClose.tsx",
+      "type": "blob",
+      "sha": "c56a7d5e038e779f7d613a182c427a8e29745050",
+      "size": 504
+    },
+    {
+      "path": "src/shared/ui/icons/IcCloseCircle.tsx",
+      "type": "blob",
+      "sha": "8cf57b974cc4812c593bbd31c57ce68e4f326e74",
+      "size": 1912
+    },
+    {
+      "path": "src/shared/ui/icons/IcDateDropdown.tsx",
+      "type": "blob",
+      "sha": "aecea8c295e9e17b661dbb33329a07506c0b2473",
+      "size": 496
+    },
+    {
+      "path": "src/shared/ui/icons/IcDelete.tsx",
+      "type": "blob",
+      "sha": "13bd6913463d93d8de764e6a9de10d9419921b15",
+      "size": 1900
+    },
+    {
+      "path": "src/shared/ui/icons/IcDiscover.tsx",
+      "type": "blob",
+      "sha": "cf5436aa98fe0596b281995b5038ac6fa9781883",
+      "size": 849
+    },
+    {
+      "path": "src/shared/ui/icons/IcEdit.tsx",
+      "type": "blob",
+      "sha": "152af44da98be34626fc6707f90128912f58a831",
+      "size": 1353
+    },
+    {
+      "path": "src/shared/ui/icons/IcFilter.tsx",
+      "type": "blob",
+      "sha": "fe714448c35df6e84dca223c7235c058f3164b42",
+      "size": 588
+    },
+    {
+      "path": "src/shared/ui/icons/IcGoogle.tsx",
+      "type": "blob",
+      "sha": "e3529f16482222efe85d198426234a14d0bfbbfc",
+      "size": 1292
+    },
+    {
+      "path": "src/shared/ui/icons/IcHome.tsx",
+      "type": "blob",
+      "sha": "a6b5a7cf07ab5ff62bedc671ce1fd6ed16b1d00b",
+      "size": 1881
+    },
+    {
+      "path": "src/shared/ui/icons/IcInfoCircle.tsx",
+      "type": "blob",
+      "sha": "3de6ca1cad7609f572a3ddd26ea17d9a67a2c797",
+      "size": 1265
+    },
+    {
+      "path": "src/shared/ui/icons/IcKakao.tsx",
+      "type": "blob",
+      "sha": "51c69146179948085da1e46cb60a96ab96626140",
+      "size": 972
+    },
+    {
+      "path": "src/shared/ui/icons/IcLink.tsx",
+      "type": "blob",
+      "sha": "602f52394787bee3992b7ee06e260d2a6e026767",
+      "size": 1074
+    },
+    {
+      "path": "src/shared/ui/icons/IcMinusCircleFill.tsx",
+      "type": "blob",
+      "sha": "15a7e9a80f1c52033599dd8f3eb8b7c405861a75",
+      "size": 1411
+    },
+    {
+      "path": "src/shared/ui/icons/IcMonthBack.tsx",
+      "type": "blob",
+      "sha": "b55bb1cd684d83fce0141a4309d79f4153e2c208",
+      "size": 454
+    },
+    {
+      "path": "src/shared/ui/icons/IcMonthNext.tsx",
+      "type": "blob",
+      "sha": "9ab9635651d05b72dcbbd6c4514ec9a58d94ef8d",
+      "size": 449
+    },
+    {
+      "path": "src/shared/ui/icons/IcNextCard.tsx",
+      "type": "blob",
+      "sha": "edc4b473502a0757bfed1a9917511bb4e98bb8a1",
+      "size": 388
+    },
+    {
+      "path": "src/shared/ui/icons/IcOption.tsx",
+      "type": "blob",
+      "sha": "84879588a54d77482a2d6b9432d3258b0ce19b7a",
+      "size": 2080
+    },
+    {
+      "path": "src/shared/ui/icons/IcOptionCard.tsx",
+      "type": "blob",
+      "sha": "fe21ba93fe250badfe2b03d4d68592e8f0683447",
+      "size": 2117
+    },
+    {
+      "path": "src/shared/ui/icons/IcOptionHeader.tsx",
+      "type": "blob",
+      "sha": "968bda581270de9c691a77a247ef077067d9fc8e",
+      "size": 2051
+    },
+    {
+      "path": "src/shared/ui/icons/IcPen.tsx",
+      "type": "blob",
+      "sha": "67ab6ec1f00f23f2d891ca52865f024275b6a7f9",
+      "size": 1595
+    },
+    {
+      "path": "src/shared/ui/icons/IcPlus.tsx",
+      "type": "blob",
+      "sha": "7c301c83326a347fc9436c6c1aa6cee5cef0d29c",
+      "size": 380
+    },
+    {
+      "path": "src/shared/ui/icons/IcPlusCircleFill.tsx",
+      "type": "blob",
+      "sha": "862cedb7c2ded30e355a7e13924de8cf2eb9b1b6",
+      "size": 1840
+    },
+    {
+      "path": "src/shared/ui/icons/IcPlusCount.tsx",
+      "type": "blob",
+      "sha": "db5cae198ad6e277d2e296ed5154925f860e7fe1",
+      "size": 1210
+    },
+    {
+      "path": "src/shared/ui/icons/IcProfileDefault.tsx",
+      "type": "blob",
+      "sha": "885b6be5e551061f4f85ca07d97f28758e7d5b47",
+      "size": 5826
+    },
+    {
+      "path": "src/shared/ui/icons/IcProfileNone.tsx",
+      "type": "blob",
+      "sha": "f59a1987a0d95f7ebbfbef2c97e304ec10aa3c2d",
+      "size": 3463
+    },
+    {
+      "path": "src/shared/ui/icons/IcProfileS.tsx",
+      "type": "blob",
+      "sha": "d6b6353498a14369d8730d00574a93f74142816f",
+      "size": 2724
+    },
+    {
+      "path": "src/shared/ui/icons/IcRecord.tsx",
+      "type": "blob",
+      "sha": "721fb16fc03e44c773f3b9360b8a80842e402011",
+      "size": 464
+    },
+    {
+      "path": "src/shared/ui/icons/IcReport.tsx",
+      "type": "blob",
+      "sha": "d9e7e67ca058246cde76ff4a52f9f2875471f245",
+      "size": 1125
+    },
+    {
+      "path": "src/shared/ui/icons/IcSearch.tsx",
+      "type": "blob",
+      "sha": "53dbaf35869baf59e3cf1a200e8e7987cc419aa5",
+      "size": 1148
+    },
+    {
+      "path": "src/shared/ui/icons/IcSetting.tsx",
+      "type": "blob",
+      "sha": "11561962c11f2d29811a848ea908eceb65dbe91a",
+      "size": 1150
+    },
+    {
+      "path": "src/shared/ui/icons/IcShare.tsx",
+      "type": "blob",
+      "sha": "45933525d26c73644496224343bd0abd00f43f21",
+      "size": 820
+    },
+    {
+      "path": "src/shared/ui/icons/IcShare2.tsx",
+      "type": "blob",
+      "sha": "0a28ee873a5dcf89197bc178fc0a9822eba0ff3c",
+      "size": 941
+    },
+    {
+      "path": "src/shared/ui/icons/IcShare3.tsx",
+      "type": "blob",
+      "sha": "608012cb00bede9a835b32a51e7985f66f6a99a1",
+      "size": 851
+    },
+    {
+      "path": "src/shared/ui/icons/IcShare4.tsx",
+      "type": "blob",
+      "sha": "23009e8e5dbf9d9d633bd77d44d109b860855a8f",
+      "size": 753
+    },
+    {
+      "path": "src/shared/ui/icons/IcTrash.tsx",
+      "type": "blob",
+      "sha": "584c2efb45e73df0b4fbe204025593ae97f2424a",
+      "size": 2798
+    },
+    {
+      "path": "src/shared/ui/icons/IcWrite.tsx",
+      "type": "blob",
+      "sha": "ba2314e29b382f45e4117752a302b07372cfcfb1",
+      "size": 1074
+    },
+    {
+      "path": "src/shared/ui/icons/icon.types.ts",
+      "type": "blob",
+      "sha": "ddb94b3d3182f67a48647c0aa75ecd923737d4c9",
+      "size": 108
+    },
+    {
+      "path": "src/shared/ui/icons/icons.stories.tsx",
+      "type": "blob",
+      "sha": "2b447587f23aeb17dda5cb014be9a9b378a6cdbf",
+      "size": 6524
+    },
+    {
+      "path": "src/shared/ui/icons/index.ts",
+      "type": "blob",
+      "sha": "45b15c73c84c0d805664bb78d7780a91add5ee18",
+      "size": 1983
+    },
+    {
+      "path": "src/shared/ui/logo.stories.tsx",
+      "type": "blob",
+      "sha": "ef3e37d775db305327800ae0c000f71786966c97",
+      "size": 2057
+    },
+    {
+      "path": "src/shared/ui/logo.tsx",
+      "type": "blob",
+      "sha": "54ea37e3c6064bc96d532fd32fab1d7365497e2e",
+      "size": 7259
+    },
+    {
+      "path": "src/shared/ui/modal.tsx",
+      "type": "blob",
+      "sha": "2d02ce8c9e9b8573cc15470948f3bed036fed211",
+      "size": 1387
+    },
+    {
+      "path": "src/shared/ui/new-button.tsx",
+      "type": "blob",
+      "sha": "af7c40fce5c04bfd555406abaf4a04f00f54681e",
+      "size": 1396
+    },
+    {
+      "path": "src/shared/ui/new-double-button.tsx",
+      "type": "blob",
+      "sha": "19dee96db9ff7625c8a0502ee83bc23b72856bcf",
+      "size": 1572
+    },
+    {
+      "path": "src/shared/ui/option-menu.stories.tsx",
+      "type": "blob",
+      "sha": "154ea6f61894da3cdd4e4820a880421e9b87dc6f",
+      "size": 1252
+    },
+    {
+      "path": "src/shared/ui/option-menu.tsx",
+      "type": "blob",
+      "sha": "1adfe9f047389908b90080883a0641a899068ae2",
+      "size": 2255
+    },
+    {
+      "path": "src/shared/ui/option-tab.tsx",
+      "type": "blob",
+      "sha": "7fc16699f6b8cf4515323e489f78fcd499faaa38",
+      "size": 796
+    },
+    {
+      "path": "src/shared/ui/sheet.tsx",
+      "type": "blob",
+      "sha": "ad87a314952866c661e14ee4a322319ff47b3f75",
+      "size": 4001
+    },
+    {
+      "path": "src/shared/ui/skeleton.tsx",
+      "type": "blob",
+      "sha": "318ea03d5b0cbe5127ace4e000b4104528adf0f1",
+      "size": 292
+    },
+    {
+      "path": "src/shared/ui/text.stories.tsx",
+      "type": "blob",
+      "sha": "e1244510db5713a942fa2687f26c59e13e33cf29",
+      "size": 3006
+    },
+    {
+      "path": "src/shared/ui/text.tsx",
+      "type": "blob",
+      "sha": "ea381725c7226e1f4697dc5669d124b7238c7e9c",
+      "size": 1801
+    },
+    {
+      "path": "src/shared/ui/toast.tsx",
+      "type": "blob",
+      "sha": "3067047b8ae86655f81744598572253d4e216761",
+      "size": 1858
+    },
+    {
+      "path": "src/shared/ui/tokens.css",
+      "type": "blob",
+      "sha": "9dd38595f34010fc7bda6406ec290509464e9a5a",
+      "size": 7965
+    },
+    {
+      "path": "src/shared/ui/tokens.stories.tsx",
+      "type": "blob",
+      "sha": "e8687a45af09f5fa9a5fe73349ca68949ccc1c46",
+      "size": 10825
+    },
+    {
+      "path": "src/shared/ui/tooltip.stories.tsx",
+      "type": "blob",
+      "sha": "b4e54fe85e54124df78a24faf19467b255029111",
+      "size": 3164
+    },
+    {
+      "path": "src/shared/ui/tooltip.tsx",
+      "type": "blob",
+      "sha": "bea2cdad547efcaaaa69d47620d5e4fcb7f509c2",
+      "size": 2247
+    },
+    {
+      "path": "src/store/auth/useAuthStore.ts",
+      "type": "blob",
+      "sha": "2958a14e869855a16898394444f8947ed3b14449",
+      "size": 606
+    },
+    {
+      "path": "src/store/calendar/useCalendarStore.ts",
+      "type": "blob",
+      "sha": "be2790dd108770b78a076bf581213e7b1e45b866",
+      "size": 651
+    },
+    {
+      "path": "src/store/discover-search/useSearchHistoryStore.ts",
+      "type": "blob",
+      "sha": "97077d7932d3b66e032a67529bc41c8c2deb63a2",
+      "size": 1214
+    },
+    {
+      "path": "src/store/emotion-select/useEmotionSelectStore.ts",
+      "type": "blob",
+      "sha": "9eb4c4d02e652a5471e08275f6838f191e74b53e",
+      "size": 4166
+    },
+    {
+      "path": "src/store/home-banner-modal/useHomeBannerModalStore.ts",
+      "type": "blob",
+      "sha": "224deb268e0d9913664b20be8a6b90ea8af4b61b",
+      "size": 673
+    },
+    {
+      "path": "src/store/sentence-share/useSentenceShareDrawerStore.ts",
+      "type": "blob",
+      "sha": "9d7f18c43c6f4105b76c20606b16c707ebb6d780",
+      "size": 910
+    },
+    {
+      "path": "src/store/toast/useToastStore.ts",
+      "type": "blob",
+      "sha": "87e44d39aa4fb9406bf09235fc93fd43cb64ce69",
+      "size": 961
+    },
+    {
+      "path": "src/store/useAppStore.ts",
+      "type": "blob",
+      "sha": "afaf2cd7c0b719fec63ef3c40cd1586eef7287e8",
+      "size": 780
+    },
+    {
+      "path": "src/widgets/calendar/index.ts",
+      "type": "blob",
+      "sha": "b356a7f7ad8b51339f76bc08f0b75fd8346f036c",
+      "size": 349
+    },
+    {
+      "path": "src/widgets/calendar/model/useCalendarDiary.ts",
+      "type": "blob",
+      "sha": "3417a89658c571c83ee623c9220975f3b84edaea",
+      "size": 1197
+    },
+    {
+      "path": "src/widgets/calendar/model/useCalendarWidget.ts",
+      "type": "blob",
+      "sha": "9c01c26ea9bfcf33f0d2d10ef6a05e86a739f102",
+      "size": 2227
+    },
+    {
+      "path": "src/widgets/calendar/ui/CalendarDiarySection.tsx",
+      "type": "blob",
+      "sha": "5e67ea9ab5879bd9c9852fa546b93ac6727b76b7",
+      "size": 4615
+    },
+    {
+      "path": "src/widgets/calendar/ui/CalendarHeader.tsx",
+      "type": "blob",
+      "sha": "1db6eb2724ce0f6fcb1bd0527829f5aaec165015",
+      "size": 1055
+    },
+    {
+      "path": "src/widgets/calendar/ui/CalendarView.tsx",
+      "type": "blob",
+      "sha": "7933f7251733075de4c198eae7b4d27f8749cc22",
+      "size": 3046
+    },
+    {
+      "path": "src/widgets/calendar/ui/CalendarWidget.tsx",
+      "type": "blob",
+      "sha": "31fd243dcd12f85b588001003d10cecb5535c8e2",
+      "size": 7859
+    },
+    {
+      "path": "src/widgets/calendar/ui/DiaryItem.tsx",
+      "type": "blob",
+      "sha": "ec1507fec353a1a3262b35f2997d2d4805a5956a",
+      "size": 3073
+    },
+    {
+      "path": "src/widgets/calendar/ui/MonthlyReportBanner.tsx",
+      "type": "blob",
+      "sha": "4eb2d27d3c3e665aa1158fd0442c3a9c0531328d",
+      "size": 760
+    },
+    {
+      "path": "src/widgets/diary-detail/index.ts",
+      "type": "blob",
+      "sha": "5fbe5928f46edd09c44bcb32dfdbd260f62a4ac5",
+      "size": 184
+    },
+    {
+      "path": "src/widgets/diary-detail/model/useDiaryDetail.ts",
+      "type": "blob",
+      "sha": "b7317339b91a7657b999aaa61378d1cbd0dc21df",
+      "size": 385
+    },
+    {
+      "path": "src/widgets/diary-detail/model/useDiaryDetailOptions.ts",
+      "type": "blob",
+      "sha": "491416cc4107f7d9b59ee29c05b8f9c02ddb7d2a",
+      "size": 809
+    },
+    {
+      "path": "src/widgets/diary-detail/ui/DiaryDetailView.tsx",
+      "type": "blob",
+      "sha": "573a434b56dbbd8c0a07bbce63bd4dcacebc95e7",
+      "size": 403
+    },
+    {
+      "path": "src/widgets/discover-feed/index.ts",
+      "type": "blob",
+      "sha": "f368f8b02799201af61295b549d2c2b6b7607d32",
+      "size": 50
+    },
+    {
+      "path": "src/widgets/discover-feed/ui/DiscoverFeed.stories.tsx",
+      "type": "blob",
+      "sha": "66414f68a49221fef13a21d04bc4b44567f8a58f",
+      "size": 497
+    },
+    {
+      "path": "src/widgets/discover-feed/ui/DiscoverFeed.tsx",
+      "type": "blob",
+      "sha": "5820dc42f9ad50453082647e4d791b93f90871a7",
+      "size": 5538
+    },
+    {
+      "path": "src/widgets/discover-feed/ui/DiscoverFeedSkeleton.tsx",
+      "type": "blob",
+      "sha": "2c1e6c37f1c7e67035f22a7cf252d2cc0bc3ce99",
+      "size": 708
+    },
+    {
+      "path": "src/widgets/discover-search-results/index.ts",
+      "type": "blob",
+      "sha": "b98a24f2c2b2dc6e20203239eded911733f7c477",
+      "size": 68
+    },
+    {
+      "path": "src/widgets/discover-search-results/ui/DiscoverSearchResults.stories.tsx",
+      "type": "blob",
+      "sha": "519c29d0c59f2640b88536467d0b5ff492ca8dae",
+      "size": 714
+    },
+    {
+      "path": "src/widgets/discover-search-results/ui/DiscoverSearchResults.tsx",
+      "type": "blob",
+      "sha": "cc692b722d6cb75bc81060118d6f2caff3303cd7",
+      "size": 8408
+    },
+    {
+      "path": "src/widgets/discover-search-results/ui/DiscoverSearchResultsHeader.tsx",
+      "type": "blob",
+      "sha": "d1e76694e07641e9ab99337beda119e7c7187cc7",
+      "size": 2252
+    },
+    {
+      "path": "src/widgets/emotion-select/assets/sentence-loading.json",
+      "type": "blob",
+      "sha": "6d1f300f4e382cb098e417932f5b8e327888a029",
+      "size": 60868
+    },
+    {
+      "path": "src/widgets/emotion-select/index.ts",
+      "type": "blob",
+      "sha": "6716aed1f421007a759353371e2f125f4a0f0eb0",
+      "size": 136
+    },
+    {
+      "path": "src/widgets/emotion-select/ui/EmotionSelectView.tsx",
+      "type": "blob",
+      "sha": "e14a70bb9e90973aa6d1f3397eda2182eedb99ed",
+      "size": 4737
+    },
+    {
+      "path": "src/widgets/emotion-select/ui/RecommendationLoadingView.tsx",
+      "type": "blob",
+      "sha": "7edf4e8dfda98913f82054a1de6f12ae7540cf21",
+      "size": 3357
+    },
+    {
+      "path": "src/widgets/header/index.ts",
+      "type": "blob",
+      "sha": "b1c86ef18e427f758f33884beddb29e1637df9fe",
+      "size": 86
+    },
+    {
+      "path": "src/widgets/header/ui/CheckButton.tsx",
+      "type": "blob",
+      "sha": "73fbbcd95fe2917e0c73c146d47e27ee438e66f4",
+      "size": 723
+    },
+    {
+      "path": "src/widgets/header/ui/Header.tsx",
+      "type": "blob",
+      "sha": "17d07743f5e8173fe8651a560b238075522acfbe",
+      "size": 1089
+    },
+    {
+      "path": "src/widgets/home/index.ts",
+      "type": "blob",
+      "sha": "9d5d405d8aad585fa917a2db6f0eb8f078ae69c9",
+      "size": 110
+    },
+    {
+      "path": "src/widgets/home/ui/HomeBannerModalPortal.tsx",
+      "type": "blob",
+      "sha": "4a737752db1e4594610344b3658b1f4f9aebdba7",
+      "size": 1194
+    },
+    {
+      "path": "src/widgets/home/ui/HomeView.tsx",
+      "type": "blob",
+      "sha": "a5f3c92fe5bedb62ad1a5d638a90b3abad1477c0",
+      "size": 1749
+    },
+    {
+      "path": "src/widgets/my-page/index.ts",
+      "type": "blob",
+      "sha": "60e1fb911bf907239061976aa7216b9ef7d6a544",
+      "size": 104
+    },
+    {
+      "path": "src/widgets/my-page/ui/MyPageView.tsx",
+      "type": "blob",
+      "sha": "bd8f9a734380c9cabcbbcadfba12f91f8b467e76",
+      "size": 599
+    },
+    {
+      "path": "src/widgets/my-page/ui/NicknameEditView.tsx",
+      "type": "blob",
+      "sha": "d47b41818921bdde656d5472efd6df27f2057b35",
+      "size": 2135
+    },
+    {
+      "path": "src/widgets/nav-bar/index.ts",
+      "type": "blob",
+      "sha": "3a8f1c7db0d31808eaddb661c067f1c4578442f8",
+      "size": 38
+    },
+    {
+      "path": "src/widgets/nav-bar/ui/NavBar.tsx",
+      "type": "blob",
+      "sha": "e6e29e526fccf0dc2a0aecfd74a25ba1ee676a9a",
+      "size": 2714
+    },
+    {
+      "path": "src/widgets/post-share-modal/index.ts",
+      "type": "blob",
+      "sha": "64453e2530424dece1017416179e86625e71f38b",
+      "size": 54
+    },
+    {
+      "path": "src/widgets/post-share-modal/ui/PostShareModal.tsx",
+      "type": "blob",
+      "sha": "e95c2fcb39a137344cc97edf32cc14f98b9cf7fd",
+      "size": 2936
+    },
+    {
+      "path": "src/widgets/report/index.ts",
+      "type": "blob",
+      "sha": "e65e6c21cc7a39028774140b47c9ccf28a49b0f6",
+      "size": 46
+    },
+    {
+      "path": "src/widgets/report/model/useEmotionCloud.ts",
+      "type": "blob",
+      "sha": "403cfb1f49e7dd2c34e2ab571d00b60dbbdf15ee",
+      "size": 5444
+    },
+    {
+      "path": "src/widgets/report/ui/BookCategoryBanner.tsx",
+      "type": "blob",
+      "sha": "b5ffa4dcb4a2d21c61b62446696a19495b1f8ed0",
+      "size": 1543
+    },
+    {
+      "path": "src/widgets/report/ui/EmotionCloudBanner.tsx",
+      "type": "blob",
+      "sha": "ab6189066ed1fac6623f86340d55edcee0483618",
+      "size": 1311
+    },
+    {
+      "path": "src/widgets/report/ui/MonthlyBookSection.tsx",
+      "type": "blob",
+      "sha": "d97455f9320f345c0d30d0533fe1f7b5ab1ea01c",
+      "size": 1992
+    },
+    {
+      "path": "src/widgets/report/ui/ReportMonthSelector.tsx",
+      "type": "blob",
+      "sha": "f42e4a29ee3bc4e3c6b252fedc4dd0616267b76a",
+      "size": 2191
+    },
+    {
+      "path": "src/widgets/report/ui/ReportView.tsx",
+      "type": "blob",
+      "sha": "85ea468f955576693927841fbb07e57ad9b2155b",
+      "size": 1962
+    },
+    {
+      "path": "src/widgets/sentence-select/index.ts",
+      "type": "blob",
+      "sha": "1e3d7dd5177a00deefeb44b600391078e719b764",
+      "size": 168
+    },
+    {
+      "path": "src/widgets/sentence-select/ui/SentenceListView.tsx",
+      "type": "blob",
+      "sha": "72c1ca49b1c69f4908c4c0af2b1f939cb98cbda9",
+      "size": 4172
+    },
+    {
+      "path": "src/widgets/sentence-select/ui/SentenceTodayView.tsx",
+      "type": "blob",
+      "sha": "a385bf934eeb9dba2ecc6714315ec85f1356bd38",
+      "size": 2855
+    },
+    {
+      "path": "src/widgets/sentence-select/ui/SentenceView.tsx",
+      "type": "blob",
+      "sha": "e93fdca3b00bb56837644cd15d8d696e50334102",
+      "size": 4572
+    },
+    {
+      "path": "src/widgets/settings/index.ts",
+      "type": "blob",
+      "sha": "41a019f1545c7f7c04373c151d2e157f560883e7",
+      "size": 50
+    },
+    {
+      "path": "src/widgets/settings/ui/SettingsView.tsx",
+      "type": "blob",
+      "sha": "f802c0eff0ac2e4025b2e45e528e29d5178cafeb",
+      "size": 6531
+    },
+    {
+      "path": "tsconfig.json",
+      "type": "blob",
+      "sha": "a130741588fce7c34c50bad89ab20c7ffe4bed4e",
+      "size": 941
+    }
+  ]
+}

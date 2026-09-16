@@ -1,0 +1,275 @@
+{
+  "roleId": "frontend",
+  "url": "https://github.com/mwakidenis/Interactive-Portfolio-2026",
+  "commitSha": "971025ad0f8ea7f86fa9759ad64c2a26a7b0f0b1",
+  "treeTruncated": false,
+  "languages": {
+    "TypeScript": 44355,
+    "CSS": 2488,
+    "HTML": 383,
+    "JavaScript": 184
+  },
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".github",
+      "type": "tree",
+      "sha": "266d44789f3f1abed870c3db29fe8438e494197f"
+    },
+    {
+      "path": ".github/workflows",
+      "type": "tree",
+      "sha": "8a02f7e8058163e10e15dccc19e5e56f2dc26d3b"
+    },
+    {
+      "path": ".github/workflows/main.yml",
+      "type": "blob",
+      "sha": "35ba4eb179acafc929d40948195fc04086440495",
+      "size": 700
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "9de364a04a100fd14164791184a47620f097314f",
+      "size": 406
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "blob",
+      "sha": "1a523b47ae4ed75e899f6dba80230d5cd78cadff",
+      "size": 1487
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "d7ea65429532ffd88a789a08de252e8e76f46cef",
+      "size": 1063
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "f333885fe5693ef032bba9382bb357d6b5f1fd78",
+      "size": 848
+    },
+    {
+      "path": "SECURITY.md",
+      "type": "blob",
+      "sha": "335bb7352bf639dfe20c2b731afbcac5c7213d27",
+      "size": 751
+    },
+    {
+      "path": "index.html",
+      "type": "blob",
+      "sha": "c6412a7faaf15735a16368350bb349bf2125da97",
+      "size": 383
+    },
+    {
+      "path": "package-lock.json",
+      "type": "blob",
+      "sha": "8f2056905e8d99a0946d8e2c68bcd905dbe6808b",
+      "size": 69579
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "61e228b22606b5e2c664040833cf2bf7f6a28bf4",
+      "size": 677
+    },
+    {
+      "path": "src",
+      "type": "tree",
+      "sha": "4d1227089c52fbd37e363fa87571ab9a6b1dd274"
+    },
+    {
+      "path": "src/App.tsx",
+      "type": "blob",
+      "sha": "d909be4ef5315baa40ca5cd61c05624325cec7e4",
+      "size": 869
+    },
+    {
+      "path": "src/components",
+      "type": "tree",
+      "sha": "b1412cd9f41b6bbade316638cc16b309ce50ba12"
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "type": "blob",
+      "sha": "1b1da7c1417beb0a0e5bfa055ae87303bf1f0fb8",
+      "size": 1378
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "type": "blob",
+      "sha": "60a25fa41942419f704d5eb49dba3b1d02a42b8d",
+      "size": 9709
+    },
+    {
+      "path": "src/components/ui",
+      "type": "tree",
+      "sha": "8211f0293df242c4d29ec905453373aedb6963a6"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "type": "blob",
+      "sha": "3461ed5516e3de10d70dea76a6f9134fa4a29835",
+      "size": 459
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "type": "blob",
+      "sha": "8ade33795a450ae256bbb6209ced83641576900f",
+      "size": 383
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "type": "blob",
+      "sha": "d4b2ec8ec125f03480dc5d1ae34918c508b92207",
+      "size": 404
+    },
+    {
+      "path": "src/config",
+      "type": "tree",
+      "sha": "0837e8e3d906d2a94de38e33bd9dcfe953854f6a"
+    },
+    {
+      "path": "src/config/formspree.ts",
+      "type": "blob",
+      "sha": "1fdf999c6ce61714cc9b871bcaf4d11afba389d3",
+      "size": 76
+    },
+    {
+      "path": "src/data",
+      "type": "tree",
+      "sha": "e2aebb7a3cb328790758e6eda98c8ed904b16ab7"
+    },
+    {
+      "path": "src/data/about.ts",
+      "type": "blob",
+      "sha": "37decbac5cc880802560384774cf69904aea50b3",
+      "size": 750
+    },
+    {
+      "path": "src/data/projects.ts",
+      "type": "blob",
+      "sha": "db9527bf8fbd38aa68a4caa8fa34ecdca373af74",
+      "size": 3589
+    },
+    {
+      "path": "src/data/socialLinks.ts",
+      "type": "blob",
+      "sha": "81b7f8bc59675637ae9cb8a42ae8a28570adb988",
+      "size": 407
+    },
+    {
+      "path": "src/hooks",
+      "type": "tree",
+      "sha": "4094356121757bec674d2cd53e69340001e9609d"
+    },
+    {
+      "path": "src/hooks/useTheme.tsx",
+      "type": "blob",
+      "sha": "5e87608830d6d825dbff408cfc5a633cf870660b",
+      "size": 1269
+    },
+    {
+      "path": "src/index.css",
+      "type": "blob",
+      "sha": "bb71a49d0ce87b3460fb2602b892869e8d7b8833",
+      "size": 2429
+    },
+    {
+      "path": "src/lib",
+      "type": "tree",
+      "sha": "5673f46bbb52a72ea80eb0ac5e54566ad8d08e3c"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "type": "blob",
+      "sha": "f382a980a9a31ceeb2dc022508c302757d2c4276",
+      "size": 191
+    },
+    {
+      "path": "src/main.tsx",
+      "type": "blob",
+      "sha": "8e0deb1ce8ba3df926fbfb72e197b9b5f1b96123",
+      "size": 318
+    },
+    {
+      "path": "src/pages",
+      "type": "tree",
+      "sha": "f29609eea5064676b69824bb51261575e5133183"
+    },
+    {
+      "path": "src/pages/About.tsx",
+      "type": "blob",
+      "sha": "f4d866ecc0abbdb22ac555a4505ff05073a95bf8",
+      "size": 5729
+    },
+    {
+      "path": "src/pages/Contact.tsx",
+      "type": "blob",
+      "sha": "9bceb451823e6e5e9968a87df5b06644ae0cb894",
+      "size": 7498
+    },
+    {
+      "path": "src/pages/Home.tsx",
+      "type": "blob",
+      "sha": "37317167c457c6d59b288bea334810e63d94116f",
+      "size": 7473
+    },
+    {
+      "path": "src/pages/Projects.tsx",
+      "type": "blob",
+      "sha": "1d1083ab4b6671fe3c5ef0986ecd969e18723bf5",
+      "size": 3613
+    },
+    {
+      "path": "src/tailwind.css",
+      "type": "blob",
+      "sha": "b5c61c956711f981a41e95f7fcf0038436cfbb22",
+      "size": 59
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "type": "blob",
+      "sha": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+      "size": 38
+    },
+    {
+      "path": "tailwind.config.js",
+      "type": "blob",
+      "sha": "1c3b7e1b3422bc053418cc4b1eb1fe440fad5a0e",
+      "size": 184
+    },
+    {
+      "path": "tsconfig.json",
+      "type": "blob",
+      "sha": "d51e3c748408a3d245a9332ca369e1c9b2fc5112",
+      "size": 744
+    },
+    {
+      "path": "tsconfig.node.json",
+      "type": "blob",
+      "sha": "97ede7ee6f2d37bd2d76e60c0b6a447bee718b05",
+      "size": 233
+    },
+    {
+      "path": "updates.txt",
+      "type": "blob",
+      "sha": "c71522a84d226cb16c4ba636fef8460267a9db18",
+      "size": 35
+    },
+    {
+      "path": "vercel.json",
+      "type": "blob",
+      "sha": "6a9264870df8a25faf0e9c9c0389853a075f05f0",
+      "size": 70
+    },
+    {
+      "path": "vite.config.ts",
+      "type": "blob",
+      "sha": "4ce2d23642d69a47ab85e128bceee31a07566c7b",
+      "size": 240
+    }
+  ]
+}

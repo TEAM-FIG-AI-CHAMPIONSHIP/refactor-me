@@ -1,0 +1,3166 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/YAPP-Github/27th-App-Team-1-iOS",
+  "commitSha": "b9bf91ed20387f7b51f88f990e0b26861e68aa9f",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/issue-template.md",
+      "type": "blob",
+      "sha": "b511743e2c1889f1fd6b24dbf8e1f9b1b01e5d25",
+      "size": 367
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "type": "blob",
+      "sha": "ef65acc5657a8387c1283195f556622ad26d7f81",
+      "size": 912
+    },
+    {
+      "path": ".github/workflows/CI.yml",
+      "type": "blob",
+      "sha": "e959cc191e834b6f1f11bbd0e7547701b3de7119",
+      "size": 1701
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "4092ca03eedc5685de582767c0fd9e65641d2673",
+      "size": 1582
+    },
+    {
+      "path": ".ruby-version",
+      "type": "blob",
+      "sha": "be94e6f53db6b394e5e7cc7ceb12115a81870306",
+      "size": 6
+    },
+    {
+      "path": ".swiftlint.yml",
+      "type": "blob",
+      "sha": "530cbeb39c7933984511ec2155b3e5973b698c08",
+      "size": 1420
+    },
+    {
+      "path": "Gemfile",
+      "type": "blob",
+      "sha": "f80c3f6a05e16075cd918719cec75d2e942a1ee7",
+      "size": 190
+    },
+    {
+      "path": "Gemfile.lock",
+      "type": "blob",
+      "sha": "2450d97c0008cf3d8d620fe47386d5e2b9d5dc11",
+      "size": 17596
+    },
+    {
+      "path": "Makefile",
+      "type": "blob",
+      "sha": "bfb266294a2763ccf0520c3e527d8e2d30483759",
+      "size": 544
+    },
+    {
+      "path": "Plugins/ConfigPlugin/Plugin.swift",
+      "type": "blob",
+      "sha": "ff1a2421a6b94e974866c06131a30d57fd12bf01",
+      "size": 153
+    },
+    {
+      "path": "Plugins/ConfigPlugin/ProjectDescriptionHelpers/Configurations.swift",
+      "type": "blob",
+      "sha": "68683c9d0815d73bfb1f76bd28f94f74954382bf",
+      "size": 935
+    },
+    {
+      "path": "Plugins/DependencyPlugin/Plugin.swift",
+      "type": "blob",
+      "sha": "2798840601b0d63e859c24cb2000183e6518258a",
+      "size": 161
+    },
+    {
+      "path": "Plugins/DependencyPlugin/ProjectDescriptionHelpers/Dependency+Project.swift",
+      "type": "blob",
+      "sha": "7166ce23147cbaf2362849d4e7f5c6a40fd511f9",
+      "size": 3292
+    },
+    {
+      "path": "Plugins/DependencyPlugin/ProjectDescriptionHelpers/Dependency+SPM.swift",
+      "type": "blob",
+      "sha": "c47ec50eb87acac6a8ce5f3537882cd04ea3a751",
+      "size": 674
+    },
+    {
+      "path": "Plugins/DependencyPlugin/ProjectDescriptionHelpers/Path+.swift",
+      "type": "blob",
+      "sha": "65c3b68532fce3ebcd914f68db072a504059ce9c",
+      "size": 756
+    },
+    {
+      "path": "Plugins/EnvPlugin/Plugin.swift",
+      "type": "blob",
+      "sha": "fe0d2a39fb59c31bbb8809131b6ce4937cac78e2",
+      "size": 166
+    },
+    {
+      "path": "Plugins/EnvPlugin/ProjectDescriptionHelpers/Environment.swift",
+      "type": "blob",
+      "sha": "bd6bfb39d5cdcf0172ac7acf949d2bfcf6c4accc",
+      "size": 767
+    },
+    {
+      "path": "Plugins/EnvPlugin/ProjectDescriptionHelpers/InfoPlist.swift",
+      "type": "blob",
+      "sha": "d8c05cef622d36c16f020aef2116432ffb5c5bea",
+      "size": 2940
+    },
+    {
+      "path": "Plugins/EnvPlugin/ProjectDescriptionHelpers/Settings+Extension.swift",
+      "type": "blob",
+      "sha": "8b586468f2214c81f0c76475cd131e4db0ea6f92",
+      "size": 3563
+    },
+    {
+      "path": "Plugins/EnvPlugin/ProjectDescriptionHelpers/Target+Extension.swift",
+      "type": "blob",
+      "sha": "e472031ca562999f2e1fee2112c9d70b5053f9ca",
+      "size": 2109
+    },
+    {
+      "path": "Plugins/TemplatePlugin/Plugin.swift",
+      "type": "blob",
+      "sha": "6812e2b8c91146537bc9b4e1c8631f5864fe57d5",
+      "size": 161
+    },
+    {
+      "path": "Plugins/TemplatePlugin/Templates/Feature/Empty.stencil",
+      "type": "blob",
+      "sha": "fd5453ba484468336ee9e612e3a04577c3458392",
+      "size": 108
+    },
+    {
+      "path": "Plugins/TemplatePlugin/Templates/Feature/Feature.swift",
+      "type": "blob",
+      "sha": "4510b1e9a0f32f5b213cfa2a8fad3f6d5fed379c",
+      "size": 1190
+    },
+    {
+      "path": "Plugins/TemplatePlugin/Templates/Feature/Project.stencil",
+      "type": "blob",
+      "sha": "5caad42637e6069355c5fcbb245a3c109ca053af",
+      "size": 542
+    },
+    {
+      "path": "Projects/App/Project.swift",
+      "type": "blob",
+      "sha": "64ee34da0099c8c7297fa7a522319797cef0c5a6",
+      "size": 574
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon_Spring_IOS_1024.png",
+      "type": "blob",
+      "sha": "4399da80f5ff3a64c779de3b6d474cdad623178c",
+      "size": 25661
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "d35dd26f51354f7e3568e9c9536f14f66138decb",
+      "size": 657
+    },
+    {
+      "path": "Projects/App/Resources/Assets.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/App/Resources/LaunchLogo.png",
+      "type": "blob",
+      "sha": "82a0d4a0351b9810bd19a0dc77e23ca3fc3d343c",
+      "size": 6181
+    },
+    {
+      "path": "Projects/App/Resources/LaunchScreen.storyboard",
+      "type": "blob",
+      "sha": "abc69cbd43220363023b7e5beadc3f35d3c7b4fd",
+      "size": 3271
+    },
+    {
+      "path": "Projects/App/Resources/PrivacyInfo.xcprivacy",
+      "type": "blob",
+      "sha": "ce8258807d15b74fd4dde78fa20ef91017441b45",
+      "size": 930
+    },
+    {
+      "path": "Projects/App/Sources/Application/AppComponent.swift",
+      "type": "blob",
+      "sha": "b73d0ecef0a031e24f5895e876f6f2fabed59b83",
+      "size": 2964
+    },
+    {
+      "path": "Projects/App/Sources/Application/AppDelegate.swift",
+      "type": "blob",
+      "sha": "3f64da53608af1b5ada5c25ba741d14200801682",
+      "size": 953
+    },
+    {
+      "path": "Projects/App/Sources/Application/SceneDelegate.swift",
+      "type": "blob",
+      "sha": "0d23506d44e34ac22fa1fec9155c71e9d0aa4d07",
+      "size": 1092
+    },
+    {
+      "path": "Projects/Core/Project.swift",
+      "type": "blob",
+      "sha": "12cd60a1b074cdc8e7ba634906c005a484c7fd9b",
+      "size": 473
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/Foundation+/Date+.swift",
+      "type": "blob",
+      "sha": "6581cca99d7cb225c09b465c230b488626d0f38f",
+      "size": 394
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/Foundation+/String+.swift",
+      "type": "blob",
+      "sha": "9db88745d3722b5ed45443ed1ab237f60fa5d3f5",
+      "size": 1097
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UICollectionReusableView+.swift",
+      "type": "blob",
+      "sha": "db261574442d138000c5cfbec7d90da645eddf74",
+      "size": 299
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UICollectionViewCell+.swift",
+      "type": "blob",
+      "sha": "db86ea8ff542409b8235e4687d42c48145c64b80",
+      "size": 284
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UIColor+.swift",
+      "type": "blob",
+      "sha": "73536227e27c612e9744c59d288930ba2f1443ab",
+      "size": 1110
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UIImage+.swift",
+      "type": "blob",
+      "sha": "5f28784e635ddfde367b48de15f58de3e4a80185",
+      "size": 1988
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UILabel+.swift",
+      "type": "blob",
+      "sha": "4cec43198e2602461349543c99c261015eaa11ab",
+      "size": 1670
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UIStackView+.swift",
+      "type": "blob",
+      "sha": "8235e5871990f4f661bd014c2bc6d2fa0cc4f07d",
+      "size": 395
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UITableViewCell+.swift",
+      "type": "blob",
+      "sha": "5f075582aacd826609bec5c3f513a116633b6cd3",
+      "size": 273
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UIView+.swift",
+      "type": "blob",
+      "sha": "b5abd73d14657fa627c8a4c278ed349e2426d770",
+      "size": 335
+    },
+    {
+      "path": "Projects/Core/Sources/Extensions/UIKit+/UIViewController+.swift",
+      "type": "blob",
+      "sha": "235d549fd92ae3a15395609c6ca8e012b5016a9b",
+      "size": 489
+    },
+    {
+      "path": "Projects/Core/Sources/Storage/KeychainStorage.swift",
+      "type": "blob",
+      "sha": "26403ec4cc3b47724622892f1841386ee70910b1",
+      "size": 2696
+    },
+    {
+      "path": "Projects/Core/Sources/Storage/UserDefaultWrapper.swift",
+      "type": "blob",
+      "sha": "456e440288ce3659e0711eec65aac5ef80ad52e7",
+      "size": 738
+    },
+    {
+      "path": "Projects/Core/Sources/Storage/UserManager.swift",
+      "type": "blob",
+      "sha": "28daf9f3e39c19469af35558edb9113ac78aaaa2",
+      "size": 787
+    },
+    {
+      "path": "Projects/Core/Sources/Utils/Adjusted+.swift",
+      "type": "blob",
+      "sha": "e04726eefefcab75ed86f1f15ac15b6a934df50c",
+      "size": 1381
+    },
+    {
+      "path": "Projects/Core/Sources/Utils/URLHelper.swift",
+      "type": "blob",
+      "sha": "61990050f25c54f5d8c923e8d9e9ab3a0852d08c",
+      "size": 333
+    },
+    {
+      "path": "Projects/Data/Project.swift",
+      "type": "blob",
+      "sha": "e59eccf2175d62660dbea78cb3ecf83f9b92487f",
+      "size": 521
+    },
+    {
+      "path": "Projects/Data/Sources/Adapter/TokenProviderAdapter.swift",
+      "type": "blob",
+      "sha": "c440c325054240517e8b64423e22010ad6d9a64d",
+      "size": 516
+    },
+    {
+      "path": "Projects/Data/Sources/DI/AuthServiceFactory.swift",
+      "type": "blob",
+      "sha": "486b15e75404848c77672c939c1da9fafda8227a",
+      "size": 406
+    },
+    {
+      "path": "Projects/Data/Sources/DI/GooglePlacesServiceFactory.swift",
+      "type": "blob",
+      "sha": "3a3a261078a8675f6a6489e4d168cacd9c9c5020",
+      "size": 282
+    },
+    {
+      "path": "Projects/Data/Sources/DI/PlaceServiceFactory.swift",
+      "type": "blob",
+      "sha": "e06820adb9ecab416a730392448b01ad08acd381",
+      "size": 274
+    },
+    {
+      "path": "Projects/Data/Sources/DI/TokenRepositoryFactory.swift",
+      "type": "blob",
+      "sha": "f708abb711260371e1e87a677d6261710b3bd40d",
+      "size": 748
+    },
+    {
+      "path": "Projects/Data/Sources/DI/TravelProgramServiceFactory.swift",
+      "type": "blob",
+      "sha": "f5b25edb56ba5795281f4ec9ffb3f0e8dd09ea50",
+      "size": 306
+    },
+    {
+      "path": "Projects/Data/Sources/DI/TravelTemplateServiceFactory.swift",
+      "type": "blob",
+      "sha": "d8cc06d6cfb4b08435bbf066ebef1ba425daad61",
+      "size": 506
+    },
+    {
+      "path": "Projects/Data/Sources/DI/UserTravelServiceFactory.swift",
+      "type": "blob",
+      "sha": "e03fc86c55f5911200822c6b836831222307055b",
+      "size": 486
+    },
+    {
+      "path": "Projects/Data/Sources/DI/WeatherServiceFactory.swift",
+      "type": "blob",
+      "sha": "b11d3974f7652a1abb99b3a276f6592fda49067b",
+      "size": 345
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/Auth/AuthRepository.swift",
+      "type": "blob",
+      "sha": "ca8ff3068d270021439c53d7408d8ddcb5876aa5",
+      "size": 951
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/Auth/TokenRepository.swift",
+      "type": "blob",
+      "sha": "0f708d9aa126f0dff88bb44564cae494003ff54a",
+      "size": 1104
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/Place/PlaceRepository.swift",
+      "type": "blob",
+      "sha": "bc416ac9130bbcd61dc5fc0d9db493ba179a9510",
+      "size": 1649
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/TravelProgram /TravelProgramRepository.swift",
+      "type": "blob",
+      "sha": "cc6ea160088cd5751a570e3e56b23fbc36e316d9",
+      "size": 665
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/TravelTemplate /TravelTemplateRepository.swift",
+      "type": "blob",
+      "sha": "349ec4e1f7dfacd88b4a7250b06fe4ae14230707",
+      "size": 1793
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/UserTravel /UserTravelRepository.swift",
+      "type": "blob",
+      "sha": "9e9fd7903ed1cfda7bb2f51abd5750a047d37c21",
+      "size": 3194
+    },
+    {
+      "path": "Projects/Data/Sources/Repository/Weather/WeatherRepository.swift",
+      "type": "blob",
+      "sha": "13c6e9f94e983cffd0aaf47fff6101e158afa877",
+      "size": 868
+    },
+    {
+      "path": "Projects/Data/Sources/Transform/AuthTransform.swift",
+      "type": "blob",
+      "sha": "b2027e51c05479bc50a7b330b5fe23381515f6e1",
+      "size": 560
+    },
+    {
+      "path": "Projects/Data/Sources/Transform/Error+.swift",
+      "type": "blob",
+      "sha": "999a768d9faccd99d17794cb311eb3384c999775",
+      "size": 796
+    },
+    {
+      "path": "Projects/Data/Sources/Transform/PlaceTransform.swift",
+      "type": "blob",
+      "sha": "45487447675cf3202bdcba38f6134e8a7f6249cd",
+      "size": 1736
+    },
+    {
+      "path": "Projects/Data/Sources/Transform/TravelProgramTransform.swift",
+      "type": "blob",
+      "sha": "1f1b5c7d0d196bff6b505073713c5506a5eb422e",
+      "size": 356
+    },
+    {
+      "path": "Projects/Data/Sources/Transform/TravelTemplateTransform.swift",
+      "type": "blob",
+      "sha": "8eb664b1d592e435203ee1d8ab60253e3a7f1ad1",
+      "size": 2530
+    },
+    {
+      "path": "Projects/Data/Sources/Transform/UserTravelTransform.swift",
+      "type": "blob",
+      "sha": "ab0aba18265ec9b3d8131f302ca13de1145b0f28",
+      "size": 3145
+    },
+    {
+      "path": "Projects/Data/Sources/Transform/WeatherTransform.swift",
+      "type": "blob",
+      "sha": "39906593172de0a07ec394df2723504bc343cc02",
+      "size": 787
+    },
+    {
+      "path": "Projects/Domain/Project.swift",
+      "type": "blob",
+      "sha": "e6bd7da9033fe721b90a3e751136e5d400bbfd89",
+      "size": 459
+    },
+    {
+      "path": "Projects/Domain/Sources/Error/NDGLError.swift",
+      "type": "blob",
+      "sha": "b7f68ca34679cb8d22317dd4f61bf6ed4ec7d5e2",
+      "size": 267
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/Auth/AuthServiceProtocol.swift",
+      "type": "blob",
+      "sha": "b84814a57dc2e721975253fd08f9856f8d1855b4",
+      "size": 326
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/Auth/TokenProviding.swift",
+      "type": "blob",
+      "sha": "f2df0e2198a30076209fdff2893527ba9d8cddaf",
+      "size": 232
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/Auth/TokenRepositoryProtocol.swift",
+      "type": "blob",
+      "sha": "5ba1fea6b7068f30f4c7f28d3a07da5cbbdb108d",
+      "size": 438
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/Place/PlaceRepositoryInterface.swift",
+      "type": "blob",
+      "sha": "942dff951769dcdece354a6e1241efaf240b8f52",
+      "size": 499
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/TravelProgram/TravelProgramRepositoryInterface.swift",
+      "type": "blob",
+      "sha": "967747ce962f8ee90ddfb1c5706778a2fdcd115a",
+      "size": 286
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/TravelTemplate/TravelTemplateRepositoryInterface.swift",
+      "type": "blob",
+      "sha": "1573c5e21a2240c81fe1c45dffc8337803fbff66",
+      "size": 635
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/UserTravel/UserTravelRepositoryInterface.swift",
+      "type": "blob",
+      "sha": "1f6b91ed4bea54c083604352e4d7c9107548ca08",
+      "size": 826
+    },
+    {
+      "path": "Projects/Domain/Sources/Interface/Weather/WeatherRepositoryInterface.swift",
+      "type": "blob",
+      "sha": "3314d8079301a7fb1b811087b80fa98b367d90e1",
+      "size": 352
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Auth/LoginResult.swift",
+      "type": "blob",
+      "sha": "a3f9efef1b262dfa61d6864175ee1a0ebee3c435",
+      "size": 464
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Auth/SignupInfo.swift",
+      "type": "blob",
+      "sha": "67ae93ba1c4a2f20d31b353d3c09427c1afa76f6",
+      "size": 297
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Auth/SignupResult.swift",
+      "type": "blob",
+      "sha": "775fabbc51df23aad5fdc482a556854ee6a7c3b1",
+      "size": 463
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Follow/Error/ContentCardError.swift",
+      "type": "blob",
+      "sha": "de184bafeb6c71851094db117a164f3ff56fcd35",
+      "size": 504
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Follow/Error/ItineraryError.swift",
+      "type": "blob",
+      "sha": "6a762888427cc7cde5a79406a3f56d2542f3a1ac",
+      "size": 500
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Follow/Error/PlaceDetailError.swift",
+      "type": "blob",
+      "sha": "124cebb456d835718be1ed21c1f5c17ce2264a4c",
+      "size": 524
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Follow/Error/PlacePhotosError.swift",
+      "type": "blob",
+      "sha": "5d9cf3966cf5fb5637e9e0c53cceb845659a378b",
+      "size": 618
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Follow/PlaceDetail.swift",
+      "type": "blob",
+      "sha": "8d1c5016e9321cf3096f455c7d613440460fe62b",
+      "size": 1885
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Follow/PlacePhoto.swift",
+      "type": "blob",
+      "sha": "a7159b7e3ed215ad5458680b28bc6920bd004c75",
+      "size": 475
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Follow/PlaceSearchResult.swift",
+      "type": "blob",
+      "sha": "ab7bdfd1081dab154019ec2c337e8741d5d32b27",
+      "size": 686
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Home/MyTripSummary.swift",
+      "type": "blob",
+      "sha": "09c71c17ec5049d5c66a4cf22b5c87bc1a8b43d2",
+      "size": 1685
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Home/TripCategory.swift",
+      "type": "blob",
+      "sha": "8e4f56feb1209df8a97a490ab24b7062e09bf4b1",
+      "size": 437
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Home/TripInfo.swift",
+      "type": "blob",
+      "sha": "5bc784be6f8330111ed3ae0dac102f5e4ceb8757",
+      "size": 852
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Home/UpcomingInfo.swift",
+      "type": "blob",
+      "sha": "c552c8e027a94b6b8b1b58fca25345f51985cb31",
+      "size": 1251
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Home/VideoType.swift",
+      "type": "blob",
+      "sha": "428fcdb44c5202084e7990cce65e8aab9c0b63ed",
+      "size": 465
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/ModelEmpty.swift",
+      "type": "blob",
+      "sha": "a2f2190e69138809d49674dfad22ca65f3d5377d",
+      "size": 119
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Travel/CreateTravelRequest.swift",
+      "type": "blob",
+      "sha": "280f779b3aca9adfa74e9679457f3357107564ea",
+      "size": 474
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Travel/CreateTravelResponse.swift",
+      "type": "blob",
+      "sha": "9a4bb5f81365a93d73dfc5994e91ce1201fbecef",
+      "size": 326
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Travel/Error/CreateTravelError.swift",
+      "type": "blob",
+      "sha": "811518472e5adfe960dad6f797ef7411909c73a9",
+      "size": 823
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Travel/MyTrip.swift",
+      "type": "blob",
+      "sha": "47600af36d1d9c8c000d3d34a311b0d68679e6ae",
+      "size": 773
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Travel/TravelDetail.swift",
+      "type": "blob",
+      "sha": "8d9960d844695603ece12bac90a6ce3d23b22062",
+      "size": 1488
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Travel/TravelPlace.swift",
+      "type": "blob",
+      "sha": "9ff6e5d0048135c0958e67b359d07f0f34e5f844",
+      "size": 2430
+    },
+    {
+      "path": "Projects/Domain/Sources/Model/Weather/WeatherInfo.swift",
+      "type": "blob",
+      "sha": "1e0bba0ea2ab191f0520989d30e2b15272c0e095",
+      "size": 624
+    },
+    {
+      "path": "Projects/Domain/Sources/UseCase/FollowDetailUsecase.swift",
+      "type": "blob",
+      "sha": "74ca735c558aca8445c731af912b5c965ce2a4da",
+      "size": 3702
+    },
+    {
+      "path": "Projects/Domain/Sources/UseCase/HomeUsecase.swift",
+      "type": "blob",
+      "sha": "8994416b8c7ac24c2525da31b8a2a0162c3fdccf",
+      "size": 2326
+    },
+    {
+      "path": "Projects/Domain/Sources/UseCase/MyTravelUsecase.swift",
+      "type": "blob",
+      "sha": "06bab9d857ec47214da5114612609822351714c1",
+      "size": 1877
+    },
+    {
+      "path": "Projects/Domain/Sources/UseCase/TemplatesSearchUsecase.swift",
+      "type": "blob",
+      "sha": "6a6a65359d33cbe6aec4173042f74ed5ac8a2dc2",
+      "size": 1136
+    },
+    {
+      "path": "Projects/Features/BaseFeatureDependency/Project.swift",
+      "type": "blob",
+      "sha": "584bfc9096f4edfc6e202b116ab57a17f215bacc",
+      "size": 524
+    },
+    {
+      "path": "Projects/Features/BaseFeatureDependency/Sources/BaseEmpty.swift",
+      "type": "blob",
+      "sha": "6d09b52213ff679e051a0f55a27cc2daceaa290c",
+      "size": 118
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Project.swift",
+      "type": "blob",
+      "sha": "1d7464439a6346979dd6f715fd3c8b6003f4e257",
+      "size": 514
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/AddPlace/AddPlaceBuilder.swift",
+      "type": "blob",
+      "sha": "81493d3af3cffd91f0637484bd510dc4490dff77",
+      "size": 1388
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/AddPlace/AddPlaceInteractor.swift",
+      "type": "blob",
+      "sha": "20d2a9f6469e1ba3097959820ab35152e6b04523",
+      "size": 3255
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/AddPlace/AddPlaceRouter.swift",
+      "type": "blob",
+      "sha": "65bf480fe973ee74a9ce7aa6d85c145ce2d86ceb",
+      "size": 852
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/AddPlace/AddPlaceViewController.swift",
+      "type": "blob",
+      "sha": "8953d39728a559dffb6db80b0127fff7ff0d7eae",
+      "size": 6350
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/FollowDetailBuilder.swift",
+      "type": "blob",
+      "sha": "f3e524fe61384f783e1991d70d101380c09f5f61",
+      "size": 2172
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/FollowDetailInteractor.swift",
+      "type": "blob",
+      "sha": "cf85404d062d4ae252eab98774da3ac48497186f",
+      "size": 10316
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/FollowDetailRouter.swift",
+      "type": "blob",
+      "sha": "13746990ba72bf838c9233842eb2a81bee86e431",
+      "size": 4354
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/FollowDetailViewController.swift",
+      "type": "blob",
+      "sha": "750d1b3cbb105914e0ab0eafba8c70cd27410d87",
+      "size": 17004
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/PlaceDetailBuilder.swift",
+      "type": "blob",
+      "sha": "35e8e8873850ff13de6220438c5ac6d4698ae647",
+      "size": 1659
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/PlaceDetailInteractor.swift",
+      "type": "blob",
+      "sha": "ed513e0c96ecab0759fa821ced2d3eaee7252927",
+      "size": 3134
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/PlaceDetailRouter.swift",
+      "type": "blob",
+      "sha": "8a2388a039db33db0fcf2ff43ca764346abdc79f",
+      "size": 922
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/PlaceDetailViewController.swift",
+      "type": "blob",
+      "sha": "c36307542e73e92b8eb511800220ed37dd9780ff",
+      "size": 24252
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/Views/PhotoCollectionView.swift",
+      "type": "blob",
+      "sha": "c5bd51194b7da9e5fe2717d472eb8a21422d46ad",
+      "size": 6226
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/Views/PlaceInfoRowView.swift",
+      "type": "blob",
+      "sha": "d8eaf13328bc4f78129c2045a7be2222105a05b5",
+      "size": 1726
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/Views/PlanBCollectionView.swift",
+      "type": "blob",
+      "sha": "d4afc71c7b7670966002a1e0ea6f8cdbbacf6b1c",
+      "size": 4567
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/PlaceDetail/Views/TipCollectionView.swift",
+      "type": "blob",
+      "sha": "cf7e3889262edbf2dadf5477cb88e3d53c66d5d2",
+      "size": 7344
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/TripCalendar/TripCalendarBuilder.swift",
+      "type": "blob",
+      "sha": "c9c759b14fa65784a23d2c3f46c7593afe40fd2e",
+      "size": 1279
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/TripCalendar/TripCalendarInteractor.swift",
+      "type": "blob",
+      "sha": "9fb3825f6111498b15197112e7e1f5af739ce331",
+      "size": 1599
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/TripCalendar/TripCalendarRouter.swift",
+      "type": "blob",
+      "sha": "a187c291e775d70c9e3d88a6ad2dbaa75fbcb3b6",
+      "size": 938
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/TripCalendar/TripCalendarViewController.swift",
+      "type": "blob",
+      "sha": "d9d2cf1726c5c4ad05b55fad3af8f56f6103176d",
+      "size": 4017
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/BudgetView.swift",
+      "type": "blob",
+      "sha": "6ac58f38cb9d5b427011d7552d389e3e9a07e650",
+      "size": 1887
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/Calendar/CalendarDayCell.swift",
+      "type": "blob",
+      "sha": "397d8f35f74d8fc8269d1da6d19e79ae49e9902a",
+      "size": 4577
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/Calendar/CalendarView.swift",
+      "type": "blob",
+      "sha": "6c19c58030ab864b5aebd5055a73d6985b16abad",
+      "size": 16279
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/Cells/DayCell.swift",
+      "type": "blob",
+      "sha": "a081c4432a574695dac187f0b4f5853815a6cf8a",
+      "size": 2154
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/Cells/PlaceCell.swift",
+      "type": "blob",
+      "sha": "3a17ec5f554648934604c45b9753eb27f2bdd12d",
+      "size": 10944
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/CollectionViews/DayCollectionView.swift",
+      "type": "blob",
+      "sha": "d8a49272323ccf1a18216a94c5435899303a94bf",
+      "size": 2849
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/CollectionViews/PlaceListCollectionView.swift",
+      "type": "blob",
+      "sha": "38a19d0d5f0855ddc93969864e0abb981929e8dc",
+      "size": 6250
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/MediaInfoView.swift",
+      "type": "blob",
+      "sha": "f5434db997512fcb30546b7fc5eb655f48aaf40a",
+      "size": 10967
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/PlaceDetailBottomSheetView.swift",
+      "type": "blob",
+      "sha": "f408893912deb3bfe0504ee65f5852fd5df70d3a",
+      "size": 8408
+    },
+    {
+      "path": "Projects/Features/FollowFeature/Sources/Views/TravelMapView.swift",
+      "type": "blob",
+      "sha": "c7805839e6cc875819a47ec1c252d8c01b4eea3c",
+      "size": 5152
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Project.swift",
+      "type": "blob",
+      "sha": "4c3baad22a2a56cf3bcdcfd29e836820ae89af5e",
+      "size": 524
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/HomeBuilder.swift",
+      "type": "blob",
+      "sha": "7fffc7fb0dc875e939d3a6d163fd19b71b3f5700",
+      "size": 1291
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/HomeInteractor.swift",
+      "type": "blob",
+      "sha": "78a5c44c2207dbde23f77ca728133ddd8cc9b455",
+      "size": 7413
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/HomeRouter.swift",
+      "type": "blob",
+      "sha": "4204d82b666ee66ad58998122e71d3266923fdb7",
+      "size": 742
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/HomeViewController.swift",
+      "type": "blob",
+      "sha": "6b2d8fa511b9ca65bcbb8bdd32c96fca7496450f",
+      "size": 9795
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Models/HomePresentationModel.swift",
+      "type": "blob",
+      "sha": "745b2f8171a9cbbfef8492fdfd2b9a7a5fae22a7",
+      "size": 4045
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/Cells/HomeBannerCell.swift",
+      "type": "blob",
+      "sha": "a539516f3096b1502c4431cb7cd841e0d19d39d8",
+      "size": 4321
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/Cells/HomeFooterButtonView.swift",
+      "type": "blob",
+      "sha": "edcdb6cfee3d4514d1698b61b0a2ab9f73771ccc",
+      "size": 1822
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/Cells/HomeHeaderView.swift",
+      "type": "blob",
+      "sha": "06733bf9e667b07955997eeb8108e6d921d3eb87",
+      "size": 1188
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/CollectionView/CompositionalLayout/HomeCompositionalLayout.swift",
+      "type": "blob",
+      "sha": "66a899102c2306b14cebbd79c6e0f7702b7998a9",
+      "size": 6841
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/CollectionView/Item/HomeItem.swift",
+      "type": "blob",
+      "sha": "9a7b88191c193833ebec7fdb4da0c7f55aaaee1f",
+      "size": 415
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/CollectionView/Registration/HomeRegistration.swift",
+      "type": "blob",
+      "sha": "92e66c595fac84f945b07bdb1e90d706a3d87756",
+      "size": 3054
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/CollectionView/SectionKind/HomeSectionKind.swift",
+      "type": "blob",
+      "sha": "ba349cf7ce6dcef15b7f6c6d5d246c9138fef45f",
+      "size": 666
+    },
+    {
+      "path": "Projects/Features/HomeFeature/Sources/Views/Component/HomeBannerEmptyView.swift",
+      "type": "blob",
+      "sha": "6971486001abeffbb8b0416118d3f16c5553da78",
+      "size": 2180
+    },
+    {
+      "path": "Projects/Features/MainFeature/Project.swift",
+      "type": "blob",
+      "sha": "5bf8aa3c434ee0852c40317746b8c70c5dec0e38",
+      "size": 707
+    },
+    {
+      "path": "Projects/Features/MainFeature/Sources/MainBuilder.swift",
+      "type": "blob",
+      "sha": "ca900c0fb38b4d4be4b55a5837d93d8f1c32f00a",
+      "size": 2610
+    },
+    {
+      "path": "Projects/Features/MainFeature/Sources/MainInteractor.swift",
+      "type": "blob",
+      "sha": "cfb3b7b0e6da810d021fda4125378b2374856a72",
+      "size": 2725
+    },
+    {
+      "path": "Projects/Features/MainFeature/Sources/MainRouter.swift",
+      "type": "blob",
+      "sha": "eff187b067392a5381ff77969d8966ea224af312",
+      "size": 5512
+    },
+    {
+      "path": "Projects/Features/MainFeature/Sources/MainViewController.swift",
+      "type": "blob",
+      "sha": "5f25ebd95622ef6719b7a1dfeceef28d68663d00",
+      "size": 2313
+    },
+    {
+      "path": "Projects/Features/MainFeature/Sources/VC/ServiceNoticeViewController.swift",
+      "type": "blob",
+      "sha": "f738e101710905645018602f1ddac4b09c3b3eb6",
+      "size": 4060
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Project.swift",
+      "type": "blob",
+      "sha": "1f4cb51a035128120f36b7710b46a81f4e3c98f2",
+      "size": 546
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Models/MyTravelPresentationModel.swift",
+      "type": "blob",
+      "sha": "2055502346911dc681dcc6361f4842f3c6454690",
+      "size": 3816
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/MyTravelBuilder.swift",
+      "type": "blob",
+      "sha": "0c8eac12985f7dcad44ba8986a7ff5f6eb2c0766",
+      "size": 1234
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/MyTravelInteractor.swift",
+      "type": "blob",
+      "sha": "dafaddf28c60d9e3b77e4193d4efc117c3f21899",
+      "size": 4795
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/MyTravelRouter.swift",
+      "type": "blob",
+      "sha": "b0a833a438baccfd4d6f35839a29d3a7d4263770",
+      "size": 707
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/MyTravelViewController.swift",
+      "type": "blob",
+      "sha": "195f74fe116c25d83130601e16545b665c185c10",
+      "size": 8457
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Views/Cells/MyTravelBannerCell.swift",
+      "type": "blob",
+      "sha": "03862823aae8f25738debfad21652de6fea5dcaf",
+      "size": 4047
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Views/Cells/MyTravelHeaderView.swift",
+      "type": "blob",
+      "sha": "098cf027e8dc806e5439e5735ebbc04fc45e8b3f",
+      "size": 1204
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Views/Cells/UpcomingCell.swift",
+      "type": "blob",
+      "sha": "77be011c54cbcecaf46e40ba796a6c56f498a40d",
+      "size": 3774
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Views/CollectionView/CompositionalLayout/MyTravelCompositionalLayout.swift",
+      "type": "blob",
+      "sha": "2bf948d5ea14babb2bd628b2134cc760136ae7f6",
+      "size": 6346
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Views/CollectionView/Item/MyTravelItem.swift",
+      "type": "blob",
+      "sha": "d038f0b36cbd014ccc0f10325906351383ed935a",
+      "size": 368
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Views/CollectionView/Registration/MyTravelRegistraion.swift",
+      "type": "blob",
+      "sha": "9626e096be257dd718e367f44ed0bcc659956d44",
+      "size": 2425
+    },
+    {
+      "path": "Projects/Features/MyTravelFeature/Sources/Views/CollectionView/SectionKind/MyTravelSectionKind.swift",
+      "type": "blob",
+      "sha": "a9b2143f2d04b08de7fd7b6e4a8908b4f7eb53cf",
+      "size": 542
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Project.swift",
+      "type": "blob",
+      "sha": "d3ffd92cbc3749673cc182d20ad2852d398ab933",
+      "size": 556
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/Models/PopularTravelPresentationModel.swift",
+      "type": "blob",
+      "sha": "36c28edf58c14a691a29c5c8a4f5d0dffec8261d",
+      "size": 1439
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/PopularTravelBuilder.swift",
+      "type": "blob",
+      "sha": "f148d3de80a5b9abbff456c2465126fdbc37dec0",
+      "size": 1332
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/PopularTravelInteractor.swift",
+      "type": "blob",
+      "sha": "d9e34648f88f47a7a65f9eb65fd8395d0a370b0f",
+      "size": 5320
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/PopularTravelRouter.swift",
+      "type": "blob",
+      "sha": "8229ee81f74277c2adfbcebee34896e16c137e24",
+      "size": 745
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/PopularTravelViewController.swift",
+      "type": "blob",
+      "sha": "d0a727f47ca2ba37551da007e57f88f0140ae887",
+      "size": 6961
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/Views/CollectionView/CompositionalLayout/PopularTravelCompositionalLayout.swift",
+      "type": "blob",
+      "sha": "265b55d6b80283755297f72f85c81f9a01eb3726",
+      "size": 3442
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/Views/CollectionView/Item/PopularTravelItem.swift",
+      "type": "blob",
+      "sha": "ba7156ddd1564749144a05f3b2541d72f42efc2a",
+      "size": 351
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/Views/CollectionView/Registration/PopularTravelRegistration.swift",
+      "type": "blob",
+      "sha": "28104c8887544243010b7fbdfdce80715907efa2",
+      "size": 1338
+    },
+    {
+      "path": "Projects/Features/PopularTravelFeature/Sources/Views/CollectionView/SectionKind/PopularTravelSectionKind.swift",
+      "type": "blob",
+      "sha": "fc94819c75ac5c4cc5f866975dc685241619f339",
+      "size": 271
+    },
+    {
+      "path": "Projects/Features/RootFeature/Project.swift",
+      "type": "blob",
+      "sha": "9595aed8f9d1e5bff3dc0da0dd582cfdc1cf256f",
+      "size": 515
+    },
+    {
+      "path": "Projects/Features/RootFeature/Sources/RootBuilder.swift",
+      "type": "blob",
+      "sha": "13722de22bedec39cbff9ae273dcf890c1a9ceda",
+      "size": 2191
+    },
+    {
+      "path": "Projects/Features/RootFeature/Sources/RootInteractor.swift",
+      "type": "blob",
+      "sha": "a18c20a709d234de70fa9fbe9bbb24642ae7703e",
+      "size": 3181
+    },
+    {
+      "path": "Projects/Features/RootFeature/Sources/RootRouter.swift",
+      "type": "blob",
+      "sha": "8950131afdc1560b70cf4b89df51c9405ce6f428",
+      "size": 1598
+    },
+    {
+      "path": "Projects/Features/RootFeature/Sources/RootViewController.swift",
+      "type": "blob",
+      "sha": "d4d5ac8d25992806393f6f615df7acfa17b5fd92",
+      "size": 1446
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Project.swift",
+      "type": "blob",
+      "sha": "a515219309c113b130d7a398025fcf091a8e4a75",
+      "size": 542
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/Models/SearchResultPresentationModel.swift",
+      "type": "blob",
+      "sha": "8a3181bce2a0c5f05bb8726abf57cd9fc2e0cc75",
+      "size": 962
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/SearchResultBuilder.swift",
+      "type": "blob",
+      "sha": "b87ac458da42f0e7b0fc51afa0318a794a12cb2f",
+      "size": 1343
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/SearchResultInteractor.swift",
+      "type": "blob",
+      "sha": "efd77133122bd93efb99b58560c0ce17299392ff",
+      "size": 2975
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/SearchResultRouter.swift",
+      "type": "blob",
+      "sha": "da4e6c6cb544c23368baf51c06483881fa79836d",
+      "size": 888
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/SearchResultViewController.swift",
+      "type": "blob",
+      "sha": "aa7a4a67a8cea7a74ee4dd62b06693a2d7f41173",
+      "size": 6989
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/Views/Cells/SearchResultHeaderView.swift",
+      "type": "blob",
+      "sha": "1c3c7864f8513e42df6f464d2b1ebfaeb9cb958a",
+      "size": 1219
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/Views/CollectionView/CompositionalLayout/SearchResultCompositionalLayout.swift",
+      "type": "blob",
+      "sha": "96d1063990227e4291d6be7c2c637a0b049e0116",
+      "size": 2835
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/Views/CollectionView/Item/SearchResultItem.swift",
+      "type": "blob",
+      "sha": "ca269242a6fb9d4a1a89dd0c28f464a62d7981dd",
+      "size": 262
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/Views/CollectionView/Registration/SearchResultRegistration.swift",
+      "type": "blob",
+      "sha": "c827b9a889ba2121f54f8697d12007a542ae6110",
+      "size": 1397
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/ChildRIBs/Views/CollectionView/SectionKind/SearchResultSectionKind.swift",
+      "type": "blob",
+      "sha": "038d8048bcb359be9bda22d307e6f28d164261be",
+      "size": 243
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/SearchBuilder.swift",
+      "type": "blob",
+      "sha": "dec196dd35a03a42a9fcdca3d57a11e7e9a5bf0b",
+      "size": 1209
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/SearchInteractor.swift",
+      "type": "blob",
+      "sha": "5a0320c23f8460d8a7d2e747bfd18ce09f7e5c6f",
+      "size": 2572
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/SearchRouter.swift",
+      "type": "blob",
+      "sha": "576e885f674bf62b2ade37d1767613b39b97cc51",
+      "size": 677
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/SearchViewController.swift",
+      "type": "blob",
+      "sha": "4656cfc445ed3882d079c7d01f4643f5b9a598ba",
+      "size": 13566
+    },
+    {
+      "path": "Projects/Features/SearchFeature/Sources/Views/EmptyView.swift",
+      "type": "blob",
+      "sha": "cbde3e95e16eedb6168bd1a96b0a29563a3219e7",
+      "size": 3416
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Project.swift",
+      "type": "blob",
+      "sha": "88d3e63b5cb14f27bc3d32592b40e7c8f7411185",
+      "size": 544
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/SettingBuilder.swift",
+      "type": "blob",
+      "sha": "98e436011cde3678bfe1caa83144f901711b0fa8",
+      "size": 988
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/SettingInteractor.swift",
+      "type": "blob",
+      "sha": "bccedd8038dfd293b3efa3b951dacf48fd7955f6",
+      "size": 2039
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/SettingRouter.swift",
+      "type": "blob",
+      "sha": "49a0c7a18e0420cfb5353c2dc3acdde42b029f28",
+      "size": 672
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/SettingViewController.swift",
+      "type": "blob",
+      "sha": "f6d5df0da2b54c49cda33b4de0df063dd0e1b09e",
+      "size": 4836
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/UITableView/Cells/SettingMenuCell.swift",
+      "type": "blob",
+      "sha": "b573be7c8ec5754c24bd2a3e5cadf140c6149417",
+      "size": 3070
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/UITableView/SettingCellItem.swift",
+      "type": "blob",
+      "sha": "d837df8adf9387eec140527342c68972d2456a22",
+      "size": 1173
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/UITableView/SettingCellType.swift",
+      "type": "blob",
+      "sha": "3e9e0d485fee228b12fe92ee8c2fcc8961ad68c1",
+      "size": 457
+    },
+    {
+      "path": "Projects/Features/SettingFeature/Sources/UITableView/SettingSection.swift",
+      "type": "blob",
+      "sha": "65d81ef497abca61db27cbd1665e29c45a43ae4b",
+      "size": 402
+    },
+    {
+      "path": "Projects/Features/TabBarFeature/Project.swift",
+      "type": "blob",
+      "sha": "5cac296f226304699dcd5c8843d53d9432714a91",
+      "size": 595
+    },
+    {
+      "path": "Projects/Features/TabBarFeature/Sources/Components/NDGLTabItem.swift",
+      "type": "blob",
+      "sha": "92cb9c942dcaba747e1cc07113007f9afab9b46d",
+      "size": 2676
+    },
+    {
+      "path": "Projects/Features/TabBarFeature/Sources/Components/TabBarItemType.swift",
+      "type": "blob",
+      "sha": "38be79b3787453d0344f21486dfe61f6832d179d",
+      "size": 874
+    },
+    {
+      "path": "Projects/Features/TabBarFeature/Sources/TabBarBuilder.swift",
+      "type": "blob",
+      "sha": "dd4f591e101a5d9a36f1251c86ef179f42a6fd0e",
+      "size": 2069
+    },
+    {
+      "path": "Projects/Features/TabBarFeature/Sources/TabBarInteractor.swift",
+      "type": "blob",
+      "sha": "5fde585b0c6b89bd5cd2809cccab19d7cf31c06a",
+      "size": 2560
+    },
+    {
+      "path": "Projects/Features/TabBarFeature/Sources/TabBarRouter.swift",
+      "type": "blob",
+      "sha": "2ed1e4e0167c88d9fb6c9bec8641628594a97721",
+      "size": 2535
+    },
+    {
+      "path": "Projects/Features/TabBarFeature/Sources/TabBarViewController.swift",
+      "type": "blob",
+      "sha": "e59096966f23227ae4f83a7968d1757a7b5a6066",
+      "size": 5631
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Project.swift",
+      "type": "blob",
+      "sha": "3f6ef9e08789b37671cf2583ec336eb767768d2e",
+      "size": 526
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Sources/TravelToolBuilder.swift",
+      "type": "blob",
+      "sha": "6d01a6c63883daef110ec612e07c0977ec0caa92",
+      "size": 1665
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Sources/TravelToolInteractor.swift",
+      "type": "blob",
+      "sha": "1d881bbf451b71b2e32cb46ebe44472c786517ab",
+      "size": 7021
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Sources/TravelToolRouter.swift",
+      "type": "blob",
+      "sha": "b374110329d4ba0c022ed3dc5713f50b49394444",
+      "size": 924
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Sources/TravelToolViewController.swift",
+      "type": "blob",
+      "sha": "702c3fb01dde5a27f0b71e88f3cca5c39f99b671",
+      "size": 1732
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Sources/Views/TravelToolEmptyView.swift",
+      "type": "blob",
+      "sha": "4f99ef144c62c8a63791ed459edeff45da671119",
+      "size": 2132
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Sources/Views/TravelToolTripCardView.swift",
+      "type": "blob",
+      "sha": "92a9152e9048a06b1f28c16cd1a5b3d48177cc66",
+      "size": 2454
+    },
+    {
+      "path": "Projects/Features/TravelToolFeature/Sources/Views/TravelToolWeatherView.swift",
+      "type": "blob",
+      "sha": "2c97e2778716cc7f102f6df8db07f7aa010dbba4",
+      "size": 10555
+    },
+    {
+      "path": "Projects/Modules/DSKit/Project.swift",
+      "type": "blob",
+      "sha": "dd9457a1117352ba7e236fefebc8cf42f2b52c9c",
+      "size": 456
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_airplane1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "1207045d979ca062341e3f28aec6a17cb0c3077a",
+      "size": 162
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_airplane1.imageset/ic_airplane1.svg",
+      "type": "blob",
+      "sha": "b7f175492e1f405cf1760e7d203d46c4f42be2c6",
+      "size": 1910
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_bag1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "441b6aaac81f9e379de6053c010b5788441cb042",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_bag1.imageset/ic_bag1.svg",
+      "type": "blob",
+      "sha": "9a66ab06c3d9a906b8e60debf2fe324b13e696b0",
+      "size": 1383
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_book1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "903852b87974d2cd326f2b388d389e75d9088ec4",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_book1.imageset/ic_book1.svg",
+      "type": "blob",
+      "sha": "ce3f4b1dccfca6fb31f5833691d7dbb578a0bd41",
+      "size": 1347
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_bus1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "7f1a52094bb9cbcaabceebf87445eedf60809ec7",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_bus1.imageset/ic_bus1.svg",
+      "type": "blob",
+      "sha": "b9a324369db48c61652b4177f9a1bb66d4afeedb",
+      "size": 1389
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_bus2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d8568f6d85f5e55bb9a8c48cdd62e0b36c5a94e1",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_bus2.imageset/ic_bus2.svg",
+      "type": "blob",
+      "sha": "fa3b48d5a19f34ca366cc8ca19607889edd8b71f",
+      "size": 924
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_car1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "50467a2d512b30afbed0d30c3f49df72761044b3",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_car1.imageset/ic_car1.svg",
+      "type": "blob",
+      "sha": "39af5e2d42c4b7fa290692631e7602262f3425d2",
+      "size": 2698
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_car2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "118c29e12e8be4d4a8efab47fb6a90ef7d57bf12",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_car2.imageset/ic_car2.svg",
+      "type": "blob",
+      "sha": "78e2f2e6840de569e6205082b42dc6a67601f1ee",
+      "size": 1283
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_car3.imageset/Contents.json",
+      "type": "blob",
+      "sha": "75a35f712de08a69eba45bfe76aef0b3ebae1910",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_car3.imageset/ic_car3.svg",
+      "type": "blob",
+      "sha": "1b835a428770fbca6b3bacb45343519b96aee552",
+      "size": 914
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_card1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "aa753cdb4598681b3176da430dc3b2d12857831f",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_card1.imageset/ic_card1.svg",
+      "type": "blob",
+      "sha": "88a1892630dbff1f19f2d932fb5cadcefe980e8a",
+      "size": 688
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_check.imageset/Contents.json",
+      "type": "blob",
+      "sha": "07757983827ba05b462ed14fee4cff87cb0b56cf",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_check.imageset/ic_check.svg",
+      "type": "blob",
+      "sha": "92af6d14db672b865f7efb5efa88525e7aa84004",
+      "size": 632
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_down1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "405abf7590f8839cbb9c011a2586d46c5c14a0e0",
+      "size": 166
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_down1.imageset/ic_chevron_down1.svg",
+      "type": "blob",
+      "sha": "28279b4c28e1e6c7c6ba09fb718d38e6543a4509",
+      "size": 452
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_down2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e70ea26c919146987ef5387a38211ab1a55f2bf3",
+      "size": 166
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_down2.imageset/ic_chevron_down2.svg",
+      "type": "blob",
+      "sha": "54ea177de4536cfa59a7ceeff840cab9af463f2c",
+      "size": 447
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_down3.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b2ca13bd63f6cf86ac076626bff41d9779aa615f",
+      "size": 166
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_down3.imageset/ic_chevron_down3.svg",
+      "type": "blob",
+      "sha": "ef887f5180c15fc1fe69f9f3d58266d957421ac8",
+      "size": 442
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_left1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "0f4bf2eb7777885ff65e3af3114e15fc20cebf4b",
+      "size": 166
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_left1.imageset/ic_chevron_left1.svg",
+      "type": "blob",
+      "sha": "52abfc38ba1c256491a73deaeba43175209d1ed6",
+      "size": 445
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_left2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "64330018c79a9bb257587824b054ab3495313ae2",
+      "size": 166
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_left2.imageset/ic_chevron_left2.svg",
+      "type": "blob",
+      "sha": "459d32f1e5b7c76dde1b9a0ca2213a73b53f51c4",
+      "size": 447
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_left3.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d53e5594187dd09fd149d22d8c1bc578bdf8a203",
+      "size": 166
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_left3.imageset/ic_chevron_left3.svg",
+      "type": "blob",
+      "sha": "52edff50f9b7f485f83537c598d1b2566c3cfd99",
+      "size": 440
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_right1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "170a1574e322881549af3faaa4a853a5818e9a6f",
+      "size": 167
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_right1.imageset/ic_chevron_right1.svg",
+      "type": "blob",
+      "sha": "96bd4b79c8082b71592e7d56633c18ee842e9bc5",
+      "size": 445
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_right2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "10a9d236ab82549777a5dd6aba17f479b6db407d",
+      "size": 167
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_right2.imageset/ic_chevron_right2.svg",
+      "type": "blob",
+      "sha": "06d11286e07cdbaa3d95826e8540342e6c5e96af",
+      "size": 447
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_right3.imageset/Contents.json",
+      "type": "blob",
+      "sha": "6e84450e37d17ceeba131f733cc899e9aeb62f9b",
+      "size": 167
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_right3.imageset/ic_chevron_right3.svg",
+      "type": "blob",
+      "sha": "1e8da1fe8807e8e63b507b05a0fa5443787303fa",
+      "size": 442
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_up1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c725eae1fee09b42029ada974e5b3b13e8de8d5e",
+      "size": 164
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_up1.imageset/ic_chevron_up1.svg",
+      "type": "blob",
+      "sha": "a3b5a26cca193202baf8b71f7ba6fa8e2ea1e599",
+      "size": 452
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_up2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "8cb83db42e542c5b60a47c23d98178c0a1d65a3e",
+      "size": 164
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_up2.imageset/ic_chevron_up2.svg",
+      "type": "blob",
+      "sha": "167501986d9d1e2505196c6d92a14af649d4d596",
+      "size": 447
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_up3.imageset/Contents.json",
+      "type": "blob",
+      "sha": "22add39c4cb5990ed953b9dcd50e98e386115166",
+      "size": 164
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_chevron_up3.imageset/ic_chevron_up3.svg",
+      "type": "blob",
+      "sha": "38287b94dc6a81b7c851106ceddd6f3382176498",
+      "size": 440
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_clock1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "82587adeee4a88be7e5167577ca8ad7a6d1e14d8",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_clock1.imageset/ic_clock1.svg",
+      "type": "blob",
+      "sha": "97a5c015f1bf2d8dd813444ba65e23bc10f1297a",
+      "size": 910
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_clock2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "36163d7bd296977d17185d0ceec11120628b0eab",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_clock2.imageset/ic_clock2.svg",
+      "type": "blob",
+      "sha": "df0d4e5b086dcd266d5cd9f14cd2727d11ecf81b",
+      "size": 888
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_close1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "cd4ad5818cad5ae633fa384818900251840191f7",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_close1.imageset/ic_close1.svg",
+      "type": "blob",
+      "sha": "c9f71737be7cf7a8495484b6e7106ec57e173acf",
+      "size": 663
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_coffee1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "1d4e0664e129d9a917514b824c33dde59aeca904",
+      "size": 160
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_coffee1.imageset/ic_coffee1.svg",
+      "type": "blob",
+      "sha": "063dd2fecce0df41bf6e62006052ecd7bdc5cbde",
+      "size": 3588
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_coffee2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "9745c02ee49939dbd91540c1cd2e63670bb6b4d9",
+      "size": 160
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_coffee2.imageset/ic_coffee2.svg",
+      "type": "blob",
+      "sha": "90d44ac4552d10884c151f87393f73911e559f26",
+      "size": 3577
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_edit1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "5ae09094dbf39c4a42e33b9fe3db29cd811e0efc",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_edit1.imageset/ic_edit1.svg",
+      "type": "blob",
+      "sha": "69098b51c25429f2eaa9b35eae1abf7b1ed8e4fc",
+      "size": 2113
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_edit2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "092f2160353ec9c8e0817906b3c221f48be48a51",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_edit2.imageset/ic_edit2.svg",
+      "type": "blob",
+      "sha": "ce0eae439bbacf19fe6205cd0ed904d2d520572d",
+      "size": 1730
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_search.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a3ad2a67538616e1b6d32f00f0eca1c0454d115a",
+      "size": 403
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_search.imageset/ic_empty_search.png",
+      "type": "blob",
+      "sha": "1400bbb4223eab85da0cb5014ccb454652218fa1",
+      "size": 4490
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_search.imageset/ic_empty_search@2x.png",
+      "type": "blob",
+      "sha": "0164b29308e9c69c21f6766f50ee706d8c60d4b4",
+      "size": 8693
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_search.imageset/ic_empty_search@3x.png",
+      "type": "blob",
+      "sha": "81a1e3c6f4da5478b46890e7deefffdb3e97164c",
+      "size": 12965
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_trip.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ea63b28c46de852ddc5ef4de1793fa1e6b895e5a",
+      "size": 397
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_trip.imageset/ic_empty_trip.png",
+      "type": "blob",
+      "sha": "307f1f2690d519b584152b2173c8f1f327ee2c73",
+      "size": 6087
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_trip.imageset/ic_empty_trip@2x.png",
+      "type": "blob",
+      "sha": "b5bd905bb08d38835ceca9e3e60bff86ccd8796c",
+      "size": 11927
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_empty_trip.imageset/ic_empty_trip@3x.png",
+      "type": "blob",
+      "sha": "59bbddb7750f015e9c8a893dc90ab77387e81721",
+      "size": 18486
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_file-text.imageset/Contents.json",
+      "type": "blob",
+      "sha": "97a0b00bf381ffb27e6504aaad8f976cf113d9e4",
+      "size": 162
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_file-text.imageset/ic_file-text.svg",
+      "type": "blob",
+      "sha": "e870d24013a9d84f095958de2ab5d95a934a1e2f",
+      "size": 1801
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_flag1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c4f385ffdb5cedeecb7f8a9915062b68da9f784b",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_flag1.imageset/ic_flag1.svg",
+      "type": "blob",
+      "sha": "5ceb49316a3fc22f3b9dfc2705577054929306bb",
+      "size": 367
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_flag2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "4fbc78d47cd04ca1f27bcdae6244e0ce14ec2a04",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_flag2.imageset/ic_flag2.svg",
+      "type": "blob",
+      "sha": "cae07e2db06725575314abec5fe587f84eeb5ac0",
+      "size": 307
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_home1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "7d36097c49d1bbc525a7cbba79a00f51820c7512",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_home1.imageset/ic_home1.svg",
+      "type": "blob",
+      "sha": "07ab7ceec20462c5186d0761d3f92bbade98472f",
+      "size": 1794
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_home2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "2a70af948fb29c96959ba2438385fba2195e4b1e",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_home2.imageset/ic_home2.svg",
+      "type": "blob",
+      "sha": "e6e9dc96e641bc8b4d8b6f5b4c93d2e53aa3fa98",
+      "size": 1594
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_home3.imageset/Contents.json",
+      "type": "blob",
+      "sha": "06762036e62d7a34ec590ded206cd98857221012",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_home3.imageset/ic_home3.svg",
+      "type": "blob",
+      "sha": "1eca102f738dd0ca768b0c819815aad89847dbcb",
+      "size": 1286
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_magic1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e98ae65bc7459e988255d317c6121ada6e70e440",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_magic1.imageset/ic_magic1.svg",
+      "type": "blob",
+      "sha": "a23a587a5892804b669ebbe0357694e3ee049256",
+      "size": 3155
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_map1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "82321a7dce7f589970f2e6d85571caa14198e39a",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_map1.imageset/ic_map1.svg",
+      "type": "blob",
+      "sha": "715f1ccff46d252f32edf75172ce918bd9e02429",
+      "size": 867
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_menu1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "30835c5e06691a305b777ffb784b7dfded0e16d6",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_menu1.imageset/ic_menu1.svg",
+      "type": "blob",
+      "sha": "fae8098b3d0c28e6d37675ca6998fcc81dfbce05",
+      "size": 1329
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_menu2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c55cb24def2cd7415944218d5a917fe0a7eba61a",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_menu2.imageset/ic_menu2.svg",
+      "type": "blob",
+      "sha": "e611ea9236d6a33d9a63e010ef9bde831bcafd77",
+      "size": 1360
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_phone1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "e6efad3cd29c36c091be22219bd4a4bb20769718",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_phone1.imageset/ic_phone1.svg",
+      "type": "blob",
+      "sha": "36d873f65431efc05bb7809ac544ed17d520e0f1",
+      "size": 2920
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_piggybank1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "2bede10b36fc9f339ba4dc65cd8c9752ffdb22cb",
+      "size": 163
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_piggybank1.imageset/ic_piggybank1.svg",
+      "type": "blob",
+      "sha": "c7357110472a8b04029e59c71b720f7e4705f669",
+      "size": 3726
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_pin1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "4df3e5f87e480584d90575dbb6e325cd00f6e0b4",
+      "size": 157
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_pin1.imageset/ic_pin1.svg",
+      "type": "blob",
+      "sha": "111e3c1dd48aafde69683b2239c768e69b2ded34",
+      "size": 2024
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_plus1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "17f141a5838dcb20958f09a3a5b1792831aa7e5f",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_plus1.imageset/ic_plus1.svg",
+      "type": "blob",
+      "sha": "97c89674797062510009318a9b1425c5d935416e",
+      "size": 570
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_plus2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "7b28df9074c9ff29153b1e0b087a0ccad5555e80",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_plus2.imageset/ic_plus2.svg",
+      "type": "blob",
+      "sha": "fec5da40e252dc5abfdb575b4e8c80184554e89e",
+      "size": 559
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_refresh1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "8ab4f6bedaf72c06248d28b528b6319c78dafc22",
+      "size": 161
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_refresh1.imageset/ic_refresh1.svg",
+      "type": "blob",
+      "sha": "9d16703e7aad00b3bc368231df8cf45c3b98270d",
+      "size": 2934
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_restaurant1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "f5c70ce6353b2299d54f1b88d0821c391b1a7488",
+      "size": 164
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_restaurant1.imageset/ic_restaurant1.svg",
+      "type": "blob",
+      "sha": "8d6eb5d50ef89537bfa433cde82091542cab30c2",
+      "size": 1308
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_restaurant2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "8517da29c1283c56f3ec054925279ad75defcb30",
+      "size": 164
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_restaurant2.imageset/ic_restaurant2.svg",
+      "type": "blob",
+      "sha": "53a5d316b4eb3ecea78f079f7682f91dabdc8d0a",
+      "size": 1200
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_search1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d1a0f64ae2fba1a9165eac11581f6dadedf72f38",
+      "size": 160
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_search1.imageset/ic_search1.svg",
+      "type": "blob",
+      "sha": "7563ce3bc183f82c00bb78f27772414058b8f578",
+      "size": 869
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_search2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "05901249b167e996922e3faf4b29a93fa9c53ea2",
+      "size": 160
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_search2.imageset/ic_search2.svg",
+      "type": "blob",
+      "sha": "d9d417bc3ccb5151b054640110083f24d56601af",
+      "size": 875
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_server_error.imageset/Contents.json",
+      "type": "blob",
+      "sha": "08ca3e496131e6a0f0694794000d331610939248",
+      "size": 403
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_server_error.imageset/ic_server_error.png",
+      "type": "blob",
+      "sha": "1be051a7e81cad8746f9cc4752cd1b3646b357e7",
+      "size": 3627
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_server_error.imageset/ic_server_error@2x.png",
+      "type": "blob",
+      "sha": "a964c8583ebec946c0b8cc6a4ccbda30407e6c54",
+      "size": 7135
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_server_error.imageset/ic_server_error@3x.png",
+      "type": "blob",
+      "sha": "56ca071c504bed3efd6e5abb61cbd6f32927b7b9",
+      "size": 10566
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_settings1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "97dae4ee74b4f7d371de779d361908e3942abdc0",
+      "size": 162
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_settings1.imageset/ic_settings1.svg",
+      "type": "blob",
+      "sha": "a29d2f455d95a073c9255c98a1a854a485a04f14",
+      "size": 9752
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_share1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "1dbb94e347def625026477a5f0d11e17c19655be",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_share1.imageset/ic_share1.svg",
+      "type": "blob",
+      "sha": "907654d03f2922d9cbb90b4315e362a7bde018c0",
+      "size": 1378
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_sliders1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "6788314aab7f30145c743d0a098e1ade0bc1aadf",
+      "size": 161
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_sliders1.imageset/ic_sliders1.svg",
+      "type": "blob",
+      "sha": "8da001d6f29d526f1aae66b14502a23d65f1fce4",
+      "size": 1805
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_star1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ad3e62b11f3641dd4155044529f860ac6086a4fd",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_star1.imageset/ic_star1.svg",
+      "type": "blob",
+      "sha": "c01f043d485f2407b2cd80b4c7f2b2401b97138f",
+      "size": 1869
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_star2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "1ec2dda1142c4e7852be3593944612da4f8bad8b",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_star2.imageset/ic_star2.svg",
+      "type": "blob",
+      "sha": "aff0532de7dc2e854ecd1caeda90179515db0586",
+      "size": 1228
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_star_fill1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a4bcc9a3bd01798c278c1bd84e785f4d82c64f24",
+      "size": 163
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_star_fill1.imageset/ic_star_fill1.svg",
+      "type": "blob",
+      "sha": "38c4aa2682e5478a33c0b29781b853b4c123152b",
+      "size": 2541
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_tool1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ab384a83878cb2c58bf243282009899688011d3c",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_tool1.imageset/ic_tool1.svg",
+      "type": "blob",
+      "sha": "dbbb1723495428dc073fb1188ddeb44f9e8ead87",
+      "size": 2356
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_train1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "f0f0ee891eb2b16d4595d30afae92ede51370374",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_train1.imageset/ic_train1.svg",
+      "type": "blob",
+      "sha": "d31c54ee973a10bb0030d2e45f48217d824527eb",
+      "size": 1260
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_train2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "4811c09d5a203ddd6d87b51396592a0efe9c71be",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_train2.imageset/ic_train2.svg",
+      "type": "blob",
+      "sha": "4d748f57ea0fef9c58c564838ce9c2b9cb46f06b",
+      "size": 872
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_trash1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "41272ad2dde48950f20612f7416474b98c3f5e52",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_trash1.imageset/ic_trash1.svg",
+      "type": "blob",
+      "sha": "c9f56d590a7875ca195dcb80ef7f547be7894f60",
+      "size": 1922
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_trip_bag.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a74e680a2537bc752a8f929432db7918bba6c5fc",
+      "size": 391
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_trip_bag.imageset/ic_trip_bag.png",
+      "type": "blob",
+      "sha": "d9ea4c3114d35df19cb128fcc5f486f5f14e0951",
+      "size": 4159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_trip_bag.imageset/ic_trip_bag@2x.png",
+      "type": "blob",
+      "sha": "ff94f52cfaade1e112dfa66e1744672f2db10443",
+      "size": 8238
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_trip_bag.imageset/ic_trip_bag@3x.png",
+      "type": "blob",
+      "sha": "4b3ff23000e2a96c0bc21c79fc536ed49e548af5",
+      "size": 12260
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_tv1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "ae5e2547ff304266a7ce5f23b7246c4dfd45fe25",
+      "size": 156
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_tv1.imageset/ic_tv1.svg",
+      "type": "blob",
+      "sha": "e40a1b8b1e2ca6c3625c5a93d0446b86b0703efb",
+      "size": 1319
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_video1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a1d9eb0d100008ab662fe65190b483af89b131cb",
+      "size": 159
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_video1.imageset/ic_video1.svg",
+      "type": "blob",
+      "sha": "c8c3133765f1e6ba107646470700b36cf9b3c3e6",
+      "size": 4998
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_walk1.imageset/Contents.json",
+      "type": "blob",
+      "sha": "a67afd4bc919affc55e0f30b35ccf7685957fb91",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_walk1.imageset/ic_walk1.svg",
+      "type": "blob",
+      "sha": "46e77538bc7094b024dc04ab2607009dca7a0edd",
+      "size": 2053
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_walk2.imageset/Contents.json",
+      "type": "blob",
+      "sha": "74a8f47ac23ac62cbd1466a1eb16ba42ab57963f",
+      "size": 158
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_walk2.imageset/ic_walk2.svg",
+      "type": "blob",
+      "sha": "bf36a1665a56b0f0cbb5405af85942b5b82fdc3f",
+      "size": 1836
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_cloud.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d94c4880cf8e03f702b51248db1d20492f372d65",
+      "size": 235
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_cloud.imageset/ic_weather_cloud.svg",
+      "type": "blob",
+      "sha": "fba0b2a87f78a1dc385c53986dcf292e630cba6e",
+      "size": 2113
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_moon.imageset/Contents.json",
+      "type": "blob",
+      "sha": "d4f92268667406c93614e7ff6d993a6b6e6f82bb",
+      "size": 234
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_moon.imageset/ic_weather_moon.svg",
+      "type": "blob",
+      "sha": "7c6bb7cf8ac3b8c0d50ae027303ecfb90ed81800",
+      "size": 1861
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_moon_clouds.imageset/Contents.json",
+      "type": "blob",
+      "sha": "b2a7ee3a8efba2a6485fd860703840d9246bf0aa",
+      "size": 241
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_moon_clouds.imageset/ic_weather_moon_clouds.svg",
+      "type": "blob",
+      "sha": "eaeb2e0dff99527f83c51ef59dacaad96ad1aa20",
+      "size": 6239
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_moon_rain.imageset/Contents.json",
+      "type": "blob",
+      "sha": "3d59864eb1182ff1d20e1a203da607a6ad32e4db",
+      "size": 239
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_moon_rain.imageset/ic_weather_moon_rain.svg",
+      "type": "blob",
+      "sha": "3c9099f100079ce6be34f3e418d5a818235b9877",
+      "size": 8272
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_rain.imageset/Contents.json",
+      "type": "blob",
+      "sha": "2eddb6e22aac007932c1c7f1600589afabdba20e",
+      "size": 234
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_rain.imageset/ic_weather_rain.svg",
+      "type": "blob",
+      "sha": "6fd0c92b52e393d1a6814300a73762a4f2c0709e",
+      "size": 4833
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sun_clouds01.imageset/Contents.json",
+      "type": "blob",
+      "sha": "c9b19c1a1a8c37be245665478f1494b8a2270cd6",
+      "size": 242
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sun_clouds01.imageset/ic_weather_sun_clouds01.svg",
+      "type": "blob",
+      "sha": "f15ed706e5b878b54077428a0bfce9f79b58b7c9",
+      "size": 4837
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sun_clouds02.imageset/Contents.json",
+      "type": "blob",
+      "sha": "5e51ea43ba620d53f2f8c4b1044fea9e4e1c8574",
+      "size": 242
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sun_clouds02.imageset/ic_weather_sun_clouds02.svg",
+      "type": "blob",
+      "sha": "0b6747c8275e3cd90dcfe521bbec5799338b1b8d",
+      "size": 3772
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sun_rain.imageset/Contents.json",
+      "type": "blob",
+      "sha": "0909d46b6def62e4dce92ac130f499f96c4646a9",
+      "size": 238
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sun_rain.imageset/ic_weather_sun_rain.svg",
+      "type": "blob",
+      "sha": "1f15c77dda9c05aaf551933cf0a58e1f1e4193f9",
+      "size": 4411
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sunny.imageset/Contents.json",
+      "type": "blob",
+      "sha": "2a8713f2c16fdd4e94d5dd9e13c428257ec1fe9d",
+      "size": 235
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_sunny.imageset/ic_weather_sunny.svg",
+      "type": "blob",
+      "sha": "f333a70e28255f4447f1adccce247cd2163cb829",
+      "size": 1761
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_thunder.imageset/Contents.json",
+      "type": "blob",
+      "sha": "07faebad08f75fd09bd65fe6488700b955e7d28b",
+      "size": 237
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Assets.xcassets/ic_weather_thunder.imageset/ic_weather_thunder.svg",
+      "type": "blob",
+      "sha": "7b46233c387657f7083b89079d9eaa4e7d757037",
+      "size": 6645
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "76d9b84ac429a5183df97de3b51cc61f4df0ac38",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "5ad5ffd0aaeebbe62af7189d350725a70d4b30e4",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "c372c56245ef9207b874b31b7b5ecc72d502cc7e",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "1cfec1b658c0c620b566ed9f25e3bcb15446648f",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "ed06eb7c69e66bdce5a3f961884fbf0218470743",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "3703396a72ceff33b495c190092491cc7d3072d9",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "bde325bf7023d4933e214aeb55f1c43d33c761ba",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "8e77c2997e30ba4606472e5d5c818df41f4da420",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "3a62753fa474afccc342502aca3db75a960506c9",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Black/black900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "18ac07937f330afdb4bb8c24b39adccfae0e216a",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Etc/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Etc/etcGray.colorset/Contents.json",
+      "type": "blob",
+      "sha": "3703396a72ceff33b495c190092491cc7d3072d9",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Etc/etcGreen.colorset/Contents.json",
+      "type": "blob",
+      "sha": "74bd04b1f008e844eaa4cd0b2dbfcb7f06455362",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Etc/etcOrange.colorset/Contents.json",
+      "type": "blob",
+      "sha": "6d9a30221bdb0ee2197029b63e05146c10a287f5",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Etc/etcPurple.colorset/Contents.json",
+      "type": "blob",
+      "sha": "d5e3529bfe9aa78fed5e5fb97c01b156efc61753",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "27db8693f445ed4a8ea159bf00e01893253ca36e",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "360327167b5a94dbaa16f125b22cf123e5eef6e7",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "d4f2a7f16dea77455984261c535c654258a5537a",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "832a501e03ed61bb23ec35782d9e8871282cdc23",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "daee6faf950568e812e9b0e9005e590ed91f55c5",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "bbd32dbe741280554a827d3739b433b279990762",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "d66fa77c17f670d485ae5a865683ada4f24ffadb",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "8f24dd2b09e3dec6a6260ad55a981ccd6116d8ed",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "577e238a389e983a71fcdb8079ede88c40acf3aa",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Green/green900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "25116e0c037abeef2282992a661e9732d38ab2dd",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red100.colorset/Contents.json",
+      "type": "blob",
+      "sha": "75a4ea8a6f76a3d1364c5efc498aefa93533ca5d",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red200.colorset/Contents.json",
+      "type": "blob",
+      "sha": "118da36d60780f49275420e61fb3a15c88df210d",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red300.colorset/Contents.json",
+      "type": "blob",
+      "sha": "f8fb3d775643e3642bdd82f69cb2fa40c45d0364",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red400.colorset/Contents.json",
+      "type": "blob",
+      "sha": "78fb76a1cb1f2ec2bbc801037759c69008f95cf5",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red50.colorset/Contents.json",
+      "type": "blob",
+      "sha": "028a55013a0660ef27881ebbcb688911e762174c",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red500.colorset/Contents.json",
+      "type": "blob",
+      "sha": "0626628643c52f99a020f1356021bc4665f0d49d",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red600.colorset/Contents.json",
+      "type": "blob",
+      "sha": "f213e98ed25e967777f37f1882c460c7b0989a74",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red700.colorset/Contents.json",
+      "type": "blob",
+      "sha": "87444ca2c57bcfe6d17bd28edfadbc77036f1f93",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red800.colorset/Contents.json",
+      "type": "blob",
+      "sha": "4c5c221d2a5c24701282fafe0b2b1fe35fc4c2be",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/Red/red900.colorset/Contents.json",
+      "type": "blob",
+      "sha": "ff237cbd0d742756fb491991056e59d4c5d12a0d",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Colors.xcassets/white.colorset/Contents.json",
+      "type": "blob",
+      "sha": "2d196a2745569877a97f889d2a5aa09d1f392fac",
+      "size": 335
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Fonts/Pretendard-Bold.otf",
+      "type": "blob",
+      "sha": "8e5e30a28b4435359945cf08b261c86d0de8da53",
+      "size": 1576660
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Fonts/Pretendard-Medium.otf",
+      "type": "blob",
+      "sha": "057506983f0a8b0438fc5f24382db64497bf6eae",
+      "size": 1584068
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Fonts/Pretendard-Regular.otf",
+      "type": "blob",
+      "sha": "08bf4cfc2164a0bff74a4bf844128d3b843bbf87",
+      "size": 1574352
+    },
+    {
+      "path": "Projects/Modules/DSKit/Resources/Fonts/Pretendard-SemiBold.otf",
+      "type": "blob",
+      "sha": "e7e36abc474796c8b6c383380ddd9f87655682ec",
+      "size": 1583704
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/BottomPlacedButton.swift",
+      "type": "blob",
+      "sha": "85270e52adacbbbf243519b1da0fdf097f597b99",
+      "size": 2245
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/BottomSheetViewController.swift",
+      "type": "blob",
+      "sha": "4f450266efffe14f5ab95be8b6bbaaaa3adbd2a0",
+      "size": 7686
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/CategoryChipCell.swift",
+      "type": "blob",
+      "sha": "b135142d26c0e2c23fd774d9535485c6f82b0ff6",
+      "size": 3396
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/EmptyUpcomingCell.swift",
+      "type": "blob",
+      "sha": "e13b480f0f91236ae5e21c31bbbec3d88c9553a8",
+      "size": 4109
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLBtn.swift",
+      "type": "blob",
+      "sha": "396b415847768b6c867886df3d041d2bddc0184c",
+      "size": 7204
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLErrorView.swift",
+      "type": "blob",
+      "sha": "921346776698fbe5fd3af1b235497757ce52ac31",
+      "size": 2640
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLModalViewController.swift",
+      "type": "blob",
+      "sha": "5634f78313869e20332e543eb4be0d451c27c715",
+      "size": 6545
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLNavigationBar.swift",
+      "type": "blob",
+      "sha": "6c2d27f78ff84922cdd7114621dd77ca6574a058",
+      "size": 5982
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLOnGoingView.swift",
+      "type": "blob",
+      "sha": "2c47b696f9c5cf53697faf9b99ffd5595282368e",
+      "size": 5209
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLSearchBar.swift",
+      "type": "blob",
+      "sha": "727a54a0b671932912249e3e1347e45c4c84a934",
+      "size": 5792
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLToastView.swift",
+      "type": "blob",
+      "sha": "584cac8f2b82c02c1a04260815093bf0598dc351",
+      "size": 2135
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/NDGLUpComingView.swift",
+      "type": "blob",
+      "sha": "d01c1bd54e66b3288fbec4c8cbc5d3397481d442",
+      "size": 3592
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/PopularInfoCell.swift",
+      "type": "blob",
+      "sha": "584470089117974566a97d329a7b385ce6b4e348",
+      "size": 4201
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/RecommendInfoCell.swift",
+      "type": "blob",
+      "sha": "62ec836287e8bff0e614a48bbaf2aecc05a410eb",
+      "size": 4892
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Component/Toast.swift",
+      "type": "blob",
+      "sha": "f47ffaf251d7b0d4ceb668cb230c93a6fdf0c515",
+      "size": 1571
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Extensions/UIKit+/UIFont+.swift",
+      "type": "blob",
+      "sha": "25908257bbe71cd19bdd8f65b3a37d8e7256a1e5",
+      "size": 6080
+    },
+    {
+      "path": "Projects/Modules/DSKit/Sources/Extensions/UIKit+/UILabel+.swift",
+      "type": "blob",
+      "sha": "65007a10bddc317960c499f4001dc5812890948d",
+      "size": 1985
+    },
+    {
+      "path": "Projects/Modules/Networks/Project.swift",
+      "type": "blob",
+      "sha": "aab2aec76d5412c19bd6e37a4ac3d6ca28d879bd",
+      "size": 1253
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Base/BaseResponse.swift",
+      "type": "blob",
+      "sha": "4495fb5fe3214c772c6338179bfa0e6be4cc5b80",
+      "size": 287
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Base/EmptyResponse.swift",
+      "type": "blob",
+      "sha": "841084efe1e65e2b65ca73235a8e93677570504c",
+      "size": 201
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Base/ErrorResponse.swift",
+      "type": "blob",
+      "sha": "f154a75518fa211afba0accc091a642ca294d08b",
+      "size": 558
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Base/NetworkError.swift",
+      "type": "blob",
+      "sha": "7e8b09c91a4e616a1d4bbc9a84596ae90c885bf3",
+      "size": 894
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Base/NetworkResult.swift",
+      "type": "blob",
+      "sha": "f2c55936c310c92f396c2a5b1979caeb1024a47b",
+      "size": 315
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Auth/LoginDTO.swift",
+      "type": "blob",
+      "sha": "4cda947bb85bc9e97ebb476bc68d53dc0c9ed1ab",
+      "size": 446
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Auth/SignupDTO.swift",
+      "type": "blob",
+      "sha": "13894032a1d188e82b7170f1c358020c48dee01c",
+      "size": 1016
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Follow/FollowDTO.swift",
+      "type": "blob",
+      "sha": "55a7b7abb8a41f30efa4907ba8b13745a210fba7",
+      "size": 1813
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Follow/PlaceDTO.swift",
+      "type": "blob",
+      "sha": "4862b8973aa96df0dd6a9b58bb2957295165b085",
+      "size": 1225
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Home/ProgramResponse.swift",
+      "type": "blob",
+      "sha": "a0d8818ad39af175df1797bba3c0659360d03f41",
+      "size": 281
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Home/TripResponse.swift",
+      "type": "blob",
+      "sha": "55154f567789a73948150a995e16d4a4b97cae5e",
+      "size": 585
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Home/UpcomingListResponse.swift",
+      "type": "blob",
+      "sha": "2ac9fdb59969ae6ee046c5972516dedc50f6d048",
+      "size": 711
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Home/UpcomingResponse.swift",
+      "type": "blob",
+      "sha": "762901ab37227a28a713c25961ebe9474f752af0",
+      "size": 1038
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Home/UserContentCardResponse.swift",
+      "type": "blob",
+      "sha": "a790a5a6e41a45ba9d8ea8a89eca16a23be5b494",
+      "size": 487
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Place/GooglePlacesResponse.swift",
+      "type": "blob",
+      "sha": "0442cbdf001a4aada2baf152c9c3e0f54fd72e65",
+      "size": 675
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Travel/TravelDTO.swift",
+      "type": "blob",
+      "sha": "2a0b49c30448800d54a7162840c3abfb575dd509",
+      "size": 2627
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/DTO/Weather/WeatherResponse.swift",
+      "type": "blob",
+      "sha": "b6ea517b68c305aa5e962dd98233dd5fea649ed8",
+      "size": 1167
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/ErrorMapping/Follow/ContentCardError+Mapping.swift",
+      "type": "blob",
+      "sha": "869abce43775f0545181df1a22d8c513301e7157",
+      "size": 568
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/ErrorMapping/Follow/ItineraryError+Mapping.swift",
+      "type": "blob",
+      "sha": "a980cfdc93baa3a1ce02408182796879c78580a5",
+      "size": 564
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/ErrorMapping/Follow/PlaceDetailError+Mapping.swift",
+      "type": "blob",
+      "sha": "bcd9e99a7cc963300c327659689faebecd28f63e",
+      "size": 572
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/ErrorMapping/Follow/PlacePhotosError+Mapping.swift",
+      "type": "blob",
+      "sha": "fcfbedfbb4434b10779115a7185f165aa365c4ed",
+      "size": 661
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/ErrorMapping/Travel/CreateTravelError+Mapping.swift",
+      "type": "blob",
+      "sha": "7455d5727bbabaeb9dfea1a75a1d2387fb793ad5",
+      "size": 1382
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Extensions/MoyaProvider+Async.swift",
+      "type": "blob",
+      "sha": "e00c237d48448daf6c588d34e560d1abb8eee46d",
+      "size": 7791
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Foundation/NetworkConfiguration.swift",
+      "type": "blob",
+      "sha": "93703f9093a5e9aec240b5d139b05e958d26c94b",
+      "size": 1216
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Logger/NetworkLogger.swift",
+      "type": "blob",
+      "sha": "c50182cde31e52682c842ca3dbaeeead24fdbba4",
+      "size": 3245
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Plugin/AuthPlugin.swift",
+      "type": "blob",
+      "sha": "3f7d5a2b71a4841c738ee3977c315f54d4a95b78",
+      "size": 687
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Plugin/NetworkProviderFactory.swift",
+      "type": "blob",
+      "sha": "890d64cb016fd5e2efe6c8cf7dffad1487768048",
+      "size": 853
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Service/AuthService.swift",
+      "type": "blob",
+      "sha": "d29409e40f3b112f850eb1d7d62c94ea8cc301f0",
+      "size": 911
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Service/GooglePlacesService.swift",
+      "type": "blob",
+      "sha": "3c1244975fb35bb03efc9a68ac93563207acdda3",
+      "size": 742
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Service/PlaceService.swift",
+      "type": "blob",
+      "sha": "924d3a66a27a3127d5d284d4b75d4083899e3735",
+      "size": 1269
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Service/TravelProgramService.swift",
+      "type": "blob",
+      "sha": "96dba5ed6894420f68c4dc26c92975a84fdaac4e",
+      "size": 707
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Service/TravelTemplateService.swift",
+      "type": "blob",
+      "sha": "2a2aad717fbbdca9f2338b3631b139666fb5c9b0",
+      "size": 1911
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Service/UserTravelService.swift",
+      "type": "blob",
+      "sha": "549385d5d778d398db0d4546464117db6bb6a171",
+      "size": 2405
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/Service/WeatherService.swift",
+      "type": "blob",
+      "sha": "d3119743783a0567a04dc92a675cbe6f414e7960",
+      "size": 810
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/TargetType/AuthAPI.swift",
+      "type": "blob",
+      "sha": "de9d24368a0017bf7c51db1ffe8c950e4a592678",
+      "size": 1295
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/TargetType/GooglePlacesAPI.swift",
+      "type": "blob",
+      "sha": "a0b6addf4c9617b359741871b25692c92a579dd7",
+      "size": 1084
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/TargetType/PlaceAPI.swift",
+      "type": "blob",
+      "sha": "c85048cfae62913b64bd867c86fd9d1087928abd",
+      "size": 1724
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/TargetType/TravelProgramAPI.swift",
+      "type": "blob",
+      "sha": "592887045726629fe26f939a7c6b4658369f6e01",
+      "size": 1018
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/TargetType/TravelTemplateAPI.swift",
+      "type": "blob",
+      "sha": "32ad5b55e4a994fe26aa0b173543901aa8de1b3a",
+      "size": 3076
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/TargetType/UserTravelAPI.swift",
+      "type": "blob",
+      "sha": "7bde141320ec8c25460e46bb3b0408e9f86dd69f",
+      "size": 2682
+    },
+    {
+      "path": "Projects/Modules/Networks/Sources/TargetType/WeatherAPI.swift",
+      "type": "blob",
+      "sha": "88b587b19a23b8e915badde6d413b7af70b33b87",
+      "size": 1247
+    },
+    {
+      "path": "Projects/Modules/Networks/Tests/AuthServiceTests.swift",
+      "type": "blob",
+      "sha": "894a540d0e200478ab9e6939d34ec0f1aacf79bc",
+      "size": 2388
+    },
+    {
+      "path": "Projects/Modules/ThirdPartyLibs/Project.swift",
+      "type": "blob",
+      "sha": "62b1d2afa323fca7765881fda30bc6645bddf6e7",
+      "size": 616
+    },
+    {
+      "path": "Projects/Modules/ThirdPartyLibs/Sources/Empty.swift",
+      "type": "blob",
+      "sha": "7063f0b6ec3018b5ad35ce1106e742913868b8a8",
+      "size": 114
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "54ad527e4503376a18c0a115c2fcd26d74010f47",
+      "size": 11440
+    },
+    {
+      "path": "Scripts/GenerateModule.swift",
+      "type": "blob",
+      "sha": "3ab4e6bbf544338f2497ad3c4b9da2f5bd91b7d2",
+      "size": 1930
+    },
+    {
+      "path": "Scripts/Onboarding.sh",
+      "type": "blob",
+      "sha": "672fc56d08a7b0404e2963ddc679f6f8ceb53197",
+      "size": 4347
+    },
+    {
+      "path": "Tuist.swift",
+      "type": "blob",
+      "sha": "eefebbb4504e3c5c1894376bde39fe875f3ee703",
+      "size": 375
+    },
+    {
+      "path": "Tuist/Package.resolved",
+      "type": "blob",
+      "sha": "d5a5d8f266e0d2b023434026f8897f81501b658f",
+      "size": 2224
+    },
+    {
+      "path": "Tuist/Package.swift",
+      "type": "blob",
+      "sha": "44ac7d561e88f7767b4d39b5d450062ed327aca8",
+      "size": 1269
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/Project+MakeModule.swift",
+      "type": "blob",
+      "sha": "4221ef3d7b8734fdc75f434903ac60c5a00989d9",
+      "size": 1586
+    },
+    {
+      "path": "Tuist/ProjectDescriptionHelpers/TargetScript+Extension.swift",
+      "type": "blob",
+      "sha": "bc0725bdccbc5cc037de1820eed9d4e974b48cf7",
+      "size": 1040
+    },
+    {
+      "path": "Workspace.swift",
+      "type": "blob",
+      "sha": "8f9c68fd7872796767344ed201bef13027baef42",
+      "size": 122
+    },
+    {
+      "path": "docs/images/00_thumbnail.jpg",
+      "type": "blob",
+      "sha": "7698c453e78470b7a9fbdc3195da3b4ad3cddde0",
+      "size": 311096
+    },
+    {
+      "path": "docs/images/01_intro.jpg",
+      "type": "blob",
+      "sha": "2c00870659b401add4a0772a5b346a126f5fc0e0",
+      "size": 691685
+    },
+    {
+      "path": "docs/images/02_step12.jpg",
+      "type": "blob",
+      "sha": "5c0903141e00ae2ba521e3639b2245f3f74f4163",
+      "size": 507750
+    },
+    {
+      "path": "docs/images/03_step34.jpg",
+      "type": "blob",
+      "sha": "e4d4b9bd7048d97a7e308f649ceb643dddecb16e",
+      "size": 420654
+    },
+    {
+      "path": "docs/images/04_step34_alt.jpg",
+      "type": "blob",
+      "sha": "e4d4b9bd7048d97a7e308f649ceb643dddecb16e",
+      "size": 420654
+    },
+    {
+      "path": "docs/images/05_step56.jpg",
+      "type": "blob",
+      "sha": "0422eb83276d6f8cec5616c1b96e47e8bbce3111",
+      "size": 572875
+    },
+    {
+      "path": "docs/images/06_outro.jpg",
+      "type": "blob",
+      "sha": "66fb9628dff3da34df812036bc940ecccb2b63c4",
+      "size": 289037
+    },
+    {
+      "path": "fastlane/Appfile",
+      "type": "blob",
+      "sha": "42682db8d3e781ae666951d8eef5eb5364698412",
+      "size": 360
+    },
+    {
+      "path": "fastlane/Fastfile",
+      "type": "blob",
+      "sha": "2c2878a5d4e9b63ce955e0e2ab0f31b6a2d95e73",
+      "size": 4503
+    },
+    {
+      "path": "fastlane/Matchfile",
+      "type": "blob",
+      "sha": "604f000e35267aff17fa5abfbf36b7fb58c42dc3",
+      "size": 451
+    },
+    {
+      "path": "fastlane/Pluginfile",
+      "type": "blob",
+      "sha": "7ef2b026d37fe679587b148d13357de3db313c5c",
+      "size": 122
+    },
+    {
+      "path": "fastlane/README.md",
+      "type": "blob",
+      "sha": "2dc7fa8c21aa7becfab331bc67020c3a123156a9",
+      "size": 919
+    },
+    {
+      "path": "mise.toml",
+      "type": "blob",
+      "sha": "eb98974f40cf30743e954328637f9f7516eb7f22",
+      "size": 26
+    },
+    {
+      "path": "xcconfigs/NDGL.entitlements",
+      "type": "blob",
+      "sha": "98331b36e6c65b312cce4a6ffe7facb7dc179954",
+      "size": 3
+    }
+  ]
+}

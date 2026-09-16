@@ -1,0 +1,1151 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/nuhkoca/scenic_hiking",
+  "commitSha": "76b5a55913155d62224fd456e945cb2201287af1",
+  "treeTruncated": false,
+  "languages": {
+    "Kotlin": 70776,
+    "CMake": 1604,
+    "C++": 256
+  },
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".circleci",
+      "type": "tree",
+      "sha": "37c9f73bbd3261f1691725428b5c14c59d16fa12"
+    },
+    {
+      "path": ".circleci/config.yml",
+      "type": "blob",
+      "sha": "3d0ff7f60127d8e5a8b33e90124c89a772392f6f",
+      "size": 1372
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "603b14077394cd2294ac6922fe619669630ef3ab",
+      "size": 208
+    },
+    {
+      "path": ".idea",
+      "type": "tree",
+      "sha": "8522e289bac1cf6fdb7dcc6824ff540e37b2cc2b"
+    },
+    {
+      "path": ".idea/codeStyles",
+      "type": "tree",
+      "sha": "5d10cd0ea01ebea5e86bdd4ca03fa47c30503008"
+    },
+    {
+      "path": ".idea/codeStyles/Project.xml",
+      "type": "blob",
+      "sha": "88ea3aa1e593800a41855fcc6e3cfbff8e41e169",
+      "size": 3567
+    },
+    {
+      "path": ".idea/codeStyles/codeStyleConfig.xml",
+      "type": "blob",
+      "sha": "79ee123c2b23e069e35ed634d687e17f731cc702",
+      "size": 142
+    },
+    {
+      "path": ".idea/gradle.xml",
+      "type": "blob",
+      "sha": "2638515a97a291be3d19dbb0cf86b737ea667825",
+      "size": 734
+    },
+    {
+      "path": ".idea/markdown-navigator.xml",
+      "type": "blob",
+      "sha": "453d8ae16d6faa3307a079b41332b5d1b326b7c7",
+      "size": 6825
+    },
+    {
+      "path": ".idea/misc.xml",
+      "type": "blob",
+      "sha": "1da5743856522357d58f085c64d37cf86217429b",
+      "size": 2413
+    },
+    {
+      "path": ".idea/runConfigurations.xml",
+      "type": "blob",
+      "sha": "7f68460d8b38ac04e3a3224d7c79ef719b1991a9",
+      "size": 564
+    },
+    {
+      "path": ".idea/vcs.xml",
+      "type": "blob",
+      "sha": "35eb1ddfbbc029bcab630581847471d7f238ec53",
+      "size": 167
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "1bad10275c58a49196c7e8fade138179a57ff740",
+      "size": 4576
+    },
+    {
+      "path": "app",
+      "type": "tree",
+      "sha": "a6e60195a20abc120bdc563b063b641aa9f0c4e1"
+    },
+    {
+      "path": "app/.gitignore",
+      "type": "blob",
+      "sha": "c591fdeb454c166d7e86d3512b2c39c1fa26336f",
+      "size": 11
+    },
+    {
+      "path": "app/CMakeLists.txt",
+      "type": "blob",
+      "sha": "b205621d249a2776a4e07b4e3adec22325b4ad50",
+      "size": 1604
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "type": "blob",
+      "sha": "951ad0d22422b020a2f2dac6ebb8c63bc5f5de17",
+      "size": 5582
+    },
+    {
+      "path": "app/lint.xml",
+      "type": "blob",
+      "sha": "692d57041a6892ec5f930012e330f742dd6eaf0f",
+      "size": 721
+    },
+    {
+      "path": "app/proguard-rules.pro",
+      "type": "blob",
+      "sha": "2f9dc5a47edc8241c18c1374b3f1fcf6396a829d",
+      "size": 755
+    },
+    {
+      "path": "app/src",
+      "type": "tree",
+      "sha": "b2594edf52bd44da40ded742e78036219f3921d8"
+    },
+    {
+      "path": "app/src/main",
+      "type": "tree",
+      "sha": "94022bea423201b84e7fee906a4103a73563226e"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "c68d7caf26a9238bfa3397f90e46914cf0733d27",
+      "size": 1276
+    },
+    {
+      "path": "app/src/main/cpp",
+      "type": "tree",
+      "sha": "f1eac73434cbd9b800e9e35ceabdca55dd70e36d"
+    },
+    {
+      "path": "app/src/main/cpp/native-lib.cpp",
+      "type": "blob",
+      "sha": "b27092e4197c2345288276ba2c4af0e7801c2f93",
+      "size": 256
+    },
+    {
+      "path": "app/src/main/ic_launcher-web.png",
+      "type": "blob",
+      "sha": "d4c567437177316bad190fbc7e0da70345318071",
+      "size": 27361
+    },
+    {
+      "path": "app/src/main/java",
+      "type": "tree",
+      "sha": "80b8754c85b1ab6dd7243b5a1f5af8d134047fcd"
+    },
+    {
+      "path": "app/src/main/java/com",
+      "type": "tree",
+      "sha": "8f3aba585ce200795e28a933aedacb8f717fa923"
+    },
+    {
+      "path": "app/src/main/java/com/kpit",
+      "type": "tree",
+      "sha": "714c9a312c04659b2deb42ace253314afa4b2577"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking",
+      "type": "tree",
+      "sha": "f4aa6185efa4c204c3e604bee253be7aa6fec2f1"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/HikingApp.kt",
+      "type": "blob",
+      "sha": "ece6bd3e7fad71d217b6843b5bc9ddcc279ac44c",
+      "size": 477
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/base",
+      "type": "tree",
+      "sha": "69f5ea6ffb1fb298ecf6a7eebb51b86bed07da5c"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/base/BaseActivity.kt",
+      "type": "blob",
+      "sha": "e621416f02b69ab691c9f6ddbcac26f8b06da66e",
+      "size": 1019
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/base/BaseApplication.kt",
+      "type": "blob",
+      "sha": "af95ff0d04c5d65174734e9b4470fba3e210085f",
+      "size": 1485
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/base/BaseView.kt",
+      "type": "blob",
+      "sha": "a66ccaec170e8584e07a455e0eeb695b7f88d408",
+      "size": 78
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/base/BaseViewModel.kt",
+      "type": "blob",
+      "sha": "d5264ebc65262fa5562f8b28043edde221d32358",
+      "size": 331
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/base/LocationProvider.kt",
+      "type": "blob",
+      "sha": "7064ad159cffed2eb1d430d33623f390b45331ae",
+      "size": 197
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/base/PermissionActivity.kt",
+      "type": "blob",
+      "sha": "f091c8b2f55b0c600a623390e45e0e40bd2e9381",
+      "size": 3468
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/data",
+      "type": "tree",
+      "sha": "8bb181697c31b0214eb7bd4e70d03b661bda4eff"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/data/Resource.kt",
+      "type": "blob",
+      "sha": "0443a3a547f459c552fcbd66650a3bcaa78f90e6",
+      "size": 950
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di",
+      "type": "tree",
+      "sha": "52f2b57d5a142109728b172e64b728e4c8ac3406"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/component",
+      "type": "tree",
+      "sha": "90768fbb315c40ebae00f2b8e4e36994ec959d34"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/component/AppComponent.kt",
+      "type": "blob",
+      "sha": "72d1b36fb19024ec829cec0166cb4f1c727f6e83",
+      "size": 1094
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/module",
+      "type": "tree",
+      "sha": "76fbb243051d54bef3aba2aac7122345cacfa142"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/module/ActivityBuilder.kt",
+      "type": "blob",
+      "sha": "8db9851302dab1bad558b64d21df3b8f0779a429",
+      "size": 631
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/module/AppModule.kt",
+      "type": "blob",
+      "sha": "fd339f24ec2bf7c473b1921beb919f97d9af9d41",
+      "size": 2229
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/module/ContextModule.kt",
+      "type": "blob",
+      "sha": "cd555c48f7c45465d7249d4d2cca4cd702711c00",
+      "size": 319
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/module/MapboxModule.kt",
+      "type": "blob",
+      "sha": "6ee505c97ef6f2843215a70d86033d0fe8dc0c94",
+      "size": 1646
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/scope",
+      "type": "tree",
+      "sha": "d99eaed04275a5573cc709cf948ea87b3f9ffc5f"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/di/scope/ActivityScope.kt",
+      "type": "blob",
+      "sha": "5dee7b8dbb4396c6a20036814474c4c23f678c02",
+      "size": 196
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui",
+      "type": "tree",
+      "sha": "ce02c8a9bec5aa3408e8ac85fad3a97adeac1445"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/map",
+      "type": "tree",
+      "sha": "2eed57a0a78b931b42e1e2b56a00fc50fc79b0cb"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/map/MapActivity.kt",
+      "type": "blob",
+      "sha": "30095be8b1e90f7f4da8bfd3d56a730ffa03afd3",
+      "size": 5562
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/map/MapActivityModule.kt",
+      "type": "blob",
+      "sha": "23bf74405bebd0b77d63d33c42787a9eacfb2dec",
+      "size": 865
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/map/MapProvider.kt",
+      "type": "blob",
+      "sha": "f215e4c6ce387b91fe6fdb6177f25bae13de2c4a",
+      "size": 137
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/map/MapViewModel.kt",
+      "type": "blob",
+      "sha": "435d727256575a49b68ba2ad8fb5f0dcc829073d",
+      "size": 3835
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/map/MapViewModelModule.kt",
+      "type": "blob",
+      "sha": "9e17a2bb69a67ce359950783e50c6f2d83df3bfc",
+      "size": 392
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/splash",
+      "type": "tree",
+      "sha": "dce169bca2cfc1fc9f8e8159fcab52374fbf9061"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/splash/SplashActivity.kt",
+      "type": "blob",
+      "sha": "1ce9a4cc8ee346c9a7b7b4905bdf949d163dd710",
+      "size": 865
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/splash/SplashViewModel.kt",
+      "type": "blob",
+      "sha": "e07149ea35c63abe81f50cef31a0eba22091aa67",
+      "size": 1225
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/ui/splash/SplashViewModelModule.kt",
+      "type": "blob",
+      "sha": "347f9527a79733dad6cc441fb063cb64002efdd5",
+      "size": 410
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util",
+      "type": "tree",
+      "sha": "e0209ef69cc209857100484661844982dd212e56"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/config",
+      "type": "tree",
+      "sha": "10ce32d7c67f12c1bc028d57978bdfb05df55d75"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/config/Keys.kt",
+      "type": "blob",
+      "sha": "081996247b0e6cb57f3e88d4ef85da1b1cbb30c2",
+      "size": 203
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/config/OsUtil.kt",
+      "type": "blob",
+      "sha": "3ff64392c53ff02e789edd23b587bb4e5b2a7a89",
+      "size": 193
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor",
+      "type": "tree",
+      "sha": "dfde618f827bc2ba07c549fee4dd54f15de260cf"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor/ComputationThread.kt",
+      "type": "blob",
+      "sha": "4fe54c27a0651cc6b4e62882c7e472e63c698ebf",
+      "size": 137
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor/ExecutionThread.kt",
+      "type": "blob",
+      "sha": "cc1823cbc9f5b0901f8e53ea77a688ab1fddea79",
+      "size": 135
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor/Executors.kt",
+      "type": "blob",
+      "sha": "f61c44f15ce0ff62ec024fdc1bb5867e710da73b",
+      "size": 368
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor/HikingComputationThread.kt",
+      "type": "blob",
+      "sha": "95d21632ac3a4dfa0742cecfbd9d681d36fd7c9c",
+      "size": 300
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor/HikingExecutionThread.kt",
+      "type": "blob",
+      "sha": "cdbafa339661ec1c897dca7d08c19f8b23a50cdf",
+      "size": 287
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor/HikingPostExecutionThread.kt",
+      "type": "blob",
+      "sha": "0506719890ebd39308de4bef76007d9fa963a53e",
+      "size": 325
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/executor/PostExecutionThread.kt",
+      "type": "blob",
+      "sha": "ecfc05ddc7b534e63437f4767248d383074f8de4",
+      "size": 139
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext",
+      "type": "tree",
+      "sha": "ff0237a71dbb61d115eaf7406890435415974a29"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/Activity.kt",
+      "type": "blob",
+      "sha": "90f9769939f580b0997df5b23eb54112370fe16f",
+      "size": 872
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/Context.kt",
+      "type": "blob",
+      "sha": "287ccded02f2bf39a59d919458191d863adb02f4",
+      "size": 378
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/Exception.kt",
+      "type": "blob",
+      "sha": "6e782a56511f1d33a812a3eeea60ba82c43b29cf",
+      "size": 402
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/LiveData.kt",
+      "type": "blob",
+      "sha": "ef9e30999fa79edc1f2a0e591d98c3e9ec782536",
+      "size": 384
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/Location.kt",
+      "type": "blob",
+      "sha": "7dc3d1a51adba1eba41e3137c78929a84e565df5",
+      "size": 273
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/Mapbox.kt",
+      "type": "blob",
+      "sha": "c700eefa3143f1873816a3ddf28e498b885ac0ad",
+      "size": 2828
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/SafeLet.kt",
+      "type": "blob",
+      "sha": "0aefca6339b7467d47e3204472185cd58a8fcb2f",
+      "size": 196
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/TypedArray.kt",
+      "type": "blob",
+      "sha": "16cb167fc74018db3ed7ff323329ba85aeada648",
+      "size": 198
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/View.kt",
+      "type": "blob",
+      "sha": "9f815ddc2c6805601df4ad7f14064d84c6aeb64d",
+      "size": 811
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/ext/ViewGroup.kt",
+      "type": "blob",
+      "sha": "d8188dddf2eeb86c7a860e566c1ed98ea530beb5",
+      "size": 326
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location",
+      "type": "tree",
+      "sha": "c3b4cda6ca51f4bf958338f15c52511a3ef1a60b"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location/LocationEngineLiveData.kt",
+      "type": "blob",
+      "sha": "5303e3905afbef9ad26fd97b20e247863c99600d",
+      "size": 3207
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location/MapLifecycleCallback.kt",
+      "type": "blob",
+      "sha": "246029e695d24070750cdecd8db89361d544aa70",
+      "size": 1470
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location/NavigationLauncherHandler.kt",
+      "type": "blob",
+      "sha": "150496080fbd65fc5b8990fe6276ecf3024daf62",
+      "size": 865
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location/NavigationLauncherProvider.kt",
+      "type": "blob",
+      "sha": "95e46a81b85d18dd6dcd17b1867faa653df89b27",
+      "size": 204
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location/NavigationRouteBuilder.kt",
+      "type": "blob",
+      "sha": "fb7d94b4d3e8a75556a6d3766a4aac5020d98be7",
+      "size": 632
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location/NavigationRouteProvider.kt",
+      "type": "blob",
+      "sha": "fc82d9d46147d7875033d4a63e50387b15d33bf2",
+      "size": 271
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/location/PermissionStateObserver.kt",
+      "type": "blob",
+      "sha": "e0766a227d79e1bd87baf7659f1fd9c0aec5da2e",
+      "size": 997
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/map",
+      "type": "tree",
+      "sha": "e42707b3c6752492c6d2c77801ea67c6a097459d"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/map/MarkerProvider.kt",
+      "type": "blob",
+      "sha": "ecdb619fae122856997cfc9ca3f3786e05bacdd3",
+      "size": 161
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/map/MarkerUtil.kt",
+      "type": "blob",
+      "sha": "8b4ced1f77c439780a8dc39008f5161fa980fbfe",
+      "size": 1537
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/permission",
+      "type": "tree",
+      "sha": "1cf4ec86c1dc78771f5526846d3c2924cad6ce7c"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/permission/AbstractPermissionDispatcher.kt",
+      "type": "blob",
+      "sha": "aa39afa78937c62aaedd56abcf16f5b14cc8bc5e",
+      "size": 3271
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/permission/LocationPermissionDispatcher.kt",
+      "type": "blob",
+      "sha": "e9751f8d0b466ada0c41a1a72af3370be34fd39b",
+      "size": 892
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/permission/PermissionDispatcher.kt",
+      "type": "blob",
+      "sha": "f0a19d2a4386a3b46c8ef27ade57aaf5d96f8dd8",
+      "size": 467
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/permission/PermissionResultProvider.kt",
+      "type": "blob",
+      "sha": "d38739dfd964bf284ba341de741b2442f898f791",
+      "size": 468
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/provider",
+      "type": "tree",
+      "sha": "62c40ae6173f9ea5f98cc287a2669e677c42bf75"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/provider/DimenProvider.kt",
+      "type": "blob",
+      "sha": "8439e564d366c0a7c92a111a2243ca859111be59",
+      "size": 223
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/provider/HikingDimenProvider.kt",
+      "type": "blob",
+      "sha": "8a4a745ac5e6abf5363d43c621eb449adbed059a",
+      "size": 707
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/widget",
+      "type": "tree",
+      "sha": "31e38023b4b55aba7282aae89dd67277cba68522"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/util/widget/FadingSnackbar.kt",
+      "type": "blob",
+      "sha": "5658d6cc9d789ba9be56d69bfbed5cfbc815b1f8",
+      "size": 2062
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/vm",
+      "type": "tree",
+      "sha": "fe02c29e961e2669bba7989f2d872257de8f815f"
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/vm/ActionLiveEvent.kt",
+      "type": "blob",
+      "sha": "7b2af490bef8a49b25a1d47248edba8a94f93ad1",
+      "size": 185
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/vm/HikingViewModelFactory.kt",
+      "type": "blob",
+      "sha": "1f8e90f6cb0d3cf2633e9a5489d086949e393e17",
+      "size": 1033
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/vm/SingleLiveEvent.kt",
+      "type": "blob",
+      "sha": "a99a437cbd89c9af28f7fa0d747b27e8523a6517",
+      "size": 716
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/vm/ViewModelKey.kt",
+      "type": "blob",
+      "sha": "0b41ea76db344f63214730124a7f1e44a4ad302c",
+      "size": 470
+    },
+    {
+      "path": "app/src/main/java/com/kpit/scenichiking/vm/ViewModelModule.kt",
+      "type": "blob",
+      "sha": "8bfe1961d498498d0b4906d3306cf1d8bc146985",
+      "size": 504
+    },
+    {
+      "path": "app/src/main/res",
+      "type": "tree",
+      "sha": "383223dcce4b0f0828bde555b1f3895ae376ff1c"
+    },
+    {
+      "path": "app/src/main/res/drawable",
+      "type": "tree",
+      "sha": "0b059ec204ea0f8e07e6eab0dde2bc917968b3a6"
+    },
+    {
+      "path": "app/src/main/res/drawable/fading_snackbar_background.xml",
+      "type": "blob",
+      "sha": "190e58e8296bfff11817b6bbc5e0d27add969bbf",
+      "size": 827
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_my_location.xml",
+      "type": "blob",
+      "sha": "c5f78a9f05b0859cc761b705fadeefa0776818e0",
+      "size": 597
+    },
+    {
+      "path": "app/src/main/res/font",
+      "type": "tree",
+      "sha": "02e13280d6acf745017179e949f69ed181aac34c"
+    },
+    {
+      "path": "app/src/main/res/font/google_sans.ttf",
+      "type": "blob",
+      "sha": "ab605f9e2e3c347708a810435ba3a7debc52e1df",
+      "size": 119984
+    },
+    {
+      "path": "app/src/main/res/layout",
+      "type": "tree",
+      "sha": "7d92ee9069f1f3deb047cd2f007dd46d32ff2d89"
+    },
+    {
+      "path": "app/src/main/res/layout/activity_map.xml",
+      "type": "blob",
+      "sha": "b205588573b66aa23fc3592b7d9598f9688dbf2e",
+      "size": 3460
+    },
+    {
+      "path": "app/src/main/res/layout/activity_splash.xml",
+      "type": "blob",
+      "sha": "a89d5777544dfee01c9dd2cad7baf8caa7ace1aa",
+      "size": 1465
+    },
+    {
+      "path": "app/src/main/res/layout/fading_snackbar_layout.xml",
+      "type": "blob",
+      "sha": "648cc2a9792413baa510d9fe180b8856a022f6ac",
+      "size": 2678
+    },
+    {
+      "path": "app/src/main/res/layout/toolbar_default.xml",
+      "type": "blob",
+      "sha": "fe067c61a6cf15697a3ef79b2b20e446a617e986",
+      "size": 534
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26",
+      "type": "tree",
+      "sha": "602bdf4f2112ad81fdf97f4847b0284a9fa3a723"
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "type": "blob",
+      "sha": "036d09bc5fd523323794379703c4a111d1e28a04",
+      "size": 265
+    },
+    {
+      "path": "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "type": "blob",
+      "sha": "036d09bc5fd523323794379703c4a111d1e28a04",
+      "size": 265
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi",
+      "type": "tree",
+      "sha": "f7dd117f646a81a1a72703bd18bd7c501e276e1a"
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "4ef5795f30deb86e8034898605f04adb94e0b2dd",
+      "size": 2646
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "type": "blob",
+      "sha": "38817457b26231b04ae32573e45b47d6239c5a86",
+      "size": 3675
+    },
+    {
+      "path": "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "type": "blob",
+      "sha": "be4ee13c13a585289fb12ec5dbd49a6d1b03a6a0",
+      "size": 4733
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi",
+      "type": "tree",
+      "sha": "e54f1fa3dc4555b7d4795cb9ffc7e0f8e2057e7f"
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "de340c39c11388bdbc3ccadcce765d1f2def4769",
+      "size": 1740
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "type": "blob",
+      "sha": "48e0f88c06276814e18a2410de3b2ffe0fb0a36e",
+      "size": 2303
+    },
+    {
+      "path": "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "type": "blob",
+      "sha": "7f2135aa6751adcd1c120206497f034710a7767f",
+      "size": 2910
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi",
+      "type": "tree",
+      "sha": "8eeaf0cee12576c277e8f9cb1ea4679bb6b9e7dd"
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "8b9d33c9a33096a8aa6efef0974d35eef701285f",
+      "size": 3682
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "type": "blob",
+      "sha": "202586a049371c28c886aeb276786aa8dfe04822",
+      "size": 4985
+    },
+    {
+      "path": "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "type": "blob",
+      "sha": "1642a599a473e8eb89b469e4af524749b519b1d2",
+      "size": 6763
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi",
+      "type": "tree",
+      "sha": "080f171f01328e4a2c1e3394abbdf751c7428697"
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "5faf2b387f78458fd65492a9ee5b54baf74e5174",
+      "size": 5721
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "type": "blob",
+      "sha": "885121121c1a8d2693a8f116b7cfa84c49420a2e",
+      "size": 8088
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "type": "blob",
+      "sha": "e4f6bdb4f2c50659fcabecc11a5a3a7b3ef83fb1",
+      "size": 10540
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi",
+      "type": "tree",
+      "sha": "d5ca43d2db571a93c13ea33ecba7d766831e2ce9"
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "6e3c4628ae033dda0a73581c7a6b6f6c9f0826b4",
+      "size": 7953
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "type": "blob",
+      "sha": "cae0041c856e2e30480363066f1fc9ed9f7a92c8",
+      "size": 11917
+    },
+    {
+      "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "type": "blob",
+      "sha": "8c5f0fd80f7b91a93bd255bfbc5af6c5e9ba12aa",
+      "size": 15071
+    },
+    {
+      "path": "app/src/main/res/raw",
+      "type": "tree",
+      "sha": "5138fdaa5995efe0d6937aaa8db0523ebd7af477"
+    },
+    {
+      "path": "app/src/main/res/raw/hiking.json",
+      "type": "blob",
+      "sha": "5485e74b1243fc7696e801fa0ffab80d98fdd5e6",
+      "size": 21277
+    },
+    {
+      "path": "app/src/main/res/values",
+      "type": "tree",
+      "sha": "7b08bc0f5ac16ced37b11304541ecd14504e183e"
+    },
+    {
+      "path": "app/src/main/res/values/attrs.xml",
+      "type": "blob",
+      "sha": "7778d39673aae5e3dadb1e5614463f1e9e7596a2",
+      "size": 271
+    },
+    {
+      "path": "app/src/main/res/values/colors.xml",
+      "type": "blob",
+      "sha": "c70f75d8dabcceaa6239d55eb2863f947ba69ca0",
+      "size": 307
+    },
+    {
+      "path": "app/src/main/res/values/dimens.xml",
+      "type": "blob",
+      "sha": "19192aa6401b81dfc7795fd90e9328092dbe55b5",
+      "size": 565
+    },
+    {
+      "path": "app/src/main/res/values/ic_launcher_background.xml",
+      "type": "blob",
+      "sha": "c5d5899fdf0a1b144bf341b29e0c66ba50bbcedd",
+      "size": 120
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "type": "blob",
+      "sha": "5554a6007e856709623723a056743131a57249cc",
+      "size": 400
+    },
+    {
+      "path": "app/src/main/res/values/styles.xml",
+      "type": "blob",
+      "sha": "40b22a905db96743ea19e5c80db955769bf90197",
+      "size": 1974
+    },
+    {
+      "path": "app/src/test",
+      "type": "tree",
+      "sha": "dfc18aa4314a327c56dd3f97332ea97acc03fd11"
+    },
+    {
+      "path": "app/src/test/java",
+      "type": "tree",
+      "sha": "0efb4440410ca14293968b3481a5eb897126fab8"
+    },
+    {
+      "path": "app/src/test/java/com",
+      "type": "tree",
+      "sha": "4bf3fe8b0daa64e5c9e9890e12a6a1683eb2157a"
+    },
+    {
+      "path": "app/src/test/java/com/kpit",
+      "type": "tree",
+      "sha": "74cae546a435fdc5d7f3039a28af492d2ff389b2"
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking",
+      "type": "tree",
+      "sha": "9cef044803ea71f877acb42c55cd25a6d3e5dc15"
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking/ExtensionTests.kt",
+      "type": "blob",
+      "sha": "9dd1a71511b04818d70a77a6c80fcf752bb84115",
+      "size": 846
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking/LocationEngineLiveDataTest.kt",
+      "type": "blob",
+      "sha": "dab216cbdcf506c66e7b04c46f49cd2c71f3b09b",
+      "size": 3058
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking/MapViewModelTest.kt",
+      "type": "blob",
+      "sha": "9da5d30863db1c018dde89a2c316e7b36f06fcaf",
+      "size": 3325
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking/util",
+      "type": "tree",
+      "sha": "3a77d4528b98803320089817ba6a944ce171c2ab"
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking/util/LiveData.kt",
+      "type": "blob",
+      "sha": "fc5dffd3f6e42077bc14611d9179a7f146c916ee",
+      "size": 232
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking/util/OneTimeObserver.kt",
+      "type": "blob",
+      "sha": "23015cdf2564d160a8ec509f02eae33ddc26f2e3",
+      "size": 606
+    },
+    {
+      "path": "app/src/test/java/com/kpit/scenichiking/util/TestUtils.kt",
+      "type": "blob",
+      "sha": "d9ba0b86f5fd42108063d59dc18c63205faaed1c",
+      "size": 640
+    },
+    {
+      "path": "app/src/test/resources",
+      "type": "tree",
+      "sha": "37468fa8eff494503eb7b6d8d06503b34b850d14"
+    },
+    {
+      "path": "app/src/test/resources/mockito-extensions",
+      "type": "tree",
+      "sha": "75b961f204e341fa5456fababd86fde9b238e402"
+    },
+    {
+      "path": "app/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker",
+      "type": "blob",
+      "sha": "ca6ee9cea8ec189a088d50559325d4e84ff8ad09",
+      "size": 17
+    },
+    {
+      "path": "art",
+      "type": "tree",
+      "sha": "d052b2189773cf9e08f1a530b562f238f9bdd2ea"
+    },
+    {
+      "path": "art/1.png",
+      "type": "blob",
+      "sha": "668ce9d791fd500a0b5015702ea347942bc74a0d",
+      "size": 72709
+    },
+    {
+      "path": "art/2.png",
+      "type": "blob",
+      "sha": "de41717d418cb73b929bb685e4b36256dfc97b9b",
+      "size": 334157
+    },
+    {
+      "path": "art/3.png",
+      "type": "blob",
+      "sha": "0a1ae6d9656ae93061aa5f8826215107a09ae329",
+      "size": 266503
+    },
+    {
+      "path": "art/4.png",
+      "type": "blob",
+      "sha": "566689e8d1f16f2c7955fda7c31ab2473ad04a42",
+      "size": 340550
+    },
+    {
+      "path": "build.gradle.kts",
+      "type": "blob",
+      "sha": "b0e4225f36e8da674f4361bd1c93604d86298618",
+      "size": 2877
+    },
+    {
+      "path": "buildSrc",
+      "type": "tree",
+      "sha": "0df05e7018ee48aeb32c1f52ba3903afb98f75a6"
+    },
+    {
+      "path": "buildSrc/.gitignore",
+      "type": "blob",
+      "sha": "7a6cde1ff41777497d2bba177b8e44ff960b62d9",
+      "size": 14
+    },
+    {
+      "path": "buildSrc/build.gradle.kts",
+      "type": "blob",
+      "sha": "3457e2c269d7905a0e54dffa7c5d82a06e438cab",
+      "size": 124
+    },
+    {
+      "path": "buildSrc/settings.gradle.kts",
+      "type": "blob",
+      "sha": "e89c38a7a07c470742d413651e5f53a7ad0a9304",
+      "size": 9
+    },
+    {
+      "path": "buildSrc/src",
+      "type": "tree",
+      "sha": "b6c1bf30025c2b2b5e90b02da99afd57bb67f681"
+    },
+    {
+      "path": "buildSrc/src/main",
+      "type": "tree",
+      "sha": "f0c0f8eaa70947f362c43e2a161616d37ad2dfe9"
+    },
+    {
+      "path": "buildSrc/src/main/kotlin",
+      "type": "tree",
+      "sha": "e463edac8d80822fcedb31c1b544ee975cc0d7db"
+    },
+    {
+      "path": "buildSrc/src/main/kotlin/Classpaths.kt",
+      "type": "blob",
+      "sha": "056e3443cf49fdec10d3dea93e19a016a84feed8",
+      "size": 221
+    },
+    {
+      "path": "buildSrc/src/main/kotlin/Config.kt",
+      "type": "blob",
+      "sha": "f0d50ac29a8fc94492953c1e44e09d3b45c5ab74",
+      "size": 62
+    },
+    {
+      "path": "buildSrc/src/main/kotlin/Dependencies.kt",
+      "type": "blob",
+      "sha": "eeb2cf35c8adee029e53ba03d15f3f4875d5d736",
+      "size": 3566
+    },
+    {
+      "path": "buildSrc/src/main/kotlin/Modules.kt",
+      "type": "blob",
+      "sha": "5406f2c6cc865711ea5bbadb42f6bd9d44a188fc",
+      "size": 46
+    },
+    {
+      "path": "buildSrc/src/main/kotlin/Plugins.kt",
+      "type": "blob",
+      "sha": "e14301f07fc505eb5c5a9059062a284d2c947c88",
+      "size": 267
+    },
+    {
+      "path": "buildSrc/src/main/kotlin/Versions.kt",
+      "type": "blob",
+      "sha": "b065bee4a60ef1141163b2a0b268a85640f39ee3",
+      "size": 1399
+    },
+    {
+      "path": "default-detekt-config.yml",
+      "type": "blob",
+      "sha": "081c14a335c609483514d12ae59e0c16444e8bdf",
+      "size": 13612
+    },
+    {
+      "path": "gradle.properties",
+      "type": "blob",
+      "sha": "ceb61b57e56342e3c08e763c5c06171c1c0f2d3b",
+      "size": 1519
+    },
+    {
+      "path": "gradle",
+      "type": "tree",
+      "sha": "4f434b9a85c8ff20da5d933375f5ae316d749863"
+    },
+    {
+      "path": "gradle/wrapper",
+      "type": "tree",
+      "sha": "3a15364c49cdb9fa160cd974c650a88b9a6c2a05"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "f6b961fd5a86aa5fbfe90f707c3138408be7c718",
+      "size": 54329
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "e31572a7160ffbc07449d8630b27b58d40637c77",
+      "size": 232
+    },
+    {
+      "path": "gradlew",
+      "type": "blob",
+      "sha": "cccdd3d517fc5249beaefa600691cf150f2fa3e6",
+      "size": 5296
+    },
+    {
+      "path": "gradlew.bat",
+      "type": "blob",
+      "sha": "f9553162f122c71b34635112e717c3e733b5b212",
+      "size": 2176
+    },
+    {
+      "path": "ktlint.gradle.kts",
+      "type": "blob",
+      "sha": "edd33eae68b738ca6bd18ae5b9562704ab0199cf",
+      "size": 798
+    },
+    {
+      "path": "renovate.json",
+      "type": "blob",
+      "sha": "94be8459d7c924ad6f9705bd17d0badf59b0245e",
+      "size": 302
+    },
+    {
+      "path": "settings.gradle.kts",
+      "type": "blob",
+      "sha": "67a465079faeefda8d60ed2e1257a3400d59fffe",
+      "size": 50
+    },
+    {
+      "path": "versions.gradle.kts",
+      "type": "blob",
+      "sha": "adf17cf8e2d6e34bd7842833664580b668a20151",
+      "size": 116
+    }
+  ]
+}

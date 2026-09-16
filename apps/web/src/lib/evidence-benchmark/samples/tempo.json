@@ -1,0 +1,1144 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/KalGookSoo/tempo",
+  "commitSha": "71b06c438b593a94d689bfb6b6cc9762752f89c0",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".github/CODE_OF_CONDUCT.md",
+      "type": "blob",
+      "sha": "9b533cfd8675eaf0c1400e37b405f7f64ef45a76",
+      "size": 6029
+    },
+    {
+      "path": ".github/CONTRIBUTING.md",
+      "type": "blob",
+      "sha": "6ffaeccb25b46084074d4210f707b8476c444a54",
+      "size": 5810
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "type": "blob",
+      "sha": "d647a44abccde3c4aacb568c7c356316d332fdba",
+      "size": 4131
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "type": "blob",
+      "sha": "56d7f2ecf893e8eb0813fdbbab80ce9dbb298aeb",
+      "size": 202
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "type": "blob",
+      "sha": "cca3740da9ff0a5ca9cacdd89b50bbda10aa6222",
+      "size": 3387
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/general.yml",
+      "type": "blob",
+      "sha": "d42ba4f07157a31986f39b7a8d06cc3f3fa9df7f",
+      "size": 1804
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "type": "blob",
+      "sha": "db51bd24f08179e1637f0b9d50b0455b7d66c213",
+      "size": 366
+    },
+    {
+      "path": ".github/RELEASE_TEMPLATE.md",
+      "type": "blob",
+      "sha": "2d128586668b32459877cff7a96e3a11fc000aa8",
+      "size": 1968
+    },
+    {
+      "path": ".github/exportOptions.plist",
+      "type": "blob",
+      "sha": "ac840075550229dab7e3e7823b0add1affe50712",
+      "size": 417
+    },
+    {
+      "path": ".github/release.yml",
+      "type": "blob",
+      "sha": "d48f5d5bf1ac9cf64cf3c12ede7cc9565a61c258",
+      "size": 631
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "type": "blob",
+      "sha": "54328436d966721f4c8abc81dc240788761e4954",
+      "size": 3597
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "type": "blob",
+      "sha": "6a562892c8bfa6e7e89bb460291948f1d59f880b",
+      "size": 2255
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "0e3d92e0d33a24f33988d8cd9f597c6a7c5cd760",
+      "size": 745
+    },
+    {
+      "path": ".swiftformat",
+      "type": "blob",
+      "sha": "f98451f919c38ccb80756fbff825be29726efb92",
+      "size": 30
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "size": 11357
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "0835b052d50247da8e7039a4bdcae0e25bfd6a34",
+      "size": 6503
+    },
+    {
+      "path": "docs/app-store-metadata.md",
+      "type": "blob",
+      "sha": "79e342abe2bfe99b27d8424dc4658751b3252f4e",
+      "size": 5095
+    },
+    {
+      "path": "docs/local-persistence-strategy.md",
+      "type": "blob",
+      "sha": "af58a395c6bbcd4540f13c3a55830c04a9091788",
+      "size": 14051
+    },
+    {
+      "path": "docs/native-style-guide.md",
+      "type": "blob",
+      "sha": "d02872bde905ee57f2d7affae93429dda91bdc5a",
+      "size": 10435
+    },
+    {
+      "path": "docs/navigation-structure.md",
+      "type": "blob",
+      "sha": "09a493ddf220bfbd32936d76047beeacf8289d1b",
+      "size": 9096
+    },
+    {
+      "path": "docs/privacy-policy.md",
+      "type": "blob",
+      "sha": "1dbde65317a831e972ff1bd07723d35bfa6e1d48",
+      "size": 2560
+    },
+    {
+      "path": "docs/screenshots/README.md",
+      "type": "blob",
+      "sha": "825981c6a9fc64e037077e5f95d5a915ef73b19c",
+      "size": 1704
+    },
+    {
+      "path": "docs/screenshots/cue-settings.png",
+      "type": "blob",
+      "sha": "80cbf59fbe9ddaecb67febda671aa88f4332d524",
+      "size": 214003
+    },
+    {
+      "path": "docs/screenshots/interval-detail.png",
+      "type": "blob",
+      "sha": "4eec46f50a3593e280ea4030f8f5f4a8fe230449",
+      "size": 152488
+    },
+    {
+      "path": "docs/screenshots/interval-edit.png",
+      "type": "blob",
+      "sha": "7a33e61c34045274f40f145887ed325a37dacbc0",
+      "size": 176087
+    },
+    {
+      "path": "docs/screenshots/interval-new.png",
+      "type": "blob",
+      "sha": "150f2c581decbee13d652d184de7a738fde94577",
+      "size": 156655
+    },
+    {
+      "path": "docs/screenshots/interval-programs.png",
+      "type": "blob",
+      "sha": "6ae3b888fef6310a77e35ff5aea9732832cadc1d",
+      "size": 114489
+    },
+    {
+      "path": "docs/screenshots/interval-run-complete.png",
+      "type": "blob",
+      "sha": "a84b0e1c833dcc4ea995d2c2babeeb17b8949709",
+      "size": 268275
+    },
+    {
+      "path": "docs/screenshots/interval-run-prepare.png",
+      "type": "blob",
+      "sha": "328afba3586d86c3400d39e8cb2a52fd4d46230c",
+      "size": 253280
+    },
+    {
+      "path": "docs/screenshots/interval-run-rest.png",
+      "type": "blob",
+      "sha": "fc25e8930d78cd72068bd268a3f3bc3f1e40100a",
+      "size": 269624
+    },
+    {
+      "path": "docs/screenshots/interval-run-work.png",
+      "type": "blob",
+      "sha": "7fbfe959f75aa7507f9ce25214584025834ccee1",
+      "size": 271889
+    },
+    {
+      "path": "docs/screenshots/live-activity.png",
+      "type": "blob",
+      "sha": "d498914846169960f51ec6f7769b0bee1c1a5cd5",
+      "size": 3574551
+    },
+    {
+      "path": "docs/screenshots/localization.png",
+      "type": "blob",
+      "sha": "186d0a1879d71dd49ed95ae5d09afc0ccc13e190",
+      "size": 208595
+    },
+    {
+      "path": "docs/screenshots/onboarding-presets.png",
+      "type": "blob",
+      "sha": "10e68b441108953e2418845decb2413730d2538c",
+      "size": 82949
+    },
+    {
+      "path": "docs/screenshots/onboarding-timing.png",
+      "type": "blob",
+      "sha": "8dcef5bf15d2c71e2309506721ebfba5fb7b9eb8",
+      "size": 87917
+    },
+    {
+      "path": "docs/screenshots/onboarding-voice.png",
+      "type": "blob",
+      "sha": "f05b83d62724561c84a3b24f7a98243bea0a2bf1",
+      "size": 81144
+    },
+    {
+      "path": "docs/screenshots/recording.png",
+      "type": "blob",
+      "sha": "1bc301172e8dd67c4c08195d71dcd8e3873399d0",
+      "size": 283387
+    },
+    {
+      "path": "docs/screenshots/recordings-list.png",
+      "type": "blob",
+      "sha": "0717c0ef097801c67fcb48cb213908f2bf54517c",
+      "size": 225767
+    },
+    {
+      "path": "docs/screenshots/screen-mirroring.png",
+      "type": "blob",
+      "sha": "c4a2cdad125ed4b49f4c982cd97fdaf58464a028",
+      "size": 4135531
+    },
+    {
+      "path": "docs/screenshots/settings.png",
+      "type": "blob",
+      "sha": "ea176cb05717eb8ee63d27f5e79a2fcc363cecd8",
+      "size": 188340
+    },
+    {
+      "path": "docs/screenshots/stopwatch.png",
+      "type": "blob",
+      "sha": "bf89541896c01728371c773cc0ffdae4879da14b",
+      "size": 171611
+    },
+    {
+      "path": "docs/screenshots/timer.png",
+      "type": "blob",
+      "sha": "9557555d45e6326251c1495e3f25cb9c865ba139",
+      "size": 152530
+    },
+    {
+      "path": "docs/store-screenshots/ipad-13/cue-settings.png",
+      "type": "blob",
+      "sha": "0e30c1538f1501f27e74be1f970cc542b46ff83d",
+      "size": 242350
+    },
+    {
+      "path": "docs/store-screenshots/ipad-13/interval-programs.png",
+      "type": "blob",
+      "sha": "422da7c774b14cc9b3e07dc481576f1165444fc7",
+      "size": 146942
+    },
+    {
+      "path": "docs/store-screenshots/ipad-13/interval-run.png",
+      "type": "blob",
+      "sha": "de65f5280b922de26afe51341295990815f782ee",
+      "size": 185109
+    },
+    {
+      "path": "docs/store-screenshots/ipad-13/stopwatch.png",
+      "type": "blob",
+      "sha": "52f2867ce3517da7ef853eff41a137507f40b34e",
+      "size": 155201
+    },
+    {
+      "path": "docs/store-screenshots/ipad-13/timer.png",
+      "type": "blob",
+      "sha": "4e3819e798f79dda6b657989e0a4987ff9fe7ee3",
+      "size": 162662
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.7/cue-settings.png",
+      "type": "blob",
+      "sha": "5c96b7f6a838bd8a26e951413906a51fadd6a339",
+      "size": 356005
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.7/interval-programs.png",
+      "type": "blob",
+      "sha": "21bc2c41c46a2d59532457696b1a617daf9b57c4",
+      "size": 153726
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.7/interval-run-work.png",
+      "type": "blob",
+      "sha": "ef23848ac6ce49e2213edd4894f0ec122a810ab5",
+      "size": 265413
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.7/stopwatch.png",
+      "type": "blob",
+      "sha": "8f9aeb58829e6942c8bcd906606be0a48294b4ff",
+      "size": 192439
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.7/timer.png",
+      "type": "blob",
+      "sha": "a6a74e0760dd4ab06471275967b2ca296844e996",
+      "size": 187605
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.9/cue-settings.png",
+      "type": "blob",
+      "sha": "08410eab4ddc18b4a516b9e00d85cd2d563650f0",
+      "size": 271485
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.9/interval-programs.png",
+      "type": "blob",
+      "sha": "eda2c4d5956cad0244210431385511e5ce4ec3fe",
+      "size": 135088
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.9/interval-run-work.png",
+      "type": "blob",
+      "sha": "1071f6a5a4eaa1429c5fb0a160c8027ee89dec71",
+      "size": 203430
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.9/stopwatch.png",
+      "type": "blob",
+      "sha": "7f4addec88a4d35c8c315d7783a53aa84ace1567",
+      "size": 148002
+    },
+    {
+      "path": "docs/store-screenshots/iphone-6.9/timer.png",
+      "type": "blob",
+      "sha": "f46c682314506c8fb4ad6bbd529f57a0ae43c1cb",
+      "size": 157542
+    },
+    {
+      "path": "docs/store-screenshots/watch/interval-run-work.png",
+      "type": "blob",
+      "sha": "a2be3a5e61daf39af7aa7c8e006444ca51e661ae",
+      "size": 29566
+    },
+    {
+      "path": "docs/swift-coding-conventions.md",
+      "type": "blob",
+      "sha": "3cfeefbc117c2d367268084e1fb5ed0d922039a5",
+      "size": 7823
+    },
+    {
+      "path": "docs/testing-strategy.md",
+      "type": "blob",
+      "sha": "1378cfb88b2139f4def9340f162fb91f4e1d3530",
+      "size": 5599
+    },
+    {
+      "path": "docs/timer-functional-spec.md",
+      "type": "blob",
+      "sha": "5ad07f870379e0ab5098e6e4e7e4ee287e1a67e1",
+      "size": 20372
+    },
+    {
+      "path": "docs/use-cases/README.md",
+      "type": "blob",
+      "sha": "2191c041333b3626ba7607b988f9c991709c2e55",
+      "size": 1199
+    },
+    {
+      "path": "docs/use-cases/interval-timing.md",
+      "type": "blob",
+      "sha": "b799dc0d8f199d28cd08280f3448ba88aa9840fd",
+      "size": 2622
+    },
+    {
+      "path": "docs/use-cases/mirrored-timer-display.md",
+      "type": "blob",
+      "sha": "8c3c2f61553d0268928c07e72378c34d66a78c00",
+      "size": 2698
+    },
+    {
+      "path": "docs/use-cases/notification-cues.md",
+      "type": "blob",
+      "sha": "f5e8f9fe8dfc147303107ba07e454ff464546cd0",
+      "size": 3284
+    },
+    {
+      "path": "docs/use-cases/preset-management.md",
+      "type": "blob",
+      "sha": "baefc38fe7ddf1347c1102b544dcab661dbdc38e",
+      "size": 2730
+    },
+    {
+      "path": "docs/use-cases/stopwatch.md",
+      "type": "blob",
+      "sha": "9f591852367344ef48f4587325eb0c150ddb8b31",
+      "size": 2743
+    },
+    {
+      "path": "docs/use-cases/timer.md",
+      "type": "blob",
+      "sha": "9812fd4aa5359fa2be0bf17cd4d35734a2143307",
+      "size": 5526
+    },
+    {
+      "path": "tempo/Shared/Localizable.xcstrings",
+      "type": "blob",
+      "sha": "66de0a316d678994a2670e9a3f5d5927254bc2e6",
+      "size": 37859
+    },
+    {
+      "path": "tempo/Shared/TimerActivityAttributes.swift",
+      "type": "blob",
+      "sha": "5b7ad211c720fc83f05292af1109a6b90d1f2a1c",
+      "size": 1400
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "type": "blob",
+      "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+      "size": 123
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-dark.png",
+      "type": "blob",
+      "sha": "7dc0bf6526fbafb8e2b4b046b58bbe7acd891706",
+      "size": 71750
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-tinted.png",
+      "type": "blob",
+      "sha": "6bc0a3d44c04b8c8de77f724c75c47fc884c2eb1",
+      "size": 60055
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "type": "blob",
+      "sha": "7dab2c0ef933618592c4def0a4e161cdd34baa92",
+      "size": 133230
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "cfae1687b971c554802b1de108c655448969f23c",
+      "size": 748
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/Assets.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/ContentView.swift",
+      "type": "blob",
+      "sha": "1be7112fcc49dc9b93c5adebbd17499c2fbe0449",
+      "size": 8010
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/TempoWatchApp.swift",
+      "type": "blob",
+      "sha": "acd549a662e7f71375e82c7e50503b6d3e909e7a",
+      "size": 153
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/WatchControlButton.swift",
+      "type": "blob",
+      "sha": "dac3d7dbbaf13b8d32b385a269d8359fabe79e52",
+      "size": 1631
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/WatchControlSender.swift",
+      "type": "blob",
+      "sha": "2274e027dcfd77f8ddb231b4e519072d9d33ed1f",
+      "size": 440
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/WatchCueTriggerPlayer.swift",
+      "type": "blob",
+      "sha": "9c80f2a211ad9ae1cd5b3ea1d830ba1a01737e7b",
+      "size": 849
+    },
+    {
+      "path": "tempo/TempoWatch Watch App/WatchSyncReceiver.swift",
+      "type": "blob",
+      "sha": "23a65e65d887c9c58e6343568ccfb0bec7722502",
+      "size": 2385
+    },
+    {
+      "path": "tempo/TempoWatch Watch AppTests/TempoWatch_Watch_AppTests.swift",
+      "type": "blob",
+      "sha": "059064f5d1dfd8505e31418998818a96b79de09b",
+      "size": 319
+    },
+    {
+      "path": "tempo/TempoWatch Watch AppUITests/TempoWatch_Watch_AppUITests.swift",
+      "type": "blob",
+      "sha": "50d9e271083d81b4ff12dbd582643a7a1803f9b4",
+      "size": 1316
+    },
+    {
+      "path": "tempo/TempoWatch Watch AppUITests/TempoWatch_Watch_AppUITestsLaunchTests.swift",
+      "type": "blob",
+      "sha": "921de12529ef62ec9a5b15f50a6d044443d15fd2",
+      "size": 825
+    },
+    {
+      "path": "tempo/TempoWidget-Info.plist",
+      "type": "blob",
+      "sha": "3ae3f470ad51966755710fd45c5442507a586d1d",
+      "size": 855
+    },
+    {
+      "path": "tempo/TempoWidget/TempoWidgetBundle.swift",
+      "type": "blob",
+      "sha": "85fc75ed5ab728e1f71cafcba9884e1298c18d49",
+      "size": 150
+    },
+    {
+      "path": "tempo/TempoWidget/TimerLiveActivityWidget.swift",
+      "type": "blob",
+      "sha": "e8993ea71c9b26d4da169c95cc48f363039b5e78",
+      "size": 5203
+    },
+    {
+      "path": "tempo/tempo.xcodeproj/project.pbxproj",
+      "type": "blob",
+      "sha": "a816a7642ff3acedb917c9f93039f505fa859aad",
+      "size": 44823
+    },
+    {
+      "path": "tempo/tempo.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "type": "blob",
+      "sha": "919434a6254f0e9651f402737811be6634a03e9c",
+      "size": 135
+    },
+    {
+      "path": "tempo/tempo.xcodeproj/xcshareddata/xcschemes/TempoWidget.xcscheme",
+      "type": "blob",
+      "sha": "f124fa21f00a2fedc8ac08501c9f93439404631a",
+      "size": 5139
+    },
+    {
+      "path": "tempo/tempo.xcodeproj/xcshareddata/xcschemes/tempo.xcscheme",
+      "type": "blob",
+      "sha": "d37059438102de7c419bbd138e35a7ec5e08b1aa",
+      "size": 3875
+    },
+    {
+      "path": "tempo/tempo/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "type": "blob",
+      "sha": "eb8789700816459c1e1480e0b34781d9fb78a1ca",
+      "size": 123
+    },
+    {
+      "path": "tempo/tempo/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-dark.png",
+      "type": "blob",
+      "sha": "7dc0bf6526fbafb8e2b4b046b58bbe7acd891706",
+      "size": 71750
+    },
+    {
+      "path": "tempo/tempo/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-tinted.png",
+      "type": "blob",
+      "sha": "6bc0a3d44c04b8c8de77f724c75c47fc884c2eb1",
+      "size": 60055
+    },
+    {
+      "path": "tempo/tempo/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "type": "blob",
+      "sha": "7dab2c0ef933618592c4def0a4e161cdd34baa92",
+      "size": 133230
+    },
+    {
+      "path": "tempo/tempo/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "59f3014101f53a4f05c3e68f5838ce35cde2fa06",
+      "size": 736
+    },
+    {
+      "path": "tempo/tempo/Assets.xcassets/Contents.json",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "tempo/tempo/Data/CueProfileSeeder.swift",
+      "type": "blob",
+      "sha": "39f9c61e106a6aea72c6058bd3dc29f685adf59d",
+      "size": 1516
+    },
+    {
+      "path": "tempo/tempo/Data/Migration/MigrationPlan.swift",
+      "type": "blob",
+      "sha": "0aeb62a3a021bf6248b0d8aeedf9f2f522a36dab",
+      "size": 527
+    },
+    {
+      "path": "tempo/tempo/Data/Migration/SchemaV1.swift",
+      "type": "blob",
+      "sha": "31a803aaf01e7bfe99c9856346778146cf45e8e2",
+      "size": 2226
+    },
+    {
+      "path": "tempo/tempo/Data/Migration/SchemaV2.swift",
+      "type": "blob",
+      "sha": "2c5cf22583f747b1d55a7554c95365caa436c559",
+      "size": 1488
+    },
+    {
+      "path": "tempo/tempo/Data/Migration/SchemaV3.swift",
+      "type": "blob",
+      "sha": "b5acf40b0f9d1eed934751e19dc317fb3b672c0d",
+      "size": 500
+    },
+    {
+      "path": "tempo/tempo/Data/Models/AppSettings.swift",
+      "type": "blob",
+      "sha": "6a1c5ae1623c2e2db5c74295086c5f27974c3761",
+      "size": 944
+    },
+    {
+      "path": "tempo/tempo/Data/Models/CueConfig.swift",
+      "type": "blob",
+      "sha": "c7847a1c79ef1d3c56ed466bea66d95f84b37bd3",
+      "size": 4502
+    },
+    {
+      "path": "tempo/tempo/Data/Models/CueProfile.swift",
+      "type": "blob",
+      "sha": "47d515c592178d38316d390841246b51aff1dbaf",
+      "size": 671
+    },
+    {
+      "path": "tempo/tempo/Data/Models/IntervalConfig.swift",
+      "type": "blob",
+      "sha": "70c783894f082a19922e14773b5b090087b915e8",
+      "size": 888
+    },
+    {
+      "path": "tempo/tempo/Data/Models/SoundAsset.swift",
+      "type": "blob",
+      "sha": "10c7a37c816a22ed576445b6b05e88a77804112d",
+      "size": 1544
+    },
+    {
+      "path": "tempo/tempo/Data/Models/TimerPreset.swift",
+      "type": "blob",
+      "sha": "f29ae7d30de6961c38e1a10d215b129e62bc4938",
+      "size": 1420
+    },
+    {
+      "path": "tempo/tempo/Data/PresetSeeder.swift",
+      "type": "blob",
+      "sha": "b4737168f0ba60a1cafd01826f09692b448803b9",
+      "size": 2876
+    },
+    {
+      "path": "tempo/tempo/Data/RecordedSoundFileStore.swift",
+      "type": "blob",
+      "sha": "beff353354887cbd45021bcae87b5bdcd3ffb529",
+      "size": 1543
+    },
+    {
+      "path": "tempo/tempo/Data/Repositories/PresetRepository.swift",
+      "type": "blob",
+      "sha": "cfe21f4313c177b691d62a217cdabcfce6f1d94a",
+      "size": 2640
+    },
+    {
+      "path": "tempo/tempo/Data/Repositories/SettingsRepository.swift",
+      "type": "blob",
+      "sha": "6aedaa3186a998f4a33d04652c2e0464ab5c0731",
+      "size": 1262
+    },
+    {
+      "path": "tempo/tempo/Data/Repositories/SoundAssetRepository.swift",
+      "type": "blob",
+      "sha": "4d10424d503644dd5b4b183212c88cdd562b3c91",
+      "size": 3752
+    },
+    {
+      "path": "tempo/tempo/Data/SharedModelContainer.swift",
+      "type": "blob",
+      "sha": "837982495ef8182353c49889214409ed8d268648",
+      "size": 1419
+    },
+    {
+      "path": "tempo/tempo/Data/SoundAssetSeeder.swift",
+      "type": "blob",
+      "sha": "7dbc64205b36da692f22c7abe962678ba14b5764",
+      "size": 2445
+    },
+    {
+      "path": "tempo/tempo/Data/SoundRecorder.swift",
+      "type": "blob",
+      "sha": "f6fc1707952f6f4df455a617d983a4c2ec37d940",
+      "size": 7920
+    },
+    {
+      "path": "tempo/tempo/Navigation/IntervalRoute.swift",
+      "type": "blob",
+      "sha": "d21f1de0a1678a75d745180160ed345bbe119ba7",
+      "size": 397
+    },
+    {
+      "path": "tempo/tempo/Navigation/Router.swift",
+      "type": "blob",
+      "sha": "576038320d33e2d4feaeb1fb02b85bdf9fa1ec8d",
+      "size": 757
+    },
+    {
+      "path": "tempo/tempo/Navigation/SettingsRoute.swift",
+      "type": "blob",
+      "sha": "27433fc678f1c931a1557762698e2cd583803b92",
+      "size": 278
+    },
+    {
+      "path": "tempo/tempo/Resources/HelpImages/interval-timing.jpg",
+      "type": "blob",
+      "sha": "9dc72017f5c83f766cf60ee58f560f8fb7d28d1b",
+      "size": 31838
+    },
+    {
+      "path": "tempo/tempo/Resources/HelpImages/mirrored-timer-display.jpg",
+      "type": "blob",
+      "sha": "976d5c5929298186a48ec25e68e1bf9072a1a616",
+      "size": 23250
+    },
+    {
+      "path": "tempo/tempo/Resources/HelpImages/notification-cues.jpg",
+      "type": "blob",
+      "sha": "f49014913052ab69de18476958e7b20773d3c947",
+      "size": 38868
+    },
+    {
+      "path": "tempo/tempo/Resources/HelpImages/preset-management.jpg",
+      "type": "blob",
+      "sha": "5a4ce5c9bc05c6f8136439410292398434b1cc38",
+      "size": 18607
+    },
+    {
+      "path": "tempo/tempo/Resources/HelpImages/stopwatch.jpg",
+      "type": "blob",
+      "sha": "70925fb82d5d3c23d83e25c0d91c5b761d5ea77b",
+      "size": 22244
+    },
+    {
+      "path": "tempo/tempo/Resources/HelpImages/timer.jpg",
+      "type": "blob",
+      "sha": "6b1cf430b751090f8e033c2757cfa118661e68e6",
+      "size": 24892
+    },
+    {
+      "path": "tempo/tempo/Resources/Sounds/beep-3s.wav",
+      "type": "blob",
+      "sha": "e9f592aa1a844c1bb51b2c214c62ba4c5eebe7df",
+      "size": 264644
+    },
+    {
+      "path": "tempo/tempo/Resources/Sounds/beep-double.wav",
+      "type": "blob",
+      "sha": "aa22f8c5e48bae3d1211d4af747742df89e3f991",
+      "size": 26504
+    },
+    {
+      "path": "tempo/tempo/Resources/Sounds/beep-long.wav",
+      "type": "blob",
+      "sha": "412a86de838c4741f2660676282d6cd42ad8cc58",
+      "size": 44144
+    },
+    {
+      "path": "tempo/tempo/Resources/Sounds/beep.wav",
+      "type": "blob",
+      "sha": "594a2d92d4feb82bdefeafbb483d2453a6902cbb",
+      "size": 10628
+    },
+    {
+      "path": "tempo/tempo/Resources/Sounds/finish.wav",
+      "type": "blob",
+      "sha": "ae60319a46b7d68061dadc78b81ac30065a3b252",
+      "size": 35324
+    },
+    {
+      "path": "tempo/tempo/Timing/CueEventDetector.swift",
+      "type": "blob",
+      "sha": "747fecb2984b6055595882e570d04bfd9a748ebc",
+      "size": 3556
+    },
+    {
+      "path": "tempo/tempo/Timing/CueTriggerPlayer.swift",
+      "type": "blob",
+      "sha": "3ceba36fbd78eeb3ac4207a733463970ce547335",
+      "size": 3843
+    },
+    {
+      "path": "tempo/tempo/Timing/IntervalRunner.swift",
+      "type": "blob",
+      "sha": "09ca01aa7f73bd892a53bf325e89557a7c666a29",
+      "size": 7173
+    },
+    {
+      "path": "tempo/tempo/Timing/IntervalWatchSnapshot.swift",
+      "type": "blob",
+      "sha": "4fe29a47c952bebdb6c762cfb932896b7df85f08",
+      "size": 799
+    },
+    {
+      "path": "tempo/tempo/Timing/StopwatchEngine.swift",
+      "type": "blob",
+      "sha": "59d8da458f7d2faa61e21089156032a86ccea225",
+      "size": 3280
+    },
+    {
+      "path": "tempo/tempo/Timing/TimerEngine.swift",
+      "type": "blob",
+      "sha": "384c9f265d61c3307c9daf6312f86c5d27835fe1",
+      "size": 3066
+    },
+    {
+      "path": "tempo/tempo/Timing/TimerMode.swift",
+      "type": "blob",
+      "sha": "eeefe5b72dd9ba81f30e568ea5176510af461d60",
+      "size": 74
+    },
+    {
+      "path": "tempo/tempo/Timing/TimerState.swift",
+      "type": "blob",
+      "sha": "8858789fcb2136929bc374e19b6b0899c47056f6",
+      "size": 141
+    },
+    {
+      "path": "tempo/tempo/Timing/WatchControlCommand.swift",
+      "type": "blob",
+      "sha": "14532029425669c8a101aacc98479fde5a582509",
+      "size": 186
+    },
+    {
+      "path": "tempo/tempo/Views/ConstrainedWidth.swift",
+      "type": "blob",
+      "sha": "e7bcc4f31c5fc6e06d42b67146b043f9e060da2e",
+      "size": 931
+    },
+    {
+      "path": "tempo/tempo/Views/CountdownWheelPicker.swift",
+      "type": "blob",
+      "sha": "8fbffeca01bc696ce5d684c894647b49f966e50f",
+      "size": 5099
+    },
+    {
+      "path": "tempo/tempo/Views/EndSoundPickerView.swift",
+      "type": "blob",
+      "sha": "5e4cc47e861812850161918dcca65165a18879b0",
+      "size": 1959
+    },
+    {
+      "path": "tempo/tempo/Views/ExternalDisplayController.swift",
+      "type": "blob",
+      "sha": "a94853099993ac52872edd834a32c9fe01c393ea",
+      "size": 3902
+    },
+    {
+      "path": "tempo/tempo/Views/Help/SettingsHelpTopic.swift",
+      "type": "blob",
+      "sha": "dfdbd5d0090ccd396e210a2ea5a8ff7183aa1530",
+      "size": 5839
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalConfigFormFields.swift",
+      "type": "blob",
+      "sha": "27109b53ab15eff38d5ae9304a4455981bca07a3",
+      "size": 5358
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalCountdownRing.swift",
+      "type": "blob",
+      "sha": "144fc5362372c1e8cbd2a35d46ab146779b83854",
+      "size": 4226
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalNewView.swift",
+      "type": "blob",
+      "sha": "bf2eeae45ddcc678146618b7ebba99fad30cc87c",
+      "size": 2991
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalProgramDetailView.swift",
+      "type": "blob",
+      "sha": "2e074e9248cc7fa911648d98b5a0ce42f9862a85",
+      "size": 5161
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalProgramEditView.swift",
+      "type": "blob",
+      "sha": "d778bf0ad02552661950b55f09604f48b1001e59",
+      "size": 4585
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalProgramsView.swift",
+      "type": "blob",
+      "sha": "ec869b43c1227382aeb7225fa5334bf5be03c290",
+      "size": 2212
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalRunView.swift",
+      "type": "blob",
+      "sha": "3cba635bab9014ad5f1a0e9373762005526de348",
+      "size": 19776
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/IntervalSetTimePickerView.swift",
+      "type": "blob",
+      "sha": "5c2c5eaafc54c938d58efe381a66b687853b31db",
+      "size": 1752
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/NavigationTransitionGate.swift",
+      "type": "blob",
+      "sha": "3c664b6004ca4f77330a64748fcfc750dfc1fbad",
+      "size": 1540
+    },
+    {
+      "path": "tempo/tempo/Views/Interval/WatchSyncSender.swift",
+      "type": "blob",
+      "sha": "a789b73a86df2ed191d976217b38efc1a98800ca",
+      "size": 2824
+    },
+    {
+      "path": "tempo/tempo/Views/NotificationScheduler.swift",
+      "type": "blob",
+      "sha": "f53575f41083cc22f225b6d3876a9cb2cac1ba30",
+      "size": 1011
+    },
+    {
+      "path": "tempo/tempo/Views/Onboarding/OnboardingPagesView.swift",
+      "type": "blob",
+      "sha": "e2f60f6df1711dc638ca1fc69d7bc1e9ebd98169",
+      "size": 1156
+    },
+    {
+      "path": "tempo/tempo/Views/Onboarding/OnboardingStep.swift",
+      "type": "blob",
+      "sha": "f80b4f31d0978286921c3e736123e6287f1212d6",
+      "size": 1341
+    },
+    {
+      "path": "tempo/tempo/Views/Onboarding/OnboardingView.swift",
+      "type": "blob",
+      "sha": "6465e6795ff4ad882c48fef847ca47fb508fff55",
+      "size": 743
+    },
+    {
+      "path": "tempo/tempo/Views/RunningControlButton.swift",
+      "type": "blob",
+      "sha": "3f60ac7be215fb976154eec59759f846ea9bc407",
+      "size": 1762
+    },
+    {
+      "path": "tempo/tempo/Views/RunningDisplayView.swift",
+      "type": "blob",
+      "sha": "845bcbbe634c01528b64c26955caaaf7fabc4363",
+      "size": 4143
+    },
+    {
+      "path": "tempo/tempo/Views/ScreenAwakeLease.swift",
+      "type": "blob",
+      "sha": "ea4c9c6f02251ebc9e0438d0d2499b032ddfa571",
+      "size": 1537
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/RecordingSheetView.swift",
+      "type": "blob",
+      "sha": "d17adb298069b88d84d846eff0cd29f6a7048819",
+      "size": 4095
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/SettingsCueView.swift",
+      "type": "blob",
+      "sha": "9386329d86da16bc95186243cc3b7324399612c8",
+      "size": 5280
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/SettingsHelpDetailView.swift",
+      "type": "blob",
+      "sha": "2948b09766c12eb032517c7b1417c980159bc03e",
+      "size": 3015
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/SettingsHelpView.swift",
+      "type": "blob",
+      "sha": "5e704d68e02325ecf44d2084e5997d29b9aefa47",
+      "size": 831
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/SettingsHomeView.swift",
+      "type": "blob",
+      "sha": "92444913b95f7a7397f2790ea7f8a1d19be87635",
+      "size": 2476
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/SettingsOnboardingView.swift",
+      "type": "blob",
+      "sha": "7f440a333e2962709c240bce95f1d389cc747f6c",
+      "size": 469
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/SettingsRecordingsView.swift",
+      "type": "blob",
+      "sha": "ecaf03a13a1f90f27854a760eb2e55cd0c01d693",
+      "size": 8223
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/SettingsVersionView.swift",
+      "type": "blob",
+      "sha": "2f9a4c9f49db1722bde83333ad9278717e2f7b27",
+      "size": 737
+    },
+    {
+      "path": "tempo/tempo/Views/Settings/WaveformView.swift",
+      "type": "blob",
+      "sha": "3d54c3af353e143fe34e3daf6c79e80f4f186da6",
+      "size": 2271
+    },
+    {
+      "path": "tempo/tempo/Views/StopwatchView.swift",
+      "type": "blob",
+      "sha": "cc898d86736ab1f98625823c12534dab29ba0c01",
+      "size": 5562
+    },
+    {
+      "path": "tempo/tempo/Views/TimerLiveActivityController.swift",
+      "type": "blob",
+      "sha": "389955b78cd90ee6121d4b8760a04b05ea550c8b",
+      "size": 3516
+    },
+    {
+      "path": "tempo/tempo/Views/TimerView.swift",
+      "type": "blob",
+      "sha": "43fdd468920f7df7b2963d927c323bdb39f56bf3",
+      "size": 14857
+    },
+    {
+      "path": "tempo/tempo/tempoApp.swift",
+      "type": "blob",
+      "sha": "54d20a2f8f2dded9ae23fcf00a0a113eb584f67a",
+      "size": 5628
+    },
+    {
+      "path": "tempo/tempoTests/CueConfigTests.swift",
+      "type": "blob",
+      "sha": "bdfa739385b5ad2fb6d5121fafd9b2b109c7c254",
+      "size": 2172
+    },
+    {
+      "path": "tempo/tempoTests/CueEventDetectorTests.swift",
+      "type": "blob",
+      "sha": "1c03e3abcd39860202379b4d8d99e6a585316b50",
+      "size": 7000
+    },
+    {
+      "path": "tempo/tempoTests/HelpLibraryTests.swift",
+      "type": "blob",
+      "sha": "b42bfe6bc5a9282587247bdc289ee20f6df75aef",
+      "size": 1272
+    },
+    {
+      "path": "tempo/tempoTests/IntervalRunnerTests.swift",
+      "type": "blob",
+      "sha": "d6b0fee3afc8df094fc5525818a4b1ccd00a4184",
+      "size": 11910
+    },
+    {
+      "path": "tempo/tempoTests/PresetRepositoryTests.swift",
+      "type": "blob",
+      "sha": "dc24a66e0f69f030e4077b54833dd416420c4daf",
+      "size": 7507
+    },
+    {
+      "path": "tempo/tempoTests/RecordedSoundFileStoreTests.swift",
+      "type": "blob",
+      "sha": "719ea3c5f515850513927f6cdd61a8185f238596",
+      "size": 1237
+    },
+    {
+      "path": "tempo/tempoTests/SettingsRepositoryTests.swift",
+      "type": "blob",
+      "sha": "b12407187f7411d94ebedf88135adad98e619b57",
+      "size": 2040
+    },
+    {
+      "path": "tempo/tempoTests/SoundAssetRepositoryTests.swift",
+      "type": "blob",
+      "sha": "bf4231b5a7c45b9029a9099a035421fef3eb3fa7",
+      "size": 6647
+    },
+    {
+      "path": "tempo/tempoTests/SoundAssetSeederTests.swift",
+      "type": "blob",
+      "sha": "bf979c447aab829af246801c97f9e788be52401c",
+      "size": 3790
+    },
+    {
+      "path": "tempo/tempoTests/StopwatchEngineTests.swift",
+      "type": "blob",
+      "sha": "3050ad8cc651e560daf6caa812b5b294eb59a960",
+      "size": 5259
+    },
+    {
+      "path": "tempo/tempoTests/TimerEngineTests.swift",
+      "type": "blob",
+      "sha": "3d586f03ac33b35064d5b2ba4b6e30b95fb3a98f",
+      "size": 6947
+    },
+    {
+      "path": "tempo/tempoTests/tempoTests.swift",
+      "type": "blob",
+      "sha": "a7a7dfa5a897bd95470c4879b6086028290fc15c",
+      "size": 289
+    },
+    {
+      "path": "tempo/tempoUITests/tempoUITests.swift",
+      "type": "blob",
+      "sha": "b3c7828a5f5e644ff870c67a24300f1239e7d702",
+      "size": 1301
+    },
+    {
+      "path": "tempo/tempoUITests/tempoUITestsLaunchTests.swift",
+      "type": "blob",
+      "sha": "dc05099c1f41c6b643947e0a785fe16b1fa38edc",
+      "size": 810
+    }
+  ]
+}

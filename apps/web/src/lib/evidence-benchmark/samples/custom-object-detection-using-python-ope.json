@@ -1,0 +1,41 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/CretivityArt/Custom-Object-Detection-Using-Python-OpenCV--Training-Database-using-TeachableMachine",
+  "commitSha": "8b29aa846bfe00e519dc3fa1acbca7c3b77c3b64",
+  "treeTruncated": false,
+  "languages": {
+    "Python": 1621
+  },
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": "Custom Object Detection",
+      "type": "tree",
+      "sha": "56e803af04ce4249fa2dbbd373bf50456c52c87f"
+    },
+    {
+      "path": "Custom Object Detection/keras_model.h5",
+      "type": "blob",
+      "sha": "f04a6418e836d8a3695d143b9747f432e7e123cc",
+      "size": 2453432
+    },
+    {
+      "path": "Custom Object Detection/labels.txt",
+      "type": "blob",
+      "sha": "d5ec9d3d67a2faee93659793e7fa0cb04c6794a1",
+      "size": 40
+    },
+    {
+      "path": "Custom Object Detection/main.py",
+      "type": "blob",
+      "sha": "d95c8892b1a91efc34cd04be4a86404c3c1858d4",
+      "size": 1621
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "1c912bb2e1a4b475bc7d5e15a6b24ddaab2f98f7",
+      "size": 7162
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "roleId": "data-ai",
+  "url": "https://github.com/zermello/turing-ai-agent",
+  "commitSha": "e96de5f44d4d3ab7afd5fa9e9e684ef29f347cfe",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".github/workflows/python-app.yml",
+      "type": "blob",
+      "sha": "d11888dba404967370a6dc5faef3d0f7af470651",
+      "size": 530
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "270d77e88593eb702d3bbb055693ff09f6008f52",
+      "size": 196
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "322e83f3c72c5b58f4cc3a195650b9e503e6791f",
+      "size": 3942
+    },
+    {
+      "path": "assets/architecture.png",
+      "type": "blob",
+      "sha": "ae301fa76a44ef93a6d32118b6f57c33ff4be499",
+      "size": 1204761
+    },
+    {
+      "path": "assets/demo.gif",
+      "type": "blob",
+      "sha": "b0160ba4cf2a5ef10f89cbc85effa7f716d6bf11",
+      "size": 70318
+    },
+    {
+      "path": "main.py",
+      "type": "blob",
+      "sha": "71e0ebe961a143ef4dfe39e30c0d510e75107f28",
+      "size": 4088
+    },
+    {
+      "path": "memory.py",
+      "type": "blob",
+      "sha": "95d0b1ff525c62b513d9c834e2c744bd2e5d5d7f",
+      "size": 580
+    },
+    {
+      "path": "requirements.txt",
+      "type": "blob",
+      "sha": "88a562e43e0e5a3f0986bc76fb1804fc72db8101",
+      "size": 960
+    },
+    {
+      "path": "tools/calculator.py",
+      "type": "blob",
+      "sha": "28f1aca44f5be2728d7713e59e51cb2157c46384",
+      "size": 205
+    },
+    {
+      "path": "tools/memory_tool.py",
+      "type": "blob",
+      "sha": "b7bf18204264af4ab3e5507f002da141f7af67d6",
+      "size": 551
+    },
+    {
+      "path": "tools/registry.py",
+      "type": "blob",
+      "sha": "b0c0c811ccc53623fcbca47d627208be76293555",
+      "size": 2899
+    },
+    {
+      "path": "tools/time.py",
+      "type": "blob",
+      "sha": "309b354bdfd2b733168eedcc548cda88e9ad6ee4",
+      "size": 317
+    },
+    {
+      "path": "tools/weather.py",
+      "type": "blob",
+      "sha": "ecc2f4c99b21a7adde52dd53b7d751593c73a498",
+      "size": 1055
+    },
+    {
+      "path": "tools/web_search.py",
+      "type": "blob",
+      "sha": "87306f0e521b1619f36f1212a2e1804eb2e0b8e1",
+      "size": 315
+    }
+  ]
+}

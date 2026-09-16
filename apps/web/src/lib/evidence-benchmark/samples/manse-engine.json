@@ -1,0 +1,1786 @@
+{
+  "roleId": "frontend",
+  "url": "https://github.com/choiwjun/manse_engin",
+  "commitSha": "088e2a186e7e0cf94a913869e64c009df7d82563",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "type": "blob",
+      "sha": "6313b56c57848efce05faa7aa7e901ccfc2886ea",
+      "size": 19
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "2d98f97cef380e9eb45ae12e69ae7e0a3e1c8c56",
+      "size": 20
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "3c3532b4b71272b418758fcd9a82a14e4ab98ff9",
+      "size": 1614
+    },
+    {
+      "path": "content/README.md",
+      "type": "blob",
+      "sha": "1ba8bc56676607fe53391e7129b2e1bf4b6998e7",
+      "size": 3618
+    },
+    {
+      "path": "content/entries/naming/grade/ha.yaml",
+      "type": "blob",
+      "sha": "e24d64d89dddc149ab34b9be35bb5ed4aabb7b83",
+      "size": 320
+    },
+    {
+      "path": "content/entries/naming/grade/jung.yaml",
+      "type": "blob",
+      "sha": "beee735cec44c18f780c1988db0d58fcb89dbd8c",
+      "size": 332
+    },
+    {
+      "path": "content/entries/naming/grade/jungha.yaml",
+      "type": "blob",
+      "sha": "b9b16148a2150186296bc3b3bb516e111213412f",
+      "size": 343
+    },
+    {
+      "path": "content/entries/naming/grade/jungsang.yaml",
+      "type": "blob",
+      "sha": "35c9cbbc479eb600a38da15f7d642d221b16bc30",
+      "size": 305
+    },
+    {
+      "path": "content/entries/naming/grade/sang.yaml",
+      "type": "blob",
+      "sha": "2d42d81fbaf8e2f678876c382bf456f95cd4cde8",
+      "size": 336
+    },
+    {
+      "path": "content/entries/naming/structure/ohaeng-sanggeuk.yaml",
+      "type": "blob",
+      "sha": "4b26ce497e24ec1db6c614b34e274d050040fd3e",
+      "size": 372
+    },
+    {
+      "path": "content/entries/naming/structure/ohaeng-sangsaeng.yaml",
+      "type": "blob",
+      "sha": "ef1858adf547dd56dac3b29890c59209c97fb127",
+      "size": 343
+    },
+    {
+      "path": "content/entries/naming/structure/suri-all-gil.yaml",
+      "type": "blob",
+      "sha": "1d6cd8a3bba70736fbc0e2f4f5461ae835df884f",
+      "size": 329
+    },
+    {
+      "path": "content/entries/naming/structure/suri-has-hyung.yaml",
+      "type": "blob",
+      "sha": "d11b65f86f2da5a82828aff40c616af0c32c8eaa",
+      "size": 337
+    },
+    {
+      "path": "content/entries/naming/structure/suri-ohaeng-mixed.yaml",
+      "type": "blob",
+      "sha": "f31361137365c04dc931a60ef74a47d65b13c0a9",
+      "size": 280
+    },
+    {
+      "path": "content/entries/naming/structure/suri-ohaeng-skew.yaml",
+      "type": "blob",
+      "sha": "a6e359086a9eb0eb6e26d17b56f3e3b43a880e8e",
+      "size": 367
+    },
+    {
+      "path": "content/entries/saju/combo/banghap--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "a316a20d323b95352255596405c142b93f8b8097",
+      "size": 866
+    },
+    {
+      "path": "content/entries/saju/combo/banghap--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "5f762edbadeb3c1ba2ff389ca175274981676a92",
+      "size": 852
+    },
+    {
+      "path": "content/entries/saju/combo/bigeop-gwada--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "f78252eb35c43495969b6383271a17f17a324ebd",
+      "size": 969
+    },
+    {
+      "path": "content/entries/saju/combo/bigeop-gwada--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "981443da07b220454cbce2b1bcbcc3594e4ff05d",
+      "size": 819
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-strong--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "d13961c4dcd39aa3289a42248414b600762ce925",
+      "size": 818
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-strong--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "4219333227160813d1edcd46d0133357291ee04f",
+      "size": 775
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-strong--johu-pressure.yaml",
+      "type": "blob",
+      "sha": "2081ac417c1ac0e860f5018ba4a929dfe9b0baec",
+      "size": 895
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-strong--johu-support.yaml",
+      "type": "blob",
+      "sha": "08b3b8e0a6f82ff39b62adc7d5d27dcf45a2b0c5",
+      "size": 943
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-strong--seun-tension.yaml",
+      "type": "blob",
+      "sha": "79f825d04710e12d79b501573441856dbb7b4489",
+      "size": 854
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-weak--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "cb89199268cbd50ca676b835df6df23e288996a0",
+      "size": 772
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-weak--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "7b4e97634e3b199a8acc87db460417ccb3d5cced",
+      "size": 871
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-weak--johu-pressure.yaml",
+      "type": "blob",
+      "sha": "3a771f8f98963d989de4e210a24bcf2398584abf",
+      "size": 940
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-weak--johu-support.yaml",
+      "type": "blob",
+      "sha": "fdcd5041172d7a2d9142091c71b7bd0d4f2109f0",
+      "size": 1049
+    },
+    {
+      "path": "content/entries/saju/combo/daymaster-weak--seun-fit.yaml",
+      "type": "blob",
+      "sha": "95ff55cb6fa9312e37219578ad84d8554300bab7",
+      "size": 978
+    },
+    {
+      "path": "content/entries/saju/combo/gongmang-gwansung--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "80fdd61f6ac44c0c10fbb75f5c10e97bc24e881a",
+      "size": 1116
+    },
+    {
+      "path": "content/entries/saju/combo/gongmang-gwansung--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "d9dd3541d61185cf765ca74251e0d46083ca82fb",
+      "size": 983
+    },
+    {
+      "path": "content/entries/saju/combo/gongmang-gwansung--seun-tension.yaml",
+      "type": "blob",
+      "sha": "49dc1efcc5224615e4b0dd85eef3832bf17feeac",
+      "size": 1109
+    },
+    {
+      "path": "content/entries/saju/combo/gongmang-jaesung--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "eeab13f23f7bddc44675a0668b902f7dbc96fd16",
+      "size": 940
+    },
+    {
+      "path": "content/entries/saju/combo/gongmang-jaesung--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "181c062229f5b8701896df9f9522d842582d940d",
+      "size": 895
+    },
+    {
+      "path": "content/entries/saju/combo/gongmang-jaesung--seun-tension.yaml",
+      "type": "blob",
+      "sha": "65dd98643f436889fca2002d69414c44108ad6c3",
+      "size": 932
+    },
+    {
+      "path": "content/entries/saju/combo/gwanin-sangsaeng--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "8eed5f231496f974edac9bfb3feae42314facdf4",
+      "size": 989
+    },
+    {
+      "path": "content/entries/saju/combo/gwanin-sangsaeng--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "c1641d8377b9c2e3ce49984286a317e1b47c392f",
+      "size": 1095
+    },
+    {
+      "path": "content/entries/saju/combo/gwanin-sangsaeng--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "bcb46e5efdc7718fbbf9b4d8fef10b01b68f8b05",
+      "size": 865
+    },
+    {
+      "path": "content/entries/saju/combo/gwanin-sangsaeng--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "6538683d8a429e9053d774e21413cfc1fd6819c6",
+      "size": 876
+    },
+    {
+      "path": "content/entries/saju/combo/gwanin-sangsaeng--insung-gwada.yaml",
+      "type": "blob",
+      "sha": "62f902d24b9ee06159bd85bb996039f7cad39bb7",
+      "size": 841
+    },
+    {
+      "path": "content/entries/saju/combo/gwanin-sangsaeng--seun-fit.yaml",
+      "type": "blob",
+      "sha": "4ef7bc95b93d94b37e1971b9ed9c337a79a81cd4",
+      "size": 1098
+    },
+    {
+      "path": "content/entries/saju/combo/gwanin-sangsaeng--seun-tension.yaml",
+      "type": "blob",
+      "sha": "e65a32554d1e42a7950a42fbdafe807bd75f4a8e",
+      "size": 989
+    },
+    {
+      "path": "content/entries/saju/combo/gwansung-gwada--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "5ee484a15155298c872472fbd400c32fa56e879e",
+      "size": 871
+    },
+    {
+      "path": "content/entries/saju/combo/insung-gwada--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "7fcfb89ec1b7b55c5f094d1cb5fadc12fc5a5ab5",
+      "size": 918
+    },
+    {
+      "path": "content/entries/saju/combo/insung-gwada--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "bb46fb424f38f84b5941cf1a897a43afe70902ce",
+      "size": 850
+    },
+    {
+      "path": "content/entries/saju/combo/jaesaeng-gwan--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "56dbc3c843c77a8e7f48d08d357af27e603dfb7c",
+      "size": 954
+    },
+    {
+      "path": "content/entries/saju/combo/jaesaeng-gwan--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "cb843f60a61dfcda8a13e43e9409f9de6f8513b6",
+      "size": 913
+    },
+    {
+      "path": "content/entries/saju/combo/jaesaeng-gwan--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "39eea2cfeb39ebfc79f1cfc49a53b7ed4823d72e",
+      "size": 1000
+    },
+    {
+      "path": "content/entries/saju/combo/jaesung-insung--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "94f3c6ab09d4c2542e27b9fe262d26095acd3b65",
+      "size": 1092
+    },
+    {
+      "path": "content/entries/saju/combo/jaesung-nochul--bigeop-gwada.yaml",
+      "type": "blob",
+      "sha": "45ad936fbaf01281ba488f8b4a5b24f55889e26e",
+      "size": 837
+    },
+    {
+      "path": "content/entries/saju/combo/jaesung-nochul--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "c77ea6ba86c27f6500dc272208103d77beb846a8",
+      "size": 892
+    },
+    {
+      "path": "content/entries/saju/combo/jaesung-nochul--seun-tension.yaml",
+      "type": "blob",
+      "sha": "45f26b3eddb92aac24d8a2a3485730cc1b670ea8",
+      "size": 1057
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-chung--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "36d842e9cd173a155f9d79e4ef09d241c9a1f9cd",
+      "size": 881
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-chung--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "da643265163eda758351587be006849838f2b548",
+      "size": 864
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-chung--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "0c56e1b123527fcebd0f6ffdd8881bb3996bce2b",
+      "size": 814
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-chung--seun-fit.yaml",
+      "type": "blob",
+      "sha": "ef83a0d776118b290ad7419353b7daaa4e079465",
+      "size": 944
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-chung--seun-tension.yaml",
+      "type": "blob",
+      "sha": "f0d1f4b459b2256840760addc512f6991913f2f4",
+      "size": 887
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hae--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "3053bc6561587eabbf4451dcfcaea792a6214aa4",
+      "size": 1057
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hae--seun-tension.yaml",
+      "type": "blob",
+      "sha": "00a9114ea97388030e7405b3c44e385960825ca2",
+      "size": 925
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hap--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "e719805d9ff34ba2b472388a2ce42df13fc30787",
+      "size": 903
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hap--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "8087cd140b3a9d8e477c23a6a2ecd93c687c208e",
+      "size": 883
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hap--seun-fit.yaml",
+      "type": "blob",
+      "sha": "451b607718e3177072a8f2680c2243a82845ba9f",
+      "size": 859
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hap--seun-tension.yaml",
+      "type": "blob",
+      "sha": "423163fafd8aa8b7bad387ab8eee5b3917714534",
+      "size": 837
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hyeong--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "70622569637c3703cd230e9ffe8f435834b282c9",
+      "size": 893
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-hyeong--seun-tension.yaml",
+      "type": "blob",
+      "sha": "ecc4937f76a28c249909944b972c3179b3a340a1",
+      "size": 856
+    },
+    {
+      "path": "content/entries/saju/combo/jiji-pa--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "fc9f71787e017c1b013a23707070285e58beb9f9",
+      "size": 943
+    },
+    {
+      "path": "content/entries/saju/combo/ohaeng-missing--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "e214b22f88458dbe37c318c3339ecedb0e3e7fd3",
+      "size": 1061
+    },
+    {
+      "path": "content/entries/saju/combo/ohaeng-missing--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "76ee9e901f00b569256416cc22014f0e76a16531",
+      "size": 1199
+    },
+    {
+      "path": "content/entries/saju/combo/ohaeng-missing--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "ee87ad2f2f46c2e8b87f7653da7f170b07252298",
+      "size": 903
+    },
+    {
+      "path": "content/entries/saju/combo/ohaeng-missing--seun-fit.yaml",
+      "type": "blob",
+      "sha": "f509735b00dd7ca0a2b742043d847d6324243040",
+      "size": 899
+    },
+    {
+      "path": "content/entries/saju/combo/samhap--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "00a202f4378fda08e57f1d188e50fcd7eec73b41",
+      "size": 847
+    },
+    {
+      "path": "content/entries/saju/combo/samhap--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "e9e401e2ebc9bbe883e748a7c7391825672b6c31",
+      "size": 1091
+    },
+    {
+      "path": "content/entries/saju/combo/samhap--seun-fit.yaml",
+      "type": "blob",
+      "sha": "55aaffdc9a9880a66f0db99f4326107b678d8698",
+      "size": 823
+    },
+    {
+      "path": "content/entries/saju/combo/samhap--seun-tension.yaml",
+      "type": "blob",
+      "sha": "36159a2a1991a68b9bd24c29e71b35bea31f7056",
+      "size": 843
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-jesal--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "8bbd0f48f93f7af9efb56648c49c42e9f0ecfbdc",
+      "size": 954
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-jesal--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "c702cf864a300c49da0270d82277d4c9c0f19c7e",
+      "size": 886
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-jesal--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "5517b78d647453824896a1567e7d7720dd450248",
+      "size": 926
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-saengjae--daeun-fit.yaml",
+      "type": "blob",
+      "sha": "c0a758b2cb3e76cb7e971623a9727f385c9ed309",
+      "size": 1048
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-saengjae--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "ae64d06102406701fecc33abc19ee81ac87c47a4",
+      "size": 962
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-saengjae--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "1ffe74b40f814f9c4c5cc43959814cfedc36aa69",
+      "size": 801
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-saengjae--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "e62ed59c47a1c6cb1dceaad150195938e66c29ad",
+      "size": 780
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-saengjae--seun-fit.yaml",
+      "type": "blob",
+      "sha": "4be5d6c7b67e7141f952af5464f37a003d53e34b",
+      "size": 945
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-saengjae--seun-tension.yaml",
+      "type": "blob",
+      "sha": "9125a2abd0b570557d098a7afe20cc09bda9cd09",
+      "size": 864
+    },
+    {
+      "path": "content/entries/saju/combo/sangsaeng-saengjae--siksang-gwada.yaml",
+      "type": "blob",
+      "sha": "b60abf360f468405917e1be3cb9b2b8ad9a73070",
+      "size": 961
+    },
+    {
+      "path": "content/entries/saju/combo/season-command--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "655c12f8c297177890750c79b1eb6e98a3ba6117",
+      "size": 1466
+    },
+    {
+      "path": "content/entries/saju/combo/season-command--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "5624d634f1d1ce9f93eb1f2f4bfa390685046023",
+      "size": 1299
+    },
+    {
+      "path": "content/entries/saju/combo/season-control--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "56c2afe93e2138ed4e7877eb43552ef221f48c78",
+      "size": 1320
+    },
+    {
+      "path": "content/entries/saju/combo/season-drain--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "4a16b5af6010f981339b57139e2e9e0a25f95da8",
+      "size": 1308
+    },
+    {
+      "path": "content/entries/saju/combo/siksang-gwada--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "cba9ee4f65ebe401efd31fd1c2b6b174031920ba",
+      "size": 904
+    },
+    {
+      "path": "content/entries/saju/combo/siksang-gwada--daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "b8f6caabdeb47b793573bd3b9cdbede9b0053cb7",
+      "size": 817
+    },
+    {
+      "path": "content/entries/saju/combo/siksang-gwansung--daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "a06c6e1d44e4d449ff10a4c28192ea75d502b903",
+      "size": 1186
+    },
+    {
+      "path": "content/entries/saju/combo/wonjin--daeun-tension.yaml",
+      "type": "blob",
+      "sha": "43221866b80c1d102928424358ee9ed5c290a3f7",
+      "size": 939
+    },
+    {
+      "path": "content/entries/saju/combo/wonjin--jiji-chung.yaml",
+      "type": "blob",
+      "sha": "1b810a575cd2b185a20f61438d7e9aae15ae8a2a",
+      "size": 1066
+    },
+    {
+      "path": "content/entries/saju/combo/wonjin--seun-fit.yaml",
+      "type": "blob",
+      "sha": "c9cb79e773ab3b61b6ba1bceb4a0dd87a7a099aa",
+      "size": 932
+    },
+    {
+      "path": "content/entries/saju/combo/wonjin--seun-tension.yaml",
+      "type": "blob",
+      "sha": "4a0089ac2315e818050cb126c3f99f39670f5e7c",
+      "size": 1062
+    },
+    {
+      "path": "content/entries/saju/cross/gongmang-bigeop.yaml",
+      "type": "blob",
+      "sha": "7e34f2a068fc9756c619838214ed64477ddce004",
+      "size": 716
+    },
+    {
+      "path": "content/entries/saju/cross/gongmang-gwansung.yaml",
+      "type": "blob",
+      "sha": "40b85c7030371b7f5c37bbef434791465db496bc",
+      "size": 757
+    },
+    {
+      "path": "content/entries/saju/cross/gongmang-insung.yaml",
+      "type": "blob",
+      "sha": "40b9a3af2145b803ff833f0deac576510d7d9ac2",
+      "size": 686
+    },
+    {
+      "path": "content/entries/saju/cross/gongmang-jaesung.yaml",
+      "type": "blob",
+      "sha": "6ed219e3dedf97b9719a5cc1f4dfe747748560c4",
+      "size": 716
+    },
+    {
+      "path": "content/entries/saju/cross/gongmang-siksang.yaml",
+      "type": "blob",
+      "sha": "327011b3a68a73d084c32781b6a661eeae65fa16",
+      "size": 750
+    },
+    {
+      "path": "content/entries/saju/cross/gyeokguk-yongsin-fit.yaml",
+      "type": "blob",
+      "sha": "58615b0017ff03bd58da19014c5b3ecbbb5c15ef",
+      "size": 708
+    },
+    {
+      "path": "content/entries/saju/cross/gyeokguk-yongsin-split.yaml",
+      "type": "blob",
+      "sha": "f278c4b8e03be872fe76992d3ac78130b0c18e6f",
+      "size": 750
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\227\\255\\353\\247\\210-gwansung.yaml\"",
+      "type": "blob",
+      "sha": "24da32faff302c3dda967f7e934b182901dd16f5",
+      "size": 789
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\227\\255\\353\\247\\210-jaesung.yaml\"",
+      "type": "blob",
+      "sha": "20cecd2d7eda00cf97ef7ef0a82319364e42a443",
+      "size": 718
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\227\\255\\353\\247\\210-siksang.yaml\"",
+      "type": "blob",
+      "sha": "75e4c85b1a9d19018fdded2111855a3ac11ee2d3",
+      "size": 656
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\227\\260\\354\\202\\264-jaesung.yaml\"",
+      "type": "blob",
+      "sha": "8322a93f2097ae55fc370184c64bfb470a76ba3e",
+      "size": 780
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\236\\245\\354\\204\\261-bigeop.yaml\"",
+      "type": "blob",
+      "sha": "94c44463df128462f7e3fccd20ccbea3e429b64e",
+      "size": 797
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\236\\245\\354\\204\\261-gwansung.yaml\"",
+      "type": "blob",
+      "sha": "8a2bab7f309f01646b9d34d87e2ba8a7d5af6976",
+      "size": 702
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\236\\245\\354\\204\\261-jaesung.yaml\"",
+      "type": "blob",
+      "sha": "3bd2b5a61f1096ecf9e679304c6c8390a4a95ffb",
+      "size": 813
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\354\\236\\245\\354\\204\\261-siksang.yaml\"",
+      "type": "blob",
+      "sha": "254c13428eefc712738cab7950d00a52068982c1",
+      "size": 651
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\355\\231\\224\\352\\260\\234-bigeop.yaml\"",
+      "type": "blob",
+      "sha": "d18ed1165a2c5ffeff761b142261801e21e38822",
+      "size": 685
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\355\\231\\224\\352\\260\\234-insung.yaml\"",
+      "type": "blob",
+      "sha": "86f9175a27b5bbc2a582e7b062e5f28286492204",
+      "size": 658
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\355\\231\\224\\352\\260\\234-jaesung.yaml\"",
+      "type": "blob",
+      "sha": "c66fccd81b09abb50faac14d43fa94b9b6eef752",
+      "size": 805
+    },
+    {
+      "path": "\"content/entries/saju/cross/sinsal-\\355\\231\\224\\352\\260\\234-siksang.yaml\"",
+      "type": "blob",
+      "sha": "0d5bfe6f60c3eafa5638b4862b4e0b22b3ce393b",
+      "size": 693
+    },
+    {
+      "path": "content/entries/saju/flow/bigeop-saeng-siksang.yaml",
+      "type": "blob",
+      "sha": "eb4a5030aa42f9eb8fb1aba31127d137bb88dd02",
+      "size": 829
+    },
+    {
+      "path": "content/entries/saju/flow/gwanin-sangsaeng.yaml",
+      "type": "blob",
+      "sha": "08c1b03d3e45b342a6117c99e858aabb85bd3c99",
+      "size": 1096
+    },
+    {
+      "path": "content/entries/saju/flow/insung-saeng-bigeop.yaml",
+      "type": "blob",
+      "sha": "7d3d2e4245d931b4bf0b634ff713869324f6b816",
+      "size": 845
+    },
+    {
+      "path": "content/entries/saju/flow/jaesaeng-gwan.yaml",
+      "type": "blob",
+      "sha": "a0c54d8772ce7a445a78c3e91b878b4e739e385d",
+      "size": 1036
+    },
+    {
+      "path": "content/entries/saju/flow/sangsaeng-jesal.yaml",
+      "type": "blob",
+      "sha": "1747d4ba86fdf1ba6bf246236cc21e864a26f980",
+      "size": 1075
+    },
+    {
+      "path": "content/entries/saju/flow/sangsaeng-saengjae.yaml",
+      "type": "blob",
+      "sha": "5ebe4a63fee0ea1695e0519a111e34abd802a0ec",
+      "size": 1141
+    },
+    {
+      "path": "content/entries/saju/imbalance/bigeop-gwada.yaml",
+      "type": "blob",
+      "sha": "13e60593cd309284d941498e550d15e2e7f58c74",
+      "size": 741
+    },
+    {
+      "path": "content/entries/saju/imbalance/daymaster-strong.yaml",
+      "type": "blob",
+      "sha": "35cca939b31ae97d48d43fb1a6691972c8924dfe",
+      "size": 1080
+    },
+    {
+      "path": "content/entries/saju/imbalance/daymaster-weak.yaml",
+      "type": "blob",
+      "sha": "dea453dcbe47ddbd11745ffbe7fc09710e313934",
+      "size": 1015
+    },
+    {
+      "path": "content/entries/saju/imbalance/gwansung-gwada.yaml",
+      "type": "blob",
+      "sha": "4b838396390330ee1b0b8aa10e741cdca60b2efd",
+      "size": 786
+    },
+    {
+      "path": "content/entries/saju/imbalance/insung-gwada.yaml",
+      "type": "blob",
+      "sha": "a448fc1eef12035e34e42a2358a8afffeca66dc3",
+      "size": 757
+    },
+    {
+      "path": "content/entries/saju/imbalance/jaesung-nochul.yaml",
+      "type": "blob",
+      "sha": "c176deb8ff32358a1cdf9b59fa606072b86fabc5",
+      "size": 759
+    },
+    {
+      "path": "content/entries/saju/imbalance/ohaeng-missing.yaml",
+      "type": "blob",
+      "sha": "b4c9baa90def7562fbc2d5313c787ab11583549b",
+      "size": 755
+    },
+    {
+      "path": "content/entries/saju/imbalance/ohaeng-skew.yaml",
+      "type": "blob",
+      "sha": "af9d4a3f11c8c49adaffa01670f42b15574afbd1",
+      "size": 767
+    },
+    {
+      "path": "content/entries/saju/imbalance/siksang-gwada.yaml",
+      "type": "blob",
+      "sha": "917264a77ec3e01c8cb8e2d467fee677a59c9ba7",
+      "size": 758
+    },
+    {
+      "path": "content/entries/saju/johu/season-command.yaml",
+      "type": "blob",
+      "sha": "2996201175d35a9db6e61864f4144eefb28859ca",
+      "size": 713
+    },
+    {
+      "path": "content/entries/saju/johu/season-control.yaml",
+      "type": "blob",
+      "sha": "07da21e295a233946e61328b024f090cc3cc34f3",
+      "size": 735
+    },
+    {
+      "path": "content/entries/saju/johu/season-drain.yaml",
+      "type": "blob",
+      "sha": "17c3a8fda37f7740d98480a8745a1c202492d035",
+      "size": 762
+    },
+    {
+      "path": "content/entries/saju/johu/season-pressure.yaml",
+      "type": "blob",
+      "sha": "dd3e66c28bf9c0f6250d6d51d878c3b2ef833040",
+      "size": 678
+    },
+    {
+      "path": "content/entries/saju/johu/season-support.yaml",
+      "type": "blob",
+      "sha": "2405c2b5311a7a22450c64c2e7ebbf9e040ee96c",
+      "size": 807
+    },
+    {
+      "path": "content/entries/saju/relation/banghap.yaml",
+      "type": "blob",
+      "sha": "de3e598a1091e7738178e693de72712ba9c96a99",
+      "size": 712
+    },
+    {
+      "path": "content/entries/saju/relation/gan-hap-byeongsin.yaml",
+      "type": "blob",
+      "sha": "511b5b4745a43daa14490cfc40503878437a835e",
+      "size": 729
+    },
+    {
+      "path": "content/entries/saju/relation/gan-hap-eulgyeong.yaml",
+      "type": "blob",
+      "sha": "3fc256d0a41d11c9a9a2b310c9c13dd9449b7bb0",
+      "size": 769
+    },
+    {
+      "path": "content/entries/saju/relation/gan-hap-gabgi.yaml",
+      "type": "blob",
+      "sha": "e041e03867617fce774b8053a38d5d6a2f33b5a6",
+      "size": 687
+    },
+    {
+      "path": "content/entries/saju/relation/gan-hap-jeongim.yaml",
+      "type": "blob",
+      "sha": "12f731a5c890ec30606d8868106e994e170545dc",
+      "size": 743
+    },
+    {
+      "path": "content/entries/saju/relation/gan-hap-mugye.yaml",
+      "type": "blob",
+      "sha": "068932982cbbd5c9f5f381492c08a7657528f921",
+      "size": 653
+    },
+    {
+      "path": "content/entries/saju/relation/jiji-chung.yaml",
+      "type": "blob",
+      "sha": "76d5bb5916e7f01a720ebaa9a95f5c3c1bf8165e",
+      "size": 732
+    },
+    {
+      "path": "content/entries/saju/relation/jiji-hae.yaml",
+      "type": "blob",
+      "sha": "d6c79d7387ecc829c6dc5770932f57b0b9c9e601",
+      "size": 700
+    },
+    {
+      "path": "content/entries/saju/relation/jiji-hap.yaml",
+      "type": "blob",
+      "sha": "47804bdbf1f1c0faff6f15624b68f851a8e4eade",
+      "size": 722
+    },
+    {
+      "path": "content/entries/saju/relation/jiji-hyeong.yaml",
+      "type": "blob",
+      "sha": "18b6e7a390b63f244afa9a8ce17462bc82955dfa",
+      "size": 708
+    },
+    {
+      "path": "content/entries/saju/relation/samhap.yaml",
+      "type": "blob",
+      "sha": "2945b0a26164552373561ebc71626f493d3390a2",
+      "size": 695
+    },
+    {
+      "path": "content/entries/saju/relation/wonjin.yaml",
+      "type": "blob",
+      "sha": "0d6d7799a02976056564e6a93d4e427f4fb79623",
+      "size": 718
+    },
+    {
+      "path": "content/entries/saju/timing/daeun-fit.yaml",
+      "type": "blob",
+      "sha": "3e9bde9109b9fcf08fbacb70d5d500533c65c723",
+      "size": 742
+    },
+    {
+      "path": "content/entries/saju/timing/daeun-neutral.yaml",
+      "type": "blob",
+      "sha": "ded8c5c6c6e2a19357eda1b57080625608f23444",
+      "size": 709
+    },
+    {
+      "path": "content/entries/saju/timing/daeun-seun-fit.yaml",
+      "type": "blob",
+      "sha": "e3dd7cc638f837371dc7871714cc03a075c70114",
+      "size": 836
+    },
+    {
+      "path": "content/entries/saju/timing/daeun-seun-tension.yaml",
+      "type": "blob",
+      "sha": "1c6e3cf43cfed971f62918cdbf57f4e843ee31df",
+      "size": 824
+    },
+    {
+      "path": "content/entries/saju/timing/daeun-tension.yaml",
+      "type": "blob",
+      "sha": "64b243b5e604dc10538483b4f48e23bcbebbf5b4",
+      "size": 829
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/gaeil.yaml",
+      "type": "blob",
+      "sha": "d90e9cbf228550848002688450d53b347053c565",
+      "size": 639
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/geonil.yaml",
+      "type": "blob",
+      "sha": "6c648635a17eef84a5490b2e31aa13320c812aec",
+      "size": 658
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/jeil.yaml",
+      "type": "blob",
+      "sha": "eaff524deb0cb625615aae6066f6738fb09ba056",
+      "size": 670
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/jeongil.yaml",
+      "type": "blob",
+      "sha": "9a31733a91a2e37fa9253000b09f2cebcf4613f2",
+      "size": 635
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/jipil.yaml",
+      "type": "blob",
+      "sha": "e0e36046df0fbf9e9a8ac9a4ee645940fdd66db2",
+      "size": 611
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/manil.yaml",
+      "type": "blob",
+      "sha": "f216881dee91f8ead04474b3176c89bd0c521ef7",
+      "size": 636
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/pail.yaml",
+      "type": "blob",
+      "sha": "15c0eb5a3d7803ccd9cfe4fca3167f69ab4b8250",
+      "size": 635
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/pyeil.yaml",
+      "type": "blob",
+      "sha": "34cab04d702e77eb11d2832650c7111f974524ba",
+      "size": 595
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/pyeongil.yaml",
+      "type": "blob",
+      "sha": "88da82f7a35ce89de007626c3004315299d159b4",
+      "size": 583
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/seongil.yaml",
+      "type": "blob",
+      "sha": "c5b3c75de2dfa9ace638d3812a20f9116eda5e25",
+      "size": 620
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/suil.yaml",
+      "type": "blob",
+      "sha": "7ad9b1e4fb0610a967e96ff2a53a2f0420820a12",
+      "size": 580
+    },
+    {
+      "path": "content/entries/taekil/sinsal12/wiil.yaml",
+      "type": "blob",
+      "sha": "f950db20be48b37bff459ee80d2a3ef9c946fd47",
+      "size": 592
+    },
+    {
+      "path": "content/reviews/20260915-ledger.md",
+      "type": "blob",
+      "sha": "753a1f6bde604c84296dc312bf3bd1856ecf1e80",
+      "size": 27755
+    },
+    {
+      "path": "content/reviews/20260915-r1.md",
+      "type": "blob",
+      "sha": "1725572c2c700b6f7eb3ba83b1394b1c67b41ce2",
+      "size": 3750
+    },
+    {
+      "path": "content/reviews/20260915-r2.md",
+      "type": "blob",
+      "sha": "e9ae25824ddfa4c5c31b330b8959cea8b72425ee",
+      "size": 2307
+    },
+    {
+      "path": "content/reviews/20260915-r3.md",
+      "type": "blob",
+      "sha": "06302a081fe057e9026b72aa6d55286a20480a51",
+      "size": 1649
+    },
+    {
+      "path": "content/reviews/README.md",
+      "type": "blob",
+      "sha": "f15af3a58321ebc0b04db0ef56764e222f324f9f",
+      "size": 2122
+    },
+    {
+      "path": "docs/expert-review-checklist-2026-09-15.md",
+      "type": "blob",
+      "sha": "25898a20a8a3385a95fef89aa30fd349893dbc75",
+      "size": 5121
+    },
+    {
+      "path": "docs/feedback-merged-2026-09-12.md",
+      "type": "blob",
+      "sha": "901c851d49a848cd05ff9c13264a151a4b0ac1e8",
+      "size": 16542
+    },
+    {
+      "path": "docs/feedback-review-2026-09-12.md",
+      "type": "blob",
+      "sha": "f775d8b06ba6f5add28465087a51668005a3501d",
+      "size": 16582
+    },
+    {
+      "path": "docs/fixtures/expert-fixtures-2026-09-15.json",
+      "type": "blob",
+      "sha": "f8c396195b4f5f95cdffb35d699beb41051a596a",
+      "size": 31925
+    },
+    {
+      "path": "docs/handoff-interpretation-2026-09-13.md",
+      "type": "blob",
+      "sha": "8eeec618d5113125dd45a81b966eb9c8c4c1315a",
+      "size": 7161
+    },
+    {
+      "path": "docs/handoff-interpretation-2026-09-14.md",
+      "type": "blob",
+      "sha": "68daf2f160c3fcd3d5ba4ffd59c69e07cee0a1df",
+      "size": 12617
+    },
+    {
+      "path": "docs/handoff-interpretation-2026-09-15.md",
+      "type": "blob",
+      "sha": "0976f3a6ed456b93a09ecd06ba5b152307fc6f34",
+      "size": 21455
+    },
+    {
+      "path": "docs/handoff-master-2026-09-14.md",
+      "type": "blob",
+      "sha": "42ac6cb934ec1affa6587afad5535f769de03b65",
+      "size": 12776
+    },
+    {
+      "path": "docs/publish-workflow-2026-09-15.md",
+      "type": "blob",
+      "sha": "f15bd3b13076361a435095a8c2700e4b3801cfae",
+      "size": 3151
+    },
+    {
+      "path": "package.json",
+      "type": "blob",
+      "sha": "7cc45ec49f5b2568af9b880d590cd6cb9168519a",
+      "size": 300
+    },
+    {
+      "path": "packages/myeong-engine/.gitignore",
+      "type": "blob",
+      "sha": "c58b879d3f872ccdebe56bf7dd127703a5297d29",
+      "size": 24
+    },
+    {
+      "path": "packages/myeong-engine/README.md",
+      "type": "blob",
+      "sha": "15978d4e2c700bf132bde239b844664e83227ac1",
+      "size": 5821
+    },
+    {
+      "path": "packages/myeong-engine/THIRD_PARTY_NOTICES.md",
+      "type": "blob",
+      "sha": "1c5676164c3509e94e570dca5ed99c1e8596e343",
+      "size": 1942
+    },
+    {
+      "path": "packages/myeong-engine/build.mjs",
+      "type": "blob",
+      "sha": "dc71127558b8325a35563f0993c8076a0b9d91f2",
+      "size": 4174
+    },
+    {
+      "path": "packages/myeong-engine/content-db.mjs",
+      "type": "blob",
+      "sha": "06b2730fa5422fc0ba77d5fec59e3620ff440af5",
+      "size": 4414
+    },
+    {
+      "path": "packages/myeong-engine/fixtures/nasa-new-moons-2050-2102.json",
+      "type": "blob",
+      "sha": "4f07df04cd37858e8e3fe8e050731ab516d6fec7",
+      "size": 18584
+    },
+    {
+      "path": "packages/myeong-engine/generate-data.mjs",
+      "type": "blob",
+      "sha": "2d5b9fd5709f51781c770f17166ab15d9d89c8cf",
+      "size": 6396
+    },
+    {
+      "path": "packages/myeong-engine/interpretation.test.mjs",
+      "type": "blob",
+      "sha": "62a97e23e7ba1645377b16cdd9f4840026508ec5",
+      "size": 44393
+    },
+    {
+      "path": "packages/myeong-engine/package-lock.json",
+      "type": "blob",
+      "sha": "b5b4c06653031c391d266f32564d8f211d5fd20f",
+      "size": 15948
+    },
+    {
+      "path": "packages/myeong-engine/package.json",
+      "type": "blob",
+      "sha": "7f67e7abe9332b6da5a5ad7662d7ef2de0b26533",
+      "size": 1313
+    },
+    {
+      "path": "packages/myeong-engine/regression.test.mjs",
+      "type": "blob",
+      "sha": "69a49e91e42a965a53dcb5fda1a43ec0d35a4f55",
+      "size": 22253
+    },
+    {
+      "path": "packages/myeong-engine/scan-combos-10.mjs",
+      "type": "blob",
+      "sha": "cede5df83caf3e05fd1bf9c2a7e1ae8b62e45a59",
+      "size": 2099
+    },
+    {
+      "path": "packages/myeong-engine/scan-combos-11.mjs",
+      "type": "blob",
+      "sha": "89e704c299ae4964c8088896c005419214ed5174",
+      "size": 2258
+    },
+    {
+      "path": "packages/myeong-engine/scan-combos-12.mjs",
+      "type": "blob",
+      "sha": "873ba282c47d2844cffbbab970d182ea1ae85e9e",
+      "size": 2259
+    },
+    {
+      "path": "packages/myeong-engine/scan-combos-13.mjs",
+      "type": "blob",
+      "sha": "85416a1ee82150c9ec22989a2e21cbddfa973338",
+      "size": 2208
+    },
+    {
+      "path": "packages/myeong-engine/scan-combos-9.mjs",
+      "type": "blob",
+      "sha": "ea862dc21a1d9d0e5ed10d87eb46227778a9976f",
+      "size": 2253
+    },
+    {
+      "path": "packages/myeong-engine/scan-combos.mjs",
+      "type": "blob",
+      "sha": "473542864474142e82fea9592ffb74040d9cdded",
+      "size": 2268
+    },
+    {
+      "path": "packages/myeong-engine/scan-combos3.mjs",
+      "type": "blob",
+      "sha": "766a91827baebbd6982ebcc1a2540403d0d21ec6",
+      "size": 1846
+    },
+    {
+      "path": "packages/myeong-engine/smoke.test.mjs",
+      "type": "blob",
+      "sha": "bd54112fce641edec2eef0ccf971949935b33e78",
+      "size": 3113
+    },
+    {
+      "path": "packages/myeong-engine/src/index.ts",
+      "type": "blob",
+      "sha": "778be6c37de951a66735db0a89153a65297dabc0",
+      "size": 5901
+    },
+    {
+      "path": "packages/myeong-engine/tsconfig.json",
+      "type": "blob",
+      "sha": "6fa23931d2f33d5e8dceacb382afa057a5c590c3",
+      "size": 427
+    },
+    {
+      "path": "packages/myeong-engine/validate-content.mjs",
+      "type": "blob",
+      "sha": "cda6b779f707ceb85bbf87943aa2314acb8ff6d2",
+      "size": 8318
+    },
+    {
+      "path": "src/engine/adapter/hanja-mapper.ts",
+      "type": "blob",
+      "sha": "8d6ef52ccec1efdacc2a2042d6e96b754530373e",
+      "size": 2436
+    },
+    {
+      "path": "src/engine/adapter/school-resolver.ts",
+      "type": "blob",
+      "sha": "ed779f2560865649be5b8c419999120616498c6f",
+      "size": 1982
+    },
+    {
+      "path": "src/engine/adapter/time-corrector.ts",
+      "type": "blob",
+      "sha": "49f7c8af50c4812f6510fc91a0ae63099d57b1b0",
+      "size": 3301
+    },
+    {
+      "path": "src/engine/calendar/index.ts",
+      "type": "blob",
+      "sha": "1a4bd19e5f7054198e1b214a8f6ed4c0deea2aaa",
+      "size": 9717
+    },
+    {
+      "path": "src/engine/compatibility/index.ts",
+      "type": "blob",
+      "sha": "4f9325fe3c780c1e052cad6c24d532bb01d695d5",
+      "size": 5651
+    },
+    {
+      "path": "src/engine/compatibility/scoring.ts",
+      "type": "blob",
+      "sha": "cd406667732a2facbbf6222089a8af97bb6761eb",
+      "size": 7048
+    },
+    {
+      "path": "src/engine/compatibility/types.ts",
+      "type": "blob",
+      "sha": "85e6cb1d67935c8f4905c922bb8b439906e290b3",
+      "size": 1388
+    },
+    {
+      "path": "src/engine/contracts/error.ts",
+      "type": "blob",
+      "sha": "25b8d3a2b755936f4e1e962e25eb7f250be66c52",
+      "size": 1623
+    },
+    {
+      "path": "src/engine/contracts/execute.ts",
+      "type": "blob",
+      "sha": "42a07735ea9e55778aff5965abbb8e20257d2fe4",
+      "size": 9196
+    },
+    {
+      "path": "src/engine/contracts/hash.ts",
+      "type": "blob",
+      "sha": "34101324ffd05bca3c54c09ace7ca4aa18b80377",
+      "size": 791
+    },
+    {
+      "path": "src/engine/contracts/index.ts",
+      "type": "blob",
+      "sha": "acc91f48aa791629ba8e4f7065bcc3c57d1d0c12",
+      "size": 185
+    },
+    {
+      "path": "src/engine/contracts/module-id.ts",
+      "type": "blob",
+      "sha": "4519c5b172b8d8595586eecf9803ad1ccbd9e78c",
+      "size": 497
+    },
+    {
+      "path": "src/engine/contracts/types.ts",
+      "type": "blob",
+      "sha": "d648cf52cbedb7c06d568be32dd62af42b2e0b6b",
+      "size": 3881
+    },
+    {
+      "path": "src/engine/contracts/validate.ts",
+      "type": "blob",
+      "sha": "b137f9214560fcc5279e8ad18913c75a0a106b18",
+      "size": 14270
+    },
+    {
+      "path": "src/engine/contracts/version.ts",
+      "type": "blob",
+      "sha": "210505cd9f080bdafd06a0994ef450cb672630ba",
+      "size": 305
+    },
+    {
+      "path": "src/engine/core/data/README.md",
+      "type": "blob",
+      "sha": "efcee2c0c80c743ebb472e9549b6128bdaf4a133",
+      "size": 3405
+    },
+    {
+      "path": "src/engine/core/data/lunar-solar.generated.json",
+      "type": "blob",
+      "sha": "6292698d5cd844f18e052db36ce78ca4ec33c8ef",
+      "size": 3996053
+    },
+    {
+      "path": "src/engine/core/data/solar-terms.generated.json",
+      "type": "blob",
+      "sha": "b58c421518ae0d4db08cad666ab3723233ae93c1",
+      "size": 1092237
+    },
+    {
+      "path": "src/engine/core/errors.ts",
+      "type": "blob",
+      "sha": "71ae32f18b374083967b2be8635e9d34773223da",
+      "size": 1735
+    },
+    {
+      "path": "src/engine/core/ganji.ts",
+      "type": "blob",
+      "sha": "6c503cf7e4bffead55b66ecc9c3068b959b94831",
+      "size": 7625
+    },
+    {
+      "path": "src/engine/core/korean-legal-time.ts",
+      "type": "blob",
+      "sha": "25c54b10c5133caf8cc27531b4fdf75f606690f6",
+      "size": 9083
+    },
+    {
+      "path": "src/engine/core/lunar-solar.ts",
+      "type": "blob",
+      "sha": "0eaa0ace308ebb96580364771c9b31409f6f50bd",
+      "size": 2793
+    },
+    {
+      "path": "src/engine/core/manseryeok-engine.ts",
+      "type": "blob",
+      "sha": "84b6c47bb0894a851243e47e723229024086b508",
+      "size": 10017
+    },
+    {
+      "path": "src/engine/core/normalized-context.ts",
+      "type": "blob",
+      "sha": "d854971f4be37d81027467728577a6278bfde8c4",
+      "size": 8768
+    },
+    {
+      "path": "src/engine/core/solar-terms.ts",
+      "type": "blob",
+      "sha": "d2c22d6306401707af08f899ac65d73d8a5999e6",
+      "size": 6532
+    },
+    {
+      "path": "src/engine/core/temporal.ts",
+      "type": "blob",
+      "sha": "23f0111f647dee749095d282413a72391d4a308d",
+      "size": 3984
+    },
+    {
+      "path": "src/engine/daejeong/data.ts",
+      "type": "blob",
+      "sha": "8c25313b5518c7cbdef3ce42791e8170e74c7869",
+      "size": 21728
+    },
+    {
+      "path": "src/engine/daejeong/index.ts",
+      "type": "blob",
+      "sha": "09118fdfb7f8f2b5da7b0183c334a1380b47f5ca",
+      "size": 7456
+    },
+    {
+      "path": "src/engine/daeyukim/constants.ts",
+      "type": "blob",
+      "sha": "637f7ac34e3f5ab8f38d24e96dba633ffab6e2ac",
+      "size": 7993
+    },
+    {
+      "path": "src/engine/daeyukim/index.ts",
+      "type": "blob",
+      "sha": "2d67e2cc10950d86849e5cd7f468663e3b46a9dc",
+      "size": 21876
+    },
+    {
+      "path": "src/engine/daeyukim/interpret.ts",
+      "type": "blob",
+      "sha": "e27deb299a1927bc1a56c65f6809545feabdccc5",
+      "size": 14119
+    },
+    {
+      "path": "src/engine/guseong/index.ts",
+      "type": "blob",
+      "sha": "4c7de093638a11616fe207998b2f60891d4a5c0d",
+      "size": 14609
+    },
+    {
+      "path": "src/engine/guseong/interpretation-data.ts",
+      "type": "blob",
+      "sha": "9754fd8aad428d9747e2c9908f04fb2d9929c733",
+      "size": 65285
+    },
+    {
+      "path": "src/engine/harak/data.ts",
+      "type": "blob",
+      "sha": "f729dbb7ca2735884b27a0eef2f9308018b1d80e",
+      "size": 13358
+    },
+    {
+      "path": "src/engine/harak/index.ts",
+      "type": "blob",
+      "sha": "ce8573c5915f340b3982b40ad5dcace687de8c94",
+      "size": 7150
+    },
+    {
+      "path": "src/engine/hongyeon/index.ts",
+      "type": "blob",
+      "sha": "eb5c804a3725028edf129fcb90afd15cc3038727",
+      "size": 12389
+    },
+    {
+      "path": "src/engine/index.ts",
+      "type": "blob",
+      "sha": "beecb65f7a0d0c464436aaf5e618da9d9571bd32",
+      "size": 4542
+    },
+    {
+      "path": "src/engine/interpretation/assemble.ts",
+      "type": "blob",
+      "sha": "bedca7caa4cb2319e62c7328da041c14b69c58e4",
+      "size": 2963
+    },
+    {
+      "path": "src/engine/interpretation/compatibility.ts",
+      "type": "blob",
+      "sha": "6244887be071906e84f0e4be9fefa5e4dc1dcd96",
+      "size": 12045
+    },
+    {
+      "path": "src/engine/interpretation/content-db.generated.json",
+      "type": "blob",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3
+    },
+    {
+      "path": "src/engine/interpretation/content.ts",
+      "type": "blob",
+      "sha": "8b1d62821478e4a42c0b407b366cfe38f01853ec",
+      "size": 1527
+    },
+    {
+      "path": "src/engine/interpretation/detectors/combos.ts",
+      "type": "blob",
+      "sha": "d7cbf54175443c4f6a9cb11053da5714a1ba65ef",
+      "size": 53517
+    },
+    {
+      "path": "src/engine/interpretation/detectors/crossings.ts",
+      "type": "blob",
+      "sha": "a0f4cce84f60cdb0c8a2bb9156a33855fb4f234e",
+      "size": 6315
+    },
+    {
+      "path": "src/engine/interpretation/detectors/flow.ts",
+      "type": "blob",
+      "sha": "f65f992354221047b7aebb4c51f5621bac052fde",
+      "size": 7124
+    },
+    {
+      "path": "src/engine/interpretation/detectors/imbalance.ts",
+      "type": "blob",
+      "sha": "f015a4e3a19401ddaceeab93237bdeaed8bfe2d0",
+      "size": 3107
+    },
+    {
+      "path": "src/engine/interpretation/detectors/index.ts",
+      "type": "blob",
+      "sha": "66619b2f346522beeebd4a5e52601716b9f11b91",
+      "size": 1864
+    },
+    {
+      "path": "src/engine/interpretation/detectors/johu.ts",
+      "type": "blob",
+      "sha": "653e2a5f062aa7bccaeaa2af9b9735cdb201c509",
+      "size": 1795
+    },
+    {
+      "path": "src/engine/interpretation/detectors/relations.ts",
+      "type": "blob",
+      "sha": "7c66094c8b28c4126d9f245f4d5848f0c7c269ee",
+      "size": 4861
+    },
+    {
+      "path": "src/engine/interpretation/detectors/sanbang.ts",
+      "type": "blob",
+      "sha": "1a125a4640d78ff5f11726f124d77630c782f925",
+      "size": 2645
+    },
+    {
+      "path": "src/engine/interpretation/detectors/strength.ts",
+      "type": "blob",
+      "sha": "ed7b23ccae2683b23dea2d5d8c5ddfc12dacfa63",
+      "size": 2988
+    },
+    {
+      "path": "src/engine/interpretation/detectors/timing.ts",
+      "type": "blob",
+      "sha": "e443704dacf0ee35ef280966c1257dc2424c05f3",
+      "size": 3041
+    },
+    {
+      "path": "src/engine/interpretation/html.ts",
+      "type": "blob",
+      "sha": "5ea9842f3fc51ea0e803844aaf740b4e7f66438c",
+      "size": 22758
+    },
+    {
+      "path": "src/engine/interpretation/index.ts",
+      "type": "blob",
+      "sha": "807990d66c503d89cecdb29239ede60071cebc13",
+      "size": 1962
+    },
+    {
+      "path": "src/engine/interpretation/markdown.ts",
+      "type": "blob",
+      "sha": "d0d13836d1e8f8eab0d6c2bf49c29b8a58f3b0c2",
+      "size": 15254
+    },
+    {
+      "path": "src/engine/interpretation/meter.ts",
+      "type": "blob",
+      "sha": "d4306ed5d7a972805f4ce637e7ff7f2bed103e36",
+      "size": 5524
+    },
+    {
+      "path": "src/engine/interpretation/naming.ts",
+      "type": "blob",
+      "sha": "d1be403b98349af7edf8d6d832570d2d82152146",
+      "size": 13441
+    },
+    {
+      "path": "src/engine/interpretation/narrative.ts",
+      "type": "blob",
+      "sha": "34f0660de774434ee9509e25d4737269051d53eb",
+      "size": 11850
+    },
+    {
+      "path": "src/engine/interpretation/registry.ts",
+      "type": "blob",
+      "sha": "861ea58f168ffb700bef74123e8dc3af48e3c671",
+      "size": 73172
+    },
+    {
+      "path": "src/engine/interpretation/report.ts",
+      "type": "blob",
+      "sha": "cd7ee7ae9a04884f53e24769956f1be6794a4a8d",
+      "size": 22737
+    },
+    {
+      "path": "src/engine/interpretation/sentence.ts",
+      "type": "blob",
+      "sha": "11c49ccc7c1c78563d681a0b21d333e2b1abb1fe",
+      "size": 12380
+    },
+    {
+      "path": "src/engine/interpretation/sipsin-groups.ts",
+      "type": "blob",
+      "sha": "4b5ecd74ebbe8a6418fed5c517079c998e8d4de5",
+      "size": 5599
+    },
+    {
+      "path": "src/engine/interpretation/taekil.ts",
+      "type": "blob",
+      "sha": "bd7cc2dddea509a75d584d4f200dfb72f53e98f1",
+      "size": 8390
+    },
+    {
+      "path": "src/engine/interpretation/types.ts",
+      "type": "blob",
+      "sha": "ebc871a53d4f19f4584388ff6536b6bc00f75e17",
+      "size": 3517
+    },
+    {
+      "path": "src/engine/maehwa/data.ts",
+      "type": "blob",
+      "sha": "707f32734574a28e29a377ca2965985e43dfb87e",
+      "size": 17373
+    },
+    {
+      "path": "src/engine/maehwa/index.ts",
+      "type": "blob",
+      "sha": "70b2ee3b89b4bdd1604331e15ef134d3bb36ef7b",
+      "size": 10805
+    },
+    {
+      "path": "src/engine/naming/hanja-data.ts",
+      "type": "blob",
+      "sha": "635f50dcecd225a5583133a8c1e578b9efdb950b",
+      "size": 197253
+    },
+    {
+      "path": "src/engine/naming/index.ts",
+      "type": "blob",
+      "sha": "d154a1938cc49dcfdd7c9c04914a289c674446dc",
+      "size": 22342
+    },
+    {
+      "path": "src/engine/naming/jawon-ohaeng.ts",
+      "type": "blob",
+      "sha": "6296cd45dbca824c1b918b8a453499959d8acd97",
+      "size": 5415
+    },
+    {
+      "path": "src/engine/qimen/constants.ts",
+      "type": "blob",
+      "sha": "d1bf8528650223c1cab7a447ab7b22b9debd342d",
+      "size": 10061
+    },
+    {
+      "path": "src/engine/qimen/index.ts",
+      "type": "blob",
+      "sha": "a7766b11afe90c5200c1f51cd7eb62aebbf9e817",
+      "size": 18195
+    },
+    {
+      "path": "src/engine/qimen/interpret.ts",
+      "type": "blob",
+      "sha": "43225d77da5b3cb95c1e395251fdb185698244a3",
+      "size": 15372
+    },
+    {
+      "path": "src/engine/qimen/schools/hongyeon.ts",
+      "type": "blob",
+      "sha": "3501607917422c55e64b0883149ef3ba98b120bf",
+      "size": 7388
+    },
+    {
+      "path": "src/engine/qimen/schools/siguk.ts",
+      "type": "blob",
+      "sha": "28a36e01d77771acad805ae48a284c13e632988f",
+      "size": 4993
+    },
+    {
+      "path": "src/engine/qimen/schools/wolguk.ts",
+      "type": "blob",
+      "sha": "bdd65d04344b5170fbc70c05af1b4a15ec663a66",
+      "size": 4508
+    },
+    {
+      "path": "src/engine/qimen/schools/yeonguk.ts",
+      "type": "blob",
+      "sha": "e4d0deee180232ca4c4169a5e3e027821fca019f",
+      "size": 4315
+    },
+    {
+      "path": "src/engine/saju/calculator.ts",
+      "type": "blob",
+      "sha": "46165500cd104809301f883318f1c34d2790ad05",
+      "size": 1227
+    },
+    {
+      "path": "src/engine/saju/daeun.ts",
+      "type": "blob",
+      "sha": "7ac58436b4b83314edd2a5d22d4b9d05fea64a1f",
+      "size": 6080
+    },
+    {
+      "path": "src/engine/saju/gyeokguk.ts",
+      "type": "blob",
+      "sha": "737c979a3d835cc7a9230db9b25e19767c581306",
+      "size": 12969
+    },
+    {
+      "path": "src/engine/saju/result-builder.ts",
+      "type": "blob",
+      "sha": "c7aca882cda3f147849e2cab55b3d6b9e6b0c09b",
+      "size": 3753
+    },
+    {
+      "path": "src/engine/saju/sinsal.ts",
+      "type": "blob",
+      "sha": "6023305d926fdb9efbcfba5247b22a526bf5f634",
+      "size": 20410
+    },
+    {
+      "path": "src/engine/saju/sipsin.ts",
+      "type": "blob",
+      "sha": "d4d15c21eb2ef752df4f646dcf0e12bf966d4a6a",
+      "size": 8264
+    },
+    {
+      "path": "src/engine/saju/wonjin.ts",
+      "type": "blob",
+      "sha": "d3c5ad429e58998096e67bbd0af68f369817a44b",
+      "size": 5898
+    },
+    {
+      "path": "src/engine/saju/yongsin.ts",
+      "type": "blob",
+      "sha": "ce6621273269096d5da1fd937193d2f03df4bee5",
+      "size": 47579
+    },
+    {
+      "path": "src/engine/tojeong/data-1.ts",
+      "type": "blob",
+      "sha": "107d580ad65b598a12292f3fa2b289db7f7500cb",
+      "size": 58614
+    },
+    {
+      "path": "src/engine/tojeong/data-2.ts",
+      "type": "blob",
+      "sha": "4e726d595fb75cab6ac9f8e90d58fb3cad50682e",
+      "size": 57562
+    },
+    {
+      "path": "src/engine/tojeong/data-3.ts",
+      "type": "blob",
+      "sha": "bd3d60fb8213ae5f36a93f1833548e7e0534d152",
+      "size": 55367
+    },
+    {
+      "path": "src/engine/tojeong/data.ts",
+      "type": "blob",
+      "sha": "4e17b93535d66bbddf975eba1c556f0c67f919ea",
+      "size": 1422
+    },
+    {
+      "path": "src/engine/tojeong/index.ts",
+      "type": "blob",
+      "sha": "a8ad06bdc7bf5e4173a44e23dbf5fce28d165285",
+      "size": 7537
+    },
+    {
+      "path": "src/engine/types.ts",
+      "type": "blob",
+      "sha": "82d52f0537eb464645b90f0149b046df95b150f4",
+      "size": 23219
+    },
+    {
+      "path": "src/engine/ziwei/calculator.ts",
+      "type": "blob",
+      "sha": "2826c08e60f0f8a58dcb994142c558afd1fe9834",
+      "size": 17795
+    },
+    {
+      "path": "src/engine/ziwei/data.ts",
+      "type": "blob",
+      "sha": "9c20ac1647e8ffac30a8c4bc3bd971bd17283d36",
+      "size": 19024
+    },
+    {
+      "path": "src/engine/ziwei/index.ts",
+      "type": "blob",
+      "sha": "4019752bdb21b843883ecf105b2f81b627338999",
+      "size": 2908
+    },
+    {
+      "path": "src/engine/ziwei/interpret.ts",
+      "type": "blob",
+      "sha": "c77a02e174d8653be6f87c7cdf09e5ff7ab8e319",
+      "size": 8080
+    },
+    {
+      "path": "src/engine/ziwei/schools/jungju.ts",
+      "type": "blob",
+      "sha": "5809be97b996f26ff9186d5dc650d2db42927c6a",
+      "size": 13241
+    },
+    {
+      "path": "src/engine/ziwei/schools/sahwa.ts",
+      "type": "blob",
+      "sha": "ac8ad4022776405dcc6213f5fe55a25c6d16ed0e",
+      "size": 8514
+    },
+    {
+      "path": "src/engine/ziwei/schools/samhap.ts",
+      "type": "blob",
+      "sha": "a503aedf4c36a58fec967ea4dac7e87b04cc5ad0",
+      "size": 9854
+    }
+  ]
+}

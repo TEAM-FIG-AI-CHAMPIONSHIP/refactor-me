@@ -1,0 +1,1540 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/depromeet/18th-team6-server",
+  "commitSha": "4eb69c930d8e863c085f7093974b8383694d3208",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-16",
+  "files": [
+    {
+      "path": ".claude/commands/dev-plan.md",
+      "type": "blob",
+      "sha": "9e14aa905aeb3d4d4870c0c17f638aac44b7e6fc",
+      "size": 1903
+    },
+    {
+      "path": ".claude/commands/harness-update.md",
+      "type": "blob",
+      "sha": "e593f3a583350d316fd61498e5f69ad5bb9aa810",
+      "size": 2576
+    },
+    {
+      "path": ".claude/commands/review.md",
+      "type": "blob",
+      "sha": "db793c80ba2de4130fc81c94ddcc2c0f05a396f3",
+      "size": 2332
+    },
+    {
+      "path": ".dockerignore",
+      "type": "blob",
+      "sha": "b1e0e8987acba06bb86d972dc770b0b334588179",
+      "size": 109
+    },
+    {
+      "path": ".editorconfig",
+      "type": "blob",
+      "sha": "87bb110f0372b7a907cb191ef3c37c2c269c61ac",
+      "size": 200
+    },
+    {
+      "path": ".gitattributes",
+      "type": "blob",
+      "sha": "8af972cded0d3e3ccb3c6e801150168bcc93150a",
+      "size": 54
+    },
+    {
+      "path": ".githooks/pre-commit",
+      "type": "blob",
+      "sha": "196d6f6695728c520811730f7a5db637e5994052",
+      "size": 363
+    },
+    {
+      "path": ".githooks/pre-push",
+      "type": "blob",
+      "sha": "e33fc59ab5c3ad0b21b81fdd84e8b78abebcd74c",
+      "size": 483
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "type": "blob",
+      "sha": "485ace846365ced2390991279c6572e90f7e611f",
+      "size": 31
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/-chore.md",
+      "type": "blob",
+      "sha": "1ebda59135981d7824f8fa5c46b51eb5e083c253",
+      "size": 392
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/-feature.md",
+      "type": "blob",
+      "sha": "d23d8aaae575c8e2c0ebe1d1a266690756ec6fdb",
+      "size": 393
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/-fix.md",
+      "type": "blob",
+      "sha": "d07550e7d60a60c5bd40732eb368e7ce6a21d811",
+      "size": 485
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "type": "blob",
+      "sha": "1b05caf70dadedbbad8646d94e9bb7419aa4dbae",
+      "size": 41
+    },
+    {
+      "path": ".github/workflows/ci-cd.yml",
+      "type": "blob",
+      "sha": "421a353803298c6cb32c638bac42245d190322fc",
+      "size": 4085
+    },
+    {
+      "path": ".github/workflows/harness.yml",
+      "type": "blob",
+      "sha": "fb6ba44cf578cba0e20ea79e8d53062b50fdf0a1",
+      "size": 855
+    },
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "ebe4227e55af7dc0658c7336f9840c4f98274b5e",
+      "size": 651
+    },
+    {
+      "path": "AGENT.md",
+      "type": "blob",
+      "sha": "85bbb54a97692e8a615ad70a7445d240f642b3d5",
+      "size": 1277
+    },
+    {
+      "path": "CLAUDE.md",
+      "type": "blob",
+      "sha": "0e419e0da95bc8f6c507cc123c38ef09e3b12852",
+      "size": 4789
+    },
+    {
+      "path": "Dockerfile",
+      "type": "blob",
+      "sha": "4ad566a26474613f5e50c929780c92b663dae3a5",
+      "size": 535
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "d26bc1cb986a043d3feeaceafb0fa8c59875d932",
+      "size": 1663
+    },
+    {
+      "path": "build.gradle",
+      "type": "blob",
+      "sha": "6310d36d5eefb0fc607f6ed59f015cc2fe3ef298",
+      "size": 3399
+    },
+    {
+      "path": "docker-compose.yml",
+      "type": "blob",
+      "sha": "bb6f59988cc4a99a824125e672e21be032e584c9",
+      "size": 628
+    },
+    {
+      "path": "docs/HARNESS_GUIDE.md",
+      "type": "blob",
+      "sha": "33159880ac4324120a71fd8cbcb8dbfff3b6aed6",
+      "size": 7277
+    },
+    {
+      "path": "docs/features/179-user-journey/spec.md",
+      "type": "blob",
+      "sha": "7896c9cc691d058d844d7cea33bae59d151a3c40",
+      "size": 10021
+    },
+    {
+      "path": "docs/specs/ADR/001-layered-architecture.md",
+      "type": "blob",
+      "sha": "19f8d6fab81e281cc0d47ecfed9cf385270a496b",
+      "size": 1111
+    },
+    {
+      "path": "docs/specs/ADR/002-archunit-enforcement.md",
+      "type": "blob",
+      "sha": "aad07a7c9ba4bca9b704b98e7ba60a5c8d49978f",
+      "size": 1165
+    },
+    {
+      "path": "docs/specs/CONVENTIONS.md",
+      "type": "blob",
+      "sha": "4c72601b8bb8e1d0c70c607385d2b130543fe370",
+      "size": 4428
+    },
+    {
+      "path": "docs/specs/EXECUTION_PLAN.md",
+      "type": "blob",
+      "sha": "1fb34cbfc43675de999578648d2fd1de7f1a8d3b",
+      "size": 1695
+    },
+    {
+      "path": "docs/specs/MAP.md",
+      "type": "blob",
+      "sha": "eb37483ab5dccd307f2aef0713bc04f4f01f9e04",
+      "size": 2866
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "type": "blob",
+      "sha": "d997cfc60f4cff0e7451d19d49a82fa986695d07",
+      "size": 48966
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "c61a118f7ddb21223f1a2fdd05f6aec1b9863aec",
+      "size": 252
+    },
+    {
+      "path": "gradlew",
+      "type": "blob",
+      "sha": "739907dfd15937f032b5a46390e9d63709e87f7a",
+      "size": 8654
+    },
+    {
+      "path": "gradlew.bat",
+      "type": "blob",
+      "sha": "c4bdd3ab8e3ccd2ac3a2bc0db0f856f16b79ef39",
+      "size": 2803
+    },
+    {
+      "path": "infra/monitoring/.env.example",
+      "type": "blob",
+      "sha": "10146c26634d79a73bd128cb7e3bb571d2d03867",
+      "size": 81
+    },
+    {
+      "path": "infra/monitoring/README.md",
+      "type": "blob",
+      "sha": "aa173490fb24f04e415c7d42f5c565539ce56215",
+      "size": 2493
+    },
+    {
+      "path": "infra/monitoring/alertmanager.yml",
+      "type": "blob",
+      "sha": "9fef8fe3c90f398458bd2021e45b6e6bc31608e4",
+      "size": 1415
+    },
+    {
+      "path": "infra/monitoring/alerts.yml",
+      "type": "blob",
+      "sha": "b0671c864f194c6dbe3e56c31b5b0940a38ab9c5",
+      "size": 1206
+    },
+    {
+      "path": "infra/monitoring/docker-compose.yml",
+      "type": "blob",
+      "sha": "a65c47cfa6ae38dd296d8aa29d4c01a1ba0b7ef2",
+      "size": 2152
+    },
+    {
+      "path": "infra/monitoring/grafana/dashboards/spring-boot.json",
+      "type": "blob",
+      "sha": "a94e8119c1b9a81dc773497e6ad2c90e6003a1a2",
+      "size": 86892
+    },
+    {
+      "path": "infra/monitoring/grafana/provisioning/dashboards/default.yaml",
+      "type": "blob",
+      "sha": "e8aaa50564d0e7df53463a4f9db63aa26d31a725",
+      "size": 128
+    },
+    {
+      "path": "infra/monitoring/grafana/provisioning/datasources/prometheus.yaml",
+      "type": "blob",
+      "sha": "6eb4b6000ecffb81854f4360eea2391eac03580e",
+      "size": 392
+    },
+    {
+      "path": "infra/monitoring/prometheus.yml",
+      "type": "blob",
+      "sha": "78783f89daff0f9335536187a192979dc733110e",
+      "size": 594
+    },
+    {
+      "path": "settings.gradle",
+      "type": "blob",
+      "sha": "6980bf2cdcfea4a4be7b41c7efe2155902c748af",
+      "size": 27
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/ObritApplication.kt",
+      "type": "blob",
+      "sha": "17570f8414c26bd8d38958b228f8b723935eb4b0",
+      "size": 273
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/controller/AdminBackofficeController.kt",
+      "type": "blob",
+      "sha": "fcb2acd4bcc2bd10785b096c1f7b875ca59abfba",
+      "size": 13314
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/controller/AdminLogController.kt",
+      "type": "blob",
+      "sha": "a563becf6fdce79a5e82c5421f0ff3de346b3014",
+      "size": 1853
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/controller/AdminNotificationController.kt",
+      "type": "blob",
+      "sha": "b73514ae1c5f9919953bf64a1b039792cc7df2b2",
+      "size": 4050
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/dto/AdminBackofficeDto.kt",
+      "type": "blob",
+      "sha": "6f74246196e57f6b4760eca58667f37046683444",
+      "size": 4550
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/dto/AdminNotificationDto.kt",
+      "type": "blob",
+      "sha": "9c6030c01de75bd29ba01d2038474c919e78d892",
+      "size": 1249
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/dto/LogFileResponse.kt",
+      "type": "blob",
+      "sha": "1c50020ab2982adf06021306c09dd8fb641aaff4",
+      "size": 551
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/service/AdminBackofficeService.kt",
+      "type": "blob",
+      "sha": "728a0b09aa97198f1fd62af635aa2ddcbe75523f",
+      "size": 25233
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/service/AdminNotificationService.kt",
+      "type": "blob",
+      "sha": "ce82a7a315ce338d8232cb297588936c97440c5b",
+      "size": 3512
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/service/AdminUserJourneyService.kt",
+      "type": "blob",
+      "sha": "2c32c0ce2d71ed90021ff4b5c95bdc81c385a9cb",
+      "size": 9183
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/admin/service/LogTailService.kt",
+      "type": "blob",
+      "sha": "b559a15fe754ac31fa18b8b6c8cca30376910b9e",
+      "size": 4550
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/controller/CategoryController.kt",
+      "type": "blob",
+      "sha": "641d366e3e6c6a2d98c340390c68b40fd1063e6a",
+      "size": 2765
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/controller/docs/CategoryControllerApi.kt",
+      "type": "blob",
+      "sha": "255049bb4b73f8eda17191abf331a740425d3cb4",
+      "size": 8058
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/dto/request/CreateCategoryRequest.kt",
+      "type": "blob",
+      "sha": "41490d772920f64fcfae1c2071bf7546d0984e0e",
+      "size": 1037
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/dto/response/CategoryIconResponse.kt",
+      "type": "blob",
+      "sha": "2dbbeca3a74ac1a928ff7f0461646832db5a1b4a",
+      "size": 407
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/dto/response/CategoryResponse.kt",
+      "type": "blob",
+      "sha": "1d1fb54deeb0a2162861cc8c1db1343d5e5eac44",
+      "size": 1212
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/entity/Category.kt",
+      "type": "blob",
+      "sha": "d931dbbb4827c34a8346ec488b9a54b24d4c3db6",
+      "size": 1326
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/entity/CategoryIcon.kt",
+      "type": "blob",
+      "sha": "57407c261cd002b2cdf2fd3f010e77b0d0d223d0",
+      "size": 833
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/entity/CategorySnapshot.kt",
+      "type": "blob",
+      "sha": "57ffd00d38db6a420d2ae0ba48b7a5fdc5bfb623",
+      "size": 189
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/repository/CategoryIconRepository.kt",
+      "type": "blob",
+      "sha": "5f286da867a9baf2bd1558808847abd9b2a63bb8",
+      "size": 353
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/repository/CategoryRepository.kt",
+      "type": "blob",
+      "sha": "e1889d96ac05dfa3a5f0aecc137d53de207008cf",
+      "size": 2212
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/service/CategoryQueryService.kt",
+      "type": "blob",
+      "sha": "749001e2bb464157257ae9920d80c242739a73de",
+      "size": 4940
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/category/service/CategoryService.kt",
+      "type": "blob",
+      "sha": "2d19d46737ce50cf2750180258e4b87e74a3420d",
+      "size": 4558
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/BaseTimeEntity.kt",
+      "type": "blob",
+      "sha": "e572393845d1928c4c7c27d2d770f37b009868c7",
+      "size": 915
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/CategoryItemCleaner.kt",
+      "type": "blob",
+      "sha": "9a8d6036d3933a80a5c978c6be3c01ef22e7f6d4",
+      "size": 152
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/DefaultImages.kt",
+      "type": "blob",
+      "sha": "6ca62c82ffe5c5a46490477ac334102fd6105360",
+      "size": 116
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/FileUploader.kt",
+      "type": "blob",
+      "sha": "148fb2757ae088ef07d52c1ac371e2a80e31dd24",
+      "size": 197
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/LocalFileUploader.kt",
+      "type": "blob",
+      "sha": "33c5cc1f02eaa091233fd1a9baf8c15d9425b693",
+      "size": 624
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/PassthroughUrlResolver.kt",
+      "type": "blob",
+      "sha": "4a07a04ef7bb39a56f0d80056a20471936bae519",
+      "size": 308
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/S3PresignedUrlResolver.kt",
+      "type": "blob",
+      "sha": "4e98ce4a676501d53f398c7a9a030a482f5b267a",
+      "size": 855
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/S3Properties.kt",
+      "type": "blob",
+      "sha": "c3ffc0c9c79391f75b9540e110a666f0910f1b28",
+      "size": 244
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/S3PublicUrlResolver.kt",
+      "type": "blob",
+      "sha": "d8c2e79645c00727f95869235f09e1a395586e56",
+      "size": 427
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/S3Uploader.kt",
+      "type": "blob",
+      "sha": "810241ea6bb87bd534ed6aa38bf395fb658c3674",
+      "size": 1119
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/common/storage/UrlResolver.kt",
+      "type": "blob",
+      "sha": "707fbc7c9ce1619bf7e4cb5407196dfab7a2e0fb",
+      "size": 117
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/AccessLogInterceptor.kt",
+      "type": "blob",
+      "sha": "df8041983b2b58778dfb2f64d021caaf365a9f6c",
+      "size": 2397
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/AdminSecurityConfig.kt",
+      "type": "blob",
+      "sha": "52ddb5e697e0049e351a2484d10b2fb70285a15a",
+      "size": 3931
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/AsyncConfig.kt",
+      "type": "blob",
+      "sha": "164b6a257096a826b6ce7369e2bd470a7a2005fa",
+      "size": 688
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/ClockConfig.kt",
+      "type": "blob",
+      "sha": "f9330aa78bab81381b1c00af82cd3030edf0644f",
+      "size": 280
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/DbHealthMetricsConfig.kt",
+      "type": "blob",
+      "sha": "667c1c02e2422702faaf0a51b53337a658ee7fe6",
+      "size": 1587
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/ObjectMapperConfig.kt",
+      "type": "blob",
+      "sha": "567e8530796d5963832cd4beac444f3a985470e5",
+      "size": 478
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/OpenApiConfig.kt",
+      "type": "blob",
+      "sha": "5938376a307b58ad8da83dbc9e7ef11735551e40",
+      "size": 1311
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/QueryDslConfig.kt",
+      "type": "blob",
+      "sha": "0279a88a69059d7fbdbaae5a0e39eeb7999d6e46",
+      "size": 413
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/S3Config.kt",
+      "type": "blob",
+      "sha": "c94638d172c165dee36437449ab21ec0d53d4315",
+      "size": 922
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/SchedulingConfig.kt",
+      "type": "blob",
+      "sha": "048753274220467e27d0fb4a592eeabd7e802f15",
+      "size": 229
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/config/WebMvcConfig.kt",
+      "type": "blob",
+      "sha": "4e6b136fd359446fd3ee06ac710845bbd631e0a4",
+      "size": 560
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/dto/ApiResponse.kt",
+      "type": "blob",
+      "sha": "06db186e0a98199d74123cf0db7cfb8008e5442d",
+      "size": 489
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/exception/.gitkeep",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/exception/GlobalExceptionHandler.kt",
+      "type": "blob",
+      "sha": "f3bd6acd2495b18ccf5b76585dcfea0b74fbd76a",
+      "size": 4586
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/access/dto/AccessLogRecord.kt",
+      "type": "blob",
+      "sha": "b06b384730fe4cf81ddcc03861771bdd46108a67",
+      "size": 300
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/access/entity/ApiAccessLog.kt",
+      "type": "blob",
+      "sha": "3043131b3e04af9a5d96fdf37d10cdfcd5a3a032",
+      "size": 1680
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/access/repository/ApiAccessLogRepository.kt",
+      "type": "blob",
+      "sha": "f5ba4eb7c586b9b390964007a45c29c703c2e638",
+      "size": 1296
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/access/service/AccessLogService.kt",
+      "type": "blob",
+      "sha": "d1c6a576805f5078d56dcbe6e8d0e651c2e6a53e",
+      "size": 1028
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/entity/AnalyticsEventEntity.kt",
+      "type": "blob",
+      "sha": "849cb7a1a3ba6b550e88bcf0e36cd171da60bd5d",
+      "size": 1969
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/event/AnalyticsEvent.kt",
+      "type": "blob",
+      "sha": "a19bbf1724fd79e8f67ed0f5294774810cc13118",
+      "size": 472
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/event/AnalyticsEventName.kt",
+      "type": "blob",
+      "sha": "e4f73da9a10be32e2b72cd2ef424d19af45cc389",
+      "size": 380
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/event/ReceiptAnalysisFinishedEvent.kt",
+      "type": "blob",
+      "sha": "3e6ad11edc9117732ffd1c9bc4444adde9b8c87b",
+      "size": 1504
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/event/SignupCompletedDomainEvent.kt",
+      "type": "blob",
+      "sha": "f35f13b4a894da26760164d353933cc3f584312e",
+      "size": 327
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/listener/AnalyticsEventListener.kt",
+      "type": "blob",
+      "sha": "afa0a6926599fb9299269727bc304d41a2f78600",
+      "size": 944
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/repository/AnalyticsEventRepository.kt",
+      "type": "blob",
+      "sha": "501dcd9d64b559ee7f325642b0ee38978ffbb878",
+      "size": 903
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/log/analytics/service/AnalyticsEventService.kt",
+      "type": "blob",
+      "sha": "de52217475b9b9be2a9e63b0a9f8cd94f2102f55",
+      "size": 1167
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/paging/CursorPageResponse.kt",
+      "type": "blob",
+      "sha": "61a4f448717f8c163d908227f00ffecf9457a40c",
+      "size": 1416
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/global/paging/CursorSliceResponse.kt",
+      "type": "blob",
+      "sha": "bdf8bda803546d810468bccf984b9af840db8865",
+      "size": 1340
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/home/controller/HomeController.kt",
+      "type": "blob",
+      "sha": "01767715720c20d6621c6d8ceefa11a24dd9d807",
+      "size": 8397
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/home/dto/HomeDto.kt",
+      "type": "blob",
+      "sha": "716616d45c64527229a5b925597d40e50557dccb",
+      "size": 3985
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/home/entity/HomeRiskBucket.kt",
+      "type": "blob",
+      "sha": "e0f5851b112a8ddd65aa3ad097b458fdcd62e128",
+      "size": 504
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/home/entity/ItemBucket.kt",
+      "type": "blob",
+      "sha": "104447c7dbc00094ca6edff779287f01f8e54336",
+      "size": 1167
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/home/entity/OverallStatus.kt",
+      "type": "blob",
+      "sha": "d0295162310e98a4c596c0477df591204d411024",
+      "size": 857
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/home/service/HomeService.kt",
+      "type": "blob",
+      "sha": "e140e9a488d911c5a78e0a8d59aa657dfa2531e8",
+      "size": 4291
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/home/service/HomeStatusCalculatorService.kt",
+      "type": "blob",
+      "sha": "3f2972d86ce0df5f324de021bdfb8801c2177a80",
+      "size": 5835
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/controller/ItemController.kt",
+      "type": "blob",
+      "sha": "ab6c5d39dd354ef0b7b3ee0c7829ad0c756e4949",
+      "size": 4181
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/controller/docs/ItemControllerApi.kt",
+      "type": "blob",
+      "sha": "4c0c5ca0d91d0d0d76a847643c27cd90c90eca7b",
+      "size": 20661
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/dto/ItemDto.kt",
+      "type": "blob",
+      "sha": "2391917648273320ab57a4a3cc8834168633fd53",
+      "size": 9028
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/dto/ItemValidation.kt",
+      "type": "blob",
+      "sha": "786dffc1b5e6a86bf22ec8dc52097acb9a5806f7",
+      "size": 1089
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/Item.kt",
+      "type": "blob",
+      "sha": "a7ae15da72bd2f42cb1004408aa866830d2c050a",
+      "size": 4011
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ItemDetailStatus.kt",
+      "type": "blob",
+      "sha": "e4d61b0ac73ecfa88257278f0e999662cf007576",
+      "size": 160
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ItemListSnapshot.kt",
+      "type": "blob",
+      "sha": "86b6e650e199e05be2ca9625e380bde330899c6f",
+      "size": 439
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ItemNotificationSnapshot.kt",
+      "type": "blob",
+      "sha": "ec646ea0f8de781d0ff6954a82e0d90b2be45543",
+      "size": 408
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ItemOrder.kt",
+      "type": "blob",
+      "sha": "218c41d27d58344ef5156b0f75bd91b97813bd9a",
+      "size": 137
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ItemReplacementHistory.kt",
+      "type": "blob",
+      "sha": "1bd2e5c85a00e154c16781c760988d61b8fea84c",
+      "size": 1151
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ItemSnapshot.kt",
+      "type": "blob",
+      "sha": "4a5f4acc77bff1afd9347e6b98390f6a6a808445",
+      "size": 1355
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ItemStatus.kt",
+      "type": "blob",
+      "sha": "782a8f2a625b27b912037cec86bf7a9e9eb8ce3c",
+      "size": 132
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/LastReplacementPeriod.kt",
+      "type": "blob",
+      "sha": "3020d1bc6c52a6b2da19af7c2e3984441898a46b",
+      "size": 312
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/ReplacementBand.kt",
+      "type": "blob",
+      "sha": "3cde0170f255cf26082a9f40789a7542272fae4f",
+      "size": 626
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/entity/SpareBand.kt",
+      "type": "blob",
+      "sha": "f58cb4699b13b5e2cbe908c1538e19e3f27c911d",
+      "size": 217
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/repository/ItemQueryRepository.kt",
+      "type": "blob",
+      "sha": "8950dd3c745393d7af354f30207f98fea4a3b72c",
+      "size": 826
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/repository/ItemQueryRepositoryImpl.kt",
+      "type": "blob",
+      "sha": "37c88da9b8ab24e537a8d774f5941dc2ba79c7c5",
+      "size": 4430
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/repository/ItemReplacementHistoryRepository.kt",
+      "type": "blob",
+      "sha": "a39bd9e4bb80b9d4d0a9c69395235367db1956fa",
+      "size": 431
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/repository/ItemRepository.kt",
+      "type": "blob",
+      "sha": "7ffba7525a7333986c88fcdf9d319336cc783167",
+      "size": 2309
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/repository/predicate/ItemPredicateRepository.kt",
+      "type": "blob",
+      "sha": "7c1a8f8df8007ddfdeb828109b978f9bef84b63c",
+      "size": 1058
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/service/ItemCategoryCleanupService.kt",
+      "type": "blob",
+      "sha": "88a970d542dc478ba5c06c37aab46ae2aeb2d440",
+      "size": 605
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/item/service/ItemService.kt",
+      "type": "blob",
+      "sha": "48ab765983c1a6d2321019e184086d4f6c944893",
+      "size": 16528
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/config/firebase/FirebaseConfig.kt",
+      "type": "blob",
+      "sha": "0e28344565c776c989cf88515e5dda48f4bf6547",
+      "size": 1051
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/config/firebase/FirebaseProperties.kt",
+      "type": "blob",
+      "sha": "11100e15e96b3d9d066f6d759d190382797179ee",
+      "size": 242
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/controller/DeviceController.kt",
+      "type": "blob",
+      "sha": "94485253ace3cf8bfb0e8686b2502b6bcace5b42",
+      "size": 1610
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/controller/NotificationController.kt",
+      "type": "blob",
+      "sha": "a5bd1ae7f963a49d13c7f2e91a5d5e5335e4e1dc",
+      "size": 1783
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/controller/docs/DeviceControllerApi.kt",
+      "type": "blob",
+      "sha": "53e1f8806938a1cfb6e09f997df7be97b7c3fca2",
+      "size": 2989
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/controller/docs/NotificationControllerApi.kt",
+      "type": "blob",
+      "sha": "48ee8a0d2e694518250ccddfab4f72c513fca180",
+      "size": 3119
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/dto/request/RegisterDeviceRequest.kt",
+      "type": "blob",
+      "sha": "d987b33a6737e370e94aaae170e689e037a8fb0d",
+      "size": 424
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/dto/response/ListNotificationResponse.kt",
+      "type": "blob",
+      "sha": "e5c4af0baa5f125de6a09ab6203a7a071fb291c5",
+      "size": 595
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/dto/response/MarkReadNotificationResponse.kt",
+      "type": "blob",
+      "sha": "34e22026ab14638d3375c7b043002d6c379a0560",
+      "size": 400
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/dto/response/RegisterDeviceResponse.kt",
+      "type": "blob",
+      "sha": "38f9082dfdc6ca94f2d0b7d08f834e0b1e3fa686",
+      "size": 543
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/entity/DeviceRegistration.kt",
+      "type": "blob",
+      "sha": "644ce28da90e1e5b74ce05374cff4c768fc517c0",
+      "size": 1427
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/entity/Notification.kt",
+      "type": "blob",
+      "sha": "9a5111d5492c92cff83af500e4539ee1c56bd772",
+      "size": 1311
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/entity/NotificationCandidate.kt",
+      "type": "blob",
+      "sha": "c3d33bd5601353e0c5edc42242d059860c6b5f36",
+      "size": 302
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/entity/NotificationPreviewSnapshot.kt",
+      "type": "blob",
+      "sha": "1702fcb0b4616af2993420f32acc3f6c274eb1c8",
+      "size": 518
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/entity/NotificationSettings.kt",
+      "type": "blob",
+      "sha": "c12944506c190fc3068c3a28af731244c67f1455",
+      "size": 2850
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/entity/NotificationType.kt",
+      "type": "blob",
+      "sha": "160057efed32ee041f7a5f6948082e9e85910ea3",
+      "size": 386
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/repository/DeviceRegistrationRepository.kt",
+      "type": "blob",
+      "sha": "931625381f9e7e072991fd7aa4d653478307b4f5",
+      "size": 722
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/repository/NotificationRepository.kt",
+      "type": "blob",
+      "sha": "7d9304d5cb4ae93040b2a55ca61341e92997449d",
+      "size": 813
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/repository/NotificationSettingsRepository.kt",
+      "type": "blob",
+      "sha": "6e855133bdca40711b4bed01e75f68575c9801db",
+      "size": 274
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/DeviceRegistrationService.kt",
+      "type": "blob",
+      "sha": "6bb57f7351b8b7aa1bd11b2b41d6f2c047042b8a",
+      "size": 2672
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/FcmPushService.kt",
+      "type": "blob",
+      "sha": "3a01a31bf1fa92ee2875449b91e51a3af4af22a8",
+      "size": 2243
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/NotificationDispatchService.kt",
+      "type": "blob",
+      "sha": "9b9d04252509e6a3f8c102e51490cc6b6567aa02",
+      "size": 7349
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/NotificationNoticeService.kt",
+      "type": "blob",
+      "sha": "19af2b4836f09a3ac3d13342826b44366a7a6597",
+      "size": 3055
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/NotificationPolicyService.kt",
+      "type": "blob",
+      "sha": "82e975a3bd5c59662a122048d55fb4f1b836af84",
+      "size": 3886
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/NotificationSchedulerService.kt",
+      "type": "blob",
+      "sha": "4e713e2f9aca6a7a49bf577bdd0d004001a9fbf4",
+      "size": 1711
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/NotificationService.kt",
+      "type": "blob",
+      "sha": "b1ffba73b9f97fc035a4e8491d1ae8095ee3eab1",
+      "size": 1696
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/notification/service/NotificationSettingsService.kt",
+      "type": "blob",
+      "sha": "df47997a5f12102412c0133f3ce77526ca13b397",
+      "size": 3652
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/client/OcrFailedException.kt",
+      "type": "blob",
+      "sha": "def69f960b25802405b2c0395f619ff279b3594a",
+      "size": 843
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/client/ReceiptOcrClient.kt",
+      "type": "blob",
+      "sha": "09d2b0727e4b4a98e75c7967f0a9f6efe563e475",
+      "size": 3809
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/client/ReceiptOcrClientRequest.kt",
+      "type": "blob",
+      "sha": "e0ae1b71cab7d076e5e164a4e0256d8f856bb69e",
+      "size": 356
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/client/ReceiptOcrClientResponse.kt",
+      "type": "blob",
+      "sha": "ad239de81b5ab06b4889126ca7e7116e7f3f07c7",
+      "size": 192
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/client/ReceiptOcrConfig.kt",
+      "type": "blob",
+      "sha": "753b5750c077c35929a3edf36ba4bf90a9300fa0",
+      "size": 287
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/client/ReceiptOcrProperties.kt",
+      "type": "blob",
+      "sha": "0153e07468309b878a5055c313352a33ef9a3221",
+      "size": 284
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/controller/ReceiptController.kt",
+      "type": "blob",
+      "sha": "b1b4691625330d73b6dfb05a9e9c97909582e861",
+      "size": 2561
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/dto/OcrDto.kt",
+      "type": "blob",
+      "sha": "feebe2453ea3ae1413628d2068a38e88435ee228",
+      "size": 691
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/dto/ReceiptDto.kt",
+      "type": "blob",
+      "sha": "3f610284ddc80a59751451a542d297852c44ee8a",
+      "size": 2245
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/service/OcrService.kt",
+      "type": "blob",
+      "sha": "a75d6f247623eda8327b4e4ed710654886b76d7f",
+      "size": 460
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/receipt/service/ReceiptService.kt",
+      "type": "blob",
+      "sha": "0755ac5c3f256e629e05c1b397f0fa8c18ba9883",
+      "size": 7947
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/user/controller/UserController.kt",
+      "type": "blob",
+      "sha": "34e27a9bb7d20b58cd89f587041db0f5709162fa",
+      "size": 912
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/user/controller/docs/UserControllerApi.kt",
+      "type": "blob",
+      "sha": "700b042fdd51217ef72b6d84fd7bf7affbc61633",
+      "size": 2483
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/user/dto/request/RegisterUserRequest.kt",
+      "type": "blob",
+      "sha": "a99e1a58c5acbee3a4ec001e2bef588b22583df5",
+      "size": 628
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/user/dto/response/RegisterUserResponse.kt",
+      "type": "blob",
+      "sha": "aeb1070bacdc15ae45462c3d398d5c3aaa5820a7",
+      "size": 441
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/user/entity/User.kt",
+      "type": "blob",
+      "sha": "c88e5c2f8499e5f4cfb0920a40e2922b958285c5",
+      "size": 665
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/user/repository/UserRepository.kt",
+      "type": "blob",
+      "sha": "b0c99844ccd4ea154f56614e8d8462410a56a91b",
+      "size": 836
+    },
+    {
+      "path": "src/main/kotlin/depromeet/hotsix/obrit/user/service/UserService.kt",
+      "type": "blob",
+      "sha": "cb53b89c790639e4d4ef1d840ac26eb6686cbfb3",
+      "size": 2484
+    },
+    {
+      "path": "src/main/resources/application-prod.yml",
+      "type": "blob",
+      "sha": "b3367cc55db8b80265237b0b7dc3036605e1b04b",
+      "size": 2256
+    },
+    {
+      "path": "src/main/resources/application.yml",
+      "type": "blob",
+      "sha": "ba03012155444103ff217f7d759a0beb45be4145",
+      "size": 595
+    },
+    {
+      "path": "src/main/resources/data.sql",
+      "type": "blob",
+      "sha": "9f705a4ee8e62091e1e1bbe77fb7efcc62b5698c",
+      "size": 1137
+    },
+    {
+      "path": "src/main/resources/db/migration/V1__init.sql",
+      "type": "blob",
+      "sha": "c9ae368030a6be8ce016f78fd0e70f4e41c9d8c6",
+      "size": 2514
+    },
+    {
+      "path": "src/main/resources/db/migration/V2__add_api_access_logs.sql",
+      "type": "blob",
+      "sha": "e8d8ec940032a765f6b8a6f1ef8cecb9d7a14b30",
+      "size": 644
+    },
+    {
+      "path": "src/main/resources/db/migration/V3__add_items_active_name_unique.sql",
+      "type": "blob",
+      "sha": "d7773625920cd174efe5c2c1a4b167768e7e70fd",
+      "size": 428
+    },
+    {
+      "path": "src/main/resources/db/migration/V4__add_analytics_events.sql",
+      "type": "blob",
+      "sha": "e089d1a9a073ef72c67315683336673b84d0b576",
+      "size": 973
+    },
+    {
+      "path": "src/main/resources/db/migration/V5__add_receipt_image_url_to_items.sql",
+      "type": "blob",
+      "sha": "72f468daf1b6d7af3d7b2c551ad21e4ab6bffc1a",
+      "size": 70
+    },
+    {
+      "path": "src/main/resources/db/migration/V6__add_notification_tables.sql",
+      "type": "blob",
+      "sha": "b038466e5619fdd0f701c76aac88f7846c7bb3ba",
+      "size": 1191
+    },
+    {
+      "path": "src/main/resources/db/migration/V7__add_notification_policy_columns.sql",
+      "type": "blob",
+      "sha": "3f2b6ae91601a3218c973ac8891a52e6dfa7bcee",
+      "size": 395
+    },
+    {
+      "path": "src/main/resources/db/migration/V8__add_notification_settings.sql",
+      "type": "blob",
+      "sha": "620f9fc65db13c2a6a086155fc8db16d5f36b0f9",
+      "size": 1078
+    },
+    {
+      "path": "src/main/resources/logback-spring.xml",
+      "type": "blob",
+      "sha": "8d8942c1b37cf96a3141003c0f4a94018ed4d2c8",
+      "size": 2439
+    },
+    {
+      "path": "src/main/resources/static/admin/admin.css",
+      "type": "blob",
+      "sha": "bc79999f695b6c4ca4944d93496cfb975837d181",
+      "size": 5668
+    },
+    {
+      "path": "src/main/resources/templates/admin/categories.html",
+      "type": "blob",
+      "sha": "363fd8858d910d7fb23ef91157356f2488b7d400",
+      "size": 4246
+    },
+    {
+      "path": "src/main/resources/templates/admin/category-form.html",
+      "type": "blob",
+      "sha": "2d492546bc8c88efdf8d1c5dbbac50bf685e80f4",
+      "size": 3530
+    },
+    {
+      "path": "src/main/resources/templates/admin/icon-form.html",
+      "type": "blob",
+      "sha": "8f6ce1b330a2abe6adf48fb192d00a51fd149bee",
+      "size": 2654
+    },
+    {
+      "path": "src/main/resources/templates/admin/icons.html",
+      "type": "blob",
+      "sha": "b1a06477f51af047633c208570345d0a2af3d8a1",
+      "size": 3695
+    },
+    {
+      "path": "src/main/resources/templates/admin/item-form.html",
+      "type": "blob",
+      "sha": "cba555a644b7d9cb28911cb346b0d4d6a4d0462d",
+      "size": 3883
+    },
+    {
+      "path": "src/main/resources/templates/admin/items.html",
+      "type": "blob",
+      "sha": "48cfe0935843fbc654a292b08290a79a57fb006c",
+      "size": 3822
+    },
+    {
+      "path": "src/main/resources/templates/admin/notifications.html",
+      "type": "blob",
+      "sha": "8e54095fb8163748acf9671068706f37df9ef934",
+      "size": 9315
+    },
+    {
+      "path": "src/main/resources/templates/admin/signup-funnel.html",
+      "type": "blob",
+      "sha": "40540c35eca316c012868470ae418cfcbb86498a",
+      "size": 7222
+    },
+    {
+      "path": "src/main/resources/templates/admin/user-form.html",
+      "type": "blob",
+      "sha": "74229bef4220cdf39a964d18c053ceaf39773ab9",
+      "size": 2309
+    },
+    {
+      "path": "src/main/resources/templates/admin/user-journey.html",
+      "type": "blob",
+      "sha": "338ef3baaead8307373cc86a1e615ac711100a51",
+      "size": 6849
+    },
+    {
+      "path": "src/main/resources/templates/admin/users.html",
+      "type": "blob",
+      "sha": "2c737bef28a8131096056335aa1f9b99b24d7ddf",
+      "size": 3521
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/ObritApplicationTests.kt",
+      "type": "blob",
+      "sha": "a11785390b3971897bdc70b5b8787e2741682272",
+      "size": 296
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/admin/controller/AdminBackofficeControllerTest.kt",
+      "type": "blob",
+      "sha": "e446b3debf500a7887d8f0a5c42a0fcb5ff27129",
+      "size": 11996
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/admin/service/AdminBackofficeServiceTest.kt",
+      "type": "blob",
+      "sha": "9519c24e95fe83628deb101557cd10e9dafe2ad8",
+      "size": 7949
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/admin/service/AdminNotificationServiceTest.kt",
+      "type": "blob",
+      "sha": "6e1bebbcf42c4f34e7d1cff515824267293d9baa",
+      "size": 6416
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/admin/service/AdminUserJourneyServiceTest.kt",
+      "type": "blob",
+      "sha": "e769212a2f2836106362900ede48a7269cb5e587",
+      "size": 8550
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/admin/service/LogTailServiceTest.kt",
+      "type": "blob",
+      "sha": "579b52715204164cc1ccb2af9e82cc1ffbbad23d",
+      "size": 3568
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/controller/AllowedAlphaController.kt",
+      "type": "blob",
+      "sha": "28689bcc565e896483f7bb5089511a886cbfb4b2",
+      "size": 355
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/controller/InvalidAlphaEntityController.kt",
+      "type": "blob",
+      "sha": "c712d3f69353bdd627cad4331409bfa336c389dd",
+      "size": 173
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/controller/InvalidBetaServiceController.kt",
+      "type": "blob",
+      "sha": "fb70aabc1f98962c47b49255c2694c4ee1a995b1",
+      "size": 178
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/dto/AlphaResponse.kt",
+      "type": "blob",
+      "sha": "07d718d26ed66ca2fc29eb4c0ce7e77db11abaaf",
+      "size": 96
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/dto/InvalidAlphaEntityResponse.kt",
+      "type": "blob",
+      "sha": "7593d21e9409c347b49ca6548491901b61a7d01d",
+      "size": 161
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/entity/AlphaEntity.kt",
+      "type": "blob",
+      "sha": "0fa220fc12f1bcad7d008055b329bd8d9ae0c788",
+      "size": 63
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/repository/AlphaRepository.kt",
+      "type": "blob",
+      "sha": "d35aafa5cc0d8d18d6ba6acb83086de9800376f5",
+      "size": 75
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/service/AllowedAlphaService.kt",
+      "type": "blob",
+      "sha": "0ad1133320a465454a512fdcc4a8d2032b121a2d",
+      "size": 538
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/service/InvalidBetaControllerService.kt",
+      "type": "blob",
+      "sha": "a1bd32971a191b3f90ed3882864506e6cc462012",
+      "size": 187
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/service/InvalidBetaDtoService.kt",
+      "type": "blob",
+      "sha": "c9c783b0ff15c8de06db8593dd701f328ab2c11a",
+      "size": 167
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/service/InvalidBetaEntityService.kt",
+      "type": "blob",
+      "sha": "e923b4523e9b4f64e807bd7fdf5e737a1d64e720",
+      "size": 167
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/alpha/service/InvalidBetaRepositoryService.kt",
+      "type": "blob",
+      "sha": "ffdb5f082e2093d48581e3e78f4f79e4467b18ec",
+      "size": 187
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/architecture/ArchRuleFixtureTest.kt",
+      "type": "blob",
+      "sha": "748694ec5f34909acec30419c6e137860a0b292e",
+      "size": 5286
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/architecture/ArchitectureRules.kt",
+      "type": "blob",
+      "sha": "14985524be4178e81f466a6e6bdac5d918f020d6",
+      "size": 8531
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/architecture/LayerDependencyTest.kt",
+      "type": "blob",
+      "sha": "da41bb181ffec7629ad4b45ee4eb698f5bcf78aa",
+      "size": 1699
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/architecture/NamingConventionTest.kt",
+      "type": "blob",
+      "sha": "538141bd31bae6fdb93d881a1ec1001dee3a02ef",
+      "size": 3183
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/beta/controller/BetaController.kt",
+      "type": "blob",
+      "sha": "16d49ce1782157f2661aeb4bc12ba37a02df763a",
+      "size": 69
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/beta/dto/BetaResponse.kt",
+      "type": "blob",
+      "sha": "9475dd4a7b28c36a3a337ee3f60c866a18b4abeb",
+      "size": 93
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/beta/entity/BetaEntity.kt",
+      "type": "blob",
+      "sha": "7f5a1eb1fa8ced59583c5e3c805b11b7676c6a83",
+      "size": 61
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/beta/repository/BetaRepository.kt",
+      "type": "blob",
+      "sha": "79575ac57163c7ed75eb74a78ee6a940df406ac3",
+      "size": 73
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/beta/service/BetaService.kt",
+      "type": "blob",
+      "sha": "f62030ee504dbc5bfcb767e2b94e7ca5346ac965",
+      "size": 63
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/category/repository/CategoryFixture.kt",
+      "type": "blob",
+      "sha": "ab83ed5655f073c298b9f1905bcf1fd474d7ad23",
+      "size": 1479
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/category/repository/CategoryRepositoryTest.kt",
+      "type": "blob",
+      "sha": "1a5f6b16fd8c07af2506bbbb7824eac2be48c1c9",
+      "size": 2112
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/category/service/CategoryServiceTest.kt",
+      "type": "blob",
+      "sha": "e84297e44a999615836032774eb3953813da75d6",
+      "size": 2789
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/global/common/storage/StubFileUploader.kt",
+      "type": "blob",
+      "sha": "10d7bb9fdcd0173cccb2a552a1410c112424e82c",
+      "size": 389
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/global/log/analytics/service/AnalyticsEventServiceTest.kt",
+      "type": "blob",
+      "sha": "0a855a5e2c3dda59c2a1a508d3405aeed8e3a118",
+      "size": 2009
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/home/service/HomeStatusCalculatorServiceTest.kt",
+      "type": "blob",
+      "sha": "82103eebea7c0c0994692fb080e9220b396836b1",
+      "size": 5211
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/item/ItemCreateAcceptanceTest.kt",
+      "type": "blob",
+      "sha": "84c8e18ea7a56900e664dd631db76f9b500544a7",
+      "size": 3731
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/item/controller/ItemControllerBulkTest.kt",
+      "type": "blob",
+      "sha": "95a030970702de8ed6a637ae73a8a27e44cda046",
+      "size": 4274
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/item/repository/ItemRepositoryTest.kt",
+      "type": "blob",
+      "sha": "5ce706d4504eb821a81b6ff4256ae362f9941781",
+      "size": 3930
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/item/service/ItemServiceTest.kt",
+      "type": "blob",
+      "sha": "4531a4de5130e8823a141c75db328acd0ab96107",
+      "size": 10766
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/notification/DeviceRegistrationAcceptanceTest.kt",
+      "type": "blob",
+      "sha": "19435cfe476c5bfe32b8a926b1ea169c39caf6af",
+      "size": 4976
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/notification/DeviceRegistrationFixture.kt",
+      "type": "blob",
+      "sha": "fc4d61c0b9d6792e183767fe920e7c24db4eef34",
+      "size": 311
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/notification/FcmPushServiceAsyncTest.kt",
+      "type": "blob",
+      "sha": "9b8715733214d625b30859a23e92441d767a823c",
+      "size": 1763
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/notification/service/NotificationDispatchServiceTest.kt",
+      "type": "blob",
+      "sha": "7be03f781ca9de13963bb7b6cca089dd956a0b2e",
+      "size": 3911
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/notification/service/NotificationPolicyServiceTest.kt",
+      "type": "blob",
+      "sha": "7bfc15b247f3ffc1db447c9be79a8bbe2bc8bf71",
+      "size": 7477
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/notification/service/NotificationSchedulerServiceTest.kt",
+      "type": "blob",
+      "sha": "73d49403baa6c01e8db30bd674282b2bbce6ea73",
+      "size": 2685
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/notification/service/NotificationSettingsServiceTest.kt",
+      "type": "blob",
+      "sha": "63cb344bd484d9400a22c4d0b89c4ff5d4398541",
+      "size": 5893
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/receipt/service/ReceiptAnalysisEventTest.kt",
+      "type": "blob",
+      "sha": "37c9bbe0e3fade043108a7fec52ec5957fc4c5cc",
+      "size": 6868
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/receipt/service/StubOcrService.kt",
+      "type": "blob",
+      "sha": "a4050188e6941f38642f01f41dd6a7aa6cfa226d",
+      "size": 825
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/user/UserAcceptanceTest.kt",
+      "type": "blob",
+      "sha": "3b7289990fca00d4ccc94fd41a831eabe328f784",
+      "size": 3640
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/user/UserSignupEventPublishingTest.kt",
+      "type": "blob",
+      "sha": "8a23ad5232c5865b9a8bafdca3d94fc2a695111d",
+      "size": 2560
+    },
+    {
+      "path": "src/test/kotlin/depromeet/hotsix/obrit/user/entity/UserFixture.kt",
+      "type": "blob",
+      "sha": "88179540d16fc1e9e729b7b9d9d2fa8b11ea5460",
+      "size": 278
+    },
+    {
+      "path": "src/test/resources/application-test.yml",
+      "type": "blob",
+      "sha": "a88c612c847ff4467100406378a588ddda6ddfbf",
+      "size": 297
+    }
+  ]
+}

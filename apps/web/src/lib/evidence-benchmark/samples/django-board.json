@@ -1,0 +1,238 @@
+{
+  "roleId": "backend",
+  "url": "https://github.com/SeoHyun1024/djnago_board",
+  "commitSha": "88f71da38c3615decb5f721b1b74460a1e264717",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-09-15",
+  "files": [
+    {
+      "path": "board/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "board/__pycache__/__init__.cpython-38.pyc",
+      "type": "blob",
+      "sha": "1422ad5e2954aeef238da189a2b7baaf79f3fb30",
+      "size": 186
+    },
+    {
+      "path": "board/__pycache__/settings.cpython-38.pyc",
+      "type": "blob",
+      "sha": "3f9dce36e88104a5009d96042b0e0ce640d2c73f",
+      "size": 2507
+    },
+    {
+      "path": "board/__pycache__/urls.cpython-38.pyc",
+      "type": "blob",
+      "sha": "1b48c66211e423a681dc1c59796219ff0b05a761",
+      "size": 1522
+    },
+    {
+      "path": "board/__pycache__/wsgi.cpython-38.pyc",
+      "type": "blob",
+      "sha": "fc17038044f5c7704cb6480a76638ced1147630e",
+      "size": 585
+    },
+    {
+      "path": "board/asgi.py",
+      "type": "blob",
+      "sha": "f9374ec7e0624044f65a3d94fe5729cf21e6e594",
+      "size": 387
+    },
+    {
+      "path": "board/settings.py",
+      "type": "blob",
+      "sha": "c211fa44d12648668fa567dd83feb32b543c186e",
+      "size": 3391
+    },
+    {
+      "path": "board/urls.py",
+      "type": "blob",
+      "sha": "877ccdc0c222979926dcf9980b6eaab42c2d2577",
+      "size": 1420
+    },
+    {
+      "path": "board/wsgi.py",
+      "type": "blob",
+      "sha": "105bfc178dd43cd5190827badd383b8e67eeabba",
+      "size": 387
+    },
+    {
+      "path": "db.sqlite3",
+      "type": "blob",
+      "sha": "79b8c4b406ff473a9856e3a857377f9b2dd75f5f",
+      "size": 139264
+    },
+    {
+      "path": "manage.py",
+      "type": "blob",
+      "sha": "248b77de6ceea95dc2a3572028267a66fca02d31",
+      "size": 661
+    },
+    {
+      "path": "media/board_photo/7-17_timing_diagram_analyzation.png",
+      "type": "blob",
+      "sha": "4526fa09bec3105495333c2f58a477cd481ca8dd",
+      "size": 149062
+    },
+    {
+      "path": "media/board_photo/super_snowball_.jpg",
+      "type": "blob",
+      "sha": "c994943e130d232d171425beabf7eac50ed0920e",
+      "size": 46596
+    },
+    {
+      "path": "polls/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "polls/__pycache__/__init__.cpython-38.pyc",
+      "type": "blob",
+      "sha": "48ee5b2b071cd0c2b22f512ee1c4f7405284fab9",
+      "size": 186
+    },
+    {
+      "path": "polls/__pycache__/admin.cpython-38.pyc",
+      "type": "blob",
+      "sha": "75bb7634da5e2407cadc6f465027a081c7c350ef",
+      "size": 298
+    },
+    {
+      "path": "polls/__pycache__/apps.cpython-38.pyc",
+      "type": "blob",
+      "sha": "5075f655889d5b8a5664322e514b9ea265cfa9a6",
+      "size": 461
+    },
+    {
+      "path": "polls/__pycache__/forms.cpython-38.pyc",
+      "type": "blob",
+      "sha": "2845e4ce19788520027eca58e927aeb177de5387",
+      "size": 837
+    },
+    {
+      "path": "polls/__pycache__/models.cpython-38.pyc",
+      "type": "blob",
+      "sha": "e9c19df10d615676bf4a46ae1f725c8af1a277c1",
+      "size": 715
+    },
+    {
+      "path": "polls/__pycache__/urls.cpython-38.pyc",
+      "type": "blob",
+      "sha": "d0f6404a7f22bb70a43faae0c37c8d61374b7a29",
+      "size": 317
+    },
+    {
+      "path": "polls/__pycache__/views.cpython-38.pyc",
+      "type": "blob",
+      "sha": "00dcc1e23c5685f57ec299c805dab100c65fbe89",
+      "size": 2166
+    },
+    {
+      "path": "polls/admin.py",
+      "type": "blob",
+      "sha": "5a67b8f11d5f635ec19b65ac1ddd08f0dfdb467b",
+      "size": 86
+    },
+    {
+      "path": "polls/apps.py",
+      "type": "blob",
+      "sha": "5a5f94ca17168cdc07caa88325fbb36421bf4eef",
+      "size": 142
+    },
+    {
+      "path": "polls/forms.py",
+      "type": "blob",
+      "sha": "ec4cec70c2571efe8dc49ec65feb80fa3d8b38ba",
+      "size": 267
+    },
+    {
+      "path": "polls/migrations/0001_initial.py",
+      "type": "blob",
+      "sha": "182badd7581e800ba09fba0edfd6ac5b0a19c52f",
+      "size": 602
+    },
+    {
+      "path": "polls/migrations/0002_board_photo.py",
+      "type": "blob",
+      "sha": "80b360461fd6aa18bfe0e5109ff59edfa500d826",
+      "size": 403
+    },
+    {
+      "path": "polls/migrations/__init__.py",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "polls/migrations/__pycache__/0001_initial.cpython-38.pyc",
+      "type": "blob",
+      "sha": "6b3f0c3aa8da89ab422c15dc7c2f52c2c783242c",
+      "size": 774
+    },
+    {
+      "path": "polls/migrations/__pycache__/0002_board_photo.cpython-38.pyc",
+      "type": "blob",
+      "sha": "981855889ada6d9ae74d63aae2d40fa581aca1d8",
+      "size": 638
+    },
+    {
+      "path": "polls/migrations/__pycache__/__init__.cpython-38.pyc",
+      "type": "blob",
+      "sha": "727c5982042d7b1b2235ac371719387989e076ad",
+      "size": 197
+    },
+    {
+      "path": "polls/models.py",
+      "type": "blob",
+      "sha": "1b9c2636acda2d5648082f157467a34c5cb6f8d3",
+      "size": 312
+    },
+    {
+      "path": "polls/templates/polls/board.html",
+      "type": "blob",
+      "sha": "f9e97b95cdc1ca634910353e9d1fccc730cd1aa6",
+      "size": 956
+    },
+    {
+      "path": "polls/templates/polls/detail.html",
+      "type": "blob",
+      "sha": "3259b2f3465f97e771a428c855f6a9fb3152d467",
+      "size": 515
+    },
+    {
+      "path": "polls/templates/polls/form_create.html",
+      "type": "blob",
+      "sha": "0d7ffb9981b42b0b946b7d56e98a296473f64301",
+      "size": 482
+    },
+    {
+      "path": "polls/templates/polls/new.html",
+      "type": "blob",
+      "sha": "9ceeec6e5f625a3ade9b5096b3719aa3a6fcf189",
+      "size": 740
+    },
+    {
+      "path": "polls/tests.py",
+      "type": "blob",
+      "sha": "7ce503c2dd97ba78597f6ff6e4393132753573f6",
+      "size": 60
+    },
+    {
+      "path": "polls/urls.py",
+      "type": "blob",
+      "sha": "348da4536df25b17992b06acd62de1800f485551",
+      "size": 110
+    },
+    {
+      "path": "polls/views.py",
+      "type": "blob",
+      "sha": "a4e3d9554b216cd877dec2ef23defc342d11c278",
+      "size": 1868
+    }
+  ]
+}
