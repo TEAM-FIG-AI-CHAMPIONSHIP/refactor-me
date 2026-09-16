@@ -1,0 +1,74 @@
+[
+  {
+    "article_id": "0e4d257161a6ccd5",
+    "engineering_focus": "Pod마다 클러스터 네트워크에서 IP를 할당받느라 IP가 고갈되고 Job Pod 생성이 느려지던 문제를, DaemonSet과 Job Pod에 hostNetwork와 dnsPolicy ClusterFirstWithHostNet을 적용해 수천 개 IP를 절약하고 생성 속도를 높이되 호스트 포트 충돌 가능성이라는 트레이드오프를 함께 검토한 사례"
+  },
+  {
+    "article_id": "1d810734338642f7",
+    "engineering_focus": "배포 내역이 git log와 PR에만 남아 비개발자 문의마다 커뮤니케이션 비용이 발생하던 문제를, 배포 시점 rake task가 gh CLI로 PR description을 수집해 Notion 배포/PR DB에 relation으로 적재하고 CronJob이 이를 읽어 사내 GenAI 플랫폼 Prompt Studio 프롬프트로 요약하게 하는 파이프라인으로 해결했으며, 토큰 비용과 재해석을 피하려 diff 대신 CodeRabbit이 정제한 PR description을 입력으로 쓴 사례"
+  },
+  {
+    "article_id": "51e7ad002fd7af79",
+    "engineering_focus": "[기술적 내용 없음] 기존 마켓플레이스 안에 잠재된 수요·공급을 발견해 1인팀으로 레슨/과외 서비스를 시작하고, 유저 인터뷰와 진입점 분리·글 작성 퍼널 간소화·리마인드 푸시 등으로 PMF를 검증해 전국 오픈까지 이어간 프로덕트 빌딩 회고"
+  },
+  {
+    "article_id": "520a54257b136b7a",
+    "engineering_focus": "별도 단말기나 VAN사 개별 연동 없이 오프라인 결제를 빠르게 출시하기 위해, 고객이 QR을 제시하는 CPM 방식을 택하고 기존 카드 결제망(단말기→VAN→카드사→자사 서버)을 경유하도록 흐름을 설계했으며 단말기 수정 없이 인식되도록 TLV 구조의 EMV QR 표준 포맷을 채택해 최종 승인 판단만 자사 서버가 맡게 한 사례"
+  },
+  {
+    "article_id": "6891e53d7432d54d",
+    "engineering_focus": "DAU·MAU 같은 단일 지표로는 변화의 원인을 설명할 수 없어 팀마다 ad hoc 쿼리로 Activation 로직을 따로 정의하면서 멱등성과 최신성이 깨지던 문제를, New/Retained/Reactivated/Inactive 활동 상태와 상태 전이를 전사 표준으로 규정한 공용 Activation Layer로 만들어 여러 팀이 동일 기준을 재사용하도록 한 사례"
+  },
+  {
+    "article_id": "6d0b51f2ec0f5077",
+    "engineering_focus": "월 290여 개로 늘어난 A/B 테스트 운영에서 YAML·SQL PR 기반 지표 등록이 만들던 리뷰 병목을 UI 기반 no-code 지표 정의·테스트로 옮기고, 같은 지면의 동시 실험이 서로 간섭해 인과 추론이 흐려지는 문제를 상호배제 그룹으로 분리했으며, 실험 사이클의 반복 작업을 Experiment MCP로 LLM에 위임한 실험 플랫폼 개선 사례"
+  },
+  {
+    "article_id": "75d1f9653594bba8",
+    "engineering_focus": "전화번호 SMS 점유 인증만으로는 번호 변경 시 계정 승계와 다중 번호 기반 사기 계정을 막을 수 없어 본인확인기관 CI 기반 본인인증을 도입하고, 모바일 웹의 낮은 인증 전환율은 앱 리다이렉트 로그인으로, 도메인별로 흩어진 토큰 처리는 OAuth 2.0/OIDC 표준 기반 accounts 단일 인증 도메인으로 통합한 사례"
+  },
+  {
+    "article_id": "7c4adef4ea09dfd8",
+    "engineering_focus": "송금 서비스가 프로모션·빌링·포인트로 확장되며 Service 계층 간 순환 참조와 강한 결합, Spring 기술의 코드베이스 침투가 생긴 문제를, 계층형 아키텍처에서 헥사고날 아키텍처로 옮겨 유스케이스 경계와 의존성 역전을 세우고 이후 클린 아키텍처·모노레포로 수십 개 서비스를 한 프로젝트에서 운영하도록 확장한 사례"
+  },
+  {
+    "article_id": "81034311f332bc2d",
+    "engineering_focus": "웹뷰 화면의 네트워크 기반 초기 로딩 비용을 SSR이나 서비스 워커 캐싱으로는 근본적으로 없앨 수 없다고 보고, 런타임 초기화 비용이 낮은 PrimJS(QuickJS)와 메인/백그라운드 이중 스레드 구조의 IFR을 제공하는 Lynx를 평가해 CDN 번들 분리 배포와 LynxView 기반 Brownfield 점진 도입으로 프로덕션 앱에 적용한 기술 선택 사례"
+  },
+  {
+    "article_id": "905ea0bb68b92abf",
+    "engineering_focus": "중단이 어려운 Job 워크로드 때문에 전용 EKS Node Group을 고정 노드 수로 운영하며 비용과 처리 지연 사이에서 균형을 잡아야 했던 문제를, Bin-packing으로 Job Pod를 소수 노드에 집중시켜 Scale-in이 가능하게 만들고 실행 중인 Job이 강제 중단되지 않도록 보호하는 방식으로 오토스케일링을 적용한 사례"
+  },
+  {
+    "article_id": "9428f45e8013a873",
+    "engineering_focus": "웹뷰 화면의 네트워크 기반 초기 로딩 비용을 SSR이나 서비스 워커 캐싱으로는 근본적으로 없앨 수 없다고 보고, 런타임 초기화 비용이 낮은 PrimJS(QuickJS)와 메인/백그라운드 이중 스레드 구조의 IFR을 제공하는 Lynx를 평가해 Rspeedy 툴체인과 CDN 번들 분리 배포, LynxView 기반 Brownfield 점진 도입으로 프로덕션 앱에 적용한 기술 선택 사례"
+  },
+  {
+    "article_id": "a5c45c0e9e861f45",
+    "engineering_focus": "200여 개 DB의 ELT 파이프라인 정의가 실행 코드와 한 레포에 강결합돼 테이블 추가마다 PR과 리뷰 병목이 생기던 문제를, 대규모 테이블 Sync 속도 한계로 Airbyte를 배제하고 기존 Airflow+Spark(EMR on EKS) 실행 레이어 위에 UI 기반 선언적 정의 계층을 얹어 S3의 JSON DSL을 Synchronizer DAG가 읽어 Dynamic DAG Generation으로 실행하도록 분리한 사내 ELT 플랫폼 구축 사례"
+  },
+  {
+    "article_id": "a99eb085cb0f4065",
+    "engineering_focus": "[기술적 내용 없음] AI 도구가 UI 초안 품질의 하한선을 끌어올린 상황에서, 컴포넌트 라이브러리 제공을 넘어 어떤 상황에 왜 그 컴포넌트를 선택하는지에 대한 팀의 판단 맥락까지 디자인시스템에 담아야 한다는 문제의식을 정리한 논의 글"
+  },
+  {
+    "article_id": "a9d6e3afe08d48ce",
+    "engineering_focus": "모놀리스에서 분리한 커뮤니티 시스템이 100 RPS에서 20,000 RPS로 커지는 동안 동네생활·모임·카페·아파트마다 다른 지역성과 인증 정책이라는 본질적 복잡성과 코드 중복·결합도라는 우발적 복잡성을 구분해, 반복되는 구성 요소를 모듈과 계약으로 경계 지우고 전사 플랫폼 모델을 내부 모델로 변환하는 공유 플랫폼 모듈로 외부 변화의 전파를 차단한 아키텍처 사례"
+  },
+  {
+    "article_id": "c547f9471257e079",
+    "engineering_focus": "팀마다 제공 업체 계정과 API 키를 따로 발급받아 프로비저닝 병목·불균등한 rate limit·분산된 비용 가시성이 생긴 문제를, 서비스 ID만으로 인증하고 모든 호출을 단일 게이트웨이로 모으는 LLM Router와 Prompt Studio, KarrotChat으로 구성된 사내 GenAI 플랫폼을 구축해 여러 제공 업체와 vLLM 자체 호스팅 모델을 하나의 인터페이스로 추상화한 사례"
+  },
+  {
+    "article_id": "ce03502e6754a9c3",
+    "engineering_focus": "팀별로 흩어진 카테고리 정의와 Kafka 이벤트 전용 Golang 컨슈머가 대용량 배치·백필·품질 검증을 지원하지 못하던 문제를, 택소노미를 중앙에서 관리하고 Dataflow(Beam)로 스트림과 배치를 동일 로직으로 병렬 처리하며 LLM 분류 결과의 카테고리·속성 품질을 지속 모니터링하는 Taxonomy Management System으로 재구축한 사례"
+  },
+  {
+    "article_id": "e1e59a0b88c24bcb",
+    "engineering_focus": "카드·통장 출시로 표시 정보가 늘어나면서 서버 드리븐 UI가 디자인 변경마다 서버 인터페이스 협의를 요구하던 문제를, 클라이언트가 필요한 데이터를 스키마에서 직접 선택하는 GraphQL 기반 구조로 전환하되 금융 서비스 안정성을 위해 처음에는 GraphQL을 REST처럼 쓰는 단계적 도입 방식을 택한 사례"
+  },
+  {
+    "article_id": "fef77883a89ac383",
+    "engineering_focus": "[기술적 내용 없음] 프론트엔드·백엔드 팀을 하나로 합친 뒤 스프린트 완료량과 온콜 안정성이 어떻게 변했는지, 반대 직군 티켓 배분과 리드의 시범, 문서화된 도메인 지식이 어떤 역할을 했는지를 다룬 조직 운영 회고"
+  }
+]

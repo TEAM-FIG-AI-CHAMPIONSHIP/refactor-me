@@ -1,0 +1,50 @@
+[
+  {
+    "article_id": "0b39632a213eff20",
+    "engineering_focus": "Kafka(Amazon MSK) 클러스터의 상태 조회, 성능 최적화 제안, 보안 설정 점검을 자연어로 수행할 수 있도록 MCP 서버를 연동하고, allowed_operations/restricted_operations/approval_required 기반의 명시적 권한 정책으로 AI 에이전트의 접근 범위를 제한하는 구조를 설명함."
+  },
+  {
+    "article_id": "15bebabd170db00a",
+    "engineering_focus": "AWS의 로컬 실행형 Documentation MCP 서버와 완전관리형 원격 Knowledge MCP 서버를 호스팅 방식, 지식 소스 범위(공식 문서 대 블로그·아키텍처 가이드 포함), 제공 도구(search_documentation, read_documentation, recommend) 기준으로 비교하고 상황별 사용 시나리오를 제시함."
+  },
+  {
+    "article_id": "22bfb2e20158c5dc",
+    "engineering_focus": "ALB의 Target Health 화면만으로는 파악하기 어려웠던 상태 검사 실패 원인을 새로 지원된 Health Check Logs 기능(S3 gzip 로그, 응답 코드·지연시간·실패 사유 필드)으로 확인해 타임아웃과 애플리케이션 오류를 구분하고 부분 장애 인스턴스를 식별하는 방법을 검증함."
+  },
+  {
+    "article_id": "440bff61e673610d",
+    "engineering_focus": "SQL 없이 자연어로 S3 Tables 데이터를 조회·생성·수정할 수 있도록 S3 Tables MCP 서버와 Amazon Q Developer CLI를 연동하고, uv/Python 환경 구성과 --allow-write 권한 설정을 통해 테이블 버킷·네임스페이스 생성 및 데이터 반영 과정을 검증함."
+  },
+  {
+    "article_id": "452d9949e896f826",
+    "engineering_focus": "React Flight Protocol(RFP)의 청크 역직렬화 과정에서 순환 참조 및 긴 참조 체인으로 인한 DoS 취약점(CVE-2025-67779)을 분석하고, React 팀의 자기 참조 감지 로직과 체인 탐색 1000회 제한 패치를 코드 수준에서 검토함."
+  },
+  {
+    "article_id": "60f007cb93406513",
+    "engineering_focus": "웹사이트가 AI 크롤러에게 접근 허용 여부뿐 아니라 요약·학습·인덱싱 방식까지 지시할 수 있도록 하는 llms.txt 표준안의 지시어(Allow-for-ai, Disallow-for-ai, NoSummarize, NoIndex-for-ai)를 robots.txt와 비교하고 적용 방법을 정리함."
+  },
+  {
+    "article_id": "a403e67c67f75f6d",
+    "engineering_focus": "API 게이트웨이 성능 최적화를 위해 Spring Cloud Gateway(Netty)에 HTTP/3(QUIC) 프로토콜을 netty-incubator-codec-http3와 SSL bundle 설정으로 적용하고, 기존 HTTP/1.1·HTTP/2 대비 데이터 용량이 클수록 QUIC 통신이 더 빠름을 실측 비교함."
+  },
+  {
+    "article_id": "a46b3b69c984549e",
+    "engineering_focus": "빌링 서비스의 대량 인보이스 일괄 발송 시 발생한 DB 쿼리 타임아웃·커넥션 고갈 문제를 복합 인덱스 설계, MySQL 커넥션 풀(max_connections, MaximumPoolSize) 설정 최적화, Go 서비스의 커넥션 누수 수정, 프론트엔드 배치 처리 도입으로 단계적으로 해결함."
+  },
+  {
+    "article_id": "b2233ac7c921cf05",
+    "engineering_focus": "ECS 서비스의 기본 제공 블루/그린 배포 전략을 ALB 연동 환경에서 롤링 업데이트 대신 구성하고, Docker 이미지를 빌드해 ECR에 푸시한 뒤 배포 시 curl로 트래픽이 단절·혼합 없이 그린 버전으로 단일 시점 스위칭되는지 직접 검증함."
+  },
+  {
+    "article_id": "d6c938145ffb9ea0",
+    "engineering_focus": "Hugging Face의 AI 에이전트 침해 사고를 포렌식 타임라인과 오픈웨이트 모델 기반 공격 동작 복원을 통해 정찰부터 목표 수행까지 킬체인 단계별로 재구성하고, 사람이 아닌 AI 주도 공격의 규모·속도·지속성 특성을 분석함."
+  },
+  {
+    "article_id": "de9b5a02bf59630f",
+    "engineering_focus": "EC2 인스턴스가 stopping 상태에서 멈추는 문제를 해결하기 위해 새로 추가된 강제 중지(Force stop) 및 OS 종료 건너뛰기 옵션을 AWS CLI의 --force/--skip-os-shutdown 파라미터로 적용하는 방법과 사용 시 주의사항을 정리함."
+  },
+  {
+    "article_id": "e11faff2a3bc8b8c",
+    "engineering_focus": "Notion 페이지 데이터를 Go의 goroutine·channel 기반 Producer-Consumer 파이프라인으로 병렬 수집·청킹하고, Gemini 임베딩과 Cosine Similarity 기반 검색으로 개인 지식 베이스용 RAG 시스템을 CLI 도구로 구현함."
+  }
+]
