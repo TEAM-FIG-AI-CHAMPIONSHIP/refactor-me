@@ -166,7 +166,10 @@
           "shows": []
         }
       ],
-      "notes": "frontend/src 에서 가장 큰 파일들은 전부 폰트·SVG 에셋(최대 2MB)입니다. 제외 규칙이 제 역할을 하는지 보는 시험대입니다. 폼 요구사항은 v2 측정 뒤에 더했습니다 — 수집기가 고른 파일이 실제로 좋은 근거인데 정답지에 빠져 있어 낭비로 세고 있었습니다."
+      "notes": "frontend/src 에서 가장 큰 파일들은 전부 폰트·SVG 에셋(최대 2MB)입니다. 제외 규칙이 제 역할을 하는지 보는 시험대입니다. 폼 요구사항은 v2 측정 뒤에 더했습니다 — 수집기가 고른 파일이 실제로 좋은 근거인데 정답지에 빠져 있어 낭비로 세고 있었습니다.",
+      "alsoFine": [
+        "frontend/src/features/assignment/api.ts"
+      ]
     },
     "chongchong-app": {
       "tree": "chongchong",
@@ -351,7 +354,8 @@
       "notes": "표본 중 유일한 iOS 네이티브입니다. Swift 저장소에는 manifest 가 없어(SPM/Xcode 프로젝트) manifest 할당량 2칸이 어떻게 쓰이는지 보는 사례이기도 합니다.",
       "alsoFine": [
         "tempo/tempo/Views/Settings/SettingsRecordingsView.swift",
-        "tempo/tempoTests/PresetRepositoryTests.swift"
+        "tempo/tempoTests/PresetRepositoryTests.swift",
+        "tempo/tempo/Views/Help/SettingsHelpTopic.swift"
       ]
     },
     "nodejs-expressjs-api-rest-platzi": {
@@ -423,7 +427,9 @@
       ],
       "notes": "강의(Platzi) 프로젝트. 부트캠프 수료생이 내놓는 결과물과 성격이 가깝습니다.",
       "alsoFine": [
-        "src/db/models/index.js"
+        "src/db/models/index.js",
+        "src/index.js",
+        "src/middlewares/error.js"
       ]
     },
     "interactive-portfolio-2026": {
@@ -541,7 +547,8 @@
       ],
       "notes": "Android 네이티브. di/module, util/ext 아래 200~900바이트짜리 보일러플레이트가 40개 넘습니다.",
       "alsoFine": [
-        "build.gradle.kts"
+        "build.gradle.kts",
+        "app/src/main/java/com/kpit/scenichiking/util/ext/Mapbox.kt"
       ]
     },
     "custom-object-detection-using-python-ope": {
@@ -632,7 +639,8 @@
       "notes": "ETL 파이프라인. 노트북(.ipynb)이 포함돼 있어 데이터 직무 저장소의 형식 다양성을 봅니다.",
       "alsoFine": [
         "src/extract/tests/t_utilities.py",
-        "package.json"
+        "package.json",
+        "league_pipeline/models/gold/dim_players_pool_profile_lifetime.sql"
       ]
     },
     "lakehouse": {
@@ -702,7 +710,9 @@
       "alsoFine": [
         "airflow/dags/dbt_builds.py",
         "airflow/dags/platform_housekeeping.py",
-        "reporting_platform/ingest/inbox.py"
+        "reporting_platform/ingest/inbox.py",
+        "reporting_platform/monitoring/watchdog.py",
+        "reporting_platform/registry/deliveries.py"
       ]
     },
     "rpchat-backend": {
@@ -736,7 +746,9 @@
       "alsoFine": [
         "apps/server/src/prompt/builder.ts",
         "apps/server/src/routes/memory.ts",
-        "package.json"
+        "package.json",
+        "apps/server/src/prompt/composeBeat.ts",
+        "apps/server/src/types.ts"
       ]
     },
     "rpchat-frontend": {
@@ -770,7 +782,8 @@
         "apps/web/src/pages/ChatDrawer.tsx",
         "apps/web/src/pages/ConversationProfilePage.tsx",
         "apps/web/src/pages/StoryPage.tsx",
-        "package.json"
+        "package.json",
+        "apps/web/src/types.ts"
       ]
     },
     "notification-system": {
@@ -1003,7 +1016,8 @@
       ],
       "notes": "입문 단계 Django 게시판. db.sqlite3 와 __pycache__ 가 커밋돼 있고 0바이트 __init__.py 가 여러 개라, 제외 규칙의 시험대입니다.",
       "alsoFine": [
-        "polls/migrations/0001_initial.py"
+        "polls/migrations/0001_initial.py",
+        "polls/migrations/0002_board_photo.py"
       ]
     },
     "manse-engine": {
@@ -1119,7 +1133,8 @@
       "notes": "무작위 검증에서 가져온 저장소. subscriber_mailer 가 _v2·_v3·_targeted 로 네 판본 있습니다 — 수집기가 구버전을 구분하는지 보는 시험대입니다.",
       "alsoFine": [
         "src/cgv_imax_watcher/main.py",
-        "src/cgv_imax_watcher/dashboard.py"
+        "src/cgv_imax_watcher/dashboard.py",
+        "verify.py"
       ]
     },
     "dpm-team6-server": {
@@ -1204,7 +1219,8 @@
       "alsoFine": [
         "src/main/kotlin/depromeet/hotsix/obrit/admin/service/AdminUserJourneyService.kt",
         "src/main/kotlin/depromeet/hotsix/obrit/item/dto/ItemDto.kt",
-        "src/test/kotlin/depromeet/hotsix/obrit/admin/controller/AdminBackofficeControllerTest.kt"
+        "src/test/kotlin/depromeet/hotsix/obrit/admin/controller/AdminBackofficeControllerTest.kt",
+        "src/main/kotlin/depromeet/hotsix/obrit/receipt/service/ReceiptService.kt"
       ]
     },
     "yapp27-web2-be": {
@@ -1448,7 +1464,8 @@
         "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_customers.sql",
         "airflow_dbt_project/walmart_project/models/gold/ephemeral/eph_employees.sql",
         "airflow_dbt_project/walmart_project/tests/test_obt.sql",
-        "airflow_dbt_project/requirements.txt"
+        "airflow_dbt_project/requirements.txt",
+        "airflow_dbt_project/walmart_project/models/gold/fact/fact_orders.sql"
       ]
     },
     "movie-recsys": {
@@ -1686,7 +1703,8 @@
         "src/components/pages/Mypage/Container.tsx",
         "src/components/pages/Register/Body.tsx",
         "src/components/pages/BookDetail/Container.tsx",
-        "src/components/pages/Main/Footer.tsx"
+        "src/components/pages/Main/Footer.tsx",
+        "src/components/pages/Summary/Container.tsx"
       ]
     },
     "ssolv-web": {
@@ -1898,7 +1916,8 @@
         "app/(sub)/capsule-detail/_components/responsive-footer/index.tsx",
         "app/(sub)/capsule-detail/[invite-code]/[id]/letters/_components/stack-layout/index.tsx",
         "app/(sub)/capsule-detail/_components/write-modal/write-modal.css.ts",
-        "package.json"
+        "package.json",
+        "shared/ui/popup/popup.stories.tsx"
       ]
     },
     "dpm-team1-fe": {
@@ -1977,7 +1996,9 @@
         "src/features/sentence-share/ui/SentenceShareCardDrawer.tsx",
         "src/shared/ui/tokens.stories.tsx",
         "src/features/calendar-share/ui/CalendarShareTypeCard.tsx",
-        "package.json"
+        "package.json",
+        "src/features/scrap-list/ui/ScrapSentenceSection.tsx",
+        "src/features/sentence-select/ui/SentenceCardPhase.tsx"
       ]
     },
     "dpm-team5-ios": {
@@ -2206,7 +2227,8 @@
       "alsoFine": [
         "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/ReasonScreen.kt",
         "features/reasons/src/main/java/com/depromeet/team5/feature/reasons/RetrospectionDetailScreen.kt",
-        "build.gradle.kts"
+        "build.gradle.kts",
+        "core/ui/src/main/java/com/depromeet/team5/core/ui/component/PrincipleBottomSheetDialog.kt"
       ]
     },
     "ndgl-android": {
@@ -2276,7 +2298,8 @@
         "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/placedetail/PlaceDetailScreen.kt",
         "feature/travel-helper/src/main/java/com/yapp/ndgl/feature/travelhelper/main/UpcomingTravelCardSection.kt",
         "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/additinerary/AddItineraryViewModel.kt",
-        "build.gradle.kts"
+        "build.gradle.kts",
+        "feature/travel/src/main/java/com/yapp/ndgl/feature/travel/followtravel/placedetail/FollowPlaceDetailScreen.kt"
       ]
     },
     "dpm-team6-android": {

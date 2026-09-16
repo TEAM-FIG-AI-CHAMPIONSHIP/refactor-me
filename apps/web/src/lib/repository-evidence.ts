@@ -60,7 +60,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 8;
+export const EVIDENCE_SELECTION_VERSION = 9;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -213,6 +213,18 @@ const KIND_BASE_SCORE: Record<EvidenceFileKind, number> = {
  *
  * 남은 둘은 빼 보고 남겼다. 매니페스트를 빼면 64.8%, 테스트를 빼면 62.2% 로 떨어진다.
  */
+/**
+ * 같은 폴더에서 이미 뽑은 파일 하나당 깎는 점수.
+ *
+ * 중복으로 버려진 파일을 전수로 보니 거의 전부 같은 폴더의 형제였습니다 —
+ * `routes/v1` 아래 라우터 셋, `db/models` 아래 모델 여섯, `service` 폴더 아래 서비스 셋.
+ * 형제는 대개 같은 방식으로 짜여 있어 하나만 봐도 판단이 끝납니다.
+ *
+ * 0·5·8·12·16·20·30 을 재 보고 8 을 골랐습니다. 재현율 67.8% → 69.8%, 중복 33건 →
+ * 22건. 더 세게 깎으면 형제가 아닌 좋은 파일까지 밀려나 재현율이 도로 떨어집니다.
+ */
+const SIBLING_DECAY = 8;
+
 const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
   ["source", 6],
   ["manifest", 1],
@@ -600,24 +612,51 @@ export function selectRepositoryEvidenceFiles(
   const selected: SelectedEvidenceFile[] = [];
   const chosenPaths = new Set<string>();
 
-  const add = (file: SelectedEvidenceFile) => {
-    if (selected.length >= limits.maxFiles || chosenPaths.has(file.path))
-      return;
-    if (isVariantOfChosen(file.path, selected)) return;
-    selected.push(file);
-    chosenPaths.add(file.path);
+  /**
+   * 같은 폴더에서 이미 뽑은 만큼 깎습니다. 형제 파일은 대개 같은 방식으로 짜여 있어,
+   * 라우터 세 개를 보든 하나를 보든 판단이 같습니다 — 두 번째부터는 예산만 먹습니다.
+   */
+  const withSiblingDecay = (file: SelectedEvidenceFile) => {
+    const directory = file.path.slice(0, file.path.lastIndexOf("/") + 1);
+    const siblings = selected.filter(
+      (chosen) =>
+        chosen.path.slice(0, chosen.path.lastIndexOf("/") + 1) === directory,
+    ).length;
+    return file.score - siblings * SIBLING_DECAY;
+  };
+
+  /** 남은 자리를 후보 중 가장 좋은 것으로 하나씩 채웁니다. 감쇠가 매번 다시 걸립니다. */
+  const fill = (pool: readonly SelectedEvidenceFile[], count: number) => {
+    for (let taken = 0; taken < count; taken += 1) {
+      if (selected.length >= limits.maxFiles) return;
+      let best: SelectedEvidenceFile | undefined;
+      let bestScore = Number.NEGATIVE_INFINITY;
+      for (const file of pool) {
+        if (chosenPaths.has(file.path)) continue;
+        if (isVariantOfChosen(file.path, selected)) continue;
+        const score = withSiblingDecay(file);
+        if (score > bestScore) {
+          bestScore = score;
+          best = file;
+        }
+      }
+      if (!best) return;
+      selected.push(best);
+      chosenPaths.add(best.path);
+    }
   };
 
   for (const [kind, quota] of KIND_QUOTAS) {
-    for (const file of ranked
-      .filter((candidate) => candidate.kind === kind)
-      .slice(0, quota)) {
-      add(file);
-    }
+    fill(
+      ranked.filter((candidate) => candidate.kind === kind),
+      quota,
+    );
   }
   for (const kind of FALLBACK_KIND_ORDER) {
-    for (const file of ranked.filter((candidate) => candidate.kind === kind))
-      add(file);
+    fill(
+      ranked.filter((candidate) => candidate.kind === kind),
+      limits.maxFiles,
+    );
   }
 
   return selected.sort(compareFiles);
