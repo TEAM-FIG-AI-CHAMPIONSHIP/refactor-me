@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   detectSubProjects,
   evidenceExclusionReason,
+  outlineContent,
   maskPotentialSecrets,
   prepareEvidenceFiles,
   rankEvidenceFile,
@@ -256,5 +257,51 @@ describe("prepareEvidenceFiles", () => {
     expect(prepared[0].content).not.toContain("long-password-value");
     expect(prepared.every((file) => file.truncated)).toBe(true);
     expect(prepared.every((file) => file.lineCount >= 1)).toBe(true);
+  });
+});
+
+describe("outlineContent", () => {
+  const python = [
+    "import os",
+    "",
+    "def first():",
+    "    return 1",
+    "",
+    ...Array.from({ length: 200 }, (_, index) => `    filler_${index} = ${index}`),
+    "def last():",
+    "    return 2",
+    "class Late:",
+    "    pass",
+  ].join("\n");
+
+  it("앞부분이 삼킨 뒤에 남은 정의를 끌어온다", () => {
+    const { content, outlined } = outlineContent("a.py", python, 1_200);
+
+    expect(outlined).toBe(true);
+    // 앞부분만 잘랐다면 filler 에 묻혀 보이지 않을 정의들입니다.
+    expect(content).toContain("def last():");
+    expect(content).toContain("class Late:");
+    expect(content).toContain("def first():");
+    expect(content.length).toBeLessThanOrEqual(1_200);
+  });
+
+  it("건너뛴 구간을 표시해 이어진 코드로 오해하지 않게 한다", () => {
+    const { content } = outlineContent("a.py", python, 1_200);
+
+    expect(content).toContain("…");
+  });
+
+  it("정의를 알아보지 못하는 언어는 개요를 만들지 않는다", () => {
+    expect(outlineContent("notes.conf", "a\n".repeat(5_000), 100)).toEqual({
+      content: "",
+      outlined: false,
+    });
+  });
+
+  it("앞부분 뒤에 더 넣을 정의가 없으면 개요를 만들지 않는다", () => {
+    // 이때는 앞부분 자르기와 결과가 같으므로, 굳이 불연속으로 만들 이유가 없습니다.
+    const flat = ["def only():", ...Array(500).fill("    x = 1")].join("\n");
+
+    expect(outlineContent("a.py", flat, 400).outlined).toBe(false);
   });
 });

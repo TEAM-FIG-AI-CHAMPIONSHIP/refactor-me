@@ -272,6 +272,9 @@ function githubBlobUrl(snapshot: GithubRepositorySnapshot, path: string): string
 
 function sourceUrl(snapshot: GithubRepositorySnapshot, file: PreparedEvidenceFile): string {
   const base = githubBlobUrl(snapshot, file.path);
+  // 개요로 줄인 내용은 이어진 한 토막이 아니라 앞부분과 정의 줄을 모은 것이라,
+  // 가리킬 수 있는 줄 구간이 없습니다. 파일 전체를 가리킵니다.
+  if (file.outlined) return base;
   return file.lineCount > 1 ? `${base}#L1-L${file.lineCount}` : `${base}#L1`;
 }
 
@@ -289,6 +292,8 @@ async function collectFromSnapshot(
   const prepared = prepareEvidenceFiles(fetched, options.contentLimits ?? DEFAULT_CONTENT_LIMITS);
   const files = prepared.map((file) => ({
     ...file,
+    // 개요일 때 이 구간은 "원문의 1~N 번째 줄" 이 아니라 "보낸 내용의 길이" 입니다.
+    // outlined 를 같이 보내 화면과 프롬프트가 구분할 수 있게 합니다.
     startLine: 1,
     endLine: Math.max(1, file.lineCount),
     sourceUrl: sourceUrl(snapshot, file),

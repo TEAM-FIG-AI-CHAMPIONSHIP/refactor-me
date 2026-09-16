@@ -13,6 +13,8 @@ export type PreviewEvidenceFile = {
   content: string;
   lineCount: number;
   truncated: boolean;
+  /** 앞부분 + 정의 줄로 줄인 내용인지. 이때 startLine~endLine 은 원문 줄 번호가 아닙니다. */
+  outlined: boolean;
   startLine: number;
   endLine: number;
   sourceUrl: string;

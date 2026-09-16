@@ -112,7 +112,12 @@ function EvidenceFileCard({
 
       <details className="border-t border-line">
         <summary className="cursor-pointer px-4 py-3 text-body-sm text-ink-soft hover:text-ink">
-          수집된 원문 보기{file.truncated ? " · 상한에 맞춰 잘림" : ""}
+          수집된 원문 보기
+          {file.outlined
+            ? " · 앞부분 + 정의 줄"
+            : file.truncated
+              ? " · 상한에 맞춰 잘림"
+              : ""}
         </summary>
         <pre className="max-h-80 overflow-auto border-t border-line bg-sunken p-4 font-mono text-meta leading-6 whitespace-pre text-ink">
           {file.content}
