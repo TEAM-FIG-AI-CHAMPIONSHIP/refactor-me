@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import sys
 import time
 
 from datetime import datetime, timezone
@@ -11,6 +12,9 @@ import trafilatura
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
+
+sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
 
 INPUT_FILE = (
     PROJECT_ROOT
@@ -126,6 +130,7 @@ def fetch_html(
             f"not html: {content_type}"
         )
 
+    fix_response_encoding(response)
     return response.text, None
 
 

@@ -19,6 +19,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 from paths import ARTICLES_FILE, COLLECT_REPORT, TITLE_BACKFILL_REPORT
 from url_filters import looks_like_article
 
+_PIPELINE_DIR = Path(__file__).resolve()
+while _PIPELINE_DIR.name != "pipeline":
+    _PIPELINE_DIR = _PIPELINE_DIR.parent
+sys.path.insert(0, str(_PIPELINE_DIR / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -100,6 +106,7 @@ def main() -> None:
             )
             print("    fail", f"HTTP {response.status_code}", flush=True)
             continue
+        fix_response_encoding(response)
         title = html_title(response.text)
         if not title:
             failures.append(

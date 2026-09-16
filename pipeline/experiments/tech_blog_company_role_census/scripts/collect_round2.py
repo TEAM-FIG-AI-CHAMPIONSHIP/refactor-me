@@ -24,6 +24,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 from paths import ARTICLES_FILE, COLLECT_REPORT, COMPANIES_FILE, ROUND2_REPORT
 from url_filters import looks_like_article
 
+_PIPELINE_DIR = Path(__file__).resolve()
+while _PIPELINE_DIR.name != "pipeline":
+    _PIPELINE_DIR = _PIPELINE_DIR.parent
+sys.path.insert(0, str(_PIPELINE_DIR / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -147,6 +153,7 @@ def fetch_title_date(session: requests.Session, url: str):
         return None, "", str(exc)
     if not response.ok or "text/html" not in response.headers.get("content-type", ""):
         return None, "", f"HTTP {response.status_code}"
+    fix_response_encoding(response)
     html = response.text
     published = None
     for pattern in [
