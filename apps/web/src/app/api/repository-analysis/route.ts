@@ -14,6 +14,7 @@ import { readCache, writeCache } from "@/lib/repository-analysis/cache";
 import {
   ANALYSIS_VERSION,
   PROMPT_VERSION,
+  type AnalysisUsage,
   type AnalysisVersions,
   type RepositoryAnalysisFailure,
   type RepositoryAnalysisResponse,
@@ -35,10 +36,15 @@ export const runtime = "nodejs";
 /** 저장소를 실제로 훑기 때문에 빌드 때 구울 수 없습니다. */
 export const dynamic = "force-dynamic";
 
-function fail(reason: RepositoryAnalysisFailure, status: number): Response {
-  return Response.json({ ok: false, reason } satisfies RepositoryAnalysisResponse, {
-    status,
-  });
+function fail(
+  reason: RepositoryAnalysisFailure,
+  status: number,
+  usage?: AnalysisUsage,
+): Response {
+  return Response.json(
+    { ok: false, reason, ...(usage ? { usage } : {}) } satisfies RepositoryAnalysisResponse,
+    { status },
+  );
 }
 
 function githubFailureReason(
@@ -153,12 +159,15 @@ export async function POST(request: Request): Promise<Response> {
       repository: { ...repository, keywords: Object.keys(bundle.languages) },
       candidates: cached,
       versions,
+      /* 부르지 않았으므로 태운 것이 없습니다. 0 이 아니라 null 입니다. */
+      usage: null,
+      cached: true,
     } satisfies RepositoryAnalysisResponse);
   }
 
   /* ── 4. 판정 ─────────────────────────────────────────────────────── */
   const call = await callAnalysis(callInput);
-  if (!call.ok) return fail(call.reason, statusFor(call.reason));
+  if (!call.ok) return fail(call.reason, statusFor(call.reason), call.usage);
 
   /* ── 5. 검증 ─────────────────────────────────────────────────────── */
   const review = reviewCandidates(call.raw, {
@@ -172,7 +181,7 @@ export async function POST(request: Request): Promise<Response> {
      "이 저장소에서는 찾지 못했어요" 와 "다시 해 보세요" 를 갈라 말해야
      해서, 모델이 뭔가 주긴 했는데 전부 버려진 경우를 따로 냅니다. */
   if (review.candidates.length === 0 && Array.isArray(call.raw) && call.raw.length > 0) {
-    return fail("invalid_llm_response", 502);
+    return fail("invalid_llm_response", 502, call.usage);
   }
 
   writeCache(cacheInput, review.candidates);
@@ -183,5 +192,7 @@ export async function POST(request: Request): Promise<Response> {
     repository: { ...repository, keywords: Object.keys(bundle.languages) },
     candidates: review.candidates,
     versions,
+    usage: call.usage,
+    cached: false,
   } satisfies RepositoryAnalysisResponse);
 }

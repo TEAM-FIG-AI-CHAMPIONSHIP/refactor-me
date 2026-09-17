@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { ExperienceCatalog } from "@/types/data";
 import type { PreparedEvidenceFile } from "@/lib/repository-evidence";
 import { buildSystemPrompt, buildEvidenceMessage } from "./prompt";
-import type { RepositoryAnalysisFailure } from "./types";
+import type { AnalysisUsage, RepositoryAnalysisFailure } from "./types";
 
 /**
  * Claude 를 한 번 부르고, 돌아온 JSON 을 파싱해 **검증 전 상태**로 넘깁니다.
@@ -38,14 +38,7 @@ const REQUEST_TIMEOUT_MS = 60_000;
  */
 const MAX_INPUT_TOKENS = 60_000;
 
-export type AnalysisUsage = {
-  inputTokens: number;
-  outputTokens: number;
-  /** 프롬프트 캐시가 먹은 양. 0 이면 캐시가 안 걸린 것입니다. */
-  cacheReadTokens: number;
-  cacheWriteTokens: number;
-  model: string;
-};
+export type { AnalysisUsage };
 
 export type AnalysisCallResult =
   | { ok: true; raw: unknown[]; usage: AnalysisUsage }

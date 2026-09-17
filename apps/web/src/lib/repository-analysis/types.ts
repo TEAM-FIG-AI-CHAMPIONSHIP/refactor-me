@@ -26,6 +26,23 @@ export type ExperienceCandidate = {
   confirmationQuestion: string;
 };
 
+/**
+ * 한 번의 호출이 실제로 태운 양. **모델이 돌려준 청구 근거입니다.**
+ *
+ * §11.4 는 추정치를 표로 적어 두고 "모든 응답의 실제 `input_tokens` 와
+ * `output_tokens` 로 비용을 계산한다" 고 정했습니다. 그러려면 이 값이
+ * 응답 밖으로 나와야 합니다 — 서버 로그에만 남기면 모델 비교표를 만들
+ * 때 사람이 로그를 뒤져야 하고, 그러면 아무도 안 만듭니다.
+ */
+export type AnalysisUsage = {
+  inputTokens: number;
+  outputTokens: number;
+  /** 프롬프트 캐시가 먹은 양. 0 이면 캐시가 안 걸린 것입니다. */
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  model: string;
+};
+
 /** §12 실패 이유. 화면이 이 값으로 문구를 고릅니다. */
 export type RepositoryAnalysisFailure =
   | "invalid_url"
@@ -54,8 +71,28 @@ export type RepositoryAnalysisResponse =
        * 보냅니다.
        */
       versions: AnalysisVersions;
+      /**
+       * 이번 응답을 만드는 데 실제로 태운 양. **캐시에서 꺼냈으면
+       * `null` 입니다** — 캐시 적중에 토큰을 매기면 비교표가 부풀고,
+       * 0 으로 적으면 "공짜로 불렀다" 와 "안 불렀다" 가 같아집니다.
+       */
+      usage: AnalysisUsage | null;
+      /** `usage` 가 `null` 인 이유를 말합니다. */
+      cached: boolean;
     }
-  | { ok: false; reason: RepositoryAnalysisFailure };
+  | {
+      ok: false;
+      reason: RepositoryAnalysisFailure;
+      /**
+       * 실패해도 토큰은 나갔을 수 있습니다 — 출력 상한에 걸려 잘린 응답이
+       * 그렇습니다. 입력을 다 태우고 출력도 상한까지 쓰고 버려집니다.
+       * 실패한 호출을 비용에서 빼면 비교표가 실제보다 싸 보입니다.
+       *
+       * 부르기 전에 막힌 실패(URL 이 틀렸다·수집이 비었다·예산을 넘겼다)
+       * 에는 없습니다.
+       */
+      usage?: AnalysisUsage;
+    };
 
 /**
  * §11.5 — 결과에 함께 기록하는 버전들.
