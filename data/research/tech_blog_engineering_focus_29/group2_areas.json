@@ -5671,7 +5671,83 @@
             "engineering_focus": "단일 거대 LLM의 비용·지연·환각·보안 한계를 해결하기 위해 LLM·LAM·MoE·SLM·MLM·VLM·LCM·SAM을 작업 특성별로 선택·오케스트레이션하는 Composable AI 아키텍처를 분석한다."
           }
         ],
-        "id": "hancom-01"
+        "id": "hancom-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "하네스 A/B 벤치마크 툴 제작",
+              "description": "동일한 LLM을 고정한 채 AGENTS.md 지시 문서, 컴팩션, 하위 에이전트 위임 등 하네스 구성 요소만 바꿔가며 작업 완료율·토큰 사용량·응답 지연을 비교하는 벤치마크 프레임워크를 만들어보세요. 진행파일(progress file)과 자동 규칙 검사 도구 유무에 따른 성능 차이를 직접 측정해 하네스 설계가 실제로 성능에 미치는 영향을 정량적으로 보여주는 포트폴리오로 완성할 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "3e75a1688318a73b",
+                  "quote": "하네스의 효과는 같은 모델을 고정한 채 하네스만 바꿔 비교할 때 가장 선명하게 드러납니다."
+                }
+              ]
+            },
+            {
+              "title": "SLM 기반 Planner-Caller-Generator 미니 에이전트 구현",
+              "description": "오픈소스 SLM(예: Qwen 계열)으로 계획 수립(Planner), 도구 호출(Caller), 응답 생성(Generator) 역할을 분리한 경량 에이전트를 직접 구현하고, ReAct 방식의 매 단계 재계획 구조와 비교해 토큰 사용량과 응답 시간을 측정해보세요. 공공데이터 API 몇 종을 도구로 연결해 Single-chain·Multi-chain 시나리오에서의 정확도 차이를 직접 실험하면 구조적 효율성을 데이터로 증명할 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "032f7c128173bed8",
+                  "quote": "P–C–G 구조는 이러한 반복을 제거하고, 불필요한 호출을 최소화해 토큰 사용량과 지연 시간을 동시에 절감할 수 있습니다."
+                }
+              ]
+            },
+            {
+              "title": "고위험 작업 승인 체크포인트를 갖춘 로컬 에이전트",
+              "description": "Spring Boot로 API 서버를 구성하고, 파일 삭제·DB 변경 같은 되돌릴 수 없는 작업 앞에서는 자동 실행을 멈추고 사람의 승인을 거치는 Critical Checkpoint 구조를 직접 구현해보세요. gVisor나 Wasmtime 같은 경량 샌드박스로 에이전트 실행 환경을 호스트와 격리하는 부분까지 더하면, 자율성과 통제 사이의 균형을 다루는 설계 역량을 보여줄 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "98555bc43cdad273",
+                  "quote": "되돌릴 수 없는 고위험 작업에는 인간 승인 절차를 강제해야 합니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "AGENTS.md 5단계 실천 가이드 재현",
+              "description": "자신의 개인 프로젝트에 AGENTS.md를 역할·형식·금지·참고·주의 항목으로 작성하고, 실수가 생길 때마다 한 줄씩 규칙을 추가하는 방식을 실제로 적용해보세요. 매번 새로운 자동 검사 장치(린터, pre-commit hook)를 연결해 규칙 위반 시 작업을 차단하는 구조까지 구현하면 하네스 설계 과정을 처음부터 끝까지 체험할 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "3e75a1688318a73b",
+                  "quote": "에이전트가 실수할 때마다, 그 특정 실수를 다시는 못 하게 만드는 무언가를 만들어라."
+                }
+              ]
+            },
+            {
+              "title": "KoGPT-2 vs KoBART 맞춤법 교정 비교 재현",
+              "description": "Autoregressive 구조인 KoGPT-2와 Seq2Seq 구조인 KoBART(Soyoung97/gec_kr)로 동일한 맞춤법 교정 태스크를 직접 돌려보고, 과교정 현상이 왜 발생하는지 구조적 차이로 설명해보세요. 이어서 글자 수 증가 여부로 과교정을 걸러내는 검증 필터를 직접 구현해 규칙 기반과 딥러닝을 결합한 하이브리드 파이프라인을 완성해보는 것도 좋은 심화 학습입니다.",
+              "evidence": [
+                {
+                  "article_id": "45c640f712f9832f",
+                  "quote": "저희가 사용한 모델은 Soyoung97/gec_kr입니다."
+                }
+              ]
+            },
+            {
+              "title": "P-C-G 평가 프로토콜 재현 및 확장",
+              "description": "공공데이터 API를 도구로 삼아 Single-chain, Multi-chain, Missing Parameters, Missing Functions 네 가지 시나리오로 직접 평가 데이터셋을 구축하고, LLM-as-a-Judge 방식으로 Call Accuracy와 Task Success Rate를 측정해보세요. 자신이 만든 에이전트 구조를 GPT-4o-mini나 Qwen 계열 모델과 비교해 표로 정리하면 한컴 연구의 평가 방법론을 그대로 체득할 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "032f7c128173bed8",
+                  "quote": "총 400개 평가 항목 (Single-chain, Multi-chain, Missing Parameters, Missing Functions 각 100개)"
+                }
+              ]
+            },
+            {
+              "title": "OpenClaw 스타일 게이트웨이 파이프라인 구현",
+              "description": "멀티 채널 브리지, 로컬 게이트웨이 서버(WebSocket 인증 토큰 검증), 라우팅, 에이전트 런타임, 실행 단계로 이어지는 5단계 구조를 자신의 미니 에이전트에 그대로 적용해보세요. 특히 CDP(Chrome DevTools Protocol)로 브라우저를 제어하는 실행 단계를 구현하면 에이전트가 로컬 환경을 직접 조작하는 구조를 깊이 이해할 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "98555bc43cdad273",
+                  "quote": "다단계 게이트웨이 중심 구조를 채택하고 있습니다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "문서 파일 포맷 파싱 엔지니어링",
@@ -5752,7 +5828,95 @@
             "engineering_focus": "바이너리 HWP 본문을 Python에서 추출하기 위해 OLE BodyText/Section 스트림을 zlib로 해제하고 HWPTAG_PARA_* 레코드와 제어문자를 해석해 Document–Section–Para–Control 구조로 복원한다."
           }
         ],
-        "id": "hancom-02"
+        "id": "hancom-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "DOCX↔HWPX 서식 매퍼",
+              "description": "WordprocessingML의 p(문단)-r(런)-t(텍스트) 3단 계층과 HWPX의 hp:p/hp:run 구조를 비교 분석해, 두 포맷 간 문단·볼드·정렬 서식을 상호 변환하는 CLI 변환기를 만든다. document.xml의 직접 서식(rPr)과 HWPX의 charPrIDRef 참조 방식 차이를 실제로 매핑 로직에 구현하며 포맷별 서식 상속 규칙의 차이를 체득한다.",
+              "evidence": [
+                {
+                  "article_id": "0546b5a16bc12eb8",
+                  "quote": "워드 문서는 종이에 고정된 인쇄물이 아니라, 내용이 흐르는 스트림(Stream)으로 설계되었습니다."
+                },
+                {
+                  "article_id": "11ca269361b712d7",
+                  "quote": "run 요소 하위에는 컨트롤과 텍스트가 포함되는데, 여기서 “컨트롤(Ctrl)”이란 [표], [그림], [도형] 등 개체들과 여러가지 설정 정보를 가지는 제어 관련 요소들을 총칭하는 표현입니다."
+                }
+              ]
+            },
+            {
+              "title": "한글 문서 오픈 데이터 로더 프로토타입",
+              "description": "한컴이 제안한 '오픈 데이터 로더' 개념을 직접 구현해, HWPX의 section.xml/header.xml을 파싱하여 문단·표·메타데이터를 JSON/Markdown으로 변환하는 오픈소스 도구를 만든다. 동일한 샘플 문서를 HWPX 직접 추출 방식과 PDF 변환 후 추출 방식으로 각각 처리해 두 파이프라인의 처리 시간과 표·구조 정보 보존 여부를 직접 비교해본다.",
+              "evidence": [
+                {
+                  "article_id": "e123ef9a40aa0513",
+                  "quote": "HWPX에서 직접 데이터를 추출하는 것(Case 1)에 비해, PDF로 변환한 후 추출하는 것(Case 2)은 테스트 결과 약 15.8배 더 많은 시간이 소요되었습니다 (직접 추출 9.5초 vs PDF 변환 후 추출 150.3초)."
+                }
+              ]
+            },
+            {
+              "title": "DOC 바이너리 FIB 기반 텍스트 추출기",
+              "description": "MS-DOC 명세의 FIB, Clx, PlcPcd 구조를 참고해 .doc 파일에서 CP(문자 위치)와 Pcd(물리적 위치)를 매핑하여 텍스트를 추출하는 경량 파서를 새로 구현한다. 회사가 소개한 C++ 예제를 그대로 옮기지 않고, 다른 언어(Rust/Go 등)로 FIB→Table Stream→Clx 탐색 흐름을 직접 설계해보며 OLE2 기반 바이너리 포맷 해석 능력을 키운다.",
+              "evidence": [
+                {
+                  "article_id": "a8bca2f32a90f6b1",
+                  "quote": "모든 DOC 포맷은 스트림의 시작 오프셋(offset 0)에 FIB가 위치해야 합니다."
+                },
+                {
+                  "article_id": "a8bca2f32a90f6b1",
+                  "quote": "Clx는 Prc 배열과 Pcdt 데이터로 이루어져 있고, Pcdt는 또 Pcd의 배열로 이루어져 있습니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "HWP Section 스트림 파서 재현 및 표/그림 확장",
+              "description": "글에서 다룬 zlib 압축 해제 후 HWPTAG_PARA_HEADER, HWPTAG_PARA_TEXT 레코드를 순회하는 파서를 Python으로 직접 재현한다. 이후 글이 다음 편으로 넘긴 표·그림 등 확장 컨트롤(ctrl_factory) 파싱 부분을 스스로 구현해, 문서 안에 숨어있는 컨트롤 객체까지 추출 범위를 확장해본다.",
+              "evidence": [
+                {
+                  "article_id": "a5642372abe3d77e",
+                  "quote": "이 데이터는 압축되어 있으므로 zlib을 이용하여 압축을 해제해야 합니다."
+                },
+                {
+                  "article_id": "a5642372abe3d77e",
+                  "quote": "다음 시간에는 이 코드 기반으로 표, 그림과 같은 더 복잡한 컨트롤 객체들을 파싱하는 방법을 확인해보겠습니다."
+                }
+              ]
+            },
+            {
+              "title": "HWPX 본문-구역-문단 구조 및 표/그림 컨트롤 파싱 확장",
+              "description": "'본문-구역-문단' 논리 구조와 section.xml의 run 하위 ctrl_factory(t, tbl, pic)를 표준 문서(KS X 6101)와 대조하며 학습한다. 예제 코드가 텍스트(t)만 처리하도록 구현된 부분을 확장해 tbl, pic 요소까지 실제로 파싱하는 기능을 직접 추가해본다.",
+              "evidence": [
+                {
+                  "article_id": "11ca269361b712d7",
+                  "quote": "run 요소 하위에는 컨트롤과 텍스트가 포함되는데, 여기서 “컨트롤(Ctrl)”이란 [표], [그림], [도형] 등 개체들과 여러가지 설정 정보를 가지는 제어 관련 요소들을 총칭하는 표현입니다."
+                }
+              ]
+            },
+            {
+              "title": "OOXML Twip/EMU 단위 체계 변환기 구현",
+              "description": "WordprocessingML이 부동소수점 오차를 막기 위해 픽셀·센티미터 대신 Twip, Half-point, EMU 같은 정수 단위 체계를 쓰는 이유를 이해하고, 실제 document.xml/settings.xml 샘플 값을 pt·mm 등 사람이 읽는 단위로 상호 변환하는 유틸리티를 구현한다. 이미지 크기(EMU)와 여백(Twip) 값을 실제 문서에서 추출해 변환 정확도를 검증해본다.",
+              "evidence": [
+                {
+                  "article_id": "0546b5a16bc12eb8",
+                  "quote": "이 거대한 숫자들은 오타가 아닌데요. 바로 정밀도와 호환성을 위해 설계된 OOXML만의 독특한 단위 체계 때문입니다."
+                }
+              ]
+            },
+            {
+              "title": "DOC 명세 기반 Clx/FIB 탐색 로직 재현",
+              "description": "MS-DOC 명세의 FIB에서 fcClx, lcbClx를 읽어 Table Stream 내 Clx 위치를 찾고, PlcPcd의 CP 배열과 Pcd 데이터 요소를 매칭해 텍스트를 복원하는 전체 흐름을 손으로 재현한다. 실제 바이너리 덤프를 오프셋 단위로 추적하며 FIB 기준 위치·크기 계산이 어떻게 이루어지는지 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "a8bca2f32a90f6b1",
+                  "quote": "모든 DOC 포맷은 스트림의 시작 오프셋(offset 0)에 FIB가 위치해야 합니다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "AI 협업 개발 도구 및 워크플로 자동화",
@@ -5864,7 +6028,93 @@
             "engineering_focus": "대규모 프론트엔드 저장소의 전체 재빌드·권한·코드베이스 복잡성을 줄이기 위해 Project A에는 Turborepo 병렬 빌드를, Project B에는 멀티레포+pnpm·Nx 하이브리드 구조와 VS Code task·CLI 자동화를 적용했다."
           }
         ],
-        "id": "hancom-03"
+        "id": "hancom-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "AI 협업용 테스트 명세 교차검증 CLI 도구",
+              "description": "여러 AI 모델에게 동일한 테스트 코드를 주고 그 안에 담긴 비즈니스 규칙을 역으로 추론시킨 뒤, @DisplayName에 적힌 원래 의도와 얼마나 일치하는지 자동으로 채점하는 CLI 도구를 만들어보세요. 역추론 결과와 원 의도의 불일치율을 점수화하면 테스트 코드의 '맥락 전달력'을 정량적으로 측정하는 포트폴리오가 됩니다. Claude Code 같은 도구와 연동해 세션이 끊긴 뒤에도 이 점수를 자동 리포트로 남기는 워크플로까지 붙이면 실용성이 커집니다.",
+              "evidence": [
+                {
+                  "article_id": "13cac0bfda0fabc3",
+                  "quote": "이 테스트가 담고 있는 비즈니스 규칙을 역으로 추론해봐"
+                }
+              ]
+            },
+            {
+              "title": "CLAUDE.md Context Rot 진단 린터",
+              "description": "저장소의 CLAUDE.md 파일을 파싱해 전체 줄 수, 긴 코드 스니펫 비중, 코드 스타일 가이드 혼입 여부 등을 검사하고 200줄 이하라는 권장 기준에 얼마나 부합하는지 리포트를 내는 정적 분석 CLI를 만들어보세요. 긴 코드 블록을 발견하면 file:line 포인터로 치환하라고 제안하고, 스타일 규칙이 섞여 있으면 linter/Hook으로 옮기라고 경고하는 룰까지 구현하면 실제 팀에서 바로 쓸 수 있는 도구가 됩니다.",
+              "evidence": [
+                {
+                  "article_id": "3f8f44af05c1b53e",
+                  "quote": "목표는 200줄 이하"
+                }
+              ]
+            },
+            {
+              "title": "Spring Boot 장애 주입 기반 Probe 검증 툴킷",
+              "description": "Spring Boot Actuator로 livenessState/readinessState 커스텀 HealthIndicator를 구현한 뒤, 로컬 쿠버네티스(minikube) 위에서 일부러 DB 커넥션을 끊거나 프로세스를 강제 종료해 실제 장애 상황을 재현하고, Probe Options(periodSeconds, failureThreshold)를 바꿔가며 감지 속도와 오탐률의 트레이드오프를 실측해보세요. 사용자가 주로 다루는 Spring Boot 스택으로 인프라 장애 대응 자동화를 직접 검증하는 프로젝트가 됩니다.",
+              "evidence": [
+                {
+                  "article_id": "e034befbc932252a",
+                  "quote": "CrashLoopBackOff : 애플리케이션이 반복적으로 exit(1) 하는 경우"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "65줄 CLAUDE.md 원칙 직접 적용해보기",
+              "description": "본인이 진행 중인 프로젝트에 andrej-karpathy-skills 스타일의 부정형 지시문(단일 사용 코드에 추상화 금지, 인접 코드 임의 개선 금지 등)을 담은 CLAUDE.md를 65줄 내외로 새로 작성하고, 적용 전후로 Claude Code의 오작동 빈도나 불필요한 리팩토링 발생 횟수를 직접 비교 기록해보세요.",
+              "evidence": [
+                {
+                  "article_id": "3f8f44af05c1b53e",
+                  "quote": "andrej-karpathy-skills라는 이름의 CLAUDE.md 파일로, 65줄에 불과하지만 120k stars"
+                }
+              ]
+            },
+            {
+              "title": "Turborepo 캐싱 효과 재현 실험",
+              "description": "여러 앱으로 구성된 모노레포를 직접 만들고 turbo.json의 dependsOn과 outputs를 설정해, 캐시가 전혀 없는 최초 빌드와 전체 캐시가 적중한 상태의 빌드 시간을 직접 측정해 재현해보세요. 이후 원격 캐시를 붙여 CI 환경에서도 동일한 효과가 나는지까지 검증하면 빌드 최적화 경험을 구체적인 수치로 보여줄 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "e41a5c61b70db940",
+                  "quote": "빌드 시간이 0.3초로 단축됩니다"
+                }
+              ]
+            },
+            {
+              "title": "GraphQL 기반 Health Check의 K8s 적용 한계 재현",
+              "description": "Python Graphene으로 liveness/readiness/startup 쿼리를 제공하는 GraphQL Health Check를 구현하고, POST 요청 방식이라 K8s의 httpGet Probe로는 바로 쓸 수 없다는 문제를 exec + curl + jq 조합으로 직접 우회해본 뒤, 이 방식과 일반 httpGet 방식의 프로세스 fork 부하 및 응답 지연을 실측 비교해보세요.",
+              "evidence": [
+                {
+                  "article_id": "e034befbc932252a",
+                  "quote": "GraphQL은 POST 요청을 통해 query를 전달해야 하므로 httpGet을 그대로 사용할 수 없습니다"
+                }
+              ]
+            },
+            {
+              "title": "n8n API-First & Agent-Fallback 하이브리드 워크플로 재현",
+              "description": "n8n으로 고객 문의 처리 워크플로를 구성해, 정형 데이터는 API로 빠르게 조회하고 신규 고객이거나 문의가 비정형적인 경우에만 LLM 노드로 위임하는 API-First & Agent-Fallback 모델을 직접 구현해보세요. 분기 조건별로 처리 속도와 비용을 기록해 API 경로와 MCP 경로의 실제 트레이드오프를 데이터로 보여주면 좋은 학습 자료가 됩니다.",
+              "evidence": [
+                {
+                  "article_id": "655f591fd59c0607",
+                  "quote": "API-First & Agent-Fallback"
+                }
+              ]
+            },
+            {
+              "title": "테스트 코드 정책 충돌 자동 탐지 리팩토링 세션 구현",
+              "description": "정기적으로 AI에게 현재 소스 코드나 현 정책과 충돌하는 테스트 명세가 있는지 검토받는 리팩토링 세션을 자동화하는 스크립트를 만들어보세요. 테스트의 @DisplayName과 실제 구현 로직을 비교해 정책이 바뀌었는데도 과거 정책에 묶여 통과만 하는 '박제된 결정'을 찾아내는 도구로 확장하면 좋습니다.",
+              "evidence": [
+                {
+                  "article_id": "13cac0bfda0fabc3",
+                  "quote": "현재 소스 코드나 현 정책과 충돌하는 테스트 명세가 있는지"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 3,
@@ -6064,7 +6314,101 @@
             "engineering_focus": "웹 상점의 낮은 전환과 글로벌 결제 마찰을 줄이기 위해 Hive 계정으로 커뮤니티·웹 상점·PG 결제를 연결하고 PortOne·Xsolla 및 애널리틱스로 활동·결제 데이터를 통합하는 매출 흐름을 설계한다."
           }
         ],
-        "id": "com2us-01"
+        "id": "com2us-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "동적 분석 쿼리 생성기 백엔드 구축",
+              "description": "사용자가 이벤트·차원·집계 방식을 선택하면 이를 중간 표현으로 정규화한 뒤 SQL로 변환해주는 백엔드 API를 만든다. 차트용, 퍼널용, 리텐션용처럼 쿼리 형태가 다른 분석 유형별로 생성 전략을 분리하고, 메타데이터에 등록된 필드만 조합에 쓰도록 화이트리스트 검증을 넣어 SQL 인젝션을 방지한다. 요청 조건과 생성된 쿼리를 함께 로그로 남겨 나중에 결과를 추적할 수 있게 만든다.",
+              "evidence": [
+                {
+                  "article_id": "fd5b6e8bdb688fa0",
+                  "quote": "사용자 요청을 바로 SQL 문자열로 만들기보다, 중간 표현으로 한 번 정규화한 뒤 분석 유형별 생성기로 넘기는 구조가 필요한 이유다."
+                },
+                {
+                  "article_id": "fd5b6e8bdb688fa0",
+                  "quote": "사용자 입력을 그대로 SQL에 연결하지 않고, 가능한 경우 메타데이터에 등록된 필드만 허용했다."
+                }
+              ]
+            },
+            {
+              "title": "메트릭-차트 분리형 셀프서비스 지표 관리 시스템",
+              "description": "무엇을 셀지를 정의하는 메트릭과 어떤 단위로 볼지를 정하는 차트를 분리해서 저장하는 구조로, 이벤트·집계 속성·집계 방식 세 가지 선택만으로 지표를 정의하고 여러 차트에서 재사용하는 백엔드를 구현한다. 메트릭 기준이 바뀌면 연결된 모든 차트에 자동으로 반영되도록 설계해, 지표를 화면마다 따로 정의할 때 생기는 기준 불일치 문제를 직접 다뤄본다.",
+              "evidence": [
+                {
+                  "article_id": "f71d3d99d159d7a4",
+                  "quote": "메트릭은 “무엇을 셀지”를 정의하는 공통 지표 저장소이고, 차트는 “어떤 단위로 볼지”를 결정하는 시각화 도구다."
+                }
+              ]
+            },
+            {
+              "title": "ELT 방식 이벤트 택소노미 수집 파이프라인",
+              "description": "이벤트를 event_name과 속성(Attribute) 조합으로 자유롭게 전송하고, 스키마 정의는 적재 이후 별도 단계에서 처리하는 ELT 구조의 수집 파이프라인을 만든다. 원본 로그를 먼저 그대로 적재한 뒤 배치나 스트림 처리로 필드 자료형을 매핑하는 방식을 재현해, 사전에 로그 스펙을 확정하지 않고도 속성을 나중에 추가할 수 있는 구조를 경험해본다.",
+              "evidence": [
+                {
+                  "article_id": "f71d3d99d159d7a4",
+                  "quote": "이벤트 데이터를 원본 그대로 먼저 Load(적재)하고, 스키마 정의나 자료형 변환 같은 Transform 작업은 적재 이후 UI에서 처리한다."
+                },
+                {
+                  "article_id": "f71d3d99d159d7a4",
+                  "quote": "이벤트 택소노미에서 모든 로그는 이벤트 이름(event_name)과 속성(Attribute)의 조합으로 표현된다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "BigQuery 파티셔닝·클러스터링 재현 실습",
+              "description": "대량 이벤트가 하나의 통합 테이블에 쌓이는 상황을 가정하고, 이벤트 발생 시간 기준 파티셔닝과 앱 정보·이벤트 이름 기준 클러스터링을 직접 적용해본다. 특정 기간·특정 게임을 조회할 때 스캔 범위가 어떻게 줄어드는지 쿼리 실행 계획으로 비교하며 비용·지연 최적화를 체감해본다.",
+              "evidence": [
+                {
+                  "article_id": "f71d3d99d159d7a4",
+                  "quote": "파티셔닝은 이벤트 발생 시간을 기준으로 적용했다. BigQuery의 Partition Time을 활용해 데이터를 날짜 단위로 분할함으로써, 특정 기간을 조회할 때 불필요한 데이터 스캔을 줄였다."
+                }
+              ]
+            },
+            {
+              "title": "퍼널·리텐션 SQL 생성 로직 재현",
+              "description": "각 단계를 CTE로 만들고 첫 단계 또는 이전 단계 기준으로 다음 단계를 연결하는 퍼널 쿼리와, 기준 이벤트·복귀 이벤트를 분리해 날짜 차이를 계산하는 리텐션 쿼리를 직접 SQL로 작성해본다. 첫 이벤트 발생 후 N일 이내라는 추적 기간 조건을 조인 조건에 포함시키는 부분까지 재현한다.",
+              "evidence": [
+                {
+                  "article_id": "fd5b6e8bdb688fa0",
+                  "quote": "퍼널은 각 단계를 CTE로 만든 뒤 첫 단계 기준 또는 이전 단계 기준으로 다음 단계를 연결한다."
+                }
+              ]
+            },
+            {
+              "title": "이벤트 단위 CTE 조합으로 복합 지표 계산하기",
+              "description": "로그인 이벤트와 결제 이벤트처럼 서로 다른 소스 테이블을 각각 CTE로 집계한 뒤 FULL OUTER JOIN으로 합쳐 전환율 같은 복합 지표를 계산하는 방식을 재현한다. 이벤트마다 존재하는 필드가 다를 수 있다는 전제를 두고, 각 이벤트를 독립적으로 안전하게 집계한 뒤 결과를 합치는 이유를 직접 코드로 검증해본다.",
+              "evidence": [
+                {
+                  "article_id": "fd5b6e8bdb688fa0",
+                  "quote": "이벤트마다 존재하는 필드가 다를 수 있기 때문에, 이벤트 단위로 안전하게 집계한 뒤 결과를 합치는 편이 구조적으로 다루기 쉽다."
+                }
+              ]
+            },
+            {
+              "title": "출시일 기준 필터를 모든 분석 화면에 일관 적용하기",
+              "description": "프로젝트별 출시일을 등록하면 그 시점 이전 이벤트가 새로 만드는 차트·퍼널·리텐션은 물론 기존 대시보드에도 동일하게 적용되도록 하는 구조를 재현한다. 필터 기준을 공통 계층 한 곳에 두고 여러 분석 기능이 이를 참조하게 만들어, 기준이 화면마다 따로 관리될 때 생기는 불일치를 방지하는 설계를 연습한다.",
+              "evidence": [
+                {
+                  "article_id": "02f656b3b195c65c",
+                  "quote": "분 단위로 지정한 시점 이전의 이벤트는 지표 집계에서 제외된다. 이 기준은 새로 만드는 차트·퍼널·리텐션은 물론 이미 쓰고 있는 대시보드에도 함께 적용되므로"
+                }
+              ]
+            },
+            {
+              "title": "MMP 채널 데이터와 인게임 리텐션 결합 분석",
+              "description": "채널별 설치 데이터와 인게임 리텐션 데이터가 따로 존재할 때 이를 하나의 분석 흐름으로 합쳐, 채널별 리텐션처럼 채널 간 유저 품질을 비교하는 기능을 만들어본다. 외부 채널 이벤트를 게임 내 이벤트와 동등한 데이터 소스로 취급해 퍼널의 한 단계로 연결하는 구조까지 재현한다.",
+              "evidence": [
+                {
+                  "article_id": "f71d3d99d159d7a4",
+                  "quote": "Google Ads에서 유입된 유저와 Meta Ads에서 유입된 유저 중 30일 후에도 게임을 하고 있는 비율"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "백엔드 인프라·시스템 엔지니어링",
@@ -6210,7 +6554,125 @@
             "engineering_focus": "PHP의 Zend Memory Manager가 emalloc/efree 경로에서 3KB 미만 small, 2MB 이하 large, 그 이상 huge 할당을 zend_mm_heap 구조체와 30개 bin의 free_slot 링크드 리스트로 관리하는 방식을 소스코드와 GDB 디버깅으로 검증함."
           }
         ],
-        "id": "com2us-02"
+        "id": "com2us-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "NAT 유형별 WebRTC 연결 성공률 측정 대시보드",
+              "description": "Coturn을 Docker로 직접 구축하고 Cone NAT와 Symmetric NAT 등 서로 다른 네트워크 환경을 시뮬레이션해, host/srflx/relay 후보 생성률과 실제 연결 성공률을 Trickle ICE 테스트로 측정하는 대시보드를 만든다. 컴투스 사례가 강조한 것처럼 STUN만으로는 연결이 불안정한 환경을 직접 구성해 relay 경로가 성공률을 얼마나 끌어올리는지 자신의 로그와 지표로 검증한다. 측정한 수치는 실제 테스트 결과만 사용하고 임의로 만들어내지 않는다.",
+              "evidence": [
+                {
+                  "article_id": "942444a9289494c7",
+                  "quote": "Symmetric NAT는 외부 매핑이 통신 대상(IP/Port)에 따라 달라진다."
+                },
+                {
+                  "article_id": "942444a9289494c7",
+                  "quote": "STUN은 가능성을 높이고, TURN은 실패를 막는다."
+                }
+              ]
+            },
+            {
+              "title": "App of Apps와 ApplicationSet을 조합한 개인 서비스 카탈로그 구축",
+              "description": "여러 개의 토이 마이크로서비스를 kind 기반 멀티 클러스터에 배포하면서, 루트 레벨에는 App of Apps 패턴으로 서비스 카탈로그를 관리하고 서비스별 배포는 ApplicationSet Generator로 자동화하는 GitOps 파이프라인을 직접 구성한다. AppProject로 서비스 간 RBAC 경계를 나누고, 신규 서비스 추가 시 디렉토리만 추가해도 자동 반영되는 구조를 실제로 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "482d5334b647fa0f",
+                  "quote": "App of Apps는 하나의 상위 애플리케이션이 여러 하위 Argo CD 애플리케이션을 정의한 YAML 파일들을 관리하는 구조다."
+                },
+                {
+                  "article_id": "482d5334b647fa0f",
+                  "quote": "ApplicationSet은 Argo CD가 공식 제공하는 Kubernetes CRD와 컨트롤러다."
+                }
+              ]
+            },
+            {
+              "title": "InnoDB Cluster 기반 장애 전환 테스트용 미니 모니터링 서비스",
+              "description": "MySQL Group Replication과 MySQL Router로 구성한 InnoDB Cluster 위에 자체 지표 수집 서비스를 올리고, Primary 노드를 의도적으로 종료시켜 Secondary가 새 Primary로 자동 승격되는 과정과 애플리케이션 재접속 시간을 직접 측정한다. 단일 DB 장애가 전체 서비스 장애로 이어지던 한계를 자신의 클러스터에서 재현하고 개선 여부를 확인한다.",
+              "evidence": [
+                {
+                  "article_id": "9878fe2fa32e4bb5",
+                  "quote": "단일 장애 지점(Single Point of Failure, SPOF)이 존재한다는 점이다."
+                },
+                {
+                  "article_id": "9878fe2fa32e4bb5",
+                  "quote": "Primary 노드에 장애가 발생하면 클러스터는 가용한 Secondary 노드 가운데 하나를 새로운 Primary로 자동 승격한다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Cilium eBPF DataPath 직접 재현하기",
+              "description": "kind 클러스터에 Cilium을 설치해 Identity와 Endpoint 개념이 실제로 어떻게 네트워크 정책에 적용되는지 재현하고, cilium_ipcache 같은 eBPF 맵과 cgroup/connect 후킹 기반 Socket-Based Loadbalancing 동작을 tcpdump로 직접 검증한다. 기사에서 다룬 East-West 통신 검증에서 나아가 CiliumNetworkPolicy 조합을 추가로 실험해 정책 평가 흐름을 확장해본다.",
+              "evidence": [
+                {
+                  "article_id": "b4a93d7c6d88747f",
+                  "quote": "cilium_ipcache : 모든 IP → Identity 매핑"
+                },
+                {
+                  "article_id": "b4a93d7c6d88747f",
+                  "quote": "Cilium은 이 문제를 IP 대신 Identity라는 개념으로 풀어낸다."
+                }
+              ]
+            },
+            {
+              "title": "Linux epoll 콜백 흐름 커널 소스로 직접 추적하기",
+              "description": "epoll 기반 에코 서버를 직접 작성한 뒤 bpftrace나 GDB로 ep_insert와 ep_poll_callback 호출 시점을 추적해, 이벤트 발생 시 struct epitem이 rdllist에 추가되는 과정을 검증한다. 특히 ep_start_scan과 ep_done_scan 사이에 새 이벤트가 ovflist로 우회되는 레이스 컨디션 방지 로직을 동시성 부하 상황에서 직접 재현해 이해한다.",
+              "evidence": [
+                {
+                  "article_id": "9262c468219ec336",
+                  "quote": "ep_poll_callback은 먼저 list_add_tail_lockless를 호출하여 이벤트가 발생한 struct epitem을 ep->rdllist에 추가한다."
+                },
+                {
+                  "article_id": "9262c468219ec336",
+                  "quote": "ep_start_scan과 ep_done_scan 사이에 새로 발생한 이벤트는 rdllist에 직접 추가되지 않고 ovflist에 임시 연결된다는 점이 중요하다."
+                }
+              ]
+            },
+            {
+              "title": "eBPF/XDP 로드밸런서 구현 및 성능 벤치마크 재현",
+              "description": "veth와 network namespace 환경에서 XDP_TX 액션을 반환하는 로드밸런서를 직접 구현하고, 동일한 방식의 부하 테스트로 L4/L7 Nginx 대비 레이턴시와 CPU 사용량을 자신의 환경에서 직접 측정해 기사의 성능 수치를 재현해본다. NAT 방식의 한계로 언급된 DSR 미지원 부분을 조사해 개선 방향까지 정리한다.",
+              "evidence": [
+                {
+                  "article_id": "43f935f515169ac2",
+                  "quote": "XDP_TX: 수신했던 NIC로 패킷을 다시 내보낸다. (로드밸런서 구현의 핵심)"
+                },
+                {
+                  "article_id": "43f935f515169ac2",
+                  "quote": "제시한 로드밸런서 디자인은 Direct Server Return 방식이 아닌 NAT 방식으로 구성돼 있어"
+                }
+              ]
+            },
+            {
+              "title": "PHP-FPM scoreboard 경쟁 상태 버그 재현 및 패치 검증",
+              "description": "pm.max_requests를 1로 설정한 PHP-FPM 환경을 구성해 자식 프로세스가 exit 후 재생성되는 시점에 fpm_get_status 호출이 세그멘테이션 폴트를 일으키는 경쟁 상태를 직접 재현한다. requests_stage 배열 인덱스가 1부터 시작하는 원인을 확인하고, 실제 업스트림에 반영된 패치를 적용해 문제가 해결되는지 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "a70cc7ccdbca6460",
+                  "quote": "이는 기본적으로 부모 프로세스와 자식 프로세스 간의 경쟁 상태에서 문제가 발생한 것이다."
+                },
+                {
+                  "article_id": "a70cc7ccdbca6460",
+                  "quote": "여기서 문제는 requests_stage 배열의 인덱스 시작 부분이 1부터 시작한다는 것이다."
+                }
+              ]
+            },
+            {
+              "title": "Zend Memory Manager emalloc/efree 동작 GDB로 직접 검증하기",
+              "description": "PHP 확장 모듈에서 작은(small), 큰(large), 거대(huge) 크기별 할당을 emalloc으로 요청하면서 GDB로 zend_mm_alloc_pages와 free_slot 링크드 리스트 동작을 직접 추적해, 2MB 청크와 bin 분할 구조가 실제로 어떻게 동작하는지 검증한다. 기사에서 다루지 않은 huge 할당 경로까지 분석 범위를 확장해본다.",
+              "evidence": [
+                {
+                  "article_id": "679ba343145c495d",
+                  "quote": "heap은 여러 개의 2MB 크기의 청크를 관리한다."
+                },
+                {
+                  "article_id": "679ba343145c495d",
+                  "quote": "free_slot은 3KB 이하의 페이지를 할당한 후 해당 page를 bin의 size만큼 분할한 후 free_slot에서 링크드 리스트(linked list) 형태로 관리한다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "행사·커뮤니티 소개성 콘텐츠",
@@ -6286,7 +6748,63 @@
             "engineering_focus": "특정 기술적 구현 사례보다는 Tableau DataFest 2025에서 컴투스 데이터전략기획팀이 발표한 AI 시대 데이터 분석 방향과 유저 데이터 활용 사례를 소개하는 참관기임."
           }
         ],
-        "id": "com2us-03"
+        "id": "com2us-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "QA/테스트 트래픽 자동 격리 미들웨어",
+              "description": "Hive 애널리틱스가 서버 ID·앱 ID를 등록하는 것만으로 QA·테스트 이벤트를 지표 집계에서 제외하는 방식을 참고해, Spring Boot 기반 API 서버에 클라이언트 식별자로 QA/테스트 트래픽을 자동 분리하는 미들웨어를 구현한다. 실서비스 KPI가 테스트 데이터로 왜곡되지 않도록 필터 규칙을 관리 API로 등록·해제할 수 있게 설계한다.",
+              "evidence": [
+                {
+                  "article_id": "22b2ddb98f8d3d70",
+                  "quote": "게임 개발과 검증 과정에서 발생하는 QA 서버·테스트 앱의 이벤트가 섞이면 이용자 수, 매출, 구매 전환율 같은 핵심 KPI가 실제와 다르게 나타날 수 있다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "다국가·다통화 매출 환산 모듈 재현",
+              "description": "Hive 애널리틱스의 통화 설정 기능처럼, 여러 국가에서 발생한 매출 데이터를 하나의 기준 통화로 환산해 비교하는 백엔드 모듈을 직접 구현한다. 환율 데이터를 주기적으로 갱신하고, 등록된 기준 통화로 매출을 환산해 리포트를 생성하는 기능까지 재현해본다.",
+              "evidence": [
+                {
+                  "article_id": "22b2ddb98f8d3d70",
+                  "quote": "Hive 애널리틱스의 통화 설정은 조직이 매출 분석에 쓸 통화를 미리 등록해 두는 기능으로, 등록한 통화를 차트에 적용하면 여러 게임·국가의 매출을 하나의 기준으로 환산해 비교하거나 같은 매출을 여러 통화로 나누어 볼 수 있다"
+                }
+              ]
+            },
+            {
+              "title": "콘텐츠 수락→완료 퍼널 이탈 구간 분석 재현",
+              "description": "Hive 애널리틱스가 콘텐츠 수락·완료 규모와 완료율 변화를 차트로 먼저 살펴보고, 이탈이 두드러진 시점을 퍼널로 좁혀보는 흐름을 그대로 재현한다. 임의의 이벤트 로그 데이터를 기준으로 단계별 전환율과 이탈 구간을 계산하는 백엔드 로직과 시각화를 직접 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "48d7330d63131f03",
+                  "quote": "Hive 애널리틱스의 차트로 콘텐츠 수락·완료 규모와 완료율의 변화를 먼저 확인하고, 변화가 두드러진 시점은 퍼널로 이어서 단계별 전환·이탈 구간을 좁혀볼 수 있다"
+                }
+              ]
+            },
+            {
+              "title": "5시간 타임박스 해커톤 재현",
+              "description": "오픈AI 게임 빌더스 서울의 5시간 라이브 해커톤(트랙2) 형식을 참고해, 스스로 5시간이라는 제한 시간을 두고 AI 코딩 에이전트를 활용해 아이디어부터 동작하는 프로토타입까지 완성하는 미니 해커톤을 진행해본다. 제한된 시간 안에서 기획-개발-발표 자료 작성까지 끝내는 과정을 기록해 포트폴리오화한다.",
+              "evidence": [
+                {
+                  "article_id": "047dee9d38ee3c12",
+                  "quote": "현장에서 공개되는 주제에 맞춰 5시간 동안 게임을 제작하는 5시간 라이브 해커톤(트랙2)에서 기량을"
+                }
+              ]
+            },
+            {
+              "title": "출시일 기준 데이터 필터링 로직 재현",
+              "description": "Hive 애널리틱스가 프로젝트별 출시일을 등록해 그 이전 이벤트를 지표 집계에서 자동 제외하는 방식을 참고해, 서비스 출시 시점을 기준으로 QA·소프트 론칭 데이터를 걸러내는 집계 로직을 직접 구현해본다. 새로 만드는 차트뿐 아니라 기존 대시보드에도 동일한 기준이 일괄 적용되도록 설계하는 부분까지 재현한다.",
+              "evidence": [
+                {
+                  "article_id": "4c112eb025b13710",
+                  "quote": "Hive 애널리틱스의 시간 설정에서 프로젝트별 출시일을 등록하면, 분 단위로 지정한 시점 이전의 이벤트는 지표 집계에서 제외된다"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 2,
