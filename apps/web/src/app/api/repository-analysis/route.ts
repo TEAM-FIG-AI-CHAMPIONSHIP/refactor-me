@@ -152,6 +152,7 @@ export async function POST(request: Request): Promise<Response> {
       analysisVersion: ANALYSIS_VERSION,
       repository: { ...repository, keywords: Object.keys(bundle.languages) },
       candidates: cached,
+      versions,
     } satisfies RepositoryAnalysisResponse);
   }
 
@@ -181,5 +182,6 @@ export async function POST(request: Request): Promise<Response> {
     analysisVersion: ANALYSIS_VERSION,
     repository: { ...repository, keywords: Object.keys(bundle.languages) },
     candidates: review.candidates,
+    versions,
   } satisfies RepositoryAnalysisResponse);
 }

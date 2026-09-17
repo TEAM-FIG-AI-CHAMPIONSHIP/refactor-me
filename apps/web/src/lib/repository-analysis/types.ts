@@ -40,9 +40,20 @@ export type RepositoryAnalysisFailure =
 export type RepositoryAnalysisResponse =
   | {
       ok: true;
+      /** §12 계약의 자리. 아래 `versions.analysisVersion` 과 같은 값입니다. */
       analysisVersion: number;
       repository: { url: string; commitSha: string; keywords: string[] };
       candidates: ExperienceCandidate[];
+      /**
+       * §11.5 — 결과에 함께 기록하는 버전들.
+       *
+       * §12 는 `analysisVersion` 하나만 적었지만 §11.5 는 셋을, §13.1 의
+       * `RepositoryAnalysis` 는 넷을 보관하라고 합니다. 응답이 하나만
+       * 주면 브라우저가 나머지를 다른 데서 주워 맞춰야 하고, 그러면
+       * 같은 세션 안에서 결과와 버전이 어긋날 수 있습니다. 넷을 같이
+       * 보냅니다.
+       */
+      versions: AnalysisVersions;
     }
   | { ok: false; reason: RepositoryAnalysisFailure };
 
