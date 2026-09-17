@@ -2256,7 +2256,97 @@
           "backend": 4,
           "mobile": 2
         },
-        "id": "line-plus-01"
+        "id": "line-plus-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "HDFS 스몰 파일 자동 탐지·병합 배치 서비스",
+              "description": "라인플러스의 HDFS 운영에서는 블록 수가 많은 스몰 파일 테이블이 NameNode 힙 부하와 응답 지연의 원인이 되었고, 실제로 팀은 블록이 많은 테이블을 골라 사용자와 협의해 파일을 병합하는 방식으로 대응했습니다. 이를 참고해 HDFS(또는 로컬 파일시스템으로 시뮬레이션한 소규모 클러스터)에서 디렉터리별 파일 수·평균 파일 크기·블록 수를 주기적으로 집계하고, 임계치를 넘는 테이블을 자동으로 식별해 병합(compaction) 작업을 트리거하는 Spring Boot 기반 배치 서비스를 만들어 보세요. 병합 전후로 파일시스템 메타데이터 조회 시간을 직접 측정해 비교하면 설계 근거를 포트폴리오에 담을 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "23cf6350ff5eb6c3",
+                  "quote": "이를 해결하기 위해 블록이 많은 테이블을 선별해 사용자와 협력해 이를 줄여 나갔습니다."
+                }
+              ]
+            },
+            {
+              "title": "전통 ML 1차 필터 + 멀티모달 LLM 2차 판정 하이브리드 모더레이션 API",
+              "description": "LY Corporation은 이미지 콘텐츠 모더레이션에서 전통적인 이미지 분류 모델이 명확한 케이스를 1차로 신속히 처리하고, 모호한 케이스만 2차로 멀티모달 LLM을 호출하는 하이브리드 구조로 비용과 정확도의 균형을 맞췄습니다. 이 아이디어를 가져와 텍스트(게시글·리뷰 등 유해 텍스트 탐지)나 소규모 이미지 데이터셋을 대상으로, 1차는 가벼운 분류기(scikit-learn 또는 ONNX로 변환한 경량 모델)로, 2차는 LLM API 호출로 모호한 건만 재판정하는 Spring Boot API 서버를 구현해 보세요. 전체 호출 중 LLM으로 넘어가는 비율을 로깅해 비용 절감 효과를 직접 계산해 보는 것이 핵심입니다.",
+              "evidence": [
+                {
+                  "article_id": "3e331a33fd4c18ba",
+                  "quote": "전통적인 이미지 분류 모델이 1차 필터 역할을 수행하며 유해 이미지인지 아닌지 명확하게 판단할 수 있는 케이스를 신속하게 처리하고, 전통적인 ML 모델이 판단하기에 모호하거나 보다 정교하게 이미지를 이해할 필요가 있는 경우에만 2차 필터로 멀티모달 LLM을 호출하도록 설계했습니다."
+                }
+              ]
+            },
+            {
+              "title": "CDC 기반 Iceberg 증분 적재 파이프라인과 종단 간 정확히 한 번 처리 구현",
+              "description": "LINE Plus 통합 커머스 사례에서는 MongoDB CDC 데이터를 Flink로 받아 Iceberg 테이블에 반영할 때, Iceberg 커밋과 Kafka 상태 메시지 발행 사이의 부분 성공을 막기 위해 2단계 커밋(2PC) 기반의 종단 간 정확히 한 번 처리를 요구 사항으로 삼았습니다. 이를 참고해 자신만의 도메인(예: 주문 상태 변경 로그)으로 MySQL이나 MongoDB의 변경분을 Debezium 등으로 캡처해 Iceberg 테이블에 upsert하는 소규모 파이프라인을 Flink로 구현하고, 체크포인트 장애 복구 시나리오를 직접 재현해 데이터 중복·유실이 없는지 검증해 보세요.",
+              "evidence": [
+                {
+                  "article_id": "c11b5345951a8b7b",
+                  "quote": "정합성 문제를 원천적으로 해결하기 위해 반드시 필요한 기술 스펙이 바로 2단계 커밋(two-phase commit, 이하 2PC) 기반의 종단 간 정확히 한 번 처리 방식입니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Iceberg identifier-field-ids 누락 재현과 bucket 파티셔닝을 통한 MoR 읽기 성능 개선 실습",
+              "description": "LINE Plus 팀은 Iceberg의 identifier-field-ids와 Flink의 equalityFieldColumn 설정을 누락해 동등 삭제(equality-delete) 파일이 비정상적으로 커지며 읽기 성능이 급격히 저하되는 문제를 겪었고, 상품 ID 기준 bucket 파티셔닝을 도입해 이를 해결했습니다. 소규모 Iceberg 테이블에 Flink Upsert로 동일한 문제를 의도적으로 재현한 뒤, identifier-field-ids 설정과 bucket(N, column) 파티셔닝 적용 전후로 rewrite_data_files 소요 시간과 조회 쿼리 응답 시간을 비교 측정해 보세요.",
+              "evidence": [
+                {
+                  "article_id": "c11b5345951a8b7b",
+                  "quote": "ID를 기준으로 파티셔닝을 적용하자 데이터를 조회하거나 병합할 때 읽어야 하는 데이터 파일과 삭제 파일의 범위가 해당 파티션 내로 대폭 축소되었습니다."
+                }
+              ]
+            },
+            {
+              "title": "ViewFS와 RBF, 두 가지 HDFS Namespace 연합 방식 비교 실습",
+              "description": "구 LINE은 클라이언트 측 ViewFS로, 구 Yahoo Japan은 서버 측 RBF(Router-Based Federation)로 여러 HDFS Namespace를 묶는 서로 다른 설계를 채택했습니다. Docker 기반 소규모 다중 Namespace HDFS 클러스터를 두 벌 구성해 하나는 ViewFS 마운트 테이블로, 다른 하나는 RBF 라우터로 접근 경로를 구성해 보고, 클라이언트 설정 배포 방식의 차이와 장애 시 영향 범위가 실제로 어떻게 다른지 비교 정리해 보세요.",
+              "evidence": [
+                {
+                  "article_id": "23cf6350ff5eb6c3",
+                  "quote": "구 LINE에서는 ViewFS를 사용해 클라이언트 측에서 여러 Namespace를 다루는 구성을 채택했습니다."
+                },
+                {
+                  "article_id": "23cf6350ff5eb6c3",
+                  "quote": "구 Yahoo Japan에서는 RBF를 이용해 여러 Namespace를 서버 측에서 묶는 구성을 채택했습니다."
+                }
+              ]
+            },
+            {
+              "title": "Flink Kubernetes Operator로 FlinkDeployment/FlinkSessionJob 배포 실습",
+              "description": "라인플러스는 네이티브 쿠버네티스 방식 대신 Flink Kubernetes Operator를 도입해 FlinkDeployment와 FlinkSessionJob CRD로 애플리케이션 모드와 세션 모드를 선언적으로 운영했습니다. 로컬 쿠버네티스 클러스터(minikube 등)에 Flink Kubernetes Operator를 설치하고, 동일한 스트리밍 잡을 FlinkDeployment(애플리케이션 모드)와 FlinkSessionJob(세션 모드) 두 방식으로 각각 배포해 리소스 격리 수준과 배포 매니페스트 구조의 차이를 직접 비교해 보세요.",
+              "evidence": [
+                {
+                  "article_id": "c11b5345951a8b7b",
+                  "quote": "오퍼레이터에서는 각각 FlinkDeployment와 FlinkSessionJob이라는 CRD(CustomResourceDefinition)로 선언할 수 있어서 요구 사항에 따라 유연하게 선택할 수 있습니다."
+                }
+              ]
+            },
+            {
+              "title": "Spark on Kubernetes 메모리 오버헤드 튜닝 재현",
+              "description": "LINE Ads 팀은 Spark on Kubernetes 도입 초기 컨테이너 OOM이 반복되자 spark.executor.memoryOverhead를 익스큐터 메모리의 0.1에서 0.2 이상으로 늘려 문제를 해결했습니다. 동일한 구조적 문제를 재현하기 위해 Spark on Kubernetes 환경에서 memoryOverhead 비율을 기본값부터 단계적으로 늘려가며 OOM Kill 발생 여부와 파드 재시작 횟수를 측정하고, Parquet 직렬화·역직렬화가 오프 힙 메모리 사용에 미치는 영향을 함께 관찰해 보세요.",
+              "evidence": [
+                {
+                  "article_id": "61b374ee9d7ece39",
+                  "quote": "이 이슈는 기존 익스큐터 메모리의 0.1로 설정돼 있던 오버헤드 메모리를 익스큐터 메모리의 0.2 이상으로 추가 할당하는 것으로 해결했습니다."
+                }
+              ]
+            },
+            {
+              "title": "vLLM 옵션 튜닝으로 멀티모달 LLM 서빙 처리량 실습",
+              "description": "LY Corporation은 이미지 모더레이션용 멀티모달 LLM 서빙에 vLLM을 적용하면서 enable_prefix_caching, max_num_seqs, max_num_batched_tokens 같은 옵션을 서비스 패턴(고정된 프롬프트 템플릿, 긴 입력·짧은 출력)에 맞춰 조정했습니다. 오픈소스 멀티모달 모델을 vLLM으로 직접 서빙해 보면서 이 옵션들을 하나씩 바꿔가며 GPU 메모리 사용량과 처리량(TPS), 지연 시간이 어떻게 달라지는지 실험하고 결과를 정리해 보세요.",
+              "evidence": [
+                {
+                  "article_id": "3e331a33fd4c18ba",
+                  "quote": "enable_prefix_caching: 이 옵션을 활성화하면, 이전에 처리된 프롬프트와 일부 프리픽스가 동일한 경우 해당 구간의 KV 캐시 블록을 재사용할 수 있습니다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "코드 품질·서비스 신뢰성(SLO)·AI 활용 도구화 잡다 사례",
@@ -2527,7 +2617,73 @@
           "data-ai": 5,
           "mobile": 10
         },
-        "id": "line-plus-02"
+        "id": "line-plus-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "가설 주도 RCA 엔진을 적용한 Spring Boot 장애 진단 도우미",
+              "description": "SRE Observer의 가설-주도 RCA 방식을 참고해 Spring Boot 애플리케이션의 로그/메트릭을 입력받아 deployment_change, resource_exhaustion 등 정해진 가설 목록을 하나씩 rule-in/rule-out으로 검증하는 진단 도구를 만듭니다. 근거가 부족하면 'other'로 정직하게 판정하는 가드레일 로직을 직접 구현해 포트폴리오로 제시합니다.",
+              "evidence": [
+                {
+                  "article_id": "85ac372029536172",
+                  "quote": "그래서 SRE Observer의 RCA는 명시적인 가설-주도(hypothesis-driven) 방식으로 동작합니다."
+                }
+              ]
+            },
+            {
+              "title": "Spring Boot 서비스용 CUJ 기반 SLI/SLO 대시보드",
+              "description": "핵심 사용자 여정(CUJ)을 식별하고 응답 시간·성공률 기준으로 SLI를 정의한 뒤 오류 예산을 계산해 시각화하는 미니 대시보드를 Spring Boot + 프런트엔드로 직접 구축합니다. 기술 면접에서 '왜 이 지표를 골랐는지'를 CUJ 관점에서 설명할 수 있는 프로젝트로 만듭니다.",
+              "evidence": [
+                {
+                  "article_id": "d1b66e8b336967f1",
+                  "quote": "사용자에게 제공하는 핵심 서비스와 기능을 정의해 '핵심 사용자 여정(critical user journey, 이하 CUJ)'을 식별할 수 있습니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "3축 상관분석 알고리즘 직접 구현해보기",
+              "description": "SRE Observer의 Temporal·Topology·Semantic 3축 채점 방식을 단순화해 재현합니다. 임의의 알림 데이터셋을 만들어 가중치를 조정하며 어떤 알림들이 하나의 Incident로 묶이는지 실험하고, LLM 신뢰도가 낮을 때 Semantic 점수를 0으로 낮추는 안전장치를 구현해봅니다.",
+              "evidence": [
+                {
+                  "article_id": "85ac372029536172",
+                  "quote": "Temporal, Topology, Semantic의 세 축으로 채점해 단일 Incident로 묶습니다."
+                }
+              ]
+            },
+            {
+              "title": "OpenTofu + Drift Check 미니 IaC 환경 구축",
+              "description": "개인 클라우드 프리티어 환경에 VM·LB 같은 리소스를 OpenTofu로 선언하고, 매일 코드와 실제 인프라 상태를 비교해 차이를 Slack으로 알려주는 Drift Check 파이프라인을 직접 구현해봅니다. LINE Plus SRE 팀의 GitOps 도입 흐름을 따라가며 PR 기반 변경 프로세스까지 재현합니다.",
+              "evidence": [
+                {
+                  "article_id": "40f038baf58fc5af",
+                  "quote": "Drift Check: 매일 자동 스캔(코드와 실제 인프라 간 차이를 감지)"
+                }
+              ]
+            },
+            {
+              "title": "equals/hashCode 안티패턴 리팩토링 연습",
+              "description": "코드 품질 개선 기법 22편에서 다룬 '일부 속성만 비교하는 equals'의 문제를 실습으로 재현합니다. Kotlin data class와 StateFlow를 활용해 실제로 UI가 업데이트되지 않는 버그를 재현한 뒤, 동일성/등가성 개념에 맞게 리팩토링하는 전후 비교 자료를 만듭니다.",
+              "evidence": [
+                {
+                  "article_id": "1d2cfe29ec90e6d1",
+                  "quote": "equals(equality)는 일반적으로 '동일성(identity, referential equality, same object)' 또는 '등가성/동등성(equivalence)' 중 하나를 나타내야 하는데요."
+                }
+              ]
+            },
+            {
+              "title": "조기 반환 리팩토링 체크리스트 만들기",
+              "description": "코드 품질 개선 기법 23편에서 제시한 '조기 반환이 오히려 에러 케이스와 정상 케이스를 억지로 분리하는' 사례들(빈 컬렉션, null, 배열 범위 등)을 자신의 Spring Boot 프로젝트 코드에서 찾아 리팩토링하고, 그 판단 기준을 정리한 체크리스트 문서를 만듭니다.",
+              "evidence": [
+                {
+                  "article_id": "1a850b88f9497ebf",
+                  "quote": "조기 반환 적용 여부는 에러 케이스와 정상 케이스에서의 처리가 어느 정도 다른지에 따라 달라져야 합니다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "AI 에이전트 개발 및 조직 도입",
@@ -2785,7 +2941,107 @@
           "frontend": 7,
           "mobile": 5
         },
-        "id": "line-plus-03"
+        "id": "line-plus-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "판단 보조형 사내 규정 상담 어시스턴트",
+              "description": "SAGE의 3단계 도입 전략과 '먼저 볼 점/리스크/판단 관점/누락 정보/담당자 액션/참고 근거' 블록 구조를 차용해, 휴가·경비 규정처럼 반복 문의가 많은 도메인에 적용하는 Spring Boot 기반 백엔드 프로젝트를 제안합니다. Jira/Confluence 대신 Notion API와 자체 DB를 연동해 문의 복잡도를 간단/보통/복잡 3단계로 분류하고, 복잡도에 따라 응답 블록의 분량을 다르게 생성하도록 구현합니다. AI가 결론을 내리지 않고 참고 제안만 제공한다는 원칙을 지켜, 서비스 계층에서 확정 판단을 금지하는 필터를 코드로 강제하는 부분을 포트폴리오의 핵심 기술 포인트로 삼을 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "c7d00573c02ce3e7",
+                  "quote": "AI가 1차 정리와 근거 수집을 맡고, 보안 판단과 예외 승인 같은 책임 있는 결정은 사람이 합니다."
+                },
+                {
+                  "article_id": "c7d00573c02ce3e7",
+                  "quote": "간단(simple): 담당자가 먼저 봐야 할 포인트와 1차 담당자 액션 한두 건만 짧게 정리합니다."
+                }
+              ]
+            },
+            {
+              "title": "티켓→구현계획→PR 워크플로 자동화 (Spring Boot)",
+              "description": "LY Corporation 프런트엔드 팀이 Noah MCP로 Jira·Confluence·Slack·GitHub을 연결해 '계획 먼저, 실행은 그다음' 원칙으로 워크플로를 구성한 사례를 참고해, Spring Boot REST API 프로젝트에 동일한 구조를 적용합니다. GitHub Issue를 입력으로 받아 관련 커밋 히스토리와 기존 서비스/리포지토리 코드를 탐색한 뒤 아직 코드를 수정하지 않는 경계를 지키며 구현 체크리스트와 미해결 질문을 먼저 반환하는 CLI 도구를 직접 만들어보는 프로젝트입니다. 이후 승인된 계획만 실행 단계로 넘겨 테스트·린트 통과 여부를 확인하고 PR 초안을 생성하는 닫힌 루프까지 구현합니다.",
+              "evidence": [
+                {
+                  "article_id": "732d4cb0f1da0625",
+                  "quote": "Jira, Confluence, Slack, GitHub과 같은 도구를 연결한 Noah MCP가 그 한 예입니다."
+                },
+                {
+                  "article_id": "732d4cb0f1da0625",
+                  "quote": "AI는 워크플로를 실행하는 엔진입니다."
+                }
+              ]
+            },
+            {
+              "title": "제안자-도전자 토론형 코드 리뷰 파이프라인",
+              "description": "LY Corporation이 제안자(proposer)와 도전자(challenger) 두 역할이 스펙-빌드-전달 3단계에서 토론하도록 설계한 멀티 에이전트 구조를 축소 재현하는 프로젝트입니다. 개인 Spring Boot 프로젝트의 PR마다 한 에이전트는 구현 근거를 제시하고 다른 에이전트는 테스트 커버리지·보안 관점에서 반론을 제기하도록 만들고, 조율자 역할의 세 번째 프롬프트가 라운드 종료 여부를 판정하게 합니다. 작업 복잡도에 따라 토론 라운드 수를 다르게 배정하는 복잡도 라우팅 개념을 직접 구현해, 단순 버전업 PR과 보안 관련 PR을 다르게 처리하는 로직을 포트폴리오에서 보여줄 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "c815a66246add949",
+                  "quote": "제안자는 산출물을 발전시키고, 도전자는 단계마다 서로 다른 방식으로 이를 검증합니다."
+                },
+                {
+                  "article_id": "c815a66246add949",
+                  "quote": "리스크에 비례해 비용을 투입하는 것입니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "ADK 멀티 에이전트로 토큰 소비량 절감 실험 재현",
+              "description": "ODW #7에서 소개된 tool_filter, AgentTool, 구조화 출력(input_schema/output_schema) 세 가지 기법을 Google ADK로 직접 구현해 같은 실험을 재현합니다. Jira 티켓 대신 GitHub Issue를 분석하는 v1(단일 에이전트, 도구 필터 없음)과 v2(서브 에이전트 분리 + tool_filter + 구조화 출력) 두 버전을 만들어 after_model_callback으로 토큰 소비량을 직접 측정하고 비교합니다. 원 실험이 보고한 컨텍스트 윈도 사용률 77.7% 감소가 자신의 데이터셋에서도 재현되는지 검증하는 것이 핵심 학습 목표입니다.",
+              "evidence": [
+                {
+                  "article_id": "22095dc9b999f659",
+                  "quote": "v2는 v1과 비교해 컨텍스트 윈도 평균 사용률을 26.03포인트 줄였고(삭감률 77.7%), 총 토큰 소비량을 40.7% 줄였습니다."
+                },
+                {
+                  "article_id": "22095dc9b999f659",
+                  "quote": "tool_filter, AgentTool, 스키마 구조화, 이 세 가지 기술을 결합하는 것만으로 상당한 토큰을 줄일 수 있었습니다."
+                }
+              ]
+            },
+            {
+              "title": "Devenv 기반 초고속 로컬 테스트 환경으로 에이전트 검증 루프 구축",
+              "description": "Flava API Gateway 팀이 Nix 기반 Devenv로 PostgreSQL·Athenz 인증까지 포함한 완전한 로컬 개발 환경을 만들어 전체 테스트를 15초 내에 실행한 사례를 Spring Boot 프로젝트에 재현합니다. Testcontainers 대신 Devenv/Nix로 PostgreSQL과 Mock 인증 서버를 프로젝트 셸에 고정하고, AI 코딩 에이전트가 매 변경마다 로컬에서 즉시 테스트·린트를 돌려 실패를 스스로 수정하는 피드백 루프를 구성합니다. OpenAPI 스펙과 실제 응답을 대조하는 specValidatingHandler 같은 스펙 검증 래퍼를 직접 구현해, 에이전트가 생성한 코드가 스펙에서 벗어나는지 자동으로 잡아내는 구조를 학습합니다.",
+              "evidence": [
+                {
+                  "article_id": "4c6013a7a5627112",
+                  "quote": "모든 테스트는 개발자 기기에서 약 15초 내에 완료됩니다."
+                },
+                {
+                  "article_id": "4c6013a7a5627112",
+                  "quote": "저희의 전체 테스트 모음(suite)는 2,754개의 테스트로 구성되며"
+                }
+              ]
+            },
+            {
+              "title": "skill-creator로 Git 릴리스 자동화 스킬 직접 구축하고 MCP와 비교",
+              "description": "ODW #6에서 소개된 git-smart-release 스킬을 Anthropic의 skill-creator를 이용해 동일한 요구 사항 명세(변경 로그 분석, 버전 범프, 커밋/태깅)로 직접 만들어 봅니다. 이후 같은 기능을 MCP 서버로도 구현해 두 방식의 로그를 비교하면서, MCP 방식에서 매 단계 LLM이 개입해 발생하는 과도한 권한과 중간 결과의 이중 통과 문제를 실제 토큰 사용량으로 측정해 문서화하는 프로젝트입니다. 결과적으로 절차형 자동화는 스킬(로컬 스크립트)로, 외부 시스템 연동은 MCP로 나누는 하이브리드 아키텍처를 자신의 Spring Boot 프로젝트 CI에 적용해봅니다.",
+              "evidence": [
+                {
+                  "article_id": "8333f5f757073f6f",
+                  "quote": "git-smart-release Skill 생성을 완료했습니다."
+                },
+                {
+                  "article_id": "8333f5f757073f6f",
+                  "quote": "과도한 권한(over-privileged): LLM이 매번 툴을 자율적으로 조합하다 보니 원치 않게 위험하게 작동하거나 접근하면 안 되는 데이터에 접근할 위험이 있습니다."
+                }
+              ]
+            },
+            {
+              "title": "ChromaDB와 에이전트 스킬로 Spring 공식 문서 RAG 구축",
+              "description": "ODW #5에서 Swift Evolution 문서 약 500건을 ChromaDB에 적재하고 컬렉션과 메타데이터 위치를 아는 스킬로 MCP 도구 사용을 간소화한 방식을 그대로 재현하되, 대상 문서를 Spring Framework/Spring Boot 공식 레퍼런스 문서로 바꿔 만들어 봅니다. chroma-mcp를 연결한 뒤 Spring Security 관련 문서를 검색하려면 이 컬렉션과 메타데이터를 쓴다는 지식만 담은 SKILL.md를 작성해, 스킬 유무에 따라 코딩 에이전트의 검색 정확도와 지시문 길이가 어떻게 달라지는지 비교합니다. 이 프로젝트를 통해 벡터 DB 적재 파이프라인 구축과 스킬 설계 두 가지 역량을 함께 포트폴리오화할 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "9682e7e1ff73a994",
+                  "quote": "ChromaDB라는 오픈소스 벡터 DB를 사용했습니다."
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "백엔드 인프라 및 분산 시스템 아키텍처",
@@ -2876,7 +3132,121 @@
           "data-ai": 1,
           "mobile": 1
         },
-        "id": "line-plus-04"
+        "id": "line-plus-04",
+        "proposals": {
+          "new": [
+            {
+              "title": "할당량 인식 재시도 클라이언트 라이브러리",
+              "description": "Spring Boot로 외부 API(공공데이터 API, 결제 API 등)를 연동할 때 발생하는 타임아웃과 quota 초과 문제를 해결하는 재사용 가능한 클라이언트 모듈을 만들어본다. Pushsphere가 도입한 재시도 인식 로드 밸런서와 할당량을 인식하는 자동 재시도 로직 아이디어를 차용해, 이전에 실패한 엔드포인트를 재시도에서 제외하고 남은 할당량을 계산해 재시도 여부를 결정하는 로직을 Resilience4j 기반으로 직접 구현한다. 실제 서비스 대신 자주 타임아웃이 발생하는 외부 API에 적용해 효과를 측정해본다.",
+              "evidence": [
+                {
+                  "article_id": "87b9bb66ba4ebb4a",
+                  "quote": "재시도 인식 로드 밸런서"
+                },
+                {
+                  "article_id": "87b9bb66ba4ebb4a",
+                  "quote": "할당량을 인식하는 자동 재시도 로직"
+                }
+              ]
+            },
+            {
+              "title": "봉투 암호화(DEK-KEK) 기반 개인정보 필드 보호 서비스",
+              "description": "회원가입 시 저장되는 전화번호, 주소 같은 개인정보 필드를 평문으로 저장하지 않고 보호하는 API 서버를 만들어본다. Kafka 종단 간 암호화에서 사용한 DEK-KEK 이중 키 구조, 즉 대칭 키로 데이터를 암호화하고 비대칭 키로 그 대칭 키만 다시 암호화하는 방식을 Spring Boot와 AWS KMS로 재구성해 필드 단위 암호화에 적용한다. 키 순환 시에도 기존에 암호화된 데이터를 읽을 수 있도록 구 키와 신규 키를 함께 운영하는 전환 기간 로직까지 설계해본다.",
+              "evidence": [
+                {
+                  "article_id": "57b5d5c29ee22548",
+                  "quote": "DEK-KEK 이중 키 구조를 채택했습니다"
+                },
+                {
+                  "article_id": "57b5d5c29ee22548",
+                  "quote": "메시지는 프로듀서에서 암호화해 전송해야 하며, 오직 허가된 컨슈머만 복호화할 수 있어야 합니다"
+                }
+              ]
+            },
+            {
+              "title": "GitOps 기반 무중단 동적 설정 서버",
+              "description": "Central Dogma처럼 모든 설정을 Git 저장소에 커밋하고 PR 리뷰를 거쳐 반영하는 GitOps 방식의 설정 관리 서버를 Spring Boot로 만들어본다. 애플리케이션은 설정 저장소를 주기적으로 폴링하거나 웹훅을 받아 재시작 없이 최신 설정을 반영하도록 구현하고, 이를 이용해 기능 플래그나 API별 트래픽 가중치를 실시간으로 바꿀 수 있는 미니 대시보드까지 붙여본다. 설정 변경 이력이 Git 커밋으로 남기 때문에 누가 언제 무엇을 바꿨는지 추적할 수 있다는 점도 실습 포인트다.",
+              "evidence": [
+                {
+                  "article_id": "c16cd0c4b15bdfb6",
+                  "quote": "모든 데이터를 Git에 저장합니다"
+                },
+                {
+                  "article_id": "c16cd0c4b15bdfb6",
+                  "quote": "애플리케이션의 설정을 변경할 때마다 재부팅하지 않아도 되겠죠"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Kafka 인터셉터로 레코드 단위 종단 간 암호화 재현",
+              "description": "Kafka의 공식 확장 포인트인 인터셉터와 시리얼라이저를 활용해 LINE이 채택한 레코드 단위 암호화 방식을 직접 구현해본다. 프로듀서 인터셉터에서 AES-GCM으로 DEK를 생성하고 ECIES로 KEK 암호화하는 구조를 만들고, 인터셉터와 시리얼라이저 사이에 DEK를 전달하는 방식까지 원문 그대로 재현하며 Kafka 클라이언트 내부 동작을 깊이 이해한다. 이후 컨슈머 측 디시리얼라이저에서 DEK 캐싱까지 구현해 원문에서 설명한 성능 최적화 포인트도 검증해본다.",
+              "evidence": [
+                {
+                  "article_id": "57b5d5c29ee22548",
+                  "quote": "생성된 DEK를 ThreadLocal 에 담아 전달하고"
+                },
+                {
+                  "article_id": "57b5d5c29ee22548",
+                  "quote": "레코드 단위 암호화를 최종 선택했습니다"
+                }
+              ]
+            },
+            {
+              "title": "쿠버네티스 오퍼레이터 패턴으로 미니 DBaaS 만들기",
+              "description": "Flava DBaaS가 채택한 오퍼레이터 패턴을 그대로 축소 재현해본다. MySQL 클러스터 사양을 담은 커스텀 리소스를 정의하고, 컨트롤러가 사양과 실제 상태를 지속적으로 비교해 VM 생성, 복제 구성 등을 자동으로 수행하도록 구현한다. API 서버, 매니저, 에이전트로 역할을 나눈 Flava의 3단 구조를 참고해 각 컴포넌트의 책임을 분리해보는 것이 핵심 학습 포인트다.",
+              "evidence": [
+                {
+                  "article_id": "16275ef72e55adbc",
+                  "quote": "매니저: 커스텀 리소스 변경 사항에 맞춰 사양과 상태가 일치하도록 지속적으로 조정(reconcile)하는 컨트롤러 프로세스입니다"
+                },
+                {
+                  "article_id": "16275ef72e55adbc",
+                  "quote": "쿠버네티스에서 작동하는 오퍼레이터 패턴을 기반으로 합니다"
+                }
+              ]
+            },
+            {
+              "title": "엔드포인트별 서킷 브레이커와 재시도 인식 로드밸런서 재현",
+              "description": "Pushsphere 클라이언트가 도입한 재시도 인식 로드밸런서와 엔드포인트별 서킷 브레이커 연동 구조를 Spring Boot와 Resilience4j로 재현해본다. 라운드 로빈으로 부하를 분산하되 재시도 시 직전에 실패한 엔드포인트는 제외하는 로직을 만들고, 각 엔드포인트마다 독립된 서킷 브레이커를 두어 특정 엔드포인트 장애가 전체 요청에 영향을 주지 않도록 구현한다. 부하 테스트 도구로 일부 엔드포인트에 장애를 주입해 도달률이 어떻게 유지되는지 직접 측정해본다.",
+              "evidence": [
+                {
+                  "article_id": "87b9bb66ba4ebb4a",
+                  "quote": "각 엔드포인트마다 서킷 브레이커를 할당해 일부 서버의 장애에 탄력적으로 대응"
+                }
+              ]
+            },
+            {
+              "title": "xDS 프로토콜 학습과 사이드카 없는 서비스 메시 실습",
+              "description": "Central Dogma 컨트롤 플레인이 구현한 사이드카 없는 서비스 메시 개념을 이해하기 위해 Envoy의 xDS 프로토콜을 학습하고 간단한 xDS 컨트롤 플레인을 직접 만들어본다. Armeria 같은 클라이언트 라이브러리가 사이드카 프록시 없이 컨트롤 플레인으로부터 라우팅 설정을 직접 받아오도록 구성해, 사이드카가 있는 구조와 없는 구조의 지연 시간과 복잡도를 비교 실습한다.",
+              "evidence": [
+                {
+                  "article_id": "c16cd0c4b15bdfb6",
+                  "quote": "사이드카 없이 서비스 메시를 구성하는 것입니다"
+                },
+                {
+                  "article_id": "c16cd0c4b15bdfb6",
+                  "quote": "xDS 프로토콜을 사용하는 Envoy와 호환"
+                }
+              ]
+            },
+            {
+              "title": "Athenz식 역할 기반 서비스 간 인증/인가 시스템 구축",
+              "description": "LY Corporation이 사용하는 서비스 간 인증/인가 시스템인 Athenz의 핵심 개념을 학습하고, 누가 어떤 서비스에 어떤 권한으로 접근할 수 있는가를 판단하는 역할 기반(RBAC) 토큰 발급/검증 구조를 축소판으로 직접 만들어본다. Spring Security와 JWT로 서비스 간 인증 토큰을 발급하고 역할별 접근 제어를 구현한 뒤, 실제 Athenz의 아키텍처 문서와 비교하며 차이를 정리해본다.",
+              "evidence": [
+                {
+                  "article_id": "f69313e11cb88b90",
+                  "quote": "서비스 간 인증/인가 시스템입니다"
+                },
+                {
+                  "article_id": "f69313e11cb88b90",
+                  "quote": "'누가 어떤 서비스에 어떤 권한으로 접근할 수 있는가?'라는 중요한 문제를 해결해 주는"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "AI 보안 및 가드레일",
@@ -2980,7 +3350,83 @@
           "data-ai": 6,
           "frontend": 1
         },
-        "id": "line-plus-05"
+        "id": "line-plus-05",
+        "proposals": {
+          "new": [
+            {
+              "title": "로컬 ID-JAG 인가 흐름 재구현 및 실패 시나리오 검증 프로젝트",
+              "description": "Keycloak과 오픈소스 Athenz를 이용해 ID-JAG 초안 기반의 위임 인가 흐름을 로컬에 직접 구성하고, 토큰 없이 API를 호출하거나 에이전트의 위임 권한을 누락시키는 등 의도적인 실패 시나리오를 만들어 인가 실패가 정확히 어느 단계에서 발생하는지 검증한다. 이를 통해 기업 IdP와 인가 서버 간 신뢰 관계 및 정책 평가 지점을 직접 설계해 보는 포트폴리오로 삼는다.",
+              "evidence": [
+                {
+                  "article_id": "705232e2bf2451de",
+                  "quote": "토큰 없이 보호된 API를 호출해 401 Unauthorized 에러가 발생하는 것을 관찰합니다."
+                }
+              ]
+            },
+            {
+              "title": "시스템 프롬프트 가드레일 vs 별도 가드레일 컴포넌트 비교 실험",
+              "description": "동일한 LLM 서비스를 대상으로 시스템 프롬프트에 안전 규칙을 삽입하는 방식과, 별도의 경량 분류기 기반 가드레일을 앞단에 두는 다층 방어 구조를 각각 구현해 오탐률과 응답 지연, 토큰 비용을 정량적으로 비교한다. 별도 가드레일 구조에서는 프롬프트 필터링과 탈옥 탐지 분류기를 조합한 다층 방어 아키텍처를 직접 설계해 안전성-가용성 트레이드오프를 실측한다.",
+              "evidence": [
+                {
+                  "article_id": "91f7d0703240603d",
+                  "quote": "다층 방어는 단 하나의 보안 수단에 의존하지 않고 여러 계층의 보안 통제를 조합해 시스템과 데이터를 보호하는 전략입니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "GEPA 기반 가드레일 평가 프롬프트 자동 최적화 재현",
+              "description": "DSPy의 GEPA 옵티마이저를 이용해 자체 제작한 프롬프트 인젝션·탈옥 판별용 프롬프트를 리플렉션 기반 프롬프트 변이 방식으로 자동 개선해 보고, dspy.Prediction의 score와 feedback을 활용한 다중 관점 평가 메트릭을 직접 설계·구현한다. 사람이 수동으로 튜닝했을 때와 GEPA로 자동 최적화했을 때의 정책 준수율 차이를 비교 분석한다.",
+              "evidence": [
+                {
+                  "article_id": "9cf6399309a56819",
+                  "quote": "GEPA는 각 후보의 실행 결과를 자연어로 되돌아보는 리플렉션 기반 프롬프트 변이(Reflective Prompt Mutation)를 통해 문제를 특정한 뒤 개선안을 생성합니다."
+                }
+              ]
+            },
+            {
+              "title": "id-jag-the-hard-way 핸즈온 직접 실행 및 확장",
+              "description": "공개된 athenz-community/id-jag-the-hard-way 저장소를 로컬에 그대로 구축해 SSO 로그인부터 액세스 토큰 발급까지 전체 흐름을 재현하고, Athenz UI에서 에이전트의 위임 권한을 의도적으로 제거해 실행 차단 지점을 추적해 본다. 나아가 새로운 리소스 서버나 정책 조건을 추가해 원본 핸즈온을 확장하는 것을 목표로 한다.",
+              "evidence": [
+                {
+                  "article_id": "705232e2bf2451de",
+                  "quote": "athenz-community/id-jag-the-hard-way라는 실습 핸즈온을 준비했습니다."
+                }
+              ]
+            },
+            {
+              "title": "PRIME Guardrails 구조 축소 재현",
+              "description": "NeurIPS 2025에서 소개된 PRIME Guardrails의 P-R-I-M-E 구조를 참고해, 조기 종료 파이프라인과 결정론적 개입 라우터를 갖춘 경량 가드레일 시스템을 직접 구현해 본다. 어휘 규칙, 의미론적 유사성, 경량 분류기를 비동기로 동시 수행하는 구조를 재현해 지연 시간과 차단 정확도를 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "46d2696d24341575",
+                  "quote": "PRIME Guardrails는 P-R-I-M-E라는 핵심 요소를 통해 안전성을 구현합니다."
+                }
+              ]
+            },
+            {
+              "title": "임베딩 인버전 공격 재현 및 RAG 벡터 보호 실험",
+              "description": "OpenAI 임베딩 API를 이용해 개인정보가 포함된 문장을 임베딩한 뒤 반복적 벡터 복구 기법으로 원본 텍스트를 재구성하는 실험을 재현해, 논문에서 보고한 32 토큰 문장 기준 복구 정확도를 직접 재현·검증한다. 이를 바탕으로 벡터 DB 암호화나 접근 제어 같은 보호 조치를 적용했을 때 복구 정확도가 얼마나 낮아지는지 비교 실험으로 확장한다.",
+              "evidence": [
+                {
+                  "article_id": "cfc971c40af32324",
+                  "quote": "이 논문에서는 32 토큰 문장 기준으로 92%의 정확도로 문장 복구에 성공했다고 전합니다."
+                }
+              ]
+            },
+            {
+              "title": "추론 모델 대상 템플릿 토큰 조작 공격·방어 재현",
+              "description": "Bag of Tricks 논문에서 소개된 템플릿 토큰 조작 공격을 오픈소스 추론 모델에 적용해 심층 추론 과정이 실제로 우회되는지 재현하고, 템플릿 의존도를 낮추고 거부 행동을 일반화하는 방어 전략을 프롬프트 수준에서 구현해 방어 효과를 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "46d2696d24341575",
+                  "quote": "단순히 몇 개의 템플릿 토큰을 추가하는 것만으로도 모델의 심층 추론 과정을 우회할 수 있었으며, 심지어 이렇게 우회된 모델은 가드레일이 없는 모델보다 더 유해한 출력을 내놓기도 했습니다."
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 10,
@@ -3446,7 +3892,99 @@
             "engineering_focus": "방대한 디자인시스템 문서에서 맥락을 빠르게 찾기 어려운 문제를, Bedrock Knowledge Bases와 메타데이터 필터링·topK 튜닝 기반 RAG 챗봇으로 해결하고, Guardrails의 출력 검사가 SSE 스트리밍을 지연시키는 문제를 입력 전용 검사와 비동기 스트림 모드로 우회했다."
           }
         ],
-        "id": "baemin-01"
+        "id": "baemin-01",
+        "proposals": {
+          "new": [
+            {
+              "title": "여러 LLM 벤더를 갈아 끼우는 라우팅 SDK 만들기",
+              "description": "우아한형제들이 LiteLLM을 엔진으로 삼아 model 파라미터만 바꿔 Azure·Bedrock·Gemini를 동일한 인터페이스로 호출하고, Router의 fallback 설정으로 특정 모델 호출이 실패하면 다른 모델로 자동 재시도하게 만든 방식을 참고해, 개인 프로젝트에서 쓸 미니 SDK를 직접 구현해보세요. 크레덴셜을 코드에 하드코딩하지 않고 별도 저장소에서 런타임에 안전하게 불러와 주입하는 구조를 스스로 설계하는 것이 핵심입니다. 여기에 Langfuse 같은 트레이싱 도구를 붙여 어떤 모델 호출이 얼마나 비용·지연을 썼는지 확인할 수 있게 만들면 완성도가 높아집니다.",
+              "evidence": [
+                {
+                  "article_id": "80cc45c68e7c005f",
+                  "quote": "failover로 자동으로 gemini-2.5-flash 모델로 재시도하도록 설정할 수 있습니다"
+                }
+              ]
+            },
+            {
+              "title": "AI 코딩 에이전트용 전처리 스크립트 하네스 구축",
+              "description": "Cursor Rules로 프로젝트 컨벤션을 globs 단위로 주입하고, AI가 코드베이스를 자유 탐색하는 대신 Node.js 전처리 스크립트가 필요한 메타데이터만 뽑아 JSON으로 넘기게 한 접근을 자신의 레포에 적용해보세요. 본인이 반복적으로 AI에게 시키는 작업(예: 특정 프레임워크의 보일러플레이트 생성)을 하나 골라 Rules와 전처리 스크립트를 직접 만들고, 적용 전후로 AI에게 전달되는 컨텍스트 크기와 툴콜 횟수를 실제로 측정해 절감률을 리포트로 남기는 것이 포인트입니다.",
+              "evidence": [
+                {
+                  "article_id": "f4f64e29c603aaa6",
+                  "quote": "스크립트가 먼저 실행되어 코드 생성에 필요한 메타데이터만 JSON 형태로 요약해 AI에게 전달하는 방식입니다"
+                }
+              ]
+            },
+            {
+              "title": "오래 걸리는 LLM 작업을 위한 진행률·완료 알림 UX 키트",
+              "description": "리서치 AI 도우미 팀이 SSE로 분석 진행 상황을 중계하고, mp3 파일 없이 Web Audio API로 완료 알림음을 직접 합성하며, React 바깥의 서비스 클래스에서 세션과 스트림을 관리해 탭을 옮겨도 응답이 끊기지 않게 만든 패턴을 참고해, 어떤 LLM 백그라운드 작업에도 재사용 가능한 프런트엔드 라이브러리를 만들어보세요. job_id 발급부터 진행률·완료·실패 이벤트 처리까지 하나의 이벤트 스트림 클래스로 캡슐화하고, 탭을 이동해도 진행 중인 요청이 계속 쌓이는 구조를 직접 검증하는 것이 목표입니다.",
+              "evidence": [
+                {
+                  "article_id": "e2f31b92a471dc06",
+                  "quote": "SSE(Server-Sent Events)를 활용해 서버에서 분석 진행 상황을 실시간으로 전달받았어요"
+                },
+                {
+                  "article_id": "e2f31b92a471dc06",
+                  "quote": "mp3 파일을 추가하는 대신 Web Audio API로 소리를 직접 만들었습니다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "RAG 6단계 가이드로 나만의 도메인 RAG 파이프라인 재현하기",
+              "description": "교육 운영 RAG 사례에서 제시한 필요성 평가 → 요구사항 분석 → 프레임워크 결정 → 색인 → 생성 → 평가의 6단계를 그대로 따라, 자신이 가진 문서(개인 노트, 오픈소스 문서 등)로 RAG 시스템을 처음부터 끝까지 구현해보세요. 컨텍스트 관련성·답변 충실성·답변 관련성 세 지표로 평가 파이프라인을 직접 구현하고, 고정 크기 청킹과 부모-자식 구조 청킹 중 어느 쪽이 자신의 데이터에 더 잘 맞는지 비교 실험하는 것이 심화 포인트입니다.",
+              "evidence": [
+                {
+                  "article_id": "7e55d649b11ff22b",
+                  "quote": "컨텍스트 관련성, 답변 충실성, 답변 관련성의 세 가지 핵심 지표를 기준으로 시스템을 평가합니다"
+                }
+              ]
+            },
+            {
+              "title": "lost in the middle 현상을 직접 재현하고 프롬프트 구조로 완화하기",
+              "description": "컨텍스트 윈도우 한가운데 놓인 정보의 활용도가 떨어지는 lost in the middle 현상과, 긴 문장 하나에 규칙 여러 개를 뭉쳐 넣으면 실행마다 다르게 빠뜨리던 문제를 직접 실험으로 재현해보세요. 같은 입력을 여러 번 반복 실행해 결과가 흔들리는 빈도를 측정하고, 긴 지시문을 원자 단위 지시로 쪼개거나 핵심 지시를 컨텍스트의 앞뒤로 옮겼을 때 흔들림이 줄어드는지 정량적으로 비교하는 것이 이 프로젝트의 핵심입니다.",
+              "evidence": [
+                {
+                  "article_id": "790ad5a78bd7bbbc",
+                  "quote": "정보가 입력의 한가운데 있으면 활용도가 떨어지는 현상이 관측됩니다(lost in the middle)"
+                },
+                {
+                  "article_id": "790ad5a78bd7bbbc",
+                  "quote": "한 문장을 원자 단위 지시로 쪼갰습니다"
+                }
+              ]
+            },
+            {
+              "title": "AST 기반 커스텀 린트 + AI 보정 하이브리드 파이프라인 재현",
+              "description": "번역 API 사용 여부를 스코프 스택으로 추적해 안전지대·위험지대를 판정하는 방식처럼, 자신이 정한 프로젝트 컨벤션(예: 특정 로깅 함수 강제, 접근성 속성 누락 방지) 하나를 골라 typescript-eslint 기반 커스텀 규칙을 직접 구현해보세요. 린트가 결정론적으로 위반을 탐지하고 AI 에이전트가 자연어 맥락을 판단해 교정하는 역할 분리 구조를 그대로 적용하고, 실제 프로젝트에 돌려 몇 건의 위반을 잡아냈는지 표로 정리하는 것이 심화 지점입니다.",
+              "evidence": [
+                {
+                  "article_id": "c9dc1cb1599a6a1a",
+                  "quote": "린트가 탐지하고 AI가 교정하는 하이브리드 접근법으로 가겠습니다"
+                },
+                {
+                  "article_id": "c9dc1cb1599a6a1a",
+                  "quote": "노드에 진입·퇴장하는 이벤트마다 스택에 삽입·회수할 플래그들을 정의합니다"
+                }
+              ]
+            },
+            {
+              "title": "8가지 LLMOps 운영 문제 체크리스트로 미니 플랫폼 만들기",
+              "description": "우아한형제들이 정리한 멀티 프로바이더 복잡성·프롬프트 관리·안정성·비용 관리 등 8가지 운영 문제를 체크리스트 삼아, Langfuse 같은 오픈소스로 자신만의 초소형 LLMOps 스택을 구축해보세요. SDK에 Retry/Fallback 전략을 내장해 특정 리전 장애 시 다른 리전이나 모델로 자동 전환되는 동작을 직접 구현하고, Golden Dataset과 Evaluation Dataset을 구분해 실험 재현성을 확보하는 구조까지 만들어보는 것이 목표입니다.",
+              "evidence": [
+                {
+                  "article_id": "00e15b41a24f5d63",
+                  "quote": "특정 리전이 장애를 겪어도 자동으로 다른 리전이나 모델로 트래픽을 전환할 수 있습니다"
+                },
+                {
+                  "article_id": "00e15b41a24f5d63",
+                  "quote": "Golden Dataset을 기준으로 하고 Evaluation Dataset을 확장 관리해야 하지만"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "클라이언트·프론트엔드 아키텍처",
@@ -3552,7 +4090,83 @@
             "engineering_focus": "Vite에서 CSS 모듈이 import 순서대로 순차 결합되어 컴포넌트 추가 시 스타일 우선순위가 뒤바뀌는 문제를, VanillaExtract 청크에 식별자를 삽입하는 BangCommentPlugin과 빌드 후 우선순위 목록 기준으로 재정렬하는 ReorderPlugin을 직접 구현해 해결했다."
           }
         ],
-        "id": "baemin-02"
+        "id": "baemin-02",
+        "proposals": {
+          "new": [
+            {
+              "title": "네이티브 오버레이와 충돌하지 않는 팝업 레이어 라이브러리",
+              "description": "웹뷰와 네이티브 탭바·내비게이션이 겹치는 하이브리드 앱 환경을 흉내 낸 샘플 앱을 만들고, 다이얼로그·바텀시트 같은 팝업을 별도의 투명 풀스크린 웹뷰(플로팅웹뷰) 위에 띄우는 구조를 직접 구현해보세요. 호출 컴포넌트와 팝업 컴포넌트를 Caller/Callee로 분리하고, 앱 내부 스토리지를 이용해 두 페이지 간 JSON 데이터를 주고받는 방식을 설계하면서 postMessage나 URL 쿼리 파라미터의 크기 제한 같은 한계를 직접 체감해보는 것이 포인트입니다. 플로팅웹뷰를 지원하지 않는 구버전과 신버전 모두에서 동일한 팝업 컴포넌트를 재사용할 수 있도록 중개 컴포넌트를 설계해보세요.",
+              "evidence": [
+                {
+                  "article_id": "644c85d190688071",
+                  "quote": "Caller는 호출하는 컴포넌트에 위치하고 Callee는 플로팅웹뷰 페이지에 위치하며"
+                }
+              ]
+            },
+            {
+              "title": "프로파일 기반 요청 라우팅 로컬 개발 프록시 만들기",
+              "description": "모바일 앱에서 보낸 요청을 특정 개발자의 로컬 서버로만 선택적으로 전달하는 터널링 프록시를 직접 만들어보세요. 엣지 함수에서 요청에 담긴 프로파일 값을 판별해 대상 여부를 가려내고, 대상이면 프록시 서버로 리다이렉트하며 나머지는 원래 목적지로 그대로 흘려보내는 구조를 구현합니다. 프록시와 개발자 로컬 클라이언트 사이는 웹소켓으로 연결하고, 하나의 연결 위에서 여러 요청을 고유 ID로 구분해 응답을 원래 요청과 매칭시키는 로직까지 구현해보면 실전 감각을 키울 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "bbc3a7096110b868",
+                  "quote": "라우팅 규칙은 프로파일과 요청 대상, 현재 연결된 개발 터널을 연결합니다."
+                }
+              ]
+            },
+            {
+              "title": "Import 순서와 무관하게 CSS 우선순위를 고정하는 Vite 플러그인",
+              "description": "VanillaExtract나 CSS Modules처럼 모듈 단위로 스타일을 관리하는 환경에서, import 순서에 따라 최종 번들의 스타일 우선순위가 뒤바뀌는 문제를 직접 재현해보세요. Vite의 transform 단계에 개입해 각 CSS 청크 앞에 빌드 시 삭제되지 않는 식별용 주석을 삽입하는 플러그인과, 빌드 완료 후 그 주석을 기준으로 청크 순서를 재배열하는 플러그인을 각각 만들어 연결해보세요. reset, shared, 컴포넌트 스타일처럼 우선순위 목록을 입력받아, 어떤 import 순서에서도 동일한 최종 결과가 나오는지 직접 검증하는 것이 핵심입니다.",
+              "evidence": [
+                {
+                  "article_id": "5810faa416a6eb3d",
+                  "quote": "청크에 개입해 뱅코멘트를 남기는 BangCommentPlugin과 뱅코멘트를 기준으로 정렬하는 ReorderPlugin을 구축해 보겠습니다."
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Chrome DevTools Protocol로 원격 디버깅 리플레이어 만들기",
+              "description": "Chrome DevTools의 오픈소스 프론트엔드(devtools-frontend)를 직접 빌드해 devtools_app.html을 독립 실행해보고, 웹소켓 서버가 Network.requestWillBeSent, Network.responseReceived 같은 CDP 이벤트를 미리 저장된 형태로 흘려보내 DevTools 화면에 재생되도록 만들어보세요. 실제 사용자 세션에서는 SDK가 요청·응답을 가로채 CDP 형식으로 변환해 서버에 저장하고, 이후 기록방 URL로 접속하면 저장된 CDP를 다시 재생하는 구조를 흉내 내보는 것이 목표입니다. Network 도메인뿐 아니라 Console이나 커스텀 도메인으로 확장하는 것도 시도해볼 수 있습니다.",
+              "evidence": [
+                {
+                  "article_id": "3fbb71e3eb3326d0",
+                  "quote": "CDP를 미리 저장해두고, DevTools UI(devtools_app.html) 와 통신을 통해 전달이 가능합니다."
+                }
+              ]
+            },
+            {
+              "title": "프론트·백엔드 도메인 분리 시 크로스 도메인 쿠키 문제 재현하기",
+              "description": "원래 같은 도메인에서 서비스하던 프론트엔드와 백엔드를 별도 도메인으로 분리하는 실습 프로젝트를 만들어, 최신 브라우저의 SameSite=Lax 기본 정책 때문에 크로스 도메인 쿠키가 전송되지 않는 문제를 직접 재현해보세요. 루트 도메인에 쿠키를 심었을 때 더 구체적인 도메인의 쿠키가 우선한다는 규칙 때문에 발생하는 충돌도 함께 실험하고, 최종적으로 쿠키 대신 비대칭 키 암호화 방식으로 인증 데이터를 주고받는 대안을 구현해 비교해보세요. S3와 CloudFront, Lambda@Edge를 활용해 SPA가 아닌 MPA 구조에서 경로별 index.html을 라우팅하는 부분까지 재현하면 더 실전적입니다.",
+              "evidence": [
+                {
+                  "article_id": "1fd94c6f399f4472",
+                  "quote": "결과적으로 쿠키를 사용하지 않는 방향으로 결정했습니다."
+                }
+              ]
+            },
+            {
+              "title": "변경 지점에만 추상화하는 Flutter 멀티플랫폼 아키텍처 실습",
+              "description": "플랫폼마다 동작이 다른 기능 하나(예: 앱 업데이트 확인, 권한 요청)를 골라 공통 인터페이스로 추상화하고, Android·iOS·macOS별 구현체를 갈아 끼우는 구조를 Clean Architecture의 Domain/Data/Presentation 계층으로 나눠 구현해보세요. 플랫폼별로 구현이 다른 경우, 외부 라이브러리 교체 가능성이 있는 경우, 테스트 Mock이 필요한 경우에만 추상화한다는 기준을 스스로 세워, 나머지 부분은 의도적으로 추상화하지 않는 판단도 함께 연습해보는 것이 핵심입니다. 나아가 Event/State 기반 상태관리 계층을 붙여, 실시간 통신 라이브러리를 구현체 교체만으로 갈아 끼울 수 있는지 검증해보세요.",
+              "evidence": [
+                {
+                  "article_id": "38e0a526a41b1ed4",
+                  "quote": "\"변경 지점에만 추상화한다.\"는 원칙을 따랐습니다."
+                }
+              ]
+            },
+            {
+              "title": "엣지 함수 기반 트래픽 전환 3가지 설계안 비교 실험",
+              "description": "엣지 함수에서 origin을 직접 바꾸는 rewrite 방식, 클라이언트 자체에서 목적지를 분기하는 방식, 302로 새 주소를 알려주는 redirect 방식, 이 세 가지 트래픽 전환 방법을 각각 미니 프로토타입으로 구현하고 보안·쿠키·세션 관점에서 어떤 차이가 생기는지 직접 비교해보세요. redirect 방식에서는 도메인이 바뀔 때 브라우저의 동일 출처 정책과 쿠키 전달 범위가 어떻게 달라지는지도 함께 실험합니다. 세 가지 방안의 장단점을 표로 정리하며 왜 하나는 채택되고 나머지는 기각될 수밖에 없었는지 스스로 판단 근거를 세워보는 것이 목표입니다.",
+              "evidence": [
+                {
+                  "article_id": "bbc3a7096110b868",
+                  "quote": "운영·보안 요구사항과 결합하기 어려워 기각"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "개발 프로세스·품질 자동화",
@@ -3639,7 +4253,91 @@
             "engineering_focus": "Temporal의 핵심 추상화(Workflow/Activity/Signal)를 Kotlin coroutine과 MongoDB 문서 기반 체크포인트·replay 모델로 경량 재구현해, 배치 잡의 피크타임 부하 집중 문제를 인스턴스별 개별 재개 방식으로 전환한 자체 durable workflow 라이브러리 설계."
           }
         ],
-        "id": "baemin-03"
+        "id": "baemin-03",
+        "proposals": {
+          "new": [
+            {
+              "title": "바이트코드가 못 보는 규칙까지 잡는 소스 스캔 컨벤션 검사기",
+              "description": "ArchUnit 같은 바이트코드 분석 도구는 @Retention(SOURCE)로 컴파일 시 사라지는 Lombok 어노테이션(@Builder, @AllArgsConstructor 등)을 감지하지 못한다는 문제에서 착안해, .java/.kt 소스 파일을 직접 파싱해 이런 규칙까지 잡아내는 정적 분석 CLI를 만들어본다. 기존 위반은 동결(freeze) 목록에 기록해 통과시키고 신규 위반만 실패시키는 방식을 직접 구현하며, 회사가 쓴 FreezingArchRule과는 다른 나만의 규칙(특정 어노테이션 조합 금지, 파일명 컨벤션 등)을 대상으로 삼는다.",
+              "evidence": [
+                {
+                  "article_id": "33c060269b1af502",
+                  "quote": "Lombok 어노테이션은 @Retention(SOURCE)라서 컴파일 시점에 폐기됩니다"
+                }
+              ]
+            },
+            {
+              "title": "TODO 템플릿과 LLM을 분리한 테스트 자동 생성 도구",
+              "description": "LLM에게 테스트 코드 생성을 통째로 맡기면 \"기존 테스트가 완전히 대체되어 버렸습니다\" 같은 문제나 존재하지 않는 필드를 참조하는 할루시네이션이 발생한다는 경험에서 착안해, 코드 분석으로 컴파일 가능한 빈 테스트 스켈레톤(TODO)을 먼저 생성하고 LLM은 TODO만 채우도록 역할을 분리한 CLI 도구를 만들어본다. 개인 프로젝트의 Kotlin/Java 서비스 클래스를 대상으로 메서드 커버리지와 컴파일 성공률을 완전 자동 생성 방식과 비교 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "fbb189ec36d31981",
+                  "quote": "기존 테스트가 완전히 대체되어 버렸습니다"
+                }
+              ]
+            },
+            {
+              "title": "'규칙 하나 = 역할 하나' 원칙을 강제하는 자체 이슈 자동화 엔진",
+              "description": "Jira Automation의 트리거-조건-액션 모델과 '하나의 규칙은 하나의 역할만 수행한다'는 단일 책임 원칙에서 아이디어를 가져와, 개인 프로젝트의 이슈 트래커용 자체 자동화 엔진을 만들어본다. 하나의 규칙에 여러 동작이 뒤섞이지 않도록 강제하는 검증 로직과, 웹 요청(webhook)으로 Slack에 알림을 보내는 연쇄 실행 기능을 직접 구현해 노코드 도구의 설계 원칙을 코드로 재현해본다.",
+              "evidence": [
+                {
+                  "article_id": "94b5964c8450f2fc",
+                  "quote": "하나의 규칙은 하나의 역할만 수행한다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "헥사고날 아키텍처 규칙을 ArchUnit + FreezingArchRule로 단계적으로 강제해보기",
+              "description": "기사에서 소개한 Phase 1~4 단계적 도입 방식과 FreezingArchRule을 실제로 재현한다. 의도적으로 레이어 위반이 있는 샘플 프로젝트를 만들고, 위반이 없는 규칙은 즉시 강제하고 위반이 있는 규칙은 동결 후 신규 차단하는 방식을 나눠 적용하며, 동결 파일이 Git diff에서 늘어나면 리뷰에서 드러나는 흐름까지 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "33c060269b1af502",
+                  "quote": "동결 파일은 Git으로 추적합니다"
+                }
+              ]
+            },
+            {
+              "title": "멀티모듈 프로젝트에서 AI가 헷갈리는 import를 강제로 재현하고 고쳐보기",
+              "description": "기사에서 언급한 것처럼 같은 이름의 클래스가 다른 패키지에 존재하는 멀티모듈 상황을 의도적으로 구성한 샘플 프로젝트를 만들어, LLM 기반 테스트 생성 도구가 실제로 잘못된 import를 선택하는지 재현해본다. 이후 클래스 의존성을 사전에 명시적으로 전달하는 방식으로 오류율이 얼마나 줄어드는지 비교 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "fbb189ec36d31981",
+                  "quote": "같은 이름의 클래스가 다른 패키지에 존재하는 경우가 빈번합니다"
+                }
+              ]
+            },
+            {
+              "title": "reserved concurrency 없이 돌리면 정말 race condition이 나는지 재현해보기",
+              "description": "NACL 차단 자동화 글에서 소개한, 부분 실패가 성공으로 위장되는 버그와 동시 실행 워커 간 race condition을 미니 시뮬레이터로 재현한다. 여러 워커가 동시에 같은 외부 상태를 갱신하는 상황을 만들어 문제를 재현한 뒤, AWS Lambda의 reserved concurrency=1과 같은 개념의 동시성 제한을 직접 적용해 해결 전후 차이를 관찰한다.",
+              "evidence": [
+                {
+                  "article_id": "7077393465fb7aae",
+                  "quote": "AWS Lambda의 reserved concurrency를 1로 설정해"
+                },
+                {
+                  "article_id": "7077393465fb7aae",
+                  "quote": "Python의 int는 불변 객체이기 때문에 헬퍼 함수에 값으로 전달되면 호출자 측의 변수는 변하지 않았습니다"
+                }
+              ]
+            },
+            {
+              "title": "invocation 캐시로 replay를 구현하는 미니 durable workflow 라이브러리 만들기",
+              "description": "Flowkit이 사용한 invocation 번호 기반 캐시와 await 시점 체크포인트 방식을 직접 구현해, 배치로 처리하던 지연 알림/자동 취소 로직을 워크플로 1개=엔티티 1개 모델로 바꿔본다. Kotlin coroutine과 MongoDB 대신 익숙한 스택으로 같은 replay 메커니즘을 재현하고, tryAcquire 방식의 CAS로 동시 실행을 막는 부분까지 구현해본다.",
+              "evidence": [
+                {
+                  "article_id": "292f4dd937129094",
+                  "quote": "invocation 번호로 캐시를 맞춰가며"
+                },
+                {
+                  "article_id": "292f4dd937129094",
+                  "quote": "tryAcquire의 atomic CAS(Compare-And-Swap)로 이를 막습니다"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "데이터·추천·실험 기반 프로덕트 개선",
@@ -3727,7 +4425,147 @@
             "engineering_focus": "단일 기능(최소주문금액바)에 대해 4차례의 A/B 테스트를 반복하며 메인 지표와 보조 지표(평균주문금액, 세그먼트별 클릭·이탈률)를 함께 분석해 가설을 정제하고, 노출 조건 설계의 결함이 실험 결과 해석에 미치는 영향을 추적한 실험 설계 및 분석 방법론."
           }
         ],
-        "id": "baemin-04"
+        "id": "baemin-04",
+        "proposals": {
+          "new": [
+            {
+              "title": "구매 순서를 읽는 크로스셀링 추천기",
+              "description": "배민 장바구니 추천이 겪은 Item2Vec 기반 모델의 대체재 편향 문제를 참고해, 공개 리테일 주문 데이터로 상품-카테고리 그래프를 만들고 Node2Vec 임베딩 위에 시퀀스 모델을 얹어 \"다음에 담을 상품\"을 예측하는 미니 추천기를 만들어본다. 단순 임베딩 유사도 기반 추천과 순서를 반영한 추천을 나란히 붙여, 정확도뿐 아니라 카테고리 다양성 같은 보완재 지표로 크로스셀링 효과를 직접 비교 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "임베딩 유사도에만 의존하면 추천 결과가 동일한 카테고리 내 대체재로 편중되어"
+                },
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "Node2Vec은 실제 주문 데이터가 부족한 상황에서도 Random Walk를 통해 시퀀스를 생성할 수 있어"
+                }
+              ]
+            },
+            {
+              "title": "사람용 가이드를 AI용 규칙으로 번역하는 검수 챗봇",
+              "description": "제민희 프로젝트가 형태소 분석기 기반 규칙 엔진이 막힌 뒤 Vector DB 없이 시스템 프롬프트에 가이드를 그대로 얹는 방식으로 방향을 틀었던 데서 착안해, 본인이 잘 아는 도메인의 사람 중심 스타일 가이드를 AI가 바로 이해할 수 있는 조항형 텍스트로 직접 옮기고, 가이드에 없는 요청은 지어내지 않고 되묻거나 안내하도록 설계한 검수 챗봇을 만들어본다.",
+              "evidence": [
+                {
+                  "article_id": "9acd24079499f3ca",
+                  "quote": "마케팅 문구 등 관용적으로 굳어진 표현에는 1을 생략할 수 있어요"
+                },
+                {
+                  "article_id": "9acd24079499f3ca",
+                  "quote": "해당 내용은 가이드에 정의되지 않습니다. 담당 시니어 라이터에게 문의해 주세요."
+                }
+              ]
+            },
+            {
+              "title": "별점 인플레이션을 깨는 리뷰 신뢰도 스코어러",
+              "description": "배민이 5점 일색인 리뷰 속에서 진짜배기 가게를 가려내기 위해 LLM-as-a-Judge로 리뷰를 채점하고 가벼운 모델로 지식 증류한 방식을 참고해, 공개 리뷰 데이터셋에서 별점과 텍스트 내용 사이 괴리를 LLM으로 라벨링하고 이를 작은 분류기로 증류한 실시간 리뷰 진정성 점수기를 만들어본다. 특히 텍스트 길이가 아니라 내용의 밀도로 진심을 구분하는지 직접 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "a40265b56b70f1d5",
+                  "quote": "학계와 업계에서 평가자로서의 성능이 검증된 LLM-as-a-Judge 방식에 주목했습니다"
+                },
+                {
+                  "article_id": "a40265b56b70f1d5",
+                  "quote": "텍스트가 길다고 해서 반드시 높은 가치를 지닌 리뷰라고 단정할 수는 없습니다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "그래프+Transformer 2-stage 추천 파이프라인 재현하기",
+              "description": "상품 페어 간 Association Rule로 Edge Weight를 매긴 그래프에서 Node2Vec 임베딩을 뽑고, 그 위에 SASRec 스타일 Causal Masking Transformer로 다음 상품을 예측하는 Stage 1~2 파이프라인을 실제로 구현해본다. Focal Loss까지 적용해 롱테일 상품에서 학습 균형이 어떻게 달라지는지 직접 관찰한다.",
+              "evidence": [
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "상품 페어 간 주문 데이터 기반의 Association Rule을 활용하여 Edge Weight를 세팅했습니다"
+                },
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "SASRec(Self-Attentive Sequential Recommendation)을 참고하여"
+                },
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "Focal Loss는 모델이 높은 확신으로 예측하는 쉬운 샘플의 손실 가중치를 감소시키고"
+                }
+              ]
+            },
+            {
+              "title": "Bayesian Smoothing과 Metapath 제약으로 그래프 노이즈 줄이기",
+              "description": "상품 간 직접 연결이 희소할 때 카테고리-카테고리 Edge Weight를 Prior로 쓰는 Bayesian Smoothing과, Random Walk가 비현실적인 시퀀스로 새지 않도록 노드 타입 반복을 제한하는 Metapath 제약을 그대로 구현해본다. 마트/편의점처럼 이질적인 서브도메인이 있는 데이터에서 임베딩을 통합 학습했을 때와 분리 학습했을 때를 비교 실험한다.",
+              "evidence": [
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "카테고리-카테고리 간 Edge Weight를 활용하는 Bayesian Smoothing을 도입했습니다"
+                },
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "이종 그래프에서의 Metapath 방식을 참고하여 노드 타입 간 제약 조건을 추가했습니다"
+                },
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "셀러 타입별로 독립적인 그래프를 구성하고 별도의 임베딩을 학습하는 방식으로 개선했습니다"
+                }
+              ]
+            },
+            {
+              "title": "Epoch마다 타깃을 새로 뽑는 시퀀스 학습 트릭 검증하기",
+              "description": "매 Epoch마다 동일 시퀀스에서 고정 타깃 대신 새로운 타깃을 샘플링하도록 바꾼 개선점과, 입력 길이를 전체 이력 대신 최근 5개 상품으로 줄여도 성능이 유지된다는 실험 결과를 직접 재현해본다. 고정 타깃 학습과 Epoch-wise 샘플링 학습을 같은 데이터로 나란히 돌려 일반화 성능 차이를 비교한다.",
+              "evidence": [
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "Epoch별로 타깃을 새롭게 샘플링하는 방식으로 변경했습니다"
+                },
+                {
+                  "article_id": "387e2726318ee170",
+                  "quote": "최근 5개 상품만으로도 유사한 성능을 낼 수 있음을 확인했습니다"
+                }
+              ]
+            },
+            {
+              "title": "Vector DB 없는 RAG와 열 번 반복 검증 프로토콜 재현하기",
+              "description": "서버 비용 없는 PoC를 위해 Vector DB 대신 시스템 프롬프트에 가이드를 직접 얹는 방식으로 RAG를 구현한 접근과, 같은 프롬프트를 열 번 이상 반복 생성해 일관성을 검사하는 테스트 규칙을 참고해, 자신의 도메인 가이드로 같은 구조의 미니 RAG를 만들고 동일 질문을 반복 실행해 답변의 일관성을 정량적으로 측정해본다.",
+              "evidence": [
+                {
+                  "article_id": "9acd24079499f3ca",
+                  "quote": "Vector DB를 도입하는 대신 RAG의 핵심 개념에 집중했습니다"
+                },
+                {
+                  "article_id": "9acd24079499f3ca",
+                  "quote": "프롬프트는 최소 열 번 이상 생성한다, 그리고 이렇게 반복적으로 생성한 결과의 일관성을 검사한다"
+                }
+              ]
+            },
+            {
+              "title": "리뷰 스코어의 카테고리 편향을 개인화 리랭킹으로 잡아보기",
+              "description": "AI 리뷰 스코어가 카페/디저트 같은 특정 카테고리에 쏠리며 클릭은 늘어도 전환은 떨어졌던 문제를 개인화 선호도 모델과 결합한 리랭킹으로 풀어낸 과정을 재현해본다. 공개 리뷰·구매 데이터에서 비슷한 카테고리 편향이 생기는지 확인하고, 리뷰 점수 단독 정렬과 개인화 결합 정렬의 클릭/전환 프록시 지표를 비교해 편향이 실제로 완화되는지 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "a40265b56b70f1d5",
+                  "quote": "카페의 주요 고객층인 20대 여성 세그먼트에서 정성스러운 극찬 리뷰를 더 활발하게 작성하는 특성"
+                },
+                {
+                  "article_id": "a40265b56b70f1d5",
+                  "quote": "Before: 리뷰 진정성 점수 위주의 노출 (카테고리 편향 발생)"
+                }
+              ]
+            },
+            {
+              "title": "메인 지표 뒤의 보조 지표로 다음 가설 길어올리기",
+              "description": "최소주문금액바 실험에서 허들을 명확히 알려줄수록 사용자가 딱 그만큼만 채운다는 평균주문금액 천장 현상과, 이탈 고객 대부분이 최소주문금액을 채우지 못하고 떠난다는 병목을 보조 지표 분석으로 찾아낸 과정을 가상의 이커머스 데이터로 재현해본다. 메인 지표만으로는 안 보이는 신호를 잡기 위해 세그먼트별 지표를 나눠 분석하는 절차를 직접 설계한다.",
+              "evidence": [
+                {
+                  "article_id": "97fa5cda82cd9ac1",
+                  "quote": "허들을 명확히 알려주니까 사용자가 딱 그 허들에 맞춰서 담는다"
+                },
+                {
+                  "article_id": "97fa5cda82cd9ac1",
+                  "quote": "이탈 고객의 절반 이상이 최소주문금액을 달성하지 못했다"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "area_name": "백엔드 인프라·시스템 안정성",
@@ -3871,7 +4709,139 @@
             "engineering_focus": "Spring @CacheEvict(allEntries=true)가 내부적으로 O(N) KEYS 명령을 기본 전략으로 사용해 Redis 이벤트 루프를 블로킹하는 구조를 소스 코드 추적으로 규명하고, BatchStrategy를 Scan으로 교체하거나 인프라 단에서 KEYS를 차단하는 대응 방안을 실측으로 검증한 캐시 무효화 트러블슈팅."
           }
         ],
-        "id": "baemin-05"
+        "id": "baemin-05",
+        "proposals": {
+          "new": [
+            {
+              "title": "결과만 동기화하는 초경량 실시간 이벤트 게임",
+              "description": "수천 명이 동시에 접속하는 라이브 이벤트용 미니게임을 만들어본다. K8s Pod가 여러 대로 늘어나면 로드밸런서가 운영 패널의 게임 단계 변경을 한 Pod에만 전달해 나머지 참가자가 단계 전환을 놓치는 문제를 재현하고, Redis 채널로 Pod 간 상태를 동기화한 뒤 SSE로 각자의 연결에 재전송하는 구조를 직접 구현한다. 클라이언트는 게임 결과값만 서버로 보내 집계하는 경량 프로토콜을 쓰고, 전화 수신·탭 실수 종료·네트워크 순단처럼 실제 참가자가 저지르는 행동을 흉내 내는 봇으로 부하 테스트를 구성해본다.",
+              "evidence": [
+                {
+                  "article_id": "e02cb48b618b689f",
+                  "quote": "게임의 결괏값만 서버에 보내 집계하는 방식을 사용하기로 결정했습니다"
+                },
+                {
+                  "article_id": "e02cb48b618b689f",
+                  "quote": "Redis 채널로 publish → 모든 Pod가 구독 → 자기 연결에 재전송"
+                }
+              ]
+            },
+            {
+              "title": "조직·태그 기반 트래픽 1건당 클라우드 비용 대시보드",
+              "description": "배달의민족이 정의한 단위경제 개념을 빌려, 팀별 클라우드 사용량과 트래픽/요청 수를 합쳐 트래픽 1건당 처리 비용을 계산하는 대시보드를 만든다. 인스턴스 태그와 조직 정보를 연결해 팀 단위로 비용을 집계하고, 시간대별 트래픽 대비 리소스 사용량 비율(탄력성)을 지표화해 새벽처럼 트래픽이 적은 구간에서 과잉 프로비저닝된 리소스를 찾아내는 룰을 구현해본다. 단순 총비용 그래프가 아니라 단위경제 관점에서 팀 간 효율을 비교하는 것이 핵심이다.",
+              "evidence": [
+                {
+                  "article_id": "8d9c863490978f38",
+                  "quote": "트래픽 1건당 클라우드 비용(= 클라우드 비용 ÷ 트래픽 수)"
+                },
+                {
+                  "article_id": "8d9c863490978f38",
+                  "quote": "핵심 지표로 채택하여 사용량 관리를 분석하고 있습니다"
+                }
+              ]
+            },
+            {
+              "title": "Heartbeat로 스스로 복구하는 대용량 리포트 생성 파이프라인",
+              "description": "메일로 큰 파일을 만들어 보내는 개인 프로젝트(예: 대용량 통계 리포트, 영상 인코딩 요청 처리)를 Kafka 컨슈머로 구현했다가, 처리 시간이 max.poll.interval.ms를 넘기면 리밸런싱이 일어나 같은 작업이 중복 처리되는 상황을 의도적으로 재현해본다. 이후 RDB에 작업 상태(PENDING/IN_PROGRESS/DONE/FAILED)와 last_heartbeat_at 컬럼을 두고 Worker가 주기적으로 생존 신호를 갱신하는 구조로 바꿔, Redis 분산 락으로 중복 선점을 막고 일정 시간 Heartbeat가 끊긴 작업을 자동으로 PENDING으로 되돌리는 Fallback 스케줄러까지 구현해 배포 중 프로세스가 죽어도 작업이 유실되지 않는지 검증한다.",
+              "evidence": [
+                {
+                  "article_id": "d05f0d535ea21593",
+                  "quote": "RDB 기반 Task Queue + Heartbeat 아키텍처로 재설계하였습니다"
+                },
+                {
+                  "article_id": "d05f0d535ea21593",
+                  "quote": "2분 이상 Heartbeat가 갱신되지 않은 작업은 자동으로 감지하여 다시 PENDING 상태로 되돌립니다"
+                }
+              ]
+            }
+          ],
+          "deep_dive": [
+            {
+              "title": "Last-Event-ID 재연결과 CommitEvent 수신 확인 재현",
+              "description": "배달의민족 주문접수 SSE에서 쓰인 Last-Event-ID 헤더 기반 재연결과, commitUrl을 통해 클라이언트의 수신을 확인하고 미수신 이벤트만 재전송하는 CommitEvent 구조를 직접 구현해본다. 이어서 Kotlin Coroutine Channel의 기본 buffer capacity가 RENDEZVOUS(0)일 때 컨슈머 처리가 지연되면 Kafka poll 루프가 막혀 리밸런싱이 발생하는 상황을 재현하고, 적절한 buffer 크기와 BufferOverflow 정책으로 해결해본다.",
+              "evidence": [
+                {
+                  "article_id": "b5af9f1b5a1fb82d",
+                  "quote": "Last-Event-ID를 통해 재연결 시 놓친 메시지를 차례대로 재전송"
+                },
+                {
+                  "article_id": "b5af9f1b5a1fb82d",
+                  "quote": "capacity에 RENDEZVOUS 라는 값이 기본값으로 되어있습니다"
+                }
+              ]
+            },
+            {
+              "title": "First Action 지표(MTTFA·MTTEA)로 보는 장애 대응 시뮬레이터",
+              "description": "우아한형제들이 정의한 롤백·스케일 조정 같은 기계적 초동 조치(First Action) 개념을 가져와, 가상의 장애 시나리오에서 First Action 실행 시점과 지표 정상화 시점을 기록하고 MTTFA·MTTEA를 자동 계산하는 대시보드를 만든다. First Action을 핫픽스로 처리한 경우와 롤백으로 처리한 경우를 각각 시뮬레이션해 장애 지속 시간 차이를 비교 검증해본다.",
+              "evidence": [
+                {
+                  "article_id": "d465743a504e7ddf",
+                  "quote": "First Action이 핫픽스였던 장애는 롤백으로 시작한 경우보다 거의 두 배 가까이 더 오래 지속되는 경향을 보였습니다"
+                },
+                {
+                  "article_id": "d465743a504e7ddf",
+                  "quote": "MTTFA는 장애 발생 이후 사전 정의된 최초의 기계적 조치"
+                }
+              ]
+            },
+            {
+              "title": "HPA 평균의 함정을 재현하고 KEDA로 넘어가기",
+              "description": "상태가 있는 컴포넌트(StatefulSet)를 흉내 낸 워커를 만들어 일부러 OOM Kill을 유발한 뒤, 기본 HPA가 재기동 직후 낮아진 리소스 사용률 평균 때문에 스케일아웃을 트리거하지 못하는 현상을 직접 재현한다. 이후 같은 워크로드에 Prometheus 커스텀 메트릭(예: 버퍼 사용률)을 트리거로 쓰는 KEDA ScaledObject를 붙이고, scaleUp policy의 stabilizationWindowSeconds 설정으로 OverProvisioning을 억제하는 과정까지 비교 실험한다.",
+              "evidence": [
+                {
+                  "article_id": "605382df5bf1557a",
+                  "quote": "OOM Kill이 발생하여 Pod가 다운된 상황이라고 해보겠습니다"
+                },
+                {
+                  "article_id": "605382df5bf1557a",
+                  "quote": "ScaledObject는 또 다시 HPA를 만든다"
+                }
+              ]
+            },
+            {
+              "title": "SSE 스트리밍과 nginx 버퍼링의 관계 직접 검증하기",
+              "description": "BFF가 여러 영역 데이터를 병렬 조회해 완료되는 순서대로 SSE로 흘려보내는 구조를 만든 뒤, 그 앞에 nginx를 두고 proxy_buffering on/off 조합과 gzip 압축 필터를 켰을 때 이벤트 도착 시각이 어떻게 달라지는지 클라이언트 쪽에서 타임스탬프를 찍어 측정한다. 버퍼링을 켜면 스트리밍이 막힌다는 통설이 실제로는 gzip 필터의 flush 미전파 때문에 생기는 현상임을 직접 재현해 확인해본다.",
+              "evidence": [
+                {
+                  "article_id": "49a00bb9ceed0ef7",
+                  "quote": "nginx의 gzip을 text/event-stream에 켜자, 버퍼링 ON에서는 모든 이벤트가 응답이 끝난 뒤에야 한꺼번에 도착했습니다"
+                },
+                {
+                  "article_id": "49a00bb9ceed0ef7",
+                  "quote": "알림이나 실시간 로그처럼 끝나지 않는 스트림을 다룰 때입니다"
+                }
+              ]
+            },
+            {
+              "title": "Lettuce 커넥션 풀 LIFO/FIFO와 Idle Eviction 실험",
+              "description": "Spring Data Redis + Lettuce 환경에서 GenericObjectPool의 기본 LIFO 전략 때문에 피크 시간대에 만들어진 커넥션 다수가 IDLE 상태로 방치되다가, Elasticache의 idle timeout(100초)에 의해 끊기고 재연결되며 New Connection 지표가 치솟는 상황을 그대로 재현한다. lifo=false로 FIFO 전략을 적용한 경우와 minEvictableIdleDuration/timeBetweenEvictionRuns로 IDLE 커넥션을 정리한 경우를 각각 테스트 코드로 비교해 어떤 조합이 New Connection 수를 더 안정적으로 낮추는지 측정한다.",
+              "evidence": [
+                {
+                  "article_id": "ab8a559d149be065",
+                  "quote": "커넥션풀에서 커넥션을 가져오는 전략은 기본적으로 LIFO 전략입니다"
+                },
+                {
+                  "article_id": "ab8a559d149be065",
+                  "quote": "timeout 파라미터가 100으로 설정되어 있어, 100초간 idle 커넥션을 사용하지 않으면"
+                }
+              ]
+            },
+            {
+              "title": "@CacheEvict(allEntries=true)의 KEYS vs SCAN 위험성 벤치마크",
+              "description": "Spring의 @CacheEvict(allEntries=true)가 내부적으로 RedisCache.clear()를 거쳐 기본값인 KEYS 배치 전략으로 와일드카드 패턴을 조회한 뒤 DEL을 호출한다는 점을 코드 레벨로 추적하고, 캐시 키가 많을 때 이 KEYS 호출이 싱글 스레드 Redis를 블로킹해 다른 요청이 지연되는 상황을 직접 재현한다. BatchStrategies를 Scan으로 교체한 뒤 캐시 규모별로 API 응답 시간과 Redis CPU를 비교 측정해, SCAN도 여전히 안전하지 않은 규모가 어디부터인지 확인해본다.",
+              "evidence": [
+                {
+                  "article_id": "f45f4225b02174fa",
+                  "quote": "KEYS는 선형적으로 전체 키 집합을 스캔하는 O(N)으로서 비용이 매우 많이 드는 연산"
+                },
+                {
+                  "article_id": "f45f4225b02174fa",
+                  "quote": "캐시량이 많을 때는 @CacheEvict에서 allEntries=true 설정을 하지 않도록 주의해야 합니다"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "unassigned_count": 6,
