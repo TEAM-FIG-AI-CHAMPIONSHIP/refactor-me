@@ -1,0 +1,292 @@
+{
+  "company": {
+    "slug": "imweb",
+    "name": "아임웹"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-imweb-01",
+      "label": "데이터베이스/캐시 성능 및 동시성 최적화",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-69a7682d0dceac17",
+        "ev-49aadf6534f0cde4",
+        "ev-01f80750fed7ce9c"
+      ]
+    },
+    {
+      "id": "dom-imweb-02",
+      "label": "AI 에이전트 기반 운영 자동화",
+      "counts": {
+        "blog": 11
+      },
+      "evidenceIds": [
+        "ev-e06ca377ce0633ca",
+        "ev-3cf302bcb9e84e41",
+        "ev-b408c43dd9f91626",
+        "ev-e230219a37c5ce13",
+        "ev-3895fc3e80caa483",
+        "ev-4c32a0d061cb8d16",
+        "ev-0e3094410d7d9333",
+        "ev-f4b2eb415f22dbcc",
+        "ev-61c9d548c205437c",
+        "ev-2fd0d3d20337c2ec",
+        "ev-52298ae6a824a917"
+      ]
+    },
+    {
+      "id": "dom-imweb-03",
+      "label": "인프라 안정성 및 배포 신뢰성 개선",
+      "counts": {
+        "blog": 6
+      },
+      "evidenceIds": [
+        "ev-fdd543352342f5ac",
+        "ev-e14aed5c0a80a210",
+        "ev-15abc33fbaa4c1eb",
+        "ev-2d108cabeabdd00e",
+        "ev-9c08461c9348068e",
+        "ev-cb1963b8d372f164"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-sql-3",
+        "title": "자연어-SQL 3단계 검증 게이트 + 차단 사유 로깅 파이프라인",
+        "body": "자연어 질의를 SQL로 변환하는 경로에서 판단(LLM)과 실행(검증기)을 분리하고, 생성된 쿼리를 AST 파서로 존재성·정책·형태 3단계로 검증하는 결정론적 게이트를 직접 구현해보세요. 차단된 쿼리와 그 사유를 구조화된 데이터로 쌓아, 이후 검증 규칙을 개선하는 데 쓸 수 있는 데이터셋을 함께 만드는 것이 데이터·AI 직무 관점의 포인트입니다.",
+        "steps": [
+          "SQL AST 파서를 이용해 쿼리에 등장하는 테이블·컬럼이 실제 스키마에 존재하는지 검증하는 모듈을 구현한다",
+          "테넌트 격리, 풀스캔 차단 등 정책 규칙을 AST 순회로 검사하는 검증기를 작성한다",
+          "DELETE/DROP 등 파괴적 키워드가 포함된 쿼리를 형태 검증 단계에서 차단한다",
+          "차단된 쿼리와 사유를 구조화된 로그 테이블에 적재하고, 사유를 모델에 되돌려 재생성시키는 자가 수정 루프를 구현한다"
+        ],
+        "domainId": "dom-imweb-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-e230219a37c5ce13"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "이기종 배포 신호를 하나의 데이터 스키마로 통합하는 관측 파이프라인",
+        "body": "EKS·ECS·EC2처럼 서로 다른 배포 플랫폼에서 발생하는 배포 이벤트를 APM 트레이스의 git SHA 태그를 공통 키로 삼아 하나의 데이터 스키마로 정규화해 적재하고, 장애 발생 시 직전 배포 이력을 자동으로 조인해 보여주는 파이프라인을 만들어보세요.",
+        "steps": [
+          "APM 트레이스에서 git SHA 태그를 추출해 배포 이벤트로 정규화하는 수집기를 구현한다",
+          "플랫폼별(EKS/ECS/EC2) 배포 신호를 하나의 이벤트 스키마로 통합해 저장소에 적재한다",
+          "배치성 워크로드처럼 트레이스가 늦게 찍히는 경우를 탐지해 탐지 지연 시간을 데이터로 측정한다",
+          "장애 알림 발생 시 직전 30분 배포 이력을 자동 조인해 첨부하는 봇을 구현한다"
+        ],
+        "domainId": "dom-imweb-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-cb1963b8d372f164"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-ddl",
+        "from": "온라인 DDL을 한 번 실행해봤다면",
+        "to": "INPLACE와 pt-osc의 메타데이터 잠금 보유 시간을 소스 코드 수준까지 파고들어 비교 실측하는 데까지",
+        "body": "MySQL 8.0의 INPLACE Online DDL과 pt-online-schema-change 중 어느 쪽의 메타데이터 잠금(MDL) 리스크가 낮은지, blocking chain 동작을 실측으로 직접 비교하는 심화 프로젝트입니다.",
+        "steps": [
+          "동일한 컬럼 변경 ALTER를 INPLACE 방식과 pt-online-schema-change 방식으로 각각 실행한다",
+          "Commit 단계에서 Exclusive MDL을 보유하는 시간과 그 동안 차단되는 세션 수를 측정한다",
+          "동시 DML 부하를 걸어 online alter log 크기에 따라 잠금 보유 시간이 어떻게 변하는지 비교한다"
+        ],
+        "domainId": "dom-imweb-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-01f80750fed7ce9c"
+        ]
+      },
+      {
+        "id": "sg-llm-sql",
+        "from": "LLM에게 SQL 생성을 맡겨봤다면",
+        "to": "판단(LLM)과 실행(검증기)을 완전히 분리한 결정론적 게이트 구조까지 재현하는 데까지",
+        "body": "자연어를 SQL로 바꾸는 판단 컴포넌트와, 생성된 쿼리를 검증·실행하는 컴포넌트를 물리적으로 분리해 안전 경계를 데이터에 가장 가까운 쪽에 두는 아키텍처를 직접 구현하는 심화 프로젝트입니다.",
+        "steps": [
+          "자연어 질의를 SQL로 변환하는 LLM 컴포넌트와 생성된 쿼리를 검증하는 결정론적 검증기 컴포넌트로 아키텍처를 분리한다",
+          "도메인 규칙을 벡터 DB에 임베딩으로 저장해 질의 시점에 프롬프트로 검색 주입하는 구조를 구현한다",
+          "규칙 문구만 수정했을 때 코드 배포 없이 오탐/환각이 줄어드는지 실험으로 검증한다"
+        ],
+        "domainId": "dom-imweb-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e230219a37c5ce13"
+        ]
+      },
+      {
+        "id": "sg-redis",
+        "from": "Redis 캐시를 운영해봤다면",
+        "to": "엔진을 Valkey로 인플레이스 전환하며 failover 순간의 클라이언트 재연결 안정성까지 데이터로 검증하는 데까지",
+        "body": "기존 노드를 그대로 둔 채 엔진만 바꿔 붙이고 failover하는 인플레이스 업그레이드 과정에서, 클라이언트 재연결 설정에 따라 에러율이 어떻게 달라지는지 직접 측정하는 심화 프로젝트입니다.",
+        "steps": [
+          "로컬 환경에서 Redis 노드를 Valkey 노드로 교체하고 endpoint DNS는 유지한 채 failover를 재현한다",
+          "connect timeout, reconnect, exponential backoff 설정을 다르게 준 여러 클라이언트로 failover 순간의 에러율을 수집한다",
+          "cluster mode에서 MOVED/ASK redirect 처리 여부에 따라 에러율이 어떻게 달라지는지 비교 데이터를 남긴다"
+        ],
+        "domainId": "dom-imweb-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-9c08461c9348068e"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-69a7682d0dceac17",
+      "title": "963초짜리 쿼리 하나가 HLL 205만까지 끌어올렸습니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/aurora-hll-snapshot-lifetime/"
+    },
+    {
+      "id": "ev-49aadf6534f0cde4",
+      "title": "전사 장애를 데이터로 잠재운 인프라팀의 8개월",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/db-writer-bottleneck-stabilization/"
+    },
+    {
+      "id": "ev-01f80750fed7ce9c",
+      "title": "MySQL Online DDL의 메타데이터 잠금: pt-osc와 무엇이 다른가",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/mysql-online-ddl-mdl-vs-pt-osc/"
+    },
+    {
+      "id": "ev-e06ca377ce0633ca",
+      "title": "AI와 함께 OMS의 Writer connection을 15.9% 줄인 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/oms-refactoring-with-ai/"
+    },
+    {
+      "id": "ev-3cf302bcb9e84e41",
+      "title": "1. 통과하는 테스트 뒤에 숨어 있던 것들",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/remove-mocks-integration-first1/"
+    },
+    {
+      "id": "ev-b408c43dd9f91626",
+      "title": "GA에게 AI를 쥐어주면 생기는 일",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/ga-built-office-seatmap/"
+    },
+    {
+      "id": "ev-e230219a37c5ce13",
+      "title": "AI가 쓴 SQL을 안전하게 쓰는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/safe-llm-generated-sql/"
+    },
+    {
+      "id": "ev-3895fc3e80caa483",
+      "title": "AI 트리아지로 인입을 자동 분류하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/ai-triage-incident-routing/"
+    },
+    {
+      "id": "ev-4c32a0d061cb8d16",
+      "title": "Slack 봇 쿼리곰: 없으면 안 되는 봇이 되기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/slackbot-data-queryai/"
+    },
+    {
+      "id": "ev-0e3094410d7d9333",
+      "title": "입사 10일, AI로 인프라팀 온보딩을 다시 설계한 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/infra-onboarding-with-ai/"
+    },
+    {
+      "id": "ev-f4b2eb415f22dbcc",
+      "title": "13년치 회사 기억을 먹은 AI: Knowledge DB 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/ai-knowledge-db-context/"
+    },
+    {
+      "id": "ev-61c9d548c205437c",
+      "title": "하나의 프롬프트, 세 개의 두뇌",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/multi-agent-cli-orchestration/"
+    },
+    {
+      "id": "ev-2fd0d3d20337c2ec",
+      "title": "AI가 전사 알림을 두 번 죽이다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/ai-mistake-guardrail/"
+    },
+    {
+      "id": "ev-52298ae6a824a917",
+      "title": "4개 파트가 하나의 AI 시스템을 공유하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/infra-claude-onboarding/"
+    },
+    {
+      "id": "ev-fdd543352342f5ac",
+      "title": "VPC Lattice 기반 서비스 네트워크 재설계와 비용 최적화 사례",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/vpc-lattice-kong-service-network/"
+    },
+    {
+      "id": "ev-e14aed5c0a80a210",
+      "title": "EKS 클러스터 11개를 서비스 중단 없이 버전 통일하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/eks-11clusters-upgrade/"
+    },
+    {
+      "id": "ev-15abc33fbaa4c1eb",
+      "title": "누구도 손대지 못하던 13년의 운영 환경을 stage로 재구축하기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/build-stage-ai-native/"
+    },
+    {
+      "id": "ev-2d108cabeabdd00e",
+      "title": "보안 계정을 처음부터 다시 설계했습니다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/dedicated-security-account-baseline/"
+    },
+    {
+      "id": "ev-9c08461c9348068e",
+      "title": "Redis 6.x에서 Valkey 9.0으로: 운영 캐시 성능과 비용을 함께 개선한 전환기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/redis-oss-valkey-upgrade/"
+    },
+    {
+      "id": "ev-cb1963b8d372f164",
+      "title": "세 개의 플랫폼, 하나의 배포 관측",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/unified-deploy-visibility-apm/"
+    }
+  ]
+}
