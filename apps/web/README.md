@@ -57,6 +57,15 @@ Results are cached in process memory only, keyed by commit SHA plus the four
 versions. An analysis result is a judgement about what someone built, so storing
 it anywhere longer-lived needs §13 and the consent scope settled first.
 
+**Whether any of this is actually any good is a separate question**, and answering
+it does not need a paid key. `src/lib/repository-analysis/manual/README.md` walks
+through running the judgement end to end by pasting into claude.ai — the same
+detour the backend takes in `pipeline/experiments/c_an_generation/`. It is what
+tells you whether the file selection was worth sending, whether the prompt earns
+its tokens, and whether the experiences that come back are the right ones. Route
+and detour are one loop: read the results, change the prompt or the limits, run
+it again.
+
 ## Reverse match result card preview
 
 `/match/{role}/result` leaves its three stages (fit/step/far) empty while
