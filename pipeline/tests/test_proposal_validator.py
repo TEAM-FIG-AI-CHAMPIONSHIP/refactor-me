@@ -16,7 +16,6 @@ from __future__ import annotations
 
 from career_compass_pipeline.proposal_validator import (
     build_corpus_index,
-    is_engineering_focus_valid,
     is_quote_grounded,
     validate_proposal,
     validate_proposals,
@@ -70,45 +69,51 @@ def _ev_ref(article_id: str, quote: str) -> dict:
 # ── _tokenize (내부 함수 간접 검증) ───────────────────────────────────────────
 
 
-def test_is_engineering_focus_valid_returns_true_on_empty_title() -> None:
-    # title이 없으면 검증 기준이 없으므로 통과(드롭하지 않음)
-    ev = {"title": "", "engineering_focus": "디자인 시스템"}
-    assert is_engineering_focus_valid(ev) is True
+# ── 제목이 focus 와 안 겹쳐도 통과 (#150 회귀) ────────────────────────────────
+
+_EV_METAPHOR_TITLE = {
+    "article_id": "7a99d5a5091dbd3c",
+    "title": "달리는 기차 바퀴 칠하기: 7년만의 컬러 시스템 업데이트",
+    "engineering_focus": (
+        "7년 된 멀티플랫폼 컬러 시스템을 무중단 교체하기 위해 Style Dictionary 기반 "
+        "토큰 코드젠, Shadow DOM·Variable Collection, 모노레포 전파와 Server Driven "
+        "UI 버전별 역매핑으로 하위 호환성을 유지했다."
+    ),
+}
+
+_EV_ENGLISH_TITLE = {
+    "article_id": "cce16e5ecc4b8ef6",
+    "title": "es-toolkit: How a Small Internal Library Became a Global Project",
+    "engineering_focus": (
+        "lodash의 레거시 방어 코드와 ESM 미지원으로 인한 트리쉐이킹 한계를 해결하기 "
+        "위해, 브라우저 네이티브 함수를 활용하고 80% 이상 사용 사례에 최적화한 경량 "
+        "유틸리티 라이브러리 es-toolkit을 만들었다."
+    ),
+}
 
 
-def test_is_engineering_focus_valid_returns_false_on_empty_focus() -> None:
-    ev = {"title": "쏘카 디자인 시스템", "engineering_focus": ""}
-    assert is_engineering_focus_valid(ev) is False
+def test_metaphorical_title_does_not_drop_evidence() -> None:
+    """은유적 제목이라 title 토큰이 focus 와 안 겹쳐도 인용은 살아남습니다."""
+    index = build_corpus_index([_EV_METAPHOR_TITLE])
+    proposal = _proposal(
+        "색 체계 옮기기",
+        [_ev_ref("7a99d5a5091dbd3c", "Style Dictionary 기반 토큰 코드젠")],
+    )
+    result = validate_proposal(proposal, index)
+    assert result["kept"] is True
+    assert result["dropped_evidence"] == []
 
 
-# ── is_engineering_focus_valid ────────────────────────────────────────────────
-
-
-def test_valid_engineering_focus_passes() -> None:
-    """정상 engineering_focus는 title 키워드와 충분히 겹칩니다."""
-    assert is_engineering_focus_valid(_EV_SOCAR_DESIGN) is True
-
-
-def test_wrong_engineering_focus_rejected() -> None:
-    """팀원이 제공한 틀린 근거 샘플: Kafka 내용이 디자인 시스템 title과 겹치지 않음."""
-    assert is_engineering_focus_valid(_EV_SOCAR_WRONG) is False
-
-
-def test_threshold_zero_always_passes() -> None:
-    """임계값 0이면 어떤 engineering_focus도 통과합니다."""
-    assert is_engineering_focus_valid(_EV_SOCAR_WRONG, min_title_overlap=0.0) is True
-
-
-def test_threshold_one_rejects_partial_match() -> None:
-    """임계값 1.0이면 완전 일치만 통과합니다."""
-    assert is_engineering_focus_valid(_EV_SOCAR_DESIGN, min_title_overlap=1.0) is False
-
-
-def test_korean_compound_word_matches() -> None:
-    """'쏘카' 토큰이 '쏘카프레임'을 포함한 focus에서도 탐지됩니다."""
-    ev = {"title": "쏘카 앱 프레임워크", "engineering_focus": "쏘카프레임으로 모듈화"}
-    # "쏘카" is substring of "쏘카프레임" → passes
-    assert is_engineering_focus_valid(ev, min_title_overlap=0.3) is True
+def test_english_title_with_korean_focus_does_not_drop_evidence() -> None:
+    """영문 제목 + 한글 요약은 title 겹침이 구조적으로 불가능했습니다."""
+    index = build_corpus_index([_EV_ENGLISH_TITLE])
+    proposal = _proposal(
+        "트리쉐이킹되는 유틸 패키지",
+        [_ev_ref("cce16e5ecc4b8ef6", "브라우저 네이티브 함수를 활용하고")],
+    )
+    result = validate_proposal(proposal, index)
+    assert result["kept"] is True
+    assert result["dropped_evidence"] == []
 
 
 # ── build_corpus_index ─────────────────────────────────────────────────────────
@@ -203,8 +208,12 @@ def test_unknown_article_id_dropped_with_reason() -> None:
     assert result["dropped_evidence"][0]["reason"] == "unknown_article_id"
 
 
-def test_invalid_engineering_focus_dropped() -> None:
-    """틀린 근거(Kafka) engineering_focus를 가진 corpus 항목의 인용은 삭제됩니다."""
+def test_wrong_focus_still_dropped_by_quote_layer() -> None:
+    """틀린 근거(Kafka) focus 의 인용은 레이어 2(quote 겹침)가 잡습니다.
+
+    title 겹침 레이어를 뺀 뒤에도(#150) 할루시네이션이 통과하지 않는다는
+    확인입니다 — 엉뚱한 focus 에서 뽑은 quote 는 근거를 얻지 못합니다.
+    """
     index = build_corpus_index([_EV_SOCAR_WRONG])
     proposal = _proposal(
         "틀린 근거 인용",
@@ -212,7 +221,7 @@ def test_invalid_engineering_focus_dropped() -> None:
     )
     result = validate_proposal(proposal, index)
     assert result["kept"] is False
-    assert result["dropped_evidence"][0]["reason"] == "invalid_engineering_focus"
+    assert result["dropped_evidence"][0]["reason"] == "quote_not_grounded"
 
 
 def test_fabricated_quote_dropped() -> None:
@@ -336,4 +345,4 @@ def test_validate_proposals_with_wrong_engineering_focus() -> None:
     }
     report = validate_proposals(proposals, [_EV_SOCAR_WRONG])
     assert report["stats"]["dropped_proposals"] == 1
-    assert report["dropped_evidence"][0]["reason"] == "invalid_engineering_focus"
+    assert report["dropped_evidence"][0]["reason"] == "quote_not_grounded"

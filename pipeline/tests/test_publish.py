@@ -98,8 +98,8 @@ def _conversion_result(
         "gate": gate,
         "dropped_proposals_quote": [],
         "dropped_evidence_quote": [],
-        "dropped_new_experience": [],
-        "dropped_deepen_experience": [],
+        "empty_new_experience": [],
+        "empty_deepen_experience": [],
     }
 
 

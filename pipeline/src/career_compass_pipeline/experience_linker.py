@@ -4,9 +4,14 @@ LLM이 생성한 ``NewSuggestion.coversItemIds`` / ``DeepenSuggestion.fromItemId
 가 ``data/experience.json`` 의 실제 item id를 가리키는지 확인하고,
 카탈로그에 없는 id를 제거합니다.
 
-유효 id가 0개가 된 제안은 드롭합니다 — 경험 연결이 없는 신규 제안은
-개인화(F-06) 화면에서 아무 이름표도 붙지 않고, 전제 경험이 없는 심화 제안은
-역매칭(F-07) 로직이 성립하지 않기 때문입니다.
+유효 id가 0개가 돼도 제안을 버리지 않습니다. 개인화 화면(#163)이 빈 배열을
+"아직 빈 곳" 으로 읽어 그대로 그리기 때문입니다 — 버리면 그 조합이 게시
+하한(신규 2 · 심화 3)에 걸려 페이지가 통째로 사라질 수 있습니다. 0개인
+제안은 ``empty_new`` / ``empty_deepen`` 에 리포트용으로만 모입니다.
+
+무효 id 제거는 그대로 합니다. ``analysis_validation`` 이 카탈로그에 없는
+id를 참조 무결성 오류로 잡기 때문에, 여기서 안 지우면 생성기가 id 하나를
+잘못 적은 것만으로 그 조합 전체가 게시에 실패합니다.
 
 이 모듈은 결정적(deterministic)이며 LLM을 사용하지 않습니다.
 
@@ -26,16 +31,17 @@ class SuggestionValidationResult(TypedDict):
     """link_suggestions 반환값."""
 
     new: list[dict]
-    """유효한 coversItemIds를 1개 이상 가진 신규 제안 목록."""
+    """coversItemIds가 정제된 신규 제안 전량. 0개가 돼도 빠지지 않습니다."""
 
     deepen: list[dict]
-    """유효한 fromItemIds를 1개 이상 가진 심화 제안 목록."""
+    """fromItemIds가 정제된 심화 제안 전량. 0개가 돼도 빠지지 않습니다."""
 
-    dropped_new: list[dict]
-    """coversItemIds가 0개여서 드롭된 신규 제안."""
+    empty_new: list[dict]
+    """유효 coversItemIds가 0개인 신규 제안. ``new`` 에도 그대로 들어 있고,
+    이 목록은 리포트용입니다 — 생성 품질을 재는 숫자이지 드롭 목록이 아닙니다."""
 
-    dropped_deepen: list[dict]
-    """fromItemIds가 0개여서 드롭된 심화 제안."""
+    empty_deepen: list[dict]
+    """유효 fromItemIds가 0개인 심화 제안. ``deepen`` 에도 그대로 들어 있습니다."""
 
 
 # ── 핵심 함수 ──────────────────────────────────────────────────────────────────
@@ -77,72 +83,58 @@ def filter_experience_ids(ids: list[str], valid_ids: set[str]) -> list[str]:
 def link_new_suggestion(
     suggestion: dict,
     valid_ids: set[str],
-) -> dict | None:
-    """신규 제안의 ``coversItemIds`` 를 카탈로그 기준으로 검증합니다.
+) -> dict:
+    """신규 제안의 ``coversItemIds`` 에서 카탈로그에 없는 id를 지웁니다.
 
-    유효 id가 1개 이상이면 정제된 제안 dict를 반환합니다.
-    0개이면 ``None`` 을 반환합니다 (드롭 대상).
-
-    F-06 개인화 결과에서 사용자가 고른 경험과 이 id들을 대조합니다.
-    유효 id가 없으면 어떤 사용자에게도 "내 경험과 겹침" 이름표가 붙지 않으므로
-    제안을 드롭합니다.
+    0개가 돼도 제안을 버리지 않습니다. 화면(``MyStages.tsx``)이 빈 배열을
+    "아직 빈 곳" 으로 읽어 정상적으로 그리기 때문입니다 — 버리면 그 조합이
+    게시 하한(신규 2개)에 걸려 페이지 전체가 사라질 수 있습니다.
 
     Args:
         suggestion: ``NewSuggestion`` dict. ``coversItemIds`` 키를 포함합니다.
         valid_ids: 카탈로그에서 추출한 유효 id 집합.
 
     Returns:
-        ``coversItemIds`` 가 정제된 제안 dict, 또는 ``None``.
+        ``coversItemIds`` 가 정제된 제안 dict.
     """
     raw: list[str] = suggestion.get("coversItemIds") or []
-    filtered = filter_experience_ids(raw, valid_ids)
-    if not filtered:
-        return None
-    return {**suggestion, "coversItemIds": filtered}
+    return {**suggestion, "coversItemIds": filter_experience_ids(raw, valid_ids)}
 
 
 def link_deepen_suggestion(
     suggestion: dict,
     valid_ids: set[str],
-) -> dict | None:
-    """심화 제안의 ``fromItemIds`` 를 카탈로그 기준으로 검증합니다.
+) -> dict:
+    """심화 제안의 ``fromItemIds`` 에서 카탈로그에 없는 id를 지웁니다.
 
-    유효 id가 1개 이상이면 정제된 제안 dict를 반환합니다.
-    0개이면 ``None`` 을 반환합니다 (드롭 대상).
-
-    심화 제안은 "A를 만들었다면 → B" 구조이므로 ``fromItemIds`` 가 없으면
-    제안 자체가 성립하지 않습니다. F-07 역매칭도 전제 경험 id로 분류를 수행하므로
-    유효 id가 없는 심화 제안은 드롭합니다.
+    ``link_new_suggestion`` 과 같은 이유로 0개가 돼도 버리지 않습니다.
 
     Args:
         suggestion: ``DeepenSuggestion`` dict. ``fromItemIds`` 키를 포함합니다.
         valid_ids: 카탈로그에서 추출한 유효 id 집합.
 
     Returns:
-        ``fromItemIds`` 가 정제된 제안 dict, 또는 ``None``.
+        ``fromItemIds`` 가 정제된 제안 dict.
     """
     raw: list[str] = suggestion.get("fromItemIds") or []
-    filtered = filter_experience_ids(raw, valid_ids)
-    if not filtered:
-        return None
-    return {**suggestion, "fromItemIds": filtered}
+    return {**suggestion, "fromItemIds": filter_experience_ids(raw, valid_ids)}
 
 
 def link_suggestions(
     suggestions: dict,
     catalog: dict,
 ) -> SuggestionValidationResult:
-    """모든 제안에 경험 id를 연결하고 유효하지 않은 제안을 드롭합니다.
+    """모든 제안의 경험 id를 카탈로그 기준으로 정제합니다.
 
     LLM이 출력한 신규/심화 제안 각각에 대해:
 
     - ``coversItemIds`` / ``fromItemIds`` 에서 카탈로그에 없는 id를 제거합니다.
-    - 유효 id가 0개가 된 제안은 드롭합니다.
+    - 0개가 된 제안도 그대로 둡니다 (모듈 docstring 참고).
 
     **기능명세 참조**
 
-    - F-06. 개인화 결과 — ``coversItemIds`` 로 사용자의 선택 경험과 신규 제안을
-      대조합니다. ``personalize.ts::groundedSuggestionIds`` 가 이 id들을 소비합니다.
+    - F-06. 개인화 결과 — ``personalize.ts::stageForSuggestion`` 이 이 id들과
+      사용자가 고른 경험을 대조해 제안을 세 칸으로 나눕니다.
     - F-07. 역매칭 — ``fromItemIds`` 로 전제 경험이 있는 심화 제안을 찾아
       회사들을 3단계(fit / step / far)로 분류합니다.
 
@@ -151,31 +143,19 @@ def link_suggestions(
         catalog: ``data/experience.json`` 전체를 파싱한 dict.
 
     Returns:
-        :class:`SuggestionValidationResult` — 유효 제안과 드롭된 제안 목록.
+        :class:`SuggestionValidationResult` — 정제된 제안 전량과, 그중 유효
+        id가 0개인 것들의 리포트 목록.
     """
     valid_ids = load_experience_ids(catalog)
 
-    linked_new: list[dict] = []
-    dropped_new: list[dict] = []
-    for s in suggestions.get("new", []):
-        result = link_new_suggestion(s, valid_ids)
-        if result is not None:
-            linked_new.append(result)
-        else:
-            dropped_new.append(s)
-
-    linked_deepen: list[dict] = []
-    dropped_deepen: list[dict] = []
-    for s in suggestions.get("deepen", []):
-        result = link_deepen_suggestion(s, valid_ids)
-        if result is not None:
-            linked_deepen.append(result)
-        else:
-            dropped_deepen.append(s)
+    linked_new = [link_new_suggestion(s, valid_ids) for s in suggestions.get("new", [])]
+    linked_deepen = [
+        link_deepen_suggestion(s, valid_ids) for s in suggestions.get("deepen", [])
+    ]
 
     return SuggestionValidationResult(
         new=linked_new,
         deepen=linked_deepen,
-        dropped_new=dropped_new,
-        dropped_deepen=dropped_deepen,
+        empty_new=[s for s in linked_new if not s["coversItemIds"]],
+        empty_deepen=[s for s in linked_deepen if not s["fromItemIds"]],
     )

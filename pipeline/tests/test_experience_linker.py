@@ -3,9 +3,9 @@
 검증 대상:
 - load_experience_ids: groups → item id 집합 추출
 - filter_experience_ids: 유효하지 않은 id 제거, 순서 보존
-- link_new_suggestion: coversItemIds 검증 / 드롭 판단
-- link_deepen_suggestion: fromItemIds 검증 / 드롭 판단
-- link_suggestions: 전체 파이프라인 — 유효/드롭 분리
+- link_new_suggestion: coversItemIds 정제 (무효 id 제거, 드롭 없음)
+- link_deepen_suggestion: fromItemIds 정제 (무효 id 제거, 드롭 없음)
+- link_suggestions: 전체 파이프라인 — 정제 + 빈 것 집계
 
 F-06 개인화 결과 및 F-07 역매칭에서 이 로직을 소비하므로,
 잘못된 id가 통과하면 화면 로직이 엉뚱한 결과를 보여줄 수 있습니다.
@@ -156,31 +156,29 @@ def test_filter_empty_input() -> None:
 def test_new_valid_ids_pass_through() -> None:
     s = _new(["crud", "rest-api"])
     result = link_new_suggestion(s, VALID_IDS)
-    assert result is not None
     assert result["coversItemIds"] == ["crud", "rest-api"]
 
 
 def test_new_mixed_ids_removes_invalid() -> None:
     s = _new(["crud", "INVALID"])
     result = link_new_suggestion(s, VALID_IDS)
-    assert result is not None
     assert result["coversItemIds"] == ["crud"]
 
 
-def test_new_all_invalid_returns_none() -> None:
-    """coversItemIds가 모두 카탈로그에 없으면 드롭(None)."""
+def test_new_all_invalid_keeps_suggestion_with_empty_ids() -> None:
+    """모두 무효여도 제안은 남고 coversItemIds만 빈 배열이 됩니다 (#140)."""
     s = _new(["ghost1", "ghost2"])
-    assert link_new_suggestion(s, VALID_IDS) is None
+    result = link_new_suggestion(s, VALID_IDS)
+    assert result["title"] == s["title"]
+    assert result["coversItemIds"] == []
 
 
-def test_new_empty_covers_returns_none() -> None:
-    """coversItemIds가 빈 리스트면 드롭(None)."""
+def test_new_empty_covers_stays_empty() -> None:
     s = _new([])
-    assert link_new_suggestion(s, VALID_IDS) is None
+    assert link_new_suggestion(s, VALID_IDS)["coversItemIds"] == []
 
 
-def test_new_missing_covers_key_returns_none() -> None:
-    """coversItemIds 키가 없으면 드롭(None)."""
+def test_new_missing_covers_key_becomes_empty_list() -> None:
     s = {
         "id": "n1",
         "title": "no covers",
@@ -189,7 +187,7 @@ def test_new_missing_covers_key_returns_none() -> None:
         "domainId": "dom-x",
         "evidenceIds": [],
     }
-    assert link_new_suggestion(s, VALID_IDS) is None
+    assert link_new_suggestion(s, VALID_IDS)["coversItemIds"] == []
 
 
 def test_new_does_not_mutate_input() -> None:
@@ -204,7 +202,6 @@ def test_new_preserves_other_fields() -> None:
     """coversItemIds만 수정하고 나머지 필드는 그대로 유지합니다."""
     s = _new(["crud", "ghost"])
     result = link_new_suggestion(s, VALID_IDS)
-    assert result is not None
     assert result["id"] == s["id"]
     assert result["title"] == s["title"]
     assert result["evidenceIds"] == s["evidenceIds"]
@@ -216,31 +213,29 @@ def test_new_preserves_other_fields() -> None:
 def test_deepen_valid_ids_pass_through() -> None:
     s = _deepen(["db-design", "concurrency"])
     result = link_deepen_suggestion(s, VALID_IDS)
-    assert result is not None
     assert result["fromItemIds"] == ["db-design", "concurrency"]
 
 
 def test_deepen_mixed_ids_removes_invalid() -> None:
     s = _deepen(["db-design", "BAD_ID"])
     result = link_deepen_suggestion(s, VALID_IDS)
-    assert result is not None
     assert result["fromItemIds"] == ["db-design"]
 
 
-def test_deepen_all_invalid_returns_none() -> None:
-    """fromItemIds가 모두 카탈로그에 없으면 드롭(None)."""
+def test_deepen_all_invalid_keeps_suggestion_with_empty_ids() -> None:
+    """모두 무효여도 제안은 남고 fromItemIds만 빈 배열이 됩니다 (#140)."""
     s = _deepen(["no-such", "also-not"])
-    assert link_deepen_suggestion(s, VALID_IDS) is None
+    result = link_deepen_suggestion(s, VALID_IDS)
+    assert result["to"] == s["to"]
+    assert result["fromItemIds"] == []
 
 
-def test_deepen_empty_from_returns_none() -> None:
-    """fromItemIds가 빈 리스트면 전제 경험이 없어 드롭(None)."""
+def test_deepen_empty_from_stays_empty() -> None:
     s = _deepen([])
-    assert link_deepen_suggestion(s, VALID_IDS) is None
+    assert link_deepen_suggestion(s, VALID_IDS)["fromItemIds"] == []
 
 
-def test_deepen_missing_from_key_returns_none() -> None:
-    """fromItemIds 키가 없으면 드롭(None)."""
+def test_deepen_missing_from_key_becomes_empty_list() -> None:
     s = {
         "id": "d1",
         "from": "A",
@@ -250,7 +245,7 @@ def test_deepen_missing_from_key_returns_none() -> None:
         "domainId": "dom-y",
         "evidenceIds": [],
     }
-    assert link_deepen_suggestion(s, VALID_IDS) is None
+    assert link_deepen_suggestion(s, VALID_IDS)["fromItemIds"] == []
 
 
 def test_deepen_does_not_mutate_input() -> None:
@@ -272,11 +267,12 @@ def test_link_suggestions_all_valid() -> None:
 
     assert len(result["new"]) == 2
     assert len(result["deepen"]) == 2
-    assert result["dropped_new"] == []
-    assert result["dropped_deepen"] == []
+    assert result["empty_new"] == []
+    assert result["empty_deepen"] == []
 
 
-def test_link_suggestions_drops_invalid_new() -> None:
+def test_link_suggestions_keeps_invalid_new_and_reports_it() -> None:
+    """무효 id뿐인 제안도 남기고, empty_new 로 따로 셉니다 (#140)."""
     suggestions = {
         "new": [
             _new(["crud"], "n-ok"),
@@ -286,11 +282,11 @@ def test_link_suggestions_drops_invalid_new() -> None:
     }
     result = link_suggestions(suggestions, MINIMAL_CATALOG)
 
-    assert [s["id"] for s in result["new"]] == ["n-ok"]
-    assert [s["id"] for s in result["dropped_new"]] == ["n-bad"]
+    assert [s["id"] for s in result["new"]] == ["n-ok", "n-bad"]
+    assert [s["id"] for s in result["empty_new"]] == ["n-bad"]
 
 
-def test_link_suggestions_drops_invalid_deepen() -> None:
+def test_link_suggestions_keeps_invalid_deepen_and_reports_it() -> None:
     suggestions = {
         "new": [],
         "deepen": [
@@ -300,8 +296,8 @@ def test_link_suggestions_drops_invalid_deepen() -> None:
     }
     result = link_suggestions(suggestions, MINIMAL_CATALOG)
 
-    assert [s["id"] for s in result["deepen"]] == ["d-ok"]
-    assert [s["id"] for s in result["dropped_deepen"]] == ["d-bad"]
+    assert [s["id"] for s in result["deepen"]] == ["d-ok", "d-bad"]
+    assert [s["id"] for s in result["empty_deepen"]] == ["d-bad"]
 
 
 def test_link_suggestions_partial_ids_filtered() -> None:
@@ -319,7 +315,7 @@ def test_link_suggestions_partial_ids_filtered() -> None:
 def test_link_suggestions_empty_input() -> None:
     result = link_suggestions({"new": [], "deepen": []}, MINIMAL_CATALOG)
     assert result == SuggestionValidationResult(
-        new=[], deepen=[], dropped_new=[], dropped_deepen=[]
+        new=[], deepen=[], empty_new=[], empty_deepen=[]
     )
 
 
@@ -330,21 +326,21 @@ def test_link_suggestions_missing_keys_tolerated() -> None:
     assert result["deepen"] == []
 
 
-def test_link_suggestions_empty_catalog_drops_all() -> None:
-    """카탈로그가 비어 있으면 모든 제안이 드롭됩니다."""
+def test_link_suggestions_empty_catalog_empties_all_ids() -> None:
+    """카탈로그가 비어 있으면 id는 전부 지워지지만 제안은 남습니다."""
     suggestions = {
         "new": [_new(["crud"])],
         "deepen": [_deepen(["rest-api"])],
     }
     result = link_suggestions(suggestions, {"groups": [], "levels": []})
 
-    assert result["new"] == []
-    assert result["deepen"] == []
-    assert len(result["dropped_new"]) == 1
-    assert len(result["dropped_deepen"]) == 1
+    assert result["new"][0]["coversItemIds"] == []
+    assert result["deepen"][0]["fromItemIds"] == []
+    assert len(result["empty_new"]) == 1
+    assert len(result["empty_deepen"]) == 1
 
 
 def test_link_suggestions_result_type_fields() -> None:
     """반환값이 SuggestionValidationResult의 네 키를 모두 가집니다."""
     result = link_suggestions({}, MINIMAL_CATALOG)
-    assert set(result.keys()) == {"new", "deepen", "dropped_new", "dropped_deepen"}
+    assert set(result.keys()) == {"new", "deepen", "empty_new", "empty_deepen"}
