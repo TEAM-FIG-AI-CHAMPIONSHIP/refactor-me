@@ -1,0 +1,164 @@
+{
+  "company": {
+    "slug": "toss",
+    "name": "비바리퍼블리카 / 토스"
+  },
+  "job": {
+    "slug": "mobile",
+    "name": "모바일"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-toss-01",
+      "label": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-7a99d5a5091dbd3c",
+        "ev-2eefd5404923cb92",
+        "ev-5053c01c02c93589"
+      ]
+    },
+    {
+      "id": "dom-toss-02",
+      "label": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-d460341a4776cb17",
+        "ev-2a47bd8afbef78c5",
+        "ev-8a6d5671cabfd996",
+        "ev-0102ab769ff70586"
+      ]
+    },
+    {
+      "id": "dom-toss-03",
+      "label": "보안·테스트 자동화와 데이터 기반 실험",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-f82270fa6977082b"
+      ]
+    },
+    {
+      "id": "dom-toss-04",
+      "label": "인프라 운영과 대규모 설정 관리",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-1d92735c96b930d1"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-adb-xctest",
+        "title": "ADB/XCTest 기반 경량 모바일 디바이스 컨트롤러",
+        "body": "Appium 대신 ADB/XCTest 위에 얇은 컨트롤러를 직접 얹어 실기기를 API 호출 한 번으로 제어하는 미니 디바이스 팜을 만들고, 실시간 화면 미러링과 조작을 동시에 지원하는 구조까지 구현합니다.",
+        "steps": [
+          "ADB(Android)/XCTest(iOS) 명령을 감싼 경량 드라이버 API 설계하기",
+          "실기기 화면을 실시간으로 스트리밍하면서 동시에 터치 입력을 전달하는 기능 구현하기",
+          "여러 대의 실기기를 API 호출 한 번으로 선택·제어하는 통합 인터페이스 만들기"
+        ],
+        "domainId": "dom-toss-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-8a6d5671cabfd996"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-appium-e2e",
+        "from": "Appium으로 모바일 E2E 테스트를 한 대 기기에서 돌려봤다면",
+        "to": "Appium을 걷어내고 ADB/XCTest 기반 경량 드라이버로 여러 실기기를 API 호출 한 번에 제어하며 실시간 미러링까지 지원하는 디바이스 팜으로 확장해보세요",
+        "body": "매 동작마다 화면 안정을 기다리는 Appium의 구조적 지연을 없애기 위해, 기기 컨트롤러를 상시 띄워두고 상태 없는(stateless) 호출로 제어하는 방식과 함께 화면을 실시간으로 보면서 조작하는 기능까지 구현합니다.",
+        "steps": [
+          "Appium 없이 ADB/XCTest 명령만으로 기기를 제어하는 경량 드라이버 만들기",
+          "scrcpy 같은 인코딩 방식을 참고해 실기기 화면을 실시간 스트리밍하기",
+          "여러 실기기를 API 호출 한 번으로 선택·제어할 수 있는 통합 인터페이스로 묶기"
+        ],
+        "domainId": "dom-toss-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-8a6d5671cabfd996"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-7a99d5a5091dbd3c",
+      "title": "달리는 기차 바퀴 칠하기: 7년만의 컬러 시스템 업데이트",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tds-color-system-update"
+    },
+    {
+      "id": "ev-2eefd5404923cb92",
+      "title": "가맹점은 변함없이, 결제창 시스템 전면 재작성하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-2"
+    },
+    {
+      "id": "ev-5053c01c02c93589",
+      "title": "20년 레거시를 넘어 미래를 준비하는 시스템 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-1"
+    },
+    {
+      "id": "ev-d460341a4776cb17",
+      "title": "토스는 어떻게 광고 속에 게임을 넣었을까",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/games-in-ads"
+    },
+    {
+      "id": "ev-2a47bd8afbef78c5",
+      "title": "토스의 속도와 품질, 상용 도구로 충분한가 — 토션(Tossion)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tossion"
+    },
+    {
+      "id": "ev-8a6d5671cabfd996",
+      "title": "토스의 디바이스 팜 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/device-farm-nebula"
+    },
+    {
+      "id": "ev-0102ab769ff70586",
+      "title": "100년 가는 프론트엔드 코드, SDK",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-3"
+    },
+    {
+      "id": "ev-f82270fa6977082b",
+      "title": "진짜 A/B 테스트: 토스의 푸시 생태계를 데이터로 재설계한 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/data-analyst-ab-test"
+    },
+    {
+      "id": "ev-1d92735c96b930d1",
+      "title": "App Router의 장점은 우리에게도 장점일까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/52999"
+    }
+  ]
+}

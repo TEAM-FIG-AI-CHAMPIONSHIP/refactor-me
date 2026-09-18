@@ -1,0 +1,219 @@
+{
+  "company": {
+    "slug": "sk-planet",
+    "name": "SK플래닛"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-sk-planet-01",
+      "label": "멀티모달 센싱과 웹 기반 실시간 렌더링",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-3b388e61f6c2df18"
+      ]
+    },
+    {
+      "id": "dom-sk-planet-02",
+      "label": "LLM 기반 데이터 조회·마케팅 서비스 구축",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-b11ea943a5059f09",
+        "ev-412e605a49e39197",
+        "ev-c0184f23ba89d782",
+        "ev-54074a67e41f7667"
+      ]
+    },
+    {
+      "id": "dom-sk-planet-03",
+      "label": "외부 LLM 활용 사례와 기술 조직 운영",
+      "counts": {
+        "blog": 6
+      },
+      "evidenceIds": [
+        "ev-c85744c3300adbee",
+        "ev-bf70edc62cc5bb94",
+        "ev-d07b08a6f92f2f17",
+        "ev-ee2cf3ca841284a4",
+        "ev-d8aa5ef21a715518",
+        "ev-fa6616518157ddb3"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-sse-ui",
+        "title": "비활성 탭에서도 끊기지 않는 SSE 채팅 UI",
+        "body": "Chat DIC 프런트엔드가 겪은 비활성 탭 Throttling 문제를 재현할 수 있는 SSE 기반 LLM 채팅 UI를 직접 구현해본다.",
+        "steps": [
+          "Fetch API로 text/event-stream 응답을 ReadableStream으로 받아 파싱하는 SSE 클라이언트를 구현한다",
+          "visibilitychange 이벤트로 탭 비활성 상태를 감지해 수신 데이터를 Buffer에 모으는 로직을 추가한다",
+          "탭이 다시 활성화되면 버퍼에 쌓인 내용을 한꺼번에 출력하도록 처리한다"
+        ],
+        "domainId": "dom-sk-planet-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-412e605a49e39197"
+        ]
+      },
+      {
+        "id": "sg-seo-aeo",
+        "title": "SEO/AEO 체크리스트 자동 감사 스크립트",
+        "body": "SK플래닛 기술 블로그가 적용한 헤딩 구조화·요약문·스키마 마크업 같은 AEO/SEO 항목을 자동으로 점검하는 스크립트를 만들어본다.",
+        "steps": [
+          "블로그 글의 헤딩 구조, 요약문, 스키마 마크업 존재 여부를 스캔하는 스크립트를 작성한다",
+          "여러 개의 블로그 글에 스크립트를 돌려 항목별 충족률을 점수화한다",
+          "누락된 항목을 알려주는 리포트를 자동 생성한다"
+        ],
+        "domainId": "dom-sk-planet-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-fa6616518157ddb3"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-sse-llm",
+        "from": "SSE로 LLM 응답을 스트리밍 받아봤다면",
+        "to": "대화가 쌓여도 DOM 노드 수를 일정하게 유지하는 react-window 기반 리스트 가상화까지 적용해본다",
+        "body": "Chat DIC 프런트엔드가 대화 누적에 따른 DOM 증가 문제를 react-window로 해결한 방식을 그대로 재현한다.",
+        "steps": [
+          "긴 대화 내역을 렌더링하는 채팅 리스트를 먼저 가상화 없이 구현한다",
+          "대화가 수백 개 쌓였을 때 DOM 노드 수와 렌더링 성능을 측정한다",
+          "react-window로 리스트를 가상화해 동일 조건에서 성능 차이를 비교한다"
+        ],
+        "domainId": "dom-sk-planet-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-412e605a49e39197"
+        ]
+      },
+      {
+        "id": "sg-bedrock-llm-api",
+        "from": "Bedrock 같은 LLM API로 프롬프트를 캐싱해봤다면",
+        "to": "system·tools 프롬프트에만 cachePoint를 걸고 캐시 히트 조건(최소 토큰 수·prefix 일치·TTL)을 직접 검증하는 실험까지 확장해본다",
+        "body": "Chat DIC 사례의 Bedrock Prompt Caching 적용 방식을 그대로 재현해 캐시가 깨지는 조건과 지연 개선 폭을 직접 측정한다.",
+        "steps": [
+          "변하지 않는 system·tools 프롬프트에만 cachePoint를 설정한다",
+          "프롬프트를 조금씩 바꿔가며 캐시가 깨지는 지점을 기록한다",
+          "TTL 시간 내 캐시 히트 시와 미스 시의 응답 지연을 비교 측정한다"
+        ],
+        "domainId": "dom-sk-planet-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-54074a67e41f7667",
+          "ev-54074a67e41f7667"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "from": "블로그 포스팅 주기를 바꿔봤다면",
+        "to": "GA4 유입 경로 분석으로 구간별 반응을 비교하는 실험까지 재현해본다",
+        "body": "SK플래닛 기술 블로그가 포스팅 주기를 주 1회로 바꾸고 GA4로 유입 경로를 분석한 실험을 자신의 블로그에 그대로 적용한다.",
+        "steps": [
+          "포스팅 주기를 일정 기간 동안 주 1회로 고정한다",
+          "GA4로 구간별 유입 경로와 조회수 변화를 기록한다",
+          "주기 변경 전/후 유입 지표를 비교한 리포트를 작성한다"
+        ],
+        "domainId": "dom-sk-planet-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-fa6616518157ddb3"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-3b388e61f6c2df18",
+      "title": "도로의 숨결과 표정으로 결빙을 감지하는 멀티모달 AI 솔루션 'ARHIS Ambient'",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/arhis-multimodal/"
+    },
+    {
+      "id": "ev-b11ea943a5059f09",
+      "title": "Text2SQL 기반 데이터 분석 서비스 InsightLens 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/insightlens/"
+    },
+    {
+      "id": "ev-412e605a49e39197",
+      "title": "Chat DIC - 대화형 LLM 서비스의 프런트엔드 성능 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/chatdic-fe-blog/"
+    },
+    {
+      "id": "ev-c0184f23ba89d782",
+      "title": "마케터를 돕는 LLM 기반 DMP - Seg Lens 시스템 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/dmp-seglens/"
+    },
+    {
+      "id": "ev-54074a67e41f7667",
+      "title": "Chat DIC 프로젝트에서 AWS Bedrock Prompt Caching으로 성능 최적화하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/chatdic-ai-text2sql/"
+    },
+    {
+      "id": "ev-c85744c3300adbee",
+      "title": "개인의 회고에서 조직의 자산으로 : SK플래닛 기술 블로그 3년의 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/techtopic-3years/"
+    },
+    {
+      "id": "ev-bf70edc62cc5bb94",
+      "title": "'우리는 이미 만들고 있었다' - 개발조직 AI 리얼스토리(2025년판)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/skp-aistory2025/"
+    },
+    {
+      "id": "ev-d07b08a6f92f2f17",
+      "title": "AI가 만들어주는 나만의 목소리(SK AI SUMMIT 발표사례)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/speech2sing-ai/"
+    },
+    {
+      "id": "ev-ee2cf3ca841284a4",
+      "title": "소소한 언플러그드 개발자 도서관, '테미도' 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/tech-library/"
+    },
+    {
+      "id": "ev-d8aa5ef21a715518",
+      "title": "2025년 버전, 개발조직 주도 교육 및 성장 회고(Tech-driven Education Retrospect)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/techlearning2025/"
+    },
+    {
+      "id": "ev-fa6616518157ddb3",
+      "title": "Tech Topic 기술블로그 개선 실험 - 콘텐트, 성능, SEO, AEO",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/techblogupdate1/"
+    }
+  ]
+}

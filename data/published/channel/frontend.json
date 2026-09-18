@@ -1,0 +1,540 @@
+{
+  "company": {
+    "slug": "channel",
+    "name": "채널코퍼레이션 / 채널톡"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-channel-01",
+      "label": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
+      "counts": {
+        "blog": 13
+      },
+      "evidenceIds": [
+        "ev-e56cec027f86766a",
+        "ev-92a5ba02f1eb3609",
+        "ev-bb28d0e7e479be5b",
+        "ev-a375b29449450009",
+        "ev-33808c9dff896a82",
+        "ev-059d0e0b54903aef",
+        "ev-58832fb0042aad14",
+        "ev-d2644428ad6b1b71",
+        "ev-022253ebf0dd90d2",
+        "ev-40093360baa5299f",
+        "ev-98ad60d061a18805",
+        "ev-69df9a89b647010a",
+        "ev-fa28a8205c5730c0"
+      ]
+    },
+    {
+      "id": "dom-channel-02",
+      "label": "Kubernetes 서비스 메시와 모니터링 인프라 운영",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-8759bdc3be00844a",
+        "ev-ddee0874890209ed",
+        "ev-026ef3526a0b92c7",
+        "ev-c11c826ccb4e0433",
+        "ev-14159fadaee03b36"
+      ]
+    },
+    {
+      "id": "dom-channel-03",
+      "label": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+      "counts": {
+        "blog": 7
+      },
+      "evidenceIds": [
+        "ev-d9b89cbae2217c68",
+        "ev-d36ef86b16167499",
+        "ev-62fe0d8e89c5ce8c",
+        "ev-4e449e45411b4e35",
+        "ev-17836ca7cc4860cd",
+        "ev-831bcec5f9a6db12",
+        "ev-f42494a07ccbe533"
+      ]
+    },
+    {
+      "id": "dom-channel-04",
+      "label": "상담 AI 에이전트와 음성·대화 데이터 처리",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-8fff0851cc993ec9",
+        "ev-5b453441e082713e",
+        "ev-c7f6f03d30b41b63"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-boot-shutdown-sdk",
+        "title": "boot/shutdown 중첩 호출 버그를 가진 임베드 위젯 SDK 직접 만들기",
+        "body": "채널톡 SDK형 메신저가 boot/shutdown이 중첩 호출될 때 소켓 연결이 무한 실패하던 문제를 참고해, 똑같이 boot→shutdown→boot 흐름을 가진 임베드 위젯 SDK를 새로 만들고 처음에는 일반 상태 관리로 버그를 재현한 뒤 RxJS 기반 구조로 다시 설계한다.",
+        "steps": [
+          "웹페이지에 스크립트로 삽입되는 임베드 위젯 SDK의 boot/shutdown 인터페이스를 일반적인 Promise/상태 관리로 먼저 구현한다.",
+          "boot→shutdown→boot가 연달아 호출되는 상황을 테스트로 만들어 소켓 연결이 꼬이거나 무한 실패하는 버그를 재현한다.",
+          "mergeMap/switchMap 등 RxJS 연산자로 이전 요청과 소켓 연결이라는 사이드 이펙트가 끝난 뒤에만 다음 boot가 실행되도록 다시 설계한다.",
+          "구독 해제 시점을 명확히 정의해 메모리 누수가 없는지 확인한다."
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-bb28d0e7e479be5b"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "디자이너용 버그 가드닝 워크플로우를 내 프런트엔드 레포에 이식하기",
+        "body": "채널톡 프로덕트 디자이너가 Linear 티켓 컨텍스트 작성 → Plan 모드 → Agent 실행 → PR 리뷰 요청 순서로 Codex·Cursor Agent를 활용해 UI 버그를 직접 고치는 가드닝 워크플로우를 참고해, 직접 만든 프런트엔드 레포에 비개발 직군도 UI 버그 수정 PR을 올릴 수 있는 실행 환경을 구성한다.",
+        "steps": [
+          "간단한 React/Vue 프런트엔드 레포에 의도적인 UI 버그 몇 개를 심어둔다.",
+          "Linear 같은 이슈 트래커에 버그 컨텍스트를 적는 템플릿을 만들고 Plan 모드로 수정 계획을 먼저 세우게 한다.",
+          "Cursor Agent나 Codex가 계획대로 수정 PR을 올리도록 실행 단계를 연결한다.",
+          "비개발 직군이 실제로 이 워크플로우로 버그를 고치는 시나리오를 시뮬레이션하고 PR 리뷰 체크리스트를 만든다."
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-58832fb0042aad14"
+        ]
+      },
+      {
+        "id": "sg-statefulset-ordinal-kafka-partition",
+        "title": "StatefulSet ordinal과 Kafka partition을 강제로 묶는 나만의 인게스트 파이프라인",
+        "body": "Grafana Mimir의 ingest-storage 아키텍처는 일반적인 Kafka consumer group과 달리 ingester pod ordinal을 partition number에 고정시킨다. 이 아이디어로 간단한 Prometheus remote-write 수신기와 in-memory 시계열 저장소를 만들고 ordinal 기반 partition 매핑을 직접 구현한다.",
+        "steps": [
+          "Prometheus remote-write 요청을 받는 간단한 수신기와 in-memory 시계열 저장소를 구현한다.",
+          "StatefulSet으로 배포하고 pod 이름 끝의 ordinal로 읽을 Kafka partition을 결정하는 로직을 만든다.",
+          "일반 consumer group rebalance 방식과 ordinal-partition 고정 방식의 scale-out/scale-in 시 owner 매핑 차이를 비교한다."
+        ],
+        "domainId": "dom-channel-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-8759bdc3be00844a"
+        ]
+      },
+      {
+        "id": "sg-gpu-cpu",
+        "title": "GPU 텍스처 직접 접근으로 CPU 왕복을 없애는 웹캠 이펙트 파이프라인",
+        "body": "화상회의 배경 블러가 저사양 기기에서 CPU를 과도하게 쓰던 문제를 WebGL 프래그먼트 쉐이더와 GPU 텍스처 직접 접근으로 해결한 방식을 참고해, 배경 블러가 아닌 다른 웹캠 이펙트(색상 보정, 가상 배경 합성 등)를 같은 방식으로 구현한다.",
+        "steps": [
+          "MediaPipe 세그멘테이션 마스크를 CPU 픽셀 순회로 처리하는 웹캠 이펙트 버전을 먼저 구현한다.",
+          "같은 이펙트를 WebGL 프래그먼트 쉐이더로 GPU 텍스처를 직접 접근해 처리하는 버전으로 다시 만든다.",
+          "Chrome DevTools로 두 버전의 CPU 사용률과 프레임 처리 시간을 측정해 비교한다."
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-831bcec5f9a6db12"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "화상회의 그리드 레이아웃 완전탐색 알고리즘 직접 구현",
+        "body": "참여자 수·화면 공유·디바이스 비율이 동적으로 바뀌는 상황에서 표시 인원과 총 면적을 최대화하는 레이아웃을 그리드 조합 완전탐색과 재귀적 FlexNode 트리 구조로 직접 설계한다.",
+        "steps": [
+          "참여자 수와 화면 비율을 입력받아 가능한 모든 그리드 조합을 완전탐색하는 함수를 구현한다.",
+          "화면 공유가 있는 경우를 별도로 처리하는 재귀적 FlexNode 트리 구조를 설계한다.",
+          "횡/종 배치를 시뮬레이션해 표시 인원과 총 면적을 최대화하는 최적해를 선택하는 로직을 완성한다.",
+          "참여자 수를 바꿔가며 단위 테스트로 레이아웃 결과를 검증한다."
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-f42494a07ccbe533"
+        ]
+      },
+      {
+        "id": "sg-stateless-agent-loop-stateful-task",
+        "title": "Stateless Agent Loop와 Stateful Task를 분리한 에이전트 아키텍처 구현",
+        "body": "무한 자율 루프 패턴을 그대로 쓸 수 없다는 판단으로, 질문-답변용 Stateless Agent Loop와 환불 같은 다단계 액션을 위한 Stateful Task를 분리하고 maxTurns 같은 종료 조건을 둔 구조를 직접 구현한다.",
+        "steps": [
+          "질문에 바로 답하는 Stateless Agent Loop를 구현한다.",
+          "여러 단계를 거치는 다단계 액션(예: 환불 처리)을 위한 Stateful Task를 TaskMemory와 함께 구현한다.",
+          "노드별 재실행과 승인 대기 상태를 Stateful Task에 추가한다.",
+          "maxTurns 같은 공통 종료 조건을 두 실행 모드 모두에 적용해 무한 루프를 방지한다."
+        ],
+        "domainId": "dom-channel-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-5b453441e082713e"
+        ]
+      },
+      {
+        "id": "sg-bm25-hybrid",
+        "title": "BM25와 벡터 검색 역할을 분담하는 hybrid 상담 에이전트 프로토타입",
+        "body": "RAG 문서를 구조 기반으로 청킹하고 계층적 progressive disclosure 검색을 적용하면서 BM25와 벡터 검색의 역할을 분담하는 ReAct 기반 상담 에이전트를 직접 만든다.",
+        "steps": [
+          "FAQ나 매뉴얼 문서를 구조 기반으로 청킹하고 계층적 progressive disclosure 검색을 구현한다.",
+          "BM25와 벡터 검색을 각각 구현하고 어떤 질의 유형에 어떤 방식이 유리한지 역할을 분담한다.",
+          "ReAct 패턴으로 상담 에이전트를 구현해 검색 결과를 바탕으로 답변을 생성한다.",
+          "pass@1/pass@k 방식으로 응답의 재현성을 평가한다."
+        ],
+        "domainId": "dom-channel-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-8fff0851cc993ec9"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-rxjs",
+        "from": "RxJS로 간단한 비동기 흐름을 다뤄본 적이 있다면",
+        "to": "boot/shutdown 같은 SDK 라이프사이클 경쟁 상태를 mergeMap/switchMap으로 직접 재설계해보기",
+        "body": "네트워크 응답만으로 '완료'를 판단하면 소켓 연결 같은 후속 사이드 이펙트가 끝나기 전에 다음 액션이 실행되는 버그가 생긴다. 채널톡이 이를 RxJS pipe로 하나의 흐름으로 묶고 구독 해제를 complete 시점으로 정의해 해결한 구조를 그대로 재현해본다.",
+        "steps": [
+          "'이전 요청 대기 → 요청 → 소켓 연결'을 하나의 RxJS 스트림으로 묶는 pipe를 직접 구성한다.",
+          "네트워크 응답 완료와 사이드 이펙트 완료를 구분하지 않고 처리하던 이전 버전과 비교 테스트를 작성한다.",
+          "구독 해제 시점을 complete로 정의해 이전 사이드 이펙트가 끝나기 전에는 다음 호출이 실행되지 않는지 검증한다."
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-bb28d0e7e479be5b"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "팀챗 봇을 단순 명령 실행기로만 써봤다면",
+        "to": "팀챗을 공용 인터페이스로 삼아 실행 harness와 세션 밖 메모리 계층까지 얹은 구조로 확장해보기",
+        "body": "hollon-ai처럼 팀챗 한 곳에서 보안 대응·배포 관측·코드 수정이 같은 스레드로 이어지게 하려면 실행 harness와 세션이 끝나도 남는 메모리 계층이 필요하다. 이 구조를 소규모로 직접 만들어본다.",
+        "steps": [
+          "팀챗 메시지를 받아 실행 harness로 넘기는 봇을 만들고 코드 수정 같은 간단한 액션을 연결한다.",
+          "세션이 끝나도 남는 메모리 계층(DB나 파일)을 두어 이전 대화 맥락을 다음 실행에서 참조하게 한다.",
+          "같은 스레드에서 서로 다른 종류의 작업(배포 확인, 코드 수정 등)을 이어서 요청해도 맥락이 유지되는지 검증한다."
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-059d0e0b54903aef"
+        ]
+      },
+      {
+        "id": "sg-figma-ui",
+        "from": "Figma 플러그인을 단순 UI 자동화로만 만들어봤다면",
+        "to": "Notion DB 연동과 Supabase Edge Function 프록시로 CORS 문제까지 해결하는 구조로 확장해보기",
+        "body": "디자인 목업용 더미 데이터를 매번 새로 만드는 비효율을, Notion DB에 데이터셋을 저장하고 Figma 플러그인에서 클릭 한 번으로 가져오는 구조로 해결한 사례를 재현한다. CORS 문제를 프록시로 우회하는 부분까지 직접 구현한다.",
+        "steps": [
+          "Notion DB에 목업용 데이터셋을 저장하고 Notion API로 조회하는 Figma 플러그인을 만든다.",
+          "Figma 플러그인에서 Notion API를 직접 호출할 때 발생하는 CORS 문제를 재현한다.",
+          "Supabase Edge Function을 프록시로 두어 CORS 문제를 우회하고, AI로 데이터를 생성할 때는 필드별 명시적 제약을 걸어 포맷 불일치를 막는다."
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-98ad60d061a18805"
+        ]
+      },
+      {
+        "id": "sg-envoy-config",
+        "from": "Envoy config를 한 번쯤 열어만 봤다면",
+        "to": "istioctl proxy-config로 HBONE 터널링의 internal listener부터 iptables REDIRECT까지 직접 추적해보기",
+        "body": "Gateway→Waypoint→Pod 트래픽 흐름이 실제로 Envoy internal listener와 tunneling_config로 어떻게 구현되는지 istioctl로 직접 뜯어본다.",
+        "steps": [
+          "직접 Istio Ambient mode 클러스터를 띄운다.",
+          "istioctl proxy-config로 connect_originate internal listener와 transport_socket_match, tunneling_config 설정을 하나씩 확인한다.",
+          "HTTP/2 CONNECT 요청이 HBONE 터널을 수립하는 과정과 in-mesh·out-of-mesh·waypoint 세 케이스의 endpoint 설정 차이를 정리한다."
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-14159fadaee03b36"
+        ]
+      },
+      {
+        "id": "sg-istio-cni-ztunnel",
+        "from": "istio-cni/ztunnel을 롤링 업데이트로만 올려봤다면",
+        "to": "노드 단위 blue-green 방식으로 ztunnel 무중단 업그레이드 절차를 직접 구성해보기",
+        "body": "최소 두 개의 노드 그룹에서 old/new 버전 ztunnel을 분리 배치하고 점진적으로 drain하며 5xx, TCP reset, latency 변화를 관찰한다.",
+        "steps": [
+          "node label로 old/new 버전 ztunnel을 서로 다른 노드에 분리 배치한다.",
+          "istiod의 trusted ztunnel service account 목록에 두 리소스 이름을 모두 등록한다.",
+          "기존 blue 노드를 점진적으로 cordon/drain하며 workload가 green 노드로 옮겨가는 과정을 관찰한다.",
+          "5xx, TCP reset, latency 지표 변화를 기록해 일반 rolling update와 비교한다."
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-ddee0874890209ed"
+        ]
+      },
+      {
+        "id": "sg-kafka-consumer-group-rebalance",
+        "from": "Kafka consumer group을 표준 rebalance 방식으로만 써봤다면",
+        "to": "ingester ordinal과 partition을 강제로 고정하는 ingest-storage 파이프라인을 소규모로 재현해보기",
+        "body": "일반 consumer group rebalance 대신 StatefulSet ordinal로 partition을 고정하는 방식이 scale-out/scale-in 시 owner 매핑에 어떤 차이를 만드는지 직접 확인한다.",
+        "steps": [
+          "StatefulSet 기반 consumer를 만들고 pod ordinal로 읽을 Kafka partition을 결정하는 로직을 구현한다.",
+          "min_partition_owners_count 같은 제약을 흉내 낸 owner 수 하한 설정을 추가한다.",
+          "일반 consumer group rebalance 방식과 나란히 두고 scale-out/scale-in 시 owner 매핑 차이를 비교 측정한다."
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-8759bdc3be00844a"
+        ]
+      },
+      {
+        "id": "sg-clickhouse",
+        "from": "ClickHouse를 단순 조회 용도로만 써봤다면",
+        "to": "ReplacingMergeTree 갱신 지연을 재현하고 Key-Value Store 하이브리드 구조로 우회해보기",
+        "body": "ReplacingMergeTree는 갱신이 즉시 반영되지 않고 대규모 워크로드에서 파일 스캔 한계가 있다. 이 문제를 직접 재현하고 Key-Value Store와 병행하는 하이브리드 구조로 우회하는 과정을 경험한다.",
+        "steps": [
+          "ClickHouse를 로컬에 띄우고 ReplacingMergeTree 테이블에 동일 레코드를 여러 번 갱신 삽입한다.",
+          "FINAL 키워드 없이 조회했을 때 중복이 보이는 현상과 FINAL을 붙였을 때 쿼리 지연이 늘어나는 현상을 각각 측정한다.",
+          "자주 갱신되는 데이터는 별도 Key-Value Store에 두고 ClickHouse와 병행 조회하는 하이브리드 구조로 다시 만들어 비교한다."
+        ],
+        "domainId": "dom-channel-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-4e449e45411b4e35"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "from": "에이전트를 무한 루프 방식으로만 만들어봤다면",
+        "to": "Stateless Agent Loop와 Stateful Task를 분리하고 maxTurns 종료조건을 직접 설계해보기",
+        "body": "Ralph Loop·OpenClaw류의 무한 자율 루프는 고객 응대 에이전트에 그대로 쓸 수 없다. 질문-답변과 다단계 액션을 분리하고 공통 종료 조건을 둔 구조로 다시 설계한다.",
+        "steps": [
+          "질문-답변만 처리하는 Stateless Agent Loop를 우선 구현한다.",
+          "환불 처리처럼 여러 단계를 거치는 흐름을 TaskMemory 기반 Stateful Task로 별도 구현한다.",
+          "maxTurns 같은 공통 종료 조건을 추가해 무한 루프에 빠지지 않는지 테스트한다."
+        ],
+        "domainId": "dom-channel-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-5b453441e082713e"
+        ]
+      },
+      {
+        "id": "sg-react",
+        "from": "ReAct 패턴을 글로만 읽어봤다면",
+        "to": "직접 ReAct 기반 상담 에이전트를 구현하고 pass@1/pass@k로 재현성을 평가해보기",
+        "body": "ReAct 기반 상담 에이전트를 직접 구현하고 pass@1/pass@k 방식으로 같은 케이스를 여러 번 반복 실행해 응답의 재현성을 평가한다.",
+        "steps": [
+          "간단한 상담 시나리오에 대해 ReAct 패턴으로 사고-행동-관찰을 반복하는 에이전트를 구현한다.",
+          "동일한 케이스를 여러 번 반복 실행해 pass@1과 pass@k 점수를 각각 계산한다.",
+          "게이트를 둔 지식 반영 방식을 흉내 내어, 새 지식을 검증 없이 바로 반영하지 않는 절차를 추가한다."
+        ],
+        "domainId": "dom-channel-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-8fff0851cc993ec9"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-e56cec027f86766a",
+      "title": "OpenAI에서 직접 알려주는 Codex 사용법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/361daeef"
+    },
+    {
+      "id": "ev-92a5ba02f1eb3609",
+      "title": "AI가 읽는 디자인 시스템: 추상화를 다시 설계한 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/25f43e18"
+    },
+    {
+      "id": "ev-bb28d0e7e479be5b",
+      "title": "RxJS로 우아하게 사이드 이펙트 통제하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/8b85a1b8"
+    },
+    {
+      "id": "ev-a375b29449450009",
+      "title": "AI가 방금 짠 코드, 저희 서버에서 돌아갑니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/11966c9d"
+    },
+    {
+      "id": "ev-33808c9dff896a82",
+      "title": "사내 AI 에이전트 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/b085ab62"
+    },
+    {
+      "id": "ev-059d0e0b54903aef",
+      "title": "AI Native 레포에서 조직으로: hollon-ai 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9436b86d"
+    },
+    {
+      "id": "ev-58832fb0042aad14",
+      "title": "제품 개발 이후, 그 바깥의 AI - 버그 잡는 디자이너",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/b053eb17"
+    },
+    {
+      "id": "ev-d2644428ad6b1b71",
+      "title": "AI가 실행을 맡는 시대, 디자이너의 경쟁력",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/61e3ab02"
+    },
+    {
+      "id": "ev-022253ebf0dd90d2",
+      "title": "6개월간 코드 한 줄도 안 쓰고, 100만 줄 기여하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/69c5a365"
+    },
+    {
+      "id": "ev-40093360baa5299f",
+      "title": "이 서비스만 고치면 되겠지? AI가 놓치는 숨은 의존성을 추적하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9fef77a3"
+    },
+    {
+      "id": "ev-98ad60d061a18805",
+      "title": "Notion DB를 활용한 Figma 플러그인 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/03d17d96"
+    },
+    {
+      "id": "ev-69df9a89b647010a",
+      "title": "아직도 버그를 직접 해결하시나요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/73a8f3d9"
+    },
+    {
+      "id": "ev-fa28a8205c5730c0",
+      "title": "채널톡 프로덕트 디자이너는 어떤 일을 할까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/d91332b4"
+    },
+    {
+      "id": "ev-8759bdc3be00844a",
+      "title": "Grafana Mimir에 Kafka를 도입하기 전 미리 알았다면",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c2580480"
+    },
+    {
+      "id": "ev-ddee0874890209ed",
+      "title": "Istio 3-3편: Ambient mode 안전하게 업그레이드하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/b004fdb9"
+    },
+    {
+      "id": "ev-026ef3526a0b92c7",
+      "title": "Istio 3-2편: Partially Enrolled Pod와 Untaint Controller",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/1f761f31"
+    },
+    {
+      "id": "ev-c11c826ccb4e0433",
+      "title": "Istio 3-1편: 503과 Half-open Connection",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/82576790"
+    },
+    {
+      "id": "ev-14159fadaee03b36",
+      "title": "Istio 2편: Envoy config로 해부하는 Ambient mode",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c5193569"
+    },
+    {
+      "id": "ev-d9b89cbae2217c68",
+      "title": "느려터진 에디터 좀 고쳐줘를 AI에게 시켜봤다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/2d39f66f"
+    },
+    {
+      "id": "ev-d36ef86b16167499",
+      "title": "AI를 활용한 Web 성능개선 실전 사례",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/dc49411c"
+    },
+    {
+      "id": "ev-62fe0d8e89c5ce8c",
+      "title": "메시지 전송 트래픽 100배에도 끄떡 없는 User 테이블로 뜯어고치기 (2)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/ece3f7e9"
+    },
+    {
+      "id": "ev-4e449e45411b4e35",
+      "title": "고객 타게팅을 좀 더 정교하게, ClickHouse 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/16084dd4"
+    },
+    {
+      "id": "ev-17836ca7cc4860cd",
+      "title": "메시지 트래픽 100배에도 끄떡 없게 고객 테이블 뜯어고치기 (1)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/6ace7347"
+    },
+    {
+      "id": "ev-831bcec5f9a6db12",
+      "title": "WebGL 활용한 화상회의 배경 블러 처리 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/68510682"
+    },
+    {
+      "id": "ev-f42494a07ccbe533",
+      "title": "화상회의 참여자 화면 최적 배치 알고리즘 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c1b9c86c"
+    },
+    {
+      "id": "ev-8fff0851cc993ec9",
+      "title": "AI ENGINEER NIGHT Q&A 총정리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/4052f1f4"
+    },
+    {
+      "id": "ev-5b453441e082713e",
+      "title": "Ralph Loop, OpenClaw",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9a2e654c"
+    },
+    {
+      "id": "ev-c7f6f03d30b41b63",
+      "title": "채널 AI팀은 왜 새로운 ML 모델 벤치마크가 필요로 했을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/63847003"
+    }
+  ]
+}

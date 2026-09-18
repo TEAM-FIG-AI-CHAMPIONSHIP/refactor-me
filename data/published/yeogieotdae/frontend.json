@@ -1,0 +1,258 @@
+{
+  "company": {
+    "slug": "yeogieotdae",
+    "name": "여기어때"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-yeogi-02",
+      "label": "웹·웹뷰 단일 코드베이스 프론트엔드 아키텍처와 도메인 설계",
+      "counts": {
+        "blog": 14
+      },
+      "evidenceIds": [
+        "ev-a46829b60ed30762",
+        "ev-dde8182f2744e398",
+        "ev-aed1c00bbaa9251f",
+        "ev-93781aaa0596834b",
+        "ev-589747c561c08e4b",
+        "ev-d63ddc5778bb5f4a",
+        "ev-aad6a2edf12f05cf",
+        "ev-45d98d0321dda514",
+        "ev-e0e47edffee87ff3",
+        "ev-553eb6fe059a3b2a",
+        "ev-9964d4ee82f2c620",
+        "ev-de62b204860515b9",
+        "ev-2a460c8a1f106e47",
+        "ev-5522897539bd173e"
+      ]
+    },
+    {
+      "id": "dom-yeogi-03",
+      "label": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-ea19ae16f3d3b70e",
+        "ev-75ef8c9e1991dc55",
+        "ev-9cf2d7b3e8691009"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-sdk",
+        "title": "웹·웹뷰 공용 인증·브릿지 SDK 만들기",
+        "body": "웹 쿠키와 앱 브릿지 등 환경마다 다른 인증 토큰 유입 경로를 서버 액션으로 httpOnly 쿠키에 모아 단일 경로로 처리하는 구조와, 공용 컴포넌트·브릿지·인증을 라이브러리 다섯 가지 축으로 묶어낸 설계를 참고해 웹·웹뷰 겸용 인증+브릿지 SDK를 직접 만든다. 인증 훅이 Next.js에 종속되지 않도록 회원 조회·토큰 저장 함수를 주입받는 구조까지 구현해본다.",
+        "steps": [
+          "웹 쿠키 인증과 앱 브릿지 인증 두 경로를 하나의 서버 액션 진입점으로 통합한다",
+          "인증 훅이 회원 조회·토큰 저장 함수를 주입받도록 인터페이스를 분리해 프레임워크 비종속 구조로 만든다",
+          "공용 컴포넌트·브릿지 호출·인증 상태를 별도 패키지로 분리해 npm 라이브러리 형태로 배포한다"
+        ],
+        "domainId": "dom-yeogi-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-a46829b60ed30762"
+        ]
+      },
+      {
+        "id": "sg-tailwind-prefix",
+        "title": "Tailwind prefix 안전 병합 유틸리티 만들기",
+        "body": "Tailwind에 커스텀 prefix를 붙였을 때 tailwind-merge가 클래스 그룹을 인식하지 못해 className 오버라이드가 조용히 무시되는 문제를 재현하고, 문자열 후처리 대신 twMergeConfig의 classGroups·conflictingClassGroups에 직접 등록하는 방식으로 해결하는 npm 유틸리티를 만든다.",
+        "steps": [
+          "prefix가 적용된 상태에서 tailwind-merge가 클래스 그룹 충돌을 인식하지 못하는 상황을 재현하는 테스트 케이스를 작성한다",
+          "twMergeConfig의 classGroups·conflictingClassGroups에 prefix 클래스를 직접 등록하는 설정 생성 함수를 구현한다",
+          "기존 문자열 후처리 방식과 새 방식의 오버라이드 결과를 비교하는 스냅샷 테스트를 추가한다"
+        ],
+        "domainId": "dom-yeogi-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-aed1c00bbaa9251f",
+          "ev-aed1c00bbaa9251f"
+        ]
+      },
+      {
+        "id": "sg-figma-code-connect-agent-docs",
+        "title": "Figma Code Connect + Agent Docs로 디자인 시스템 생성 정확도 높이기",
+        "body": "Figma MCP만으로는 에이전트가 복잡한 디자인 시스템 컴포넌트를 잘못 조합하거나 pending/committed 상태 분리를 틀리는 문제를, Code Connect로 Figma 속성과 코드 props를 매핑하고 사용 규칙·조합 패턴·주의사항을 담은 Agent Docs를 제공해 해결하는 구조를 우리 팀 디자인 시스템에 직접 적용해본다.",
+        "steps": [
+          "자주 오조합되는 디자인 시스템 컴포넌트 2~3개를 골라 Code Connect로 Figma 속성과 코드 props 매핑을 작성한다",
+          "컴포넌트별 사용 규칙·조합 패턴·주의사항을 정리한 Agent Docs 마크다운을 작성해 에이전트에 제공한다",
+          "Agent Docs 적용 전후로 동일 프롬프트를 3회 반복 실행해 생성 결과의 정확성과 일관성을 비교한다"
+        ],
+        "domainId": "dom-yeogi-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-75ef8c9e1991dc55",
+          "ev-75ef8c9e1991dc55"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-react-vue",
+        "from": "React/Vue 양쪽에 같은 디자인 시스템 컴포넌트를 만들어봤다면",
+        "to": "컴포넌트는 React 단일 축, Vue는 파운데이션만 소비하는 구조로 재정의해보기",
+        "body": "Headless core + React/Vue adapter로 컴포넌트까지 동일 수준 지원하려다 변경 1건이 코어·양쪽 adapter·검증으로 번지는 동기화 비용이 커진 사례를 참고해, 컴포넌트는 React 단일 운영축으로 두고 Vue는 토큰·타이포·시멘틱 컬러·아이콘 등 파운데이션만 소비하도록 지원 범위를 레이어별로 나누는 구조를 직접 정리하고 토큰 동기화 스크립트를 만들어본다.",
+        "steps": [
+          "현재 React/Vue 양쪽에 동일 수준으로 구현된 컴포넌트 목록을 정리하고 유지보수 비용이 큰 컴포넌트를 식별한다",
+          "컴포넌트 구현은 React로 단일화하고 Vue 쪽은 토큰·타이포·시멘틱 컬러·아이콘 파운데이션만 소비하도록 레이어를 재정의한다",
+          "디자인 토큰 변경 시 React·Vue 양쪽에 자동 반영되는 토큰 동기화 스크립트를 작성한다"
+        ],
+        "domainId": "dom-yeogi-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-de62b204860515b9"
+        ]
+      },
+      {
+        "id": "sg-figma-mcp",
+        "from": "Figma MCP로 컴포넌트를 한 번 생성해봤다면",
+        "to": "Code Connect 매핑과 Agent Docs로 반복 실험해 일관성까지 확보하기",
+        "body": "Code Connect 매핑과 Agent Docs만으로 3회 반복 실험에서 정확성뿐 아니라 생성 결과의 일관성까지 확보한 사례를 참고해, 같은 컴포넌트 생성 프롬프트를 여러 번 반복 실행하며 결과 편차를 직접 측정하고 줄여본다.",
+        "steps": [
+          "동일한 컴포넌트 생성 프롬프트를 Agent Docs 적용 전 3회 이상 반복 실행해 결과 편차를 기록한다",
+          "편차가 컸던 조합 패턴·주의사항을 Agent Docs에 추가로 반영한다",
+          "Agent Docs 반영 후 동일 프롬프트를 다시 3회 반복 실행해 일관성이 개선됐는지 비교한다"
+        ],
+        "domainId": "dom-yeogi-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-75ef8c9e1991dc55"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-a46829b60ed30762",
+      "title": "항공 프론트엔드 구축기 1 10 웹 모바일웹 웹뷰를 코드 한 벌로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-1-10-웹-모바일웹-웹뷰를-코드-한-벌로-ca9bec34dddf"
+    },
+    {
+      "id": "ev-dde8182f2744e398",
+      "title": "항공 프론트엔드 구축기 2 10 vue2 디자인 시스템을 react로 옮기기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-2-10-vue2-디자인-시스템을-react로-옮기기-b16284a907e9"
+    },
+    {
+      "id": "ev-aed1c00bbaa9251f",
+      "title": "항공 프론트엔드 구축기 3 10 prefix를 붙이자 tailwind merge가 조용히 깨졌다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-3-10-prefix를-붙이자-tailwind-merge가-조용히-깨졌다-f5b250afc2a9"
+    },
+    {
+      "id": "ev-93781aaa0596834b",
+      "title": "항공 프론트엔드 구축기 4 10 앱이냐 와 좁냐 는 다른 질문이다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-4-10-앱이냐-와-좁냐-는-다른-질문이다-ee5cfa1a94ff"
+    },
+    {
+      "id": "ev-589747c561c08e4b",
+      "title": "항공 프론트엔드 구축기 5 10 뒤로가기가 가장 어려웠다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-5-10-뒤로가기가-가장-어려웠다-a8d8a5d75715"
+    },
+    {
+      "id": "ev-d63ddc5778bb5f4a",
+      "title": "항공 프론트엔드 구축기 6 10 컨테이너를 둘로 쪼개지 않았다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-6-10-컨테이너를-둘로-쪼개지-않았다-8e313630cdf6"
+    },
+    {
+      "id": "ev-aad6a2edf12f05cf",
+      "title": "항공 프론트엔드 구축기 7 10 창구를 하나만 두었습니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-7-10-창구를-하나만-두었습니다-7b924758ad42"
+    },
+    {
+      "id": "ev-45d98d0321dda514",
+      "title": "항공 프론트엔드 구축기 (8/10): 토큰이 세 군데서 온다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%ED%95%AD%EA%B3%B5-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-8-10-%ED%86%A0%ED%81%B0%EC%9D%B4-%EC%84%B8-%EA%B5%B0%EB%8D%B0%EC%84%9C-%EC%98%A8%EB%8B%A4-b74f5373be70?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-e0e47edffee87ff3",
+      "title": "항공 프론트엔드 구축기 (9/10): 쓰자고 해 놓고 안 썼습니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%ED%95%AD%EA%B3%B5-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-9-10-%EC%93%B0%EC%9E%90%EA%B3%A0-%ED%95%B4-%EB%86%93%EA%B3%A0-%EC%95%88-%EC%8D%BC%EC%8A%B5%EB%8B%88%EB%8B%A4-9cbddcc2d1b2?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-553eb6fe059a3b2a",
+      "title": "항공 프론트엔드 구축기 (10/10): 폴더 이름 앞의 기호 하나",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%ED%95%AD%EA%B3%B5-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-10-10-%ED%8F%B4%EB%8D%94-%EC%9D%B4%EB%A6%84-%EC%95%9E%EC%9D%98-%EA%B8%B0%ED%98%B8-%ED%95%98%EB%82%98-c74c85a0e3e0?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-9964d4ee82f2c620",
+      "title": "해외 숙소 리스트 성능 개선기 반쪽짜리 ssr에서 완벽한 인피니트 스크롤까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/해외-숙소-리스트-성능-개선기-반쪽짜리-ssr에서-완벽한-인피니트-스크롤까지-1ef7c7962dae"
+    },
+    {
+      "id": "ev-de62b204860515b9",
+      "title": "멀티 프레임워크 디자인 시스템 결국 운영 가능한 구조를 선택한 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/멀티-프레임워크-디자인-시스템-결국-운영-가능한-구조를-선택한-이유-de6cf9f8cbbc"
+    },
+    {
+      "id": "ev-2a460c8a1f106e47",
+      "title": "불안정한 테스트를 신뢰로 바꾸는 과정 playwright flaky test 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/불안정한-테스트를-신뢰로-바꾸는-과정-playwright-flaky-test-개선기-c2ed8be64f3d"
+    },
+    {
+      "id": "ev-5522897539bd173e",
+      "title": "테스트를 더 쓰기 전에 어디에 쓸지부터 동적 필터 atdd 실험기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/테스트를-더-쓰기-전에-어디에-쓸지부터-동적-필터-atdd-실험기-6ea3d1246464"
+    },
+    {
+      "id": "ev-ea19ae16f3d3b70e",
+      "title": "우리 팀 코드 스타일을 아는 ai 만들기 테스트코드 작성 gitlab mr 리뷰 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/우리-팀-코드-스타일을-아는-ai-만들기-테스트코드-작성-gitlab-mr-리뷰-만들기-07e573e7648e"
+    },
+    {
+      "id": "ev-75ef8c9e1991dc55",
+      "title": "에이전트가 디자인 시스템 컴포넌트를 제대로 쓰게 만드는 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/에이전트가-디자인-시스템-컴포넌트를-제대로-쓰게-만드는-방법-377bc743b86a"
+    },
+    {
+      "id": "ev-9cf2d7b3e8691009",
+      "title": "여기쏙 figma plugin 제작기 3 성능",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/여기쏙-figma-plugin-제작기-3-성능-5ecec226b80b"
+    }
+  ]
+}
