@@ -5,7 +5,7 @@
     100
   ],
   "threshold": 4,
-  "pairCount": 112,
+  "pairCount": 101,
   "companies": [
     {
       "slug": "oliveyoung",
@@ -86,11 +86,6 @@
           "evidenceCount": 31
         },
         {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 7
-        },
-        {
           "slug": "data-ai",
           "name": "데이터·AI",
           "evidenceCount": 104
@@ -109,11 +104,6 @@
           "slug": "backend",
           "name": "서버·백엔드",
           "evidenceCount": 5
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 6
         },
         {
           "slug": "data-ai",
@@ -267,14 +257,9 @@
       "name": "농심데이터시스템(NDS)",
       "mark": "N",
       "logoSrc": "/companies/nds.svg",
-      "evidenceCount": 11,
+      "evidenceCount": 7,
       "status": "published",
       "jobs": [
-        {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 8
-        },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
@@ -416,11 +401,6 @@
           "evidenceCount": 15
         },
         {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 10
-        },
-        {
           "slug": "data-ai",
           "name": "데이터·AI",
           "evidenceCount": 16
@@ -469,11 +449,6 @@
           "slug": "frontend",
           "name": "웹 프론트엔드",
           "evidenceCount": 24
-        },
-        {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 9
         },
         {
           "slug": "data-ai",
@@ -576,11 +551,6 @@
           "evidenceCount": 21
         },
         {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 10
-        },
-        {
           "slug": "data-ai",
           "name": "데이터·AI",
           "evidenceCount": 20
@@ -619,16 +589,6 @@
           "slug": "backend",
           "name": "서버·백엔드",
           "evidenceCount": 16
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 11
-        },
-        {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 6
         },
         {
           "slug": "data-ai",
@@ -756,11 +716,6 @@
           "evidenceCount": 28
         },
         {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 7
-        },
-        {
           "slug": "data-ai",
           "name": "데이터·AI",
           "evidenceCount": 39
@@ -784,11 +739,6 @@
           "slug": "frontend",
           "name": "웹 프론트엔드",
           "evidenceCount": 14
-        },
-        {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 9
         },
         {
           "slug": "data-ai",
@@ -854,11 +804,6 @@
           "slug": "backend",
           "name": "서버·백엔드",
           "evidenceCount": 26
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 6
         },
         {
           "slug": "mobile",
