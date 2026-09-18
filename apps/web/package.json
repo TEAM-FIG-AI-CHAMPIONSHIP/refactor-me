@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "bench:evidence": "vitest run src/lib/evidence-benchmark/benchmark.test.ts --disable-console-intercept",
     "analysis:export": "vitest run --config vitest.scripts.config.ts src/lib/repository-analysis/manual/export.script.ts --disable-console-intercept",
-    "analysis:import": "vitest run --config vitest.scripts.config.ts src/lib/repository-analysis/manual/import.script.ts --disable-console-intercept"
+    "analysis:import": "vitest run --config vitest.scripts.config.ts src/lib/repository-analysis/manual/import.script.ts --disable-console-intercept",
+    "analysis:variance": "vitest run --config vitest.scripts.config.ts src/lib/repository-analysis/manual/variance.script.ts --disable-console-intercept"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.126.0",

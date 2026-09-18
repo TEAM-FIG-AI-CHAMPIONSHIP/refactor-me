@@ -54,6 +54,21 @@ export type ComboReport = {
   files: FileOutcome[];
   /** 보낸 파일 중 한 번도 인용되지 않은 비율. */
   uncitedRatio: number;
+  /**
+   * 정답지 요구사항이 두 단계를 어떻게 통과했는지.
+   *
+   * 셋을 같이 봐야 원인이 갈립니다. `sent` 가 `total` 보다 한참 작으면 선별기
+   * 문제이고, `cited` 가 `sent` 보다 한참 작으면 보낸 형태나 프롬프트 문제입니다.
+   * 손으로 세면 회차마다 세는 방식이 달라지므로 여기서 한 번만 셉니다.
+   */
+  requirements: {
+    /** 이 저장소의 요구사항 수. */
+    total: number;
+    /** 그중 예산 안에 들어와 실제로 보내진 것. */
+    sent: number;
+    /** 그중 모델이 실제로 인용한 것. */
+    cited: number;
+  };
 };
 
 export type KindRollup = {
@@ -77,6 +92,8 @@ export type ImportReport = {
     kept: number;
     rejected: number;
     downgraded: number;
+    /** 조합별 `requirements` 를 합친 것. 회차 기록의 "판정 재현율" 이 이 값입니다. */
+    requirements: { total: number; sent: number; cited: number };
   };
 };
 
@@ -88,12 +105,32 @@ function classify(path: string, label: SampleLabels | undefined): CitationClass 
   return label.alsoFine?.includes(path) ? "alsoFine" : "unlisted";
 }
 
+/**
+ * 요구사항 묶음(`anyOf`) 하나를 한 건으로 셉니다 — 그 묶음의 파일 중 하나만
+ * 있으면 충족입니다. `evidence-benchmark` 가 선별 재현율을 세는 방식과 같습니다.
+ */
+function countRequirements(
+  label: SampleLabels | undefined,
+  sent: ReadonlySet<string>,
+  cited: ReadonlySet<string>,
+): ComboReport["requirements"] {
+  const groups = label?.requirements ?? [];
+  return {
+    total: groups.length,
+    sent: groups.filter((group) => group.anyOf.some((path) => sent.has(path)))
+      .length,
+    cited: groups.filter((group) => group.anyOf.some((path) => cited.has(path)))
+      .length,
+  };
+}
+
 function reviewOne(
   entry: ManualPromptEntry,
   outputDir: string,
   labels: Record<string, SampleLabels>,
 ): ComboReport {
   const label = labels[entry.slug];
+  const sentPaths = new Set(entry.files.map((file) => file.path));
   const base = {
     key: entry.key,
     slug: entry.slug,
@@ -113,9 +150,18 @@ function reviewOne(
       labelClass: classify(file.path, label),
     }));
 
+  const noCitations = () =>
+    countRequirements(label, sentPaths, new Set<string>());
+
   const responsePath = join(outputDir, entry.expectedResponseFile);
   if (!existsSync(responsePath)) {
-    return { ...base, answered: false, files: emptyFiles(), uncitedRatio: 1 };
+    return {
+      ...base,
+      answered: false,
+      files: emptyFiles(),
+      uncitedRatio: 1,
+      requirements: noCitations(),
+    };
   }
 
   let raw: unknown;
@@ -128,6 +174,7 @@ function reviewOne(
       parseError: error instanceof Error ? error.message : String(error),
       files: emptyFiles(),
       uncitedRatio: 1,
+      requirements: noCitations(),
     };
   }
 
@@ -165,6 +212,7 @@ function reviewOne(
     downgraded: review.downgraded,
     files,
     uncitedRatio: files.length === 0 ? 1 : uncited / files.length,
+    requirements: countRequirements(label, sentPaths, new Set(citations.keys())),
   };
 }
 
@@ -221,6 +269,11 @@ export function importManualResponses(
       kept: combos.reduce((sum, combo) => sum + combo.keptCount, 0),
       rejected: combos.reduce((sum, combo) => sum + combo.rejected.length, 0),
       downgraded: combos.reduce((sum, combo) => sum + combo.downgraded.length, 0),
+      requirements: {
+        total: combos.reduce((sum, combo) => sum + combo.requirements.total, 0),
+        sent: combos.reduce((sum, combo) => sum + combo.requirements.sent, 0),
+        cited: combos.reduce((sum, combo) => sum + combo.requirements.cited, 0),
+      },
     },
   };
 }

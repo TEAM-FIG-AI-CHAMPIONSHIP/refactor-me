@@ -195,6 +195,47 @@ describe("importManualResponses", () => {
     expect(classes["board/asgi.py"]).toBe("unlisted");
   });
 
+  it("요구사항을 전체·보냄·인용 셋으로 나눠 센다", () => {
+    // 셋을 같이 봐야 원인이 갈립니다. django-board 의 요구사항 넷 중
+    // views.py 와 board/urls.py 둘만 보내고, 그중 하나만 인용합니다.
+    const dir = mkdtempSync(join(tmpdir(), "manual-import-"));
+    writeResponse(dir, {
+      candidates: [
+        {
+          experienceId: "http-contract",
+          statement: "라우팅을 짜 봤다",
+          evidenceLevel: "strong_signal",
+          evidence: [
+            { path: "board/urls.py", startLine: 1, endLine: 30, summary: "url" },
+          ],
+          confirmationQuestion: "직접 만드셨나요?",
+        },
+      ],
+    });
+
+    const report = importManualResponses(manifestWith(files, selectable), dir);
+
+    expect(report.combos[0].requirements).toEqual({
+      total: 4,
+      sent: 2,
+      cited: 1,
+    });
+    expect(report.totals.requirements).toEqual({ total: 4, sent: 2, cited: 1 });
+  });
+
+  it("응답이 없어도 보낸 요구사항 수는 센다", () => {
+    // 선별기는 응답과 무관하게 이미 일을 끝냈습니다. 붙여넣기가 안 끝났다고
+    // 선별 성적까지 0 으로 보이면 안 됩니다.
+    const dir = mkdtempSync(join(tmpdir(), "manual-import-"));
+    const report = importManualResponses(manifestWith(files, selectable), dir);
+
+    expect(report.combos[0].requirements).toEqual({
+      total: 4,
+      sent: 2,
+      cited: 0,
+    });
+  });
+
   it("깨진 JSON 은 조합 하나만 실패로 두고 나머지를 막지 않는다", () => {
     const dir = mkdtempSync(join(tmpdir(), "manual-import-"));
     mkdirSync(join(dir, "responses"), { recursive: true });
