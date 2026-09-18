@@ -169,6 +169,8 @@ export type ExperienceCatalog = {
    */
   version: number;
   groups: ExperienceGroup[];
+  /** 배열 순서가 화면 순서이자 깊이 순서입니다. */
+  levels: ExperienceLevel[];
 };
 
 export type ExperienceGroup = {
@@ -186,11 +188,19 @@ export type ExperienceItem = {
   description?: string;
 };
 
+export type ExperienceLevel = {
+  id: string;
+  step: string;
+  title: string;
+  description: string;
+};
+
 /** 사용자가 고른 값. 브라우저에만 저장하고 서버에 보관하지 않습니다. */
 export type ExperienceInput = {
   catalogVersion: number;
   /** 최소 개수를 강제하지 않으므로 빈 배열일 수 있습니다. */
   itemIds: string[];
+  levelId: string;
   /** GitHub 사용자명/저장소. 최대 3개. */
   repos?: string[];
 };

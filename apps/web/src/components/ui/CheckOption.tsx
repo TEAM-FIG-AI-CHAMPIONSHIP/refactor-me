@@ -70,3 +70,47 @@ export function CheckboxCard({
 
 /** 디자인 시스템 갤러리와 기존 import를 위한 별칭. */
 export const CheckOption = CheckboxCard;
+
+/**
+ * 진행 수준 단일 선택 카드. 한 그룹에서 하나만 고릅니다.
+ */
+export function RadioCard({
+  step,
+  title,
+  description,
+  selected,
+  onSelect,
+}: {
+  step?: string;
+  title: string;
+  description: string;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onSelect}
+      className={cardStyle("action", {
+        selected,
+        className:
+          "flex h-full cursor-pointer flex-col gap-1.5 p-[18px] text-left",
+      })}
+    >
+      {step ? (
+        <span
+          className={cn(
+            "font-mono text-meta",
+            selected ? "text-accent" : "text-ink-muted",
+          )}
+        >
+          {step}
+        </span>
+      ) : null}
+      <span className="text-body font-semibold text-ink">{title}</span>
+      <span className="text-caption text-ink-soft">{description}</span>
+    </button>
+  );
+}
