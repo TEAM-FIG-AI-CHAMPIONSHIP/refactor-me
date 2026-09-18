@@ -318,6 +318,33 @@ def test_below_min_new_suggestions_rejected() -> None:
         validate_analysis(analysis, _experience_catalog())
 
 
+def test_above_max_new_suggestions_rejected() -> None:
+    """상한을 둔 이유는 카드가 2열 격자라 일곱 장부터는 끝까지 안 읽히기 때문이다."""
+    analysis = _valid_analysis()
+    analysis["suggestions"]["new"] = [_new_suggestion(f"sg-{i}") for i in range(7)]
+    with pytest.raises(
+        AnalysisValidationError, match=r"suggestions\.new has 7.*above the maximum"
+    ):
+        validate_analysis(analysis, _experience_catalog())
+
+
+def test_above_max_deepen_suggestions_rejected() -> None:
+    analysis = _valid_analysis()
+    analysis["suggestions"]["deepen"] = [_deepen_suggestion(f"sg-d{i}") for i in range(7)]
+    with pytest.raises(
+        AnalysisValidationError, match=r"suggestions\.deepen has 7.*above the maximum"
+    ):
+        validate_analysis(analysis, _experience_catalog())
+
+
+def test_counts_at_upper_bound_accepted() -> None:
+    """경계값은 통과해야 한다 — 신규 6, 심화 6. (하한 2·3은 _valid_analysis 가 덮는다.)"""
+    analysis = _valid_analysis()
+    analysis["suggestions"]["new"] = [_new_suggestion(f"sg-{i}") for i in range(6)]
+    analysis["suggestions"]["deepen"] = [_deepen_suggestion(f"sg-d{i}") for i in range(6)]
+    validate_analysis(analysis, _experience_catalog())
+
+
 def test_below_min_deepen_suggestions_rejected() -> None:
     analysis = _valid_analysis()
     analysis["suggestions"]["deepen"] = analysis["suggestions"]["deepen"][:2]  # 2개, 하한 3 미달
