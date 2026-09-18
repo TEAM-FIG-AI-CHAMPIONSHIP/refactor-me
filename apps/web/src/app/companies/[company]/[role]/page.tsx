@@ -138,7 +138,6 @@ export default async function CompanyResultPage({ params }: Props) {
   if (!analysis) notFound();
 
   const catalog = getExperienceCatalog();
-  const returnTo = routes.companyResult(company, role);
 
   /* 선언에는 있지만 아직 내용이 없는 조합입니다. 전에는 빈 껍데기 JSON 이
      제목만 띄운 빈 화면을 그렸습니다 — 고장인지 준비 중인지 구분이 안 됐죠.
@@ -219,7 +218,12 @@ export default async function CompanyResultPage({ params }: Props) {
             </section>
           )}
 
-          <ExperiencePanel catalog={catalog} role={role} returnTo={returnTo} />
+          <ExperiencePanel
+            catalog={catalog}
+            role={role}
+            experienceHref={routes.companyExperience(company, role)}
+            meHref={routes.companyResultForMe(company, role)}
+          />
 
           {analysis.suggestions.new.length > 0 && (
             <section className="flex flex-col gap-4">
@@ -230,7 +234,6 @@ export default async function CompanyResultPage({ params }: Props) {
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
                 domainLabels={domainLabels}
-                catalogVersion={catalog.version}
               />
             </section>
           )}

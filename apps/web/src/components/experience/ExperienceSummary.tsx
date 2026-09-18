@@ -33,13 +33,10 @@ import { Chip } from "@/components/ui/Chip";
 export function ExperienceSummary({
   done,
   editHref,
-  onEdit,
   caption,
 }: {
   done: AlreadyDone[];
   editHref: string;
-  /** 고치러 가기 전에 돌아올 곳을 기억해 둘 때 씁니다. */
-  onEdit?: () => void;
   /** 이 화면에서 이 값이 무엇에 쓰이는지 한 줄. 없으면 생략합니다. */
   caption?: string;
 }) {
@@ -57,7 +54,6 @@ export function ExperienceSummary({
           <ButtonLink
             variant="ghost"
             href={editHref}
-            onClick={onEdit}
             className="px-3 py-2 text-caption"
           >
             고치기
