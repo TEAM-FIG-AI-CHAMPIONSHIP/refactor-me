@@ -1,0 +1,293 @@
+{
+  "company": {
+    "slug": "com2us",
+    "name": "컴투스"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-com2us-01",
+      "label": "게임 데이터 애널리틱스 플랫폼(Hive 애널리틱스)",
+      "counts": {
+        "blog": 13
+      },
+      "evidenceIds": [
+        "ev-02f656b3b195c65c",
+        "ev-a248a02b2d6edb36",
+        "ev-0352ad82088fc74b",
+        "ev-dc7805003df88d7f",
+        "ev-4e09807a4a6b1e5e",
+        "ev-036415c61ef55976",
+        "ev-59d757d7ca8deafa",
+        "ev-33f762a7b6fa5325",
+        "ev-e02e9e3269c5dc5b",
+        "ev-d1d03db512975d07",
+        "ev-fd5b6e8bdb688fa0",
+        "ev-f71d3d99d159d7a4",
+        "ev-8587fd2dd3d4b262"
+      ]
+    },
+    {
+      "id": "dom-com2us-02",
+      "label": "백엔드 인프라·시스템 엔지니어링",
+      "counts": {
+        "blog": 7
+      },
+      "evidenceIds": [
+        "ev-b4a93d7c6d88747f",
+        "ev-9878fe2fa32e4bb5",
+        "ev-9262c468219ec336",
+        "ev-942444a9289494c7",
+        "ev-43f935f515169ac2",
+        "ev-06b74089b194441c",
+        "ev-679ba343145c495d"
+      ]
+    },
+    {
+      "id": "dom-com2us-03",
+      "label": "행사·커뮤니티 소개성 콘텐츠",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-48d7330d63131f03",
+        "ev-047dee9d38ee3c12",
+        "ev-4c112eb025b13710",
+        "ev-22b2ddb98f8d3d70"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-bigquery-sql",
+        "title": "자연어 분석 요청을 BigQuery SQL로 변환하는 쿼리 생성 백엔드",
+        "body": "컴투스 Hive 애널리틱스 신규 버전처럼, 사용자가 이벤트·차원·집계 방식을 선택하면 이를 공통 중간 표현으로 정규화한 뒤 차트·퍼널·리텐션 등 분석 유형별 SQL 생성기로 분기하는 백엔드 API를 새로 만든다. 메타데이터에 등록된 필드만 조합에 허용하는 화이트리스트 검증과 실행 SQL 로깅을 함께 넣어, 자신만의 분석 도메인(예: 커머스 주문 로그)에 적용해본다.",
+        "steps": [
+          "이벤트·차원·집계 방식 선택 요청을 받아 공통 중간 표현(intermediate representation)으로 정규화하는 모듈을 구현한다.",
+          "차트용, 퍼널용, 리텐션용으로 SQL 생성기를 분리해 각각 구현한다.",
+          "메타데이터에 등록된 필드만 쿼리 조합에 쓰도록 화이트리스트 검증 로직을 추가한다.",
+          "요청 조건과 생성된 SQL을 함께 로그로 남겨 실행 이력을 추적할 수 있게 만든다."
+        ],
+        "domainId": "dom-com2us-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-fd5b6e8bdb688fa0"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-event-name",
+        "from": "이벤트를 event_name과 속성 조합으로 자유롭게 보내는 수집 스펙만 설계해봤다면",
+        "to": "Hive SDK→Fluentd→Pub/Sub→Dataflow→BigQuery로 이어지는 ELT 파이프라인 전체를 직접 구축하고 MMP 이벤트까지 통합해본다",
+        "body": "SQL·사전 로그 정의 의존성을 줄인 Hive 애널리틱스 신규 버전 구축기를 참고해, 이벤트를 원본 그대로 먼저 적재하고 스키마 변환은 적재 이후에 처리하는 ELT 구조를 재현한다. 나아가 SDK부터 BigQuery까지 이어지는 실제 파이프라인 구성 요소를 하나씩 붙여본다.",
+        "steps": [
+          "이벤트 이름과 속성 조합으로 자유롭게 전송 가능한 클라이언트 SDK 또는 mock 이벤트 생성기를 만든다.",
+          "Fluentd로 이벤트를 수집하고 Pub/Sub으로 전달하는 구간을 구성한다.",
+          "Dataflow로 스트림을 처리해 BigQuery에 적재하는 배치/스트림 잡을 작성한다.",
+          "MMP(마케팅 성과 측정) 형태의 외부 이벤트를 같은 파이프라인에 통합해본다."
+        ],
+        "domainId": "dom-com2us-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f71d3d99d159d7a4"
+        ]
+      },
+      {
+        "id": "sg-cte-sql",
+        "from": "퍼널 단계를 CTE로 연결하는 SQL 하나 정도는 짜봤다면",
+        "to": "메타데이터 검증과 스캔 최적화, 실행 SQL 추적까지 포함한 안전한 쿼리 생성기 수준으로 확장해본다",
+        "body": "Hive 애널리틱스 신규 버전이 분석 요청을 BigQuery SQL로 바꾸며 적용한 메타데이터 검증·스캔 최적화·실행 SQL 추적 장치를 직접 구현해, 단순히 동작하는 쿼리를 넘어 운영 가능한 수준의 쿼리 생성기를 만들어본다.",
+        "steps": [
+          "생성된 SQL이 메타데이터에 등록된 필드·테이블만 참조하는지 검증하는 단계를 추가한다.",
+          "파티션·클러스터링 컬럼을 조건에 반영해 스캔 범위를 줄이는 최적화를 적용한다.",
+          "요청별로 생성된 SQL과 실행 결과를 로그로 남겨 나중에 추적 가능하게 만든다."
+        ],
+        "domainId": "dom-com2us-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-fd5b6e8bdb688fa0"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-02f656b3b195c65c",
+      "title": "게임 지표의 구성 비중을 원하는 기준으로 살펴보기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/pie-chart-composition-ratio/"
+    },
+    {
+      "id": "ev-a248a02b2d6edb36",
+      "title": "게임 출시 이후의 데이터부터 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/post-launch-time-settings/"
+    },
+    {
+      "id": "ev-0352ad82088fc74b",
+      "title": "서로 다른 통화로 발생한 매출 한눈에 보기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/game-revenue-currency-standard/"
+    },
+    {
+      "id": "ev-dc7805003df88d7f",
+      "title": "게임 지표의 변화, 과거와 비교하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/chart-period-comparison/"
+    },
+    {
+      "id": "ev-4e09807a4a6b1e5e",
+      "title": "테스트 데이터를 걷어내고 실제 서비스 성과 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/metric-filter-management/"
+    },
+    {
+      "id": "ev-036415c61ef55976",
+      "title": "콘텐츠 시작부터 완료까지 이용자 흐름 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/content-flow-analysis/"
+    },
+    {
+      "id": "ev-59d757d7ca8deafa",
+      "title": "진짜 유저의 데이터만 깨끗하게 골라내어 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/internal-user-exclusion/"
+    },
+    {
+      "id": "ev-33f762a7b6fa5325",
+      "title": "데이터 분석의 출발점, 조직의 지표 기준 통일하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/common-metric-standard/"
+    },
+    {
+      "id": "ev-e02e9e3269c5dc5b",
+      "title": "주요 차원별 마케팅 성과 차이 확인하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/marketing-performance-by-dimension/"
+    },
+    {
+      "id": "ev-d1d03db512975d07",
+      "title": "이동 중에도 게임 운영 현황 확인하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/mobile-operations-check/"
+    },
+    {
+      "id": "ev-fd5b6e8bdb688fa0",
+      "title": "분석 요청을 SQL로 바꾸는 법: Hive 애널리틱스 신규 버전 구축기 2편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/hive-analytics-new-version-part2/"
+    },
+    {
+      "id": "ev-f71d3d99d159d7a4",
+      "title": "SQL도, 로그 정의도 없이: Hive 애널리틱스 신규 버전 구축기 1편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/hive-analytics-new-version-part1/"
+    },
+    {
+      "id": "ev-8587fd2dd3d4b262",
+      "title": "웹 상점은 혼자 크지 않는다: 커뮤니티·PG 결제가 완성하는 게임 매출 구조",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/game-web-shop-community-pg-payment-hive-strategy/"
+    },
+    {
+      "id": "ev-b4a93d7c6d88747f",
+      "title": "Tech Cilium, Under the Hood #1: eBPF로 들여다보는 Kubernetes 네트워크의 동작 원리 주의) 이 글은 eBPF 자체의 동작 원리나 쿠버네티스 자체의 동작 원리를 설명하는 글이 아니다. Cilium은 쿠버네티스를 위한 eBPF 기반 네트워킹·보안·가시성(Observability) 플랫폼이다. 쿠버네티스에 배포된 파드는 저마다 IP를 가진 채로 죽고 다시 뜨기를 반복한다. 그때마다 IP가 바뀌고, 배포 한 번에 수십 개의 IP가 사라지고 새로 생기기 때문에 전통적인 제어 규칙인 IPTables는 그때마다 재작성이 필요하다. 이는 성능 저하로 […] Cilium eBPF tuuna 기술이야기 클라우드네이티브",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/cilium-ebpf-under-the-hood-part1/"
+    },
+    {
+      "id": "ev-9878fe2fa32e4bb5",
+      "title": "Tech 모니터링 시스템 안정성을 높인 InnoDB Cluster 기반 DB 고가용성 구축 사례 서비스 운영에서 모니터링은 단순한 보조 시스템이 아니다. 24시간 운영되는 서비스의 상태를 가장 먼저 확인하고 이상 징후를 알려주는 핵심 운영 시스템이다. 서버 리소스와 애플리케이션 상태, DB 상태, 로그, 알람 등 다양한 운영 데이터는 모니터링 시스템을 통해 수집·집계된다. 운영자는 이를 바탕으로 이상 징후를 사전에 파악하고, 문제가 발생하면 신속하게 대응한다. 또한 장애 이후에는 축적된 지표와 로그, 알람 이력을 […] GroupReplication InnoDBCluster MySQLHA tech 기술이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/monitoring-db-innodb-cluster-high-availability/"
+    },
+    {
+      "id": "ev-9262c468219ec336",
+      "title": "Tech Under the Hood: Linux Epoll — 리눅스 커널 소스코드로 살펴보는 epoll의 내부 동작 개론 클라이언트의 요청을 처리하는 서버를 구축할 때는 일반적으로 TCP, UDP 프로토콜을 기반으로 통신을 처리한다. 이때 모든 네트워크 통신은 기본적으로 소켓(Socket)이라는 단위를 통해 관리된다. 아키텍처 관점에서 보면 하나의 프로세스 또는 스레드가 하나 이상의 소켓을 동시에 처리할 수 있다. 하지만 여러 소켓을 효율적으로 처리하려면 I/O Multiplexing(입출력 다중화) 메커니즘이 필요하다. 이를 통해 단일 스레드 또는 프로세스가 여러 I/O […] Epoll Linux tuuna 기술이야기 커널분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/linux-epoll-kernel-internals-epoll-create-ctl-wait/"
+    },
+    {
+      "id": "ev-942444a9289494c7",
+      "title": "Tech WebRTC TURN/STUN 서버 구축기: COTURN으로 연결 성공률 높이기 1. 안녕하세요! COTURN입니다. (그런데 누구신지?) WebRTC에서 “연결이 왜 안 되지?”라는 문제를 파고들면 결국 ICE(Interactive Connectivity Establishment) 과정과 마주하게 된다. ICE는 두 단말이 서로 통신 가능한 경로 후보(candidate)를 수집하고, 그중 최적의 경로를 선택하여 연결하는 절차다. COTURN은 ICE 과정에서 필요한 STUN/TURN 서버 역할을 수행하는 대표적인 오픈소스 구현체다. P2P가 가능한 환경에서는 연결을 빠르고 간편하게 만들고, P2P가 불가능한 환경에서는 […] Coturn tech WebRTC 기술이야기 네트워크 리모트플레이",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/webrtc-coturn-turn-stun-server-setup-guide/"
+    },
+    {
+      "id": "ev-43f935f515169ac2",
+      "title": "Tech 컨테이너 환경에서의 eBPF/XDP 로드밸런서 Deep Dive 클라이언트의 요청을 여러 개의 멀티 인스턴스 형태 서버에 로드밸런싱하려면, 앞단에서 패킷을 받아 포워딩해주는 로드밸런서 서버가 필요하다. 하지만 일반적인 로드밸런서는 애플리케이션 단까지 패킷을 수신하고 다시 전송하기까지 비용이 크다. NIC에서 수신된 패킷을 기반으로 커널 내에서 SKB를 만들고, 만들어진 SKB는 리눅스 커널 네트워크 스택을 통과한다. 이후 유저 영역의 소켓 버퍼로 메모리를 복사해야 하는데, 이 과정에는 컨텍스트 전환이 포함돼 […] eBPF tech tuuna XDP 기술이야기 로드밸런서",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/ebpf-xdp-deep-dive/"
+    },
+    {
+      "id": "ev-06b74089b194441c",
+      "title": "Tech IDC 기반 게임 백엔드 플랫폼의 클라우드 전환 여정: 인프라 기획자의 고민과 성공 전략 게임 인프라의 새로운 지평, 클라우드 전환의 시작 오늘날 게임 산업은 전례 없는 속도로 변화하고 있으며, 사용자 경험과 서비스 안정성을 좌우하는 백엔드 인프라의 중요성은 그 어느 때보다 커졌다. 전 세계 수억 명의 동시 접속자를 수용하고, 대규모 트래픽 변동에 유연하게 대응하며, 글로벌 서비스 확장과 신기술 도입 요구에 발맞춰야 하는 게임 인프라는 기존 모델에 새로운 도전을 던지고 있다. […] IDC tech 기술이야기 클라우드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/cloud/"
+    },
+    {
+      "id": "ev-679ba343145c495d",
+      "title": "Tech PHP 개발자를 위한 Zend Memory Manager 심화 분석 이 글은 PHP 내부의 메모리 할당/관리 방식을 담당하는 Zend Memory Manager(ZMM)를 다룬다. opcache, Zend VM, GC 전반은 범위를 벗어나며, 특히 emalloc/efree 중심의 ZMM 경로를 소스 코드 레벨에서 확인하고, GDB로 실제 동작을 검증한다. 주의 및 준비 위 명령어의 결과가 php-8.4.10으로 나오면 성공이다. 위 과정에서 필요한 의존성 패키지는 실습자의 환경에 맞게 추가 설치가 필요하다. 기본 정보: Heap, […] GDB디버깅 PHP tuuna ZendMemoryManager 기술이야기 확장모듈개발",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/php-zend-memory-manager-deep-dive/"
+    },
+    {
+      "id": "ev-48d7330d63131f03",
+      "title": "Tech 비개발자 디자이너가 AI로 사내 업무 툴을 만들기까지. SD Archive 개발기 AI MeetUP이 만든 첫 번째 도전 나는 코딩의 ‘코’ 자도 모르는 비개발자 디자이너다. 하지만 바이브 코딩이 새로운 개발 방식으로 자리 잡고, AI 활용 능력이 점점 중요해지고 있다는 것은 실감하고 있다. 그래서 AI를 배울 수 있는 팀 스터디와 AI ART CAMP 등에 꾸준히 참여했고, 이번에는 조직문화팀이 주최한 AI MeetUP에도 참가하게 됐다. AI MeetUP에서는 마스터인 조지훈 차석님의 […] AIMeetUp SDArchive tech 기술이야기 바이브코딩",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/sd-archive-ai-tool/"
+    },
+    {
+      "id": "ev-047dee9d38ee3c12",
+      "title": "Tech AI 디자인의 현재와 미래를 엿보다: IMAGINE 2026 참관기 데이터야놀자가 주최하고 AI 디자이너 김진영 작가가 기획한 <IMAGINE 2026 with Dnol>은 AI 디자인과 아트의 최전선에서 활동하는 12명의 크리에이터가 한자리에 모인 뜻깊은 자리였다. 각 연사는 자신의 프로젝트 경험을 바탕으로 AI를 어떻게 해석하고 실제 실무에 활용하고 있는지 생생한 인사이트를 공유했다. 현재 팀 내 AI 스터디에 참여하며, 단순한 툴 사용법을 넘어 AI와 디자인 전반에 대한 지식을 쌓고 실습 […] AI디자인 tech 기술이야기 디자인트렌드 생성형AI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/imagine-2026-ai-design-seminar-review/"
+    },
+    {
+      "id": "ev-4c112eb025b13710",
+      "title": "Tech 웹 보안의 기준을 세우다: OWASP가 알려주는 안전한 보안의 길 안전한 웹을 위한 선택이 아닌 필수 요즘 뉴스에서 사이버 공격 이야기가 하루가 멀다 하고 들려온다. 그만큼 우리에게 안전한 웹 서비스는 선택이 아닌 필수가 되었다. 이런 변화 속에서 전 세계의 보안 전문가와 개발자들이 함께 머리를 맞대고 ‘안전한 인터넷 세상’을 만들기 위해 힘을 모은 단체가 있다. 바로 ‘OWASP(Open Web Application Security Project)’이다. OWASP는 누구나 참여할 수 있는 […] OWASP tech 기술이야기 보안세미나",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/owasp-web-application-security-standard/"
+    },
+    {
+      "id": "ev-22b2ddb98f8d3d70",
+      "title": "Tech Tableau DataFest 2025, 컴투스가 제시한 게임 데이터 분석의 미래 지난 8월 27일, 서울 삼성동 그랜드 인터컨티넨탈 서울 파르나스에서 국내 최대 규모의 데이터 컨퍼런스 ‘Tableau DataFest 2025’가 개최됐다. ‘AI 시대, 가장 적합한 데이터 분석’을 주제로 열린 이번 행사에는 1천여 명의 데이터 및 산업 전문가들이 참석해 데이터 기반 혁신 사례를 공유하는 뜻깊은 자리가 마련됐다. 컴투스 데이터전략기획팀은 이번 세션을 통해 AI 시대 데이터 분석 혁신 방향과 유저 […] AI데이터분석 DataFest2025 Tableau 기술이야기 데이터전략기획팀",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/com2us-tableau-datafest-2025/"
+    }
+  ]
+}
