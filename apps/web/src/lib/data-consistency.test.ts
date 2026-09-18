@@ -79,19 +79,32 @@ describe("선언과 디스크", () => {
 });
 
 describe("내용이 없는 조합", () => {
-  it("파일이 없어도 회사·직무 이름은 index.json 에서 채워진다", () => {
-    const index = getCompanyIndex();
-    const company = index.companies.find((c) => c.slug === "kakao");
-    const job = company?.jobs?.[0];
-    expect(job).toBeDefined();
+  /**
+   * 어느 조합이 비어 있는지는 게시가 진행될수록 달라집니다. 전에는 예시로
+   * `kakao` 를 이름으로 박아뒀는데, 그 회사가 실제로 게시되자 파일이 생겨
+   * "비어 있어야 한다"가 깨졌습니다 — 코드가 아니라 예시가 졸업한 것입니다.
+   * 그래서 지금은 디스크를 보고 아직 파일이 없는 조합을 그때그때 고릅니다.
+   */
+  const onDisk = new Set(analysisFiles().map(key));
+  const pending = listCombinations().find((c) => !onDisk.has(key(c)));
 
-    const analysis = getAnalysis("kakao", job!.slug);
-    expect(analysis).not.toBeNull();
-    expect(analysis!.company.name).toBe(company!.name);
-    expect(analysis!.job.name).toBe(job!.name);
-    expect(analysis!.domains).toEqual([]);
-    expect(analysis!.suggestions.new).toEqual([]);
-    expect(analysis!.suggestions.deepen).toEqual([]);
-    expect(analysis!.evidence).toEqual([]);
-  });
+  // 전부 게시되면 검사할 대상이 없습니다. 통과한 척하지 않고 건너뜁니다.
+  it.skipIf(!pending)(
+    "파일이 없어도 회사·직무 이름은 index.json 에서 채워진다",
+    () => {
+      const index = getCompanyIndex();
+      const company = index.companies.find((c) => c.slug === pending!.company);
+      const job = company?.jobs?.find((j) => j.slug === pending!.job);
+      expect(job).toBeDefined();
+
+      const analysis = getAnalysis(pending!.company, pending!.job);
+      expect(analysis).not.toBeNull();
+      expect(analysis!.company.name).toBe(company!.name);
+      expect(analysis!.job.name).toBe(job!.name);
+      expect(analysis!.domains).toEqual([]);
+      expect(analysis!.suggestions.new).toEqual([]);
+      expect(analysis!.suggestions.deepen).toEqual([]);
+      expect(analysis!.evidence).toEqual([]);
+    },
+  );
 });

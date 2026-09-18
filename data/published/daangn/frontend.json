@@ -1,0 +1,198 @@
+{
+  "company": {
+    "slug": "daangn",
+    "name": "당근마켓 / 당근"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-daangn-01",
+      "label": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-ce03502e6754a9c3",
+        "ev-905ea0bb68b92abf",
+        "ev-6891e53d7432d54d"
+      ]
+    },
+    {
+      "id": "dom-daangn-02",
+      "label": "서비스 확장에 따른 내부 플랫폼화와 경계 설계",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-a9d6e3afe08d48ce",
+        "ev-a5c45c0e9e861f45",
+        "ev-1d810734338642f7"
+      ]
+    },
+    {
+      "id": "dom-daangn-03",
+      "label": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-75d1f9653594bba8",
+        "ev-9428f45e8013a873",
+        "ev-e1e59a0b88c24bcb",
+        "ev-c547f9471257e079"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "실행 중인 배치 잡을 보호하며 스케일인 흐름을 보여주는 클러스터 시각화 대시보드",
+        "body": "당근이 Bin-packing으로 Job Pod를 소수 노드에 몰아 EKS Node Group을 스케일인 가능하게 만든 문제를 참고해, kind로 구성한 클러스터의 노드별 파드 배치와 실행 중인 Job 보호 상태를 실시간으로 보여주는 프론트엔드 대시보드를 만들어본다.",
+        "steps": [
+          "kind로 멀티 노드 클러스터를 구성하고 배치성 CronJob을 여러 개 실행한다",
+          "Kubernetes API를 폴링하는 백엔드를 붙여 노드별 파드 배치 데이터를 수집한다",
+          "React로 노드-파드 매핑을 시각화하고 Scale-in 가능 노드를 색으로 구분하는 화면을 만든다",
+          "PodAffinity 적용 전/후 파드 분포 변화를 화면에서 토글로 비교할 수 있게 만든다"
+        ],
+        "domainId": "dom-daangn-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-905ea0bb68b92abf"
+        ]
+      },
+      {
+        "id": "sg-elt-ui",
+        "title": "테이블·컬럼·필터를 선언하면 파이프라인이 되는 ELT 정의 UI",
+        "body": "당근이 실행 코드와 강결합돼 있던 ELT 파이프라인 정의를 UI 기반 선언적 정의 계층으로 분리해 PR 없이 등록할 수 있게 만든 DT Platform을 참고해, 소스 테이블·컬럼 제외·필터 조건을 선택하면 JSON DSL로 저장되는 등록 화면을 만들어본다.",
+        "steps": [
+          "샘플 MySQL 테이블 여러 개를 대상으로 소스·컬럼·필터를 선택하는 폼 UI를 만든다",
+          "폼 입력을 JSON DSL로 직렬화해 저장하는 기능을 구현한다",
+          "저장된 DSL 목록을 조회·수정할 수 있는 화면을 만든다",
+          "별도 스케줄러가 이 DSL을 읽어 파이프라인을 동적으로 실행하도록 연결한다"
+        ],
+        "domainId": "dom-daangn-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-a5c45c0e9e861f45"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-kind-cronjob",
+        "from": "kind로 멀티 노드 클러스터를 구성해 CronJob을 배포해본 경험",
+        "to": "PodAffinity 가중치 스케줄링으로 Bin-packing을 재현하고, 그 결과를 실시간으로 보여주는 프론트엔드 시각화까지 만들어보기",
+        "body": "실제로 파드가 특정 노드에 몰려야 Scale-in이 가능해지는데, 이 몰림 정도를 눈으로 확인할 수 있어야 오토스케일링 효과를 체감할 수 있다.",
+        "steps": [
+          "kind로 1개 마스터·5개 워커 노드를 구성한다",
+          "PodAffinity weight sum 방식으로 배치성 파드를 몰아주는 스케줄링을 적용한다",
+          "적용 전후 파드 분포 데이터를 API로 노출한다",
+          "이를 소비하는 웹 대시보드에서 Scale-in 가능 노드 수를 실시간으로 계산해 보여준다"
+        ],
+        "domainId": "dom-daangn-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-905ea0bb68b92abf"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "from": "테이블 목록을 단순 폼으로 등록하는 화면을 만들어본 경험",
+        "to": "정의(포털)와 실행(스케줄러)을 완전히 분리한 미니 ELT 플랫폼으로 확장해 리드타임 변화를 직접 측정하기",
+        "body": "정의와 실행을 분리했을 때 얻는 이득은 결국 리드타임 숫자로 확인해야 체감할 수 있다.",
+        "steps": [
+          "UI에서 소스·컬럼·필터를 선언하면 JSON DSL로 저장되는 포털 화면을 만든다",
+          "별도 스케줄러가 DSL을 읽어 DAG를 동적으로 생성·실행하도록 구현한다",
+          "코드 저장소에 파이프라인 정의를 직접 커밋하던 기존 방식과 신규 테이블 추가 소요 시간을 비교 측정한다",
+          "측정 결과를 대시보드에 정리해 리드타임 개선폭을 보여준다"
+        ],
+        "domainId": "dom-daangn-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-a5c45c0e9e861f45"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-ce03502e6754a9c3",
+      "title": "2조 토큰을 카테고리 분류에 쓰면서 알게된 것들",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/2%EC%A1%B0-%ED%86%A0%ED%81%B0%EC%9D%84-%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%B6%84%EB%A5%98%EC%97%90-%EC%93%B0%EB%A9%B4%EC%84%9C-%EC%95%8C%EA%B2%8C%EB%90%9C-%EA%B2%83%EB%93%A4-f619f1db6b7b"
+    },
+    {
+      "id": "ev-905ea0bb68b92abf",
+      "title": "Our Journey to Autoscaling EKS Node Groups for Job Workloads",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/our-journey-to-autoscaling-eks-node-groups-for-job-workloads-e8a6a7ed845e"
+    },
+    {
+      "id": "ev-6891e53d7432d54d",
+      "title": "Standardizing User Activation: How We Built a Shared Data Layer at Karrot",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/standardizing-user-activation-how-we-built-a-shared-data-layer-at-karrot-342ed895508f"
+    },
+    {
+      "id": "ev-a9d6e3afe08d48ce",
+      "title": "천만 MAU를 지탱하는 커뮤니티 시스템을 소개해요",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EC%B2%9C%EB%A7%8C-mau%EB%A5%BC-%EC%A7%80%ED%83%B1%ED%95%98%EB%8A%94-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%84-%EC%86%8C%EA%B0%9C%ED%95%B4%EC%9A%94-090fb4021e20?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-a5c45c0e9e861f45",
+      "title": "당근 200+개 DB 를 옮기는 ELT 플랫폼, DT Platform 을 만든 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-200-%EA%B0%9C-db-%EB%A5%BC-%EC%98%AE%EA%B8%B0%EB%8A%94-elt-%ED%94%8C%EB%9E%AB%ED%8F%BC-dt-platform-%EC%9D%84-%EB%A7%8C%EB%93%A0-%EC%9D%B4%EC%95%BC%EA%B8%B0-65a499b4967a?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-1d810734338642f7",
+      "title": "누구나 찾아볼 수 있는 중고거래 서버 LLM 릴리즈 노트 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EC%B0%BE%EC%95%84%EB%B3%BC-%EC%88%98-%EC%9E%88%EB%8A%94-%EC%A4%91%EA%B3%A0%EA%B1%B0%EB%9E%98-%EC%84%9C%EB%B2%84-llm-%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8-%EB%8F%84%EC%9E%85%EA%B8%B0-93afe203d766?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-75d1f9653594bba8",
+      "title": "당근의 인증은 어떻게 달라져 왔을까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-%EC%9D%B8%EC%A6%9D%EC%9D%80-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%8B%AC%EB%9D%BC%EC%A0%B8-%EC%99%94%EC%9D%84%EA%B9%8C%EC%9A%94-a50dd4b7b44c?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-9428f45e8013a873",
+      "title": "웹뷰 다음의 레일을 깔다: 당근이 Lynx를 선택한 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EC%9B%B9%EB%B7%B0-%EB%8B%A4%EC%9D%8C%EC%9D%98-%EB%A0%88%EC%9D%BC%EC%9D%84-%EA%B9%94%EB%8B%A4-%EB%8B%B9%EA%B7%BC%EC%9D%B4-lynx%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0-34dd50abbfb7?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-e1e59a0b88c24bcb",
+      "title": "오늘도 엔지니어가 된다고 말했다 — 당근페이 이용 내역 개편기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EC%98%A4%EB%8A%98%EB%8F%84-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EA%B0%80-%EB%90%9C%EB%8B%A4%EA%B3%A0-%EB%A7%90%ED%96%88%EB%8B%A4-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EA%B0%9C%ED%8E%B8%EA%B8%B0-89ca764ef5eb"
+    },
+    {
+      "id": "ev-c547f9471257e079",
+      "title": "Karrot’s Generative AI Platform",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/karrots-genai-platform-5cf6e813838e"
+    }
+  ]
+}

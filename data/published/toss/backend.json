@@ -1,0 +1,640 @@
+{
+  "company": {
+    "slug": "toss",
+    "name": "비바리퍼블리카 / 토스"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-toss-01",
+      "label": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+      "counts": {
+        "blog": 10
+      },
+      "evidenceIds": [
+        "ev-00b4548e8f723aa7",
+        "ev-9bb8e6b96e74d36e",
+        "ev-8f0e2a8c9d3961b3",
+        "ev-fd707c368cc0b2c5",
+        "ev-27d3cf393fb5a906",
+        "ev-b5b6b1b14b30f290",
+        "ev-7a99d5a5091dbd3c",
+        "ev-e30cf2aea7bf99b5",
+        "ev-2eefd5404923cb92",
+        "ev-5053c01c02c93589"
+      ]
+    },
+    {
+      "id": "dom-toss-02",
+      "label": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+      "counts": {
+        "blog": 8
+      },
+      "evidenceIds": [
+        "ev-00c2b0feec2d6779",
+        "ev-d460341a4776cb17",
+        "ev-2a47bd8afbef78c5",
+        "ev-8a6d5671cabfd996",
+        "ev-a0eed95393dff642",
+        "ev-0102ab769ff70586",
+        "ev-11088607c183d923",
+        "ev-3755653e9731090b"
+      ]
+    },
+    {
+      "id": "dom-toss-03",
+      "label": "보안·테스트 자동화와 데이터 기반 실험",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-61df834c4c3deaa8",
+        "ev-1449ddf55324197a",
+        "ev-0edd0241285f160c",
+        "ev-5215549ca0263048"
+      ]
+    },
+    {
+      "id": "dom-toss-04",
+      "label": "인프라 운영과 대규모 설정 관리",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-1d92735c96b930d1",
+        "ev-3c5a5ca9fa00f33e",
+        "ev-e8a7120bfd539e4f",
+        "ev-9a9e070286376a5d",
+        "ev-50ee8b76b38008f4"
+      ]
+    },
+    {
+      "id": "dom-toss-05",
+      "label": "비즈니스 지표 설계와 데이터 리터러시",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-daaff09cd2334345"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "결제 원장 무중단 이중화 마이그레이션 실습",
+        "body": "레거시 Oracle 원장에서 신규 MySQL+JPA 원장으로 전환하는 과정을 미니 프로젝트로 재현합니다. INSERT-only 이벤트 모델과 Kafka 구독 구조로 원장 갱신을 비동기 이중 적재하면서, 전환 중 데이터 정합성을 어떻게 검증할지 직접 설계해보세요.",
+        "steps": [
+          "Oracle 스타일 원장과 MySQL+JPA 독립 원장을 각각 구축한다",
+          "원장 변경 이벤트를 Kafka 토픽으로 발행하는 구조를 만든다",
+          "두 원장에 비동기 이중 적재를 구현하고 정합성 검증 로직을 작성한다",
+          "INSERT-only 모델로 변경 이력을 조회하는 쿼리를 작성한다"
+        ],
+        "domainId": "dom-toss-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-e30cf2aea7bf99b5"
+        ]
+      },
+      {
+        "id": "sg-llm-prefix-cache",
+        "title": "LLM 서빙 지표 전환 및 Prefix Cache 진단 도구",
+        "body": "vLLM 같은 오픈소스 서빙 프레임워크를 띄우고 TTFT·초당 생성 토큰 수 지표를 직접 수집하는 백엔드를 만들어보세요. Prefix Cache Hit Rate가 0이 되는 상황을 재현하고 모델별 설정 차이를 추적하는 진단 API를 설계해봅니다.",
+        "steps": [
+          "오픈소스 LLM 서빙 프레임워크를 로컬에 띄운다",
+          "TTFT와 초당 생성 토큰 수를 수집하는 지표 엔드포인트를 구현한다",
+          "Prefix Cache Hit Rate가 0이 되는 설정 조합을 재현한다",
+          "발견-관찰-가설검증-반영 4단계 대응 로그를 남기는 진단 도구를 만든다"
+        ],
+        "domainId": "dom-toss-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-9bb8e6b96e74d36e"
+        ]
+      },
+      {
+        "id": "sg-openapi-mcp-tool",
+        "title": "사내 OpenAPI를 MCP Tool로 노출하는 서버 구축",
+        "body": "사내 API 문서를 파싱해 Spring AI 기반 MCP 서버로 MCP Tool·Prompt를 자동 생성하고, Stateless Streamable-HTTP·ASYNC 모드로 원격 MSA 환경에서도 세션 부담 없이 동작하는 서버를 만들어보세요.",
+        "steps": [
+          "OpenAPI 문서를 파싱해 MCP Tool 스키마로 변환하는 로직을 작성한다",
+          "Spring AI로 MCP 서버를 구축하고 Stateless Streamable-HTTP 프로토콜을 적용한다",
+          "요청 처리를 ASYNC 모드로 전환해 동시 요청 처리량을 비교 측정한다",
+          "인증·파라미터를 MCP Prompt로 노출해 에이전트가 실제 API를 호출하도록 연결한다"
+        ],
+        "domainId": "dom-toss-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-3755653e9731090b"
+        ]
+      },
+      {
+        "id": "sg-appium",
+        "title": "Appium 없이 만드는 경량 기기 제어 서버",
+        "body": "여러 팀이 따로 운영하던 실기기 테스트 환경을 API 호출 한 번으로 제어하는 디바이스 팜 서버를 만들어보세요. Appium 대신 ADB/XCTest 위에 얇은 자체 드라이버를 직접 구현하고 scrcpy 인코딩 방식을 참고해 실시간 미러링까지 붙여봅니다.",
+        "steps": [
+          "ADB/XCTest 명령을 감싸는 경량 드라이버 API를 설계한다",
+          "여러 기기를 등록하고 API 호출로 상태를 조회·제어하는 서버를 구현한다",
+          "scrcpy 인코딩 방식을 참고해 화면 미러링 스트림을 붙인다",
+          "Appium 기반 구현과 명령 지연을 비교 측정한다"
+        ],
+        "domainId": "dom-toss-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-8a6d5671cabfd996"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "제로트러스트 다층 방어 미니 게이트웨이",
+        "body": "IDC·AWS 하이브리드 환경을 가정해 SSL/TLS 복호화 후 트래픽을 분석하는 경계 방어와, ZTNA·EDR 스타일의 지속 검증을 함께 갖춘 API 게이트웨이를 만들어보세요. Falco로 컨테이너 syscall을 감시하는 런타임 보안까지 붙여 Defense in Depth를 재현합니다.",
+        "steps": [
+          "리버스 프록시에서 TLS를 복호화해 페이로드를 검사하는 미들웨어를 구현한다",
+          "요청마다 클라이언트 신뢰 점수를 재평가하는 ZTNA 스타일 지속 검증 로직을 작성한다",
+          "Falco로 컨테이너 syscall을 감시해 의심 행위를 탐지하는 룰을 설계한다",
+          "경계 방어만 있을 때와 지속 검증을 더했을 때의 탐지율 차이를 비교한다"
+        ],
+        "domainId": "dom-toss-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-1449ddf55324197a"
+        ]
+      },
+      {
+        "id": "sg-ai",
+        "title": "AI-사람-테스트 피드백 루프 백엔드 만들기",
+        "body": "세금환급 UI 시나리오처럼 반복 작성 비용이 큰 테스트를 AI가 생성하고, 실패 시 로그·스크린샷을 메신저로 회수해 재분석·재실행하는 피드백 루프 백엔드를 직접 구현해보세요.",
+        "steps": [
+          "테스트 시나리오 설명을 입력받아 AI가 테스트 코드를 생성하는 API를 만든다",
+          "테스트 실행 결과·로그·스크린샷을 수집해 메신저 웹훅으로 전송하는 기능을 구현한다",
+          "실패 케이스를 다시 AI에 전달해 원인 분석과 수정 코드를 받는 재분석 엔드포인트를 만든다",
+          "수정된 코드로 자동 재실행까지 이어지는 전체 루프를 완성한다"
+        ],
+        "domainId": "dom-toss-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-0edd0241285f160c"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "title": "멀티테넌트 쿼리 격리 게이트웨이 직접 구현",
+        "body": "단일 DB 클러스터를 배치·대시보드·서비스가 함께 쓸 때 발생하는 자원 간섭을 재현하고, Resource Group classifier 스타일로 cpu_weight·mem_limit·concurrency_limit·exclusive_cpu_cores를 설정별로 격리하는 프록시 레이어를 만들어보세요.",
+        "steps": [
+          "동일 DB 클러스터에 배치·대시보드·서비스 쿼리를 동시에 실행해 자원 간섭을 재현한다",
+          "user/db/query_type 조건으로 쿼리를 그룹에 매칭하는 classifier를 구현한다",
+          "그룹별 cpu_weight·mem_limit·concurrency_limit을 설정해 자원을 제한한다",
+          "exclusive_cpu_cores와 대형 쿼리 제한을 추가해 특정 그룹의 자원 과점을 막는다"
+        ],
+        "domainId": "dom-toss-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-3c5a5ca9fa00f33e"
+        ]
+      },
+      {
+        "id": "sg-openstack-aws",
+        "title": "OpenStack-AWS 하이브리드 통합 자격증명 구조 만들기",
+        "body": "서버별 정적 라우팅과 수작업 관리가 누적된 인프라를 OpenStack·AWS 하이브리드로 재구성하고, AWS Roles Anywhere로 장기 Access Key 없이 양쪽 환경 자원에 접근하는 통합 인증 구조를 직접 구현해보세요.",
+        "steps": [
+          "OpenStack과 AWS 두 환경에서 각각 리소스를 프로비저닝하는 스크립트를 작성한다",
+          "AWS Roles Anywhere로 임시 자격증명을 발급받는 흐름을 구현한다",
+          "OpenStack Nova 인스턴스에서 장기 Access Key 없이 AWS 리소스를 호출하도록 연결한다",
+          "정적 라우팅 수작업 방식과 통합 인증 방식의 관리 비용을 비교한다"
+        ],
+        "domainId": "dom-toss-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-e8a7120bfd539e4f"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "title": "오버레이+템플릿 설정 관리 프레임워크 구축",
+        "body": "수천 개 API·배치 서버의 설정 편차를 줄이는 오버레이+템플릿 체계를 직접 만들어보세요. Jenkins Job DSL·Groovy 테스트로 설정 검증을 자동화하고, Dynamic Provisioning으로 배치 실행 자원까지 선언형으로 관리합니다.",
+        "steps": [
+          "global·cluster·app-group·phase·app 계층을 순서대로 병합하는 오버레이 엔진을 구현한다",
+          "긴 JVM 옵션 같은 값을 템플릿으로 처리하는 기능을 추가한다",
+          "Jenkins Job DSL과 Groovy 테스트로 생성된 설정을 검증하는 파이프라인을 만든다",
+          "Dynamic Provisioning으로 배치 실행 자원을 선언형으로 관리하는 로직을 구현한다"
+        ],
+        "domainId": "dom-toss-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-9a9e070286376a5d"
+        ]
+      },
+      {
+        "id": "sg-metric-review",
+        "title": "Metric Review 운영을 지원하는 지표 추적 백엔드 시스템",
+        "body": "정기 Metric Review와 Metric Owner 책임 체계가 실제 실행으로 이어지도록 지원하는 백엔드 시스템을 만들어보세요. 지표 정의, Owner 배정, 리뷰 주기, 실행 과제 연결까지 하나의 API로 관리합니다.",
+        "steps": [
+          "지표 정의와 Metric Owner를 등록하는 데이터 모델을 설계한다",
+          "정기 리뷰 일정을 생성하고 알림을 보내는 스케줄러를 구현한다",
+          "리뷰 결과로 나온 실행 과제를 지표에 연결해 추적하는 API를 만든다",
+          "지표 변화와 실행 과제 이행 여부를 함께 조회하는 대시보드용 엔드포인트를 만든다"
+        ],
+        "domainId": "dom-toss-05",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-daaff09cd2334345"
+        ]
+      },
+      {
+        "id": "sg-metric-owner-api",
+        "title": "Metric Owner 책임 이력 관리 API",
+        "body": "분석 결과가 실행으로 이어지지 않는 문제를 Metric Owner 책임 체계로 해결한 방식을 재료 삼아, 지표별 Owner 배정·변경 이력을 관리하는 API를 만들어보세요.",
+        "steps": [
+          "지표별 현재 Owner와 과거 Owner 변경 이력을 저장하는 스키마를 설계한다",
+          "Owner 배정·인수인계 API를 구현한다",
+          "Owner가 담당 지표의 변화를 확인할 수 있는 알림 기능을 붙인다",
+          "Owner 미배정 지표를 자동으로 탐지해 경고하는 배치 잡을 작성한다"
+        ],
+        "domainId": "dom-toss-05",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-daaff09cd2334345"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-api",
+        "from": "사내 API 문서를 사람이 읽고 수동으로 연동해봤다면",
+        "to": "Stateless Streamable-HTTP MCP 서버로 에이전트 자동 연동 전환",
+        "body": "반복적인 사내 API 연동을 사람이 매번 수행하던 방식에서, Spring AI 기반 MCP 서버가 API 스펙을 Tool·Prompt로 노출해 에이전트가 자동 호출하는 구조로 전환해보세요. 원격 MSA 환경에서 세션을 유지하지 않는 Stateless 설계의 이점을 직접 검증합니다.",
+        "steps": [
+          "수동으로 여러 사내 API를 순서대로 호출하는 스크립트를 먼저 작성한다",
+          "동일 API들을 MCP Tool로 등록하는 서버로 재구현한다",
+          "Stateless Streamable-HTTP와 세션 기반 방식의 연결 유지 비용을 비교 측정한다",
+          "ASYNC 실행 모드로 전환했을 때 처리량 변화를 기록한다"
+        ],
+        "domainId": "dom-toss-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-3755653e9731090b"
+        ]
+      },
+      {
+        "id": "sg-appium-2",
+        "from": "Appium으로 기기 자동화를 구축해봤다면",
+        "to": "Nebula Driver 스타일 stateless HTTP 드라이버로 재작성",
+        "body": "Appium 기반 기기 자동화를 만들어봤다면, 이번엔 ADB/XCTest 위에 얇은 stateless HTTP 드라이버를 직접 구현해 명령 지연을 비교해보세요. scrcpy 인코딩 방식을 참고한 실시간 미러링까지 더해 네뷸라가 겪은 구조 개선을 재현합니다.",
+        "steps": [
+          "Appium으로 기본 클릭·입력 자동화를 먼저 구현하고 지연을 측정한다",
+          "ADB/XCTest 위에 상태 없는(stateless) 경량 드라이버를 직접 구현한다",
+          "동일 클릭·입력 명령의 p50 지연을 두 방식으로 비교 측정한다",
+          "scrcpy 인코딩 방식을 참고해 실시간 미러링+조작 동시 지원을 붙인다"
+        ],
+        "domainId": "dom-toss-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-8a6d5671cabfd996"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "from": "단일 경계 방화벽만 운영해봤다면",
+        "to": "SSL/TLS 복호화·런타임 보안·ZTNA 지속 검증으로 Defense in Depth 확장",
+        "body": "IDC·AWS 하이브리드 환경에서 단일 경계 방어만으로는 부족했던 문제를 재현하고, SSL/TLS 복호화, Falco·GuardDuty 런타임 보안, ZTNA·EDR 기반 지속 검증을 단계적으로 추가해 Defense in Depth를 구축해보세요.",
+        "steps": [
+          "경계 방화벽 하나만 있는 초기 환경을 구축하고 한계를 확인한다",
+          "SSL/TLS 복호화 계층을 추가해 암호화 트래픽 속 공격 패턴을 재현한다",
+          "Falco·GuardDuty 스타일 런타임 보안 룰을 추가한다",
+          "ZTNA·EDR 기반 지속 검증 단계를 더해 이전/이후 탐지율을 비교한다"
+        ],
+        "domainId": "dom-toss-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-1449ddf55324197a"
+        ]
+      },
+      {
+        "id": "sg-suggestion-6",
+        "from": "테스트 실패를 사람이 직접 재실행해봤다면",
+        "to": "AI가 테스트 코드·유틸을 생성하고 재분석·재실행하는 루프로 자동화",
+        "body": "테스트 실패 시 사람이 로그를 보고 수정·재실행하던 과정을, AI가 테스트 코드·유틸을 생성하고 실행 결과를 메신저로 회수해 재분석·수정·재실행하는 자동 피드백 루프로 바꿔보세요.",
+        "steps": [
+          "사람이 수동으로 테스트를 재실행하고 수정하는 기존 흐름을 먼저 구현해본다",
+          "AI가 테스트 코드와 유틸을 생성하는 단계를 추가한다",
+          "실행 결과·로그·스크린샷을 메신저로 회수하는 연동을 붙인다",
+          "회수된 실패 정보를 다시 AI에 전달해 수정·재실행까지 자동화한다"
+        ],
+        "domainId": "dom-toss-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0edd0241285f160c"
+        ]
+      },
+      {
+        "id": "sg-db",
+        "from": "단일 DB 클러스터를 제한 없이 여러 워크로드가 공유했다면",
+        "to": "Resource Group 격리 전략별 weight 튜닝 비교 실습",
+        "body": "단일 DB 클러스터를 배치·대시보드·서비스가 무제한으로 공유했을 때 자원 간섭이 어떻게 나타나는지 확인하고, Resource Group classifier의 cpu_weight·mem_limit·concurrency_limit·exclusive_cpu_cores·big query 제한을 조합해 격리 전략별 효과를 비교해보세요.",
+        "steps": [
+          "제한 없이 여러 워크로드가 클러스터를 공유하는 상태에서 쿼리 지연을 측정한다",
+          "Resource Group classifier로 워크로드별 그룹을 분리한다",
+          "cpu_weight·mem_limit·concurrency_limit·exclusive_cpu_cores를 다양하게 조합해 성능을 재측정한다",
+          "대형 쿼리 제한을 추가했을 때 다른 그룹의 지연 개선을 정량화한다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-3c5a5ca9fa00f33e"
+        ]
+      },
+      {
+        "id": "sg-suggestion-7",
+        "from": "서버마다 정적 라우팅을 수작업으로 설정해봤다면",
+        "to": "AWS Roles Anywhere 기반 장기 Access Key 없는 자격증명 구조로 전환",
+        "body": "서버별 정적 라우팅과 수작업 자격증명 관리의 비효율을 재현하고, OpenStack·AWS 하이브리드 환경에서 AWS Roles Anywhere로 장기 Access Key 없이 자원에 접근하는 구조로 전환해보세요.",
+        "steps": [
+          "여러 서버에 정적 라우팅과 장기 Access Key를 수작업으로 설정하는 기존 방식을 재현한다",
+          "새 경로가 생길 때마다 여러 서버를 수정해야 하는 비효율을 직접 겪어본다",
+          "AWS Roles Anywhere로 임시 자격증명을 발급하는 구조로 전환한다",
+          "전환 전후의 자격증명 관리 작업량을 비교한다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e8a7120bfd539e4f"
+        ]
+      },
+      {
+        "id": "sg-suggestion-8",
+        "from": "서버 설정 파일을 복제해서 개별 관리해봤다면",
+        "to": "오버레이+템플릿 체계와 Dynamic Provisioning으로 선언형 전환",
+        "body": "복제 YAML 설정 파일을 서버마다 개별 관리했을 때 생기는 편차 문제를 재현하고, 오버레이+템플릿 체계와 Jenkins Job DSL·Groovy 테스트, Dynamic Provisioning으로 선언형 관리 체계로 전환해보세요.",
+        "steps": [
+          "수십 개 서버의 설정 파일을 복제해서 개별 수정하는 방식을 먼저 재현하고 편차를 확인한다",
+          "오버레이+템플릿 체계로 설정을 계층별로 병합하도록 리팩터링한다",
+          "Jenkins Job DSL과 Groovy 테스트로 설정 검증을 자동화한다",
+          "Dynamic Provisioning으로 배치 실행 자원까지 선언형으로 관리하도록 확장한다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-9a9e070286376a5d"
+        ]
+      },
+      {
+        "id": "sg-suggestion-9",
+        "from": "지표를 한 번 계산해서 보고서에 넣어봤다면",
+        "to": "정기 Metric Review 프로세스를 시스템으로 운영해보기",
+        "body": "지표를 일회성으로 계산해 보고서에 담는 수준을 넘어, 정기 Metric Review가 실제 실행 과제로 이어지도록 리뷰 주기·Owner·후속 조치를 추적하는 시스템을 만들어보세요.",
+        "steps": [
+          "지표를 한 번 계산해 정적 리포트로 만드는 기존 방식을 먼저 구현한다",
+          "동일 지표에 정기 리뷰 주기와 Metric Owner를 부여하는 구조로 확장한다",
+          "리뷰마다 나온 실행 과제를 지표와 연결해 이행 여부를 추적한다",
+          "일회성 보고서 방식과 정기 리뷰 방식의 후속 조치 이행률을 비교한다"
+        ],
+        "domainId": "dom-toss-05",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-daaff09cd2334345"
+        ]
+      },
+      {
+        "id": "sg-suggestion-10",
+        "from": "지표 담당자 없이 여러 사람이 나눠 봤다면",
+        "to": "Metric Owner가 지표 정의·변화를 책임지는 체계로 전환",
+        "body": "지표를 담당자 없이 여러 사람이 나눠서 보던 방식의 문제를 재현하고, Metric Owner가 지표 정의와 변화를 책임지는 체계로 전환했을 때 의사결정 속도가 어떻게 달라지는지 실험해보세요.",
+        "steps": [
+          "담당자 없이 여러 사람이 같은 지표를 조회만 하는 상태를 먼저 만든다",
+          "지표별로 Metric Owner를 지정하고 책임 범위를 문서화한다",
+          "Owner가 지표 변화에 대응해 실행 과제를 등록하는 흐름을 구현한다",
+          "Owner 지정 전후로 지표 변화에 대한 대응 속도를 비교 기록한다"
+        ],
+        "domainId": "dom-toss-05",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-daaff09cd2334345"
+        ]
+      },
+      {
+        "id": "sg-suggestion-11",
+        "from": "분석 결과를 문서로만 공유해봤다면",
+        "to": "지표 변화와 실행 과제를 직접 연결하는 워크플로 구축",
+        "body": "분석 결과가 문서 공유로 끝나고 실행으로 이어지지 않는 문제를 재현하고, 지표 변화를 실행 과제와 명시적으로 연결하는 워크플로 시스템을 만들어보세요.",
+        "steps": [
+          "분석 결과를 문서로만 공유하고 후속 조치를 추적하지 않는 방식을 먼저 재현한다",
+          "지표 변화 이벤트가 발생하면 실행 과제 생성 폼으로 연결되는 워크플로를 구현한다",
+          "실행 과제의 진행 상태를 지표와 함께 조회하는 API를 만든다",
+          "문서 공유 방식과 워크플로 연결 방식의 실행 전환율을 비교한다"
+        ],
+        "domainId": "dom-toss-05",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-daaff09cd2334345"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-00b4548e8f723aa7",
+      "title": "AI가 만든 코드가 어드민이 되기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/52885"
+    },
+    {
+      "id": "ev-9bb8e6b96e74d36e",
+      "title": "LLM 서빙, 띄우는 것과 잘 띄우는 것 사이",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tech_talk_talk_2"
+    },
+    {
+      "id": "ev-8f0e2a8c9d3961b3",
+      "title": "AI에게 투자정보를 말하게 하기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tech_talk_talk_1"
+    },
+    {
+      "id": "ev-fd707c368cc0b2c5",
+      "title": "LLM은 똑똑한데, 왜 우리 회사 일은 모를까",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/llm_context_topic"
+    },
+    {
+      "id": "ev-27d3cf393fb5a906",
+      "title": "양자컴퓨터 시대에 대비한 양자내성암호 적용, 왜 10년 먼저 서비스에 적용했을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/post-quantum-cryptography"
+    },
+    {
+      "id": "ev-b5b6b1b14b30f290",
+      "title": "Software 3.0 시대, Harness를 통한 조직 생산성 저점 높이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/harness-for-team-productivity"
+    },
+    {
+      "id": "ev-7a99d5a5091dbd3c",
+      "title": "달리는 기차 바퀴 칠하기: 7년만의 컬러 시스템 업데이트",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tds-color-system-update"
+    },
+    {
+      "id": "ev-e30cf2aea7bf99b5",
+      "title": "레거시 결제 원장을 확장 가능한 시스템으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-5"
+    },
+    {
+      "id": "ev-2eefd5404923cb92",
+      "title": "가맹점은 변함없이, 결제창 시스템 전면 재작성하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-2"
+    },
+    {
+      "id": "ev-5053c01c02c93589",
+      "title": "20년 레거시를 넘어 미래를 준비하는 시스템 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-1"
+    },
+    {
+      "id": "ev-00c2b0feec2d6779",
+      "title": "전체 데이터를 브라우저에 두는 광고 대시보드 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/ads_dashboard_fe"
+    },
+    {
+      "id": "ev-d460341a4776cb17",
+      "title": "토스는 어떻게 광고 속에 게임을 넣었을까",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/games-in-ads"
+    },
+    {
+      "id": "ev-2a47bd8afbef78c5",
+      "title": "토스의 속도와 품질, 상용 도구로 충분한가 — 토션(Tossion)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tossion"
+    },
+    {
+      "id": "ev-8a6d5671cabfd996",
+      "title": "토스의 디바이스 팜 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/device-farm-nebula"
+    },
+    {
+      "id": "ev-a0eed95393dff642",
+      "title": "쓰기 쉬운 Toss Front SDK",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/toss-front-sdk"
+    },
+    {
+      "id": "ev-0102ab769ff70586",
+      "title": "100년 가는 프론트엔드 코드, SDK",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-3"
+    },
+    {
+      "id": "ev-11088607c183d923",
+      "title": "토스플레이스 사일로 QA로 일한다는 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tossplace-qa-manager"
+    },
+    {
+      "id": "ev-3755653e9731090b",
+      "title": "API 연동 자동화를 위한 여정: 토스는 왜 사내 MCP 서버를 개발하였는가? with Spring-AI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/internal-mcp-server"
+    },
+    {
+      "id": "ev-61df834c4c3deaa8",
+      "title": "얼굴 인식의 역사와 페이스페이의 미래",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/history-of-face-recognition-facepay"
+    },
+    {
+      "id": "ev-1449ddf55324197a",
+      "title": "경계 보안부터 제로트러스트 보안까지, 고도화 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-10"
+    },
+    {
+      "id": "ev-0edd0241285f160c",
+      "title": "세금 환급 자동화 : AI-driven UI 테스트 자동화 일지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/ai-driven-ui-test-automation"
+    },
+    {
+      "id": "ev-5215549ca0263048",
+      "title": "토스의 AI 기술력, 세계 최고 권위 NeurIPS 2025에서 인정받다: FedLPA 연구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/neurIPS-FedLPA"
+    },
+    {
+      "id": "ev-1d92735c96b930d1",
+      "title": "App Router의 장점은 우리에게도 장점일까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/52999"
+    },
+    {
+      "id": "ev-3c5a5ca9fa00f33e",
+      "title": "StarRocks 운영기: Resource Group으로 멀티테넌트 워크로드 격리하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/operating-starrocks-1"
+    },
+    {
+      "id": "ev-e8a7120bfd539e4f",
+      "title": "레거시 인프라 작살내고 하이브리드 클라우드 만든 썰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-9"
+    },
+    {
+      "id": "ev-9a9e070286376a5d",
+      "title": "수천 개의 API/BATCH 서버를 하나의 설정 체계로 관리하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-8"
+    },
+    {
+      "id": "ev-50ee8b76b38008f4",
+      "title": "레거시 정산 개편기: 신규 시스템 투입 여정부터 대규모 배치 운영 노하우까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-6"
+    },
+    {
+      "id": "ev-daaff09cd2334345",
+      "title": "Metric Review, 실행을 이끌다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/place-metric-review"
+    }
+  ]
+}

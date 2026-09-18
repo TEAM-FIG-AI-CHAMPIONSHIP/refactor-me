@@ -1,0 +1,414 @@
+{
+  "company": {
+    "slug": "inflab",
+    "name": "인프랩 / 인프런"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-inflab-01",
+      "label": "프런트엔드 UI 구조 설계와 렌더링 제약 대응",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-0764139f4ca20e67",
+        "ev-f691508707d3b92f"
+      ]
+    },
+    {
+      "id": "dom-inflab-02",
+      "label": "LLM 서비스 구축과 미디어 처리 파이프라인",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-41a775847e7e14c1",
+        "ev-256f073fb240b1e8",
+        "ev-bf8d35d06e55dca0",
+        "ev-983c86bd67a0a6b2",
+        "ev-4dc891a90dc184ed"
+      ]
+    },
+    {
+      "id": "dom-inflab-03",
+      "label": "배포 환경·의존성 공급망과 시스템 레벨 디버깅",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-6515bc5cfe94f94f",
+        "ev-fa91e90d0c65243d",
+        "ev-6e4cc639b7967b6a",
+        "ev-f3de48af92e5da7d"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-mfe",
+        "title": "MFE 공유 헤더의 하이드레이션 에러 재현·회피 키트",
+        "body": "여러 독립 배포 프론트엔드가 하나의 공유 헤더를 Module Federation으로 불러오는 미니 MFE 데모를 구성해, 쿠키 기반 조건부 렌더링이 하이드레이션 에러를 유발하는 상황을 직접 재현하고, 컴포넌트 트리 대신 html data attribute와 CSS 변수·속성 셀렉터로 노출 여부를 제어하는 방식으로 회피하는 과정을 남긴다.",
+        "steps": [
+          "Module Federation으로 헤더 모듈을 원격 로드하는 최소 MFE 데모를 구성한다.",
+          "쿠키 기반 조건부 렌더링으로 서버·클라이언트 트리 불일치를 재현한다.",
+          "html data attribute와 CSS 변수·속성 셀렉터로 노출 여부를 제어하도록 리팩터링한다.",
+          "리팩터링 전후 하이드레이션 에러 발생 여부를 비교 기록한다."
+        ],
+        "domainId": "dom-inflab-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-0764139f4ca20e67",
+          "ev-0764139f4ca20e67"
+        ]
+      },
+      {
+        "id": "sg-usefunnel",
+        "title": "다른 도메인에 적용하는 나만의 useFunnel 설계",
+        "body": "온보딩이나 결제 완료처럼 여러 안내가 조건부로 연쇄 실행되는 도메인에, condition과 fire/cleanup을 갖는 FunnelStep 배열 구조를 적용해 나만의 useFunnel hook을 설계한다. handleClose에서 다음 모달을 직접 호출하는 방식과 비교해 결합도가 실제로 낮아지는지 검증한다.",
+        "steps": [
+          "연쇄 실행이 필요한 온보딩/결제 완료 시나리오를 정의한다.",
+          "condition·fire·cleanup 필드를 가진 FunnelStep 배열 타입을 설계한다.",
+          "startFunnel·nextStep API를 제공하는 useFunnel hook을 구현한다.",
+          "기존 handleClose 연쇄 호출 방식과 결합도·테스트 용이성을 비교한다."
+        ],
+        "domainId": "dom-inflab-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-f691508707d3b92f",
+          "ev-f691508707d3b92f"
+        ]
+      },
+      {
+        "id": "sg-gpu",
+        "title": "스크롤 헤더를 GPU 합성 레이어로 재구현하고 성능 비교",
+        "body": "검색바가 스크롤에 반응해 접히는 UI를 height 기반과 transform 기반 두 가지로 구현해, reflow 대신 GPU composite 기반으로 모션을 처리했을 때의 실제 프레임 드랍 차이를 브라우저 Rendering 패널로 측정한다.",
+        "steps": [
+          "height 애니메이션 기반 스크롤 헤더를 구현한다.",
+          "transform 기반 스크롤 헤더를 별도로 구현한다.",
+          "카드가 많은 리스트 페이지에서 두 구현의 reflow 발생 여부를 Rendering 패널로 확인한다.",
+          "프레임 드랍 수치를 기록해 비교표를 작성한다."
+        ],
+        "domainId": "dom-inflab-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-0764139f4ca20e67"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "코드 블록은 건드리지 않는 강의 영상 화면 번역 파이프라인",
+        "body": "OCR로 검출한 텍스트 박스를 XY Cut으로 먼저 큼직한 블록으로 나누고 VLM에게 번역 대상 여부와 문단 묶기만 판단하게 해서, 프로그래밍 강의 영상 속 코드·터미널 텍스트는 건드리지 않고 설명 텍스트만 오버레이 번역하는 미니 파이프라인을 만든다.",
+        "steps": [
+          "OCR로 프레임 내 텍스트 박스를 검출한다.",
+          "XY Cut 알고리즘으로 텍스트 박스를 문단 단위 블록으로 사전 분할한다.",
+          "VLM에 번역 대상 여부(코드/설명)와 문단 묶기 판단을 맡긴다.",
+          "설명 텍스트만 LLM으로 번역해 오버레이로 렌더링한다."
+        ],
+        "domainId": "dom-inflab-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-41a775847e7e14c1"
+        ]
+      },
+      {
+        "id": "sg-llm",
+        "title": "비용 등급 기반 개인용 LLM 게이트웨이",
+        "body": "여러 사이드 프로젝트에서 LLM을 직접 호출하는 대신, 모델명 대신 low/medium/high 등급만 노출하는 라우팅 서버를 구축하고, 서비스별 사용량을 구분해 기록하는 대시보드를 붙여 모델 교체 시 서비스 코드를 고치지 않아도 되는 구조를 검증한다.",
+        "steps": [
+          "여러 사이드 프로젝트가 공유할 LLM 라우팅 서버를 구성한다.",
+          "모델명 대신 low/medium/high 비용 등급 API를 노출한다.",
+          "등급-실제 모델 매핑을 설정 파일에서 교체 가능하도록 분리한다.",
+          "서비스·기능 축으로 호출량을 기록하는 사용량 대시보드를 붙인다."
+        ],
+        "domainId": "dom-inflab-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-256f073fb240b1e8",
+          "ev-256f073fb240b1e8"
+        ]
+      },
+      {
+        "id": "sg-postinstall-pnpm-11",
+        "title": "postinstall 악용 공급망 공격 안전 재현과 pnpm 11 방어 검증",
+        "body": "npm lifecycle scripts(postinstall)를 악용해 간접 의존성 트리를 오염시키는 공급망 공격을 무해한 더미 패키지로 안전하게 재현하고, pnpm 11의 minimumReleaseAge 기반 Cool-Down과 strictDepBuilds 설정이 실제로 설치를 막아주는지 검증한다.",
+        "steps": [
+          "postinstall에서 무해한 로그만 남기는 더미 npm 패키지를 만든다.",
+          "해당 패키지를 간접 의존성으로 설치하는 프로젝트를 구성한다.",
+          "pnpm 11의 minimumReleaseAge Cool-Down 설정을 적용해 설치를 재시도한다.",
+          "strictDepBuilds 설정으로 허용 목록 밖 빌드 스크립트가 차단되는지 확인한다."
+        ],
+        "domainId": "dom-inflab-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-6515bc5cfe94f94f",
+          "ev-6515bc5cfe94f94f"
+        ]
+      },
+      {
+        "id": "sg-pr-gitops",
+        "title": "쿠키 라우팅 기반 PR 미리보기 환경 미니 GitOps",
+        "body": "PR에 preview 라벨이 붙으면 격리된 소규모 환경을 자동 생성하고, HTTPRoute 쿠키 값 라우팅으로 동일 URL에서 병렬 Preview 환경에 접속하도록 하는 경량 파이프라인을 직접 구축한다.",
+        "steps": [
+          "PR 웹훅을 감지해 라벨 기반으로 Application을 생성하는 스크립트를 작성한다.",
+          "Helm 템플릿으로 Ingress를 제외하고 리소스를 축소한 프리뷰 배포 설정을 만든다.",
+          "쿠키 값으로 트래픽을 분기하는 라우팅 규칙을 리버스 프록시에 구성한다.",
+          "같은 URL로 여러 PR 프리뷰 환경에 접속되는지 검증한다."
+        ],
+        "domainId": "dom-inflab-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-f3de48af92e5da7d",
+          "ev-f3de48af92e5da7d"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-module-federation",
+        "from": "Module Federation으로 여러 앱이 공유 컴포넌트를 원격 로드해본 적 있다면",
+        "to": "리버스 프록시로 묶인 MFE 환경에서 헤더 모듈만 배포해도 즉시 반영되는 구조까지 재현해본다",
+        "body": "S3에 올린 번들을 런타임에 불러와 여러 애플리케이션이 앱쉘 한 벌의 공통 헤더를 소비하는 구조를 축소 재현하고, 헤더 모듈만 재배포했을 때 나머지 앱을 건드리지 않고 반영되는지 검증한다.",
+        "steps": [
+          "Module Federation host/remote 구조로 헤더 모듈을 분리 배포한다.",
+          "헤더 모듈만 변경해 재배포하고 나머지 앱 재배포 없이 반영되는지 확인한다.",
+          "배포 경로 변경만으로 롤백이 동작하는지 검증한다."
+        ],
+        "domainId": "dom-inflab-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0764139f4ca20e67"
+        ]
+      },
+      {
+        "id": "sg-ssr",
+        "from": "쿠키 값을 SSR 컴포넌트에서 직접 읽어 조건부 렌더링해본 적 있다면",
+        "to": "CDN 캐싱으로 서버·클라이언트 쿠키 값이 달라지는 상황까지 재현해 하이드레이션 에러 원인을 규명해본다",
+        "body": "SSR 컴포넌트가 쿠키 값을 직접 읽어 조건부 렌더링할 때, 서버·클라이언트 트리 구조가 달라지며 발생하는 하이드레이션 에러를 재현하고, CSS 기반 제어로 바꿨을 때 에러가 사라지는지 비교 실험한다.",
+        "steps": [
+          "쿠키 값을 직접 읽어 컴포넌트 트리를 분기하는 SSR 페이지를 구현한다.",
+          "CDN 캐싱 등으로 서버·클라이언트 쿠키 값이 어긋나는 상황을 인위적으로 만든다.",
+          "하이드레이션 에러 발생 여부를 콘솔 로그로 기록한다.",
+          "CSS data attribute 기반 제어로 교체 후 동일 시나리오를 재실험한다."
+        ],
+        "domainId": "dom-inflab-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0764139f4ca20e67"
+        ]
+      },
+      {
+        "id": "sg-usefunnel-2",
+        "from": "단일 useFunnel로 순차 모달을 구현해봤다면",
+        "to": "퍼널 안에 퍼널을 중첩 실행하는 구조까지 확장해본다",
+        "body": "퍼널 A의 특정 스텝에서 퍼널 B를 중첩 실행하되 일부 스텝은 즉시 실행하고 일부는 제외하는 로직을 직접 구현하고, 기대한 순서대로 스텝이 실행되는지 테스트 코드로 검증한다.",
+        "steps": [
+          "단일 FunnelStep 배열로 순차 모달 실행을 구현한다.",
+          "퍼널 B를 퍼널 A의 특정 스텝에 중첩 실행하는 API를 추가한다.",
+          "즉시 실행 스텝과 제외 스텝을 선언할 수 있게 확장한다.",
+          "중첩 퍼널의 실행 순서를 테스트 코드로 검증한다."
+        ],
+        "domainId": "dom-inflab-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f691508707d3b92f"
+        ]
+      },
+      {
+        "id": "sg-handleclose",
+        "from": "handleClose 안에서 다음 모달을 직접 호출하는 방식으로 모달 연쇄를 구현해봤다면",
+        "to": "선언적 순차 실행 구조로 리팩터링해 결합도 차이를 직접 비교해본다",
+        "body": "강의실 진도율·완강 시점처럼 여러 모달이 조건부로 연쇄 실행되는 로직을 handleClose 직접 호출 방식으로 먼저 구현한 뒤, FunnelStep 기반 선언적 구조로 리팩터링해 두 구조의 결합도와 테스트 작성 난이도를 비교한다.",
+        "steps": [
+          "handleClose에서 다음 모달을 직접 호출하는 연쇄 모달 구조를 먼저 구현한다.",
+          "동일 시나리오를 FunnelStep 배열 기반 선언적 구조로 다시 구현한다.",
+          "두 구조에서 모달 순서를 바꾸는 데 드는 코드 변경량을 비교한다.",
+          "각 구조의 단위 테스트 작성 난이도를 비교 기록한다."
+        ],
+        "domainId": "dom-inflab-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f691508707d3b92f",
+          "ev-f691508707d3b92f"
+        ]
+      },
+      {
+        "id": "sg-s3",
+        "from": "S3에 파일을 쌓아두기만 했다면",
+        "to": "Lifecycle rule과 Intelligent-Tiering으로 보관 비용을 실제로 얼마나 줄일 수 있는지 측정해본다",
+        "body": "VOD 산출물이나 로그처럼 누적되는 파일을 S3에 쌓아두는 구조를 만들고, PutObject·CopyObject·Lifecycle rule로 Intelligent-Tiering을 적용해 S3 Inventory와 Athena로 객체 크기 분포를 분석한 뒤 실제 절감률을 계산한다.",
+        "steps": [
+          "더미 VOD 산출물과 로그를 지속적으로 S3에 적재하는 스크립트를 만든다.",
+          "Lifecycle rule로 Intelligent-Tiering을 점진 적용한다.",
+          "S3 Inventory 리포트를 Athena로 쿼리해 객체 크기 분포를 분석한다.",
+          "적용 전후 보관 비용 절감률을 계산한다."
+        ],
+        "domainId": "dom-inflab-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-4dc891a90dc184ed",
+          "ev-4dc891a90dc184ed"
+        ]
+      },
+      {
+        "id": "sg-ai-gateway-llm-api",
+        "from": "AI Gateway 없이 여러 서비스가 각자 LLM API 키를 관리해봤다면",
+        "to": "Envoy AI Gateway로 중앙 라우팅과 키 관리를 통합해 운영 부담이 실제로 줄어드는지 검증해본다",
+        "body": "서른 곳 넘는 서비스가 API 키를 직접 관리하며 겪는 키 관리·모델 교체·사용량 관측 문제를 재현하고, Envoy AI Gateway를 쿠버네티스 리소스로 선언해 중앙 라우팅으로 전환했을 때 운영 복잡도가 어떻게 줄어드는지 비교한다.",
+        "steps": [
+          "여러 서비스가 각자 API 키로 LLM을 직접 호출하는 구조를 먼저 구성한다.",
+          "키 로테이션·모델 교체 시 각 서비스 코드를 일일이 수정해야 하는 불편을 기록한다.",
+          "Envoy AI Gateway를 AIGatewayRoute/AIServiceBackend 리소스로 선언해 중앙 라우팅으로 전환한다.",
+          "전환 전후 모델 교체에 드는 작업량을 비교한다."
+        ],
+        "domainId": "dom-inflab-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-256f073fb240b1e8",
+          "ev-256f073fb240b1e8"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "from": "여러 스레드가 같은 디렉토리를 동시에 만들려는 코드를 작성해봤다면",
+        "to": "8마이크로초 차이의 경합을 strace로 직접 관찰하고 EEXIST 오판 버그를 재현해본다",
+        "body": "존재 확인 후 디렉토리를 생성하되 반환값의 error_code를 확인하지 않는 코드를 재현해, 병렬 스레드가 같은 디렉토리를 동시에 생성하려 할 때 create_directories의 EEXIST 반환값을 에러로 오판하는 상황을 만들고 strace로 시스템콜 타임스탬프 차이를 관찰한다.",
+        "steps": [
+          "여러 스레드가 동시에 같은 디렉토리를 생성하려는 병렬 패키징 코드를 재현한다.",
+          "create_directories의 EEXIST 반환값을 에러로 처리하는 결함을 그대로 심는다.",
+          "strace로 newfstatat·mkdirat 시스템콜 순서와 타임스탬프 차이를 관찰한다.",
+          "출력 디렉토리 사전 생성으로 경합을 우회하고 재현이 사라지는지 확인한다."
+        ],
+        "domainId": "dom-inflab-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-6e4cc639b7967b6a",
+          "ev-6e4cc639b7967b6a"
+        ]
+      },
+      {
+        "id": "sg-shaka-packager",
+        "from": "shaka-packager처럼 여러 파일을 스레드로 병렬 패키징하는 코드를 만들어봤다면",
+        "to": "간헐적으로만 발생하는 Cannot open file to write 오류를 재현하고 strace로 원인을 규명해본다",
+        "body": "여러 입력 파일을 스레드로 병렬 패키징할 때 간헐적으로 발생하는 파일 쓰기 오류를 재현하고, 출력 디렉토리 사전 생성으로 우회했을 때 오류 재현율이 실제로 낮아지는지 반복 실행으로 검증한다.",
+        "steps": [
+          "여러 입력 파일을 스레드 풀로 병렬 패키징하는 프로그램을 구현한다.",
+          "반복 실행으로 Cannot open file to write 오류의 재현 빈도를 기록한다.",
+          "strace로 오류 발생 시점의 시스템콜 로그를 수집한다.",
+          "출력 디렉토리 사전 생성 방식으로 수정 후 재현 빈도를 다시 측정한다."
+        ],
+        "domainId": "dom-inflab-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-6e4cc639b7967b6a",
+          "ev-6e4cc639b7967b6a"
+        ]
+      },
+      {
+        "id": "sg-pr-qa-develop-qa",
+        "from": "PR별 QA 환경 없이 develop 브랜치 하나로 QA를 돌려봤다면",
+        "to": "Argo CD와 PR 라벨로 PR별 격리 환경을 자동 생성하는 구조까지 만들어본다",
+        "body": "develop 브랜치 단일 QA 환경 때문에 생기는 배포 순번 대기와 병목을 재현하고, Argo CD가 GitHub PR 웹훅과 preview 라벨을 감지해 PR별 Application을 자동 생성하도록 하는 구조로 전환해 대기 시간이 실제로 줄어드는지 비교한다.",
+        "steps": [
+          "develop 브랜치 단일 QA 환경에 여러 PR이 순서대로 배포 대기하는 상황을 재현한다.",
+          "평균 배포 대기 시간을 기록한다.",
+          "Argo CD로 PR 웹훅과 preview 라벨 감지 시 Application을 자동 생성하도록 구성한다.",
+          "전환 후 PR별 QA 착수까지 걸리는 시간을 다시 측정해 비교한다."
+        ],
+        "domainId": "dom-inflab-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f3de48af92e5da7d"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-0764139f4ca20e67",
+      "title": "MFE 환경에서 공통 헤더(GNB) 개편하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260305-new-header/"
+    },
+    {
+      "id": "ev-f691508707d3b92f",
+      "title": "강의실 모달 지옥에서 탈출하기: React useFunnel hook 설계",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20250921-react-funnel-hook/"
+    },
+    {
+      "id": "ev-41a775847e7e14c1",
+      "title": "인프런은 영상 화면 속 글자도 번역합니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260825-video-translating/"
+    },
+    {
+      "id": "ev-256f073fb240b1e8",
+      "title": "사내 LLM 요청을 한곳으로 모은 AI Gateway 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260825-ai-gateway/"
+    },
+    {
+      "id": "ev-bf8d35d06e55dca0",
+      "title": "학습에이전트 - Building the Brain",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260621-study-agent/학습에이전트 - Building the Brain/"
+    },
+    {
+      "id": "ev-983c86bd67a0a6b2",
+      "title": "학습에이전트 - The Evolving Shape of Learning",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260621-study-agent/학습에이전트 - The Evolving Shape of Learning/"
+    },
+    {
+      "id": "ev-4dc891a90dc184ed",
+      "title": "Amazon S3 보관 비용과 이미지 CDN 트래픽 최적화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20251029-optimize-s3/"
+    },
+    {
+      "id": "ev-6515bc5cfe94f94f",
+      "title": "소프트웨어 공급망 공격, pnpm으로 1차 방어선 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260601-supply-chain-attack/"
+    },
+    {
+      "id": "ev-fa91e90d0c65243d",
+      "title": "AI로 디자인시스템 마이그레이션하기 (1): 여정의 시작",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260606-ds-migration-ai/"
+    },
+    {
+      "id": "ev-6e4cc639b7967b6a",
+      "title": "strace 추적으로 8μs 차이의 동시성 버그 찾기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20251210-strace-shaka-packager-debugging/"
+    },
+    {
+      "id": "ev-f3de48af92e5da7d",
+      "title": "Argo CD, Linkerd 기반 QA 병목 제거: PR Preview 환경 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20251121-pr-preview/"
+    }
+  ]
+}

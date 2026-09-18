@@ -1,0 +1,508 @@
+{
+  "company": {
+    "slug": "channel",
+    "name": "채널코퍼레이션 / 채널톡"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-channel-01",
+      "label": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
+      "counts": {
+        "blog": 11
+      },
+      "evidenceIds": [
+        "ev-bb28d0e7e479be5b",
+        "ev-ff2fd8377845cdb7",
+        "ev-a375b29449450009",
+        "ev-33808c9dff896a82",
+        "ev-059d0e0b54903aef",
+        "ev-022253ebf0dd90d2",
+        "ev-309f0c55753235f1",
+        "ev-40093360baa5299f",
+        "ev-98ad60d061a18805",
+        "ev-69df9a89b647010a",
+        "ev-8b4f4c4ed9e7687b"
+      ]
+    },
+    {
+      "id": "dom-channel-02",
+      "label": "Kubernetes 서비스 메시와 모니터링 인프라 운영",
+      "counts": {
+        "blog": 6
+      },
+      "evidenceIds": [
+        "ev-8759bdc3be00844a",
+        "ev-779aeac5547171d2",
+        "ev-ddee0874890209ed",
+        "ev-026ef3526a0b92c7",
+        "ev-c11c826ccb4e0433",
+        "ev-14159fadaee03b36"
+      ]
+    },
+    {
+      "id": "dom-channel-03",
+      "label": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+      "counts": {
+        "blog": 7
+      },
+      "evidenceIds": [
+        "ev-24d02d3e58b26831",
+        "ev-d36ef86b16167499",
+        "ev-e3933c28d1508ec2",
+        "ev-62fe0d8e89c5ce8c",
+        "ev-0b6290932d145420",
+        "ev-4e449e45411b4e35",
+        "ev-17836ca7cc4860cd"
+      ]
+    },
+    {
+      "id": "dom-channel-04",
+      "label": "상담 AI 에이전트와 음성·대화 데이터 처리",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-b159516533a98c5d",
+        "ev-cad35eadc7ced51b",
+        "ev-c4c27d489f9a3e0a"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-ai",
+        "title": "인증·세션을 실행 환경 밖에 두는 AI 코드 실행 게이트웨이",
+        "body": "AI가 생성한 미검증 코드를 안전하게 돌리기 위한 Kernel/샌드박스 분리 구조를 참고해, 누가 어떤 권한으로 얼마나 실행할 수 있는지를 통제하는 제어 서버를 직접 설계한다. 실행 환경에는 실제 DB 접속 정보를 두지 않고, 세션 상태는 실행 환경 밖 별도 저장소에 두어 프로세스가 죽어도 복구 가능하게 만든다.",
+        "steps": [
+          "실행 요청을 받는 제어 서버(Kernel)와 코드가 실제로 도는 워커 프로세스를 별도 서비스로 분리한다",
+          "워커에는 DB 접속 정보를 주지 않고, DB 접근이 필요한 요청은 제어 서버가 대리 실행하도록 프록시 API를 만든다",
+          "세션 상태(대화 히스토리, 실행 결과)를 워커가 아닌 외부 저장소(Redis 등)에 저장해 워커가 죽어도 세션을 이어갈 수 있는지 검증한다",
+          "워커 프로세스를 강제 종료시키는 장애 주입 테스트로 세션 복구가 실제로 동작하는지 확인한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-a375b29449450009"
+        ]
+      },
+      {
+        "id": "sg-mcp",
+        "title": "MCP로 서비스 의존성 지식 그래프를 실시간 조회하는 배포 영향도 분석기",
+        "body": "MSA 환경에서 AI 도구가 단일 레포만 보고 숨은 서비스 간 의존성을 놓치는 문제를 Neo4j 그래프와 MCP 서버로 해결한 사례를 참고해, 직접 만든 토이 MSA의 API 호출·테이블 접근 관계를 그래프 DB에 적재하고 영향 범위를 즉시 조회하는 MCP 서버를 만든다.",
+        "steps": [
+          "3~4개 서비스로 구성된 토이 MSA를 만들고 각 서비스의 API 엔드포인트·호출 관계를 코드에서 파싱해 추출한다",
+          "Service, APIEndpoint, DomainEntity 등 여러 노드 타입과 CALLS_API 같은 관계로 Neo4j 그래프 스키마를 설계해 적재한다",
+          "특정 API를 변경했을 때 영향받는 서비스를 멀티홉으로 조회하는 Cypher 쿼리를 MCP 도구로 감싼다",
+          "Claude Code나 Cursor에서 이 MCP 도구를 호출해 영향 범위 분석 결과가 실제 코드 의존성과 일치하는지 검증한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-40093360baa5299f"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "메일 권한과 도메인 로직을 분리한 이벤트 릴레이 서버 만들기",
+        "body": "채팅 API가 없는 외부 서비스의 이메일 문의를 유저챗으로 연결한 Mail Relay Extension 구조를 참고해, 중앙 서버는 수신 권한과 라우팅만 담당하고 각 연동 플러그인은 도메인 로직만 구현하도록 역할을 분리한 이벤트 릴레이 서버를 만든다.",
+        "steps": [
+          "이메일 또는 웹훅으로 들어오는 이벤트를 수신해 권한 검증과 라우팅만 수행하는 중앙 서버를 만든다",
+          "연동 대상 서비스별 도메인 로직(문의 파싱, 응답 생성 등)은 별도 플러그인 모듈로 분리해 중앙 서버와 인터페이스로만 통신하게 한다",
+          "SNS-SQS-DLQ 구조로 처리 실패 시 재시도되는 비동기 파이프라인을 구성한다",
+          "특정 연동 플러그인의 처리가 반복 실패할 때 DLQ에 쌓인 메시지를 재처리하는 배치 스크립트를 만들고 재시도 성공률을 측정한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-ff2fd8377845cdb7"
+        ]
+      },
+      {
+        "id": "sg-statefulset-ordinal",
+        "title": "StatefulSet ordinal과 파티션을 강제로 묶는 나만의 메트릭 인게스트 파이프라인",
+        "body": "Grafana Mimir의 ingest-storage 아키텍처가 ingester pod ordinal을 Kafka partition number에 강제로 고정시키는 방식을 참고해, Prometheus remote-write 수신기와 in-memory 시계열 저장소를 직접 만들고 StatefulSet ordinal로 읽을 partition을 결정하는 나만의 파이프라인을 구현한다.",
+        "steps": [
+          "간단한 Prometheus remote-write 수신 엔드포인트와 in-memory 시계열 저장소를 만든다",
+          "Kafka topic을 만들고 StatefulSet으로 배포한 consumer의 ordinal(pod-0, pod-1 등)을 partition 번호와 매핑하는 로직을 구현한다",
+          "min_partition_owners_count 같은 최소 owner 수 제약을 흉내 내 특정 partition의 owner가 없을 때 어떻게 처리할지 정책을 만든다",
+          "scale-out/scale-in 시 ordinal-partition 매핑이 깨지지 않는지 replica 수를 바꿔가며 검증한다"
+        ],
+        "domainId": "dom-channel-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-8759bdc3be00844a"
+        ]
+      },
+      {
+        "id": "sg-pwqd",
+        "title": "PWQD 지표로 배치 워커를 자동 조절하는 큐 시스템",
+        "body": "채널톡 벌크액션 서버가 쓴 Per-Worker Queue Depth를 스케일링 트리거로 삼는 자체 배치 작업 큐 시스템을 직접 만들어 Oscillation 없는 Scale Up/Down 알고리즘을 구현한다.",
+        "steps": [
+          "대기 작업 수를 현재 Worker 수로 나눈 PWQD를 계산하는 모니터링 로직을 구현한다",
+          "단순 Queue Depth 임계치 방식으로 먼저 스케일러를 만들어 Scale Down 구간의 Oscillation을 재현한다",
+          "Exponential Scale Up과 Time Decay 기반 Scale Down을 구현해 Oscillation이 줄어드는지 비교한다",
+          "Rate Limit로 인해 초기 등록 구간에서 Queue Depth가 실제 부하와 무관하게 급등하는 상황을 모의 트래픽으로 재현하고 오판을 막는 로직을 추가한다"
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-0b6290932d145420"
+        ]
+      },
+      {
+        "id": "sg-clickhouse-api",
+        "title": "ClickHouse 하이브리드 아키텍처로 실시간 타게팅 API 만들기",
+        "body": "ReplacingMergeTree의 갱신 지연과 대규모 워크로드에서의 파일 스캔 한계를 Key-Value Store와 병행해 우회한 ClickHouse 하이브리드 아키텍처를 참고해, 커머스 행동 데이터를 실시간으로 타게팅하는 API를 직접 만든다.",
+        "steps": [
+          "장바구니, 쿠폰 사용 이벤트 같은 행동 데이터를 ClickHouse ReplacingMergeTree 테이블에 적재하는 파이프라인을 만든다",
+          "FINAL 키워드 없이 조회했을 때 중복 데이터가 그대로 보이는 현상을 재현한다",
+          "자주 갱신되는 최신 상태는 별도 Key-Value Store에 두고 ClickHouse는 대량 집계에만 쓰는 하이브리드 구조로 API를 재설계한다",
+          "PostgreSQL 단독 구조 대비 하이브리드 구조의 타게팅 쿼리 응답 시간을 비교 측정한다"
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-4e449e45411b4e35"
+        ]
+      },
+      {
+        "id": "sg-k8srunlauncher-dagster",
+        "title": "K8sRunLauncher로 문서 전처리 파드를 격리하는 dagster 파이프라인",
+        "body": "FastAPI background tasks 기반의 불안정한 문서 전처리 파이프라인을 dagster의 에셋 중심 DAG와 K8sRunLauncher 기반 파드별 리소스 격리로 재구성한 사례를 참고해, 자신의 문서 파싱-청킹-임베딩 파이프라인을 안정적으로 재구성한다.",
+        "steps": [
+          "PDF·엑셀·웹사이트 문서를 파싱-청킹-임베딩하는 파이프라인을 FastAPI background tasks로 먼저 만들어 리소스 경합으로 불안정해지는 상황을 재현한다",
+          "dagster의 에셋 중심 DAG로 파이프라인 단계를 표현하도록 재구성한다",
+          "K8sRunLauncher를 설정해 실행(Run)마다 별도 파드가 생성되도록 만든다",
+          "동시에 여러 문서를 처리시켜 한 문서의 실패가 다른 문서 처리에 전파되지 않는지 부하 테스트로 검증한다"
+        ],
+        "domainId": "dom-channel-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-c4c27d489f9a3e0a"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-ai-2",
+        "from": "AI가 생성한 코드를 그냥 서버에서 실행해본 경험이 있다면",
+        "to": "제어 서버와 샌드박스를 완전히 분리하고 세션 복구까지 검증하는 수준으로",
+        "body": "Kernel 제어 계층과 샌드박스 실행 환경을 분리한 구조를 직접 재현해, 실행 환경이 뚫리더라도 DB 접속 정보가 새어나가지 않는지, 프로세스가 죽어도 세션이 복구되는지 실습으로 검증한다.",
+        "steps": [
+          "제어 서버(인증/권한)와 코드 실행 워커를 프로세스 수준에서 분리한다",
+          "워커가 DB에 직접 접속하지 못하도록 네트워크 정책이나 자격증명 제거로 막는다",
+          "워커를 강제로 kill한 뒤 세션 상태가 외부 저장소에서 복구되는지 확인한다",
+          "gVisor 같은 격리 기술을 적용했을 때와 안 했을 때 시스템 콜 레벨에서 어떤 차이가 나는지 strace로 비교한다"
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-a375b29449450009"
+        ]
+      },
+      {
+        "id": "sg-ai-3",
+        "from": "컨텍스트가 길어지면 AI 도구 응답이 느려지고 비용이 늘어나는 걸 그냥 감수해봤다면",
+        "to": "본문을 S3+메타데이터로 분리하고 lazy-loading 도구로 직접 압축해보는 수준으로",
+        "body": "사내 AI 에이전트가 파일 본문을 DB 대신 S3+메타데이터로 분리하고 read_file/search_file 같은 범위 제한 도구로 필요한 부분만 불러온 구조를 재현해, 컨텍스트 누적 토큰이 실제로 줄어드는지 측정한다.",
+        "steps": [
+          "파일 메타데이터는 DB에, 본문은 S3에 저장하는 구조로 저장소를 분리한다",
+          "전체 본문 대신 필요한 범위만 반환하는 read_file/search_file 도구를 구현한다",
+          "동일한 작업을 '본문 전체 반환' 방식과 '범위 제한 도구' 방식으로 각각 수행시켜 누적 토큰 사용량을 비교한다",
+          "세션이 길어질수록 두 방식의 토큰 증가 곡선이 어떻게 달라지는지 그래프로 정리한다"
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-33808c9dff896a82"
+        ]
+      },
+      {
+        "id": "sg-ai-pr",
+        "from": "AI에게 PR을 하나씩 맡겨서 리뷰만 해봤다면",
+        "to": "정적 분석과 의존성 지식 그래프로 반복 실수를 시스템적으로 차단하는 수준으로",
+        "body": "6개월간 직접 코드를 쓰지 않고 560개 이상의 PR을 처리한 사례처럼, commit 훅과 커스텀 Go AST 정적 분석, 서비스 의존성 지식 그래프 MCP 서버를 조합해 LLM이 반복하는 실수 패턴을 시스템적으로 막는 구조를 자신의 프로젝트에 적용해본다.",
+        "steps": [
+          "과거 PR 리뷰에서 AI가 반복적으로 저지른 실수 패턴(잘못된 의존성 추가 등)을 목록화한다",
+          "commit 훅에서 실행되는 커스텀 Go AST 정적 분석 규칙을 그 패턴에 맞춰 작성한다",
+          "서비스 의존성 지식 그래프를 MCP 서버로 노출해 PR 생성 전 AI가 조회하도록 연결한다",
+          "정적 분석 도입 전후로 같은 유형의 실수가 PR에서 얼마나 줄었는지 비교한다"
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-022253ebf0dd90d2"
+        ]
+      },
+      {
+        "id": "sg-mimir-classic-ingest-storage",
+        "from": "Mimir classic과 ingest-storage 아키텍처 차이를 문서로만 읽어봤다면",
+        "to": "같은 트래픽을 두 스택에 dual-write해 직접 비교 측정하는 수준으로",
+        "body": "Mimir classic architecture와 Kafka 기반 ingest-storage architecture를 나란히 띄우고 동일한 remote_write 트래픽을 동시에 흘려 RF=3 fan-out 구조와 partition 단위 1-copy 구조의 리소스 차이를 직접 측정한다.",
+        "steps": [
+          "Mimir classic 아키텍처와 ingest-storage(Kafka 기반) 아키텍처를 같은 클러스터에 나란히 배포한다",
+          "동일한 remote_write 트래픽을 두 스택에 동시에 흘려보내는 dual-write 구조를 구성한다",
+          "ingester의 CPU/메모리 사용량을 두 아키텍처에서 각각 측정해 비교한다",
+          "committed offset이 없는 새 consumer group을 붙여 partition start부터 replay되는 backfill storm 상황을 재현한다"
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-8759bdc3be00844a"
+        ]
+      },
+      {
+        "id": "sg-507",
+        "from": "507 에러를 로그에서 한 번 본 적만 있다면",
+        "to": "retry buffer limit을 직접 재현하고 튜닝까지 해보는 수준으로",
+        "body": "Envoy의 retry buffer 한계를 넘는 대용량 payload 요청을 직접 재현해 507이 발생하는 과정을 확인하고, control_plane.connected_state 메트릭 기반 readinessProbe로 istiod 연결 끊김까지 탐지하는 구조를 만든다.",
+        "steps": [
+          "일부러 큰 POST body를 보내고 upstream에 장애를 주입해 retry가 발동하도록 만든다",
+          "response_code_details에 request_payload_exceeded_retry_buffer_limit이 찍히며 507이 발생하는 상황을 재현한다",
+          "control_plane.connected_state 메트릭을 조회하는 커스텀 readinessProbe를 작성해 istiod와의 xDS 연결 끊김을 탐지해본다",
+          "buffer limit 조정, retry 비활성화, client 측 idempotency key 재시도 세 방법의 trade-off를 비교한다"
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-779aeac5547171d2"
+        ]
+      },
+      {
+        "id": "sg-istio-rolling-update",
+        "from": "Istio 버전을 그냥 rolling update로 올려봤다면",
+        "to": "노드 단위 blue-green으로 무중단 업그레이드 런북을 직접 구성하는 수준으로",
+        "body": "istio-cni는 in-place로, ztunnel은 노드 단위 blue-green 방식으로 점진 drain하는 업그레이드 런북을 최소 두 개의 노드 그룹을 가진 클러스터에서 직접 구성하고 5xx·latency 지표 변화를 관찰한다.",
+        "steps": [
+          "최소 두 개의 노드 그룹을 가진 클러스터를 준비한다",
+          "node label로 old/new 버전 ztunnel을 서로 다른 노드에 분리 배치한다",
+          "istiod의 trusted ztunnel service account 목록에 두 리소스 이름을 모두 등록한다",
+          "blue node를 점진적으로 cordon/drain하며 workload가 green node로 옮겨가는 과정에서 5xx·TCP reset·latency 지표 변화를 관찰한다"
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-ddee0874890209ed"
+        ]
+      },
+      {
+        "id": "sg-background-tasks",
+        "from": "background tasks로 비동기 처리를 대충 돌려봤다면",
+        "to": "dagster 에셋 DAG와 파드 격리로 안정성까지 검증하는 수준으로",
+        "body": "FastAPI background tasks 기반 파이프라인이 불안정했던 문제를 dagster로 재구성한 과정을 재현해, 파드 격리가 실제로 한 작업의 실패를 다른 작업으로 전파시키지 않는지 로컬 쿠버네티스 환경에서 부하 테스트로 검증한다.",
+        "steps": [
+          "FastAPI background tasks로 여러 문서를 동시에 처리하는 파이프라인을 먼저 만들어 리소스 경합/OOM을 재현한다",
+          "minikube나 kind에 dagster를 설치하고 같은 파이프라인을 에셋 중심 DAG로 옮긴다",
+          "K8sRunLauncher로 워크플로우 실행마다 별도 파드가 뜨도록 설정한다",
+          "동시 요청을 몰아 특정 문서 처리가 실패했을 때 다른 문서 처리가 영향받지 않는지 확인한다"
+        ],
+        "domainId": "dom-channel-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-c4c27d489f9a3e0a"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-bb28d0e7e479be5b",
+      "title": "RxJS로 우아하게 사이드 이펙트 통제하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/8b85a1b8"
+    },
+    {
+      "id": "ev-ff2fd8377845cdb7",
+      "title": "이메일 기반 고객 문의를 채널톡 유저챗으로 연결하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9e0ca2ce"
+    },
+    {
+      "id": "ev-a375b29449450009",
+      "title": "AI가 방금 짠 코드, 저희 서버에서 돌아갑니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/11966c9d"
+    },
+    {
+      "id": "ev-33808c9dff896a82",
+      "title": "사내 AI 에이전트 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/b085ab62"
+    },
+    {
+      "id": "ev-059d0e0b54903aef",
+      "title": "AI Native 레포에서 조직으로: hollon-ai 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9436b86d"
+    },
+    {
+      "id": "ev-022253ebf0dd90d2",
+      "title": "6개월간 코드 한 줄도 안 쓰고, 100만 줄 기여하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/69c5a365"
+    },
+    {
+      "id": "ev-309f0c55753235f1",
+      "title": "AI가 규칙을 \"알잘딱\" 지키는 백엔드 레포 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/98c23cdb"
+    },
+    {
+      "id": "ev-40093360baa5299f",
+      "title": "이 서비스만 고치면 되겠지? AI가 놓치는 숨은 의존성을 추적하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9fef77a3"
+    },
+    {
+      "id": "ev-98ad60d061a18805",
+      "title": "Notion DB를 활용한 Figma 플러그인 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/03d17d96"
+    },
+    {
+      "id": "ev-69df9a89b647010a",
+      "title": "아직도 버그를 직접 해결하시나요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/73a8f3d9"
+    },
+    {
+      "id": "ev-8b4f4c4ed9e7687b",
+      "title": "개발 까막눈 디자이너, 바이브 코딩과 사랑에 빠지다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/791e7d67"
+    },
+    {
+      "id": "ev-8759bdc3be00844a",
+      "title": "Grafana Mimir에 Kafka를 도입하기 전 미리 알았다면",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c2580480"
+    },
+    {
+      "id": "ev-779aeac5547171d2",
+      "title": "Istio 3-4편: 507 status code와 istiod disconnected 탐지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/e92ce438"
+    },
+    {
+      "id": "ev-ddee0874890209ed",
+      "title": "Istio 3-3편: Ambient mode 안전하게 업그레이드하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/b004fdb9"
+    },
+    {
+      "id": "ev-026ef3526a0b92c7",
+      "title": "Istio 3-2편: Partially Enrolled Pod와 Untaint Controller",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/1f761f31"
+    },
+    {
+      "id": "ev-c11c826ccb4e0433",
+      "title": "Istio 3-1편: 503과 Half-open Connection",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/82576790"
+    },
+    {
+      "id": "ev-14159fadaee03b36",
+      "title": "Istio 2편: Envoy config로 해부하는 Ambient mode",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c5193569"
+    },
+    {
+      "id": "ev-24d02d3e58b26831",
+      "title": "AWS가 DynamoDB를 만든 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/0e09a182"
+    },
+    {
+      "id": "ev-d36ef86b16167499",
+      "title": "AI를 활용한 Web 성능개선 실전 사례",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/dc49411c"
+    },
+    {
+      "id": "ev-e3933c28d1508ec2",
+      "title": "biz-crm IndexedDAO 적용기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/fcb35d5d"
+    },
+    {
+      "id": "ev-62fe0d8e89c5ce8c",
+      "title": "메시지 전송 트래픽 100배에도 끄떡 없는 User 테이블로 뜯어고치기 (2)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/ece3f7e9"
+    },
+    {
+      "id": "ev-0b6290932d145420",
+      "title": "급증하는 트래픽 안정적으로 처리하기: 개선편(1) 동적 스케일링",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/6748dc7e"
+    },
+    {
+      "id": "ev-4e449e45411b4e35",
+      "title": "고객 타게팅을 좀 더 정교하게, ClickHouse 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/16084dd4"
+    },
+    {
+      "id": "ev-17836ca7cc4860cd",
+      "title": "메시지 트래픽 100배에도 끄떡 없게 고객 테이블 뜯어고치기 (1)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/6ace7347"
+    },
+    {
+      "id": "ev-b159516533a98c5d",
+      "title": "채널톡이 글로벌 상담 Agent를 GPT-5.6 Luna로 갈아탄 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/d1671db1"
+    },
+    {
+      "id": "ev-cad35eadc7ced51b",
+      "title": "팀장님이 QA 100번 시키길래 만들었습니다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/23a19040"
+    },
+    {
+      "id": "ev-c4c27d489f9a3e0a",
+      "title": "팀 내 전처리 프레임워크 dagster 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/854ff19c"
+    }
+  ]
+}

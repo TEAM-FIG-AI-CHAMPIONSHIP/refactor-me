@@ -157,8 +157,8 @@
       "name": "SK플래닛",
       "mark": "SK",
       "logoSrc": "/companies/sk-planet.png",
-      "evidenceCount": 13,
-      "status": "collecting",
+      "evidenceCount": 12,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -267,13 +267,13 @@
       "name": "농심데이터시스템(NDS)",
       "mark": "N",
       "logoSrc": "/companies/nds.svg",
-      "evidenceCount": 14,
-      "status": "collecting",
+      "evidenceCount": 11,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 11
+          "evidenceCount": 8
         },
         {
           "slug": "frontend",
@@ -283,7 +283,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 9
+          "evidenceCount": 7
         }
       ]
     },
@@ -293,7 +293,7 @@
       "mark": "당",
       "logoSrc": "/companies/daangn.png",
       "evidenceCount": 14,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -407,8 +407,8 @@
       "name": "메가존클라우드",
       "mark": "메",
       "logoSrc": "/companies/megazone.png",
-      "evidenceCount": 19,
-      "status": "collecting",
+      "evidenceCount": 18,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -457,28 +457,28 @@
       "name": "비바리퍼블리카 / 토스",
       "mark": "토",
       "logoSrc": "/companies/toss.png",
-      "evidenceCount": 49,
-      "status": "collecting",
+      "evidenceCount": 36,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 40
+          "evidenceCount": 28
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 29
+          "evidenceCount": 24
         },
         {
           "slug": "mobile",
           "name": "모바일",
-          "evidenceCount": 10
+          "evidenceCount": 9
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 41
+          "evidenceCount": 30
         }
       ]
     },
@@ -543,7 +543,7 @@
       "mark": "쏘",
       "logoSrc": "/companies/socar.png",
       "evidenceCount": 9,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -657,8 +657,8 @@
       "name": "여기어때",
       "mark": "여",
       "logoSrc": "/companies/yeogieotdae.png",
-      "evidenceCount": 43,
-      "status": "collecting",
+      "evidenceCount": 40,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -718,7 +718,7 @@
       "mark": "인",
       "logoSrc": "/companies/inflab.png",
       "evidenceCount": 11,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -742,18 +742,18 @@
       "name": "채널코퍼레이션 / 채널톡",
       "mark": "채",
       "logoSrc": "/companies/channel.png",
-      "evidenceCount": 46,
-      "status": "collecting",
+      "evidenceCount": 43,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 28
+          "evidenceCount": 27
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 29
+          "evidenceCount": 28
         },
         {
           "slug": "mobile",
@@ -763,7 +763,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 40
+          "evidenceCount": 39
         }
       ]
     },

@@ -1,0 +1,293 @@
+{
+  "company": {
+    "slug": "yeogieotdae",
+    "name": "여기어때"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-yeogi-01",
+      "label": "흩어진 기록·로그의 지식화와 비정상 동작 원인 규명",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-a29d742da2f8f738"
+      ]
+    },
+    {
+      "id": "dom-yeogi-02",
+      "label": "웹·웹뷰 단일 코드베이스 프론트엔드 아키텍처와 도메인 설계",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-28441282d4888a13",
+        "ev-84e54d5bc3bf9eee"
+      ]
+    },
+    {
+      "id": "dom-yeogi-03",
+      "label": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
+      "counts": {
+        "blog": 11
+      },
+      "evidenceIds": [
+        "ev-c85414f3307c7f69",
+        "ev-a97546794239a78a",
+        "ev-a508dbceca8adfbb",
+        "ev-5629e46a2a5a5e1d",
+        "ev-8dc24c34a94f2106",
+        "ev-627831b47e662c5f",
+        "ev-5395a1af0d20beb4",
+        "ev-6e600027fe442cc9",
+        "ev-185ff82ab601e39c",
+        "ev-a8f3aae8cc48b476",
+        "ev-2d7f9f2d4a97b32b"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-aurora-mysql-idle",
+        "title": "Aurora MySQL 비표준 idle 타임아웃 진단 도구 만들기",
+        "body": "HikariCP가 \"Failed to validate connection\" WARN을 뱉을 때 표준 MySQL idle close 모델로는 설명이 안 되는 상황을 재현하기 위해, Aurora MySQL이 non-interactive 연결에도 wait_timeout과 interactive_timeout을 모두 평가해 더 작은 값을 적용하는 비표준 dual timeout 동작을 직접 검증하는 진단 도구를 만든다.",
+        "steps": [
+          "Aurora MySQL 클러스터를 띄우고 wait_timeout·interactive_timeout 값을 다르게 설정한 파라미터 그룹 여러 개를 준비한다.",
+          "HikariCP 커넥션 풀을 연결해 non-interactive 세션에서 \"Failed to validate connection\" WARN이 발생하는지 로그로 수집한다.",
+          "각 파라미터 그룹 조합에서 실제 커넥션 종료 시각과 두 타임아웃 값을 비교해 어느 값이 적용되는지 표로 정리한다.",
+          "진단 결과를 자동으로 판별해 비표준 dual timeout 여부를 알려주는 스크립트를 작성한다."
+        ],
+        "domainId": "dom-yeogi-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-a29d742da2f8f738"
+        ]
+      },
+      {
+        "id": "sg-keepalive-db",
+        "title": "커넥션 풀 keepalive-DB 타임아웃 매칭 시뮬레이터",
+        "body": "HikariCP의 keepaliveTime과 Aurora의 wait_timeout·interactive_timeout 사이 타이밍이 어긋나면 커넥션이 끊기는 상황을 여러 값 조합으로 시뮬레이션해, 파라미터 그룹 조정만으로 WARN을 없앨 수 있는 안전 구간을 도출하는 도구를 만든다.",
+        "steps": [
+          "keepaliveTime, wait_timeout, interactive_timeout 세 값을 변수로 받아 커넥션 종료 타이밍을 계산하는 시뮬레이터를 작성한다.",
+          "실제 Aurora 클러스터에서 여러 파라미터 그룹 조합을 적용해 WARN 발생 여부를 수집하고 시뮬레이터 예측과 비교한다.",
+          "WARN이 발생하지 않는 안전한 keepaliveTime 범위를 도출해 문서화한다."
+        ],
+        "domainId": "dom-yeogi-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-a29d742da2f8f738"
+        ]
+      },
+      {
+        "id": "sg-api",
+        "title": "외부 API 병렬 윈도우 분할 호출기 만들기",
+        "body": "내부 수정이 불가능한 외부 표준 API에 다수 항목을 한 번에 요청해 응답이 느려지는 상황을 재현하고, BFF에서 항목 수에 따라 요청을 여러 window로 동적 분할해 Coroutine async로 병렬 호출·병합하는 구조를 직접 구현한다.",
+        "steps": [
+          "응답 지연을 재현할 목(mock) 외부 API를 만들어 다건 요청 시 8~10초가 걸리도록 설정한다.",
+          "BFF 계층에서 요청 개수에 따라 최대 3개 window로 나누는 동적 분할 로직을 구현한다.",
+          "Kotlin Coroutine의 async로 각 window를 병렬 호출하고 결과를 병합하는 로직을 작성한다.",
+          "순차 호출 대비 병렬 분할 호출의 응답 시간 개선폭을 측정해 비교한다."
+        ],
+        "domainId": "dom-yeogi-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-84e54d5bc3bf9eee"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-hikaricp-failed-to-validate-connection-w",
+        "from": "HikariCP의 \"Failed to validate connection\" WARN 로그를 본 적이 있다",
+        "to": "표준 MySQL idle close 모델로는 설명되지 않는 원인을 Aurora의 dual timeout 동작으로 직접 규명해보기",
+        "body": "표준 MySQL 문서 기준의 idle close 동작만 알고 있던 상태에서, Aurora MySQL이 non-interactive 연결에도 두 타임아웃을 모두 평가하는 비표준 동작을 직접 재현해 원인을 규명하는 실습이다.",
+        "steps": [
+          "표준 MySQL의 wait_timeout 기반 idle close 모델을 문서로 정리해 예상 동작을 적어둔다.",
+          "Aurora MySQL 클러스터에서 non-interactive 연결로 동일 시나리오를 재현해 예상과 다른 동작이 나오는지 확인한다.",
+          "interactive_timeout 값도 함께 평가되는지 로그·타이밍으로 검증해 비표준 dual timeout 여부를 결론짓는다."
+        ],
+        "domainId": "dom-yeogi-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-a29d742da2f8f738"
+        ]
+      },
+      {
+        "id": "sg-rds-mysql-wait-timeout",
+        "from": "RDS 표준 MySQL에서 wait_timeout만 신경써봤다",
+        "to": "Aurora MySQL로 옮겨서 interactive_timeout까지 함께 평가되는 차이를 직접 비교 검증",
+        "body": "동일한 파라미터 그룹 설정을 표준 RDS MySQL과 Aurora MySQL 양쪽에 적용해, 벤더에 따라 idle close에 적용되는 타임아웃 값이 달라지는지 비교하는 실습이다.",
+        "steps": [
+          "표준 RDS MySQL과 Aurora MySQL에 동일한 파라미터 그룹 설정을 적용해 두 환경을 준비한다.",
+          "각 환경에서 non-interactive 연결의 idle close 시점을 측정해 wait_timeout만 적용되는지 interactive_timeout까지 적용되는지 비교한다.",
+          "비표준 dual timeout 동작이 나타나는 환경을 표로 정리해 벤더 차이를 문서화한다."
+        ],
+        "domainId": "dom-yeogi-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-a29d742da2f8f738"
+        ]
+      },
+      {
+        "id": "sg-keepalive",
+        "from": "커넥션 풀 keepalive 설정을 기본값 그대로 써봤다",
+        "to": "keepaliveTime과 DB 타임아웃 값 사이 타이밍 어긋남을 계산해 파라미터 그룹 조정으로 해소",
+        "body": "HikariCP의 keepaliveTime과 Aurora의 wait_timeout·interactive_timeout 값을 나란히 비교해 타이밍이 어긋나는 지점을 찾고, 파라미터 그룹 조정으로 WARN을 없애는 실습이다.",
+        "steps": [
+          "현재 사용 중인 keepaliveTime 값과 Aurora의 wait_timeout·interactive_timeout 값을 나란히 놓고 타이밍 갭을 계산한다.",
+          "갭이 발생하는 조합에서 WARN이 재현되는지 실제 커넥션 풀로 확인한다.",
+          "파라미터 그룹의 타임아웃 값을 조정해 WARN이 사라지는 지점을 찾고 적용한다."
+        ],
+        "domainId": "dom-yeogi-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-a29d742da2f8f738"
+        ]
+      },
+      {
+        "id": "sg-api-2",
+        "from": "외부 API를 순차 호출해 응답이 느려지는 걸 겪어봤다",
+        "to": "제휴점 수에 따라 동적으로 window를 나눠 Coroutine async 병렬 호출·병합까지 구현해 응답 시간을 단축해보기",
+        "body": "순차 호출로 인한 지연을 직접 측정한 뒤, 항목 수에 따라 동적으로 window를 나누고 Coroutine async로 병렬 호출·병합하도록 리팩터링해 개선 효과를 검증하는 실습이다.",
+        "steps": [
+          "기존 순차 호출 코드의 처리 시간을 항목 개수별로 측정해 병목 구간을 기록한다.",
+          "항목 수에 따라 window 개수를 동적으로 결정하는 분할 로직을 추가한다.",
+          "Coroutine async 기반 병렬 호출과 결과 병합 로직으로 리팩터링한다.",
+          "리팩터링 전후 응답 시간을 비교해 개선 효과를 검증한다."
+        ],
+        "domainId": "dom-yeogi-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-84e54d5bc3bf9eee"
+        ]
+      },
+      {
+        "id": "sg-kafka",
+        "from": "여러 개의 독립 Kafka 클러스터를 각자 운영해봤다",
+        "to": "MirrorMaker2의 MirrorSource/MirrorCheckpoint/MirrorHeartbeat Connector로 메시지와 Consumer Offset을 유지한 채 무중단으로 공통 클러스터에 통합",
+        "body": "운영 방식·인증 정책이 제각각인 여러 Kafka 클러스터를, 규모에 따라 엔드포인트 변경 또는 MirrorMaker2 기반 미러링으로 나누어 무중단으로 공통 클러스터에 통합하는 실습이다.",
+        "steps": [
+          "운영 방식·인증 정책이 다른 소규모·대규모 Kafka 클러스터 환경을 각각 준비한다.",
+          "소규모 클러스터는 엔드포인트 변경만으로 공통 클러스터로 전환해본다.",
+          "대규모 클러스터는 MirrorMaker2의 MirrorSource/MirrorCheckpoint/MirrorHeartbeat Connector를 구성해 메시지와 Consumer Offset을 유지한 채 미러링한다.",
+          "전환 전후로 컨슈머 오프셋과 메시지 유실 여부를 검증해 무중단 전환이 됐는지 확인한다."
+        ],
+        "domainId": "dom-yeogi-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-627831b47e662c5f"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-a29d742da2f8f738",
+      "title": "aurora mysql의 숨겨진 idle close 동작 hikaricp failed to validate connection 추적기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/aurora-mysql의-숨겨진-idle-close-동작-hikaricp-failed-to-validate-connection-추적기-fed647664332"
+    },
+    {
+      "id": "ev-28441282d4888a13",
+      "title": "msa도 모놀리스도 아닌 제3의 선택 spring modulith",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/msa도-모놀리스도-아닌-제3의-선택-spring-modulith-5f6d1de6399a"
+    },
+    {
+      "id": "ev-84e54d5bc3bf9eee",
+      "title": "coroutine async 로 지도보기 api 성능 개선하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/coroutine-async-로-지도보기-api-성능-개선하기-fd9e9a5ee144"
+    },
+    {
+      "id": "ev-c85414f3307c7f69",
+      "title": "ai에게 일을 시키려다 조직도를 그리게 된 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/ai에게-일을-시키려다-조직도를-그리게-된-이야기-e2cc7e22dc5a"
+    },
+    {
+      "id": "ev-a97546794239a78a",
+      "title": "sre 업무에 ai 녹여내기 1편 smart ri calc로 인프라 비용 산정 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/sre-업무에-ai-녹여내기-1편-smart-ri-calc로-인프라-비용-산정-자동화-e6a2bf863087"
+    },
+    {
+      "id": "ev-a508dbceca8adfbb",
+      "title": "sre 업무에 ai 녹여내기 2편 alert adviser로 장애 원인 분석 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/sre-업무에-ai-녹여내기-2편-alert-adviser로-장애-원인-분석-자동화-a8c8e83c2c92"
+    },
+    {
+      "id": "ev-5629e46a2a5a5e1d",
+      "title": "서버가 죽었어요 에서 시작된 이야기 grafana oncall과 amazon connect로 완성한 실전형 온콜 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/서버가-죽었어요-에서-시작된-이야기-grafana-oncall과-amazon-connect로-완성한-실전형-온콜-시스템-6795f3c044fd"
+    },
+    {
+      "id": "ev-8dc24c34a94f2106",
+      "title": "opentelemetry와 kafka를 활용한 안정적인 observability 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/opentelemetry와-kafka를-활용한-안정적인-observability-구축기-2c6bd68fbafd"
+    },
+    {
+      "id": "ev-627831b47e662c5f",
+      "title": "공통 kafka 전환기 part 2 공통 kafka 전환 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/공통-kafka-전환기-part-2-공통-kafka-전환-여정-82519943d6f8"
+    },
+    {
+      "id": "ev-5395a1af0d20beb4",
+      "title": "실패한 메시지는 어디로 가야 할까 kafka retry dlt 설계와 운영에서 밟은 3가지 함정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/실패한-메시지는-어디로-가야-할까-kafka-retry-dlt-설계와-운영에서-밟은-3가지-함정-dd7a71a07954"
+    },
+    {
+      "id": "ev-6e600027fe442cc9",
+      "title": "spring data redis repository vs redistemplate 실전 성능 비교",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/spring-data-redis-repository-vs-redistemplate-실전-성능-비교-3e1a6ab8bda3"
+    },
+    {
+      "id": "ev-185ff82ab601e39c",
+      "title": "webflux 전환 부하 테스트를 다시 쓴 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/webflux-전환-부하-테스트를-다시-쓴-이야기-31b8001c9cda"
+    },
+    {
+      "id": "ev-a8f3aae8cc48b476",
+      "title": "eks alb 환경에서 argo rollouts 503 에러 없는 카나리 배포 적용기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/eks-alb-환경에서-argo-rollouts-503-에러-없는-카나리-배포-적용기-689eedaf8d1a"
+    },
+    {
+      "id": "ev-2d7f9f2d4a97b32b",
+      "title": "여기쏙 figma plugin 제작기 1 프록시 서버",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/여기쏙-figma-plugin-제작기-1-프록시-서버-ce91b6756e96"
+    }
+  ]
+}

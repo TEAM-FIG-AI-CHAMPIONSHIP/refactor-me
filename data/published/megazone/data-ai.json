@@ -1,0 +1,495 @@
+{
+  "company": {
+    "slug": "megazone",
+    "name": "메가존클라우드"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-megazone-01",
+      "label": "멀티 클라우드 인프라 구축·운영과 Bedrock 모델 검증",
+      "counts": {
+        "blog": 7
+      },
+      "evidenceIds": [
+        "ev-21ed3fe846623783",
+        "ev-d70569387d6131b7",
+        "ev-e3116cf2381f7d40",
+        "ev-161ac6d3d2ea1a96",
+        "ev-6fa939d262bcd35d",
+        "ev-2523ec7a5a36da2e",
+        "ev-b58ef030b2ff6949"
+      ]
+    },
+    {
+      "id": "dom-megazone-02",
+      "label": "코딩 에이전트 실행 구조와 에이전트 친화적 코드 설계",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-dc0469b81ad7ce2c",
+        "ev-89ef5c36a1682929",
+        "ev-c4417c372c7af3d3",
+        "ev-85c68c2f3bbb89e6"
+      ]
+    },
+    {
+      "id": "dom-megazone-03",
+      "label": "하이브리드 사설망 연결과 경계 보안 아키텍처",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-7f131e8254cad1ad",
+        "ev-d76b019f4f45464f",
+        "ev-ed3415f591b17de2",
+        "ev-152d4c2e9f69699d",
+        "ev-738dabbbebf90888"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-aigc-api-playground",
+        "title": "멀티모달 AIGC API 통합 Playground 만들기",
+        "body": "여러 AIGC 제공사의 텍스트·이미지·영상 생성 API를 FastAPI 백엔드 하나로 묶어, 키 관리와 사용량 추적을 한 곳에서 처리하는 통합 Playground를 만들어보는 프로젝트입니다. Tencent WAND 사례처럼 비동기 이미지·영상 생성의 폴링 처리와 토큰별 사용량 기록을 직접 구현합니다.",
+        "steps": [
+          "FastAPI 백엔드에 이미지·영상 생성 요청을 받는 엔드포인트를 만든다.",
+          "Create→Describe 폴링 구조와 최대 폴링 횟수+지수 백오프 로직을 구현한다.",
+          "사용자-토큰 매핑을 로컬 레지스트리로 관리한다.",
+          "SQLite로 토큰별 사용량을 기록하고 조회 API를 만든다."
+        ],
+        "domainId": "dom-megazone-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-d70569387d6131b7",
+          "ev-d70569387d6131b7"
+        ]
+      },
+      {
+        "id": "sg-bedrock",
+        "title": "Bedrock 신규 모델 캐싱·구조화출력 실측 리포트 만들기",
+        "body": "AWS Bedrock에 새로 열리는 모델의 캐싱 방식(implicit/explicit)과 구조화 출력 방식(response_format vs toolSpec)을 실측 스크립트로 검증하고 리포트를 만드는 프로젝트입니다. GPT-5.6과 Grok 4.6 실측 사례처럼 캐싱 토큰 필드를 직접 찍어보고 비용 차이를 표로 정리합니다.",
+        "steps": [
+          "Converse API로 같은 프롬프트를 반복 호출해 cacheReadInputTokens/cacheWriteInputTokens 값을 기록한다.",
+          "response_format 방식과 toolSpec(tool-use) 방식으로 각각 구조화 출력을 요청해 결과를 비교한다.",
+          "reasoning effort 값을 바꿔가며 요청 1,000건당 비용을 계산한다.",
+          "결과를 표로 정리해 모델별 캐싱·구조화 출력 특성 리포트를 작성한다."
+        ],
+        "domainId": "dom-megazone-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-161ac6d3d2ea1a96"
+        ]
+      },
+      {
+        "id": "sg-cli",
+        "title": "멀티 프로바이더 CLI 교차 호출 스킬 만들기",
+        "body": "Claude Code에서 headless 호출로 다른 프로바이더의 CLI를 Bash로 실행시켜, 하나의 요청을 여러 에이전트가 나눠 처리하도록 오케스트레이션하는 스킬을 만들어보는 프로젝트입니다. /ask-codex, /ask-kiro 같은 커맨드 형태로 도구 권한과 샌드박스 제약을 직접 설계합니다.",
+        "steps": [
+          "headless 모드로 Claude Code, Codex, Kiro CLI 중 두 개 이상을 Bash에서 호출하는 스킬을 만든다.",
+          "스킬 안에서 다른 프로바이더 CLI를 서로 호출하는 서브커맨드(예: /ask-codex)를 구현한다.",
+          "각 CLI의 도구 권한·샌드박스 설정을 확인하고 허용 명령만 통과하도록 제한한다.",
+          "스트리밍 출력 형식 차이를 정리해 결과를 통합 출력으로 합친다."
+        ],
+        "domainId": "dom-megazone-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-dc0469b81ad7ce2c"
+        ]
+      },
+      {
+        "id": "sg-cognito-llm",
+        "title": "Cognito 단독 인증 기반 LLM 게이트웨이 만들기",
+        "body": "조직 SSO 없이 Amazon Cognito User Pool만으로 LiteLLM Proxy 기반 LLM 게이트웨이의 인증 체계를 직접 세워보는 프로젝트입니다. 그룹 클레임이 JSON 배열·리스트·쉼표 문자열 등 다양한 형태로 오는 문제를 파싱 헬퍼로 해결합니다.",
+        "steps": [
+          "Cognito User Pool을 신원 소스로 하는 LiteLLM Proxy AuthStack을 구성한다.",
+          "그룹 클레임을 JSON 배열·리스트·쉼표 문자열 형태 모두 파싱하는 헬퍼 함수를 짠다.",
+          "변경 불가능한 sub 값을 기준으로 가상키를 캐싱하는 로직을 구현한다.",
+          "팀별 가상키 발급과 예산 캡 적용을 테스트한다."
+        ],
+        "domainId": "dom-megazone-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-89ef5c36a1682929",
+          "ev-89ef5c36a1682929"
+        ]
+      },
+      {
+        "id": "sg-3",
+        "title": "에이전트 코드 규칙 3종을 내 저장소에 적용하는 린터 만들기",
+        "body": "3곳 이상에서 같이 바뀌는 코드만 컴포넌트로 통합하고, 데이터 조립을 순수 함수 어댑터로 분리하며, 관심사 4종 이상+300줄 이상인 컴포넌트만 분리 대상으로 삼는 규칙을 자동으로 점검하는 린터를 만듭니다. Functional Core/Imperative Shell 원칙을 직접 코드 규칙으로 구현해봅니다.",
+        "steps": [
+          "저장소의 컴포넌트별 줄 수와 관심사 개수를 자동 집계하는 스크립트를 만든다.",
+          "3곳 이상에서 같이 바뀌는 코드 블록을 탐지하는 규칙을 구현한다.",
+          "데이터 조립 로직이 화면 컴포넌트 안에 있는지 검사하는 규칙을 추가한다.",
+          "규칙 위반 시 경고를 출력하는 CI 체크로 연결한다."
+        ],
+        "domainId": "dom-megazone-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-85c68c2f3bbb89e6"
+        ]
+      },
+      {
+        "id": "sg-psc-interface-agent-engine-mcp",
+        "title": "PSC-Interface로 Agent Engine↔온프레미스 MCP 왕복 연결 재현하기",
+        "body": "Vertex AI Agent Engine이 VPC 외부의 온프레미스 MCP 서버와 통신하도록 PSC-Interface, network-attachment, VPN을 구성하고, DNS 오버라이드로 oauth2·aiplatform 엔드포인트를 PSC IP로 강제 라우팅하는 구조를 직접 만들어봅니다.",
+        "steps": [
+          "PSC-Interface용 서브넷과 network-attachment를 생성한다.",
+          "VPN으로 온프레미스와 GCP 간 사설망 경로를 연결한다.",
+          "oauth2·aiplatform 엔드포인트를 PSC IP로 가리키는 DNS 오버라이드를 설정한다.",
+          "Python 커스텀 Agent 클래스가 MCP 서버 상태를 조회해 모델 응답에 결합하도록 구현한다."
+        ],
+        "domainId": "dom-megazone-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-7f131e8254cad1ad",
+          "ev-d76b019f4f45464f"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "가명화 왕복 라우터로 유전체 하이브리드 파이프라인 만들기",
+        "body": "환자 식별정보를 UUID 해시로 가명화해 클라우드로 보내고, AWS Batch Spot 인스턴스가 중단돼도 자동 재할당되는 구조를 직접 구현해 100만 샘플 하이브리드 파이프라인 아이디어를 축소판으로 재현합니다.",
+        "steps": [
+          "환자 식별정보를 UUID 해시로 가명화하는 변환 로직을 만든다.",
+          "가명화된 데이터를 S3로 전송하는 파이프라인을 구성한다.",
+          "AWS Batch·ECS의 Spot 인스턴스 중단 시 자동 재할당되는 재시도 로직을 구현한다.",
+          "VCF 결과를 Athena로 SQL 조회 가능하게 연결한다."
+        ],
+        "domainId": "dom-megazone-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-ed3415f591b17de2",
+          "ev-ed3415f591b17de2"
+        ]
+      },
+      {
+        "id": "sg-s3-files-samba",
+        "title": "S3 Files→Samba 브릿지로 온프레미스 재공유 구조 검증하기",
+        "body": "S3 Files(NFS)를 EC2에 마운트한 뒤 온프레미스로 재공유할 때 발생하는 Stale file handle 문제를 Samba(SMB) 브릿지로 우회하는 구조를 직접 구축하고 검증합니다.",
+        "steps": [
+          "S3 Files(NFS)를 EC2에 마운트하고 온프레미스로 NFS 재공유를 시도해 Stale file handle 오류를 재현한다.",
+          "자체 VFS 레이어를 갖는 Samba(SMB)로 전환해 같은 마운트를 다시 공유한다.",
+          "S3 Files→EC2→Samba→IDC 브릿지 구조가 정상 동작하는지 파일 읽기·쓰기로 검증한다."
+        ],
+        "domainId": "dom-megazone-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-152d4c2e9f69699d",
+          "ev-152d4c2e9f69699d"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-bedrock-claude",
+        "from": "Bedrock에서 Claude 모델에 프롬프트 캐싱을 걸어봤다면",
+        "to": "GPT-5.6·Grok 4.6까지 캐싱·Guardrails 차이를 직접 실측해보기",
+        "body": "Anthropic 전용 cachePoint 블록이 GPT 모델에서 거부되는 현상과, Grok 4.6에서 cachePoint 거부·Guardrails 미지원이 겹쳐 요청당 비용이 크게 튀는 현상을 직접 재현하고 원인을 정리합니다.",
+        "steps": [
+          "GPT-5.6 모델에 cachePoint 블록을 보내 거부되는 응답을 직접 확인한다.",
+          "Grok 4.6에서 Guardrails 미지원 여부와 reasoning effort 기본값(none)을 실측한다.",
+          "요청 1,000건당 비용이 어떻게 변하는지 재현해본다."
+        ],
+        "domainId": "dom-megazone-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-161ac6d3d2ea1a96"
+        ]
+      },
+      {
+        "id": "sg-nextflow-wdl",
+        "from": "Nextflow/WDL 파이프라인을 로컬에서 돌려봤다면",
+        "to": "AWS HealthOmics로 서버리스 자동 확장 구조까지 옮겨보기",
+        "body": "코드 수정 없이 기존 파이프라인을 HealthOmics Private Workflows로 그대로 실행하고, VCF 결과를 Athena/Redshift로 SQL 조회하는 단계까지 재현하며 실제 과금 구조를 확인합니다.",
+        "steps": [
+          "기존 Nextflow/WDL 파이프라인을 AWS HealthOmics Private Workflows에 코드 수정 없이 등록한다.",
+          "워크플로우 실행 후 VCF 데이터를 Athena/Redshift로 SQL 조회해본다.",
+          "실행 시간과 과금액을 Task 단위로 기록해 비용 구조를 정리한다."
+        ],
+        "domainId": "dom-megazone-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-6fa939d262bcd35d",
+          "ev-6fa939d262bcd35d"
+        ]
+      },
+      {
+        "id": "sg-llm-11",
+        "from": "LLM 파이프라인을 11단계로 자동화해봤다면",
+        "to": "반복 호출 상한 카운터와 캐시 재배치로 비용을 직접 줄여보기",
+        "body": "수십 페이지 문서 처리 파이프라인에서 무효 재실행을 막는 상한 카운터와 캐시 구조 재배치, 저가 모델 교체까지 단계별로 적용해 비용 절감폭을 직접 측정합니다.",
+        "steps": [
+          "파이프라인에 반복 호출 상한 카운터를 추가해 무효 재실행 비율을 측정한다.",
+          "캐시 구조를 재배치해 입력 비용 변화를 비교한다.",
+          "품질 리뷰 단계만 블라인드 품질 비교로 검증한 저가 모델로 교체해 전체 비용 변화를 측정한다."
+        ],
+        "domainId": "dom-megazone-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-2523ec7a5a36da2e",
+          "ev-2523ec7a5a36da2e"
+        ]
+      },
+      {
+        "id": "sg-model-armor-sanitizeoperation",
+        "from": "Model Armor의 SanitizeOperation 로그를 콘솔에서 확인해봤다면",
+        "to": "Log Router→Pub/Sub→Cloud Run 파이프라인으로 실시간 알림까지 구축해보기",
+        "body": "복잡한 JSON 판결 로그를 사람이 읽기 쉬운 한 줄 요약으로 재출력하고 Cloud Logging으로 다시 캡처해 실시간 위협 알림 체계까지 만들어봅니다.",
+        "steps": [
+          "Log Router로 SanitizeOperation 로그를 Pub/Sub 토픽으로 전달한다.",
+          "Cloud Run(Python) 함수에서 판결·탐지 필터·입력 문구를 파싱한다.",
+          "파싱 결과를 한 줄 요약 로그로 재출력하고 Cloud Logging에서 캡처해 알림을 연결한다."
+        ],
+        "domainId": "dom-megazone-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-b58ef030b2ff6949"
+        ]
+      },
+      {
+        "id": "sg-claude-code-headless",
+        "from": "Claude Code를 headless로 한 번 호출해봤다면",
+        "to": "Codex·Kiro CLI까지 헤드리스 대응표로 정리하고 도구 거부 메시지를 직접 확인해보기",
+        "body": "세 CLI의 headless 스위치·모델·이펙트·도구 허용 대응표를 직접 만들어보고, 미허용 도구 호출 시 어떤 형태로 거부되는지 실습으로 확인합니다.",
+        "steps": [
+          "Claude Code, Codex, Kiro CLI 각각의 headless 실행 플래그를 표로 정리한다.",
+          "각 CLI에서 미허용 도구를 호출해 거부 메시지 형식을 기록한다.",
+          "도구 권한·샌드박스 기본값 차이를 비교표로 만든다."
+        ],
+        "domainId": "dom-megazone-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-dc0469b81ad7ce2c",
+          "ev-dc0469b81ad7ce2c"
+        ]
+      },
+      {
+        "id": "sg-cognito-api",
+        "from": "Cognito 로그인 하나로 API를 보호해봤다면",
+        "to": "그룹 클레임 파싱 세 가지 형태를 전부 직접 재현해보기",
+        "body": "그룹 클레임이 JSON 배열·리스트·쉼표 문자열 중 어떤 형태로도 올 수 있다는 문제를 API Gateway+Lambda 통합으로 재현하고, 모든 형태를 받아내는 파서를 직접 짜서 단위 테스트로 검증합니다.",
+        "steps": [
+          "API Gateway+Lambda 통합에서 cognito:groups 클레임 형태를 다양하게 발생시켜본다.",
+          "JSON 배열·리스트·쉼표 문자열 세 형태를 모두 처리하는 파서를 작성한다.",
+          "파서에 대한 단위 테스트를 붙여 세 형태 모두 통과하는지 검증한다."
+        ],
+        "domainId": "dom-megazone-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-89ef5c36a1682929"
+        ]
+      },
+      {
+        "id": "sg-diff-merge",
+        "from": "에이전트가 만든 diff를 그냥 merge해봤다면",
+        "to": "파일당 수정 확산을 직접 재보고 코드 규칙 적용 전후를 비교해보기",
+        "body": "1,065줄까지 비대해진 컴포넌트와 평균 39만 토큰 재전송 문제처럼, 내 저장소에서 한 번의 수정이 몇 개 파일에 걸치는지 집계하고 세 가지 코드 규칙 적용 전후로 수정 지점 수가 얼마나 줄었는지 재측정합니다.",
+        "steps": [
+          "에이전트 작업 세션에서 수정 파일 수와 재전송 토큰 양을 집계한다.",
+          "Functional Core/Imperative Shell 원칙에 따라 컴포넌트를 재구성한다.",
+          "코드 규칙 적용 전후로 같은 문구 수정 시 고쳐야 하는 파일 수를 비교한다."
+        ],
+        "domainId": "dom-megazone-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-85c68c2f3bbb89e6",
+          "ev-85c68c2f3bbb89e6"
+        ]
+      },
+      {
+        "id": "sg-gcp-vpc-sc",
+        "from": "GCP에서 VPC-SC 인그레스/이그레스 정책을 문서로만 봤다면",
+        "to": "PERMISSION_DENIED 차단 결과를 직접 만들어보고 온프레미스 방화벽까지 이중 방어선으로 구성해보기",
+        "body": "VPC-SC가 API 단위 제어일 뿐 네트워크 자체를 막지 못한다는 한계를 실제 차단 결과로 확인하고, 온프레미스 측 이그레스 방화벽과 GCP 측 인그레스 정책을 상호 보완적으로 적용해봅니다.",
+        "steps": [
+          "VPC-SC 경계 밖에서 보호된 API를 호출해 PERMISSION_DENIED 응답을 재현한다.",
+          "온프레미스 방화벽에서 PSC Endpoint IP로만 나가도록 이그레스 규칙을 설정한다.",
+          "GCP 측에서 승인된 서비스 계정만 Vertex AI API를 호출하도록 인그레스 정책을 적용한다."
+        ],
+        "domainId": "dom-megazone-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-738dabbbebf90888",
+          "ev-738dabbbebf90888"
+        ]
+      },
+      {
+        "id": "sg-agent-engine",
+        "from": "Agent Engine을 기본 네트워크로 배포해봤다면",
+        "to": "PSC-Interface로 온프레미스 MCP 서버와 왕복 연결까지 붙여보기",
+        "body": "Agent Engine과 온프레미스 MCP 서버가 소켓·HTTP로 통신하는 커스텀 Agent 클래스를 직접 구현하고, VPN·PSC를 거치는 왕복 연결 아키텍처까지 재현합니다.",
+        "steps": [
+          "PSC-Interface용 network-attachment를 생성하고 Agent Engine을 배포한다.",
+          "온프레미스(또는 VPN 뒤) MCP 서버와 소켓·HTTP 요청으로 통신하는 Python Agent 클래스를 작성한다.",
+          "온프레미스에서 VPN·Interconnect와 PSC를 통해 GCP Agent Engine에 접근하는 경로를 함께 구성한다."
+        ],
+        "domainId": "dom-megazone-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-7f131e8254cad1ad",
+          "ev-d76b019f4f45464f"
+        ]
+      },
+      {
+        "id": "sg-nfs-ec2",
+        "from": "NFS 마운트를 EC2에 붙여봤다면",
+        "to": "Stale file handle 원인을 직접 재현하고 Samba 우회 구조로 검증해보기",
+        "body": "S3 Files의 큰 file handle이 NFS 제한을 초과해 발생하는 Stale file handle 문제를 재현하고, Samba(SMB)로 전환했을 때 문제가 사라지는 과정을 직접 비교합니다.",
+        "steps": [
+          "S3 Files(NFS)로 EC2에 마운트한 버킷을 온프레미스로 재공유해 Stale file handle 오류를 재현한다.",
+          "동일한 마운트를 Samba(SMB)로 전환해 다시 공유한다.",
+          "S3 Files→EC2→Samba→IDC 브릿지 구조가 정상 동작하는지 검증한다."
+        ],
+        "domainId": "dom-megazone-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-152d4c2e9f69699d",
+          "ev-152d4c2e9f69699d"
+        ]
+      },
+      {
+        "id": "sg-aws-batch",
+        "from": "AWS Batch로 배치 작업 하나를 돌려봤다면",
+        "to": "전장 유전체(WGS) 수백 GB 데이터를 하이브리드로 확장하는 구조까지 설계해보기",
+        "body": "온프레미스 HPC가 병목에 빠지는 상황을 가정하고, AWS Batch·ECS의 Spot 인스턴스와 AWS HealthOmics로 하이브리드 확장하는 아키텍처를 직접 설계·구현해봅니다.",
+        "steps": [
+          "온프레미스에서 처리하기엔 부담되는 대용량 데이터 처리 시나리오를 정의한다.",
+          "AWS Batch·ECS로 Spot 인스턴스 기반 처리 작업을 구성한다.",
+          "코드 수정 없이 기존 파이프라인을 AWS HealthOmics로 이식해 하이브리드 확장 구조를 완성한다."
+        ],
+        "domainId": "dom-megazone-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-ed3415f591b17de2"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-21ed3fe846623783",
+      "title": "GCP Cloud SQL 현황, GUI보다 빠르고 정확하게 파악하기 (gcloud & Shell Script 활용) – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/08/10/gcp-cloud-sql-%ed%98%84%ed%99%a9-gui%eb%b3%b4%eb%8b%a4-%eb%b9%a0%eb%a5%b4%ea%b3%a0-%ec%a0%95%ed%99%95%ed%95%98%ea%b2%8c-%ed%8c%8c%ec%95%85%ed%95%98%ea%b8%b0-gcloud-shell-script-%ed%99%9c/"
+    },
+    {
+      "id": "ev-d70569387d6131b7",
+      "title": "Tencent Cloud AIGC API를 한 곳에서: WAND AIGC Playground 구축기 – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/07/31/tencent-cloud-aigc-api%eb%a5%bc-%ed%95%9c-%ea%b3%b3%ec%97%90%ec%84%9c-wand-aigc-playground-%ea%b5%ac%ec%b6%95%ea%b8%b0/"
+    },
+    {
+      "id": "ev-e3116cf2381f7d40",
+      "title": "드디어 AWS 서울리전에서 GPT-5.6을 호출할 수 있다, 다만",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/08/19/bedrock-gpt-5-6-seoul-region-cris/"
+    },
+    {
+      "id": "ev-161ac6d3d2ea1a96",
+      "title": "AWS Bedrock 서울 리전에서 Grok 4.6 도입 전에 확인할 것들 – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/08/24/bedrock-grok-4-6-seoul-region-checklist/"
+    },
+    {
+      "id": "ev-6fa939d262bcd35d",
+      "title": "Exploring AWS HealthOmics – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/02/exploring-aws-healthomics/"
+    },
+    {
+      "id": "ev-2523ec7a5a36da2e",
+      "title": "LLM 비용을 71% 줄인 3주간의 기록 – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/08/28/llm-%eb%b9%84%ec%9a%a9%ec%9d%84-71-%ec%a4%84%ec%9d%b8-3%ec%a3%bc%ea%b0%84%ec%9d%98-%ea%b8%b0%eb%a1%9d/"
+    },
+    {
+      "id": "ev-b58ef030b2ff6949",
+      "title": "GCP Model Armor 실시간 알림 설정 방안 – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/08/31/gcp-model-armor-%ec%8b%a4%ec%8b%9c%ea%b0%84-%ec%95%8c%eb%a6%bc-%ec%84%a4%ec%a0%95-%eb%b0%a9%ec%95%88/"
+    },
+    {
+      "id": "ev-dc0469b81ad7ce2c",
+      "title": "headless로 이런 것도 된다: Claude Code · Codex · Kiro CLI, 그리고 서로 부르게 하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/07/headless%eb%a1%9c-%ec%9d%b4%eb%9f%b0-%ea%b2%83%eb%8f%84-%eb%90%9c%eb%8b%a4-claude-code-%c2%b7-codex-%c2%b7-kiro-cli-%ea%b7%b8%eb%a6%ac%ea%b3%a0-%ec%84%9c%eb%a1%9c-%eb%b6%80%eb%a5%b4%ea%b2%8c/"
+    },
+    {
+      "id": "ev-89ef5c36a1682929",
+      "title": "조직 SSO를 못 쓰는 계정이었다 — Cognito 단독으로 세운 Claude Code LLM Gateway 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/04/%ec%a1%b0%ec%a7%81-sso%eb%a5%bc-%eb%aa%bb-%ec%93%b0%eb%8a%94-%ea%b3%84%ec%a0%95%ec%9d%b4%ec%97%88%eb%8b%a4-cognito-%eb%8b%a8%eb%8f%85%ec%9c%bc%eb%a1%9c-%ec%84%b8%ec%9a%b4-claude-code-llm-gat/"
+    },
+    {
+      "id": "ev-c4417c372c7af3d3",
+      "title": "[LLM 기초 쌓기] Harness Engineering도 모르겠는데 Loop Engineering은 뭘까? – 기초편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/02/llm-%ea%b8%b0%ec%b4%88-%ec%8c%93%ea%b8%b0-harness-engineering%eb%8f%84-%eb%aa%a8%eb%a5%b4%ea%b2%a0%eb%8a%94%eb%8d%b0-loop-engineering%ec%9d%80-%eb%ad%98%ea%b9%8c-%ea%b8%b0%ec%b4%88%ed%8e%b8/"
+    },
+    {
+      "id": "ev-85c68c2f3bbb89e6",
+      "title": "에이전트가 고칠 파일 수를 줄이는 애플리케이션 코드 규칙 세 개 – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/08/18/%ec%97%90%ec%9d%b4%ec%a0%84%ed%8a%b8%ea%b0%80-%ea%b3%a0%ec%b9%a0-%ed%8c%8c%ec%9d%bc-%ec%88%98%eb%a5%bc-%ec%a4%84%ec%9d%b4%eb%8a%94-%ec%95%a0%ed%94%8c%eb%a6%ac%ec%bc%80%ec%9d%b4%ec%85%98-%ec%bd%94/"
+    },
+    {
+      "id": "ev-7f131e8254cad1ad",
+      "title": "GCP Agent Engine – PSC-Interface을 통한 MCP Server 사용방안",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/06/gcp-agent-engine-psc-interface%ec%9d%84-%ed%86%b5%ed%95%9c-mcp-server-%ec%82%ac%ec%9a%a9%eb%b0%a9%ec%95%88/"
+    },
+    {
+      "id": "ev-d76b019f4f45464f",
+      "title": "GCP Agent Runtime (Agent Engine) – PSC to PSC-Interface을 통한 연결 방안",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/06/gcp-agent-runtime-agent-engine-psc-to-psc-interface%ec%9d%84-%ed%86%b5%ed%95%9c-%ec%97%b0%ea%b2%b0-%eb%b0%a9%ec%95%88/"
+    },
+    {
+      "id": "ev-ed3415f591b17de2",
+      "title": "[AWS 유전체 분석] 일반 AWS 엔지니어가 100만 샘플 하이브리드 파이프라인 아키텍처를 설계하는 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/04/aws-%ec%9c%a0%ec%a0%84%ec%b2%b4-%eb%b6%84%ec%84%9d-%ec%9d%bc%eb%b0%98-aws-%ec%97%94%ec%a7%80%eb%8b%88%ec%96%b4%ea%b0%80-100%eb%a7%8c-%ec%83%98%ed%94%8c-%ed%95%98%ec%9d%b4%eb%b8%8c%eb%a6%ac%eb%93%9c/"
+    },
+    {
+      "id": "ev-152d4c2e9f69699d",
+      "title": "AWS S3 Files 기반 온프레미스 SMB 파일 공유 환경 구축하기-1",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/04/__trashed-2/"
+    },
+    {
+      "id": "ev-738dabbbebf90888",
+      "title": "GCP VPC-SC(VPC Service Controls) 정리 – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/09/01/gcp-vpc-scvpc-service-controls-%ec%a0%95%eb%a6%ac/"
+    }
+  ]
+}
