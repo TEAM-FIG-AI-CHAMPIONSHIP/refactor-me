@@ -18,6 +18,10 @@ import {
   useMatchExit,
   useMatchFlow,
 } from "@/lib/match-flow-store";
+import {
+  analyzeRepository,
+  type RepositoryAnalysis,
+} from "@/lib/repository-analysis/browser";
 import { parseGithubUrl } from "@/lib/repo-keywords";
 import { routes } from "@/lib/routes";
 
@@ -33,6 +37,10 @@ const SCAN_STEPS: TerminalStep[] = [
   {
     command: "refactor extract --keywords",
     output: "Matching what you built to job areas...",
+  },
+  {
+    command: "refactor analyze --experiences",
+    output: "Reading the code for what you have built...",
   },
 ];
 
@@ -53,35 +61,8 @@ function normalizeLegacyRepo(entry: string): string {
 
 type FieldStatus =
   | { kind: "loading" }
-  | { kind: "done"; keywords: string[] }
+  | { kind: "done"; analysis: RepositoryAnalysis }
   | { kind: "error"; message: string };
-
-const REASON_MESSAGES: Record<string, string> = {
-  not_found: "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뛸게요.",
-  private: "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뛸게요.",
-  rate_limited:
-    "지금은 GitHub 확인이 지연되고 있어요. 나중에 다시 시도해 주세요.",
-  unknown: "지금은 GitHub 확인이 지연되고 있어요. 나중에 다시 시도해 주세요.",
-};
-
-async function analyzeRepository(url: string): Promise<FieldStatus> {
-  try {
-    const res = await fetch("/api/repo-keywords", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url }),
-    });
-    const data = (await res.json()) as
-      { ok: true; keywords: string[] } | { ok: false; reason: string };
-    if (data.ok) return { kind: "done", keywords: data.keywords };
-    return {
-      kind: "error",
-      message: REASON_MESSAGES[data.reason] ?? REASON_MESSAGES.unknown,
-    };
-  } catch {
-    return { kind: "error", message: REASON_MESSAGES.unknown };
-  }
-}
 
 export function RepositoryForm({
   role,
@@ -150,41 +131,60 @@ export function RepositoryForm({
       .map((repository) => repository.trim())
       .filter((repository) => parseGithubUrl(repository) !== null);
     const keywords: Record<string, string[]> = {};
+    const analyses: Record<string, RepositoryAnalysis> = {};
     for (const url of valid) {
       const status = statuses[url];
-      if (status?.kind === "done") keywords[url] = status.keywords;
+      if (status?.kind !== "done") continue;
+      keywords[url] = status.analysis.keywords;
+      analyses[url] = status.analysis;
     }
-    saveMatchRepositories(role, valid, keywords);
+    saveMatchRepositories(role, valid, keywords, analyses);
     router.push(routes.matchExperience(role));
   };
 
+  /**
+   * 저장소마다 요청 하나씩 **나란히** 던집니다(설계 §12).
+   *
+   * 하나가 실패해도 나머지 결과는 그대로 둡니다(§12.3) — `analyzeRepository`
+   * 가 던지지 않고 `ok: false` 로 돌아오는 이유입니다. 자동 재시도는 하지
+   * 않습니다(결정 로그 8: 비용을 예측하기 어려움).
+   */
   const runAnalysis = async () => {
-    const candidates = repositories
+    const urls = repositories
       .map((repository) => repository.trim())
       .filter((repository) => parseGithubUrl(repository) !== null);
 
     setAnalyzing(true);
     setStatuses((prev) => {
       const next = { ...prev };
-      for (const url of candidates) next[url] = { kind: "loading" };
+      for (const url of urls) next[url] = { kind: "loading" };
       return next;
     });
 
     const results = await Promise.all(
-      candidates.map(
-        async (url) => [url, await analyzeRepository(url)] as const,
-      ),
+      urls.map(async (url) => {
+        const outcome = await analyzeRepository(url, role);
+        return [
+          url,
+          outcome.ok
+            ? ({ kind: "done", analysis: outcome.analysis } as const)
+            : ({ kind: "error", message: outcome.message } as const),
+        ] as const;
+      }),
     );
 
     const nextStatuses: Record<string, FieldStatus> = { ...statuses };
     const keywordsByUrl: Record<string, string[]> = {};
+    const analysesByUrl: Record<string, RepositoryAnalysis> = {};
     for (const [url, status] of results) {
       nextStatuses[url] = status;
-      if (status.kind === "done") keywordsByUrl[url] = status.keywords;
+      if (status.kind !== "done") continue;
+      keywordsByUrl[url] = status.analysis.keywords;
+      analysesByUrl[url] = status.analysis;
     }
     setStatuses(nextStatuses);
 
-    saveMatchRepositories(role, candidates, keywordsByUrl);
+    saveMatchRepositories(role, urls, keywordsByUrl, analysesByUrl);
     setAnalyzed(true);
     setAnalyzing(false);
   };
@@ -208,12 +208,24 @@ export function RepositoryForm({
               const fallbackKeywords = trimmed
                 ? flow?.repositoryKeywords[trimmed]
                 : undefined;
+              const savedAnalysis = trimmed
+                ? flow?.analyses[trimmed]
+                : undefined;
+              /* 이 세션에서 아직 안 눌렀어도 뒤로 갔다 온 것일 수 있습니다.
+                 그때는 세션에 남은 분석을 씁니다(§13.1). 분석 없이 키워드만
+                 남은 옛 세션이면 키워드만 보여 줍니다. */
               const status: FieldStatus | undefined = trimmed
                 ? (statuses[trimmed] ??
-                  (fallbackKeywords
-                    ? { kind: "done", keywords: fallbackKeywords }
+                  (savedAnalysis
+                    ? { kind: "done", analysis: savedAnalysis }
                     : undefined))
                 : undefined;
+              const keywords =
+                status?.kind === "done"
+                  ? status.analysis.keywords
+                  : (fallbackKeywords ?? []);
+              const candidateCount =
+                status?.kind === "done" ? status.analysis.candidates.length : 0;
               const formatError =
                 trimmed !== "" && !parseGithubUrl(trimmed)
                   ? "GitHub 저장소 주소를 적어 주세요."
@@ -247,21 +259,22 @@ export function RepositoryForm({
                         저장소를 살펴보는 중이에요…
                       </span>
                     )}
-                    {status?.kind === "done" && status.keywords.length > 0 && (
+                    {keywords.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
-                        {status.keywords.map((keyword) => (
+                        {keywords.map((keyword) => (
                           <Chip key={keyword} tone="accent">
                             {keyword}
                           </Chip>
                         ))}
                       </div>
                     )}
-                    {status?.kind === "done" &&
-                      status.keywords.length === 0 && (
-                        <span className="text-caption text-ink-soft">
-                          찾은 키워드가 없어요.
-                        </span>
-                      )}
+                    {status?.kind === "done" && (
+                      <span className="text-caption text-ink-soft">
+                        {candidateCount > 0
+                          ? `경험 후보 ${candidateCount}개를 찾았어요.`
+                          : "이 저장소에서는 경험 후보를 찾지 못했어요."}
+                      </span>
+                    )}
                   </div>
                 </div>
               );
@@ -290,11 +303,11 @@ export function RepositoryForm({
                 ? "살펴보는 중…"
                 : analyzed
                   ? "다시 살펴보기"
-                  : "키워드 찾기"}
+                  : "저장소 분석하기"}
             </Button>
             {analyzed && !analyzing && (
               <span className="text-caption text-ink-soft">
-                찾은 키워드는 다음 단계에서 미리 체크됩니다
+                찾은 경험은 다음 단계에서 하나씩 확인해요
               </span>
             )}
           </div>

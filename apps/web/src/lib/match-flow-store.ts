@@ -2,6 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 import { routes } from "@/lib/routes";
+import {
+  mergeRepositoryCandidates,
+  type MergedCandidate,
+} from "@/lib/repository-analysis/merge";
+import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
 
 export type MatchFlow = {
   role: string;
@@ -9,6 +14,18 @@ export type MatchFlow = {
   repositories: string[];
   /** 저장소 URL → 추출된 키워드. 분석에 실패한 저장소는 키가 없다. */
   repositoryKeywords: Record<string, string[]>;
+  /**
+   * 설계 §13.1 — 저장소 URL → 분석 결과. 실패한 저장소는 키가 없다.
+   *
+   * 저장소별로 따로 보관하는 이유는 §13.1 이 "같은 세션에서 뒤로 갔다
+   * 돌아오면 분석을 재사용한다" 고 정했기 때문이다. 합친 결과만 두면 저장소
+   * 하나를 다시 분석할 때 나머지까지 다시 불러야 한다. 합치는 것은
+   * `useMatchCandidates` 가 읽을 때 한다.
+   *
+   * 소스 코드는 들어 있지 않다 — 후보와 근거 위치(경로·줄 번호)뿐이라
+   * sessionStorage 에 넣어도 부담이 없다.
+   */
+  analyses: Record<string, RepositoryAnalysis>;
 };
 
 const KEY = "refactor.me.match-flow.v1";
@@ -39,6 +56,31 @@ function safeKeywords(value: unknown): Record<string, string[]> {
   return out;
 }
 
+function safeAnalyses(value: unknown): Record<string, RepositoryAnalysis> {
+  if (typeof value !== "object" || value === null) return {};
+  const out: Record<string, RepositoryAnalysis> = {};
+  for (const [url, analysis] of Object.entries(
+    value as Record<string, unknown>,
+  )) {
+    /* 세션 저장소의 값은 이전 버전이 쓴 것일 수 있다. 모양이 안 맞으면
+       버린다 — 화면이 `candidates.map` 에서 터지는 것보다 낫다. */
+    if (typeof analysis !== "object" || analysis === null) continue;
+    const row = analysis as Partial<RepositoryAnalysis>;
+    if (typeof row.url !== "string" || !Array.isArray(row.candidates)) continue;
+    out[url] = {
+      url: row.url,
+      commitSha: typeof row.commitSha === "string" ? row.commitSha : "",
+      roleId: typeof row.roleId === "string" ? row.roleId : "",
+      keywords: Array.isArray(row.keywords)
+        ? row.keywords.filter((k): k is string => typeof k === "string")
+        : [],
+      versions: row.versions as RepositoryAnalysis["versions"],
+      candidates: row.candidates as RepositoryAnalysis["candidates"],
+    };
+  }
+  return out;
+}
+
 function readRaw(): string | null {
   try {
     return (
@@ -58,6 +100,7 @@ function getSnapshot(): MatchFlow | null {
       const value = raw
         ? (JSON.parse(raw) as Partial<MatchFlow> & {
             repositoryKeywords?: unknown;
+            analyses?: unknown;
           })
         : null;
       lastParsed =
@@ -73,6 +116,7 @@ function getSnapshot(): MatchFlow | null {
                   typeof repository === "string",
               ),
               repositoryKeywords: safeKeywords(value.repositoryKeywords),
+              analyses: safeAnalyses(value.analyses),
             }
           : null;
     } catch {
@@ -123,6 +167,7 @@ export function beginMatchFlow(role: string, returnTo?: string): void {
     repositories: current?.role === role ? current.repositories : [],
     repositoryKeywords:
       current?.role === role ? current.repositoryKeywords : {},
+    analyses: current?.role === role ? current.analyses : {},
   });
 }
 
@@ -130,6 +175,7 @@ export function saveMatchRepositories(
   role: string,
   repositories: string[],
   repositoryKeywords: Record<string, string[]>,
+  analyses: Record<string, RepositoryAnalysis> = {},
 ): void {
   const current = getSnapshot();
   write({
@@ -138,7 +184,30 @@ export function saveMatchRepositories(
       current?.role === role ? current.returnTo : routes.matchResult(role),
     repositories,
     repositoryKeywords,
+    analyses,
   });
+}
+
+/**
+ * 저장소별 분석을 경험 id 하나로 접어 돌려줍니다(§6 4단계).
+ *
+ * 합친 결과를 저장하지 않고 읽을 때마다 만드는 이유는, 저장소 하나만 다시
+ * 분석해도 합친 것이 저절로 맞기 때문입니다. 순수 함수라 비용도 없습니다.
+ *
+ * 순서는 화면에 적어 둔 저장소 순서를 따릅니다 — 분석이 끝난 순서를 따르면
+ * 새로 고칠 때마다 목록이 뒤집힙니다.
+ */
+export function useMatchCandidates(role: string): MergedCandidate[] {
+  const flow = useMatchFlow(role);
+  if (!flow) return [];
+  return mergeRepositoryCandidates(
+    flow.repositories.flatMap((url) => {
+      const analysis = flow.analyses[url];
+      return analysis
+        ? [{ repositoryUrl: url, candidates: analysis.candidates }]
+        : [];
+    }),
+  );
 }
 
 /** 경험 저장 직전에 임시 흐름을 꺼내고 지웁니다. */
@@ -147,6 +216,7 @@ export function finishMatchFlow(role: string): {
   returnTo: string;
   repositories: string[];
   repositoryKeywords: Record<string, string[]>;
+  analyses: Record<string, RepositoryAnalysis>;
 } {
   const current = getSnapshot();
   const active = current?.role === role;
@@ -155,6 +225,7 @@ export function finishMatchFlow(role: string): {
     returnTo: active ? current.returnTo : routes.matchResult(role),
     repositories: active ? current.repositories : [],
     repositoryKeywords: active ? current.repositoryKeywords : {},
+    analyses: active ? current.analyses : {},
   };
 
   try {
