@@ -1,10 +1,10 @@
-"""C안 회사×직무 112조합의 제안 생성 프롬프트를 채팅 UI용으로 만든다.
+"""C안 회사×직무 조합의 제안 생성 프롬프트를 채팅 UI용으로 만든다.
 
-#141(회사×직무 112회 재생성, C안)을 API 호출 없이 Grok/claude.ai 같은
+#141(회사×직무 재생성, C안)을 API 호출 없이 Grok/claude.ai 같은
 채팅 UI에 직접 붙여넣는 방식으로 돌릴 때 쓴다.
 export_proposal_prompts.py(#124, Area 단위)와 같은 패턴이지만 단위가
-다르다 — Area(120개)가 아니라 ``data/fixtures/index.json``의
-회사×직무(112개)다.
+다르다 — Area(120개)가 아니라 ``data/published/index.json``의
+회사×직무 선언 조합이다.
 
   1. 이 스크립트가 회사×직무별로 프롬프트 .txt 파일과 manifest를 만든다.
      입력 재료는 ``c_an_input.build_input_packs``(#138)가 조립하는,
