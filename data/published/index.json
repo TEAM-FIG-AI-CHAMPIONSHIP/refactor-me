@@ -207,8 +207,8 @@
       "name": "네이버",
       "mark": "네",
       "logoSrc": "/companies/naver.png",
-      "evidenceCount": 41,
-      "status": "collecting",
+      "evidenceCount": 36,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -433,7 +433,7 @@
       "mark": "버",
       "logoSrc": "/companies/buzzvil.png",
       "evidenceCount": 11,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -487,13 +487,13 @@
       "name": "삼성",
       "mark": "삼",
       "logoSrc": "/companies/samsung.png",
-      "evidenceCount": 19,
-      "status": "collecting",
+      "evidenceCount": 18,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 13
+          "evidenceCount": 12
         },
         {
           "slug": "frontend",
@@ -592,13 +592,13 @@
       "name": "안랩클라우드메이트",
       "mark": "안",
       "logoSrc": "/companies/ahnlab-cloudmate.png",
-      "evidenceCount": 9,
-      "status": "collecting",
+      "evidenceCount": 8,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 9
+          "evidenceCount": 8
         },
         {
           "slug": "data-ai",
@@ -772,8 +772,8 @@
       "name": "카카오",
       "mark": "카",
       "logoSrc": "/companies/kakao.png",
-      "evidenceCount": 53,
-      "status": "collecting",
+      "evidenceCount": 46,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -802,18 +802,18 @@
       "name": "카카오엔터프라이즈 / 카카오클라우드",
       "mark": "K",
       "logoSrc": "/companies/kakao-cloud.png",
-      "evidenceCount": 14,
-      "status": "collecting",
+      "evidenceCount": 19,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 14
+          "evidenceCount": 19
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 14
+          "evidenceCount": 19
         }
       ]
     },
