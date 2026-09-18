@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ExperienceCatalog, ExperienceInput } from "@/types/data";
-import { CheckboxCard, RadioCard } from "@/components/ui/CheckOption";
+import { CheckboxCard } from "@/components/ui/CheckOption";
 import { Button } from "@/components/ui/Button";
 import { useExperience, saveExperience } from "@/lib/experience-store";
 import { finishMatchFlow, useMatchFlow } from "@/lib/match-flow-store";
@@ -12,22 +12,52 @@ import { StepNav } from "@/components/ui/StepNav";
 import { itemIdsFromRepositoryKeywords } from "@/lib/keyword-experience";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
-type Draft = { itemIds: string[]; levelId: string };
+type Draft = { itemIds: string[] };
 
 /**
  * S5 경험 입력. 회사를 고른 흐름과 역매칭 흐름이 같은 폼을 씁니다.
  *
- * 경험 항목 하나 이상과 진행 수준을 고르면 다음으로 넘어갑니다.
+ * 경험 항목을 하나 이상 고르면 다음으로 넘어갑니다.
  * 각 칸에서 몇 개를 더 고를지는 강제하지 않습니다.
  * 입력값은 이 브라우저에만 남기고 서버로 보내지 않습니다.
+ *
+ * ── 두 흐름이 다른 점 ────────────────────────────────────────────────
+ *
+ *   역매칭    직무 고르기 → GitHub 저장소 → 경험 → 맞는 회사
+ *   회사 선택  회사·직무 → 결과 → 경험 → 개인화
+ *
+ * 회사 쪽에는 GitHub 단계가 없습니다. 그래서 `backHref`/`doneHref` 를 받으면
+ * 세션에 든 흐름(`match-flow-store`)을 아예 보지 않고 받은 주소로만 오갑니다 —
+ * 회사와 직무는 URL 에 이미 있어서 어디로 돌아갈지 세션에 적어 둘 이유가
+ * 없고, "이전" 이 안 거친 GitHub 단계를 가리키는 일도 없어집니다.
  */
 export function ExperienceForm({
   catalog,
   role,
+  backHref,
+  backLabel,
+  doneHref,
+  doneLabel,
 }: {
   catalog: ExperienceCatalog;
   /** 직무별 항목을 걸러내고 입력 흐름을 이어가는 데 씁니다. */
   role: string;
+  /** "이전" 이 갈 곳. 없으면 역매칭 흐름의 GitHub 단계입니다. */
+  backHref?: string;
+  /**
+   * "이전" 버튼에 적을 말. `backHref` 와 짝으로 줍니다 — 가는 곳만 바꾸고
+   * 글자를 그대로 두면 `GitHub 저장소` 라고 쓰인 버튼이 회사 결과로 가는
+   * 상태가 됩니다.
+   */
+  backLabel?: string;
+  /** 저장 뒤 갈 곳. 없으면 세션에 적힌 복귀 주소입니다. */
+  doneHref?: string;
+  /**
+   * "다음" 버튼에 적을 말. `doneHref` 와 짝으로 줍니다 — 기본값
+   * `맞는 회사 찾기` 는 역매칭 흐름의 도착지 이름이라, 회사 흐름에서 그대로
+   * 쓰면 눌러서 가는 곳과 다른 말을 하게 됩니다.
+   */
+  doneLabel?: string;
 }) {
   const router = useRouter();
   const stored = useExperience(catalog.version);
@@ -50,22 +80,19 @@ export function ExperienceForm({
     // 저장된 값이 있어도(빈 배열이어도) GitHub 키워드 제안을 항상 반영한다 —
     // ?? 는 빈 배열을 "값 있음"으로 보고 제안을 통째로 무시해 버리는 문제가 있었다.
     itemIds: [...new Set([...(stored?.itemIds ?? []), ...suggestedItemIds])],
-    levelId: stored?.levelId ?? "",
   };
-  const { itemIds, levelId } = current;
+  const { itemIds } = current;
 
-  // 경험을 하나 이상 고르고 진행 수준을 정하면 넘어갑니다. 예전에는 "프로젝트 종류"
-  // 그룹에서 하나를 강제했는데, 그 그룹은 프로젝트 형태지 경험이 아니라 카탈로그
-  // 버전 3 에서 없앴습니다(설계 §1).
-  const hasExperience = itemIds.length > 0;
-  const hasLevel = catalog.levels.some((level) => level.id === levelId);
-  const canSubmit = hasExperience && hasLevel;
+  // 경험을 하나 이상 고르면 넘어갑니다. 예전에는 "프로젝트 종류" 그룹과
+  // "프로젝트 진행 수준" 을 하나씩 더 강제했는데, 전자는 프로젝트 형태지
+  // 경험이 아니라 카탈로그 버전 3 에서(설계 §1), 후자는 세 값이 하나의
+  // 단계가 아니라 동시에 성립할 수 있어서 버전 4 에서 없앴습니다(설계 §9.4).
+  const canSubmit = itemIds.length > 0;
 
   const persist = (next: Draft) => {
     const input: ExperienceInput = {
       catalogVersion: catalog.version,
       itemIds: next.itemIds,
-      levelId: next.levelId,
       repos: flow?.repositories ?? stored?.repos ?? [],
     };
     saveExperience(input);
@@ -82,19 +109,21 @@ export function ExperienceForm({
 
   const submit = () => {
     if (!canSubmit) return;
-    const finished = finishMatchFlow(role);
+    /* 받은 주소가 있으면 세션 흐름을 건드리지 않습니다. 회사 흐름은 GitHub
+       단계를 안 거쳐 담아 둔 저장소가 없고, 흐름을 끝내 버리면 다른 갈래가
+       진행 중이었을 때 그것까지 지웁니다. */
+    const finished = doneHref ? null : finishMatchFlow(role);
     saveExperience({
       catalogVersion: catalog.version,
       itemIds,
-      levelId,
-      repos: finished.active ? finished.repositories : (stored?.repos ?? []),
+      repos: finished?.active ? finished.repositories : (stored?.repos ?? []),
     });
     setDraft(null);
-    router.push(finished.returnTo);
+    router.push(doneHref ?? finished!.returnTo);
   };
 
   const goBack = () => {
-    router.push(routes.matchRepository(role));
+    router.push(backHref ?? routes.matchRepository(role));
   };
 
   return (
@@ -128,33 +157,9 @@ export function ExperienceForm({
         </section>
       ))}
 
-      <section className="flex flex-col gap-3.5">
-        <div className="border-b border-line-strong pb-2.5">
-          <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
-            프로젝트 진행 수준
-          </h2>
-        </div>
-        <div
-          role="radiogroup"
-          aria-label="프로젝트 진행 수준"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {catalog.levels.map((level) => (
-            <RadioCard
-              key={level.id}
-              step={level.step || undefined}
-              title={level.title}
-              description={level.description}
-              selected={levelId === level.id}
-              onSelect={() => persist({ ...current, levelId: level.id })}
-            />
-          ))}
-        </div>
-      </section>
-
       {!canSubmit && (
         <span className="text-[0.8125rem] leading-[1.7] text-ink-soft">
-          해본 것 하나 이상과 진행 수준을 골라 주세요
+          해본 것을 하나 이상 골라 주세요
         </span>
       )}
 
@@ -162,12 +167,12 @@ export function ExperienceForm({
         back={
           <Button variant="secondary" onClick={goBack}>
             <ArrowLeftIcon size={14} strokeWidth={1.7} />
-            GitHub 저장소
+            {backLabel ?? "GitHub 저장소"}
           </Button>
         }
         next={
           <Button variant="primary" onClick={submit} disabled={!canSubmit}>
-            맞는 회사 찾기
+            {doneLabel ?? "맞는 회사 찾기"}
           </Button>
         }
       />
