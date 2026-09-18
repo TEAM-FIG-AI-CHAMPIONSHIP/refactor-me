@@ -51,11 +51,16 @@ content_by_id (선택, gitignored)::
 검증 레이어
 -----------
 1. **article_id 멤버십**: corpus에 없으면 즉시 삭제.
-2. **engineering_focus 유효성**: title의 키워드가 engineering_focus에 포함되는지
-   확인해 할루시네이션 여부를 1차 탐지합니다. 본문 없이도 동작합니다.
-3. **quote 겹침**: quote의 핵심 어구가 engineering_focus (또는 로컬 content)에
+2. **quote 겹침**: quote의 핵심 어구가 engineering_focus (또는 로컬 content)에
    포함되지 않으면 삭제합니다.
-4. **제안 단위 최소 근거**: 유효 근거가 0개가 된 제안은 드롭합니다.
+3. **제안 단위 최소 근거**: 유효 근거가 0개가 된 제안은 드롭합니다.
+
+title 키워드가 engineering_focus 에 겹치는지 보는 레이어가 하나 더 있었는데
+뺐습니다(#150). 할루시네이션을 잡으려던 것이지만 실제로 걸러낸 것은 은유적
+제목("달리는 기차 바퀴 칠하기")과 영문 제목 + 한글 요약이었습니다 — 근거의
+39%를 버리면서 표본 오탐률이 100%였습니다. focus 가 엉뚱한 기사를 설명하는
+경우는 quote 겹침이 그대로 잡습니다. 그 focus 에서 인용한 quote 는 근거를
+얻지 못하기 때문입니다.
 
 겹침 계산
 ----------
@@ -76,9 +81,6 @@ from typing import TypedDict
 
 # 스키마·판정 규칙 확정 전에는 보수적인(낮은) 임계값을 씁니다.
 # 실제 데이터를 붙인 뒤 필요에 따라 높여야 합니다.
-DEFAULT_MIN_TITLE_OVERLAP: float = 0.3
-"""engineering_focus 유효성 판단 임계값 (title 키워드 겹침 비율)."""
-
 DEFAULT_MIN_QUOTE_OVERLAP: float = 0.1
 """quote 겹침 판단 임계값 (quote 토큰 중 target_text에 포함되는 비율)."""
 
@@ -94,7 +96,7 @@ class DroppedEvidence(TypedDict):
     article_id: str
     quote: str
     reason: str
-    """삭제 사유: "unknown_article_id" | "invalid_engineering_focus" | "quote_not_grounded"."""
+    """삭제 사유: "unknown_article_id" | "quote_not_grounded"."""
 
 
 class ProposalResult(TypedDict):
@@ -177,38 +179,6 @@ def build_corpus_index(corpus: list[dict]) -> dict[str, dict]:
     return index
 
 
-def is_engineering_focus_valid(
-    ev: dict,
-    *,
-    min_title_overlap: float = DEFAULT_MIN_TITLE_OVERLAP,
-) -> bool:
-    """``engineering_focus``가 ``title``과 충분히 겹치는지 확인합니다.
-
-    원본 본문 없이도 ``title`` 키워드 기반으로 할루시네이션을 탐지합니다.
-
-    예) title="쏘카 디자인 시스템 2.0 개발기", engineering_focus="Kafka 기반 스트리밍..."
-    → title 토큰("쏘카", "디자인", "시스템", ...) 중 engineering_focus에 하나도 없음
-    → False (틀린 근거)
-
-    Args:
-        ev: ``title``과 ``engineering_focus`` 필드를 가진 evidence 항목.
-        min_title_overlap: title 토큰 겹침 비율 하한. 기본값 0.3.
-
-    Returns:
-        겹침 비율이 임계값 이상이면 True.
-    """
-    title: str = ev.get("title", "")
-    focus: str = ev.get("engineering_focus", "")
-    # focus가 없으면 대조 불가 → 드롭
-    if not focus:
-        return False
-    # title이 없으면 검증할 기준이 없으므로 통과(드롭하지 않음)
-    if not title:
-        return True
-    title_tokens = _tokenize(title)
-    return _overlap_ratio(title_tokens, focus) >= min_title_overlap
-
-
 def is_quote_grounded(
     quote: str,
     article_id: str,
@@ -260,7 +230,6 @@ def validate_proposal(
     corpus_index: dict[str, dict],
     content_by_id: dict[str, str] | None = None,
     *,
-    min_title_overlap: float = DEFAULT_MIN_TITLE_OVERLAP,
     min_quote_overlap: float = DEFAULT_MIN_QUOTE_OVERLAP,
 ) -> ProposalResult:
     """제안 하나의 근거 인용을 검증합니다.
@@ -269,7 +238,6 @@ def validate_proposal(
         proposal: ``{"title": ..., "evidence": [{"article_id": ..., "quote": ...}]}`` 형태.
         corpus_index: :func:`build_corpus_index` 결과.
         content_by_id: 로컬 전문(gitignored). 없으면 ``engineering_focus`` 사용.
-        min_title_overlap: engineering_focus 유효성 임계값.
         min_quote_overlap: quote 겹침 임계값.
 
     Returns:
@@ -294,18 +262,7 @@ def validate_proposal(
             )
             continue
 
-        # 레이어 2: engineering_focus 유효성 (title 키워드 겹침)
-        if not is_engineering_focus_valid(corpus_item, min_title_overlap=min_title_overlap):
-            dropped.append(
-                DroppedEvidence(
-                    article_id=article_id,
-                    quote=quote,
-                    reason="invalid_engineering_focus",
-                )
-            )
-            continue
-
-        # 레이어 3: quote 겹침
+        # 레이어 2: quote 겹침
         if not is_quote_grounded(
             quote,
             article_id,
@@ -337,7 +294,6 @@ def validate_proposals(
     corpus: list[dict],
     content_by_id: dict[str, str] | None = None,
     *,
-    min_title_overlap: float = DEFAULT_MIN_TITLE_OVERLAP,
     min_quote_overlap: float = DEFAULT_MIN_QUOTE_OVERLAP,
 ) -> ValidationReport:
     """모든 제안(new + deep_dive)의 근거 인용을 검증합니다.
@@ -348,7 +304,6 @@ def validate_proposals(
         proposals: ``{"new": [...], "deep_dive": [...]}`` 형태의 dict.
         corpus: area evidence 배열 (``article_id``, ``title``, ``engineering_focus`` 포함).
         content_by_id: 로컬 본문 매핑 (gitignored). 없으면 ``engineering_focus`` 사용.
-        min_title_overlap: engineering_focus 유효성 임계값. 기본값 0.3.
         min_quote_overlap: quote 겹침 임계값. 기본값 0.1.
 
     Returns:
@@ -371,7 +326,6 @@ def validate_proposals(
                 proposal,
                 corpus_index,
                 content_by_id,
-                min_title_overlap=min_title_overlap,
                 min_quote_overlap=min_quote_overlap,
             )
             ev_count = len(proposal.get("evidence") or [])
