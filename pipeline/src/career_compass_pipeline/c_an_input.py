@@ -130,6 +130,11 @@ def _areas_for_job(company_obj: dict, job_slug: str) -> list[dict]:
     for area in company_obj.get("areas") or []:
         if not isinstance(area, dict):
             continue
+        # 재분류(role_relabel ④)가 "이 직무로는 안 묶인다"고 판정한 영역.
+        # ``roles`` 로는 표현할 수 없다 — 빈 배열이 "게이트 없음"이라
+        # 네 직무가 전부 드롭된 영역이 오히려 전부 열리기 때문이다.
+        if job_slug in (area.get("dropped_roles") or []):
+            continue
         roles = area.get("roles")
         if roles and job_slug not in roles:
             continue

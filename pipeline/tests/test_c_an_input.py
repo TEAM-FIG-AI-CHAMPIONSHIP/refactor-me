@@ -9,6 +9,7 @@ from career_compass_pipeline.c_an_input import (
     AREA_GROUP_FILES,
     WARNING_NO_AREA_DATA,
     WARNING_NO_POSTINGS_MATCH,
+    _areas_for_job,
     build_input_packs,
     evidence_matches_role,
     load_area_companies_by_name,
@@ -338,3 +339,26 @@ def test_real_socar_frontend_excludes_backend_only_evidence() -> None:
     ]
     assert "0a93ce2313cbe4b3" not in ids
     assert "c86984a9b70b3710" not in ids
+
+
+def test_dropped_roles_excludes_area_even_with_tagged_evidence() -> None:
+    """재분류가 드롭한 (영역 × 직무)는 근거가 남아 있어도 빼입니다.
+
+    ``roles`` 만으로는 표현할 수 없습니다 — 빈 배열이 "게이트 없음"이라
+    네 직무가 전부 드롭된 영역이 오히려 전부 열립니다.
+    """
+    company = {
+        "company": "테스트",
+        "areas": [
+            {
+                "id": "t-01",
+                "area_name": "영역 하나",
+                "roles": [],
+                "dropped_roles": ["frontend"],
+                "evidence": [{"article_id": "a1", "roles": ["frontend", "backend"]}],
+            }
+        ],
+    }
+
+    assert _areas_for_job(company, "frontend") == []
+    assert len(_areas_for_job(company, "backend")) == 1
