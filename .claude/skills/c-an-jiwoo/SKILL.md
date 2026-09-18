@@ -240,8 +240,8 @@ pipeline/.venv/bin/python3 pipeline/experiments/analysis_preview/run_preview.py
 건드리는 미리보기이므로 안전하게 반복 실행 가능하다.
 
 **`below_min_blog_evidence`는 버그가 아니다.** 그 회사·직무에 role이
-맞는 블로그 근거(article)가 원래 5편 미만이면(`publishing_gate.py`의
-`DEFAULT_MIN_BLOG_EVIDENCE=5`), 응답을 아무리 잘 써도 구조적으로
+맞는 블로그 근거(article)가 원래 2편 미만이면(`publishing_gate.py`의
+`DEFAULT_MIN_BLOG_EVIDENCE=2`), 응답을 아무리 잘 써도 구조적으로
 통과할 수 없다 — 재생성 대신 "저물량 제외"로 보고하고 넘어간다.
 `unknown domain`/`unknown evidence`(참조 무결성 오류)만 재생성으로
 고칠 수 있는 문제다.

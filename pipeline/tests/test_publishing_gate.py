@@ -90,15 +90,15 @@ def test_custom_min_new_suggestions() -> None:
 
 
 def test_below_min_blog_evidence_excluded() -> None:
-    """블로그 근거가 5편 미만이면 제외됩니다."""
-    analysis = _analysis(new_count=3, blog_count=4)
+    """블로그 근거가 기본 임계값 미만이면 제외됩니다."""
+    analysis = _analysis(new_count=3, blog_count=DEFAULT_MIN_BLOG_EVIDENCE - 1)
     result = check_gate(analysis)
     assert result["publish"] is False
     assert "below_min_blog_evidence" in result["reasons"]
 
 
 def test_exactly_min_blog_evidence_passes() -> None:
-    """블로그 근거가 정확히 임계값(5편)이면 통과합니다."""
+    """블로그 근거가 정확히 임계값이면 통과합니다."""
     analysis = _analysis(new_count=2, blog_count=DEFAULT_MIN_BLOG_EVIDENCE)
     result = check_gate(analysis)
     assert result["publish"] is True
@@ -106,10 +106,10 @@ def test_exactly_min_blog_evidence_passes() -> None:
 
 def test_job_evidence_not_counted_as_blog() -> None:
     """채용공고(source='job') 근거는 블로그 편수에 포함되지 않습니다."""
-    analysis = _analysis(new_count=2, blog_count=3, job_count=10)
+    analysis = _analysis(new_count=2, blog_count=DEFAULT_MIN_BLOG_EVIDENCE - 1, job_count=10)
     result = check_gate(analysis)
     assert result["publish"] is False
-    assert result["stats"]["blog_evidence_count"] == 3
+    assert result["stats"]["blog_evidence_count"] == DEFAULT_MIN_BLOG_EVIDENCE - 1
 
 
 def test_custom_min_blog_evidence() -> None:
@@ -124,7 +124,7 @@ def test_custom_min_blog_evidence() -> None:
 
 def test_both_criteria_fail_both_reasons_reported() -> None:
     """두 기준이 동시에 탈락하면 사유가 둘 다 반환됩니다."""
-    analysis = _analysis(new_count=0, blog_count=2)
+    analysis = _analysis(new_count=0, blog_count=1)
     result = check_gate(analysis)
     assert result["publish"] is False
     assert "no_new_suggestions" in result["reasons"]
@@ -187,7 +187,7 @@ def test_run_gate_mixed() -> None:
 
 def test_run_gate_exclusion_reason_record() -> None:
     """제외된 항목의 사유 레코드에 company/job/reasons/stats가 포함됩니다."""
-    analyses = [_analysis(new_count=0, blog_count=3, company_slug="myco", job_slug="frontend")]
+    analyses = [_analysis(new_count=0, blog_count=1, company_slug="myco", job_slug="frontend")]
     summary = run_gate(analyses)
     assert len(summary["exclusion_reasons"]) == 1
     record = summary["exclusion_reasons"][0]

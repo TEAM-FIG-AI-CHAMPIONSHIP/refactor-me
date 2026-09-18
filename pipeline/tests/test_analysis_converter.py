@@ -214,7 +214,7 @@ class TestExperienceLinkingDropsInvalidIds:
 
 class TestGateDecidesPublish:
     def test_below_min_blog_evidence_does_not_publish(self, experience_catalog):
-        # 기본 게이트 임계값(blog >= 5)을 그대로 두면 합성 데이터(3건)는 게시되지 않는다.
+        # 합성 데이터는 근거가 3건뿐이라, 임계값을 4로 올리면 게시되지 않는다.
         result = convert_to_analysis(
             _synthetic_generator_output(),
             _synthetic_areas(),
@@ -222,6 +222,7 @@ class TestGateDecidesPublish:
             generated_at="2026-09-16T00:00:00Z",
             window_from="2025-09-16",
             window_to="2026-09-16",
+            min_blog_evidence=4,
         )
         assert result["publish"] is False
         assert "below_min_blog_evidence" in result["gate"]["reasons"]
