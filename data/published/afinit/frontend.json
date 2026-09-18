@@ -1,0 +1,162 @@
+{
+  "company": {
+    "slug": "afinit",
+    "name": "어피닛"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-afinit-01",
+      "label": "사내 AI 에이전트 업무 위임 구조와 데이터 거버넌스",
+      "counts": {
+        "blog": 6
+      },
+      "evidenceIds": [
+        "ev-80fe4d0b580a54ce",
+        "ev-52ca07acf192ab43",
+        "ev-7bd57762b81ecff1",
+        "ev-0c812d6a416e6095",
+        "ev-20dfc9a97d1928ec",
+        "ev-bca09b6f1f0d0dd7"
+      ]
+    },
+    {
+      "id": "dom-afinit-03",
+      "label": "Apache Iceberg 기반 대용량 저장소 비용·성능 운영",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-2ccb6a58ee9004da",
+        "ev-e0f5a532b0ff8bf5",
+        "ev-b7c38fc67588acd4",
+        "ev-7a2b96c7cafcf3c6",
+        "ev-cc18cfcc5fb08e6f"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-ai-ui",
+        "title": "AI 제안 승인 콘솔 UI 만들기",
+        "body": "어피닛의 사내 MCP 구조는 SQL 실행 같은 민감 작업을 LangGraph 기반 Prompt-LLM-Tools-Fallback-Approval 순환 그래프로 처리해, AI가 제안한 작업이 사용자 승인을 거쳐야 실행되게 합니다. 이 흐름을 가져와, 가짜 도메인(예: 할인 규칙, 공지 발송)에서 AI가 만든 변경 제안을 diff 형태로 보여주고 사용자가 승인/거절할 수 있는 콘솔 UI를 만들어보세요. 승인 대기 중인 제안 목록, 승인 이력, 거절 사유 기록까지 화면에 담아보세요.",
+        "steps": [
+          "AI가 만든 변경 제안을 diff 형태로 렌더링하는 화면 만들기",
+          "승인/거절 버튼과 거절 사유 입력 UI 구현하기",
+          "승인 대기 목록과 승인 이력을 조회하는 화면 만들기"
+        ],
+        "domainId": "dom-afinit-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-bca09b6f1f0d0dd7"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-ai",
+        "from": "AI 에이전트가 도구 호출 결과를 곧바로 실행하게만 해봤다면",
+        "to": "Fallback-Approval 단계를 붙여 민감 작업은 사용자 승인 화면을 거치도록 확장해보기",
+        "body": "어피닛의 MCP 구조는 LangGraph로 Prompt-LLM-Tools-Fallback-Approval 순환 그래프를 구성해, SQL 실행 같은 민감 작업이 곧바로 실행되지 않고 사용자 승인을 거치게 합니다. 도구 호출을 즉시 실행하던 에이전트에, 민감한 액션 유형을 정의하고 그 유형만 승인 대기 화면으로 보내는 로직과 UI를 추가해보세요.",
+        "steps": [
+          "민감 작업으로 분류할 액션 유형을 정의하기",
+          "해당 액션은 즉시 실행 대신 승인 대기 상태로 큐에 넣는 로직 구현하기",
+          "승인 대기 큐를 보여주고 승인/거절할 수 있는 화면 만들기"
+        ],
+        "domainId": "dom-afinit-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-bca09b6f1f0d0dd7"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-80fe4d0b580a54ce",
+      "title": "어피닛, 모든 직원을 AI 빌더로 변화시키는 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/어피닛-모든-직원을-ai-빌더로-변화시키는-방법-216909"
+    },
+    {
+      "id": "ev-52ca07acf192ab43",
+      "title": "AI 비서의 불편함을 0%로 만드는 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/ai-assistant-optimization"
+    },
+    {
+      "id": "ev-7bd57762b81ecff1",
+      "title": "나만의 완벽한 AI 비서 만들기: Claude 활용 가이드 - Part 2",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/perfect-ai-assistant-guide2"
+    },
+    {
+      "id": "ev-0c812d6a416e6095",
+      "title": "나만의 완벽한 AI 비서 만들기: Claude 활용 가이드 - Part 1",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/perfect-ai-assistant-guide"
+    },
+    {
+      "id": "ev-20dfc9a97d1928ec",
+      "title": "통합 데이터 허브로 가는 길 - Part 2",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/tech-data-integration-hub-2"
+    },
+    {
+      "id": "ev-bca09b6f1f0d0dd7",
+      "title": "사내 AI Agent와 MCP 서버로 시작한 업무 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/ai-agent-mcp-server-automation"
+    },
+    {
+      "id": "ev-2ccb6a58ee9004da",
+      "title": "Iceberg는 정말 싸고 빠를까? – 운영 데이터 5가지 벤치마크 솔직한 결과",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/iceberg-vs-athena-pyspark-benchmarks"
+    },
+    {
+      "id": "ev-e0f5a532b0ff8bf5",
+      "title": "Apache Iceberg 테이블 운영 실전기: 스냅샷 관리부터 Compaction까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/apache-iceberg-table-operations"
+    },
+    {
+      "id": "ev-b7c38fc67588acd4",
+      "title": "80TB 데이터 비용 10배 절감기: DynamoDB에서 Apache Iceberg로의 여정 - Part 2",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/dynamodb-to-apache-iceberg-migration2"
+    },
+    {
+      "id": "ev-7a2b96c7cafcf3c6",
+      "title": "80TB 데이터 비용 10배 절감기: DynamoDB에서 Apache Iceberg로의 여정 - Part 1",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/dynamodb-to-apache-iceberg-migration"
+    },
+    {
+      "id": "ev-cc18cfcc5fb08e6f",
+      "title": "통합 데이터 허브로 가는 길 - Part 3",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/tech-data-integration-hub-3"
+    }
+  ]
+}
