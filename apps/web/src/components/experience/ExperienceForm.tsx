@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ExperienceCatalog, ExperienceInput } from "@/types/data";
-import { CheckboxCard, RadioCard } from "@/components/ui/CheckOption";
+import { CheckboxCard } from "@/components/ui/CheckOption";
 import { Button } from "@/components/ui/Button";
 import { useExperience, saveExperience } from "@/lib/experience-store";
 import { finishMatchFlow, useMatchFlow } from "@/lib/match-flow-store";
@@ -12,12 +12,12 @@ import { StepNav } from "@/components/ui/StepNav";
 import { itemIdsFromRepositoryKeywords } from "@/lib/keyword-experience";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
-type Draft = { itemIds: string[]; levelId: string };
+type Draft = { itemIds: string[] };
 
 /**
  * S5 경험 입력. 회사를 고른 흐름과 역매칭 흐름이 같은 폼을 씁니다.
  *
- * 경험 항목 하나 이상과 진행 수준을 고르면 다음으로 넘어갑니다.
+ * 경험 항목을 하나 이상 고르면 다음으로 넘어갑니다.
  * 각 칸에서 몇 개를 더 고를지는 강제하지 않습니다.
  * 입력값은 이 브라우저에만 남기고 서버로 보내지 않습니다.
  */
@@ -50,22 +50,18 @@ export function ExperienceForm({
     // 저장된 값이 있어도(빈 배열이어도) GitHub 키워드 제안을 항상 반영한다 —
     // ?? 는 빈 배열을 "값 있음"으로 보고 제안을 통째로 무시해 버리는 문제가 있었다.
     itemIds: [...new Set([...(stored?.itemIds ?? []), ...suggestedItemIds])],
-    levelId: stored?.levelId ?? "",
   };
-  const { itemIds, levelId } = current;
+  const { itemIds } = current;
 
-  // 경험을 하나 이상 고르고 진행 수준을 정하면 넘어갑니다. 예전에는 "프로젝트 종류"
-  // 그룹에서 하나를 강제했는데, 그 그룹은 프로젝트 형태지 경험이 아니라 카탈로그
-  // 버전 3 에서 없앴습니다(설계 §1).
-  const hasExperience = itemIds.length > 0;
-  const hasLevel = catalog.levels.some((level) => level.id === levelId);
-  const canSubmit = hasExperience && hasLevel;
+  // 경험을 하나 이상 고르면 넘어갑니다. 예전에는 "프로젝트 종류" 그룹에서 하나를
+  // 강제했는데, 그 그룹은 프로젝트 형태지 경험이 아니라 카탈로그 버전 3 에서
+  // 없앴습니다(설계 §1).
+  const canSubmit = itemIds.length > 0;
 
   const persist = (next: Draft) => {
     const input: ExperienceInput = {
       catalogVersion: catalog.version,
       itemIds: next.itemIds,
-      levelId: next.levelId,
       repos: flow?.repositories ?? stored?.repos ?? [],
     };
     saveExperience(input);
@@ -86,7 +82,6 @@ export function ExperienceForm({
     saveExperience({
       catalogVersion: catalog.version,
       itemIds,
-      levelId,
       repos: finished.active ? finished.repositories : (stored?.repos ?? []),
     });
     setDraft(null);
@@ -128,33 +123,9 @@ export function ExperienceForm({
         </section>
       ))}
 
-      <section className="flex flex-col gap-3.5">
-        <div className="border-b border-line-strong pb-2.5">
-          <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
-            프로젝트 진행 수준
-          </h2>
-        </div>
-        <div
-          role="radiogroup"
-          aria-label="프로젝트 진행 수준"
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {catalog.levels.map((level) => (
-            <RadioCard
-              key={level.id}
-              step={level.step || undefined}
-              title={level.title}
-              description={level.description}
-              selected={levelId === level.id}
-              onSelect={() => persist({ ...current, levelId: level.id })}
-            />
-          ))}
-        </div>
-      </section>
-
       {!canSubmit && (
         <span className="text-[0.8125rem] leading-[1.7] text-ink-soft">
-          해본 것 하나 이상과 진행 수준을 골라 주세요
+          해본 것을 하나 이상 골라 주세요
         </span>
       )}
 

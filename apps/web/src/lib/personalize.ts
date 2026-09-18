@@ -22,7 +22,7 @@ import type {
 /** 판단 없이 표시만 하면 되는 부분. 사용자가 고른 것을 그대로 보여줍니다. */
 export type AlreadyDone = {
   label: string;
-  /** 어디서 온 값인지 — 체크 항목인지 진행 수준인지 저장소인지 */
+  /** 어디서 온 값인지 — 체크 항목인지 저장소인지 */
   origin: string;
 };
 
@@ -92,9 +92,6 @@ export function describeExperience(
         out.push({ label: item.label, origin: group.title });
     }
   }
-
-  const level = catalog.levels.find((l) => l.id === input.levelId);
-  if (level) out.push({ label: level.title, origin: "진행 수준" });
 
   for (const repo of input.repos ?? []) {
     out.push({ label: repo, origin: "GitHub 저장소" });

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "groups": [
     {
       "id": "foundation",
@@ -383,26 +383,6 @@
           "githubAnalysis": false
         }
       ]
-    }
-  ],
-  "levels": [
-    {
-      "id": "solo",
-      "step": "",
-      "title": "혼자 만들어 봄",
-      "description": "개인 프로젝트로 기능을 끝까지 만들어 봤다"
-    },
-    {
-      "id": "team",
-      "step": "",
-      "title": "팀 프로젝트 경험",
-      "description": "역할을 나눠 함께 만들고 리뷰·통합을 해 봤다"
-    },
-    {
-      "id": "production",
-      "step": "",
-      "title": "운영 환경 경험",
-      "description": "실제 사용자가 있는 환경에서 배포·운영해 봤다"
     }
   ]
 }
