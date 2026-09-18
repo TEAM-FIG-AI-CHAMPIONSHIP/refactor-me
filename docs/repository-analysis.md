@@ -100,10 +100,54 @@ npm run analysis:import   # 아무것도 안 부름. 표 출력
 **2026-09-18 · promptVersion 1 · selectionVersion 11 · catalogVersion 3 ·
 정답지 labelVersion 5 · 표본 5개(네 직무, 파일 35~848개)**
 
-측정한 모델은 **Opus 5**입니다. 제품 기본값은 Haiku 4.5(`claude-haiku-4-5-20251001`)라
-이 숫자가 그대로 제품 성적은 아닙니다. Haiku 측정은 아래 "남은 것"에 있습니다.
+**Opus 5와 Haiku 4.5(제품 기본값)를 같은 프롬프트·같은 입력으로 각각 돌렸습니다.**
 
-### 결과
+### 모델 비교
+
+| | Opus 5 | Haiku 4.5 |
+| --- | ---: | ---: |
+| 시도한 후보 중 살아남은 것 | **34/34 (100%)** | **10/35 (29%)** |
+| 판정 재현율 (정답지 32건 대비) | **17 (53%)** | **5 (16%)** |
+| 후보가 0개인 조합 | 0/5 | **2/5** |
+| `source` 인용률 | 66.7% | 24.2% |
+| `test` 인용률 | 100% | 0% |
+| `manifest` 인용률 | 66.7% | 0% |
+
+조합별 (남긴 후보 / 버려진 후보):
+
+| 조합 | Opus 5 | Haiku 4.5 |
+| --- | ---: | ---: |
+| `django-board__backend` | 2 / 0 | 4 / 0 |
+| `chongchong-backend__backend` | 9 / 0 | **0 / 8** |
+| `documind-rag__data-ai` | 8 / 0 | 3 / 6 |
+| `interactive-portfolio-2026__frontend` | 7 / 0 | 3 / 5 |
+| `dpm-team5-ios__mobile` | 8 / 0 | **0 / 6** |
+
+**`chongchong-backend`와 `dpm-team5-ios`는 Haiku에서 후보가 하나도 안 남았습니다.**
+내용은 멀쩡했는데 계약을 못 지켜 전량 폐기됐습니다. 실제 서비스였다면 그 사용자는
+"이 저장소에서 아무것도 찾지 못했습니다"를 봅니다.
+
+Haiku의 기각 사유는 둘뿐입니다.
+
+| 사유 | 건수 | 내용 |
+| --- | ---: | --- |
+| `missing_field` | 14 | `confirmationQuestion` 누락. 두 조합에서 **후보 전량** |
+| `line_out_of_range` | 11 | 파일 밖 줄 번호. `useTheme.tsx`(49줄)에 `1129-1180` 등 |
+
+**§11.4가 말한 "정확도 기준을 만족하는 가장 싼 모델"에 지금 프롬프트로는 Haiku가
+미달입니다.** 다만 두 사유 모두 프롬프트가 계약을 충분히 강제하지 않은 탓이기도
+합니다(→ 버전별 이슈 ⑤). 프롬프트를 고쳐 다시 재기 전에는 모델 한계라고 단정할 수
+없습니다.
+
+Haiku는 등급도 거의 전부 `strong_signal`로 냅니다. Opus가 근거 부족으로 낮춘
+`visual-tokens`·`error-contract`를 강한 신호로 단정했고, Opus가 "사용처 없음"으로
+거절한 `motion`, "FK 없는 단일 테이블"이라 거절한 `data-model`도 채택했습니다.
+**근거 문턱이 낮습니다.**
+
+### 결과 (Opus 5 기준)
+
+아래 지표는 전부 Opus 5 결과입니다. 프롬프트·선별기 문제를 보기에는 계약 위반이 없는
+쪽이 깨끗해서, 기준선을 Opus로 둡니다.
 
 ```
 응답 5/5 · 후보 34개 · 기각 0 · 등급 강등 0
@@ -209,6 +253,21 @@ board/settings.py   manage.py   board/asgi.py   polls/admin.py   src/data/projec
 일치했습니다. 정작 요구사항인 `polls/models.py`·`polls/forms.py`는 8칸에 못
 들어갔습니다.
 
+#### ⑤ 출력 계약을 약한 모델에게 강제하지 못한다
+
+Haiku 4.5의 기각 25건이 전부 이 문제입니다. 지금 규칙 절에는 이런 말이 없습니다.
+
+- **모든 필드를 빠짐없이 채우라는 지시가 없습니다.** 출력 예시에 `confirmationQuestion`
+  이 들어 있지만, 긴 입력에서 마지막 필드를 흘리는 것을 막는 문장은 없습니다.
+  `dpm-team5-ios`(33,872자)와 `chongchong-backend`(23,947자) — **입력이 긴 두 조합**에서
+  후보 전량이 이 필드 누락으로 폐기됐습니다.
+- **줄 번호에 대한 지시가 한 줄뿐입니다.** "그 파일에 실제로 있는 줄이어야 합니다"만
+  있고, 프롬프트 안에 붙어 있는 번호를 그대로 쓰라는 말이 없습니다.
+
+Opus는 이 정도로도 지켰지만 Haiku는 못 지켰습니다. **약한 모델일수록 계약을 명시적으로
+붙잡아야 한다**는 뜻이고, 이건 프롬프트로 고칠 수 있는 종류입니다. 고친 뒤 Haiku가
+통과하면 비용이 절반 이하로 떨어지므로, 다음 바퀴에서 가장 정보량이 큰 실험입니다.
+
 #### ④ 형제 파일 중복
 
 `chongchong-backend`에서 `StudyService.java`가 보내졌지만 인용되지 않았습니다.
@@ -220,7 +279,6 @@ board/settings.py   manage.py   board/asgi.py   polls/admin.py   src/data/projec
 
 | | 왜 |
 | --- | --- |
-| Haiku 4.5 성적 | 측정 진행 중 |
 | 프롬프트 캐시 실측 | claude.ai·서브에이전트는 `cache_read_input_tokens`를 주지 않음 |
 | 저장소당 실제 비용 | API 잔액 0 |
 | Haiku vs Sonnet 비교표, Batch API | 〃 |
