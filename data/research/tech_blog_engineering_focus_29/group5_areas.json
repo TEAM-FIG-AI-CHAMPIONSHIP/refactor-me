@@ -31,7 +31,8 @@
             "url": "https://oliveyoung.tech/2026-08-31/a-lunch-that-builds-collaboration-culture/",
             "similarity": 0.9028,
             "roles": [],
-            "engineering_focus": "대규모 프로덕트 조직의 사일로와 협업 장벽을 낮추기 위해 이전 매칭 중복을 피하는 방식 등을 포함한 랜덤 점심 매칭 프로그램을 반복 운영해 팀 간 관계 형성을 촉진한 사례다."
+            "engineering_focus": "대규모 프로덕트 조직의 사일로와 협업 장벽을 낮추기 위해 이전 매칭 중복을 피하는 방식 등을 포함한 랜덤 점심 매칭 프로그램을 반복 운영해 팀 간 관계 형성을 촉진한 사례다.",
+            "title_only_roles": []
           },
           {
             "article_id": "0532611a5ea8af51",
@@ -39,15 +40,17 @@
             "url": "https://oliveyoung.tech/2026-04-16/oliveyoung-tech-ai-dlc-workshop/",
             "similarity": 0.8791,
             "roles": [],
-            "engineering_focus": "생성형 AI를 개인 코딩 보조가 아닌 SDLC 전반의 팀 프로세스로 내재화하기 위해 AWS AI-DLC와 Kiro를 요구사항·설계·NFR·코드·리뷰 단계에 적용하고 Greenfield와 Brownfield 실무 과제로 검증했다."
+            "engineering_focus": "생성형 AI를 개인 코딩 보조가 아닌 SDLC 전반의 팀 프로세스로 내재화하기 위해 AWS AI-DLC와 Kiro를 요구사항·설계·NFR·코드·리뷰 단계에 적용하고 Greenfield와 Brownfield 실무 과제로 검증했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "26d836f5c20dcf1f",
-            "title": "120개의 점을 잇다: 프로덕트센터 ‘Connect the Dots’ 워크숍 비하인드",
+            "title": "120개의 점을 잇다: 프로덕트센터 'Connect the Dots' 워크숍 비하인드",
             "url": "https://oliveyoung.tech/2026-04-08/product-center-connect-the-dots-workshop/",
             "similarity": 0.8709,
             "roles": [],
-            "engineering_focus": "통합 프로덕트센터에서 도메인·직군 간 사일로가 생기는 문제를 줄이기 위해 120명 규모 워크숍에서 전략과 역할 맥락을 공유하고 협업 관계를 재구성한 사례다."
+            "engineering_focus": "통합 프로덕트센터에서 도메인·직군 간 사일로가 생기는 문제를 줄이기 위해 120명 규모 워크숍에서 전략과 역할 맥락을 공유하고 협업 관계를 재구성한 사례다.",
+            "title_only_roles": []
           },
           {
             "article_id": "c8db6f0a2b2e9e75",
@@ -55,17 +58,17 @@
             "url": "https://oliveyoung.tech/2025-12-17/QA-Conference-2025/",
             "similarity": 0.9058,
             "roles": [],
-            "engineering_focus": "QA 조직이 품질을 개인 검수보다 팀 간 신뢰와 협업의 결과로 확장해 이해하도록 컨퍼런스 발표·부스·네트워킹을 통해 QA 역할과 협업 방식을 공유한 사례다."
+            "engineering_focus": "QA 조직이 품질을 개인 검수보다 팀 간 신뢰와 협업의 결과로 확장해 이해하도록 컨퍼런스 발표·부스·네트워킹을 통해 QA 역할과 협업 방식을 공유한 사례다.",
+            "title_only_roles": []
           },
           {
             "article_id": "0be47ae8fcd34486",
             "title": "QA 엔지니어가 AI로 만든 교육 영상, 25분짜리 인시던트 가이드 탄생기",
             "url": "https://oliveyoung.tech/2025-12-08/creating-video-with-ai/",
             "similarity": 0.8743,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "개편된 인시던트 레벨과 대응 절차를 구성원에게 일관되게 전달하기 위해 여러 생성형 영상 도구를 비교하고 PPT·AI STUDIOS·Vrew를 조합한 교육 영상 제작 프로세스를 구축했다."
+            "roles": [],
+            "engineering_focus": "개편된 인시던트 레벨과 대응 절차를 구성원에게 일관되게 전달하기 위해 여러 생성형 영상 도구를 비교하고 PPT·AI STUDIOS·Vrew를 조합한 교육 영상 제작 프로세스를 구축했다.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -174,8 +177,11 @@
             "title": "배송최적화 시스템 구축기 Part 02. 복잡한 비즈니스 로직에 유연한 디자인 패턴 입히기",
             "url": "https://oliveyoung.tech/2026-09-04/delivery-optimization-design-pattern/",
             "similarity": 0.8721,
-            "roles": [],
-            "engineering_focus": "계속 증가하는 배송센터 판별 규칙으로 if-else 로직이 복잡해지는 문제를 Strategy Pattern으로 규칙별 캡슐화·조합하고 DB 기반 On/Off와 실행 순서 최적화를 적용해 확장 가능한 구조로 전환했다."
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "계속 증가하는 배송센터 판별 규칙으로 if-else 로직이 복잡해지는 문제를 Strategy Pattern으로 규칙별 캡슐화·조합하고 DB 기반 On/Off와 실행 순서 최적화를 적용해 확장 가능한 구조로 전환했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "d6e59f8e2a2fce9a",
@@ -183,10 +189,10 @@
             "url": "https://oliveyoung.tech/2026-07-14/building-integrated-backoffice-with-vue-web-components/",
             "similarity": 0.8623,
             "roles": [
-              "frontend",
-              "mobile"
+              "frontend"
             ],
-            "engineering_focus": "React·Vue·JSP로 분산된 백오피스의 중복 구현과 iframe 인증 제약을 해결하기 위해 Vue Web Components를 모노레포에서 빌드해 S3/CDN으로 독립 배포하고 부모 인증 컨텍스트와 Shadow DOM을 활용해 통합했다."
+            "engineering_focus": "React·Vue·JSP로 분산된 백오피스의 중복 구현과 iframe 인증 제약을 해결하기 위해 Vue Web Components를 모노레포에서 빌드해 S3/CDN으로 독립 배포하고 부모 인증 컨텍스트와 Shadow DOM을 활용해 통합했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "838b860e5277a08b",
@@ -194,10 +200,10 @@
             "url": "https://oliveyoung.tech/2026-07-01/inventory-pipeline/",
             "similarity": 0.8872,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "옴니채널 매장 재고의 대용량 기초 적재·동기식 파이프라인 병목·과도한 Pull 조회를 해결하기 위해 Spring Batch Partitioning, Kafka Fan-Out, GoldenGate CDC와 Push/Pull 분리형 EDA로 재고 파이프라인을 재설계했다."
+            "engineering_focus": "옴니채널 매장 재고의 대용량 기초 적재·동기식 파이프라인 병목·과도한 Pull 조회를 해결하기 위해 Spring Batch Partitioning, Kafka Fan-Out, GoldenGate CDC와 Push/Pull 분리형 EDA로 재고 파이프라인을 재설계했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "8883e43f5fabe811",
@@ -207,7 +213,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "실시간 상품 CDC 파이프라인의 야간 수동 장애 대응을 줄이기 위해 DLQ 재처리, Datadog Workflow 기반 APM·로그 자동 진단, Slack 리포트와 온디맨드 정합성 검증을 단계적으로 구축했다."
+            "engineering_focus": "실시간 상품 CDC 파이프라인의 야간 수동 장애 대응을 줄이기 위해 DLQ 재처리, Datadog Workflow 기반 APM·로그 자동 진단, Slack 리포트와 온디맨드 정합성 검증을 단계적으로 구축했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "5f08ffcb4b1a9d24",
@@ -215,10 +222,12 @@
             "url": "https://oliveyoung.tech/2026-04-22/display-benefits-migration/",
             "similarity": 0.8883,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "최대 45분 지연되던 다중 도메인 혜택 배치를 Kafka 기반 준실시간 파이프라인으로 전환하면서 Redis Pub/Sub·상태 플래그로 배치와 스트림의 동시성을 제어하고 Aggregation Topic·멱등 UPSERT·Shadow Table로 순서와 정합성을 검증했다."
+            "engineering_focus": "최대 45분 지연되던 다중 도메인 혜택 배치를 Kafka 기반 준실시간 파이프라인으로 전환하면서 Redis Pub/Sub·상태 플래그로 배치와 스트림의 동시성을 제어하고 Aggregation Topic·멱등 UPSERT·Shadow Table로 순서와 정합성을 검증했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "80123896269fcc4f",
@@ -226,10 +235,12 @@
             "url": "https://oliveyoung.tech/2026-03-18/oy-store-data-interconnection-strategy/",
             "similarity": 0.9013,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "MSA에서 매장·프로모션·픽업 데이터가 여러 도메인에 흩어진 문제를 데이터의 변경 빈도·사용 패턴·라이프사이클에 따라 Redis Cache-Aside, 이벤트 연동과 API 직접 호출을 선택하는 방식으로 해결했다."
+            "engineering_focus": "MSA에서 매장·프로모션·픽업 데이터가 여러 도메인에 흩어진 문제를 데이터의 변경 빈도·사용 패턴·라이프사이클에 따라 Redis Cache-Aside, 이벤트 연동과 API 직접 호출을 선택하는 방식으로 해결했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "0d5bac6d0d6b9107",
@@ -237,10 +248,10 @@
             "url": "https://oliveyoung.tech/2026-03-06/delivery-optimization/",
             "similarity": 0.8719,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "멀티 센터 전환 후 특정 센터 과부하와 수동 물량 재분배를 해결하기 위해 OMS와 WMS 사이에 룰 기반 배송최적화 계층을 두고 Strategy 파이프라인, Caffeine·Redis 캐시와 Resilience4j Circuit Breaker로 자동 출고처 판단을 구현했다."
+            "engineering_focus": "멀티 센터 전환 후 특정 센터 과부하와 수동 물량 재분배를 해결하기 위해 OMS와 WMS 사이에 룰 기반 배송최적화 계층을 두고 Strategy 파이프라인, Caffeine·Redis 캐시와 Resilience4j Circuit Breaker로 자동 출고처 판단을 구현했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "91f4009df2860ee2",
@@ -250,7 +261,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "레거시 알림톡 발송의 DB 트랜잭션과 메시지 발행 간 정합성 문제를 해결하기 위해 Spring TransactionSynchronizationManager의 afterCommit에서만 Kafka 이벤트를 발행하고 실제 발송을 전용 Consumer로 분리했다."
+            "engineering_focus": "레거시 알림톡 발송의 DB 트랜잭션과 메시지 발행 간 정합성 문제를 해결하기 위해 Spring TransactionSynchronizationManager의 afterCommit에서만 Kafka 이벤트를 발행하고 실제 발송을 전용 Consumer로 분리했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "3ff2581d48ea29ee",
@@ -260,7 +274,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "1,300개 매장 ESL 배치의 장시간 실행과 병렬 DB 데드락을 해결하기 위해 Spring Batch Partitioning으로 PK 범위를 격리한 Lock-Free 병렬 처리를 적용하고 Serverless v2 오토스케일링으로 자원 사용을 최적화했다."
+            "engineering_focus": "1,300개 매장 ESL 배치의 장시간 실행과 병렬 DB 데드락을 해결하기 위해 Spring Batch Partitioning으로 PK 범위를 격리한 Lock-Free 병렬 처리를 적용하고 Serverless v2 오토스케일링으로 자원 사용을 최적화했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "55ca51ad7d45cd31",
@@ -268,11 +283,10 @@
             "url": "https://oliveyoung.tech/2026-02-09/esl-series-1/",
             "similarity": 0.8791,
             "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "수백만 종이 가격표의 수작업 갱신과 온·오프라인 가격·재고 불일치를 줄이기 위해 Kotlin·Spring Boot 기반 ESL 서비스에 MSK·SQS 메시징과 Redis·S3를 결합한 비동기 데이터 파이프라인을 구축했다."
+            "engineering_focus": "수백만 종이 가격표의 수작업 갱신과 온·오프라인 가격·재고 불일치를 줄이기 위해 Kotlin·Spring Boot 기반 ESL 서비스에 MSK·SQS 메시징과 Redis·S3를 결합한 비동기 데이터 파이프라인을 구축했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "6f93f27e59a744cf",
@@ -282,7 +296,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "대규모 트래픽 레거시 인증을 OAuth2로 무중단 전환하기 위해 Feature Flag와 Strategy Pattern으로 구·신 인증 경로를 병행하고 점진적 트래픽 전환, Jitter와 Resilience4j Circuit Breaker로 피크 부하와 장애 전파를 제어했다."
+            "engineering_focus": "대규모 트래픽 레거시 인증을 OAuth2로 무중단 전환하기 위해 Feature Flag와 Strategy Pattern으로 구·신 인증 경로를 병행하고 점진적 트래픽 전환, Jitter와 Resilience4j Circuit Breaker로 피크 부하와 장애 전파를 제어했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "52b0c9cd7f8f8278",
@@ -290,10 +305,12 @@
             "url": "https://oliveyoung.tech/2025-12-30/alimtalk_improve_event_driven_architecture/",
             "similarity": 0.8654,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "SQS 비동기 알림톡 처리에서 발생한 HikariCP 커넥션 데드락을 SQS 동시 폴링 수·DB 풀 크기·REQUIRES_NEW의 중첩 커넥션 점유 관계로 분석하고 REQUIRES_NEW 제거와 폴링 동시성 제한으로 해소했다."
+            "engineering_focus": "SQS 비동기 알림톡 처리에서 발생한 HikariCP 커넥션 데드락을 SQS 동시 폴링 수·DB 풀 크기·REQUIRES_NEW의 중첩 커넥션 점유 관계로 분석하고 REQUIRES_NEW 제거와 폴링 동시성 제한으로 해소했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "bf3fe69b40f3d4ea",
@@ -303,7 +320,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "ODI 배치로 20분~1시간 지연되던 캠페인 고객 데이터 동기화를 Oracle GoldenGate CDC로 Redo Log에서 변경분을 캡처하고 Kafka Connect·Kafka로 스트리밍하는 구조로 전환해 실시간 타겟팅을 지원했다."
+            "engineering_focus": "ODI 배치로 20분~1시간 지연되던 캠페인 고객 데이터 동기화를 Oracle GoldenGate CDC로 Redo Log에서 변경분을 캡처하고 Kafka Connect·Kafka로 스트리밍하는 구조로 전환해 실시간 타겟팅을 지원했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "08bf23d5de1d1b46",
@@ -313,7 +333,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "사용자 권한마다 다른 파일 보안 솔루션을 적용해야 하는 하이브리드 환경을 Strategy Pattern으로 추상화하고 Spring DI 기반 Resolver와 AOP 커스텀 어노테이션으로 적절한 보호 방식을 자동 선택·적용했다."
+            "engineering_focus": "사용자 권한마다 다른 파일 보안 솔루션을 적용해야 하는 하이브리드 환경을 Strategy Pattern으로 추상화하고 Spring DI 기반 Resolver와 AOP 커스텀 어노테이션으로 적절한 보호 방식을 자동 선택·적용했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "5631bc0c578c5e14",
@@ -323,7 +344,10 @@
             "roles": [
               "mobile"
             ],
-            "engineering_focus": "개발·운영 앱의 동일 식별자로 인한 동시 설치 불가와 환경 혼입 위험을 Android Product Flavor·Build Variant 및 iOS Scheme·xcconfig로 식별자와 설정을 분리하고 이를 CI/CD에 고정해 해결했다."
+            "engineering_focus": "개발·운영 앱의 동일 식별자로 인한 동시 설치 불가와 환경 혼입 위험을 Android Product Flavor·Build Variant 및 iOS Scheme·xcconfig로 식별자와 설정을 분리하고 이를 CI/CD에 고정해 해결했다.",
+            "title_only_roles": [
+              "mobile"
+            ]
           },
           {
             "article_id": "634c660e49e7a9fa",
@@ -331,10 +355,12 @@
             "url": "https://oliveyoung.tech/2025-12-15/kafka-streams-for-out-of-stock/",
             "similarity": 0.8687,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "Oracle 함수와 배치에 의존한 품절 판정의 DB 부하와 지연을 줄이기 위해 GoldenGate CDC→AWS MSK→Kafka Streams EDA로 재고 변경 이벤트를 실시간 필터링·가공하는 구조로 현대화했다."
+            "engineering_focus": "Oracle 함수와 배치에 의존한 품절 판정의 DB 부하와 지연을 줄이기 위해 GoldenGate CDC→AWS MSK→Kafka Streams EDA로 재고 변경 이벤트를 실시간 필터링·가공하는 구조로 현대화했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "efb264d9e5f58c9d",
@@ -344,7 +370,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "선착순 쿠폰의 비동기 MQ 처리에서 Redis 검증과 DB 발급 사이 Race Condition으로 발생하던 미발급을 발급 수량 선차감과 Redis 이중 카운터로 차단하고 Lua 원자화 방식은 부하 테스트에서의 성능 저하를 근거로 제외했다."
+            "engineering_focus": "선착순 쿠폰의 비동기 MQ 처리에서 Redis 검증과 DB 발급 사이 Race Condition으로 발생하던 미발급을 발급 수량 선차감과 Redis 이중 카운터로 차단하고 Lua 원자화 방식은 부하 테스트에서의 성능 저하를 근거로 제외했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "23c075bca8763b3d",
@@ -354,7 +381,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "배달대행사 API 연동에서 Timeout·5xx·4xx를 재시도 가능성에 따라 분류하고 Read Timeout 후 재요청에서 발생하는 중복 주문 응답을 성공으로 처리하는 멱등성과 제한 재시도로 외부 장애를 제어했다."
+            "engineering_focus": "배달대행사 API 연동에서 Timeout·5xx·4xx를 재시도 가능성에 따라 분류하고 Read Timeout 후 재요청에서 발생하는 중복 주문 응답을 성공으로 처리하는 멱등성과 제한 재시도로 외부 장애를 제어했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "6970678e1b6f1b4e",
@@ -362,10 +392,12 @@
             "url": "https://oliveyoung.tech/2025-11-11/sdui_with_caffein/",
             "similarity": 0.8777,
             "roles": [
-              "backend",
-              "mobile"
+              "backend"
             ],
-            "engineering_focus": "SDUI Backend의 고트래픽 환경에서 Redis 왕복이 응답시간 병목이 된 문제를 Caffeine 로컬 캐시→Redis→Oracle 다단 캐시와 캐시 무효화 전략으로 최적화했다."
+            "engineering_focus": "SDUI Backend의 고트래픽 환경에서 Redis 왕복이 응답시간 병목이 된 문제를 Caffeine 로컬 캐시→Redis→Oracle 다단 캐시와 캐시 무효화 전략으로 최적화했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "4383843a6f09baad",
@@ -375,7 +407,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "대규모 프론트엔드 코드베이스에서 도메인별 독립 개발·배포와 의존성 관리를 지원하기 위해 Nx 모노레포의 Affected·캐시·프로젝트 그래프와 Module Federation을 결합한 마이크로프론트엔드 구조를 검증했다."
+            "engineering_focus": "대규모 프론트엔드 코드베이스에서 도메인별 독립 개발·배포와 의존성 관리를 지원하기 위해 Nx 모노레포의 Affected·캐시·프로젝트 그래프와 Module Federation을 결합한 마이크로프론트엔드 구조를 검증했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "94fc4afb0e7713b5",
@@ -385,7 +420,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "주문·교환·반품 등이 얽힌 약 7,000줄 PL/SQL의 변경·디버깅 위험을 줄이기 위해 도메인 경계를 재정의해 기능별 Java 모듈로 점진 이관하고 Shadow Traffic·Feature Toggle·Fallback으로 신구 로직을 검증했다."
+            "engineering_focus": "주문·교환·반품 등이 얽힌 약 7,000줄 PL/SQL의 변경·디버깅 위험을 줄이기 위해 도메인 경계를 재정의해 기능별 Java 모듈로 점진 이관하고 Shadow Traffic·Feature Toggle·Fallback으로 신구 로직을 검증했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "49c86c1127091f88",
@@ -395,7 +433,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "독립 프론트엔드 앱의 런타임 코드 공유 가능성을 검증하기 위해 Next.js·Webpack Module Federation으로 Host·Remote·공통 UI PoC를 구성하고 원격 모듈 설정과 타입 관리의 운영상 한계를 확인했다."
+            "engineering_focus": "독립 프론트엔드 앱의 런타임 코드 공유 가능성을 검증하기 위해 Next.js·Webpack Module Federation으로 Host·Remote·공통 UI PoC를 구성하고 원격 모듈 설정과 타입 관리의 운영상 한계를 확인했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "c831b9ec6541118f",
@@ -403,18 +444,23 @@
             "url": "https://oliveyoung.tech/2025-11-04/spring-cloud-config-server/",
             "similarity": 0.8784,
             "roles": [
-              "backend",
-              "mobile"
+              "backend"
             ],
-            "engineering_focus": "분산 Spring Boot 서비스의 설정 변경을 재배포 없이 일괄 반영하기 위해 Git 기반 Spring Cloud Config Server와 Spring Cloud Bus bus-refresh를 TeamCity·Amazon MQ와 연결해 동적 설정 전파를 구현했다."
+            "engineering_focus": "분산 Spring Boot 서비스의 설정 변경을 재배포 없이 일괄 반영하기 위해 Git 기반 Spring Cloud Config Server와 Spring Cloud Bus bus-refresh를 TeamCity·Amazon MQ와 연결해 동적 설정 전파를 구현했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "406b459df2131062",
             "title": "\"이 버튼 왜 안 눌려요?\" 물류 현장의 목소리로 PDA 시스템 완성하기",
             "url": "https://oliveyoung.tech/2025-09-24/wms-pda-web-app/",
             "similarity": 0.8703,
-            "roles": [],
-            "engineering_focus": "저사양 PDA 물류 단말에서 웹 스캐너 입력·포커스·물리 키패드와 작은 화면 UX 문제를 해결하기 위해 키보드형 스캔 이벤트 처리, PWA standalone 모드와 현장 테스트 기반 입력 흐름을 적용했다."
+            "roles": [
+              "frontend"
+            ],
+            "engineering_focus": "저사양 PDA 물류 단말에서 웹 스캐너 입력·포커스·물리 키패드와 작은 화면 UX 문제를 해결하기 위해 키보드형 스캔 이벤트 처리, PWA standalone 모드와 현장 테스트 기반 입력 흐름을 적용했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "843a07e45c0bb114",
@@ -422,12 +468,12 @@
             "url": "https://oliveyoung.tech/2025-09-24/API-testing-v1/",
             "similarity": 0.8866,
             "roles": [],
-            "engineering_focus": "실시간 메시징 전환 후 여러 테이블·서비스 간 데이터 불일치를 자동 검증하기 위해 Postman API 비교 스크립트를 TeamCity·스케줄러에서 주기 실행하고 Datadog으로 결과와 이상 징후를 모니터링하는 정합성 QA 체계를 구축했다."
+            "engineering_focus": "실시간 메시징 전환 후 여러 테이블·서비스 간 데이터 불일치를 자동 검증하기 위해 Postman API 비교 스크립트를 TeamCity·스케줄러에서 주기 실행하고 Datadog으로 결과와 이상 징후를 모니터링하는 정합성 QA 체계를 구축했다.",
+            "title_only_roles": []
           }
         ],
         "roles": [
           "backend",
-          "data-ai",
           "frontend",
           "mobile"
         ],
@@ -523,6 +569,11 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "MSA·이벤트 기반 백엔드 아키텍처와 트랜잭션 정합성",
+          "frontend": "마이크로프론트엔드·모듈 페더레이션 아키텍처",
+          "mobile": "모바일 앱 개발·운영 환경 분리 빌드 구성"
         }
       },
       {
@@ -545,7 +596,8 @@
             "url": "https://oliveyoung.tech/2026-04-24/global-center-tech-workshop/",
             "similarity": 0.886,
             "roles": [],
-            "engineering_focus": "글로벌 엔지니어링 조직의 생성형 AI 활용 가능성과 기술 방향을 검증하기 위해 Vertex AI 교육과 Coding Agent 기반 해커톤으로 실제 서비스 MVP를 구현하고 전략 아이디어톤으로 중장기 실행 과제를 정렬했다."
+            "engineering_focus": "글로벌 엔지니어링 조직의 생성형 AI 활용 가능성과 기술 방향을 검증하기 위해 Vertex AI 교육과 Coding Agent 기반 해커톤으로 실제 서비스 MVP를 구현하고 전략 아이디어톤으로 중장기 실행 과제를 정렬했다.",
+            "title_only_roles": []
           }
         ],
         "roles": [],
@@ -572,7 +624,8 @@
             "url": "https://oliveyoung.tech/2025-12-31/generics-and-parametric-polymorphism/",
             "similarity": 0.9337,
             "roles": [],
-            "engineering_focus": "서브타입 관계가 없는 여러 도메인 타입에 동일 로직을 타입 안전하게 재사용하기 위해 TypeScript 제네릭의 매개변수 다형성, 타입 추론·Generic Constraints와 ApiResponse<T> 같은 추상화 방식을 설명한다."
+            "engineering_focus": "서브타입 관계가 없는 여러 도메인 타입에 동일 로직을 타입 안전하게 재사용하기 위해 TypeScript 제네릭의 매개변수 다형성, 타입 추론·Generic Constraints와 ApiResponse<T> 같은 추상화 방식을 설명한다.",
+            "title_only_roles": []
           }
         ],
         "roles": [],
@@ -651,13 +704,16 @@
         "evidence": [
           {
             "article_id": "4b8c68737c47b191",
-            "title": "2025 프론트엔드 뉴스 한 방에 몰아 보기 : NHN Cloud Meetup",
+            "title": "2025 프론트엔드 뉴스 한 방에 몰아 보기",
             "url": "https://meetup.nhncloud.com/posts/407",
             "similarity": 0.8644,
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "2025년 프론트엔드 생태계의 주요 기술 변화를, Node.js의 TypeScript Type Stripping 지원·React 19와 Next.js 미들웨어 인증 우회 취약점(CVE-2025-29927)·npm 공급망 공격(Shai-Hulud)·번들러의 Rust 전환(Rolldown·Oxc) 등 런타임·프레임워크·보안·빌드 도구 영역별로 선별해 정리한 연간 기술 리뷰."
+            "engineering_focus": "2025년 프론트엔드 생태계의 주요 기술 변화를, Node.js의 TypeScript Type Stripping 지원·React 19와 Next.js 미들웨어 인증 우회 취약점(CVE-2025-29927)·npm 공급망 공격(Shai-Hulud)·번들러의 Rust 전환(Rolldown·Oxc) 등 런타임·프레임워크·보안·빌드 도구 영역별로 선별해 정리한 연간 기술 리뷰.",
+            "title_only_roles": [
+              "frontend"
+            ]
           }
         ],
         "roles": [
@@ -666,7 +722,10 @@
         "role_counts": {
           "frontend": 1
         },
-        "id": "nhn-cloud-01"
+        "id": "nhn-cloud-01",
+        "labels_by_role": {
+          "frontend": "런타임·프레임워크·번들러 등 프론트엔드 생태계 변화"
+        }
       },
       {
         "area_name": "데이터 분석 및 AI 활용",
@@ -690,7 +749,8 @@
             "url": "https://meetup.nhncloud.com/posts/419",
             "similarity": 0.8755,
             "roles": [],
-            "engineering_focus": "AI 에이전트에게 구현을 맡길 때 자연어 요구사항 뒤에 숨은 기술 결정(Atomicity·Idempotency·Failure-mode·Observability 등)이 사전에 드러나지 않아 결과물 검증 부담이 커지는 문제를, grill-me 인터뷰 방식을 스펙 설계에 적용해 코드베이스를 근거로 한 번에 하나씩 결정 축을 확정하게 함으로써 구현 전에 드러내고 리뷰 부담을 줄이는 워크플로를 제시."
+            "engineering_focus": "AI 에이전트에게 구현을 맡길 때 자연어 요구사항 뒤에 숨은 기술 결정(Atomicity·Idempotency·Failure-mode·Observability 등)이 사전에 드러나지 않아 결과물 검증 부담이 커지는 문제를, grill-me 인터뷰 방식을 스펙 설계에 적용해 코드베이스를 근거로 한 번에 하나씩 결정 축을 확정하게 함으로써 구현 전에 드러내고 리뷰 부담을 줄이는 워크플로를 제시.",
+            "title_only_roles": []
           },
           {
             "article_id": "a87ea5c8c8ab3536",
@@ -698,21 +758,27 @@
             "url": "https://meetup.nhncloud.com/posts/417",
             "similarity": 0.8801,
             "roles": [
-              "backend"
+              "backend",
+              "data-ai"
             ],
-            "engineering_focus": "NHN FactoryX의 AI GPU 인프라 설계를, 랙당 90kW에 달하는 GPU 발열을 감당하지 못하는 공랭식의 열역학적 한계를 D2C 수랭식으로 해결한 방식과, Kubernetes 표준 컴포넌트 위에 3계층 멀티테넌시·GPU Best-fit 빈패킹·Gang Scheduling을 얹어 GPU 활용률을 높인 GPU Live의 동적 할당 구조, 컨테이너 기반 GPUaaS가 베어메탈과 동등한 HPL 벤치마크 성능을 유지하면서 테넌트 격리를 확보한 방법을 중심으로 소개."
+            "engineering_focus": "NHN FactoryX의 AI GPU 인프라 설계를, 랙당 90kW에 달하는 GPU 발열을 감당하지 못하는 공랭식의 열역학적 한계를 D2C 수랭식으로 해결한 방식과, Kubernetes 표준 컴포넌트 위에 3계층 멀티테넌시·GPU Best-fit 빈패킹·Gang Scheduling을 얹어 GPU 활용률을 높인 GPU Live의 동적 할당 구조, 컨테이너 기반 GPUaaS가 베어메탈과 동등한 HPL 벤치마크 성능을 유지하면서 테넌트 격리를 확보한 방법을 중심으로 소개.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "0bae627a25a7bce2",
-            "title": "AI 코딩 도구 보안 가이드: 실제 사고 사례와 DevContainer 격리 환경 구축 방법 : NHN Cloud Meetup",
+            "title": "AI 코딩 도구 보안 가이드: 실제 사고 사례와 DevContainer 격리 환경 구축 방법",
             "url": "https://meetup.nhncloud.com/posts/396",
             "similarity": 0.8758,
             "roles": [],
-            "engineering_focus": "Claude Code의 --dangerously-skip-permissions(YOLO) 모드에서 발생한 시스템 파일 손상·의도치 않은 파일 삭제 등 실제 AI 코딩 도구 보안 사고 사례를 분석하고, Dev Container와 iptables·ipset 기반 화이트리스트 방화벽(init-firewall.sh)으로 AI 에이전트의 파일시스템·네트워크 접근을 격리해 최소 권한으로 AI 코딩 도구를 안전하게 사용하는 환경을 구축하는 방법을 제시."
+            "engineering_focus": "Claude Code의 --dangerously-skip-permissions(YOLO) 모드에서 발생한 시스템 파일 손상·의도치 않은 파일 삭제 등 실제 AI 코딩 도구 보안 사고 사례를 분석하고, Dev Container와 iptables·ipset 기반 화이트리스트 방화벽(init-firewall.sh)으로 AI 에이전트의 파일시스템·네트워크 접근을 격리해 최소 권한으로 AI 코딩 도구를 안전하게 사용하는 환경을 구축하는 방법을 제시.",
+            "title_only_roles": []
           }
         ],
         "roles": [
-          "backend"
+          "backend",
+          "data-ai"
         ],
         "role_counts": {
           "backend": 1
@@ -793,6 +859,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "GPU 멀티테넌시 컨테이너 오케스트레이션 플랫폼",
+          "data-ai": "GPU 빈패킹·갱 스케줄링 기반 AI 인프라 설계"
         }
       },
       {
@@ -814,13 +884,16 @@
         "evidence": [
           {
             "article_id": "a6ae8ed9561e2329",
-            "title": "Kubernetes CPU Limit을 사용하면 벌어지는 일 : NHN Cloud Meetup",
+            "title": "Kubernetes CPU Limit을 사용하면 벌어지는 일",
             "url": "https://meetup.nhncloud.com/posts/395",
             "similarity": 0.8799,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "Kubernetes CPU limits가 리눅스 cgroup의 CFS 대역폭 제어(cpu.cfs_period_us/cpu.cfs_quota_us)로 100ms 주기마다 할당량을 소진하면 유휴 코어가 있어도 스로틀링되어 지연이 발생하는 원리를 requests 기반 cpu.shares와 비교 분석하고, CPU limit을 0.1과 1코어로 다르게 설정한 실제 Pod 테스트로 처리 시간과 스로틀링 비율(container_cpu_cfs_throttled_periods_total) 차이를 검증."
+            "engineering_focus": "Kubernetes CPU limits가 리눅스 cgroup의 CFS 대역폭 제어(cpu.cfs_period_us/cpu.cfs_quota_us)로 100ms 주기마다 할당량을 소진하면 유휴 코어가 있어도 스로틀링되어 지연이 발생하는 원리를 requests 기반 cpu.shares와 비교 분석하고, CPU limit을 0.1과 1코어로 다르게 설정한 실제 Pod 테스트로 처리 시간과 스로틀링 비율(container_cpu_cfs_throttled_periods_total) 차이를 검증.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "roles": [
@@ -829,7 +902,10 @@
         "role_counts": {
           "backend": 1
         },
-        "id": "nhn-cloud-03"
+        "id": "nhn-cloud-03",
+        "labels_by_role": {
+          "backend": "컨테이너 CPU 제한과 커널 CPU 스로틀링"
+        }
       },
       {
         "area_name": "백엔드 웹 프레임워크 및 데이터 처리",
@@ -875,7 +951,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "Valkey/Redis의 Lua EVAL 스크립트에서 redis.error_reply()로 만든 오류 메시지에 sdstrim()이 문자열 양 끝의 CRLF만 제거하고 중간 CRLF는 통과시키는 결함을 이용해, 오류 응답 버퍼에 가짜 RESP 프레임(+FAKE)을 주입하는 소켓 포이즈닝과 거대한 Bulk String 길이를 주입해 커넥션을 무한 대기시키는 DoS 공격을 구현하고 CVE-2025-67733으로 보고한 취약점 분석 과정을 설명."
+            "engineering_focus": "Valkey/Redis의 Lua EVAL 스크립트에서 redis.error_reply()로 만든 오류 메시지에 sdstrim()이 문자열 양 끝의 CRLF만 제거하고 중간 CRLF는 통과시키는 결함을 이용해, 오류 응답 버퍼에 가짜 RESP 프레임(+FAKE)을 주입하는 소켓 포이즈닝과 거대한 Bulk String 길이를 주입해 커넥션을 무한 대기시키는 DoS 공격을 구현하고 CVE-2025-67733으로 보고한 취약점 분석 과정을 설명.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "baec0be2f091530e",
@@ -883,13 +962,18 @@
             "url": "https://meetup.nhncloud.com/posts/414",
             "similarity": 0.898,
             "roles": [
-              "backend"
+              "backend",
+              "data-ai"
             ],
-            "engineering_focus": "MySQL의 행(Row) 저장 구조가 대량 집계 쿼리에서 불필요한 열까지 읽어 30초~3분대 지연과 CPU 과부하를 일으키는 한계를, ClickHouse의 열(Column) 저장·압축·MergeTree 정렬 키·병렬 처리로 동일 쿼리를 최대 693배(0.2~0.3초)까지 단축하는 벤치마크로 검증하고, 단건 조회·트랜잭션·빈번한 UPDATE/DELETE 등 부적합한 워크로드를 구분해 Notification Hub·Cab-Verify·Resource Watcher 등 실제 OLTP/OLAP 분리 도입 사례에 적용."
+            "engineering_focus": "MySQL의 행(Row) 저장 구조가 대량 집계 쿼리에서 불필요한 열까지 읽어 30초~3분대 지연과 CPU 과부하를 일으키는 한계를, ClickHouse의 열(Column) 저장·압축·MergeTree 정렬 키·병렬 처리로 동일 쿼리를 최대 693배(0.2~0.3초)까지 단축하는 벤치마크로 검증하고, 단건 조회·트랜잭션·빈번한 UPDATE/DELETE 등 부적합한 워크로드를 구분해 Notification Hub·Cab-Verify·Resource Watcher 등 실제 OLTP/OLAP 분리 도입 사례에 적용.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "roles": [
-          "backend"
+          "backend",
+          "data-ai"
         ],
         "role_counts": {
           "backend": 2
@@ -970,6 +1054,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "인메모리 스토어 취약점과 DB 쿼리 성능 비교",
+          "data-ai": "열 지향 스토리지 기반 OLAP 집계 쿼리 최적화"
         }
       }
     ],
@@ -1039,11 +1127,9 @@
             "title": "[케클러 인터뷰 시리즈] #5 - AI가 클라우드를 운영하려면, 데이터부터 이해해야 합니다",
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-observability-platform",
             "similarity": 0.8954,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "#5 - AI가 클라우드를 운영하려면, 데이터부터 이해해야 합니다를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다."
+            "roles": [],
+            "engineering_focus": "#5 - AI가 클라우드를 운영하려면, 데이터부터 이해해야 합니다를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "012b6229c8e06378",
@@ -1051,44 +1137,39 @@
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-iam-rbac-mfa-access-governance",
             "similarity": 0.9113,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "kt cloud PLATFORM IAM, 계정 관리를 넘어 정교한 보안 거버넌스로를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다."
+            "engineering_focus": "kt cloud PLATFORM IAM, 계정 관리를 넘어 정교한 보안 거버넌스로를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "371a5ba10b2cbf86",
             "title": "[kt cloud summit 2026] AX에 필요한 핵심 기술과 구축·운영 경험을 한자리에서 만나보세요",
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-summit",
             "similarity": 0.8959,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 서비스를 안정적으로 운영·확장하기 위한 AIDC, Cloud Platform, AI Factory, DR, 보안, 네트워크와 데이터 플랫폼의 구축·운영 사례를 다루는 기술 행사 내용을 소개한다."
+            "roles": [],
+            "engineering_focus": "AI 서비스를 안정적으로 운영·확장하기 위한 AIDC, Cloud Platform, AI Factory, DR, 보안, 네트워크와 데이터 플랫폼의 구축·운영 사례를 다루는 기술 행사 내용을 소개한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "cb040fb4e43c0940",
             "title": "[웨비나 후기] 장애를 견디는 아키텍처, 운영 안정성의 새로운 기준",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-webinar-review",
             "similarity": 0.92,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "장애를 견디는 아키텍처, 운영 안정성의 새로운 기준를 주제로 진행된 웨비나에서 다룬 핵심 설계·운영 관점과 실제 적용 사례를 정리한 후기다."
+            "roles": [],
+            "engineering_focus": "장애를 견디는 아키텍처, 운영 안정성의 새로운 기준를 주제로 진행된 웨비나에서 다룬 핵심 설계·운영 관점과 실제 적용 사례를 정리한 후기다.",
+            "title_only_roles": []
           },
           {
             "article_id": "062171146a482bc4",
             "title": "[kt cloud 웨비나] 중단 없는 운영을 위한 클라우드",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-webinar",
             "similarity": 0.9186,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "중단 없는 운영을 위한 클라우드를 주제로 한 웨비나의 주요 세션과 발표 내용을 소개하며 관련 인프라·운영 기술의 핵심 쟁점을 안내한다."
+            "roles": [],
+            "engineering_focus": "중단 없는 운영을 위한 클라우드를 주제로 한 웨비나의 주요 세션과 발표 내용을 소개하며 관련 인프라·운영 기술의 핵심 쟁점을 안내한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "f8d6cabdbf573e39",
@@ -1096,32 +1177,34 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-terraform-module-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%88%EC%A0%95",
             "similarity": 0.8871,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Terraform 모듈을 장기적으로 재사용·유지보수하기 위해 입력·출력 인터페이스, 모듈 책임 범위, 의존성과 버전 관리 등 설계 원칙을 정리한다."
+            "engineering_focus": "Terraform 모듈을 장기적으로 재사용·유지보수하기 위해 입력·출력 인터페이스, 모듈 책임 범위, 의존성과 버전 관리 등 설계 원칙을 정리한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "720251946af1a32d",
             "title": "케클s피드 5월호｜안정적인 클라우드를 만드는 핵심 아키텍처",
             "url": "https://tech.ktcloud.com/entry/202605-ktcloud-newsletter",
             "similarity": 0.932,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 5월호｜안정적인 클라우드를 만드는 핵심 아키텍처에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 5월호｜안정적인 클라우드를 만드는 핵심 아키텍처에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "328cc1ed6c8c58b9",
-            "title": "[케클러 인터뷰 시리즈] #2 장애에도 서비스가 멈추지 않는 ‘Multi-AZ’ 엔지니어링 비하인드",
+            "title": "[케클러 인터뷰 시리즈] #2 장애에도 서비스가 멈추지 않는 'Multi-AZ' 엔지니어링 비하인드",
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-platform-multi-az-%EB%8B%A4%EC%A4%91-%EA%B0%80%EC%9A%A9-%EC%98%81%EC%97%AD",
             "similarity": 0.9094,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "단일 가용 영역 장애에도 서비스를 지속하기 위해 리소스를 여러 AZ에 분산하고 장애 전환과 데이터·네트워크 구성을 함께 고려하는 Multi-AZ 설계와 운영 경험을 다룬다."
+            "engineering_focus": "단일 가용 영역 장애에도 서비스를 지속하기 위해 리소스를 여러 AZ에 분산하고 장애 전환과 데이터·네트워크 구성을 함께 고려하는 Multi-AZ 설계와 운영 경험을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "29351cf95c163245",
@@ -1129,21 +1212,21 @@
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-dr-multiaz-multiregion-%EC%9E%AC%ED%95%B4%EB%B3%B5%EA%B5%AC-%EC%84%A4%EA%B3%84",
             "similarity": 0.9213,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "재해 범위와 RTO·RPO 요구에 따라 Multi-AZ와 Multi-Region을 구분해 적용하고 백업·복제·전환 구조를 설계하는 DR 전략을 정리한다."
+            "engineering_focus": "재해 범위와 RTO·RPO 요구에 따라 Multi-AZ와 Multi-Region을 구분해 적용하고 백업·복제·전환 구조를 설계하는 DR 전략을 정리한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "4726421dbc709797",
             "title": "[인사이트] 코드에서 근육으로: 피지컬 AI와 데이터센터 인프라",
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-physical-ai-datacenter-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%B6%95",
             "similarity": 0.8889,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "코드에서 근육으로: 피지컬 AI와 데이터센터 인프라를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+            "roles": [],
+            "engineering_focus": "코드에서 근육으로: 피지컬 AI와 데이터센터 인프라를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "903a768ca29b8033",
@@ -1151,10 +1234,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-iac-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EB%A6%AC",
             "similarity": 0.8976,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "수작업 인프라 운영의 일관성·재현성 문제를 줄이기 위해 인프라 구성을 코드로 선언하고 버전 관리·자동화하는 IaC의 원리와 도입 가치를 설명한다."
+            "engineering_focus": "수작업 인프라 운영의 일관성·재현성 문제를 줄이기 위해 인프라 구성을 코드로 선언하고 버전 관리·자동화하는 IaC의 원리와 도입 가치를 설명한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "6d2c736813e72fc1",
@@ -1162,12 +1247,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-cdn-web-api-%EB%B3%B4%EC%95%88-%ED%86%B5%ED%95%A9",
             "similarity": 0.8881,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "글로벌 엣지에서 웹·API·봇 트래픽을 통합 식별·제어해 공격 표면을 줄이고 애플리케이션 보안을 강화하는 CDN 기반 방어 구조를 다룬다."
+            "engineering_focus": "글로벌 엣지에서 웹·API·봇 트래픽을 통합 식별·제어해 공격 표면을 줄이고 애플리케이션 보안을 강화하는 CDN 기반 방어 구조를 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "a3d4eeac185bddf3",
@@ -1175,44 +1260,37 @@
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-claude-ai-architecture-%EC%8B%A4%EB%AC%B4-%EC%A0%81%EC%9A%A9",
             "similarity": 0.886,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "개발 아키텍처 설계 실무에서 Claude Code를 활용해 요구사항 분석, 설계 대안 검토와 코드 작업을 보조하는 방식과 선택 기준을 다룬다."
+            "engineering_focus": "개발 아키텍처 설계 실무에서 Claude Code를 활용해 요구사항 분석, 설계 대안 검토와 코드 작업을 보조하는 방식과 선택 기준을 다룬다.",
+            "title_only_roles": []
           },
           {
             "article_id": "e24a5484d00929af",
             "title": "[트렌드 리포트] 공공 AX가 생각보다 느린 이유",
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-trendreport-dr",
             "similarity": 0.8862,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "공공 AX가 생각보다 느린 이유를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+            "roles": [],
+            "engineering_focus": "공공 AX가 생각보다 느린 이유를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "882472ddc65f796e",
             "title": "[인사이트] EU AI Act 2026년 발효, 한국 기업의 AI 거버넌스 대응 전략",
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-eu-ai-act-%EA%B1%B0%EB%B2%84%EB%84%8C%EC%8A%A4-%EB%8C%80%EC%9D%91",
             "similarity": 0.872,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "EU AI Act의 위험 기반 규제 체계를 기준으로 기업이 AI 시스템의 책임·투명성·데이터·운영 통제를 어떻게 거버넌스에 반영할지 정리한다."
+            "roles": [],
+            "engineering_focus": "EU AI Act의 위험 기반 규제 체계를 기준으로 기업이 AI 시스템의 책임·투명성·데이터·운영 통제를 어떻게 거버넌스에 반영할지 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "45d0f2654a7318f2",
             "title": "[인사이트] Cloud 3.0 시대의 하이브리드 전략: 진정한 소버린을 달성하는 ktcloud와 Azure의 만남 #1",
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-hybrid-sovereign-azure-%EC%A3%BC%EA%B6%8C-%EB%8B%AC%EC%84%B1",
             "similarity": 0.8845,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "데이터 주권과 글로벌 클라우드 활용을 동시에 만족시키기 위해 국내 클라우드와 Azure를 결합하는 하이브리드·소버린 클라우드 전략을 설명한다."
+            "roles": [],
+            "engineering_focus": "데이터 주권과 글로벌 클라우드 활용을 동시에 만족시키기 위해 국내 클라우드와 Azure를 결합하는 하이브리드·소버린 클라우드 전략을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "0f353d19155aa2e3",
@@ -1220,10 +1298,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-cloud-native-%EC%9E%A5%EC%95%A0%EA%B2%A9%EB%A6%AC-%EA%B0%80%EC%9A%A9%EC%84%B1%EC%84%A4%EA%B3%84",
             "similarity": 0.8951,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Cloud Native 환경에서 장애가 다른 구성요소로 확산되지 않도록 장애 도메인을 정의하고 컴퓨트·네트워크·스토리지·애플리케이션 계층의 격리와 이중화를 설계하는 방법을 다룬다."
+            "engineering_focus": "Cloud Native 환경에서 장애가 다른 구성요소로 확산되지 않도록 장애 도메인을 정의하고 컴퓨트·네트워크·스토리지·애플리케이션 계층의 격리와 이중화를 설계하는 방법을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "0ad252dbac93377d",
@@ -1231,10 +1311,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-cloud-native-container-%EC%9D%B4%EC%8B%9D%EC%84%B1-%EA%B0%95%ED%99%94",
             "similarity": 0.8877,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "애플리케이션을 특정 인프라에 종속시키지 않기 위해 컨테이너와 Kubernetes 기반 실행 환경을 표준화하고 배포·운영 이식성을 높이는 방법을 설명한다."
+            "engineering_focus": "애플리케이션을 특정 인프라에 종속시키지 않기 위해 컨테이너와 Kubernetes 기반 실행 환경을 표준화하고 배포·운영 이식성을 높이는 방법을 설명한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "f829e3b5378d01f5",
@@ -1242,10 +1324,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-cloud-native-%EA%B0%80%EC%9A%A9%EC%84%B1-%EC%84%A4%EA%B3%84",
             "similarity": 0.8905,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "서비스 중단 가능성을 줄이기 위해 단일 장애 지점을 제거하고 이중화·자동 복구·분산 배치를 결합하는 Cloud Native 가용성 설계 원칙을 다룬다."
+            "engineering_focus": "서비스 중단 가능성을 줄이기 위해 단일 장애 지점을 제거하고 이중화·자동 복구·분산 배치를 결합하는 Cloud Native 가용성 설계 원칙을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "e0481c44110bc487",
@@ -1253,11 +1337,12 @@
             "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-cdn-zerotrust-%EB%B3%B4%EC%95%88%EC%A0%84%EB%9E%B5-%EA%B5%AC%EC%B6%95",
             "similarity": 0.8732,
             "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "분산 클라우드와 SaaS 환경에서 경계 보안의 한계를 보완하기 위해 CDN·글로벌 엣지와 Zero Trust·SASE 관점을 결합한 통합 보안 전략을 설명한다."
+            "engineering_focus": "분산 클라우드와 SaaS 환경에서 경계 보안의 한계를 보완하기 위해 CDN·글로벌 엣지와 Zero Trust·SASE 관점을 결합한 통합 보안 전략을 설명한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "8d3e61f36cb2a444",
@@ -1265,18 +1350,16 @@
             "url": "https://tech.ktcloud.com/entry/2025-10-ktcloud-backup-dr-%EB%B3%B5%EC%9B%90%EC%A0%84%EB%9E%B5-%EC%84%A4%EA%B3%84",
             "similarity": 0.8967,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다."
+            "engineering_focus": "kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "backend"
         ],
         "role_counts": {
           "backend": 21,
@@ -1380,6 +1463,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "클라우드 네이티브 가용성·재해복구·보안 아키텍처"
         }
       },
       {
@@ -1404,11 +1490,9 @@
             "title": "케클s피드 8월호｜개발부터 운영까지, 일하는 방식을 재설계하다",
             "url": "https://tech.ktcloud.com/entry/202608-ktcloud-newsletter",
             "similarity": 0.9071,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 8월호｜개발부터 운영까지, 일하는 방식을 재설계하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 8월호｜개발부터 운영까지, 일하는 방식을 재설계하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "19ccd5ae75efd448",
@@ -1416,10 +1500,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-kubernetes-cluster-upgrade-management",
             "similarity": 0.9036,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "대규모 Kubernetes 클러스터를 중단 없이 업그레이드·관리하기 위해 Chkk 기반 사전 호환성 분석과 변경 위험 관리, 단계적 클러스터 진화 방식을 다룬다."
+            "engineering_focus": "대규모 Kubernetes 클러스터를 중단 없이 업그레이드·관리하기 위해 Chkk 기반 사전 호환성 분석과 변경 위험 관리, 단계적 클러스터 진화 방식을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "c54ab281e3785212",
@@ -1429,7 +1515,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "사내 개인 개발환경 이미지를 실제 운영 가능한 형태로 만들면서 이미지 크기, 패키지·설정 관리, 사용자 경험과 배포 과정에서 마주친 문제와 해결 과정을 다룬다."
+            "engineering_focus": "사내 개인 개발환경 이미지를 실제 운영 가능한 형태로 만들면서 이미지 크기, 패키지·설정 관리, 사용자 경험과 배포 과정에서 마주친 문제와 해결 과정을 다룬다.",
+            "title_only_roles": []
           },
           {
             "article_id": "87a2b9167df1b61e",
@@ -1437,11 +1524,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-operations-data-integration",
             "similarity": 0.878,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "여러 운영 시스템에 흩어진 데이터를 공통 플랫폼 Deck으로 통합해 검색·분석·관측의 단절을 줄이고 운영 의사결정에 활용하는 데이터 통합 구조를 다룬다."
+            "engineering_focus": "여러 운영 시스템에 흩어진 데이터를 공통 플랫폼 Deck으로 통합해 검색·분석·관측의 단절을 줄이고 운영 의사결정에 활용하는 데이터 통합 구조를 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "c5928b30114851ee",
@@ -1449,10 +1537,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ovn-acl-ipfix-logging-architecture",
             "similarity": 0.8777,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "대용량 VPC 트래픽의 가시성과 보안 감사를 확보하면서 로깅 부하를 줄이기 위해 OVN ACL Flow Sampling과 IPFIX·Goflow2를 이용한 VPC Flow Log 아키텍처를 구현한 사례다."
+            "engineering_focus": "대용량 VPC 트래픽의 가시성과 보안 감사를 확보하면서 로깅 부하를 줄이기 위해 OVN ACL Flow Sampling과 IPFIX·Goflow2를 이용한 VPC Flow Log 아키텍처를 구현한 사례다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "91132f6daf925626",
@@ -1460,10 +1550,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ipfix-goflow2-metering-network-internalization",
             "similarity": 0.8857,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "OVN 전환 후 테넌트별 North-South 트래픽 과금을 정확히 측정하기 위해 IPFIX와 Goflow2를 내재화하고 IP-Project 매핑·중복 제거·로컬 수집 구조를 설계한 사례다."
+            "engineering_focus": "OVN 전환 후 테넌트별 North-South 트래픽 과금을 정확히 측정하기 위해 IPFIX와 Goflow2를 내재화하고 IP-Project 매핑·중복 제거·로컬 수집 구조를 설계한 사례다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "935b3a9f3a582518",
@@ -1471,10 +1563,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-cloud-platform",
             "similarity": 0.9035,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "공공 클라우드에서 요구되는 보안·운영·자동화 요구를 수용하기 위한 차세대 Cloud Platform의 공통 운영 기반과 서비스 구조를 소개한다."
+            "engineering_focus": "공공 클라우드에서 요구되는 보안·운영·자동화 요구를 수용하기 위한 차세대 Cloud Platform의 공통 운영 기반과 서비스 구조를 소개한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "7185fa9efe0aa451",
@@ -1484,7 +1578,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "물리 서버를 재프로비저닝하지 않고 Kubernetes 버전만 갱신하기 위해 Cluster API 기반 In-place Upgrade 절차와 상태 전환·복구 가능성을 검증한 사례다."
+            "engineering_focus": "물리 서버를 재프로비저닝하지 않고 Kubernetes 버전만 갱신하기 위해 Cluster API 기반 In-place Upgrade 절차와 상태 전환·복구 가능성을 검증한 사례다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "d50e23dbb8871192",
@@ -1492,10 +1589,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-openstack-zuul-ci-validation-deployment",
             "similarity": 0.9072,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "OpenStack 변경 사항을 실제 배포 전에 검증하고 잘못된 코드의 병합을 차단하기 위해 Zuul.CI 기반 Gating System과 자동 테스트 파이프라인을 구축한 사례다."
+            "engineering_focus": "OpenStack 변경 사항을 실제 배포 전에 검증하고 잘못된 코드의 병합을 차단하기 위해 Zuul.CI 기반 Gating System과 자동 테스트 파이프라인을 구축한 사례다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "d82345b020aed81b",
@@ -1503,11 +1602,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-rocev2-gpu-network-design-considerations",
             "similarity": 0.8971,
             "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "대규모 분산 GPU 학습의 네트워크 병목과 손실을 줄이기 위해 RoCEv2 패브릭의 대역폭·혼잡 제어·PFC·ECN 등을 고려한 AI GPU 클러스터 네트워크 설계를 다룬다."
+            "engineering_focus": "대규모 분산 GPU 학습의 네트워크 병목과 손실을 줄이기 위해 RoCEv2 패브릭의 대역폭·혼잡 제어·PFC·ECN 등을 고려한 AI GPU 클러스터 네트워크 설계를 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "7dd0d6db97e12ab9",
@@ -1515,10 +1615,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ceph-storage-infrastructure-replacement",
             "similarity": 0.881,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "상용 스토리지 의존성과 비용을 줄이면서 확장성·복원력을 확보하기 위해 Ceph 기반 분산 스토리지를 구축·검증하고 운영 체계를 내재화한 사례다."
+            "engineering_focus": "상용 스토리지 의존성과 비용을 줄이면서 확장성·복원력을 확보하기 위해 Ceph 기반 분산 스토리지를 구축·검증하고 운영 체계를 내재화한 사례다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "a2d7641e5db5f418",
@@ -1526,21 +1628,21 @@
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-proxmox-pulumi-controlplane-deployment",
             "similarity": 0.8779,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "Control Plane의 물리 자원 의존과 수작업 배포를 줄이기 위해 Proxmox 가상화와 Pulumi IaC를 결합해 제어 평면을 반복 가능하게 프로비저닝한 사례다."
+            "engineering_focus": "Control Plane의 물리 자원 의존과 수작업 배포를 줄이기 위해 Proxmox 가상화와 Pulumi IaC를 결합해 제어 평면을 반복 가능하게 프로비저닝한 사례다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "af27fbaa99e3186f",
             "title": "케클s피드 6월호｜AI 시대, 인프라 운영 역량이 더 중요해진 이유",
             "url": "https://tech.ktcloud.com/entry/%EC%BC%80%ED%81%B4s%ED%94%BC%EB%93%9C-6%EC%9B%94%ED%98%B8%EF%BD%9CAI-%EC%8B%9C%EB%8C%80-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%9A%B4%EC%98%81-%EC%97%AD%EB%9F%89%EC%9D%B4-%EB%8D%94-%EC%A4%91%EC%9A%94%ED%95%B4%EC%A7%84-%EC%9D%B4%EC%9C%A0",
             "similarity": 0.92,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 6월호｜AI 시대, 인프라 운영 역량이 더 중요해진 이유에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 6월호｜AI 시대, 인프라 운영 역량이 더 중요해진 이유에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "025b2f4c1ab47be1",
@@ -1548,10 +1650,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81",
             "similarity": 0.8969,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "개발자가 인프라 세부 작업보다 제품 개발에 집중하도록 셀프서비스·표준화·자동화를 제공하는 플랫폼 엔지니어링의 역할과 내부 플랫폼 설계 방향을 다룬다."
+            "engineering_focus": "개발자가 인프라 세부 작업보다 제품 개발에 집중하도록 셀프서비스·표준화·자동화를 제공하는 플랫폼 엔지니어링의 역할과 내부 플랫폼 설계 방향을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "5a0e082b561cafb1",
@@ -1561,7 +1665,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "개발자가 git push만으로 개인 OpenStack 샌드박스 이미지를 갱신할 수 있도록 이미지 빌드·배포 파이프라인을 자동화한 사내 개발환경 실험을 다룬다."
+            "engineering_focus": "개발자가 git push만으로 개인 OpenStack 샌드박스 이미지를 갱신할 수 있도록 이미지 빌드·배포 파이프라인을 자동화한 사내 개발환경 실험을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "cef0a9bbbc122bd6",
@@ -1569,10 +1676,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-kubernetes-gateway-api-%ED%8A%B8%EB%9E%98%ED%94%BD-%EC%A0%9C%EC%96%B4",
             "similarity": 0.8812,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "Kubernetes Gateway API에서 라우팅 리소스와 정책 객체를 분리해 타임아웃·재시도·TLS 등 트래픽 동작을 세밀하게 제어하는 모델을 분석한다."
+            "engineering_focus": "Kubernetes Gateway API에서 라우팅 리소스와 정책 객체를 분리해 타임아웃·재시도·TLS 등 트래픽 동작을 세밀하게 제어하는 모델을 분석한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "6025e802b52ec2d7",
@@ -1580,10 +1689,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-argocd-fluxcd-helmrelease-%EB%B0%B0%ED%8F%AC-%EC%A0%84%ED%99%98",
             "similarity": 0.8742,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "Argo CD 중심 GitOps 배포를 FluxCD HelmRelease 구조로 전환하면서 소스·릴리스 선언, 의존성, 값 관리와 운영 절차를 재구성하는 방법을 다룬다."
+            "engineering_focus": "Argo CD 중심 GitOps 배포를 FluxCD HelmRelease 구조로 전환하면서 소스·릴리스 선언, 의존성, 값 관리와 운영 절차를 재구성하는 방법을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "4b25bddbca292c23",
@@ -1591,10 +1702,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-kubernetes-gpu-cluster-%EC%9E%A5%EC%95%A0-%EA%B4%80%EB%A6%AC",
             "similarity": 0.9082,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "대규모 GPU 클러스터에서 하드웨어 장애와 성능 저하를 정상 운영 조건으로 보고 Kubernetes 기반 Fleet Lifecycle 자동화, 텔레메트리, 스케줄링과 장애 격리로 Fault Tolerance를 확보하는 방법을 다룬다."
+            "engineering_focus": "대규모 GPU 클러스터에서 하드웨어 장애와 성능 저하를 정상 운영 조건으로 보고 Kubernetes 기반 Fleet Lifecycle 자동화, 텔레메트리, 스케줄링과 장애 격리로 Fault Tolerance를 확보하는 방법을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "5a4313b2a1464bdd",
@@ -1602,11 +1715,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-git-vault-secrets-%EB%B3%B4%EC%95%88-%EA%B0%95%ED%99%94",
             "similarity": 0.8855,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "GitOps에서 시크릿이 코드 저장소에 노출되는 위험을 줄이기 위해 HashiCorp Vault를 중심으로 시크릿 저장·주입·회전 체계를 분리하는 도입 전략을 다룬다."
+            "engineering_focus": "GitOps에서 시크릿이 코드 저장소에 노출되는 위험을 줄이기 위해 HashiCorp Vault를 중심으로 시크릿 저장·주입·회전 체계를 분리하는 도입 전략을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "4960fffadcbde254",
@@ -1614,11 +1728,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-kubernetes-ingress-gateway-%EC%A0%84%ED%99%98-%EB%B6%84%EC%84%9D",
             "similarity": 0.8962,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Kubernetes Ingress API의 표현력과 확장성 한계를 분석하고 역할 분리·확장 가능한 라우팅 모델을 제공하는 Gateway API로의 전환 방향을 설명한다."
+            "engineering_focus": "Kubernetes Ingress API의 표현력과 확장성 한계를 분석하고 역할 분리·확장 가능한 라우팅 모델을 제공하는 Gateway API로의 전환 방향을 설명한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "b186834dad2e9369",
@@ -1626,10 +1741,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-platform-redesign-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%9E%AC%EC%84%A4%EA%B3%84",
             "similarity": 0.9037,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "기존 클라우드 플랫폼의 구조적 제약을 해결하기 위해 서비스 경계·공통 플랫폼 기능·운영 자동화 관점에서 Cloud Platform을 재설계한 배경과 방향을 다룬다."
+            "engineering_focus": "기존 클라우드 플랫폼의 구조적 제약을 해결하기 위해 서비스 경계·공통 플랫폼 기능·운영 자동화 관점에서 Cloud Platform을 재설계한 배경과 방향을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "8089fd9e32cfc71c",
@@ -1637,10 +1754,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-kubernetes-statefulset-storage-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-%ED%99%95%EC%9E%A5",
             "similarity": 0.884,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "StatefulSet의 immutable 필드 제약 때문에 직접 변경하기 어려운 스토리지 용량을 Non-cascade 방식으로 리소스 연결을 보존하며 갱신해 무중단 확장을 구현하는 방법을 다룬다."
+            "engineering_focus": "StatefulSet의 immutable 필드 제약 때문에 직접 변경하기 어려운 스토리지 용량을 Non-cascade 방식으로 리소스 연결을 보존하며 갱신해 무중단 확장을 구현하는 방법을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "138580d0d0c4efd7",
@@ -1648,11 +1767,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-vault-eso-csi-%EB%B3%B4%EC%95%88-%EB%8F%84%EC%9E%85",
             "similarity": 0.9003,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "GitOps 환경의 시크릿 노출 문제를 해결하기 위해 HashiCorp Vault를 중앙 저장소로 두고 External Secrets Operator와 CSI Provider를 통한 시크릿 전달 전략을 비교·적용한다."
+            "engineering_focus": "GitOps 환경의 시크릿 노출 문제를 해결하기 위해 HashiCorp Vault를 중앙 저장소로 두고 External Secrets Operator와 CSI Provider를 통한 시크릿 전달 전략을 비교·적용한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "cfeaad6ef9b3d64d",
@@ -1660,11 +1780,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-calico-cilium-ebpf-%EB%B9%84%EA%B5%90-%EB%B6%84%EC%84%9D",
             "similarity": 0.8809,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Kubernetes 네트워킹에서 Calico와 Cilium이 eBPF를 활용하는 방식, 데이터 경로·정책·관측 기능의 차이를 비교해 CNI 선택 기준을 분석한다."
+            "engineering_focus": "Kubernetes 네트워킹에서 Calico와 Cilium이 eBPF를 활용하는 방식, 데이터 경로·정책·관측 기능의 차이를 비교해 CNI 선택 기준을 분석한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "7a6c66b1001306de",
@@ -1672,21 +1793,21 @@
             "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-cloud-native-state-%EC%95%88%EC%A0%95%EC%84%B1-%ED%99%95%EB%B3%B4",
             "similarity": 0.8924,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Cloud Native 환경에서 상태 저장 워크로드의 장애 복구와 데이터 일관성을 확보하기 위해 저장소 복제, 상태 외부화와 일관성 모델을 설계 관점에서 정리한다."
+            "engineering_focus": "Cloud Native 환경에서 상태 저장 워크로드의 장애 복구와 데이터 일관성을 확보하기 위해 저장소 복제, 상태 외부화와 일관성 모델을 설계 관점에서 정리한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "6ad6afb00ba0c517",
             "title": "케클s피드 1월호｜AI는 이미 도입됐습니다. 관건은 운영입니다.",
             "url": "https://tech.ktcloud.com/entry/202601-ktcloud-newsletter",
             "similarity": 0.898,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 1월호｜AI는 이미 도입됐습니다. 관건은 운영입니다.에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 1월호｜AI는 이미 도입됐습니다. 관건은 운영입니다.에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "8d86d7134b6dc2ff",
@@ -1694,11 +1815,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-container-resource-dynamic-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%B5%9C%EC%A0%81%ED%99%94",
             "similarity": 0.8762,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "컨테이너 워크로드의 고정 request·limit로 생기는 과잉 할당과 자원 낭비를 줄이기 위해 사용량에 따라 CPU·메모리를 동적으로 조정하는 리소스 최적화 방식을 구현한다."
+            "engineering_focus": "컨테이너 워크로드의 고정 request·limit로 생기는 과잉 할당과 자원 낭비를 줄이기 위해 사용량에 따라 CPU·메모리를 동적으로 조정하는 리소스 최적화 방식을 구현한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "cbc7a5f1a762f0f8",
@@ -1706,11 +1828,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-openstack-helm-gitops-%EB%B0%B0%ED%8F%AC-%EC%A0%84%ED%99%98",
             "similarity": 0.8783,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "OpenStack Helm의 수동·절차형 배포를 FluxCD와 Argo CD 기반 GitOps로 전환해 선언형 구성, 변경 이력, 자동 동기화와 운영 책임을 체계화한다."
+            "engineering_focus": "OpenStack Helm의 수동·절차형 배포를 FluxCD와 Argo CD 기반 GitOps로 전환해 선언형 구성, 변경 이력, 자동 동기화와 운영 책임을 체계화한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "10d9e05e61c92240",
@@ -1718,10 +1841,12 @@
             "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-openstack-kubernetes-next-%ED%94%8C%EB%9E%AB%ED%8F%BC",
             "similarity": 0.9083,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "OpenStack의 IaaS 자원 관리와 Kubernetes의 Cloud Native 운영 모델을 통합해 인프라와 플랫폼을 하나의 자동화 체계로 제공하는 NEXT 플랫폼 아키텍처를 설명한다."
+            "engineering_focus": "OpenStack의 IaaS 자원 관리와 Kubernetes의 Cloud Native 운영 모델을 통합해 인프라와 플랫폼을 하나의 자동화 체계로 제공하는 NEXT 플랫폼 아키텍처를 설명한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "5cf5c7f0cde0eaa6",
@@ -1729,11 +1854,12 @@
             "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-openstack-kubernetes-%ED%96%89%EC%82%AC-%ED%9B%84%EA%B8%B0",
             "similarity": 0.9031,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "OpenStack과 Kubernetes를 결합해 Cloud Native CSP를 구축한 실제 아키텍처와 운영 경험을 OpenInfra Summit 세션 중심으로 정리한다."
+            "engineering_focus": "OpenStack과 Kubernetes를 결합해 Cloud Native CSP를 구축한 실제 아키텍처와 운영 경험을 OpenInfra Summit 세션 중심으로 정리한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "8eef0e22f92b4af6",
@@ -1741,18 +1867,16 @@
             "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-umbrella-helm-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C",
             "similarity": 0.8766,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "여러 Kubernetes 애플리케이션과 하위 Helm Chart의 버전·의존성·설정 배포를 일관되게 관리하기 위한 Umbrella Helm Chart 설계 전략을 다룬다."
+            "engineering_focus": "여러 Kubernetes 애플리케이션과 하위 Helm Chart의 버전·의존성·설정 배포를 일관되게 관리하기 위한 Umbrella Helm Chart 설계 전략을 다룬다.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "backend"
         ],
         "role_counts": {
           "backend": 31,
@@ -1836,6 +1960,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "컨테이너·프라이빗 클라우드 플랫폼 운영과 GitOps 자동화"
         }
       },
       {
@@ -1860,356 +1987,288 @@
             "title": "[분석] 무인 데이터센터의 마지막 열쇠, 냉동기 자동재기동(Auto-Restart)",
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-chiller-datacenter-cooling-recovery",
             "similarity": 0.8777,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "무인 데이터센터에서 정전·전원 복구 후 냉동기가 자동으로 정상 재기동되지 않으면 IT 장비 냉각이 중단될 수 있는 문제를 자동 재시작 로직과 설비 인터록 관점에서 분석한다."
+            "roles": [],
+            "engineering_focus": "무인 데이터센터에서 정전·전원 복구 후 냉동기가 자동으로 정상 재기동되지 않으면 IT 장비 냉각이 중단될 수 있는 문제를 자동 재시작 로직과 설비 인터록 관점에서 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "a05cf6c907ef25ce",
             "title": "케클s피드 7월호｜AI 데이터센터의 새로운 기준을 말하다",
             "url": "https://tech.ktcloud.com/entry/202607-ktcloud-newsletter",
             "similarity": 0.9228,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 7월호｜AI 데이터센터의 새로운 기준을 말하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 7월호｜AI 데이터센터의 새로운 기준을 말하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "91697590a418d44d",
             "title": "[케클러 인터뷰 시리즈] #4 전국에 1GW 규모 AI 데이터센터를 준비하는 kt cloud의 방식",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-aidc-strategy",
             "similarity": 0.9185,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "대규모 AI 수요에 대응하기 위해 전국 단위 AIDC 용량을 확장하면서 전력·냉각·네트워크·입지와 운영 표준을 함께 설계하는 데이터센터 전략을 다룬다."
+            "roles": [],
+            "engineering_focus": "대규모 AI 수요에 대응하기 위해 전국 단위 AIDC 용량을 확장하면서 전력·냉각·네트워크·입지와 운영 표준을 함께 설계하는 데이터센터 전략을 다룬다.",
+            "title_only_roles": []
           },
           {
             "article_id": "66f5ff9ce743187a",
             "title": "[기술분석] 데이터센터 냉각수 효율(WUE) 개선: 전기산화 기반 하이브리드 수처리 전략",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-datacenter-cooling-wue-water-efficiency",
             "similarity": 0.8988,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 데이터센터의 냉각수 사용량을 줄이기 위해 WUE를 지표로 관리하고 전기산화 기반 하이브리드 수처리로 농축배수·스케일·미생물 문제를 제어하는 접근을 다룬다."
+            "roles": [],
+            "engineering_focus": "AI 데이터센터의 냉각수 사용량을 줄이기 위해 WUE를 지표로 관리하고 전기산화 기반 하이브리드 수처리로 농축배수·스케일·미생물 문제를 제어하는 접근을 다룬다.",
+            "title_only_roles": []
           },
           {
             "article_id": "c840413105cba3fa",
             "title": "[AI인프라] 네오클라우드 GPUaaS와 고밀도 AIDC의 공학적 결합",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-neocloud-gpuaas-aidc-infrastructure",
             "similarity": 0.9215,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "고밀도 AIDC의 전력·냉각·네트워크 기반과 GPUaaS의 자원 제공·스케줄링 모델을 결합해 AI 컴퓨팅 용량을 서비스화하는 구조를 분석한다."
+            "roles": [],
+            "engineering_focus": "고밀도 AIDC의 전력·냉각·네트워크 기반과 GPUaaS의 자원 제공·스케줄링 모델을 결합해 AI 컴퓨팅 용량을 서비스화하는 구조를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "cf9ff9c46cede023",
             "title": "[운영가이드] kt cloud 데이터센터 냉동기 원리와 냉각 효율 최적화 방법",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-datacenter-chiller-cooling-efficiency-optimization",
             "similarity": 0.9212,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "고밀도 GPU 환경의 발열을 안정적으로 제거하기 위해 냉동기와 중앙 냉수식 냉방의 작동 원리, 운전 조건과 효율 최적화 포인트를 설명한다."
+            "roles": [],
+            "engineering_focus": "고밀도 GPU 환경의 발열을 안정적으로 제거하기 위해 냉동기와 중앙 냉수식 냉방의 작동 원리, 운전 조건과 효율 최적화 포인트를 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "bd01e40f787ac2aa",
             "title": "[기술분석] AI 데이터센터에서 WUE가 중요해지는 이유",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ai-datacenter-wue-water-efficiency",
             "similarity": 0.9204,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 데이터센터의 액체 냉각 확대와 물 사용 증가를 WUE 관점에서 정량화하고 냉각 방식·기후·수처리 조건을 고려해 용수 효율을 관리하는 이유를 설명한다."
+            "roles": [],
+            "engineering_focus": "AI 데이터센터의 액체 냉각 확대와 물 사용 증가를 WUE 관점에서 정량화하고 냉각 방식·기후·수처리 조건을 고려해 용수 효율을 관리하는 이유를 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "ba38573cf49b11e3",
             "title": "[기술분석] AI 데이터센터 고조파 원인과 전력 품질 대책",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ai-datacenter-harmonics-quality-mitigation",
             "similarity": 0.9146,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "GPU·UPS·전력전자 장비가 만드는 비선형 부하로 발생하는 고조파가 데이터센터 전력 품질과 설비에 미치는 영향을 분석하고 필터·설계·모니터링 대책을 다룬다."
+            "roles": [],
+            "engineering_focus": "GPU·UPS·전력전자 장비가 만드는 비선형 부하로 발생하는 고조파가 데이터센터 전력 품질과 설비에 미치는 영향을 분석하고 필터·설계·모니터링 대책을 다룬다.",
+            "title_only_roles": []
           },
           {
             "article_id": "77f1c0ed02c8177b",
             "title": "[트렌드 리포트] 2026 상반기 트렌드 결산: AI 활용부터 인프라 전환까지",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-trendreport",
             "similarity": 0.9183,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "2026 상반기 트렌드 결산: AI 활용부터 인프라 전환까지를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+            "roles": [],
+            "engineering_focus": "2026 상반기 트렌드 결산: AI 활용부터 인프라 전환까지를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "9ec92b77e204fed1",
             "title": "[AI인프라] AI 시대의 보이지 않는 혈관, 데이터센터 전력 케이블 이해하기",
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-ai-datacenter-cable-%EC%A0%84%EB%A0%A5-%EC%9D%B4%ED%95%B4",
             "similarity": 0.9282,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 데이터센터의 고전력·고밀도 부하를 안정적으로 전달하기 위해 케이블의 허용전류, 전압강하, 발열, 포설·보호 조건을 기준으로 전력 배선 설계를 설명한다."
+            "roles": [],
+            "engineering_focus": "AI 데이터센터의 고전력·고밀도 부하를 안정적으로 전달하기 위해 케이블의 허용전류, 전압강하, 발열, 포설·보호 조건을 기준으로 전력 배선 설계를 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "ce08b48872302d69",
             "title": "[AI인프라] AI 데이터센터(AIDC)는 무엇이 다른가: GPU 전력과 운영 전환",
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-ai-datacenter-gpu-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%A0%84%ED%99%98",
             "similarity": 0.9338,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "GPU 고밀도 워크로드가 기존 데이터센터와 다른 전력·냉각·네트워크 요구를 만드는 이유를 분석하고 AIDC 운영 모델로 전환할 때 필요한 인프라 변화를 설명한다."
+            "roles": [],
+            "engineering_focus": "GPU 고밀도 워크로드가 기존 데이터센터와 다른 전력·냉각·네트워크 요구를 만드는 이유를 분석하고 AIDC 운영 모델로 전환할 때 필요한 인프라 변화를 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "a6149b9b9c29c496",
             "title": "[운영가이드] kt cloud AIDC UPS 전원설비 단락사고 특성과 보호장치",
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-aidc-ups-shortcircuit-%EC%A0%84%EC%9B%90%EC%84%A4%EB%B9%84-%EB%B3%B4%ED%98%B8",
             "similarity": 0.8729,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AIDC UPS 전원계통에서 단락사고 시 고장전류 특성과 보호협조가 달라지는 문제를 분석하고 차단기·보호장치 선정과 계통 보호 원칙을 정리한다."
+            "roles": [],
+            "engineering_focus": "AIDC UPS 전원계통에서 단락사고 시 고장전류 특성과 보호협조가 달라지는 문제를 분석하고 차단기·보호장치 선정과 계통 보호 원칙을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "2e01715c3bf6ada1",
             "title": "[인사이트] 정전 0.1초의 싸움",
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-datacenter-emergency-generator-%EC%A0%95%EC%A0%84-%EB%8C%80%EC%9D%91",
             "similarity": 0.8954,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "상용전원 상실 순간부터 UPS와 비상발전기가 부하를 끊김 없이 인계해야 하는 데이터센터 전원 절체 과정을 시간 축으로 분석하고 운영 대책을 설명한다."
+            "roles": [],
+            "engineering_focus": "상용전원 상실 순간부터 UPS와 비상발전기가 부하를 끊김 없이 인계해야 하는 데이터센터 전원 절체 과정을 시간 축으로 분석하고 운영 대책을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "90b796eb9870baaf",
             "title": "[기술동향] 차단기는 멀쩡한데 전원이 꺼졌다? – 데이터센터 순시 전압 강하(Voltage Sag) 원인과 대응방안",
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-voltage-sag-datacenter-%EC%A0%84%EC%9B%90-%EB%8C%80%EC%9D%91",
             "similarity": 0.8782,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "차단기 트립 없이도 IT 장비가 정지할 수 있는 순시 전압 강하의 원인과 민감도를 분석하고 UPS·전원 품질 관리·설비 설계 관점의 대응 방법을 다룬다."
+            "roles": [],
+            "engineering_focus": "차단기 트립 없이도 IT 장비가 정지할 수 있는 순시 전압 강하의 원인과 민감도를 분석하고 UPS·전원 품질 관리·설비 설계 관점의 대응 방법을 다룬다.",
+            "title_only_roles": []
           },
           {
             "article_id": "07c337c6712bdda1",
             "title": "[기술동향] 2026 피지컬 AI 확산과 AI 데이터센터(AIDC) 인프라 전망",
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-physical-ai-datacenter-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%A0%84%EB%A7%9D",
             "similarity": 0.9139,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "피지컬 AI 확산으로 GPU 연산과 실시간 데이터 처리가 늘면서 요구되는 고밀도 전력·냉각·네트워크 중심 AIDC 인프라 변화를 전망한다."
+            "roles": [],
+            "engineering_focus": "피지컬 AI 확산으로 GPU 연산과 실시간 데이터 처리가 늘면서 요구되는 고밀도 전력·냉각·네트워크 중심 AIDC 인프라 변화를 전망한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "27bf3f806ae404f4",
             "title": "[인사이트] AI 인프라의 숨겨진 뇌관, 무효전력과 전압 안정성",
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-ai-infrastructure-power-%EC%95%88%EC%A0%95%EC%84%B1-%EA%B4%80%EB%A6%AC",
             "similarity": 0.9019,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 인프라의 대규모 전력전자 부하로 역률과 무효전력 문제가 커질 때 전압 안정성과 설비 용량에 미치는 영향을 분석하고 보상·모니터링 필요성을 다룬다."
+            "roles": [],
+            "engineering_focus": "AI 인프라의 대규모 전력전자 부하로 역률과 무효전력 문제가 커질 때 전압 안정성과 설비 용량에 미치는 영향을 분석하고 보상·모니터링 필요성을 다룬다.",
+            "title_only_roles": []
           },
           {
             "article_id": "088824c40ffe0288",
             "title": "[트렌드분석] Floating Data Center(FDC) 완전 분석: 해양 데이터센터의 기술 구조와 인프라 가능성",
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-floating-datacenter-fdc-%ED%95%B4%EC%96%91-%EB%B6%84%EC%84%9D",
             "similarity": 0.9089,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "해상 공간·해수 냉각·전력 조달을 활용하는 Floating Data Center의 구조와 장점을 살펴보고 부식·접속성·운영·규제 등 실현 과제를 분석한다."
+            "roles": [],
+            "engineering_focus": "해상 공간·해수 냉각·전력 조달을 활용하는 Floating Data Center의 구조와 장점을 살펴보고 부식·접속성·운영·규제 등 실현 과제를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "f92175b18b89ec7a",
             "title": "[인사이트] AI 서버 전력 한계 극복: kt cloud가 주목하는 800V DC 데이터센터",
             "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-ai-server-dc-%EC%A0%84%EB%A0%A5-%EA%B7%B9%EB%B3%B5",
             "similarity": 0.8995,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 서버의 전력 밀도 증가로 기존 저전압 배전에서 발생하는 전류·손실·배선 한계를 줄이기 위해 800V DC 배전 구조의 효율과 설계 변화를 분석한다."
+            "roles": [],
+            "engineering_focus": "AI 서버의 전력 밀도 증가로 기존 저전압 배전에서 발생하는 전류·손실·배선 한계를 줄이기 위해 800V DC 배전 구조의 효율과 설계 변화를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "99fb525354ad202b",
             "title": "[트렌드분석] 글로벌 데이터센터의 전력 문제와 AI 인프라 – Megawatt 시대의 도전과제",
             "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-ai-datacenter-power-%EC%A0%84%EB%A0%A5-%EC%9D%B8%ED%94%84%EB%9D%BC",
             "similarity": 0.9307,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI GPU 랙의 전력 밀도가 MW급으로 증가하면서 계통 연계, 전력 확보, 냉각과 전력 변환 효율이 데이터센터 확장의 핵심 제약이 되는 이유를 분석한다."
+            "roles": [],
+            "engineering_focus": "AI GPU 랙의 전력 밀도가 MW급으로 증가하면서 계통 연계, 전력 확보, 냉각과 전력 변환 효율이 데이터센터 확장의 핵심 제약이 되는 이유를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "f023345120d427e0",
             "title": "[인사이트] kt cloud의 꺼지지 않는 심장: 데이터센터 비상발전기 시스템의 모든 것",
             "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-datacenter-emergency-%EB%B9%84%EC%83%81%EB%B0%9C%EC%A0%84%EA%B8%B0-%EC%95%88%EC%A0%95%EC%84%B1",
             "similarity": 0.9092,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "상용전원 장애 시 데이터센터 IT 부하에 장시간 전력을 공급하기 위한 비상발전기의 기동·동기·연료·정비와 이중화 운영 원리를 설명한다."
+            "roles": [],
+            "engineering_focus": "상용전원 장애 시 데이터센터 IT 부하에 장시간 전력을 공급하기 위한 비상발전기의 기동·동기·연료·정비와 이중화 운영 원리를 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "46613e64497316b7",
             "title": "[트렌드분석] 데이터센터 자산 전쟁 : 투자 자본이 몰리는 AI 인프라의 현재와 미래",
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-ai-datacenter-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%88%AC%EC%9E%90",
             "similarity": 0.9192,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "데이터센터 자산 전쟁 : 투자 자본이 몰리는 AI 인프라의 현재와 미래를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+            "roles": [],
+            "engineering_focus": "데이터센터 자산 전쟁 : 투자 자본이 몰리는 AI 인프라의 현재와 미래를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "e62cb2083cb0923e",
             "title": "[kt cloud DC Series] #4 동남아 데이터센터 격전지, Southeast Asia 시장 분석",
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-dc-southeast-asia-%EC%8B%9C%EC%9E%A5-%EB%B6%84%EC%84%9D",
             "similarity": 0.9084,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "#4 동남아 데이터센터 격전지, Southeast Asia 시장 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다."
+            "roles": [],
+            "engineering_focus": "#4 동남아 데이터센터 격전지, Southeast Asia 시장 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "a743241c89914a1c",
             "title": "[트렌드 리포트] AI 인프라 전환 가이드",
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-trendreport",
             "similarity": 0.9165,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 인프라 전환 가이드를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+            "roles": [],
+            "engineering_focus": "AI 인프라 전환 가이드를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "bff75a61c743bb00",
             "title": "[인사이트] 데이터센터 전력품질 관리의 중요성 – 7가지 위협 유형과 ITIC 곡선 분석",
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-datacenter-powergrid-itic-%EC%A0%84%EB%A0%A5-%EA%B4%80%EB%A6%AC",
             "similarity": 0.9032,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "데이터센터 IT 장비를 위협하는 전압강하·상승·정전·고조파 등 전력품질 문제를 ITIC 곡선으로 해석하고 설비 보호·모니터링 기준을 설명한다."
+            "roles": [],
+            "engineering_focus": "데이터센터 IT 장비를 위협하는 전압강하·상승·정전·고조파 등 전력품질 문제를 ITIC 곡선으로 해석하고 설비 보호·모니터링 기준을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "7e9cbeebc989715b",
             "title": "[kt cloud DC Series] #3 글로벌 데이터센터 격전지, Europe 데이터센터 분석",
             "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-datacenter-%EC%9C%A0%EB%9F%BD%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%B6%84%EC%84%9D",
             "similarity": 0.8884,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "#3 글로벌 데이터센터 격전지, Europe 데이터센터 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다."
+            "roles": [],
+            "engineering_focus": "#3 글로벌 데이터센터 격전지, Europe 데이터센터 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "068fde7df703e75e",
             "title": "케클s피드 12월호｜기술의 변화, 실행으로 이어지다",
             "url": "https://tech.ktcloud.com/entry/202512-ktcloud-newsletter",
             "similarity": 0.9175,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 12월호｜기술의 변화, 실행으로 이어지다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 12월호｜기술의 변화, 실행으로 이어지다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "816b2bf7809e37c6",
             "title": "[웨비나 후기] AI 데이터센터, 이론을 넘어 실증으로 검증하다",
             "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-webinar-review",
             "similarity": 0.9328,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 데이터센터, 이론을 넘어 실증으로 검증하다를 주제로 진행된 웨비나에서 다룬 핵심 설계·운영 관점과 실제 적용 사례를 정리한 후기다."
+            "roles": [],
+            "engineering_focus": "AI 데이터센터, 이론을 넘어 실증으로 검증하다를 주제로 진행된 웨비나에서 다룬 핵심 설계·운영 관점과 실제 적용 사례를 정리한 후기다.",
+            "title_only_roles": []
           },
           {
             "article_id": "5a19b89371676e1a",
             "title": "[kt cloud DC Series] #2 아시아 클라우드 허브, Tokyo 데이터센터 분석",
             "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-datacenter-tokyo-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%B6%84%EC%84%9D",
             "similarity": 0.8786,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "#2 아시아 클라우드 허브, Tokyo 데이터센터 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다."
+            "roles": [],
+            "engineering_focus": "#2 아시아 클라우드 허브, Tokyo 데이터센터 분석를 중심으로 해당 지역 데이터센터 시장의 수요·전력·정책·입지와 AI 워크로드 대응 조건을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "5c79c2f7f79e85ec",
             "title": "[kt cloud 웨비나] 국내 유일, AI 시대의 데이터센터를 실증하다",
             "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-webinar",
             "similarity": 0.9242,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "국내 유일, AI 시대의 데이터센터를 실증하다를 주제로 한 웨비나의 주요 세션과 발표 내용을 소개하며 관련 인프라·운영 기술의 핵심 쟁점을 안내한다."
+            "roles": [],
+            "engineering_focus": "국내 유일, AI 시대의 데이터센터를 실증하다를 주제로 한 웨비나의 주요 세션과 발표 내용을 소개하며 관련 인프라·운영 기술의 핵심 쟁점을 안내한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "99e876d1b1ed98e9",
             "title": "[심층분석] 액침냉각 기술의 현재와 미래: AI 데이터센터 냉각 트렌드",
             "url": "https://tech.ktcloud.com/entry/2025-11-liquid-cooling-datacenter-%EB%83%89%EA%B0%81%EA%B8%B0%EC%88%A0-%EB%B6%84%EC%84%9D",
             "similarity": 0.9228,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "고밀도 AI 서버의 공랭 한계를 극복하기 위해 서버를 절연 냉각유에 직접 담그는 액침냉각의 구조, 열전달 효율, 운영·유지보수 과제를 분석한다."
+            "roles": [],
+            "engineering_focus": "고밀도 AI 서버의 공랭 한계를 극복하기 위해 서버를 절연 냉각유에 직접 담그는 액침냉각의 구조, 열전달 효율, 운영·유지보수 과제를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "6b62846b7b54c65a",
             "title": "[News Digest] kt cloud, 국내 최초 리퀴드 쿨링 상용화한",
             "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-liquidcooling-ai-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EA%B0%80%EC%82%B0",
             "similarity": 0.909,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "고밀도 GPU 발열을 처리하기 위해 리퀴드 쿨링을 실제 데이터센터에 적용·상용화하면서 냉각 효율과 운영 구조를 검증한 사례를 소개한다."
+            "roles": [],
+            "engineering_focus": "고밀도 GPU 발열을 처리하기 위해 리퀴드 쿨링을 실제 데이터센터에 적용·상용화하면서 냉각 효율과 운영 구조를 검증한 사례를 소개한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "4100281dcc7410d4",
             "title": "[기술리포트] 배터리의 구조부터 화재 위험까지: 데이터센터 UPS 배터리의 모든 것",
             "url": "https://tech.ktcloud.com/entry/2025-10-datacenter-ups-battery-%EB%B0%B0%ED%84%B0%EB%A6%AC%EC%95%88%EC%A0%84-%EB%A6%AC%ED%8F%AC%ED%8A%B8",
             "similarity": 0.8837,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "데이터센터 UPS 배터리의 화학 구조와 충·방전 특성을 설명하고 열폭주·화재 위험을 줄이기 위한 감시·분리·소화·운영 기준을 다룬다."
+            "roles": [],
+            "engineering_focus": "데이터센터 UPS 배터리의 화학 구조와 충·방전 특성을 설명하고 열폭주·화재 위험을 줄이기 위한 감시·분리·소화·운영 기준을 다룬다.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -2333,10 +2392,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-claude-pr-review-automation",
             "similarity": 0.8738,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "kt cloud VM에서 Claude를 코드 리뷰 파이프라인에 연결해 PR 변경 내용을 자동 분석하고 리뷰 코멘트를 생성·전달하는 자동화 구성을 구현한 사례다."
+            "engineering_focus": "kt cloud VM에서 Claude를 코드 리뷰 파이프라인에 연결해 PR 변경 내용을 자동 분석하고 리뷰 코멘트를 생성·전달하는 자동화 구성을 구현한 사례다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "f984811c3e0359c6",
@@ -2344,11 +2405,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-claude-ai-skill-writer-creation",
             "similarity": 0.8803,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "Claude가 일관된 기술 문서를 작성하도록 문체·구조·검증 절차와 도구 사용 규칙을 Skill로 패키징해 재사용 가능한 Technical Writer 워크플로를 만든 사례다."
+            "engineering_focus": "Claude가 일관된 기술 문서를 작성하도록 문체·구조·검증 절차와 도구 사용 규칙을 Skill로 패키징해 재사용 가능한 Technical Writer 워크플로를 만든 사례다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "108294394ed0362d",
@@ -2356,10 +2418,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-llm-inference-quantization-optimization-technology",
             "similarity": 0.9066,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "LLM 추론 비용과 지연을 줄이기 위해 가중치·활성값 양자화, KV Cache 최적화와 전용 추론 칩이 메모리 대역폭·연산량을 줄이는 방식을 설명한다."
+            "engineering_focus": "LLM 추론 비용과 지연을 줄이기 위해 가중치·활성값 양자화, KV Cache 최적화와 전용 추론 칩이 메모리 대역폭·연산량을 줄이는 방식을 설명한다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "b35ee42112a9b9fa",
@@ -2367,11 +2431,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-ai-nexus-firebase-service-deployment",
             "similarity": 0.8867,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "AI 코딩 도구로 애플리케이션을 개발한 뒤 AI NEXUS와 Firebase 등을 이용해 모델·애플리케이션을 배포하고 서비스화하는 전체 흐름을 다룬다."
+            "engineering_focus": "AI 코딩 도구로 애플리케이션을 개발한 뒤 AI NEXUS와 Firebase 등을 이용해 모델·애플리케이션을 배포하고 서비스화하는 전체 흐름을 다룬다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "64adfbf9d964449c",
@@ -2379,11 +2444,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-ai-rag-reranking-%EA%B2%80%EC%83%89-%EA%B3%A0%EB%8F%84%ED%99%94",
             "similarity": 0.8939,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "RAG의 초기 검색 결과에서 관련 없는 문서를 줄이고 정답 근거를 상위에 배치하기 위해 하이브리드 검색·후보 확장·Re-ranking 등 Retrieval Optimization 기법을 다룬다."
+            "engineering_focus": "RAG의 초기 검색 결과에서 관련 없는 문서를 줄이고 정답 근거를 상위에 배치하기 위해 하이브리드 검색·후보 확장·Re-ranking 등 Retrieval Optimization 기법을 다룬다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "87377dbd4021c62b",
@@ -2391,22 +2457,21 @@
             "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-prompt-context-agent-%ED%99%98%EA%B2%BD-%EC%84%A4%EA%B3%84",
             "similarity": 0.887,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "AI Agent가 실제 업무를 안정적으로 수행하도록 프롬프트만이 아니라 도구, 메모리, 권한, 검증·관측과 실행 환경 전체를 설계하는 Harness Engineering 관점을 설명한다."
+            "engineering_focus": "AI Agent가 실제 업무를 안정적으로 수행하도록 프롬프트만이 아니라 도구, 메모리, 권한, 검증·관측과 실행 환경 전체를 설계하는 Harness Engineering 관점을 설명한다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "95b3d5cad6fe6b01",
             "title": "[리뷰] 책상 위의 데이터센터, Dell Pro Max GB10 AI 워크스테이션 실사용기",
             "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-dell-ai-workstation-%EA%B0%9C%EB%B0%9C-%EA%B2%80%EC%A6%9D",
             "similarity": 0.8852,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "로컬 AI 개발용 워크스테이션에서 모델 실행·개발 환경·GPU 메모리와 실제 워크로드 성능을 확인해 데이터센터 GPU와 다른 활용 지점을 검증한다."
+            "roles": [],
+            "engineering_focus": "로컬 AI 개발용 워크스테이션에서 모델 실행·개발 환경·GPU 메모리와 실제 워크로드 성능을 확인해 데이터센터 GPU와 다른 활용 지점을 검증한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "581f0f8ee6ef6aad",
@@ -2414,32 +2479,30 @@
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-ai-foundry-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B5%AC%EC%B6%95",
             "similarity": 0.9061,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결해 설명한다."
+            "engineering_focus": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결해 설명한다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "7907274137b1db49",
             "title": "[인사이트] AI는 버블인가?",
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-ai-infra-capex-%ED%88%AC%EC%9E%90%EB%B6%84%EC%84%9D",
             "similarity": 0.8863,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI는 버블인가?를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+            "roles": [],
+            "engineering_focus": "AI는 버블인가?를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "fa472722ec78c80d",
             "title": "케클s피드 4월호｜AI, 더 빠르고 더 효율적인 방식으로",
             "url": "https://tech.ktcloud.com/entry/%EC%BC%80%ED%81%B4s%ED%94%BC%EB%93%9C-4%EC%9B%94%ED%98%B8%EF%BD%9CAI-%EB%8D%94-%EB%B9%A0%EB%A5%B4%EA%B3%A0-%EB%8D%94-%ED%9A%A8%EC%9C%A8%EC%A0%81%EC%9D%B8-%EB%B0%A9%EC%8B%9D%EC%9C%BC%EB%A1%9C",
             "similarity": 0.9062,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 4월호｜AI, 더 빠르고 더 효율적인 방식으로에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 4월호｜AI, 더 빠르고 더 효율적인 방식으로에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "b8ba4e766f711aef",
@@ -2447,10 +2510,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-fastapi-robyn-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90",
             "similarity": 0.8781,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "동일한 Python API 워크로드를 FastAPI와 Rust 기반 Robyn으로 구현해 처리량·지연시간과 개발 편의성을 직접 벤치마크하고 프레임워크 성능 차이를 분석한다."
+            "engineering_focus": "동일한 Python API 워크로드를 FastAPI와 Rust 기반 Robyn으로 구현해 처리량·지연시간과 개발 편의성을 직접 벤치마크하고 프레임워크 성능 차이를 분석한다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "2b7e3ef87391c43e",
@@ -2460,7 +2525,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "RAG 답변 품질을 높이기 위해 TopK 조정, Re-ranking, 중복·구버전 제거와 질문 기반 압축으로 LLM에 전달되는 컨텍스트를 선별·구조화하는 방법을 다룬다."
+            "engineering_focus": "RAG 답변 품질을 높이기 위해 TopK 조정, Re-ranking, 중복·구버전 제거와 질문 기반 압축으로 LLM에 전달되는 컨텍스트를 선별·구조화하는 방법을 다룬다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "a5ad4d6b61ee20d1",
@@ -2468,11 +2536,12 @@
             "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-rag-embedding-vectorindex-%EA%B2%80%EC%83%89-%EC%83%89%EC%9D%B8",
             "similarity": 0.9104,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "RAG 검색에서 문서를 벡터로 표현하는 임베딩과 ANN 기반 벡터 인덱스의 원리를 설명하고 정확도·속도·메모리 간 트레이드오프를 다룬다."
+            "engineering_focus": "RAG 검색에서 문서를 벡터로 표현하는 임베딩과 ANN 기반 벡터 인덱스의 원리를 설명하고 정확도·속도·메모리 간 트레이드오프를 다룬다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "1966041b2446f656",
@@ -2480,56 +2549,48 @@
             "url": "https://tech.ktcloud.com/entry/%EA%B3%B5%EB%AA%A8%EC%A0%84-%ED%9B%84%EA%B8%B0-Dev-Agent-kt-cloud%EC%9D%98-%EC%97%85%EB%AC%B4-%EB%B0%A9%EC%8B%9D%EC%9D%84-%ED%98%81%EC%8B%A0%ED%95%98%EB%8B%A4",
             "similarity": 0.8882,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "반복 개발·운영 업무를 줄이기 위해 AI Dev Agent가 코드와 도구를 사용해 작업을 분해·실행하도록 구성하고 실제 업무 자동화 가능성을 검증한 사례다."
+            "engineering_focus": "반복 개발·운영 업무를 줄이기 위해 AI Dev Agent가 코드와 도구를 사용해 작업을 분해·실행하도록 구성하고 실제 업무 자동화 가능성을 검증한 사례다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "5a0bff44ec8542f5",
             "title": "[분석] 2025 AI 트렌드 결산 #5: Frontier AI와 거버넌스, 인류가 마주한 새로운 과제",
             "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-frontierai-agi-governance-%EA%B8%B0%EC%88%A0%EC%A0%84%EB%A7%9D-%EA%B1%B0%EB%B2%84%EB%84%8C%EC%8A%A4%EA%B3%BC%EC%A0%9C",
             "similarity": 0.8805,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "고성능 Frontier AI와 AGI 경쟁이 커지면서 안전성·책임·평가·규제 문제가 기술 발전의 핵심 제약이 되는 이유와 거버넌스 과제를 분석한다."
+            "roles": [],
+            "engineering_focus": "고성능 Frontier AI와 AGI 경쟁이 커지면서 안전성·책임·평가·규제 문제가 기술 발전의 핵심 제약이 되는 이유와 거버넌스 과제를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "fe64292a07f61962",
             "title": "[트렌드 리포트] kt cloud 2025 하반기 결산 리포트",
             "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-trendreport",
             "similarity": 0.9053,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "kt cloud 2025 하반기 결산 리포트를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다."
+            "roles": [],
+            "engineering_focus": "kt cloud 2025 하반기 결산 리포트를 중심으로 관련 기술의 배경, 현재 구조적 제약과 향후 인프라·운영 측면의 대응 방향을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "41b1dd698b4629b1",
             "title": "[분석] 2025 AI 트렌드 결산 #2: AI 소비자화(Consumerization)가 바꾼 산업 표준",
             "url": "https://tech.ktcloud.com/entry/2025-12-ai-trend-%EC%86%8C%EB%B9%84%EC%9E%90%ED%99%94-%EB%B6%84%EC%84%9D",
             "similarity": 0.9006,
-            "roles": [
-              "backend",
-              "frontend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "생성형 AI가 대중·기업 도구로 빠르게 보급되면서 모델 성능보다 접근성·비용·통합성과 실제 사용 경험이 산업 표준을 바꾸는 흐름을 분석한다."
+            "roles": [],
+            "engineering_focus": "생성형 AI가 대중·기업 도구로 빠르게 보급되면서 모델 성능보다 접근성·비용·통합성과 실제 사용 경험이 산업 표준을 바꾸는 흐름을 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "f68f034e48d56c68",
             "title": "[트렌드 리포트] 산업별 AI 활용 인사이트와 AX 구현 전략 로드맵",
             "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-trendreport-ax",
             "similarity": 0.8958,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "산업별 AI 활용 사례를 바탕으로 데이터·모델·인프라·업무 프로세스를 단계적으로 전환하는 AX 로드맵과 도입 조건을 정리한다."
+            "roles": [],
+            "engineering_focus": "산업별 AI 활용 사례를 바탕으로 데이터·모델·인프라·업무 프로세스를 단계적으로 전환하는 AX 로드맵과 도입 조건을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "26ce9a97e0b684f8",
@@ -2539,7 +2600,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "RAG 검색 정확도와 문맥 보존을 개선하기 위해 고정 길이·문장·의미 기반 청킹과 overlap·메타데이터 설계를 비교하고 최적화 기준을 설명한다."
+            "engineering_focus": "RAG 검색 정확도와 문맥 보존을 개선하기 위해 고정 길이·문장·의미 기반 청킹과 overlap·메타데이터 설계를 비교하고 최적화 기준을 설명한다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "9b20e6d4c1054585",
@@ -2547,33 +2611,30 @@
             "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-ai-chatbot-%EC%B1%97%EB%B4%87%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95",
             "similarity": 0.9012,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결해 설명한다."
+            "engineering_focus": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결해 설명한다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "f12ee3d76c8015ae",
             "title": "[인사이트] 2025 글로벌 AI 경쟁 시대, 국내 클라우드 기업이 해결해야 할 5대 기술 과제",
             "url": "https://tech.ktcloud.com/entry/2025-11-cloud-ai-%EA%B8%B0%EC%88%A0%EA%B3%BC%EC%A0%9C-%EA%B2%BD%EC%9F%81%EC%8B%9C%EB%8C%80",
             "similarity": 0.8954,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "글로벌 AI 경쟁에서 국내 클라우드 사업자가 해결해야 할 GPU·데이터·모델·전력·보안/주권 등 핵심 인프라 과제를 정리한다."
+            "roles": [],
+            "engineering_focus": "글로벌 AI 경쟁에서 국내 클라우드 사업자가 해결해야 할 GPU·데이터·모델·전력·보안/주권 등 핵심 인프라 과제를 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "0910765c6867fff6",
             "title": "[AI 트렌드] AI는 어디에 쓰이고 있나?(농업편) #1 : 디지털 육종부터 스펙트럴 이미징까지",
             "url": "https://tech.ktcloud.com/entry/2025-10-ai-agriculture-%EB%86%8D%EC%97%85%EA%B8%B0%EC%88%A0-%EC%A0%81%EC%9A%A9",
             "similarity": 0.868,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "육종·작물 생육·질병 탐지 등 농업 문제에 머신러닝과 스펙트럴 이미징을 적용해 관찰과 의사결정을 데이터 기반으로 전환하는 사례를 분석한다."
+            "roles": [],
+            "engineering_focus": "육종·작물 생육·질병 탐지 등 농업 문제에 머신러닝과 스펙트럴 이미징을 적용해 관찰과 의사결정을 데이터 기반으로 전환하는 사례를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "ecbed11408abfd8b",
@@ -2581,12 +2642,12 @@
             "url": "https://tech.ktcloud.com/entry/2025-09-ktcloud-ai-rag-parsing-%EC%A0%84%EC%B2%98%EB%A6%AC-%EC%B5%9C%EC%A0%81%ED%99%94",
             "similarity": 0.8864,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "RAG 입력 품질을 높이기 위해 PDF·표·문서 구조를 정확히 파싱하고 불필요한 요소 제거·정규화·메타데이터 보강 등 전처리 단계를 최적화하는 방법을 다룬다."
+            "engineering_focus": "RAG 입력 품질을 높이기 위해 PDF·표·문서 구조를 정확히 파싱하고 불필요한 요소 제거·정규화·메타데이터 보강 등 전처리 단계를 최적화하는 방법을 다룬다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "1fbe75cda20535b9",
@@ -2594,17 +2655,16 @@
             "url": "https://tech.ktcloud.com/entry/2025-09-ktcloud-aitrain-nvidia-ai%EC%84%B1%EB%8A%A5-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C",
             "similarity": 0.8763,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "NVIDIA H200 GPU로 AI Train 인프라를 업그레이드한 뒤 학습·추론 워크로드에서 처리량, 메모리와 실행시간을 실측해 성능 향상을 검증한 사례다."
+            "engineering_focus": "NVIDIA H200 GPU로 AI Train 인프라를 업그레이드한 뒤 학습·추론 워크로드에서 처리량, 메모리와 실행시간을 실측해 성능 향상을 검증한 사례다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 18,
@@ -2688,7 +2748,13 @@
               ]
             }
           ]
-        }
+        },
+        "labels_by_role": {
+          "data-ai": "RAG 파이프라인과 LLM 추론·에이전트 최적화"
+        },
+        "dropped_roles": [
+          "backend"
+        ]
       },
       {
         "area_name": "AI 트렌드 및 조직 뉴스레터(비엔지니어링 성격)",
@@ -2709,33 +2775,27 @@
             "title": "[트렌드 리포트] \"DR은 필요하지만...\" 진짜 고민은 따로 있었다",
             "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-trendreport-1",
             "similarity": 0.8815,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "재해복구 도입에서 단순 백업보다 RTO·RPO, 비용, 운영 복잡도와 실제 전환 가능성이 핵심 의사결정 요소가 되는 이유를 분석한다."
+            "roles": [],
+            "engineering_focus": "재해복구 도입에서 단순 백업보다 RTO·RPO, 비용, 운영 복잡도와 실제 전환 가능성이 핵심 의사결정 요소가 되는 이유를 분석한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "93baf2f6f12eeaae",
             "title": "케클s피드 3월호｜AI 시대, 인프라를 다시 생각하다",
             "url": "https://tech.ktcloud.com/entry/202603-ktcloud-newsletter",
             "similarity": 0.8942,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 3월호｜AI 시대, 인프라를 다시 생각하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 3월호｜AI 시대, 인프라를 다시 생각하다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "4de8370a5453da70",
             "title": "케클s피드 2월호｜AI 시대, 실행력이 경쟁력입니다",
             "url": "https://tech.ktcloud.com/entry/202602-ktcloud-newsletter",
             "similarity": 0.8929,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "케클s피드 2월호｜AI 시대, 실행력이 경쟁력입니다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다."
+            "roles": [],
+            "engineering_focus": "케클s피드 2월호｜AI 시대, 실행력이 경쟁력입니다에서 당시 주요 기술 이슈와 kt cloud의 관련 콘텐츠를 묶어 소개하며, AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리한다.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -2875,10 +2935,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/techverse2026-184",
             "similarity": 0.8787,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "1EB 이상 규모로 서로 다른 ViewFS·RBF 구조와 권한 체계를 가진 두 HDFS를 연계하기 위해 small file 병합·msync 조정으로 NameNode 병목을 줄이고 DistCp 기반 데이터 이동과 권한 경계를 설계했다."
+            "engineering_focus": "1EB 이상 규모로 서로 다른 ViewFS·RBF 구조와 권한 체계를 가진 두 HDFS를 연계하기 위해 small file 병합·msync 조정으로 NameNode 병목을 줄이고 DistCp 기반 데이터 이동과 권한 경계를 설계했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "c11b5345951a8b7b",
@@ -2886,11 +2948,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/from-hive-to-iceberg-12x-faster-data-updates",
             "similarity": 0.8812,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "전체 Hive 덤프로 인한 대규모 재작성과 데이터 지연을 CDC·Flink·Apache Iceberg Merge-on-Read 구조로 전환하고 identifier field를 명시해 equality delete 팽창을 제어함으로써 반영 시간을 약 12배 단축했다."
+            "engineering_focus": "전체 Hive 덤프로 인한 대규모 재작성과 데이터 지연을 CDC·Flink·Apache Iceberg Merge-on-Read 구조로 전환하고 identifier field를 명시해 equality delete 팽창을 제어함으로써 반영 시간을 약 12배 단축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "61b374ee9d7ece39",
@@ -2898,11 +2961,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/processing-large-scale-data-with-spark-on-kubernetes",
             "similarity": 0.8806,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "YARN/HDFS 결합으로 인한 광고 데이터 처리 자원 경합과 확장 제약을 줄이기 위해 Spark Structured Streaming을 Kubernetes에서 실행하고 Kafka 기반 부하 테스트로 처리량과 spill 동작을 검증했다."
+            "engineering_focus": "YARN/HDFS 결합으로 인한 광고 데이터 처리 자원 경합과 확장 제약을 줄이기 위해 Spark Structured Streaming을 Kubernetes에서 실행하고 Kafka 기반 부하 테스트로 처리량과 spill 동작을 검증했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "3e331a33fd4c18ba",
@@ -2910,59 +2974,60 @@
             "url": "https://techblog.lycorp.co.jp/ko/image-content-moderation-at-scale-with-multimodal-llm",
             "similarity": 0.8803,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "대규모 이미지 모더레이션에서 정책 변경과 추론 비용을 함께 감당하기 위해 사전학습 비전 표현과 경량 분류 계층을 분리하고 멀티모달 LLM을 포함한 자동 판별 방식을 검토했다."
+            "engineering_focus": "대규모 이미지 모더레이션에서 정책 변경과 추론 비용을 함께 감당하기 위해 사전학습 비전 표현과 경량 분류 계층을 분리하고 멀티모달 LLM을 포함한 자동 판별 방식을 검토했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "9b4643532c35b61f",
-            "title": "ì½ë íì§ ê°ì ê¸°ë² 24í¸: ì ì°ì ê°ì¹",
+            "title": "코드 품질 개선기법 24편: 유산의 가치",
             "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-24",
             "similarity": 0.8747,
-            "roles": [
-              "frontend",
-              "mobile"
-            ],
-            "engineering_focus": "동일한 로직에 값만 다른 경우 불필요한 상속·전략 계층을 만들지 않고 값 객체와 인스턴스로 차이를 표현해 코드 구조와 변경 비용을 줄이는 설계 원칙을 설명한다."
+            "roles": [],
+            "engineering_focus": "동일한 로직에 값만 다른 경우 불필요한 상속·전략 계층을 만들지 않고 값 객체와 인스턴스로 차이를 표현해 코드 구조와 변경 비용을 줄이는 설계 원칙을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "12c3be837e65ed10",
-            "title": "ì½ë íì§ ê°ì ê¸°ë² 29í¸: ê³ ë¥´ëì°ì¤ ë³ì",
+            "title": "코드 품질 개선기법 29편: 고르디우스 변수",
             "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-29",
             "similarity": 0.8777,
             "roles": [],
-            "engineering_focus": "복잡하게 얽힌 변수·데이터 의존성을 이상적인 중간 데이터 구조로 재구성해 처리 단계를 분리하고 가독성·테스트 가능성을 높이는 방법을 설명한다."
+            "engineering_focus": "복잡하게 얽힌 변수·데이터 의존성을 이상적인 중간 데이터 구조로 재구성해 처리 단계를 분리하고 가독성·테스트 가능성을 높이는 방법을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "053eae56df51295d",
-            "title": "ëì  ì¬ì©ì ë¶í ì íì©í ìë¡ì´ A/B í ì¤í¸ ìì¤í ì ìê°í©ëë¤Â",
+            "title": "동적 사용자 분할을 활용한 새로운 A/B 테스트 시스템을 소개합니다",
             "url": "https://techblog.lycorp.co.jp/ko/advanced-ab-test-system-with-dynamic-user-segmentation",
             "similarity": 0.8929,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile"
+              "backend"
             ],
-            "engineering_focus": "고정 사용자 분할의 한계를 해결하기 위해 사용자 속성을 실시간 평가하는 동적 세그먼테이션을 A/B 테스트 할당 과정에 결합해 특정 사용자군별 실험을 지원했다."
+            "engineering_focus": "고정 사용자 분할의 한계를 해결하기 위해 사용자 속성을 실시간 평가하는 동적 세그먼테이션을 A/B 테스트 할당 과정에 결합해 특정 사용자군별 실험을 지원했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "c05502800f7d06e0",
-            "title": "Scaling to Infinity: íê³ë¥¼ ëì´ìë LY Corporationì ê´ì¸¡ ê°ë¥ì± íë«í¼ ì§íê¸°",
+            "title": "Scaling to Infinity: 한계를 넘어서는 LY Corporation의 관측 가능성 플랫폼 진화기",
             "url": "https://techblog.lycorp.co.jp/ko/the-evolution-of-the-ly-observability-platform",
             "similarity": 0.8897,
             "roles": [
               "backend",
               "data-ai"
             ],
-            "engineering_focus": "분산된 대규모 메트릭 저장소와 운영 도구를 통합 관측 가능성 플랫폼으로 재설계하고 중앙화된 데이터 기반 AIOps·자연어 운영까지 확장하는 구조를 구축했다."
+            "engineering_focus": "분산된 대규모 메트릭 저장소와 운영 도구를 통합 관측 가능성 플랫폼으로 재설계하고 중앙화된 데이터 기반 AIOps·자연어 운영까지 확장하는 구조를 구축했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "roles": [
           "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "frontend": 6,
@@ -3060,6 +3125,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "실험 플랫폼과 관측 가능성 인프라 운영",
+          "data-ai": "대규모 데이터 레이크와 콘텐츠 모더레이션"
         }
       },
       {
@@ -3085,11 +3154,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/building-sre-observer-for-alert-root-cause-analysis",
             "similarity": 0.8677,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "장애 알림 후 사람이 여러 관측 도구를 순회하던 초동 분석을 자동화하기 위해 메트릭·로그·트레이스를 상관 분석하는 SRE Observer를 만들고 상태 변경 조치는 승인 기반으로 분리했다."
+            "engineering_focus": "장애 알림 후 사람이 여러 관측 도구를 순회하던 초동 분석을 자동화하기 위해 메트릭·로그·트레이스를 상관 분석하는 SRE Observer를 만들고 상태 변경 조치는 승인 기반으로 분리했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "468431b8d6341b94",
@@ -3097,18 +3167,25 @@
             "url": "https://techblog.lycorp.co.jp/ko/llm-wiki-code-driven-knowledge-ssot",
             "similarity": 0.8745,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "코드와 문서의 불일치를 줄이기 위해 소스 코드를 SSOT로 삼아 LLM이 도메인 규칙을 추출·갱신하고 사람이 모호성을 검토하는 자동 최신화 Wiki를 구축했다."
+            "engineering_focus": "코드와 문서의 불일치를 줄이기 위해 소스 코드를 SSOT로 삼아 LLM이 도메인 규칙을 추출·갱신하고 사람이 모호성을 검토하는 자동 최신화 Wiki를 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "d79b592842b1ef3a",
             "title": "오픈챗 이름 및 설명 글로 유해성 판단하는 모델 개발하기",
             "url": "https://techblog.lycorp.co.jp/ko/developing-harmfulness-detection-model-for-open-chat-metadata",
             "similarity": 0.8618,
-            "roles": [],
-            "engineering_focus": "오픈챗 이름·설명의 유해성을 자동 판별하기 위해 Granite Guardian 3.1 2B를 LoRA로 학습하고 토큰 확률 기반 위반 분류와 임계값 수동 검수를 결합했다."
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "오픈챗 이름·설명의 유해성을 자동 판별하기 위해 Granite Guardian 3.1 2B를 LoRA로 학습하고 토큰 확률 기반 위반 분류와 임계값 수동 검수를 결합했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "40f038baf58fc5af",
@@ -3118,7 +3195,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "수작업 인프라 운영을 OpenTofu·Terragrunt 기반 IaC와 GitOps로 전환하고 drift 탐지와 Slack·AI 에이전트의 변경 PR 생성까지 연결해 운영 자동화를 확장했다."
+            "engineering_focus": "수작업 인프라 운영을 OpenTofu·Terragrunt 기반 IaC와 GitOps로 전환하고 drift 탐지와 Slack·AI 에이전트의 변경 PR 생성까지 연결해 운영 자동화를 확장했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "d1b66e8b336967f1",
@@ -3128,15 +3208,23 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "핵심 사용자 여정에서 성공률·지연 시간 SLI와 SLO·error budget을 정의하고 이를 온콜과 정기 신뢰성 리뷰에 연결해 사용자 중심의 운영 기준을 적용했다."
+            "engineering_focus": "핵심 사용자 여정에서 성공률·지연 시간 SLI와 SLO·error budget을 정의하고 이를 온콜과 정기 신뢰성 리뷰에 연결해 사용자 중심의 운영 기준을 적용했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "06db977f83407f24",
             "title": "ODW #1: AI로 리뷰 정체를 해소하다 - PR 리뷰 지원과 사내 워크숍으로 리뷰 문화 바꾸기",
             "url": "https://techblog.lycorp.co.jp/ko/resolving-pr-review-bottlenecks-with-ai-and-transforming-review-culture",
             "similarity": 0.8692,
-            "roles": [],
-            "engineering_focus": "PR 리뷰 병목을 줄이기 위해 Claude Code 커스텀 리뷰 워크플로로 변경 영향·규칙·버그를 사전 점검하고 사내 워크숍을 병행해 AI 리뷰를 조직적으로 정착시켰다."
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "PR 리뷰 병목을 줄이기 위해 Claude Code 커스텀 리뷰 워크플로로 변경 영향·규칙·버그를 사전 점검하고 사내 워크숍을 병행해 AI 리뷰를 조직적으로 정착시켰다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "57acbddedaa06dc7",
@@ -3144,10 +3232,10 @@
             "url": "https://techblog.lycorp.co.jp/ko/how-we-built-a-domain-agnostic-chat-platform",
             "similarity": 0.8671,
             "roles": [
-              "frontend",
-              "mobile"
+              "backend"
             ],
-            "engineering_focus": "사용자 도메인에 종속되지 않는 채팅 플랫폼을 만들기 위해 인증 책임을 연동 서비스에 두고 연결 토큰·WebSocket 계약으로 MessagingHub를 분리하며 공통 ChatWeb UI를 제공했다."
+            "engineering_focus": "사용자 도메인에 종속되지 않는 채팅 플랫폼을 만들기 위해 인증 책임을 연동 서비스에 두고 연결 토큰·WebSocket 계약으로 MessagingHub를 분리하며 공통 ChatWeb UI를 제공했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "f3f7a07e40c61276",
@@ -3155,10 +3243,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/reduce-repetitive-tasks-with-sre-bot",
             "similarity": 0.8879,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "반복적인 SRE 요청을 Slack 봇의 구조화된 워크플로·권한 검증·자동 실행으로 전환해 수작업 시간을 약 10분의 1로 줄이고 처리 기록을 운영 데이터로 남겼다."
+            "engineering_focus": "반복적인 SRE 요청을 Slack 봇의 구조화된 워크플로·권한 검증·자동 실행으로 전환해 수작업 시간을 약 10분의 1로 줄이고 처리 기록을 운영 데이터로 남겼다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "36d8190c8c8e408e",
@@ -3168,7 +3258,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "명세가 부족한 레거시 시스템을 내재화하기 위해 동일 입력을 구·신 시스템에 병행 실행하고 결과 diff를 저장·시각화·알림하는 검증 파이프라인으로 기능 동등성을 증명했다."
+            "engineering_focus": "명세가 부족한 레거시 시스템을 내재화하기 위해 동일 입력을 구·신 시스템에 병행 실행하고 결과 diff를 저장·시각화·알림하는 검증 파이프라인으로 기능 동등성을 증명했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "2c140725c8dd2462",
@@ -3176,10 +3267,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/using-sli-slo-for-improving-reliability-1-developing-framework-and-line-status",
             "similarity": 0.8984,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "서비스별 신뢰성 관리 방식을 표준화하기 위해 CUJ 기반 SLI/SLO 프레임워크와 상태·이벤트·이력을 통합하는 LINE Status 대시보드를 구축했다."
+            "engineering_focus": "서비스별 신뢰성 관리 방식을 표준화하기 위해 CUJ 기반 SLI/SLO 프레임워크와 상태·이벤트·이력을 통합하는 LINE Status 대시보드를 구축했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "6629c15e9585409a",
@@ -3189,140 +3282,148 @@
             "roles": [
               "mobile"
             ],
-            "engineering_focus": "대규모 iOS 설정에서 도메인 역의존과 문자열 파싱 누수를 피하기 위해 AttributedString에서 착안한 타입 안전 설정 구조를 만들고 Swift 6 Sendable·OSAllocatedUnfairLock으로 동시성 안전성을 확보했다."
+            "engineering_focus": "대규모 iOS 설정에서 도메인 역의존과 문자열 파싱 누수를 피하기 위해 AttributedString에서 착안한 타입 안전 설정 구조를 만들고 Swift 6 Sendable·OSAllocatedUnfairLock으로 동시성 안전성을 확보했다.",
+            "title_only_roles": [
+              "mobile"
+            ]
           },
           {
             "article_id": "a4ac63c37eb16c78",
             "title": "LINE 앱의 다자간 대화 기능 통합",
             "url": "https://techblog.lycorp.co.jp/ko/unification-of-group-chat-on-the-line-app",
             "similarity": 0.8694,
-            "roles": [],
-            "engineering_focus": "서로 다른 API·저장 모델로 운영되던 다자간 대화와 그룹 채팅을 Group Chat 중심 모델로 통합하고 참여 방식의 차이만 남겨 기능 중복과 운영 복잡도를 줄였다."
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "서로 다른 API·저장 모델로 운영되던 다자간 대화와 그룹 채팅을 Group Chat 중심 모델로 통합하고 참여 방식의 차이만 남겨 기능 중복과 운영 복잡도를 줄였다.",
+            "title_only_roles": []
           },
           {
             "article_id": "1d2cfe29ec90e6d1",
-            "title": "ì½ë íì§ ê°ì ê¸°ë² 22í¸: To equal, or not to equal",
+            "title": "코드 품질 개선기법 22편: To equal, or not to equal",
             "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-22",
             "similarity": 0.8666,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "부분 필드 비교를 equals에 숨겨 호출부 의미가 깨지는 문제를 방지하기 위해 객체 동등성은 전체 값 의미로 일관되게 정의하고 목적별 부분 비교는 별도 메서드로 분리해야 한다고 설명한다."
+            "roles": [],
+            "engineering_focus": "부분 필드 비교를 equals에 숨겨 호출부 의미가 깨지는 문제를 방지하기 위해 객체 동등성은 전체 값 의미로 일관되게 정의하고 목적별 부분 비교는 별도 메서드로 분리해야 한다고 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "1a850b88f9497ebf",
-            "title": "ì½ë íì§ ê°ì ê¸°ë² 23í¸: ë°íì ëì´ ìì§ ì¼ì´ì¤ì ë",
+            "title": "코드 품질 개선기법 23편: 반환의 끝이 에지 케이스의 끝",
             "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-23",
             "similarity": 0.8873,
             "roles": [],
-            "engineering_focus": "모든 엣지 케이스를 early return으로 분리하기보다 빈 값·null·Result 같은 정상 표현으로 일반 흐름에 흡수해 조건 분기와 제어 흐름 복잡도를 줄이는 방법을 설명한다."
+            "engineering_focus": "모든 엣지 케이스를 early return으로 분리하기보다 빈 값·null·Result 같은 정상 표현으로 일반 흐름에 흡수해 조건 분기와 제어 흐름 복잡도를 줄이는 방법을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "9f0c7187584df3a5",
-            "title": "ì½ë íì§ ê°ì ê¸°ë² 26í¸: ì¤ëª ì íµì¬ì ì²« ë¬¸ì¥ì ìë¤",
+            "title": "코드 품질 개선기법 26편: 설명의 핵심은 첫 문장에 있다",
             "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-26",
             "similarity": 0.8618,
             "roles": [],
-            "engineering_focus": "코드 문서가 구현 세부사항에 매몰되는 문제를 줄이기 위해 첫 문장에서 목적과 의미를 높은 추상화 수준으로 제시하고 이후 구현·제약을 설명하는 문서화 원칙을 제안한다."
+            "engineering_focus": "코드 문서가 구현 세부사항에 매몰되는 문제를 줄이기 위해 첫 문장에서 목적과 의미를 높은 추상화 수준으로 제시하고 이후 구현·제약을 설명하는 문서화 원칙을 제안한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "c35040e122e74ab0",
-            "title": "ì½ë íì§ ê°ì ê¸°ë² 28í¸: ì ì½ ì¡°ê±´ìë ììì¸ê° ë°ìíë¤",
+            "title": "코드 품질 개선기법 28편: 제약 조건에도 상속세가 발생한다",
             "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-28",
             "similarity": 0.8762,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "불변성과 같은 제약도 상속된다는 점을 고려해 불변·가변 타입을 직접 상속시키지 않고 읽기 전용 공통 추상화로 분리함으로써 계약 위반을 방지하는 설계를 설명한다."
+            "roles": [],
+            "engineering_focus": "불변성과 같은 제약도 상속된다는 점을 고려해 불변·가변 타입을 직접 상속시키지 않고 읽기 전용 공통 추상화로 분리함으로써 계약 위반을 방지하는 설계를 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "31a118f490a40167",
-            "title": "ì½ë íì§ ê°ì ê¸°ë² 30í¸: (í¬ëª í) ì´ëª ì ë¶ì ì¤",
+            "title": "코드 품질 개선기법 30편: (투명한) 운명의 붉은 실",
             "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-30",
             "similarity": 0.8657,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "여러 함수에 중복된 조건으로 숨은 결합이 생기는 문제를 하나의 판정 결과에서 다른 값을 파생하는 구조로 바꿔 단일 진실 원천과 변경 일관성을 확보하는 방법을 설명한다."
+            "roles": [],
+            "engineering_focus": "여러 함수에 중복된 조건으로 숨은 결합이 생기는 문제를 하나의 판정 결과에서 다른 값을 파생하는 구조로 바꿔 단일 진실 원천과 변경 일관성을 확보하는 방법을 설명한다.",
+            "title_only_roles": []
           },
           {
             "article_id": "c109618f6a48b44f",
-            "title": "PD1 AI í´ì»¤í¤, ê·¸ ë¨ê±°ì ë ì´ê¸° ìì¼ë¡!",
+            "title": "PD1 AI 해커톤, 그 뜨거웠던 열기 속으로!",
             "url": "https://techblog.lycorp.co.jp/ko/pd1-ai-hackathon-recap",
             "similarity": 0.8771,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "48시간 AI 해커톤에서 LINE 서비스 기능과 개발 생산성 아이디어를 빠르게 프로토타이핑해 실제 적용 가능성과 사용자 가치를 검증한 사례다."
+            "roles": [],
+            "engineering_focus": "48시간 AI 해커톤에서 LINE 서비스 기능과 개발 생산성 아이디어를 빠르게 프로토타이핑해 실제 적용 가능성과 사용자 가치를 검증한 사례다.",
+            "title_only_roles": []
           },
           {
             "article_id": "43f99861317c7d1c",
-            "title": "í ë¬ì§ë¦¬ ê³¼ì , ë°ì´ë¸ ì½ë©ì¼ë¡ 5ì¼ ë§ì!(ChatGPTÂ·Cursor)",
+            "title": "한 달짜리 과제, 바이브 코딩으로 5일 만에!(ChatGPT·Cursor)",
             "url": "https://techblog.lycorp.co.jp/ko/finishing-a-1-month-assignment-in-5-days-with-vibe-coding",
             "similarity": 0.882,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "ChatGPT·Cursor를 요구사항→설계→구현→리뷰 워크플로로 연결해 프로토타입 개발 기간을 단축하되 도메인 모델·보안·운영 요구는 사람의 별도 검증이 필요함을 확인했다."
+            "roles": [],
+            "engineering_focus": "ChatGPT·Cursor를 요구사항→설계→구현→리뷰 워크플로로 연결해 프로토타입 개발 기간을 단축하되 도메인 모델·보안·운영 요구는 사람의 별도 검증이 필요함을 확인했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "cf27cabaf659cd52",
-            "title": "ì± ì±ê³µì ìí íì ìì: ì¥ì ëª¨ëí°ë§",
+            "title": "앱 성공을 위한 필수 요소: 장애모니터링",
             "url": "https://techblog.lycorp.co.jp/ko/outage-monitoring-for-app-success",
             "similarity": 0.8878,
             "roles": [
               "mobile"
             ],
-            "engineering_focus": "Flutter 앱 장애 분석을 위해 Sentry에 release·environment·trace·breadcrumb·구조화 태그를 수집하고 beforeSend로 민감정보를 제거해 배포·기능 맥락까지 추적 가능한 모니터링 체계를 구축했다."
+            "engineering_focus": "Flutter 앱 장애 분석을 위해 Sentry에 release·environment·trace·breadcrumb·구조화 태그를 수집하고 beforeSend로 민감정보를 제거해 배포·기능 맥락까지 추적 가능한 모니터링 체계를 구축했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "55240cda3659fef2",
-            "title": "Claude Code Action: ì¡°ì§ ì ë°ì ì½ë íì§ì ì§í¤ë AI ì½ë ë¦¬ë·° íë«í¼í",
+            "title": "Claude Code Action: 조직 전반의 코드 품질을 지키는 AI 코드 리뷰 플랫폼화",
             "url": "https://techblog.lycorp.co.jp/ko/building-ai-code-review-platform-with-claude-code-action",
             "similarity": 0.8696,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile"
+              "data-ai"
             ],
-            "engineering_focus": "조직별로 흩어진 AI 코드 리뷰를 표준화하기 위해 GitHub Actions·GitHub App 기반 Claude Code Action을 중앙 플랫폼화하고 프롬프트·권한·fork PR 처리를 공통 관리했다."
+            "engineering_focus": "조직별로 흩어진 AI 코드 리뷰를 표준화하기 위해 GitHub Actions·GitHub App 기반 Claude Code Action을 중앙 플랫폼화하고 프롬프트·권한·fork PR 처리를 공통 관리했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "0742f8731dd04686",
-            "title": "ì¬ë¡ì° ì¿¼ë¦¬ í´ê²°ê¸°: í¨ìí ì¸ë±ì¤ë¡ ë¹í¸ ì°ì° ì¿¼ë¦¬ ìµì ííê¸°",
+            "title": "슬로우 쿼리 해결기: 함수형 인덱스로 비트 연산 쿼리 최적화하기",
             "url": "https://techblog.lycorp.co.jp/ko/solving-slow-queries-optimizing-bitwise-operation-queries-with-functional-indexes",
             "similarity": 0.8631,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "비트 연산 WHERE 조건으로 인덱스를 사용하지 못하던 MySQL 슬로우 쿼리를 함수형 인덱스와 복합 조건으로 최적화하고 표현식 일치·점진 배포 검증으로 의미 오류를 방지했다."
+            "engineering_focus": "비트 연산 WHERE 조건으로 인덱스를 사용하지 못하던 MySQL 슬로우 쿼리를 함수형 인덱스와 복합 조건으로 최적화하고 표현식 일치·점진 배포 검증으로 의미 오류를 방지했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "7b2ced627ac54470",
-            "title": "LINE DEV AI ë¦¬í¬í°ì¦ì ì¬ì ì ê³µì í©ëë¤!",
+            "title": "LINE DEV AI 리포터즈의 여정을 공유합니다!",
             "url": "https://techblog.lycorp.co.jp/ko/introducing-the-journey-of-the-line-dev-ai-reporters",
             "similarity": 0.8803,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "개발자의 AI 활용 실험을 조직 지식으로 확산하기 위해 리포터즈가 도구·업무 적용 사례를 직접 검증하고 결과를 지속적으로 공유하는 커뮤니티 학습 구조를 운영했다."
+            "roles": [],
+            "engineering_focus": "개발자의 AI 활용 실험을 조직 지식으로 확산하기 위해 리포터즈가 도구·업무 적용 사례를 직접 검증하고 결과를 지속적으로 공유하는 커뮤니티 학습 구조를 운영했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "ff858639672af3af",
-            "title": "ë©ì ì ì© ì¨ëë°ì´ì¤ ì´ë¯¸ì§ ëª¨ë¸ íìµê¸° 2í¸: ì´ì ì§ì° ë¹ìê¸°íê·(non-autoregressive) ìº¡ì  ìì± ì ëµ",
+            "title": "메신저용 온디바이스 이미지 모델 학습기 2편: 초저지연 비자기회귀(non-autoregressive) 캡션 생성 전략",
             "url": "https://techblog.lycorp.co.jp/ko/on-device-image-model-trainer-for-messenger-2",
             "similarity": 0.8888,
             "roles": [
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "온디바이스 이미지 캡션의 자동회귀 지연을 줄이기 위해 짧은 캡션 데이터 재구성과 다단계 knowledge distillation을 적용한 non-autoregressive 생성 모델을 설계했다."
+            "engineering_focus": "온디바이스 이미지 캡션의 자동회귀 지연을 줄이기 위해 짧은 캡션 데이터 재구성과 다단계 knowledge distillation을 적용한 non-autoregressive 생성 모델을 설계했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "roles": [
           "backend",
           "data-ai",
-          "frontend",
           "mobile"
         ],
         "role_counts": {
@@ -3397,6 +3498,11 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "SRE 신뢰성 관리와 백엔드 인프라 자동화",
+          "mobile": "iOS·크로스플랫폼 앱 설정과 장애 모니터링",
+          "data-ai": "LLM 활용 개발 도구와 온디바이스 AI 모델"
         }
       },
       {
@@ -3421,10 +3527,9 @@
             "title": "AI를 전제로 다시 설계하다, Tech-Verse 2026 참관기",
             "url": "https://techblog.lycorp.co.jp/ko/tech-verse-2026-ai-driven-development-review",
             "similarity": 0.9024,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "AI를 기존 개발 단계에 덧붙이는 방식에서 벗어나 스펙·구현·검증·운영 프로세스 자체를 에이전트 전제로 재설계하고 사람의 역할을 검증·의사결정으로 이동시키는 사례들을 정리했다."
+            "roles": [],
+            "engineering_focus": "AI를 기존 개발 단계에 덧붙이는 방식에서 벗어나 스펙·구현·검증·운영 프로세스 자체를 에이전트 전제로 재설계하고 사람의 역할을 검증·의사결정으로 이동시키는 사례들을 정리했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "c7d00573c02ce3e7",
@@ -3434,7 +3539,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "보안 반복 업무를 자동화하되 최종 판단을 사람에게 남기기 위해 SAGE에서 규정·유사 사례·컴플라이언스 정보를 에이전트가 근거와 함께 정리하고 보안 담당자가 승인하는 워크플로를 설계했다."
+            "engineering_focus": "보안 반복 업무를 자동화하되 최종 판단을 사람에게 남기기 위해 SAGE에서 규정·유사 사례·컴플라이언스 정보를 에이전트가 근거와 함께 정리하고 보안 담당자가 승인하는 워크플로를 설계했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "1b464ccc3008cd6f",
@@ -3442,7 +3550,8 @@
             "url": "https://techblog.lycorp.co.jp/ko/conditions-for-organizational-aidd-adoption",
             "similarity": 0.8747,
             "roles": [],
-            "engineering_focus": "개인 AI 활용을 조직적 AIDD로 확장하기 위해 공통 컨텍스트·반복 가능한 개발 워크플로·검증 기준과 팀 학습 구조를 워크숍에서 실무 과제로 검증했다."
+            "engineering_focus": "개인 AI 활용을 조직적 AIDD로 확장하기 위해 공통 컨텍스트·반복 가능한 개발 워크플로·검증 기준과 팀 학습 구조를 워크숍에서 실무 과제로 검증했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "1d86f7e2ccf0bff9",
@@ -3450,11 +3559,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/analyzing-incident-root-causes-in-grafana-using-natural-language-with-llm-agent",
             "similarity": 0.8731,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "Grafana 장애 분석의 수작업 데이터 탐색을 줄이기 위해 LLM 에이전트가 메트릭·Loki·Tempo를 자연어로 조회·상관 분석하고 근거가 없는 경우 답을 제한하는 SRELens를 구축했다."
+            "engineering_focus": "Grafana 장애 분석의 수작업 데이터 탐색을 줄이기 위해 LLM 에이전트가 메트릭·Loki·Tempo를 자연어로 조회·상관 분석하고 근거가 없는 경우 답을 제한하는 SRELens를 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "fc584354289ef378",
@@ -3462,10 +3572,14 @@
             "url": "https://techblog.lycorp.co.jp/ko/android-cli-for-ai-agents-at-scale",
             "similarity": 0.8787,
             "roles": [
-              "frontend",
+              "data-ai",
               "mobile"
             ],
-            "engineering_focus": "AI 에이전트가 대규모 Android 프로젝트를 자율적으로 빌드·테스트·UI 검증할 수 있도록 IDE 기능을 CLI로 노출하고 Compose Preview 이미지·semantics와 실제 출력 기반 성공 판정을 제공했다."
+            "engineering_focus": "AI 에이전트가 대규모 Android 프로젝트를 자율적으로 빌드·테스트·UI 검증할 수 있도록 IDE 기능을 CLI로 노출하고 Compose Preview 이미지·semantics와 실제 출력 기반 성공 판정을 제공했다.",
+            "title_only_roles": [
+              "data-ai",
+              "mobile"
+            ]
           },
           {
             "article_id": "732d4cb0f1da0625",
@@ -3473,19 +3587,25 @@
             "url": "https://techblog.lycorp.co.jp/ko/techverse2026-10",
             "similarity": 0.8904,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "단발성 프롬프트의 컨텍스트 누락과 품질 편차를 줄이기 위해 Jira·Confluence·Slack 정보 수집→구현 계획→검토→코드·테스트→PR을 연결한 AI 프런트엔드 개발 워크플로를 구축했다."
+            "engineering_focus": "단발성 프롬프트의 컨텍스트 누락과 품질 편차를 줄이기 위해 Jira·Confluence·Slack 정보 수집→구현 계획→검토→코드·테스트→PR을 연결한 AI 프런트엔드 개발 워크플로를 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "c815a66246add949",
             "title": "AI 에이전트끼리 토론한다면? 멀티 에이전트 협업으로 재설계하는 개발 프로세스",
             "url": "https://techblog.lycorp.co.jp/ko/techverse2026-219",
             "similarity": 0.9089,
-            "roles": [],
-            "engineering_focus": "단일 AI 에이전트의 자기검증 한계를 줄이기 위해 제안자·검토자·오케스트레이터 역할을 분리한 멀티 에이전트 토론과 구조화된 근거 교환·진동 감지 워크플로를 설계했다."
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "단일 AI 에이전트의 자기검증 한계를 줄이기 위해 제안자·검토자·오케스트레이터 역할을 분리한 멀티 에이전트 토론과 구조화된 근거 교환·진동 감지 워크플로를 설계했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "4c6013a7a5627112",
@@ -3494,10 +3614,12 @@
             "similarity": 0.8957,
             "roles": [
               "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "AI 생성 코드의 비결정성을 통제하기 위해 OpenAPI를 SSOT로 삼아 에이전트용 간결한 스펙을 제공하고 Flava API Gateway를 로컬에서 즉시 검증할 수 있는 짧은 피드백 루프를 구축했다."
+            "engineering_focus": "AI 생성 코드의 비결정성을 통제하기 위해 OpenAPI를 SSOT로 삼아 에이전트용 간결한 스펙을 제공하고 Flava API Gateway를 로컬에서 즉시 검증할 수 있는 짧은 피드백 루프를 구축했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "be7ddeff2dd41ce4",
@@ -3505,10 +3627,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/techverse2026-59",
             "similarity": 0.8901,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "에이전트의 token stuffing으로 인한 비용·정확도 저하를 줄이기 위해 컨텍스트를 의미 단위로 저장·선택·지연 로딩·폐기하고 사용 효과를 추적하는 Semantic Context OS를 설계했다."
+            "engineering_focus": "에이전트의 token stuffing으로 인한 비용·정확도 저하를 줄이기 위해 컨텍스트를 의미 단위로 저장·선택·지연 로딩·폐기하고 사용 효과를 추적하는 Semantic Context OS를 설계했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "dbdf3a6e20e207ec",
@@ -3518,7 +3642,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "분리된 비즈니스 질문·데이터·분석 절차·도메인 지식을 분석 에이전트로 연결해 결과를 다음 분석의 컨텍스트로 재사용하고 분석가 역할을 문제 정의·검증 중심으로 전환했다."
+            "engineering_focus": "분리된 비즈니스 질문·데이터·분석 절차·도메인 지식을 분석 에이전트로 연결해 결과를 다음 분석의 컨텍스트로 재사용하고 분석가 역할을 문제 정의·검증 중심으로 전환했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "22095dc9b999f659",
@@ -3526,11 +3653,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/cut-token-usage-40-percent-with-adk-context-engineering",
             "similarity": 0.8806,
             "roles": [
-              "backend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "ADK 에이전트의 context rot과 토큰 낭비를 줄이기 위해 State·include_contents·도구 필터링·sub-agent·context filter로 컨텍스트 수명과 범위를 분리해 토큰 사용량을 약 40% 절감했다."
+            "engineering_focus": "ADK 에이전트의 context rot과 토큰 낭비를 줄이기 위해 State·include_contents·도구 필터링·sub-agent·context filter로 컨텍스트 수명과 범위를 분리해 토큰 사용량을 약 40% 절감했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "8333f5f757073f6f",
@@ -3540,7 +3668,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "Git 릴리스 자동화를 대상으로 MCP의 외부 도구 표준화와 Agent Skills의 로컬 절차 재사용을 비교해 권한·실행 위치·유지보수·컨텍스트 비용에 따른 선택 기준을 검증했다."
+            "engineering_focus": "Git 릴리스 자동화를 대상으로 MCP의 외부 도구 표준화와 Agent Skills의 로컬 절차 재사용을 비교해 권한·실행 위치·유지보수·컨텍스트 비용에 따른 선택 기준을 검증했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "12e695132f428fee",
@@ -3548,9 +3679,10 @@
             "url": "https://techblog.lycorp.co.jp/ko/ai-augments-qa-rather-than-replacing-it",
             "similarity": 0.8877,
             "roles": [
-              "mobile"
+              "data-ai"
             ],
-            "engineering_focus": "Jira·PR·테스트 등 품질 이벤트에 30개 이상의 AI 워크플로를 연결해 반복 분석을 자동화하고 QA 엔지니어가 컨텍스트·검증 기준·최종 위험 판단을 설계하는 역할로 확장했다."
+            "engineering_focus": "Jira·PR·테스트 등 품질 이벤트에 30개 이상의 AI 워크플로를 연결해 반복 분석을 자동화하고 QA 엔지니어가 컨텍스트·검증 기준·최종 위험 판단을 설계하는 역할로 확장했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "9682e7e1ff73a994",
@@ -3558,17 +3690,25 @@
             "url": "https://techblog.lycorp.co.jp/ko/building-rag-system-with-vector-db-and-agent-skills",
             "similarity": 0.876,
             "roles": [
-              "mobile"
+              "data-ai"
             ],
-            "engineering_focus": "대량 기술 문서를 에이전트가 효율적으로 참조하도록 ChromaDB 벡터 검색으로 RAG를 구성하고 검색 절차를 Agent Skill로 패키징해 필요한 시점에만 컨텍스트를 로딩하도록 했다."
+            "engineering_focus": "대량 기술 문서를 에이전트가 효율적으로 참조하도록 ChromaDB 벡터 검색으로 RAG를 구성하고 검색 절차를 Agent Skill로 패키징해 필요한 시점에만 컨텍스트를 로딩하도록 했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "b1326b198fcbd8fd",
             "title": "ODW #4: 코파일럿에서 파일럿으로, 에이전틱 코딩으로 구현부터 PR까지 자동화",
             "url": "https://techblog.lycorp.co.jp/ko/from-copilot-to-pilot-agentic-coding-implementation-to-pr-automation",
             "similarity": 0.8731,
-            "roles": [],
-            "engineering_focus": "Jira·Confluence 과제 이해→구현 계획→사람 검토→코드·테스트→PR을 에이전틱 코딩으로 연결해 구현 자동화를 확대하면서 단계별 인간 검증을 유지했다."
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Jira·Confluence 과제 이해→구현 계획→사람 검토→코드·테스트→PR을 에이전틱 코딩으로 연결해 구현 자동화를 확대하면서 단계별 인간 검증을 유지했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "80a653d5f3b7f721",
@@ -3576,10 +3716,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/improving-development-efficiency-with-secure-mcp-servers",
             "similarity": 0.8935,
             "roles": [
-              "backend",
-              "mobile"
+              "data-ai"
             ],
-            "engineering_focus": "사내 Jira·Confluence 등을 AI 에이전트에 연결할 때의 권한·민감정보 위험을 줄이기 위해 MCP 서버의 인증·허용 도구·배포 규칙을 표준화하고 Claude Code·Codex CLI에서 안전한 사용법을 검증했다."
+            "engineering_focus": "사내 Jira·Confluence 등을 AI 에이전트에 연결할 때의 권한·민감정보 위험을 줄이기 위해 MCP 서버의 인증·허용 도구·배포 규칙을 표준화하고 Claude Code·Codex CLI에서 안전한 사용법을 검증했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "3bfa0d87bfb39ff2",
@@ -3587,10 +3729,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/developing-single-and-multi-agent-systems-with-adk-and-integrating-into-internal-systems",
             "similarity": 0.9002,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "ADK에서 역할별 싱글·멀티 에이전트를 구성하고 Jira·Confluence MCP를 연결해 작업 분석→보고서 생성→번역을 순차 오케스트레이션하는 사내 업무 자동화를 구현했다."
+            "engineering_focus": "ADK에서 역할별 싱글·멀티 에이전트를 구성하고 Jira·Confluence MCP를 연결해 작업 분석→보고서 생성→번역을 순차 오케스트레이션하는 사내 업무 자동화를 구현했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "95ee151c23bf67aa",
@@ -3598,7 +3742,8 @@
             "url": "https://techblog.lycorp.co.jp/ko/orchestration-development-workshop-article-list",
             "similarity": 0.8892,
             "roles": [],
-            "engineering_focus": "조직적 AI 활용 역량을 확장하기 위해 MCP·ADK·에이전틱 코딩·RAG·Agent Skills·컨텍스트 엔지니어링 실습을 단계별 ODW 학습 시리즈로 체계화했다."
+            "engineering_focus": "조직적 AI 활용 역량을 확장하기 위해 MCP·ADK·에이전틱 코딩·RAG·Agent Skills·컨텍스트 엔지니어링 실습을 단계별 ODW 학습 시리즈로 체계화했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "e562248b889c4909",
@@ -3606,7 +3751,8 @@
             "url": "https://techblog.lycorp.co.jp/ko/start-orchestration-development-workshop",
             "similarity": 0.8812,
             "roles": [],
-            "engineering_focus": "개인별 AI 활용 격차를 줄이기 위해 여러 도구·에이전트를 실제 개발·장애 대응 흐름으로 오케스트레이션하는 실습형 ODW를 운영해 조직적 학습과 재사용 가능한 워크플로를 만들었다."
+            "engineering_focus": "개인별 AI 활용 격차를 줄이기 위해 여러 도구·에이전트를 실제 개발·장애 대응 흐름으로 오케스트레이션하는 실습형 ODW를 운영해 조직적 학습과 재사용 가능한 워크플로를 만들었다.",
+            "title_only_roles": []
           },
           {
             "article_id": "ebd12886f6888a58",
@@ -3614,39 +3760,39 @@
             "url": "https://techblog.lycorp.co.jp/ko/building-an-llm-service-for-enterprise-2-agent-engineering",
             "similarity": 0.8971,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "엔터프라이즈 LLM 에이전트에서 Plan-and-Execute·과도한 멀티 에이전트의 지연과 복잡성을 줄이기 위해 ReAct 루프, 점진적 도구 노출과 검색 컨텍스트 압축을 적용했다."
+            "engineering_focus": "엔터프라이즈 LLM 에이전트에서 Plan-and-Execute·과도한 멀티 에이전트의 지연과 복잡성을 줄이기 위해 ReAct 루프, 점진적 도구 노출과 검색 컨텍스트 압축을 적용했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "a04342e1e15895b2",
-            "title": "IUI 2025 ì°¸ê´ê¸°: AIì ì§ìì±ê³¼ ì¸ê° ì¤ì¬ì AIì ëí´ì",
+            "title": "IUI 2025 참관기: AI의 지속성과 인간 중심의 AI에 대해서",
             "url": "https://techblog.lycorp.co.jp/ko/iui-2025-recap",
             "similarity": 0.8976,
-            "roles": [
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 성능만이 아니라 인간의 통제·이해 가능성과 지속가능성을 함께 고려하는 IUI 2025의 인간 중심 AI 상호작용 연구 동향을 정리했다."
+            "roles": [],
+            "engineering_focus": "AI 성능만이 아니라 인간의 통제·이해 가능성과 지속가능성을 함께 고려하는 IUI 2025의 인간 중심 AI 상호작용 연구 동향을 정리했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "4304943751d9463a",
-            "title": "ìí°íë¼ì´ì¦ LLM ìë¹ì¤ êµ¬ì¶ê¸° 1: ì»¨í ì¤í¸ ìì§ëì´ë§",
+            "title": "엔터프라이즈 LLM 서비스 구축기 1: 컨텍스트 엔지니어링",
             "url": "https://techblog.lycorp.co.jp/ko/building-an-llm-service-for-enterprise-1-context-engineering",
             "similarity": 0.887,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "수십 개 제품·수백 개 API를 다루는 엔터프라이즈 LLM의 컨텍스트 폭증을 줄이기 위해 API 스키마·응답을 간결하게 표현하고 필요한 도구 정보만 점진적으로 노출하는 컨텍스트 엔지니어링을 적용했다."
+            "engineering_focus": "수십 개 제품·수백 개 API를 다루는 엔터프라이즈 LLM의 컨텍스트 폭증을 줄이기 위해 API 스키마·응답을 간결하게 표현하고 필요한 도구 정보만 점진적으로 노출하는 컨텍스트 엔지니어링을 적용했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "roles": [
           "backend",
           "data-ai",
-          "frontend",
           "mobile"
         ],
         "role_counts": {
@@ -3755,6 +3901,11 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "API Gateway 개발과 빠른 검증 전략",
+          "mobile": "AI 에이전트용 Android 개발 도구",
+          "data-ai": "LLM 에이전트·MCP 기반 사내 개발 자동화"
         }
       },
       {
@@ -3781,7 +3932,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "초당 100만 건 Kafka 메시지의 기밀성을 확보하기 위해 Producer-Consumer 간 envelope encryption과 무중단 키 회전을 설계하고 실제 최대 트래픽 부하에서 E2EE 오버헤드를 검증했다."
+            "engineering_focus": "초당 100만 건 Kafka 메시지의 기밀성을 확보하기 위해 Producer-Consumer 간 envelope encryption과 무중단 키 회전을 설계하고 실제 최대 트래픽 부하에서 E2EE 오버헤드를 검증했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "16275ef72e55adbc",
@@ -3789,10 +3943,12 @@
             "url": "https://techblog.lycorp.co.jp/ko/techverse2026-231",
             "similarity": 0.8721,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "DBaaS의 IaaS 종속성을 줄이기 위해 VM·네트워크를 Kubernetes Custom Resource로 추상화한 선언형 제어 계층을 두고 보안 경계와 마이그레이션 책임을 분리했다."
+            "engineering_focus": "DBaaS의 IaaS 종속성을 줄이기 위해 VM·네트워크를 Kubernetes Custom Resource로 추상화한 선언형 제어 계층을 두고 보안 경계와 마이그레이션 책임을 분리했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "9f93d4ffe8d3de12",
@@ -3800,45 +3956,51 @@
             "url": "https://techblog.lycorp.co.jp/ko/ly-corporation-next-generation-cloud-platform-flava-introduction",
             "similarity": 0.861,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "서로 다른 두 대규모 클라우드를 통합하기 위해 Flava를 stateless·IaC 재구축 중심으로 재설계하고 VPC 격리·XDP 데이터 플레인·자원 수명 주기 자동화를 적용했다."
+            "engineering_focus": "서로 다른 두 대규모 클라우드를 통합하기 위해 Flava를 stateless·IaC 재구축 중심으로 재설계하고 VPC 격리·XDP 데이터 플레인·자원 수명 주기 자동화를 적용했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "f69313e11cb88b90",
-            "title": "Athenz ìì§ëì´ë ì Kubestronautì ëì íëê°?",
+            "title": "Athenz 엔지니어는 왜 Kubestronaut에 도전했는가?",
             "url": "https://techblog.lycorp.co.jp/ko/why-did-an-athenz-engineer-take-on-the-kubestronaut-challenge",
             "similarity": 0.8696,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "Kubernetes 운영·개발·보안 지식을 체계화하기 위해 CKA·CKAD·CKS·KCNA·KCSA를 학습하며 Athenz 엔지니어의 클러스터·보안 실무 이해 범위를 확장한 경험을 정리했다."
+            "roles": [],
+            "engineering_focus": "Kubernetes 운영·개발·보안 지식을 체계화하기 위해 CKA·CKAD·CKS·KCNA·KCSA를 학습하며 Athenz 엔지니어의 클러스터·보안 실무 이해 범위를 확장한 경험을 정리했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "87b9bb66ba4ebb4a",
-            "title": "Pushsphere: LINE ë©ì ì ì ë¹ ë¥´ê³ ì ë¢°í ì ìë ëë í¸ì ìë¦¼ ë¹ë²",
+            "title": "Pushsphere: LINE 메신저를 빠르고 신뢰할 수 있는 대량 푸시 알림 비법",
             "url": "https://techblog.lycorp.co.jp/ko/pushsphere-reliable-and-prompt-high-volume-push-notification",
             "similarity": 0.8726,
             "roles": [
-              "mobile"
+              "backend"
             ],
-            "engineering_focus": "대량 푸시 전송의 장애·재시도 폭주를 줄이기 위해 Kotlin·Armeria 기반 Pushsphere에 client-side LB, quota-aware retry, circuit breaker와 Central Dogma xDS proxyless routing을 적용했다."
+            "engineering_focus": "대량 푸시 전송의 장애·재시도 폭주를 줄이기 위해 Kotlin·Armeria 기반 Pushsphere에 client-side LB, quota-aware retry, circuit breaker와 Central Dogma xDS proxyless routing을 적용했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "c16cd0c4b15bdfb6",
-            "title": "Central Dogma ì»¨í¸ë¡¤ íë ì¸ì¼ë¡ LY Corporationì ìì² ê° ìë¹ì¤ë¥¼ ì°ê²°íê¸°",
+            "title": "Central Dogma 컨트롤 플레인으로 LY Corporation의 수천 개 서비스를 연결하기",
             "url": "https://techblog.lycorp.co.jp/ko/connecting-thousands-of-services-with-central-dogma-control-plane",
             "similarity": 0.8818,
-            "roles": [],
-            "engineering_focus": "수천 개 서비스의 디스커버리·가중치·카나리 정책을 일관되게 관리하기 위해 Central Dogma 기반 xDS control plane과 클라이언트 측 proxyless load balancing을 구축했다."
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "수천 개 서비스의 디스커버리·가중치·카나리 정책을 일관되게 관리하기 위해 Central Dogma 기반 xDS control plane과 클라이언트 측 proxyless load balancing을 구축했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "backend"
         ],
         "role_counts": {
           "backend": 4,
@@ -3960,6 +4122,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "메시징·클라우드 인프라와 서비스 메시 아키텍처"
         }
       },
       {
@@ -3986,15 +4151,24 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "수작업 프롬프트 튜닝을 자동화하기 위해 후보 생성·변이·LLM 평가와 Pareto 기반 선택을 반복하는 유전 알고리즘형 최적화 루프를 구축했다."
+            "engineering_focus": "수작업 프롬프트 튜닝을 자동화하기 위해 후보 생성·변이·LLM 평가와 Pareto 기반 선택을 반복하는 유전 알고리즘형 최적화 루프를 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "705232e2bf2451de",
             "title": "ID-JAG The Hard Way: 실패로 배우는 AI 에이전트 보안 핸즈온",
             "url": "https://techblog.lycorp.co.jp/ko/id-jag-the-hard-way-learning-ai-agent-authz-through-failure",
             "similarity": 0.9065,
-            "roles": [],
-            "engineering_focus": "AI 에이전트의 교차 도메인 권한 위임에서 인증·인가 혼동을 방지하기 위해 ID-JAG의 OAuth Token Exchange·JWT grant 흐름을 실패 사례 중심으로 검증하고 scope·신뢰 경계를 명확히 했다."
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트의 교차 도메인 권한 위임에서 인증·인가 혼동을 방지하기 위해 ID-JAG의 OAuth Token Exchange·JWT grant 흐름을 실패 사례 중심으로 검증하고 scope·신뢰 경계를 명확히 했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "b2d7ebfb743a97fe",
@@ -4002,9 +4176,13 @@
             "url": "https://techblog.lycorp.co.jp/ko/id-jag-next-generation-authentication-ai-era",
             "similarity": 0.893,
             "roles": [
+              "backend",
               "data-ai"
             ],
-            "engineering_focus": "AI 에이전트의 기업 간·서비스 간 API 위임 권한을 표현하기 위해 중앙 IdP 신뢰와 scope 기반 grant를 연결하는 ID-JAG 표준의 인증·인가 모델을 분석했다."
+            "engineering_focus": "AI 에이전트의 기업 간·서비스 간 API 위임 권한을 표현하기 위해 중앙 IdP 신뢰와 scope 기반 grant를 연결하는 ID-JAG 표준의 인증·인가 모델을 분석했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "a1dc6e658ae1888b",
@@ -4014,7 +4192,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "가드레일 평가 데이터 부족을 해결하기 위해 코딩 에이전트가 카테고리별 공격·정상 샘플을 생성하고 API 판정·통계·오탐/미탐 분석까지 자동 반복하는 평가 파이프라인을 구축했다."
+            "engineering_focus": "가드레일 평가 데이터 부족을 해결하기 위해 코딩 에이전트가 카테고리별 공격·정상 샘플을 생성하고 API 판정·통계·오탐/미탐 분석까지 자동 반복하는 평가 파이프라인을 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "46d2696d24341575",
@@ -4022,43 +4203,54 @@
             "url": "https://techblog.lycorp.co.jp/ko/journey-to-perfect-ai-guardrails-neurips-2025-recap",
             "similarity": 0.8822,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "NeurIPS 2025의 정책 문서 연결형 가드레일·추론 안전성·환각 평가 연구를 비교해 감사 가능한 근거와 다층 안전 설계가 필요한 이유를 분석했다."
+            "engineering_focus": "NeurIPS 2025의 정책 문서 연결형 가드레일·추론 안전성·환각 평가 연구를 비교해 감사 가능한 근거와 다층 안전 설계가 필요한 이유를 분석했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "cfc971c40af32324",
-            "title": "AI ì í ê°ë° ì¤ ë§ì£¼ì¹ ì ìë ë³´ì ìí ì¬ë¡ì ëì± ë°©ì",
+            "title": "AI 제품 개발 중 마주칠 수 있는 보안 위협 사례와 대응 방안",
             "url": "https://techblog.lycorp.co.jp/ko/risks-and-mitigations-in-ai-products-development",
             "similarity": 0.9057,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "AI 제품의 package hallucination·prompt injection·생성 코드 실행 위험을 줄이기 위해 의존성 검증, sandbox, 최소 도구 권한과 입력·출력 가드레일을 다층으로 적용하는 대응책을 설명한다."
+            "engineering_focus": "AI 제품의 package hallucination·prompt injection·생성 코드 실행 위험을 줄이기 위해 의존성 검증, sandbox, 최소 도구 권한과 입력·출력 가드레일을 다층으로 적용하는 대응책을 설명한다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "f3c7f0078025d943",
-            "title": "ì»¤ë®¤ëí°ì í¨ê» ì±ì¥íë ì¤ë¬´ ë³´ì ì§ì, LINE CTF",
+            "title": "커뮤니티와 함께 성장하는 실무 보안 지식, LINE CTF",
             "url": "https://techblog.lycorp.co.jp/ko/line-ctf-practical-security-knowledge-that-grows-with-community",
             "similarity": 0.8662,
-            "roles": [],
-            "engineering_focus": "실서비스와 최신 취약점에서 착안한 CTF 문제를 직접 설계·공격·검증하며 웹·시스템·암호·리버싱 보안 지식을 커뮤니티 학습과 실무 연구로 연결했다."
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "실서비스와 최신 취약점에서 착안한 CTF 문제를 직접 설계·공격·검증하며 웹·시스템·암호·리버싱 보안 지식을 커뮤니티 학습과 실무 연구로 연결했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "91f7d0703240603d",
-            "title": "ìì ì ê¸°ë³¸, ë¹ì© ì ê°ì ë¤: AI ìë¹ì¤ì ë³ë ê°ëë ì¼ì´ íìí ì´ì",
+            "title": "안전 기본, 비용 절감은 덤: AI 서비스에 별도 가드레일이 필요한 이유",
             "url": "https://techblog.lycorp.co.jp/ko/safety-and-cost-saving-why-separate-guardrails-are-necessary",
             "similarity": 0.9239,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "시스템 프롬프트만으로 부족한 AI 안전성을 보완하기 위해 입력 차단·재작성과 출력 정책·사실성 검사를 별도 가드레일로 분리해 defense-in-depth를 구성하고 불필요한 LLM 호출 비용도 줄인다."
+            "engineering_focus": "시스템 프롬프트만으로 부족한 AI 안전성을 보완하기 위해 입력 차단·재작성과 출력 정책·사실성 검사를 별도 가드레일로 분리해 defense-in-depth를 구성하고 불필요한 LLM 호출 비용도 줄인다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "roles": [
-          "data-ai",
-          "frontend"
+          "backend",
+          "data-ai"
         ],
         "role_counts": {
           "data-ai": 6,
@@ -4140,6 +4332,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "AI 에이전트 인증 표준과 보안 훈련",
+          "data-ai": "AI 에이전트 보안과 가드레일 모델 고도화"
         }
       }
     ],
@@ -4205,18 +4401,25 @@
             "url": "https://helloworld.kurly.com/blog/2026-delivery-domain-rag/",
             "similarity": 0.9096,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "LLM 도메인 지식 검색의 토큰 폭증·동의어 누락·약어 검색 실패를 해결하기 위해 문서를 단일 주제로 분리하고 multilingual-e5-small+sqlite-vec 요약 임베딩과 SQLite FTS5/BM25 본문 검색을 결합한 하이브리드 RAG를 구축했다."
+            "engineering_focus": "LLM 도메인 지식 검색의 토큰 폭증·동의어 누락·약어 검색 실패를 해결하기 위해 문서를 단일 주제로 분리하고 multilingual-e5-small+sqlite-vec 요약 임베딩과 SQLite FTS5/BM25 본문 검색을 결합한 하이브리드 RAG를 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "9c71b26a1550ca56",
             "title": "Nx에서 Bun 더 잘 사용하기: Nx 18 -> 21 마이그레이션",
             "url": "https://helloworld.kurly.com/blog/nx-bun-migration/",
             "similarity": 0.8701,
-            "roles": [],
-            "engineering_focus": "Nx의 미성숙한 Bun 지원으로 발생한 패키지 매니저 오인식과 bun.lockb 파싱 실패를 해결하기 위해 Nx 18→21.4+, Bun 1.0→1.2와 텍스트 bun.lock으로 마이그레이션해 모노레포 빌드 호환성을 확보했다."
+            "roles": [
+              "frontend"
+            ],
+            "engineering_focus": "Nx의 미성숙한 Bun 지원으로 발생한 패키지 매니저 오인식과 bun.lockb 파싱 실패를 해결하기 위해 Nx 18→21.4+, Bun 1.0→1.2와 텍스트 bun.lock으로 마이그레이션해 모노레포 빌드 호환성을 확보했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "8710b6fe9bbf6e6d",
@@ -4226,7 +4429,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "UMD/CommonJS와 전체 re-export 때문에 트리셰이킹이 되지 않던 React 디자인 시스템을 ESM-only와 package exports 기반 구조로 재설계해 실제 사용 컴포넌트만 번들링되도록 하고 포함 코드 크기를 약 90% 줄였다."
+            "engineering_focus": "UMD/CommonJS와 전체 re-export 때문에 트리셰이킹이 되지 않던 React 디자인 시스템을 ESM-only와 package exports 기반 구조로 재설계해 실제 사용 컴포넌트만 번들링되도록 하고 포함 코드 크기를 약 90% 줄였다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "02d6ae58ace5a00a",
@@ -4236,7 +4442,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "5년 된 Webpack 4 CMS의 CI OOM과 느린 피드백 루프를 해결하기 위해 Vite 6·Node.js 22로 마이그레이션해 빌드 시간 48%, 번들 크기 81%를 줄이고 개발 서버 시작을 약 460배 단축했다."
+            "engineering_focus": "5년 된 Webpack 4 CMS의 CI OOM과 느린 피드백 루프를 해결하기 위해 Vite 6·Node.js 22로 마이그레이션해 빌드 시간 48%, 번들 크기 81%를 줄이고 개발 서버 시작을 약 460배 단축했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           }
         ],
         "roles": [
@@ -4323,6 +4532,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "frontend": "빌드 도구 마이그레이션과 번들 트리셰이킹 최적화",
+          "data-ai": "임베딩·전문 검색 하이브리드 RAG 지식 검색"
         }
       },
       {
@@ -4347,11 +4560,12 @@
             "url": "https://helloworld.kurly.com/blog/image-based-misdelivery-detection/",
             "similarity": 0.8898,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "희소한 오배송을 실시간 탐지하기 위해 배송 사진을 Centroid Triplet Loss로 학습한 장소 임베딩으로 비교하고 전처리까지 포함한 End-to-End ONNX 모델을 모바일에 배포해 별도 추론 서버 없이 On-device 판별을 구현했다."
+            "engineering_focus": "희소한 오배송을 실시간 탐지하기 위해 배송 사진을 Centroid Triplet Loss로 학습한 장소 임베딩으로 비교하고 전처리까지 포함한 End-to-End ONNX 모델을 모바일에 배포해 별도 추론 서버 없이 On-device 판별을 구현했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "22149a05582521a1",
@@ -4359,11 +4573,12 @@
             "url": "https://helloworld.kurly.com/blog/2026-outbox-pattern-and-retry-topic/",
             "similarity": 0.8973,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "외부 입고 데이터의 DB 저장과 Kafka 발행 원자성 및 선행 데이터 지연 문제를 해결하기 위해 Namastack Outbox 기반 Outbox Pattern과 10분 간격·최대 144회 Kafka retry topic/DLT 자가 치유 흐름을 적용했다."
+            "engineering_focus": "외부 입고 데이터의 DB 저장과 Kafka 발행 원자성 및 선행 데이터 지연 문제를 해결하기 위해 Namastack Outbox 기반 Outbox Pattern과 10분 간격·최대 144회 Kafka retry topic/DLT 자가 치유 흐름을 적용했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "2e83f687543a1a91",
@@ -4373,7 +4588,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "특정 시간대 재고 이벤트의 스파이크로 인한 DB 부하를 줄이기 위해 Kafka Streams 5분 Tumbling Window와 grace, reduce, Suppress를 사용해 상품별 최종 집계만 한 번 발행하도록 설계했다."
+            "engineering_focus": "특정 시간대 재고 이벤트의 스파이크로 인한 DB 부하를 줄이기 위해 Kafka Streams 5분 Tumbling Window와 grace, reduce, Suppress를 사용해 상품별 최종 집계만 한 번 발행하도록 설계했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "0841ba1d0bac23a7",
@@ -4383,7 +4601,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "배송 완료 사진의 퍼플 박스·종이봉투·비닐 상태 수기 검수 비용을 줄이기 위해 pseudo label 생성→사람의 오류 라벨만 수정→재학습을 반복하는 Data-Centric 객체 탐지 파이프라인을 구축했다."
+            "engineering_focus": "배송 완료 사진의 퍼플 박스·종이봉투·비닐 상태 수기 검수 비용을 줄이기 위해 pseudo label 생성→사람의 오류 라벨만 수정→재학습을 반복하는 Data-Centric 객체 탐지 파이프라인을 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "c71736f602da0310",
@@ -4391,17 +4612,17 @@
             "url": "https://helloworld.kurly.com/blog/access-block-2/",
             "similarity": 0.8604,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "nginx나 업무 RDBMS에 의존하지 않는 서비스 점검 제어를 위해 Google Spreadsheet·BigQuery를 운영 메타데이터 저장소로 사용하고 3분 주기 Redis 캐시 동기화로 빠른 path·사용자 조건 기반 AccessBlock을 구현했다."
+            "engineering_focus": "nginx나 업무 RDBMS에 의존하지 않는 서비스 점검 제어를 위해 Google Spreadsheet·BigQuery를 운영 메타데이터 저장소로 사용하고 3분 주기 Redis 캐시 동기화로 빠른 path·사용자 조건 기반 AccessBlock을 구현했다.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "roles": [
           "backend",
-          "data-ai",
-          "frontend"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 4,
@@ -4526,6 +4747,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "이벤트 스트리밍 기반 데이터 동기화와 서비스 점검 제어",
+          "data-ai": "배송 사진 객체 탐지와 온디바이스 오배송 판별"
         }
       },
       {
@@ -4551,7 +4776,8 @@
             "url": "https://helloworld.kurly.com/blog/claude-code-redesign-my-day/",
             "similarity": 0.8889,
             "roles": [],
-            "engineering_focus": "리드의 Slack·Jira·Confluence 현황 수집 비용과 AI 토큰 낭비를 줄이기 위해 수집은 재사용 스크립트로 분리하고 Claude Code는 요약·판단만 수행하게 하며 4단계 브리핑 파이프라인과 재사용 요약 DB를 구축했다."
+            "engineering_focus": "리드의 Slack·Jira·Confluence 현황 수집 비용과 AI 토큰 낭비를 줄이기 위해 수집은 재사용 스크립트로 분리하고 Claude Code는 요약·판단만 수행하게 하며 4단계 브리핑 파이프라인과 재사용 요약 DB를 구축했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "382b5718424ac290",
@@ -4559,9 +4785,12 @@
             "url": "https://helloworld.kurly.com/blog/ai-orchestration-2/",
             "similarity": 0.9013,
             "roles": [
-              "frontend"
+              "data-ai"
             ],
-            "engineering_focus": "다수 AI 에이전트의 세션 기억·의존성·컨텍스트 오염 문제를 해결하기 위해 Obsidian+QMD 로컬 RAG, Task DAG·Branch Hunt·Ralph Loop와 독립 세션용 Session Spawn MCP·메시지 인박스를 결합한 병렬 오케스트레이션을 구축했다."
+            "engineering_focus": "다수 AI 에이전트의 세션 기억·의존성·컨텍스트 오염 문제를 해결하기 위해 Obsidian+QMD 로컬 RAG, Task DAG·Branch Hunt·Ralph Loop와 독립 세션용 Session Spawn MCP·메시지 인박스를 결합한 병렬 오케스트레이션을 구축했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "e2d3d50cb0d14d29",
@@ -4569,46 +4798,39 @@
             "url": "https://helloworld.kurly.com/blog/ai-orchestration-1/",
             "similarity": 0.8678,
             "roles": [],
-            "engineering_focus": "대규모 AI 코딩 사용에서 반복되는 실패를 줄이기 위해 Explore→Plan→Decompose→Implement→Verify→Record 워크플로를 표준화하고 컨텍스트 품질·가설 리셋·영향도 검증·종료 조건 반복을 핵심 운영 원칙으로 정리했다."
+            "engineering_focus": "대규모 AI 코딩 사용에서 반복되는 실패를 줄이기 위해 Explore→Plan→Decompose→Implement→Verify→Record 워크플로를 표준화하고 컨텍스트 품질·가설 리셋·영향도 검증·종료 조건 반복을 핵심 운영 원칙으로 정리했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "61e797aa8668e65f",
             "title": "OMS에서 Claude AI를 활용하여 변화된 업무 방식",
             "url": "https://helloworld.kurly.com/blog/oms-claude-ai-workflow/",
             "similarity": 0.913,
-            "roles": [
-              "backend",
-              "frontend"
-            ],
-            "engineering_focus": "OMS MSA에서 Claude Code를 역할별 AI 동료로 운영하기 위해 CLAUDE.md와 ai-context의 도메인·API·Kafka 지식, Skills의 개발·배포 행동을 분리하고 PO·TPM·Backend·Frontend·Infra별 컨텍스트 로딩 전략을 설계했다."
+            "roles": [],
+            "engineering_focus": "OMS MSA에서 Claude Code를 역할별 AI 동료로 운영하기 위해 CLAUDE.md와 ai-context의 도메인·API·Kafka 지식, Skills의 개발·배포 행동을 분리하고 PO·TPM·Backend·Frontend·Infra별 컨텍스트 로딩 전략을 설계했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "2ac79c5a055f73a9",
             "title": "Claude Code를 활용한 예측 가능한 바이브 코딩 전략",
             "url": "https://helloworld.kurly.com/blog/vibe-coding-with-claude-code/",
             "similarity": 0.8898,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "LLM의 긴 컨텍스트 누락과 초기 오해 누적을 줄이기 위해 Claude Code에서 작은 멀티턴 요청, Plan 승인, Todo·파일 기반 외부 기억, 계층형 CLAUDE.md와 Agent Skills를 조합해 바이브 코딩을 예측 가능한 실행 루프로 바꿨다."
+            "roles": [],
+            "engineering_focus": "LLM의 긴 컨텍스트 누락과 초기 오해 누적을 줄이기 위해 Claude Code에서 작은 멀티턴 요청, Plan 승인, Todo·파일 기반 외부 기억, 계층형 CLAUDE.md와 Agent Skills를 조합해 바이브 코딩을 예측 가능한 실행 루프로 바꿨다.",
+            "title_only_roles": []
           },
           {
             "article_id": "7edb4ebcd3127eef",
             "title": "개발자의 시간을 벌어주는 두 가지 도구: 잘 쓴 테크 스펙, 그리고 AI",
             "url": "https://helloworld.kurly.com/blog/tech-spec-adoption-with-ai-automation/",
             "similarity": 0.8921,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "개발 맥락 누락과 리뷰·일정 산정 비용을 줄이기 위해 테크 스펙으로 기술 의사결정과 태스크를 선행 구조화하고 PRD→Claude/Gemini→Taskmaster식 태스크 분해로 문서 초안과 개발 계획 자동화를 실험했다."
+            "roles": [],
+            "engineering_focus": "개발 맥락 누락과 리뷰·일정 산정 비용을 줄이기 위해 테크 스펙으로 기술 의사결정과 태스크를 선행 구조화하고 PRD→Claude/Gemini→Taskmaster식 태스크 분해로 문서 초안과 개발 계획 자동화를 실험했다.",
+            "title_only_roles": []
           }
         ],
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend"
+          "data-ai"
         ],
         "role_counts": {
           "frontend": 4,
@@ -4691,6 +4913,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "data-ai": "로컬 RAG 기반 AI 에이전트 병렬 오케스트레이션"
         }
       }
     ],
@@ -4721,10 +4946,7 @@
         ],
         "article_count": 11,
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 9,
@@ -4740,11 +4962,12 @@
             "url": "https://techblog.woowahan.com/22839/",
             "similarity": 0.9266,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "LLM 서비스가 늘어나며 발생한 멀티 프로바이더 호출 복잡성, 프롬프트 버전 관리 부재, 응답 지연·장애, 비용 추적 불가, 실험 재현성 부족 문제를 Langfuse 기반 프롬프트/Trace 관리(Studio), LiteLLM 기반 통합 호출 SDK, OpenAI 호환 API Gateway, 자체 실험 도구 Labs로 구성된 LLMOps 플랫폼으로 해결했다."
+            "engineering_focus": "LLM 서비스가 늘어나며 발생한 멀티 프로바이더 호출 복잡성, 프롬프트 버전 관리 부재, 응답 지연·장애, 비용 추적 불가, 실험 재현성 부족 문제를 Langfuse 기반 프롬프트/Trace 관리(Studio), LiteLLM 기반 통합 호출 SDK, OpenAI 호환 API Gateway, 자체 실험 도구 Labs로 구성된 LLMOps 플랫폼으로 해결했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "e2f31b92a471dc06",
@@ -4753,11 +4976,13 @@
             "url": "https://techblog.woowahan.com/27381/",
             "similarity": 0.9104,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "data-ai",
+              "frontend"
             ],
-            "engineering_focus": "리서치 분석을 LLM에 위임할 때 분류 기준이 흔들리는 문제를 단계별 프롬프트 분해와 Agentic RAG 기반 유저골 선별, Langfuse 추적으로 개선하고, 장시간 분석 결과 전달 문제를 SSE 기반 진행률 스트리밍과 Web Audio API 알림음, React 외부 세션 관리로 해결했다."
+            "engineering_focus": "리서치 분석을 LLM에 위임할 때 분류 기준이 흔들리는 문제를 단계별 프롬프트 분해와 Agentic RAG 기반 유저골 선별, Langfuse 추적으로 개선하고, 장시간 분석 결과 전달 문제를 SSE 기반 진행률 스트리밍과 Web Audio API 알림음, React 외부 세션 관리로 해결했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "80cc45c68e7c005f",
@@ -4766,10 +4991,12 @@
             "url": "https://techblog.woowahan.com/23667/",
             "similarity": 0.9053,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "여러 LLM 프로바이더의 API 스펙과 키 관리가 제각각이라 생기는 통합 부담을, LiteLLM 기반 단일 호출 인터페이스와 Langfuse 연동 키 중앙화·자동 로깅·프롬프트 버전 관리·Router fallback 전략으로 해결했다."
+            "engineering_focus": "여러 LLM 프로바이더의 API 스펙과 키 관리가 제각각이라 생기는 통합 부담을, LiteLLM 기반 단일 호출 인터페이스와 Langfuse 연동 키 중앙화·자동 로깅·프롬프트 버전 관리·Router fallback 전략으로 해결했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "7e55d649b11ff22b",
@@ -4778,11 +5005,12 @@
             "url": "https://techblog.woowahan.com/25900/",
             "similarity": 0.8994,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "RAG 도입 여부 판단부터 프레임워크 선택, Redis Vector Store 기반 색인, 문맥적 임베딩 검색과 프롬프트 증강, 컨텍스트 관련성·답변 충실성·답변 관련성 3대 지표 평가에 이르는 RAG 파이프라인 구축 방법론을 교육 운영 시스템 사례로 정리했다."
+            "engineering_focus": "RAG 도입 여부 판단부터 프레임워크 선택, Redis Vector Store 기반 색인, 문맥적 임베딩 검색과 프롬프트 증강, 컨텍스트 관련성·답변 충실성·답변 관련성 3대 지표 평가에 이르는 RAG 파이프라인 구축 방법론을 교육 운영 시스템 사례로 정리했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "f4f64e29c603aaa6",
@@ -4791,11 +5019,12 @@
             "url": "https://techblog.woowahan.com/26177/",
             "similarity": 0.8985,
             "roles": [
-              "frontend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "AI 코딩 도구가 프로젝트 컨벤션을 모르는 문제를 Cursor의 Rules/Skills 체계로 해결하고, AI의 자율 파일 탐색으로 인한 컨텍스트 낭비 문제를 Node.js 전처리 스크립트로 메타데이터만 추출해 전달하는 방식으로 최대 98%의 데이터 절감을 달성했다."
+            "engineering_focus": "AI 코딩 도구가 프로젝트 컨벤션을 모르는 문제를 Cursor의 Rules/Skills 체계로 해결하고, AI의 자율 파일 탐색으로 인한 컨텍스트 낭비 문제를 Node.js 전처리 스크립트로 메타데이터만 추출해 전달하는 방식으로 최대 98%의 데이터 절감을 달성했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "c9dc1cb1599a6a1a",
@@ -4804,10 +5033,12 @@
             "url": "https://techblog.woowahan.com/26388/",
             "similarity": 0.8975,
             "roles": [
-              "frontend",
-              "data-ai"
+              "frontend"
             ],
-            "engineering_focus": "다국어 라이브러리 사용 컨벤션(번역 API 누락, 기수·서수형 오용, Trans 컴포넌트 남용)을 AI와 사람의 리뷰만으로는 잡아내기 어려운 문제를, typescript-eslint 기반 AST 분석으로 커스텀 ESLint 규칙을 직접 구현해 결정론적으로 탐지하고 교정은 AI에 맡기는 하이브리드 구조로 해결했다."
+            "engineering_focus": "다국어 라이브러리 사용 컨벤션(번역 API 누락, 기수·서수형 오용, Trans 컴포넌트 남용)을 AI와 사람의 리뷰만으로는 잡아내기 어려운 문제를, typescript-eslint 기반 AST 분석으로 커스텀 ESLint 규칙을 직접 구현해 결정론적으로 탐지하고 교정은 AI에 맡기는 하이브리드 구조로 해결했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "790ad5a78bd7bbbc",
@@ -4816,11 +5047,12 @@
             "url": "https://techblog.woowahan.com/26459/",
             "similarity": 0.8956,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "LLM이 상세한 프롬프트를 무시하는 현상을 어텐션의 lost-in-the-middle 특성, 유한한 컨텍스트 윈도우, RLHF로 인한 아첨 성향이라는 원리로 규명하고, 지시문을 원자 단위로 분해하고 결정 소유권을 레이어별로 고정하며 사후 검증 규칙과 컴포넌트 선택 사다리 같은 하네스를 도입해 코드 생성 결과의 흔들림을 크게 줄였다."
+            "engineering_focus": "LLM이 상세한 프롬프트를 무시하는 현상을 어텐션의 lost-in-the-middle 특성, 유한한 컨텍스트 윈도우, RLHF로 인한 아첨 성향이라는 원리로 규명하고, 지시문을 원자 단위로 분해하고 결정 소유권을 레이어별로 고정하며 사후 검증 규칙과 컴포넌트 선택 사다리 같은 하네스를 도입해 코드 생성 결과의 흔들림을 크게 줄였다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "7812f53d6eb2d3c0",
@@ -4829,38 +5061,40 @@
             "url": "https://techblog.woowahan.com/26162/",
             "similarity": 0.8928,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "대용량 가게·메뉴 데이터를 다국어로 번역해야 하는 문제를, FDH 이벤트 기반 비동기 LLM 번역 파이프라인과 Accept-Language 기반 BFF 응답 매핑으로 구성하고, 배치 번역 전환·응답 포맷 고정 등 프롬프트 엔지니어링과 비용에 따른 LLM 모델 교체(Claude Haiku→Amazon Nova 2 Lite)로 실제 서비스에 적용했다."
+            "engineering_focus": "대용량 가게·메뉴 데이터를 다국어로 번역해야 하는 문제를, FDH 이벤트 기반 비동기 LLM 번역 파이프라인과 Accept-Language 기반 BFF 응답 매핑으로 구성하고, 배치 번역 전환·응답 포맷 고정 등 프롬프트 엔지니어링과 비용에 따른 LLM 모델 교체(Claude Haiku→Amazon Nova 2 Lite)로 실제 서비스에 적용했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "0311b44350e3e2b0",
-            "title": "흩어져 있는 AI 자산, ‘MCP stdio’로 헤쳐모여!",
+            "title": "흩어져 있는 AI 자산, 'MCP stdio'로 헤쳐모여!",
             "company": "우아한형제들",
             "url": "https://techblog.woowahan.com/25986/",
             "similarity": 0.8873,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "여러 저장소에 흩어진 프롬프트·스킬 등 AI 자산의 버전 불일치 문제를, npm 패키지로 배포하고 stdio 기반 MCP 서버로 노출해 각 IDE가 실행 시점에 항상 최신 버전을 로드하도록 하는 중앙화 구조로 해결했다."
+            "engineering_focus": "여러 저장소에 흩어진 프롬프트·스킬 등 AI 자산의 버전 불일치 문제를, npm 패키지로 배포하고 stdio 기반 MCP 서버로 노출해 각 IDE가 실행 시점에 항상 최신 버전을 로드하도록 하는 중앙화 구조로 해결했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "709a407f2bb1ff3f",
-            "title": "AI 데이터 분석가 ‘물어보새’- 3부. Agent로 더 넓고 깊은 지식 공유하기",
+            "title": "AI 데이터 분석가 '물어보새'- 3부. Agent로 더 넓고 깊은 지식 공유하기",
             "company": "우아한형제들",
             "url": "https://techblog.woowahan.com/23273/",
             "similarity": 0.8812,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "단일 응답 구조로는 감당할 수 없는 사내 지식 통합·멀티턴 대화·답변 품질 관리 문제를, BM25s 기반 고속 검색과 대화 메모리 시스템, Langfuse Tracing, ReAct 기반 에이전틱 워크플로로 해결하고, PCSO 구조화와 단계적 검색을 적용한 Slack 서포트 채널 자동 응답 시스템까지 확장했다."
+            "engineering_focus": "단일 응답 구조로는 감당할 수 없는 사내 지식 통합·멀티턴 대화·답변 품질 관리 문제를, BM25s 기반 고속 검색과 대화 메모리 시스템, Langfuse Tracing, ReAct 기반 에이전틱 워크플로로 해결하고, PCSO 구조화와 단계적 검색을 적용한 Slack 서포트 채널 자동 응답 시스템까지 확장했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "9b8dbdf5761a59fe",
@@ -4869,11 +5103,12 @@
             "url": "https://techblog.woowahan.com/26319/",
             "similarity": 0.878,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "방대한 디자인시스템 문서에서 맥락을 빠르게 찾기 어려운 문제를, Bedrock Knowledge Bases와 메타데이터 필터링·topK 튜닝 기반 RAG 챗봇으로 해결하고, Guardrails의 출력 검사가 SSE 스트리밍을 지연시키는 문제를 입력 전용 검사와 비동기 스트림 모드로 우회했다."
+            "engineering_focus": "방대한 디자인시스템 문서에서 맥락을 빠르게 찾기 어려운 문제를, Bedrock Knowledge Bases와 메타데이터 필터링·topK 튜닝 기반 RAG 챗봇으로 해결하고, Guardrails의 출력 검사가 SSE 스트리밍을 지연시키는 문제를 입력 전용 검사와 비동기 스트림 모드로 우회했다.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "id": "baemin-01",
@@ -4968,7 +5203,13 @@
               ]
             }
           ]
-        }
+        },
+        "labels_by_role": {
+          "data-ai": "LLM 서비스 적용과 LLMOps 플랫폼 구축"
+        },
+        "dropped_roles": [
+          "frontend"
+        ]
       },
       {
         "area_name": "클라이언트·프론트엔드 아키텍처",
@@ -4984,8 +5225,6 @@
         ],
         "article_count": 6,
         "roles": [
-          "backend",
-          "data-ai",
           "frontend",
           "mobile"
         ],
@@ -5003,11 +5242,12 @@
             "url": "https://techblog.woowahan.com/24165/",
             "similarity": 0.899,
             "roles": [
-              "frontend",
-              "mobile",
-              "data-ai"
+              "frontend"
             ],
-            "engineering_focus": "네이티브 UI 영역과 겹쳐 팝업이 가려지는 문제를, 최상위 투명 웹뷰(플로팅웹뷰)에 팝업을 분리하는 Caller/Callee 중개 컴포넌트 구조와 앱 내부 스토리지 기반 페이지 간 데이터 교환 방식으로 해결했다."
+            "engineering_focus": "네이티브 UI 영역과 겹쳐 팝업이 가려지는 문제를, 최상위 투명 웹뷰(플로팅웹뷰)에 팝업을 분리하는 Caller/Callee 중개 컴포넌트 구조와 앱 내부 스토리지 기반 페이지 간 데이터 교환 방식으로 해결했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "bbc3a7096110b868",
@@ -5016,11 +5256,10 @@
             "url": "https://techblog.woowahan.com/26729/",
             "similarity": 0.8968,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile"
+              "frontend"
             ],
-            "engineering_focus": "하이브리드 앱의 웹뷰 코드 변경을 확인하려면 매번 베타 배포가 필요했던 문제를, CloudFront Function 기반 302 redirect와 WebSocket 터널링으로 특정 프로파일의 요청만 개발자 로컬 서버로 우회시키는 프록시 시스템(ITDA)으로 해결했다."
+            "engineering_focus": "하이브리드 앱의 웹뷰 코드 변경을 확인하려면 매번 베타 배포가 필요했던 문제를, CloudFront Function 기반 302 redirect와 WebSocket 터널링으로 특정 프로파일의 요청만 개발자 로컬 서버로 우회시키는 프록시 시스템(ITDA)으로 해결했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "1fd94c6f399f4472",
@@ -5029,11 +5268,12 @@
             "url": "https://techblog.woowahan.com/24066/",
             "similarity": 0.8955,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "frontend"
             ],
-            "engineering_focus": "index.html과 정적 리소스가 백엔드 리포지터리에 종속돼 프런트엔드가 배포와 캐시 정책을 통제할 수 없었던 문제를, 프런트엔드·백엔드 도메인 완전 분리와 Lambda@Edge 기반 MPA 라우팅, 쿠키 제거 및 비대칭 키 암호화 전환으로 해결해 로딩 시간을 70%대로 줄였다."
+            "engineering_focus": "index.html과 정적 리소스가 백엔드 리포지터리에 종속돼 프런트엔드가 배포와 캐시 정책을 통제할 수 없었던 문제를, 프런트엔드·백엔드 도메인 완전 분리와 Lambda@Edge 기반 MPA 라우팅, 쿠키 제거 및 비대칭 키 암호화 전환으로 해결해 로딩 시간을 70%대로 줄였다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "38e0a526a41b1ed4",
@@ -5042,12 +5282,12 @@
             "url": "https://techblog.woowahan.com/24337/",
             "similarity": 0.8918,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile",
-              "data-ai"
+              "mobile"
             ],
-            "engineering_focus": "여러 플랫폼별로 개별 개발해야 했던 주문접수 앱을 Flutter+Clean Architecture 단일 코드베이스로 통합하고, 플랫폼 차이는 공통 인터페이스 추상화로, 상태 관리는 BLoC(Presenter 역할 한정)+UseCase 분리로 다루었으며, 이후 웹뷰 컨테이너 앱 전환 시 Infrastructure 계층을 그대로 재사용해 배포 속도 문제까지 해결했다."
+            "engineering_focus": "여러 플랫폼별로 개별 개발해야 했던 주문접수 앱을 Flutter+Clean Architecture 단일 코드베이스로 통합하고, 플랫폼 차이는 공통 인터페이스 추상화로, 상태 관리는 BLoC(Presenter 역할 한정)+UseCase 분리로 다루었으며, 이후 웹뷰 컨테이너 앱 전환 시 Infrastructure 계층을 그대로 재사용해 배포 속도 문제까지 해결했다.",
+            "title_only_roles": [
+              "mobile"
+            ]
           },
           {
             "article_id": "3fbb71e3eb3326d0",
@@ -5056,11 +5296,12 @@
             "url": "https://techblog.woowahan.com/23343/",
             "similarity": 0.8848,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "frontend"
             ],
-            "engineering_focus": "간헐적으로만 재현되는 프론트엔드 버그를 원인 분석하기 어려운 문제를, 오픈소스 devtools-frontend를 독립 실행하고 Chrome DevTools Protocol 메시지를 웹소켓 서버에 저장했다가 재생하는 원격 디버깅 플랫폼으로 해결했다."
+            "engineering_focus": "간헐적으로만 재현되는 프론트엔드 버그를 원인 분석하기 어려운 문제를, 오픈소스 devtools-frontend를 독립 실행하고 Chrome DevTools Protocol 메시지를 웹소켓 서버에 저장했다가 재생하는 원격 디버깅 플랫폼으로 해결했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "5810faa416a6eb3d",
@@ -5071,7 +5312,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "Vite에서 CSS 모듈이 import 순서대로 순차 결합되어 컴포넌트 추가 시 스타일 우선순위가 뒤바뀌는 문제를, VanillaExtract 청크에 식별자를 삽입하는 BangCommentPlugin과 빌드 후 우선순위 목록 기준으로 재정렬하는 ReorderPlugin을 직접 구현해 해결했다."
+            "engineering_focus": "Vite에서 CSS 모듈이 import 순서대로 순차 결합되어 컴포넌트 추가 시 스타일 우선순위가 뒤바뀌는 문제를, VanillaExtract 청크에 식별자를 삽입하는 BangCommentPlugin과 빌드 후 우선순위 목록 기준으로 재정렬하는 ReorderPlugin을 직접 구현해 해결했다.",
+            "title_only_roles": [
+              "frontend"
+            ]
           }
         ],
         "id": "baemin-02",
@@ -5150,6 +5394,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "frontend": "웹뷰 클라이언트 배포·디버깅 인프라",
+          "mobile": "주문접수 앱 크로스플랫폼 프레임워크 전환"
         }
       },
       {
@@ -5166,9 +5414,7 @@
         "article_count": 5,
         "roles": [
           "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 3,
@@ -5186,7 +5432,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "헥사고날 아키텍처 레이어 의존성 등 팀 컨벤션이 코드 리뷰만으로는 지켜지지 않는 문제를, ArchUnit과 FreezingArchRule을 이용해 기존 레거시 위반은 동결하고 신규 위반만 CI에서 차단하는 방식으로 코드 레벨에서 강제했으며, 바이트코드에 남지 않는 Lombok 어노테이션은 소스 파일 직접 스캔으로 보완했다."
+            "engineering_focus": "헥사고날 아키텍처 레이어 의존성 등 팀 컨벤션이 코드 리뷰만으로는 지켜지지 않는 문제를, ArchUnit과 FreezingArchRule을 이용해 기존 레거시 위반은 동결하고 신규 위반만 CI에서 차단하는 방식으로 코드 레벨에서 강제했으며, 바이트코드에 남지 않는 Lombok 어노테이션은 소스 파일 직접 스캔으로 보완했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "fbb189ec36d31981",
@@ -5197,7 +5444,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "IntelliJ PSI 분석으로 컴파일이 보장된 테스트 템플릿을 생성하고 Amazon Q가 TODO만 구현하도록 역할을 분리해, LLM 단독 코드 생성 시 발생하는 import 오류·존재하지 않는 심볼 참조 등 컴파일 실패를 구조적으로 제거한 테스트 자동화 아키텍처."
+            "engineering_focus": "IntelliJ PSI 분석으로 컴파일이 보장된 테스트 템플릿을 생성하고 Amazon Q가 TODO만 구현하도록 역할을 분리해, LLM 단독 코드 생성 시 발생하는 import 오류·존재하지 않는 심볼 참조 등 컴파일 실패를 구조적으로 제거한 테스트 자동화 아키텍처.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "94b5964c8450f2fc",
@@ -5205,11 +5455,9 @@
             "company": "우아한형제들",
             "url": "https://techblog.woowahan.com/23377/",
             "similarity": 0.8863,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "Jira Automation의 웹 요청 액션을 체이닝해(외부 API 응답을 Smart Value로 받아 다음 요청의 파라미터로 재사용) Slack 사용자 조회와 DM 발송을 노코드로 연동하고, 이를 직접 서버를 구축하는 REST API 방식과 트레이드오프 관점에서 비교한 자동화 설계."
+            "roles": [],
+            "engineering_focus": "Jira Automation의 웹 요청 액션을 체이닝해(외부 API 응답을 Smart Value로 받아 다음 요청의 파라미터로 재사용) Slack 사용자 조회와 DM 발송을 노코드로 연동하고, 이를 직접 서버를 구축하는 REST API 방식과 트레이드오프 관점에서 비교한 자동화 설계.",
+            "title_only_roles": []
           },
           {
             "article_id": "7077393465fb7aae",
@@ -5218,9 +5466,10 @@
             "url": "https://techblog.woowahan.com/26492/",
             "similarity": 0.8823,
             "roles": [
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "NACL과 DynamoDB 상태 정합성을 보장하기 위해 readback 검증, 예외 흐름 격리, 반환값 누적 방식 수정, 재시도 및 명시적 실패 보고, Lambda reserved concurrency 조정을 통해 멀티 계정 fan-out 자동화에서 발생하는 race condition과 부분 실패 은폐 문제를 해결한 사례."
+            "engineering_focus": "NACL과 DynamoDB 상태 정합성을 보장하기 위해 readback 검증, 예외 흐름 격리, 반환값 누적 방식 수정, 재시도 및 명시적 실패 보고, Lambda reserved concurrency 조정을 통해 멀티 계정 fan-out 자동화에서 발생하는 race condition과 부분 실패 은폐 문제를 해결한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "292f4dd937129094",
@@ -5229,12 +5478,10 @@
             "url": "https://techblog.woowahan.com/26832/",
             "similarity": 0.8762,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Temporal의 핵심 추상화(Workflow/Activity/Signal)를 Kotlin coroutine과 MongoDB 문서 기반 체크포인트·replay 모델로 경량 재구현해, 배치 잡의 피크타임 부하 집중 문제를 인스턴스별 개별 재개 방식으로 전환한 자체 durable workflow 라이브러리 설계."
+            "engineering_focus": "Temporal의 핵심 추상화(Workflow/Activity/Signal)를 Kotlin coroutine과 MongoDB 문서 기반 체크포인트·replay 모델로 경량 재구현해, 배치 잡의 피크타임 부하 집중 문제를 인스턴스별 개별 재개 방식으로 전환한 자체 durable workflow 라이브러리 설계.",
+            "title_only_roles": []
           }
         ],
         "id": "baemin-03",
@@ -5321,6 +5568,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "워크플로·아키텍처 규칙 자동화 도구",
+          "data-ai": "AI 코딩 도구 기반 테스트 자동화"
         }
       },
       {
@@ -5337,9 +5588,7 @@
         "article_count": 5,
         "roles": [
           "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 3,
@@ -5355,10 +5604,12 @@
             "url": "https://techblog.woowahan.com/24434/",
             "similarity": 0.9069,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "Node2Vec 그래프 임베딩과 causal-masked Transformer를 결합한 2-stage 파이프라인으로 장바구니 추천의 대체재 편향과 시퀀스 맥락 부재 문제를 해결하고, Category-Category 엣지와 Bayesian Smoothing으로 롱테일·Cold Start 데이터 희소성을 완화한 추천 모델 고도화."
+            "engineering_focus": "Node2Vec 그래프 임베딩과 causal-masked Transformer를 결합한 2-stage 파이프라인으로 장바구니 추천의 대체재 편향과 시퀀스 맥락 부재 문제를 해결하고, Category-Category 엣지와 Bayesian Smoothing으로 롱테일·Cold Start 데이터 희소성을 완화한 추천 모델 고도화.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "9acd24079499f3ca",
@@ -5367,11 +5618,12 @@
             "url": "https://techblog.woowahan.com/23836/",
             "similarity": 0.8893,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "규칙 기반 형태소 분석 접근(Khaiii)의 한계를 확인한 뒤 Vector DB 없이 시스템 프롬프트에 텍스트화된 가이드를 직접 검색 증강하는 경량 RAG와 컨텍스트 엔지니어링으로 UX라이팅 검수 자동화 도구를 구축한 사례."
+            "engineering_focus": "규칙 기반 형태소 분석 접근(Khaiii)의 한계를 확인한 뒤 Vector DB 없이 시스템 프롬프트에 텍스트화된 가이드를 직접 검색 증강하는 경량 RAG와 컨텍스트 엔지니어링으로 UX라이팅 검수 자동화 도구를 구축한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "a40265b56b70f1d5",
@@ -5382,7 +5634,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "LLM-as-a-Judge로 리뷰의 정성적 진정성을 수치화한 뒤 지식 증류로 경량 ELECTRA 모델에 전이시켜 실시간 서비스에 반영하고, 카테고리 편향을 개인화 모델과의 리랭킹으로 보정한 리뷰 기반 추천 고도화."
+            "engineering_focus": "LLM-as-a-Judge로 리뷰의 정성적 진정성을 수치화한 뒤 지식 증류로 경량 ELECTRA 모델에 전이시켜 실시간 서비스에 반영하고, 카테고리 편향을 개인화 모델과의 리랭킹으로 보정한 리뷰 기반 추천 고도화.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "df297d0c769d15f4",
@@ -5391,10 +5646,10 @@
             "url": "https://techblog.woowahan.com/24488/",
             "similarity": 0.8774,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "모든 시스템 지표 대신 예측 가능한 패턴을 가진 소수의 서비스 지표를 중앙값 기반 예측과 실적 비교로 모니터링하고, 임계 도달 횟수로 오탐을 제어하며 경보 후 대응 프로세스까지 자동화한 이상 탐지 시스템."
+            "engineering_focus": "모든 시스템 지표 대신 예측 가능한 패턴을 가진 소수의 서비스 지표를 중앙값 기반 예측과 실적 비교로 모니터링하고, 임계 도달 횟수로 오탐을 제어하며 경보 후 대응 프로세스까지 자동화한 이상 탐지 시스템.",
+            "title_only_roles": []
           },
           {
             "article_id": "97fa5cda82cd9ac1",
@@ -5403,10 +5658,12 @@
             "url": "https://techblog.woowahan.com/26379/",
             "similarity": 0.8665,
             "roles": [
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "단일 기능(최소주문금액바)에 대해 4차례의 A/B 테스트를 반복하며 메인 지표와 보조 지표(평균주문금액, 세그먼트별 클릭·이탈률)를 함께 분석해 가설을 정제하고, 노출 조건 설계의 결함이 실험 결과 해석에 미치는 영향을 추적한 실험 설계 및 분석 방법론."
+            "engineering_focus": "단일 기능(최소주문금액바)에 대해 4차례의 A/B 테스트를 반복하며 메인 지표와 보조 지표(평균주문금액, 세그먼트별 클릭·이탈률)를 함께 분석해 가설을 정제하고, 노출 조건 설계의 결함이 실험 결과 해석에 미치는 영향을 추적한 실험 설계 및 분석 방법론.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "id": "baemin-04",
@@ -5549,6 +5806,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "지표 기반 이상 탐지 모니터링 시스템",
+          "data-ai": "추천 모델과 실험 기반 프로덕트 개선"
         }
       },
       {
@@ -5567,9 +5828,7 @@
         "article_count": 9,
         "roles": [
           "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 9,
@@ -5585,10 +5844,10 @@
             "url": "https://techblog.woowahan.com/27268/",
             "similarity": 0.8944,
             "roles": [
-              "backend",
-              "frontend"
+              "backend"
             ],
-            "engineering_focus": "수천 명 동시 접속 환경에서 WebSocket 대신 REST 결과 제출과 Redis Pub/Sub + SSE로 여러 Kubernetes Pod 간 게임 상태를 동기화하고, 부하 테스트로 Redis 단일 장애점을 사전에 발견해 이중화한 실시간 이벤트 시스템 구축."
+            "engineering_focus": "수천 명 동시 접속 환경에서 WebSocket 대신 REST 결과 제출과 Redis Pub/Sub + SSE로 여러 Kubernetes Pod 간 게임 상태를 동기화하고, 부하 테스트로 Redis 단일 장애점을 사전에 발견해 이중화한 실시간 이벤트 시스템 구축.",
+            "title_only_roles": []
           },
           {
             "article_id": "8d9c863490978f38",
@@ -5597,11 +5856,10 @@
             "url": "https://techblog.woowahan.com/22855/",
             "similarity": 0.8936,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "CUR·CMDB·비즈니스 지표를 통합한 자체 FinOps 데이터 플랫폼을 구축해 단위경제 기반 KPI(트래픽당 처리 비용 등)로 비용 최적화를 측정하고, 탄력성 지표와 Custom Cost 배분 로직으로 RI/SP 할인 귀속 문제와 사용량 최적화 판단 기준을 해결한 클라우드 비용관리 체계."
+            "engineering_focus": "CUR·CMDB·비즈니스 지표를 통합한 자체 FinOps 데이터 플랫폼을 구축해 단위경제 기반 KPI(트래픽당 처리 비용 등)로 비용 최적화를 측정하고, 탄력성 지표와 Custom Cost 배분 로직으로 RI/SP 할인 귀속 문제와 사용량 최적화 판단 기준을 해결한 클라우드 비용관리 체계.",
+            "title_only_roles": []
           },
           {
             "article_id": "b5af9f1b5a1fb82d",
@@ -5610,12 +5868,12 @@
             "url": "https://techblog.woowahan.com/23199/",
             "similarity": 0.8875,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "MQTT의 방화벽 차단·Webview 미지원 문제를 SSE로 대체하면서 Kafka 브로커로 메시지 순서·유실 방지를 확보하고, Last-Event-ID 재전송과 CommitEvent 수신 확인으로 정확히 한 번 전달을 보장하며 코루틴 채널 backpressure와 재배포 시 Thundering herd를 해결한 실시간 알림 아키텍처 전환."
+            "engineering_focus": "MQTT의 방화벽 차단·Webview 미지원 문제를 SSE로 대체하면서 Kafka 브로커로 메시지 순서·유실 방지를 확보하고, Last-Event-ID 재전송과 CommitEvent 수신 확인으로 정확히 한 번 전달을 보장하며 코루틴 채널 backpressure와 재배포 시 Thundering herd를 해결한 실시간 알림 아키텍처 전환.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "d05f0d535ea21593",
@@ -5624,11 +5882,12 @@
             "url": "https://techblog.woowahan.com/23625/",
             "similarity": 0.8816,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "장시간 비동기 작업에서 Kafka의 poll 타임아웃으로 인한 중복 처리 문제를, RDB 상태 컬럼과 Heartbeat 갱신·Fallback 스케줄러(ShedLock)로 대체해 Graceful Shutdown 없이도 작업 유실과 중복을 방지하는 Task Queue 아키텍처로 재설계한 사례."
+            "engineering_focus": "장시간 비동기 작업에서 Kafka의 poll 타임아웃으로 인한 중복 처리 문제를, RDB 상태 컬럼과 Heartbeat 갱신·Fallback 스케줄러(ShedLock)로 대체해 Graceful Shutdown 없이도 작업 유실과 중복을 방지하는 Task Queue 아키텍처로 재설계한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "49a00bb9ceed0ef7",
@@ -5637,11 +5896,12 @@
             "url": "https://techblog.woowahan.com/26507/",
             "similarity": 0.8705,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "다중 서버 호출 구조를 BFF로 통합(1지면 1API)한 뒤 발생한 응답 비대화·지연 하향평준화 문제를 SSE 스트리밍(fetch+ReadableStream, React Query 캐시 구독)으로 해결하고, nginx proxy_buffering이 SSE 지연에 미치는 실제 영향을 실험으로 검증한 BFF 통신 구조 재설계."
+            "engineering_focus": "다중 서버 호출 구조를 BFF로 통합(1지면 1API)한 뒤 발생한 응답 비대화·지연 하향평준화 문제를 SSE 스트리밍(fetch+ReadableStream, React Query 캐시 구독)으로 해결하고, nginx proxy_buffering이 SSE 지연에 미치는 실제 영향을 실험으로 검증한 BFF 통신 구조 재설계.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "d465743a504e7ddf",
@@ -5650,10 +5910,10 @@
             "url": "https://techblog.woowahan.com/25189/",
             "similarity": 0.8704,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "약 70건의 장애 사례 분석으로 초동 조치(롤백 vs 핫픽스)가 복구 시간에 미치는 영향을 정량화하고, 이를 조직 전체가 공통 기준으로 관찰할 수 있도록 7단계 장애 라이프사이클과 MTTFA/MTTEA 등 세분화된 시간 기반 메트릭 체계로 구조화한 장애 대응 프로세스 설계."
+            "engineering_focus": "약 70건의 장애 사례 분석으로 초동 조치(롤백 vs 핫픽스)가 복구 시간에 미치는 영향을 정량화하고, 이를 조직 전체가 공통 기준으로 관찰할 수 있도록 7단계 장애 라이프사이클과 MTTFA/MTTEA 등 세분화된 시간 기반 메트릭 체계로 구조화한 장애 대응 프로세스 설계.",
+            "title_only_roles": []
           },
           {
             "article_id": "605382df5bf1557a",
@@ -5662,11 +5922,12 @@
             "url": "https://techblog.woowahan.com/24405/",
             "similarity": 0.8703,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "상태를 가진 로그 파이프라인 컴포넌트(Fluentd, Loki Ingester)에서 기본 HPA의 평균 기반 스케일링이 갖는 한계(불균일한 Pod 리소스, OOM 직후 평균 왜곡)를 KEDA의 Prometheus 커스텀 메트릭과 HPA behavior 정책으로 보완해 오버프로비저닝 없이 실시간 오토스케일링을 구현한 사례."
+            "engineering_focus": "상태를 가진 로그 파이프라인 컴포넌트(Fluentd, Loki Ingester)에서 기본 HPA의 평균 기반 스케일링이 갖는 한계(불균일한 Pod 리소스, OOM 직후 평균 왜곡)를 KEDA의 Prometheus 커스텀 메트릭과 HPA behavior 정책으로 보완해 오버프로비저닝 없이 실시간 오토스케일링을 구현한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "ab8a559d149be065",
@@ -5675,10 +5936,12 @@
             "url": "https://techblog.woowahan.com/23121/",
             "similarity": 0.8679,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Redis 커넥션 풀의 LIFO 반환 전략과 ElastiCache의 idle timeout(100초)이 상호작용해 유휴 커넥션이 주기적으로 재연결되는 현상을 규명하고, Commons Pool2의 minEvictableIdleDuration/timeBetweenEvictionRuns 설정으로 유휴 커넥션을 능동 제거해 해결한 Lettuce 커넥션 관리 트러블슈팅."
+            "engineering_focus": "Redis 커넥션 풀의 LIFO 반환 전략과 ElastiCache의 idle timeout(100초)이 상호작용해 유휴 커넥션이 주기적으로 재연결되는 현상을 규명하고, Commons Pool2의 minEvictableIdleDuration/timeBetweenEvictionRuns 설정으로 유휴 커넥션을 능동 제거해 해결한 Lettuce 커넥션 관리 트러블슈팅.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "f45f4225b02174fa",
@@ -5687,10 +5950,12 @@
             "url": "https://techblog.woowahan.com/23138/",
             "similarity": 0.8674,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Spring @CacheEvict(allEntries=true)가 내부적으로 O(N) KEYS 명령을 기본 전략으로 사용해 Redis 이벤트 루프를 블로킹하는 구조를 소스 코드 추적으로 규명하고, BatchStrategy를 Scan으로 교체하거나 인프라 단에서 KEYS를 차단하는 대응 방안을 실측으로 검증한 캐시 무효화 트러블슈팅."
+            "engineering_focus": "Spring @CacheEvict(allEntries=true)가 내부적으로 O(N) KEYS 명령을 기본 전략으로 사용해 Redis 이벤트 루프를 블로킹하는 구조를 소스 코드 추적으로 규명하고, BatchStrategy를 Scan으로 교체하거나 인프라 단에서 KEYS를 차단하는 대응 방안을 실측으로 검증한 캐시 무효화 트러블슈팅.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "id": "baemin-05",
@@ -5825,6 +6090,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "실시간 통신·캐시·장애 대응 인프라",
+          "data-ai": "클라우드 비용 분석 데이터 플랫폼"
         }
       }
     ],
