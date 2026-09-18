@@ -1,0 +1,146 @@
+{
+  "company": {
+    "slug": "lg-ai-research",
+    "name": "LG AI연구원"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-lg-ai-research-01",
+      "label": "파운데이션 모델 및 멀티모달 AI 개발",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-fd2d00a4481851e1",
+        "ev-269d1766747d991c"
+      ]
+    },
+    {
+      "id": "dom-lg-ai-research-03",
+      "label": "Agentic AI 기반 산업 자동화 시스템",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-d9e90089a591356e",
+        "ev-aa1cedacf540772a"
+      ]
+    },
+    {
+      "id": "dom-lg-ai-research-04",
+      "label": "LLM 알고리즘 및 서빙 인프라 연구",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-2780c8e7b47d60f7",
+        "ev-74edea99cbcc4d77"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-vlm",
+        "title": "불확실성·라벨 노이즈 우선순위로 검수하는 VLM 라벨링 검수 대시보드",
+        "body": "산업 비전 검사 파이프라인은 MC Dropout 기반 불확실성 분해로 모호한 샘플을 고르고, VLM이 붙인 라벨 중 임베딩 유사도가 튀는 노이즈 라벨을 걸러냅니다. 이 두 신호를 사람이 직접 검수할 수 있는 웹 대시보드로 만들어, 불확실성 점수와 노이즈 의심도가 높은 샘플을 우선순위 큐에 올리고, 이미지·VLM 라벨·불확실성 수치를 한 화면에서 비교해 승인/수정할 수 있게 합니다.",
+        "steps": [
+          "불확실성 점수와 노이즈 의심도를 기준으로 검수 대상 샘플을 정렬한 우선순위 큐 화면 만들기",
+          "이미지, VLM이 붙인 라벨, 불확실성 분해 수치를 한 카드에서 비교할 수 있는 검수 UI 구현하기",
+          "사람이 승인/수정한 결과를 재학습 대기열 상태로 표시하는 상태 전환 화면 추가하기"
+        ],
+        "domainId": "dom-lg-ai-research-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-d9e90089a591356e"
+        ]
+      },
+      {
+        "id": "sg-rag-text-to-sql",
+        "title": "오류 진단부터 RAG 교정까지 단계별로 보여주는 Text-to-SQL 자가교정 뷰어",
+        "body": "ReSQL은 SQL 실행 오류가 나면 모델이 스스로 원인을 진단하고, 과거 유사 오류 사례를 RAG로 검색해 교정합니다. 이 흐름을 프론트엔드에서 단계별로 시각화하는 뷰어를 만들어, SQL을 실행했을 때의 오류, 모델의 자가진단 텍스트, RAG로 검색된 유사 오류 사례, 최종 교정된 쿼리를 한 화면에 순서대로 보여줍니다.",
+        "steps": [
+          "SQL 실행 결과와 오류 메시지를 보여주는 실행 패널 만들기",
+          "오류 발생 시 모델의 자가진단·교정 설명을 별도 패널에 표시하는 화면 구현하기",
+          "RAG로 검색된 유사 과거 오류 사례를 나란히 비교하는 카드 목록 UI 만들기"
+        ],
+        "domainId": "dom-lg-ai-research-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-2780c8e7b47d60f7"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-text-to-sql",
+        "from": "Text-to-SQL 모델이 틀린 쿼리를 내면 그냥 다시 물어보기만 했다면",
+        "to": "실패 사례를 오답노트 데이터셋으로 누적하고 진단 과정을 검토할 수 있는 뷰어로 확장해보기",
+        "body": "ReSQL은 SPIDER·BIRD 벤치마크에서 7~9B급 모델이 GPT-4 수준을 넘어서는 성능을 달성하며 오류 추론 자체를 학습 데이터로 축적합니다. 단순 재시도만 하던 데모에서, 실패한 쿼리와 오류 메시지, 정답 쿼리를 오답노트로 누적하고 각 항목의 자가진단 설명을 검토할 수 있는 뷰어로 확장해봅니다.",
+        "steps": [
+          "실패한 SQL 쿼리와 오류 메시지, 정답 쿼리를 누적 저장하는 오답노트 테이블 화면 만들기",
+          "각 오답 항목마다 모델이 생성한 자가진단 설명을 펼쳐볼 수 있는 상세 뷰 구현하기",
+          "오답노트 항목 수와 오류 유형 분포를 요약해 보여주는 통계 패널 추가하기"
+        ],
+        "domainId": "dom-lg-ai-research-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-2780c8e7b47d60f7"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-fd2d00a4481851e1",
+      "title": "현장 데이터의 가치를 재발견하다, ‘EXAONE Tabular’ 공개",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=696"
+    },
+    {
+      "id": "ev-269d1766747d991c",
+      "title": "[AACR 2026] LG AI연구원-VUMC의 spatial biology와 AI 연구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=644"
+    },
+    {
+      "id": "ev-d9e90089a591356e",
+      "title": "라벨링부터 배포까지: VLM과 Agentic AI 기반 자율 비전 검사",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=688"
+    },
+    {
+      "id": "ev-aa1cedacf540772a",
+      "title": "[AAAI 2026] Agentic AI를 도입하는 조직을 위한 설계 가이드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=636"
+    },
+    {
+      "id": "ev-2780c8e7b47d60f7",
+      "title": "[ACL 2026] ReSQL: RAG 기반 오류 추론을 통한 자가 개선형 Text-to-SQL 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=675"
+    },
+    {
+      "id": "ev-74edea99cbcc4d77",
+      "title": "[CVPR 2026] Mixture-Of-Experts 구조 내에서 진정한 의미의 Expert를 만드는 Upcycling 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=658"
+    }
+  ]
+}
