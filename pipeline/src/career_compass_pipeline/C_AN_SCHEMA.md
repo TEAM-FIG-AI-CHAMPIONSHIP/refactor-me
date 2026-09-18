@@ -49,7 +49,7 @@
 | `body` | ✅ | 화면 `NewSuggestion.body` 그대로 |
 | `steps` | ✅ | 문자열 배열. 최소 1개. 화면 `steps[]` 그대로 |
 | `domainId` | ✅ | **입력 팩 Area의 `id`** (예: `"socar-01"`). `dom-` 접두사는 붙이지 마세요 — 변환기가 붙입니다 |
-| `coversItemIds` | ✅ | 이 제안을 **시작하려면 있어야 하는** `data/experience.json` item id 배열. 프롬프트 DATA의 `experience_items`(그 직무에서 고를 수 있는 항목)에서만 고르고, **요구하는 것을 빠짐없이 2~3개** 적습니다 — 화면이 모자란 개수로 제안을 세 칸에 나누기 때문입니다(#140, #163). 무효 id는 변환기가 지우고, 0개가 돼도 제안은 안 드롭합니다 |
+| `coversItemIds` | ✅ | 이 제안을 **시작하려면 있어야 하는** `data/experience.json` item id 배열. 프롬프트 DATA의 `experience_items`(그 직무에서 고를 수 있는 항목)에서만 고르고, **요구하는 것을 빠짐없이 2~3개** 적습니다 (심화의 `fromItemIds`는 1~2개) — 화면이 모자란 개수로 제안을 세 칸에 나누기 때문입니다(#140, #163). 무효 id는 변환기가 지우고, 0개가 돼도 제안은 안 드롭합니다 |
 | `evidence` | ✅ | `{article_id, quote}` 배열. `article_id`는 입력 팩 해당 Area `evidence[].article_id` 중 하나. `quote`는 그 article의 `engineering_focus`(또는 원문)에 실제로 있는 구절 |
 
 ## DeepenSuggestionDraft
@@ -79,7 +79,7 @@
 | `body` | ✅ | |
 | `steps` | ✅ | |
 | `domainId` | ✅ | NewSuggestionDraft와 동일 규칙 |
-| `fromItemIds` | ✅ | `data/experience.json` item id 배열. `coversItemIds`와 동일 규칙입니다 — `from`이 "…만들었다면"이므로 그 전제에 해당하는 항목을 적습니다 |
+| `fromItemIds` | ✅ | `data/experience.json` item id 배열. `coversItemIds`와 같은 규칙이되 **1~2개**입니다 — `from`이 "…만들었다면"으로 보통 결과물 하나를 가리켜서, 전제를 늘리면 `from` 문장과 어긋납니다 |
 | `evidence` | ✅ | NewSuggestionDraft와 동일 |
 
 ## 변환기가 대신 처리하는 것 (생성기가 신경 쓰지 않아도 됨)
