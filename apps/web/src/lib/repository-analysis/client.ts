@@ -41,7 +41,7 @@ const MAX_INPUT_TOKENS = 60_000;
 export type { AnalysisUsage };
 
 export type AnalysisCallResult =
-  | { ok: true; raw: unknown[]; usage: AnalysisUsage }
+  | { ok: true; raw: unknown; usage: AnalysisUsage }
   | { ok: false; reason: RepositoryAnalysisFailure; usage?: AnalysisUsage };
 
 export type AnalysisCallInput = {
@@ -125,19 +125,47 @@ export async function countInputTokens(
   }
 }
 
-/** 모델이 JSON 이 아닌 것을 섞어 보낼 때를 대비해 배열만 끄집어냅니다. */
-function parseCandidateArray(text: string): unknown[] | null {
+/**
+ * 모델이 JSON 밖에 설명을 덧붙여도 **객체 하나**만 끄집어냅니다.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 여기서 돌려주는 모양이 그대로 `reviewCandidates()` 로 들어갑니다. 그래서
+ * 프롬프트가 내라고 한 모양과 **글자 하나까지 같아야** 합니다.
+ *
+ * 프롬프트(`buildSystemPrompt`)는 `{ "candidates": [...] }` 를 내라고 하고,
+ * 검증기는 `raw.candidates` 를 읽습니다. 전에는 여기서 첫 `[` 부터 마지막
+ * `]` 까지를 잘라 **안쪽 배열만** 돌려줬는데, 그러면 검증기가 받는 것이
+ * 객체가 아니라 배열이라 `isRecord()` 에서 걸려 **후보가 전부 버려집니다.**
+ * 모델이 완벽하게 답해도 라우트가 `invalid_llm_response` 를 냈습니다.
+ *
+ * 두 조각은 각각 맞았고 이어붙인 적이 없어서 났던 일입니다 — 실제 호출을
+ * 한 번도 못 해 봐서 드러나지 않았습니다. 이음매를 테스트로 못 박았습니다
+ * (`analysis.test.ts` 의 "client → candidates 이음매").
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+export function parseCandidatePayload(
+  text: string,
+): Record<string, unknown> | null {
   const trimmed = text.trim();
-  const start = trimmed.indexOf("[");
-  const end = trimmed.lastIndexOf("]");
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
   if (start === -1 || end === -1 || end < start) return null;
 
   try {
     const parsed: unknown = JSON.parse(trimmed.slice(start, end + 1));
-    return Array.isArray(parsed) ? parsed : null;
+    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
   } catch {
     return null;
   }
+}
+
+/** 모델이 준 것 중 후보 목록의 길이. "뭔가 주긴 했는가" 를 가릅니다. */
+export function candidateCount(raw: unknown): number {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return 0;
+  const list = (raw as Record<string, unknown>).candidates;
+  return Array.isArray(list) ? list.length : 0;
 }
 
 export async function callAnalysis(
@@ -208,7 +236,7 @@ export async function callAnalysis(
     .map((block) => block.text)
     .join("");
 
-  const raw = parseCandidateArray(text);
+  const raw = parseCandidatePayload(text);
   if (raw === null) return { ok: false, reason: "invalid_llm_response", usage };
 
   return { ok: true, raw, usage };

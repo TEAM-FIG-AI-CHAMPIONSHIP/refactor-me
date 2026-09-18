@@ -6,6 +6,7 @@ import { getExperienceCatalog } from "@/lib/data";
 import { selectableExperienceIds } from "@/lib/experience-prompt";
 import {
   callAnalysis,
+  candidateCount,
   countInputTokens,
   buildRequest,
 } from "@/lib/repository-analysis/client";
@@ -180,7 +181,7 @@ export async function POST(request: Request): Promise<Response> {
   /* 전부 버려졌다면 "후보 없음" 이 아니라 판정이 실패한 것입니다. 화면이
      "이 저장소에서는 찾지 못했어요" 와 "다시 해 보세요" 를 갈라 말해야
      해서, 모델이 뭔가 주긴 했는데 전부 버려진 경우를 따로 냅니다. */
-  if (review.candidates.length === 0 && Array.isArray(call.raw) && call.raw.length > 0) {
+  if (review.candidates.length === 0 && candidateCount(call.raw) > 0) {
     return fail("invalid_llm_response", 502, call.usage);
   }
 

@@ -5,6 +5,7 @@ import type { PreparedEvidenceFile } from "@/lib/repository-evidence";
 import { selectableExperienceIds } from "@/lib/experience-prompt";
 import { buildSystemPrompt, buildEvidenceMessage, defuseFences } from "./prompt";
 import { reviewCandidates } from "./candidates";
+import { candidateCount, parseCandidatePayload } from "./client";
 
 const catalog = JSON.parse(
   readFileSync(
@@ -76,6 +77,81 @@ describe("프롬프트", () => {
     ]);
     expect(outlined).not.toContain("1\tline 1");
     expect(outlined).toContain("개요(줄 번호 없음)");
+  });
+});
+
+/**
+ * ── client → candidates 이음매 ──────────────────────────────────────────
+ *
+ * 두 조각을 따로 재면 둘 다 통과하는데 이어 붙이면 안 도는 일이 실제로
+ * 있었습니다. `client` 가 안쪽 배열만 꺼내 넘겨서, 모델이 완벽하게 답해도
+ * 검증기가 `isRecord()` 에서 걸러 후보가 전량 폐기됐습니다. 실제 호출을
+ * 한 번도 못 해 봐서 아무도 몰랐습니다.
+ *
+ * 그래서 여기서는 **프롬프트가 내라고 한 문자열에서 출발해** 검증까지
+ * 한 번에 통과시킵니다. 모양 계약이 어긋나면 이 자가 먼저 깨집니다.
+ */
+describe("client → candidates 이음매", () => {
+  /* 프롬프트가 지시한 출력 형태 그대로. 여기를 바꾸면 프롬프트도 바꿔야 합니다. */
+  const modelText = JSON.stringify({
+    candidates: [
+      {
+        experienceId: "http-contract",
+        statement: "HTTP 엔드포인트를 설계해 봤다",
+        evidenceLevel: "strong_signal",
+        evidence: [
+          { path: "src/order/service.ts", startLine: 1, endLine: 10, summary: "라우팅" },
+        ],
+        confirmationQuestion: "이 부분을 직접 만드셨나요?",
+      },
+    ],
+  });
+
+  const through = (text: string) => {
+    const raw = parseCandidatePayload(text);
+    return {
+      raw,
+      review: reviewCandidates(raw, {
+        repositoryUrl: REPO.url,
+        commitSha: REPO.commitSha,
+        files,
+        selectableIds,
+      }),
+    };
+  };
+
+  it("모델이 계약대로 답하면 후보가 살아서 나온다", () => {
+    const { review } = through(modelText);
+    expect(review.candidates).toHaveLength(1);
+    expect(review.candidates[0].experienceId).toBe("http-contract");
+  });
+
+  it("JSON 앞뒤에 설명을 붙여도 객체를 찾아낸다", () => {
+    const { review } = through(`분석했습니다.\n\n${modelText}\n\n도움이 되었길 바랍니다.`);
+    expect(review.candidates).toHaveLength(1);
+  });
+
+  it("껍데기를 벗겨 배열만 넘기면 전량 폐기된다 — 예전 버그의 모양", () => {
+    const inner = JSON.parse(modelText).candidates;
+    const review = reviewCandidates(inner, {
+      repositoryUrl: REPO.url,
+      commitSha: REPO.commitSha,
+      files,
+      selectableIds,
+    });
+    expect(review.candidates).toHaveLength(0);
+  });
+
+  it("candidateCount 가 '뭔가 주긴 했는가' 를 가른다", () => {
+    /* 라우트가 "후보 없음" 과 "전부 걸렀음" 을 가르는 데 쓰는 값입니다. */
+    expect(candidateCount(parseCandidatePayload(modelText))).toBe(1);
+    expect(candidateCount(parseCandidatePayload('{"candidates":[]}'))).toBe(0);
+    expect(candidateCount(null)).toBe(0);
+    expect(candidateCount([{ experienceId: "x" }])).toBe(0);
+  });
+
+  it("JSON 이 아예 없으면 null 을 돌려준다", () => {
+    expect(parseCandidatePayload("죄송하지만 답할 수 없습니다.")).toBeNull();
   });
 });
 
