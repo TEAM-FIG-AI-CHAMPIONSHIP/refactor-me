@@ -1,0 +1,901 @@
+{
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "sourcePullRequests": [
+    96,
+    100
+  ],
+  "threshold": 4,
+  "pairCount": 112,
+  "companies": [
+    {
+      "slug": "oliveyoung",
+      "name": "CJ올리브영",
+      "mark": "올",
+      "logoSrc": "/companies/oliveyoung.png",
+      "evidenceCount": 32,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 18
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 4
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 6
+        }
+      ]
+    },
+    {
+      "slug": "gs-retail",
+      "name": "GS리테일",
+      "mark": "GS",
+      "logoSrc": "/companies/gs-retail.png",
+      "evidenceCount": 10,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 8
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 4
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 4
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 10
+        }
+      ]
+    },
+    {
+      "slug": "kt-cloud",
+      "name": "kt cloud",
+      "mark": "kt",
+      "logoSrc": "/companies/kt-cloud.png",
+      "evidenceCount": 113,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 107
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 33
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 7
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 106
+        }
+      ]
+    },
+    {
+      "slug": "lg-ai-research",
+      "name": "LG AI연구원",
+      "mark": "LG",
+      "logoSrc": "/companies/lg-ai-research.png",
+      "evidenceCount": 16,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 5
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 16
+        }
+      ]
+    },
+    {
+      "slug": "nhn-cloud",
+      "name": "NHN Cloud",
+      "mark": "N",
+      "logoSrc": "/companies/nhn-cloud.png",
+      "evidenceCount": 72,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 19
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 9
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 16
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 11
+        }
+      ]
+    },
+    {
+      "slug": "sk-planet",
+      "name": "SK플래닛",
+      "mark": "SK",
+      "logoSrc": "/companies/sk-planet.png",
+      "evidenceCount": 13,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 7
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 11
+        }
+      ]
+    },
+    {
+      "slug": "gabia",
+      "name": "가비아",
+      "mark": "가",
+      "logoSrc": "/companies/gabia.png",
+      "evidenceCount": 15,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 14
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 4
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 13
+        }
+      ]
+    },
+    {
+      "slug": "naver",
+      "name": "네이버",
+      "mark": "네",
+      "logoSrc": "/companies/naver.png",
+      "evidenceCount": 36,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 23
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 14
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 25
+        }
+      ]
+    },
+    {
+      "slug": "nextree",
+      "name": "넥스트리",
+      "mark": "넥",
+      "logoSrc": "/companies/nextree.png",
+      "evidenceCount": 129,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 102
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 70
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 16
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 102
+        }
+      ]
+    },
+    {
+      "slug": "nds",
+      "name": "농심데이터시스템(NDS)",
+      "mark": "N",
+      "logoSrc": "/companies/nds.svg",
+      "evidenceCount": 14,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 11
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 4
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 9
+        }
+      ]
+    },
+    {
+      "slug": "daangn",
+      "name": "당근마켓 / 당근",
+      "mark": "당",
+      "logoSrc": "/companies/daangn.png",
+      "evidenceCount": 14,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 12
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 10
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 12
+        }
+      ]
+    },
+    {
+      "slug": "line-plus",
+      "name": "라인플러스",
+      "mark": "라",
+      "logoSrc": "/companies/line-plus.png",
+      "evidenceCount": 70,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 27
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 19
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 19
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 29
+        }
+      ]
+    },
+    {
+      "slug": "rapportlabs",
+      "name": "라포랩스 / 퀸",
+      "mark": "라",
+      "logoSrc": "/companies/rapportlabs.png",
+      "evidenceCount": 8,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 5
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 5
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 6
+        }
+      ]
+    },
+    {
+      "slug": "myrealtrip",
+      "name": "마이리얼트립",
+      "mark": "마",
+      "logoSrc": "/companies/myrealtrip.png",
+      "evidenceCount": 36,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 27
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 11
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 9
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 35
+        }
+      ]
+    },
+    {
+      "slug": "megazone",
+      "name": "메가존클라우드",
+      "mark": "메",
+      "logoSrc": "/companies/megazone.png",
+      "evidenceCount": 19,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 15
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 10
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 16
+        }
+      ]
+    },
+    {
+      "slug": "buzzvil",
+      "name": "버즈빌",
+      "mark": "버",
+      "logoSrc": "/companies/buzzvil.png",
+      "evidenceCount": 11,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 9
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 8
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 11
+        }
+      ]
+    },
+    {
+      "slug": "toss",
+      "name": "비바리퍼블리카 / 토스",
+      "mark": "토",
+      "logoSrc": "/companies/toss.png",
+      "evidenceCount": 49,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 40
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 29
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 10
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 41
+        }
+      ]
+    },
+    {
+      "slug": "samsung",
+      "name": "삼성",
+      "mark": "삼",
+      "logoSrc": "/companies/samsung.png",
+      "evidenceCount": 18,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 12
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 4
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 18
+        }
+      ]
+    },
+    {
+      "slug": "samsung-semiconductor",
+      "name": "삼성반도체",
+      "mark": "반",
+      "logoSrc": "/companies/samsung-semiconductor.png",
+      "evidenceCount": 36,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 24
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 13
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 30
+        }
+      ]
+    },
+    {
+      "slug": "socar",
+      "name": "쏘카",
+      "mark": "쏘",
+      "logoSrc": "/companies/socar.png",
+      "evidenceCount": 9,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 9
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 5
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 6
+        }
+      ]
+    },
+    {
+      "slug": "imweb",
+      "name": "아임웹",
+      "mark": "아",
+      "logoSrc": "/companies/imweb.png",
+      "evidenceCount": 20,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 20
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 10
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 19
+        }
+      ]
+    },
+    {
+      "slug": "ahnlab-cloudmate",
+      "name": "안랩클라우드메이트",
+      "mark": "안",
+      "logoSrc": "/companies/ahnlab-cloudmate.png",
+      "evidenceCount": 8,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 8
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 8
+        }
+      ]
+    },
+    {
+      "slug": "afinit",
+      "name": "어피닛",
+      "mark": "어",
+      "logoSrc": "/companies/afinit.png",
+      "evidenceCount": 26,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 16
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 11
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 25
+        }
+      ]
+    },
+    {
+      "slug": "upstage",
+      "name": "업스테이지",
+      "mark": "업",
+      "logoSrc": "/companies/upstage.png",
+      "evidenceCount": 12,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 12
+        }
+      ]
+    },
+    {
+      "slug": "yeogieotdae",
+      "name": "여기어때",
+      "mark": "여",
+      "logoSrc": "/companies/yeogieotdae.png",
+      "evidenceCount": 43,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 14
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 17
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 4
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 13
+        }
+      ]
+    },
+    {
+      "slug": "baemin",
+      "name": "우아한형제들 / 배달의민족",
+      "mark": "배",
+      "logoSrc": "/companies/baemin.png",
+      "evidenceCount": 36,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 28
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 24
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 8
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 32
+        }
+      ]
+    },
+    {
+      "slug": "inflab",
+      "name": "인프랩 / 인프런",
+      "mark": "인",
+      "logoSrc": "/companies/inflab.png",
+      "evidenceCount": 11,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 11
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 8
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 8
+        }
+      ]
+    },
+    {
+      "slug": "channel",
+      "name": "채널코퍼레이션 / 채널톡",
+      "mark": "채",
+      "logoSrc": "/companies/channel.png",
+      "evidenceCount": 46,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 28
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 29
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 7
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 40
+        }
+      ]
+    },
+    {
+      "slug": "kakao",
+      "name": "카카오",
+      "mark": "카",
+      "logoSrc": "/companies/kakao.png",
+      "evidenceCount": 46,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 30
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 14
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 9
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 45
+        }
+      ]
+    },
+    {
+      "slug": "kakao-cloud",
+      "name": "카카오엔터프라이즈 / 카카오클라우드",
+      "mark": "K",
+      "logoSrc": "/companies/kakao-cloud.png",
+      "evidenceCount": 19,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 19
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 19
+        }
+      ]
+    },
+    {
+      "slug": "kurly",
+      "name": "컬리",
+      "mark": "컬",
+      "logoSrc": "/companies/kurly.png",
+      "evidenceCount": 15,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 10
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 6
+        }
+      ]
+    },
+    {
+      "slug": "com2us",
+      "name": "컴투스",
+      "mark": "컴",
+      "logoSrc": "/companies/com2us.png",
+      "evidenceCount": 24,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 23
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 6
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 15
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 21
+        }
+      ]
+    },
+    {
+      "slug": "hancom",
+      "name": "한컴",
+      "mark": "한",
+      "logoSrc": "/companies/hancom.png",
+      "evidenceCount": 17,
+      "status": "collecting",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 9
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 13
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 15
+        }
+      ]
+    }
+  ]
+}

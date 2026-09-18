@@ -1,0 +1,183 @@
+{
+  "company": {
+    "slug": "buzzvil",
+    "name": "버즈빌"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-buzzvil-01",
+      "label": "AI 에이전트 기반 디자인 시스템",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-aebb24fd7db559df",
+        "ev-1fa7bc081ce7fbd7",
+        "ev-5b5f698f88ac0d4f",
+        "ev-0170a1f812bcecc7"
+      ]
+    },
+    {
+      "id": "dom-buzzvil-02",
+      "label": "개발 플랫폼 운영 및 백엔드 아키텍처",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-286b3c0031e1d113",
+        "ev-10ddf547ed7881af"
+      ]
+    },
+    {
+      "id": "dom-buzzvil-03",
+      "label": "인프라 성능 최적화 및 비용 절감",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-e2a43d483c7533ca",
+        "ev-a3d036d236268e4a"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-ui",
+        "title": "브랜드 시드 하나로 리스킨되는 멀티브랜드 UI 킷 만들기",
+        "body": "OKLCH 기반 primitive-semantic-component 3계층 토큰 구조를 직접 설계하고, 브랜드별 seed 값(주요 색상, radius, 톤)만 바꿔 완전히 다른 톤의 두 앱 화면을 만들어내는 리스킨 데모를 구현합니다. seed에 담긴 designNotes를 에이전트 컨텍스트로 넘겨 프롬프트만으로 브랜드별 결과물이 실제로 달라지는지 확인합니다.",
+        "steps": [
+          "OKLCH 기반 primitive/semantic/component 3계층 토큰 스키마를 정의한다",
+          "브랜드별 seed(주요 색상, radius, 톤) JSON을 2개 이상 작성한다",
+          "동일 컴포넌트 레시피에 서로 다른 seed를 주입해 리스킨된 화면 2개를 렌더링한다",
+          "스냅샷 테스트로 두 브랜드 결과물이 실제로 다르게 나오는지 검증한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-5b5f698f88ac0d4f"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-componentmanifest",
+        "from": "ComponentManifest처럼 컴포넌트를 구조화된 데이터로 정의해봤다면",
+        "to": "매니페스트 무결성을 검증하는 자동 테스트를 직접 작성해 규칙 위반을 잡아내는 수준까지",
+        "body": "레이어, 토큰, 플로우, designNotes를 포함한 ComponentManifest 스키마를 직접 설계하고, 참조 누락이나 관계 필드 오류를 잡아내는 it 블록 기반 무결성 테스트를 작성합니다. 컴포넌트 라이브러리에 일부러 규칙 위반을 주입해 테스트가 실제로 실패하는지 확인합니다.",
+        "steps": [
+          "ComponentManifest 스키마(레이어, 토큰, 플로우, designNotes)를 정의한다",
+          "매니페스트 참조 무결성을 검증하는 자동 테스트를 작성한다",
+          "컴포넌트 라이브러리에 참조 누락 오류를 의도적으로 주입한다",
+          "테스트가 주입한 오류를 실제로 잡아내는지 확인한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-1fa7bc081ce7fbd7"
+        ]
+      },
+      {
+        "id": "sg-figma-dev-mode",
+        "from": "Figma Dev Mode로 디자인 스펙을 확인해봤다면",
+        "to": "Figma Code Connect로 실제 컴포넌트 코드와 연결해 에이전트가 그 정보를 읽어 UI를 생성하게 만드는 수준까지",
+        "body": "Figma 컴포넌트와 GitHub 상의 실제 프론트엔드 컴포넌트 코드를 Code Connect로 매핑하고, MCP를 통해 에이전트가 이 매핑 정보를 읽어 실제 컴포넌트 기반 UI를 만들어내는지 직접 확인합니다.",
+        "steps": [
+          "Figma Dev Mode를 프로젝트에 연동한다",
+          "Figma Code Connect로 컴포넌트와 실제 코드 파일을 매핑한다",
+          "MCP 연동 환경에서 에이전트에게 화면 생성을 요청해 매핑된 컴포넌트가 사용되는지 확인한다",
+          "매핑이 없을 때와 있을 때 에이전트 출력 품질 차이를 기록한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0170a1f812bcecc7"
+        ]
+      },
+      {
+        "id": "sg-api",
+        "from": "API 응답이 느려지는 원인을 짐작만 해봤다면",
+        "to": "Pyroscope 같은 continuous profiler로 CPU flame graph를 떠서 reflection 기반 unmarshal 병목을 특정하고 SDK v2로 교체해 개선폭을 측정하는 수준까지",
+        "body": "버즈빌이 겪은 것처럼 AWS SDK v1 기반 JSON unmarshal·reflection 호출이 CPU 병목이 되는 상황을 직접 재현하고, Pyroscope profiling으로 병목 지점을 특정한 뒤 SDK v2로 전환해 CPU 사용량과 파드 수 변화를 실측합니다. 프론트엔드가 의존하는 API 서버의 성능 이슈를 프로파일 결과로 직접 읽어내는 훈련을 목표로 합니다.",
+        "steps": [
+          "guregu/dynamo(AWS SDK v1) 기반 API 서버를 구성해 부하를 발생시킨다",
+          "Pyroscope로 CPU profile을 수집해 reflection 관련 호출 비중을 확인한다",
+          "AWS SDK v2로 전환한 뒤 동일 부하에서 CPU profile을 다시 수집한다",
+          "두 버전의 CPU 사용량과 필요 파드 수 차이를 비교한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e2a43d483c7533ca"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-aebb24fd7db559df",
+      "title": "이제 디자이너가 PR을 올립니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/designers-open-the-prs-now"
+    },
+    {
+      "id": "ev-1fa7bc081ce7fbd7",
+      "title": "에이전트를 위한 디자인 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/a-design-system-for-an-agent"
+    },
+    {
+      "id": "ev-5b5f698f88ac0d4f",
+      "title": "AI 네이티브 디자인 플레이북",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/ai-native-design-workflow"
+    },
+    {
+      "id": "ev-0170a1f812bcecc7",
+      "title": "2026년 버즈빌 디자인 스택, AI 전환을 준비하며",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/2026-buzzvil-design-stack"
+    },
+    {
+      "id": "ev-286b3c0031e1d113",
+      "title": "Nobody Owned the Website. Now Everybody Does.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/nobody-owned-the-website-now-everybody-does"
+    },
+    {
+      "id": "ev-10ddf547ed7881af",
+      "title": "5대 금융사를 품은 버즈베네핏의 백엔드 팀은 무슨 일을 할까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/buzzvil-supply-product-backend-team"
+    },
+    {
+      "id": "ev-e2a43d483c7533ca",
+      "title": "피크 타임 Pod 245개를 100여개로 — DynamoDB SDK v2 전환으로 Go 서버 CPU 절반 줄이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/cpu-dynamo"
+    },
+    {
+      "id": "ev-a3d036d236268e4a",
+      "title": "Python 2.7 서버의 CI Test 개선 - 13분에서 3분으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/python2-ci-test"
+    }
+  ]
+}
