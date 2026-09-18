@@ -17,26 +17,28 @@
 2. 제안의 quote를 ``proposal_validator``로 검증 — 근거 0개가 된 제안 삭제
 3. 필드 매핑 — ``domainId``에 ``dom-`` 접두사, evidence에 ``ev-`` 접두사
 4. 제안에 결정적 ``id`` 부여 (``sg-{title-slug}``, 충돌 시 ``-2`` 접미사)
-5. (``link_experience=True``일 때만) ``experience_linker.link_suggestions`` —
-   카탈로그에 없는 경험 id 제거, 유효 경험 id가 0개면 그 제안 드롭.
-   **기본값은 False** — 아래 "경험 연결은 기본 비활성" 참고
+5. ``experience_linker.link_suggestions`` — 카탈로그에 없는 경험 id 제거.
+   제안은 버리지 않습니다. 아래 "경험 연결" 참고
 6. ``validate_analysis`` — **참조 무결성만** 확인 (아래 "하한 불일치" 참고)
 7. ``check_gate`` — 게시 여부는 이 단계만 결정
 8. 통과분만 반환 (파일 쓰기는 호출부 CLI의 몫)
 
-경험 연결은 기본 비활성 (1차 변환기 범위, 이슈 #134)
+경험 연결 (이슈 #140)
 --------------------------------------------------------
-1차 생성(회사×직무 112회)은 ``coversItemIds``/``fromItemIds``를 채우지
-않습니다 (7-②는 1차 선행 조건이 아님 — #134 코멘트 참고). 그런데
-``experience_linker.link_suggestions``는 유효 경험 id가 **0개면 그
-제안을 드롭**합니다. 그래서 기본값(``link_experience=False``)으로 이
-단계를 건너뛰면, 생성기가 이 필드를 비워서 내도(빈 배열) 제안이
-전부 드롭되는 일이 없습니다 — 매핑된 ``coversItemIds``/``fromItemIds``를
-그대로(빈 배열이면 빈 배열로) 통과시킵니다.
+1차 생성은 ``coversItemIds``/``fromItemIds``를 채우지 않았고, 그래서 이
+단계가 ``link_experience=False``로 꺼져 있었습니다(#134). 지금은 생성
+프롬프트가 이 필드를 **채우도록** 바뀌었고(#140), 화면(#163)이 이 값으로
+제안을 세 칸으로 나눕니다. 그래서 기본값이 **True**입니다.
 
-``link_experience=True``로 켜면 기존 동작(카탈로그 대조 후 무효 id
-제거·0개면 드롭)을 그대로 씁니다. 경험 id 연결을 실제로 만드는 단계
-(#134의 7-②, 아직 주인 없음)가 착수되면 이 플래그를 켜면 됩니다.
+켜 두는 이유는 ``validate_analysis``가 카탈로그에 없는 경험 id를 참조
+무결성 오류로 잡기 때문입니다. 이 단계에서 무효 id를 안 지우면, 생성기가
+id 하나를 잘못 적은 것만으로 그 조합 전체가 게시에 실패합니다.
+
+유효 id가 0개가 된 제안은 **버리지 않습니다.** 화면이 빈 배열을 "아직 빈
+곳" 으로 읽어 정상적으로 그리는 반면, 버리면 그 조합이 게시 하한(신규 2 ·
+심화 3)에 걸려 페이지가 통째로 사라질 수 있습니다. 0개인 제안은
+``empty_new_experience`` / ``empty_deepen_experience`` 에 리포트용으로만
+모입니다.
 
 게이트·검증 하한 불일치 (의도적으로 고정한 처리)
 --------------------------------------------------
@@ -111,13 +113,13 @@ class ConversionResult(TypedDict):
     """quote 근거 검증에서 개별적으로 삭제된 근거 인용 (``proposal_validator.
     DroppedEvidence`` 형식)."""
 
-    dropped_new_experience: list[JsonObject]
-    """``coversItemIds``가 전부 무효라 드롭된 신규 제안 (경험 연결 단계).
-    ``link_experience=False``(기본값)면 이 단계 자체를 안 돌려 항상 빈 리스트."""
+    empty_new_experience: list[JsonObject]
+    """유효 ``coversItemIds``가 0개인 신규 제안. 드롭되지 않고 결과에 그대로
+    남아 있습니다 — 생성 품질을 보는 숫자입니다(#140). ``link_experience=False``
+    면 이 단계를 안 돌려 항상 빈 리스트."""
 
-    dropped_deepen_experience: list[JsonObject]
-    """``fromItemIds``가 전부 무효라 드롭된 심화 제안 (경험 연결 단계).
-    ``link_experience=False``(기본값)면 이 단계 자체를 안 돌려 항상 빈 리스트."""
+    empty_deepen_experience: list[JsonObject]
+    """유효 ``fromItemIds``가 0개인 심화 제안. ``empty_new_experience`` 와 같습니다."""
 
 
 # ── id 부여 ───────────────────────────────────────────────────────────────────
@@ -208,7 +210,7 @@ def convert_to_analysis(
     window_to: str,
     min_blog_evidence: int | None = None,
     min_new_suggestions_gate: int | None = None,
-    link_experience: bool = False,
+    link_experience: bool = True,
 ) -> ConversionResult:
     """생성기 출력 1장을 화면 Analysis로 변환하고 검증·게이트를 통과시킵니다.
 
@@ -225,9 +227,8 @@ def convert_to_analysis(
         min_new_suggestions_gate: 게이트 신규 제안 최소 개수. 생략하면
             ``publishing_gate.DEFAULT_MIN_NEW_SUGGESTIONS``.
         link_experience: True면 ``experience_linker.link_suggestions``로
-            경험 id를 검증·드롭합니다. 기본 False — 1차 변환기는 경험
-            연결을 다루지 않습니다 (모듈 docstring "경험 연결은 기본
-            비활성" 참고).
+            카탈로그에 없는 경험 id를 지웁니다. 기본 True — 모듈 docstring
+            "경험 연결" 참고.
 
     Returns:
         :class:`ConversionResult`. ``publish=False``인 경우에도 ``analysis``
@@ -264,13 +265,13 @@ def convert_to_analysis(
         )
         linked_new = link_result["new"]
         linked_deepen = link_result["deepen"]
-        dropped_new_experience = link_result["dropped_new"]
-        dropped_deepen_experience = link_result["dropped_deepen"]
+        empty_new_experience = link_result["empty_new"]
+        empty_deepen_experience = link_result["empty_deepen"]
     else:
         linked_new = mapped_new
         linked_deepen = mapped_deepen
-        dropped_new_experience = []
-        dropped_deepen_experience = []
+        empty_new_experience = []
+        empty_deepen_experience = []
 
     analysis: JsonObject = {
         "company": generator_output.get("company", {}),
@@ -318,6 +319,6 @@ def convert_to_analysis(
         gate=gate_result,
         dropped_proposals_quote=quote_report["dropped_proposals"],
         dropped_evidence_quote=quote_report["dropped_evidence"],
-        dropped_new_experience=dropped_new_experience,
-        dropped_deepen_experience=dropped_deepen_experience,
+        empty_new_experience=empty_new_experience,
+        empty_deepen_experience=empty_deepen_experience,
     )
