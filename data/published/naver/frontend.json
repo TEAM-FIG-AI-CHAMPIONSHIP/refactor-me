@@ -1,0 +1,424 @@
+{
+  "company": {
+    "slug": "naver",
+    "name": "네이버"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-naver-01",
+      "label": "서비스 클라이언트 성능·품질과 로그 처리 파이프라인",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-0a8c471e63d7025e",
+        "ev-e7e8fbdc61a4c351",
+        "ev-c961c5529d3c348d"
+      ]
+    },
+    {
+      "id": "dom-naver-02",
+      "label": "AI 에이전트 개발 환경과 GPU·LLM 서빙 인프라",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-e4579006c87a8d88",
+        "ev-f2591e1e77a7a2e1",
+        "ev-ea422b014c8bb33c",
+        "ev-aca18fd9fae6433d"
+      ]
+    },
+    {
+      "id": "dom-naver-03",
+      "label": "언어 런타임 동작과 저수준 코드 정합성",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-57837176f27ed4e7",
+        "ev-fa27328b742787cc",
+        "ev-8979cd8313db9af0"
+      ]
+    },
+    {
+      "id": "dom-naver-04",
+      "label": "대규모 데이터 파이프라인과 시계열 모니터링 저장소 운영",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-35bbd26c591463a2",
+        "ev-28c809f1f6d7c582",
+        "ev-eaa27ba5c7b19f6c",
+        "ev-3eaa8b102f9f8044"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-ui",
+        "title": "스트리밍 채팅 UI 체감 성능 계측기 직접 구현",
+        "body": "네이버 AIB처럼 어절 단위로 텍스트가 순차 렌더링되는 채팅형 UI를 프론트엔드로 직접 구현하고, 텍스트 애니메이션 종료 후 DOM을 재구성하는 로직이 LCP 측정 시점을 왜곡시키는 구조를 실제로 재현해, LCP 대신 사용자가 실제로 반응을 느끼는 시점을 잡아내는 지표를 설계하는 프로젝트입니다.",
+        "steps": [
+          "어절 단위 스트리밍 렌더링 채팅 UI 컴포넌트를 직접 구현한다.",
+          "텍스트 애니메이션 종료 후 DOM을 재구성하는 로직을 넣은 버전과 뺀 버전을 각각 만든다.",
+          "Chrome DevTools Performance 패널로 두 버전의 LCP 측정값을 비교한다.",
+          "첫 텍스트 조각이 렌더링되는 시점을 감지하는 커스텀 지표를 PerformanceObserver로 계측한다."
+        ],
+        "domainId": "dom-naver-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-0a8c471e63d7025e"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "실시간 로그 트래픽 편차 시각화 대시보드",
+        "body": "Logiss 같은 전사 로그 파이프라인에서 낮/새벽 트래픽 편차와 배포 지연이 발생하는 상황을 가정한 모의 로그 스트림을 만들고, 시간대별 트래픽 변화와 배포 이벤트를 하나의 화면에서 보여주는 프론트엔드 대시보드를 구현하는 프로젝트입니다.",
+        "steps": [
+          "WebSocket 또는 SSE로 모의 로그 스트림을 구독하는 클라이언트를 구현한다.",
+          "시간대별 트래픽 양을 실시간 라인 차트로 시각화한다.",
+          "배포로 인한 지연 구간을 타임라인에 마커로 표시한다.",
+          "트래픽이 평소 대비 급증할 때 화면에 경고 배지를 표시하는 로직을 추가한다."
+        ],
+        "domainId": "dom-naver-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-e7e8fbdc61a4c351"
+        ]
+      },
+      {
+        "id": "sg-sdk",
+        "title": "서드파티 SDK 전용 자바스크립트 에러 모니터링 시스템 구축",
+        "body": "광고 SDK처럼 격리된 환경에서 동작하는 서드파티 스크립트를 대상으로, 범용 에러 모니터링 도구가 못 잡는 에러 유형을 정리하고 AI 에이전트의 도움을 받아 전용 에러 수집·전송 모듈을 직접 만드는 프로젝트입니다.",
+        "steps": [
+          "서드파티 SDK 환경(iframe, sandbox 등)에서 window.onerror/unhandledrejection이 누락되는 케이스를 조사한다.",
+          "자체 에러 캡처·전송 모듈을 구현한다.",
+          "AI 코딩 에이전트에게 에러 패턴 분류 규칙 작성을 맡기고 결과를 검증한다."
+        ],
+        "domainId": "dom-naver-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-e4579006c87a8d88"
+        ]
+      },
+      {
+        "id": "sg-api-e2e",
+        "title": "프론트엔드 API 명세 기반 멀티 에이전트 E2E 테스트 생성기",
+        "body": "MAFT처럼 API 문서를 입력받아 테스트 시나리오와 코드를 자동 생성하는 멀티 에이전트 파이프라인을, 프론트엔드 화면이 호출하는 API 의존 관계를 대상으로 직접 구현하는 프로젝트입니다.",
+        "steps": [
+          "프론트엔드가 호출하는 API 문서를 정리하고 의존 관계를 그래프로 표현한다.",
+          "AutoGen 등 멀티 에이전트 프레임워크로 시나리오 생성-코드 생성-검증 역할을 나눠 구현한다.",
+          "생성된 E2E 테스트가 실제로 실행 가능한지, 몇 개의 버그를 찾아내는지 기록한다."
+        ],
+        "domainId": "dom-naver-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-aca18fd9fae6433d"
+        ]
+      },
+      {
+        "id": "sg-node-js",
+        "title": "Node.js 워커 생성 방식별 프로세스 생성 시간·메모리 비교 실험",
+        "body": "Python의 fork/spawn 방식 비교처럼, Node.js에서 child_process.fork와 worker_threads 두 방식으로 동일한 작업을 병렬 처리했을 때 프로세스(스레드) 생성 시간과 메모리 사용량이 어떻게 달라지는지 직접 실측하는 프로젝트입니다.",
+        "steps": [
+          "동일한 CPU 바운드 작업을 fork 기반과 worker_threads 기반으로 각각 구현한다.",
+          "프로세스/스레드 생성 시간을 반복 측정해 평균과 분산을 기록한다.",
+          "메모리 사용량 변화를 Node.js 프로파일러로 비교한다."
+        ],
+        "domainId": "dom-naver-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-57837176f27ed4e7"
+        ]
+      },
+      {
+        "id": "sg-wasm",
+        "title": "WASM 선형 메모리에서의 객체 수명 규칙 검증기",
+        "body": "malloc으로 받은 메모리를 구조체로 바로 캐스팅하는 C++ 관행이 미정의 동작이었던 사례를 참고해, WebAssembly 선형 메모리 위에서 구조체를 배치할 때 객체 수명 규칙을 지키지 않으면 어떤 문제가 생기는지 프론트엔드에서 WASM 모듈을 호출하는 예제로 직접 재현하는 프로젝트입니다.",
+        "steps": [
+          "WASM 선형 메모리에 구조체를 배치하는 C/C++ 소스를 작성하고 컴파일한다.",
+          "placement new 유무에 따라 값 접근 결과가 달라지는 케이스를 만든다.",
+          "프론트엔드 JS에서 WASM 모듈을 호출해 결과를 비교하는 테스트 페이지를 만든다."
+        ],
+        "domainId": "dom-naver-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-8979cd8313db9af0"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "다차원 필터 실시간 거래 리포트 프론트엔드",
+        "body": "Iceberg Materialized View처럼 저지연으로 갱신되는 데이터를 가정해, 다양한 다차원 필터 조건을 조합해 빠르게 조회할 수 있는 실시간 거래 리포트 화면을 프론트엔드에서 직접 구현하는 프로젝트입니다.",
+        "steps": [
+          "여러 필터 조건(기간, 상품, 지역 등)을 조합할 수 있는 필터 UI를 만든다.",
+          "필터 변경 시 응답 속도와 데이터 최신성을 화면에 함께 표시한다.",
+          "필터 조합 수가 늘어날 때 프론트엔드 렌더링 성능이 어떻게 변하는지 측정한다."
+        ],
+        "domainId": "dom-naver-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-eaa27ba5c7b19f6c"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-ui-2",
+        "from": "채팅형 UI를 만들어 본 적이 있다면",
+        "to": "DOM 재구성이 LCP를 얼마나 지연시키는지 프레임 단위로 직접 측정해보기",
+        "body": "텍스트 애니메이션 종료 후 DOM을 다시 구성하는 구조를 채팅 UI에 넣었다 뺐다 하면서, renderTime이 실제로 얼마나 뒤로 밀리는지 Performance 패널의 프레임 단위 타임라인으로 추적합니다.",
+        "steps": [
+          "채팅 UI에 텍스트 애니메이션 후 DOM 재구성 로직을 추가한다.",
+          "Performance 패널에서 LCP 후보 노드의 renderTime을 프레임 단위로 기록한다.",
+          "DOM 재구성 로직 유무에 따른 LCP 값 차이를 표로 정리한다."
+        ],
+        "domainId": "dom-naver-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0a8c471e63d7025e"
+        ]
+      },
+      {
+        "id": "sg-kafka-storm",
+        "from": "Kafka/Storm으로 로그 파이프라인을 구성해본 적이 있다면",
+        "to": "배포 시 지연이 발생하는 단일 토폴로지 구조를 재현하고 무중단 배포 가능한 구조로 바꿔보기",
+        "body": "단일 Storm 토폴로지 구조에서 배포할 때마다 처리 지연이 생기는 문제를 소규모로 재현하고, 토폴로지를 분리하거나 배포 전략을 바꿨을 때 지연이 얼마나 줄어드는지 직접 측정합니다.",
+        "steps": [
+          "단일 토폴로지로 로그 처리 파이프라인을 구성하고 배포 시 지연 시간을 측정한다.",
+          "토폴로지를 분리하거나 배포 전략을 바꿔 지연을 줄이는 구조로 재구성한다.",
+          "두 구조에서 배포 시 지연 시간을 비교해 기록한다."
+        ],
+        "domainId": "dom-naver-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e7e8fbdc61a4c351"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "새벽 시간대 트래픽 편차를 겪어본 적이 있다면",
+        "to": "야간 자원 낭비를 줄이는 동적 스케일링 로직을 프론트엔드 대시보드로 시각화해서 검증하기",
+        "body": "낮/새벽 트래픽 편차에 따라 처리 자원을 동적으로 조절하는 로직을 시뮬레이션하고, 이 조절이 실제로 자원 사용량을 줄이는지 시간대별 그래프로 확인하는 대시보드를 만듭니다.",
+        "steps": [
+          "시간대별 트래픽 양을 시뮬레이션하는 모의 데이터를 생성한다.",
+          "트래픽에 따라 처리 자원(워커 수)을 동적으로 조절하는 로직을 구현한다.",
+          "자원 사용량과 트래픽 양을 시간대별로 겹쳐 보여주는 차트를 만든다."
+        ],
+        "domainId": "dom-naver-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e7e8fbdc61a4c351"
+        ]
+      },
+      {
+        "id": "sg-ai-sdk",
+        "from": "AI 에이전트로 SDK 에러를 잡아본 적이 있다면",
+        "to": "에러 발생 빈도와 패턴을 실시간으로 보여주는 자체 대시보드까지 만들어보기",
+        "body": "glog처럼 구축한 전용 에러 모니터링 시스템의 수집 데이터를 프론트엔드 대시보드로 시각화해, 어떤 서드파티 SDK 환경에서 어떤 에러가 반복되는지 한눈에 볼 수 있게 확장합니다.",
+        "steps": [
+          "수집된 에러 로그를 유형별로 집계하는 API를 만든다.",
+          "유형별 에러 발생 추이를 시간대별 그래프로 시각화한다.",
+          "특정 SDK 버전에서 에러가 급증하면 알림을 띄우는 기능을 추가한다."
+        ],
+        "domainId": "dom-naver-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e4579006c87a8d88"
+        ]
+      },
+      {
+        "id": "sg-hyperclovax",
+        "from": "HyperClovaX 기반 에이전트의 속도 최적화 과정을 읽어봤다면",
+        "to": "모델 선택·난이도 낮추기 같은 최적화 기법을 프론트엔드 챗봇 UI에 적용해 응답 체감 속도를 비교해보기",
+        "body": "AI국민비서 개발 과정에서 나온 모델 선택, 문제 난이도 낮추기, 속도 최적화 기법을 실제 챗봇 UI 프로젝트에 적용해, 최적화 전후 사용자가 체감하는 응답 속도 차이를 측정합니다.",
+        "steps": [
+          "동일한 질의에 대해 최적화 전/후 모델 조합으로 응답을 각각 받는다.",
+          "프론트엔드에서 응답 도착 시점을 스트리밍 단위로 계측한다.",
+          "최적화 기법별 체감 속도 개선 폭을 비교 표로 정리한다."
+        ],
+        "domainId": "dom-naver-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f2591e1e77a7a2e1"
+        ]
+      },
+      {
+        "id": "sg-maft-5",
+        "from": "MAFT의 5단계 파이프라인 구조를 이해했다면",
+        "to": "역할을 나눈 에이전트와 단일 에이전트의 테스트 생성 품질 차이를 프론트엔드 테스트에서 직접 비교해보기",
+        "body": "작업 시작-비평-수정 등 역할을 나눈 멀티 에이전트 구조와 하나의 에이전트가 전부 처리하는 구조를 프론트엔드 컴포넌트 테스트 생성에 각각 적용해, 실행 가능한 테스트 비율과 발견되는 버그 수를 비교합니다.",
+        "steps": [
+          "동일한 컴포넌트 명세로 멀티 에이전트 구조와 단일 에이전트 구조 각각에서 테스트를 생성한다.",
+          "생성된 테스트의 실행 가능 여부를 자동으로 검증한다.",
+          "두 구조에서 발견된 버그 수와 테스트 개수를 비교 정리한다."
+        ],
+        "domainId": "dom-naver-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-aca18fd9fae6433d"
+        ]
+      },
+      {
+        "id": "sg-airflow-poc-fork",
+        "from": "Airflow PoC에서 fork 문제를 읽어봤다면",
+        "to": "격리성이 필요한 프론트엔드 빌드 작업에서 fork/spawn 방식별 격리성 차이를 직접 겪어보기",
+        "body": "task 실행에 필요한 병렬성·격리성 요구사항을 분석한 방식을 참고해, 여러 번들을 동시에 빌드하는 스크립트를 fork 기반과 spawn 기반으로 각각 구현해 격리성이 깨지는 케이스가 있는지 확인합니다.",
+        "steps": [
+          "동일한 빌드 스크립트를 fork 기반, spawn 기반으로 각각 구현한다.",
+          "한 프로세스에서 발생한 예외가 다른 프로세스에 영향을 주는지 테스트한다.",
+          "격리성과 실행 속도 사이의 트레이드오프를 정리한다."
+        ],
+        "domainId": "dom-naver-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-57837176f27ed4e7"
+        ]
+      },
+      {
+        "id": "sg-c",
+        "from": "C++ 객체 수명 개념을 읽어봤다면",
+        "to": "storage duration과 object lifetime 차이가 실제 크래시로 이어지는 사례를 UBSan으로 직접 재현해보기",
+        "body": "malloc 메모리를 구조체 포인터로 바로 캐스팅하는 코드를 UBSan을 켜고 실행해, 저장 기간과 객체 수명 개념 차이가 실제로 어떤 경고나 크래시로 드러나는지 직접 관찰합니다.",
+        "steps": [
+          "malloc 메모리를 구조체 포인터로 캐스팅해 값을 읽는 코드를 작성한다.",
+          "UBSan을 켠 빌드와 끈 빌드에서 각각 실행 결과를 비교한다.",
+          "placement new를 추가했을 때 경고가 사라지는지 확인한다."
+        ],
+        "domainId": "dom-naver-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-8979cd8313db9af0"
+        ]
+      },
+      {
+        "id": "sg-materialized-view",
+        "from": "Materialized View로 실시간 리포트를 조회해봤다면",
+        "to": "데이터 최신성이 떨어질 때 화면에 명확히 알려주는 신선도 표시 기능 만들어보기",
+        "body": "데이터 최신성(Freshness)과 응답 속도를 함께 고려한 아키텍처를 참고해, 프론트엔드 화면에 현재 보고 있는 데이터가 얼마나 최신인지 보여주는 신선도 배지를 만듭니다.",
+        "steps": [
+          "API 응답에 포함된 데이터 최신성 타임스탬프를 파싱한다.",
+          "최신성이 일정 시간 이상 뒤처지면 배지 색상이 바뀌도록 구현한다.",
+          "사용자가 배지를 클릭하면 강제 새로고침을 요청하는 기능을 추가한다."
+        ],
+        "domainId": "dom-naver-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-eaa27ba5c7b19f6c"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-0a8c471e63d7025e",
+      "title": "네이버 통합검색 AIB 도입과 웹 성능 변화 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4241703"
+    },
+    {
+      "id": "ev-e7e8fbdc61a4c351",
+      "title": "비용, 성능, 안정성을 목표로 한 지능형 로그 파이프라인 도입",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/0004394"
+    },
+    {
+      "id": "ev-c961c5529d3c348d",
+      "title": "웹툰 창작 생태계 보호를 위한 연구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4571155"
+    },
+    {
+      "id": "ev-e4579006c87a8d88",
+      "title": "SaaS 대체하기: AI와 함께한 광고SDK 에러 모니터링 시스템 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/8319114"
+    },
+    {
+      "id": "ev-f2591e1e77a7a2e1",
+      "title": "AI국민비서: 공공 특화 에이전트 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/6647064"
+    },
+    {
+      "id": "ev-ea422b014c8bb33c",
+      "title": "디자인시스템이 AI를 만났을 때: FE 개발 패러다임의 변화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3442203"
+    },
+    {
+      "id": "ev-aca18fd9fae6433d",
+      "title": "AI로 E2E 테스트를 찍어내다: MAFT",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3088532"
+    },
+    {
+      "id": "ev-57837176f27ed4e7",
+      "title": "Python의 멀티프로세싱과 Airflow, 그리고 관련된 문제 해결기 1편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4452165"
+    },
+    {
+      "id": "ev-fa27328b742787cc",
+      "title": "비개발자가 한 달 동안 풀스택으로 개발하면서 배운 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/0107009"
+    },
+    {
+      "id": "ev-8979cd8313db9af0",
+      "title": "C++ 객체 수명과 암묵적 객체 생성",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/7997284"
+    },
+    {
+      "id": "ev-35bbd26c591463a2",
+      "title": "[AI 해커톤 후기] AI 해커톤 1위 팀이 AI에게 맡기지 않은 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4821538"
+    },
+    {
+      "id": "ev-28c809f1f6d7c582",
+      "title": "스마트스토어센터 Oracle에서 MySQL로의 무중단 전환기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/6512234"
+    },
+    {
+      "id": "ev-eaa27ba5c7b19f6c",
+      "title": "Iceberg Low-Latency Queries with Materialized Views (feat. 실시간 거래 리포트)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/9290684"
+    },
+    {
+      "id": "ev-3eaa8b102f9f8044",
+      "title": "6개월 만에 연간 수십조를 처리하는 DB CDC 복제 도구 무중단/무장애 교체하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/6388660"
+    }
+  ]
+}

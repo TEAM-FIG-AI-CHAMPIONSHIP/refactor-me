@@ -43,7 +43,7 @@
       "mark": "GS",
       "logoSrc": "/companies/gs-retail.png",
       "evidenceCount": 10,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -103,7 +103,7 @@
       "mark": "LG",
       "logoSrc": "/companies/lg-ai-research.png",
       "evidenceCount": 16,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -182,13 +182,13 @@
       "name": "가비아",
       "mark": "가",
       "logoSrc": "/companies/gabia.png",
-      "evidenceCount": 15,
-      "status": "collecting",
+      "evidenceCount": 20,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 14
+          "evidenceCount": 17
         },
         {
           "slug": "frontend",
@@ -198,7 +198,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 13
+          "evidenceCount": 18
         }
       ]
     },
@@ -207,8 +207,8 @@
       "name": "네이버",
       "mark": "네",
       "logoSrc": "/companies/naver.png",
-      "evidenceCount": 41,
-      "status": "collecting",
+      "evidenceCount": 36,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -237,23 +237,23 @@
       "name": "넥스트리",
       "mark": "넥",
       "logoSrc": "/companies/nextree.png",
-      "evidenceCount": 129,
-      "status": "collecting",
+      "evidenceCount": 125,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 102
+          "evidenceCount": 106
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 70
+          "evidenceCount": 71
         },
         {
           "slug": "mobile",
           "name": "모바일",
-          "evidenceCount": 16
+          "evidenceCount": 17
         },
         {
           "slug": "data-ai",
@@ -433,7 +433,7 @@
       "mark": "버",
       "logoSrc": "/companies/buzzvil.png",
       "evidenceCount": 11,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -487,13 +487,13 @@
       "name": "삼성",
       "mark": "삼",
       "logoSrc": "/companies/samsung.png",
-      "evidenceCount": 19,
-      "status": "collecting",
+      "evidenceCount": 18,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 13
+          "evidenceCount": 12
         },
         {
           "slug": "frontend",
@@ -517,8 +517,8 @@
       "name": "삼성반도체",
       "mark": "반",
       "logoSrc": "/companies/samsung-semiconductor.png",
-      "evidenceCount": 36,
-      "status": "collecting",
+      "evidenceCount": 34,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -592,13 +592,13 @@
       "name": "안랩클라우드메이트",
       "mark": "안",
       "logoSrc": "/companies/ahnlab-cloudmate.png",
-      "evidenceCount": 9,
-      "status": "collecting",
+      "evidenceCount": 8,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 9
+          "evidenceCount": 8
         },
         {
           "slug": "data-ai",
@@ -612,8 +612,8 @@
       "name": "어피닛",
       "mark": "어",
       "logoSrc": "/companies/afinit.png",
-      "evidenceCount": 26,
-      "status": "collecting",
+      "evidenceCount": 25,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -772,8 +772,8 @@
       "name": "카카오",
       "mark": "카",
       "logoSrc": "/companies/kakao.png",
-      "evidenceCount": 53,
-      "status": "collecting",
+      "evidenceCount": 46,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -802,18 +802,18 @@
       "name": "카카오엔터프라이즈 / 카카오클라우드",
       "mark": "K",
       "logoSrc": "/companies/kakao-cloud.png",
-      "evidenceCount": 14,
-      "status": "collecting",
+      "evidenceCount": 19,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 14
+          "evidenceCount": 19
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 14
+          "evidenceCount": 19
         }
       ]
     },
