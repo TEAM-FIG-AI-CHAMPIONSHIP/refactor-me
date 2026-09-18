@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -27,20 +27,35 @@ const itemIds = new Set(
   catalog.groups.flatMap((group) => group.items.map((item) => item.id)),
 );
 
+/**
+ * `fixtures` 와 `published` 를 **둘 다** 봅니다.
+ *
+ * 전에는 `fixtures` 만 봤는데, 화면이 실제로 읽는 것은 `published` 입니다
+ * (`lib/data.ts` 의 `sourceDir()` — published 에 회사 폴더가 있으면 그쪽을
+ * 읽습니다). 그래서 카탈로그에서 항목을 지워도 테스트는 통과하고 화면만
+ * 조용히 죽는 상태였습니다 — 실제로 `write-tests` 하나를 빼고 돌려 보니
+ * 61개가 전부 통과하는데 `toss/frontend` 의 제안 한 장이 사라졌습니다.
+ *
+ * 폴더가 없으면 건너뜁니다. `published` 는 파이프라인 산출물이라 저장소에
+ * 비어 있을 수 있습니다.
+ */
 function analyses(): { path: string; analysis: Analysis }[] {
-  const dir = join(root, "fixtures");
   const out: { path: string; analysis: Analysis }[] = [];
-  for (const company of readdirSync(dir)) {
-    const companyDir = join(dir, company);
-    if (!statSync(companyDir).isDirectory()) continue;
-    for (const file of readdirSync(companyDir)) {
-      if (!file.endsWith(".json")) continue;
-      out.push({
-        path: `${company}/${file}`,
-        analysis: JSON.parse(
-          readFileSync(join(companyDir, file), "utf8"),
-        ) as Analysis,
-      });
+  for (const source of ["fixtures", "published"]) {
+    const dir = join(root, source);
+    if (!existsSync(dir)) continue;
+    for (const company of readdirSync(dir)) {
+      const companyDir = join(dir, company);
+      if (!statSync(companyDir).isDirectory()) continue;
+      for (const file of readdirSync(companyDir)) {
+        if (!file.endsWith(".json")) continue;
+        out.push({
+          path: `${source}/${company}/${file}`,
+          analysis: JSON.parse(
+            readFileSync(join(companyDir, file), "utf8"),
+          ) as Analysis,
+        });
+      }
     }
   }
   return out;

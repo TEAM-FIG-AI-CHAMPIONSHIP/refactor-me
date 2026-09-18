@@ -22,10 +22,11 @@ import type {
 /** 판단 없이 표시만 하면 되는 부분. 사용자가 고른 것을 그대로 보여줍니다. */
 export type AlreadyDone = {
   label: string;
-  /** 어디서 온 값인지 — 체크 항목인지 진행 수준인지 저장소인지 */
+  /** 어디서 온 값인지 — 체크 항목인지 저장소인지 */
   origin: string;
 };
 
+/** 3단계는 `components/ui/StageBadge.tsx` 가 배지로 그립니다. */
 export type Stage = "fit" | "step" | "far";
 
 /**
@@ -93,9 +94,6 @@ export function describeExperience(
     }
   }
 
-  const level = catalog.levels.find((l) => l.id === input.levelId);
-  if (level) out.push({ label: level.title, origin: "진행 수준" });
-
   for (const repo of input.repos ?? []) {
     out.push({ label: repo, origin: "GitHub 저장소" });
   }
@@ -123,6 +121,29 @@ export function groundedSuggestionIds(
       .filter(({ itemIds }) => itemIds.some((id) => chosen.has(id)))
       .map(({ id }) => id),
   );
+}
+
+/**
+ * 제안 하나를 3단계 중 어디에 둘지.
+ *
+ * 규칙은 회사를 나누는 `reverseMatch()` 와 같습니다 — 제안에 적힌 경험 항목과
+ * 고른 항목이 **전부 겹치면** `fit`, **하나만 모자라면** `step`, 그 밖은 `far`.
+ * 데이터에 적힌 사실만 쓰므로 추측이 들어가지 않습니다.
+ *
+ * 적힌 항목이 없으면 `far` 입니다. 빈 배열을 "전부 겹친다" 로 읽으면 항목을
+ * 안 적은 제안이 전부 `fit` 으로 몰립니다 — 실제로 지금 게시본의 제안 대부분이
+ * 빈 배열이라, 그렇게 두면 화면이 "당신은 이미 다 해봤다" 고 말하게 됩니다.
+ */
+export function stageForSuggestion(
+  itemIds: string[],
+  input: ExperienceInput | null,
+): { stage: Stage; missing: string[] } {
+  if (itemIds.length === 0 || !input) return { stage: "far", missing: itemIds };
+  const chosen = new Set(input.itemIds);
+  const missing = itemIds.filter((id) => !chosen.has(id));
+  if (missing.length === 0) return { stage: "fit", missing };
+  if (missing.length === 1) return { stage: "step", missing };
+  return { stage: "far", missing };
 }
 
 /**

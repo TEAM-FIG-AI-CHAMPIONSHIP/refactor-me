@@ -26,32 +26,14 @@ import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
 function CardMeta({
   domain,
   juniorDemand,
-  grounded,
 }: {
   domain?: string;
   juniorDemand?: boolean;
-  /** 이 제안이 쓰는 경험 항목을 고른 경험에서 하나라도 체크했는지. */
-  grounded?: boolean;
 }) {
-  if (!domain && !juniorDemand && !grounded) return null;
+  if (!domain && !juniorDemand) return null;
   return (
     <div className="flex flex-wrap items-center gap-2">
       {domain && <Chip>{domain}</Chip>}
-      {/* 이름표 한 장입니다. 문장으로 적으면 데이터가 말하지 않은 것까지
-          말합니다 — "바로 붙는다" 도 "출발점이다" 도 계산한 적이 없고, 실제로
-          아는 것은 겹친다는 사실뿐입니다. 두 무리가 같은 계산을 쓰므로 말도
-          하나입니다. */}
-      {grounded && (
-        <Chip tone="accent">
-          <CheckIcon size={12} strokeWidth={1.8} />내 경험과 겹침
-        </Chip>
-      )}
-      {juniorDemand && (
-        <Chip tone="accent">
-          <CheckIcon size={12} strokeWidth={1.8} />
-          신입 공고에서도 요구됨
-        </Chip>
-      )}
     </div>
   );
 }
@@ -208,29 +190,19 @@ function SuggestionCard({
  * 만든 게 없어도 착수할 수 있는 제안입니다. 순서는 파이프라인이 준 순서를
  * 그대로 씁니다.
  */
+/* 심화와 달리 순서를 건드리지 않아서 고른 경험이 필요 없습니다 — 해본 기술이
+   들어간 제안이 먼저 와야 할 이유가 없고, 오히려 안 해본 쪽이 배울 것이
+   많습니다. 경험을 기준으로 나눠 보는 것은 `/me` 가 맡습니다. */
 export function NewSuggestions({
   suggestions,
   evidence,
   domainLabels,
-  catalogVersion,
 }: {
   suggestions: Analysis["suggestions"]["new"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
-  catalogVersion: number;
 }) {
   const picks = usePicks();
-  const input = useExperience(catalogVersion);
-  /* 여기서는 표시만 하고 순서는 그대로 둡니다. 해본 기술이 들어간 제안이
-     먼저 와야 할 이유가 없습니다 — 오히려 안 해본 쪽이 배울 것이 많습니다. */
-  const grounded = groundedSuggestionIds(
-    suggestions.map((s) => ({ id: s.id, itemIds: s.coversItemIds })),
-    input,
-  );
-  /* 전부 걸리면 표시가 아무것도 가르지 않습니다. 모든 카드에 붙은 배지는
-     읽는 사람에게 잡음일 뿐입니다. */
-  const marks =
-    grounded.size < suggestions.length ? grounded : new Set<string>();
 
   return (
     <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -240,7 +212,6 @@ export function NewSuggestions({
             <CardMeta
               domain={domainLabels[s.domainId]}
               juniorDemand={s.juniorDemand}
-              grounded={marks.has(s.id)}
             />
             <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
             <StepList id={s.id} title={s.title} steps={s.steps} />
@@ -278,9 +249,6 @@ export function DeepenSuggestions({
     input,
   );
   const ordered = groundedFirst(suggestions, grounded);
-  /* 순서는 늘 바꾸되, 배지는 가를 것이 있을 때만 붙입니다. */
-  const marks =
-    grounded.size < suggestions.length ? grounded : new Set<string>();
 
   return (
     <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -290,7 +258,6 @@ export function DeepenSuggestions({
             <CardMeta
               domain={domainLabels[s.domainId]}
               juniorDemand={s.juniorDemand}
-              grounded={marks.has(s.id)}
             />
             <FromTo from={s.from} to={s.to} />
             <StepList id={s.id} title={s.to} steps={s.steps} />

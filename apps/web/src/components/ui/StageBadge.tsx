@@ -35,12 +35,20 @@ const STAGES = {
 
 export function StageBadge({
   stage,
+  label,
   className,
 }: {
   stage: Stage;
+  /**
+   * 기본 이름을 갈아 끼웁니다. 같은 세 단계라도 무엇을 나누느냐에 따라 부르는
+   * 말이 달라집니다 — 회사를 나눌 때는 "잘 맞아요" 지만, 한 회사 안에서 제안을
+   * 나눌 때는 "이미 한 것" 입니다. 색은 그대로 두어 두 화면이 같은 체계로
+   * 읽히게 합니다.
+   */
+  label?: string;
   className?: string;
 }) {
-  const { code, label, className: tone } = STAGES[stage];
+  const { code, label: defaultLabel, className: tone } = STAGES[stage];
   return (
     <span
       className={cn(
@@ -54,7 +62,9 @@ export function StageBadge({
       <span aria-hidden="true" className="opacity-40">
         ·
       </span>
-      <span className="font-sans text-caption tracking-normal">{label}</span>
+      <span className="font-sans text-caption tracking-normal">
+        {label ?? defaultLabel}
+      </span>
     </span>
   );
 }
