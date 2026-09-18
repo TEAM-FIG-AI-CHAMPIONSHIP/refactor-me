@@ -1,0 +1,302 @@
+{
+  "company": {
+    "slug": "oliveyoung",
+    "name": "CJ올리브영"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-oliveyoung-02",
+      "label": "백엔드 아키텍처·대규모 트랜잭션 처리",
+      "counts": {
+        "blog": 18
+      },
+      "evidenceIds": [
+        "ev-838b860e5277a08b",
+        "ev-8883e43f5fabe811",
+        "ev-5f08ffcb4b1a9d24",
+        "ev-80123896269fcc4f",
+        "ev-0d5bac6d0d6b9107",
+        "ev-91f4009df2860ee2",
+        "ev-3ff2581d48ea29ee",
+        "ev-55ca51ad7d45cd31",
+        "ev-6f93f27e59a744cf",
+        "ev-52b0c9cd7f8f8278",
+        "ev-bf3fe69b40f3d4ea",
+        "ev-08bf23d5de1d1b46",
+        "ev-634c660e49e7a9fa",
+        "ev-efb264d9e5f58c9d",
+        "ev-23c075bca8763b3d",
+        "ev-6970678e1b6f1b4e",
+        "ev-94fc4afb0e7713b5",
+        "ev-c831b9ec6541118f"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-race-condition-redis",
+        "title": "선착순 발급 Race Condition 방지 시뮬레이터: 선차감 + Redis 이중 카운터",
+        "body": "올영세일 선착순 쿠폰 사례처럼 비동기 MQ와 DB 발급 사이에서 발생하는 Race Condition을 재현하고, 발급 수량 선차감과 Redis 이중 카운터로 막는 구조를 직접 구현해 미발급/초과발급을 없애는 프로젝트입니다. 동시에 MQ Consumer가 DB 커넥션을 점유하는 패턴에서 REQUIRES_NEW 중첩 트랜잭션이 만드는 HikariCP 데드락까지 함께 재현해, 동시성 제어와 커넥션 풀 관리를 한 번에 다뤄보세요.",
+        "steps": [
+          "선착순 쿠폰 발급 API를 만들고 부하 테스트 도구로 동시 요청을 발생시켜 미발급/초과발급 Race Condition을 재현한다.",
+          "Redis에 발급 수량 선차감 카운터와 검증용 이중 카운터를 두어 Race Condition을 차단하는 로직을 구현한다.",
+          "Lua 스크립트 기반 원자적 처리 방식도 구현해 두 방식의 부하 테스트 성능을 직접 비교한다.",
+          "MQ Consumer에서 REQUIRES_NEW로 중첩 트랜잭션을 만들어 HikariCP 커넥션 데드락을 고의로 재현한다.",
+          "REQUIRES_NEW 제거와 폴링 동시성 제한을 적용해 데드락이 해소되는지 커넥션 풀 모니터링으로 확인한다."
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-efb264d9e5f58c9d",
+          "ev-52b0c9cd7f8f8278"
+        ]
+      },
+      {
+        "id": "sg-cdc",
+        "title": "배치를 준실시간으로: CDC 기반 데이터 동기화 파이프라인 직접 구축",
+        "body": "여러 도메인 배치가 수십 분씩 지연되는 상황을 가정하고, CDC 도구로 RDB 변경분을 Kafka로 흘려보내 준실시간 파이프라인으로 전환하는 프로젝트입니다. GoldenGate CDC가 Redo Log에서 변경분을 캡처해 Kafka Connect로 스트리밍하는 구조를 참고해, 배치와 스트림이 동시에 같은 데이터를 건드릴 때의 동시성 제어까지 다뤄보세요.",
+        "steps": [
+          "정기 배치로 갱신되는 도메인 테이블 2개 이상을 두고 각 배치의 처리 지연을 측정한다.",
+          "CDC 도구로 RDB 변경 이력을 캡처해 Kafka 토픽으로 스트리밍하는 파이프라인을 구축한다.",
+          "배치 실행 중 스트림 Consumer가 같은 데이터를 처리하지 않도록 Redis Pub/Sub이나 상태 플래그로 배치-스트림 동시성을 제어한다.",
+          "멱등 UPSERT를 적용해 중복 이벤트가 들어와도 최종 데이터가 항상 일관되게 유지되는지 검증한다.",
+          "전환 전후 데이터 반영 지연 시간을 직접 측정해 개선폭을 비교 자료로 남긴다."
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-bf3fe69b40f3d4ea"
+        ]
+      },
+      {
+        "id": "sg-feature-flag-shadow-traffic",
+        "title": "Feature Flag + Shadow Traffic으로 배우는 무중단 레거시 전환 툴킷",
+        "body": "대규모 트래픽 레거시 인증을 OAuth2로 무중단 전환한 사례와 대량 PL/SQL 로직을 Java 모듈로 점진 이관한 사례를 참고해, Feature Flag와 Strategy Pattern으로 신·구 로직 경로를 병행 운영하고 Shadow Traffic으로 두 로직의 결과를 비교 검증하는 작은 마이그레이션 프레임워크를 만들어보세요.",
+        "steps": [
+          "기존 로직(구)과 새로 짠 로직(신)을 각각 별도 구현체로 두고 Strategy Pattern으로 추상화한다.",
+          "Feature Flag로 사용자/트래픽 비율을 조절하며 구·신 로직을 점진적으로 전환할 수 있게 만든다.",
+          "실제 응답은 구 로직 결과를 반환하되 신 로직도 동시에 실행해 결과를 비교 기록하는 Shadow Traffic 구조를 구현한다.",
+          "신 로직 실행에서 예외가 나도 서비스에는 영향이 없도록 Fallback을 적용한다.",
+          "전환 비율을 단계적으로 높여가며 두 로직의 결과 불일치율을 리포트로 정리한다."
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-6f93f27e59a744cf",
+          "ev-94fc4afb0e7713b5"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-consumer-kafka-fan-out",
+        "from": "하나의 토픽을 여러 Consumer 그룹이 구독하는 Kafka Fan-Out 구조를 만들어본 정도",
+        "to": "Push(API 직접 호출)와 Pull(이벤트 구독) 방식을 데이터 특성에 따라 나눠 쓰는 분리형 EDA까지 확장",
+        "body": "재고 변동 토픽을 여러 컨슈머 그룹이 독립적으로 구독하는 Kafka Fan-Out을 구현했다면, 여기서 한 단계 더 나아가 정확성이 중요한 조회는 API 직접 호출(Pull), 자체 데이터 스토어를 가진 서비스는 이벤트 구독(Push)으로 나누는 기준을 직접 세워 Spring Batch Partitioning과 GoldenGate CDC까지 결합한 재고 파이프라인을 재현해보세요.",
+        "steps": [
+          "재고 변동 토픽 하나를 두고 품절여부/이력로그/검색인덱스용 Consumer 그룹 3개를 독립적으로 구독하게 구성한다.",
+          "정확성이 중요한 조회 API는 Pull 방식으로 직접 조회하도록 분리한다.",
+          "자체 데이터 스토어를 가진 서비스는 Push(이벤트 구독) 방식으로 동기화하도록 분리한다.",
+          "Spring Batch Partitioning으로 대용량 초기 적재 배치를 병렬화해 처리 시간을 단축한다.",
+          "한 Consumer 그룹의 처리 지연이 다른 그룹에 전파되지 않는지 장애 주입 테스트로 확인한다."
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-838b860e5277a08b"
+        ]
+      },
+      {
+        "id": "sg-sqs-consumer-db",
+        "from": "SQS 비동기 Consumer가 DB에 쓰기 작업을 하는 구조를 만들어본 정도",
+        "to": "REQUIRES_NEW 중첩 트랜잭션이 만드는 HikariCP 커넥션 데드락의 원인을 분석하고 직접 해소",
+        "body": "SQS로 비동기 처리를 하는 Consumer가 DB에 쓰는 구조를 만들어봤다면, SQS 동시 폴링 수·HikariCP 풀 크기·REQUIRES_NEW 중첩 트랜잭션의 관계를 스레드 덤프와 커넥션 풀 모니터링으로 직접 분석해 데드락을 재현하고, 폴링 동시성 제한과 REQUIRES_NEW 제거로 해소하는 과정까지 다뤄보세요.",
+        "steps": [
+          "SQS Consumer의 동시 폴링 수를 늘려가며 HikariCP 커넥션 풀이 고갈되는 상황을 재현한다.",
+          "REQUIRES_NEW로 중첩 트랜잭션을 실행하는 코드를 만들어 커넥션이 중첩 점유되는 상황을 재현한다.",
+          "스레드 덤프와 커넥션 풀 모니터링 지표로 데드락 발생 시점의 커넥션 점유 관계를 분석한다.",
+          "REQUIRES_NEW를 제거하거나 폴링 동시성을 제한해 데드락이 해소되는지 재현 테스트로 검증한다."
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-52b0c9cd7f8f8278"
+        ]
+      },
+      {
+        "id": "sg-db",
+        "from": "DB 저장과 메시지 발행을 한 트랜잭션 안에서 순서대로 처리해본 정도",
+        "to": "afterCommit 시점에만 이벤트를 발행하고 실제 발송은 전용 Consumer로 분리하는 구조까지 구현",
+        "body": "DB 저장 후 바로 메시지를 발행하는 구조는 트랜잭션 롤백 시 발행된 메시지가 남는 정합성 문제를 만듭니다. Spring TransactionSynchronizationManager의 afterCommit 콜백에서만 Kafka 이벤트를 발행하고, 실제 발송 로직은 별도 전용 Consumer로 분리해 발행과 발송의 책임을 나누는 구조를 직접 구현해보세요.",
+        "steps": [
+          "DB 저장과 Kafka 이벤트 발행을 한 트랜잭션 메서드 안에서 순서대로 처리하는 구조를 먼저 만든다.",
+          "트랜잭션 중간에 예외를 발생시켜 롤백되었는데도 이벤트가 발행되는 정합성 문제를 재현한다.",
+          "TransactionSynchronizationManager의 afterCommit 콜백에서만 Kafka 이벤트를 발행하도록 리팩토링한다.",
+          "실제 발송 로직을 전용 Consumer로 분리해 발행 책임과 발송 책임을 나눈다.",
+          "트랜잭션 롤백/커밋 각각의 시나리오에서 이벤트 발행 여부가 정확히 일치하는지 테스트로 검증한다."
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-91f4009df2860ee2"
+        ]
+      },
+      {
+        "id": "sg-strategy-pattern",
+        "from": "Strategy Pattern으로 여러 조건 분기 로직을 인터페이스로 추상화해본 정도",
+        "to": "Feature Flag와 점진적 트래픽 전환, Circuit Breaker로 무중단 전환까지 확장",
+        "body": "여러 조건 분기를 Strategy Pattern으로 추상화하는 데서 그치지 않고, 신·구 로직을 Feature Flag로 병행 운영하며 트래픽을 조금씩 옮기고 Jitter와 Resilience4j Circuit Breaker로 피크 부하와 장애 전파까지 제어하는 무중단 전환 구조를 직접 구현해보세요.",
+        "steps": [
+          "기존 로직과 신규 로직을 각각 Strategy 구현체로 만들고 인터페이스로 추상화한다.",
+          "Feature Flag로 사용자 비율을 조절해 신·구 로직 경로를 병행 운영하도록 만든다.",
+          "트래픽 전환 시 요청이 한꺼번에 몰리지 않도록 Jitter를 적용해 점진적으로 비율을 높인다.",
+          "Resilience4j Circuit Breaker를 붙여 신규 로직에서 장애가 나면 자동으로 구 로직으로 전환되게 만든다.",
+          "전환 중 피크 부하 상황을 부하 테스트로 재현해 장애가 전파되지 않는지 확인한다."
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-6f93f27e59a744cf"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-838b860e5277a08b",
+      "title": "옴니채널 재고 정합성 한계에 대응하는 인벤토리 데이터 파이프라인 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-07-01/inventory-pipeline/"
+    },
+    {
+      "id": "ev-8883e43f5fabe811",
+      "title": "에러로그 하나에 깨던 새벽에서 벗어나기까지 — 상품 모니터링 진화기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-06-30/product-monitoring-evolution/"
+    },
+    {
+      "id": "ev-5f08ffcb4b1a9d24",
+      "title": "45분 배치에서 준실시간으로! 다수 도메인 데이터를 Kafka로 통합한 전환기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-04-22/display-benefits-migration/"
+    },
+    {
+      "id": "ev-80123896269fcc4f",
+      "title": "올영매장은 MSA 환경에서 흩어진 도메인 데이터를 어떻게 연동했을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-03-18/oy-store-data-interconnection-strategy/"
+    },
+    {
+      "id": "ev-0d5bac6d0d6b9107",
+      "title": "배송최적화 시스템 구축기 Part 01. 올리브영이 멀티 센터 체제로 배송 시간을 14시간 단축한 과정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-03-06/delivery-optimization/"
+    },
+    {
+      "id": "ev-91f4009df2860ee2",
+      "title": "Spring 트랜잭션 동기화로 레거시 알림톡 발송 시스템 한계 넘어서기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-02-23/from-legacy-to-modern-architecture-journey/"
+    },
+    {
+      "id": "ev-3ff2581d48ea29ee",
+      "title": "오프라인 매장에 코드를 배포하다 Part 2: 올리브영 전자라벨(ESL) 최적화 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-02-10/esl-series-2/"
+    },
+    {
+      "id": "ev-55ca51ad7d45cd31",
+      "title": "오프라인 매장에 코드를 배포하다 Part 1: 종이 없는 매장을 만드는 데이터 파이프라인 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-02-09/esl-series-1/"
+    },
+    {
+      "id": "ev-6f93f27e59a744cf",
+      "title": "올리브영 대규모 트래픽 레거시 시스템의 무중단 OAuth2 전환기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-10-28/oliveyoung-zero-downtime-oauth2-migration/"
+    },
+    {
+      "id": "ev-52b0c9cd7f8f8278",
+      "title": "SQS 기반 알림톡 처리에서 발생한 DB 커넥션 데드락 분석기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-12-30/alimtalk_improve_event_driven_architecture/"
+    },
+    {
+      "id": "ev-bf3fe69b40f3d4ea",
+      "title": "올리브영의 실시간 캠페인 타겟팅을 위한 CDC 전환기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-12-29/campaign-worekr_review/"
+    },
+    {
+      "id": "ev-08bf23d5de1d1b46",
+      "title": "권한마다 보안 솔루션이 다르다면? 하이브리드 환경에서 우아하게 파일 보호하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-12-26/protection-switch/"
+    },
+    {
+      "id": "ev-634c660e49e7a9fa",
+      "title": "Kafka Streams 기반 EDA 구축 사례: 올리브영 품절 시스템 현대화 프로젝트",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-12-15/kafka-streams-for-out-of-stock/"
+    },
+    {
+      "id": "ev-efb264d9e5f58c9d",
+      "title": "올영세일 선착순 쿠폰, 미발급 0%를 향한 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-12-15/fcfs-coupon/"
+    },
+    {
+      "id": "ev-23c075bca8763b3d",
+      "title": "배달대행사 API 연동과 장애 대응 - 오늘드림 서비스 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-12-01/o2o_delivery/"
+    },
+    {
+      "id": "ev-6970678e1b6f1b4e",
+      "title": "SDUI의 성능 병목을 넘어: 올리브영 로컬 캐시 기반 백엔드 최적화 성공기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-11-11/sdui_with_caffein/"
+    },
+    {
+      "id": "ev-94fc4afb0e7713b5",
+      "title": "7,000줄 PL/SQL 프로시저와의 결별: 클레임 로직 Java 모듈 이관기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-11-06/claim-Procedure/"
+    },
+    {
+      "id": "ev-c831b9ec6541118f",
+      "title": "Spring Cloud Config & Bus-Refresh 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-11-04/spring-cloud-config-server/"
+    }
+  ]
+}

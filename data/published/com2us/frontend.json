@@ -1,0 +1,187 @@
+{
+  "company": {
+    "slug": "com2us",
+    "name": "컴투스"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-com2us-01",
+      "label": "게임 데이터 애널리틱스 플랫폼(Hive 애널리틱스)",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-f71d3d99d159d7a4"
+      ]
+    },
+    {
+      "id": "dom-com2us-02",
+      "label": "백엔드 인프라·시스템 엔지니어링",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-b4a93d7c6d88747f",
+        "ev-03c3e1b023ad31a8",
+        "ev-9262c468219ec336",
+        "ev-942444a9289494c7",
+        "ev-43f935f515169ac2"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-ui",
+        "title": "이벤트 기반 노코드 지표 정의 UI 빌더",
+        "body": "SQL을 몰라도 이벤트·차원·집계 방식을 선택해 지표를 정의할 수 있는 프론트엔드 빌더를 만든다. Hive 애널리틱스가 UI 메트릭과 ELT 이벤트 택소노미 위에서 동작하는 것처럼, 드롭다운으로 이벤트·속성 조합을 고르면 미리보기 차트가 즉시 갱신되는 화면을 구현한다.",
+        "steps": [
+          "이벤트·속성·집계 방식을 선택하는 드롭다운 폼 UI를 구현한다",
+          "선택 조합을 중간 표현(JSON)으로 직렬화해 미리보기 요청을 보낸다",
+          "미리보기 결과를 바 차트/라인 차트로 렌더링하는 컴포넌트를 만든다",
+          "필드 조합이 유효하지 않을 때(존재하지 않는 속성 등) 에러 상태를 화면에 표시한다"
+        ],
+        "domainId": "dom-com2us-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-f71d3d99d159d7a4"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "메트릭-차트 분리 구조 대시보드 빌더 프론트엔드",
+        "body": "지표(무엇을 셀지)와 차트(어떤 단위로 볼지)를 분리해 저장하고, 하나의 메트릭을 여러 차트에서 재사용할 수 있는 대시보드 빌더 화면을 만든다. 메트릭 정의가 바뀌면 이를 참조하는 모든 차트 위젯이 자동으로 갱신되도록 구현한다.",
+        "steps": [
+          "메트릭 목록에서 메트릭을 선택해 새 차트를 생성하는 위저드 UI를 만든다",
+          "같은 메트릭을 참조하는 차트 위젯들을 대시보드 그리드에 배치하고 드래그로 재배열 가능하게 만든다",
+          "메트릭 정의 수정 화면에서 저장 시 연결된 차트 목록에 변경 알림을 표시한다",
+          "메트릭 변경 후 연결된 모든 차트가 새로고침 없이 재렌더링되는지 확인한다"
+        ],
+        "domainId": "dom-com2us-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-f71d3d99d159d7a4"
+        ]
+      },
+      {
+        "id": "sg-mmp",
+        "title": "MMP 채널 이벤트 통합 대시보드 프론트엔드",
+        "body": "게임 내 이벤트와 외부 마케팅 채널(MMP) 이벤트를 하나의 대시보드에서 함께 조회할 수 있는 화면을 만든다. 채널별 유입 데이터와 인게임 이벤트를 같은 타임라인 위에서 비교하는 뷰를 구현해, 서로 다른 소스의 이벤트를 프론트엔드에서 통합해서 보여주는 문제를 다룬다.",
+        "steps": [
+          "채널 소스(예: Google Ads, Meta Ads)를 필터로 선택하는 UI를 만든다",
+          "채널 이벤트와 인게임 이벤트를 같은 타임라인 축에 겹쳐 그리는 차트 컴포넌트를 구현한다",
+          "채널별 색상 범례와 툴팁으로 소스를 구분해서 보여준다",
+          "필터 조합이 바뀔 때마다 두 종류 이벤트 데이터를 병렬로 다시 조회하도록 구현한다"
+        ],
+        "domainId": "dom-com2us-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-f71d3d99d159d7a4"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion-2",
+        "from": "이벤트 로그를 단순 테이블로만 보여주는 대시보드를 만들어봤다면",
+        "to": "Hive 애널리틱스처럼 UI 메트릭 정의부터 Hive SDK→Fluentd→Pub/Sub→Dataflow→BigQuery로 이어지는 파이프라인 단계를 프론트엔드에서 시각화하는 데이터 리니지 뷰까지 확장해본다",
+        "body": "단순 테이블 렌더링에서 나아가, 이벤트가 수집부터 적재까지 거치는 파이프라인 단계를 사용자에게 보여주는 시각화를 추가해본다.",
+        "steps": [
+          "파이프라인 단계(SDK→Fluentd→Pub/Sub→Dataflow→BigQuery)를 노드-엣지 다이어그램으로 그리는 컴포넌트를 만든다",
+          "각 단계를 클릭하면 해당 단계에서 처리되는 데이터 형태를 설명하는 패널을 띄운다",
+          "실제 이벤트 하나를 선택해 파이프라인을 따라가는 애니메이션 또는 하이라이트를 구현한다"
+        ],
+        "domainId": "dom-com2us-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f71d3d99d159d7a4"
+        ]
+      },
+      {
+        "id": "sg-sql",
+        "from": "정적 SQL 쿼리 결과를 테이블에 그대로 렌더링하는 화면을 만들어봤다면",
+        "to": "자연어 질의를 SQL로 변환하는 신규 버전처럼, SQL을 몰라도 조건을 선택해 쿼리를 구성하고 결과를 실시간 미리보기하는 UI까지 확장해본다",
+        "body": "SQL 문자열을 직접 다루는 대신, 사전 로그 정의 의존성을 줄인 구조를 참고해 비개발자도 조건을 선택만으로 쿼리를 구성할 수 있는 화면을 만든다.",
+        "steps": [
+          "조건(기간, 필터, 집계 방식)을 선택하는 폼 UI를 만든다",
+          "선택된 조건을 요청 스펙으로 변환해 서버에 보내고 결과를 받아온다",
+          "쿼리 실행 전 예상 결과 형태(컬럼 목록)를 미리 보여주는 프리뷰 영역을 추가한다"
+        ],
+        "domainId": "dom-com2us-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f71d3d99d159d7a4"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "차트 하나짜리 대시보드를 만들어봤다면",
+        "to": "MMP 이벤트까지 통합한 사례처럼, 채널 유입 데이터와 인게임 리텐션을 같은 대시보드에서 비교하는 멀티소스 대시보드로 확장해본다",
+        "body": "단일 소스 차트에서 나아가 서로 다른 소스(채널 vs 인게임)의 데이터를 같은 대시보드 안에서 나란히 비교할 수 있는 레이아웃을 구현한다.",
+        "steps": [
+          "대시보드에 위젯을 여러 개 추가하고 소스별로 그룹핑하는 UI를 만든다",
+          "채널 데이터 위젯과 인게임 이벤트 위젯을 나란히 배치해 같은 기간 필터를 공유하도록 구현한다",
+          "위젯 간 기간 필터 동기화 여부를 토글로 켜고 끌 수 있게 만든다"
+        ],
+        "domainId": "dom-com2us-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-f71d3d99d159d7a4"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-f71d3d99d159d7a4",
+      "title": "SQL도, 로그 정의도 없이: Hive 애널리틱스 신규 버전 구축기 1편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/hive-analytics-new-version-part1/"
+    },
+    {
+      "id": "ev-b4a93d7c6d88747f",
+      "title": "Tech Cilium, Under the Hood #1: eBPF로 들여다보는 Kubernetes 네트워크의 동작 원리 주의) 이 글은 eBPF 자체의 동작 원리나 쿠버네티스 자체의 동작 원리를 설명하는 글이 아니다. Cilium은 쿠버네티스를 위한 eBPF 기반 네트워킹·보안·가시성(Observability) 플랫폼이다. 쿠버네티스에 배포된 파드는 저마다 IP를 가진 채로 죽고 다시 뜨기를 반복한다. 그때마다 IP가 바뀌고, 배포 한 번에 수십 개의 IP가 사라지고 새로 생기기 때문에 전통적인 제어 규칙인 IPTables는 그때마다 재작성이 필요하다. 이는 성능 저하로 […] Cilium eBPF tuuna 기술이야기 클라우드네이티브",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/cilium-ebpf-under-the-hood-part1/"
+    },
+    {
+      "id": "ev-03c3e1b023ad31a8",
+      "title": "Tech Goodbye CocoaPods: SPM으로 환승이별 하기 이별할 준비를 하자 “ CocoaPods Trunk Read-only Plan ” iOS 개발자 치고 ‘코코아팟(CocoaPods)’을 모르는 사람이 있을까. 2024년 겨울, 코코아팟이 말했다. “우리, 생각할 시간을 갖자.” 완전한 셧다운이라기보다는 ‘더 이상의 적극적 유지보수를 보장하지 않는다’에 가까운 톤이지만, 사실상의 이별이다. 십수 년간 반쯤 표준이었던 녀석이 돌연 시한부를 선언하며, 우리 Hive SDK는 눈에 그닥 차지 않던 어색한 신예와 예상보다 빨리 […] CocoaPods SPM tech 기술이야기 하이브",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/hive-sdk-cocoapods-to-spm-migration/"
+    },
+    {
+      "id": "ev-9262c468219ec336",
+      "title": "Tech Under the Hood: Linux Epoll — 리눅스 커널 소스코드로 살펴보는 epoll의 내부 동작 개론 클라이언트의 요청을 처리하는 서버를 구축할 때는 일반적으로 TCP, UDP 프로토콜을 기반으로 통신을 처리한다. 이때 모든 네트워크 통신은 기본적으로 소켓(Socket)이라는 단위를 통해 관리된다. 아키텍처 관점에서 보면 하나의 프로세스 또는 스레드가 하나 이상의 소켓을 동시에 처리할 수 있다. 하지만 여러 소켓을 효율적으로 처리하려면 I/O Multiplexing(입출력 다중화) 메커니즘이 필요하다. 이를 통해 단일 스레드 또는 프로세스가 여러 I/O […] Epoll Linux tuuna 기술이야기 커널분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/linux-epoll-kernel-internals-epoll-create-ctl-wait/"
+    },
+    {
+      "id": "ev-942444a9289494c7",
+      "title": "Tech WebRTC TURN/STUN 서버 구축기: COTURN으로 연결 성공률 높이기 1. 안녕하세요! COTURN입니다. (그런데 누구신지?) WebRTC에서 “연결이 왜 안 되지?”라는 문제를 파고들면 결국 ICE(Interactive Connectivity Establishment) 과정과 마주하게 된다. ICE는 두 단말이 서로 통신 가능한 경로 후보(candidate)를 수집하고, 그중 최적의 경로를 선택하여 연결하는 절차다. COTURN은 ICE 과정에서 필요한 STUN/TURN 서버 역할을 수행하는 대표적인 오픈소스 구현체다. P2P가 가능한 환경에서는 연결을 빠르고 간편하게 만들고, P2P가 불가능한 환경에서는 […] Coturn tech WebRTC 기술이야기 네트워크 리모트플레이",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/webrtc-coturn-turn-stun-server-setup-guide/"
+    },
+    {
+      "id": "ev-43f935f515169ac2",
+      "title": "Tech 컨테이너 환경에서의 eBPF/XDP 로드밸런서 Deep Dive 클라이언트의 요청을 여러 개의 멀티 인스턴스 형태 서버에 로드밸런싱하려면, 앞단에서 패킷을 받아 포워딩해주는 로드밸런서 서버가 필요하다. 하지만 일반적인 로드밸런서는 애플리케이션 단까지 패킷을 수신하고 다시 전송하기까지 비용이 크다. NIC에서 수신된 패킷을 기반으로 커널 내에서 SKB를 만들고, 만들어진 SKB는 리눅스 커널 네트워크 스택을 통과한다. 이후 유저 영역의 소켓 버퍼로 메모리를 복사해야 하는데, 이 과정에는 컨텍스트 전환이 포함돼 […] eBPF tech tuuna XDP 기술이야기 로드밸런서",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/ebpf-xdp-deep-dive/"
+    }
+  ]
+}

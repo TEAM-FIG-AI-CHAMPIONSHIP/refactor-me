@@ -1,0 +1,229 @@
+{
+  "company": {
+    "slug": "com2us",
+    "name": "컴투스"
+  },
+  "job": {
+    "slug": "mobile",
+    "name": "모바일"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-com2us-01",
+      "label": "게임 데이터 애널리틱스 플랫폼(Hive 애널리틱스)",
+      "counts": {
+        "blog": 12
+      },
+      "evidenceIds": [
+        "ev-02f656b3b195c65c",
+        "ev-a248a02b2d6edb36",
+        "ev-0352ad82088fc74b",
+        "ev-dc7805003df88d7f",
+        "ev-4e09807a4a6b1e5e",
+        "ev-036415c61ef55976",
+        "ev-59d757d7ca8deafa",
+        "ev-33f762a7b6fa5325",
+        "ev-e02e9e3269c5dc5b",
+        "ev-d1d03db512975d07",
+        "ev-f71d3d99d159d7a4",
+        "ev-8587fd2dd3d4b262"
+      ]
+    },
+    {
+      "id": "dom-com2us-02",
+      "label": "백엔드 인프라·시스템 엔지니어링",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-03c3e1b023ad31a8",
+        "ev-942444a9289494c7"
+      ]
+    },
+    {
+      "id": "dom-com2us-03",
+      "label": "행사·커뮤니티 소개성 콘텐츠",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-48d7330d63131f03",
+        "ev-047dee9d38ee3c12",
+        "ev-4c112eb025b13710",
+        "ev-22b2ddb98f8d3d70"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "이동 중 게임 운영 지표를 보는 모바일 대시보드 앱",
+        "body": "PC용 BI 대시보드를 그대로 보여주는 대신, 네이티브 모바일 앱에서 필요한 핵심 지표(동시접속자·매출·유저 증감)만 골라 위젯 형태로 보여주는 경량 운영 모니터링 앱을 만든다. 서버에서는 2분 주기로 지표를 집계해 캐시하고, 앱은 폴링 또는 푸시로 갱신된 값만 받아 배터리·네트워크 소모를 줄인다. 컴투스가 PC Hive 대시보드를 모바일에 그대로 옮긴 것과 달리, 이동 중 확인 빈도가 높은 지표만 추려 화면을 단순화하는 데 초점을 둔다.",
+        "steps": [
+          "AU·NU·PU·매출 등 핵심 운영 지표를 정의하고 2분 주기로 집계하는 배치 잡을 구현한다",
+          "기간·필터(국가·OS 등) 조건을 받아 증감률을 계산하는 API를 만든다",
+          "iOS/Android 네이티브 위젯 또는 알림으로 이상 수치를 즉시 표시하는 화면을 구현한다",
+          "네트워크 재연결 시 최신 값만 다시 받아오는 폴링·캐시 전략을 적용한다"
+        ],
+        "domainId": "dom-com2us-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-d1d03db512975d07"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion-2",
+        "from": "여러 국가에서 발생한 매출을 화면에 단순 합산해서 보여준 적이 있다",
+        "to": "조직이 등록한 기준 통화로 여러 국가의 매출을 환산해 비교하거나, 하나의 매출을 여러 통화로 동시에 보여주는 환산 로직까지 직접 구현한다",
+        "body": "서로 다른 통화로 발생한 매출을 단순히 합산하면 실제 성과를 왜곡할 수 있다는 문제를 재현하고, 조직 단위로 기준 통화를 등록해두면 여러 게임·국가의 매출을 그 기준으로 환산해 비교하거나 하나의 매출을 여러 통화로 동시에 조회할 수 있는 백엔드 모듈을 만든다. 환율 데이터 갱신 주기와 환산 시점 처리까지 다룬다.",
+        "steps": [
+          "조직 단위로 기준 통화를 등록·변경할 수 있는 설정 기능을 구현한다",
+          "환율 데이터를 주기적으로 갱신해 저장하는 배치 로직을 만든다",
+          "여러 국가·통화로 발생한 매출을 등록된 기준 통화로 환산해 합산하는 API를 구현한다",
+          "하나의 매출 데이터를 여러 통화로 동시에 조회할 수 있는 응답 포맷을 설계한다"
+        ],
+        "domainId": "dom-com2us-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0352ad82088fc74b"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-02f656b3b195c65c",
+      "title": "게임 지표의 구성 비중을 원하는 기준으로 살펴보기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/pie-chart-composition-ratio/"
+    },
+    {
+      "id": "ev-a248a02b2d6edb36",
+      "title": "게임 출시 이후의 데이터부터 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/post-launch-time-settings/"
+    },
+    {
+      "id": "ev-0352ad82088fc74b",
+      "title": "서로 다른 통화로 발생한 매출 한눈에 보기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/game-revenue-currency-standard/"
+    },
+    {
+      "id": "ev-dc7805003df88d7f",
+      "title": "게임 지표의 변화, 과거와 비교하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/chart-period-comparison/"
+    },
+    {
+      "id": "ev-4e09807a4a6b1e5e",
+      "title": "테스트 데이터를 걷어내고 실제 서비스 성과 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/metric-filter-management/"
+    },
+    {
+      "id": "ev-036415c61ef55976",
+      "title": "콘텐츠 시작부터 완료까지 이용자 흐름 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/content-flow-analysis/"
+    },
+    {
+      "id": "ev-59d757d7ca8deafa",
+      "title": "진짜 유저의 데이터만 깨끗하게 골라내어 분석하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/internal-user-exclusion/"
+    },
+    {
+      "id": "ev-33f762a7b6fa5325",
+      "title": "데이터 분석의 출발점, 조직의 지표 기준 통일하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/common-metric-standard/"
+    },
+    {
+      "id": "ev-e02e9e3269c5dc5b",
+      "title": "주요 차원별 마케팅 성과 차이 확인하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/marketing-performance-by-dimension/"
+    },
+    {
+      "id": "ev-d1d03db512975d07",
+      "title": "이동 중에도 게임 운영 현황 확인하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/mobile-operations-check/"
+    },
+    {
+      "id": "ev-f71d3d99d159d7a4",
+      "title": "SQL도, 로그 정의도 없이: Hive 애널리틱스 신규 버전 구축기 1편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/hive-analytics-new-version-part1/"
+    },
+    {
+      "id": "ev-8587fd2dd3d4b262",
+      "title": "웹 상점은 혼자 크지 않는다: 커뮤니티·PG 결제가 완성하는 게임 매출 구조",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/game-web-shop-community-pg-payment-hive-strategy/"
+    },
+    {
+      "id": "ev-03c3e1b023ad31a8",
+      "title": "Tech Goodbye CocoaPods: SPM으로 환승이별 하기 이별할 준비를 하자 “ CocoaPods Trunk Read-only Plan ” iOS 개발자 치고 ‘코코아팟(CocoaPods)’을 모르는 사람이 있을까. 2024년 겨울, 코코아팟이 말했다. “우리, 생각할 시간을 갖자.” 완전한 셧다운이라기보다는 ‘더 이상의 적극적 유지보수를 보장하지 않는다’에 가까운 톤이지만, 사실상의 이별이다. 십수 년간 반쯤 표준이었던 녀석이 돌연 시한부를 선언하며, 우리 Hive SDK는 눈에 그닥 차지 않던 어색한 신예와 예상보다 빨리 […] CocoaPods SPM tech 기술이야기 하이브",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/hive-sdk-cocoapods-to-spm-migration/"
+    },
+    {
+      "id": "ev-942444a9289494c7",
+      "title": "Tech WebRTC TURN/STUN 서버 구축기: COTURN으로 연결 성공률 높이기 1. 안녕하세요! COTURN입니다. (그런데 누구신지?) WebRTC에서 “연결이 왜 안 되지?”라는 문제를 파고들면 결국 ICE(Interactive Connectivity Establishment) 과정과 마주하게 된다. ICE는 두 단말이 서로 통신 가능한 경로 후보(candidate)를 수집하고, 그중 최적의 경로를 선택하여 연결하는 절차다. COTURN은 ICE 과정에서 필요한 STUN/TURN 서버 역할을 수행하는 대표적인 오픈소스 구현체다. P2P가 가능한 환경에서는 연결을 빠르고 간편하게 만들고, P2P가 불가능한 환경에서는 […] Coturn tech WebRTC 기술이야기 네트워크 리모트플레이",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/webrtc-coturn-turn-stun-server-setup-guide/"
+    },
+    {
+      "id": "ev-48d7330d63131f03",
+      "title": "Tech 비개발자 디자이너가 AI로 사내 업무 툴을 만들기까지. SD Archive 개발기 AI MeetUP이 만든 첫 번째 도전 나는 코딩의 ‘코’ 자도 모르는 비개발자 디자이너다. 하지만 바이브 코딩이 새로운 개발 방식으로 자리 잡고, AI 활용 능력이 점점 중요해지고 있다는 것은 실감하고 있다. 그래서 AI를 배울 수 있는 팀 스터디와 AI ART CAMP 등에 꾸준히 참여했고, 이번에는 조직문화팀이 주최한 AI MeetUP에도 참가하게 됐다. AI MeetUP에서는 마스터인 조지훈 차석님의 […] AIMeetUp SDArchive tech 기술이야기 바이브코딩",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/sd-archive-ai-tool/"
+    },
+    {
+      "id": "ev-047dee9d38ee3c12",
+      "title": "Tech AI 디자인의 현재와 미래를 엿보다: IMAGINE 2026 참관기 데이터야놀자가 주최하고 AI 디자이너 김진영 작가가 기획한 <IMAGINE 2026 with Dnol>은 AI 디자인과 아트의 최전선에서 활동하는 12명의 크리에이터가 한자리에 모인 뜻깊은 자리였다. 각 연사는 자신의 프로젝트 경험을 바탕으로 AI를 어떻게 해석하고 실제 실무에 활용하고 있는지 생생한 인사이트를 공유했다. 현재 팀 내 AI 스터디에 참여하며, 단순한 툴 사용법을 넘어 AI와 디자인 전반에 대한 지식을 쌓고 실습 […] AI디자인 tech 기술이야기 디자인트렌드 생성형AI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/imagine-2026-ai-design-seminar-review/"
+    },
+    {
+      "id": "ev-4c112eb025b13710",
+      "title": "Tech 웹 보안의 기준을 세우다: OWASP가 알려주는 안전한 보안의 길 안전한 웹을 위한 선택이 아닌 필수 요즘 뉴스에서 사이버 공격 이야기가 하루가 멀다 하고 들려온다. 그만큼 우리에게 안전한 웹 서비스는 선택이 아닌 필수가 되었다. 이런 변화 속에서 전 세계의 보안 전문가와 개발자들이 함께 머리를 맞대고 ‘안전한 인터넷 세상’을 만들기 위해 힘을 모은 단체가 있다. 바로 ‘OWASP(Open Web Application Security Project)’이다. OWASP는 누구나 참여할 수 있는 […] OWASP tech 기술이야기 보안세미나",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/owasp-web-application-security-standard/"
+    },
+    {
+      "id": "ev-22b2ddb98f8d3d70",
+      "title": "Tech Tableau DataFest 2025, 컴투스가 제시한 게임 데이터 분석의 미래 지난 8월 27일, 서울 삼성동 그랜드 인터컨티넨탈 서울 파르나스에서 국내 최대 규모의 데이터 컨퍼런스 ‘Tableau DataFest 2025’가 개최됐다. ‘AI 시대, 가장 적합한 데이터 분석’을 주제로 열린 이번 행사에는 1천여 명의 데이터 및 산업 전문가들이 참석해 데이터 기반 혁신 사례를 공유하는 뜻깊은 자리가 마련됐다. 컴투스 데이터전략기획팀은 이번 세션을 통해 AI 시대 데이터 분석 혁신 방향과 유저 […] AI데이터분석 DataFest2025 Tableau 기술이야기 데이터전략기획팀",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://on.com2us.com/tech/com2us-tableau-datafest-2025/"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "company": {
+    "slug": "kt-cloud",
+    "name": "kt cloud"
+  },
+  "job": {
+    "slug": "mobile",
+    "name": "모바일"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-kt-cloud-01",
+      "label": "클라우드 플랫폼 아키텍처 및 운영 안정성",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-062171146a482bc4",
+        "ev-6d2c736813e72fc1",
+        "ev-e0481c44110bc487"
+      ]
+    },
+    {
+      "id": "dom-kt-cloud-02",
+      "label": "쿠버네티스·오픈스택 인프라 운영 및 플랫폼 엔지니어링",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-d82345b020aed81b"
+      ]
+    },
+    {
+      "id": "dom-kt-cloud-04",
+      "label": "AI 서비스화 및 LLM 인프라 최적화",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-41b1dd698b4629b1",
+        "ev-f12ee3d76c8015ae",
+        "ev-ecbed11408abfd8b"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-api",
+        "title": "모바일 API 게이트웨이용 제로 트러스트 봇/이상트래픽 방어 계층",
+        "body": "kt cloud CDN이 글로벌 엣지에서 웹·API·봇 트래픽을 통합 식별해 애플리케이션 보안을 강화한 접근을 참고해, 모바일 앱 전용 API 게이트웨이 앞단에 디바이스 신원 검증과 이상 트래픽 탐지를 결합한 방어 계층을 직접 구현해보세요. kt cloud의 엣지 인프라 자체를 쓰는 게 아니라, Spring Boot 게이트웨이에서 모바일 클라이언트별 요청 패턴(짧은 시간 내 반복 로그인 시도, 비정상 User-Agent 등)을 탐지해 API·봇 트래픽을 웹 요청과 분리 제어하는 구조를 스스로 설계하는 것이 포인트입니다.",
+        "steps": [
+          "모바일 클라이언트가 API 게이트웨이를 거치도록 구성하고, 요청 헤더에서 디바이스 식별 정보를 추출하는 필터를 구현한다.",
+          "봇/스크립트로 의심되는 요청 패턴(짧은 간격의 반복 호출, 비정상 User-Agent)을 탐지하는 규칙을 작성한다.",
+          "웹 트래픽과 모바일 API 트래픽을 분리해 서로 다른 제어 정책을 적용하고, 공격 시뮬레이션으로 차단 여부를 검증한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-6d2c736813e72fc1"
+        ]
+      },
+      {
+        "id": "sg-vs-api-ai",
+        "title": "온디바이스 vs 서버 API 방식 모바일 AI 기능 비용·접근성 비교 프로토타입",
+        "body": "생성형 AI 보급 과정에서 모델 성능보다 접근성·비용·통합성이 산업 표준을 좌우했다는 관찰을 참고해, 동일한 AI 기능을 모바일 온디바이스 모델과 서버 API 호출 두 방식으로 각각 구현하고 실사용 관점에서 비교하는 프로젝트를 만들어보세요. 어느 쪽이 더 우수한지 결론짓기보다, 두 방식의 트레이드오프를 실제 앱 UX 설계에 반영하는 과정에 집중하는 것이 포인트입니다.",
+        "steps": [
+          "동일한 AI 기능(예: 이미지 설명 생성)을 모바일 온디바이스 모델과 서버 API 호출 두 방식으로 각각 구현한다.",
+          "두 방식의 응답 지연, 데이터 사용량, 예상 API 비용을 동일 조건에서 실측 비교한다.",
+          "네트워크 단절 시 온디바이스로 자동 폴백하는 오프라인 대응 UX를 구현한다."
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-41b1dd698b4629b1"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-kt-cloud",
+        "from": "kt cloud 웨비나에서 소개한 '중단 없는 운영을 위한 클라우드'의 인프라·운영 핵심 쟁점을 정리해봤다면",
+        "to": "모바일 앱이 백엔드 장애 상황에서도 핵심 기능을 유지하도록 오프라인 우선 설계와 자동 재연결 로직을 직접 구현하는 수준까지 확장한다",
+        "body": "웨비나에서 다룬 '중단 없는 운영'이라는 문제의식을 모바일 클라이언트 관점으로 옮겨, 백엔드 장애가 발생해도 앱이 완전히 멈추지 않도록 로컬 캐시 기반 열화 동작(degraded mode)과 네트워크 복구 시 자동 동기화를 설계·구현해보세요.",
+        "steps": [
+          "웨비나가 다룬 인프라·운영 핵심 쟁점을 정리해 모바일 앱 관점의 장애 시나리오 목록을 작성한다.",
+          "모바일 앱에 로컬 캐시 기반 오프라인 모드와 네트워크 복구 시 자동 동기화 로직을 구현한다.",
+          "백엔드를 의도적으로 다운시켜 앱이 어떤 방식으로 열화 동작하는지 직접 검증한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-062171146a482bc4"
+        ]
+      },
+      {
+        "id": "sg-cdn-zero-trust-sase",
+        "from": "CDN·글로벌 엣지 기반 Zero Trust·SASE 통합 보안 전략 개념을 학습해봤다면",
+        "to": "모바일 앱-백엔드 통신 구간에 디바이스 신원 검증과 세션별 최소 권한 같은 Zero Trust 원칙을 직접 적용하는 수준까지 심화한다",
+        "body": "분산 클라우드 환경에서 경계 보안의 한계를 보완하기 위한 Zero Trust·SASE 결합 전략을 학습한 뒤, 이를 모바일 앱과 백엔드 사이의 통신에 적용해 디바이스 단위 신뢰 검증 구조를 직접 만들어보세요.",
+        "steps": [
+          "Zero Trust·SASE 개념을 정리하고 모바일 환경에 적용 가능한 요소(디바이스 인증, 세션 토큰 스코프)를 도출한다.",
+          "모바일 앱에 디바이스 바인딩 토큰 또는 상호 인증서 기반 검증 로직을 구현한다.",
+          "탈취된 토큰이 다른 디바이스에서 재사용될 때 차단되는지 실험으로 검증한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e0481c44110bc487"
+        ]
+      },
+      {
+        "id": "sg-rocev2-ai-gpu-pfc-ecn",
+        "from": "RoCEv2 기반 AI GPU 클러스터 네트워크의 대역폭·혼잡 제어·PFC·ECN 설계 고려사항을 학습해봤다면",
+        "to": "모바일 앱이 호출하는 GPU 추론 API의 지연시간을 네트워크 혼잡 상황별로 실측하고, 재시도·폴백 전략까지 설계하는 수준으로 확장한다",
+        "body": "대규모 분산 GPU 학습에서 병목이 발생하는 네트워크 요인(대역폭·혼잡 제어·PFC·ECN)을 학습한 뒤, 그 지연이 실제로 모바일 앱의 AI 추론 요청 응답에 어떻게 전달되는지 클라이언트 관점에서 재현·대응해보세요.",
+        "steps": [
+          "RoCEv2 패브릭에서 병목이 발생하는 요인(대역폭/혼잡 제어/PFC/ECN)을 정리해 GPU 추론 서버 지연의 원인을 학습한다.",
+          "모바일 앱에서 GPU 추론 API를 호출할 때 네트워크 혼잡을 인위적으로 재현(스로틀링)해 응답 지연 분포를 측정한다.",
+          "지연 임계값을 넘으면 재시도하거나 저해상도 요청으로 폴백하는 모바일 클라이언트 로직을 구현한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-d82345b020aed81b"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-062171146a482bc4",
+      "title": "[kt cloud 웨비나] 중단 없는 운영을 위한 클라우드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-webinar"
+    },
+    {
+      "id": "ev-6d2c736813e72fc1",
+      "title": "[kt cloud CDN] #2 보안 혁신의 실현: 웹·API·봇을 위한 글로벌 엣지 기반 통합 방어 솔루션",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-cdn-web-api-%EB%B3%B4%EC%95%88-%ED%86%B5%ED%95%A9"
+    },
+    {
+      "id": "ev-e0481c44110bc487",
+      "title": "[kt cloud CDN] #1 보안 혁신의 출발: 글로벌 엣지 기반 올인원 제로 트러스트 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-cdn-zerotrust-%EB%B3%B4%EC%95%88%EC%A0%84%EB%9E%B5-%EA%B5%AC%EC%B6%95"
+    },
+    {
+      "id": "ev-d82345b020aed81b",
+      "title": "[AI 인프라] RoCEv2 기반 AI GPU 클러스터 네트워크 설계 고려사항",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-rocev2-gpu-network-design-considerations"
+    },
+    {
+      "id": "ev-41b1dd698b4629b1",
+      "title": "[분석] 2025 AI 트렌드 결산 #2: AI 소비자화(Consumerization)가 바꾼 산업 표준",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ai-trend-%EC%86%8C%EB%B9%84%EC%9E%90%ED%99%94-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-f12ee3d76c8015ae",
+      "title": "[인사이트] 2025 글로벌 AI 경쟁 시대, 국내 클라우드 기업이 해결해야 할 5대 기술 과제",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-cloud-ai-%EA%B8%B0%EC%88%A0%EA%B3%BC%EC%A0%9C-%EA%B2%BD%EC%9F%81%EC%8B%9C%EB%8C%80"
+    },
+    {
+      "id": "ev-ecbed11408abfd8b",
+      "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #2 : 데이터 파싱과 전처리 최적화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-09-ktcloud-ai-rag-parsing-%EC%A0%84%EC%B2%98%EB%A6%AC-%EC%B5%9C%EC%A0%81%ED%99%94"
+    }
+  ]
+}
