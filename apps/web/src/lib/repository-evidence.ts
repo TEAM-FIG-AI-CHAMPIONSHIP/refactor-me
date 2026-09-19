@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 12;
+export const EVIDENCE_SELECTION_VERSION = 13;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -531,9 +531,12 @@ const FRAMEWORK_BOILERPLATE = new Set([
 /**
  * 도구가 만들어 준 예제 파일. `ExampleUnitTest.kt`(안드로이드),
  * `example.spec.ts`(Playwright) 처럼 이름이 스스로 예제라고 밝힙니다.
+ *
+ * `example` 뒤에 올 수 있는 건 테스트 접미사뿐입니다. `examples.py` 나
+ * `exampleRenderer.ts` 는 사람이 쓴 파일이라 여기서 걸리면 안 됩니다.
  */
 function isScaffoldExample(stem: string): boolean {
-  return /^example[a-z]*$/.test(stem.replace(/[-_.](?:test|spec)$/, ""));
+  return /^example[-_.]?(?:unit|instrumented)?(?:test|spec)?$/.test(stem);
 }
 
 function isFrameworkBoilerplate(path: string): boolean {

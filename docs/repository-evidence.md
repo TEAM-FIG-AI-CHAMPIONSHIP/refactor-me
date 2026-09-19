@@ -107,6 +107,32 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 `EVIDENCE_SELECTION_VERSION` 을 올릴 때마다 무엇을 왜 바꿨고 숫자가 어떻게 움직였는지
 남깁니다. 지금 값이 얼마인지는 벤치마크를 돌리면 나오므로 여기 적지 않습니다.
 
+### v13 — `example` 접두사 오탐을 막는다
+
+[PR #167 리뷰](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/pull/167)에서
+받은 지적입니다. v12 의 `isScaffoldExample` 이 `^example[a-z]*$` 라서 **`example` 로
+시작하기만 하면** 통과했습니다.
+
+```
+exampleunittest     ExampleUnitTest.kt        ← 잡으려던 것
+example.spec        e2e/example.spec.ts       ← 잡으려던 것
+examples            examples.py               ← 사람이 쓴 파일인데 -40
+examplerenderer     src/exampleRenderer.ts    ← 사람이 쓴 파일인데 -40
+```
+
+`example` 뒤에 올 수 있는 것을 **테스트 접미사로 한정**했습니다. 리뷰에서 제안된
+`^example(s)?$` 와 `^example[-_.]` 는 둘 다 `ExampleUnitTest.kt` 를 놓칩니다 —
+안드로이드 scaffold 이름에는 구분자가 없습니다.
+
+**표본 43개에서 선별 결과가 바이트 단위로 동일합니다.** 전체 재현율 71.5% ·
+낭비율 14.4% 로 v12 와 같고, 조합별 줄까지 전부 같습니다. 표본에 `examples.py`
+류 파일이 없었다는 뜻입니다.
+
+그래서 **v12 로 잰 판정 회차는 전부 그대로 유효합니다**
+([회차 목록](./repository-analysis/runs/README.md)). 버전을 올린 것은 숫자가
+움직여서가 아니라, 표본 밖 저장소에서는 동작이 달라질 수 있고 캐시 키가
+`selectionVersion` 을 쓰기 때문입니다.
+
 ### v12 — 예약석의 최소 크기와 프레임워크 boilerplate 벌점
 
 [판정 1회차](./repository-analysis/runs/2026-09-18-promptv1.md)의 문제 ④⑤ 를 받아
