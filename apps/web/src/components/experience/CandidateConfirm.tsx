@@ -1,10 +1,7 @@
 "use client";
 
 import type { MergedCandidate } from "@/lib/repository-analysis/merge";
-import {
-  evidenceLabel,
-  evidenceLink,
-} from "@/lib/repository-analysis/evidence-link";
+import { evidenceLink } from "@/lib/repository-analysis/evidence-link";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { CheckIcon } from "@/components/ui/icons";
@@ -127,20 +124,30 @@ function CandidateCard({
         </span>
       </label>
 
-      <ul className="flex flex-wrap gap-1.5">
-        {evidence.map((item) => (
-          <li key={evidenceLink(item)}>
-            <a
-              href={evidenceLink(item)}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex rounded-pill bg-chip px-2.5 py-1 font-mono text-meta text-ink-soft underline decoration-line-strong underline-offset-2 hover:text-ink"
-            >
-              {evidenceLabel(item)}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {/* 근거 파일 경로는 화면에 적지 않습니다.
+          자바처럼 패키지가 깊은 저장소는 한 줄이
+          `backend/src/main/java/withoutc/chongchong/assignment/service/AssignmentService.java:1-55`
+          입니다. 683px 라 554px 짜리 카드를 146px 넘겼습니다 — flex 항목의
+          `min-width: auto` 때문에 좁혀지지도 않습니다(경로에 공백이 없어
+          최소 너비가 문자열 전체입니다).
+
+          줄이거나 접어서 넣을 수도 있었지만, 이 카드에서 사람이 답하는 것은
+          "이거 직접 만드셨나요?" 하나입니다. 경로는 그 판단에 쓰이지 않으면서
+          카드에서 가장 눈에 띄는 자리를 차지하고 있었습니다. */}
+      <p className="text-caption text-ink-soft">
+        <a
+          href={evidenceLink(evidence[0])}
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-line-strong underline-offset-2 hover:text-ink"
+        >
+          근거 보기
+        </a>
+        {/* 링크는 한 곳만 엽니다. 그래서 개수는 링크 글자에 넣지 않고 밖에
+            적습니다 — `근거 3곳 보기` 로 적으면 눌렀을 때 세 곳이 열릴 것처럼
+            읽힙니다. */}
+        {evidence.length > 1 && <span> · 모두 {evidence.length}곳</span>}
+      </p>
     </div>
   );
 }

@@ -25,21 +25,6 @@ export function evidenceLink(evidence: CandidateEvidence): string {
 }
 
 /**
- * 화면에 적을 짧은 이름. `polls/views.py:54-57` 처럼 읽힙니다.
- *
- * 개요 파일은 줄 범위를 적지 않습니다. `candidates.ts` 가 넣어 준 값이
- * `1 ~ 파일 전체 줄 수` 라 `CameraView.swift:1-158` 이 되는데, 이건 158줄을
- * 콕 집은 것과 모양이 같습니다. 실제 뜻은 "이 파일 어딘가" 라서 그렇게
- * 적습니다.
- */
-export function evidenceLabel(evidence: CandidateEvidence): string {
-  const { path, startLine, endLine, outlined } = evidence;
-  if (outlined) return `${path} 전체`;
-  if (startLine === endLine) return `${path}:${startLine}`;
-  return `${path}:${startLine}-${endLine}`;
-}
-
-/**
  * 줄 앵커.
  *
  * 개요 파일에는 붙이지 않습니다. 선별기가 앞부분과 정의 줄만 추려 보내면서

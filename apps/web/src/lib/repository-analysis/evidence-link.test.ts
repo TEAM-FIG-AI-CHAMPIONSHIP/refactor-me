@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evidenceLabel, evidenceLink } from "./evidence-link";
+import { evidenceLink } from "./evidence-link";
 import type { CandidateEvidence } from "./types";
 
 /**
@@ -61,23 +61,5 @@ describe("evidenceLink", () => {
 
   it("경로 구분자는 인코딩하지 않는다 — 하면 디렉터리가 파일 이름이 된다", () => {
     expect(evidenceLink(evidence({ path: "a/b/c.ts" }))).toContain("/a/b/c.ts");
-  });
-});
-
-describe("evidenceLabel", () => {
-  it("경로와 줄 범위를 그대로 읽힌다", () => {
-    expect(evidenceLabel(evidence())).toBe("polls/views.py:54-57");
-  });
-
-  it("시작과 끝이 같으면 한 번만 적는다", () => {
-    expect(evidenceLabel(evidence({ startLine: 9, endLine: 9 }))).toBe(
-      "polls/views.py:9",
-    );
-  });
-
-  it("개요 파일은 줄 범위를 적지 않는다 — 뜻이 '이 파일 어딘가' 다", () => {
-    expect(
-      evidenceLabel(evidence({ startLine: 1, endLine: 158, outlined: true })),
-    ).toBe("polls/views.py 전체");
   });
 });
