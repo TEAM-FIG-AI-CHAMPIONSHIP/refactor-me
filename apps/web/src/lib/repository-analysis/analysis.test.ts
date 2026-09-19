@@ -320,6 +320,88 @@ describe("응답 검증", () => {
     expect(downgraded).toEqual([]);
   });
 
+  it("구현을 인용했어도 너무 얇으면 등급을 낮춘다", () => {
+    /* 표본에서 나온 실제 모양 — `get_object_or_404` 한 번을 짚고 "공통 오류
+       처리를 해 봤다" 고 주장한 건이다. 종류 기준만으로는 소스 파일이라
+       통과한다. */
+    const { candidates, downgraded, rejected } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 4, endLine: 7, summary: "404 처리" },
+          ],
+        },
+      ],
+    });
+    /* 버리지 않는다 — 얇은 인용은 틀린 게 아니라 물어봐야 아는 것이다.
+       기각으로 쓰면 세 줄로 끝나는 간결한 구현을 벌한다. */
+    expect(rejected).toEqual([]);
+    expect(candidates).toHaveLength(1);
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    expect(downgraded).toEqual(["http-contract"]);
+  });
+
+  it("줄 수는 인용을 전부 더해서 센다 — 파일 수가 아니다", () => {
+    /* 세 파일에서 두 줄씩이면 여섯 줄이라 통과한다. 반대로 한 파일에서 네
+       줄이면 위 경우처럼 낮아진다. 보는 것은 "얼마나 짚었는가" 다. */
+    const { candidates, downgraded } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 1, endLine: 2, summary: "a" },
+            { path: "src/order/service.ts", startLine: 5, endLine: 6, summary: "b" },
+            { path: "src/order/service.ts", startLine: 9, endLine: 10, summary: "c" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("strong_signal");
+    expect(downgraded).toEqual([]);
+  });
+
+  it("개요 파일 인용은 얇다고 보지 않는다", () => {
+    /* 개요 파일은 `1 ~ 파일 전체 줄 수` 로 덮어쓰므로 줄 수가 크다. 모델이
+       `1-1` 이라고 적어도 마찬가지다 — 얇음 기준에 걸려서는 안 된다. */
+    const outlinedFiles = [file("src/big/view.ts", "source", 40, true)];
+    const { candidates, downgraded } = reviewCandidates(
+      {
+        candidates: [
+          {
+            ...good.candidates[0],
+            evidence: [
+              { path: "src/big/view.ts", startLine: 1, endLine: 1, summary: "개요" },
+            ],
+          },
+        ],
+      },
+      {
+        repositoryUrl: REPO.url,
+        commitSha: REPO.commitSha,
+        files: outlinedFiles,
+        selectableIds,
+      },
+    );
+    expect(candidates[0].evidenceLevel).toBe("strong_signal");
+    expect(downgraded).toEqual([]);
+  });
+
+  it("얇으면서 구현도 아니면 한 번만 낮춘다", () => {
+    const { candidates, downgraded } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "README.md", startLine: 1, endLine: 2, summary: "설명" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    expect(downgraded).toEqual(["http-contract"]);
+  });
+
   it("같은 경험을 두 번 주면 하나만 남긴다", () => {
     const { candidates, rejected } = review({
       candidates: [good.candidates[0], good.candidates[0]],
