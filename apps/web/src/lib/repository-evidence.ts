@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 11;
+export const EVIDENCE_SELECTION_VERSION = 13;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -235,6 +235,23 @@ const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
   ["manifest", 1],
   ["test", 1],
 ];
+
+/**
+ * 예약된 자리를 이만큼도 안 되는 파일에 쓰지 않습니다.
+ *
+ * 예약 자리는 **그 종류를 한 칸 보장하는** 장치인데, 보장이 곧 낭비가 되는 경우가
+ * 있었습니다 — 45바이트짜리 `Gemfile`(fastlane 한 줄), 350바이트짜리
+ * `ExampleUnitTest.kt`(안드로이드가 만들어 준 빈 테스트)가 예약 자리를 가져가고
+ * 정작 볼 것은 8칸 밖으로 밀렸습니다. 이만한 파일은 그 종류의 근거가 되지 못합니다.
+ *
+ * 100·150·200·250·300·400 을 재 보고 200~300 이 평평해서 가운데인 250 을
+ * 골랐습니다(재현율 69.9% → 70.9%). 400 에서는 진짜 작은 매니페스트까지 밀려나
+ * 70.8% 로 도로 떨어집니다.
+ *
+ * **금지가 아니라 예약 해제입니다.** 예약 자리를 못 쓸 뿐, 남은 자리는
+ * FALLBACK_KIND_ORDER 를 타고 여전히 채울 수 있습니다.
+ */
+const QUOTA_MIN_BYTES = 250;
 
 const FALLBACK_KIND_ORDER: readonly EvidenceFileKind[] = [
   "source",
@@ -491,6 +508,43 @@ const DATA_FILE_MARKERS = [
   "seed",
 ];
 
+/**
+ * 프레임워크가 만들어 준 진입점과 스캐폴딩. **저장소 주인이 쓴 코드가 아닙니다.**
+ *
+ * 1회차 판정에서 한 번도 인용되지 않은 파일을 전수로 보니 `django-board` 는 8칸 중
+ * 넷이 이것이었습니다(`manage.py` `board/asgi.py` `polls/admin.py` `board/settings.py`).
+ * 정답지가 "프레임워크 boilerplate" 로 분류한 파일과 모델이 안 쓴 파일이 서로 못 보는
+ * 상태에서 정확히 일치했습니다.
+ *
+ * 이름으로 확정할 수 있는 것만 넣습니다. `admin.py` `settings.py` 처럼 사람이 실제로
+ * 손대기도 하는 파일은 넣지 않고 크기 점수에 맡깁니다 — django-board 의 `admin.py` 가
+ * 86바이트라 어차피 밀립니다.
+ */
+const FRAMEWORK_BOILERPLATE = new Set([
+  "manage.py",
+  "wsgi.py",
+  "asgi.py",
+  "apps.py",
+  "mockserviceworker.js",
+]);
+
+/**
+ * 도구가 만들어 준 예제 파일. `ExampleUnitTest.kt`(안드로이드),
+ * `example.spec.ts`(Playwright) 처럼 이름이 스스로 예제라고 밝힙니다.
+ *
+ * `example` 뒤에 올 수 있는 건 테스트 접미사뿐입니다. `examples.py` 나
+ * `exampleRenderer.ts` 는 사람이 쓴 파일이라 여기서 걸리면 안 됩니다.
+ */
+function isScaffoldExample(stem: string): boolean {
+  return /^example[-_.]?(?:unit|instrumented)?(?:test|spec)?$/.test(stem);
+}
+
+function isFrameworkBoilerplate(path: string): boolean {
+  const name = basename(path.toLowerCase());
+  if (FRAMEWORK_BOILERPLATE.has(name)) return true;
+  return isScaffoldExample(fileStem(path));
+}
+
 function looksLikeDataFile(path: string): boolean {
   const name = basename(path.toLowerCase());
   const stem = name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name;
@@ -573,6 +627,8 @@ export function rankEvidenceFile(
     subProjectPenalty(file.path, roleId, subProjects);
 
   if (looksLikeDataFile(file.path)) score -= 25;
+  // 35 부터 평평합니다. 그 아래에서는 벌점을 줘도 같은 점수로 뭉친 무리를 못 넘습니다.
+  if (isFrameworkBoilerplate(file.path)) score -= 40;
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
@@ -662,7 +718,10 @@ export function selectRepositoryEvidenceFiles(
 
   for (const [kind, quota] of KIND_QUOTAS) {
     fill(
-      ranked.filter((candidate) => candidate.kind === kind),
+      ranked.filter(
+        (candidate) =>
+          candidate.kind === kind && (candidate.size ?? 0) >= QUOTA_MIN_BYTES,
+      ),
       quota,
     );
   }

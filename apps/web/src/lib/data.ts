@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
+import type { ReverseCandidate } from "@/lib/personalize";
 import type {
   Analysis,
   CompanyIndex,
@@ -49,10 +50,6 @@ export function dataSource(): "published" | "fixtures" {
 
 export function getCompanyIndex(): CompanyIndex {
   return readJson<CompanyIndex>(join(sourceDir(), "index.json"));
-}
-
-export function getPublishedCompanies(): Company[] {
-  return getCompanyIndex().companies.filter((c) => c.status === "published");
 }
 
 export function getExperienceCatalog(): ExperienceCatalog {
@@ -148,6 +145,56 @@ export function getAnalysesForJob(job: string): Analysis[] {
     .filter((c) => c.job === job)
     .map((c) => getAnalysis(c.company, c.job))
     .filter((a): a is Analysis => a !== null && hasContent(a));
+}
+
+/**
+ * 역매칭 화면이 클라이언트로 내려보낼 재료.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 왜 `getAnalysesForJob()` 을 그대로 안 넘기나
+ *
+ * 경험이 브라우저에만 있어서 판정은 클라이언트에서 돕니다. 그런데 분석을
+ * 통째로 넘기면 이 화면이 한 번도 읽지 않는 `evidence` · `steps` · `body`
+ * 까지 번들에 실립니다 — backend 28곳 기준 457.9KB 입니다. 판정에 쓰는
+ * 것만 골라 20KB 로 줄여서 보냅니다. 자세한 근거는 `ReverseCandidate` 주석에
+ * 있습니다.
+ *
+ * 회사 표식은 분석 파일에 없습니다. `Analysis.company` 는 `{slug, name}` 뿐
+ * 이고 로고·한 글자·게시 여부는 `index.json` 에만 있어서 여기서 합칩니다.
+ * 빠뜨리면 고르는 화면에선 로고가 보이고 결과 화면에선 첫 글자가 보입니다 —
+ * 같은 회사가 화면마다 다르게 생기면 같은 회사인지 한 번 더 확인하게 됩니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+export function listReverseCandidates(job: string): ReverseCandidate[] {
+  /* 조합 목록 자체가 index.json 에서 나오므로(listCombinations) 여기 없는
+     회사는 애초에 analyses 에 들어오지 않습니다. 그래도 타입을 좁히기 위해
+     기본값을 둡니다. */
+  const entries = new Map(
+    getCompanyIndex().companies.map((company) => [company.slug, company]),
+  );
+
+  return getAnalysesForJob(job).map((analysis) => {
+    const entry = entries.get(analysis.company.slug);
+    return {
+      company: {
+        slug: analysis.company.slug,
+        name: entry?.name ?? analysis.company.name,
+        mark: entry?.mark,
+        logoSrc: entry?.logoSrc,
+        status: entry?.status ?? "published",
+      },
+      jobSlug: job,
+      /* 근거가 많은 영역이 앞입니다. far 칸 문장이 첫 번째만 쓰는데, 그건
+         "이 조직이 가장 자주 다루는 것" 이어야 말이 됩니다. */
+      domains: [...analysis.domains]
+        .sort((a, b) => b.counts.blog - a.counts.blog)
+        .map((domain) => ({ label: domain.label })),
+      suggestionItemIds: [
+        ...analysis.suggestions.new.map((s) => s.coversItemIds),
+        ...analysis.suggestions.deepen.map((s) => s.fromItemIds),
+      ],
+    };
+  });
 }
 
 /**

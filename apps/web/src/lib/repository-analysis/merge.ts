@@ -1,0 +1,134 @@
+import type {
+  CandidateEvidence,
+  EvidenceLevel,
+  ExperienceCandidate,
+} from "./types";
+
+/**
+ * 설계 §6 4단계 · 결정 로그 4 — **여러 저장소의 같은 경험을 하나로 합치되
+ * 근거는 전부 남깁니다.**
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 저장소는 하나씩 따로 분석합니다(§12 는 요청 하나에 URL 하나). 하나가
+ * 실패해도 나머지가 살아야 하고, 결과 캐시의 키가 `저장소 URL + 커밋 sha +
+ * 직무 + 버전 넷` 이라 저장소 단위여야 재사용되기 때문입니다.
+ *
+ * 그래서 합치는 일이 **이쪽에** 남습니다. 저장소 셋을 넣으면 `http-contract`
+ * 가 셋 다에서 나올 수 있는데, 사용자에게 같은 질문을 세 번 물을 수는
+ * 없습니다(§5.1 은 후보마다 확인을 요구합니다).
+ *
+ * 결정 로그 4 가 두 대안을 모두 기각했습니다. **저장소별 목록**은 중복되고,
+ * **완전 통합**은 출처를 잃습니다. 그래서 후보는 경험 id 하나로 접고 근거는
+ * 통째로 이어 붙입니다 — `CandidateEvidence` 가 이미 `repositoryUrl` 과
+ * `commitSha` 를 들고 있어서 접어도 어느 저장소에서 왔는지 남습니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+
+export type MergedCandidate = ExperienceCandidate & {
+  /** 이 경험이 나온 저장소 URL. 입력 순서를 유지합니다. */
+  repositoryUrls: string[];
+};
+
+/** 같은 근거를 두 번 세지 않기 위한 자리 표시. */
+function evidenceKey(evidence: CandidateEvidence): string {
+  return [
+    evidence.repositoryUrl,
+    evidence.commitSha,
+    evidence.path,
+    evidence.startLine,
+    evidence.endLine,
+  ].join("\u0000");
+}
+
+/**
+ * 한쪽이 `strong_signal` 이면 합친 것도 `strong_signal` 입니다.
+ *
+ * 등급은 §11.2 에서 **근거가 무엇을 보여 주는가**를 말합니다 — 구현 코드가
+ * 보이면 강한 근거입니다. 저장소 A 에 구현이 있고 B 에는 의존성만 있다면,
+ * 합친 뒤에도 구현은 여전히 있습니다. 낮은 쪽을 따르면 근거를 더 모았는데
+ * 등급이 떨어지는 이상한 일이 생깁니다.
+ *
+ * 사용자 확인은 이것과 무관하게 **모든 후보가** 거칩니다(§5.1).
+ */
+function strongerLevel(a: EvidenceLevel, b: EvidenceLevel): EvidenceLevel {
+  return a === "strong_signal" || b === "strong_signal"
+    ? "strong_signal"
+    : "needs_confirmation";
+}
+
+/**
+ * 화면에 보여 줄 순서.
+ *
+ * 강한 근거 먼저, 그다음 근거가 많은 것, 마지막으로 id 순입니다. id 순을
+ * 마지막에 두는 것은 **같은 입력에 늘 같은 순서**가 나오게 하기 위해서입니다 —
+ * 순서가 흔들리면 사용자가 뒤로 갔다 오면 목록이 뒤집힙니다.
+ */
+function compareCandidates(a: MergedCandidate, b: MergedCandidate): number {
+  if (a.evidenceLevel !== b.evidenceLevel) {
+    return a.evidenceLevel === "strong_signal" ? -1 : 1;
+  }
+  return (
+    b.evidence.length - a.evidence.length ||
+    a.experienceId.localeCompare(b.experienceId)
+  );
+}
+
+export type RepositoryCandidates = {
+  repositoryUrl: string;
+  candidates: readonly ExperienceCandidate[];
+};
+
+/**
+ * 저장소별 후보 목록을 경험 id 하나로 접습니다.
+ *
+ * 실패한 저장소는 부르는 쪽에서 빼고 넣습니다 — 여기서는 "받은 것만" 셉니다.
+ * 저장소 하나만 넣어도 그대로 동작합니다(§10.3 은 1~3개를 허용합니다).
+ */
+export function mergeRepositoryCandidates(
+  analyses: readonly RepositoryCandidates[],
+): MergedCandidate[] {
+  const merged = new Map<string, MergedCandidate>();
+  const seenEvidence = new Map<string, Set<string>>();
+
+  for (const analysis of analyses) {
+    for (const candidate of analysis.candidates) {
+      const existing = merged.get(candidate.experienceId);
+
+      if (!existing) {
+        merged.set(candidate.experienceId, {
+          ...candidate,
+          evidence: [...candidate.evidence],
+          repositoryUrls: [analysis.repositoryUrl],
+        });
+        seenEvidence.set(
+          candidate.experienceId,
+          new Set(candidate.evidence.map(evidenceKey)),
+        );
+        continue;
+      }
+
+      /* 문장과 확인 질문은 **먼저 온 것을 지킵니다.** 저장소마다 표현이 조금씩
+         다른데 뒤엣것으로 덮으면 저장소 순서만 바뀌어도 화면 글자가 바뀝니다.
+         §5.2 가 표시 문장과 매칭 id 를 갈라 둔 덕에 문장이 달라도 매칭에는
+         영향이 없습니다. */
+      existing.evidenceLevel = strongerLevel(
+        existing.evidenceLevel,
+        candidate.evidenceLevel,
+      );
+
+      const seen = seenEvidence.get(candidate.experienceId)!;
+      for (const evidence of candidate.evidence) {
+        const key = evidenceKey(evidence);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        existing.evidence.push(evidence);
+      }
+
+      if (!existing.repositoryUrls.includes(analysis.repositoryUrl)) {
+        existing.repositoryUrls.push(analysis.repositoryUrl);
+      }
+    }
+  }
+
+  return [...merged.values()].sort(compareCandidates);
+}

@@ -15,6 +15,19 @@ import { ArrowLeftIcon } from "@/components/ui/icons";
 type Draft = { itemIds: string[] };
 
 /**
+ * 캡션이 저장소 스캔을 전제하는 그룹.
+ *
+ * 이 그룹 캡션만 "저장소만 봐서는 알 수 없어 직접 골라 주세요" 라고 말합니다.
+ * 저장소를 넣지 않고 온 사람에게는 준 적도 없는 것을 근거로 말하게 되어
+ * 감춥니다. 회사 갈래에는 GitHub 단계가 아예 없어 늘 감춰집니다.
+ *
+ * 그룹 id 를 코드에 적은 이유 — 지금 카탈로그에서 저장소를 전제하는 캡션이
+ * 이 하나뿐이고, `data/experience.json` 에 "언제 보일지" 를 담을 자리가
+ * 없습니다. 같은 성격의 캡션이 하나 더 생기면 데이터로 옮기는 편이 낫습니다.
+ */
+const REPOSITORY_SCOPED_CAPTION_GROUP = "operations";
+
+/**
  * S5 경험 입력. 회사를 고른 흐름과 역매칭 흐름이 같은 폼을 씁니다.
  *
  * 경험 항목을 하나 이상 고르면 다음으로 넘어갑니다.
@@ -76,6 +89,11 @@ export function ExperienceForm({
   );
   const suggestedItemIdSet = new Set(suggestedItemIds);
 
+  /* 저장소를 실제로 준 적이 있는지. 세션(역매칭 흐름)이든 저장된 입력이든
+     한 곳에라도 있으면 준 것으로 봅니다. */
+  const hasRepository =
+    (flow?.repositories?.length ?? 0) > 0 || (stored?.repos?.length ?? 0) > 0;
+
   const current: Draft = draft ?? {
     // 저장된 값이 있어도(빈 배열이어도) GitHub 키워드 제안을 항상 반영한다 —
     // ?? 는 빈 배열을 "값 있음"으로 보고 제안을 통째로 무시해 버리는 문제가 있었다.
@@ -134,7 +152,8 @@ export function ExperienceForm({
             <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
               {group.title}
             </h2>
-            {group.caption ? (
+            {group.caption &&
+            (group.id !== REPOSITORY_SCOPED_CAPTION_GROUP || hasRepository) ? (
               <p className="font-mono text-caption text-ink-muted">
                 {group.caption}
               </p>

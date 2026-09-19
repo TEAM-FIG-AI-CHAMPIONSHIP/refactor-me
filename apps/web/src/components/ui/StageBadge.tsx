@@ -44,8 +44,13 @@ export function StageBadge({
    * 말이 달라집니다 — 회사를 나눌 때는 "잘 맞아요" 지만, 한 회사 안에서 제안을
    * 나눌 때는 "이미 한 것" 입니다. 색은 그대로 두어 두 화면이 같은 체계로
    * 읽히게 합니다.
+   *
+   * `null` 을 주면 이름 없이 코드(`FIT`·`STEP`·`FAR`)만 답니다. 옆에 있는
+   * 제목이 이미 같은 말을 하고 있을 때 씁니다 — 배지가 제목을 되풀이하면
+   * 한 줄에 같은 말이 두 번 놓입니다. 코드는 남겨야 색을 못 보는 경우에도
+   * 세 단계가 구분됩니다.
    */
-  label?: string;
+  label?: string | null;
   className?: string;
 }) {
   const { code, label: defaultLabel, className: tone } = STAGES[stage];
@@ -59,12 +64,16 @@ export function StageBadge({
       )}
     >
       {code}
-      <span aria-hidden="true" className="opacity-40">
-        ·
-      </span>
-      <span className="font-sans text-caption tracking-normal">
-        {label ?? defaultLabel}
-      </span>
+      {label !== null && (
+        <>
+          <span aria-hidden="true" className="opacity-40">
+            ·
+          </span>
+          <span className="font-sans text-caption tracking-normal">
+            {label ?? defaultLabel}
+          </span>
+        </>
+      )}
     </span>
   );
 }

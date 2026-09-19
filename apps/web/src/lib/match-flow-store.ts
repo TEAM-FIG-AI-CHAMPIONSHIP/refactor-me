@@ -2,6 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 import { routes } from "@/lib/routes";
+import {
+  mergeRepositoryCandidates,
+  type MergedCandidate,
+} from "@/lib/repository-analysis/merge";
+import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
 
 export type MatchFlow = {
   role: string;
@@ -9,6 +14,18 @@ export type MatchFlow = {
   repositories: string[];
   /** 저장소 URL → 추출된 키워드. 분석에 실패한 저장소는 키가 없다. */
   repositoryKeywords: Record<string, string[]>;
+  /**
+   * 설계 §13.1 — 저장소 URL → 분석 결과. 실패한 저장소는 키가 없다.
+   *
+   * 저장소별로 따로 보관하는 이유는 §13.1 이 "같은 세션에서 뒤로 갔다
+   * 돌아오면 분석을 재사용한다" 고 정했기 때문이다. 합친 결과만 두면 저장소
+   * 하나를 다시 분석할 때 나머지까지 다시 불러야 한다. 합치는 것은
+   * `useMatchCandidates` 가 읽을 때 한다.
+   *
+   * 소스 코드는 들어 있지 않다 — 후보와 근거 위치(경로·줄 번호)뿐이라
+   * sessionStorage 에 넣어도 부담이 없다.
+   */
+  analyses: Record<string, RepositoryAnalysis>;
 };
 
 const KEY = "refactor.me.match-flow.v1";
@@ -39,6 +56,31 @@ function safeKeywords(value: unknown): Record<string, string[]> {
   return out;
 }
 
+function safeAnalyses(value: unknown): Record<string, RepositoryAnalysis> {
+  if (typeof value !== "object" || value === null) return {};
+  const out: Record<string, RepositoryAnalysis> = {};
+  for (const [url, analysis] of Object.entries(
+    value as Record<string, unknown>,
+  )) {
+    /* 세션 저장소의 값은 이전 버전이 쓴 것일 수 있다. 모양이 안 맞으면
+       버린다 — 화면이 `candidates.map` 에서 터지는 것보다 낫다. */
+    if (typeof analysis !== "object" || analysis === null) continue;
+    const row = analysis as Partial<RepositoryAnalysis>;
+    if (typeof row.url !== "string" || !Array.isArray(row.candidates)) continue;
+    out[url] = {
+      url: row.url,
+      commitSha: typeof row.commitSha === "string" ? row.commitSha : "",
+      roleId: typeof row.roleId === "string" ? row.roleId : "",
+      keywords: Array.isArray(row.keywords)
+        ? row.keywords.filter((k): k is string => typeof k === "string")
+        : [],
+      versions: row.versions as RepositoryAnalysis["versions"],
+      candidates: row.candidates as RepositoryAnalysis["candidates"],
+    };
+  }
+  return out;
+}
+
 function readRaw(): string | null {
   try {
     return (
@@ -58,6 +100,7 @@ function getSnapshot(): MatchFlow | null {
       const value = raw
         ? (JSON.parse(raw) as Partial<MatchFlow> & {
             repositoryKeywords?: unknown;
+            analyses?: unknown;
           })
         : null;
       lastParsed =
@@ -73,6 +116,7 @@ function getSnapshot(): MatchFlow | null {
                   typeof repository === "string",
               ),
               repositoryKeywords: safeKeywords(value.repositoryKeywords),
+              analyses: safeAnalyses(value.analyses),
             }
           : null;
     } catch {
@@ -114,22 +158,11 @@ export function useMatchFlow(role: string): MatchFlow | null {
   return flow?.role === role ? flow : null;
 }
 
-/** 회사 결과에서 시작한 경우, 완료 뒤 돌아갈 URL만 세션 동안 보관합니다. */
-export function beginMatchFlow(role: string, returnTo?: string): void {
-  const current = getSnapshot();
-  write({
-    role,
-    returnTo: safeReturnTo(returnTo, role),
-    repositories: current?.role === role ? current.repositories : [],
-    repositoryKeywords:
-      current?.role === role ? current.repositoryKeywords : {},
-  });
-}
-
 export function saveMatchRepositories(
   role: string,
   repositories: string[],
   repositoryKeywords: Record<string, string[]>,
+  analyses: Record<string, RepositoryAnalysis> = {},
 ): void {
   const current = getSnapshot();
   write({
@@ -138,7 +171,30 @@ export function saveMatchRepositories(
       current?.role === role ? current.returnTo : routes.matchResult(role),
     repositories,
     repositoryKeywords,
+    analyses,
   });
+}
+
+/**
+ * 저장소별 분석을 경험 id 하나로 접어 돌려줍니다(§6 4단계).
+ *
+ * 합친 결과를 저장하지 않고 읽을 때마다 만드는 이유는, 저장소 하나만 다시
+ * 분석해도 합친 것이 저절로 맞기 때문입니다. 순수 함수라 비용도 없습니다.
+ *
+ * 순서는 화면에 적어 둔 저장소 순서를 따릅니다 — 분석이 끝난 순서를 따르면
+ * 새로 고칠 때마다 목록이 뒤집힙니다.
+ */
+export function useMatchCandidates(role: string): MergedCandidate[] {
+  const flow = useMatchFlow(role);
+  if (!flow) return [];
+  return mergeRepositoryCandidates(
+    flow.repositories.flatMap((url) => {
+      const analysis = flow.analyses[url];
+      return analysis
+        ? [{ repositoryUrl: url, candidates: analysis.candidates }]
+        : [];
+    }),
+  );
 }
 
 /** 경험 저장 직전에 임시 흐름을 꺼내고 지웁니다. */
@@ -147,6 +203,7 @@ export function finishMatchFlow(role: string): {
   returnTo: string;
   repositories: string[];
   repositoryKeywords: Record<string, string[]>;
+  analyses: Record<string, RepositoryAnalysis>;
 } {
   const current = getSnapshot();
   const active = current?.role === role;
@@ -155,6 +212,7 @@ export function finishMatchFlow(role: string): {
     returnTo: active ? current.returnTo : routes.matchResult(role),
     repositories: active ? current.repositories : [],
     repositoryKeywords: active ? current.repositoryKeywords : {},
+    analyses: active ? current.analyses : {},
   };
 
   try {
@@ -170,18 +228,31 @@ export function finishMatchFlow(role: string): {
 /**
  * 이 흐름에서 나갈 곳.
  *
- * 회사 결과에서 시작했으면 그 회사 결과로, 아니면 직무 선택으로 돌아갑니다.
- * 단계 표시의 1단계이자 화면 안의 나가기 버튼이 같은 곳을 가리키도록 한곳에서
- * 정합니다.
+ * 전에는 회사 결과에서 시작했으면 그 회사 결과로 돌아갔습니다. #163 이 회사
+ * 갈래에 전용 경험 화면(`/companies/{회사}/{직무}/experience`)을 만들면서
+ * 회사 흐름이 `/match` 로 건너올 일이 없어졌고, `returnTo` 에 회사 주소를
+ * 넣던 `beginMatchFlow()` 도 함께 쓸모가 없어져 지웠습니다. 그래서 지금
+ * 나갈 곳은 늘 직무 선택입니다.
+ *
+ * 값이 하나뿐이어도 훅으로 남깁니다 — 단계 표시의 1단계와 화면 안의 나가기
+ * 버튼이 **같은 곳을 가리킨다**는 약속을 한곳에서 지키기 위해서입니다. 회사
+ * 갈래가 다시 이 흐름으로 들어오게 되면 여기만 고치면 됩니다.
+ *
+ * ── 한 가지 남는 경우 ──────────────────────────────────────────────────
+ *
+ * 정확히는 "도달 불가" 가 아니라 "새로 만들어지지 않을 뿐" 입니다. 세션을
+ * 되읽는 경로가 살아 있고 `safeReturnTo` 는 `/` 로 시작하기만 하면 통과시켜서,
+ * `#164` 이전에 `returnTo: "/companies/…"` 가 적힌 **탭이 아직 열려 있다면**
+ * 그 값이 그대로 남아 있습니다.
+ *
+ * 그런 탭에서는 나가기 버튼이 `직무 고르기` 로 바뀌는 반면 경험 저장 뒤
+ * 이동은 `finishMatchFlow().returnTo` 를 따라 회사 결과로 갑니다
+ * (`ExperienceForm` 의 `router.push`). 둘이 어긋나지만 각각은 멀쩡한
+ * 목적지이고, `sessionStorage` 라 탭을 닫으면 사라집니다. 이 때문에 로직을
+ * 더 넣지 않기로 했습니다 — 있지도 않은 경로를 위해 분기를 만드는 쪽이
+ * 나중에 더 헷갈립니다.
+ * ──────────────────────────────────────────────────────────────────────
  */
-export function useMatchExit(role: string): {
-  href: string;
-  label: string;
-  fromCompany: boolean;
-} {
-  const flow = useMatchFlow(role);
-  const fromCompany = flow?.returnTo.startsWith("/companies/") ?? false;
-  return fromCompany
-    ? { href: flow!.returnTo, label: "회사 결과 보기", fromCompany }
-    : { href: routes.match, label: "직무 고르기", fromCompany };
+export function useMatchExit(_role: string): { href: string; label: string } {
+  return { href: routes.match, label: "직무 고르기" };
 }
