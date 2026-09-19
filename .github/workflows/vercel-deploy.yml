@@ -5,10 +5,18 @@ on:
     branches: [main]
     paths:
       - "apps/web/**"
+      - "data/published/**"
+      - "data/fixtures/**"
+      - "data/experience.json"
+      - "data/role-catalog.json"
       - ".github/workflows/vercel-deploy.yml"
   pull_request:
     paths:
       - "apps/web/**"
+      - "data/published/**"
+      - "data/fixtures/**"
+      - "data/experience.json"
+      - "data/role-catalog.json"
       - ".github/workflows/vercel-deploy.yml"
   workflow_dispatch:
 
