@@ -212,6 +212,7 @@ def convert_to_analysis(
     min_blog_evidence: int | None = None,
     min_new_suggestions_gate: int | None = None,
     link_experience: bool = True,
+    posting_counts: dict[str, int] | None = None,
 ) -> ConversionResult:
     """생성기 출력 1장을 화면 Analysis로 변환하고 검증·게이트를 통과시킵니다.
 
@@ -230,6 +231,8 @@ def convert_to_analysis(
         link_experience: True면 ``experience_linker.link_suggestions``로
             카탈로그에 없는 경험 id를 지웁니다. 기본 True — 모듈 docstring
             "경험 연결" 참고.
+        posting_counts: ``Area id → 매칭 공고 건수`` (``posting_counts.load_posting_counts``).
+            생략하면 ``counts.job`` 을 넣지 않습니다.
 
     Returns:
         :class:`ConversionResult`. ``publish=False``인 경우에도 ``analysis``
@@ -237,7 +240,7 @@ def convert_to_analysis(
     """
     role: str = generator_output.get("job", {}).get("slug", "")
 
-    domains = build_domains(areas, role)
+    domains = build_domains(areas, role, posting_counts=posting_counts)
     evidence_catalog = build_evidence_catalog(areas, role)
 
     # 2) quote 근거 검증 — 생성기 형식(new/deepen)을 proposal_validator가

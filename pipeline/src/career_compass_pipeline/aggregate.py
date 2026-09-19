@@ -85,6 +85,7 @@ def build_domains(
     role: str,
     *,
     source_by_id: dict[str, str] | None = None,
+    posting_counts: dict[str, int] | None = None,
     min_evidence: int = 1,
 ) -> list[Domain]:
     """Area 목록을 Analysis용 ``domains[]``로 변환합니다.
@@ -101,6 +102,9 @@ def build_domains(
         role: 필터링할 직무 슬러그 (예: ``"backend"``, ``"frontend"``).
         source_by_id: ``article_id → "blog"|"job"`` 매핑. 생략하면 모든
             evidence가 ``"blog"`` (기술 블로그)로 처리됩니다.
+        posting_counts: ``Area id → 매칭된 채용 공고 건수``. 있으면 그 Area의
+            ``counts["job"]`` 에 넣습니다. 맵에 없는 Area는 ``job`` 키를
+            생략합니다 (웹 칩이 ``counts.job`` 없음을 이미 방어합니다).
         min_evidence: 이 role의 근거가 이 수 미만이면 Area를 제외합니다.
             기본값 1 — 근거가 0건이면 제외.
 
@@ -113,7 +117,10 @@ def build_domains(
         - domain id는 Area ``id`` 필드 기반으로 결정적으로 생성됩니다.
           Area에 ``id``가 없으면 ``area_name``을 kebab으로 변환합니다.
         - domain id 충돌 시 자동으로 숫자 접미사(-2, -3, …)를 붙입니다.
-        - ``counts``의 합계는 ``evidenceIds``의 길이와 항상 같습니다.
+        - ``posting_counts`` 를 쓰지 않을 때 ``counts``의 합계는
+          ``evidenceIds``의 길이와 같습니다. ``posting_counts`` 로 넣은
+          ``counts["job"]`` 은 evidence가 아니라 Area에 매칭된 공고 수라서
+          이 합계에 포함되지 않습니다.
     """
     if source_by_id is None:
         source_by_id = {}
@@ -147,6 +154,10 @@ def build_domains(
             aid: str = ev.get("article_id", "")
             source = source_by_id.get(aid, _DEFAULT_SOURCE)
             counts[source] = counts.get(source, 0) + 1
+
+        # 4-1) 매칭된 공고 건수 — evidence가 아니므로 위 집계와 별개로 덮어씁니다.
+        if posting_counts is not None and area.get("id") in posting_counts:
+            counts["job"] = posting_counts[area["id"]]
 
         # 5) evidence id 목록
         evidence_ids = [
