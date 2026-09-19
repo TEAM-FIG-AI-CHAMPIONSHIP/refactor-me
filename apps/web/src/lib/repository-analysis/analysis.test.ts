@@ -78,6 +78,29 @@ describe("프롬프트", () => {
     expect(outlined).not.toContain("1\tline 1");
     expect(outlined).toContain("개요(줄 번호 없음)");
   });
+
+  it("헤더에 마지막 줄 번호를 실어 모델이 검산할 수 있게 한다", () => {
+    // 5회차에서 66줄 파일에 1-73 을, 18줄 파일에 1-19 를 적어 버려졌습니다.
+    // 파일 전체를 가리키려는데 마지막 번호를 몰라서 넘긴 것입니다.
+    const message = buildEvidenceMessage(REPO, [file("a.ts", "source", 3)]);
+
+    expect(message).toContain("lines=3");
+  });
+
+  it("개요 파일에는 줄 수를 적지 않는다", () => {
+    // 번호가 없는 파일에 상한만 주면 세어 보라는 말이 됩니다. 그쪽 규칙은
+    // startLine=endLine=1 이고 서버가 파일 전체로 바꿉니다.
+    const message = buildEvidenceMessage(REPO, [
+      file("b.ts", "source", 3, true),
+    ]);
+
+    expect(message).not.toContain("lines=");
+  });
+
+  it("규칙과 헤더가 같은 이름을 쓴다", () => {
+    // 헤더는 `lines=` 인데 규칙이 다른 말로 부르면 모델이 둘을 못 잇습니다.
+    expect(buildSystemPrompt(catalog, "backend")).toContain("`lines=`");
+  });
 });
 
 /**
