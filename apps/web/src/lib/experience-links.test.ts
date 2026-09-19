@@ -13,8 +13,9 @@ import type { Analysis, ExperienceCatalog } from "@/types/data";
  * 화면을 열어 봐도 "원래 저런가 보다" 로 지나갑니다.
  *
  * 실제로 두 번 끊겼습니다. `data/experience.json` 을 v3 로 새로 짜면서 항목
- * id 가 전부 바뀌었는데, `keyword-experience.ts` 의 매핑과 이 fixture 의
- * `coversItemIds`/`fromItemIds` 가 옛 id 를 그대로 물고 있었습니다.
+ * id 가 전부 바뀌었는데, 옛 키워드 매핑표와 이 fixture 의
+ * `coversItemIds`/`fromItemIds` 가 옛 id 를 그대로 물고 있었습니다. 그 표는
+ * 끝내 되살리지 않고 지웠습니다 — 확인 칸이 그 자리를 맡습니다(§5.1).
  */
 
 const root = fileURLToPath(new URL("../../../../data", import.meta.url));

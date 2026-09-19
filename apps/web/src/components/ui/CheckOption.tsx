@@ -18,7 +18,7 @@ export function CheckboxCard({
   description?: string;
   checked: boolean;
   onChange: (next: boolean) => void;
-  /** GitHub 저장소 키워드로 자동 제안된 항목임을 표시할 때만 넘깁니다. */
+  /** 저장소 분석이 근거로 짚은 항목임을 표시할 때만 넘깁니다. */
   badge?: string;
 }) {
   return (
