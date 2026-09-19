@@ -24,9 +24,17 @@ export function evidenceLink(evidence: CandidateEvidence): string {
   return `${evidence.repositoryUrl}/blob/${sha}/${path}${lineAnchor(evidence)}`;
 }
 
-/** 화면에 적을 짧은 이름. `polls/views.py:54-57` 처럼 읽힙니다. */
+/**
+ * 화면에 적을 짧은 이름. `polls/views.py:54-57` 처럼 읽힙니다.
+ *
+ * 개요 파일은 줄 범위를 적지 않습니다. `candidates.ts` 가 넣어 준 값이
+ * `1 ~ 파일 전체 줄 수` 라 `CameraView.swift:1-158` 이 되는데, 이건 158줄을
+ * 콕 집은 것과 모양이 같습니다. 실제 뜻은 "이 파일 어딘가" 라서 그렇게
+ * 적습니다.
+ */
 export function evidenceLabel(evidence: CandidateEvidence): string {
-  const { path, startLine, endLine } = evidence;
+  const { path, startLine, endLine, outlined } = evidence;
+  if (outlined) return `${path} 전체`;
   if (startLine === endLine) return `${path}:${startLine}`;
   return `${path}:${startLine}-${endLine}`;
 }
@@ -34,13 +42,13 @@ export function evidenceLabel(evidence: CandidateEvidence): string {
 /**
  * 줄 앵커.
  *
- * 선별기가 큰 파일을 개요(앞부분 + 정의 줄)로 줄일 때 줄 번호를 지웁니다.
- * 그런 파일의 인용은 구조상 `1-1` 이 되는데, 거기에 `#L1` 을 걸면 실제로는
- * 모르는 자리를 아는 척 가리키게 됩니다. 그래서 파일만 엽니다.
+ * 개요 파일에는 붙이지 않습니다. 선별기가 앞부분과 정의 줄만 추려 보내면서
+ * 줄 번호를 지웠고, `candidates.ts` 가 파일 전체를 가리키도록 덮어쓴 값이라
+ * 앵커로 칠하면 우리가 모르는 범위를 아는 척 강조하게 됩니다.
  */
 function lineAnchor(evidence: CandidateEvidence): string {
-  const { startLine, endLine } = evidence;
-  if (startLine <= 1 && endLine <= 1) return "";
+  const { startLine, endLine, outlined } = evidence;
+  if (outlined) return "";
   if (startLine === endLine) return `#L${startLine}`;
   return `#L${startLine}-L${endLine}`;
 }

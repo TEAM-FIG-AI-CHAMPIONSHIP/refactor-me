@@ -32,11 +32,23 @@ describe("evidenceLink", () => {
     );
   });
 
-  it("개요 파일 인용(1-1)은 줄 앵커를 붙이지 않는다", () => {
-    /* 선별기가 큰 파일을 개요로 줄이면 줄 번호가 사라져 인용이 1-1 이 된다.
-       거기에 #L1 을 걸면 모르는 자리를 아는 척 가리키게 된다. */
-    expect(evidenceLink(evidence({ startLine: 1, endLine: 1 }))).toBe(
+  it("개요 파일에는 줄 앵커를 붙이지 않는다", () => {
+    /* candidates.ts 가 개요 파일의 줄 번호를 `1 ~ 파일 전체 줄 수` 로 덮어쓴다.
+       우리가 모르는 범위라 앵커로 칠하면 아는 척하게 된다. */
+    expect(
+      evidenceLink(
+        evidence({ startLine: 1, endLine: 158, outlined: true }),
+      ),
+    ).toBe(
       "https://github.com/SeoHyun1024/djnago_board/blob/88f71da/polls/views.py",
+    );
+  });
+
+  it("개요가 아니면 같은 1-158 에도 앵커를 붙인다", () => {
+    /* 구분은 줄 번호가 아니라 outlined 다. 예전에는 `1-1` 을 개요의 표식으로
+       봤는데, 서버가 그런 값을 만들지 않아 가드가 한 번도 안 걸렸다. */
+    expect(evidenceLink(evidence({ startLine: 1, endLine: 158 }))).toMatch(
+      /#L1-L158$/,
     );
   });
 
@@ -61,5 +73,11 @@ describe("evidenceLabel", () => {
     expect(evidenceLabel(evidence({ startLine: 9, endLine: 9 }))).toBe(
       "polls/views.py:9",
     );
+  });
+
+  it("개요 파일은 줄 범위를 적지 않는다 — 뜻이 '이 파일 어딘가' 다", () => {
+    expect(
+      evidenceLabel(evidence({ startLine: 1, endLine: 158, outlined: true })),
+    ).toBe("polls/views.py 전체");
   });
 });
