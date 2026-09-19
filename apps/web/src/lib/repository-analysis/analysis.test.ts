@@ -320,6 +320,167 @@ describe("응답 검증", () => {
     expect(downgraded).toEqual([]);
   });
 
+  it("구현을 인용했어도 너무 얇으면 등급을 낮춘다", () => {
+    /* 표본에서 나온 실제 모양 — `get_object_or_404` 한 번을 짚고 "공통 오류
+       처리를 해 봤다" 고 주장한 건이다. 종류 기준만으로는 소스 파일이라
+       통과한다. */
+    const { candidates, downgraded, rejected } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 4, endLine: 7, summary: "404 처리" },
+          ],
+        },
+      ],
+    });
+    /* 버리지 않는다 — 얇은 인용은 틀린 게 아니라 물어봐야 아는 것이다.
+       기각으로 쓰면 세 줄로 끝나는 간결한 구현을 벌한다. */
+    expect(rejected).toEqual([]);
+    expect(candidates).toHaveLength(1);
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    expect(downgraded).toEqual(["http-contract"]);
+  });
+
+  it("줄 수는 파일 수가 아니라 짚은 줄로 센다", () => {
+    /* 서로 다른 세 구현 파일에서 두 줄씩 = 여섯 줄이라 통과한다. 파일이
+       몇 개인지가 아니라 얼마나 짚었는지를 본다. */
+    const { candidates, downgraded } = reviewCandidates(
+      {
+        candidates: [
+          {
+            ...good.candidates[0],
+            evidence: [
+              { path: "src/order/service.ts", startLine: 1, endLine: 2, summary: "a" },
+              { path: "src/order/repo.ts", startLine: 1, endLine: 2, summary: "b" },
+              { path: "src/order/dto.ts", startLine: 1, endLine: 2, summary: "c" },
+            ],
+          },
+        ],
+      },
+      {
+        repositoryUrl: REPO.url,
+        commitSha: REPO.commitSha,
+        files: [
+          file("src/order/service.ts", "source"),
+          file("src/order/repo.ts", "source"),
+          file("src/order/dto.ts", "source"),
+        ],
+        selectableIds,
+      },
+    );
+    expect(candidates[0].evidenceLevel).toBe("strong_signal");
+    expect(downgraded).toEqual([]);
+  });
+
+  it("경계 — 구현 4줄은 낮추고 5줄은 통과한다", () => {
+    const at = (endLine: number) =>
+      review({
+        candidates: [
+          {
+            ...good.candidates[0],
+            evidence: [
+              { path: "src/order/service.ts", startLine: 1, endLine, summary: "x" },
+            ],
+          },
+        ],
+      }).candidates[0].evidenceLevel;
+    expect(at(4)).toBe("needs_confirmation");
+    expect(at(5)).toBe("strong_signal");
+  });
+
+  it("manifest 를 같이 인용해도 얇은 구현을 가리지 못한다", () => {
+    /* §11.2 가 있는 이유가 "모델이 manifest 를 근거로 든다" 인데, 그 manifest
+       를 같이 인용해서 줄 수를 채우면 이 축이 통째로 무력화된다. 구현 파일의
+       줄만 센다. */
+    const { candidates, downgraded } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 4, endLine: 7, summary: "구현 4줄" },
+            { path: "package.json", startLine: 1, endLine: 20, summary: "의존성" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    expect(downgraded).toEqual(["http-contract"]);
+  });
+
+  it("겹치는 범위를 두 번 세지 않는다", () => {
+    /* 4-6 과 5-7 은 고유하게 4,5,6,7 네 줄이다. 단순 합산이면 3+3=6줄이라
+       통과했을 자리다. */
+    const { candidates } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 4, endLine: 6, summary: "a" },
+            { path: "src/order/service.ts", startLine: 5, endLine: 7, summary: "b" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+  });
+
+  it("똑같은 인용을 두 번 줘도 두 번 세지 않는다", () => {
+    const { candidates } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 4, endLine: 6, summary: "a" },
+            { path: "src/order/service.ts", startLine: 4, endLine: 6, summary: "a" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+  });
+
+  it("개요 파일 인용은 얇다고 보지 않는다", () => {
+    /* 개요 파일은 `1 ~ 파일 전체 줄 수` 로 덮어쓰므로 줄 수가 크다. 모델이
+       `1-1` 이라고 적어도 마찬가지다 — 얇음 기준에 걸려서는 안 된다. */
+    const outlinedFiles = [file("src/big/view.ts", "source", 40, true)];
+    const { candidates, downgraded } = reviewCandidates(
+      {
+        candidates: [
+          {
+            ...good.candidates[0],
+            evidence: [
+              { path: "src/big/view.ts", startLine: 1, endLine: 1, summary: "개요" },
+            ],
+          },
+        ],
+      },
+      {
+        repositoryUrl: REPO.url,
+        commitSha: REPO.commitSha,
+        files: outlinedFiles,
+        selectableIds,
+      },
+    );
+    expect(candidates[0].evidenceLevel).toBe("strong_signal");
+    expect(downgraded).toEqual([]);
+  });
+
+  it("얇으면서 구현도 아니면 한 번만 낮춘다", () => {
+    const { candidates, downgraded } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "README.md", startLine: 1, endLine: 2, summary: "설명" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    expect(downgraded).toEqual(["http-contract"]);
+  });
+
   it("같은 경험을 두 번 주면 하나만 남긴다", () => {
     const { candidates, rejected } = review({
       candidates: [good.candidates[0], good.candidates[0]],
