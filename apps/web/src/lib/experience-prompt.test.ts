@@ -33,12 +33,12 @@ describe("프롬프트에 넣을 경험 카탈로그", () => {
   });
 
   it("화면 전용 필드는 넣지 않는다", () => {
-    // caption·appliesTo·levels 는 화면이 쓰는 값입니다. 프롬프트에 넣으면
-    // 고를 수 없는 것을 설명하는 토큰만 늘어납니다.
+    // caption·appliesTo 는 화면이 쓰는 값입니다. 프롬프트에 넣으면 고를 수
+    // 없는 것을 설명하는 토큰만 늘어납니다.
+    //
+    // 전에는 `levels`(혼자/팀/운영) 도 같이 봤는데, 카탈로그 v4 에서 그룹
+    // 자체가 폐기됐습니다(#158). 없는 것을 계속 확인할 수는 없어 뺍니다.
     const rendered = renderExperienceCatalogForPrompt(catalog, "backend");
-    for (const level of catalog.levels) {
-      expect(rendered).not.toContain(level.title);
-    }
     for (const group of catalog.groups) {
       if (group.caption) expect(rendered).not.toContain(group.caption);
     }
