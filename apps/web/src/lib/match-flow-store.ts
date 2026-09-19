@@ -158,19 +158,6 @@ export function useMatchFlow(role: string): MatchFlow | null {
   return flow?.role === role ? flow : null;
 }
 
-/** 회사 결과에서 시작한 경우, 완료 뒤 돌아갈 URL만 세션 동안 보관합니다. */
-export function beginMatchFlow(role: string, returnTo?: string): void {
-  const current = getSnapshot();
-  write({
-    role,
-    returnTo: safeReturnTo(returnTo, role),
-    repositories: current?.role === role ? current.repositories : [],
-    repositoryKeywords:
-      current?.role === role ? current.repositoryKeywords : {},
-    analyses: current?.role === role ? current.analyses : {},
-  });
-}
-
 export function saveMatchRepositories(
   role: string,
   repositories: string[],
@@ -241,18 +228,31 @@ export function finishMatchFlow(role: string): {
 /**
  * 이 흐름에서 나갈 곳.
  *
- * 회사 결과에서 시작했으면 그 회사 결과로, 아니면 직무 선택으로 돌아갑니다.
- * 단계 표시의 1단계이자 화면 안의 나가기 버튼이 같은 곳을 가리키도록 한곳에서
- * 정합니다.
+ * 전에는 회사 결과에서 시작했으면 그 회사 결과로 돌아갔습니다. #163 이 회사
+ * 갈래에 전용 경험 화면(`/companies/{회사}/{직무}/experience`)을 만들면서
+ * 회사 흐름이 `/match` 로 건너올 일이 없어졌고, `returnTo` 에 회사 주소를
+ * 넣던 `beginMatchFlow()` 도 함께 쓸모가 없어져 지웠습니다. 그래서 지금
+ * 나갈 곳은 늘 직무 선택입니다.
+ *
+ * 값이 하나뿐이어도 훅으로 남깁니다 — 단계 표시의 1단계와 화면 안의 나가기
+ * 버튼이 **같은 곳을 가리킨다**는 약속을 한곳에서 지키기 위해서입니다. 회사
+ * 갈래가 다시 이 흐름으로 들어오게 되면 여기만 고치면 됩니다.
+ *
+ * ── 한 가지 남는 경우 ──────────────────────────────────────────────────
+ *
+ * 정확히는 "도달 불가" 가 아니라 "새로 만들어지지 않을 뿐" 입니다. 세션을
+ * 되읽는 경로가 살아 있고 `safeReturnTo` 는 `/` 로 시작하기만 하면 통과시켜서,
+ * `#164` 이전에 `returnTo: "/companies/…"` 가 적힌 **탭이 아직 열려 있다면**
+ * 그 값이 그대로 남아 있습니다.
+ *
+ * 그런 탭에서는 나가기 버튼이 `직무 고르기` 로 바뀌는 반면 경험 저장 뒤
+ * 이동은 `finishMatchFlow().returnTo` 를 따라 회사 결과로 갑니다
+ * (`ExperienceForm` 의 `router.push`). 둘이 어긋나지만 각각은 멀쩡한
+ * 목적지이고, `sessionStorage` 라 탭을 닫으면 사라집니다. 이 때문에 로직을
+ * 더 넣지 않기로 했습니다 — 있지도 않은 경로를 위해 분기를 만드는 쪽이
+ * 나중에 더 헷갈립니다.
+ * ──────────────────────────────────────────────────────────────────────
  */
-export function useMatchExit(role: string): {
-  href: string;
-  label: string;
-  fromCompany: boolean;
-} {
-  const flow = useMatchFlow(role);
-  const fromCompany = flow?.returnTo.startsWith("/companies/") ?? false;
-  return fromCompany
-    ? { href: flow!.returnTo, label: "회사 결과 보기", fromCompany }
-    : { href: routes.match, label: "직무 고르기", fromCompany };
+export function useMatchExit(_role: string): { href: string; label: string } {
+  return { href: routes.match, label: "직무 고르기" };
 }
