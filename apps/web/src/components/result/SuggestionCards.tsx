@@ -2,11 +2,8 @@
 
 import { useId } from "react";
 import type { Analysis, Evidence } from "@/types/data";
-import {
-  ChevronDownIcon,
-  CheckIcon,
-  ExternalIcon,
-} from "@/components/ui/icons";
+import { ChevronDownIcon, ExternalIcon } from "@/components/ui/icons";
+import { CheckMark } from "@/components/ui/CheckMark";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
@@ -91,21 +88,15 @@ function StepList({
               }
               className="sr-only"
             />
+            {/* 체크 표시는 `CheckMark` 한 곳에서 정합니다. 경험 입력의
+                카탈로그 카드·확인 칸과 같은 모양이어야 합니다 — 한 사람이 세
+                화면을 지나가는데 고르는 방식이 다르게 보이면 안 됩니다.
+                `group` 은 hover 가 눌리는 영역에서만 켜지도록 label 에 답니다. */}
             <label
               htmlFor={inputId}
-              className="flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft"
+              className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft"
             >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "mt-[5px] flex size-4 shrink-0 items-center justify-center rounded-[2px] border transition-colors",
-                  checked
-                    ? "border-accent bg-accent text-accent-on"
-                    : "border-ink-muted bg-surface",
-                )}
-              >
-                {checked && <CheckIcon size={11} strokeWidth={2.6} />}
-              </span>
+              <CheckMark checked={checked} placement="inline" />
               <span className={cn(checked && "text-ink")}>{step}</span>
             </label>
           </li>

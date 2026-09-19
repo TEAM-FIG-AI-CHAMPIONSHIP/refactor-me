@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon } from "./icons";
+import { CheckMark } from "./CheckMark";
 import { Chip } from "./Chip";
 import { cardStyle } from "./Card";
 
@@ -26,7 +26,7 @@ export function CheckboxCard({
       className={cardStyle("action", {
         selected: checked,
         className:
-          "relative flex h-full min-h-11 cursor-pointer flex-col gap-1.5 p-4 pr-10",
+          "group relative flex h-full min-h-11 cursor-pointer flex-col gap-1.5 p-4 pr-10",
       })}
     >
       <input
@@ -35,25 +35,15 @@ export function CheckboxCard({
         onChange={(e) => onChange(e.target.checked)}
         className="sr-only"
       />
-      {/* 고른 것에만 체크가 뜹니다.
-          안 고른 카드에 빈 네모를 두면 열두 장이 깔릴 때 네모가 먼저
-          읽혀서 정작 항목 이름이 뒤로 밀립니다.
+      {/* 고른 것과 안 고른 것 모두 같은 자리에 표시가 있습니다. 안 고른
+          카드에 아무 표시가 없으면 읽기만 하는 카드와 구별되지 않습니다.
+          모양·색은 `CheckMark` 한 곳에서 정합니다 — 확인 칸(`CandidateConfirm`)
+          과 이 카드가 한 화면에 같이 있어서 표시가 다르면 다른 종류의 선택으로
+          보입니다.
 
-          그렇다고 표시를 통째로 없애면 고른 상태가 테두리·바탕 색으로만
-          남는데, 디자인 시스템이 "색만으로 구분하지 않습니다" 를 정해
-          뒀습니다(3단계 배지가 FIT/STEP/FAR 코드를 함께 쓰는 것과 같은
-          이유입니다).
-
-          자리는 `pr-10` 으로 늘 비워 둡니다. 체크가 흐름 안에 있으면 누르는
+          자리는 `pr-10` 으로 늘 비워 둡니다. 표시가 흐름 안에 있으면 누르는
           순간 글자가 옆으로 밀립니다. */}
-      {checked && (
-        <span
-          aria-hidden="true"
-          className="absolute top-3.5 right-3.5 flex size-[18px] items-center justify-center rounded-full bg-accent text-accent-on"
-        >
-          <CheckIcon size={11} strokeWidth={2.8} />
-        </span>
-      )}
+      <CheckMark checked={checked} />
       <span className="flex flex-wrap items-center gap-1.5">
         {/* 카드에서 가장 진한 글자입니다. 전에는 설명과 한 단계 차이(14 대 13)
             뿐이라 둘이 한 덩어리로 읽혔습니다. */}

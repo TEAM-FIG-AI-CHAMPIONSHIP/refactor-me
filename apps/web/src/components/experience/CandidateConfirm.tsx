@@ -4,7 +4,7 @@ import type { MergedCandidate } from "@/lib/repository-analysis/merge";
 import { evidenceLink } from "@/lib/repository-analysis/evidence-link";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
-import { CheckIcon } from "@/components/ui/icons";
+import { CheckMark } from "@/components/ui/CheckMark";
 
 /**
  * 저장소에서 찾은 경험 후보를 사용자에게 **묻는** 칸.
@@ -87,7 +87,7 @@ function CandidateCard({
         className: "relative flex h-full flex-col gap-3 p-4",
       })}
     >
-      <label className="flex cursor-pointer flex-col gap-2 pr-10">
+      <label className="group flex cursor-pointer flex-col gap-2 pr-10">
         <input
           type="checkbox"
           checked={checked}
@@ -95,15 +95,9 @@ function CandidateCard({
           className="sr-only"
         />
         {/* `CheckboxCard` 와 같은 자리·같은 모양입니다. 두 칸이 한 화면에
-            같이 있어서 고른 표시가 다르면 다른 종류의 선택으로 보입니다. */}
-        {checked && (
-          <span
-            aria-hidden="true"
-            className="absolute top-3.5 right-3.5 flex size-[18px] items-center justify-center rounded-full bg-accent text-accent-on"
-          >
-            <CheckIcon size={11} strokeWidth={2.8} />
-          </span>
-        )}
+            같이 있어서 고른 표시가 다르면 다른 종류의 선택으로 보입니다.
+            그래서 모양을 여기서 정하지 않고 `CheckMark` 를 같이 씁니다. */}
+        <CheckMark checked={checked} />
 
         <span className="flex flex-wrap items-center gap-1.5">
           <span className="text-h3 font-semibold text-pretty">
