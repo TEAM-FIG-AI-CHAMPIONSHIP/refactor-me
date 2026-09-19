@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from typing import TypedDict
 
+from career_compass_pipeline.posting_counts import label_grounds_count
+
 # ── 출력 타입 ──────────────────────────────────────────────────────────────────
 
 
@@ -86,6 +88,7 @@ def build_domains(
     *,
     source_by_id: dict[str, str] | None = None,
     posting_counts: dict[str, int] | None = None,
+    posting_tokens: dict[str, list[str]] | None = None,
     min_evidence: int = 1,
 ) -> list[Domain]:
     """Area 목록을 Analysis용 ``domains[]``로 변환합니다.
@@ -105,6 +108,9 @@ def build_domains(
         posting_counts: ``Area id → 매칭된 채용 공고 건수``. 있으면 그 Area의
             ``counts["job"]`` 에 넣습니다. 맵에 없는 Area는 ``job`` 키를
             생략합니다 (웹 칩이 ``counts.job`` 없음을 이미 방어합니다).
+        posting_tokens: ``Area id → 공고 매칭에 쓴 이름 토큰``. 있으면 칩 이름
+            (label)에 토큰이 하나도 없는 Area 는 공고 건수가 0보다 커도 ``job``
+            을 생략합니다 (``posting_counts.label_grounds_count``).
         min_evidence: 이 role의 근거가 이 수 미만이면 Area를 제외합니다.
             기본값 1 — 근거가 0건이면 제외.
 
@@ -155,9 +161,19 @@ def build_domains(
             source = source_by_id.get(aid, _DEFAULT_SOURCE)
             counts[source] = counts.get(source, 0) + 1
 
+        # 라벨은 직무별로 먼저 찾습니다. 재분류(role_relabel ④) 전에는
+        # 영역 라벨이 회사 단위로 한 번만 쓰여 있어, 같은 회사의 네 직무가
+        # 같은 칩을 봤습니다. ``labels_by_role`` 이 없는 영역은 아직
+        # 재분류를 안 거친 것이라 예전 ``area_name`` 으로 떨어집니다.
+        label = (area.get("labels_by_role") or {}).get(role) or area.get("area_name", "")
+
         # 4-1) 매칭된 공고 건수 — evidence가 아니므로 위 집계와 별개로 덮어씁니다.
+        #      칩 이름이 매칭 근거와 이어지지 않으면 붙이지 않습니다.
         if posting_counts is not None and area.get("id") in posting_counts:
-            counts["job"] = posting_counts[area["id"]]
+            count = posting_counts[area["id"]]
+            tokens = None if posting_tokens is None else posting_tokens.get(area["id"])
+            if count == 0 or posting_tokens is None or label_grounds_count(label, tokens):
+                counts["job"] = count
 
         # 5) evidence id 목록
         evidence_ids = [
@@ -165,12 +181,6 @@ def build_domains(
             for ev in deduped
             if ev.get("article_id")
         ]
-
-        # 라벨은 직무별로 먼저 찾습니다. 재분류(role_relabel ④) 전에는
-        # 영역 라벨이 회사 단위로 한 번만 쓰여 있어, 같은 회사의 네 직무가
-        # 같은 칩을 봤습니다. ``labels_by_role`` 이 없는 영역은 아직
-        # 재분류를 안 거친 것이라 예전 ``area_name`` 으로 떨어집니다.
-        label = (area.get("labels_by_role") or {}).get(role) or area.get("area_name", "")
 
         domains.append(
             Domain(

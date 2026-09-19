@@ -38,7 +38,43 @@ def load_posting_counts(match_dir: Path, company_name: str) -> dict[str, int] | 
     return None
 
 
-def apply_posting_counts(analysis: dict, posting_counts: dict[str, int]) -> int:
+def load_posting_tokens(match_dir: Path, company_name: str) -> dict[str, list[str]]:
+    """``Area id → matched_name_tokens`` 맵을 돌려줍니다.
+
+    공고 건수는 Area **원래 이름**의 토큰으로 공고를 매칭해 센 값입니다.
+    게시본의 label 은 직무별로 다시 붙인 이름(role_relabel ④)이라, 토큰이
+    label 에 하나도 없으면 그 숫자의 근거가 칩 이름과 이어지지 않습니다.
+    ``label_grounds_count`` 가 그 판정에 이 토큰을 씁니다.
+
+    매칭 파일이 없으면 빈 맵입니다.
+    """
+    for path in sorted(match_dir.glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("company") != company_name:
+            continue
+        return {
+            area["area_id"]: [t for t in area.get("matched_name_tokens", []) if isinstance(t, str)]
+            for area in payload.get("areas", [])
+        }
+    return {}
+
+
+def label_grounds_count(label: str, tokens: list[str] | None) -> bool:
+    """공고 건수를 이 칩 이름(``label``)에 붙여도 되는가.
+
+    매칭에 쓴 토큰이 label 에 하나라도 있으면 True 입니다. 토큰 정보가 없으면
+    (``tokens is None``) 판정할 수 없으므로 True 로 두어 기존 동작을 유지합니다.
+    """
+    if tokens is None:
+        return True
+    return any(token in label for token in tokens)
+
+
+def apply_posting_counts(
+    analysis: dict,
+    posting_counts: dict[str, int],
+    posting_tokens: dict[str, list[str]] | None = None,
+) -> int:
     """이미 게시된 Analysis의 ``domains[].counts.job`` 만 채웁니다 (제자리 수정).
 
     제안·근거는 건드리지 않습니다. 도메인 id 는 ``dom-`` + Area id 이므로
@@ -50,15 +86,30 @@ def apply_posting_counts(analysis: dict, posting_counts: dict[str, int]) -> int:
     0건이고 Area id 가 회사 slug 기반이라 안 터지지만, 이 전제가 깨지면
     두 경로의 결과가 갈립니다.
 
+    ``posting_tokens`` 가 있으면 칩 이름(label)에 매칭 토큰이 하나도 없는
+    도메인의 ``job`` 은 채우지 않고, 이미 있으면 지웁니다 — 이름과 근거가
+    이어지지 않는 숫자를 "이 이름의 공고 N건" 으로 읽히지 않게 합니다.
+    공고 0건은 칩에 표시되지 않으므로 이 판정 대상이 아닙니다.
+
     Returns:
-        ``job`` 을 채우거나 바꾼 도메인 수.
+        ``job`` 을 채우거나 바꾸거나 지운 도메인 수.
     """
     changed = 0
     for domain in analysis.get("domains", []):
         area_id = str(domain.get("id", "")).removeprefix("dom-")
         if area_id not in posting_counts:
             continue
-        if domain["counts"].get("job") != posting_counts[area_id]:
-            domain["counts"]["job"] = posting_counts[area_id]
+        count = posting_counts[area_id]
+        if (
+            posting_tokens is not None
+            and count > 0
+            and not label_grounds_count(domain.get("label", ""), posting_tokens.get(area_id))
+        ):
+            if "job" in domain["counts"]:
+                del domain["counts"]["job"]
+                changed += 1
+            continue
+        if domain["counts"].get("job") != count:
+            domain["counts"]["job"] = count
             changed += 1
     return changed

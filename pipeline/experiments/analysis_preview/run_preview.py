@@ -31,7 +31,10 @@ sys.path.insert(0, str(REPO_ROOT / "pipeline" / "src"))
 
 from career_compass_pipeline.analysis_converter import convert_to_analysis  # noqa: E402
 from career_compass_pipeline.c_an_input import load_area_companies_by_name  # noqa: E402
-from career_compass_pipeline.posting_counts import load_posting_counts  # noqa: E402
+from career_compass_pipeline.posting_counts import (  # noqa: E402
+    load_posting_counts,
+    load_posting_tokens,
+)
 
 FIXTURES_INDEX_PATH = REPO_ROOT / "data" / "fixtures" / "index.json"
 PUBLISHED_INDEX_PATH = REPO_ROOT / "data" / "published" / "index.json"
@@ -97,6 +100,7 @@ def main() -> int:
         area_entry = areas_by_name.get(name)
         areas = area_entry[0].get("areas", []) if area_entry else []
         posting_counts = load_posting_counts(POSTING_MATCH_DIR, name)
+        posting_tokens = load_posting_tokens(POSTING_MATCH_DIR, name)
 
         for job in company.get("jobs", []):
             job_slug = job["slug"]
@@ -125,6 +129,7 @@ def main() -> int:
                 window_from=window_from,
                 window_to=window_to,
                 posting_counts=posting_counts,
+                posting_tokens=posting_tokens,
             )
 
             reasons = list(result["validation_errors"])
