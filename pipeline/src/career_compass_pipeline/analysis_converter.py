@@ -1,0 +1,323 @@
+"""C안 생성기 출력(회사×직무 1장)을 화면 ``Analysis``로 변환합니다.
+
+입력은 두 가지입니다:
+
+1. 생성기 출력 — ``C_AN_SCHEMA.md``를 따르는 dict.
+   ``{"company", "job", "suggestions": {"new": [...], "deepen": [...]}}``.
+2. 그 회사의 Area 목록 — ``group*_areas.json`` 항목의 ``areas`` 배열
+   (입력 팩이 아니라 원본 Area를 씁니다. ``domains``/``evidence``
+   카탈로그는 역할(role) 전체 근거 기준으로 만들어야 하기 때문입니다).
+
+축 변환이 아니라 **필드 매핑 + 검증 + 게이트**입니다 (C안 자체가
+회사×직무 단위로 생성되므로, 생성 단위와 화면 단위가 이미 같습니다).
+
+파이프라인 순서 (결정적, LLM 없음)
+------------------------------------
+1. ``build_domains`` / ``build_evidence_catalog`` — role 기준 집계
+2. 제안의 quote를 ``proposal_validator``로 검증 — 근거 0개가 된 제안 삭제
+3. 필드 매핑 — ``domainId``에 ``dom-`` 접두사, evidence에 ``ev-`` 접두사
+4. 제안에 결정적 ``id`` 부여 (``sg-{title-slug}``, 충돌 시 ``-2`` 접미사)
+5. (``link_experience=True``일 때만) ``experience_linker.link_suggestions`` —
+   카탈로그에 없는 경험 id 제거, 유효 경험 id가 0개면 그 제안 드롭.
+   **기본값은 False** — 아래 "경험 연결은 기본 비활성" 참고
+6. ``validate_analysis`` — **참조 무결성만** 확인 (아래 "하한 불일치" 참고)
+7. ``check_gate`` — 게시 여부는 이 단계만 결정
+8. 통과분만 반환 (파일 쓰기는 호출부 CLI의 몫)
+
+경험 연결은 기본 비활성 (1차 변환기 범위, 이슈 #134)
+--------------------------------------------------------
+1차 생성(회사×직무 112회)은 ``coversItemIds``/``fromItemIds``를 채우지
+않습니다 (7-②는 1차 선행 조건이 아님 — #134 코멘트 참고). 그런데
+``experience_linker.link_suggestions``는 유효 경험 id가 **0개면 그
+제안을 드롭**합니다. 그래서 기본값(``link_experience=False``)으로 이
+단계를 건너뛰면, 생성기가 이 필드를 비워서 내도(빈 배열) 제안이
+전부 드롭되는 일이 없습니다 — 매핑된 ``coversItemIds``/``fromItemIds``를
+그대로(빈 배열이면 빈 배열로) 통과시킵니다.
+
+``link_experience=True``로 켜면 기존 동작(카탈로그 대조 후 무효 id
+제거·0개면 드롭)을 그대로 씁니다. 경험 id 연결을 실제로 만드는 단계
+(#134의 7-②, 아직 주인 없음)가 착수되면 이 플래그를 켜면 됩니다.
+
+게이트·검증 하한 불일치 (의도적으로 고정한 처리)
+--------------------------------------------------
+``analysis_validation.validate_analysis``의 기본값은 신규 ≥2·심화 ≥3인
+반면, ``publishing_gate.check_gate``의 게시 기준은 신규 ≥1·blog 근거
+≥5입니다. 두 기준을 그대로 이어 붙이면 신규 제안이 1~2개뿐인, 원래는
+게시 가능한 조합(GS리테일처럼 검증 후 신규가 줄어든 경우)이
+``validate_analysis``에서 먼저 막혀 게이트까지 가지도 못합니다.
+
+그래서 이 모듈은 **``validate_analysis``를 개수 하한 없이(``min_new
+_suggestions=0, min_deepen_suggestions=0``) 호출해 참조 무결성만
+확인**하고, 개수 기준 게시 여부는 전적으로 ``check_gate``에 맡깁니다.
+두 모듈의 기본값 자체는 건드리지 않았습니다 — 하한을 실제로 맞출지는
+"게이트와 합의 후" 결정할 사항이라 (작업 지시 5절) 여기서는 변환기
+호출부의 인자로만 그 결정을 반영합니다. 이 동작은
+``test_analysis_converter.py::test_gate_publishes_below_validate_default_minimums``
+로 고정돼 있습니다.
+
+LLM 호출 없음, 결정적(deterministic) 변환.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, TypedDict
+
+from career_compass_pipeline.aggregate import (
+    area_to_domain_id,
+    article_id_to_evidence_id,
+    build_domains,
+)
+from career_compass_pipeline.analysis_validation import (
+    AnalysisValidationError,
+    validate_analysis,
+)
+from career_compass_pipeline.evidence import build_evidence_catalog
+from career_compass_pipeline.experience_linker import link_suggestions
+from career_compass_pipeline.proposal_validator import validate_proposals
+from career_compass_pipeline.publishing_gate import GateResult, check_gate
+
+JsonObject = dict[str, Any]
+
+_SUGGESTION_ID_PREFIX = "sg-"
+_NON_SLUG_RE = re.compile(r"[^a-z0-9]+")
+_SLUG_MAX_LEN = 40
+
+
+# ── 출력 타입 ──────────────────────────────────────────────────────────────────
+
+
+class ConversionResult(TypedDict):
+    """``convert_to_analysis`` 반환값."""
+
+    analysis: JsonObject
+    """조립된 Analysis dict. ``publish``가 False여도 내용은 채워져 있습니다
+    (디버깅·리포트용). 디스크에 쓸지는 호출부가 ``publish`` 값으로 결정합니다."""
+
+    publish: bool
+    """True면 게시 대상. 참조 무결성이 깨졌거나 게이트 기준 미달이면 False."""
+
+    validation_errors: list[str]
+    """``validate_analysis`` 참조 무결성 오류 목록. 비어 있으면 통과."""
+
+    gate: GateResult | None
+    """게이트 판단 결과. ``validation_errors``가 있으면 게이트를 돌리지
+    않으므로 ``None``."""
+
+    dropped_proposals_quote: list[JsonObject]
+    """quote 근거 검증에서 근거가 0개가 돼 드롭된 원본 제안(생성기 출력 형식)."""
+
+    dropped_evidence_quote: list[JsonObject]
+    """quote 근거 검증에서 개별적으로 삭제된 근거 인용 (``proposal_validator.
+    DroppedEvidence`` 형식)."""
+
+    dropped_new_experience: list[JsonObject]
+    """``coversItemIds``가 전부 무효라 드롭된 신규 제안 (경험 연결 단계).
+    ``link_experience=False``(기본값)면 이 단계 자체를 안 돌려 항상 빈 리스트."""
+
+    dropped_deepen_experience: list[JsonObject]
+    """``fromItemIds``가 전부 무효라 드롭된 심화 제안 (경험 연결 단계).
+    ``link_experience=False``(기본값)면 이 단계 자체를 안 돌려 항상 빈 리스트."""
+
+
+# ── id 부여 ───────────────────────────────────────────────────────────────────
+
+
+def _title_to_slug(text: str) -> str:
+    """제목·from 문구를 ASCII kebab-slug로 변환합니다 (id 부여용)."""
+    slug = _NON_SLUG_RE.sub("-", text.lower()).strip("-")[:_SLUG_MAX_LEN]
+    return slug or "suggestion"
+
+
+def _unique_suggestion_id(base_text: str, seen: set[str]) -> str:
+    """``sg-{slug}`` id를 만들고, 충돌하면 ``-2``, ``-3``…을 붙입니다."""
+    base = f"{_SUGGESTION_ID_PREFIX}{_title_to_slug(base_text)}"
+    if base not in seen:
+        seen.add(base)
+        return base
+    suffix = 2
+    while f"{base}-{suffix}" in seen:
+        suffix += 1
+    candidate = f"{base}-{suffix}"
+    seen.add(candidate)
+    return candidate
+
+
+# ── 필드 매핑 ─────────────────────────────────────────────────────────────────
+
+
+def _flatten_corpus(areas: list[JsonObject]) -> list[JsonObject]:
+    """여러 Area의 evidence를 하나의 corpus 목록으로 합칩니다.
+
+    ``proposal_validator.build_corpus_index``가 ``article_id``로 색인하므로
+    중복은 자동으로 정리됩니다 (첫 등장 우선).
+    """
+    corpus: list[JsonObject] = []
+    for area in areas:
+        corpus.extend(area.get("evidence") or [])
+    return corpus
+
+
+def _map_new_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
+    """검증을 통과한 생성기 NewSuggestionDraft를 화면 ``NewSuggestion``으로 매핑."""
+    title = raw.get("title", "")
+    return {
+        "id": _unique_suggestion_id(title, seen_ids),
+        "title": title,
+        "body": raw.get("body", ""),
+        "steps": raw.get("steps") or [],
+        "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
+        "coversItemIds": raw.get("coversItemIds") or [],
+        "evidenceIds": [
+            article_id_to_evidence_id(ev["article_id"])
+            for ev in raw.get("evidence") or []
+            if ev.get("article_id")
+        ],
+    }
+
+
+def _map_deepen_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
+    """검증을 통과한 생성기 DeepenSuggestionDraft를 화면 ``DeepenSuggestion``으로 매핑."""
+    from_text = raw.get("from", "")
+    return {
+        "id": _unique_suggestion_id(from_text, seen_ids),
+        "from": from_text,
+        "to": raw.get("to", ""),
+        "body": raw.get("body", ""),
+        "steps": raw.get("steps") or [],
+        "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
+        "fromItemIds": raw.get("fromItemIds") or [],
+        "evidenceIds": [
+            article_id_to_evidence_id(ev["article_id"])
+            for ev in raw.get("evidence") or []
+            if ev.get("article_id")
+        ],
+    }
+
+
+# ── 핵심 변환 함수 ────────────────────────────────────────────────────────────
+
+
+def convert_to_analysis(
+    generator_output: JsonObject,
+    areas: list[JsonObject],
+    experience_catalog: JsonObject,
+    *,
+    generated_at: str,
+    window_from: str,
+    window_to: str,
+    min_blog_evidence: int | None = None,
+    min_new_suggestions_gate: int | None = None,
+    link_experience: bool = False,
+) -> ConversionResult:
+    """생성기 출력 1장을 화면 Analysis로 변환하고 검증·게이트를 통과시킵니다.
+
+    Args:
+        generator_output: ``C_AN_SCHEMA.md``를 따르는 dict
+            (``company``, ``job``, ``suggestions.new``, ``suggestions.deepen``).
+        areas: 이 회사의 Area 전체 목록 (직무로 미리 거르지 않은 원본).
+        experience_catalog: ``data/experience.json`` 전체.
+        generated_at: Analysis의 ``generatedAt`` (ISO 8601).
+        window_from: Analysis의 ``window.from`` (``YYYY-MM-DD``).
+        window_to: Analysis의 ``window.to`` (``YYYY-MM-DD``).
+        min_blog_evidence: 게이트 블로그 근거 최소 편수. 생략하면
+            ``publishing_gate.DEFAULT_MIN_BLOG_EVIDENCE``.
+        min_new_suggestions_gate: 게이트 신규 제안 최소 개수. 생략하면
+            ``publishing_gate.DEFAULT_MIN_NEW_SUGGESTIONS``.
+        link_experience: True면 ``experience_linker.link_suggestions``로
+            경험 id를 검증·드롭합니다. 기본 False — 1차 변환기는 경험
+            연결을 다루지 않습니다 (모듈 docstring "경험 연결은 기본
+            비활성" 참고).
+
+    Returns:
+        :class:`ConversionResult`. ``publish=False``인 경우에도 ``analysis``
+        필드는 채워져 있으니 디버깅·리포트에 쓰되, 디스크에는 쓰지 마세요.
+    """
+    role: str = generator_output.get("job", {}).get("slug", "")
+
+    domains = build_domains(areas, role)
+    evidence_catalog = build_evidence_catalog(areas, role)
+
+    # 2) quote 근거 검증 — 생성기 형식(new/deepen)을 proposal_validator가
+    #    기대하는 형식(new/deep_dive)으로 잠깐 바꿔서 넣습니다.
+    raw_suggestions = generator_output.get("suggestions") or {}
+    corpus = _flatten_corpus(areas)
+    quote_report = validate_proposals(
+        {
+            "new": raw_suggestions.get("new") or [],
+            "deep_dive": raw_suggestions.get("deepen") or [],
+        },
+        corpus,
+    )
+    quote_validated_new = quote_report["proposals"]["new"]
+    quote_validated_deepen = quote_report["proposals"]["deep_dive"]
+
+    # 3~4) 필드 매핑 + id 부여
+    seen_ids: set[str] = set()
+    mapped_new = [_map_new_suggestion(r, seen_ids) for r in quote_validated_new]
+    mapped_deepen = [_map_deepen_suggestion(r, seen_ids) for r in quote_validated_deepen]
+
+    # 5) 경험 id 연결·검증 (기본 비활성 — 모듈 docstring "경험 연결은 기본 비활성" 참고)
+    if link_experience:
+        link_result = link_suggestions(
+            {"new": mapped_new, "deepen": mapped_deepen}, experience_catalog
+        )
+        linked_new = link_result["new"]
+        linked_deepen = link_result["deepen"]
+        dropped_new_experience = link_result["dropped_new"]
+        dropped_deepen_experience = link_result["dropped_deepen"]
+    else:
+        linked_new = mapped_new
+        linked_deepen = mapped_deepen
+        dropped_new_experience = []
+        dropped_deepen_experience = []
+
+    analysis: JsonObject = {
+        "company": generator_output.get("company", {}),
+        "job": generator_output.get("job", {}),
+        "generatedAt": generated_at,
+        "window": {"from": window_from, "to": window_to},
+        "domains": domains,
+        "suggestions": {"new": linked_new, "deepen": linked_deepen},
+        "evidence": evidence_catalog,
+    }
+
+    # 6) 참조 무결성만 확인 — 개수 하한은 게이트에 맡깁니다 (모듈 docstring 참고).
+    validation_errors: list[str] = []
+    try:
+        validate_analysis(
+            analysis,
+            experience_catalog,
+            min_new_suggestions=0,
+            min_deepen_suggestions=0,
+        )
+    except AnalysisValidationError as exc:
+        message = str(exc)
+        # "Invalid Analysis:\n- msg1\n- msg2" 형식을 줄 단위로 풀어 리포트하기 쉽게 합니다.
+        validation_errors = [
+            line.removeprefix("- ")
+            for line in message.split("\n")
+            if line.startswith("- ")
+        ] or [message]
+
+    gate_result: GateResult | None = None
+    publish = False
+    if not validation_errors:
+        gate_kwargs: dict[str, int] = {}
+        if min_blog_evidence is not None:
+            gate_kwargs["min_blog_evidence"] = min_blog_evidence
+        if min_new_suggestions_gate is not None:
+            gate_kwargs["min_new_suggestions"] = min_new_suggestions_gate
+        gate_result = check_gate(analysis, **gate_kwargs)
+        publish = gate_result["publish"]
+
+    return ConversionResult(
+        analysis=analysis,
+        publish=publish,
+        validation_errors=validation_errors,
+        gate=gate_result,
+        dropped_proposals_quote=quote_report["dropped_proposals"],
+        dropped_evidence_quote=quote_report["dropped_evidence"],
+        dropped_new_experience=dropped_new_experience,
+        dropped_deepen_experience=dropped_deepen_experience,
+    )

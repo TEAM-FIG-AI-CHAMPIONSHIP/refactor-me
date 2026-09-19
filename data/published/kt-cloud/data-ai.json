@@ -1,0 +1,1299 @@
+{
+  "company": {
+    "slug": "kt-cloud",
+    "name": "kt cloud"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-kt-cloud-01",
+      "label": "클라우드 플랫폼 아키텍처 및 운영 안정성",
+      "counts": {
+        "blog": 20
+      },
+      "evidenceIds": [
+        "ev-67f93a982198fd6d",
+        "ev-012b6229c8e06378",
+        "ev-371a5ba10b2cbf86",
+        "ev-cb040fb4e43c0940",
+        "ev-062171146a482bc4",
+        "ev-f8d6cabdbf573e39",
+        "ev-720251946af1a32d",
+        "ev-328cc1ed6c8c58b9",
+        "ev-29351cf95c163245",
+        "ev-4726421dbc709797",
+        "ev-903a768ca29b8033",
+        "ev-6d2c736813e72fc1",
+        "ev-e24a5484d00929af",
+        "ev-882472ddc65f796e",
+        "ev-45d0f2654a7318f2",
+        "ev-0f353d19155aa2e3",
+        "ev-0ad252dbac93377d",
+        "ev-f829e3b5378d01f5",
+        "ev-e0481c44110bc487",
+        "ev-8d3e61f36cb2a444"
+      ]
+    },
+    {
+      "id": "dom-kt-cloud-02",
+      "label": "쿠버네티스·오픈스택 인프라 운영 및 플랫폼 엔지니어링",
+      "counts": {
+        "blog": 25
+      },
+      "evidenceIds": [
+        "ev-0f0f42daacfcfa76",
+        "ev-19ccd5ae75efd448",
+        "ev-87a2b9167df1b61e",
+        "ev-c5928b30114851ee",
+        "ev-91132f6daf925626",
+        "ev-935b3a9f3a582518",
+        "ev-d50e23dbb8871192",
+        "ev-d82345b020aed81b",
+        "ev-7dd0d6db97e12ab9",
+        "ev-af27fbaa99e3186f",
+        "ev-025b2f4c1ab47be1",
+        "ev-4b25bddbca292c23",
+        "ev-5a4313b2a1464bdd",
+        "ev-4960fffadcbde254",
+        "ev-b186834dad2e9369",
+        "ev-8089fd9e32cfc71c",
+        "ev-138580d0d0c4efd7",
+        "ev-cfeaad6ef9b3d64d",
+        "ev-7a6c66b1001306de",
+        "ev-6ad6afb00ba0c517",
+        "ev-8d86d7134b6dc2ff",
+        "ev-cbc7a5f1a762f0f8",
+        "ev-10d9e05e61c92240",
+        "ev-5cf5c7f0cde0eaa6",
+        "ev-8eef0e22f92b4af6"
+      ]
+    },
+    {
+      "id": "dom-kt-cloud-03",
+      "label": "데이터센터 전력·냉각 인프라",
+      "counts": {
+        "blog": 32
+      },
+      "evidenceIds": [
+        "ev-19fc84e670de1246",
+        "ev-a05cf6c907ef25ce",
+        "ev-91697590a418d44d",
+        "ev-66f5ff9ce743187a",
+        "ev-c840413105cba3fa",
+        "ev-cf9ff9c46cede023",
+        "ev-bd01e40f787ac2aa",
+        "ev-ba38573cf49b11e3",
+        "ev-77f1c0ed02c8177b",
+        "ev-9ec92b77e204fed1",
+        "ev-ce08b48872302d69",
+        "ev-a6149b9b9c29c496",
+        "ev-2e01715c3bf6ada1",
+        "ev-90b796eb9870baaf",
+        "ev-07c337c6712bdda1",
+        "ev-27bf3f806ae404f4",
+        "ev-088824c40ffe0288",
+        "ev-f92175b18b89ec7a",
+        "ev-99fb525354ad202b",
+        "ev-f023345120d427e0",
+        "ev-46613e64497316b7",
+        "ev-e62cb2083cb0923e",
+        "ev-a743241c89914a1c",
+        "ev-bff75a61c743bb00",
+        "ev-7e9cbeebc989715b",
+        "ev-068fde7df703e75e",
+        "ev-816b2bf7809e37c6",
+        "ev-5a19b89371676e1a",
+        "ev-5c79c2f7f79e85ec",
+        "ev-99e876d1b1ed98e9",
+        "ev-6b62846b7b54c65a",
+        "ev-4100281dcc7410d4"
+      ]
+    },
+    {
+      "id": "dom-kt-cloud-04",
+      "label": "AI 서비스화 및 LLM 인프라 최적화",
+      "counts": {
+        "blog": 24
+      },
+      "evidenceIds": [
+        "ev-8749e98b95bb45a4",
+        "ev-f984811c3e0359c6",
+        "ev-108294394ed0362d",
+        "ev-b35ee42112a9b9fa",
+        "ev-64adfbf9d964449c",
+        "ev-87377dbd4021c62b",
+        "ev-95b3d5cad6fe6b01",
+        "ev-581f0f8ee6ef6aad",
+        "ev-7907274137b1db49",
+        "ev-fa472722ec78c80d",
+        "ev-b8ba4e766f711aef",
+        "ev-2b7e3ef87391c43e",
+        "ev-a5ad4d6b61ee20d1",
+        "ev-1966041b2446f656",
+        "ev-5a0bff44ec8542f5",
+        "ev-fe64292a07f61962",
+        "ev-41b1dd698b4629b1",
+        "ev-f68f034e48d56c68",
+        "ev-26ce9a97e0b684f8",
+        "ev-9b20e6d4c1054585",
+        "ev-f12ee3d76c8015ae",
+        "ev-0910765c6867fff6",
+        "ev-ecbed11408abfd8b",
+        "ev-1fbe75cda20535b9"
+      ]
+    },
+    {
+      "id": "dom-kt-cloud-05",
+      "label": "AI 트렌드 및 조직 뉴스레터(비엔지니어링 성격)",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-b5413cd82aee4af6",
+        "ev-93baf2f6f12eeaae",
+        "ev-4de8370a5453da70"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "장애 도메인 격리 원칙을 적용한 데이터 파이프라인 격리 설계",
+        "body": "kt cloud가 컴퓨트·네트워크·스토리지·애플리케이션 계층별로 장애 도메인을 나눠 장애 확산을 막는 설계를 참고해, 데이터 수집(Ingest)-처리(Processing)-저장(Storage) 세 계층으로 나뉜 미니 데이터 파이프라인을 직접 만들고 계층 간 장애가 전파되지 않도록 격리해보세요. 한 계층(예: 수집기)을 강제로 죽였을 때 다른 계층이 큐에 쌓인 데이터로 버티다가 자동 복구되는지 확인하는 것이 핵심입니다.",
+        "steps": [
+          "수집·처리·저장 3계층으로 구성된 데이터 파이프라인을 컨테이너 단위로 분리해 구현한다.",
+          "계층 간 통신을 메시지 큐로 연결해 한 계층이 죽어도 다른 계층이 즉시 영향받지 않도록 구성한다.",
+          "특정 계층 컨테이너를 강제 종료시키는 장애 주입 스크립트를 작성해 격리 여부를 검증한다.",
+          "장애 발생 시점과 복구 시점, 데이터 유실 여부를 로그로 남겨 리포트로 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-0f353d19155aa2e3"
+        ]
+      },
+      {
+        "id": "sg-rto-rpo",
+        "title": "RTO/RPO 목표별 데이터 백업·복제 전략 시뮬레이터",
+        "body": "kt cloud가 재해 범위에 따라 Multi-AZ의 동기 복제와 Multi-Region의 비동기 복제를 구분해 DR 전략을 설계하는 접근을 참고해, RTO·RPO 목표값을 입력하면 적합한 복제 전략(동기/비동기)과 예상 복구 시간·데이터 손실량을 계산해주는 백엔드 API를 만들어보세요. 실제 데이터베이스 두 벌을 동기/비동기 복제로 각각 구성해 시뮬레이터가 계산한 값과 실측값을 비교하는 것까지 포함하면 완성도가 높아집니다.",
+        "steps": [
+          "RTO·RPO 목표값과 데이터 규모를 입력받아 동기/비동기 복제 중 적합한 전략을 추천하는 API를 구현한다.",
+          "실제 DB를 동기 복제와 비동기 복제 두 구성으로 각각 배포한다.",
+          "장애를 강제로 주입해 실측 RTO·RPO를 측정하고 시뮬레이터 예측값과 비교한다.",
+          "전략별 비용·복구시간 트레이드오프를 표로 정리해 문서화한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-29351cf95c163245"
+        ]
+      },
+      {
+        "id": "sg-terraform-cli",
+        "title": "Terraform 모듈 설계 원칙 자동 검증 CLI 도구",
+        "body": "kt cloud가 Terraform 모듈을 장기적으로 재사용·유지보수하기 위해 입력·출력 인터페이스와 모듈 책임 범위, 버전 관리 원칙을 정리한 것을 참고해, 실제 오픈소스 Terraform 모듈을 정적 분석해 원칙 위반 여부를 진단하는 CLI 도구를 직접 만들어보세요. 데이터/AI 인프라(예: 벡터 DB, 모델 서빙 서버)를 위한 모듈 세트를 스스로 설계하고 이 도구로 검증하는 것까지 포함하면 포트폴리오로서 완성도가 높아집니다.",
+        "steps": [
+          "Terraform 모듈 디렉토리를 파싱해 output 개수, 변수 개수, 모듈 책임 범위를 추출하는 정적 분석기를 구현한다.",
+          "변동성이 다른 리소스가 한 모듈에 섞여 있는지 탐지하는 규칙을 추가한다.",
+          "데이터/AI 인프라용 네트워크·컴퓨팅·스토리지 모듈을 직접 설계해 분석기로 검증한다.",
+          "원칙 위반 사례를 리포트로 출력하는 CLI 명령을 완성한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-f8d6cabdbf573e39"
+        ]
+      },
+      {
+        "id": "sg-rocev2",
+        "title": "RoCEv2 네트워크 파라미터가 분산학습 처리량에 미치는 영향 실측 도구",
+        "body": "kt cloud가 대규모 분산 GPU 학습의 네트워크 병목을 줄이기 위해 RoCEv2 패브릭의 대역폭·혼잡 제어·PFC·ECN을 고려해 설계한 내용을 참고해, 소규모 멀티 노드 학습 환경에서 PFC/ECN 설정값을 바꿔가며 분산학습(All-Reduce) 처리량과 지연을 측정하는 벤치마크 도구를 직접 만들어보세요. 실제 RDMA 장비가 없다면 TCP 기반 시뮬레이션으로 혼잡 제어 파라미터의 영향을 근사해도 좋습니다.",
+        "steps": [
+          "여러 노드 간 All-Reduce 통신을 수행하는 분산학습 벤치마크 스크립트를 작성한다.",
+          "혼잡 제어 관련 네트워크 파라미터(버퍼 크기, 큐 정책 등)를 바꿔가며 반복 측정한다.",
+          "노드 수를 늘려가며 처리량 스케일링이 어디서 꺾이는지 확인한다.",
+          "파라미터별 처리량·지연 결과를 표와 그래프로 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-d82345b020aed81b"
+        ]
+      },
+      {
+        "id": "sg-gpu-fleet",
+        "title": "GPU Fleet 텔레메트리 기반 장애 격리 스케줄러",
+        "body": "kt cloud가 대규모 GPU 클러스터에서 하드웨어 장애와 성능 저하를 정상 운영 조건으로 보고 Fleet Lifecycle 자동화·텔레메트리·스케줄링·장애 격리로 Fault Tolerance를 확보한 접근을 참고해, GPU 노드의 온도·에러율 같은 가상 텔레메트리 지표를 수집해 임계치를 넘으면 해당 노드를 스케줄링 대상에서 자동 격리하는 미니 스케줄러를 Kubernetes 위에 직접 구현해보세요.",
+        "steps": [
+          "GPU 노드별 가상 텔레메트리(온도, ECC 에러율 등)를 주기적으로 생성·수집하는 에이전트를 만든다.",
+          "임계치를 넘는 노드에 Taint를 적용해 새 Pod가 스케줄링되지 않도록 격리하는 컨트롤러를 구현한다.",
+          "격리된 노드의 기존 워크로드를 다른 정상 노드로 재스케줄링되는지 검증한다.",
+          "격리·복구 이력을 대시보드로 시각화한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-4b25bddbca292c23"
+        ]
+      },
+      {
+        "id": "sg-ceph",
+        "title": "Ceph 기반 분산 스토리지로 학습 데이터셋 저장소 직접 구축",
+        "body": "kt cloud가 상용 스토리지 의존성과 비용을 줄이기 위해 Ceph 기반 분산 스토리지를 구축·검증하고 내재화한 사례를 참고해, 여러 대의 VM에 Ceph 클러스터를 직접 설치하고 그 위에 AI 학습 데이터셋을 저장하는 오브젝트 스토리지 버킷을 구성해보세요. 노드 하나를 강제로 내려도 데이터 접근이 끊기지 않는지 확인하는 복원력 테스트까지 포함합니다.",
+        "steps": [
+          "3개 이상의 노드로 Ceph 클러스터를 구성하고 오브젝트 스토리지(RGW)를 활성화한다.",
+          "학습용 이미지·텍스트 데이터셋을 버킷에 업로드하고 학습 스크립트에서 직접 읽어오게 연결한다.",
+          "노드 하나를 강제로 종료해 복제본으로 데이터 접근이 유지되는지 확인한다.",
+          "상용 오브젝트 스토리지 대비 처리량과 비용을 비교 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-7dd0d6db97e12ab9"
+        ]
+      },
+      {
+        "id": "sg-itic",
+        "title": "전력 품질 센서 데이터로 ITIC 곡선 기반 이상탐지 파이프라인",
+        "body": "kt cloud가 전압강하·상승·정전·고조파 등 전력품질 문제를 ITIC 곡선으로 해석해 설비 보호·모니터링 기준을 세운 접근을 참고해, 가상의 전압·주파수 시계열 센서 데이터를 스트리밍으로 받아 ITIC 곡선 기준을 벗어나는 구간을 자동 판정하고 알림을 보내는 이상탐지 백엔드를 직접 구현해보세요.",
+        "steps": [
+          "전압 크기·지속시간 형태의 가상 전력 품질 시계열 데이터를 생성하는 시뮬레이터를 만든다.",
+          "ITIC 곡선 기준을 코드로 구현해 정상/위협 구간을 판정하는 로직을 작성한다.",
+          "위협 구간이 감지되면 알림 이벤트를 발행하는 스트리밍 처리 파이프라인을 붙인다.",
+          "판정 결과를 시계열 대시보드로 시각화한다."
+        ],
+        "domainId": "dom-kt-cloud-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-bff75a61c743bb00"
+        ]
+      },
+      {
+        "id": "sg-gpu",
+        "title": "GPU 부하 고조파 시계열 모니터링·예측 대시보드",
+        "body": "kt cloud가 GPU·UPS·전력전자 장비의 비선형 부하로 발생하는 고조파가 전력 품질과 설비에 미치는 영향을 분석하고 모니터링 대책을 정리한 내용을 참고해, GPU 클러스터 부하 패턴을 흉내 낸 가상의 전류 파형 데이터를 수집해 고조파 왜율(THD)을 계산하고 임계치 초과를 예측하는 대시보드를 만들어보세요.",
+        "steps": [
+          "GPU 학습 부하 On/Off 패턴을 흉내 낸 가상 전류 파형 데이터를 생성한다.",
+          "FFT로 고조파 성분을 분석해 THD 지표를 계산하는 모듈을 구현한다.",
+          "시계열 추세를 기반으로 임계치 초과 시점을 간단히 예측하는 로직을 추가한다.",
+          "THD 추이와 예측 결과를 대시보드로 시각화한다."
+        ],
+        "domainId": "dom-kt-cloud-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-ba38573cf49b11e3"
+        ]
+      },
+      {
+        "id": "sg-wue",
+        "title": "WUE 지표 기반 냉각수 사용량 예측·최적화 데이터 모델",
+        "body": "kt cloud가 AI 데이터센터의 물 사용 증가를 WUE 관점에서 정량화하고 냉각 방식·기후·수처리 조건을 고려해 용수 효율을 관리한 내용을 참고해, 외기온도·부하율 같은 조건을 입력받아 냉각수 사용량과 WUE를 예측하는 회귀 모델과 이를 서빙하는 API를 직접 만들어보세요.",
+        "steps": [
+          "외기온도, GPU 부하율, 운전 조건을 특징으로 하는 가상/공개 시계열 데이터를 구성한다.",
+          "냉각수 사용량과 WUE를 예측하는 회귀 모델을 학습한다.",
+          "예측 모델을 REST API로 서빙해 조건 입력 시 예상 WUE를 반환하게 한다.",
+          "실제 계절별 데이터가 있다면 예측 정확도를 실측 비교한다."
+        ],
+        "domainId": "dom-kt-cloud-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-bd01e40f787ac2aa"
+        ]
+      },
+      {
+        "id": "sg-harness-engineering-ai",
+        "title": "Harness Engineering 관점의 AI 에이전트 실행 환경 설계",
+        "body": "kt cloud가 AI Agent를 프롬프트만이 아니라 도구·메모리·권한·검증/관측과 실행 환경 전체로 설계하는 Harness Engineering 관점을 소개한 내용을 참고해, 코드 작업을 수행하는 개인 AI 에이전트에 도구 호출 로그, 실행 권한 범위, 결과 검증 단계를 갖춘 실행 환경(Harness)을 직접 설계·구현해보세요.",
+        "steps": [
+          "에이전트가 사용할 도구 목록과 각 도구의 실행 권한 범위를 명세한다.",
+          "도구 호출과 결과를 모두 기록하는 실행 로그 계층을 구현한다.",
+          "에이전트 출력이 정책을 위반하지 않는지 확인하는 검증 단계를 추가한다.",
+          "동일 작업을 Harness 없이 실행했을 때와 실패율·재시도 횟수를 비교한다."
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-87377dbd4021c62b"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "기술 뉴스레터 자동 큐레이션·요약 파이프라인",
+        "body": "kt cloud 케클s피드가 매달 AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 묶어 정리하는 방식을 참고해, 여러 기술 블로그의 글을 자동으로 수집하고 주제(AI/클라우드/데이터센터/운영)별로 분류한 뒤 LLM으로 실무 적용 포인트를 요약해주는 주간 다이제스트 파이프라인을 직접 만들어보세요.",
+        "steps": [
+          "여러 기술 블로그의 RSS/크롤링 수집기를 구현한다.",
+          "수집된 글을 AI·클라우드·데이터센터·운영 등 주제로 분류하는 로직을 만든다.",
+          "LLM으로 각 주제별 핵심 이슈와 실무 적용 방향을 요약하는 프롬프트를 설계한다.",
+          "주간 단위로 다이제스트를 자동 생성해 저장하는 스케줄러를 붙인다."
+        ],
+        "domainId": "dom-kt-cloud-05",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-93baf2f6f12eeaae"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion-3",
+        "from": "인프라 구성을 수작업 스크립트로 관리해봤다",
+        "to": "데이터/AI 인프라 전체를 선언형 코드로 버전관리하고 자동화까지 확장한다",
+        "body": "kt cloud가 수작업 인프라 운영의 일관성·재현성 문제를 줄이기 위해 인프라를 코드로 선언하고 버전 관리·자동화하는 IaC 원리를 정리한 내용을 참고해, 자신이 이전에 수작업으로 구축했던 데이터/AI 인프라(예: 학습 서버, 벡터 DB)를 전부 Terraform 코드로 옮기고 Git 버전 관리와 CI 자동 적용까지 연결해보세요.",
+        "steps": [
+          "기존에 수작업으로 만든 인프라 구성 요소 목록을 작성한다.",
+          "이를 Terraform 코드로 전환하고 상태 파일을 원격 백엔드로 관리한다.",
+          "Git에 PR을 올리면 자동으로 plan/apply가 실행되는 CI 파이프라인을 구성한다.",
+          "수작업 대비 재현 소요 시간과 실수 발생률 차이를 비교 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-903a768ca29b8033"
+        ]
+      },
+      {
+        "id": "sg-cdn",
+        "from": "CDN을 단순 정적 파일 캐싱 용도로만 써봤다",
+        "to": "글로벌 엣지 기반 웹·API·봇 통합 방어 구조까지 이해하고 데이터 API 보호에 적용해본다",
+        "body": "kt cloud CDN이 글로벌 엣지에서 웹·API·봇 트래픽을 통합 식별·제어해 공격 표면을 줄이는 방어 구조를 정리한 내용을 학습하고, 자신이 운영하는 데이터 API 서버 앞단에 Rate Limiting과 봇 탐지 규칙을 추가한 엣지 프록시를 직접 구성해 무차별 크롤링·스크래핑 요청을 실제로 차단해보세요.",
+        "steps": [
+          "데이터 조회 API 서버 앞에 리버스 프록시(엣지 역할)를 배치한다.",
+          "IP·User-Agent·요청 패턴 기반 봇 탐지 규칙을 작성한다.",
+          "비정상 트래픽에 Rate Limiting을 적용하고 정상 트래픽과의 차단율 차이를 측정한다.",
+          "차단 전후 서버 부하와 응답 지연 변화를 비교해 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-6d2c736813e72fc1"
+        ]
+      },
+      {
+        "id": "sg-vpc-flow-log",
+        "from": "VPC Flow Log를 단순 로그 조회 용도로만 알고 있었다",
+        "to": "OVN ACL Flow Sampling으로 대용량 트래픽 가시성을 로깅 부하 없이 재현한다",
+        "body": "kt cloud가 대용량 VPC 트래픽의 가시성과 보안 감사를 확보하면서 로깅 부하를 줄이기 위해 OVN ACL Flow Sampling과 IPFIX·Goflow2를 이용해 VPC Flow Log 아키텍처를 구현한 사례를 학습하고, 로컬 OVN/OVS 환경에서 샘플링 기반 Flow Log 수집 파이프라인을 직접 재현해보세요.",
+        "steps": [
+          "로컬에 OVN/OVS 환경을 구성하고 ACL Flow Sampling을 활성화한다.",
+          "IPFIX 레코드를 Goflow2로 수집해 구조화된 로그로 적재한다.",
+          "샘플링 비율을 바꿔가며 로깅 부하(CPU, 저장량)와 가시성 손실 간 트레이드오프를 측정한다.",
+          "샘플링 전량 로깅 대비 처리 비용 차이를 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-c5928b30114851ee"
+        ]
+      },
+      {
+        "id": "sg-kubernetes",
+        "from": "Kubernetes 클러스터 업그레이드를 수동으로 해봤다",
+        "to": "Chkk 같은 사전 호환성 분석 도구로 무중단 업그레이드 파이프라인을 만든다",
+        "body": "kt cloud가 대규모 Kubernetes 클러스터를 중단 없이 진화시키기 위해 Chkk 기반 사전 호환성 분석과 변경 위험 관리, 단계적 클러스터 진화 방식을 도입한 사례를 학습하고, 자신의 클러스터에서 타깃 버전으로 올리기 전 매니페스트를 정적 스캔해 깨질 리소스를 미리 찾아주는 사전 진단 스크립트를 직접 만들어 실제 업그레이드 전에 돌려보세요.",
+        "steps": [
+          "현재 클러스터의 전체 리소스 매니페스트를 덤프한다.",
+          "타깃 버전에서 제거되는 API/필드를 정적으로 탐지하는 스캐너를 구현한다.",
+          "탐지된 리소스를 실제로 수정한 뒤 단계적으로 업그레이드를 진행한다.",
+          "업그레이드 전후 장애 발생 여부를 기록해 사전 진단의 효과를 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-19ccd5ae75efd448"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "from": "상태 저장 워크로드를 그냥 단일 인스턴스로 배포해봤다",
+        "to": "복제·상태 외부화·일관성 모델까지 고려한 상태 관리 아키텍처로 확장한다",
+        "body": "kt cloud가 Cloud Native 환경에서 상태 저장 워크로드의 장애 복구와 데이터 일관성을 확보하기 위해 저장소 복제, 상태 외부화, 일관성 모델을 정리한 내용을 학습하고, 자신이 만든 상태 저장 애플리케이션의 상태를 외부 저장소로 분리한 뒤 강한 일관성과 최종 일관성 두 모델을 각각 적용해 장애 시 동작 차이를 직접 비교해보세요.",
+        "steps": [
+          "애플리케이션 내부 상태를 외부 저장소(DB/캐시)로 분리한다.",
+          "강한 일관성 모드와 최종 일관성 모드를 각각 구현한다.",
+          "노드 장애를 주입해 두 모델에서 데이터 정합성이 어떻게 다르게 깨지는지 관찰한다.",
+          "복구 시간과 정합성 트레이드오프를 표로 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-7a6c66b1001306de"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "from": "흩어진 운영 로그를 시스템마다 따로 조회했다",
+        "to": "여러 운영 시스템의 데이터를 하나의 통합 플랫폼으로 모아 검색·분석 가능하게 만든다",
+        "body": "kt cloud가 여러 운영 시스템에 흩어진 데이터를 공통 플랫폼 Deck으로 통합해 검색·분석·관측의 단절을 줄인 구축 사례를 학습하고, 자신이 운영하는 여러 서비스(API 로그, 배치 잡 로그, 인프라 메트릭)의 데이터를 하나의 통합 검색 인덱스로 모으는 미니 플랫폼을 직접 만들어보세요.",
+        "steps": [
+          "서로 다른 소스(API 로그, 배치 로그, 메트릭)의 데이터를 공통 스키마로 정규화하는 수집기를 만든다.",
+          "정규화된 데이터를 하나의 검색 인덱스(예: Elasticsearch)에 적재한다.",
+          "서비스 전반을 가로지르는 통합 검색·필터 쿼리를 작성해 조회 화면을 만든다.",
+          "통합 전후로 원인 추적에 걸리는 조회 단계 수를 비교한다."
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-87a2b9167df1b61e"
+        ]
+      },
+      {
+        "id": "sg-suggestion-6",
+        "from": "전압 강하는 차단기 트립으로만 감지된다고 생각했다",
+        "to": "차단기 트립 없이도 발생하는 순시 전압강하 파형을 직접 분석해 탐지 로직을 만든다",
+        "body": "kt cloud가 차단기 트립 없이도 IT 장비가 정지할 수 있는 순시 전압 강하(Sag)의 원인과 민감도를 분석한 내용을 학습하고, IEEE 1159 기준(10~90%, 0.5사이클~1분)에 따라 가상 파형 데이터에서 Sag 이벤트를 판정하는 탐지 로직을 직접 구현해보세요.",
+        "steps": [
+          "전압 크기와 지속시간을 가진 가상 파형 이벤트 데이터를 생성한다.",
+          "IEEE 1159 기준 범위에 따라 Sag 여부를 판정하는 규칙을 구현한다.",
+          "장비 로그와 Sag 판정 결과를 시간으로 교차 매칭해 원인 후보를 좁히는 로직을 추가한다.",
+          "판정 정확도를 기준값과 비교해 검증한다."
+        ],
+        "domainId": "dom-kt-cloud-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-90b796eb9870baaf"
+        ]
+      },
+      {
+        "id": "sg-suggestion-7",
+        "from": "냉각수 수처리는 화학약품 투입으로만 하는 줄 알았다",
+        "to": "전기산화 기반 하이브리드 수처리의 WUE 개선 효과를 데이터로 검증한다",
+        "body": "kt cloud가 냉각수 사용량을 줄이기 위해 WUE를 지표로 관리하고 전기산화 기반 하이브리드 수처리로 농축배수·스케일·미생물 문제를 제어한 접근을 학습하고, 농축 배율(CoC)에 따른 보충수 소비량과 WUE 변화를 계산하는 모델을 직접 구현해 화학적 수처리 방식과 수치로 비교해보세요.",
+        "steps": [
+          "CoC 값과 보충수 소비량, WUE 간 관계식을 공개 자료를 참고해 모델링한다.",
+          "CoC를 낮은 값에서 높은 값까지 바꿔가며 WUE 개선 폭을 계산하는 시뮬레이터를 구현한다.",
+          "기존 화학적 수처리 방식의 CoC 범위와 비교해 개선 효과를 정량화한다.",
+          "결과를 그래프로 정리해 CoC 상향의 이점을 설명한다."
+        ],
+        "domainId": "dom-kt-cloud-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-66f5ff9ce743187a"
+        ]
+      },
+      {
+        "id": "sg-ups",
+        "from": "UPS 배터리를 그냥 백업 전원 블랙박스로만 다뤘다",
+        "to": "화학적 열화 특성과 화재 위험 신호를 데이터로 감시하는 방법까지 학습한다",
+        "body": "kt cloud가 데이터센터 UPS 배터리의 화학 구조와 충·방전 특성을 설명하고 열폭주·화재 위험을 줄이기 위한 감시·분리·소화·운영 기준을 정리한 내용을 학습하고, 배터리 온도·전압 가상 데이터를 이용해 열폭주 전조 패턴을 감시하는 규칙 기반 알림 로직을 직접 구현해보세요.",
+        "steps": [
+          "배터리 셀의 온도·전압 가상 시계열 데이터를 정상/이상 패턴으로 나눠 생성한다.",
+          "열폭주 전조로 알려진 온도 상승률 기준의 감시 규칙을 구현한다.",
+          "이상 패턴 감지 시 분리·경보 시나리오를 트리거하는 알림 로직을 붙인다.",
+          "정상 대비 이상 패턴의 오탐/누락률을 측정한다."
+        ],
+        "domainId": "dom-kt-cloud-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-4100281dcc7410d4"
+        ]
+      },
+      {
+        "id": "sg-llm",
+        "from": "LLM 추론을 기본 설정 그대로 돌려봤다",
+        "to": "양자화·KV캐시 최적화로 추론 비용과 지연을 줄이는 원리까지 이해한다",
+        "body": "kt cloud가 LLM 추론 비용과 지연을 줄이기 위해 가중치·활성값 양자화, KV Cache 최적화, 전용 추론 칩이 메모리 대역폭·연산량을 줄이는 방식을 정리한 내용을 학습하고, 오픈소스 소형 LLM에 양자화와 KV 캐시 최적화를 각각 적용해 추론 속도·메모리 사용량 변화를 직접 실측해보세요.",
+        "steps": [
+          "동일한 오픈소스 LLM을 FP16 기준선으로 추론 속도·메모리를 측정한다.",
+          "가중치 양자화(예: INT8/INT4)를 적용해 같은 지표를 다시 측정한다.",
+          "KV 캐시 최적화 옵션을 적용해 긴 컨텍스트에서의 메모리·지연 변화를 측정한다.",
+          "기준선 대비 개선폭을 표로 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-108294394ed0362d"
+        ]
+      },
+      {
+        "id": "sg-gpu-2",
+        "from": "GPU 성능을 스펙표 숫자로만 비교했다",
+        "to": "H200 업그레이드 사례처럼 학습·추론 성능을 직접 실측해 비교한다",
+        "body": "kt cloud가 NVIDIA H200 GPU로 AI Train 인프라를 업그레이드한 뒤 학습·추론 워크로드에서 처리량, 메모리, 실행시간을 실측해 성능 향상을 검증한 사례를 학습하고, 자신이 접근 가능한 두 GPU 환경(예: 이전 세대 vs 현재 세대)에서 동일한 학습/추론 벤치마크를 돌려 실측 성능 차이를 직접 정리해보세요.",
+        "steps": [
+          "동일한 모델과 데이터셋으로 학습/추론 벤치마크 스크립트를 작성한다.",
+          "서로 다른 두 GPU 환경에서 같은 벤치마크를 실행한다.",
+          "처리량, GPU 메모리 사용량, 실행시간을 각각 측정해 기록한다.",
+          "스펙표상 이론 성능과 실측 성능의 차이를 비교 분석한다."
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-1fbe75cda20535b9"
+        ]
+      },
+      {
+        "id": "sg-suggestion-8",
+        "from": "기술 뉴스레터를 매번 수동으로 읽고 요약했다",
+        "to": "AI·클라우드·데이터센터·운영 기술 이슈를 자동으로 묶어 정리하는 주기적 파이프라인으로 확장한다",
+        "body": "kt cloud 케클s피드가 매달 여러 기술 콘텐츠를 묶어 AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리하는 방식을 참고해, 자신이 구독하는 기술 블로그들의 글을 자동 수집·분류하고 월간 단위로 하나의 정리 리포트를 생성하는 파이프라인으로 기존 수동 요약 작업을 대체해보세요.",
+        "steps": [
+          "기존에 수동으로 요약하던 블로그 목록과 절차를 정리한다.",
+          "자동 수집·분류·요약 파이프라인으로 동일한 작업을 대체 구현한다.",
+          "월간 단위 실행 스케줄과 결과 저장 위치를 구성한다.",
+          "수동 작업 대비 소요 시간과 누락률 차이를 비교한다."
+        ],
+        "domainId": "dom-kt-cloud-05",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-93baf2f6f12eeaae"
+        ]
+      },
+      {
+        "id": "sg-suggestion-9",
+        "from": "여러 기술 콘텐츠를 개별 링크로만 소비했다",
+        "to": "콘텐츠를 하나로 묶어 실무 적용 방향까지 정리하는 자동화 리포트를 만든다",
+        "body": "kt cloud 케클s피드가 당시 주요 기술 이슈와 관련 콘텐츠를 묶어 소개하며 AI·클라우드·데이터센터·운영 기술의 변화와 실무 적용 방향을 정리하는 형식을 참고해, 개별적으로 소비하던 기술 콘텐츠들을 주제 클러스터로 묶고 각 클러스터의 공통 실무 시사점을 LLM으로 뽑아내는 리포트 생성기를 직접 구현해보세요.",
+        "steps": [
+          "개별 기술 콘텐츠 목록을 수집해 텍스트 임베딩으로 유사도를 계산한다.",
+          "임베딩 유사도로 콘텐츠를 주제 클러스터로 묶는 로직을 구현한다.",
+          "각 클러스터에서 공통 실무 시사점을 뽑아내는 LLM 요약 프롬프트를 설계한다.",
+          "묶기 전과 후의 리포트 가독성·정보 밀도를 비교해 정리한다."
+        ],
+        "domainId": "dom-kt-cloud-05",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-4de8370a5453da70"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-67f93a982198fd6d",
+      "title": "[케클러 인터뷰 시리즈] #5 - AI가 클라우드를 운영하려면, 데이터부터 이해해야 합니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-observability-platform"
+    },
+    {
+      "id": "ev-012b6229c8e06378",
+      "title": "[kt cloud] kt cloud PLATFORM IAM, 계정 관리를 넘어 정교한 보안 거버넌스로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-iam-rbac-mfa-access-governance"
+    },
+    {
+      "id": "ev-371a5ba10b2cbf86",
+      "title": "[kt cloud summit 2026] AX에 필요한 핵심 기술과 구축·운영 경험을 한자리에서 만나보세요",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-summit"
+    },
+    {
+      "id": "ev-cb040fb4e43c0940",
+      "title": "[웨비나 후기] 장애를 견디는 아키텍처, 운영 안정성의 새로운 기준",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-webinar-review"
+    },
+    {
+      "id": "ev-062171146a482bc4",
+      "title": "[kt cloud 웨비나] 중단 없는 운영을 위한 클라우드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-webinar"
+    },
+    {
+      "id": "ev-f8d6cabdbf573e39",
+      "title": "[설계가이드] Terraform 모듈 설계, 원칙 없이 만들면 반드시 무너진다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-terraform-module-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%88%EC%A0%95"
+    },
+    {
+      "id": "ev-720251946af1a32d",
+      "title": "케클s피드 5월호｜안정적인 클라우드를 만드는 핵심 아키텍처",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/202605-ktcloud-newsletter"
+    },
+    {
+      "id": "ev-328cc1ed6c8c58b9",
+      "title": "[케클러 인터뷰 시리즈] #2 장애에도 서비스가 멈추지 않는 ‘Multi-AZ’ 엔지니어링 비하인드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-platform-multi-az-%EB%8B%A4%EC%A4%91-%EA%B0%80%EC%9A%A9-%EC%98%81%EC%97%AD"
+    },
+    {
+      "id": "ev-29351cf95c163245",
+      "title": "[백업·DR] kt cloud 재해복구 설계: Multi-AZ와 Multi-Region",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-dr-multiaz-multiregion-%EC%9E%AC%ED%95%B4%EB%B3%B5%EA%B5%AC-%EC%84%A4%EA%B3%84"
+    },
+    {
+      "id": "ev-4726421dbc709797",
+      "title": "[인사이트] 코드에서 근육으로: 피지컬 AI와 데이터센터 인프라",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-physical-ai-datacenter-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B5%AC%EC%B6%95"
+    },
+    {
+      "id": "ev-903a768ca29b8033",
+      "title": "[도입가이드] 인프라 관리의 표준, IaC의 본질과 도입 가치",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-iac-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B4%80%EB%A6%AC"
+    },
+    {
+      "id": "ev-6d2c736813e72fc1",
+      "title": "[kt cloud CDN] #2 보안 혁신의 실현: 웹·API·봇을 위한 글로벌 엣지 기반 통합 방어 솔루션",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-cdn-web-api-%EB%B3%B4%EC%95%88-%ED%86%B5%ED%95%A9"
+    },
+    {
+      "id": "ev-e24a5484d00929af",
+      "title": "[트렌드 리포트] 공공 AX가 생각보다 느린 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-trendreport-dr"
+    },
+    {
+      "id": "ev-882472ddc65f796e",
+      "title": "[인사이트] EU AI Act 2026년 발효, 한국 기업의 AI 거버넌스 대응 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-eu-ai-act-%EA%B1%B0%EB%B2%84%EB%84%8C%EC%8A%A4-%EB%8C%80%EC%9D%91"
+    },
+    {
+      "id": "ev-45d0f2654a7318f2",
+      "title": "[인사이트] Cloud 3.0 시대의 하이브리드 전략: 진정한 소버린을 달성하는 ktcloud와 Azure의 만남 #1",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-hybrid-sovereign-azure-%EC%A3%BC%EA%B6%8C-%EB%8B%AC%EC%84%B1"
+    },
+    {
+      "id": "ev-0f353d19155aa2e3",
+      "title": "[기술리포트] 클라우드 네이티브 3편 : 장애 도메인과 격리 설계",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-cloud-native-%EC%9E%A5%EC%95%A0%EA%B2%A9%EB%A6%AC-%EA%B0%80%EC%9A%A9%EC%84%B1%EC%84%A4%EA%B3%84"
+    },
+    {
+      "id": "ev-0ad252dbac93377d",
+      "title": "[기술리포트] 클라우드 네이티브 2편 : 애플리케이션 이식성 강화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-cloud-native-container-%EC%9D%B4%EC%8B%9D%EC%84%B1-%EA%B0%95%ED%99%94"
+    },
+    {
+      "id": "ev-f829e3b5378d01f5",
+      "title": "[기술리포트] 클라우드 네이티브 1편 : 가용성 설계 재조명",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-cloud-native-%EA%B0%80%EC%9A%A9%EC%84%B1-%EC%84%A4%EA%B3%84"
+    },
+    {
+      "id": "ev-e0481c44110bc487",
+      "title": "[kt cloud CDN] #1 보안 혁신의 출발: 글로벌 엣지 기반 올인원 제로 트러스트 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-cdn-zerotrust-%EB%B3%B4%EC%95%88%EC%A0%84%EB%9E%B5-%EA%B5%AC%EC%B6%95"
+    },
+    {
+      "id": "ev-8d3e61f36cb2a444",
+      "title": "[기술리포트] kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-10-ktcloud-backup-dr-%EB%B3%B5%EC%9B%90%EC%A0%84%EB%9E%B5-%EC%84%A4%EA%B3%84"
+    },
+    {
+      "id": "ev-0f0f42daacfcfa76",
+      "title": "케클s피드 8월호｜개발부터 운영까지, 일하는 방식을 재설계하다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/202608-ktcloud-newsletter"
+    },
+    {
+      "id": "ev-19ccd5ae75efd448",
+      "title": "[기술사례] 대규모 Kubernetes 환경의 중단 없는 진화를 위한 선택: kt cloud의 Chkk 기반 클러스터 관리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-kubernetes-cluster-upgrade-management"
+    },
+    {
+      "id": "ev-87a2b9167df1b61e",
+      "title": "[구축사례] 흩어진 운영 데이터를 하나로, kt cloud 운영 데이터 통합 플랫폼 Deck 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-operations-data-integration"
+    },
+    {
+      "id": "ev-c5928b30114851ee",
+      "title": "[기술사례] OVN ACL Flow Sampling 기반 VPC Flow Log 서비스 개발",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ovn-acl-ipfix-logging-architecture"
+    },
+    {
+      "id": "ev-91132f6daf925626",
+      "title": "[구축사례] IPFIX와 Goflow2로 구현한 kt cloud Network 미터링 내재화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ipfix-goflow2-metering-network-internalization"
+    },
+    {
+      "id": "ev-935b3a9f3a582518",
+      "title": "[kt cloud] kt cloud PLATFORM, 공공 클라우드를 위한 차세대 운영 기반",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-cloud-platform"
+    },
+    {
+      "id": "ev-d50e23dbb8871192",
+      "title": "[구축사례] kt cloud PLATFORM OpenStack 검증용 Zuul.CI Gating System 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-openstack-zuul-ci-validation-deployment"
+    },
+    {
+      "id": "ev-d82345b020aed81b",
+      "title": "[AI 인프라] RoCEv2 기반 AI GPU 클러스터 네트워크 설계 고려사항",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-rocev2-gpu-network-design-considerations"
+    },
+    {
+      "id": "ev-7dd0d6db97e12ab9",
+      "title": "[기술사례] Ceph 기반 스토리지 내재화로 상용 스토리지 대체하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ceph-storage-infrastructure-replacement"
+    },
+    {
+      "id": "ev-af27fbaa99e3186f",
+      "title": "케클s피드 6월호｜AI 시대, 인프라 운영 역량이 더 중요해진 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/%EC%BC%80%ED%81%B4s%ED%94%BC%EB%93%9C-6%EC%9B%94%ED%98%B8%EF%BD%9CAI-%EC%8B%9C%EB%8C%80-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%9A%B4%EC%98%81-%EC%97%AD%EB%9F%89%EC%9D%B4-%EB%8D%94-%EC%A4%91%EC%9A%94%ED%95%B4%EC%A7%84-%EC%9D%B4%EC%9C%A0"
+    },
+    {
+      "id": "ev-025b2f4c1ab47be1",
+      "title": "[케클러 인터뷰 시리즈] #3 개발자가 본질에 집중하도록: kt cloud 플랫폼 엔지니어링 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81"
+    },
+    {
+      "id": "ev-4b25bddbca292c23",
+      "title": "[운영가이드] Kubernetes 기반 Fault-Tolerant GPU 클러스터 유지 관리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-kubernetes-gpu-cluster-%EC%9E%A5%EC%95%A0-%EA%B4%80%EB%A6%AC"
+    },
+    {
+      "id": "ev-5a4313b2a1464bdd",
+      "title": "[도입전략] Git 시크릿 관리와 Vault 도입으로 보안 강화하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-git-vault-secrets-%EB%B3%B4%EC%95%88-%EA%B0%95%ED%99%94"
+    },
+    {
+      "id": "ev-4960fffadcbde254",
+      "title": "[기술 분석] kubernetes Ingress API의 중단. 그 뒤를 잇는 Gateway API 파헤치기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-kubernetes-ingress-gateway-%EC%A0%84%ED%99%98-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-b186834dad2e9369",
+      "title": "[케클러 인터뷰 시리즈] #1 kt cloud PLATFORM 재설계 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-platform-redesign-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%9E%AC%EC%84%A4%EA%B3%84"
+    },
+    {
+      "id": "ev-8089fd9e32cfc71c",
+      "title": "[트러블슈팅] Kubernetes StatefulSet 스토리지 확장: Non-cascade 전략으로 무중단 Immutable 제약 극복",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-kubernetes-statefulset-storage-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-%ED%99%95%EC%9E%A5"
+    },
+    {
+      "id": "ev-138580d0d0c4efd7",
+      "title": "[아키텍처] kt cloud PLATFORM 보안 거버넌스의 수립: Vault 도입과 효율적인 시크릿 전달 전략 (ESO & CSI)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-vault-eso-csi-%EB%B3%B4%EC%95%88-%EB%8F%84%EC%9E%85"
+    },
+    {
+      "id": "ev-cfeaad6ef9b3d64d",
+      "title": "[비교분석] Calico vs Cilium : kubernetes에서 eBPF를 대하는 두 CNI 거인",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-calico-cilium-ebpf-%EB%B9%84%EA%B5%90-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-7a6c66b1001306de",
+      "title": "[기술리포트] 클라우드 네이티브 4편 : 상태 관리와 데이터 일관성",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-cloud-native-state-%EC%95%88%EC%A0%95%EC%84%B1-%ED%99%95%EB%B3%B4"
+    },
+    {
+      "id": "ev-6ad6afb00ba0c517",
+      "title": "케클s피드 1월호｜AI는 이미 도입됐습니다. 관건은 운영입니다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/202601-ktcloud-newsletter"
+    },
+    {
+      "id": "ev-8d86d7134b6dc2ff",
+      "title": "[튜토리얼] kt cloud가 자원을 최적화하는 방법: 컨테이너 리소스 동적할당 구현기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-container-resource-dynamic-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%B5%9C%EC%A0%81%ED%99%94"
+    },
+    {
+      "id": "ev-cbc7a5f1a762f0f8",
+      "title": "[실전가이드] OpenStack Helm 배포를 GitOps로 전환: FluxCD+Argo CD 아키텍처 설계와 운영 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-openstack-helm-gitops-%EB%B0%B0%ED%8F%AC-%EC%A0%84%ED%99%98"
+    },
+    {
+      "id": "ev-10d9e05e61c92240",
+      "title": "[kt cloud] OpenStack과 Kubernetes의 통합, 그리고 NEXT 플랫폼의 탄생",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-openstack-kubernetes-next-%ED%94%8C%EB%9E%AB%ED%8F%BC"
+    },
+    {
+      "id": "ev-5cf5c7f0cde0eaa6",
+      "title": "[세션 리포트] OpenInfra Summit Europe 2025:kt cloud의 OpenStack-Kubernetes 클라우드 네이티브 CSP 구축 사례",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-openstack-kubernetes-%ED%96%89%EC%82%AC-%ED%9B%84%EA%B8%B0"
+    },
+    {
+      "id": "ev-8eef0e22f92b4af6",
+      "title": "[가이드] kt cloud에서 사용하는 Umbrella Helm Chart 설계 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-umbrella-helm-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C"
+    },
+    {
+      "id": "ev-19fc84e670de1246",
+      "title": "[분석] 무인 데이터센터의 마지막 열쇠, 냉동기 자동재기동(Auto-Restart)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-chiller-datacenter-cooling-recovery"
+    },
+    {
+      "id": "ev-a05cf6c907ef25ce",
+      "title": "케클s피드 7월호｜AI 데이터센터의 새로운 기준을 말하다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/202607-ktcloud-newsletter"
+    },
+    {
+      "id": "ev-91697590a418d44d",
+      "title": "[케클러 인터뷰 시리즈] #4 전국에 1GW 규모 AI 데이터센터를 준비하는 kt cloud의 방식",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-aidc-strategy"
+    },
+    {
+      "id": "ev-66f5ff9ce743187a",
+      "title": "[기술분석] 데이터센터 냉각수 효율(WUE) 개선: 전기산화 기반 하이브리드 수처리 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-datacenter-cooling-wue-water-efficiency"
+    },
+    {
+      "id": "ev-c840413105cba3fa",
+      "title": "[AI인프라] 네오클라우드 GPUaaS와 고밀도 AIDC의 공학적 결합",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-neocloud-gpuaas-aidc-infrastructure"
+    },
+    {
+      "id": "ev-cf9ff9c46cede023",
+      "title": "[운영가이드] kt cloud 데이터센터 냉동기 원리와 냉각 효율 최적화 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-datacenter-chiller-cooling-efficiency-optimization"
+    },
+    {
+      "id": "ev-bd01e40f787ac2aa",
+      "title": "[기술분석] AI 데이터센터에서 WUE가 중요해지는 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ai-datacenter-wue-water-efficiency"
+    },
+    {
+      "id": "ev-ba38573cf49b11e3",
+      "title": "[기술분석] AI 데이터센터 고조파 원인과 전력 품질 대책",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-ai-datacenter-harmonics-quality-mitigation"
+    },
+    {
+      "id": "ev-77f1c0ed02c8177b",
+      "title": "[트렌드 리포트] 2026 상반기 트렌드 결산: AI 활용부터 인프라 전환까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-trendreport"
+    },
+    {
+      "id": "ev-9ec92b77e204fed1",
+      "title": "[AI인프라] AI 시대의 보이지 않는 혈관, 데이터센터 전력 케이블 이해하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-ai-datacenter-cable-%EC%A0%84%EB%A0%A5-%EC%9D%B4%ED%95%B4"
+    },
+    {
+      "id": "ev-ce08b48872302d69",
+      "title": "[AI인프라] AI 데이터센터(AIDC)는 무엇이 다른가: GPU 전력과 운영 전환",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-ai-datacenter-gpu-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%A0%84%ED%99%98"
+    },
+    {
+      "id": "ev-a6149b9b9c29c496",
+      "title": "[운영가이드] kt cloud AIDC UPS 전원설비 단락사고 특성과 보호장치",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-aidc-ups-shortcircuit-%EC%A0%84%EC%9B%90%EC%84%A4%EB%B9%84-%EB%B3%B4%ED%98%B8"
+    },
+    {
+      "id": "ev-2e01715c3bf6ada1",
+      "title": "[인사이트] 정전 0.1초의 싸움",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-datacenter-emergency-generator-%EC%A0%95%EC%A0%84-%EB%8C%80%EC%9D%91"
+    },
+    {
+      "id": "ev-90b796eb9870baaf",
+      "title": "[기술동향] 차단기는 멀쩡한데 전원이 꺼졌다? – 데이터센터 순시 전압 강하(Voltage Sag) 원인과 대응방안",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-voltage-sag-datacenter-%EC%A0%84%EC%9B%90-%EB%8C%80%EC%9D%91"
+    },
+    {
+      "id": "ev-07c337c6712bdda1",
+      "title": "[기술동향] 2026 피지컬 AI 확산과 AI 데이터센터(AIDC) 인프라 전망",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-physical-ai-datacenter-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%A0%84%EB%A7%9D"
+    },
+    {
+      "id": "ev-27bf3f806ae404f4",
+      "title": "[인사이트] AI 인프라의 숨겨진 뇌관, 무효전력과 전압 안정성",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-ai-infrastructure-power-%EC%95%88%EC%A0%95%EC%84%B1-%EA%B4%80%EB%A6%AC"
+    },
+    {
+      "id": "ev-088824c40ffe0288",
+      "title": "[트렌드분석] Floating Data Center(FDC) 완전 분석: 해양 데이터센터의 기술 구조와 인프라 가능성",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-floating-datacenter-fdc-%ED%95%B4%EC%96%91-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-f92175b18b89ec7a",
+      "title": "[인사이트] AI 서버 전력 한계 극복: kt cloud가 주목하는 800V DC 데이터센터",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-ai-server-dc-%EC%A0%84%EB%A0%A5-%EA%B7%B9%EB%B3%B5"
+    },
+    {
+      "id": "ev-99fb525354ad202b",
+      "title": "[트렌드분석] 글로벌 데이터센터의 전력 문제와 AI 인프라 – Megawatt 시대의 도전과제",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-ai-datacenter-power-%EC%A0%84%EB%A0%A5-%EC%9D%B8%ED%94%84%EB%9D%BC"
+    },
+    {
+      "id": "ev-f023345120d427e0",
+      "title": "[인사이트] kt cloud의 꺼지지 않는 심장: 데이터센터 비상발전기 시스템의 모든 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-02-ktcloud-datacenter-emergency-%EB%B9%84%EC%83%81%EB%B0%9C%EC%A0%84%EA%B8%B0-%EC%95%88%EC%A0%95%EC%84%B1"
+    },
+    {
+      "id": "ev-46613e64497316b7",
+      "title": "[트렌드분석] 데이터센터 자산 전쟁 : 투자 자본이 몰리는 AI 인프라의 현재와 미래",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-ai-datacenter-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%88%AC%EC%9E%90"
+    },
+    {
+      "id": "ev-e62cb2083cb0923e",
+      "title": "[kt cloud DC Series] #4 동남아 데이터센터 격전지, Southeast Asia 시장 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-dc-southeast-asia-%EC%8B%9C%EC%9E%A5-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-a743241c89914a1c",
+      "title": "[트렌드 리포트] AI 인프라 전환 가이드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-trendreport"
+    },
+    {
+      "id": "ev-bff75a61c743bb00",
+      "title": "[인사이트] 데이터센터 전력품질 관리의 중요성 – 7가지 위협 유형과 ITIC 곡선 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-datacenter-powergrid-itic-%EC%A0%84%EB%A0%A5-%EA%B4%80%EB%A6%AC"
+    },
+    {
+      "id": "ev-7e9cbeebc989715b",
+      "title": "[kt cloud DC Series] #3 글로벌 데이터센터 격전지, Europe 데이터센터 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-datacenter-%EC%9C%A0%EB%9F%BD%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-068fde7df703e75e",
+      "title": "케클s피드 12월호｜기술의 변화, 실행으로 이어지다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/202512-ktcloud-newsletter"
+    },
+    {
+      "id": "ev-816b2bf7809e37c6",
+      "title": "[웨비나 후기] AI 데이터센터, 이론을 넘어 실증으로 검증하다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-webinar-review"
+    },
+    {
+      "id": "ev-5a19b89371676e1a",
+      "title": "[kt cloud DC Series] #2 아시아 클라우드 허브, Tokyo 데이터센터 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-datacenter-tokyo-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-5c79c2f7f79e85ec",
+      "title": "[kt cloud 웨비나] 국내 유일, AI 시대의 데이터센터를 실증하다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-webinar"
+    },
+    {
+      "id": "ev-99e876d1b1ed98e9",
+      "title": "[심층분석] 액침냉각 기술의 현재와 미래: AI 데이터센터 냉각 트렌드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-liquid-cooling-datacenter-%EB%83%89%EA%B0%81%EA%B8%B0%EC%88%A0-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-6b62846b7b54c65a",
+      "title": "[News Digest] kt cloud, 국내 최초 리퀴드 쿨링 상용화한",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-liquidcooling-ai-%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EA%B0%80%EC%82%B0"
+    },
+    {
+      "id": "ev-4100281dcc7410d4",
+      "title": "[기술리포트] 배터리의 구조부터 화재 위험까지: 데이터센터 UPS 배터리의 모든 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-10-datacenter-ups-battery-%EB%B0%B0%ED%84%B0%EB%A6%AC%EC%95%88%EC%A0%84-%EB%A6%AC%ED%8F%AC%ED%8A%B8"
+    },
+    {
+      "id": "ev-8749e98b95bb45a4",
+      "title": "[AI활용] Claude 실무편 - kt cloud VM에서 PR 리뷰 자동화하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-claude-pr-review-automation"
+    },
+    {
+      "id": "ev-f984811c3e0359c6",
+      "title": "[AI활용] Claude 실무편 - Technical Writer Skill 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-claude-ai-skill-writer-creation"
+    },
+    {
+      "id": "ev-108294394ed0362d",
+      "title": "[기술동향] LLM 추론 최적화 핵심 기술: 양자화, KV 캐시, 추론 칩",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-llm-inference-quantization-optimization-technology"
+    },
+    {
+      "id": "ev-b35ee42112a9b9fa",
+      "title": "[AI활용] AI가 코딩하고, kt cloud AI NEXUS로 AI 서비스를 배포한다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-08-ktcloud-ai-nexus-firebase-service-deployment"
+    },
+    {
+      "id": "ev-64adfbf9d964449c",
+      "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #5 : 검색 고도화(Retrieval Optimization)와 리랭킹(Re-ranking) 기술",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-ai-rag-reranking-%EA%B2%80%EC%83%89-%EA%B3%A0%EB%8F%84%ED%99%94"
+    },
+    {
+      "id": "ev-87377dbd4021c62b",
+      "title": "[인사이트] 프롬프트·컨텍스트 엔지니어링 다음은 하네스 엔지니어링: AI 에이전트 환경 설계",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-06-ktcloud-prompt-context-agent-%ED%99%98%EA%B2%BD-%EC%84%A4%EA%B3%84"
+    },
+    {
+      "id": "ev-95b3d5cad6fe6b01",
+      "title": "[리뷰] 책상 위의 데이터센터, Dell Pro Max GB10 AI 워크스테이션 실사용기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-05-ktcloud-dell-ai-workstation-%EA%B0%9C%EB%B0%9C-%EA%B2%80%EC%A6%9D"
+    },
+    {
+      "id": "ev-581f0f8ee6ef6aad",
+      "title": "[AI활용] kt cloud AI Foundry로 AI 서비스 구축 흐름 한 번에 살펴보기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-ai-foundry-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B5%AC%EC%B6%95"
+    },
+    {
+      "id": "ev-7907274137b1db49",
+      "title": "[인사이트] AI는 버블인가?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-ai-infra-capex-%ED%88%AC%EC%9E%90%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-fa472722ec78c80d",
+      "title": "케클s피드 4월호｜AI, 더 빠르고 더 효율적인 방식으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/%EC%BC%80%ED%81%B4s%ED%94%BC%EB%93%9C-4%EC%9B%94%ED%98%B8%EF%BD%9CAI-%EB%8D%94-%EB%B9%A0%EB%A5%B4%EA%B3%A0-%EB%8D%94-%ED%9A%A8%EC%9C%A8%EC%A0%81%EC%9D%B8-%EB%B0%A9%EC%8B%9D%EC%9C%BC%EB%A1%9C"
+    },
+    {
+      "id": "ev-b8ba4e766f711aef",
+      "title": "[비교분석] FastAPI는 충분히 빠르지 않다? Robyn과의 성능 차이 직접 비교",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-fastapi-robyn-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90"
+    },
+    {
+      "id": "ev-2b7e3ef87391c43e",
+      "title": "[활용가이드] kt cloud AI RAG(검색 증강 생성) 활용법 – 컨텍스트 최적화로 성능 높이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-04-ktcloud-ai-rag-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94"
+    },
+    {
+      "id": "ev-a5ad4d6b61ee20d1",
+      "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #4 : 임베딩(Embedding)과 벡터 인덱싱 기술",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-03-ktcloud-rag-embedding-vectorindex-%EA%B2%80%EC%83%89-%EC%83%89%EC%9D%B8"
+    },
+    {
+      "id": "ev-1966041b2446f656",
+      "title": "[공모전 후기] Dev Agent, kt cloud의 업무 방식을 혁신하다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/%EA%B3%B5%EB%AA%A8%EC%A0%84-%ED%9B%84%EA%B8%B0-Dev-Agent-kt-cloud%EC%9D%98-%EC%97%85%EB%AC%B4-%EB%B0%A9%EC%8B%9D%EC%9D%84-%ED%98%81%EC%8B%A0%ED%95%98%EB%8B%A4"
+    },
+    {
+      "id": "ev-5a0bff44ec8542f5",
+      "title": "[분석] 2025 AI 트렌드 결산 #5: Frontier AI와 거버넌스, 인류가 마주한 새로운 과제",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-frontierai-agi-governance-%EA%B8%B0%EC%88%A0%EC%A0%84%EB%A7%9D-%EA%B1%B0%EB%B2%84%EB%84%8C%EC%8A%A4%EA%B3%BC%EC%A0%9C"
+    },
+    {
+      "id": "ev-fe64292a07f61962",
+      "title": "[트렌드 리포트] kt cloud 2025 하반기 결산 리포트",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-trendreport"
+    },
+    {
+      "id": "ev-41b1dd698b4629b1",
+      "title": "[분석] 2025 AI 트렌드 결산 #2: AI 소비자화(Consumerization)가 바꾼 산업 표준",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-12-ai-trend-%EC%86%8C%EB%B9%84%EC%9E%90%ED%99%94-%EB%B6%84%EC%84%9D"
+    },
+    {
+      "id": "ev-f68f034e48d56c68",
+      "title": "[트렌드 리포트] 산업별 AI 활용 인사이트와 AX 구현 전략 로드맵",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-trendreport-ax"
+    },
+    {
+      "id": "ev-26ce9a97e0b684f8",
+      "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #3 : 청킹(Chunking) 전략과 최적화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-rag-ai-%EC%B2%AD%ED%82%B9%EC%A0%84%EB%9E%B5-%EC%B5%9C%EC%A0%81%ED%99%94"
+    },
+    {
+      "id": "ev-9b20e6d4c1054585",
+      "title": "[후기] Opensource Summit 2025에서 AI Foundry를 만나다: kt cloud 미니 챗봇 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-ai-chatbot-%EC%B1%97%EB%B4%87%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95"
+    },
+    {
+      "id": "ev-f12ee3d76c8015ae",
+      "title": "[인사이트] 2025 글로벌 AI 경쟁 시대, 국내 클라우드 기업이 해결해야 할 5대 기술 과제",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-11-cloud-ai-%EA%B8%B0%EC%88%A0%EA%B3%BC%EC%A0%9C-%EA%B2%BD%EC%9F%81%EC%8B%9C%EB%8C%80"
+    },
+    {
+      "id": "ev-0910765c6867fff6",
+      "title": "[AI 트렌드] AI는 어디에 쓰이고 있나?(농업편) #1 : 디지털 육종부터 스펙트럴 이미징까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-10-ai-agriculture-%EB%86%8D%EC%97%85%EA%B8%B0%EC%88%A0-%EC%A0%81%EC%9A%A9"
+    },
+    {
+      "id": "ev-ecbed11408abfd8b",
+      "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #2 : 데이터 파싱과 전처리 최적화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-09-ktcloud-ai-rag-parsing-%EC%A0%84%EC%B2%98%EB%A6%AC-%EC%B5%9C%EC%A0%81%ED%99%94"
+    },
+    {
+      "id": "ev-1fbe75cda20535b9",
+      "title": "[분석] NVIDIA H200으로 업그레이드된 kt cloud AI Train: 더 빠른 추론, 더 효율적인 학습 성능 실측",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2025-09-ktcloud-aitrain-nvidia-ai%EC%84%B1%EB%8A%A5-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C"
+    },
+    {
+      "id": "ev-b5413cd82aee4af6",
+      "title": "[트렌드 리포트] \"DR은 필요하지만...\" 진짜 고민은 따로 있었다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-07-ktcloud-trendreport-1"
+    },
+    {
+      "id": "ev-93baf2f6f12eeaae",
+      "title": "케클s피드 3월호｜AI 시대, 인프라를 다시 생각하다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/202603-ktcloud-newsletter"
+    },
+    {
+      "id": "ev-4de8370a5453da70",
+      "title": "케클s피드 2월호｜AI 시대, 실행력이 경쟁력입니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/202602-ktcloud-newsletter"
+    }
+  ]
+}

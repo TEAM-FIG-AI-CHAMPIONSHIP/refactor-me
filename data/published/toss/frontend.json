@@ -1,0 +1,452 @@
+{
+  "company": {
+    "slug": "toss",
+    "name": "비바리퍼블리카 / 토스"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-toss-01",
+      "label": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+      "counts": {
+        "blog": 9
+      },
+      "evidenceIds": [
+        "ev-00b4548e8f723aa7",
+        "ev-8f0e2a8c9d3961b3",
+        "ev-fd707c368cc0b2c5",
+        "ev-cce16e5ecc4b8ef6",
+        "ev-27d3cf393fb5a906",
+        "ev-b5b6b1b14b30f290",
+        "ev-7a99d5a5091dbd3c",
+        "ev-2eefd5404923cb92",
+        "ev-5053c01c02c93589"
+      ]
+    },
+    {
+      "id": "dom-toss-02",
+      "label": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+      "counts": {
+        "blog": 7
+      },
+      "evidenceIds": [
+        "ev-9db17695449b06eb",
+        "ev-00c2b0feec2d6779",
+        "ev-d460341a4776cb17",
+        "ev-8a6d5671cabfd996",
+        "ev-a0eed95393dff642",
+        "ev-0102ab769ff70586",
+        "ev-3755653e9731090b"
+      ]
+    },
+    {
+      "id": "dom-toss-03",
+      "label": "보안·테스트 자동화와 데이터 기반 실험",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-1449ddf55324197a",
+        "ev-0edd0241285f160c",
+        "ev-5215549ca0263048",
+        "ev-e33748d0bd6b0959"
+      ]
+    },
+    {
+      "id": "dom-toss-04",
+      "label": "인프라 운영과 대규모 설정 관리",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-1d92735c96b930d1",
+        "ev-3c5a5ca9fa00f33e",
+        "ev-e8a7120bfd539e4f",
+        "ev-9a9e070286376a5d"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "브라우저에서 전체 데이터를 다루는 광고 대시보드 만들기",
+        "body": "필터를 조작할 때마다 서버를 호출하던 대시보드 대신, 데이터를 진입 시 전량 받아 브라우저에서 필터링·정렬·검색·페이지네이션을 처리하는 클라이언트 사이드 데이터 계층을 직접 만들어보세요. 대용량 연산은 Web Worker로 분리해 메인 스레드 블로킹을 없앱니다.",
+        "steps": [
+          "캠페인·소재 같은 계층형 데이터를 진입 시 한 번에 받아오는 API 연동을 구현한다",
+          "필터링·정렬·검색·페이지네이션 로직을 클라이언트 사이드에서 처리하도록 구현한다",
+          "10만 건 규모 데이터 연산을 Web Worker로 분리해 메인 스레드 블로킹 여부를 비교한다",
+          "서버 호출 방식과 클라이언트 처리 방식의 필터 반응 속도를 측정해 비교한다"
+        ],
+        "domainId": "dom-toss-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-00c2b0feec2d6779"
+        ]
+      },
+      {
+        "id": "sg-ai-ui",
+        "title": "AI 기반 세금환급 UI 테스트 자동화 파이프라인",
+        "body": "수십 개 UI 시나리오를 손으로 작성·유지하던 비용을 줄이기 위해, AI가 테스트 코드·유틸을 생성하고 실행 결과·로그·스크린샷을 메신저로 회수해 재분석·재실행하는 피드백 루프를 직접 구축해보세요.",
+        "steps": [
+          "간단한 UI 시나리오 설명을 입력하면 AI가 테스트 코드를 생성하는 파이프라인을 만든다",
+          "테스트 실행 결과·로그·스크린샷을 수집해 메신저 웹훅으로 전송하는 기능을 구현한다",
+          "실패 케이스를 다시 AI에 전달해 원인 분석과 수정 코드를 받는 재분석 단계를 만든다",
+          "수정된 코드로 자동 재실행까지 이어지는 전체 루프를 완성한다"
+        ],
+        "domainId": "dom-toss-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-0edd0241285f160c"
+        ]
+      },
+      {
+        "id": "sg-functional-page-object-model-e2e",
+        "title": "Functional Page Object Model 기반 E2E 테스트 프레임워크",
+        "body": "화면 요소와 공통 동작을 함수형으로 재사용하는 Functional Page Object Model을 Playwright로 직접 설계하고, Worker Threads로 테스트를 병렬 실행하며 HTML·비디오·스크린샷 리포팅까지 갖춘 E2E 자동화 시스템을 만들어보세요.",
+        "steps": [
+          "화면 요소 접근과 공통 동작을 함수로 분리한 Functional POM 구조를 설계한다",
+          "Playwright로 여러 회귀 시나리오를 Functional POM 기반으로 작성한다",
+          "Worker Threads로 테스트를 병렬 실행하도록 구성한다",
+          "HTML·비디오·스크린샷 리포트를 생성하고 Slack으로 결과를 전송하는 기능을 붙인다"
+        ],
+        "domainId": "dom-toss-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-e33748d0bd6b0959"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "제로트러스트 지속 검증 상태를 보여주는 보안 관제 대시보드",
+        "body": "SSL/TLS 복호화, 런타임 보안, ZTNA·EDR 지속 검증 같은 여러 보안 계층의 탐지 이벤트를 한 화면에서 볼 수 있는 관제 대시보드를 만들어보세요. Defense in Depth 구조를 시각화해 어느 계층에서 무엇이 걸렸는지 보여줍니다.",
+        "steps": [
+          "SSL/TLS 복호화, 런타임 보안, ZTNA 지속 검증 각 계층의 가상 탐지 이벤트 데이터를 생성한다",
+          "계층별 탐지 이벤트를 하나의 타임라인 뷰로 통합해 보여주는 화면을 만든다",
+          "제로트러스트 지속 검증 상태(신뢰 점수 등)를 실시간으로 갱신하는 위젯을 구현한다",
+          "특정 계층만 필터링해 볼 수 있는 필터 UI를 추가한다"
+        ],
+        "domainId": "dom-toss-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-1449ddf55324197a"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "title": "멀티테넌트 쿼리 격리 상태를 보여주는 운영 콘솔 프론트엔드",
+        "body": "공유 DB 클러스터에서 배치·대시보드·서비스 쿼리 간 자원 간섭을 관리하는 Resource Group 설정을 눈으로 확인하고 조정할 수 있는 운영 콘솔을 만들어보세요. 그룹별 cpu_weight·mem_limit·동시성 제한 값을 한눈에 보여줍니다.",
+        "steps": [
+          "그룹별 cpu_weight·mem_limit·concurrency_limit 설정값을 조회하는 API와 연동한다",
+          "그룹별 현재 자원 사용량과 제한값을 나란히 보여주는 대시보드 화면을 만든다",
+          "설정값을 폼으로 수정하고 미리보기로 확인할 수 있는 UI를 추가한다",
+          "특정 그룹이 제한에 가까워지면 경고를 표시하는 알림 위젯을 구현한다"
+        ],
+        "domainId": "dom-toss-04",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-3c5a5ca9fa00f33e"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion-4",
+        "from": "기기 화면을 정적 스크린샷으로만 확인해봤다면",
+        "to": "scrcpy 방식 실시간 미러링+조작이 가능한 웹 기반 디바이스 제어 콘솔 만들기",
+        "body": "테스트 기기 화면을 정적 스크린샷으로만 보던 방식에서 나아가, ADB/XCTest 위에 얇은 자체 드라이버를 얹고 scrcpy 인코딩 방식을 참고해 실시간 미러링과 조작을 동시에 지원하는 웹 콘솔을 만들어보세요.",
+        "steps": [
+          "ADB 명령으로 기기 스크린샷을 주기적으로 받아오는 정적 버전을 먼저 만든다",
+          "scrcpy 인코딩 방식을 참고해 화면을 실시간 스트리밍하는 구조로 바꾼다",
+          "웹 화면에서 클릭·입력을 보내면 기기에 즉시 반영되는 조작 기능을 붙인다",
+          "정적 스크린샷 방식과 실시간 미러링 방식의 체감 지연을 비교한다"
+        ],
+        "domainId": "dom-toss-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-8a6d5671cabfd996"
+        ]
+      },
+      {
+        "id": "sg-api",
+        "from": "사내 API를 사람이 문서 읽고 하나씩 수동으로 호출해봤다면",
+        "to": "MCP Tool·Prompt로 노출해 에이전트가 자동 호출하는 콘솔 프론트엔드 만들기",
+        "body": "사내 OpenAPI를 사람이 문서를 읽고 수동으로 연동하던 방식에서 나아가, API 스펙을 MCP Tool과 Prompt로 노출해 에이전트가 자동으로 호출하고 그 과정을 실시간으로 보여주는 콘솔 프론트엔드를 만들어보세요.",
+        "steps": [
+          "OpenAPI 문서를 사람이 읽고 수동으로 여러 API를 순서대로 호출하는 흐름을 먼저 재현한다",
+          "API 스펙을 MCP Tool·Prompt 스키마로 변환하는 서버와 연동한다",
+          "에이전트가 호출한 MCP Tool 목록과 결과를 실시간으로 보여주는 콘솔 화면을 만든다",
+          "수동 호출 방식과 에이전트 자동 호출 방식의 소요 시간을 비교한다"
+        ],
+        "domainId": "dom-toss-02",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-3755653e9731090b"
+        ]
+      },
+      {
+        "id": "sg-playwright",
+        "from": "Playwright로 단순 시나리오 스크립트만 짜봤다면",
+        "to": "Functional POM + Worker Threads 병렬 실행 구조로 확장해보기",
+        "body": "단순 스크립트 형태로 Playwright 테스트를 작성해봤다면, 화면 요소·동작을 함수형으로 재사용하는 Functional POM으로 리팩터링하고 Worker Threads 병렬 실행을 붙여 전체 실행 시간이 어떻게 줄어드는지 실측해보세요.",
+        "steps": [
+          "단순 스크립트 형태로 시나리오별 Playwright 테스트를 각각 작성한다",
+          "공통 화면 요소·동작을 함수로 추출해 Functional POM 구조로 리팩터링한다",
+          "Worker Threads로 테스트를 병렬 실행하도록 구성을 바꾼다",
+          "리팩터링 전후의 전체 실행 시간과 코드 중복량을 비교한다"
+        ],
+        "domainId": "dom-toss-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e33748d0bd6b0959"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "from": "테스트 실패 시 사람이 로그를 보고 직접 재실행해봤다면",
+        "to": "AI가 테스트 코드·유틸을 생성하고 재분석·재실행까지 자동화한 루프로 바꿔보기",
+        "body": "테스트가 실패하면 사람이 로그를 읽고 직접 원인을 찾아 재실행하던 흐름을 먼저 만들어보고, AI가 테스트 코드와 유틸을 생성하고 실행 결과를 메신저로 회수해 재분석·수정·재실행까지 자동화하는 흐름으로 바꿔보세요.",
+        "steps": [
+          "사람이 실패 로그를 읽고 직접 원인을 찾아 재실행하는 수동 흐름을 먼저 구현한다",
+          "AI가 테스트 코드와 유틸을 생성하는 단계를 추가한다",
+          "실행 결과·로그·스크린샷을 메신저로 회수하는 연동을 붙인다",
+          "회수된 실패 정보를 다시 AI에 전달해 수정·재실행까지 자동화한다"
+        ],
+        "domainId": "dom-toss-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0edd0241285f160c"
+        ]
+      },
+      {
+        "id": "sg-suggestion-6",
+        "from": "경계 방화벽 하나만 두고 안심했다면",
+        "to": "SSL/TLS 복호화·런타임 보안·ZTNA 지속 검증까지 갖춘 Defense in Depth로 확장해보기",
+        "body": "경계 방화벽 하나만으로 방어하던 환경을 먼저 만들어 한계를 확인하고, SSL/TLS 복호화와 런타임 보안, ZTNA·EDR 기반 지속 검증을 단계적으로 추가해 Defense in Depth 구조로 확장해보세요.",
+        "steps": [
+          "경계 방화벽 하나만 있는 초기 환경을 구성하고 한계를 확인한다",
+          "SSL/TLS 복호화 계층을 추가해 암호화 트래픽 안의 패턴을 분석해본다",
+          "런타임 보안 탐지 룰을 추가한다",
+          "ZTNA·EDR 기반 지속 검증 단계를 더해 이전·이후 탐지 범위를 비교한다"
+        ],
+        "domainId": "dom-toss-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-1449ddf55324197a"
+        ]
+      },
+      {
+        "id": "sg-suggestion-7",
+        "from": "정적 인프라 뒤에서 자격증명이 어떻게 발급되는지 몰랐다면",
+        "to": "AWS Roles Anywhere 기반 자격증명 발급 흐름을 시각화하는 운영 콘솔 만들기",
+        "body": "서버별 정적 라우팅과 수작업 자격증명 관리를 하던 인프라에서 나아가, AWS Roles Anywhere로 장기 Access Key 없이 임시 자격증명을 발급받는 흐름을 프론트엔드에서 단계별로 시각화하는 콘솔을 만들어보세요.",
+        "steps": [
+          "장기 Access Key를 직접 입력해 자원에 접근하는 기존 방식을 재현해 위험성을 확인한다",
+          "AWS Roles Anywhere 임시 자격증명 발급 API와 연동한다",
+          "발급 단계(요청-검증-임시 자격증명 발급-만료)를 단계별로 보여주는 화면을 만든다",
+          "만료 임박한 자격증명을 경고하는 UI를 추가한다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e8a7120bfd539e4f"
+        ]
+      },
+      {
+        "id": "sg-suggestion-8",
+        "from": "설정 파일을 텍스트 에디터로만 관리해봤다면",
+        "to": "계층별 오버레이 설정을 미리보기·검증해주는 관리 콘솔 프론트엔드 만들기",
+        "body": "수천 대 서버의 복제 YAML을 텍스트 에디터로만 관리하던 방식에서 나아가, global·cluster·app-group·phase·app 계층을 순서대로 병합하는 오버레이 설정을 미리보기하고 검증해주는 웹 콘솔을 만들어보세요.",
+        "steps": [
+          "여러 서버의 설정 파일을 텍스트로만 나열해서 관리하는 기존 방식을 재현해 편차를 확인한다",
+          "계층별(global·cluster·app-group·phase·app) 설정을 입력받아 병합 결과를 미리보기하는 화면을 만든다",
+          "병합된 최종 설정에서 필수 값이 빠졌는지 검증하는 로직을 붙인다",
+          "변경된 설정이 몇 개 서버에 영향을 주는지 미리 계산해 보여준다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-9a9e070286376a5d"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-00b4548e8f723aa7",
+      "title": "AI가 만든 코드가 어드민이 되기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/52885"
+    },
+    {
+      "id": "ev-8f0e2a8c9d3961b3",
+      "title": "AI에게 투자정보를 말하게 하기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tech_talk_talk_1"
+    },
+    {
+      "id": "ev-fd707c368cc0b2c5",
+      "title": "LLM은 똑똑한데, 왜 우리 회사 일은 모를까",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/llm_context_topic"
+    },
+    {
+      "id": "ev-cce16e5ecc4b8ef6",
+      "title": "es-toolkit: How a Small Internal Library Became a Global Project",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/50693"
+    },
+    {
+      "id": "ev-27d3cf393fb5a906",
+      "title": "양자컴퓨터 시대에 대비한 양자내성암호 적용, 왜 10년 먼저 서비스에 적용했을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/post-quantum-cryptography"
+    },
+    {
+      "id": "ev-b5b6b1b14b30f290",
+      "title": "Software 3.0 시대, Harness를 통한 조직 생산성 저점 높이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/harness-for-team-productivity"
+    },
+    {
+      "id": "ev-7a99d5a5091dbd3c",
+      "title": "달리는 기차 바퀴 칠하기: 7년만의 컬러 시스템 업데이트",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/tds-color-system-update"
+    },
+    {
+      "id": "ev-2eefd5404923cb92",
+      "title": "가맹점은 변함없이, 결제창 시스템 전면 재작성하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-2"
+    },
+    {
+      "id": "ev-5053c01c02c93589",
+      "title": "20년 레거시를 넘어 미래를 준비하는 시스템 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-1"
+    },
+    {
+      "id": "ev-9db17695449b06eb",
+      "title": "2. Beyond Our Expertise",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/technical-writing-2-eng"
+    },
+    {
+      "id": "ev-00c2b0feec2d6779",
+      "title": "전체 데이터를 브라우저에 두는 광고 대시보드 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/ads_dashboard_fe"
+    },
+    {
+      "id": "ev-d460341a4776cb17",
+      "title": "토스는 어떻게 광고 속에 게임을 넣었을까",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/games-in-ads"
+    },
+    {
+      "id": "ev-8a6d5671cabfd996",
+      "title": "토스의 디바이스 팜 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/device-farm-nebula"
+    },
+    {
+      "id": "ev-a0eed95393dff642",
+      "title": "쓰기 쉬운 Toss Front SDK",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/toss-front-sdk"
+    },
+    {
+      "id": "ev-0102ab769ff70586",
+      "title": "100년 가는 프론트엔드 코드, SDK",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-3"
+    },
+    {
+      "id": "ev-3755653e9731090b",
+      "title": "API 연동 자동화를 위한 여정: 토스는 왜 사내 MCP 서버를 개발하였는가? with Spring-AI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/internal-mcp-server"
+    },
+    {
+      "id": "ev-1449ddf55324197a",
+      "title": "경계 보안부터 제로트러스트 보안까지, 고도화 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-10"
+    },
+    {
+      "id": "ev-0edd0241285f160c",
+      "title": "세금 환급 자동화 : AI-driven UI 테스트 자동화 일지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/ai-driven-ui-test-automation"
+    },
+    {
+      "id": "ev-5215549ca0263048",
+      "title": "토스의 AI 기술력, 세계 최고 권위 NeurIPS 2025에서 인정받다: FedLPA 연구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/neurIPS-FedLPA"
+    },
+    {
+      "id": "ev-e33748d0bd6b0959",
+      "title": "토스인컴 세금 환급 서비스 : 빠른 속도에서 품질을 지키기 위한 E2E 자동화 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/income-qa-e2e-automation"
+    },
+    {
+      "id": "ev-1d92735c96b930d1",
+      "title": "App Router의 장점은 우리에게도 장점일까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/52999"
+    },
+    {
+      "id": "ev-3c5a5ca9fa00f33e",
+      "title": "StarRocks 운영기: Resource Group으로 멀티테넌트 워크로드 격리하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/operating-starrocks-1"
+    },
+    {
+      "id": "ev-e8a7120bfd539e4f",
+      "title": "레거시 인프라 작살내고 하이브리드 클라우드 만든 썰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-9"
+    },
+    {
+      "id": "ev-9a9e070286376a5d",
+      "title": "수천 개의 API/BATCH 서버를 하나의 설정 체계로 관리하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-8"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "company": {
+    "slug": "rapportlabs",
+    "name": "라포랩스 / 퀸"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-rapportlabs-01",
+      "label": "AI 기반 업무 자동화 및 개발 생산성 도구",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-5b44ca5a5a8b081f"
+      ]
+    },
+    {
+      "id": "dom-rapportlabs-02",
+      "label": "실험 기반 문제 재정의와 추천시스템 최적화",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-db89a378033ef102"
+      ]
+    },
+    {
+      "id": "dom-rapportlabs-03",
+      "label": "백엔드 인프라 성능 및 검색 최적화",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-8adff0a01e6dcf8f",
+        "ev-41abc453c8b56930",
+        "ev-8a9a67630c9f536a",
+        "ev-3a0446c210a3b8cb",
+        "ev-8a6845de2a5b8cca"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-next-js-ssr",
+        "title": "웹뷰 기기 폰트 설정을 반영하는 Next.js SSR 접근성 레이어 구현",
+        "body": "React Native 웹뷰 안에서 렌더링되는 Next.js 페이지가 기기 글자 크기 설정을 무시해 FOUT이 발생하는 상황을 재현하고, 웹뷰가 쿠키로 fontScale 값을 전달하면 getServerSideProps에서 이를 읽어 서버 렌더링 단계부터 폰트 크기를 반영하는 접근성 레이어를 직접 구현합니다. 분기 처리를 화면 곳곳에 흩어놓지 않고 하나의 레이어로 응집시키는 설계가 핵심입니다.",
+        "steps": [
+          "React Native 웹뷰에서 기기 글자 크기 설정값을 쿠키로 전달하는 브리지를 구현한다",
+          "Next.js getServerSideProps에서 쿠키의 fontScale 값을 읽어 CSS 변수로 매핑한다",
+          "SSR/CSR 렌더링 시점별로 폰트 크기 반영 여부를 비교해 FOUT 발생 여부를 측정한다",
+          "폰트 스케일 단계별로 레이아웃이 깨지지 않는지 스냅샷 테스트로 검증한다"
+        ],
+        "domainId": "dom-rapportlabs-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-8a9a67630c9f536a"
+        ]
+      }
+    ],
+    "deepen": []
+  },
+  "evidence": [
+    {
+      "id": "ev-5b44ca5a5a8b081f",
+      "title": "라포랩스의 QA - 품질을 테스트하는 게 아니라 설계합니다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.rapportlabs.kr/78344"
+    },
+    {
+      "id": "ev-db89a378033ef102",
+      "title": "추천시스템을 바꾼다는 것: 구조적 선택이 유저 행동을 어떻게 바꾸는가",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.rapportlabs.kr/91270"
+    },
+    {
+      "id": "ev-8adff0a01e6dcf8f",
+      "title": "광고 성과 데이터 StarRocks 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.rapportlabs.kr/202403"
+    },
+    {
+      "id": "ev-41abc453c8b56930",
+      "title": "퀸잇 검색 시스템의 여정: WHERE title LIKE '%keyword%'에서 Hybrid Search까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.rapportlabs.kr/퀸잇-검색-시스템의-여정-where-title-like-keyword에서-hybrid-search까지-162157"
+    },
+    {
+      "id": "ev-8a9a67630c9f536a",
+      "title": "텍스트 접근성을 개선했더니 거래액이 올랐습니다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.rapportlabs.kr/88141"
+    },
+    {
+      "id": "ev-3a0446c210a3b8cb",
+      "title": "입사 2일차에 앱 기능 배포하며 만들어가는 임팩트",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.rapportlabs.kr/80968"
+    },
+    {
+      "id": "ev-8a6845de2a5b8cca",
+      "title": "라포랩스 직무인터뷰 시리즈 Colon : Frontend Engineer",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.rapportlabs.kr/70748"
+    }
+  ]
+}

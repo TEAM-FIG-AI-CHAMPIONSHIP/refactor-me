@@ -1,0 +1,327 @@
+{
+  "company": {
+    "slug": "buzzvil",
+    "name": "버즈빌"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-buzzvil-01",
+      "label": "AI 에이전트 기반 디자인 시스템",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-aebb24fd7db559df",
+        "ev-1fa7bc081ce7fbd7",
+        "ev-5b5f698f88ac0d4f",
+        "ev-0170a1f812bcecc7"
+      ]
+    },
+    {
+      "id": "dom-buzzvil-02",
+      "label": "개발 플랫폼 운영 및 백엔드 아키텍처",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-1902e54789bee9a1",
+        "ev-286b3c0031e1d113",
+        "ev-10ddf547ed7881af"
+      ]
+    },
+    {
+      "id": "dom-buzzvil-03",
+      "label": "인프라 성능 최적화 및 비용 절감",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-2fd0d64cfa6f6ee1",
+        "ev-e2a43d483c7533ca",
+        "ev-32a868eadf656705",
+        "ev-a3d036d236268e4a"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "구조화된 컨텍스트 문서화가 에이전트 성능에 미치는 영향 측정 도구",
+        "body": "동일한 프론트엔드 작업을 비구조화된 프로젝트와 CLAUDE.md·컴포넌트 매니페스트로 구조화된 프로젝트 두 버전에서 코딩 에이전트에게 반복 수행시켜, 실행 시간과 토큰 소비량 차이를 자동으로 로깅하고 비교 리포트를 생성하는 벤치마크 도구를 만든다.",
+        "steps": [
+          "동일한 UI 작업 태스크셋을 정의하고 비구조화 버전과 구조화 버전 두 프로젝트를 준비한다",
+          "코딩 에이전트 실행마다 실행 시간과 토큰 사용량을 자동으로 기록하는 로깅 래퍼를 만든다",
+          "여러 번 반복 실행해 두 버전의 평균 실행 시간·토큰 소비량 차이를 통계로 집계하는 리포트를 생성한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-5b5f698f88ac0d4f"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "컴포넌트 매니페스트 데이터로 만드는 디자인 검색 추천기",
+        "body": "레이어, 토큰, 플로우, designNotes로 구성된 컴포넌트 매니페스트를 데이터셋으로 삼아, 자연어로 된 화면 요구사항을 입력하면 어울리는 컴포넌트 조합을 추천하는 검색 시스템을 만든다.",
+        "steps": [
+          "여러 컴포넌트의 매니페스트를 수집해 레이어·토큰·플로우·designNotes 필드를 정형 데이터셋으로 정리한다",
+          "designNotes 텍스트를 임베딩해 자연어 질의와 매니페스트 간 유사도를 계산하는 검색 로직을 구현한다",
+          "실제 화면 요구사항 문장 여러 개로 추천 결과의 정확도를 직접 평가한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-1fa7bc081ce7fbd7"
+        ]
+      },
+      {
+        "id": "sg-redis-tracking-item",
+        "title": "존재하지 않는 키 반복 조회가 만드는 Redis tracking item 누적 탐지기",
+        "body": "클라이언트 사이드 캐싱을 켜둔 Redis 환경에서 값이 없는 키를 반복 조회했을 때 tracking item이 쌓이는 현상을 직접 재현하고, INFO 지표를 주기적으로 수집해 누적 패턴을 자동으로 탐지하는 모니터링 도구를 만든다.",
+        "steps": [
+          "클라이언트 사이드 캐싱이 켜진 Redis 환경을 구성하고 동적으로 조합된 키를 값 없이 반복 조회하는 실험을 만든다",
+          "INFO 명령으로 tracking 관련 지표를 주기적으로 수집하는 스크립트를 작성한다",
+          "수집한 지표가 임계치 이상 증가하면 의심되는 키 패턴과 함께 알려주는 탐지 로직을 구현한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-2fd0d64cfa6f6ee1"
+        ]
+      },
+      {
+        "id": "sg-reflection-cpu-ci",
+        "title": "reflection 기반 직렬화 회귀를 잡아내는 CPU 프로파일 비교 CI 게이트",
+        "body": "reflection 기반 직렬화 라이브러리와 코드 생성 기반 라이브러리를 각각 적용한 두 버전의 서버에서 CPU 프로파일을 비교하고, 배포 전후 프로파일 차이가 임계치를 넘으면 CI를 실패시키는 게이트를 만든다.",
+        "steps": [
+          "reflection 기반 unmarshal 라이브러리와 코드 생성 기반 라이브러리를 각각 사용하는 두 버전의 서버를 만든다",
+          "Pyroscope 같은 프로파일러로 두 버전의 CPU 프로파일을 수집하고 비교한다",
+          "reflection 관련 호출의 CPU 비중이 일정 임계치 이상 늘어나면 CI를 실패시키는 게이트를 구현한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-e2a43d483c7533ca"
+        ]
+      },
+      {
+        "id": "sg-searchlimit-dynamodb",
+        "title": "필터는 있고 SearchLimit은 없는 DynamoDB 쿼리를 잡아내는 정적 분석기",
+        "body": "DynamoDB 래퍼 라이브러리를 쓰는 코드베이스를 스캔해, 필터는 걸려 있지만 SearchLimit이 빠진 쿼리 호출을 자동으로 찾아내는 정적 분석 도구를 만들고, 실제 ConsumedCapacity로 위험성을 함께 보여준다.",
+        "steps": [
+          "DynamoDB 래퍼 라이브러리를 사용하는 코드베이스에서 Filter 호출은 있지만 SearchLimit 호출이 없는 패턴을 정의한다",
+          "정의한 패턴을 코드베이스 전체에서 자동으로 찾아내는 정적 분석 스크립트를 작성한다",
+          "발견된 쿼리를 실제로 실행해 ConsumedCapacity를 측정하고 SearchLimit 적용 전후 RCU 차이를 정리한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-32a868eadf656705"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion-3",
+        "from": "매니페스트 무결성을 검증하는 테스트를 작성해본 적이 있다면",
+        "to": "실제 위반 케이스(참조 누락, 등록 안 된 레시피 스텝 등)를 하나씩 주입해 테스트가 실제로 잡아내는지 확인하고, 매니페스트 스키마 검증을 CI 파이프라인의 필수 게이트로 만들기",
+        "body": "버즈빌이 빌드마다 돌린다고 밝힌 매니페스트 무결성 테스트를 직접 구현하고, 컴포넌트 라이브러리에 규칙 위반을 인위적으로 주입해 검증 로직의 탐지율을 실측한다.",
+        "steps": [
+          "참조 필드가 존재하지 않는 매니페스트를 가리키는 위반 케이스를 인위적으로 만든다",
+          "레시피 스텝이 등록되지 않은 케이스 등 위반 유형별 테스트 케이스를 추가로 작성한다",
+          "매니페스트 검증 테스트를 CI 파이프라인에 필수 게이트로 등록해 위반 시 빌드가 실패하는지 확인한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-1fa7bc081ce7fbd7"
+        ]
+      },
+      {
+        "id": "sg-oklch",
+        "from": "OKLCH 기반 색상 토큰 체계를 설계해본 적이 있다면",
+        "to": "프리미티브·시맨틱·컴포넌트 3계층 구조와 커밋 전 검증 훅까지 갖춰 하드코딩된 색상값이 실제로 커밋 단계에서 차단되는지 검증하기",
+        "body": "OKLCH 색공간 기반으로 프리미티브, 시맨틱, 컴포넌트 3계층 토큰 체계를 직접 설계하고, 커밋 전 훅에서 하드코딩된 색상값을 탐지해 차단하는 파이프라인을 구축한다.",
+        "steps": [
+          "OKLCH 값 기반으로 프리미티브 토큰(원시 색상값)을 정의한다",
+          "프리미티브 토큰을 참조하는 시맨틱 토큰과 컴포넌트 토큰 계층을 추가로 설계한다",
+          "커밋 전 훅을 만들어 하드코딩된 hex 색상값이 감지되면 커밋을 차단하도록 구현한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-5b5f698f88ac0d4f"
+        ]
+      },
+      {
+        "id": "sg-figma-mcp",
+        "from": "Figma MCP로 디자인 파일 컨텍스트를 읽어와본 적이 있다면",
+        "to": "Dev Mode로 노출된 파일 컨텍스트를 에이전트가 읽어 실제 컴포넌트 코드와 자동으로 매핑하는 워크플로우까지 구현하기",
+        "body": "Figma Dev Mode에서 노출되는 MCP 기반 파일 컨텍스트를 코딩 에이전트가 읽어와, 실제 프로젝트의 컴포넌트 코드와 자동으로 연결 짓는 통합 워크플로우를 직접 구현한다.",
+        "steps": [
+          "Figma Dev Mode의 MCP 연동을 프로젝트에 붙여 파일 컨텍스트를 읽어오는 환경을 구성한다",
+          "읽어온 컨텍스트에서 컴포넌트 이름과 속성 정보를 추출하는 로직을 작성한다",
+          "추출한 정보를 실제 코드베이스의 컴포넌트와 자동으로 매칭하는 스크립트를 만들고 매칭 정확도를 측정한다"
+        ],
+        "domainId": "dom-buzzvil-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-0170a1f812bcecc7"
+        ]
+      },
+      {
+        "id": "sg-redis-memory-malloc-stats-info",
+        "from": "Redis의 MEMORY MALLOC-STATS나 INFO 명령으로 메모리 상태를 들여다본 적이 있다면",
+        "to": "존재하지 않는 유령 키를 반복 조회해 tracking item이 쌓이는 과정을 직접 재현하고, 강제 무효화로 실제 회수되는지까지 실험해보기",
+        "body": "MEMORY MALLOC-STATS와 INFO 명령을 직접 사용해 tracking 관련 지표를 관찰하고, 클라이언트 사이드 캐싱 상태에서 tracking table에 항목이 쌓이고 회수되는 전체 과정을 실험으로 확인한다.",
+        "steps": [
+          "클라이언트 사이드 캐싱을 켠 Redis에서 MEMORY MALLOC-STATS와 INFO 명령으로 초기 지표를 기록한다",
+          "존재하지 않는 키를 반복 조회해 tracking item이 누적되는 과정을 관찰하고 수치를 기록한다",
+          "강제 무효화 명령을 실행해 누적된 tracking item이 실제로 회수되는지 확인한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-2fd0d64cfa6f6ee1"
+        ]
+      },
+      {
+        "id": "sg-aws-sdk-dynamodb",
+        "from": "AWS SDK 기반 DynamoDB 라이브러리를 사용해본 적이 있다면",
+        "to": "v1에서 v2로 전환한 뒤 프로파일러로 CPU 사용량 차이를 직접 측정하고, HPA 파드 수 변화까지 재현해보기",
+        "body": "guregu/dynamo가 사용하는 AWS SDK를 v1에서 v2로 전환한 두 버전의 서버를 만들어 CPU 프로파일과 파드 수 변화를 직접 비교한다.",
+        "steps": [
+          "AWS SDK v1과 v2를 각각 사용하는 두 버전의 DynamoDB 조회 서버를 만든다",
+          "동일한 부하를 걸어 두 버전의 CPU 프로파일을 프로파일러로 수집하고 비교한다",
+          "HPA 설정 아래에서 두 버전의 파드 수 변화를 측정해 차이를 정리한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-e2a43d483c7533ca"
+        ]
+      },
+      {
+        "id": "sg-dynamodb",
+        "from": "DynamoDB 쿼리에 필터를 걸어본 적이 있다면",
+        "to": "SearchLimit 유무에 따라 실제 스캔 범위가 어떻게 달라지는지 ConsumedCapacity 로깅으로 직접 재현하고 RCU 절감 효과를 측정하기",
+        "body": "필터가 걸린 쿼리에서 SearchLimit을 적용하기 전과 후의 스캔 범위 차이를 실제 테이블에 재현하고, ConsumedCapacity 로깅으로 RCU 절감 효과를 직접 측정한다.",
+        "steps": [
+          "필터 조건이 걸린 쿼리를 실행하는 테스트 테이블을 구성한다",
+          "SearchLimit 없이 쿼리를 실행해 ConsumedCapacity와 스캔 범위를 기록한다",
+          "SearchLimit을 적용한 뒤 동일한 쿼리를 실행해 RCU 절감 효과를 비교한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-32a868eadf656705"
+        ]
+      },
+      {
+        "id": "sg-github-actions-ci",
+        "from": "GitHub Actions에서 컨테이너 기반 CI 캐싱을 설정해본 적이 있다면",
+        "to": "컨테이너-호스트 캐시 경로 불일치로 캐시가 매번 미스되는 상황을 직접 재현하고, $GITHUB_WORKSPACE 기반 캐싱으로 실제 실행 시간이 단축되는지 실측하기",
+        "body": "컨테이너 기반 GitHub Actions 워크플로우에서 캐시 경로가 호스트와 어긋나 매번 미스되는 상황을 재현하고, $GITHUB_WORKSPACE 경로 기반 캐싱으로 전환했을 때 CI 실행 시간이 실제로 얼마나 단축되는지 측정한다.",
+        "steps": [
+          "컨테이너 기반 GitHub Actions 워크플로우를 구성하고 기본 캐시 경로 설정으로 캐시 히트율을 기록한다",
+          "컨테이너 내부 경로와 호스트 경로가 어긋나 캐시가 미스되는 상황을 직접 재현한다",
+          "$GITHUB_WORKSPACE 경로 기반으로 캐시 디렉토리를 옮긴 뒤 캐시 히트율과 CI 실행 시간 변화를 측정한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-a3d036d236268e4a"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-aebb24fd7db559df",
+      "title": "이제 디자이너가 PR을 올립니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/designers-open-the-prs-now"
+    },
+    {
+      "id": "ev-1fa7bc081ce7fbd7",
+      "title": "에이전트를 위한 디자인 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/a-design-system-for-an-agent"
+    },
+    {
+      "id": "ev-5b5f698f88ac0d4f",
+      "title": "AI 네이티브 디자인 플레이북",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/ai-native-design-workflow"
+    },
+    {
+      "id": "ev-0170a1f812bcecc7",
+      "title": "2026년 버즈빌 디자인 스택, AI 전환을 준비하며",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/2026-buzzvil-design-stack"
+    },
+    {
+      "id": "ev-1902e54789bee9a1",
+      "title": "Feature Flag API의 p99 레이턴시 개선기 (+오픈소스 기여)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/feature-flag-api-p99-latency-improvement"
+    },
+    {
+      "id": "ev-286b3c0031e1d113",
+      "title": "Nobody Owned the Website. Now Everybody Does.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/nobody-owned-the-website-now-everybody-does"
+    },
+    {
+      "id": "ev-10ddf547ed7881af",
+      "title": "5대 금융사를 품은 버즈베네핏의 백엔드 팀은 무슨 일을 할까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/buzzvil-supply-product-backend-team"
+    },
+    {
+      "id": "ev-2fd0d64cfa6f6ee1",
+      "title": "Memory DB는 무엇으로 가득 차 있었을까 - 1부 : 클라이언트 캐싱과 tracking item",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/memorydb-tracking-items-1"
+    },
+    {
+      "id": "ev-e2a43d483c7533ca",
+      "title": "피크 타임 Pod 245개를 100여개로 — DynamoDB SDK v2 전환으로 Go 서버 CPU 절반 줄이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/cpu-dynamo"
+    },
+    {
+      "id": "ev-32a868eadf656705",
+      "title": "DynamoDB Limit 설정으로 RCU 97% 절감한 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/dynamo-query-limit-rcu-optimization"
+    },
+    {
+      "id": "ev-a3d036d236268e4a",
+      "title": "Python 2.7 서버의 CI Test 개선 - 13분에서 3분으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/python2-ci-test"
+    }
+  ]
+}

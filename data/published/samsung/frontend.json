@@ -1,0 +1,174 @@
+{
+  "company": {
+    "slug": "samsung",
+    "name": "삼성"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-samsung-01",
+      "label": "신뢰 가능한 에이전틱 AI 시스템 설계",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-85d8ee391ccef1f4",
+        "ev-5a0ffd626115acdc",
+        "ev-88078bf1c32cf65d",
+        "ev-23100c170cb7f18f",
+        "ev-646c5b0645783f5f"
+      ]
+    },
+    {
+      "id": "dom-samsung-02",
+      "label": "통신·미디어 신호처리 AI 최적화",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-6b4f64cdbf544dc5"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "멀티 에이전트 작업 흐름을 보여주는 실시간 프론트엔드 대시보드",
+        "body": "Supervisor·Extractor·Analyzer·Researcher처럼 역할이 나뉜 멀티 에이전트 구조를 흉내 낸 백엔드(또는 더미 API)를 붙여, 지금 어떤 역할의 에이전트가 활성 상태인지, 각 역할이 만든 중간 결과가 confirmed인지 inferred인지를 실시간으로 보여주는 프론트엔드 대시보드를 만들어보세요. 역할별 상태 전이를 SSE나 WebSocket으로 스트리밍하고, 신뢰도 구분에 따라 카드 스타일을 다르게 렌더링하는 것이 핵심입니다.",
+        "steps": [
+          "역할별 에이전트 상태(대기/실행/완료)를 스트리밍으로 받는 SSE 또는 WebSocket 클라이언트를 구현한다.",
+          "역할(Supervisor/Extractor/Analyzer/Researcher)별로 현재 활성 노드를 하이라이트하는 상태 다이어그램 컴포넌트를 만든다.",
+          "confirmed/inferred 신뢰도 값에 따라 배지 색상과 아이콘이 달라지는 재사용 가능한 UI 컴포넌트를 만든다.",
+          "더미 데이터로 여러 시나리오(정상 흐름/환각 감지/역할 실패)를 재생해 대시보드가 올바르게 갱신되는지 검증한다."
+        ],
+        "domainId": "dom-samsung-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-85d8ee391ccef1f4"
+        ]
+      },
+      {
+        "id": "sg-source-ui",
+        "title": "[SOURCE] 인용을 실시간으로 하이라이트하는 로그 분석 채팅 UI",
+        "body": "AI가 로그 분석 답변을 스트리밍으로 내놓을 때, 답변 중간에 등장하는 [SOURCE] 인용 태그를 실시간 파싱해 원본 로그 뷰어의 해당 줄과 연결하는 채팅 UI를 만들어보세요. 인용 규칙을 지키지 않고 출처 없는 문장이 나오면 경고 배지를 띄우는 것까지 구현하면, 왜 고정 출력 구조가 환각 차단에 중요한지 프론트엔드 관점에서 체감할 수 있습니다.",
+        "steps": [
+          "토큰 단위 스트리밍 응답을 렌더링하면서 [SOURCE] 태그를 정규식으로 실시간 파싱하는 파서를 만든다.",
+          "인용된 출처 ID를 클릭하면 원본 로그 패널의 해당 줄로 스크롤 이동하고 하이라이트하는 기능을 구현한다.",
+          "[SOURCE] 태그 없이 등장한 단정적 문장을 감지해 경고 배지를 표시하는 룰을 추가한다.",
+          "더미 로그와 더미 응답 세트로 인용 연동이 어긋나는 케이스를 테스트한다."
+        ],
+        "domainId": "dom-samsung-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-5a0ffd626115acdc"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-ai",
+        "from": "역할형 AI 에이전트 포털의 화면을 정적 목업으로 재현",
+        "to": "confirmed/inferred 신뢰도에 따라 스타일이 자동으로 달라지는 재사용 컴포넌트 시스템으로 확장",
+        "body": "AWS 인프라 포털처럼 업무분석·설계·UI·프론트엔드·테스트 역할이 나뉜 에이전트 구조를 흉내 낸 화면을 만들고, 처음에는 정적 데이터로 화면만 재현한 뒤, confirmed/inferred 신뢰도 값에 따라 배지·테두리·경고 아이콘이 자동으로 바뀌는 디자인 시스템 컴포넌트로 확장해보세요.",
+        "steps": [
+          "AWS 리소스 관계를 흉내 낸 더미 JSON으로 읽기 전용 포털 화면을 정적으로 구현한다.",
+          "confirmed/inferred/unknown 세 가지 신뢰도 값에 매핑되는 색상·아이콘 토큰을 디자인 시스템에 추가한다.",
+          "동일한 데이터 카드 컴포넌트가 신뢰도 값만 바뀌어도 스타일이 자동 전환되도록 리팩토링한다.",
+          "신뢰도 표시가 있는 화면과 없는 화면을 나란히 두고 어떤 정보가 더 잘 전달되는지 비교 기록한다."
+        ],
+        "domainId": "dom-samsung-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-85d8ee391ccef1f4"
+        ]
+      },
+      {
+        "id": "sg-source",
+        "from": "[SOURCE] 인용이 포함된 로그 분석 결과를 정적 화면으로 렌더링",
+        "to": "스트리밍 중 실시간으로 인용을 파싱해 원본 로그와 양방향으로 연동되는 UI로 확장",
+        "body": "포트-어댑터 아키텍처로 여러 LLM을 교체할 수 있게 만든 이슈 분석 에이전트처럼, 처음에는 완성된 답변을 정적으로 인용 하이라이트만 해보고, 이후에는 토큰이 흘러들어오는 도중에 실시간으로 인용을 파싱해 로그 패널과 양방향 스크롤 연동까지 구현해보세요.",
+        "steps": [
+          "완성된 답변 텍스트에서 [SOURCE] 태그를 파싱해 정적으로 하이라이트하는 기본 버전을 만든다.",
+          "스트리밍 응답이 들어오는 도중에도 태그를 실시간 파싱하도록 파서를 리팩토링한다.",
+          "로그 패널에서 특정 줄을 클릭하면 채팅 쪽 관련 인용 문장이 하이라이트되는 역방향 연동을 추가한다.",
+          "Claude/Codex/Gemini처럼 모델 제공자를 바꿔도 인용 파싱이 깨지지 않는지 더미 응답 포맷을 바꿔가며 검증한다."
+        ],
+        "domainId": "dom-samsung-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-5a0ffd626115acdc"
+        ]
+      },
+      {
+        "id": "sg-agent-flow-dag",
+        "from": "Agent Flow를 DAG로 시각화하는 정적 다이어그램",
+        "to": "Tool을 Context Handling·User Interaction·Resource로 색상 구분해 실행 로그를 실시간 오버레이하는 뷰어로 확장",
+        "body": "Agentic Search 시스템이 여러 RAG 방식 대신 Agent Flow를 DAG로 설계한 구조를 참고해, 처음에는 노드와 엣지만 있는 정적 다이어그램을 그린 뒤, Tool 카테고리(Context Handling/User Interaction/Resource)별로 색상을 구분하고 실제 실행 로그를 노드 위에 실시간으로 오버레이하는 뷰어로 확장해보세요.",
+        "steps": [
+          "더미 Agent Flow 정의(JSON)를 받아 노드와 엣지를 그리는 정적 DAG 다이어그램을 구현한다.",
+          "Tool을 Context Handling/User Interaction/Resource 세 카테고리로 나눠 노드 색상과 아이콘을 다르게 표시한다.",
+          "실행 로그 스트림을 받아 현재 실행 중인 노드를 하이라이트하고 완료된 노드에 소요 시간을 표시한다.",
+          "Node를 세밀하게 쪼갠 흐름과 굵게 묶은 흐름 두 버전을 각각 시각화해 다이어그램 복잡도 차이를 비교한다."
+        ],
+        "domainId": "dom-samsung-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-23100c170cb7f18f"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-85d8ee391ccef1f4",
+      "title": "한 명의 개발자가 여러 전문가와 일하는 방법: 역할형 AI 에이전트로 AWS 인프라 포털 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/94"
+    },
+    {
+      "id": "ev-5a0ffd626115acdc",
+      "title": "LLM에게 수백 MB 로그를 통째로 주지 마세요 — 근거를 \"검증\"할 수 있는 AI 이슈 분석 에이전트 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/93"
+    },
+    {
+      "id": "ev-88078bf1c32cf65d",
+      "title": "LLM에게 계산을 시키지 마세요 — 숫자를 '신뢰'할 수 있는 AI 데이터 애널리스트 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/92"
+    },
+    {
+      "id": "ev-23100c170cb7f18f",
+      "title": "Agentic Search 시스템 구축기: 사내 검색 환경을 재정의하기 위해 우리가 선택한 것들",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/82"
+    },
+    {
+      "id": "ev-646c5b0645783f5f",
+      "title": "생성형 AI와 빅데이터의 만남: 에이전틱 AI로 진화하는 Big Data Assistant",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/78"
+    },
+    {
+      "id": "ev-6b4f64cdbf544dc5",
+      "title": "생성형 AI 기술로 고전 드라마 화질을 4K급으로 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/83"
+    }
+  ]
+}

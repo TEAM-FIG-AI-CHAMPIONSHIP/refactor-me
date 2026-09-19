@@ -33,6 +33,9 @@ from archive_collector import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[5]
 
+sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
+
 OUTPUT_DIR = (
     PROJECT_ROOT
     / "data"
@@ -209,6 +212,7 @@ def fetch_article_page(
             f"HTTP {response.status_code}"
         )
 
+    fix_response_encoding(response)
     return response.text, None
 
 

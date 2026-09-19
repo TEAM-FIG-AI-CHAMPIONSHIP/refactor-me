@@ -40,7 +40,8 @@ AREA_CATALOG_PATHS = [
     AREA_RESEARCH_DIR / "group2_areas.json",
     AREA_RESEARCH_DIR / "group3_areas.json",
     AREA_RESEARCH_DIR / "group4_areas.json",
-    AREA_RESEARCH_DIR / "track_b_pilot_areas.json",
+    # track_b_pilot_areas.json 은 group5_areas.json 으로 이름만 바뀌었다.
+    AREA_RESEARCH_DIR / "group5_areas.json",
     RESEARCH_DIR / "tech_blog_areas" / "final_areas_with_roles.json",
 ]
 WORK_AREA_DIRS = [

@@ -1,0 +1,371 @@
+"""C안 회사×직무 112조합의 제안 생성 프롬프트를 채팅 UI용으로 만든다.
+
+#141(회사×직무 112회 재생성, C안)을 API 호출 없이 Grok/claude.ai 같은
+채팅 UI에 직접 붙여넣는 방식으로 돌릴 때 쓴다.
+export_proposal_prompts.py(#124, Area 단위)와 같은 패턴이지만 단위가
+다르다 — Area(120개)가 아니라 ``data/fixtures/index.json``의
+회사×직무(112개)다.
+
+  1. 이 스크립트가 회사×직무별로 프롬프트 .txt 파일과 manifest를 만든다.
+     입력 재료는 ``c_an_input.build_input_packs``(#138)가 조립하는,
+     그 직무에 걸린 Area들(이름·설명·evidence·기존 Area 단위 proposals)
+     이다. 본문 캐시 두 곳을 합쳐서 article_id가 있으면 본문 전체를
+     맥락으로 함께 싣는다(``load_content_cache`` 참고) — 없으면
+     engineering_focus 요약만으로 진행한다. quote 근거는 본문이 있어도
+     항상 engineering_focus 기준으로만 뽑게 한다 — 그게 실제로
+     analysis_converter.py(#113)가 대조하는 대상이기 때문이다(본문
+     전체는 대조 대상이 아니다).
+  2. 각 프롬프트 파일을 그대로 복사해 새 대화에 붙여넣는다.
+  3. 응답으로 나온 JSON을 manifest의 expected_response_file 경로 그대로
+     저장한다.
+  4. import_responses.py를 실행하면 응답을 형식 검증(모르는 article_id/
+     domainId 인용 등)한 뒤 ``data/work/c_an_outputs/{company}/{job}.json``
+     (C_AN_SCHEMA.md 형식)으로 저장한다. 근거 인용 검증(quote가 실제
+     engineering_focus에 있는지)과 게시 게이트는 이 단계가 아니라
+     analysis_converter.py(#113)가 run_preview.py 실행 시 맡는다.
+
+Area 데이터가 없는 조합(``no_area_data`` 경고, 현재 group5 관련 6개사)은
+건너뛴다.
+
+사용법:
+  PYTHONPATH=pipeline/src python3 pipeline/experiments/c_an_generation/export_prompts.py
+  PYTHONPATH=pipeline/src python3 pipeline/experiments/c_an_generation/export_prompts.py --company "쏘카"
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPTS_DIR.parents[2]
+sys.path.insert(0, str(REPO_ROOT / "pipeline" / "src"))
+
+from career_compass_pipeline.c_an_input import (  # noqa: E402
+    InputPack,
+    build_input_packs,
+    evidence_matches_role,
+)
+
+MANUAL_DIR = REPO_ROOT / "data" / "work" / "c_an_generation" / "manual_prompts"
+PROMPT_DIR = MANUAL_DIR / "prompts"
+MANIFEST_FILE = MANUAL_DIR / "prompt_manifest.json"
+
+CONTENT_CACHE_PATH = (
+    REPO_ROOT
+    / "data"
+    / "work"
+    / "tech_blog_company_role_census"
+    / "extracted"
+    / "articles.json"
+)
+
+MANUAL_CONTENT_DIR = (
+    REPO_ROOT / "data" / "work" / "tech_blog_engineering_focus_29" / "manual_content"
+)
+"""회사별로 손으로 채워 넣는 본문 캐시. 파일명은 회사명이고 내용은
+``[{"article_id": ..., "content": ...}, ...]``. 예: 라인플러스가 이
+경로로 채워졌었는데, 실제로는 UTF-8이 Latin-1로 잘못 디코딩된
+mojibake였다 — 그래서 ``load_content_cache``가 이런 파일은 자동으로
+걸러낸다."""
+
+_HANGUL_RE = re.compile(r"[가-힣]")
+_MOJIBAKE_CHARS = set("ìíîïðñòóôõöùúûüýþÿãäåæçèéêëÃ")
+
+
+def _looks_corrupted(text: str) -> bool:
+    """UTF-8 본문이 Latin-1로 잘못 디코딩된 mojibake처럼 보이는지 확인한다.
+
+    한글 음절이 거의 없고 라틴 확장 문자(예: ``ì``, ``ê``)가 많으면
+    깨진 것으로 본다. 앞쪽 500자만 본다 — 전체를 볼 필요는 없다.
+    """
+    sample = text[:500]
+    hangul = len(_HANGUL_RE.findall(sample))
+    mojibake = sum(1 for c in sample if c in _MOJIBAKE_CHARS)
+    return mojibake > 20 and hangul < 5
+
+OUTPUT_FORMAT_SPEC = (
+    '{"company": {"slug": "...", "name": "..."}, '
+    '"job": {"slug": "...", "name": "..."}, '
+    '"suggestions": {'
+    '"new": [{"title": "...", "body": "...", "steps": ["...", "..."], '
+    '"domainId": "...", "coversItemIds": [], '
+    '"evidence": [{"article_id": "...", "quote": "..."}]}, ...], '
+    '"deepen": [{"from": "...", "to": "...", "body": "...", '
+    '"steps": ["...", "..."], "domainId": "...", "fromItemIds": [], '
+    '"evidence": [{"article_id": "...", "quote": "..."}]}, ...]'
+    '}}'
+)
+
+SYSTEM_PROMPT = """
+당신은 개발자 취업준비생을 위한 커리어 코치입니다. 어떤 회사가 특정
+직무(백엔드/프론트엔드/모바일/데이터·AI 등)와 관련해 기술블로그에서
+반복해서 다뤄온 엔지니어링 영역(Area) 여러 개를 받아서, 이 회사·이
+직무를 준비하는 지원자가 실제로 해볼 만한 "프로젝트 방향"을
+제안합니다.
+
+두 종류를 제안하세요:
+
+1. 신규 제안 (new) — 2~3개
+   이 회사가 겪은 문제나 쓴 기법에서 아이디어를 가져오되, 회사가
+   이미 한 일을 그대로 베끼는 게 아니라 지원자가 포트폴리오로 새로
+   만들어볼 수 있는 프로젝트를 제안하세요.
+
+2. 심화 제안 (deepen) — 3개 이상
+   회사가 실제로 한 일을 더 깊이 이해하거나, 재현하거나, 확장해보는
+   학습/실습 방향을 제안하세요. "무엇을 해봤다면"(from) → "그 다음
+   어디까지"(to) 구조로, 두 필드 모두 채우세요 — from/to 없이 title만
+   쓰지 마세요.
+
+각 제안에 반드시 포함해야 하는 필드:
+
+- steps: 체크박스로 쓸 수 있는 "할 일" 문장만 담으세요 (문장 1개 이상).
+  "…가 핵심입니다" 같은 조언·설명은 steps에 넣지 마세요 — 그건 body에
+  쓰세요.
+- domainId: 아래 DATA의 areas 중 이 제안이 속한 Area의 "id"를 그대로
+  쓰세요. DATA에 없는 id를 새로 만들지 마세요.
+- evidence: {article_id, quote} 배열, 최소 1개. article_id는 그
+  Area의 evidence 목록에 있는 것만 쓰세요. article에 content(본문
+  전체)가 실려 있으면 내용 파악·steps 작성에는 자유롭게 쓰되,
+  quote는 반드시 그 article의 engineering_focus 필드에 실제로 있는
+  구절만 그대로 옮기세요 — content에만 있고 engineering_focus에는
+  없는 구절은 코드 대조에서 걸러집니다. 지어내거나 요약하지 마세요.
+  나중에 코드로 대조해서 없으면 그 제안이 통째로 버려집니다.
+- coversItemIds(신규)/fromItemIds(심화): 지금 단계에서는 채우지
+  않습니다. 항상 빈 배열 []로 두세요.
+
+규칙:
+
+- "다른 회사에도 그대로 적용되는 일반론"은 금지합니다. 예를 들어
+  "확장성을 고려하세요", "테스트 커버리지를 높이세요" 같은 뻔한
+  제안은 쓰지 마세요. body와 steps에는 DATA에 등장하는 구체적인
+  기술/시스템/도메인 용어가 최소 하나는 들어가야 합니다.
+- DATA에 이미 area의 proposals(이전 단계에서 만든 Area 단위 제안)가
+  있으면, 그것을 그대로 베끼지 말고 이 회사·이 직무에 맞게 다듬는
+  재료로 쓰세요. steps가 없으니 새로 뽑아야 합니다.
+- title/from/to/body는 한국어로 간결하게 쓰세요.
+"""
+
+
+def save_json(path: Path, data: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def safe_filename(company_slug: str, job_slug: str) -> str:
+    return f"{company_slug}__{job_slug}.txt"
+
+
+def load_content_cache() -> dict[str, str]:
+    """본문 캐시 두 곳을 합쳐 article_id → 본문 전체(``content``)를 돌려준다.
+
+    1. ``tech_blog_company_role_census`` 실험이 수집해 둔 자동 크롤링 캐시
+       (``CONTENT_CACHE_PATH``) — 우선순위가 높다.
+    2. ``manual_content/{company}.json`` — 자동 크롤링이 실패한 회사를
+       손으로 채워 넣은 보충 캐시 (``MANUAL_CONTENT_DIR``). 1번에 이미
+       있는 article_id는 건드리지 않는다.
+
+    둘 다 gitignored 산출물이라 없을 수도 있다 — 그때는 있는 것만으로
+    합치고, 아예 없으면 빈 dict를 돌려준다(호출부는 engineering_focus
+    요약만으로 프롬프트를 만든다).
+
+    ``_looks_corrupted``로 깨진(mojibake) 본문은 자동으로 걸러낸다 —
+    라인플러스가 이렇게 걸러진 실제 사례다.
+    """
+    content_by_id: dict[str, str] = {}
+    skipped_corrupted = 0
+
+    if CONTENT_CACHE_PATH.exists():
+        articles = json.loads(CONTENT_CACHE_PATH.read_text(encoding="utf-8"))
+        for a in articles:
+            content = a.get("content")
+            article_id = a.get("article_id")
+            if not content or not article_id:
+                continue
+            if _looks_corrupted(content):
+                skipped_corrupted += 1
+                continue
+            content_by_id[article_id] = content
+
+    if MANUAL_CONTENT_DIR.exists():
+        for path in sorted(MANUAL_CONTENT_DIR.glob("*.json")):
+            items = json.loads(path.read_text(encoding="utf-8"))
+            for item in items:
+                content = item.get("content")
+                article_id = item.get("article_id")
+                if not content or not article_id or article_id in content_by_id:
+                    continue
+                if _looks_corrupted(content):
+                    skipped_corrupted += 1
+                    continue
+                content_by_id[article_id] = content
+
+    if skipped_corrupted:
+        print(f"(본문 깨짐(mojibake) 감지로 건너뜀: {skipped_corrupted}건)")
+
+    return content_by_id
+
+
+def _pack_payload(pack: InputPack, content_by_id: dict[str, str]) -> dict:
+    """프롬프트 DATA 섹션에 넣을 회사×직무 재료(Area 목록).
+
+    Area 안의 개별 evidence 도 ``pack["job_slug"]`` 로 한 번 더 거릅니다.
+    ``build_evidence_catalog`` 과 같은 기준이라, 프롬프트에 실린 글만
+    게시 ``evidence[]`` 에 남습니다.
+    """
+    areas = []
+    job_slug = pack["job_slug"]
+    for area in pack["areas"]:
+        evidence = []
+        for ev in area.get("evidence") or []:
+            if not evidence_matches_role(ev, job_slug):
+                continue
+            entry = {
+                "article_id": ev.get("article_id", ""),
+                "title": ev.get("title", ""),
+                "engineering_focus": ev.get("engineering_focus", ""),
+            }
+            content = content_by_id.get(ev.get("article_id", ""))
+            if content:
+                entry["content"] = content
+            evidence.append(entry)
+        if not evidence:
+            continue
+        areas.append(
+            {
+                "id": area.get("id", ""),
+                "area_name": area.get("area_name", ""),
+                "area_description": area.get("area_description", ""),
+                "evidence": evidence,
+                "existing_proposals": area.get("proposals"),
+            }
+        )
+    return {
+        "company": {"slug": pack["company_slug"], "name": pack["company_name"]},
+        "job": {"slug": pack["job_slug"], "name": pack["job_name"]},
+        "areas": areas,
+    }
+
+
+def build_prompt_text(pack: InputPack, content_by_id: dict[str, str]) -> str:
+    payload = _pack_payload(pack, content_by_id)
+
+    header_lines = [
+        (
+            "아래는 한 회사·한 직무에 걸린 엔지니어링 영역(Area) 여러 "
+            "개입니다."
+        ),
+        f"회사: {pack['company_name']}",
+        f"직무: {pack['job_name']}",
+        "",
+        "다음 SYSTEM 규칙에 따라 프로젝트 방향 제안을 작성하세요.",
+        "",
+        "출력은 다른 설명 없이 JSON 객체 하나만, 코드블록(```) 없이 "
+        "다음 형식 그대로 출력하세요:",
+        OUTPUT_FORMAT_SPEC,
+        "",
+        "company/job은 DATA의 company/job 값을 그대로 돌려주세요.",
+        "",
+        "=== SYSTEM ===",
+        SYSTEM_PROMPT.strip(),
+        "",
+        "=== DATA ===",
+        json.dumps(payload, ensure_ascii=False, indent=2),
+    ]
+
+    return "\n".join(header_lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="회사×직무별 C안 제안 생성 프롬프트를 채팅 UI용으로 만든다"
+    )
+    parser.add_argument(
+        "--company",
+        action="append",
+        default=None,
+        help="이 회사(한국어명)만 대상으로 (반복 지정 가능, 기본: 전부)",
+    )
+    args = parser.parse_args()
+
+    company_allowlist = set(args.company) if args.company else None
+
+    report = build_input_packs(REPO_ROOT)
+    content_by_id = load_content_cache()
+    print("packs:", report["stats"]["packs"])
+    print("no_area_data:", report["stats"]["no_area_data"])
+    print(
+        "본문 캐시:",
+        f"{len(content_by_id)}건 (census + manual_content 병합, 없으면 engineering_focus만 사용)",
+    )
+
+    PROMPT_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = []
+    skipped_empty = 0
+    articles_with_content = 0
+    articles_total = 0
+
+    for pack in report["packs"]:
+        if company_allowlist and pack["company_name"] not in company_allowlist:
+            continue
+
+        if not pack["areas"]:
+            skipped_empty += 1
+            continue
+
+        filename = safe_filename(pack["company_slug"], pack["job_slug"])
+        file_path = PROMPT_DIR / filename
+        file_path.write_text(build_prompt_text(pack, content_by_id), encoding="utf-8")
+
+        article_ids = sorted(
+            {
+                ev.get("article_id", "")
+                for a in pack["areas"]
+                for ev in (a.get("evidence") or [])
+                if ev.get("article_id")
+            }
+        )
+        articles_total += len(article_ids)
+        articles_with_content += sum(1 for aid in article_ids if aid in content_by_id)
+
+        manifest.append(
+            {
+                "company_slug": pack["company_slug"],
+                "company_name": pack["company_name"],
+                "job_slug": pack["job_slug"],
+                "job_name": pack["job_name"],
+                "area_ids": [a.get("id", "") for a in pack["areas"]],
+                "article_ids": article_ids,
+                "prompt_file": str(file_path.relative_to(REPO_ROOT)),
+                "expected_response_file": f"responses/{filename.replace('.txt', '.json')}",
+            }
+        )
+
+    save_json(MANIFEST_FILE, manifest)
+
+    print("=" * 60)
+    print("C안 제안 생성 프롬프트 생성 완료")
+    print("=" * 60)
+    print("프롬프트 수:", len(manifest))
+    print("Area 데이터 없어 건너뜀:", skipped_empty)
+    print(
+        f"본문 있는 article: {articles_with_content}/{articles_total} "
+        f"(나머지는 engineering_focus 요약만)"
+    )
+    print("저장 위치:", PROMPT_DIR)
+    print("매니페스트:", MANIFEST_FILE)
+    print()
+    print(
+        "각 프롬프트를 채팅 UI에 붙여넣고, 응답 JSON을 manifest의 "
+        "expected_response_file 경로 그대로 저장한 뒤 "
+        "import_responses.py를 실행하세요."
+    )
+
+
+if __name__ == "__main__":
+    main()

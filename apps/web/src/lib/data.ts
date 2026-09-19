@@ -4,6 +4,7 @@ import type {
   Analysis,
   CompanyIndex,
   Company,
+  Job,
   ExperienceCatalog,
   RoleCatalog,
 } from "@/types/data";
@@ -70,43 +71,85 @@ export function getRoleCatalog(): RoleCatalog {
   return readJson<RoleCatalog>(join(DATA_ROOT, "role-catalog.json"));
 }
 
-/** 게시된 회사×직무 조합 전부. generateStaticParams 가 씁니다. */
+/**
+ * 게시된 회사×직무 조합 전부. generateStaticParams 가 씁니다.
+ *
+ * 디렉터리가 아니라 `index.json` 의 선언을 셉니다. 전에는 파일 목록에서
+ * 만들었는데, 회사 목록 화면은 `index.json` 을 세고 라우트는 파일을 세서 둘이
+ * 갈렸습니다 — 선언에만 있는 조합 17개가 404 였고, 파일에만 있는 조합 9개는
+ * 어디서도 닿을 수 없었습니다. 셈하는 곳을 하나로 두면 그 어긋남이 생기지
+ * 않습니다.
+ */
 export function listCombinations(): { company: string; job: string }[] {
-  const dir = sourceDir();
-  const out: { company: string; job: string }[] = [];
-  for (const company of readdirSync(dir)) {
-    const cdir = join(dir, company);
-    if (!statSync(cdir).isDirectory()) continue;
-    for (const f of readdirSync(cdir)) {
-      if (f.endsWith(".json"))
-        out.push({ company, job: f.replace(/\.json$/, "") });
-    }
-  }
-  return out;
+  return getCompanyIndex().companies.flatMap((company) =>
+    (company.jobs ?? []).map((job) => ({
+      company: company.slug,
+      job: job.slug,
+    })),
+  );
 }
 
+/**
+ * 아직 내용이 없는 조합의 빈 결과.
+ *
+ * 전에는 이걸 빈 껍데기 JSON 103개로 디스크에 두었습니다. 라우트를 파일에서
+ * 만들었으니 파일이 없으면 404 였고, 그래서 내용도 없는 파일을 미리 깔아야
+ * 했습니다. 라우트가 선언에서 나오는 지금은 그 파일들이 필요 없습니다 —
+ * 회사·직무 이름은 `index.json` 에 이미 있습니다.
+ */
+function emptyAnalysis(company: Company, job: Job): Analysis {
+  const index = getCompanyIndex();
+  return {
+    company: { slug: company.slug, name: company.name },
+    job: { slug: job.slug, name: job.name },
+    generatedAt: index.generatedAt,
+    window: { from: "", to: "" },
+    domains: [],
+    suggestions: { new: [], deepen: [] },
+    evidence: [],
+  };
+}
+
+/**
+ * 한 조합의 분석 결과.
+ *
+ * 선언에 있는 조합은 파일이 없어도 null 을 돌려주지 않습니다 — 내용이 비었을
+ * 뿐 "없는 페이지"가 아니기 때문입니다. 화면은 이걸 받아 "아직 없어요"를
+ * 그립니다. 선언에 없는 조합만 null 이고, 그건 진짜 404 입니다.
+ */
 export function getAnalysis(company: string, job: string): Analysis | null {
   const path = join(sourceDir(), company, `${job}.json`);
-  if (!existsSync(path)) return null;
-  return readJson<Analysis>(path);
+  if (existsSync(path)) return readJson<Analysis>(path);
+
+  const entry = getCompanyIndex().companies.find((c) => c.slug === company);
+  const jobEntry = entry?.jobs?.find((j) => j.slug === job);
+  if (!entry || !jobEntry) return null;
+  return emptyAnalysis(entry, jobEntry);
 }
 
-/** 한 직무를 여는 모든 회사의 분석 결과. 역매칭(S6)이 씁니다. */
+/** 내용이 든 분석인지. 빈 결과와 실제 결과를 가릅니다. */
+export function hasContent(analysis: Analysis): boolean {
+  return (
+    analysis.domains.length > 0 ||
+    analysis.suggestions.new.length > 0 ||
+    analysis.suggestions.deepen.length > 0
+  );
+}
+
+/**
+ * 한 직무를 여는 모든 회사의 분석 결과. 역매칭(S6)이 씁니다.
+ *
+ * 내용이 없는 조합은 뺍니다. `getAnalysis` 가 선언만 된 조합에도 빈 결과를
+ * 돌려주게 된 뒤로, 거르지 않으면 보여줄 것이 하나도 없는 회사 카드까지
+ * 나옵니다 — 그리고 그 수가 `listJobs()` 가 내놓는 "N곳 매칭 가능"과 어긋납니다.
+ */
 export function getAnalysesForJob(job: string): Analysis[] {
   return listCombinations()
     .filter((c) => c.job === job)
     .map((c) => getAnalysis(c.company, c.job))
-    .filter((a): a is Analysis => a !== null);
+    .filter((a): a is Analysis => a !== null && hasContent(a));
 }
 
-/**
- * 실제로 내용이 있는 분석만 "매칭 가능"으로 셉니다.
- *
- * fixture 파일은 빈 껍데기로도 미리 만들어 둡니다 — 영역도 제안도 없이
- * company/job 이름만 든 파일입니다. `getAnalysis`는 파일이 있으면 그대로
- * 돌려주므로, 이 함수가 안을 보고 걸러내지 않으면 "8곳 매칭 가능" 같은 숫자가
- * 실제로 만들 것이 하나도 없는 회사까지 셉니다.
- */
 /**
  * 존재하는 직무 전부. 매칭 가능한 회사가 있는지와 무관합니다.
  *
@@ -125,14 +168,6 @@ export function listRoles(): { slug: string; name: string }[] {
     }
   }
   return [...names.entries()].map(([slug, name]) => ({ slug, name }));
-}
-
-function hasContent(analysis: Analysis): boolean {
-  return (
-    analysis.domains.length > 0 ||
-    analysis.suggestions.new.length > 0 ||
-    analysis.suggestions.deepen.length > 0
-  );
 }
 
 /**

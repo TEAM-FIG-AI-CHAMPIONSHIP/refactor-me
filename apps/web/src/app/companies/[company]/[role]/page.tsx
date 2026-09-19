@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import {
   getAnalysis,
   getExperienceCatalog,
+  hasContent,
   listCombinations,
   dataSource,
 } from "@/lib/data";
@@ -19,6 +20,7 @@ import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
+import { Empty } from "@/components/ui/state/Empty";
 import { ExperiencePanel } from "./ExperiencePanel";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
@@ -72,13 +74,85 @@ function GroupTitle({
  * 두 제안 무리를 한 절로 묶지 않습니다. 바깥 제목을 하나 더 두면 무리 제목이
  * 가운데 눌려 카드 제목보다 작아집니다.
  */
+/** 선언은 됐지만 아직 근거가 모이지 않은 조합. 404 가 아닙니다. */
+function CollectingResult({
+  company,
+  role,
+  companyName,
+  jobName,
+}: {
+  company: string;
+  role: string;
+  companyName: string;
+  jobName: string;
+}) {
+  return (
+    <>
+      <AppHeader
+        right={
+          <span className="text-body-sm text-ink-soft">
+            {companyName} · {jobName}
+          </span>
+        }
+      />
+
+      <main className="grow py-12 lg:py-14">
+        <PageWidth className="flex flex-col gap-11">
+          <div className="flex max-w-3xl flex-col gap-3">
+            <CommandLine>
+              analyze {company}/{role}
+            </CommandLine>
+            <h1 className="text-display font-semibold text-balance">
+              {companyName} {jobName}
+            </h1>
+          </div>
+
+          <div className="max-w-3xl">
+            <Empty
+              title="아직 근거를 모으는 중이에요"
+              description="이 회사·직무는 목록에 올라와 있지만 아직 결과가 없어요. 근거가 모인 조합만 보여드려요."
+            />
+          </div>
+
+          <StepNav
+            back={
+              <ButtonLink variant="secondary" href={routes.companies}>
+                <ArrowLeftIcon size={14} strokeWidth={1.7} />
+                회사 선택
+              </ButtonLink>
+            }
+          />
+        </PageWidth>
+      </main>
+
+      <footer className="mt-auto">
+        <DataSourceNote source={dataSource()} />
+      </footer>
+    </>
+  );
+}
+
 export default async function CompanyResultPage({ params }: Props) {
   const { company, role } = await params;
   const analysis = getAnalysis(company, role);
   if (!analysis) notFound();
 
   const catalog = getExperienceCatalog();
-  const returnTo = routes.companyResult(company, role);
+
+  /* 선언에는 있지만 아직 내용이 없는 조합입니다. 전에는 빈 껍데기 JSON 이
+     제목만 띄운 빈 화면을 그렸습니다 — 고장인지 준비 중인지 구분이 안 됐죠.
+     경험 입력과 내보내기는 여기서 뺍니다. 고를 제안이 없으면 둘 다 할 일이
+     없습니다. */
+  if (!hasContent(analysis)) {
+    return (
+      <CollectingResult
+        company={company}
+        role={role}
+        companyName={analysis.company.name}
+        jobName={analysis.job.name}
+      />
+    );
+  }
   /* 제안 카드는 클라이언트 컴포넌트입니다. Map 이나 함수는 서버 경계를 넘지
      못하므로 평범한 객체로 만들어 넘깁니다. */
   const evidence = Object.fromEntries(
@@ -128,7 +202,12 @@ export default async function CompanyResultPage({ params }: Props) {
             </section>
           )}
 
-          <ExperiencePanel catalog={catalog} role={role} returnTo={returnTo} />
+          <ExperiencePanel
+            catalog={catalog}
+            role={role}
+            experienceHref={routes.companyExperience(company, role)}
+            meHref={routes.companyResultForMe(company, role)}
+          />
 
           {analysis.suggestions.new.length > 0 && (
             <section className="flex flex-col gap-4">
@@ -139,7 +218,6 @@ export default async function CompanyResultPage({ params }: Props) {
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
                 domainLabels={domainLabels}
-                catalogVersion={catalog.version}
               />
             </section>
           )}

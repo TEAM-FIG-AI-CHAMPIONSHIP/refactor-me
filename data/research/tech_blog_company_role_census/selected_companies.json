@@ -1,7 +1,7 @@
 {
   "issue": 40,
   "note": "verdict=pass 만. 직무당 기술글 8개. Area 게이트는 아직 아니다.",
-  "company_count": 34,
+  "company_count": 33,
   "companies": [
     {
       "name": "CJ올리브영",
@@ -133,23 +133,6 @@
       },
       "tech_count": 61,
       "job_count": 4,
-      "gate": "first_count_only",
-      "final_area_gate": false
-    },
-    {
-      "name": "구름",
-      "blog_url": "https://tech.goorm.io/category/tech-ko/",
-      "passing_roles": [
-        "데이터·AI"
-      ],
-      "role_counts": {
-        "서버·백엔드": 4,
-        "웹 프론트엔드": 1,
-        "모바일": 0,
-        "데이터·AI": 20
-      },
-      "tech_count": 21,
-      "job_count": 1,
       "gate": "first_count_only",
       "final_area_gate": false
     },

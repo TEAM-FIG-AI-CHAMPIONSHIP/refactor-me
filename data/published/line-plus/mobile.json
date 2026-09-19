@@ -1,0 +1,303 @@
+{
+  "company": {
+    "slug": "line-plus",
+    "name": "라인플러스"
+  },
+  "job": {
+    "slug": "mobile",
+    "name": "모바일"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-line-plus-01",
+      "label": "데이터 플랫폼 및 대규모 데이터 처리",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-9b4643532c35b61f",
+        "ev-053eae56df51295d"
+      ]
+    },
+    {
+      "id": "dom-line-plus-02",
+      "label": "코드 품질·서비스 신뢰성(SLO)·AI 활용 도구화 잡다 사례",
+      "counts": {
+        "blog": 10
+      },
+      "evidenceIds": [
+        "ev-57acbddedaa06dc7",
+        "ev-6629c15e9585409a",
+        "ev-1d2cfe29ec90e6d1",
+        "ev-c35040e122e74ab0",
+        "ev-31a118f490a40167",
+        "ev-c109618f6a48b44f",
+        "ev-43f99861317c7d1c",
+        "ev-cf27cabaf659cd52",
+        "ev-55240cda3659fef2",
+        "ev-ff858639672af3af"
+      ]
+    },
+    {
+      "id": "dom-line-plus-03",
+      "label": "AI 에이전트 개발 및 조직 도입",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-fc584354289ef378",
+        "ev-22095dc9b999f659",
+        "ev-12e695132f428fee",
+        "ev-9682e7e1ff73a994",
+        "ev-80a653d5f3b7f721"
+      ]
+    },
+    {
+      "id": "dom-line-plus-04",
+      "label": "백엔드 인프라 및 분산 시스템 아키텍처",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-87b9bb66ba4ebb4a"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-websocket",
+        "title": "연결 토큰·WebSocket 계약 기반 도메인 독립 모바일 채팅 모듈",
+        "body": "특정 서비스 도메인에 종속되지 않는 채팅 플랫폼을 만들기 위해 인증 책임을 연동 서비스에 두고 연결 토큰과 WebSocket 계약으로 채팅 허브를 분리한 설계를 참고해, 본인의 모바일 앱에 재사용 가능한 채팅 모듈을 설계해 보세요. 호스트 앱이 로그인 토큰 대신 짧은 수명의 연결 토큰을 발급해 채팅 모듈에 넘기고, 채팅 모듈은 이 토큰과 정해진 WebSocket 메시지 계약만으로 동작하도록 구현해 여러 앱(또는 여러 화면)에서 동일 모듈을 재사용할 수 있게 만듭니다.",
+        "steps": [
+          "호스트 앱과 채팅 모듈 사이에 주고받을 연결 토큰 발급 규격을 정의한다",
+          "WebSocket 메시지 계약(연결·메시지 송수신·종료)을 문서화하고 구현한다",
+          "채팅 모듈이 호스트 앱의 도메인 모델을 몰라도 동작하도록 인터페이스를 분리한다",
+          "서로 다른 두 화면(또는 두 개의 샘플 앱)에서 동일 채팅 모듈을 재사용해 본다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-57acbddedaa06dc7"
+        ]
+      },
+      {
+        "id": "sg-attributedstring-ios",
+        "title": "AttributedString 착안 타입 세이프 iOS 설정 시스템",
+        "body": "대규모 iOS 설정에서 도메인 역의존과 문자열 파싱 누수를 피하기 위해 AttributedString에서 착안한 타입 안전 설정 구조를 만들고 Swift 6 Sendable·OSAllocatedUnfairLock으로 동시성 안전성을 확보한 사례를 참고해, 본인의 iOS 앱에서 문자열 키로 설정값을 읽고 쓰던 기존 코드를 타입 안전한 설정 구조로 재설계해 보세요. 설정 도메인 모델이 상위 UI 모듈에 역의존하지 않도록 계층을 분리하고, Swift 6 Sendable로 동시성 안전성을 컴파일 타임에 검증합니다.",
+        "steps": [
+          "문자열 키로 설정값을 읽고 쓰던 기존 코드를 찾아 타입 안전 구조로 재설계한다",
+          "설정 도메인 모델이 상위 UI 모듈에 의존하지 않도록 계층을 분리한다",
+          "Swift 6 Sendable 프로토콜을 적용해 설정 타입의 동시성 안전성을 컴파일 타임에 검증한다",
+          "OSAllocatedUnfairLock으로 다중 화면에서의 동시 읽기/쓰기 시나리오를 테스트한다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-6629c15e9585409a"
+        ]
+      },
+      {
+        "id": "sg-ai-android-ui-cli",
+        "title": "AI 에이전트를 위한 Android 빌드·UI 검증 CLI 도구",
+        "body": "AI 에이전트가 대규모 Android 프로젝트를 자율적으로 빌드·테스트·UI 검증할 수 있도록 IDE 기능을 CLI로 노출하고 Compose Preview 이미지·semantics와 실제 출력 기반 성공 판정을 제공한 사례를 참고해, 본인의 Android 프로젝트에서 AI 코딩 에이전트가 빌드·테스트·UI 검증 결과를 스스로 확인할 수 있는 CLI 도구를 만들어 보세요. Compose Preview를 이미지로 캡처하고 semantics 트리를 함께 출력해 에이전트가 실제 렌더링 결과를 근거로 성공 여부를 판정하도록 구현합니다.",
+        "steps": [
+          "Gradle 빌드·테스트 실행 결과를 표준화된 형식으로 출력하는 CLI 명령을 만든다",
+          "Compose Preview를 이미지로 캡처해 파일로 저장하는 기능을 구현한다",
+          "Compose semantics 트리를 텍스트로 덤프하는 기능을 추가한다",
+          "이미지·semantics·실제 출력을 근거로 성공/실패를 판정하는 규칙을 정의하고 CLI에 통합한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-fc584354289ef378"
+        ]
+      },
+      {
+        "id": "sg-chromadb-agent-skill-sdk-rag",
+        "title": "ChromaDB·Agent Skill 기반 모바일 SDK 레퍼런스 RAG 도우미",
+        "body": "대량 기술 문서를 에이전트가 효율적으로 참조하도록 ChromaDB 벡터 검색으로 RAG를 구성하고 검색 절차를 Agent Skill로 패키징해 필요한 시점에만 컨텍스트를 로딩한 사례를 참고해, 본인이 자주 쓰는 모바일 SDK(Android Jetpack, Swift 표준 라이브러리 등) 공식 문서를 ChromaDB에 적재하고, 검색 절차를 담은 SKILL.md를 작성해 코딩 에이전트가 필요할 때만 검색 스킬을 호출하도록 구성해 보세요.",
+        "steps": [
+          "모바일 SDK 공식 문서를 수집해 청크 단위로 분할한다",
+          "ChromaDB에 임베딩을 적재해 벡터 검색이 가능하도록 구성한다",
+          "검색 절차와 컬렉션 위치를 설명하는 SKILL.md를 작성해 Agent Skill로 패키징한다",
+          "스킬 적용 전후로 코딩 에이전트의 검색 정확도와 지시문 길이를 비교한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-9682e7e1ff73a994"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-ai",
+        "from": "AI 코딩 에이전트에게 그냥 빌드를 시켜봤다면",
+        "to": "Compose Preview 이미지·semantics 기반 실제 출력 성공 판정 체계까지 CLI로 직접 구현해보기",
+        "body": "단순히 빌드 성공/실패만 확인하던 수준을 넘어, Compose Preview 이미지와 semantics 트리를 근거로 에이전트가 UI 결과를 스스로 판정할 수 있는 CLI 체계로 심화하는 실습입니다.",
+        "steps": [
+          "AI 에이전트가 빌드/테스트 명령을 직접 실행해보게 한다",
+          "Compose Preview 이미지 캡처와 semantics 덤프 기능을 CLI에 추가한다",
+          "이미지·semantics를 근거로 UI 회귀 여부를 자동 판정하는 로직을 구현한다",
+          "의도적으로 UI를 깨뜨린 커밋에서 에이전트가 문제를 정확히 잡아내는지 검증한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-fc584354289ef378"
+        ]
+      },
+      {
+        "id": "sg-adk",
+        "from": "ADK로 단일 에이전트를 만들어봤다면",
+        "to": "State·도구 필터링·sub-agent로 컨텍스트 범위를 분리해 토큰 사용량 절감까지 실험해보기",
+        "body": "ADK 에이전트의 context rot과 토큰 낭비를 줄이기 위해 State·include_contents·도구 필터링·sub-agent·context filter로 컨텍스트 수명과 범위를 분리한 기법을 직접 적용해 토큰 사용량 변화를 측정합니다.",
+        "steps": [
+          "단일 에이전트로 모바일 이슈 트리아지 작업을 수행하는 v1을 구현한다",
+          "도구 필터링과 sub-agent로 역할을 분리한 v2를 구현한다",
+          "State와 include_contents 설정으로 컨텍스트 수명을 분리한다",
+          "v1과 v2의 토큰 소비량을 동일한 작업 기준으로 비교 측정한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-22095dc9b999f659"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-9b4643532c35b61f",
+      "title": "ì½ë íì§ ê°ì ê¸°ë² 24í¸: ì ì°ì ê°ì¹",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-24"
+    },
+    {
+      "id": "ev-053eae56df51295d",
+      "title": "ëì  ì¬ì©ì ë¶í ì íì©í ìë¡ì´ A/B í ì¤í¸ ìì¤í ì ìê°í©ëë¤Â",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/advanced-ab-test-system-with-dynamic-user-segmentation"
+    },
+    {
+      "id": "ev-57acbddedaa06dc7",
+      "title": "도메인에 의존하지 않는 채팅 플랫폼은 어떻게 만들었을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/how-we-built-a-domain-agnostic-chat-platform"
+    },
+    {
+      "id": "ev-6629c15e9585409a",
+      "title": "AttributedString 구조로 풀어낸 대규모 iOS 설정 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/a-large-scale-ios-configuration-system-implemented-with-an-attributedstring-structure"
+    },
+    {
+      "id": "ev-1d2cfe29ec90e6d1",
+      "title": "ì½ë íì§ ê°ì ê¸°ë² 22í¸: To equal, or not to equal",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-22"
+    },
+    {
+      "id": "ev-c35040e122e74ab0",
+      "title": "ì½ë íì§ ê°ì ê¸°ë² 28í¸: ì ì½ ì¡°ê±´ìë ììì¸ê° ë°ìíë¤",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-28"
+    },
+    {
+      "id": "ev-31a118f490a40167",
+      "title": "ì½ë íì§ ê°ì ê¸°ë² 30í¸: (í¬ëª í) ì´ëª ì ë¶ì ì¤",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/techniques-for-improving-code-quality-30"
+    },
+    {
+      "id": "ev-c109618f6a48b44f",
+      "title": "PD1 AI í´ì»¤í¤, ê·¸ ë¨ê±°ì ë ì´ê¸° ìì¼ë¡!",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/pd1-ai-hackathon-recap"
+    },
+    {
+      "id": "ev-43f99861317c7d1c",
+      "title": "í ë¬ì§ë¦¬ ê³¼ì , ë°ì´ë¸ ì½ë©ì¼ë¡ 5ì¼ ë§ì!(ChatGPTÂ·Cursor)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/finishing-a-1-month-assignment-in-5-days-with-vibe-coding"
+    },
+    {
+      "id": "ev-cf27cabaf659cd52",
+      "title": "ì± ì±ê³µì ìí íì ìì: ì¥ì ëª¨ëí°ë§",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/outage-monitoring-for-app-success"
+    },
+    {
+      "id": "ev-55240cda3659fef2",
+      "title": "Claude Code Action: ì¡°ì§ ì ë°ì ì½ë íì§ì ì§í¤ë AI ì½ë ë¦¬ë·° íë«í¼í",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/building-ai-code-review-platform-with-claude-code-action"
+    },
+    {
+      "id": "ev-ff858639672af3af",
+      "title": "ë©ì ì ì© ì¨ëë°ì´ì¤ ì´ë¯¸ì§ ëª¨ë¸ íìµê¸° 2í¸: ì´ì ì§ì° ë¹ìê¸°íê·(non-autoregressive) ìº¡ì  ìì± ì ëµ",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/on-device-image-model-trainer-for-messenger-2"
+    },
+    {
+      "id": "ev-fc584354289ef378",
+      "title": "AI 에이전트를 위한 Android CLI: 대규모 모바일 개발 환경에 적용하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/android-cli-for-ai-agents-at-scale"
+    },
+    {
+      "id": "ev-22095dc9b999f659",
+      "title": "ODW #7: 세 가지 방법으로 토큰 소비량 40% 절감! ADK를 이용한 컨텍스트 엔지니어링",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/cut-token-usage-40-percent-with-adk-context-engineering"
+    },
+    {
+      "id": "ev-12e695132f428fee",
+      "title": "AI는 QA를 대체하지 않았다, 대신 확장했다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/ai-augments-qa-rather-than-replacing-it"
+    },
+    {
+      "id": "ev-9682e7e1ff73a994",
+      "title": "ODW #5: 벡터 DB와 에이전트 스킬로 RAG 시스템 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/building-rag-system-with-vector-db-and-agent-skills"
+    },
+    {
+      "id": "ev-80a653d5f3b7f721",
+      "title": "ODW #3: MCP 서버를 안전하게 활용해 개발 효율 높이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/improving-development-efficiency-with-secure-mcp-servers"
+    },
+    {
+      "id": "ev-87b9bb66ba4ebb4a",
+      "title": "Pushsphere: LINE ë©ì ì ì ë¹ ë¥´ê³ ì ë¢°í ì ìë ëë í¸ì ìë¦¼ ë¹ë²",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/pushsphere-reliable-and-prompt-high-volume-push-notification"
+    }
+  ]
+}

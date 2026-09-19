@@ -1,0 +1,196 @@
+{
+  "company": {
+    "slug": "nds",
+    "name": "농심데이터시스템(NDS)"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-15T04:04:31Z",
+  "window": {
+    "from": "2025-09-15",
+    "to": "2026-09-15"
+  },
+  "domains": [
+    {
+      "id": "dom-nds-01",
+      "label": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-6187f401ea1e6254",
+        "ev-40394b654ba1e573",
+        "ev-24df3993c73a1c0c",
+        "ev-47f918e3c8d9d73f"
+      ]
+    },
+    {
+      "id": "dom-nds-03",
+      "label": "S3 스토리지 운영 및 비용 최적화",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-cfa8fb21402fe4a6",
+        "ev-9a683a35dfb0ac1f",
+        "ev-390d6955f83e6cda"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-enclave-llm",
+        "title": "격리 Enclave 안에서 동작하는 프라이버시 보존 LLM 분석 환경",
+        "body": "인터넷이 차단된 Enclave VPC 안에서 Bedrock을 호출하고 결과만 반출 전 자동 검사를 거쳐 내보내는 구조를 직접 구축해, 민감 데이터를 다루는 데이터 분석·AI 파이프라인에서 데이터가 외부로 새지 않도록 설계하는 프로젝트를 만든다.",
+        "steps": [
+          "Internet Gateway가 없는 VPC 안에 분석용 인스턴스와 Bedrock VPC 엔드포인트를 구성한다",
+          "Terraform과 Packer로 분석 환경 이미지를 코드화해 반복 가능한 배포 파이프라인을 만든다",
+          "분석 결과를 반출하기 전 자동으로 민감정보를 검사·승인하는 게이트를 구현한다",
+          "동일 환경에서 여러 분석가가 동시에 작업할 때 승인 이력을 남기는 로그 체계를 추가한다"
+        ],
+        "domainId": "dom-nds-01",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-6187f401ea1e6254"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "학습 데이터셋 버전 관리 및 스토리지 티어링 자동화",
+        "body": "S3에 쌓이는 학습 데이터셋과 모델 아티팩트를 Lifecycle 규칙과 Batch Operations 복제 구조로 관리해, 오래된 버전은 자동으로 정리하고 필요한 데이터셋은 교차리전으로 복제되는 데이터 파이프라인용 스토리지 관리 도구를 만든다.",
+        "steps": [
+          "학습 데이터셋 버킷에 버전 관리를 켜고 현재 버전 만료·이전 버전 삭제를 분리한 Lifecycle 규칙을 설계한다",
+          "새로 추가되는 데이터셋뿐 아니라 기존에 쌓인 데이터셋까지 포함해 Batch Operations로 교차리전 복제를 수행하는 Manifest를 생성한다",
+          "복제·삭제 대상 객체를 접두사·태그 기준으로 구분해 규칙 충돌 없이 적용되는지 검증한다",
+          "전체 프로세스를 CLI 도구 또는 스크립트로 묶어 데이터 파이프라인에 재사용 가능하게 만든다"
+        ],
+        "domainId": "dom-nds-03",
+        "coversItemIds": [],
+        "evidenceIds": [
+          "ev-390d6955f83e6cda",
+          "ev-9a683a35dfb0ac1f"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-bedrock",
+        "from": "Bedrock을 인터넷이 열린 환경에서만 써봤다면",
+        "to": "Internet Gateway 없는 Enclave 구조를 직접 재현해 반출 승인 체계까지 만들어보기",
+        "body": "TRE(신뢰연구환경) 설계를 따라 Internet Gateway가 없는 VPC 안에 Bedrock 분석 환경을 재현하고, Terraform·Packer로 이미지를 코드화한 뒤 반출 전 자동 검사·승인 절차를 직접 구현한다.",
+        "steps": [
+          "Internet Gateway를 붙이지 않은 VPC를 구성하고 Bedrock 및 필요한 서비스에 VPC 엔드포인트로만 접근하게 만든다",
+          "Terraform과 Packer로 분석 환경 이미지를 코드화해 동일 환경을 반복 배포할 수 있게 만든다",
+          "분석 결과 파일이 외부로 나가기 전 자동으로 내용을 검사하고 승인받는 게이트 로직을 구현한다"
+        ],
+        "domainId": "dom-nds-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-6187f401ea1e6254"
+        ]
+      },
+      {
+        "id": "sg-ec2",
+        "from": "EC2 인스턴스를 수동으로 백업해봤다면",
+        "to": "RPO/RTO 지표 기반 자동 백업·복원 검증 체계로 확장해 모델 아티팩트 백업에 적용하기",
+        "body": "RPO·RTO 지표를 기준으로 백업 주기와 보존 정책을 정의하고, Backup Vault·Backup Plan·Resource Assignment 세 요소와 태그 기반 자동 리소스 할당을 구성해, 모델 학습 산출물이나 데이터셋 저장소까지 백업 대상을 확장하는 실습을 진행한다.",
+        "steps": [
+          "RPO·RTO 목표값을 정의하고 그에 맞는 백업 주기·보존 정책을 설계한다",
+          "Backup Vault, Backup Plan, Resource Assignment를 태그 기반으로 구성해 자동으로 리소스가 백업 대상에 포함되게 만든다",
+          "Cross-Region 복제를 적용해 모델 아티팩트나 데이터셋이 저장된 리소스가 재해 상황에서도 복원 가능한지 확인한다"
+        ],
+        "domainId": "dom-nds-01",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-47f918e3c8d9d73f"
+        ]
+      },
+      {
+        "id": "sg-s3-batch-operations",
+        "from": "S3 Batch Operations로 단일 계정 안에서만 복제해봤다면",
+        "to": "교차계정·교차리전 복제 권한 체계 전체를 직접 구성해보기",
+        "body": "신규 객체만 복제되는 S3 복제 규칙의 한계를 넘어, 교차계정·교차리전 환경에서 IAM Role 신뢰관계와 소스/대상/매니페스트 버킷 정책을 모두 직접 작성해 기존에 쌓인 데이터셋까지 Batch Operations로 일괄 복제하는 절차를 재현한다.",
+        "steps": [
+          "소스 계정의 IAM Role Trust Policy와 Permissions를 작성해 대상 계정에서 접근할 수 있게 구성한다",
+          "소스·대상·매니페스트 버킷 정책을 각각 작성해 Batch Operations가 정상 동작하는 권한 체인을 완성한다",
+          "기존에 쌓여 있던 객체 목록으로 Manifest 파일을 만들어 Batch Operations 복제 Job을 실행한다"
+        ],
+        "domainId": "dom-nds-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-9a683a35dfb0ac1f"
+        ]
+      },
+      {
+        "id": "sg-s3",
+        "from": "S3 버킷을 콘솔에서 하나씩 비워봤다면",
+        "to": "대용량 버킷을 Lifecycle 규칙 두 개로 자동으로 비우는 절차까지 재현해보기",
+        "body": "객체가 대량으로 쌓인 버킷에서 콘솔의 Empty Bucket 방식이 비효율적인 이유를 직접 겪어본 뒤, 현재 버전 만료·이전 버전 영구 삭제를 담은 규칙과 삭제 마커 삭제를 담은 규칙을 분리해 구성하고 버킷이 자동으로 비워지는 과정을 관찰한다.",
+        "steps": [
+          "객체 수만 개가 쌓인 테스트 버킷을 만들고 콘솔 Empty Bucket 방식의 소요 시간을 측정해본다",
+          "현재 버전 만료와 이전 버전 영구 삭제를 담은 Lifecycle 규칙 1을 구성한다",
+          "삭제 마커 삭제를 담은 별도의 Lifecycle 규칙 2를 구성해 두 규칙이 함께 동작하는지 확인한다"
+        ],
+        "domainId": "dom-nds-03",
+        "fromItemIds": [],
+        "evidenceIds": [
+          "ev-390d6955f83e6cda"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-6187f401ea1e6254",
+      "title": "AWS로 구현한 Internet Gateway가 없는 연구환경, 신뢰연구환경(TRE) 솔루션 NDS AI·RE",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4359/"
+    },
+    {
+      "id": "ev-40394b654ba1e573",
+      "title": "AWS Kiro를 활용한 바이브코딩 협업 및 관리 환경 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4320/"
+    },
+    {
+      "id": "ev-24df3993c73a1c0c",
+      "title": "Bedrock API Key 하나가 수 천만원 청구서로 돌아온 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/ai/4225/"
+    },
+    {
+      "id": "ev-47f918e3c8d9d73f",
+      "title": "AWS Backup 기술 소개 – 클라우드 시대의 생존 전략과 데이터 복원 체계",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3285/"
+    },
+    {
+      "id": "ev-cfa8fb21402fe4a6",
+      "title": "AWS S3 복제 (선택 기준 & 비용)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3330/"
+    },
+    {
+      "id": "ev-9a683a35dfb0ac1f",
+      "title": "AWS S3 교차계정/리전 간 복제 및 배치",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3352/"
+    },
+    {
+      "id": "ev-390d6955f83e6cda",
+      "title": "AWS S3 버킷 삭제 작업 (수명 주기 정책)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3322/"
+    }
+  ]
+}

@@ -16,6 +16,12 @@ import trafilatura
 sys.path.insert(0, str(Path(__file__).parent))
 from paths import ARTICLES_FILE, EXTRACT_REPORT, EXTRACTED_FILE
 
+_PIPELINE_DIR = Path(__file__).resolve()
+while _PIPELINE_DIR.name != "pipeline":
+    _PIPELINE_DIR = _PIPELINE_DIR.parent
+sys.path.insert(0, str(_PIPELINE_DIR / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -60,7 +66,11 @@ def main() -> None:
         print(f"[{index}/{len(articles)}] {article['company']} {(article.get('title') or '')[:40]}")
         try:
             response = session.get(article["url"], timeout=TIMEOUT)
-            html = response.text if response.ok else None
+            if response.ok:
+                fix_response_encoding(response)
+                html = response.text
+            else:
+                html = None
         except requests.RequestException as exc:
             html = None
             failures.append({"article_id": article["article_id"], "url": article["url"], "reason": str(exc)})

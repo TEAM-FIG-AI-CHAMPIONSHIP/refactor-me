@@ -20,6 +20,12 @@ from dateutil.relativedelta import relativedelta
 
 sys.path.insert(0, str(Path(__file__).parent))
 from paths import ARTICLES_FILE, COLLECT_REPORT, COMPANIES_FILE, EXPAND_REPORT
+
+_PIPELINE_DIR = Path(__file__).resolve()
+while _PIPELINE_DIR.name != "pipeline":
+    _PIPELINE_DIR = _PIPELINE_DIR.parent
+sys.path.insert(0, str(_PIPELINE_DIR / "src"))
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402
 from url_filters import looks_like_article
 
 HEADERS = {
@@ -305,6 +311,7 @@ def collect_kakao(session, source, cutoff):
         if not html_response.ok:
             failed += 1
             continue
+        fix_response_encoding(html_response)
         published = html_published(html_response.text) or parse_date(lastmod_map.get(url))
         title = html_title(html_response.text)
         if not published:
@@ -416,6 +423,7 @@ def collect_lg_ai(session, source, cutoff):
         if not html_response.ok:
             failed += 1
             continue
+        fix_response_encoding(html_response)
         published = html_published(html_response.text)
         title = html_title(html_response.text)
         if not published:
@@ -462,6 +470,7 @@ def collect_yogiyo_sitemap(session, source, cutoff, already_urls):
             continue
         if not html_response.ok:
             continue
+        fix_response_encoding(html_response)
         published = html_published(html_response.text) or parse_date(lastmods.get(url))
         title = html_title(html_response.text)
         if not published:
