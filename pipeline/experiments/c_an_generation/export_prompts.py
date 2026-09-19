@@ -8,8 +8,9 @@ export_proposal_prompts.py(#124, Area 단위)와 같은 패턴이지만 단위�
 
   1. 이 스크립트가 회사×직무별로 프롬프트 .txt 파일과 manifest를 만든다.
      입력 재료는 ``c_an_input.build_input_packs``(#138)가 조립하는,
-     그 직무에 걸린 Area들(이름·설명·evidence·기존 Area 단위 proposals)
-     이다. 본문 캐시 두 곳을 합쳐서 article_id가 있으면 본문 전체를
+     그 직무에 걸린 Area들(이름·evidence·기존 Area 단위 제안)이다.
+     회사 단위로 쓰인 ``area_description`` 은 싣지 않는다 —
+     ``_pack_payload`` 참고. 본문 캐시 두 곳을 합쳐서 article_id가 있으면 본문 전체를
      맥락으로 함께 싣는다(``load_content_cache`` 참고) — 없으면
      engineering_focus 요약만으로 진행한다. quote 근거는 본문이 있어도
      항상 engineering_focus 기준으로만 뽑게 한다 — 그게 실제로
@@ -167,7 +168,14 @@ SYSTEM_PROMPT = """
    표현을 쓰지 마세요. 한 카드 안에서 문구가 겹쳐도 안 됩니다.
 3. steps에는 **할 일**만 담으세요. 조언·설명은 body에 쓰세요.
 4. 하한을 채우려고 **억지로 만들지 마세요.** 안 나오면 적게 내세요 —
-   게시되지 않는 편이 억지 제안보다 낫습니다.
+   게시되지 않는 편이 억지 제안보다 낫습니다. 판단 기준은 근거입니다.
+   · 제안 하나는 **자기 근거 글을 가져야** 합니다. 같은 글을 서로 다른
+     제안 셋 이상의 근거로 쓰고 있다면, 그건 근거가 넉넉한 게 아니라
+     제안이 서로 겹치는 것입니다.
+   · 그래서 **제안 수는 DATA 에 실린 글 수를 크게 넘을 수 없습니다.**
+     글이 2편인데 아홉 개를 내는 일은 없어야 합니다.
+   · 하한(신규 2개·심화 3개)에 못 미쳐도 **그대로 내세요.** 개수를
+     맞추려고 덧붙이지 마세요 — 그 조합은 게시되지 않는 게 맞습니다.
 5. 한 페이지에서 new와 deepen이 **같은 결과물**을 가리키지 마세요.
 6. DATA의 area_name은 이 직무 관점으로 쓴 **영역 라벨**이고, 화면에는
    이 이름이 칩으로 나갑니다. 라벨에 도구·라이브러리 이름이 들어가지
@@ -204,14 +212,30 @@ SYSTEM_PROMPT = """
 13. to는 **할 일을 직접** 말하세요. "…로 넓혀 보기", "…까지
     고민해 보기" 같은 상투적 꼬리를 붙이지 마세요.
 
+규칙 — 제목·from·to 의 말투:
+
+14. title·from·to 는 **그 도구를 모르는 사람도 무엇을 만드는지 그릴 수
+    있게** 쓰세요. 제품·라이브러리·사내 도구 이름은 여기 넣지 말고,
+    무엇이 달라지는지로 쓰세요. 이름이 꼭 필요하면 body 와 steps 에
+    쓰세요 — 거기서는 오히려 구체적이어야 합니다.
+    · "필터를 눌러도 기다리지 않는 10만 행 대시보드" → 씁니다
+    · "호출 순서를 틀려도 깨지지 않는 연동 SDK" → 씁니다
+    · "lodash를 걷어낼 수 있는 트리쉐이킹 되는 유틸 패키지 만들어
+      배포하기" → 안 씁니다 (도구 이름이 제목을 끌고 갑니다)
+    · "Public Interface·Domain·External Service 세 계층으로 나눈 미니
+      SDK로 다시 짜기" → 안 씁니다 (남의 설계 용어를 그대로 옮겼습니다)
+    한 줄로 읽히게 **40자 안팎**으로 쓰세요. 길어지면 대개 용어를 늘어
+    놓고 있는 것입니다.
+
 규칙 — 그 밖에:
 
 - "다른 회사에도 그대로 적용되는 일반론"은 금지합니다. 예를 들어
   "확장성을 고려하세요", "테스트 커버리지를 높이세요" 같은 뻔한
-  제안은 쓰지 마세요. body와 steps에는 DATA에 등장하는 구체적인
-  기술/시스템/도메인 용어가 최소 하나는 들어가야 합니다.
-- DATA에 이미 area의 proposals(이전 단계에서 만든 Area 단위 제안)가
-  있으면, 그것을 그대로 베끼지 말고 이 회사·이 직무에 맞게 다듬는
+  제안은 쓰지 마세요. **body와 steps에는** DATA에 등장하는 구체적인
+  기술/시스템/도메인 용어가 최소 하나는 들어가야 합니다 — title·from·to
+  는 여기 해당하지 않습니다(14번을 따릅니다).
+- DATA에 이미 area의 existing_proposals(이전 단계에서 만든 Area 단위
+  제안)가 있으면, 그것을 그대로 베끼지 말고 이 회사·이 직무에 맞게 다듬는
   재료로 쓰세요. steps가 없으니 새로 뽑아야 합니다.
 - title/from/to/body는 한국어로 간결하게 쓰세요.
 """
@@ -304,12 +328,54 @@ def load_experience_items(job_slug: str) -> list[dict]:
     return items
 
 
+def _usable_proposals(proposals: object, article_ids: set[str]) -> dict | None:
+    """이전 단계 Area 단위 제안 중 **이 직무에서 실제로 인용할 수 있는 것**만 남긴다.
+
+    ``proposals`` 의 근거는 Area 가 회사 단위였을 때 붙은 것이라, 직무
+    필터(``evidence_matches_role``)로 빠진 글을 가리키는 경우가 많다.
+    79조합 전수에서 인용의 절반 가까이가 그런 상태였고, 프롬프트 분량의
+    17.5% 가 "읽어도 인용할 수 없는 재료" 였다. 규칙 7 은 그 영역의 글만
+    인용하라고 하므로, 애초에 인용 못 하는 제안은 싣지 않는다.
+
+    출력 쪽 이름과 맞추려고 ``deep_dive`` 를 ``deepen`` 으로 바꾼다 —
+    같은 프롬프트 안에서 심화를 두 이름으로 부르지 않게 한다.
+    """
+    if not isinstance(proposals, dict):
+        return None
+
+    kept: dict[str, list] = {}
+    for src_key, out_key in (("new", "new"), ("deep_dive", "deepen")):
+        items = []
+        for item in proposals.get(src_key) or []:
+            usable = [
+                ev
+                for ev in (item.get("evidence") or [])
+                if ev.get("article_id") in article_ids
+            ]
+            if not usable:
+                continue
+            items.append({**item, "evidence": usable})
+        if items:
+            kept[out_key] = items
+
+    return kept or None
+
+
 def _pack_payload(pack: InputPack, content_by_id: dict[str, str]) -> dict:
     """프롬프트 DATA 섹션에 넣을 회사×직무 재료(Area 목록).
 
     Area 안의 개별 evidence 도 ``pack["job_slug"]`` 로 한 번 더 거릅니다.
     ``build_evidence_catalog`` 과 같은 기준이라, 프롬프트에 실린 글만
     게시 ``evidence[]`` 에 남습니다.
+
+    ``area_description`` 은 싣지 않습니다. 재분류(role_relabel ④)가
+    라벨만 직무별로 다시 썼고 설명은 회사 단위 한 벌로 남아서, 79조합
+    중 55개(53%) 영역이 **직무별 라벨과 그 라벨을 부정하는 설명**을
+    함께 받고 있었습니다(예: 라벨 "Text2SQL·RAG·OCR 등 LLM 기능 구축"
+    ↔ 설명 "백엔드 실무 트러블슈팅을 다룬다"). 설명의 절반 이상에는
+    규칙 6 이 라벨에서 지운 도구·제품 이름이 그대로 남아 있었습니다.
+    같은 프롬프트의 ``engineering_focus`` 총량이 설명의 7.5배라 재료는
+    그쪽으로 충분합니다.
 
     ``area_name`` 은 재분류(role_relabel ④)가 이 직무 관점으로 다시 쓴
     ``labels_by_role[job]`` 을 먼저 씁니다 — ``build_domains`` 과 같은
@@ -342,9 +408,10 @@ def _pack_payload(pack: InputPack, content_by_id: dict[str, str]) -> dict:
             {
                 "id": area.get("id", ""),
                 "area_name": label,
-                "area_description": area.get("area_description", ""),
                 "evidence": evidence,
-                "existing_proposals": area.get("proposals"),
+                "existing_proposals": _usable_proposals(
+                    area.get("proposals"), {e["article_id"] for e in evidence}
+                ),
             }
         )
     return {
@@ -436,6 +503,7 @@ def main() -> None:
         articles_total += len(article_ids)
         articles_with_content += sum(1 for aid in article_ids if aid in content_by_id)
 
+        payload = _pack_payload(pack, content_by_id)
         manifest.append(
             {
                 "company_slug": pack["company_slug"],
@@ -444,6 +512,13 @@ def main() -> None:
                 "job_name": pack["job_name"],
                 "area_ids": [a.get("id", "") for a in pack["areas"]],
                 "article_ids": article_ids,
+                # 규칙 7(근거는 domainId 로 고른 그 영역의 글에서만)을
+                # import_responses.py 가 코드로 확인할 수 있게 영역별로도 싣는다.
+                "area_article_ids": {
+                    a["id"]: [e["article_id"] for e in a["evidence"]]
+                    for a in payload["areas"]
+                },
+                "experience_item_ids": [i["id"] for i in payload["experience_items"]],
                 "prompt_file": str(file_path.relative_to(REPO_ROOT)),
                 "expected_response_file": f"responses/{filename.replace('.txt', '.json')}",
             }
