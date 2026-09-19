@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getExperienceCatalog, listRoles, listJobs, dataSource } from "@/lib/data";
+import {
+  getExperienceCatalog,
+  listRoles,
+  listJobs,
+  listReverseCandidates,
+  dataSource,
+} from "@/lib/data";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { StepHeader } from "@/components/ui/StepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
@@ -24,6 +30,20 @@ export default async function MatchResultPage({ params }: Props) {
 
   const catalog = getExperienceCatalog();
 
+  /* 판정은 클라이언트에서 돕니다(경험이 브라우저에만 있습니다). 서버는
+     재료만 내려보냅니다 — 분석을 통째로 넘기지 않는 이유는
+     `listReverseCandidates()` 주석에 있습니다. */
+  const candidates = listReverseCandidates(role);
+
+  /* 화면에는 항목 이름을 씁니다. id(`write-tests`)를 그대로 내보이면 무엇을
+     더 해야 하는지 읽을 수 없습니다. Map 은 서버 경계를 못 넘어 평범한
+     객체로 만듭니다. */
+  const itemLabels = Object.fromEntries(
+    catalog.groups.flatMap((group) =>
+      group.items.map((item) => [item.id, item.label]),
+    ),
+  );
+
   return (
     <>
       <StepHeader current="done" role={role} />
@@ -45,6 +65,8 @@ export default async function MatchResultPage({ params }: Props) {
             role={job.slug}
             roleName={job.name}
             companyCount={companyCount}
+            candidates={candidates}
+            itemLabels={itemLabels}
           />
         </PageWidth>
       </main>
