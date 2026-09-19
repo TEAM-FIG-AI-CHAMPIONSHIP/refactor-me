@@ -1,8 +1,4 @@
-import type {
-  Analysis,
-  ExperienceInput,
-  ExperienceCatalog,
-} from "@/types/data";
+import type { ExperienceInput, ExperienceCatalog } from "@/types/data";
 
 /**
  * 고른 경험으로 화면을 조금 다르게 그리는 판단 부분입니다.
@@ -14,8 +10,9 @@ import type {
  * 적힌 `coversItemIds` / `fromItemIds` 와 고른 항목이 겹치는지만 봅니다.
  * 키워드를 추측해 맞추거나, 없는 근거를 만들어 순위를 매기지 않습니다.
  *
- * 역매칭(3단계로 회사를 나누는 일)은 아직 비어 있습니다. 그쪽은 규칙이
- * 정해지지 않았고, 임시 규칙을 넣으면 근거 없는 배정이 사용자에게 나갑니다.
+ * 역매칭(3단계로 회사를 나누는 일)도 같은 규칙 위에 있습니다 — 회사가 내건
+ * 제안을 하나씩 `stageForSuggestion()` 으로 나눈 뒤, 그 결과를 회사 한 칸으로
+ * 접습니다(`reverseMatch()`). 새로 세는 것도, 가중치를 주는 것도 없습니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
@@ -166,20 +163,163 @@ export function groundedFirst<T extends { id: string }>(
 }
 
 /**
- * 한 직무의 회사들을 3단계로 나눕니다. 미구현 — 규칙이 정해지면 여기를 채웁니다.
+ * 역매칭 판정에 필요한 최소 재료. 서버가 만들어 클라이언트로 넘깁니다.
  *
- * 화면은 이미 있습니다. 여기서 배열을 돌려주면
- * `components/match/ReverseStages.tsx` 가 그대로 그립니다 — 그릴 자리를
- * 만드는 일은 남아 있지 않고, 어디에 넣을지 정하는 일만 남았습니다.
- * `null` 인 동안 화면은 세 칸을 모두 열어 둔 채 비워 둡니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ * 왜 `Analysis` 를 그대로 쓰지 않나
  *
- * 채울 때 지킬 것:
- *  - 3단계를 모두 노출합니다. "지금은 거리가 있어요" 를 비우지 않습니다.
- *  - 순위를 매기지 않습니다. 회사를 줄 세우는 화면이 아닙니다.
+ * 경험은 브라우저에만 있어서(`experience-store.ts` 의 `getServerSnapshot()`
+ * 이 늘 `null`) 판정은 클라이언트에서 돌아야 합니다. 그런데 `Analysis[]` 를
+ * 그대로 넘기면 이 화면이 **한 번도 읽지 않는** `evidence` · `steps` · `body`
+ * 까지 통째로 번들에 실립니다. 게시본으로 재어 보면 이만큼 차이가 납니다.
+ *
+ *   backend  28곳   457.9KB → 20.1KB
+ *   data-ai  30곳   465.5KB → 21.6KB
+ *
+ * 그래서 서버가 판정에 쓰는 것만 골라 이 형태로 줄여서 보냅니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+export type ReverseCandidate = {
+  company: ReverseMatch["company"];
+  /** 대조한 직무. 카드가 스스로 링크를 만들 수 있도록 함께 싣습니다. */
+  jobSlug: string;
+  /**
+   * 이 조직이 다루는 영역. 근거가 많은 순으로 서버가 정렬해 보냅니다.
+   * `far` 칸 문장에 첫 번째 것만 씁니다 — 거리가 있는 회사에 대해 할 수 있는
+   * 가장 쓸모 있는 말이 "그럼 이 회사는 무엇을 하는 곳인가" 라서입니다.
+   */
+  domains: { label: string }[];
+  /**
+   * 제안마다 요구하는 경험 항목 id.
+   *
+   * 신규(`coversItemIds`)와 심화(`fromItemIds`)를 구분하지 않고 한 배열에
+   * 담습니다 — 회사를 어느 칸에 넣을지 정하는 데 둘의 차이가 쓰이지
+   * 않습니다. 제안 본문을 보여 주는 화면이 아니라서 제목도 필요 없습니다.
+   */
+  suggestionItemIds: string[][];
+};
+
+/**
+ * `step` 칸 문장에 쓸 "한 걸음". 걸린 제안이 가장 많은 항목 하나를 고릅니다.
+ *
+ * 모자란 것을 전부 늘어놓지 않습니다. `step` 인 제안은 저마다 하나씩
+ * 모자란데, 그걸 다 적으면 할 일 목록이 되어 "한 걸음" 이라는 말과 어긋납니다.
+ * 동점이면 먼저 나온 것을 씁니다 — `Map` 이 넣은 순서를 지킵니다.
+ */
+function topMissingLabel(
+  steps: { missing: string[] }[],
+  itemLabels: Record<string, string>,
+): string | undefined {
+  const counts = new Map<string, number>();
+  for (const { missing } of steps) {
+    const id = missing[0];
+    if (id) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+
+  let bestId: string | undefined;
+  let best = 0;
+  for (const [id, n] of counts) {
+    if (n > best) {
+      best = n;
+      bestId = id;
+    }
+  }
+  /* 이름을 못 찾으면 id 를 그대로 둡니다. 화면이 비는 것보다는 낫고,
+     비어 있으면 카탈로그가 어긋났다는 것을 우리가 바로 알아챕니다. */
+  return bestId === undefined ? undefined : (itemLabels[bestId] ?? bestId);
+}
+
+/**
+ * 회사 하나를 어느 칸에 넣을지 정하고, 왜 거기인지를 한 줄로 적습니다.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 접는 규칙 — "가장 가까운 제안 하나" (#165 결정 1 의 A안)
+ *
+ *   fit  제안이 하나라도 있으면          → 회사도 fit
+ *   step 없고 step 제안이 하나라도 있으면 → 회사는 step
+ *   그 밖                                 → far
+ *
+ * 비율(제안 절반이 fit 이면…)로 접지 않습니다. 절반이라는 임계값에 근거가
+ * 없고, 그건 우리가 계속 피해 온 "점수 만들기" 에 가깝습니다. 회사 단위로
+ * 다시 세는 방법도 안 씁니다 — 제안 8~11개가 요구하는 항목의 합집합이 너무
+ * 커서 사실상 전 회사가 far 로 몰립니다.
+ *
+ * 이 규칙은 "지금 바로 시작할 수 있는 제안이 있는 회사" 로 읽힙니다. 제안이
+ * 많은 회사가 fit 이 되기 쉽다는 편향은 남지만, 게시본으로 재어 보면 세 칸이
+ * 실제로 갈립니다. 순위는 매기지 않으므로 그 편향이 줄 세우기로 이어지지는
+ * 않습니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+function foldCompany(
+  candidate: ReverseCandidate,
+  input: ExperienceInput,
+  itemLabels: Record<string, string>,
+): ReverseMatch {
+  const { company, jobSlug, domains, suggestionItemIds } = candidate;
+  const stages = suggestionItemIds.map((itemIds) =>
+    stageForSuggestion(itemIds, input),
+  );
+
+  const fitCount = stages.filter(({ stage }) => stage === "fit").length;
+  if (fitCount > 0) {
+    return {
+      company,
+      jobSlug,
+      stage: "fit",
+      body: `지금 경험으로 시작할 수 있는 제안이 ${fitCount}개 있어요`,
+    };
+  }
+
+  const stepStages = stages.filter(({ stage }) => stage === "step");
+  if (stepStages.length > 0) {
+    const label = topMissingLabel(stepStages, itemLabels);
+    return {
+      company,
+      jobSlug,
+      stage: "step",
+      body: `한 가지만 더 하면 제안 ${stepStages.length}개가 열려요`,
+      ...(label ? { step: `한 걸음 — ${label}` } : {}),
+    };
+  }
+
+  /* far 에는 "무엇이 모자란지" 를 적지 않습니다. 모자란 것이 여럿이라
+     늘어놓으면 할 일 목록이 되고, 이 칸의 뜻은 "못 간다" 가 아니라 "지금은
+     순서가 아니다" 입니다. 대신 이 조직이 무엇을 하는 곳인지를 적습니다.
+
+     "쪽을" 로 받는 것은 조사 때문입니다. 영역 라벨은 받침이 있을 수도 없을
+     수도 있어서 "…이에요/예요" 를 쓰면 둘 중 하나가 틀립니다. */
+  const topDomain = domains[0]?.label;
+  return {
+    company,
+    jobSlug,
+    stage: "far",
+    body: topDomain
+      ? `${topDomain} 쪽을 자주 다뤄요`
+      : "지금 고른 경험과 겹치는 제안이 아직 없어요",
+  };
+}
+
+/**
+ * 한 직무의 회사들을 3단계로 나눕니다.
+ *
+ * 화면(`components/match/ReverseStages.tsx`)이 이 배열을 그대로 그립니다.
+ *
+ * 지킬 것 — 세 칸을 모두 노출합니다. 걸러내지 않고 회사를 전부 돌려주므로
+ * "지금은 거리가 있어요" 가 비지 않습니다. 순위를 매기지 않습니다. 받은
+ * 순서를 그대로 돌려주고, 칸 안의 순서에 의미를 두지 않습니다.
+ *
+ * `null` 은 "아직 나눌 수 없다" 입니다 — 경험이 없거나 하나도 고르지 않은
+ * 경우입니다. 이때 억지로 나누면 **전 회사가 far 로 몰려**, 나눠 준 것처럼
+ * 보이지만 실은 아무것도 나누지 못한 화면이 됩니다. 화면은 그 전에 경험을
+ * 받는 안내를 먼저 보여 줍니다(`ReverseResult.tsx`).
  */
 export function reverseMatch(
-  _analyses: Analysis[],
-  _input: ExperienceInput,
+  candidates: ReverseCandidate[],
+  input: ExperienceInput | null,
+  itemLabels: Record<string, string> = {},
 ): ReverseMatch[] | null {
-  return null;
+  if (!input || input.itemIds.length === 0) return null;
+  return candidates.map((candidate) =>
+    foldCompany(candidate, input, itemLabels),
+  );
 }
