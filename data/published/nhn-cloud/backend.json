@@ -17,7 +17,8 @@
       "id": "dom-nhn-cloud-02",
       "label": "GPU 멀티테넌시 컨테이너 오케스트레이션 플랫폼",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 3
       },
       "evidenceIds": [
         "ev-a87ea5c8c8ab3536"
@@ -27,7 +28,8 @@
       "id": "dom-nhn-cloud-03",
       "label": "컨테이너 CPU 제한과 커널 CPU 스로틀링",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 4
       },
       "evidenceIds": [
         "ev-a6ae8ed9561e2329"
@@ -37,7 +39,8 @@
       "id": "dom-nhn-cloud-05",
       "label": "인메모리 스토어 취약점과 DB 쿼리 성능 비교",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 2
       },
       "evidenceIds": [
         "ev-57ace3c961b6f955",

@@ -17,7 +17,8 @@
       "id": "dom-kakao-03",
       "label": "신입 백엔드 개발자의 DB 설계와 TDD 온보딩 회고",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 0
       },
       "evidenceIds": [
         "ev-cbde7c31ac0afec8",
@@ -28,7 +29,8 @@
       "id": "dom-kakao-04",
       "label": "관계형 DB 데이터 타입의 내부 저장 구조 분석",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 1
       },
       "evidenceIds": [
         "ev-e0d304f4472a1444",
@@ -39,7 +41,8 @@
       "id": "dom-kakao-05",
       "label": "CDC·HA·부하테스트로 다지는 백엔드 인프라 안정성",
       "counts": {
-        "blog": 6
+        "blog": 6,
+        "job": 10
       },
       "evidenceIds": [
         "ev-e8e9576cbfe5e024",

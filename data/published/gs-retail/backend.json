@@ -17,7 +17,8 @@
       "id": "dom-gs-retail-01",
       "label": "벡터 DB 멀티테넌시와 payload 필터 RBAC, 수집 워크플로",
       "counts": {
-        "blog": 4
+        "blog": 4,
+        "job": 1
       },
       "evidenceIds": [
         "ev-97419c83be6e1db4",
@@ -30,7 +31,8 @@
       "id": "dom-gs-retail-02",
       "label": "임베딩 검색과 선호 신호를 결합한 추천 서빙",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 1
       },
       "evidenceIds": [
         "ev-3cb9f49e8245015e"
@@ -40,7 +42,8 @@
       "id": "dom-gs-retail-03",
       "label": "협업 채널 연동과 OIDC/OBO 인증 어댑터 게이트웨이",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 0
       },
       "evidenceIds": [
         "ev-f60c745f7e035f87"

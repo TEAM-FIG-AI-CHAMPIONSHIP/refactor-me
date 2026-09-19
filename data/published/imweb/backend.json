@@ -17,7 +17,8 @@
       "id": "dom-imweb-01",
       "label": "DB 트랜잭션 잠금·캐시 동시성 성능 최적화",
       "counts": {
-        "blog": 4
+        "blog": 4,
+        "job": 0
       },
       "evidenceIds": [
         "ev-69a7682d0dceac17",
@@ -30,7 +31,8 @@
       "id": "dom-imweb-02",
       "label": "AI 에이전트 활용 백엔드 자동화 및 안정성 개선",
       "counts": {
-        "blog": 7
+        "blog": 7,
+        "job": 0
       },
       "evidenceIds": [
         "ev-6ff7754aa458f816",
@@ -46,7 +48,8 @@
       "id": "dom-imweb-03",
       "label": "인프라 안정성·배포 파이프라인 및 캐시 엔진 전환",
       "counts": {
-        "blog": 6
+        "blog": 6,
+        "job": 0
       },
       "evidenceIds": [
         "ev-fdd543352342f5ac",

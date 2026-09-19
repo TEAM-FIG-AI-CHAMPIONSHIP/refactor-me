@@ -17,7 +17,8 @@
       "id": "dom-daangn-01",
       "label": "배치 작업용 컨테이너 클러스터 운영과 오토스케일링",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 0
       },
       "evidenceIds": [
         "ev-905ea0bb68b92abf",
@@ -28,7 +29,8 @@
       "id": "dom-daangn-02",
       "label": "내부 플랫폼화와 서비스 경계 설계",
       "counts": {
-        "blog": 3
+        "blog": 3,
+        "job": 3
       },
       "evidenceIds": [
         "ev-6d0b51f2ec0f5077",
@@ -40,7 +42,8 @@
       "id": "dom-daangn-03",
       "label": "결제·인증 도메인 백엔드 아키텍처",
       "counts": {
-        "blog": 3
+        "blog": 3,
+        "job": 0
       },
       "evidenceIds": [
         "ev-75d1f9653594bba8",

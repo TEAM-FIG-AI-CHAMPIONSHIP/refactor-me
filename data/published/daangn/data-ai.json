@@ -17,7 +17,8 @@
       "id": "dom-daangn-01",
       "label": "활동 상태 데이터 레이어와 LLM 카테고리 분류",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 0
       },
       "evidenceIds": [
         "ev-ce03502e6754a9c3",
@@ -28,7 +29,8 @@
       "id": "dom-daangn-02",
       "label": "다중 DB ELT 데이터 플랫폼 구축",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 3
       },
       "evidenceIds": [
         "ev-a5c45c0e9e861f45"
@@ -38,7 +40,8 @@
       "id": "dom-daangn-03",
       "label": "사내 생성형 AI 플랫폼과 LLM Router",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 0
       },
       "evidenceIds": [
         "ev-c547f9471257e079"
