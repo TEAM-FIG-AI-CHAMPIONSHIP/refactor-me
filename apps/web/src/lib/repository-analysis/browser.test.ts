@@ -1,0 +1,124 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { analyzeRepository } from "./browser";
+import type { RepositoryAnalysisResponse } from "./types";
+
+/**
+ * 여기서 재는 것은 **실패해도 흐름이 안 막히는가**입니다.
+ *
+ * 결정 로그 11 이 "분석 실패 시 직접 입력으로 진행" 이라 정했고, §12.3 은
+ * "세 저장소 중 하나가 실패해도 성공 결과는 유지한다" 고 정했습니다. 그러려면
+ * 이 함수가 어떤 경우에도 던지지 않아야 합니다 — 하나가 던지면 `Promise.all`
+ * 이 나머지 결과까지 버립니다.
+ */
+
+function mockFetch(body: unknown, ok = true): void {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => ({ ok, json: async () => body }) as unknown as Response),
+  );
+}
+
+const success: RepositoryAnalysisResponse = {
+  ok: true,
+  analysisVersion: 1,
+  repository: {
+    url: "https://github.com/a/b",
+    commitSha: "sha",
+    keywords: ["TypeScript"],
+  },
+  candidates: [
+    {
+      experienceId: "http-contract",
+      statement: "엔드포인트를 설계해 봤다",
+      evidenceLevel: "strong_signal",
+      evidence: [
+        {
+          repositoryUrl: "https://github.com/a/b",
+          commitSha: "sha",
+          path: "src/routes.ts",
+          startLine: 1,
+          endLine: 20,
+          summary: "라우터",
+        },
+      ],
+      confirmationQuestion: "직접 만드셨나요?",
+    },
+  ],
+  versions: {
+    analysisVersion: 1,
+    promptVersion: 2,
+    catalogVersion: 3,
+    selectionVersion: 12,
+  },
+  usage: null,
+  cached: true,
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("analyzeRepository", () => {
+  it("성공하면 §13.1 이 보관하라는 모양으로 돌려준다", async () => {
+    mockFetch(success);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.analysis).toEqual({
+      url: "https://github.com/a/b",
+      commitSha: "sha",
+      roleId: "backend",
+      keywords: ["TypeScript"],
+      versions: success.ok ? success.versions : undefined,
+      candidates: success.ok ? success.candidates : [],
+    });
+  });
+
+  it("실패 이유를 사람이 읽을 문구로 바꾼다", async () => {
+    mockFetch({ ok: false, reason: "not_found_or_private" }, false);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.reason).toBe("not_found_or_private");
+    // 사용자가 할 수 있는 일을 말해야 합니다 — 상태 코드나 내부 이름이 아니라.
+    expect(outcome.message).toContain("건너뛸게요");
+  });
+
+  it("네트워크가 끊겨도 던지지 않는다", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("network down");
+      }),
+    );
+
+    // 던지면 Promise.all 이 나머지 저장소 결과까지 버립니다.
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+  });
+
+  it("모르는 실패 이유는 그대로 화면에 내보내지 않는다", async () => {
+    mockFetch({ ok: false, reason: "서버가 새로 만든 이유" }, false);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+  });
+
+  it("직무를 요청에 실어 보낸다", async () => {
+    mockFetch(success);
+
+    await analyzeRepository("https://github.com/a/b", "data-ai");
+
+    const [, init] = vi.mocked(fetch).mock.calls[0];
+    expect(JSON.parse(String(init?.body))).toEqual({
+      url: "https://github.com/a/b",
+      roleId: "data-ai",
+    });
+  });
+});

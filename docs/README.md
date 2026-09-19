@@ -16,10 +16,16 @@
 [`architecture/adr-001-route-structure.md`](./architecture/adr-001-route-structure.md)를
 기준으로 합니다.
 
-저장소 근거 수집기와 그 검증 방법은
-[`repository-evidence.md`](./repository-evidence.md) 에 있습니다. 경험 카탈로그를 어떤
-근거로 다시 짤지는 [`experience-catalog-draft.md`](./experience-catalog-draft.md) 에
-정리했습니다.
+저장소에서 경험 후보를 뽑는 일은 **[`repository-analysis.md`](./repository-analysis.md)**
+부터 봅니다 — 전체 목표와 흐름, 그리고 어느 기록이 어디 있는지가 거기 있습니다. 세부는
+셋으로 갈라 두었습니다.
+
+- [`repository-evidence.md`](./repository-evidence.md) — 파일을 고르는 **선별기** 버전 이력
+- [`repository-analysis/prompt-versions.md`](./repository-analysis/prompt-versions.md) — **프롬프트** 버전 이력
+- [`repository-analysis/runs/`](./repository-analysis/runs/) — 한 번 돌릴 때마다의 **실행 기록**
+
+경험 카탈로그를 어떤 근거로 다시 짤지는
+[`experience-catalog-draft.md`](./experience-catalog-draft.md) 에 정리했습니다.
 
 화면의 디자인 규칙은 [`design-system.md`](./design-system.md), 지금 어디까지
 되어 있고 다음에 무엇을 할지는 [`work-status.md`](./work-status.md) 를 봅니다.
