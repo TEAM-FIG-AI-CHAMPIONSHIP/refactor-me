@@ -44,6 +44,12 @@ def apply_posting_counts(analysis: dict, posting_counts: dict[str, int]) -> int:
     제안·근거는 건드리지 않습니다. 도메인 id 는 ``dom-`` + Area id 이므로
     접두사를 떼어 맵을 조회하고, 맵에 없는 도메인은 그대로 둡니다.
 
+    주의: ``build_domains`` 는 domain id 가 충돌하면 ``-2``, ``-3`` 을 붙이는데
+    (``build_domains`` 는 Area id 로 직접 조회), 이 함수는 id 에서 역산하므로
+    접미사가 붙은 도메인은 조용히 건너뜁니다. 지금은 게시본에 충돌 접미사가
+    0건이고 Area id 가 회사 slug 기반이라 안 터지지만, 이 전제가 깨지면
+    두 경로의 결과가 갈립니다.
+
     Returns:
         ``job`` 을 채우거나 바꾼 도메인 수.
     """
