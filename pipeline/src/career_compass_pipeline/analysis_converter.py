@@ -44,7 +44,8 @@ id 하나를 잘못 적은 것만으로 그 조합 전체가 게시에 실패합
 --------------------------------------------------
 ``analysis_validation.validate_analysis``의 기본값은 신규 ≥2·심화 ≥3인
 반면, ``publishing_gate.check_gate``의 게시 기준은 신규 ≥1·blog 근거
-≥5입니다. 두 기준을 그대로 이어 붙이면 신규 제안이 1~2개뿐인, 원래는
+≥2입니다(``DEFAULT_MIN_BLOG_EVIDENCE``. 재분류로 태그를 바로잡으면서
+5 에서 내려왔습니다 — `#159`). 두 기준을 그대로 이어 붙이면 신규 제안이 1~2개뿐인, 원래는
 게시 가능한 조합(GS리테일처럼 검증 후 신규가 줄어든 경우)이
 ``validate_analysis``에서 먼저 막혀 게이트까지 가지도 못합니다.
 
@@ -54,7 +55,7 @@ _suggestions=0, min_deepen_suggestions=0``) 호출해 참조 무결성만
 두 모듈의 기본값 자체는 건드리지 않았습니다 — 하한을 실제로 맞출지는
 "게이트와 합의 후" 결정할 사항이라 (작업 지시 5절) 여기서는 변환기
 호출부의 인자로만 그 결정을 반영합니다. 이 동작은
-``test_analysis_converter.py::test_gate_publishes_below_validate_default_minimums``
+``test_analysis_converter.py::test_gate_publishes_below_validate_analysis_default_minimums``
 로 고정돼 있습니다.
 
 LLM 호출 없음, 결정적(deterministic) 변환.
