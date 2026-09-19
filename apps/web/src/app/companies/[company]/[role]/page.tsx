@@ -22,6 +22,7 @@ import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { Empty } from "@/components/ui/state/Empty";
 import { ExperiencePanel } from "./ExperiencePanel";
+import { ResultStepNav } from "./ResultStepNav";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
 type Props = { params: Promise<{ company: string; role: string }> };
@@ -222,7 +223,6 @@ export default async function CompanyResultPage({ params }: Props) {
             catalog={catalog}
             role={role}
             experienceHref={routes.companyExperience(company, role)}
-            meHref={routes.companyResultForMe(company, role)}
           />
 
           {analysis.suggestions.new.length > 0 && (
@@ -259,14 +259,11 @@ export default async function CompanyResultPage({ params }: Props) {
             heading={`${analysis.company.name} · ${analysis.job.name} — 다음에 만들 것`}
           />
 
-          <StepNav
-            back={
-              <ButtonLink variant="secondary" href={routes.companies}>
-                <ArrowLeftIcon size={14} strokeWidth={1.7} />
-                회사 선택
-              </ButtonLink>
-            }
-          />
+          {/* 카드를 다 읽고 내려온 자리입니다. 전에는 `회사 선택` 하나뿐이라
+              다음에 할 수 있는 일이 되돌아가기뿐이었습니다. 경험을 넣었으면
+              `내 경험 기준으로 다시 보기` 가 오른쪽에 붙습니다 — 경험 유무를
+              봐야 해서 클라이언트에서 그립니다. */}
+          <ResultStepNav catalog={catalog} role={role} company={company} />
         </PageWidth>
       </main>
 

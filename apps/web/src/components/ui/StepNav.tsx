@@ -11,16 +11,36 @@ import type { ReactNode } from "react";
  *
  * 다섯 화면이 같은 자리에 같은 방향으로 둡니다. 한 화면에서 익힌 위치가 다음
  * 화면에서도 그대로여야 합니다.
+ *
+ * ── `align="between"` 은 왜 있나 ────────────────────────────────────────
+ *
+ * 위 규칙의 전제는 **뒤로와 다음이 같은 무게**라는 것입니다. 회사 결과 화면
+ * (`/companies/{회사}/{직무}`)은 그렇지 않습니다 — 카드를 다 읽고 내려온
+ * 사람에게 `내 경험 기준으로 다시 보기` 는 이 화면이 권하는 다음 걸음이고,
+ * `회사 선택` 은 처음으로 돌아가는 길입니다. 둘을 나란히 붙여 두면 권하는
+ * 쪽이 안 보입니다.
+ *
+ * 그래서 그 화면만 양 끝으로 벌립니다. 기본값은 그대로 `end` 라 나머지 다섯
+ * 화면의 버튼 자리는 바뀌지 않습니다 — 버튼 하나짜리 화면이 뒤로만 왼쪽에
+ * 혼자 남던 문제가 되살아나지 않습니다.
+ * ──────────────────────────────────────────────────────────────────────
  */
 export function StepNav({
   back,
   next,
+  align = "end",
 }: {
   back?: ReactNode;
   next?: ReactNode;
+  /** `between` 은 뒤로를 왼쪽 끝, 다음을 오른쪽 끝으로 벌립니다. */
+  align?: "end" | "between";
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-end gap-3">
+    <div
+      className={`flex flex-wrap items-center gap-3 ${
+        align === "between" ? "justify-between" : "justify-end"
+      }`}
+    >
       {back}
       {next}
     </div>
