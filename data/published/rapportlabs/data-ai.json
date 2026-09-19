@@ -7,304 +7,141 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
-      "id": "dom-rapportlabs-01",
-      "label": "AI 기반 업무 자동화 및 개발 생산성 도구",
-      "counts": {
-        "blog": 8
-      },
-      "evidenceIds": [
-        "ev-3f78ba52e0cdb36e",
-        "ev-6b161f20f0ceb821",
-        "ev-3da7ae42d8e3ba5f",
-        "ev-b47b48f9604d9e29",
-        "ev-9608b8da5e6188d6",
-        "ev-312a72ec7785d3f5",
-        "ev-9f4620d4329cfd89",
-        "ev-6fe481c450c53d6d"
-      ]
-    },
-    {
       "id": "dom-rapportlabs-02",
-      "label": "실험 기반 문제 재정의와 추천시스템 최적화",
+      "label": "광고 유입 세션 추천과 CF 리랭킹 고도화",
       "counts": {
-        "blog": 4
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-5f111ac6b4cf6b4c",
-        "ev-63001ad8f271520c",
         "ev-db89a378033ef102",
         "ev-13c6ea8bc9305c75"
-      ]
-    },
-    {
-      "id": "dom-rapportlabs-03",
-      "label": "백엔드 인프라 성능 및 검색 최적화",
-      "counts": {
-        "blog": 5
-      },
-      "evidenceIds": [
-        "ev-8adff0a01e6dcf8f",
-        "ev-41abc453c8b56930",
-        "ev-a0057ec5a1c2f8ac",
-        "ev-3a0446c210a3b8cb",
-        "ev-8a6845de2a5b8cca"
       ]
     }
   ],
   "suggestions": {
     "new": [
       {
-        "id": "sg-ai",
-        "title": "비개발자용 사내 AI 데이터 조회 에이전트",
-        "body": "세일즈 MD가 겪던 반복적인 데이터 조회 업무를 사내 AI 에이전트로 단순화한 사례를 참고해, 자연어 질의를 받아 내부 데이터를 조회·정리해주는 에이전트를 직접 구현합니다.",
+        "id": "sg-id",
+        "title": "행동 기록이 없는 첫 방문자에게 광고 상품 ID로 추천을 채우는 커머스 데모",
+        "body": "광고로 들어온 신규 유저는 클릭·구매 기록이 하나도 없어 개인화 추천에서 통째로 빠지고, 첫 화면이 인기순 목록으로 채워집니다. 랜딩 URL에 실린 광고 소재 상품 ID를 세션 단위 단기 취향 신호로 바꿔 첫 화면 추천을 구성하는 미니 커머스를 공개 이커머스 데이터셋과 직접 만든 가짜 세션 로그로 만들어 보세요. 유입 소재를 태그로 묶어 세션 추천 풀을 구성하는 구조를 직접 짜 보면, 콜드스타트를 '데이터가 없어서 못 한다'가 아니라 '유입 맥락이 첫 신호다'로 다루게 됩니다. 전환율 차이는 세션을 나눠 배정한 A/B 분기로 재세요.",
         "steps": [
-          "자연어 질의를 내부 DB/스프레드시트 조회로 변환하는 AI 에이전트를 구현한다.",
-          "조회 결과를 비개발자가 이해하기 쉬운 형태로 요약해 반환하는 로직을 추가한다.",
-          "반복되는 조회 패턴을 템플릿화해 응답 속도를 개선한다."
-        ],
-        "domainId": "dom-rapportlabs-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-3da7ae42d8e3ba5f"
-        ]
-      },
-      {
-        "id": "sg-google-apps-script",
-        "title": "Google Apps Script 기반 비개발자용 자동화 어드민 툴킷",
-        "body": "별도 설치 없이 배포 가능한 Google Apps Script와 사내 인증 토큰 연동 라이브러리로 비개발자가 세일즈 관리 어드민 같은 자동화 도구를 직접 만들 수 있게 하는 툴킷을 구현합니다.",
-        "steps": [
-          "Google Apps Script로 트리거 기반 자동화 스크립트를 작성한다.",
-          "사내 인증 토큰을 관리하는 재사용 가능한 라이브러리를 구현한다.",
-          "비개발자가 설정값만 바꿔 쓸 수 있도록 사용 가이드를 정리한다."
-        ],
-        "domainId": "dom-rapportlabs-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-b47b48f9604d9e29"
-        ]
-      },
-      {
-        "id": "sg-suggestion",
-        "title": "소비 성향 기준 고객 재세분화 실험 프레임워크",
-        "body": "단일 세그먼트 최적화가 실패했던 사례를 참고해, 소비 성향(취향 주도형 vs 신뢰·검증 추구형) 기준으로 고객을 재세분화하고 상품 셀렉션·가격·메시지를 세그먼트별로 다르게 실험하는 프레임워크를 구현합니다.",
-        "steps": [
-          "가상 고객 데이터셋에 소비 성향 기준 라벨을 설계한다.",
-          "세그먼트별로 상품 셀렉션·가격·마케팅 메시지를 다르게 구성하는 실험 설계를 만든다.",
-          "세그먼트 재정의 전후 실험 실패율 변화를 시뮬레이션으로 비교한다."
+          "랜딩 URL의 광고 소재 상품 ID 쿼리 파라미터를 세션 정보에 기록하는 유입 처리 코드를 작성한다",
+          "유입 상품과 같은 카테고리·가격대 상품을 묶어 세션 추천 풀을 만드는 로직을 구현한다",
+          "세션 안에서 클릭 이벤트가 쌓일수록 유입 파라미터 신호의 가중치를 줄이는 감쇠 규칙을 넣는다",
+          "인기순 추천과 유입 맥락 추천을 세션 단위로 나눠 배정하는 A/B 분기를 만든다",
+          "첫 구매 전환율과 첫 클릭까지 걸린 시간을 세션 로그에서 집계하는 쿼리를 작성한다",
+          "광고 소재별로 추천 풀 품질이 갈리는지 소재 태그별 전환율 표로 정리한다"
         ],
         "domainId": "dom-rapportlabs-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-5f111ac6b4cf6b4c"
-        ]
-      },
-      {
-        "id": "sg-ad-tag",
-        "title": "ad_tag 기반 세션 추천 풀 미니 구현",
-        "body": "광고로 유입된 신규 유저를 행동 데이터 부재로 추천에서 배제하지 않도록, 광고 소재 상품 ID를 쿼리 파라미터로 전달해 세션 단위 추천 풀을 구성하는 미니 커머스 데모를 만듭니다.",
-        "steps": [
-          "광고 소재 상품 ID를 쿼리 파라미터로 전달하는 랜딩 구조를 구현한다.",
-          "ad_tag 기반 세션 추천 풀을 구성하는 로직을 만든다.",
-          "신규 유저의 구매 전환율 변화를 A/B로 측정한다."
+        "coversItemIds": [
+          "feature-transform",
+          "predict-serve",
+          "metric-definition"
         ],
-        "domainId": "dom-rapportlabs-02",
-        "coversItemIds": [],
         "evidenceIds": [
+          "ev-13c6ea8bc9305c75",
           "ev-13c6ea8bc9305c75"
         ]
       },
       {
-        "id": "sg-ulid-db",
-        "title": "ULID·DB 커밋 순서 불일치로 인한 커서 기반 데이터 누락 정합성 검증 파이프라인",
-        "body": "애플리케이션에서 생성한 ULID의 생성 순서와 실제 DB 커밋 순서가 어긋나 커서 기반 집계에서 데이터가 누락되는 문제를 광고 성과 데이터 파이프라인으로 재현하고, 정합성을 자동으로 검출하는 검증 로직을 데이터 엔지니어 관점에서 구현합니다.",
+        "id": "sg-suggestion",
+        "title": "인기 상품 쏠림을 실시간 클릭 시퀀스 리랭커로 걷어내는 연관 추천 엔진",
+        "body": "함께 본 이력만으로 점수를 매기는 Item-based CF는 co-click이 몰린 인기 상품군으로 빠르게 수렴해, 카탈로그의 상당수가 한 번도 추천에 오르지 못합니다. 공개 이커머스 로그로 CF 후보 생성기를 먼저 만들고, 직전 클릭 시퀀스를 인코딩해 후보 벡터와 입력 단계에서 합치는 Early Fusion 리랭커를 붙여 catalog coverage와 정확도가 어떻게 맞바뀌는지 직접 재 보세요. 후보 수천 개 규모면 노트북 한 대에서도 쏠림 현상이 그대로 재현되니, 추천 목록이 왜 좁아지는지를 지표로 설명할 수 있게 됩니다.",
         "steps": [
-          "동시 삽입 상황에서 ULID 생성 순서와 DB 커밋 순서가 어긋나는 케이스를 재현하는 배치 집계 시스템을 구현한다.",
-          "커서 기반 증분 집계에서 데이터가 누락되는 케이스를 자동으로 탐지하는 정합성 체크 로직을 추가한다.",
-          "StarRocks의 해시 버켓팅 기반 테이블로 전환해 누락 없이 집계되는지 비교한다."
+          "co-occurrence 기반 Item-based CF 후보 생성기를 공개 이커머스 로그로 구현한다",
+          "추천 결과에 등장한 고유 상품 수를 전체 카탈로그 대비로 계산하는 catalog coverage 지표를 정의한다",
+          "직전 N개 클릭 시퀀스를 하나의 벡터로 인코딩하는 모듈을 작성한다",
+          "후보 아이템 벡터와 클릭 시퀀스 벡터를 입력 단계에서 합쳐 점수를 내는 Early Fusion 리랭커를 학습시킨다",
+          "시퀀스 위치별 가중치를 조절해 recency bias를 완화한 경우와 완화하지 않은 경우의 추천 목록을 비교한다",
+          "CF 단독 구성과 CF에 리랭커를 얹은 구성의 정확도 지표를 같은 테스트 구간에서 표로 정리한다"
         ],
-        "domainId": "dom-rapportlabs-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-8adff0a01e6dcf8f"
-        ]
-      },
-      {
-        "id": "sg-starrocks-materialized-view",
-        "title": "StarRocks Materialized View 기반 광고 성과 데이터마트 설계",
-        "body": "MySQL 배치 집계로 처리 지연을 겪던 광고 성과 데이터를 StarRocks 기반 데이터마트로 옮기고, 해시 버켓팅과 Colocate Join 설계를 적용해 분석가가 바로 조회할 수 있는 집계 테이블을 구성합니다.",
-        "steps": [
-          "MySQL 배치 집계 기반 광고 성과 데이터 시스템을 구성해 처리 지연을 재현한다.",
-          "StarRocks로 옮기며 조인 키 기준 해시 버켓팅 전략을 설계한다.",
-          "Colocate Join을 적용한 데이터마트 테이블을 구성하고 쿼리 응답 시간을 비교한다."
+        "domainId": "dom-rapportlabs-02",
+        "coversItemIds": [
+          "train-compare",
+          "model-architecture",
+          "experiment-compare"
         ],
-        "domainId": "dom-rapportlabs-03",
-        "coversItemIds": [],
         "evidenceIds": [
-          "ev-8adff0a01e6dcf8f"
+          "ev-db89a378033ef102",
+          "ev-db89a378033ef102"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-qa",
-        "from": "QA 테스트 데이터를 다단계 흐름으로 수기 생성해본 상태",
-        "to": "E2E 자동화 API를 조합해 원클릭으로 생성하는 대시보드까지 구현한 상태",
-        "body": "취소·교환·반품처럼 다단계 흐름을 거쳐야 만들 수 있던 주문 상태별 테스트 데이터를, 이미 E2E 자동화에서 쓰는 API를 조합해 버튼 클릭 한 번으로 생성하는 대시보드로 확장합니다.",
+        "id": "sg-recall-k",
+        "from": "추천 모델을 Recall@K 같은 오프라인 순위 지표로 기준 모델과 비교해 봤다",
+        "to": "상품 상세 페이지의 연관 추천 슬롯 하나만 떼어 노출·클릭·주문을 재생하는 리플레이 평가를 만들고, 순위 지표는 좋아졌는데 주문 횟수와 GMV 환산값은 떨어지는 구간을 찾아낸다",
+        "body": "라포랩스는 추천 구조를 바꾼 성과를 PDP 연관 추천 지면의 GMV와 주문 횟수로 이야기합니다. 순위 지표 한 줄로 모델을 줄 세우다 보면 이 둘이 어긋나는 순간을 못 봅니다. 지면 하나를 고정해 놓고 그 슬롯에 어떤 목록이 나갔을 때 실제로 주문이 붙었는지를 재생해 보면, 오프라인 지표가 좋아져도 매출로 이어지지 않는 구간이 눈에 보입니다. 이 차이를 설명할 수 있는지가 추천 성과를 말할 때의 갈림길입니다.",
         "steps": [
-          "취소/교환/반품 등 다단계 주문 상태를 만드는 API 호출 순서를 정리한다.",
-          "이 API들을 조합해 원클릭으로 원하는 상태를 생성하는 대시보드를 구현한다.",
-          "생성 시간을 수동 대비 자동화 전후로 측정해 비교한다."
+          "상품 상세 페이지 연관 추천 슬롯 한 곳을 대상으로 노출·클릭·주문 이벤트를 재생하는 리플레이 평가 스크립트를 만든다",
+          "추천 목록 상위 K개에 실제 주문된 상품이 포함된 비율을 주문 기준 지표로 정의한다",
+          "추천 목록에 오른 상품의 가격을 곱해 GMV 기여분을 환산하는 집계 로직을 작성한다",
+          "순위 지표로 모델을 줄 세운 순서와 주문 횟수 환산값으로 줄 세운 순서가 어긋나는 사례를 기록한다",
+          "평가 구간을 주 단위로 쪼개 지표 차이가 특정 기간에만 나타나는지 확인한다"
         ],
-        "domainId": "dom-rapportlabs-01",
-        "fromItemIds": [],
+        "domainId": "dom-rapportlabs-02",
+        "fromItemIds": [
+          "train-compare",
+          "metric-definition"
+        ],
         "evidenceIds": [
-          "ev-9608b8da5e6188d6"
+          "ev-db89a378033ef102"
+        ]
+      },
+      {
+        "id": "sg-api",
+        "from": "배치로 미리 계산해 둔 추천 결과를 테이블에서 읽어 내려주는 추천 API를 만들어 봤다",
+        "to": "요청 시점에 들어온 직전 클릭 이벤트를 시퀀스로 인코딩해 후보 점수를 그 자리에서 다시 매기는 실시간 리랭킹 경로를 추가하고, 배치 결과와 응답 시간·추천 목록 차이를 비교한다",
+        "body": "배치 추천은 어제까지의 취향으로 오늘의 목록을 내려줍니다. 라포랩스가 Realtime Action Encoder 기반 Reranking을 둔 이유도 방금 본 상품이 다음 추천에 바로 반영되게 하기 위해서입니다. 배치 경로를 그대로 두고 실시간 리랭킹 경로를 옆에 붙여 보면, 응답 시간을 얼마나 내주고 최신성을 얼마나 얻는지가 숫자로 남습니다. 클릭 기록이 비어 있는 세션에서 무엇으로 되돌아갈지까지 정해 두어야 경로가 완성됩니다.",
+        "steps": [
+          "배치로 계산한 추천 결과를 내려주는 경로와 요청 시점에 점수를 다시 매기는 경로를 같은 API 안에 나란히 둔다",
+          "직전 클릭 이벤트 목록을 요청 파라미터로 받아 시퀀스 벡터로 인코딩하는 함수를 구현한다",
+          "후보 상품 수를 100개로 제한한 상태에서 실시간 리랭킹 응답 시간을 측정한다",
+          "클릭 시퀀스가 비어 있는 세션에서는 배치 추천 결과를 그대로 반환하는 대체 경로를 만든다",
+          "같은 세션에 대해 두 경로가 내놓은 상위 10개 목록의 겹침 비율을 계산해 비교한다"
+        ],
+        "domainId": "dom-rapportlabs-02",
+        "fromItemIds": [
+          "predict-serve",
+          "pipeline-flow"
+        ],
+        "evidenceIds": [
+          "ev-db89a378033ef102"
         ]
       },
       {
         "id": "sg-suggestion-2",
-        "from": "고객 세그먼트를 연령대 기준으로만 나눠본 상태",
-        "to": "소비 성향 기준 재세분화로 실험 실패율 변화까지 검증한 상태",
-        "body": "실험 실패율이 25%에서 43%로 급증했던 원인 분석처럼, 단순 인구통계 세그먼트 대신 소비 성향 기준 세그먼트로 바꿔 실험을 재설계하고 실패율 변화를 검증합니다.",
+        "from": "웹 서비스의 사용자 이벤트 로그를 수집해 분석용 테이블로 적재해 봤다",
+        "to": "광고 소재 상품 ID가 실린 랜딩 파라미터를 세션 시작 이벤트로 분리 적재하고, 같은 소재 태그를 공유하는 상품을 묶은 ad_tag 추천 풀 테이블을 주기적으로 다시 계산한다",
+        "body": "광고 유입 추천이 동작하려면 모델보다 먼저 로그 스키마가 바뀌어야 합니다. 유입 파라미터가 페이지뷰 이벤트 속 URL 문자열로만 남아 있으면 세션 단위 단기 취향 신호로 쓸 수 없습니다. 소재 상품 ID를 세션 시작 이벤트의 컬럼으로 끌어올리고, 소재 태그와 상품을 잇는 매핑을 별도 테이블로 두면 그 위에 추천 풀 집계가 얹힙니다. 품절이거나 카탈로그에서 내려간 소재 상품을 걸러내는 검증까지 붙여야 추천 풀이 빈 목록을 내놓지 않습니다.",
         "steps": [
-          "연령대 기준 세그먼트로 먼저 실험을 설계하고 실패율을 측정한다.",
-          "소비 성향(취향 주도형 vs 신뢰·검증 추구형) 기준으로 세그먼트를 재정의한다.",
-          "재정의 전후 실험 실패율 변화를 비교 리포트로 정리한다."
+          "랜딩 URL의 광고 소재 상품 ID를 세션 시작 이벤트의 별도 컬럼으로 분리해 적재하는 수집 코드를 작성한다",
+          "광고 소재 태그와 상품을 연결하는 매핑 테이블 스키마를 설계한다",
+          "같은 소재 태그를 공유하는 상품을 묶어 ad_tag 추천 풀 테이블을 만드는 집계 작업을 구현한다",
+          "추천 풀 테이블을 정해진 주기로 다시 계산하는 스케줄 작업을 구성한다",
+          "소재 상품 ID가 카탈로그에 없거나 품절 상태인 경우를 걸러내는 검증 규칙을 넣는다"
         ],
         "domainId": "dom-rapportlabs-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-5f111ac6b4cf6b4c"
-        ]
-      },
-      {
-        "id": "sg-suggestion-3",
-        "from": "쿼리 파라미터로 광고 상품 정보만 전달해본 상태",
-        "to": "ad_tag 세션 추천 풀로 전환율 개선까지 측정한 상태",
-        "body": "광고 소재 상품 ID를 쿼리 파라미터로 전달하는 것에서 나아가, ad_tag 기반 세션 추천 풀을 구성해 첫 구매 전환율이 실제로 개선되는지 A/B 실험으로 측정합니다.",
-        "steps": [
-          "광고 상품 ID를 쿼리 파라미터로 전달하는 랜딩 구조를 구현한다.",
-          "ad_tag 기반 세션 추천 풀을 구성하는 로직을 붙인다.",
-          "첫 구매 전환율 변화를 A/B 실험으로 측정해 개선폭을 정리한다."
+        "fromItemIds": [
+          "ingest-load",
+          "analytics-model"
         ],
-        "domainId": "dom-rapportlabs-02",
-        "fromItemIds": [],
         "evidenceIds": [
+          "ev-13c6ea8bc9305c75",
           "ev-13c6ea8bc9305c75"
-        ]
-      },
-      {
-        "id": "sg-mysql",
-        "from": "MySQL 배치 집계로 광고 성과 데이터를 다뤄본 상태",
-        "to": "ULID·커밋 순서 불일치로 인한 누락까지 재현하고 StarRocks 해시 버켓팅·Colocate Join으로 해결한 상태",
-        "body": "라포랩스가 겪은 ULID 생성 순서와 DB 커밋 순서 불일치로 인한 커서 기반 데이터 누락 문제를 그대로 재현하고, StarRocks의 해시 버켓팅과 Colocate Join 설계로 해결하는 과정을 직접 밟아봅니다.",
-        "steps": [
-          "MySQL 배치 집계 기반 광고 성과 데이터 시스템을 구현한다.",
-          "ULID 생성 순서와 DB 커밋 순서가 어긋나는 동시성 상황을 재현해 커서 기반 누락을 확인한다.",
-          "StarRocks로 전환해 해시 버켓팅·Colocate Join을 적용하고 누락이 해소되는지 검증한다."
-        ],
-        "domainId": "dom-rapportlabs-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-8adff0a01e6dcf8f"
-        ]
-      },
-      {
-        "id": "sg-starrocks",
-        "from": "StarRocks를 단순 조회용으로만 써본 상태",
-        "to": "Colocate Join 설계로 조인 성능 이점을 직접 벤치마크한 상태",
-        "body": "동일 조인 키를 가진 row를 같은 노드에 배치하는 Colocate Join 설계가 실제로 조인 성능에 어떤 영향을 주는지, StarRocks 해시 버켓팅 테이블로 직접 벤치마크합니다.",
-        "steps": [
-          "StarRocks에 해시 버켓팅 기반 테이블을 구성한다.",
-          "Colocate Join 적용 전후로 동일한 조인 쿼리의 실행 계획과 응답 시간을 비교한다.",
-          "노드 간 데이터 전송량 변화를 측정해 벤치마크 리포트로 정리한다."
-        ],
-        "domainId": "dom-rapportlabs-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-8adff0a01e6dcf8f"
         ]
       }
     ]
   },
   "evidence": [
-    {
-      "id": "ev-3f78ba52e0cdb36e",
-      "title": "4050의 장바구니 속 고민을 들여다보며 시작된 PB팀 이야기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/218919"
-    },
-    {
-      "id": "ev-6b161f20f0ceb821",
-      "title": "월간 AX : AI를 실제로 쓰게 만들려면?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/월간-ax-ai를-실제로-쓰게-만들려면-156677"
-    },
-    {
-      "id": "ev-3da7ae42d8e3ba5f",
-      "title": "문제를 발견하고 AI로 해결합니다 : 합류한지 2개월 된 MD가 만든 세일즈 맵",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/문제를-발견하고-ai로-해결합니다-합류한지-2개월된-md가-만든-세일즈-맵-80432"
-    },
-    {
-      "id": "ev-b47b48f9604d9e29",
-      "title": "월간 AX : Apps Script 어디까지 써봤니?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/100305"
-    },
-    {
-      "id": "ev-9608b8da5e6188d6",
-      "title": "테스트 데이터 생성, 버튼 하나로 만들기까지",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/테스트-데이터-생성-버튼-하나로-만들기까지-96777"
-    },
-    {
-      "id": "ev-312a72ec7785d3f5",
-      "title": "도전이 일상이 되는 곳, 라포랩스 MD 전략팀 인턴 일기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/78762"
-    },
-    {
-      "id": "ev-9f4620d4329cfd89",
-      "title": "라포랩스 직무인터뷰 시리즈 Colon : Marketer",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/72019"
-    },
-    {
-      "id": "ev-6fe481c450c53d6d",
-      "title": "라포랩스 직무인터뷰 시리즈 Colon : MD Problem Solver",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/72003"
-    },
-    {
-      "id": "ev-5f111ac6b4cf6b4c",
-      "title": "고객을 잘 안다는 착각",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/249418"
-    },
-    {
-      "id": "ev-63001ad8f271520c",
-      "title": "잘하는 PO라는 착각",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/218451"
-    },
     {
       "id": "ev-db89a378033ef102",
       "title": "추천시스템을 바꾼다는 것: 구조적 선택이 유저 행동을 어떻게 바꾸는가",
@@ -318,41 +155,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.rapportlabs.kr/77744"
-    },
-    {
-      "id": "ev-8adff0a01e6dcf8f",
-      "title": "광고 성과 데이터 StarRocks 도입기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/202403"
-    },
-    {
-      "id": "ev-41abc453c8b56930",
-      "title": "퀸잇 검색 시스템의 여정: WHERE title LIKE '%keyword%'에서 Hybrid Search까지",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/퀸잇-검색-시스템의-여정-where-title-like-keyword에서-hybrid-search까지-162157"
-    },
-    {
-      "id": "ev-a0057ec5a1c2f8ac",
-      "title": "Spring Boot Startup Time 최적화 : 90초에서 30초까지의 여정(feat. 오픈소스 기여)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/159385"
-    },
-    {
-      "id": "ev-3a0446c210a3b8cb",
-      "title": "입사 2일차에 앱 기능 배포하며 만들어가는 임팩트",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/80968"
-    },
-    {
-      "id": "ev-8a6845de2a5b8cca",
-      "title": "라포랩스 직무인터뷰 시리즈 Colon : Frontend Engineer",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/70748"
     }
   ]
 }

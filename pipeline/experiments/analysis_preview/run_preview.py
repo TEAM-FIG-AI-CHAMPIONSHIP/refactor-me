@@ -32,7 +32,8 @@ sys.path.insert(0, str(REPO_ROOT / "pipeline" / "src"))
 from career_compass_pipeline.analysis_converter import convert_to_analysis  # noqa: E402
 from career_compass_pipeline.c_an_input import load_area_companies_by_name  # noqa: E402
 
-INDEX_PATH = REPO_ROOT / "data" / "fixtures" / "index.json"
+FIXTURES_INDEX_PATH = REPO_ROOT / "data" / "fixtures" / "index.json"
+PUBLISHED_INDEX_PATH = REPO_ROOT / "data" / "published" / "index.json"
 GROUP_AREA_DIR = REPO_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
 EXPERIENCE_PATH = REPO_ROOT / "data" / "experience.json"
 DEFAULT_OUTPUTS_DIR = REPO_ROOT / "data" / "work" / "c_an_outputs"
@@ -46,13 +47,36 @@ def _print_row(*cols: str) -> None:
     print(" | ".join(str(c).ljust(w) for c, w in zip(cols, _COL_WIDTHS)))
 
 
+def _declaration_index_path() -> Path:
+    """순회 기준이 되는 **선언 정본**의 경로.
+
+    ``data/published/index.json`` 이 정본입니다 — 재분류(role_relabel ④)와
+    근거 재집계로 ``build_index.py`` 가 다시 만든 목록이라, 게이트(근거 2편)를
+    넘을 조합만 들어 있습니다. ``data/fixtures/index.json`` 은 그 이전 목록이라
+    지금은 ``published`` 가 아직 없을 때 부트스트랩하는 씨앗으로만 씁니다
+    (``publish.ensure_published_index``, ``c_an_input`` 모듈 docstring 과 같은
+    기준).
+
+    fixtures 를 순회하면 선언에서 빠진 조합까지 돌게 되고, ``c_an_outputs/`` 에
+    옛 회차 산출물이 남아 있으면 그게 게시 대상이 됩니다 — 실제로 `#161`
+    재생성 중에 세 명 중 두 명이 서로 다른 경로로 이 함정을 만났습니다.
+    """
+    return (
+        PUBLISHED_INDEX_PATH
+        if PUBLISHED_INDEX_PATH.exists()
+        else FIXTURES_INDEX_PATH
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outputs-dir", type=Path, default=DEFAULT_OUTPUTS_DIR)
     parser.add_argument("--preview-dir", type=Path, default=DEFAULT_PREVIEW_DIR)
     args = parser.parse_args()
 
-    index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+    index_path = _declaration_index_path()
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    print(f"순회 기준: {index_path.relative_to(REPO_ROOT)}")
     experience_catalog = json.loads(EXPERIENCE_PATH.read_text(encoding="utf-8"))
     areas_by_name = load_area_companies_by_name(GROUP_AREA_DIR)
 

@@ -7,82 +7,83 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-daangn-01",
-      "label": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
+      "label": "활동 상태 데이터 레이어와 LLM 카테고리 분류",
       "counts": {
-        "blog": 3
+        "blog": 2
       },
       "evidenceIds": [
         "ev-ce03502e6754a9c3",
-        "ev-905ea0bb68b92abf",
         "ev-6891e53d7432d54d"
       ]
     },
     {
       "id": "dom-daangn-02",
-      "label": "서비스 확장에 따른 내부 플랫폼화와 경계 설계",
+      "label": "다중 DB ELT 데이터 플랫폼 구축",
       "counts": {
-        "blog": 4
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-6d0b51f2ec0f5077",
-        "ev-a9d6e3afe08d48ce",
-        "ev-a5c45c0e9e861f45",
-        "ev-1d810734338642f7"
+        "ev-a5c45c0e9e861f45"
       ]
     },
     {
       "id": "dom-daangn-03",
-      "label": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+      "label": "사내 생성형 AI 플랫폼과 LLM Router",
       "counts": {
-        "blog": 5
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-9428f45e8013a873",
-        "ev-7c4adef4ea09dfd8",
-        "ev-e1e59a0b88c24bcb",
-        "ev-c547f9471257e079",
-        "ev-520a54257b136b7a"
+        "ev-c547f9471257e079"
       ]
     }
   ],
   "suggestions": {
     "new": [
       {
-        "id": "sg-bin-packing",
-        "title": "Bin-packing 기반 배치 잡 집약 스케줄러 만들기",
-        "body": "당근이 EKS Job 워크로드에 적용한 Bin-packing 스케줄링 아이디어를 그대로 재현하는 대신, PodAffinity 가중치 로직을 직접 구현하는 커스텀 스케줄러 확장을 새로 만들어 CronJob 파드를 소수 노드에 몰아 Scale-in을 유도하는 구조를 스스로 설계합니다.",
+        "id": "sg-1-llm-bm25",
+        "title": "1만 개 카테고리에서 LLM 후보를 BM25+임베딩으로 좁히는 분류기",
+        "body": "카테고리가 1,000~10,000개로 늘면 전체 목록을 LLM에 매번 보여주는 방식은 비용과 정확도 모두에서 무너집니다. 공개 쇼핑몰·중고거래 데이터로 6단계 이상의 큰 택소노미를 만들고, 게시글에서 요약문·키워드·동의어를 뽑아 BM25와 임베딩 유사도 순위를 Reciprocal Rank Fusion으로 합친 뒤 남은 후보만 LLM이 고르게 해 Single Shot과 토큰 비용·정확도를 비교합니다.",
         "steps": [
-          "kind 또는 minikube로 멀티 워커 노드 클러스터를 구성한다.",
-          "PodAffinity의 weight sum 누적 로직을 커스텀 스코어링 플러그인으로 직접 구현한다.",
-          "다수의 CronJob 파드를 배포해 Bin-packing 적용 전후 노드별 파드 분포를 비교한다.",
-          "빈 노드가 몇 개 생겨 Scale-in 가능해지는지 정량적으로 측정한다."
+          "공개 상품 데이터로 3단계 이상 트리 구조의 택소노미를 YAML로 정의한다.",
+          "게시글에서 한 줄 요약문·키워드·동의어를 한 번에 뽑는 LLM 프롬프트를 작성한다.",
+          "키워드·동의어로 카테고리 BM25 점수를, 요약문으로 임베딩 유사도를 각각 계산해 Reciprocal Rank Fusion으로 합친다.",
+          "전체 카테고리를 그대로 주는 Single Shot 방식과 상위 N개 후보만 주는 방식의 정확도와 토큰 사용량을 같은 샘플로 비교한다.",
+          "정적인 instruction과 카테고리 목록을 프롬프트 앞쪽에, 게시글 내용을 뒤쪽에 두는 구조로 바꿔 캐시 친화적일 때의 토큰 비용 차이를 계산한다."
         ],
         "domainId": "dom-daangn-01",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "llm-in-service",
+          "retrieval-grounding"
+        ],
         "evidenceIds": [
-          "ev-905ea0bb68b92abf"
+          "ev-ce03502e6754a9c3"
         ]
       },
       {
-        "id": "sg-dsl-elt",
-        "title": "선언적 DSL로 정의와 실행을 분리하는 미니 ELT 플랫폼",
-        "body": "코드 저장소에 파이프라인을 직접 커밋하는 방식 대신, UI에서 선언한 정의가 JSON DSL로 저장되고 별도 스케줄러가 이를 읽어 DAG을 동적으로 생성·실행하는 구조를 새로 만듭니다.",
+        "id": "sg-json-dag-elt",
+        "title": "JSON 선언만 바꾸면 DAG이 생겨 도는 미니 ELT 동기화기",
+        "body": "파이프라인 정의와 실행 코드가 한 레포에 묶이면 테이블 하나를 추가할 때마다 PR과 리뷰가 필요합니다. 샘플 MySQL 테이블을 대상으로 제외 컬럼·필터·병렬도를 JSON DSL로 선언해 저장하고, 별도 동기화 프로세스가 주기적으로 이를 읽어 Airflow 스타일 DAG을 동적으로 생성하도록 만든 뒤, 코드 커밋 방식과 신규 테이블 추가 리드타임을 비교합니다.",
         "steps": [
-          "여러 개의 샘플 MySQL 테이블을 ELT 대상으로 준비한다.",
-          "소스 테이블·컬럼 제외·필터 조건을 선언하는 UI를 만든다.",
-          "선언 내용을 JSON DSL로 저장하고 Synchronizer가 이를 읽어 DAG를 동적 생성하도록 구현한다.",
-          "기존 방식과 비교해 신규 테이블 추가 리드타임 차이를 측정한다."
+          "컬럼 제외·행 필터·스케줄·병렬도를 표현하는 JSON DSL 스키마를 설계한다.",
+          "저장된 JSON을 10분마다 읽어 파이프라인별 DAG을 동적으로 생성하는 동기화 DAG를 구현한다.",
+          "DSL 변경이 승인되기 전에는 실행되지 않도록 Draft와 Approve 상태를 나눈다.",
+          "코드 커밋으로 테이블을 추가할 때와 DSL만 수정할 때의 소요 단계와 시간을 각각 측정한다.",
+          "잘못된 DSL이 들어왔을 때 해당 파이프라인만 건너뛰고 나머지는 계속 실행되게 만든다."
         ],
         "domainId": "dom-daangn-02",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "pipeline-flow",
+          "scheduled-job",
+          "ingest-load"
+        ],
         "evidenceIds": [
           "ev-a5c45c0e9e861f45"
         ]
@@ -90,54 +91,65 @@
     ],
     "deepen": [
       {
-        "id": "sg-kind-cronjob",
-        "from": "kind로 멀티 노드 클러스터를 구성해 CronJob을 돌려봤다면",
-        "to": "Bin-packing 스케줄링으로 실행 중인 Job이 중단되지 않게 보호하면서 Scale-in까지 가능한 구조로 확장하기",
-        "body": "단순히 파드를 몰아 배치하는 데서 그치지 않고, 실행 중인 Job이 강제 종료되지 않도록 보호하는 로직까지 함께 구현해 당근이 실제로 마주친 안전성 요구를 재현합니다.",
+        "id": "sg-suggestion",
+        "from": "이벤트 로그로 일별 활성 유저 수를 집계해 봤다",
+        "to": "유저별 최초·직전 활동일을 일별 스냅샷으로 유지하고 New/Retained/Reactivated 상태와 전이 구간(Retained → Inactive 등)을 만든다",
+        "body": "당근은 전체 Fact 스캔과 유저별 최신값 유지 대신 일별 스냅샷을 택해 일 단위 실행과 백필의 스캔 범위를 하루로 고정했습니다. 샘플 이벤트로 세 방식을 모두 구현해 백필 때 스캔량 차이를 직접 확인합니다.",
         "steps": [
-          "kind로 1개 마스터·5개 워커 노드 클러스터를 구성한다.",
-          "PodAffinity 적용 전후 파드 분포를 kube-ops-view로 시각화한다.",
-          "실행 중인 Job 파드가 Scale-in 과정에서 강제 중단되지 않도록 보호 로직을 추가한다.",
-          "Bin-packing 적용 전후로 Scale-in 가능한 노드 수를 정량 비교한다."
+          "샘플 이벤트 데이터에서 유저별 최초 활동일과 직전 활동일을 일별 스냅샷 테이블로 만든다.",
+          "스냅샷을 참조해 활동이 있는 날에 New, Retained, Reactivated와 복귀 간격을 계산한다.",
+          "활동 없는 날까지 채워 Retained → Inactive 같은 전이 구간과 비활동 기간을 산출한다.",
+          "특정 한 달을 백필할 때 전체 재계산·최신값 유지·일별 스냅샷 방식의 스캔 행 수를 비교한다."
         ],
         "domainId": "dom-daangn-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "metric-definition",
+          "incremental-load"
+        ],
         "evidenceIds": [
-          "ev-905ea0bb68b92abf"
+          "ev-6891e53d7432d54d"
         ]
       },
       {
-        "id": "sg-eks-node-group",
-        "from": "전용 EKS Node Group을 고정 노드 수로 운영해봤다면",
-        "to": "비용과 처리 지연 사이의 균형점을 Bin-packing으로 직접 실측해 최적 지점 찾기",
-        "body": "고정 노드 운영과 Bin-packing 오토스케일링 두 방식의 비용·지연 트레이드오프를 같은 워크로드로 직접 비교해, 당근이 균형을 잡아야 했던 문제를 수치로 재현합니다.",
+        "id": "sg-llm-api",
+        "from": "LLM API 하나를 직접 호출하는 기능을 붙여 봤다",
+        "to": "서비스 ID만으로 호출하는 단일 게이트웨이를 두고 OpenAI 호환 인터페이스로 여러 모델을 갈아 끼우며 재시도·리전 폴백·모델 폴백·서킷 브레이커를 쌓는다",
+        "body": "당근 LLM Router는 API 키를 중앙에서 관리하고 서비스별 사용량을 기록하며, Prompt Studio는 exponential backoff, 리전 폴백, 다른 프로바이더로의 모델 폴백, 서킷 브레이커를 계층으로 제공합니다. 에러를 인위적으로 주입해 각 계층이 실제로 동작하는지 확인합니다.",
         "steps": [
-          "고정 노드 수 EKS Node Group과 오토스케일링 Node Group을 각각 구성한다.",
-          "동일한 배치 Job 워크로드를 두 환경에 동시에 흘려본다.",
-          "두 환경의 시간당 비용과 Job 처리 지연을 각각 측정한다.",
-          "측정 결과로 비용-지연 트레이드오프 그래프를 그려본다."
+          "OpenAI SDK 형식 요청을 받아 model 이름에 따라 서로 다른 프로바이더 API로 변환하는 프록시를 만든다.",
+          "요청마다 서비스 ID를 받아 호출 횟수와 토큰 사용량을 서비스별로 기록한다.",
+          "일시 오류에 exponential backoff 재시도를, 특정 리전 실패에 다른 리전 재시도를 적용한다.",
+          "모든 재시도가 실패하면 미리 지정한 다른 프로바이더 모델로 넘기고, 연속 실패 시 서킷 브레이커로 해당 모델 호출을 차단한다.",
+          "레이트리밋 에러를 주입해 폴백과 서킷 브레이커가 문서대로 작동하는지 로그로 확인한다."
         ],
-        "domainId": "dom-daangn-01",
-        "fromItemIds": [],
+        "domainId": "dom-daangn-03",
+        "fromItemIds": [
+          "llm-in-service",
+          "third-party-api"
+        ],
         "evidenceIds": [
-          "ev-905ea0bb68b92abf"
+          "ev-c547f9471257e079"
         ]
       },
       {
-        "id": "sg-db-elt",
-        "from": "여러 DB의 ELT 파이프라인을 실행 코드와 강결합된 형태로 짜봤다면",
-        "to": "Airbyte 대신 Airflow+Spark 실행 레이어 위에 선언적 정의 계층을 분리해 Sync 속도를 재현·비교하기",
-        "body": "Airbyte의 Sync 속도 한계를 직접 재현하고, 기존 Airflow+Spark 실행 레이어 위에 선언적 정의 계층을 얹었을 때 성능이 어떻게 달라지는지 검증합니다.",
+        "id": "sg-suggestion-2",
+        "from": "분류 모델의 정확도를 사람이 붙인 정답 라벨로 측정해 봤다",
+        "to": "여러 LLM의 다수결로 ground truth를 만들고 primary 모델의 카테고리 정확도와 속성 precision/recall을 계산해 모델·프롬프트 변경 때마다 비교한다",
+        "body": "당근은 샘플의 일정 비율을 서로 다른 N개 모델로 분류해 majority voting으로 정답을 만들고, 카테고리는 정확도, 속성은 multi-label이라 precision/recall로 나눠 봅니다. 이 judge가 믿을 만한지는 소규모 human-labeled goldset과의 상관으로 점검합니다.",
         "steps": [
-          "대용량 샘플 테이블에 오픈소스 Airbyte 기본 Sync를 적용해 소요 시간을 측정한다.",
-          "동일 테이블을 Airflow+Spark 실행 레이어로 옮겨 파티션 기반 병렬 동기화를 구현한다.",
-          "선언적 정의 계층을 이 실행 레이어 위에 얹어 정의와 실행을 분리한다.",
-          "두 방식의 Sync 소요 시간을 정량 비교한다."
+          "같은 게시글 샘플을 서로 다른 세 모델로 분류해 majority voting으로 ground truth 카테고리를 만든다.",
+          "primary 모델의 카테고리 정확도를 precision@1로 계산한다.",
+          "(attribute, value) 쌍 단위로 게시글별 precision과 recall을 구해 평균낸다.",
+          "직접 라벨링한 소규모 goldset과 LLM judge 결과의 일치율을 확인한다.",
+          "프롬프트나 모델을 바꿀 때마다 정확도 변화와 카테고리 depth별 정확도를 나란히 비교한다."
         ],
-        "domainId": "dom-daangn-02",
-        "fromItemIds": [],
+        "domainId": "dom-daangn-01",
+        "fromItemIds": [
+          "train-compare",
+          "llm-in-service"
+        ],
         "evidenceIds": [
-          "ev-a5c45c0e9e861f45"
+          "ev-ce03502e6754a9c3"
         ]
       }
     ]
@@ -151,32 +163,11 @@
       "url": "https://medium.com/daangn/2%EC%A1%B0-%ED%86%A0%ED%81%B0%EC%9D%84-%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%B6%84%EB%A5%98%EC%97%90-%EC%93%B0%EB%A9%B4%EC%84%9C-%EC%95%8C%EA%B2%8C%EB%90%9C-%EA%B2%83%EB%93%A4-f619f1db6b7b"
     },
     {
-      "id": "ev-905ea0bb68b92abf",
-      "title": "Our Journey to Autoscaling EKS Node Groups for Job Workloads",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/our-journey-to-autoscaling-eks-node-groups-for-job-workloads-e8a6a7ed845e"
-    },
-    {
       "id": "ev-6891e53d7432d54d",
       "title": "Standardizing User Activation: How We Built a Shared Data Layer at Karrot",
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/standardizing-user-activation-how-we-built-a-shared-data-layer-at-karrot-342ed895508f"
-    },
-    {
-      "id": "ev-6d0b51f2ec0f5077",
-      "title": "실험을 더 편하게 설계할 수 있게: 당근 실험플랫폼 이야기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/%EC%8B%A4%ED%97%98%EC%9D%84-%EB%8D%94-%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%84%A4%EA%B3%84%ED%95%A0-%EC%88%98-%EC%9E%88%EA%B2%8C-%EB%8B%B9%EA%B7%BC-%EC%8B%A4%ED%97%98%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%9D%B4%EC%95%BC%EA%B8%B0-3fa344b4391b?source=rss----4505f82a2dbd---4"
-    },
-    {
-      "id": "ev-a9d6e3afe08d48ce",
-      "title": "천만 MAU를 지탱하는 커뮤니티 시스템을 소개해요",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/%EC%B2%9C%EB%A7%8C-mau%EB%A5%BC-%EC%A7%80%ED%83%B1%ED%95%98%EB%8A%94-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%84-%EC%86%8C%EA%B0%9C%ED%95%B4%EC%9A%94-090fb4021e20?source=rss----4505f82a2dbd---4"
     },
     {
       "id": "ev-a5c45c0e9e861f45",
@@ -186,46 +177,11 @@
       "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-200-%EA%B0%9C-db-%EB%A5%BC-%EC%98%AE%EA%B8%B0%EB%8A%94-elt-%ED%94%8C%EB%9E%AB%ED%8F%BC-dt-platform-%EC%9D%84-%EB%A7%8C%EB%93%A0-%EC%9D%B4%EC%95%BC%EA%B8%B0-65a499b4967a?source=rss----4505f82a2dbd---4"
     },
     {
-      "id": "ev-1d810734338642f7",
-      "title": "누구나 찾아볼 수 있는 중고거래 서버 LLM 릴리즈 노트 도입기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EC%B0%BE%EC%95%84%EB%B3%BC-%EC%88%98-%EC%9E%88%EB%8A%94-%EC%A4%91%EA%B3%A0%EA%B1%B0%EB%9E%98-%EC%84%9C%EB%B2%84-llm-%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8-%EB%8F%84%EC%9E%85%EA%B8%B0-93afe203d766?source=rss----4505f82a2dbd---4"
-    },
-    {
-      "id": "ev-9428f45e8013a873",
-      "title": "웹뷰 다음의 레일을 깔다: 당근이 Lynx를 선택한 이유",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/%EC%9B%B9%EB%B7%B0-%EB%8B%A4%EC%9D%8C%EC%9D%98-%EB%A0%88%EC%9D%BC%EC%9D%84-%EA%B9%94%EB%8B%A4-%EB%8B%B9%EA%B7%BC%EC%9D%B4-lynx%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0-34dd50abbfb7?source=rss----4505f82a2dbd---4"
-    },
-    {
-      "id": "ev-7c4adef4ea09dfd8",
-      "title": "당근페이 백엔드 아키텍처가 걸어온 여정",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EA%B0%80-%EA%B1%B8%EC%96%B4%EC%98%A8-%EC%97%AC%EC%A0%95-98615d5a6b06"
-    },
-    {
-      "id": "ev-e1e59a0b88c24bcb",
-      "title": "오늘도 엔지니어가 된다고 말했다 — 당근페이 이용 내역 개편기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/%EC%98%A4%EB%8A%98%EB%8F%84-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EA%B0%80-%EB%90%9C%EB%8B%A4%EA%B3%A0-%EB%A7%90%ED%96%88%EB%8B%A4-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EA%B0%9C%ED%8E%B8%EA%B8%B0-89ca764ef5eb"
-    },
-    {
       "id": "ev-c547f9471257e079",
-      "title": "Karrot’s Generative AI Platform",
+      "title": "Karrot's Generative AI Platform",
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/karrots-genai-platform-5cf6e813838e"
-    },
-    {
-      "id": "ev-520a54257b136b7a",
-      "title": "QR을 찍으면 무슨 일이 벌어질까? 당근페이 현장 결제의 모든 것",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/qr%EC%9D%84-%EC%B0%8D%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%8A%A8-%EC%9D%BC%EC%9D%B4-%EB%B2%8C%EC%96%B4%EC%A7%88%EA%B9%8C-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%ED%98%84%EC%9E%A5%EA%B2%B0%EC%A0%9C%EC%9D%98-%EB%AA%A8%EB%93%A0-%EA%B2%83-c311780b9b75"
     }
   ]
 }

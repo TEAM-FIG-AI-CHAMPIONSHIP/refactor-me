@@ -7,71 +7,68 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-naver-01",
-      "label": "서비스 클라이언트 성능·품질과 로그 처리 파이프라인",
+      "label": "로그 자동화와 AI 콘텐츠 보호 연구",
       "counts": {
-        "blog": 6
+        "blog": 4
       },
       "evidenceIds": [
         "ev-e7e8fbdc61a4c351",
         "ev-c961c5529d3c348d",
-        "ev-01dde3c76b0837d0",
         "ev-7af78d03b40210c4",
-        "ev-40441941d5aea15c",
-        "ev-4270af42e0b96596"
+        "ev-40441941d5aea15c"
       ]
     },
     {
       "id": "dom-naver-02",
-      "label": "AI 에이전트 개발 환경과 GPU·LLM 서빙 인프라",
+      "label": "AI 에이전트 자동화와 GPU·LLM 서빙 인프라",
       "counts": {
-        "blog": 8
+        "blog": 14
       },
       "evidenceIds": [
         "ev-ba2630374af70b64",
+        "ev-656380f79e5f57c1",
+        "ev-d29247449890e158",
         "ev-7f67977ea0da7a12",
         "ev-d7ec3a40fe1a5f93",
         "ev-037151ef501fe071",
+        "ev-1fcd6d6bac70356c",
         "ev-8f18abb60dc88041",
         "ev-a12bafdb9bb97a55",
+        "ev-f2591e1e77a7a2e1",
+        "ev-5c3bccda349c5fde",
         "ev-1d4fd3b6f78ab213",
+        "ev-42e28aa06ee7b27c",
         "ev-aca18fd9fae6433d"
       ]
     },
     {
       "id": "dom-naver-03",
-      "label": "언어 런타임 동작과 저수준 코드 정합성",
+      "label": "워크플로 스케줄러의 멀티프로세싱 성능 분석",
       "counts": {
-        "blog": 4
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-57837176f27ed4e7",
-        "ev-8979cd8313db9af0",
-        "ev-066ec43873ebbabb",
-        "ev-3350114853f526f7"
+        "ev-57837176f27ed4e7"
       ]
     },
     {
       "id": "dom-naver-04",
-      "label": "대규모 데이터 파이프라인과 시계열 모니터링 저장소 운영",
+      "label": "데이터 파이프라인과 LLM 활용 사례",
       "counts": {
-        "blog": 7
+        "blog": 3
       },
       "evidenceIds": [
         "ev-35bbd26c591463a2",
-        "ev-b6f09c98aeb77d09",
-        "ev-969059796a49f4b7",
-        "ev-28c809f1f6d7c582",
         "ev-eaa27ba5c7b19f6c",
-        "ev-c741ed9c5f22ffdc",
-        "ev-3eaa8b102f9f8044"
+        "ev-c741ed9c5f22ffdc"
       ]
     }
   ],
@@ -79,393 +76,223 @@
     "new": [
       {
         "id": "sg-suggestion",
-        "title": "주야간 트래픽 편차 대응 로그 파이프라인 자동 스케일러",
-        "body": "Logiss의 낮/새벽 트래픽 5배 차이 문제에서 아이디어를 가져와, 트래픽 변동에 따라 처리 자원을 동적으로 조절하는 로그 파이프라인을 직접 설계하는 프로젝트입니다. 회사가 만든 지능형 파이프라인을 그대로 베끼지 않고, 합성 트래픽으로 주기적 부하 변화를 재현해 자원 배분 정책을 스스로 만들어봅니다.",
+        "title": "우선순위별 실시간 보장 비율로 로그를 걸러 내는 트래픽 셰이퍼",
+        "body": "하루 수백억 건 로그가 몰릴 때 중요한 로그와 덜 중요한 로그가 똑같이 밀리는 문제에서 출발합니다. 가짜 로그 발생기로 초당 수천 건을 만들고, Kafka 컨슈머 랙이 임계치를 넘으면 우선순위 3 로그는 실시간 보장 비율만큼만 흘리고 나머지는 후처리 토픽에 쌓아 두는 셰이퍼를 직접 짭니다. 평시와 지연 상황에서 우선순위별 처리량이 어떻게 갈리는지 그래프로 보여 주는 것이 결과물입니다.",
         "steps": [
-          "Kafka와 Storm(또는 대체 스트림 처리기)으로 로그 수집·처리 파이프라인을 구성한다.",
-          "시간대별 트래픽 배율을 5배까지 변화시키는 합성 로그 생성기를 만든다.",
-          "트래픽 배율에 따라 워커 수를 자동으로 늘리고 줄이는 스케일링 로직을 구현한다.",
-          "스케일링 전후의 야간 자원 사용률을 비교한 그래프를 만든다."
+          "초당 1,000건 안팎의 가짜 로그를 우선순위 1·2·3 라벨로 발생시키는 생성기를 만든다",
+          "컨슈머 랙이 임계치를 넘으면 mayday 모드로 전환하는 판정 로직을 작성한다",
+          "우선순위별 최대 처리 속도와 실시간 보장 비율을 설정 파일로 받아 처리량을 제한한다",
+          "제한을 넘은 로그를 후처리용 별도 토픽에 쌓았다가 랙이 풀리면 다시 흘려보낸다",
+          "랙을 인위적으로 만든 뒤 우선순위별 처리 속도 변화를 시계열 그래프로 비교한다"
         ],
         "domainId": "dom-naver-01",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "pipeline-flow",
+          "rule-engine",
+          "observability"
+        ],
         "evidenceIds": [
           "ev-e7e8fbdc61a4c351"
         ]
       },
       {
         "id": "sg-suggestion-2",
-        "title": "빌드 실패 로그 자동 요약·리포트 에이전트",
-        "body": "Ollama LLM과 mcp-agent를 연결해 빌드 실패 원인을 자동 분석하고 Slack으로 리포트하는 사례에서 아이디어를 가져와, 자신의 개인 프로젝트 CI에 맞춘 로그 요약 에이전트를 새로 구축합니다.",
+        "title": "영역별 보호 강도를 달리해 웹툰 이미지에 학습 방지 왜곡 넣기",
+        "body": "생성형 AI의 무단 파인튜닝을 막으려 이미지에 보호 왜곡을 넣되, 평탄한 만화 그림에서는 왜곡이 눈에 잘 띄는 문제를 다룹니다. 밝기·대비·표준편차·엔트로피 같은 지표로 사람 눈에 덜 민감한 영역을 계산해 그곳에 강한 왜곡을 몰아 주는 방식을 공개 이미지 몇십 장으로 실험합니다. 비가시성과 보호 효과의 균형을 수치로 확인하는 것이 목표입니다.",
         "steps": [
-          "로컬 Ollama LLM과 오픈소스 mcp-agent를 연동하는 환경을 구성한다.",
-          "CI 빌드 실패 로그를 수집해 에이전트에게 원인 분석을 요청하는 파이프라인을 만든다.",
-          "분석 결과를 Slack 메시지로 자동 전송하는 리포트 봇을 구현한다."
+          "공개 라이선스 만화풍 이미지 수십 장을 모아 원본 세트를 준비한다",
+          "밝기 적응·대비 마스킹·표준편차·엔트로피로 픽셀별 인지 민감도 맵을 계산한다",
+          "이미지 전체에 같은 강도로 적대적 왜곡을 넣은 기준 결과를 만든다",
+          "민감도 맵에 따라 영역별로 왜곡 강도를 다르게 준 결과를 만들고 기준과 비교한다",
+          "PSNR과 LPIPS 거리로 눈에 띄는 정도를 재고 보호 효과는 소형 생성 모델 파인튜닝 결과로 확인한다"
         ],
         "domainId": "dom-naver-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-40441941d5aea15c"
-        ]
-      },
-      {
-        "id": "sg-gpu",
-        "title": "GPU 자동 샤딩으로 소형 모델 서빙 최적화",
-        "body": "SNOW의 Automatic Sharding에서 아이디어를 가져와, 여러 소형 모델을 하나의 GPU에 배치하는 자동 샤딩 스케줄러를 새로 구현해보는 프로젝트입니다.",
-        "steps": [
-          "여러 소형 추론 모델의 메모리 사용량과 호출 빈도를 관측하는 모니터링 스크립트를 만든다.",
-          "관측 데이터를 바탕으로 GPU에 모델을 자동 배치하는 스케줄러를 구현한다.",
-          "수동 고정 배치 방식과 비교해 모델 로딩 오버헤드와 GPU 활용률 차이를 벤치마크한다."
+        "coversItemIds": [
+          "feature-transform",
+          "train-compare"
         ],
-        "domainId": "dom-naver-02",
-        "coversItemIds": [],
         "evidenceIds": [
-          "ev-7f67977ea0da7a12"
+          "ev-c961c5529d3c348d"
         ]
       },
       {
         "id": "sg-suggestion-3",
-        "title": "폐쇄 루프 프롬프트 자동 재작성 파이프라인",
-        "body": "스펙 변경에 따라 결함 탐지→프롬프트 최적화→SFT 데이터 생성을 자동 수행하는 파이프라인에서 아이디어를 가져와, 개인 프로젝트의 LLM 프롬프트에 적용해보는 신규 프로젝트입니다.",
+        "title": "스펙 문서가 바뀌면 프롬프트 결함을 찾아 고치는 폐쇄 루프",
+        "body": "입력 스펙이 자주 바뀌는 답변 생성 모델에서 사람이 프롬프트를 매번 손보는 비용을 줄이는 문제입니다. 스펙 파일을 바꾸면 결함 탐지, 프롬프트 재작성, 회귀 데이터셋 검증이 자동으로 돌아 개선 여부를 판정하도록 만듭니다. 스펙 한 줄 수정이 프롬프트와 테스트 데이터에 어떻게 반영됐는지 실험별로 남깁니다.",
         "steps": [
-          "스펙 문서와 프롬프트를 분리해 관리하는 구조를 만든다.",
-          "스펙이 변경되면 결함을 자동 탐지하는 로직을 구현한다.",
-          "탐지된 결함을 바탕으로 프롬프트를 재작성하고 SFT용 학습 데이터를 생성하는 루프를 완성한다."
+          "답변 규칙을 담은 스펙 파일과 그 스펙으로 채점할 검증 질문 30개를 만든다",
+          "스펙을 바꾸면 기존 프롬프트 응답 중 스펙 위반 항목을 찾아내는 결함 탐지 단계를 작성한다",
+          "결함 목록을 입력으로 프롬프트를 다시 쓰게 하고 이전 버전과 통과율을 비교한다",
+          "통과율이 떨어지면 새 프롬프트를 버리고 이전 버전으로 되돌리는 판정 규칙을 넣는다",
+          "실험마다 스펙 변경, 프롬프트 버전, 통과율을 기록해 표로 남긴다"
         ],
         "domainId": "dom-naver-02",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "context-assembly",
+          "output-guard",
+          "experiment-compare"
+        ],
         "evidenceIds": [
           "ev-037151ef501fe071"
         ]
       },
       {
-        "id": "sg-ai-e2e",
-        "title": "AI 작성 코드 검증용 자율 E2E 테스트 하네스 구축",
-        "body": "AI 에이전트가 작성한 코드를 Playwright 기반으로 스스로 검증·수정하게 만든 사례에서 아이디어를 가져와, 개인 프로젝트에 동일한 자율 테스트 하네스를 새로 구축합니다.",
+        "id": "sg-45",
+        "title": "규칙 45개를 통째로 넣을 때와 골라 읽을 때의 호출당 토큰 비교",
+        "body": "코딩 에이전트에게 도메인 규칙을 도구 호출마다 전부 주입하면 호출당 6,900토큰이 들고 엉뚱한 규칙을 참조하는 문제가 생겼습니다. 같은 규칙 묶음을 매번 전부 주입하는 방식과, 색인 파일만 두고 필요한 규칙 파일만 읽게 하는 방식을 각각 구현해 같은 과제를 시키고 토큰과 오참조 횟수를 비교합니다.",
         "steps": [
-          "Playwright로 E2E 테스트를 실행하는 하네스를 구성한다.",
-          "AI 에이전트가 테스트 코드를 직접 작성하고 실행하도록 워크플로우를 연결한다.",
-          "테스트 실패 시 에이전트가 원인을 분석해 코드를 스스로 수정하는 루프를 구현한다."
+          "모델 유형별 접두사가 붙은 규칙 파일 20개 이상을 각각 Problem, Wrong, Correct 형식으로 작성한다",
+          "모든 규칙을 매 호출에 붙여 넣는 방식의 에이전트 루프를 만들고 호출당 토큰을 기록한다",
+          "규칙 색인 파일만 먼저 보여 주고 필요한 규칙 파일을 스스로 읽게 하는 방식의 루프를 만든다",
+          "같은 과제 10개를 두 방식으로 돌려 호출당 토큰과 결과 정답률을 표로 비교한다",
+          "작업과 무관한 규칙을 참조한 횟수를 세어 두 방식의 오참조 빈도를 비교한다"
         ],
         "domainId": "dom-naver-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-8f18abb60dc88041"
-        ]
-      },
-      {
-        "id": "sg-fork-vs-spawn",
-        "title": "fork vs spawn 프로세스 생성 비용 실측 도구",
-        "body": "Airflow 업그레이드 PoC에서 fork/spawn 방식의 병렬성·격리성 차이를 다룬 사례를 재료로, 직접 두 방식의 프로세스 생성 시간과 메모리 사용량을 비교하는 벤치마크 도구를 새로 만드는 프로젝트입니다.",
-        "steps": [
-          "Python 멀티프로세싱을 fork 방식과 spawn 방식 각각으로 구성한 태스크 실행기를 만든다.",
-          "두 방식의 프로세스 생성 시간과 메모리 사용량을 반복 측정한다.",
-          "Copy-on-Write 특성이 fork의 메모리 사용량에 미치는 영향을 데이터로 정리한다."
+        "coversItemIds": [
+          "agent-loop",
+          "context-assembly"
         ],
-        "domainId": "dom-naver-03",
-        "coversItemIds": [],
         "evidenceIds": [
-          "ev-57837176f27ed4e7"
+          "ev-ba2630374af70b64"
         ]
       },
       {
         "id": "sg-suggestion-4",
-        "title": "포인터 타입 퍼닝 탐지용 정적 분석 스크립트",
-        "body": "std::bit_cast/reinterpret_cast로 인한 앨리어싱 위반 사례를 재료로, 코드베이스에서 위험한 포인터 캐스팅 패턴을 잡아내는 정적 분석 도구를 새로 구현합니다.",
+        "title": "거래 이력만 저장하고 지분율을 계산해 저장된 현재값과 대조하기",
+        "body": "엑셀에 현재 지분율만 적어 두면 왜 그 숫자인지 설명할 수 없다는 문제에서 출발합니다. 신규 투자, 유상증자, 구주 양수도, 감자를 시간순 거래로만 저장하고 보유 주식 수와 지분율을 계산하며, 따로 저장한 현재값과 어긋나면 확인 항목으로 띄웁니다. 규칙 위반과 사람이 봐야 할 차이를 구분해 보고하는 것까지 만듭니다.",
         "steps": [
-          "코드베이스에서 reinterpret_cast와 포인터 대상 bit_cast 사용 패턴을 찾는 AST 분석 스크립트를 만든다.",
-          "값 변환과 포인터 변환을 구분해 포인터 변환에는 경고를 내도록 규칙을 추가한다.",
-          "실제 오픈소스 코드에 스크립트를 돌려 검출된 위반 사례를 정리한다."
-        ],
-        "domainId": "dom-naver-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-066ec43873ebbabb"
-        ]
-      },
-      {
-        "id": "sg-suggestion-5",
-        "title": "요청 범위 캐싱 애너테이션을 배치 처리 단위로 확장하기",
-        "body": "HTTP 요청 범위 캐싱 애너테이션 아이디어를 재료로, 배치 처리 잡에서 같은 키를 반복 조회하는 문제를 캐싱 애너테이션으로 해결하는 신규 도구를 구현합니다.",
-        "steps": [
-          "ThreadLocal 기반으로 처리 단위 범위의 캐시를 관리하는 애너테이션을 설계한다.",
-          "배치 처리가 끝나는 시점에 캐시가 자동으로 정리되도록 생명주기를 연결한다.",
-          "같은 키를 여러 번 조회하는 배치에서 외부 호출 횟수가 얼마나 줄어드는지 측정한다."
-        ],
-        "domainId": "dom-naver-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-3350114853f526f7"
-        ]
-      },
-      {
-        "id": "sg-suggestion-6",
-        "title": "레이블 기준 쿼리 샤딩 미들웨어 만들기",
-        "body": "VictoriaMetrics 앞단에서 카디널리티 큰 쿼리를 레이블 기준으로 쪼개 병렬 처리하는 미들웨어를 새로 구현해보는 프로젝트입니다. 합성 데이터 규모와 병합 로직을 직접 설계합니다.",
-        "steps": [
-          "VictoriaMetrics 또는 Prometheus 앞단에 쿼리를 가로채는 프록시를 구현한다.",
-          "레이블의 특정 값 기준으로 쿼리를 여러 하위 쿼리로 분할하는 로직을 만든다.",
-          "분할 전후로 조회 서버의 메모리 점유율과 응답 시간을 비교한다."
+          "신규 투자, 유상증자, 구주 양수도, 감자, 청산을 담는 거래 이력 테이블을 설계한다",
+          "거래를 시간순으로 재생해 발행 주식 수, 보유 주식 수, 지분율을 계산하는 함수를 만든다",
+          "지분율 합계 오류와 청산 이후 신규 거래를 확정 오류로 잡는 규칙을 작성한다",
+          "계산 결과와 별도 저장된 현재값이 다른 법인을 확인 목록으로 출력한다",
+          "가짜 거래 데이터 수백 건에 오류를 일부러 심어 검출되는지 테스트한다"
         ],
         "domainId": "dom-naver-04",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-b6f09c98aeb77d09"
-        ]
-      },
-      {
-        "id": "sg-iceberg-materialized-view",
-        "title": "Iceberg 위에 저지연 Materialized View 구성해보기",
-        "body": "실시간 거래 리포트를 다차원 필터로 빠르게 조회하는 아키텍처에서 아이디어를 가져와, Spark·Iceberg·StarRocks 조합으로 저지연 Materialized View를 새로 구축합니다.",
-        "steps": [
-          "Iceberg 테이블 위에 Spark로 배치·증분 갱신되는 Materialized View를 구성한다.",
-          "StarRocks로 다차원 필터 쿼리를 빠르게 응답하도록 연결한다.",
-          "데이터 최신성(Freshness)과 응답 속도를 함께 측정해 트레이드오프를 정리한다."
+        "coversItemIds": [
+          "analytics-model",
+          "data-validation",
+          "rule-engine"
         ],
-        "domainId": "dom-naver-04",
-        "coversItemIds": [],
         "evidenceIds": [
-          "ev-eaa27ba5c7b19f6c"
+          "ev-35bbd26c591463a2"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-kafka-storm",
-        "from": "Kafka+Storm 기반 로그 파이프라인을 단일 토폴로지로 만들어봤다면",
-        "to": "Traffic-Controller처럼 무중단 배포가 가능한 멀티 토폴로지 구조까지 확장해본다",
-        "body": "단일 Storm 토폴로지의 무중단 배포 불가 문제를 직접 재현하고 멀티 토폴로지로 전환해 배포 지연이 사라지는지 검증합니다.",
+        "id": "sg-kafka",
+        "from": "Kafka 토픽을 컨슈머 하나로 소비해 처리하는 로그 파이프라인을 만들어 봤다",
+        "to": "컨슈머를 여러 그룹으로 나눠 하나씩 재시작하고, 파티션별 랙과 중복 처리율을 측정해 무중단에 가까운 배포가 되는지 확인한다",
+        "body": "단일 소비 구조는 배포 때마다 전체 파티션이 멈춥니다. 소비 주체를 나누고 파티션 할당 전략을 바꿔 가며 재시작하면 지연이 일부 파티션에만 생기는지 수치로 볼 수 있습니다.",
         "steps": [
-          "단일 토폴로지 구조로 로그 파이프라인을 배포하며 배포 중 처리 지연을 측정한다.",
-          "supervisor를 재시작하는 장애 상황에서 지연 시간을 기록한다.",
-          "멀티 토폴로지로 구조를 바꿔 같은 배포·장애 시나리오에서 지연이 얼마나 줄어드는지 비교한다."
+          "같은 토픽을 컨슈머 그룹 여러 개로 나눠 소비하도록 구성한다",
+          "그룹을 하나씩 내렸다 올리며 파티션별 컨슈머 랙 변화를 기록한다",
+          "range와 sticky 할당 전략을 바꿔 컨슈머를 강제 종료했을 때 중복 처리 비율을 비교한다",
+          "단일 컨슈머 구성과 나눈 구성의 재시작 중 최대 지연을 표로 정리한다"
         ],
         "domainId": "dom-naver-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "pipeline-flow"
+        ],
         "evidenceIds": [
           "ev-e7e8fbdc61a4c351"
         ]
       },
       {
-        "id": "sg-suggestion-7",
-        "from": "로그 중요도 구분 없이 처리되는 파이프라인을 만들어봤다면",
-        "to": "급증 트래픽 상황에서 중요도 기반으로 처리 순서를 재배치하는 지능형 파이프라인까지 구현해본다",
-        "body": "부하가 몰릴 때 중요 로그와 비중요 로그를 구분해 처리하는 로직을 직접 만들어 지능형 파이프라인이 왜 필요한지 체감합니다.",
+        "id": "sg-suggestion-5",
+        "from": "이미지 분류 모델을 학습시키고 정확도로 평가해 봤다",
+        "to": "삽입기, 공격 레이어, 추출기로 나뉜 워터마킹 모델을 학습시켜 JPEG 압축과 회전을 가한 뒤에도 워터마크가 복원되는지 오류율과 PSNR로 확인한다",
+        "body": "워터마킹은 비가시성, 강인성, 삽입량이 서로 상충해 한 지표만 올리면 다른 지표가 무너집니다. 공격을 미분 가능한 레이어로 넣어 end-to-end로 학습하고 세 지표를 함께 봅니다.",
         "steps": [
-          "부하가 없는 평시 상태에서 모든 로그를 동일한 우선순위로 처리하는 파이프라인을 구현한다.",
-          "트래픽을 급증시키는 부하 테스트를 걸어 처리 지연이 로그 종류와 무관하게 커지는지 확인한다.",
-          "로그에 우선순위 태그를 부여해 급증 시 저우선순위 로그만 지연시키는 로직을 추가한다."
+          "작은 이미지 데이터셋으로 워터마크 비트열을 넣는 삽입기와 꺼내는 추출기를 만든다",
+          "JPEG 압축, 블러, 노이즈, 크기 조정, 회전을 미분 가능한 공격 레이어로 구현해 두 모듈 사이에 넣는다",
+          "이미지 재구성 손실과 패턴 재구성 손실을 함께 두고 학습해 가중치 비율에 따른 결과를 비교한다",
+          "공격 강도별 추출 오류율과 원본 대비 PSNR을 표로 기록한다"
         ],
         "domainId": "dom-naver-01",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-e7e8fbdc61a4c351"
-        ]
-      },
-      {
-        "id": "sg-suggestion-8",
-        "from": "클릭 로그를 단순 집계해봤다면",
-        "to": "히트맵·히스토그램으로 시각화해 UI 변경에도 대응하는 도구까지 만들어본다",
-        "body": "실시간으로 바뀌는 검색 UI에 맞춰 좌표 기준을 재조정해야 하는 어려움을 직접 겪어보며 시각화 도구를 완성합니다.",
-        "steps": [
-          "클릭 좌표와 클릭 순서를 기록하는 로그 스키마를 설계한다.",
-          "좌표 기반 히트맵과 클릭 순서 히스토그램을 그리는 시각화 도구를 구현한다.",
-          "검색 UI 레이아웃을 변경한 뒤에도 좌표 기준을 재조정해 시각화가 깨지지 않는지 확인한다."
+        "fromItemIds": [
+          "train-compare"
         ],
-        "domainId": "dom-naver-01",
-        "fromItemIds": [],
         "evidenceIds": [
-          "ev-4270af42e0b96596"
+          "ev-c961c5529d3c348d"
         ]
       },
       {
-        "id": "sg-suggestion-9",
-        "from": "장애 알람을 규칙 기반으로만 걸어봤다면",
-        "to": "Trigger Queue 기반 이상 탐지와 액션 추천까지 갖춘 DevOps Agent로 발전시켜본다",
-        "body": "경험이 쌓일수록 더 정확해지는 구조를 v1에서 v2로 발전시키는 과정을 직접 따라가봅니다.",
+        "id": "sg-llm-api",
+        "from": "LLM에게 API 문서를 주고 테스트 코드를 한 번에 생성시켜 봤다",
+        "to": "요약, 의존성 정리, 시나리오 작성, 코드 작성, 검증의 다섯 단계로 나누고 단계마다 작업·비평·수정 에이전트를 두어 의존 API를 먼저 호출하는 E2E 테스트를 만든다",
+        "body": "검색 엔진처럼 API끼리 의존이 강하면 검색 테스트 전에 문서 입력 호출이 필요합니다. 한 번에 생성할 때와 단계를 나눌 때 테스트가 실행되는 비율이 어떻게 다른지 봅니다.",
         "steps": [
-          "서비스 로그에서 이상 신호를 규칙 기반으로 탐지하는 알람을 먼저 구현한다.",
-          "Trigger Queue 구조를 도입해 이상 탐지 결과를 큐에 쌓고 컨텍스트를 확장해 알람을 보낸다.",
-          "과거 대응 이력을 학습해 액션을 추천하는 기능을 추가하고 v1과 v2의 대응 정확도를 비교한다."
-        ],
-        "domainId": "dom-naver-01",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-7af78d03b40210c4"
-        ]
-      },
-      {
-        "id": "sg-ai",
-        "from": "AI 에이전트에게 팀 맥락을 수동으로 알려줬다면",
-        "to": "데이터·서빙 자산을 자동 수집하는 통합 Context Provider까지 구축해본다",
-        "body": "맥락을 몰라 엉뚱한 답을 내던 문제를 자동 수집 플랫폼으로 해결하는 과정을 재현합니다.",
-        "steps": [
-          "팀의 데이터/서빙 자산 목록을 자동으로 수집하는 스크립트를 만든다.",
-          "수집한 맥락을 AI 에이전트가 질의할 수 있는 형태로 제공하는 플랫폼을 구현한다.",
-          "맥락 제공 전후로 에이전트 응답의 정확도가 어떻게 달라지는지 비교한다."
+          "문서 입력, 검색, 삭제 API를 가진 작은 REST 서버와 API 문서를 준비한다",
+          "API 문서를 표준 JSON 요약 문서로 바꾸는 단계를 만든다",
+          "요약을 바탕으로 선행 호출 API와 사이드 이펙트 원복 절차를 담은 의존성 문서를 작성한다",
+          "작업·비평·수정 에이전트를 분리해 시나리오를 만들고 하나의 에이전트로 처리했을 때와 실행 성공률을 비교한다"
         ],
         "domainId": "dom-naver-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-d7ec3a40fe1a5f93"
-        ]
-      },
-      {
-        "id": "sg-kubernetes-llm",
-        "from": "Kubernetes 위에 LLM 서빙을 기본 설정으로 올려봤다면",
-        "to": "KV Cache 인지 라우팅과 Istio 충돌까지 진단해본다",
-        "body": "기존 인프라 스택과의 충돌을 직접 유도해 원인을 진단하는 실전 감각을 길러봅니다.",
-        "steps": [
-          "Kubernetes에 기본 설정으로 LLM 추론 서버를 배포한다.",
-          "KV Cache 인지 라우팅과 Prefix Cache를 적용해 캐시 적중률 변화를 측정한다.",
-          "Istio 서비스 메시, 스케줄러, Pod 보호 정책과 충돌하는 지점을 찾아 원인을 진단한다."
+        "fromItemIds": [
+          "llm-in-service",
+          "write-tests"
         ],
-        "domainId": "dom-naver-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-a12bafdb9bb97a55"
-        ]
-      },
-      {
-        "id": "sg-suggestion-10",
-        "from": "학습·평가·배포 파이프라인을 하나로 묶어 관리해봤다면",
-        "to": "Typed Message와 Event Sensor로 느슨하게 결합된 Event-driven MLOps 구조까지 만들어본다",
-        "body": "새 평가 엔진을 추가할 때 전체 파이프라인 버전을 올리지 않아도 되는 느슨한 결합 구조를 직접 실험합니다.",
-        "steps": [
-          "학습·평가·배포 단계를 하나의 파이프라인 버전으로 묶어 관리하는 구조를 먼저 구현한다.",
-          "각 단계를 Typed Message로 정의하고 Event Sensor가 감지해 실행하는 구조로 바꾼다.",
-          "새 평가 엔진을 추가할 때 전체 버전을 올리지 않아도 되는지 실험으로 확인한다."
-        ],
-        "domainId": "dom-naver-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-1d4fd3b6f78ab213"
-        ]
-      },
-      {
-        "id": "sg-api",
-        "from": "API 문서를 보고 테스트 케이스를 수동으로 작성해봤다면",
-        "to": "AutoGen 멀티 에이전트로 시나리오 생성부터 PR까지 자동화하는 구조까지 재현해본다",
-        "body": "의존 관계가 강한 API의 E2E 테스트 공백을 멀티 에이전트 파이프라인으로 메우는 과정을 재현합니다.",
-        "steps": [
-          "API 문서를 기반으로 테스트 시나리오를 수동으로 작성해 의존 관계가 강한 API를 테스트한다.",
-          "AutoGen 프레임워크로 역할을 분리한 멀티 에이전트가 테스트 코드를 생성하도록 구성한다.",
-          "생성된 테스트가 실제로 버그를 찾아내는지 API당 평균 테스트 케이스 수와 함께 기록한다."
-        ],
-        "domainId": "dom-naver-02",
-        "fromItemIds": [],
         "evidenceIds": [
           "ev-aca18fd9fae6433d"
         ]
       },
       {
-        "id": "sg-malloc",
-        "from": "malloc 메모리를 캐스팅해서만 써봤다면",
-        "to": "객체 수명과 저장 기간 개념으로 placement new의 역할까지 설명할 수 있게 만들어본다",
-        "body": "왜 미정의 동작인지를 개념적으로 설명할 수 있는 수준까지 이해를 끌어올립니다.",
+        "id": "sg-suggestion-6",
+        "from": "하이퍼파라미터를 바꿔 가며 실험 결과를 기록해 봤다",
+        "to": "에이전트가 코드를 수정하고 빌드해 시뮬레이터로 실험한 뒤 QoE 점수로 채택 여부를 판정하는 루프를 돌리고, 회귀 검사로 개선 여부를 걸러 낸다",
+        "body": "사람이 직접 튜닝하면 시간이 많이 드는 스트리밍 ABR 로직을 대상으로, 수정·빌드·실험·판정을 자동 반복합니다. 통계적으로 의미 있는 개선만 남기는 회귀 검사가 핵심입니다.",
         "steps": [
-          "malloc 메모리를 구조체 포인터로 캐스팅해 값을 읽고 쓰는 코드를 작성해 본다.",
-          "이 코드가 왜 미정의 동작인지 객체 수명과 저장 기간 개념으로 직접 설명을 작성해 본다.",
-          "placement new를 추가해 객체를 명시적으로 생성했을 때 UBSan 결과가 어떻게 달라지는지 확인한다."
+          "오픈소스 플레이어의 ABR 로직과 네트워크 트레이스 기반 시뮬레이션 환경을 준비한다",
+          "재생 끊김과 화질 변화를 합친 QoE 점수 계산식을 정의한다",
+          "코드 수정, 빌드, 실험, 채택 또는 폐기 판정을 한 바퀴로 묶은 루프를 만든다",
+          "여러 시나리오에서 이전 결과보다 나빠지면 자동 폐기하는 회귀 검사를 넣는다",
+          "반복 횟수별 QoE 개선 폭을 그래프로 정리한다"
         ],
-        "domainId": "dom-naver-03",
-        "fromItemIds": [],
+        "domainId": "dom-naver-02",
+        "fromItemIds": [
+          "experiment-compare",
+          "agent-loop"
+        ],
         "evidenceIds": [
-          "ev-8979cd8313db9af0"
+          "ev-5c3bccda349c5fde"
         ]
       },
       {
-        "id": "sg-malloc-2",
-        "from": "malloc 메모리를 구조체 포인터로 캐스팅해 바로 접근해봤다면",
-        "to": "C++20 암묵적 객체 생성 규칙까지 이해해 이 관행이 합법화되는 과정을 정리해본다",
-        "body": "C++17까지 미정의 동작이던 관행이 C++20에서 어떻게 합법화되는지 표준 변화를 추적합니다.",
+        "id": "sg-multiprocessing",
+        "from": "multiprocessing으로 작업을 병렬 실행하는 스크립트를 만들어 봤다",
+        "to": "같은 작업을 fork와 spawn 방식으로 각각 띄워 프로세스 생성 시간과 메모리 사용량을 실측해 Copy-on-Write 특성 차이를 확인한다",
+        "body": "워크플로 스케줄러는 task마다 병렬성과 격리성이 필요해 프로세스 생성 방식이 성능과 안정성에 직결됩니다. 큰 객체를 미리 올려 둔 부모 프로세스에서 자식 수를 늘리며 두 방식을 비교합니다.",
         "steps": [
-          "malloc 메모리를 구조체 포인터로 캐스팅해 접근하는 코드를 C++17 기준으로 작성해본다.",
-          "placement new를 추가했을 때와 안 했을 때 컴파일러 경고와 UB 여부가 달라지는지 확인한다.",
-          "C++20 암묵적 객체 생성 규칙을 적용한 컴파일러에서 같은 코드가 합법화되는지 검증한다."
+          "큰 딕셔너리를 메모리에 올린 부모 프로세스에서 자식 프로세스를 10개, 50개, 100개로 늘려 띄운다",
+          "fork와 spawn 각각의 프로세스 생성 시간을 측정한다",
+          "자식이 데이터를 수정할 때와 읽기만 할 때의 총 메모리 사용량을 비교한다",
+          "fork 방식에서 스레드가 있는 부모가 자식을 만들 때 멈추는 현상이 재현되는지 확인한다"
         ],
         "domainId": "dom-naver-03",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "perf-tuning"
+        ],
         "evidenceIds": [
-          "ev-8979cd8313db9af0"
+          "ev-57837176f27ed4e7"
         ]
       },
       {
-        "id": "sg-reinterpret-cast",
-        "from": "타입 퍼닝을 reinterpret_cast로만 처리해봤다면",
-        "to": "memcpy 기반 std::bit_cast로 안전하게 대체해본다",
-        "body": "값 대 값 복사로 동작하는 std::bit_cast가 왜 더 안전한지 어셈블리 비교로 확인합니다.",
+        "id": "sg-airflow-dag",
+        "from": "Airflow DAG로 일별 적재 작업을 스케줄해 봤다",
+        "to": "dbt 모델 간 의존을 계보로 잡아 필요한 하위 모델만 되돌려 실행하고, 파티션 누락을 찾는 점검 단계로 과거 데이터 재적재 범위를 좁힌다",
+        "body": "과거 데이터 재적재와 파이프라인 복구가 잦으면 운영 비용이 커집니다. 모델 의존 관계를 명시하면 특정 날짜의 오류가 어느 하위 모델까지 퍼지는지 계산할 수 있습니다.",
         "steps": [
-          "디스크에서 읽은 바이트를 float으로 재해석하는 코드를 reinterpret_cast로 작성해본다.",
-          "같은 변환을 std::bit_cast(C++20)로 바꿔 값 대 값 복사로 동작하는지 확인한다.",
-          "두 방식의 어셈블리를 비교해 앨리어싱 규칙 위반 여지가 사라지는지 검증한다."
-        ],
-        "domainId": "dom-naver-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-066ec43873ebbabb"
-        ]
-      },
-      {
-        "id": "sg-suggestion-11",
-        "from": "요청 범위 캐시를 파라미터로 값을 계속 넘겨서 처리해봤다면",
-        "to": "@RequestCache처럼 ThreadLocal 기반 애너테이션으로 중복 호출을 없애본다",
-        "body": "같은 외부 API를 여러 서비스가 중복 호출하는 문제를 요청 범위 캐싱으로 직접 해결해봅니다.",
-        "steps": [
-          "하나의 HTTP 요청 안에서 같은 외부 API를 여러 서비스가 중복 호출하는 상황을 재현한다.",
-          "RequestAttribute(ThreadLocal) 기반 캐싱 애너테이션을 직접 구현해 중복 호출을 제거한다.",
-          "요청 종료 시점에 캐시가 자동으로 정리되는지 FrameworkServlet 생명주기에 맞춰 검증한다."
-        ],
-        "domainId": "dom-naver-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-3350114853f526f7"
-        ]
-      },
-      {
-        "id": "sg-suggestion-12",
-        "from": "단일 계층 저장소로 모든 시계열을 다뤄봤다면",
-        "to": "Hot/Warm 2계층과 시간 범위 기반 쿼리 분기 구조까지 설계해본다",
-        "body": "조회 성능과 장기보관 비용의 균형을 맞추는 2계층 아키텍처를 직접 만들어봅니다.",
-        "steps": [
-          "모든 시계열을 SSD 단일 계층에 저장하는 구조를 먼저 구현한다.",
-          "오래된 데이터는 HDD 기반 Warm 계층으로 옮기는 Hot/Warm 2계층 구조로 바꾼다.",
-          "조회 시간 범위에 따라 Hot 또는 Warm 계층으로 쿼리를 분기하는 로직을 추가해 성능을 비교한다."
+          "원천 테이블에서 파생되는 dbt 모델 세 단계를 만들고 의존 관계를 선언한다",
+          "특정 날짜 원천 데이터를 일부러 누락시킨 뒤 영향받는 하위 모델만 골라 재실행한다",
+          "파티션별 행 수를 비교해 누락된 날짜를 찾아내는 점검 쿼리를 작성한다",
+          "전체 재적재와 계보 기반 부분 재적재의 소요 시간을 비교한다"
         ],
         "domainId": "dom-naver-04",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-969059796a49f4b7"
-        ]
-      },
-      {
-        "id": "sg-suggestion-13",
-        "from": "카디널리티 폭증을 그냥 두고 봐왔다면",
-        "to": "IndexDB/Data 분리 구조를 분석해 RetentionPeriod 재설계까지 해본다",
-        "body": "장비 증설 없이 조회·저장·수집 3개 레이어를 최적화하는 전략을 직접 실험합니다.",
-        "steps": [
-          "IndexDB와 Data 영역이 분리된 저장 구조를 조사해 각각의 역할을 정리한다.",
-          "RetentionPeriod를 줄였을 때 두 영역의 디스크 사용량이 어떻게 달라지는지 실험한다.",
-          "비서비스 컨테이너의 메트릭을 수집 대상에서 제외해 카디널리티가 줄어드는지 확인한다."
+        "fromItemIds": [
+          "pipeline-flow",
+          "incremental-load"
         ],
-        "domainId": "dom-naver-04",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-b6f09c98aeb77d09"
-        ]
-      },
-      {
-        "id": "sg-suggestion-14",
-        "from": "데이터 계보를 문서로만 정리해봤다면",
-        "to": "DBT·Airflow 기반 온디맨드 계보 파이프라인과 Partition Checker까지 구축해본다",
-        "body": "여러 데이터 조직으로 확장 가능한 사용자 중심 계보 서비스를 직접 만들어봅니다.",
-        "steps": [
-          "DBT와 Airflow를 조합해 모델 간 의존 관계를 자동 추적하는 파이프라인을 구성한다.",
-          "개인 인스턴스·모델 관리 페이지를 만들어 사용자가 직접 계보를 조회하게 한다.",
-          "Partition Checker를 추가해 데이터 정합성이 실제로 개선되는지 확인한다."
-        ],
-        "domainId": "dom-naver-04",
-        "fromItemIds": [],
         "evidenceIds": [
           "ev-c741ed9c5f22ffdc"
         ]
@@ -488,13 +315,6 @@
       "url": "https://d2.naver.com/helloworld/4571155"
     },
     {
-      "id": "ev-01dde3c76b0837d0",
-      "title": "[DAN25] 기술세션 영상이 모두 공개되었습니다.",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/news/9333656"
-    },
-    {
       "id": "ev-7af78d03b40210c4",
       "title": "경험이 쌓일수록 똑똑해지는 네이버 통합검색 LLM Devops Agent",
       "publishedAt": "",
@@ -509,18 +329,25 @@
       "url": "https://d2.naver.com/helloworld/3691494"
     },
     {
-      "id": "ev-4270af42e0b96596",
-      "title": "이건 첫 번째 클릭! 히트맵 같이 보기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/0957098"
-    },
-    {
       "id": "ev-ba2630374af70b64",
       "title": "우리 팀만의 vLLM 플러그인 만들기 2편 - 모델 변환부터 배포까지 AI-native로 자동화하기",
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/7337586"
+    },
+    {
+      "id": "ev-656380f79e5f57c1",
+      "title": "AI 에이전트 회사 차리기: 설립부터 어디서든 동기화까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3897377"
+    },
+    {
+      "id": "ev-d29247449890e158",
+      "title": "Kelos - 쿠버네티스 네이티브 자율 코딩 에이전트 프레임워크",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3015479"
     },
     {
       "id": "ev-7f67977ea0da7a12",
@@ -544,6 +371,13 @@
       "url": "https://d2.naver.com/helloworld/2852215"
     },
     {
+      "id": "ev-1fcd6d6bac70356c",
+      "title": "도구에서 동료로 — AI 에이전트 자율 성장 프레임워크",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4399330"
+    },
+    {
       "id": "ev-8f18abb60dc88041",
       "title": "AI 에이전트를 위한 Playwright E2E 테스트 하네스 구축하기",
       "publishedAt": "",
@@ -558,11 +392,32 @@
       "url": "https://d2.naver.com/helloworld/1059238"
     },
     {
+      "id": "ev-f2591e1e77a7a2e1",
+      "title": "AI국민비서: 공공 특화 에이전트 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/6647064"
+    },
+    {
+      "id": "ev-5c3bccda349c5fde",
+      "title": "AI 에이전트가 코드를 실험하고 개선하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/8061804"
+    },
+    {
       "id": "ev-1d4fd3b6f78ab213",
       "title": "VLOps:Event-driven MLOps & Omni-Evaluator",
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/0931890"
+    },
+    {
+      "id": "ev-42e28aa06ee7b27c",
+      "title": "ARC로 확장가능한 GPU 서비스 개발 인프라 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/0548704"
     },
     {
       "id": "ev-aca18fd9fae6433d",
@@ -579,53 +434,11 @@
       "url": "https://d2.naver.com/helloworld/4452165"
     },
     {
-      "id": "ev-8979cd8313db9af0",
-      "title": "C++ 객체 수명과 암묵적 객체 생성",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/7997284"
-    },
-    {
-      "id": "ev-066ec43873ebbabb",
-      "title": "C++ std::bit_cast와 reinterpret_cast — 언제 어떤 것을 써야 하는가",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/1155434"
-    },
-    {
-      "id": "ev-3350114853f526f7",
-      "title": "@RequestCache: HTTP 요청 범위 캐싱을 위한 커스텀 애너테이션 개발기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/7610642"
-    },
-    {
       "id": "ev-35bbd26c591463a2",
       "title": "[AI 해커톤 후기] AI 해커톤 1위 팀이 AI에게 맡기지 않은 것",
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/4821538"
-    },
-    {
-      "id": "ev-b6f09c98aeb77d09",
-      "title": "VictoriaMetrics 운영기 2편 — 장비 증설 없이 리소스 위기를 해결한 3단계 최적화 전략",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/5788040"
-    },
-    {
-      "id": "ev-969059796a49f4b7",
-      "title": "네이버 검색의 대규모 메트릭 저장소, VictoriaMetrics 운영기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/6475419"
-    },
-    {
-      "id": "ev-28c809f1f6d7c582",
-      "title": "스마트스토어센터 Oracle에서 MySQL로의 무중단 전환기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/6512234"
     },
     {
       "id": "ev-eaa27ba5c7b19f6c",
@@ -640,13 +453,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/8992409"
-    },
-    {
-      "id": "ev-3eaa8b102f9f8044",
-      "title": "6개월 만에 연간 수십조를 처리하는 DB CDC 복제 도구 무중단/무장애 교체하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://d2.naver.com/helloworld/6388660"
     }
   ]
 }

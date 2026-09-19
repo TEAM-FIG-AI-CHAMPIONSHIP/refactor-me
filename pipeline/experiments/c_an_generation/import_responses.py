@@ -120,6 +120,90 @@ def _unknown_ids(
     return None
 
 
+MAX_NEW_SUGGESTIONS = 6
+MAX_DEEPEN_SUGGESTIONS = 6
+MIN_NEW_SUGGESTIONS = 2
+MIN_DEEPEN_SUGGESTIONS = 3
+"""개수 기준(#159). 상한은 **거부**, 하한은 **경고**다.
+
+하한을 거부로 두면 규칙 4("안 나오면 적게 내세요 — 게시되지 않는 편이
+억지 제안보다 낫습니다")와 정면으로 부딪힌다. 거부 → 재생성이라, 얇은
+조합에서 모델이 하한을 맞추려 억지 제안을 만드는 쪽으로 다시 몰린다
+(표본에서 실제로 근거 2편짜리 조합이 제안 9개를 냈다). 그래서 하한
+미달은 그대로 가져오되 "게시 제외 후보"로 보고만 한다 — 실제 제외
+여부는 게시 게이트의 몫이고, 지금 게이트는 신규 1개·블로그 근거 2편만
+본다(``publishing_gate.py`` 와 ``test_gate_publishes_below_validate_
+analysis_default_minimums`` 참고).
+"""
+
+
+def _count_problems(suggestions: "Suggestions") -> tuple[Optional[str], list[str]]:
+    """개수 기준 위반을 (거부 사유, 경고 목록) 으로 나눠 돌려준다."""
+    n_new, n_deepen = len(suggestions.new), len(suggestions.deepen)
+
+    if n_new > MAX_NEW_SUGGESTIONS:
+        return f"신규 제안 {n_new}개 — 상한 {MAX_NEW_SUGGESTIONS}개 초과", []
+    if n_deepen > MAX_DEEPEN_SUGGESTIONS:
+        return f"심화 제안 {n_deepen}개 — 상한 {MAX_DEEPEN_SUGGESTIONS}개 초과", []
+
+    warnings = []
+    if n_new < MIN_NEW_SUGGESTIONS:
+        warnings.append(f"신규 {n_new}개 < 하한 {MIN_NEW_SUGGESTIONS}개")
+    if n_deepen < MIN_DEEPEN_SUGGESTIONS:
+        warnings.append(f"심화 {n_deepen}개 < 하한 {MIN_DEEPEN_SUGGESTIONS}개")
+    return None, warnings
+
+
+def _evidence_outside_area(
+    suggestions: "Suggestions", area_article_ids: dict[str, list[str]]
+) -> Optional[str]:
+    """규칙 7 — 근거를 ``domainId`` 로 고른 그 영역의 글에서만 가져왔는지.
+
+    ``_unknown_ids`` 는 조합 전체의 article_id 집합만 봐서, 같은 회사·
+    직무의 **다른 영역** 글을 근거로 끌어와도 통과한다. 화면에서 라벨
+    옆 숫자는 그 영역에 담긴 글을 세는 숫자라, 그렇게 되면 숫자가 라벨이
+    말하는 것을 세지 않는다.
+
+    manifest 가 오래돼 ``area_article_ids`` 가 없으면 건너뛴다.
+    """
+    if not area_article_ids:
+        return None
+
+    strays = set()
+    for draft in [*suggestions.new, *suggestions.deepen]:
+        allowed = set(area_article_ids.get(draft.domainId) or [])
+        for ev in draft.evidence:
+            if ev.article_id not in allowed:
+                strays.add(f"{draft.domainId} ← {ev.article_id}")
+    if strays:
+        return f"영역 밖 글을 근거로 씀(규칙 7): {sorted(strays)}"
+    return None
+
+
+def _experience_problems(
+    suggestions: "Suggestions", valid_item_ids: list[str]
+) -> tuple[Optional[str], list[str]]:
+    """경험 항목 id 가 카탈로그에 있는지(#140/#166)."""
+    if not valid_item_ids:
+        return None, []
+
+    valid = set(valid_item_ids)
+    unknown = set()
+    empty = 0
+    for draft in suggestions.new:
+        unknown |= {i for i in draft.coversItemIds if i not in valid}
+        if not draft.coversItemIds:
+            empty += 1
+    for draft in suggestions.deepen:
+        unknown |= {i for i in draft.fromItemIds if i not in valid}
+        if not draft.fromItemIds:
+            empty += 1
+
+    if unknown:
+        return f"경험 카탈로그에 없는 item id 인용: {sorted(unknown)}", []
+    return None, ([f"경험 항목이 빈 제안 {empty}개"] if empty else [])
+
+
 def main() -> None:
     if not MANIFEST_FILE.exists():
         print("manifest 파일이 없습니다. export_prompts.py를 먼저 실행하세요.")
@@ -129,6 +213,7 @@ def main() -> None:
 
     imported = 0
     skipped: list[tuple[str, str]] = []
+    warned: list[tuple[str, list[str]]] = []
 
     for row in manifest_rows:
         label = f"{row['company_name']} / {row['job_name']}"
@@ -166,6 +251,29 @@ def main() -> None:
         if reason:
             skipped.append((label, reason))
             continue
+
+        reason = _evidence_outside_area(
+            result.suggestions, row.get("area_article_ids") or {}
+        )
+        if reason:
+            skipped.append((label, reason))
+            continue
+
+        reason, count_warnings = _count_problems(result.suggestions)
+        if reason:
+            skipped.append((label, reason))
+            continue
+
+        reason, exp_warnings = _experience_problems(
+            result.suggestions, row.get("experience_item_ids") or []
+        )
+        if reason:
+            skipped.append((label, reason))
+            continue
+
+        row_warnings = count_warnings + exp_warnings
+        if row_warnings:
+            warned.append((label, row_warnings))
 
         output = {
             "company": result.company.model_dump(),
@@ -216,6 +324,16 @@ def main() -> None:
         print(f"건너뜀 ({len(skipped)}건):")
         for label, reason in skipped:
             print(f"  - {label}: {reason}")
+
+    if warned:
+        print()
+        print(f"게시 제외 후보 ({len(warned)}건) — 가져오기는 했습니다:")
+        for label, reasons in warned:
+            print(f"  - {label}: {', '.join(reasons)}")
+        print(
+            "    규칙 4 대로 적게 낸 결과일 수 있습니다. 재생성하지 말고 "
+            "게시 여부만 팀에서 판단하세요."
+        )
 
     print()
     print(

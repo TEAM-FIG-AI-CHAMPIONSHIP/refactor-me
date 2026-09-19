@@ -7,21 +7,20 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-nds-01",
-      "label": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
+      "label": "관리형 컨테이너 클러스터 운영과 백업·권한 보안",
       "counts": {
-        "blog": 7
+        "blog": 6
       },
       "evidenceIds": [
         "ev-6187f401ea1e6254",
-        "ev-40394b654ba1e573",
         "ev-24df3993c73a1c0c",
         "ev-a3292085a8820e0b",
         "ev-b7a3da6ae8f71e85",
@@ -30,135 +29,229 @@
       ]
     },
     {
-      "id": "dom-nds-03",
-      "label": "S3 스토리지 운영 및 비용 최적화",
+      "id": "dom-nds-02",
+      "label": "하이브리드 클라우드 네트워크 연동과 라우팅 설계",
       "counts": {
         "blog": 1
       },
       "evidenceIds": [
-        "ev-ed1b9769df7ea359"
+        "ev-324a24399832c58f"
+      ]
+    },
+    {
+      "id": "dom-nds-03",
+      "label": "객체 스토리지 수명주기·교차계정 복제와 정적 호스팅",
+      "counts": {
+        "blog": 6
+      },
+      "evidenceIds": [
+        "ev-ed1b9769df7ea359",
+        "ev-3aed0a2c4e7da274",
+        "ev-c6927a76e8cdfcda",
+        "ev-cfa8fb21402fe4a6",
+        "ev-9a683a35dfb0ac1f",
+        "ev-390d6955f83e6cda"
       ]
     }
   ],
   "suggestions": {
     "new": [
       {
-        "id": "sg-az-eks",
-        "title": "멀티 AZ EKS 파드 스케줄링 장애 재현 랩",
-        "body": "멀티 AZ로 구성된 EKS 클러스터에서 특정 AZ에 생성된 EBS 볼륨을 가진 stateful 파드가 다른 AZ 노드로 재스케줄될 때 발생하는 어태치 실패를 의도적으로 재현하고, Node Affinity 고정과 EFS 전환 두 가지 해법을 각각 적용해 장애 복구 시간과 트레이드오프를 비교하는 실습 프로젝트입니다.",
+        "id": "sg-bedrock-llmjacking",
+        "title": "Bedrock 호출 로그에서 LLMjacking 급증을 잡아내기",
+        "body": "탈취된 credential로 Bedrock을 대량 호출하면 비용이 월말 청구서에서야 드러납니다. 실제 계정 없이 가짜 CloudTrail·Model Invocation 로그를 생성해 평소 baseline 대비 modelId별 token 급증을 잡아내고, 임계 초과 시 IAM 제한 정책을 만들어 내는 탐지 파이프라인을 직접 짜 봅니다.",
         "steps": [
-          "멀티 AZ EKS 클러스터에 gp3 EBS 볼륨을 사용하는 stateful 워크로드를 배포한다.",
-          "노드를 강제로 drain시켜 파드가 다른 AZ로 재스케줄되도록 유도하고 볼륨 어태치 실패를 재현한다.",
-          "Node Affinity로 파드를 볼륨과 같은 AZ에 고정하는 방식을 적용하고 재스케줄 동작을 확인한다.",
-          "EFS CSI Driver로 전환해 어느 AZ에서든 마운트되는지 검증하고 두 방식의 장애 복구 시간을 비교한다."
+          "평소 트래픽과 공격 트래픽이 섞인 가짜 InvokeModel·Converse 이벤트 로그를 role·modelId·input/output token 필드로 생성한다.",
+          "modelId별 시간대별 token 사용량의 baseline을 계산하고 급증 구간을 탐지하는 규칙을 구현한다.",
+          "bedrock:CallWithBearerToken 이벤트가 나타난 role을 골라 의심 credential 목록으로 뽑는다.",
+          "임계치를 넘으면 해당 role에 deny 정책을 붙이는 IAM JSON을 자동 생성해 출력한다.",
+          "탐지 시각과 차단 정책 생성 시각을 기록해 사고 확산 시간을 리포트로 남긴다."
         ],
         "domainId": "dom-nds-01",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "observability",
+          "auth-access",
+          "llm-in-service"
+        ],
+        "evidenceIds": [
+          "ev-24df3993c73a1c0c"
+        ]
+      },
+      {
+        "id": "sg-az",
+        "title": "파드와 볼륨의 AZ 충돌을 배포 전에 예측하기",
+        "body": "EBS는 단일 AZ 리소스라 멀티 AZ 클러스터에서 파드가 다른 AZ 노드로 스케줄되면 attach가 실패합니다. 쿠버네티스 매니페스트만 읽어 이 충돌을 미리 알려 주는 검사기를 만듭니다. 노트북에서 YAML 파일만으로 시작할 수 있습니다.",
+        "steps": [
+          "StatefulSet, PVC, PV의 nodeAffinity, StorageClass 매니페스트를 파싱해 볼륨이 묶인 zone을 추출한다.",
+          "파드의 nodeAffinity와 topology.kubernetes.io/zone 라벨을 비교해 볼륨 zone과 어긋나는 스케줄 가능성을 찾아낸다.",
+          "volumeBindingMode가 Immediate일 때와 WaitForFirstConsumer일 때의 위험도를 다르게 판정한다.",
+          "충돌이 있으면 Node Affinity로 zone을 고정하는 수정안과 EFS로 전환하는 수정안을 함께 제시한다.",
+          "kind 클러스터에 zone 라벨을 붙인 노드 3개를 만들어 예측이 실제 Pending 상태와 맞는지 대조한다."
+        ],
+        "domainId": "dom-nds-01",
+        "coversItemIds": [
+          "orchestration-ops",
+          "rule-engine"
+        ],
         "evidenceIds": [
           "ev-a3292085a8820e0b"
         ]
       },
       {
-        "id": "sg-s3-cli",
-        "title": "S3 정적 사이트 커스텀 도메인 배포 자동화 CLI",
-        "body": "S3 버킷 생성과 정적 웹사이트 호스팅 활성화, Amplify 배포, Route 53 호스팅 영역 및 SSL 인증서 연결까지 콘솔로 반복 수행하던 절차를 입력값만 넣으면 한 번에 실행되는 CLI 도구로 만드는 프로젝트입니다. 도메인 하나를 새로 붙일 때마다 반복되는 수동 작업을 코드로 대체하는 데 초점을 둡니다.",
+        "id": "sg-s3-lifecycle",
+        "title": "겹치는 S3 Lifecycle 규칙 중 적용될 규칙 판정하기",
+        "body": "여러 Lifecycle 규칙이 한 객체에 겹치면 규칙 순서가 아니라 필터의 구체성과 비용 절감 효과가 적용 규칙을 정합니다. 이 판정 로직을 코드로 옮기고 테스트로 못박습니다. 규칙 JSON과 가짜 객체 목록만 있으면 됩니다.",
         "steps": [
-          "S3 버킷 생성, 정적 웹사이트 호스팅 활성화, 퍼블릭 액세스 설정을 코드 한 번 실행으로 처리하는 스크립트를 작성한다.",
-          "Amplify 앱 생성과 배포를 API 또는 CLI로 자동화한다.",
-          "Route 53 호스팅 영역 생성과 NS 레코드 등록을 자동화하는 단계를 추가한다.",
-          "SSL 인증서 발급 및 커스텀 도메인 연결까지 끝나면 완료 여부를 확인하는 체크 단계를 넣는다."
+          "규칙(대상 상태, 기간, prefix, 태그 필터)과 객체(경로, 태그, 현재 버전·이전 버전·삭제 마커 상태)를 입력받는 데이터 구조를 정의한다.",
+          "필터가 더 구체적인 규칙을 먼저 고르고, prefix와 태그가 모두 맞아 겹치면 만료가 빠른 규칙을 고르는 판정 함수를 구현한다.",
+          "동일한 상태와 동일한 필터를 가진 규칙 쌍은 등록 단계에서 거부하도록 검증을 넣는다.",
+          "규칙 순서를 뒤섞어도 결과가 변하지 않는다는 속성 테스트를 작성한다.",
+          "logs/, data/, 전체 prefix 규칙이 섞인 예시로 객체별 적용 규칙과 이유를 출력한다."
         ],
         "domainId": "dom-nds-03",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "rule-engine",
+          "write-tests"
+        ],
         "evidenceIds": [
-          "ev-ed1b9769df7ea359"
+          "ev-c6927a76e8cdfcda"
+        ]
+      },
+      {
+        "id": "sg-s3-json",
+        "title": "교차계정 S3 복제 권한 누락을 정책 JSON에서 찾아내기",
+        "body": "교차계정 복제는 IAM Role 신뢰관계, Role 권한, 대상 버킷 정책, Manifest 버킷 정책이 모두 맞물려야 하고 하나만 빠져도 실패합니다. 네 문서를 입력받아 빠진 Action과 Principal을 짚어 주는 검증기를 만듭니다.",
+        "steps": [
+          "Trust Policy, Role Permissions, 대상 버킷 정책, Manifest 버킷 정책 JSON을 읽어 Principal, Action, Resource를 추출한다.",
+          "s3:ReplicateObject, s3:ReplicateTags, s3:ObjectOwnerOverrideToBucketOwner 같은 필수 Action이 어느 문서에 빠졌는지 찾아낸다.",
+          "Trust Policy에 s3.amazonaws.com과 batchoperations.s3.amazonaws.com이 모두 있는지 확인한다.",
+          "소스·대상·Manifest 버킷의 Versioning 상태 입력값이 Disabled면 복제 불가 오류로 보고한다.",
+          "정상 세트에서 정책 하나씩을 지워 가며 검증기가 각 누락을 정확히 짚는지 테스트로 확인한다."
+        ],
+        "domainId": "dom-nds-03",
+        "coversItemIds": [
+          "auth-access",
+          "network-boundary"
+        ],
+        "evidenceIds": [
+          "ev-9a683a35dfb0ac1f"
+        ]
+      },
+      {
+        "id": "sg-dx-gateway-tgw-tgw-1",
+        "title": "DX Gateway·TGW 토폴로지에서 리전당 TGW 1개 위반 검출하기",
+        "body": "DX Gateway는 문서상 TGW 3개와 연결되지만 리전당 1개만 라우팅이 활성화됩니다. 계정·리전·TGW·VPC Attachment를 정의한 토폴로지 파일을 읽어 이 제약 위반을 찾고, 단일 TGW에 VPC Attachment로 모으는 구조로 고쳐 주는 검증기를 만듭니다.",
+        "steps": [
+          "계정, 리전, TGW, DXGW association, VPC Attachment, VLAN별 환경(PROD, EVENT)을 담는 토폴로지 YAML 형식을 정한다.",
+          "같은 리전에서 하나의 DXGW에 TGW가 둘 이상 association된 경우를 위반으로 검출한다.",
+          "위반 시 나머지 계정을 활성 TGW에 VPC Attachment로 붙이는 수정 토폴로지를 생성한다.",
+          "온프레미스 CIDR과 VPC CIDR이 겹치는 prefix 충돌도 함께 경고한다.",
+          "수정 전후 토폴로지에서 온프레미스가 도달 가능한 VPC 목록을 계산해 비교 출력한다."
+        ],
+        "domainId": "dom-nds-02",
+        "coversItemIds": [
+          "network-boundary",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-324a24399832c58f"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-vpc-ec2",
-        "from": "격리 VPC에 EC2 하나 띄워봤다면",
-        "to": "Bedrock까지 붙인 신뢰연구환경(TRE) 구조로 확장해보기",
-        "body": "Internet Gateway를 아예 붙이지 않은 VPC에서 분석용 EC2가 동작하는 구조를 재현하고, 여기에 Bedrock 기반 생성형 AI 분석 기능과 반출 전 자동 검사·승인 단계를 추가해 완전한 신뢰연구환경 흐름을 직접 구현해봅니다.",
+        "id": "sg-suggestion",
+        "from": "컨테이너로 개발 환경을 다른 사람도 재현할 수 있게 만들어 봤다면",
+        "to": "외부로 나가는 경로가 없는 격리 네트워크에서만 분석 컨테이너를 띄우고, 원본 데이터는 읽기 전용으로 마운트하며, 반출 파일은 민감정보 검사를 통과한 것만 내보내는 구조를 만든다.",
+        "body": "NDS는 Internet Gateway 자체를 붙이지 않아 규칙 실수로 인터넷이 열릴 여지를 없앴고, 데이터는 복제 없이 읽기 전용으로 붙였습니다. 로컬에서는 internal 옵션의 Docker 네트워크와 읽기 전용 볼륨으로 같은 원리를 확인할 수 있습니다.",
         "steps": [
-          "Internet Gateway가 없는 VPC를 구성하고 S3 원본을 읽기 전용으로만 마운트하는 EC2를 띄운다.",
-          "Terraform과 Packer로 분석 환경 이미지를 빌드하고 반복 배포가 가능하게 만든다.",
-          "Bedrock API를 격리 VPC 안에서 호출할 수 있도록 VPC 엔드포인트를 구성한다.",
-          "분석 결과를 반출하기 전 자동 검사·승인 단계를 거치는 워크플로를 추가한다."
+          "외부 라우트가 없는 internal Docker 네트워크에서 분석 컨테이너를 실행하고 외부 접속이 실패하는지 확인한다.",
+          "원본 데이터 디렉터리를 읽기 전용 볼륨으로 여러 컨테이너에 동시에 붙여 복사본 없이 쓰이는지 확인한다.",
+          "반출 폴더에 올라온 파일에서 주민번호·전화번호 패턴을 검사하고 통과한 파일만 승인 폴더로 옮긴다.",
+          "반입과 반출 이벤트를 시각·사용자와 함께 추가 전용 로그 파일에 기록한다."
         ],
         "domainId": "dom-nds-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "container-env"
+        ],
         "evidenceIds": [
           "ev-6187f401ea1e6254"
         ]
       },
       {
-        "id": "sg-eks-stateful",
-        "from": "EKS에 stateful 워크로드 하나 배포해봤다면",
-        "to": "AZ 종속성 문제를 Node Affinity·EFS로 직접 해결해보기",
-        "body": "RabbitMQ 같은 stateful 워크로드를 멀티 AZ EKS에 올렸을 때 볼륨 AZ 불일치로 파드가 뜨지 않는 상황을 직접 겪어보고, Node Affinity 고정과 EFS 전환이라는 두 해법을 각각 적용해 어떤 상황에 어떤 방식이 맞는지 판단해봅니다.",
+        "id": "sg-suggestion-2",
+        "from": "로컬 쿠버네티스에 서비스를 배포해 운영해 봤다면",
+        "to": "기존 클러스터는 그대로 두고 새 노드 풀을 추가한 뒤 cordon과 drain으로 PodDisruptionBudget을 지키며 파드를 옮기고, 새 클러스터를 만드는 편이 나은 조건은 언제인지 표로 정리한다.",
+        "body": "NDS는 Amazon Linux 지원 종료에 NodeGroup 교체로 대응해 RBAC, IRSA, Addon, DNS 엔드포인트를 그대로 유지했습니다. kind나 minikube로 노드를 교체하는 절차를 재현하면 서비스 중단 없이 이전되는 원리를 확인할 수 있습니다.",
         "steps": [
-          "RabbitMQ를 멀티 AZ EKS 클러스터에 EBS 볼륨과 함께 배포한다.",
-          "노드 장애나 재배포로 파드가 다른 AZ로 이동할 때 볼륨 어태치 실패를 관찰한다.",
-          "Node Affinity로 파드를 볼륨이 있는 AZ에 고정하는 설정을 적용한다.",
-          "EFS CSI Driver로 전환해 AZ 제약 없이 마운트되는지 비교 검증한다."
+          "kind에 워커 노드 2개를 만들고 replicas 3개 Deployment와 PodDisruptionBudget을 배포한다.",
+          "새 워커 노드를 추가한 뒤 기존 노드에 cordon과 drain을 실행하며 요청이 끊기지 않는지 지속 호출로 확인한다.",
+          "drain 중 PodDisruptionBudget 때문에 대기하는 상황을 만들어 이벤트 메시지를 확인한다.",
+          "VPC 재설계나 격리 요건처럼 새 클러스터가 더 맞는 경우를 노드그룹 교체와 비교해 표로 정리한다."
         ],
         "domainId": "dom-nds-01",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-a3292085a8820e0b"
-        ]
-      },
-      {
-        "id": "sg-eks",
-        "from": "EKS 클러스터 하나 운영해봤다면",
-        "to": "Amazon Linux 지원종료 상황에서 NodeGroup 교체로 무중단 대응해보기",
-        "body": "AL1 기반 노드그룹을 준비해두고, 신규 클러스터를 새로 만드는 대신 AL2023 기반 NodeGroup을 추가해 cordon·drain으로 기존 파드를 무중단 이전하는 절차를 그대로 따라 해보며 RBAC·IRSA·Addon·CI/CD 구조가 유지되는지 확인합니다.",
-        "steps": [
-          "AL1 기반 NodeGroup으로 구성된 EKS 클러스터를 준비한다.",
-          "AL2023 기반 신규 NodeGroup을 기존 클러스터에 추가한다.",
-          "기존 노드를 cordon·drain해 파드를 신규 NodeGroup으로 무중단 이전한다.",
-          "이전 후 RBAC, IRSA, Addon, CI/CD 연동과 DNS·엔드포인트가 그대로 유지되는지 점검한다."
+        "fromItemIds": [
+          "orchestration-ops"
         ],
-        "domainId": "dom-nds-01",
-        "fromItemIds": [],
         "evidenceIds": [
           "ev-b7a3da6ae8f71e85"
         ]
       },
       {
-        "id": "sg-aws-backup",
-        "from": "AWS Backup으로 스냅샷 한 번 떠봤다면",
-        "to": "RPO·RTO 기준의 정기 복원 검증 루틴까지 만들어보기",
-        "body": "Backup Vault, Backup Plan, Resource Assignment를 구성해 자동 백업을 돌리는 데서 그치지 않고, RPO·RTO 목표값을 정의한 뒤 백업이 실제로 복원되는지 정기적으로 검증하는 루틴까지 만들어봅니다.",
+        "id": "sg-cron-db",
+        "from": "cron으로 DB 덤프를 주기적으로 떠 봤다면",
+        "to": "RPO와 RTO 목표를 먼저 정하고 그에 맞춰 백업 주기와 보존 기간을 정한 뒤, 백업을 실제로 복원해 걸린 시간을 재는 정기 복원 검증을 붙인다.",
+        "body": "NDS 글은 백업 주기와 보존 정책이 RPO·RTO에서 나오고, 정기 검증 없이 오래된 백업은 복구되지 않을 수 있다고 강조합니다. 로컬 PostgreSQL 덤프로 이 지표를 실제 수치로 확인할 수 있습니다.",
         "steps": [
-          "EC2·EBS 리소스에 태그 기반으로 자동 할당되는 Backup Plan을 구성한다.",
-          "RPO·RTO 목표값을 정의하고 이를 만족하는 백업 주기와 보존 정책을 설계한다.",
-          "백업 완료 시 트리거되어 스냅샷을 실제로 복원해보는 자동화 절차를 만든다.",
-          "복원된 인스턴스의 헬스체크 결과를 리포트로 남기는 단계를 추가한다."
+          "RPO 1시간, RTO 10분처럼 목표값을 문서로 정하고 백업 주기를 그 값에서 계산한다.",
+          "태그 또는 이름 규칙으로 백업 대상 DB를 자동 선택하고 최근 24시간은 시간별, 그 이전은 일별로 보존하는 정책을 구현한다.",
+          "백업 완료 때마다 임시 DB로 복원해 행 수 검증을 통과하는지 확인한다.",
+          "복원에 걸린 시간이 RTO를 넘으면 실패로 기록하는 리포트를 만든다."
         ],
         "domainId": "dom-nds-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "scheduled-job"
+        ],
         "evidenceIds": [
           "ev-47f918e3c8d9d73f"
         ]
       },
       {
-        "id": "sg-s3",
-        "from": "S3 정적 웹사이트 호스팅만 켜봤다면",
-        "to": "Amplify·Route 53·SSL까지 붙여 커스텀 도메인 서비스로 완성해보기",
-        "body": "S3 버킷에 정적 웹사이트 호스팅을 활성화하는 데서 멈추지 않고, Amplify로 배포하고 Route 53 호스팅 영역과 NS 레코드를 연결한 뒤 SSL 인증서까지 발급받아 실제 커스텀 도메인으로 서비스되는 상태까지 그대로 따라 만들어봅니다.",
+        "id": "sg-api",
+        "from": "삭제 API를 반복 호출해 대량의 객체를 지워 봤다면",
+        "to": "현재 버전 만료·이전 버전 영구 삭제·불완전 멀티파트 삭제 규칙과 삭제 마커 정리 규칙을 나눠 걸어, 수만 개 객체가 쌓인 버킷을 세션 유지 없이 비운다.",
+        "body": "NDS 글은 Empty Bucket이나 CLI 반복 삭제가 세션이 끊기면 처음부터 다시 해야 해서, Lifecycle 규칙 두 개로 버킷을 자동으로 비우도록 권합니다. MinIO나 LocalStack 같은 로컬 S3 호환 저장소로 구성해 볼 수 있습니다.",
         "steps": [
-          "S3 버킷을 만들고 정적 웹사이트 호스팅을 활성화한다.",
-          "Amplify 앱을 생성해 S3 사이트를 배포한다.",
-          "Route 53 호스팅 영역을 만들고 도메인 등록기관에 NS 레코드를 등록한다.",
-          "Amplify 관리형 SSL 인증서를 발급받아 커스텀 도메인에 연결하고 접속을 확인한다."
+          "버저닝을 켠 로컬 S3 호환 버킷에 객체 수만 개와 이전 버전, 삭제 마커를 만든다.",
+          "반복 삭제 스크립트를 중간에 끊으면 어디까지 지워졌는지 확인해 이어서 지우기의 어려움을 겪어 본다.",
+          "현재 버전과 이전 버전 만료, 불완전 멀티파트 업로드 삭제를 담은 규칙 하나와 만료된 삭제 마커 정리 규칙 하나를 나눠 작성한다.",
+          "두 규칙이 하나로 합쳐지지 않는 이유를 실제 설정 오류나 문서로 확인해 정리한다."
         ],
         "domainId": "dom-nds-03",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "job-recovery"
+        ],
         "evidenceIds": [
-          "ev-ed1b9769df7ea359"
+          "ev-390d6955f83e6cda"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "파일 복사 스크립트를 반복문으로 돌려 객체를 옮겨 봤다면",
+        "to": "객체 목록 매니페스트를 입력으로 병렬 복제 작업을 실행하고 실패 객체를 리포트로 남기며, Job 요청 요금과 객체당 요금으로 총비용을 계산한다.",
+        "body": "NDS는 수천에서 수백만 개 객체를 교차계정·리전으로 옮길 때 CLI 대신 S3 Batch Operations를 권하며 요금 구조를 예시로 계산했습니다. 같은 방식을 로컬 디렉터리 복제 작업에 적용해 병렬 처리·추적·비용 계산을 구현할 수 있습니다.",
+        "steps": [
+          "복제할 객체 목록을 CSV 매니페스트로 만들고 목록을 읽어 병렬 워커로 복사하는 작업 실행기를 만든다.",
+          "실패한 객체를 사유와 함께 완료 리포트 파일에 기록한다.",
+          "Job 1건당 0.25달러, 객체 1000개당 0.01달러 요금 모델로 10,000개 복제 비용을 계산하는 함수를 작성한다.",
+          "객체 수가 몇 개를 넘으면 단순 복사보다 작업 방식이 유리한지 손익 기준을 표로 정리한다."
+        ],
+        "domainId": "dom-nds-03",
+        "fromItemIds": [
+          "async-queue"
+        ],
+        "evidenceIds": [
+          "ev-cfa8fb21402fe4a6"
         ]
       }
     ]
@@ -170,13 +263,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4359/"
-    },
-    {
-      "id": "ev-40394b654ba1e573",
-      "title": "AWS Kiro를 활용한 바이브코딩 협업 및 관리 환경 구축",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4320/"
     },
     {
       "id": "ev-24df3993c73a1c0c",
@@ -214,11 +300,53 @@
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3285/"
     },
     {
+      "id": "ev-324a24399832c58f",
+      "title": "Direct Connect Gateway와 Transit Gateway 연결 – 동일 리전 TGW는 1개의 제약",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3398/"
+    },
+    {
       "id": "ev-ed1b9769df7ea359",
       "title": "Amazon S3 를 활용한 정적 웹 사이트 구성하기 – 2",
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3510/"
+    },
+    {
+      "id": "ev-3aed0a2c4e7da274",
+      "title": "Amazon S3 를 활용한 정적 웹 사이트 구성하기 – 1",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3469/"
+    },
+    {
+      "id": "ev-c6927a76e8cdfcda",
+      "title": "AWS S3 Lifecycle 규칙이 여러 개일 때, 실제로 적용되는 기준은 무엇일까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3463/"
+    },
+    {
+      "id": "ev-cfa8fb21402fe4a6",
+      "title": "AWS S3 복제 (선택 기준 & 비용)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3330/"
+    },
+    {
+      "id": "ev-9a683a35dfb0ac1f",
+      "title": "AWS S3 교차계정/리전 간 복제 및 배치",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3352/"
+    },
+    {
+      "id": "ev-390d6955f83e6cda",
+      "title": "AWS S3 버킷 삭제 작업 (수명 주기 정책)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3322/"
     }
   ]
 }

@@ -7,47 +7,21 @@
     "slug": "mobile",
     "name": "모바일"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
-      "id": "dom-myrealtrip-01",
-      "label": "AI 에이전트 기반 사내 업무 자동화",
-      "counts": {
-        "blog": 3
-      },
-      "evidenceIds": [
-        "ev-976b8fe833b13559",
-        "ev-31b698ef4efe719f",
-        "ev-4b095a3dbc5165c2"
-      ]
-    },
-    {
       "id": "dom-myrealtrip-02",
-      "label": "여행 데이터·서비스 실시간 연동 및 신뢰성 엔지니어링",
-      "counts": {
-        "blog": 5
-      },
-      "evidenceIds": [
-        "ev-edeadf211c465b87",
-        "ev-3910161f0583f44e",
-        "ev-70884784d040550d",
-        "ev-7c2e131a247f2518",
-        "ev-702ab303802d5b39"
-      ]
-    },
-    {
-      "id": "dom-myrealtrip-03",
-      "label": "AI 코딩 워크플로우 및 개발 방법론 고도화",
+      "label": "항공 알림·파트너 모바일 앱 기능 구현",
       "counts": {
         "blog": 2
       },
       "evidenceIds": [
-        "ev-a0bfa9b4d685f126",
-        "ev-5ee83aad676539ec"
+        "ev-edeadf211c465b87",
+        "ev-3910161f0583f44e"
       ]
     }
   ],
@@ -55,64 +29,87 @@
     "new": [
       {
         "id": "sg-suggestion",
-        "title": "실시간 위젯 케어 파이프라인 재구성",
-        "body": "마이리얼트립 항공 여정 케어처럼, 실시간으로 바뀌는 다른 도메인 데이터(배송 조회, 대기열 순번, 행사 좌석 등)를 가져와 서버-iOS-Android를 하나의 파이프라인으로 묶고, 상태 변화를 필터링·중복 제거한 뒤 iOS Live Activities와 Android RemoteViews 잠금화면 위젯에 동시에 반영하는 프로젝트를 만든다. 한 명이 여러 레포를 넘나들며 구현했다는 점을 재현하는 것이 핵심이다.",
+        "title": "항공편 상태 변화만 골라 한 번만 울리는 모바일 알림",
+        "body": "운항 데이터는 게이트·터미널 변경 같은 의미 있는 변화 사이에 속도·고도 같은 잡음이 계속 섞여 들어오고, 출발·도착 시각은 공항 현지 시각으로 맞춰야 합니다. 가짜 운항 이벤트 스트림을 직접 만들어 놓고, 잡음을 걸러 의미 있는 변화만 남기고 같은 알림이 두 번 울리지 않게 하는 흐름을 앱에서 끝까지 확인해 보세요.",
         "steps": [
-          "실시간으로 상태가 바뀌는 외부 데이터(배송 조회 API 등)를 선정하고 폴링/웹훅 방식을 결정한다",
-          "상태 변화 필터링·중복 제거·시간대 정규화 로직을 서버에 구현한다",
-          "iOS Live Activities로 잠금화면 위젯 UI를 구현한다",
-          "Android RemoteViews로 동일한 정보를 보여주는 잠금화면/홈 위젯을 구현한다",
-          "서버-iOS-Android 세 레포를 오가며 동일한 상태 모델을 유지하는지 검증한다"
+          "게이트 변경·지연·결항 이벤트와 속도·고도 같은 잡음 이벤트가 섞인 가짜 운항 이벤트 스트림을 만든다.",
+          "의미 있는 변화 종류만 통과시키고 나머지는 버리는 필터 규칙을 작성한다.",
+          "운항 편별 고유 키로 발송 이력을 기록해 같은 변화가 두 번 알림으로 나가지 않게 막는다.",
+          "출발지와 도착지 시차 때문에 날짜가 꼬이지 않도록 모든 시각을 공항 현지 시각으로 변환해 표시한다.",
+          "같은 이벤트를 두 번 넣어도 알림이 한 번만 뜨는지 확인하는 테스트를 작성한다."
         ],
         "domainId": "dom-myrealtrip-02",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "push-notification",
+          "third-party-api"
+        ],
         "evidenceIds": [
           "ev-3910161f0583f44e"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "예약·후기·정산을 '오늘 할 일' 한 화면에 모은 파트너 홈 앱",
+        "body": "예약 확인, 매출, 후기, 정산이 서로 다른 화면에 흩어져 있으면 무엇부터 처리할지 찾아 헤매게 됩니다. 확정 대기 예약, 미답변 후기, 송금 예정 정산을 가짜 데이터로 만들고, 급한 일을 위로 올리는 우선순위 규칙과 함께 모바일 첫 화면으로 구성해 보세요. 이동 중에 쓰는 앱이므로 네트워크가 끊겨도 마지막 상태는 보여야 합니다.",
+        "steps": [
+          "확정 대기 예약, 취소 요청, 미답변 후기, 송금 예정 정산을 담은 가짜 파트너 데이터를 준비한다.",
+          "지금 바로 처리할 일과 살펴볼 일을 나누는 우선순위 규칙을 정해 '오늘 할 일' 목록을 만든다.",
+          "최근 12개월 월별 매출 막대와 전년 매출 선을 한 차트로 그린다.",
+          "화면 표현과 상태·집계 로직을 분리해 규칙을 바꿔도 화면 코드가 흔들리지 않게 구성한다.",
+          "네트워크가 끊겨도 마지막으로 받은 대시보드 상태를 로컬에 저장해 보여준다."
+        ],
+        "domainId": "dom-myrealtrip-02",
+        "coversItemIds": [
+          "mvvm-structure",
+          "local-offline-data"
+        ],
+        "evidenceIds": [
+          "ev-edeadf211c465b87"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-suggestion-2",
-        "from": "여러 플랫폼에 흩어진 실시간 알림을 각각 따로 만들어봤다면",
-        "to": "서버·iOS·Android를 하나의 파이프라인으로 묶어 잠금화면 위젯까지 동기화해본다",
-        "body": "항공 여정 케어 시스템처럼 상용 실시간 데이터를 연동해 상태 변화를 필터링·중복 제거·시간대 정규화하는 로직을 직접 구현하고, 서버·iOS·Android 세 플랫폼을 한 명이 오가며 구현하는 과정을 재현한다. 중복 없이 정확히 한 번만 알림이 가도록 검증하는 부분까지 포함한다.",
+        "id": "sg-suggestion-3",
+        "from": "푸시 알림을 받아 탭하면 앱 화면으로 이동하는 흐름까지 만들어 봤다",
+        "to": "iOS Live Activity와 Android RemoteViews 상주 알림으로 잠금화면 카드를 만들고, 하나의 운항 상태 스냅샷으로 두 OS의 카드를 함께 갱신한다",
+        "body": "마이리얼트립은 앱을 열지 않아도 내 비행기 상태가 보이도록 iOS는 Live Activity와 Dynamic Island, Android는 RemoteViews 커스텀 카드로 잠금화면을 각각 공략했습니다. 핵심은 서버가 가공한 상태 스냅샷 하나를 두 위젯 엔진에 오차 없이 싣는 것입니다.",
         "steps": [
-          "실시간 상태 데이터를 제공하는 외부 API를 선정하고 연동한다",
-          "필터링·중복 제거·시간대 정규화 로직을 서버에 구현한다",
-          "iOS와 Android 양쪽에 동일한 상태를 반영하는 잠금화면 위젯을 각각 구현한다",
-          "동일 이벤트에 중복 알림이 가지 않는지 케이스별로 검증한다"
+          "추적 화면에 들어갈 때 Live Activity 세션을 만들고 상태 변경 푸시로 잠금화면 카드와 Dynamic Island를 갱신한다.",
+          "Android에서 RemoteViews로 커스텀 카드 레이아웃을 만들어 상단 알림 영역에 상주시킨다.",
+          "데이터 변경 푸시가 들어올 때마다 Android 카드 전체를 새 상태로 교체한다.",
+          "같은 운항 상태 스냅샷 JSON을 iOS와 Android 카드에 넣어 표시 결과가 서로 어긋나지 않는지 비교한다."
         ],
         "domainId": "dom-myrealtrip-02",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "push-notification"
+        ],
         "evidenceIds": [
           "ev-3910161f0583f44e"
+        ]
+      },
+      {
+        "id": "sg-crud",
+        "from": "목록과 상세 화면으로 이루어진 CRUD 앱을 화면·상태·로직을 나눠 만들어 봤다",
+        "to": "PC에서만 하던 상품 등록·수정과 날짜별 가격·재고 설정을 모바일 요금 달력 화면으로 옮겨 구현한다",
+        "body": "마이리얼트립은 상품 수정과 정산 확인을 PC 앞에서만 할 수 있던 문제를 모바일 파트너 앱으로 풀었습니다. 숙소는 요금 달력·객실·옵션 재고를, 예약은 카드 형태로 다룹니다. 작은 화면에서 날짜 범위를 골라 가격을 일괄 수정하는 흐름이 관건입니다.",
+        "steps": [
+          "월간 달력에서 날짜 범위를 선택해 그 기간의 가격을 한 번에 바꾸는 화면을 만든다.",
+          "객실과 옵션별 재고 수량을 수정하고 저장 전 변경 내용을 확인하는 화면을 만든다.",
+          "예약 목록을 상태별 카드로 보여주고 카드에서 상세 화면으로 이동하게 한다.",
+          "가격 입력 오류와 저장 실패 원인을 화면에서 구분해 안내한다."
+        ],
+        "domainId": "dom-myrealtrip-02",
+        "fromItemIds": [
+          "mvvm-structure"
+        ],
+        "evidenceIds": [
+          "ev-edeadf211c465b87"
         ]
       }
     ]
   },
   "evidence": [
-    {
-      "id": "ev-976b8fe833b13559",
-      "title": "PR인의 글빨(?)로 회사 소개 사이트 개발·배포 도전기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/pepe-pr-builds-corp-site/"
-    },
-    {
-      "id": "ev-31b698ef4efe719f",
-      "title": "반복은 줄이고, 가능성을 넓히다: AI 플러그인이 만든 디자인의 새로운 전환",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/pepe-ai-plugin-design/"
-    },
-    {
-      "id": "ev-4b095a3dbc5165c2",
-      "title": "Product Engineer: 안드로이드 개발자가 AI로 프론트엔드까지 넘겨본 이유",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/pepe-android-to-frontend-with-ai/"
-    },
     {
       "id": "ev-edeadf211c465b87",
       "title": "한 곳에서, 어디서나, 더 잘 보이게: 마이리얼트립이 파트너에게 새로 연 세 가지",
@@ -126,41 +123,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.myrealtrip.com/yeyageseo-ggeutnaji-anhneun-yeohaeng-han-myeongi-10yeo-gae-reporeul-garojilreo-mandeun-hanggong-yeojeong-keeo/"
-    },
-    {
-      "id": "ev-70884784d040550d",
-      "title": "마케터의 개발 도전: AI로 업무 한계를 넘다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/pepe-marketer-codes-with-ai/"
-    },
-    {
-      "id": "ev-7c2e131a247f2518",
-      "title": "Product Engineer: 클릭 몇 번으로 여행 상품 5,000개를 만들다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/pepe-travel-product-bulk-5000/"
-    },
-    {
-      "id": "ev-702ab303802d5b39",
-      "title": "AICX: 수작업의 한계를 넘다. AI 기반 여행 상품 운영 자동화 구축기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/aicx-product-ops-automation/"
-    },
-    {
-      "id": "ev-a0bfa9b4d685f126",
-      "title": "Product Engineer: “코드는 AI가, 나는 제품 관점에서 고민을” AI 네이티브 개발 한걸음",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/pepe-ai-codes-pe-thinks/"
-    },
-    {
-      "id": "ev-5ee83aad676539ec",
-      "title": "멀티 에이전트를 향해: AI가 바꾼 개발의 문법",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/pepe-multi-agent-dev-grammar/"
     }
   ]
 }

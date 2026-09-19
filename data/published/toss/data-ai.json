@@ -7,83 +7,57 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-toss-01",
-      "label": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+      "label": "LLM 프로덕션 적용과 서빙 엔지니어링",
       "counts": {
-        "blog": 11
+        "blog": 6
       },
       "evidenceIds": [
-        "ev-00b4548e8f723aa7",
         "ev-9bb8e6b96e74d36e",
         "ev-8f0e2a8c9d3961b3",
+        "ev-1aed3551b553f04e",
         "ev-fd707c368cc0b2c5",
-        "ev-27d3cf393fb5a906",
         "ev-b5b6b1b14b30f290",
-        "ev-47bf9aa9c5c21614",
-        "ev-7a99d5a5091dbd3c",
-        "ev-e30cf2aea7bf99b5",
-        "ev-2eefd5404923cb92",
-        "ev-5053c01c02c93589"
+        "ev-47bf9aa9c5c21614"
       ]
     },
     {
       "id": "dom-toss-02",
-      "label": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+      "label": "AI 에이전트 API 자동화 MCP 서버",
       "counts": {
-        "blog": 7
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-00c2b0feec2d6779",
-        "ev-2a47bd8afbef78c5",
-        "ev-a0eed95393dff642",
-        "ev-c1159597aca16fa3",
-        "ev-0102ab769ff70586",
-        "ev-11088607c183d923",
         "ev-3755653e9731090b"
       ]
     },
     {
       "id": "dom-toss-03",
-      "label": "보안·테스트 자동화와 데이터 기반 실험",
+      "label": "생체인증·연합학습과 AI 기반 실험·테스트",
       "counts": {
-        "blog": 5
+        "blog": 4
       },
       "evidenceIds": [
         "ev-61df834c4c3deaa8",
         "ev-0edd0241285f160c",
         "ev-5215549ca0263048",
-        "ev-e33748d0bd6b0959",
         "ev-f82270fa6977082b"
       ]
     },
     {
-      "id": "dom-toss-04",
-      "label": "인프라 운영과 대규모 설정 관리",
-      "counts": {
-        "blog": 4
-      },
-      "evidenceIds": [
-        "ev-1d92735c96b930d1",
-        "ev-3c5a5ca9fa00f33e",
-        "ev-e8a7120bfd539e4f",
-        "ev-50ee8b76b38008f4"
-      ]
-    },
-    {
       "id": "dom-toss-05",
-      "label": "비즈니스 지표 설계와 데이터 리터러시",
+      "label": "비즈니스 데이터 지표 설계와 분석",
       "counts": {
-        "blog": 3
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-daaff09cd2334345",
         "ev-306dc8138da3748c",
         "ev-a04d78ea98c4ddde"
       ]
@@ -92,298 +66,278 @@
   "suggestions": {
     "new": [
       {
-        "id": "sg-llm",
-        "title": "LLM 서빙 지표 재정의 대시보드 만들기",
-        "body": "vLLM 같은 오픈소스 서빙 프레임워크를 직접 띄우고, 기존 ML 지표 대신 TTFT·초당 생성 토큰 수 같은 LLM 특화 지표로 관측 체계를 구축해보세요. Prefix Cache 설정을 바꿔가며 지표 변화를 관찰하고 원인을 추적하는 대응 루틴까지 만들어보면 좋습니다.",
+        "id": "sg-vllm-prefix-cache-ttft-10",
+        "title": "vLLM을 띄워 Prefix Cache 설정 차이로 TTFT가 10배 벌어지는 구간 찾아내기",
+        "body": "LLM 서빙은 평균 응답 시간과 처리량만 보면 아무것도 설명되지 않습니다. 로컬에 vLLM을 띄우고 첫 토큰까지의 시간(TTFT)과 초당 생성 토큰 수를 직접 재는 벤치마크를 만든 뒤, Prefix Caching을 끄고 켜며 같은 요청이 얼마나 다르게 처리되는지 수치로 보여주세요. 지표가 튀는 순간을 로그와 함께 남겨 원인을 좁혀가는 과정을 기록하면, 모델별 기본 설정 차이 같은 사소한 원인이 서빙 성능을 좌우한다는 걸 근거로 설명할 수 있습니다.",
         "steps": [
-          "vLLM 또는 SGLang을 로컬/컨테이너 환경에 띄우고 TTFT·초당 생성 토큰 수를 수집하는 지표 수집기를 구현한다",
-          "Prefix Cache 설정을 켜고 끈 두 상태에서 지표 차이를 비교 측정한다",
-          "지표 이상 발생 시 발견-관찰-가설검증-반영 순서로 대응하는 체크리스트를 문서화한다",
-          "모델별 기본 설정 차이가 지표에 미치는 영향을 실험으로 검증한다"
+          "로컬에 vLLM을 띄우고 같은 프롬프트 접두사를 공유하는 요청 세트로 부하를 건다",
+          "요청별 첫 토큰 도착 시각을 기록해 TTFT의 p50·p95 분포를 계산한다",
+          "동시 요청 수를 1·4·16으로 바꿔가며 초당 생성 토큰 수를 측정한다",
+          "Prefix Caching을 끈 설정과 켠 설정으로 각각 벤치마크를 돌려 결과를 한 표에 모은다",
+          "서빙 엔진이 노출하는 메트릭을 수집해 Prefix Cache Hit Rate가 0으로 떨어지는 순간을 그래프로 남긴다",
+          "발견·관찰·가설 검증·반영 순서로 원인 추적 기록을 저장소 문서에 정리한다"
         ],
         "domainId": "dom-toss-01",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "llm-in-service",
+          "observability",
+          "perf-tuning"
+        ],
         "evidenceIds": [
+          "ev-9bb8e6b96e74d36e",
           "ev-9bb8e6b96e74d36e"
         ]
       },
       {
-        "id": "sg-api-mcp-tool",
-        "title": "사내 API를 MCP Tool로 노출하는 에이전트 자동화 서버 만들기",
-        "body": "Swagger/OpenAPI 스펙을 파싱해 LLM 에이전트가 호출 가능한 MCP Tool로 자동 변환하는 서버를 만들어보세요. Stateless Streamable-HTTP 방식으로 구현하면 MSA 환경에서도 세션 문제 없이 동작하는지 확인할 수 있습니다.",
+        "id": "sg-supported-by-contradicted-by-trusted-dis",
+        "title": "서로 어긋나는 문서에 supported_by·contradicted_by를 붙여 답변에 trusted/disputed를 같이 내보내는 RAG 만들기",
+        "body": "검색해서 근거를 붙여도, 그 근거들이 서로 다른 값을 말하고 있으면 모델은 어느 쪽이 맞는지 판단하지 못합니다. 같은 주제를 다루면서 수치가 다른 문서를 일부러 섞어 색인하고, 청크 사이 관계를 supported_by·contradicted_by·mentions로 저장해 답변마다 신뢰 상태를 함께 내보내는 구조를 만들어 보세요. 별칭 후보를 사람이 승인해야 색인에 들어가게 하면, 자동 추출만으로 생기는 잘못된 동의어 연결도 막을 수 있습니다.",
         "steps": [
-          "OpenAPI 스펙 파일을 파싱해 엔드포인트를 MCP Tool 스키마로 자동 변환하는 컨버터를 작성한다",
-          "Spring AI 또는 유사 프레임워크로 Stateless Streamable-HTTP 서버를 구현한다",
-          "인증·파라미터 정보를 MCP Prompt로 노출해 에이전트가 실제 API를 호출하도록 연결한다",
-          "에이전트가 여러 API를 연쇄 호출하는 시나리오를 만들어 ASYNC 모드 동작을 검증한다"
+          "같은 주제를 다루면서 수치가 서로 다른 문서 2~3벌을 직접 만들어 색인한다",
+          "문서 청크 사이 관계를 supported_by·contradicted_by·mentions 세 종류로 저장하는 스키마를 설계한다",
+          "검색된 근거끼리 값이 충돌하면 상태를 disputed로 계산하는 규칙을 구현한다",
+          "답변 아래에 신뢰 상태와 원문 근거 위치를 함께 출력하도록 응답 형식을 고정한다",
+          "사내 용어 별칭 후보를 자동 추출한 뒤 사람이 승인해야 색인에 반영되는 검토 화면을 만든다",
+          "문서 갱신 시각을 근거 정렬 기준에 넣어 오래된 근거가 답변 상단에 오지 않게 한다"
+        ],
+        "domainId": "dom-toss-01",
+        "coversItemIds": [
+          "retrieval-grounding",
+          "context-assembly",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-fd707c368cc0b2c5",
+          "ev-fd707c368cc0b2c5"
+        ]
+      },
+      {
+        "id": "sg-openapi-mcp-tool-api",
+        "title": "OpenAPI 문서를 읽어 MCP Tool로 바꿔 에이전트가 API를 대신 호출하게 만들기",
+        "body": "API 연동은 스펙을 읽고 요청을 짜맞추는 반복 작업이라, 스펙 자체를 모델이 쓸 수 있는 형태로 바꿔 두면 연동을 에이전트에게 넘길 수 있습니다. 공개 OpenAPI 문서를 파싱해 MCP Tool 스키마로 변환하고, 인증과 필수 파라미터 안내는 MCP Prompt로 노출해 보세요. 세션을 들고 있지 않는 Streamable-HTTP 방식으로 서버를 띄우면 여러 인스턴스로 늘려도 상태가 꼬이지 않는 이유를 직접 확인할 수 있습니다.",
+        "steps": [
+          "공개 OpenAPI 문서를 파싱해 경로·파라미터·응답 스키마를 중간 표현으로 추출한다",
+          "중간 표현을 MCP Tool 스키마로 바꾸는 변환 규칙을 작성한다",
+          "인증 헤더와 필수 파라미터 사용법을 MCP Prompt로 노출한다",
+          "Streamable-HTTP로 서버를 띄우고 세션 상태 없이 요청을 처리하도록 구현한다",
+          "오래 걸리는 호출을 비동기 실행 모드로 처리하고 진행 상황을 클라이언트에 알린다",
+          "잘못된 파라미터로 호출됐을 때 모델이 스스로 고쳐 부를 수 있는 오류 응답 형식을 정한다"
         ],
         "domainId": "dom-toss-02",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "third-party-api",
+          "tool-calling"
+        ],
         "evidenceIds": [
+          "ev-3755653e9731090b",
           "ev-3755653e9731090b"
         ]
       },
       {
-        "id": "sg-suggestion",
-        "title": "대용량 데이터 브라우저 처리 파이프라인 만들기",
-        "body": "서버 호출 없이 브라우저에서 대량 데이터를 필터링·정렬·페이지네이션하는 클라이언트 사이드 데이터 계층을 만들어보세요. Web Worker로 연산을 분리하면 메인 스레드 블로킹 없이 대시보드를 반응성 있게 유지할 수 있습니다.",
+        "id": "sg-ctr-abc",
+        "title": "가짜 푸시 반응 로그로 디타게팅 규칙을 돌려 CTR과 가드레일을 함께 재는 ABC 실험 만들기",
+        "body": "보내는 푸시를 줄이면 클릭률은 올라가지만 활성 사용자 수나 매출이 같이 내려갈 수 있어, 한 지표만 보고 판단하면 틀립니다. 사용자별 수신·클릭 이력을 담은 가상 로그를 만들고, 최근 반응이 없는 사용자를 대상에서 빼는 규칙을 조건과 우선순위로 구현해 대조군과 실험군 두 개로 나눠 돌려 보세요. CTR과 함께 가드레일 지표를 매일 집계해 발송량 감소와 지표 방어 사이의 교환 관계를 그래프로 남기는 것이 핵심 결과물입니다.",
         "steps": [
-          "10만 건 이상의 가상 데이터를 생성해 브라우저에 한 번에 로드하는 초기 데이터 계층을 구현한다",
-          "필터링·정렬·검색·페이지네이션 연산을 Web Worker로 분리해 메인 스레드와 통신하는 구조를 만든다",
-          "Worker 연산 전후의 UI 반응 속도를 측정해 메인 스레드 블로킹 여부를 비교한다",
-          "Worker가 응답하지 않을 때를 감지하고 복구하는 예외 처리를 추가한다"
+          "사용자별 푸시 수신·클릭 이력을 담은 가상 로그를 생성한다",
+          "최근 일정 횟수 동안 반응이 없는 사용자를 발송 대상에서 제외하는 규칙을 조건과 우선순위로 구현한다",
+          "대조군 하나와 실험군 둘로 사용자를 나누는 배정 로직을 만든다",
+          "실험 기간 동안 CTR·활성 사용자 수·매출 추정치를 가드레일 지표로 매일 집계한다",
+          "디타게팅 강도를 단계별로 바꿔 발송량 감소와 CTR 상승의 교환 관계를 그래프로 그린다",
+          "실험 조건과 난수 시드를 기록해 같은 결과를 다시 뽑을 수 있게 만든다"
         ],
-        "domainId": "dom-toss-02",
-        "coversItemIds": [],
+        "domainId": "dom-toss-03",
+        "coversItemIds": [
+          "metric-definition",
+          "rule-engine",
+          "experiment-compare"
+        ],
         "evidenceIds": [
-          "ev-00c2b0feec2d6779"
+          "ev-f82270fa6977082b"
         ]
       },
       {
-        "id": "sg-ai",
-        "title": "AI가 실패 로그를 분석해 테스트를 고치는 피드백 루프 만들기",
-        "body": "Playwright 테스트가 실패하면 로그와 스크린샷을 LLM에 전달해 원인을 분석하고 수정 코드를 제안받은 뒤 재실행하는 피드백 루프를 만들어보세요.",
+        "id": "sg-ui-llm",
+        "title": "실패한 UI 테스트의 로그·스크린샷을 LLM에 넘겨 수정 코드를 받아 재실행하는 루프 만들기",
+        "body": "화면 시나리오가 수십 개로 늘어나면 테스트 작성보다 깨진 테스트를 고치는 비용이 더 커집니다. 실패 시점의 오류 로그와 스크린샷을 한 묶음으로 모아 모델에 넘기고, 받은 수정 코드를 별도 브랜치에 적용해 해당 시나리오만 다시 돌리는 루프를 만들어 보세요. 결과 요약을 메신저로 보내 사람이 승인해야 반영되게 하고, 반복해서 실패하는 시나리오는 루프를 멈추도록 해야 자동 수정이 엉뚱한 방향으로 굳는 것을 막을 수 있습니다.",
         "steps": [
-          "Playwright 테스트 실패 시 로그·스크린샷을 수집해 메신저 웹훅으로 전송하는 파이프라인을 구현한다",
-          "수집된 실패 정보를 LLM에 전달해 실패 원인과 수정 코드를 생성받는다",
-          "생성된 수정 코드를 적용하고 테스트를 재실행하는 자동화 스크립트를 만든다",
-          "AI가 생성한 테스트 코드·유틸을 사람이 검토할 수 있도록 diff 형태로 정리한다"
+          "샘플 웹앱의 화면 흐름을 검증하는 UI 테스트 시나리오를 여러 개 작성한다",
+          "테스트가 실패하면 오류 로그와 실패 시점 스크린샷을 한 묶음으로 수집한다",
+          "수집한 실패 묶음을 모델에 보내 원인 분류와 수정 코드를 받도록 프롬프트를 설계한다",
+          "받은 수정 코드를 별도 브랜치에 적용하고 문제가 된 시나리오만 재실행하는 스크립트를 만든다",
+          "실행 결과 요약을 메신저 웹훅으로 보내 사람이 승인해야 반영되도록 한다",
+          "자동 수정이 세 번 넘게 실패한 시나리오를 따로 표시하고 루프를 멈추는 조건을 넣는다"
         ],
         "domainId": "dom-toss-03",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "write-tests",
+          "llm-in-service",
+          "quality-automation"
+        ],
         "evidenceIds": [
           "ev-0edd0241285f160c"
         ]
       },
       {
-        "id": "sg-suggestion-2",
-        "title": "멀티테넌트 쿼리 격리 게이트웨이 만들기",
-        "body": "여러 팀이 하나의 데이터 웨어하우스를 공유할 때 특정 그룹의 무거운 쿼리가 다른 워크로드를 방해하지 않도록 자원을 격리하는 프록시를 만들어보세요.",
+        "id": "sg-suggestion",
+        "title": "부서마다 다르게 세던 사업자 수를 하나로 맞추는 표준 데이터 마트 설계하기",
+        "body": "같은 '사업자'를 결제팀과 정산팀이 다르게 정의하면 회의마다 숫자가 달라집니다. 사업자를 서로 다르게 식별하는 가상 원천 테이블 몇 개를 만들고, 대표 사업자와 개별 가맹점의 관계를 표현하는 키 구조와 동일 사업자 매칭 규칙을 정의해 하나의 표준 마트로 합쳐 보세요. 기존 부서별 집계와 표준 마트의 차이를 비교하는 검증 쿼리까지 붙이면, 정의를 바꿨을 때 어떤 숫자가 왜 달라지는지 설명할 수 있습니다.",
         "steps": [
-          "사용자·DB·쿼리 타입 조건으로 요청을 그룹에 매칭하는 classifier 로직을 구현한다",
-          "그룹별로 CPU·메모리·동시성 제한을 설정할 수 있는 정책 테이블을 설계한다",
-          "배치·대시보드·서비스 쿼리를 흉내 낸 워크로드를 동시에 실행해 자원 간섭이 줄었는지 측정한다",
-          "제한을 초과하는 대형 쿼리를 탐지해 강제 종료하는 로직을 추가한다"
-        ],
-        "domainId": "dom-toss-04",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-3c5a5ca9fa00f33e"
-        ]
-      },
-      {
-        "id": "sg-suggestion-3",
-        "title": "선택편향을 줄이는 유사세그먼트 가치측정 지표 설계하기",
-        "body": "단순 평균 비교 대신, 유사한 특성을 가진 사용자 세그먼트 안에서 서비스 이용자와 미이용자의 가치 차이를 계산해 선택편향을 줄이는 지표를 직접 설계해보세요.",
-        "steps": [
-          "공개 이커머스·핀테크 유사 데이터셋에서 사용자 특성으로 세그먼트를 나누는 로직을 구현한다",
-          "각 세그먼트 안에서 신규 이용자(NAU)와 미경험 집단(NEVER)의 향후 가치 차이를 계산한다",
-          "세그먼트별 차이를 구성비로 가중해 전체 지표 값을 산출하는 로직을 구현한다",
-          "단순 전체 평균 비교와 결과를 비교해 선택편향이 얼마나 줄었는지 정리한다"
+          "결제·정산·문의 세 소스가 사업자를 서로 다르게 정의한 가상 원천 테이블을 만든다",
+          "대표 사업자와 개별 가맹점의 관계를 표현하는 키 구조를 설계한다",
+          "동일 사업자를 식별하는 매칭 규칙을 정의하고 중복 계정을 하나로 합친다",
+          "월별 활성 사업자 수와 거래액 지표의 계산 기준을 문서로 고정한다",
+          "표준 마트 집계와 각 부서의 기존 집계가 얼마나 벌어지는지 비교하는 검증 쿼리를 작성한다",
+          "매달 같은 지표를 다시 뽑아 변화 원인을 서술하는 리포트 템플릿을 만든다"
         ],
         "domainId": "dom-toss-05",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-a04d78ea98c4ddde"
-        ]
-      },
-      {
-        "id": "sg-ssot",
-        "title": "부서 간 지표 불일치를 해소하는 SSOT 데이터마트 설계하기",
-        "body": "여러 부서가 같은 대상(고객·가맹점 등)을 다르게 정의해 생기는 지표 불일치를 하나의 표준 데이터마트로 통합하는 프로젝트예요.",
-        "steps": [
-          "같은 개체를 서로 다르게 정의하는 가상의 다부서 데이터를 만든다",
-          "대표 개체와 하위 개체 관계, 실제 발생 주체 판별 같은 도메인 규칙을 정의한다",
-          "표준화된 정의를 반영한 SSOT 데이터마트 스키마를 구축한다",
-          "정기적으로 공통 지표와 인사이트를 요약해 배포하는 Monthly Report 형태의 산출물을 만든다"
+        "coversItemIds": [
+          "analytics-model",
+          "metric-definition",
+          "ingest-load"
         ],
-        "domainId": "dom-toss-05",
-        "coversItemIds": [],
         "evidenceIds": [
+          "ev-306dc8138da3748c",
           "ev-306dc8138da3748c"
-        ]
-      },
-      {
-        "id": "sg-metric-owner",
-        "title": "지표 리뷰를 실행 과제로 연결하는 Metric Owner 운영 체계 만들기",
-        "body": "분석 결과가 보고에서 끝나지 않고 실제 실행으로 이어지도록, 지표별 책임자를 정하고 정기 리뷰에서 실행 과제를 도출하는 프로세스를 직접 운영해보세요.",
-        "steps": [
-          "프로젝트의 핵심 지표별로 Metric Owner 역할을 정의하고 책임 범위를 문서화한다",
-          "정기적인 Metric Review 일정을 잡고 지표 변화의 원인을 분석하는 템플릿을 만든다",
-          "리뷰에서 나온 원인 분석을 구체적인 실행 과제로 전환하는 프로세스를 설계한다",
-          "몇 차례 리뷰를 반복하며 실행 과제가 실제로 지표에 반영되는지 추적한다"
-        ],
-        "domainId": "dom-toss-05",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-daaff09cd2334345"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-vllm-sglang",
-        "from": "vLLM이나 SGLang을 로컬에 한 번 띄워봤다면",
-        "to": "Prefix Cache Hit Rate 같은 LLM 특화 지표로 발견-관찰-가설검증-반영 대응 체계까지 재현",
-        "body": "지표가 0으로 찍히는 상황을 의도적으로 재현하고, 모델별 기본 설정 차이라는 원인을 직접 찾아 재활성화하는 과정을 실습해보세요.",
+        "id": "sg-react-llm",
+        "from": "ReAct 루프로 도구를 호출하는 LLM 에이전트를 만들어 봤다면",
+        "to": "같은 질문을 후보 검색·관련성 판단·근거 정렬 단계로 고정한 태스크 그래프로 다시 구현하고, 두 방식의 토큰 사용량과 실행 경로 재현성을 측정한다",
+        "body": "응답 요건이 분명한 질문에서는 모델이 매번 다음 행동을 고르게 두는 것보다 단계를 미리 박아두는 편이 안정적입니다. 기존 에이전트와 태스크 그래프 구현을 같은 질문 세트로 여러 번 돌려, 실행 경로가 매번 같은지와 토큰이 얼마나 더 드는지를 숫자로 비교해 보세요. 검증 단계에 어려운 사례를 예시로 넣었을 때 오판정이 줄어드는지도 함께 재면 설계 판단의 근거가 생깁니다.",
         "steps": [
-          "Prefix Cache를 비활성화한 상태로 서빙을 띄워 Hit Rate가 0으로 나오는 상황을 재현한다",
-          "모델별 기본 설정 옵션을 하나씩 비교해 원인이 되는 설정을 찾아낸다",
-          "설정을 재활성화한 뒤 TTFT 변화를 측정해 개선폭을 기록한다",
-          "발견-관찰-가설검증-반영 4단계로 대응 로그를 문서화한다"
+          "기존 에이전트가 질문 하나를 푸는 데 쓴 툴 콜 수와 토큰 사용량을 기록한다",
+          "후보 검색·관련성 판단·중복 제거·근거 정렬·응답 생성을 각각 노드로 갖는 태스크 그래프를 구현한다",
+          "같은 질문 50개를 두 구현에 각각 5회씩 돌려 실행 경로가 반복 가능한지 비교한다",
+          "근거를 리즈닝하기 좋은 순서로 배치했을 때와 무작위로 넣었을 때의 정답률을 비교한다",
+          "검증 단계에 어려운 사례를 퓨샷 예시로 넣어 오판정 건수가 줄어드는지 측정한다"
         ],
         "domainId": "dom-toss-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "agent-loop",
+          "llm-in-service"
+        ],
         "evidenceIds": [
-          "ev-9bb8e6b96e74d36e"
+          "ev-8f0e2a8c9d3961b3",
+          "ev-8f0e2a8c9d3961b3"
         ]
       },
       {
-        "id": "sg-kafka",
-        "from": "Kafka로 이벤트 기반 데이터 파이프라인을 만들어봤다면",
-        "to": "INSERT-only 원장 모델과 비동기 이중 적재로 무중단 마이그레이션까지 재현",
-        "body": "여러 도메인이 공유하던 결합도 높은 원장을 독립 원장으로 분리하고, 기존 시스템과 신규 시스템에 동시에 데이터를 적재하며 검증하는 무중단 전환 과정을 재현해보세요.",
+        "id": "sg-suggestion-2",
+        "from": "노트북에서 모델을 학습하고 예측까지 돌려 봤다면",
+        "to": "전처리·추론·후처리만 구현하면 되는 추상 클래스를 pip로 설치되는 패키지로 만들고, 성격이 다른 모델 두 개를 같은 계약으로 갈아끼운다",
+        "body": "노트북 코드를 서빙용으로 매번 다시 쓰는 일은 파일을 나누는 것만으로는 사라지지 않고, 인터페이스를 계약으로 못 박아야 없어집니다. pre_process·inference·post_process를 구현하면 나머지는 프레임워크가 감싸도록 만들고, 모델 하나를 더 붙여 서빙 코드를 건드리지 않고 교체되는지 확인해 보세요. 한 모델이 전역 설정을 바꿨을 때 다른 모델까지 망가지는 상황을 재현해 보면 계약이 필요한 이유가 분명해집니다.",
         "steps": [
-          "기존 원장과 신규 원장에 동시에 쓰는 비동기 이중 적재 구조를 구현한다",
-          "INSERT-only 데이터 모델로 테이블을 설계하고 변경 이력을 이벤트로 발행한다",
-          "Kafka 이벤트 구독 구조로 신규 원장이 최신 상태를 유지하는지 검증한다",
-          "두 원장의 데이터 정합성을 비교하는 검증 스크립트를 작성한다"
+          "pre_process·inference·post_process 세 메서드를 가진 추상 클래스를 정의한다",
+          "기존 노트북 코드를 이 추상 클래스의 구현체로 옮긴다",
+          "로깅과 응답 시간 측정을 프레임워크 쪽에서 자동으로 감싸도록 구현한다",
+          "패키지를 pip로 설치 가능한 형태로 빌드해 별도 서빙 앱에서 불러 쓴다",
+          "성격이 다른 두 번째 모델을 같은 인터페이스로 추가해 서빙 코드 수정 없이 교체되는지 확인한다",
+          "한 모델이 공용 라이브러리의 전역 설정을 바꿨을 때 다른 모델 결과가 흔들리는지 함께 올려 검증한다"
         ],
         "domainId": "dom-toss-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "train-compare",
+          "predict-serve"
+        ],
         "evidenceIds": [
-          "ev-e30cf2aea7bf99b5"
+          "ev-1aed3551b553f04e",
+          "ev-1aed3551b553f04e"
         ]
       },
       {
-        "id": "sg-swagger-openapi",
-        "from": "Swagger/OpenAPI 문서를 직접 호출해본 적이 있다면",
-        "to": "Stateless Streamable-HTTP·ASYNC 모드로 MCP 서버를 구축해 원격 MSA 환경에서도 안정적으로 동작하는지 재현",
-        "body": "세션 유지 없이도 여러 에이전트 요청을 처리할 수 있는 구조를 직접 구현하고 부하 상황에서의 안정성을 검증해보세요.",
+        "id": "sg-ci",
+        "from": "린트와 정적 분석을 CI에서 자동 실행되게 걸어 봤다면",
+        "to": "Semgrep으로 Source→Sink 경로만 뽑아 Discovery와 Analysis로 역할을 나눈 에이전트에 넣고, 코드를 통째로 넣은 경우와 토큰 비용·탐지 건수를 비교한다",
+        "body": "코드 전량을 모델에 밀어 넣으면 비용은 비용대로 들고 정작 취약한 경로는 놓칩니다. 정적 분석으로 먼저 Source에서 Sink로 이어지는 경로만 모으고, 후보를 고르는 역할과 실제로 분석하는 역할을 분리해 호출 순서를 제어하는 구조를 직접 짜 보세요. 알려진 취약점 목록을 정답으로 두고 오탐과 미탐을 세면 선별 단계가 만드는 비용-정확도 차이를 숫자로 말할 수 있습니다.",
         "steps": [
-          "Stateless Streamable-HTTP 프로토콜로 MCP 서버를 구현한다",
-          "동일 세션 상태에 의존하지 않도록 요청마다 필요한 컨텍스트를 모두 담아 보내는 방식으로 설계한다",
-          "여러 인스턴스로 서버를 복제해 요청이 어느 인스턴스로 가도 정상 동작하는지 테스트한다",
-          "ASYNC 모드로 긴 작업을 처리할 때 타임아웃과 재시도 로직을 구현한다"
+          "취약 코드가 포함된 오픈소스 저장소를 골라 Semgrep으로 Source→Sink 경로를 수집한다",
+          "수집된 경로 중 취약 가능성이 높은 것만 고르는 Discovery 역할 프롬프트를 작성한다",
+          "선별된 경로만 상세 분석하는 Analysis 역할을 따로 두고 출력 형식을 고정한다",
+          "여러 역할의 호출 순서와 중단 조건을 제어하는 Supervisor 로직을 구현한다",
+          "파일을 통째로 넣는 방식과 경로를 선별해 넣는 방식의 토큰 사용량과 탐지 건수를 표로 비교한다",
+          "알려진 취약점 목록을 정답으로 두고 오탐·미탐 건수를 센다"
         ],
-        "domainId": "dom-toss-02",
-        "fromItemIds": [],
+        "domainId": "dom-toss-01",
+        "fromItemIds": [
+          "quality-automation",
+          "agent-loop"
+        ],
         "evidenceIds": [
-          "ev-3755653e9731090b"
+          "ev-47bf9aa9c5c21614",
+          "ev-47bf9aa9c5c21614"
         ]
       },
       {
-        "id": "sg-playwright-e2e",
-        "from": "Playwright로 E2E 테스트를 짜봤다면",
-        "to": "NestJS 기반 Functional POM과 Worker Threads 병렬 실행, 리포팅까지 갖춘 자동화 시스템으로 확장",
-        "body": "테스트 시나리오가 늘어나도 유지보수가 되도록 화면 요소를 함수형으로 재사용하고, 여러 테스트를 병렬로 돌려 실행 시간을 줄여보세요.",
+        "id": "sg-suggestion-3",
+        "from": "프로젝트마다 프롬프트 파일과 코딩 규칙을 각자 손으로 관리해 봤다면",
+        "to": "공통·도메인·저장소 3계층 컨텍스트와 Hook·HITL 규칙을 플러그인 하나로 묶어 저장소 두 곳에 설치하고, 같은 작업 지시의 결과 편차를 잰다",
+        "body": "같은 모델을 써도 사람마다 결과가 크게 갈리는 이유는 실력 차이보다 각자 들고 있는 컨텍스트와 규칙이 다르기 때문입니다. 전사 공통·도메인별·저장소별로 나눈 컨텍스트와 자동 실행되는 Hook, 사람이 승인해야 넘어가는 지점을 한 묶음으로 배포 가능한 형태로 만들어 보세요. 설치 전후로 같은 작업을 돌려 품질 차이를 기록하면 조직 공통 규칙이 저점을 끌어올리는지 확인할 수 있습니다.",
         "steps": [
-          "화면 요소와 공통 동작을 함수로 캡슐화하는 Functional Page Object Model을 설계한다",
-          "NestJS 기반으로 테스트 실행을 관리하는 구조를 구현한다",
-          "Worker Threads로 테스트를 병렬 실행하도록 구성하고 실행 시간을 직렬 실행과 비교한다",
-          "HTML·비디오·스크린샷 리포트를 생성하고 Slack으로 결과를 전송하는 기능을 추가한다"
+          "공통·도메인별·저장소별로 나눈 3계층 컨텍스트 파일 구조를 만든다",
+          "커밋 전 검사처럼 자동 실행되는 Hook 규칙을 컨텍스트와 함께 배포 묶음에 넣는다",
+          "사람이 승인해야 다음 단계로 넘어가는 HITL 지점을 규칙으로 명시한다",
+          "전체를 플러그인 형태로 묶어 다른 저장소에 설치한다",
+          "동일한 작업 지시를 플러그인 설치 전과 후에 각각 돌려 결과 품질 차이를 기록한다"
         ],
-        "domainId": "dom-toss-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-e33748d0bd6b0959"
-        ]
-      },
-      {
-        "id": "sg-starrocks-olap",
-        "from": "StarRocks 같은 OLAP 엔진을 조회 용도로만 써봤다면",
-        "to": "Resource Group으로 배치·대시보드·서비스 워크로드 간 자원 격리를 직접 구현",
-        "body": "같은 클러스터를 여러 워크로드가 공유할 때 발생하는 자원 간섭 문제를 재현하고, classifier와 제한 옵션으로 해결하는 과정을 실습해보세요.",
-        "steps": [
-          "단일 StarRocks 클러스터에 배치·대시보드·서비스 성격의 쿼리를 동시에 흘려 자원 간섭을 재현한다",
-          "user·db·query_type 조건으로 Resource Group classifier를 설정한다",
-          "cpu_weight·mem_limit·concurrency_limit 값을 조정해가며 쿼리 지연 변화를 측정한다",
-          "격리 적용 전후로 각 워크로드의 응답 시간을 비교한 리포트를 작성한다"
+        "domainId": "dom-toss-01",
+        "fromItemIds": [
+          "context-assembly",
+          "devex-tooling"
         ],
-        "domainId": "dom-toss-04",
-        "fromItemIds": [],
         "evidenceIds": [
-          "ev-3c5a5ca9fa00f33e"
+          "ev-b5b6b1b14b30f290",
+          "ev-b5b6b1b14b30f290"
         ]
       },
       {
         "id": "sg-suggestion-4",
-        "from": "단일 클라우드 환경에서만 데이터 인프라를 운영해봤다면",
-        "to": "OpenStack·AWS 하이브리드 환경에서 자원 접근 방식을 통합",
-        "body": "서로 다른 두 인프라 환경을 오가며 데이터 파이프라인을 운영할 때, 장기 자격증명 없이 양쪽 자원에 접근하는 구조를 직접 구축해보세요.",
+        "from": "공개 데이터로 이미지 분류 모델을 학습하고 정확도를 비교해 봤다면",
+        "to": "데이터를 클라이언트 여러 개로 쪼개 클래스 분포를 불균형하게 만들고, 각 클라이언트가 추정한 Local Prior를 그래프로 정렬해 학습에 반영한다",
+        "body": "학습 데이터를 한곳에 모을 수 없는 상황에서는 클라이언트마다 라벨과 분포가 달라, 중앙 학습에서 쓰던 가정이 그대로 깨집니다. 일부 클래스를 라벨 없는 신규 클래스로 숨겨 Generalized Category Discovery 상황을 만들고, 각 클라이언트가 로컬 데이터 구조를 그래프로 표현해 분포를 추정한 뒤 서버에서 정렬해 다음 라운드에 반영하는 흐름을 직접 구현해 보세요. 원본을 중앙에 모아 학습한 경우와 신규 클래스 발견 정확도를 비교하면 제약의 대가가 얼마인지 보입니다.",
         "steps": [
-          "로컬 가상환경이나 컨테이너로 OpenStack과 AWS를 흉내 낸 두 환경을 준비한다",
-          "AWS Roles Anywhere 같은 임시 자격증명 메커니즘으로 양쪽 환경의 자원에 접근하는 구조를 구현한다",
-          "장기 Access Key를 쓰는 방식과 임시 자격증명 방식의 보안 리스크를 비교 분석한다",
-          "두 환경을 하나의 운영 인터페이스로 다루는 자동화 스크립트를 작성한다"
+          "공개 데이터셋을 클라이언트 5~10개로 쪼개고 클라이언트마다 클래스 분포를 다르게 만든다",
+          "일부 클래스를 라벨 없는 신규 클래스로 숨겨 알려진 클래스와 섞인 상황을 만든다",
+          "클라이언트가 로컬 데이터 구조를 그래프로 표현해 분포를 추정하는 단계를 구현한다",
+          "추정된 Local Prior를 서버에서 정렬해 다음 라운드 학습에 반영한다",
+          "원본 데이터를 중앙에 모아 학습한 경우와 신규 클래스 발견 정확도를 비교한다"
         ],
-        "domainId": "dom-toss-04",
-        "fromItemIds": [],
+        "domainId": "dom-toss-03",
+        "fromItemIds": [
+          "train-compare",
+          "model-architecture"
+        ],
         "evidenceIds": [
-          "ev-e8a7120bfd539e4f"
+          "ev-5215549ca0263048",
+          "ev-5215549ca0263048"
         ]
       },
       {
-        "id": "sg-ltv",
-        "from": "LTV를 단순 평균으로 계산해봤다면",
-        "to": "유사 세그먼트 내 NAU-미경험 차이를 구성비로 가중하는 MTVi 산식을 재현",
-        "body": "세그먼트 구성비를 다르게 조정하며 지표 값이 얼마나 민감하게 변하는지 실험해 산식의 한계까지 파악해보세요.",
+        "id": "sg-sql",
+        "from": "코호트별 리텐션과 인당 매출을 SQL로 집계해 봤다면",
+        "to": "유사 특성 세그먼트 안에서 신규 활성 사용자와 미경험 집단의 향후 1년 가치 차이를 구하고, 세그먼트 구성비로 가중해 하나의 값으로 합친다",
+        "body": "서비스 이용자와 비이용자의 평균을 그냥 비교하면 원래 활발한 사용자가 그 기능을 많이 쓴다는 사실이 효과로 둔갑합니다. 비슷한 특성끼리 묶은 세그먼트 안에서만 차이를 계산하고 세그먼트 구성비로 가중해 합치면 선택 편향을 어느 정도 걷어낼 수 있습니다. 전체 평균 비교 값과 얼마나 벌어지는지, 구성비를 흔들면 결과가 얼마나 민감하게 변하는지까지 기록해 지표의 한계도 같이 적어 두세요.",
         "steps": [
-          "플랫폼 서비스의 순증 재무가치를 측정하는 문제로 예제 데이터를 정의한다",
-          "유사 사용자 세그먼트 내 NAU와 미경험 집단의 향후 1년 가치 차이를 계산하는 로직을 구현한다",
-          "세그먼트 구성비를 인위적으로 바꿔가며 전체 지표 값의 민감도를 실험한다",
-          "실험 결과를 바탕으로 산식의 한계와 적용 조건을 정리한다"
+          "나이·거래 빈도 같은 특성으로 사용자를 유사 세그먼트로 나눈다",
+          "각 세그먼트에서 신규 활성 사용자와 미경험 집단의 향후 1년 가치를 각각 계산한다",
+          "세그먼트별 차이값을 구성비로 가중해 전체 지표 하나로 합산한다",
+          "세그먼트를 나누지 않고 전체 평균만 비교한 값과 결과가 얼마나 벌어지는지 확인한다",
+          "구성비를 인위적으로 바꿔가며 지표가 얼마나 민감하게 움직이는지 기록한다"
         ],
         "domainId": "dom-toss-05",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "metric-definition",
+          "analytics-model"
+        ],
         "evidenceIds": [
           "ev-a04d78ea98c4ddde"
-        ]
-      },
-      {
-        "id": "sg-suggestion-5",
-        "from": "여러 소스의 지표를 그냥 합쳐서 리포트를 만들어봤다면",
-        "to": "전사 표준 SSOT 데이터 마트를 구축하고 정기 Monthly Report 체계로 운영",
-        "body": "부서마다 다르게 정의된 지표를 하나의 표준으로 통합하는 데이터마트를 만들고, 나열이 아니라 인사이트 중심의 정기 리포트로 발행해보세요.",
-        "steps": [
-          "동일 개체를 다르게 정의하는 여러 소스 데이터를 수집한다",
-          "정의 차이를 조정하는 표준화 규칙을 만들어 SSOT 데이터마트로 통합한다",
-          "매월 발행할 리포트 템플릿을 지표 나열이 아닌 원인·인사이트 서술 중심으로 설계한다",
-          "몇 차례 리포트를 발행하며 독자 피드백을 반영해 구조를 개선한다"
-        ],
-        "domainId": "dom-toss-05",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-306dc8138da3748c"
-        ]
-      },
-      {
-        "id": "sg-suggestion-6",
-        "from": "분석 결과를 리포트로만 전달해봤다면",
-        "to": "Metric Owner 책임 체계로 지표 변화를 실행 과제까지 연결",
-        "body": "분석이 실행으로 이어지지 않는 문제를 직접 겪어보고, 책임자를 지정해 정기 리뷰와 실행 과제를 연결하는 구조로 개선해보세요.",
-        "steps": [
-          "최근 진행한 분석 중 실행으로 이어지지 않은 사례를 찾아 원인을 정리한다",
-          "핵심 지표별 Metric Owner를 지정하고 역할을 문서화한다",
-          "정기 리뷰 자리에서 '무엇을 만들지'가 아니라 '어떤 지표를 움직일지'를 먼저 논의하는 안건 구조를 설계한다",
-          "리뷰에서 도출된 실행 과제의 진행 상황을 추적하는 체크리스트를 운영한다"
-        ],
-        "domainId": "dom-toss-05",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-daaff09cd2334345"
         ]
       }
     ]
   },
   "evidence": [
-    {
-      "id": "ev-00b4548e8f723aa7",
-      "title": "AI가 만든 코드가 어드민이 되기까지",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/52885"
-    },
     {
       "id": "ev-9bb8e6b96e74d36e",
       "title": "LLM 서빙, 띄우는 것과 잘 띄우는 것 사이",
@@ -399,18 +353,18 @@
       "url": "https://toss.tech/article/tech_talk_talk_1"
     },
     {
+      "id": "ev-1aed3551b553f04e",
+      "title": "DS와 MLE가 함께 일하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/ds-mle-cowork"
+    },
+    {
       "id": "ev-fd707c368cc0b2c5",
       "title": "LLM은 똑똑한데, 왜 우리 회사 일은 모를까",
       "publishedAt": "",
       "source": "blog",
       "url": "https://toss.tech/article/llm_context_topic"
-    },
-    {
-      "id": "ev-27d3cf393fb5a906",
-      "title": "양자컴퓨터 시대에 대비한 양자내성암호 적용, 왜 10년 먼저 서비스에 적용했을까?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/post-quantum-cryptography"
     },
     {
       "id": "ev-b5b6b1b14b30f290",
@@ -425,76 +379,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://toss.tech/article/vulnerability-analysis-automation-1"
-    },
-    {
-      "id": "ev-7a99d5a5091dbd3c",
-      "title": "달리는 기차 바퀴 칠하기: 7년만의 컬러 시스템 업데이트",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/tds-color-system-update"
-    },
-    {
-      "id": "ev-e30cf2aea7bf99b5",
-      "title": "레거시 결제 원장을 확장 가능한 시스템으로",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/payments-legacy-5"
-    },
-    {
-      "id": "ev-2eefd5404923cb92",
-      "title": "가맹점은 변함없이, 결제창 시스템 전면 재작성하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/payments-legacy-2"
-    },
-    {
-      "id": "ev-5053c01c02c93589",
-      "title": "20년 레거시를 넘어 미래를 준비하는 시스템 만들기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/payments-legacy-1"
-    },
-    {
-      "id": "ev-00c2b0feec2d6779",
-      "title": "전체 데이터를 브라우저에 두는 광고 대시보드 만들기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/ads_dashboard_fe"
-    },
-    {
-      "id": "ev-2a47bd8afbef78c5",
-      "title": "토스의 속도와 품질, 상용 도구로 충분한가 — 토션(Tossion)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/tossion"
-    },
-    {
-      "id": "ev-a0eed95393dff642",
-      "title": "쓰기 쉬운 Toss Front SDK",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/toss-front-sdk"
-    },
-    {
-      "id": "ev-c1159597aca16fa3",
-      "title": "토스인컴 QA Platform:  ‘누구나 테스트할 수 있는’ 도구의 시작",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/income-qa-platform"
-    },
-    {
-      "id": "ev-0102ab769ff70586",
-      "title": "100년 가는 프론트엔드 코드, SDK",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/payments-legacy-3"
-    },
-    {
-      "id": "ev-11088607c183d923",
-      "title": "토스플레이스 사일로 QA로 일한다는 것",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/tossplace-qa-manager"
     },
     {
       "id": "ev-3755653e9731090b",
@@ -525,53 +409,11 @@
       "url": "https://toss.tech/article/neurIPS-FedLPA"
     },
     {
-      "id": "ev-e33748d0bd6b0959",
-      "title": "토스인컴 세금 환급 서비스 : 빠른 속도에서 품질을 지키기 위한 E2E 자동화 여정",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/income-qa-e2e-automation"
-    },
-    {
       "id": "ev-f82270fa6977082b",
       "title": "진짜 A/B 테스트: 토스의 푸시 생태계를 데이터로 재설계한 방법",
       "publishedAt": "",
       "source": "blog",
       "url": "https://toss.tech/article/data-analyst-ab-test"
-    },
-    {
-      "id": "ev-1d92735c96b930d1",
-      "title": "App Router의 장점은 우리에게도 장점일까요?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/52999"
-    },
-    {
-      "id": "ev-3c5a5ca9fa00f33e",
-      "title": "StarRocks 운영기: Resource Group으로 멀티테넌트 워크로드 격리하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/operating-starrocks-1"
-    },
-    {
-      "id": "ev-e8a7120bfd539e4f",
-      "title": "레거시 인프라 작살내고 하이브리드 클라우드 만든 썰",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/payments-legacy-9"
-    },
-    {
-      "id": "ev-50ee8b76b38008f4",
-      "title": "레거시 정산 개편기: 신규 시스템 투입 여정부터 대규모 배치 운영 노하우까지",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/payments-legacy-6"
-    },
-    {
-      "id": "ev-daaff09cd2334345",
-      "title": "Metric Review, 실행을 이끌다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://toss.tech/article/place-metric-review"
     },
     {
       "id": "ev-306dc8138da3748c",

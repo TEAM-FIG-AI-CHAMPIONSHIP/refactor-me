@@ -7,188 +7,121 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-kakao-cloud-01",
-      "label": "클라우드 보안 및 인프라 자동화(IaC)",
-      "counts": {
-        "blog": 6
-      },
-      "evidenceIds": [
-        "ev-8b425043bca7ac71",
-        "ev-036e4157e7a42121",
-        "ev-15aabeca747fd4fe",
-        "ev-f9a7d43badf338ad",
-        "ev-29e7c589b99017a3",
-        "ev-22ff94326813fcaa"
-      ]
-    },
-    {
-      "id": "dom-kakao-cloud-02",
-      "label": "클라우드 인프라 비용·성능 최적화",
-      "counts": {
-        "blog": 11
-      },
-      "evidenceIds": [
-        "ev-24bc67191715dc03",
-        "ev-f79ac40e1375abde",
-        "ev-1cf49d835023e8a7",
-        "ev-0af2478c1903dc2c",
-        "ev-e3d9f356db60ac1c",
-        "ev-8158b3f056746f15",
-        "ev-3842b6014e615728",
-        "ev-80a8c545fddc26a1",
-        "ev-379c2471469c4aeb",
-        "ev-6923aef8d19f72be",
-        "ev-e90f9e6c644b893a"
-      ]
-    },
-    {
-      "id": "dom-kakao-cloud-03",
-      "label": "대규모 GPU 분산학습 인프라",
+      "label": "클라우드 플랫폼 API와 코드형 인프라 자동화",
       "counts": {
         "blog": 2
       },
       "evidenceIds": [
-        "ev-b8f414b5da3e01ed",
-        "ev-c855f7d227813ce6"
+        "ev-15aabeca747fd4fe",
+        "ev-29e7c589b99017a3"
+      ]
+    },
+    {
+      "id": "dom-kakao-cloud-02",
+      "label": "레거시 애플리케이션 컨테이너 기반 MSA 전환",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-8158b3f056746f15"
       ]
     }
   ],
   "suggestions": {
     "new": [
       {
-        "id": "sg-gpu-1-vs-8",
-        "title": "GPU 1장 단위 유연 할당 vs 8장 단위 고정 할당 비용 시뮬레이터",
-        "body": "쿠버네티스 GPU 디바이스 플러그인으로 1장 단위 할당 클러스터와 8장 단위 고정 할당 클러스터를 각각 시뮬레이션해, 워크로드 증가에 따른 유휴 GPU 비율과 비용 차이를 비교하는 도구를 만든다.",
+        "id": "sg-rest-api-vpc-terraform",
+        "title": "가짜 클라우드 REST API의 VPC·서브넷을 Terraform으로 선언해 관리하기",
+        "body": "카카오클라우드 인턴이 OpenAPI 위에 Terraform Provider를 얹어 리소스를 코드로 관리한 흐름에서 착안했다. VPC와 서브넷을 만들고 지우는 작은 REST 서버를 직접 세우고, 그 위에 선언한 상태와 실제 상태를 맞추는 Provider를 만들어 IaC가 API 계약에 얼마나 기대는지 몸으로 확인한다.",
         "steps": [
-          "쿠버네티스 GPU 디바이스 플러그인으로 1장 단위 할당 환경 구성",
-          "8장 단위 고정 할당 환경을 별도로 시뮬레이션",
-          "워크로드 증가 구간별 유휴 GPU 비율과 비용을 그래프로 비교"
+          "VPC와 서브넷을 생성·조회·수정·삭제하는 REST 엔드포인트를 만들고 상태 코드와 오류 응답 형식을 정한다",
+          "리소스 생성 요청 후 available 같은 상태로 바뀌는 비동기 상태 전이를 API에 넣는다",
+          "Terraform Provider에 VPC·서브넷 리소스의 Create·Read·Update·Delete 함수를 구현한다",
+          "apply를 두 번 실행해도 변경이 없도록 API 응답을 상태 파일과 비교하는 로직을 만든다",
+          "서버에서 리소스를 직접 지웠을 때 다음 plan이 이를 감지해 재생성하도록 Read 함수를 처리한다",
+          "같은 API를 스크립트로 호출하는 방식과 Provider 방식의 재실행 결과를 비교해 표로 정리한다"
+        ],
+        "domainId": "dom-kakao-cloud-01",
+        "coversItemIds": [
+          "http-contract",
+          "error-contract",
+          "state-flow"
+        ],
+        "evidenceIds": [
+          "ev-15aabeca747fd4fe"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "수백만 행 범죄 통계를 인메모리 집계로 응답시간 줄이기",
+        "body": "형정원 사례는 대용량 통계 조회가 느려지자 인메모리 처리와 OLAP 기능을 도입해 개선했다. 가짜 범죄·형사사법 통계 데이터를 직접 만들어 관계형 DB에서 느린 다차원 조회를 측정하고, 메모리에 올린 집계 구조로 얼마나 빨라지는지 숫자로 보여준다.",
+        "steps": [
+          "연도·지역·죄종·연령대 축을 가진 가짜 통계 데이터 수백만 행을 생성해 관계형 DB에 적재한다",
+          "연도별·지역별 교차 집계 쿼리의 응답시간을 측정하고 실행 계획으로 느린 구간을 찾아 기록한다",
+          "차원 조합별 집계값을 메모리에 미리 계산해 두는 조회 계층을 구현한다",
+          "연도에서 월로, 지역에서 시군구로 내려가는 드릴다운 API를 만든다",
+          "같은 조회 100건을 두 방식으로 돌려 평균·p95 응답시간과 메모리 사용량을 비교한다"
         ],
         "domainId": "dom-kakao-cloud-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-80a8c545fddc26a1"
-        ]
-      },
-      {
-        "id": "sg-3d-glb-vm-object-storage",
-        "title": "3D 에셋(GLB) 서빙용 VM+Object Storage 최소 구성 비교",
-        "body": "3D 메타버스용 GLB 파일을 VM 단독 서빙과 VM+Object Storage 조합 서빙으로 각각 구현해 운영 준비 시간과 응답속도를 비교한다.",
-        "steps": [
-          "GLB 파일을 VM 로컬 디스크에서 직접 서빙하는 API 서버 구현",
-          "동일 GLB 파일을 Object Storage에 올리고 VM은 API만 담당하도록 재구성",
-          "두 구성의 배포 준비 시간과 응답속도를 측정해 비교"
+        "coversItemIds": [
+          "perf-tuning",
+          "data-model"
         ],
-        "domainId": "dom-kakao-cloud-02",
-        "coversItemIds": [],
         "evidenceIds": [
-          "ev-0af2478c1903dc2c"
-        ]
-      },
-      {
-        "id": "sg-slurm-vs-kubernetes-gpu",
-        "title": "Slurm vs Kubernetes GPU 멀티테넌시 스케줄링 비교 실험",
-        "body": "소규모 GPU 클러스터(또는 에뮬레이션 환경)에서 동일 학습 워크로드를 Slurm과 Kubernetes 스케줄러에 각각 올려 자원 활용률과 대기시간 차이를 비교한다.",
-        "steps": [
-          "동일 학습 워크로드를 Slurm 스케줄러 환경에 배포",
-          "같은 워크로드를 Kubernetes 스케줄러 환경에 배포",
-          "두 환경의 GPU 자원 활용률과 대기시간을 측정해 비교"
-        ],
-        "domainId": "dom-kakao-cloud-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-b8f414b5da3e01ed"
-        ]
-      },
-      {
-        "id": "sg-kubeflow",
-        "title": "Kubeflow 기반 멀티테넌시 학습 잡 큐 프로토타입",
-        "body": "Kubernetes 위에 Kubeflow를 얹어 여러 팀의 학습 잡이 동시에 GPU 자원을 나눠 쓰는 상황을 시뮬레이션하고, 잡 우선순위·큐잉 정책에 따른 자원 활용률 변화를 실험한다.",
-        "steps": [
-          "Kubernetes 클러스터에 Kubeflow 설치",
-          "여러 사용자를 흉내 낸 학습 잡을 동시에 제출하는 시나리오 구성",
-          "잡 우선순위·큐잉 정책을 바꿔가며 GPU 자원 활용률 변화 기록"
-        ],
-        "domainId": "dom-kakao-cloud-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-b8f414b5da3e01ed"
+          "ev-8158b3f056746f15"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-rbac",
-        "from": "RBAC로 역할별 접근 권한을 나눠본 경험이 있다",
-        "to": "OT/IT 데이터 접근을 분리하는 RBAC 정책과 Pub/Sub 기반 스트림 수집 파이프라인을 결합해 지연시간을 실측 개선한다",
-        "body": "피지컬 AI 로봇 제어 사례처럼 실시간 스트림 처리와 권한 분리를 함께 다뤄 지연시간 개선 효과를 직접 측정해본다.",
+        "id": "sg-docker-compose-db",
+        "from": "Docker Compose로 앱과 DB를 한 서버에 띄워 본 경험",
+        "to": "Terraform으로 네트워크·서버·쿠버네티스 노드 계층을 나눠 정의하고 Kubespray로 3-Master 클러스터를 올려 앱까지 배포하는 파이프라인을 재현한다",
+        "body": "이기하 리더는 Terraform Provider와 Kubespray를 결합해 인프라부터 플랫폼까지 한 번에 구성되는 K-PaaS Lite 배포를 완성했다. 공개된 3-Layer Terraform 구조를 따라 개인 환경에서 재현하며 재현 가능한 레퍼런스 아키텍처가 무엇인지 확인한다.",
         "steps": [
-          "OT 영역과 IT 영역의 데이터 접근 권한을 RBAC으로 분리 설계",
-          "Pub/Sub 기반 센서·영상 스트림 수집 파이프라인 구현",
-          "권한 분리 적용 전후로 처리 지연시간을 측정해 비교"
+          "VPC·서브넷, 서버 인스턴스, 쿠버네티스 노드를 각각 별도 Terraform 계층으로 나누고 계층 간 출력값을 넘긴다",
+          "3-Master 구성의 노드 목록을 Terraform 출력에서 만들어 Kubespray 인벤토리로 자동 변환한다",
+          "destroy 후 다시 apply해 같은 클러스터가 재현되는지 확인하고 실패한 지점을 기록한다",
+          "마스터 노드 한 대를 내려도 API 서버가 응답하는지 확인한다"
         ],
         "domainId": "dom-kakao-cloud-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "container-env"
+        ],
         "evidenceIds": [
-          "ev-f9a7d43badf338ad"
+          "ev-29e7c589b99017a3"
         ]
       },
       {
-        "id": "sg-hpa-pod",
-        "from": "쿠버네티스에서 HPA로 Pod을 자동 스케일링해본 적 있다",
-        "to": "대용량 NetCDF 기상 데이터를 청크 단위로 변환하는 배치 파이프라인에 HPA를 적용해 처리량·지연시간 변화를 실측한다",
-        "body": "이지스 사례의 분산 처리 구조를 직접 재현해 HPA 설정값이 처리 성능에 미치는 영향을 정량적으로 확인한다.",
+        "id": "sg-spring-dockerfile",
+        "from": "Spring 앱 하나를 Dockerfile로 컨테이너화해 본 경험",
+        "to": "서버에 직접 설치하던 상용 미들웨어까지 전부 컨테이너 이미지로 만들고, 사용자 트래픽과 관리 트래픽의 네트워크 경로를 분리한다",
+        "body": "형정원은 Lift&Shift 대신 상용 솔루션과 미들웨어를 100% 컨테이너로 옮기고 관리용 경로를 분리했다. 설치형 미들웨어를 이미지로 만들 때 설정 파일·상태 저장·포트 노출이 어디서 까다로운지 축소 재현한다.",
         "steps": [
-          "NetCDF 데이터를 청크 단위로 변환하는 배치 작업 컨테이너화",
-          "쿠버네티스 HPA 설정을 적용해 부하에 따른 Pod 자동 조절 구성",
-          "HPA 설정값별 처리량과 지연시간을 측정해 정리"
+          "설치형 웹·WAS 미들웨어의 설치 절차를 Dockerfile로 옮기고 설정값을 환경 변수와 볼륨으로 분리한다",
+          "애플리케이션을 기능별 컨테이너 서비스 여러 개로 나누고 한 서비스를 죽여도 나머지가 응답하는지 확인한다",
+          "사용자용 진입 경로와 관리용 진입 경로를 별도 네트워크와 포트로 나누고 외부에서 관리 경로가 막히는지 검증한다",
+          "컨테이너로 옮기며 막힌 지점과 해결법을 항목별로 정리한다"
         ],
         "domainId": "dom-kakao-cloud-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-f79ac40e1375abde"
-        ]
-      },
-      {
-        "id": "sg-kubernetes-gpu",
-        "from": "Kubernetes에서 GPU 파드를 그냥 띄워봤다",
-        "to": "Slurm과 Kubernetes 두 스케줄러에서 같은 멀티테넌시 시나리오를 재현해 K8S의 자원 활용 우위가 실제로 나타나는지 직접 검증한다",
-        "body": "255노드 규모의 검증 결과를 소규모 환경에서 같은 방법론으로 재현해 결론의 재현 가능성을 확인한다.",
-        "steps": [
-          "Slurm 스케줄러 환경 구성 및 멀티테넌시 워크로드 실행",
-          "Kubernetes 스케줄러 환경에서 동일 시나리오 재현",
-          "두 환경의 GPU 활용률 차이를 데이터로 검증"
+        "fromItemIds": [
+          "container-env"
         ],
-        "domainId": "dom-kakao-cloud-03",
-        "fromItemIds": [],
         "evidenceIds": [
-          "ev-b8f414b5da3e01ed"
+          "ev-8158b3f056746f15"
         ]
       }
     ]
   },
   "evidence": [
-    {
-      "id": "ev-8b425043bca7ac71",
-      "title": "[ESG와 클라우드 ②] 나도 모르는 사이 쌓이는 보안 부채, SECaaS로 스마트하게 대응하세요!",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/280"
-    },
-    {
-      "id": "ev-036e4157e7a42121",
-      "title": "<현장 스케치> 🔐카카오 주요 계열사를 위한 클라우드 보안 세미나",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/264"
-    },
     {
       "id": "ev-15aabeca747fd4fe",
       "title": "<크루 인터뷰> 가천SW아카데미 4인 4색의 실전 정복기",
@@ -197,116 +130,18 @@
       "url": "https://blog.kakaocloud.com/259"
     },
     {
-      "id": "ev-f9a7d43badf338ad",
-      "title": "<고객 사례> 🦾 공정 지연 40% 감소의 비결, 피지컬 AI를 위한 디밀리언의 멀티클라우드 전략",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/257"
-    },
-    {
       "id": "ev-29e7c589b99017a3",
-      "title": "<인터뷰> K-PaaS 리더가 말하는 ‘클라우드 네이티브’의 정석: 왜 카카오클라우드인가?",
+      "title": "<인터뷰> K-PaaS 리더가 말하는 '클라우드 네이티브'의 정석: 왜 카카오클라우드인가?",
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.kakaocloud.com/256"
     },
     {
-      "id": "ev-22ff94326813fcaa",
-      "title": "<현장 스케치> 2025 정보화·사이버 보안 협의회 워크숍 \"카카오클라우드가 말하는 중단없는 공공시스템\"",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/247"
-    },
-    {
-      "id": "ev-24bc67191715dc03",
-      "title": "현장 스케치 I 증권사 AI 도입 가속화를 위한 AI 인프라 전략 세미나",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/290"
-    },
-    {
-      "id": "ev-f79ac40e1375abde",
-      "title": "<고객 사례> 응답속도 50% 단축, 데이터 처리량 3배 증가시킨 ‘이지스’",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/289"
-    },
-    {
-      "id": "ev-1cf49d835023e8a7",
-      "title": "[D･R･R] 피지컬 AI를 위한 컴퓨팅 인프라 구축: 클라우드 관리형 엣지 컴퓨팅",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/287"
-    },
-    {
-      "id": "ev-0af2478c1903dc2c",
-      "title": "<고객 사례> 운영 준비 시간 60% 단축, 도로가 카카오클라우드로 자체 서비스를 구축한 이유",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/285"
-    },
-    {
-      "id": "ev-e3d9f356db60ac1c",
-      "title": "[ESG와 클라우드 ③] ESG의 마지막 퍼즐 G(Governance), 시스템으로 증명하는 투명경영",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/282"
-    },
-    {
       "id": "ev-8158b3f056746f15",
-      "title": "<고객 사례> 비용절감에서 ESG🌿까지, 소규모 공공기관의 ‘100% 클라우드 네이티브’ 전환 사례 : 한국형사법무정책연구원",
+      "title": "<고객 사례> 비용절감에서 ESG🌿까지, 소규모 공공기관의 '100% 클라우드 네이티브' 전환 사례 : 한국형사법무정책연구원",
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.kakaocloud.com/263"
-    },
-    {
-      "id": "ev-3842b6014e615728",
-      "title": "[ESG와 클라우드 ①] TCO는 낮추고 ESG는 높이고: 온프레미스 vs 클라우드, 당신의 선택은?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/262"
-    },
-    {
-      "id": "ev-80a8c545fddc26a1",
-      "title": "<고객 사례> GS리테일 AI 혁신 스토리: GPU 비용 35% 절감 비결은?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/253"
-    },
-    {
-      "id": "ev-379c2471469c4aeb",
-      "title": "<세미나 후기>🚀 비개발자도 알아야 할 클라우드 핵심: 카카오클라우드와 K-PaaS의 완벽한 시너지!!",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/246"
-    },
-    {
-      "id": "ev-6923aef8d19f72be",
-      "title": "<고객 사례> \"고성능을 유지하며, 비용은 40% 절감\" 카카오게임즈가 밝힌 클라우드 혁신 비결",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/236"
-    },
-    {
-      "id": "ev-e90f9e6c644b893a",
-      "title": "[델 테크놀로지스 포럼 2025] 카카오클라우드, AI 인프라 TCO 절감전략 공개!",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/233"
-    },
-    {
-      "id": "ev-b8f414b5da3e01ed",
-      "title": "[Tech] Blackwell B200 GPU 기반 Cloud-Native 분산 학습 플랫폼 구현",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/284"
-    },
-    {
-      "id": "ev-c855f7d227813ce6",
-      "title": "️TOP500 세계 39위! 카카오클라우드 AI 슈퍼컴퓨터 구축기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.kakaocloud.com/283"
     }
   ]
 }

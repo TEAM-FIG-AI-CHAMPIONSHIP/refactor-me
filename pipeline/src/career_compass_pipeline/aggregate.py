@@ -155,10 +155,16 @@ def build_domains(
             if ev.get("article_id")
         ]
 
+        # 라벨은 직무별로 먼저 찾습니다. 재분류(role_relabel ④) 전에는
+        # 영역 라벨이 회사 단위로 한 번만 쓰여 있어, 같은 회사의 네 직무가
+        # 같은 칩을 봤습니다. ``labels_by_role`` 이 없는 영역은 아직
+        # 재분류를 안 거친 것이라 예전 ``area_name`` 으로 떨어집니다.
+        label = (area.get("labels_by_role") or {}).get(role) or area.get("area_name", "")
+
         domains.append(
             Domain(
                 id=domain_id,
-                label=area.get("area_name", ""),
+                label=label,
                 counts=counts,
                 evidenceIds=evidence_ids,
             )

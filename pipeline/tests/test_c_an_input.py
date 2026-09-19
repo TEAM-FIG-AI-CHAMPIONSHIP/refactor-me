@@ -9,6 +9,7 @@ from career_compass_pipeline.c_an_input import (
     AREA_GROUP_FILES,
     WARNING_NO_AREA_DATA,
     WARNING_NO_POSTINGS_MATCH,
+    _areas_for_job,
     build_input_packs,
     evidence_matches_role,
     load_area_companies_by_name,
@@ -25,7 +26,11 @@ GROUP5_COMPANIES = {
     "우아한형제들 / 배달의민족",
     "컬리",
 }
-GROUP5_PAIR_COUNT = 23
+GROUP5_PAIR_COUNT = 15
+"""재라벨·재집계 뒤 선언에 남은 group5 조합 수 (#140: 팩 기준을 published/index.json 으로 옮김)."""
+
+DECLARED_PAIR_COUNT = 79
+"""``data/published/index.json`` 의 선언 조합 수. 재생성될 때마다 바뀝니다."""
 
 
 def _write_json(path: Path, payload: object) -> None:
@@ -36,7 +41,7 @@ def _write_json(path: Path, payload: object) -> None:
 def _fake_repo(tmp_path: Path) -> Path:
     """슬러그가 하이픈이고 company_id 는 하이픈이 없는 최소 저장소."""
     _write_json(
-        tmp_path / "data" / "fixtures" / "index.json",
+        tmp_path / "data" / "published" / "index.json",
         {
             "pairCount": 3,
             "companies": [
@@ -232,16 +237,16 @@ def test_real_repo_group5_covers_six_companies() -> None:
     ]
     assert len(group5_packs) == GROUP5_PAIR_COUNT
     assert all(pack["source_area_file"] == "group5_areas.json" for pack in group5_packs)
-    assert report["stats"]["packs"] == 112
+    assert report["stats"]["packs"] == DECLARED_PAIR_COUNT
 
 
-def test_real_repo_without_group5_warns_23_pairs() -> None:
+def test_real_repo_without_group5_warns_group5_pairs() -> None:
     without_group5 = tuple(name for name in AREA_GROUP_FILES if name != "group5_areas.json")
     report = build_input_packs(REPO_ROOT, area_filenames=without_group5)
     no_area = [w for w in report["warnings"] if w["code"] == WARNING_NO_AREA_DATA]
     assert {w["company_name"] for w in no_area} == GROUP5_COMPANIES
     assert len(no_area) == GROUP5_PAIR_COUNT
-    assert report["stats"]["packs"] == 112 - GROUP5_PAIR_COUNT
+    assert report["stats"]["packs"] == DECLARED_PAIR_COUNT - GROUP5_PAIR_COUNT
 
 
 def test_real_repo_hyphen_slugs_keep_match_company_id() -> None:
@@ -301,7 +306,7 @@ def test_pack_filters_evidence_by_job_role(tmp_path: Path) -> None:
             }
         ],
     )
-    index_path = repo / "data" / "fixtures" / "index.json"
+    index_path = repo / "data" / "published" / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8"))
     index["companies"][0]["jobs"].append({"slug": "frontend", "name": "웹 프론트엔드"})
     _write_json(index_path, index)
@@ -338,3 +343,26 @@ def test_real_socar_frontend_excludes_backend_only_evidence() -> None:
     ]
     assert "0a93ce2313cbe4b3" not in ids
     assert "c86984a9b70b3710" not in ids
+
+
+def test_dropped_roles_excludes_area_even_with_tagged_evidence() -> None:
+    """재분류가 드롭한 (영역 × 직무)는 근거가 남아 있어도 빼입니다.
+
+    ``roles`` 만으로는 표현할 수 없습니다 — 빈 배열이 "게이트 없음"이라
+    네 직무가 전부 드롭된 영역이 오히려 전부 열립니다.
+    """
+    company = {
+        "company": "테스트",
+        "areas": [
+            {
+                "id": "t-01",
+                "area_name": "영역 하나",
+                "roles": [],
+                "dropped_roles": ["frontend"],
+                "evidence": [{"article_id": "a1", "roles": ["frontend", "backend"]}],
+            }
+        ],
+    }
+
+    assert _areas_for_job(company, "frontend") == []
+    assert len(_areas_for_job(company, "backend")) == 1

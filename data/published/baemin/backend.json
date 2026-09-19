@@ -7,76 +7,42 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
-      "id": "dom-baemin-01",
-      "label": "AI·LLM 서비스 개발 및 플랫폼화",
-      "counts": {
-        "blog": 9
-      },
-      "evidenceIds": [
-        "ev-00e15b41a24f5d63",
-        "ev-e2f31b92a471dc06",
-        "ev-80cc45c68e7c005f",
-        "ev-7e55d649b11ff22b",
-        "ev-790ad5a78bd7bbbc",
-        "ev-7812f53d6eb2d3c0",
-        "ev-0311b44350e3e2b0",
-        "ev-709a407f2bb1ff3f",
-        "ev-9b8dbdf5761a59fe"
-      ]
-    },
-    {
-      "id": "dom-baemin-02",
-      "label": "클라이언트·프론트엔드 아키텍처",
-      "counts": {
-        "blog": 4
-      },
-      "evidenceIds": [
-        "ev-bbc3a7096110b868",
-        "ev-1fd94c6f399f4472",
-        "ev-38e0a526a41b1ed4",
-        "ev-3fbb71e3eb3326d0"
-      ]
-    },
-    {
       "id": "dom-baemin-03",
-      "label": "개발 프로세스·품질 자동화",
+      "label": "워크플로·아키텍처 규칙 자동화 도구",
       "counts": {
         "blog": 3
       },
       "evidenceIds": [
         "ev-33c060269b1af502",
-        "ev-94b5964c8450f2fc",
+        "ev-7077393465fb7aae",
         "ev-292f4dd937129094"
       ]
     },
     {
       "id": "dom-baemin-04",
-      "label": "데이터·추천·실험 기반 프로덕트 개선",
+      "label": "지표 기반 이상 탐지 모니터링 시스템",
       "counts": {
-        "blog": 3
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-387e2726318ee170",
-        "ev-9acd24079499f3ca",
         "ev-df297d0c769d15f4"
       ]
     },
     {
       "id": "dom-baemin-05",
-      "label": "백엔드 인프라·시스템 안정성",
+      "label": "실시간 통신·캐시·장애 대응 인프라",
       "counts": {
-        "blog": 9
+        "blog": 8
       },
       "evidenceIds": [
         "ev-e02cb48b618b689f",
-        "ev-8d9c863490978f38",
         "ev-b5af9f1b5a1fb82d",
         "ev-d05f0d535ea21593",
         "ev-49a00bb9ceed0ef7",
@@ -91,243 +57,227 @@
     "new": [
       {
         "id": "sg-suggestion",
-        "title": "특정 프로파일 요청만 로컬로 우회시키는 개발 프록시 서버",
-        "body": "CloudFront Function 기반 302 redirect와 WebSocket 터널링으로 특정 개발자 프로파일 요청만 로컬 서버로 우회시키는 ITDA 프록시 구조를 재현해, 엣지 함수에서 프로파일을 판별하고 대상 요청만 로컬 개발 서버로 리다이렉트하는 프록시 시스템을 직접 만든다.",
+        "title": "지연 알림을 배치 대신 인스턴스별로 이어 실행하는 체크포인트 워크플로",
+        "body": "주문 후 일정 시간이 지나면 알림을 보내거나 자동 취소하는 일을 배치로 몰아 돌리면 특정 시각에 부하가 한꺼번에 몰립니다. 이 문제를 워크플로 1개=문서 1개로 바꿔, 각 인스턴스가 자기 체크포인트에서 개별 재개되게 만드는 미니 엔진을 직접 만듭니다. invocation 번호 기반 replay와 CAS 선점이 핵심이며, 저장소는 로컬 DB 하나면 충분합니다.",
         "steps": [
-          "엣지 함수에서 요청 헤더/쿠키의 프로파일 값을 판별해 라우팅 대상 여부를 가리는 로직을 구현한다.",
-          "프록시 서버와 로컬 클라이언트 사이를 WebSocket으로 연결해 요청을 중계한다.",
-          "여러 요청이 동시에 오갈 때 요청 ID로 응답을 매칭시키는 로직을 구현한다."
+          "지연 알림·자동 취소 시나리오를 배치 잡 버전으로 먼저 만들고, 가짜 주문 1만 건으로 특정 시각에 처리량이 몰리는 것을 측정한다",
+          "워크플로 인스턴스를 문서 1개로 저장하고 await 지점마다 체크포인트를 남기는 구조를 만든다",
+          "재시작하면 invocation 번호로 캐시된 결과를 재생(replay)해 이미 끝낸 단계를 건너뛰게 한다",
+          "같은 인스턴스를 두 워커가 동시에 재개하지 못하도록 tryAcquire 방식의 atomic CAS 선점을 구현한다",
+          "배치 방식과 인스턴스별 재개 방식의 시각별 부하 분포를 그래프로 비교한다"
         ],
-        "domainId": "dom-baemin-02",
-        "coversItemIds": [],
+        "domainId": "dom-baemin-03",
+        "coversItemIds": [
+          "scheduled-job",
+          "state-flow",
+          "concurrency-guard"
+        ],
         "evidenceIds": [
-          "ev-bbc3a7096110b868"
+          "ev-292f4dd937129094"
         ]
       },
       {
-        "id": "sg-2-stage",
-        "title": "그래프 임베딩+시퀀스 모델 2-stage 추천 백엔드",
-        "body": "Node2Vec 그래프 임베딩과 causal-masked Transformer를 결합한 2-stage 추천 파이프라인을 참고해, 상품 그래프에서 임베딩을 추출하고 시퀀스 모델로 다음 상품을 예측하는 백엔드 추천 서비스를 구현한다. Category-Category 엣지와 Bayesian Smoothing으로 롱테일 데이터 희소성 문제까지 다룬다.",
+        "id": "sg-suggestion-2",
+        "title": "계정 수십 개에 동시에 차단 룰을 넣을 때 부분 실패를 숨기지 않는 워커",
+        "body": "여러 계정에 같은 룰을 뿌리는 fan-out 자동화는 일부 계정만 실패해도 전체가 성공으로 보이거나, 동시 실행 워커가 서로의 상태를 덮어쓰는 문제가 생깁니다. 가짜 계정 20개를 모사한 시뮬레이터에서 이런 실패를 일부러 만들고, readback 검증과 명시적 실패 보고로 막아 봅니다. 성공 카운터를 헬퍼 함수 반환값으로 누적하는 식의 실수도 함께 재현합니다.",
         "steps": [
-          "상품 그래프에서 Node2Vec 임베딩을 추출하는 배치 파이프라인을 구현한다.",
-          "causal-masked Transformer로 다음 상품을 예측하는 서빙 API를 구현한다.",
-          "Bayesian Smoothing으로 희소 데이터에서 추천 품질이 개선되는지 비교 실험한다."
+          "가짜 계정 20개에 IP 차단 룰을 넣는 fan-out 워커를 만들고 일부 계정에서 예외가 나도록 주입한다",
+          "예외가 나도 전체가 성공으로 보고되는 버그를 먼저 재현한다",
+          "룰을 넣은 뒤 상태 저장소를 다시 읽어 실제 반영 여부를 확인하는 readback 검증을 추가한다",
+          "계정별 예외를 격리하고 재시도 후에도 실패한 계정은 실패 목록으로 명시 보고하게 한다",
+          "동시 실행 워커가 같은 상태 항목을 갱신하는 경합을 재현하고 동시성 제한으로 해소되는지 확인한다"
         ],
-        "domainId": "dom-baemin-04",
-        "coversItemIds": [],
+        "domainId": "dom-baemin-03",
+        "coversItemIds": [
+          "concurrency-guard",
+          "job-recovery",
+          "error-contract"
+        ],
         "evidenceIds": [
-          "ev-387e2726318ee170",
-          "ev-387e2726318ee170"
+          "ev-7077393465fb7aae"
         ]
       },
       {
-        "id": "sg-rest-redis-pub-sub-sse",
-        "title": "REST+Redis Pub/Sub+SSE로 수천 명 동시접속 이벤트 동기화 서버",
-        "body": "WebSocket 대신 REST 결과 제출과 Redis Pub/Sub+SSE로 여러 Pod 간 상태를 동기화하는 실시간 이벤트 서버를 직접 구현한다. 부하 테스트로 Redis 단일 장애점을 찾아 이중화하는 과정까지 포함한다.",
+        "id": "sg-suggestion-3",
+        "title": "배포 중 프로세스가 죽어도 유실되지 않는 대용량 엑셀 생성 작업 큐",
+        "body": "오래 걸리는 엑셀 생성을 Kafka 컨슈머로 처리하면 poll 타임아웃 뒤 리밸런싱으로 같은 작업이 중복 처리됩니다. 작업 상태 컬럼과 Heartbeat 갱신을 둔 RDB 작업 큐로 바꾸고, 생존 신호가 끊긴 작업을 되돌리는 Fallback 스케줄러까지 만듭니다. 컨슈머를 강제 종료해도 작업이 사라지지도 두 번 실행되지도 않는지 검증하는 것이 목표입니다.",
         "steps": [
-          "클라이언트는 REST로 결과만 제출하고 서버는 Redis Pub/Sub으로 여러 인스턴스에 상태를 전파하는 구조를 구현한다.",
-          "각 인스턴스가 자신의 SSE 연결에 상태를 재전송하는 로직을 구현한다.",
-          "부하 테스트로 Redis가 단일 장애점이 되는지 확인하고 이중화한다."
+          "일부러 오래 걸리는 엑셀 생성 작업을 Kafka 컨슈머로 구현하고, 처리 시간이 poll 간격을 넘기면 중복 처리되는 것을 재현한다",
+          "작업 테이블에 PENDING·IN_PROGRESS·DONE·FAILED 상태와 last_heartbeat_at 컬럼을 만든다",
+          "워커가 작업 중 주기적으로 heartbeat를 갱신하고 원자적 UPDATE로 작업을 선점하게 한다",
+          "일정 시간 heartbeat가 끊긴 작업을 PENDING으로 되돌리는 스케줄러를 만들고 동시에 여러 인스턴스에서 돌지 않도록 락을 건다",
+          "워커 프로세스를 강제 종료하는 테스트로 작업 유실과 중복이 없는지 확인한다"
         ],
         "domainId": "dom-baemin-05",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "async-queue",
+          "job-recovery",
+          "concurrency-guard"
+        ],
         "evidenceIds": [
-          "ev-e02cb48b618b689f",
+          "ev-d05f0d535ea21593"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "title": "서버 여러 대에 걸친 수천 명 동시 접속 실시간 게임의 상태 동기화",
+        "body": "행사 중 수천 명이 QR로 접속하는 게임에서는 서버 인스턴스가 여러 대라 운영자가 바꾼 게임 단계가 한 대에만 전달되는 문제가 생깁니다. 결과만 REST로 제출받고 Redis Pub/Sub과 SSE로 인스턴스 간 상태를 맞추는 구조를 로컬 컨테이너 여러 개로 재현합니다. 봇 클라이언트로 부하를 걸어 Redis 단일 장애점도 직접 찾아봅니다.",
+        "steps": [
+          "서버 인스턴스 3개를 컨테이너로 띄우고 앞에 로드밸런서를 두어, 단계 변경이 한 인스턴스에만 전달되는 문제를 재현한다",
+          "게임 결과값만 REST로 제출받아 집계하는 가벼운 프로토콜을 만든다",
+          "단계 변경을 Redis 채널로 publish하고 모든 인스턴스가 구독해 각자의 SSE 연결에 재전송하게 한다",
+          "연결을 끊었다 다시 붙거나 중간에 이탈하는 행동을 흉내 내는 봇으로 수천 연결의 부하 테스트를 돌린다",
+          "Redis를 강제 종료해 단일 장애점을 확인하고 이중화 방안을 적용해 다시 측정한다"
+        ],
+        "domainId": "dom-baemin-05",
+        "coversItemIds": [
+          "realtime-channel",
+          "concurrency-guard"
+        ],
+        "evidenceIds": [
           "ev-e02cb48b618b689f"
         ]
       },
       {
-        "id": "sg-kafka-rdb-task-queue-heartbeat",
-        "title": "Kafka 대신 RDB 기반 Task Queue + Heartbeat 재설계",
-        "body": "장시간 비동기 작업에서 Kafka poll 타임아웃으로 인한 중복 처리 문제를 겪는 상황을 재현하고, RDB 상태 컬럼과 Heartbeat 갱신, Fallback 스케줄러(ShedLock)로 대체하는 Task Queue를 직접 구현한다.",
+        "id": "sg-lombok",
+        "title": "바이트코드에서 사라지는 Lombok 어노테이션 규칙을 소스 스캔으로 잡는 컨벤션 검사기",
+        "body": "ArchUnit 같은 바이트코드 분석은 컴파일 시 폐기되는 어노테이션을 볼 수 없어 팀 컨벤션을 코드 리뷰에 의존하게 됩니다. .java 소스를 직접 스캔해 이런 규칙까지 검사하고, 기존 위반은 동결 파일로 기록한 채 신규 위반만 CI에서 실패시키는 CLI를 만듭니다. 동결 파일은 Git으로 추적해 늘어나는 위반이 리뷰에서 보이게 합니다.",
         "steps": [
-          "작업 상태를 RDB 컬럼으로 관리하고 Worker가 주기적으로 Heartbeat를 갱신하는 구조를 구현한다.",
-          "Heartbeat가 끊긴 작업을 자동으로 재시도 가능한 상태로 되돌리는 Fallback 스케줄러(ShedLock 등)를 구현한다.",
-          "Graceful Shutdown 없이 프로세스가 죽는 상황을 시뮬레이션해 작업 유실/중복이 없는지 검증한다."
+          "Lombok 어노테이션 조합 금지 같은 규칙 3개를 정하고 위반 샘플 프로젝트를 만든다",
+          "소스 파일을 파싱해 어노테이션 사용을 찾는 스캐너를 만든다",
+          "현재 위반을 동결 파일에 기록하고 그 목록에 없는 신규 위반만 실패로 처리하게 한다",
+          "위반을 고치면 동결 목록에서 자동으로 줄어들게 하고 동결 파일을 Git으로 추적한다",
+          "CI에서 검사기를 실행하도록 구성해 신규 위반 PR이 막히는지 확인한다"
         ],
-        "domainId": "dom-baemin-05",
-        "coversItemIds": [],
+        "domainId": "dom-baemin-03",
+        "coversItemIds": [
+          "quality-automation",
+          "layer-boundary"
+        ],
         "evidenceIds": [
-          "ev-d05f0d535ea21593"
+          "ev-33c060269b1af502"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-suggestion-2",
-        "from": "하이브리드 앱에서 웹뷰 배포마다 베타 배포를 기다려봤다면",
-        "to": "프로파일 기반 프록시를 다중 사용자용으로 확장해 여러 개발자가 동시에 로컬 서버를 붙여도 충돌 없이 라우팅되는 구조까지 구현해본다",
-        "body": "302 redirect와 WebSocket 터널링 구조를 여러 프로파일을 동시에 지원하도록 확장하고, 연결 식별자로 각 개발자의 요청을 구분해 라우팅한다.",
+        "id": "sg-suggestion-5",
+        "from": "지표에 고정 임계값 알람을 걸어 본 경험",
+        "to": "지표의 중앙값 기반 예측과 실적을 비교하고, 임계 도달 횟수를 세어 오탐을 줄이는 이상 탐지 만들기",
+        "body": "고정 임계값은 시간대별 트래픽 변동 때문에 오탐이 많습니다. 시간대별 주문 수 같은 예측 가능한 패턴의 지표를 골라 과거 중앙값으로 예측선을 만들고 실적과 비교합니다. 몇 번 연속으로 임계에 닿을 때만 경보를 내는 방식으로 오탐을 제어합니다.",
         "steps": [
-          "여러 개발자 프로파일을 동시에 등록·해제할 수 있는 라우팅 테이블을 구현한다.",
-          "각 프로파일별 WebSocket 터널 연결을 독립적으로 관리하는 구조를 만든다.",
-          "동시에 여러 프로파일이 요청을 보낼 때 충돌 없이 각자의 로컬 서버로 우회되는지 검증한다."
-        ],
-        "domainId": "dom-baemin-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-bbc3a7096110b868"
-        ]
-      },
-      {
-        "id": "sg-suggestion-3",
-        "from": "협업 필터링이나 단순 임베딩 유사도로 추천을 만들어봤다면",
-        "to": "상품 그래프에 Category-Category 엣지를 추가하고 Bayesian Smoothing을 적용해 롱테일·Cold Start 데이터 희소성을 완화하는 실험까지 직접 진행해본다",
-        "body": "상품 간 직접 연결이 희소한 구간에서 카테고리 단위 엣지를 보조 신호로 활용해 임베딩 품질이 어떻게 달라지는지 비교한다.",
-        "steps": [
-          "상품-상품 엣지만으로 구성한 그래프에서 Node2Vec 임베딩을 뽑아 기준선을 만든다.",
-          "Category-Category 엣지를 추가하고 Bayesian Smoothing을 적용한 버전을 만든다.",
-          "롱테일·Cold Start 상품에서 추천 품질 차이를 비교 측정한다."
+          "시간대별 주문 수를 흉내 낸 가짜 지표를 2주치 생성한다",
+          "같은 요일·시각의 과거 값 중앙값으로 예측선을 만든다",
+          "예측 대비 실적 비율이 임계를 넘는 횟수를 세어 N회 이상일 때만 경보를 내게 한다",
+          "장애 구간을 주입해 고정 임계값 방식과 오탐·미탐 건수를 비교한다"
         ],
         "domainId": "dom-baemin-04",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "observability"
+        ],
         "evidenceIds": [
-          "ev-387e2726318ee170"
+          "ev-df297d0c769d15f4"
         ]
       },
       {
-        "id": "sg-sse",
-        "from": "SSE로 단순 알림을 보내봤다면",
-        "to": "Kafka 브로커로 순서·유실을 방지하고 Last-Event-ID 재전송과 CommitEvent 수신 확인으로 정확히 한 번 전달을 보장하며 코루틴 채널 backpressure와 재배포 시 Thundering herd까지 해결하는 알림 아키텍처로 확장해본다",
-        "body": "MQTT 대신 SSE로 전환하면서 Kafka로 메시지 순서·유실을 방지하고, 클라이언트 재연결 시 Last-Event-ID로 놓친 이벤트만 재전송하는 구조를 재현한다.",
+        "id": "sg-sse-websocket",
+        "from": "SSE나 WebSocket으로 서버 알림을 클라이언트에 밀어 보낸 경험",
+        "to": "Last-Event-ID 재전송과 CommitEvent 수신 확인으로 끊김 뒤에도 알림을 정확히 한 번 전달하기",
+        "body": "연결이 끊기는 동안의 알림은 기본 SSE만으로는 유실됩니다. 이벤트마다 ID를 붙여 재연결 시 놓친 것부터 재전송하고, 클라이언트가 수신을 확인해 주는 commit 요청으로 미수신 이벤트만 다시 보냅니다. 코루틴 채널 버퍼 때문에 소비가 막히는 backpressure 상황도 다룹니다.",
         "steps": [
-          "Kafka 브로커를 메시지 소스로 두고 SSE로 클라이언트에 전달하는 기본 구조를 구현한다.",
-          "Last-Event-ID 헤더 기반 재연결과 CommitEvent로 수신 확인을 받는 로직을 구현한다.",
-          "코루틴 채널 buffer capacity를 조정해 backpressure와 재배포 시 Thundering herd를 완화한다."
+          "이벤트에 순번 ID를 붙여 SSE로 보내는 서버를 만든다",
+          "재연결 요청의 Last-Event-ID 헤더 이후 이벤트를 순서대로 재전송하게 한다",
+          "클라이언트가 commit 요청으로 수신을 알리면 그 이전 이벤트는 재전송 대상에서 제외한다",
+          "느린 소비자를 만들어 채널 버퍼가 가득 찰 때의 동작을 확인하고 버퍼 크기와 초과 정책을 조정한다"
         ],
         "domainId": "dom-baemin-05",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "realtime-channel"
+        ],
         "evidenceIds": [
           "ev-b5af9f1b5a1fb82d"
         ]
       },
       {
-        "id": "sg-bff-api",
-        "from": "BFF에서 여러 API를 묶어 한 번에 응답해봤다면",
-        "to": "SSE 스트리밍(fetch+ReadableStream, React Query 캐시 구독)으로 전환하고, nginx proxy_buffering이 SSE 지연에 실제로 미치는 영향을 실험으로 검증해본다",
-        "body": "여러 영역 데이터를 병렬 조회해 완료되는 순서대로 SSE로 흘려보내는 구조를 만든 뒤, nginx proxy_buffering on/off와 gzip 필터 조합이 이벤트 도착 시각에 미치는 영향을 클라이언트에서 직접 측정한다.",
+        "id": "sg-kubernetes-hpa",
+        "from": "Kubernetes 배포에 기본 HPA 오토스케일링을 걸어 본 경험",
+        "to": "OOM 직후 평균이 왜곡되는 HPA의 한계를 재현하고 Prometheus 커스텀 메트릭 기반 KEDA로 스케일링하기",
+        "body": "상태를 가진 로그 파이프라인에서는 Pod 자원 사용률이 고르지 않고, OOM 재기동 직후 평균이 낮아져 기본 HPA가 스케일아웃을 못 합니다. 이를 재현한 뒤 버퍼 사용률 같은 커스텀 메트릭을 KEDA 트리거로 붙이고 scaleUp behavior로 오버프로비저닝을 억제합니다.",
         "steps": [
-          "여러 하위 API를 병렬 호출해 완료 순서대로 SSE로 흘려보내는 BFF를 구현한다.",
-          "nginx를 앞단에 두고 proxy_buffering on/off 조합을 각각 적용한다.",
-          "클라이언트에서 이벤트 도착 시각을 타임스탬프로 찍어 지연 차이를 측정한다."
+          "일부러 메모리를 채워 OOM Kill이 나는 워커를 배포하고 기본 HPA가 스케일아웃하지 않는 순간을 관찰한다",
+          "워커의 버퍼 사용률을 Prometheus 메트릭으로 내보낸다",
+          "그 메트릭을 트리거로 쓰는 KEDA ScaledObject를 적용한다",
+          "scaleUp의 stabilizationWindowSeconds를 바꿔 Pod 수가 과하게 늘지 않는지 비교한다"
         ],
         "domainId": "dom-baemin-05",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "orchestration-ops",
+          "observability"
+        ],
         "evidenceIds": [
-          "ev-49a00bb9ceed0ef7"
+          "ev-605382df5bf1557a"
         ]
       },
       {
-        "id": "sg-suggestion-4",
-        "from": "장애 대응을 감으로 해봤다면",
-        "to": "초동 조치(롤백 vs 핫픽스)가 복구 시간에 미치는 영향을 정량화하고 MTTFA/MTTEA 같은 시간 기반 메트릭 체계로 구조화한 장애 대응 프로세스를 직접 만들어본다",
-        "body": "가상의 장애 시나리오에서 First Action 실행 시점과 지표 정상화 시점을 기록해, 7단계 장애 라이프사이클과 MTTFA/MTTEA를 자동 계산하는 체계를 구현한다.",
+        "id": "sg-spring-lettuce-redis",
+        "from": "Spring에서 Lettuce로 Redis 캐시를 붙여 본 경험",
+        "to": "커넥션 풀의 LIFO 반환 전략과 ElastiCache idle timeout 100초가 만드는 신규 커넥션 급증을 재현하고 idle 커넥션 제거로 줄이기",
+        "body": "피크 때 늘어난 커넥션이 LIFO 풀에서 유휴로 남다가 idle timeout에 끊기고 다시 연결되며 New Connection 지표가 튑니다. 이 현상을 재현하고, FIFO 전환과 minEvictableIdleDuration·timeBetweenEvictionRuns 설정을 테스트 코드로 비교합니다.",
         "steps": [
-          "장애 발생부터 복구까지 단계를 나누는 7단계 라이프사이클 모델을 정의한다.",
-          "First Action 실행 시점과 지표 정상화 시점을 기록해 MTTFA/MTTEA를 자동 계산한다.",
-          "First Action을 롤백으로 처리한 경우와 핫픽스로 처리한 경우의 복구 시간을 비교 시뮬레이션한다."
+          "부하를 올렸다 내려 풀의 커넥션 수가 늘어난 뒤 유휴로 남는 상황을 만든다",
+          "idle timeout을 짧게 설정한 Redis에서 유휴 커넥션이 끊기고 재연결되는 횟수를 센다",
+          "풀을 FIFO로 바꿨을 때 신규 커넥션 수를 측정한다",
+          "minEvictableIdleDuration과 timeBetweenEvictionRuns를 켜고 신규 커넥션 수가 어떻게 달라지는지 비교한다"
         ],
         "domainId": "dom-baemin-05",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "perf-tuning"
+        ],
         "evidenceIds": [
-          "ev-d465743a504e7ddf",
+          "ev-ab8a559d149be065"
+        ]
+      },
+      {
+        "id": "sg-spring-cacheable-cacheevict",
+        "from": "Spring @Cacheable과 @CacheEvict로 캐시를 무효화해 본 경험",
+        "to": "@CacheEvict(allEntries=true)가 KEYS 명령으로 Redis 이벤트 루프를 블로킹하는 구조를 소스로 추적하고 SCAN 전략으로 바꿔 측정하기",
+        "body": "테스트에서는 멀쩡하던 전체 무효화가 키가 많은 운영에서는 O(N) KEYS 때문에 다른 요청까지 지연시킵니다. RedisCache.clear()의 호출 경로를 따라가 원인을 확인하고, 키 수를 늘려 가며 응답 시간을 측정합니다.",
+        "steps": [
+          "캐시 키를 수십만 개 넣고 allEntries=true 무효화 중 다른 API의 응답 시간이 튀는 것을 재현한다",
+          "RedisCache.clear()에서 KEYS가 호출되는 경로를 소스에서 추적한다",
+          "배치 전략을 Scan으로 교체하고 키 수별로 응답 시간과 Redis CPU를 비교한다",
+          "SCAN으로도 위험해지는 키 규모를 찾아 기록한다"
+        ],
+        "domainId": "dom-baemin-05",
+        "fromItemIds": [
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-f45f4225b02174fa"
+        ]
+      },
+      {
+        "id": "sg-suggestion-6",
+        "from": "장애가 난 뒤 원인과 재발 방지책을 회고 문서로 정리해 본 경험",
+        "to": "초동 조치를 롤백과 핫픽스로 나눠 기록하고 MTTFA·MTTEA 같은 시간 메트릭으로 장애 지속 시간을 비교하기",
+        "body": "장애 대응은 인지 이후 첫 조치가 롤백이냐 핫픽스냐에 따라 복구 시간이 크게 갈렸습니다. 가상의 장애 로그로 7단계 라이프사이클 타임스탬프를 남기고, 첫 조치 시점과 지표 정상화 시점으로 메트릭을 자동 계산해 조치 유형별로 비교합니다.",
+        "steps": [
+          "장애 사례 30건을 가상 데이터로 만들고 인지·첫 조치·정상화 시각을 기록한다",
+          "첫 조치를 롤백·핫픽스·스케일 조정으로 분류한다",
+          "MTTFA와 MTTEA를 자동 계산하는 스크립트를 작성한다",
+          "첫 조치 유형별 장애 지속 시간 평균을 표로 비교한다"
+        ],
+        "domainId": "dom-baemin-05",
+        "fromItemIds": [
+          "incident-diagnosis"
+        ],
+        "evidenceIds": [
           "ev-d465743a504e7ddf"
         ]
       }
     ]
   },
   "evidence": [
-    {
-      "id": "ev-00e15b41a24f5d63",
-      "title": "LLMOps로 확장하는 AI플랫폼 2.0",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/22839/"
-    },
-    {
-      "id": "ev-e2f31b92a471dc06",
-      "title": "AI가 분석한 리서치 결과, 어떻게 만들고 전달할까요?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/27381/"
-    },
-    {
-      "id": "ev-80cc45c68e7c005f",
-      "title": "복잡한 LLM 연동, GenAI SDK 하나로 끝내기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/23667/"
-    },
-    {
-      "id": "ev-7e55d649b11ff22b",
-      "title": "RAG, 들어는 봤는데… 내 서비스엔 어떻게 쓰지?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/25900/"
-    },
-    {
-      "id": "ev-790ad5a78bd7bbbc",
-      "title": "AI가 내 프롬프트를 흘려듣는 이유: 원리부터 다시 본 컨텍스트 엔지니어링",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/26459/"
-    },
-    {
-      "id": "ev-7812f53d6eb2d3c0",
-      "title": "5년 동안 못 푼 배민 다국어 숙제, AI와 함께 한 달 만에 끝내기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/26162/"
-    },
-    {
-      "id": "ev-0311b44350e3e2b0",
-      "title": "흩어져 있는 AI 자산, ‘MCP stdio’로 헤쳐모여!",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/25986/"
-    },
-    {
-      "id": "ev-709a407f2bb1ff3f",
-      "title": "AI 데이터 분석가 ‘물어보새’- 3부. Agent로 더 넓고 깊은 지식 공유하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/23273/"
-    },
-    {
-      "id": "ev-9b8dbdf5761a59fe",
-      "title": "우아한공방의 새로운 동료, 시스템 맥락을 가진 챗봇서비스 개발기(feat. RAG)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/26319/"
-    },
-    {
-      "id": "ev-bbc3a7096110b868",
-      "title": "배포 없이 앱과 로컬 웹을 잇다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/26729/"
-    },
-    {
-      "id": "ev-1fd94c6f399f4472",
-      "title": "우리 팀엔 자바스크립트 상차만 하는 프런트엔드가 있었다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/24066/"
-    },
-    {
-      "id": "ev-38e0a526a41b1ed4",
-      "title": "배달의민족 주문접수 채널에 Flutter를 도입하며 고민한 것",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/24337/"
-    },
-    {
-      "id": "ev-3fbb71e3eb3326d0",
-      "title": "우아한 디버깅 툴 1부: 웹뷰/웹페이지 원격으로 디버깅하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/23343/"
-    },
     {
       "id": "ev-33c060269b1af502",
       "title": "문서로만 지키던 아키텍처 규칙, 테스트 코드로 강제하기",
@@ -336,11 +286,11 @@
       "url": "https://techblog.woowahan.com/26835/"
     },
     {
-      "id": "ev-94b5964c8450f2fc",
-      "title": "Jira Automation으로 반복 업무를 효율적으로 관리해보자",
+      "id": "ev-7077393465fb7aae",
+      "title": "멀티 어카운트 NACL 차단 자동화 도구 운영 및 개선 경험",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.woowahan.com/23377/"
+      "url": "https://techblog.woowahan.com/26492/"
     },
     {
       "id": "ev-292f4dd937129094",
@@ -348,20 +298,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.woowahan.com/26832/"
-    },
-    {
-      "id": "ev-387e2726318ee170",
-      "title": "“함께 구매하면 좋은 상품” 추천 모델 고도화",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/24434/"
-    },
-    {
-      "id": "ev-9acd24079499f3ca",
-      "title": "안녕하세요! AI UX라이터 제민희입니다. 무엇을 도와드릴까요?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/23836/"
     },
     {
       "id": "ev-df297d0c769d15f4",
@@ -376,13 +312,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.woowahan.com/27268/"
-    },
-    {
-      "id": "ev-8d9c863490978f38",
-      "title": "우아한 Cloud FinOps 여정",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.woowahan.com/22855/"
     },
     {
       "id": "ev-b5af9f1b5a1fb82d",

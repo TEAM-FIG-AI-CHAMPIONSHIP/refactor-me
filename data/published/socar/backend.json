@@ -7,172 +7,112 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
-      "id": "dom-socar-01",
-      "label": "디자인 시스템과 크로스플랫폼 앱 프레임워크 설계",
-      "counts": {
-        "blog": 4
-      },
-      "evidenceIds": [
-        "ev-40ca85f39b5dc7ec",
-        "ev-f8ca35d83c532384",
-        "ev-0a93ce2313cbe4b3",
-        "ev-c86984a9b70b3710"
-      ]
-    },
-    {
       "id": "dom-socar-02",
-      "label": "배포·종료 동작과 레거시 코드베이스 정리",
-      "counts": {
-        "blog": 3
-      },
-      "evidenceIds": [
-        "ev-59fdc675630f9de9",
-        "ev-4c01c42bcd3d4770",
-        "ev-a635cd49407af9d2"
-      ]
-    },
-    {
-      "id": "dom-socar-03",
-      "label": "LLM 에이전트의 판단 신뢰성 확보",
+      "label": "Graceful shutdown과 레거시 스키마·ERD 정리",
       "counts": {
         "blog": 2
       },
       "evidenceIds": [
-        "ev-a181dba1dfc8bb32",
-        "ev-64039ff2e167648a"
+        "ev-4c01c42bcd3d4770",
+        "ev-a635cd49407af9d2"
       ]
     }
   ],
   "suggestions": {
     "new": [
       {
-        "id": "sg-suggestion",
-        "title": "대형 엔티티 무중단 컬럼 정리 마이그레이션 파이프라인 구축",
-        "body": "컬럼이 70~100개에 달하는 대형 엔티티를 흉내낸 가상 스키마를 만들고, 코드 참조 제거 → SELECT * 미포함 확인 → ALTER TABLE 순서로 컬럼을 안전하게 삭제하는 절차를 백엔드 마이그레이션 스크립트로 구현하는 프로젝트입니다. 이원화 기간 동안 신·구 스키마를 동시에 지원하는 어댑터 계층을 두고 롤백 문서까지 갖춰, 실제 운영 중단 없이 스키마를 바꾸는 경험을 쌓습니다.",
+        "id": "sg-null-80",
+        "title": "NULL투성이 80컬럼 계약서 테이블을 문서 종류별 테이블로 쪼개고 테스트 쉽게 만들기",
+        "body": "type 값에 따라 대부분의 컬럼이 NULL이 되는 가상의 계약서 테이블(매매·근로·용역)을 만들어 두면, 엔티티 하나를 세팅하는 데만 시간이 걸려 테스트가 막히는 상황을 그대로 겪을 수 있습니다. 이 테이블을 종류별 테이블로 나누고, 나누기 전후에 테스트 하나를 준비하는 데 드는 코드량을 비교해 보세요. 쏘카 자산개발팀은 ERD와 코드 구조를 같이 고쳐 테스트 가능한 구조를 먼저 만들었습니다.",
         "steps": [
-          "type 컬럼에 따라 다수 필드가 NULL로 남는 80개 컬럼짜리 가상 엔티티 스키마를 설계한다",
-          "코드베이스에서 삭제 대상 컬럼 참조를 모두 제거하고 SELECT * 사용 여부를 스캔하는 스크립트를 작성한다",
-          "ALTER TABLE 실행 전후 MySQL 8.0 Online DDL의 MDL 잠금 동작을 관찰하고 기록한다",
-          "이원화 기간용 롤백 문서(현재 상태/목표 상태/롤백 방법)를 작성한다"
+          "type 컬럼 하나로 매매·근로·용역 계약서를 함께 담는 컬럼 80개짜리 계약서 테이블과 엔티티를 가짜 데이터로 만든다",
+          "계약서 종류 하나를 검증하는 테스트를 쓰고, 엔티티를 세팅하는 코드 줄 수를 기록한다",
+          "종류별 테이블로 나누고 공통 정보만 계약서 테이블에 남기도록 ERD를 다시 그린다",
+          "나눈 구조에서 같은 테스트를 다시 쓰고 세팅 코드 줄 수를 이전과 비교한다",
+          "ERD만 보고 계약서 종류별 업무 흐름이 읽히는지 스스로 점검해 보고, 안 읽히는 관계를 표시한다"
         ],
         "domainId": "dom-socar-02",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "write-tests",
+          "data-model",
+          "schema-change"
+        ],
         "evidenceIds": [
           "ev-4c01c42bcd3d4770"
         ]
       },
       {
-        "id": "sg-api",
-        "title": "신뢰도 임계값 기반 지식 적재 승인 API 서버 구축",
-        "body": "Slack/위키 같은 비정형 텍스트를 받아 규칙 기반 1차 필터와 LLM 신뢰도 점수를 매기고, 임계값 미만은 사람 승인 큐로 넘기는 백엔드 파이프라인을 구현하는 프로젝트입니다. 공개 Q&A나 커뮤니티 게시판 데이터를 소스로 써서 자동 적재/사람 승인 분기 API를 설계해봅니다.",
+        "id": "sg-5",
+        "title": "종료 타임아웃이 지나도 5분간 안 죽는 배치 컨슈머 재현하고 고치기",
+        "body": "Promise.race로 종료 대기 시간을 걸어도, 패배한 배치 프로미스 안의 await sleep 같은 비동기 작업이 이벤트 루프에 남아 프로세스가 계속 살아 있는 문제를 로컬에서 재현합니다. 앱 타임아웃과 Kubernetes terminationGracePeriodSeconds 값을 바꿔 가며 언제 SIGKILL로 끝나는지 로그로 남기고, 앱 타임아웃을 grace period보다 짧게 맞추는 해법을 검증합니다. 이미 시작된 배치는 끝까지 보장하는 정책을 택할지도 스스로 판단해 보세요.",
         "steps": [
-          "규칙 사전 기반 1차 필터 API 엔드포인트를 구현한다",
-          "LLM에 신뢰도 점수를 매기게 하고 도메인 용어·추측성 표현으로 점수를 보정하는 로직을 작성한다",
-          "임계값을 넘으면 자동 적재, 못 넘으면 사람 승인 큐로 라우팅하는 분기 처리를 구현한다",
-          "원본 텍스트 시드 파일과 조회용 인덱스(그래프 DB)를 분리해 저장하는 구조를 설계한다"
+          "루프 안에서 10초씩 await sleep을 하며 job을 처리하는 Node.js 배치 컨슈머를 만든다",
+          "SIGTERM을 받으면 Promise.race로 2분 타임아웃을 걸고 대기하는 종료 훅을 구현한다",
+          "타임아웃 이후에도 배치가 계속 돌아 프로세스가 종료되지 않는 현상을 시각별 로그로 기록한다",
+          "앱 타임아웃과 terminationGracePeriodSeconds를 여러 조합으로 바꿔 어느 조합에서 SIGKILL로 끝나는지 표로 정리한다",
+          "앱 타임아웃을 grace period보다 짧게 두는 설정을 적용하고 정상 종료되는지 확인한다",
+          "종료 시 처리 중이던 job 중 끝나지 못한 것을 다음 실행에서 다시 처리하도록 표시하는 로직을 넣는다"
         ],
-        "domainId": "dom-socar-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-a181dba1dfc8bb32"
-        ]
-      },
-      {
-        "id": "sg-suggestion-2",
-        "title": "정적 스펙-동적 핸들러 분리형 멀티 디바이스 게이트웨이 서버",
-        "body": "쏘카프레임의 블루투스 모듈처럼 정적 식별 정보(Spec)와 동적 통신 로직(Handle)을 분리하는 방식을 참고해, 서로 다른 외부 기기·API(예: 스마트락, 결제 단말 등 가상의 연동 대상 2~3종)를 다루는 백엔드 게이트웨이 서비스를 설계해보세요. BluetoothSpec/BluetoothHandle처럼 물리적 연결을 유지한 채 비즈니스 로직 모듈만 교체할 수 있는 구조를 구현해, 새 연동 대상이 추가돼도 기존 라우팅 코드를 건드리지 않는 수평 확장 구조를 만드는 프로젝트입니다.",
-        "steps": [
-          "연동 대상별 정적 식별 정보를 담는 Spec 타입과 동적 통신 로직을 담는 Handle 타입을 분리해 정의한다",
-          "물리 연결을 유지한 채 Handle 구현체만 교체할 수 있는 인터페이스를 설계한다",
-          "새 연동 대상 추가 시 기존 라우팅/호출 코드를 수정하지 않고 새 Handle 구현체만 등록하도록 구조를 검증한다",
-          "연동 대상별 통신 계층(순수 프로토콜)과 서비스 전용 로직 계층을 분리해 단위 테스트를 작성한다"
+        "domainId": "dom-socar-02",
+        "coversItemIds": [
+          "scheduled-job",
+          "job-recovery"
         ],
-        "domainId": "dom-socar-01",
-        "coversItemIds": [],
         "evidenceIds": [
-          "ev-0a93ce2313cbe4b3"
+          "ev-a635cd49407af9d2"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-api-2",
-        "from": "여러 외부 API를 각각 개별 클라이언트 코드로 연동해봤다면",
-        "to": "플랫폼별 API를 통일된 어댑터로 래핑하고 예외를 정규화한 통합 계층으로 확장",
-        "body": "쏘카프레임 앱 프레임워크가 플랫폼별 API를 통일된 방식으로 래핑하고 예외 처리를 정규화한 것처럼, 형태가 다른 외부 API 2~3종을 대상으로 동일한 인터페이스로 호출할 수 있는 어댑터 계층을 만들고 각 API가 던지는 서로 다른 예외를 공통 예외 타입으로 정규화하는 백엔드 라이브러리를 구현합니다.",
+        "id": "sg-suggestion",
+        "from": "테이블에 컬럼을 추가하는 마이그레이션 스크립트를 짜 본 경험",
+        "to": "운영 중인 zones 같은 테이블에서 컬럼을 지우기 전에 코드 참조를 먼저 걷어내고, SELECT * 쿼리가 남지 않았는지 확인한 뒤 ALTER TABLE로 삭제하는 3단계를 재현한다",
+        "body": "쏘카는 컬럼 삭제를 코드 참조 제거 후 배포, 안전 확인, DROP COLUMN 순으로 진행했고 이원화 기간마다 현재 상태·목표 상태·롤백 방법을 문서로 남겼습니다. MySQL 8.0 Online DDL에서 읽기·쓰기가 가능한지도 직접 확인해 볼 수 있습니다.",
         "steps": [
-          "형태가 다른 외부 API 2~3종을 골라 각각의 클라이언트를 우선 개별 구현한다",
-          "공통 인터페이스로 호출을 통일하는 어댑터 계층을 설계하고 기존 개별 클라이언트를 래핑한다",
-          "API별로 다른 에러 응답을 공통 예외 타입으로 정규화하는 매핑 규칙을 작성한다",
-          "어댑터 계층 교체만으로 호출부 코드 변경 없이 API를 바꿔 끼울 수 있는지 테스트로 검증한다"
+          "MySQL 8.0에 zones 테이블과 legacy_flag 컬럼을 만들고, 그 컬럼을 읽는 쿼리를 가진 예제 앱을 띄운다",
+          "예제 앱 코드에서 legacy_flag 참조를 제거하고 SELECT * 쿼리가 남지 않았는지 전수 검색한다",
+          "새 컬럼과 기존 컬럼에 값이 이중으로 쌓이는지 비교하는 검증 쿼리를 작성한다",
+          "쿼리를 계속 던지는 상태에서 ALTER TABLE DROP COLUMN을 실행해 읽기·쓰기가 막히지 않는지 관찰한다",
+          "현재 상태, 목표 상태, 롤백 방법 세 문서를 써서 다른 사람이 읽고 되돌릴 수 있는지 점검한다"
         ],
-        "domainId": "dom-socar-01",
-        "fromItemIds": [],
+        "domainId": "dom-socar-02",
+        "fromItemIds": [
+          "schema-change"
+        ],
         "evidenceIds": [
-          "ev-c86984a9b70b3710"
+          "ev-4c01c42bcd3d4770"
         ]
       },
       {
-        "id": "sg-suggestion-3",
-        "from": "단일 번들로 내부 패키지를 배포해봤다면",
-        "to": "소비 환경별 트리쉐이킹까지 고려한 번들 구조로 확장",
-        "body": "여러 백엔드 서비스가 공유해서 쓰는 내부 SDK/클라이언트 패키지를 만들 때, 소비 환경(서버 런타임 vs 번들러)에 따라 트리쉐이킹 결과가 달라지는 것을 rollup preserveModules 옵션 적용 전후로 직접 측정해보는 프로젝트입니다.",
+        "id": "sg-node-js-dockerfile",
+        "from": "Node.js 앱을 Dockerfile로 컨테이너에 담아 실행해 본 경험",
+        "to": "node dist/main을 PID 1로 직접 실행할 때와 dumb-init을 ENTRYPOINT로 둘 때 SIGTERM이 앱까지 전달되는지 비교하고, 자식 프로세스 정리까지 확인한다",
+        "body": "쏘카 모두의주차장 배치 컨슈머는 종료 시그널이 제대로 전달되지 않아 SIGKILL로 강제 종료되던 문제를 dumb-init으로 풀었습니다. 시그널 핸들러가 없으면 PID 1이 시그널을 무시한다는 리눅스 커널 동작을 컨테이너 안에서 직접 확인해 보세요.",
         "steps": [
-          "여러 백엔드 서비스가 공유할 내부 클라이언트 SDK 패키지를 만든다",
-          "단일 번들 방식과 preserveModules 적용 방식으로 각각 빌드해 번들 크기를 측정한다",
-          "소비 서비스 쪽에서 실제로 사용하지 않는 모듈이 트리쉐이킹되는지 빌드 결과로 확인한다"
+          "SIGTERM 핸들러가 없는 Node.js 앱을 dumb-init 없이 컨테이너 PID 1로 실행하고 docker stop 시 종료 시간을 잰다",
+          "같은 앱에 dumb-init을 ENTRYPOINT로 붙여 docker stop 시 종료 시간을 다시 잰다",
+          "npm start와 node dist/main 두 실행 방식에서 SIGTERM이 앱 프로세스에 도달하는지 각각 로그로 확인한다",
+          "자식 프로세스를 띄우는 앱에서 dumb-init 유무에 따라 좀비 프로세스가 남는지 ps로 비교한다"
         ],
-        "domainId": "dom-socar-01",
-        "fromItemIds": [],
+        "domainId": "dom-socar-02",
+        "fromItemIds": [
+          "container-env"
+        ],
         "evidenceIds": [
-          "ev-40ca85f39b5dc7ec"
+          "ev-a635cd49407af9d2"
         ]
       }
     ]
   },
   "evidence": [
-    {
-      "id": "ev-40ca85f39b5dc7ec",
-      "title": "쏘카 디자인 시스템 2.0 개발기 2편: 기술로 굴리기(웹)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.socar.kr/fe/2026/02/25/socar-frame2-web-part2"
-    },
-    {
-      "id": "ev-f8ca35d83c532384",
-      "title": "쏘카 디자인 시스템 2.0 개발기 1편: 시스템으로 굴리기(웹)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.socar.kr/fe/2026/02/24/socar-frame2-web"
-    },
-    {
-      "id": "ev-0a93ce2313cbe4b3",
-      "title": "쏘카프레임 - 블루투스 모듈",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.socar.kr/socarframe/2026/01/08/socarframe-bluetooth"
-    },
-    {
-      "id": "ev-c86984a9b70b3710",
-      "title": "쏘카프레임 - 앱 프레임워크와 개발자 경험",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.socar.kr/socarframe/2026/01/07/socarframe-introduce"
-    },
-    {
-      "id": "ev-59fdc675630f9de9",
-      "title": "S3 + CloudFront 기반 SPA 배포에서 캐시와 fallback 전략 설계하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.socar.kr/fe/2026/06/24/spa-cache-fallback-strategy-with-s3-cloudfront"
-    },
     {
       "id": "ev-4c01c42bcd3d4770",
       "title": "팀 레거시 개선 (3) 쏘카존 관리 시스템 - 6년간 진행된 팀 레거시 코드 및 문서 개선기",
@@ -186,20 +126,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.socar.kr/dev/2026/01/20/nodejs-graceful-shutdown"
-    },
-    {
-      "id": "ev-a181dba1dfc8bb32",
-      "title": "이미 있는 기능을 AI가 또 만들지 않도록 하기 — 지식 그래프 도입기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.socar.kr/dev/2026/07/27/parking-brain-1"
-    },
-    {
-      "id": "ev-64039ff2e167648a",
-      "title": "장애를 스스로 복구하는 AI 에이전트",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.socar.kr/dev/2026/07/22/agentic-engineering-in-production"
     }
   ]
 }

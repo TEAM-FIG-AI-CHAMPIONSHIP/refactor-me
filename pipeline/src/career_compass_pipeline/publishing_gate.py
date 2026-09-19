@@ -30,14 +30,20 @@ from typing import TypedDict
 DEFAULT_MIN_NEW_SUGGESTIONS: int = 1
 """신규 제안 최소 개수. 0개면 제외."""
 
-DEFAULT_MIN_BLOG_EVIDENCE: int = 5
+DEFAULT_MIN_BLOG_EVIDENCE: int = 2
 """블로그 근거 문서 최소 편수. 미만이면 제외.
 
-이 값은 결정된 정책이 아니라 정책 상수다 — role에 맞는 근거가 원래
-적은 회사×직무(예: nds/frontend는 3편뿐이라 응답 품질과 무관하게
-항상 제외됨, `#148`)가 있어, 112개 조합 전체를 돌려 실제
-`below_min_blog_evidence` 제외 비율이 얼마나 되는지 나온 뒤 이 값을
-낮출지 재검토할 수 있다.
+2는 근거가 한 편뿐인 구간만 걸러내는 최소값이다. 예전에는 5였는데,
+그 값은 부분 문자열 매칭으로 근거 수가 부풀려진 직무 태그 위에서 정한
+것이었다. 재분류(#159)로 태그를 바로잡자 같은 5가 훨씬 엄격해졌고
+(kt-cloud/data-ai 106→14, toss/backend 40→9), mobile이 사실상 사라졌다.
+한 편짜리 조합은 영역이 하나뿐이고 그 한 편마저 제목으로 직무가
+확인되지 않는 경우가 있어 구조적으로 약하다. 2편과 3편 구간의 근거
+질은 같아서(제목만으로 직무 확인 68% vs 67%) 3으로 올려 얻는 것은 없다.
+
+``data/published/index.json`` 의 선언 기준도 같은 값이다
+(``role_relabel/build_index.py`` 가 이 상수를 가져다 쓴다) — 선언한
+페이지가 게이트에 걸려 영원히 "준비 중"으로 남지 않게 하기 위해서다.
 """
 
 
@@ -114,7 +120,7 @@ def check_gate(
     Args:
         analysis: 화면 ``Analysis`` 타입과 같은 모양의 dict.
         min_new_suggestions: 신규 제안 최소 개수. 기본값 1.
-        min_blog_evidence: 블로그 근거 최소 편수. 기본값 5.
+        min_blog_evidence: 블로그 근거 최소 편수. 기본값 2.
 
     Returns:
         :class:`GateResult` — 게시 여부, 제외 사유, 판단 수치.
@@ -155,7 +161,7 @@ def run_gate(
         analyses: Analysis dict 목록. 각 항목에 ``company``, ``job`` 필드가 있어야
             사유 레코드에 이름이 기록됩니다.
         min_new_suggestions: 신규 제안 최소 개수. 기본값 1.
-        min_blog_evidence: 블로그 근거 최소 편수. 기본값 5.
+        min_blog_evidence: 블로그 근거 최소 편수. 기본값 2.
 
     Returns:
         :class:`GateSummary` — 게시 목록, 제외 목록, 사유 레코드, 집계.

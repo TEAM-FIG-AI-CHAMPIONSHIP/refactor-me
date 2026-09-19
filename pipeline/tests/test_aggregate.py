@@ -493,3 +493,41 @@ def test_realistic_company_area_data() -> None:
     assert "ev-f8ca35d83c532384" in fe_eids
     # mobile-only 글은 제외
     assert "ev-c86984a9b70b3710" not in fe_eids
+
+
+def test_label_comes_from_labels_by_role_when_present() -> None:
+    """재분류(role_relabel ④)가 붙인 직무별 라벨을 먼저 씁니다.
+
+    같은 영역이라도 직무마다 다른 라벨이 나와야 합니다 — 재분류 전에는
+    ``area_name`` 이 회사 단위로 한 번만 쓰여 있어 한 회사의 네 직무가
+    같은 칩을 봤습니다.
+    """
+    areas = [
+        {
+            "id": "lg-04",
+            "area_name": "회사 단위 옛 라벨",
+            "labels_by_role": {
+                "data-ai": "LLM 학습·추론 정확도 개선",
+                "backend": "GPU 작업 스케줄링과 자원 배분",
+            },
+            "evidence": [
+                {"article_id": "a1", "roles": ["data-ai", "backend"]},
+            ],
+        }
+    ]
+
+    assert build_domains(areas, "data-ai")[0]["label"] == "LLM 학습·추론 정확도 개선"
+    assert build_domains(areas, "backend")[0]["label"] == "GPU 작업 스케줄링과 자원 배분"
+
+
+def test_label_falls_back_to_area_name_without_labels_by_role() -> None:
+    """아직 재분류를 안 거친 영역은 예전 ``area_name`` 그대로입니다."""
+    areas = [
+        {
+            "id": "old-01",
+            "area_name": "예전 라벨",
+            "evidence": [{"article_id": "a1", "roles": ["backend"]}],
+        }
+    ]
+
+    assert build_domains(areas, "backend")[0]["label"] == "예전 라벨"

@@ -20,8 +20,6 @@
         ],
         "article_count": 4,
         "roles": [
-          "backend",
-          "data-ai",
           "frontend",
           "mobile"
         ],
@@ -38,11 +36,12 @@
             "url": "https://tech.socar.kr/fe/2026/02/25/socar-frame2-web-part2",
             "similarity": 0.9114,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "frontend"
             ],
-            "engineering_focus": "디자인 시스템(쏘카프레임 2.0) 컴포넌트를 UI·상태 결합도에 따라 Hook 중심 또는 객체(정책 로직)+Hook 어댑터로 분리하는 아키텍처를 설계하고 소비 환경의 트리쉐이킹을 기준으로 패키지 번들 구조를 잡았으며, Figma-to-code LLM 변환 품질이 프롬프트가 아니라 고정된 Instructions와 Figma 슬롯·상태 설계에 좌우된다는 것을 확인한 개발기."
+            "engineering_focus": "디자인 시스템(쏘카프레임 2.0) 컴포넌트를 UI·상태 결합도에 따라 Hook 중심 또는 객체(정책 로직)+Hook 어댑터로 분리하는 아키텍처를 설계하고 소비 환경의 트리쉐이킹을 기준으로 패키지 번들 구조를 잡았으며, Figma-to-code LLM 변환 품질이 프롬프트가 아니라 고정된 Instructions와 Figma 슬롯·상태 설계에 좌우된다는 것을 확인한 개발기.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "f8ca35d83c532384",
@@ -50,10 +49,12 @@
             "url": "https://tech.socar.kr/fe/2026/02/24/socar-frame2-web",
             "similarity": 0.9125,
             "roles": [
-              "backend",
               "frontend"
             ],
-            "engineering_focus": "파편화된 UI/UX 개발 문제를 해결하기 위해 컴포넌트 라이브러리를 넘어 정책·Figma-코드 연동·운영 프로세스까지 포함하는 디자인 시스템(쏘카프레임 2.0)을 설계하고, Figma Plugin으로 디자이너가 직접 토큰 PR을 생성하게 하며 합성 컴포넌트 구조에 Slot 개념을 도입해 Figma Code Connect 매핑 정합성을 맞춘 과정."
+            "engineering_focus": "파편화된 UI/UX 개발 문제를 해결하기 위해 컴포넌트 라이브러리를 넘어 정책·Figma-코드 연동·운영 프로세스까지 포함하는 디자인 시스템(쏘카프레임 2.0)을 설계하고, Figma Plugin으로 디자이너가 직접 토큰 PR을 생성하게 하며 합성 컴포넌트 구조에 Slot 개념을 도입해 Figma Code Connect 매핑 정합성을 맞춘 과정.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "0a93ce2313cbe4b3",
@@ -61,11 +62,10 @@
             "url": "https://tech.socar.kr/socarframe/2026/01/08/socarframe-bluetooth",
             "similarity": 0.9176,
             "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
+              "mobile"
             ],
-            "engineering_focus": "차량·일레클·따릉이 등 여러 이동수단의 파편화된 플랫폼 블루투스 API를 추상화하기 위해, 기기의 정적 식별 정보(BluetoothSpec)와 동적 통신 로직(BluetoothHandle)을 분리해 물리적 연결을 유지한 채 비즈니스 로직을 실시간 교체할 수 있게 설계하고, 순수 플랫폼 계층(BluetoothCore)과 쏘카 전용 로직(BluetoothCommon)을 분리해 테스트 용이성과 오픈소스화 가능성까지 확보한 모듈 설계."
+            "engineering_focus": "차량·일레클·따릉이 등 여러 이동수단의 파편화된 플랫폼 블루투스 API를 추상화하기 위해, 기기의 정적 식별 정보(BluetoothSpec)와 동적 통신 로직(BluetoothHandle)을 분리해 물리적 연결을 유지한 채 비즈니스 로직을 실시간 교체할 수 있게 설계하고, 순수 플랫폼 계층(BluetoothCore)과 쏘카 전용 로직(BluetoothCommon)을 분리해 테스트 용이성과 오픈소스화 가능성까지 확보한 모듈 설계.",
+            "title_only_roles": []
           },
           {
             "article_id": "c86984a9b70b3710",
@@ -73,10 +73,12 @@
             "url": "https://tech.socar.kr/socarframe/2026/01/07/socarframe-introduce",
             "similarity": 0.8951,
             "roles": [
-              "backend",
               "mobile"
             ],
-            "engineering_focus": "Android/iOS 네이티브 개발에서 동일한 추상화 위에서 앱을 개발할 수 있도록 쏘카프레임 앱 프레임워크를 만들어 플랫폼별 API를 통일된 방식으로 래핑하고 예외 처리를 정규화했으며, 화면을 웹·네이티브로 자유롭게 교체할 수 있는 구조와 일관된 코드 컨벤션으로 AI 코드 완성 정확도까지 높인 프레임워크 설계 경험."
+            "engineering_focus": "Android/iOS 네이티브 개발에서 동일한 추상화 위에서 앱을 개발할 수 있도록 쏘카프레임 앱 프레임워크를 만들어 플랫폼별 API를 통일된 방식으로 래핑하고 예외 처리를 정규화했으며, 화면을 웹·네이티브로 자유롭게 교체할 수 있는 구조와 일관된 코드 컨벤션으로 AI 코드 완성 정확도까지 높인 프레임워크 설계 경험.",
+            "title_only_roles": [
+              "mobile"
+            ]
           }
         ],
         "id": "socar-01",
@@ -183,6 +185,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "frontend": "디자인 시스템 컴포넌트 구조와 디자인 툴 코드 연동",
+          "mobile": "네이티브 앱 프레임워크와 블루투스 모듈 추상화"
         }
       },
       {
@@ -203,9 +209,7 @@
         "article_count": 3,
         "roles": [
           "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "frontend"
         ],
         "role_counts": {
           "backend": 3,
@@ -220,11 +224,12 @@
             "url": "https://tech.socar.kr/fe/2026/06/24/spa-cache-fallback-strategy-with-s3-cloudfront",
             "similarity": 0.9007,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile"
+              "frontend"
             ],
-            "engineering_focus": "S3+CloudFront로 배포한 Vite SPA에서 배포 후 열려 있던 웹뷰가 ChunkLoadError를 내는 문제를, index.html·해시 에셋·CDN 캐시·브라우저 캐시의 서로 다른 생명주기를 분리해 원인을 특정하고, CloudFront invalidation을 전체(/*)가 아닌 /index.html과 /로 좁혀 immutable 해시 에셋은 무효화하지 않도록 배포 파이프라인을 수정한 사례."
+            "engineering_focus": "S3+CloudFront로 배포한 Vite SPA에서 배포 후 열려 있던 웹뷰가 ChunkLoadError를 내는 문제를, index.html·해시 에셋·CDN 캐시·브라우저 캐시의 서로 다른 생명주기를 분리해 원인을 특정하고, CloudFront invalidation을 전체(/*)가 아닌 /index.html과 /로 좁혀 immutable 해시 에셋은 무효화하지 않도록 배포 파이프라인을 수정한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "4c01c42bcd3d4770",
@@ -232,11 +237,10 @@
             "url": "https://tech.socar.kr/dev/2026/02/14/legacy-code-and-docs-improvement",
             "similarity": 0.8983,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "6년간 운영 중단 없이 진행한 레거시 개선에서, 컬럼이 70~100개인 엔티티 때문에 막혔던 테스트 작성 문제를 ERD·코드 구조 개선으로 풀고, 운영 테이블 컬럼 삭제 시 코드 참조 제거→SELECT * 미포함 확인→ALTER TABLE 순서를 지키는 절차와 이원화 기간의 롤백 문서화로 안전하게 스키마를 변경했으며, FK 없는 10개 시스템의 ERD를 Confluence로 문서화해 장애 대응 병목을 사람에서 문서로 옮긴 사례."
+            "engineering_focus": "6년간 운영 중단 없이 진행한 레거시 개선에서, 컬럼이 70~100개인 엔티티 때문에 막혔던 테스트 작성 문제를 ERD·코드 구조 개선으로 풀고, 운영 테이블 컬럼 삭제 시 코드 참조 제거→SELECT * 미포함 확인→ALTER TABLE 순서를 지키는 절차와 이원화 기간의 롤백 문서화로 안전하게 스키마를 변경했으며, FK 없는 10개 시스템의 ERD를 Confluence로 문서화해 장애 대응 병목을 사람에서 문서로 옮긴 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "a635cd49407af9d2",
@@ -244,10 +248,12 @@
             "url": "https://tech.socar.kr/dev/2026/01/20/nodejs-graceful-shutdown",
             "similarity": 0.901,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Kubernetes 환경에서 Node.js 배치 컨슈머가 SIGTERM에도 깔끔히 종료되지 않는 문제를, PID 1 시그널 미전달은 dumb-init 도입으로 해결하고 Promise.race 타임아웃 후에도 패배한 프로미스 내부의 비동기 작업이 이벤트 루프에 남아 프로세스 종료를 막는 문제는 앱 타임아웃을 K8s terminationGracePeriodSeconds보다 짧게 맞춰 해결한 트러블슈팅."
+            "engineering_focus": "Kubernetes 환경에서 Node.js 배치 컨슈머가 SIGTERM에도 깔끔히 종료되지 않는 문제를, PID 1 시그널 미전달은 dumb-init 도입으로 해결하고 Promise.race 타임아웃 후에도 패배한 프로미스 내부의 비동기 작업이 이벤트 루프에 남아 프로세스 종료를 막는 문제는 앱 타임아웃을 K8s terminationGracePeriodSeconds보다 짧게 맞춰 해결한 트러블슈팅.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "id": "socar-02",
@@ -336,6 +342,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "Graceful shutdown과 레거시 스키마·ERD 정리",
+          "frontend": "SPA 배포 캐시 무효화와 청크 로딩 실패 대응"
         }
       },
       {
@@ -354,9 +364,7 @@
         ],
         "article_count": 2,
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 2,
@@ -370,10 +378,12 @@
             "url": "https://tech.socar.kr/dev/2026/07/27/parking-brain-1",
             "similarity": 0.9049,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "AI 에이전트가 도메인 지식이 코드·위키·Slack에 흩어져 있어 이미 존재하는 기능을 중복 구현하는 문제를 해결하기 위해, 핵심 개념은 사람이 직접 정의한 시드로 시작하고 Slack 메시지는 규칙 기반 1차 필터와 LLM 신뢰도 점수로 걸러 임계값 미만은 사람 승인으로 넘기는 방식의 지식 그래프(원본은 텍스트 시드 파일, Neo4j는 조회용 인덱스)를 구축한 사례."
+            "engineering_focus": "AI 에이전트가 도메인 지식이 코드·위키·Slack에 흩어져 있어 이미 존재하는 기능을 중복 구현하는 문제를 해결하기 위해, 핵심 개념은 사람이 직접 정의한 시드로 시작하고 Slack 메시지는 규칙 기반 1차 필터와 LLM 신뢰도 점수로 걸러 임계값 미만은 사람 승인으로 넘기는 방식의 지식 그래프(원본은 텍스트 시드 파일, Neo4j는 조회용 인덱스)를 구축한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "64039ff2e167648a",
@@ -381,11 +391,12 @@
             "url": "https://tech.socar.kr/dev/2026/07/22/agentic-engineering-in-production",
             "similarity": 0.9085,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "50여 개 외부 정산 관리 웹의 화면이 예고 없이 바뀌어 룰 베이스 자동화 배치가 연간 30만 건씩 실패하던 문제를, 화면 스크린샷·DOM·접근성 트리를 LLM에 넘겨 사람처럼 조작 지점을 추론하게 하는 에이전틱 엔지니어링으로 전환하고, structured output 스키마와 Few-shot 예시로 판단을 검증 가능하게 만들어 스키마 위반 시 안전한 기본값(PR 미생성)으로 폴백하도록 설계한 사례."
+            "engineering_focus": "50여 개 외부 정산 관리 웹의 화면이 예고 없이 바뀌어 룰 베이스 자동화 배치가 연간 30만 건씩 실패하던 문제를, 화면 스크린샷·DOM·접근성 트리를 LLM에 넘겨 사람처럼 조작 지점을 추론하게 하는 에이전틱 엔지니어링으로 전환하고, structured output 스키마와 Few-shot 예시로 판단을 검증 가능하게 만들어 스키마 위반 시 안전한 기본값(PR 미생성)으로 폴백하도록 설계한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "id": "socar-03",
@@ -464,6 +475,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "data-ai": "LLM 에이전트 판단 검증과 지식 그래프 구축"
         }
       }
     ],
@@ -497,10 +511,7 @@
         ],
         "article_count": 16,
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "data-ai": 15,
@@ -517,7 +528,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "사용자가 지시한 속도·스타일대로 말하는 음성을 생성하기 위해 저프레임레이트 음성 토크나이저 LM-SPT를 개발하고, 화자·문장 내용은 고정한 채 발화 스타일만 다른 쌍으로 보상모델을 학습하는 Counterfactual Preference Alignment(RLHF 기반)를 Kanana-o에 적용한 개발기."
+            "engineering_focus": "사용자가 지시한 속도·스타일대로 말하는 음성을 생성하기 위해 저프레임레이트 음성 토크나이저 LM-SPT를 개발하고, 화자·문장 내용은 고정한 채 발화 스타일만 다른 쌍으로 보상모델을 학습하는 Counterfactual Preference Alignment(RLHF 기반)를 Kanana-o에 적용한 개발기.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "b98ebb974d73fafa",
@@ -527,7 +541,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "온디바이스 환경을 겨냥한 경량 SLM Kanana-2 시리즈 개발에서, Cascade Pruning & Distillation과 Staged SFT로 Tool Call 학습 중 발생하는 Catastrophic Forgetting을 완화하고, 도메인별 Parallel-RL 후 Model Merging으로 성능을 확보한 과정을 정리."
+            "engineering_focus": "온디바이스 환경을 겨냥한 경량 SLM Kanana-2 시리즈 개발에서, Cascade Pruning & Distillation과 Staged SFT로 Tool Call 학습 중 발생하는 Catastrophic Forgetting을 완화하고, 도메인별 Parallel-RL 후 Model Merging으로 성능을 확보한 과정을 정리.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "c19b3c77f1507069",
@@ -535,11 +552,12 @@
             "url": "https://tech.kakao.com/posts/821",
             "similarity": 0.9053,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "실시간 음성 대화 서비스를 위해 Thinker-Talker-VoiceBox 3단 파이프라인으로 구성된 Kanana-O를, 범용 멀티모달 서빙 프레임워크 대신 자체 서버(Kanana-Omni Server)로 구현하며 vLLM의 continuous batching에 비동기 fire-and-forget 방식으로 요청을 밀어넣고 FastAPI를 workers=1+async로 운영해 GPU 메모리를 컴포넌트별로 정밀 분배한 서빙 최적화기."
+            "engineering_focus": "실시간 음성 대화 서비스를 위해 Thinker-Talker-VoiceBox 3단 파이프라인으로 구성된 Kanana-O를, 범용 멀티모달 서빙 프레임워크 대신 자체 서버(Kanana-Omni Server)로 구현하며 vLLM의 continuous batching에 비동기 fire-and-forget 방식으로 요청을 밀어넣고 FastAPI를 workers=1+async로 운영해 GPU 메모리를 컴포넌트별로 정밀 분배한 서빙 최적화기.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "aa192f8b9a4b7563",
@@ -549,7 +567,8 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "카카오 파운데이션 모델 카나나가 유사 크기의 글로벌 모델(23T 토큰) 대비 절반 수준인 11T 토큰만으로 준하는 성능을 달성한 데이터 정제 전략과, 온디바이스 상황 이해 에이전트 및 자체 오케스트레이션 벤치마크 방향을 학계 석학들과 논의한 세미나 스케치."
+            "engineering_focus": "카카오 파운데이션 모델 카나나가 유사 크기의 글로벌 모델(23T 토큰) 대비 절반 수준인 11T 토큰만으로 준하는 성능을 달성한 데이터 정제 전략과, 온디바이스 상황 이해 에이전트 및 자체 오케스트레이션 벤치마크 방향을 학계 석학들과 논의한 세미나 스케치.",
+            "title_only_roles": []
           },
           {
             "article_id": "63d5e43a022b576d",
@@ -557,19 +576,25 @@
             "url": "https://tech.kakao.com/posts/812",
             "similarity": 0.8715,
             "roles": [
-              "frontend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "VLM Kanana-V의 기능 확장을 위해 테라바이트급 Interleaved 한국어 데이터셋을 정제하고, 자체 구축한 한국어 PDF 벤치마크(KoPDFBench)로 문서 이해 능력을 끌어올렸으며, 다중 이미지·Long-Context 학습 최적화와 GUI Grounding 기반 Computer Use Agent 기술까지 다룬 개발기."
+            "engineering_focus": "VLM Kanana-V의 기능 확장을 위해 테라바이트급 Interleaved 한국어 데이터셋을 정제하고, 자체 구축한 한국어 PDF 벤치마크(KoPDFBench)로 문서 이해 능력을 끌어올렸으며, 다중 이미지·Long-Context 학습 최적화와 GUI Grounding 기반 Computer Use Agent 기술까지 다룬 개발기.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "57a1c50900666df8",
             "title": "Kanana-o 신규 모델 및 API 베타 서비스를 공개합니다.",
             "url": "https://tech.kakao.com/posts/811",
             "similarity": 0.8806,
-            "roles": [],
-            "engineering_focus": "Kanana-1.5-o-9.8b 옴니 모델을 API로 제공하는 클로즈드 베타 테스트(CBT) 공지로, 텍스트·이미지·오디오를 통합 처리하고 감정 표현이 반영된 자연스러운 한국어 발화 생성 기능을 소개."
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Kanana-1.5-o-9.8b 옴니 모델을 API로 제공하는 클로즈드 베타 테스트(CBT) 공지로, 텍스트·이미지·오디오를 통합 처리하고 감정 표현이 반영된 자연스러운 한국어 발화 생성 기능을 소개.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "0167b0b61491b7f4",
@@ -579,7 +604,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "Agentic AI 최적화를 목표로 한 Kanana-2 언어모델의 Post-training 개발기로, Pre-training과 Post-training 사이에 Mid-training 단계를 추가하고 Tool Calling·Instruction Following 성능 강화에 초점을 맞춘 학습 레시피와 별도의 Thinking 모델 훈련 파이프라인을 설계."
+            "engineering_focus": "Agentic AI 최적화를 목표로 한 Kanana-2 언어모델의 Post-training 개발기로, Pre-training과 Post-training 사이에 Mid-training 단계를 추가하고 Tool Calling·Instruction Following 성능 강화에 초점을 맞춘 학습 레시피와 별도의 Thinking 모델 훈련 파이프라인을 설계.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "80c858fd844ac019",
@@ -587,11 +615,12 @@
             "url": "https://tech.kakao.com/posts/807",
             "similarity": 0.8921,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "Kanana-2 대규모 MoE(전문가 혼합, 32B 총파라미터/3B 활성화) 언어모델을 안정적으로 학습시키기 위해 FP8 학습 인프라 최적화, MuonClip, MoE+Muon 조합에서의 MuP 기반 Learning Rate Hyperparameter Transfer 등을 적용해 155B 규모까지 안정적인 훈련을 달성한 Pre-training 의사결정 정리."
+            "engineering_focus": "Kanana-2 대규모 MoE(전문가 혼합, 32B 총파라미터/3B 활성화) 언어모델을 안정적으로 학습시키기 위해 FP8 학습 인프라 최적화, MuonClip, MoE+Muon 조합에서의 MuP 기반 Learning Rate Hyperparameter Transfer 등을 적용해 155B 규모까지 안정적인 훈련을 달성한 Pre-training 의사결정 정리.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "541bae305a3f90e9",
@@ -601,7 +630,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "추론/비추론 응답이 한 모델에 공존하는 하이브리드 멀티모달 모델 Kanana-v-4b-hybrid 개발에서, 한국어 답변의 의미론적 동치를 판정하는 검증기를 설계하고, 온라인 강화학습 시 vLLM 추론 엔진과 FSDP 학습 엔진 간 토큰 확률 분포 불일치를 Truncated Importance Sampling(TIS)으로 보정한 사례."
+            "engineering_focus": "추론/비추론 응답이 한 모델에 공존하는 하이브리드 멀티모달 모델 Kanana-v-4b-hybrid 개발에서, 한국어 답변의 의미론적 동치를 판정하는 검증기를 설계하고, 온라인 강화학습 시 vLLM 추론 엔진과 FSDP 학습 엔진 간 토큰 확률 분포 불일치를 Truncated Importance Sampling(TIS)으로 보정한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "5f148222e8a29941",
@@ -611,7 +643,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "Agentic AI 구현에 최적화된 언어모델 Kanana-2를 오픈소스로 공개하며, MLA(Multi-head Latent Attention)와 MoE 아키텍처 도입으로 메모리 사용량을 줄여 Long Context·대규모 동시 요청 처리량을 높이고 Multi-turn Tool Calling 성능을 기존 대비 3배 이상 개선."
+            "engineering_focus": "Agentic AI 구현에 최적화된 언어모델 Kanana-2를 오픈소스로 공개하며, MLA(Multi-head Latent Attention)와 MoE 아키텍처 도입으로 메모리 사용량을 줄여 Long Context·대규모 동시 요청 처리량을 높이고 Multi-turn Tool Calling 성능을 기존 대비 3배 이상 개선.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "7713e7a014117e21",
@@ -619,22 +654,25 @@
             "url": "https://tech.kakao.com/posts/802",
             "similarity": 0.8743,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "Kanana-o의 발화 표현력을 개선하기 위해 DPO 학습을 적용하고, 감정·음색별 표현력 변화를 모델 기반(Gemini) 자동 평가와 사람 평가 간 상관관계(Pearson 0.577 vs 사람 간 0.688)로 검증했으며 화자 유사도(ERes2Net-v2)까지 정량 측정한 과정."
+            "engineering_focus": "Kanana-o의 발화 표현력을 개선하기 위해 DPO 학습을 적용하고, 감정·음색별 표현력 변화를 모델 기반(Gemini) 자동 평가와 사람 평가 간 상관관계(Pearson 0.577 vs 사람 간 0.688)로 검증했으며 화자 유사도(ERes2Net-v2)까지 정량 측정한 과정.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "29fe17bdaed75bc7",
-            "title": "​한국어와 이미지를 한 번에, 카카오의 멀티모달 임베딩 모델 개발기",
+            "title": "한국어와 이미지를 한 번에, 카카오의 멀티모달 임베딩 모델 개발기",
             "url": "https://tech.kakao.com/posts/801",
             "similarity": 0.883,
             "roles": [
-              "backend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "텍스트-이미지 검색을 위한 멀티모달 임베딩 모델 Kanana-v-embedding 개발에서, 정답과의 유사도 임계값을 기준으로 적절한 난이도의 샘플만 골라내는 Positive-aware Hard Negative Mining 기법과 한국어 특화 데이터셋 KoEmbed를 구축한 과정."
+            "engineering_focus": "텍스트-이미지 검색을 위한 멀티모달 임베딩 모델 Kanana-v-embedding 개발에서, 정답과의 유사도 임계값을 기준으로 적절한 난이도의 샘플만 골라내는 Positive-aware Hard Negative Mining 기법과 한국어 특화 데이터셋 KoEmbed를 구축한 과정.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "c45a0acd3f77e596",
@@ -644,7 +682,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "카나나 모델군의 Agentic AI 진화 방향을 소개하며, MLA(Multi-head Latent Attention)와 MoE를 적용해 추론 처리량을 높인 Kanana-2와, Kanana-v(비전)·Kanana-a(음성) 서브모델을 결합해 만든 Any-to-Any 옴니모델 Kanana-o의 개발 접근을 정리."
+            "engineering_focus": "카나나 모델군의 Agentic AI 진화 방향을 소개하며, MLA(Multi-head Latent Attention)와 MoE를 적용해 추론 처리량을 높인 Kanana-2와, Kanana-v(비전)·Kanana-a(음성) 서브모델을 결합해 만든 Any-to-Any 옴니모델 Kanana-o의 개발 접근을 정리.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "63abf166800ded06",
@@ -652,10 +693,12 @@
             "url": "https://tech.kakao.com/posts/741",
             "similarity": 0.9075,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "규칙 기반 필터가 단어 변형만으로 쉽게 우회되는 문제를 해결하기 위해 LLM 기반 AI 가드레일 Kanana Safeguard 시리즈를 자체 개발해 사용자 입력과 AI 출력을 모두 검사하고, 한국어 특화 데이터를 직접 구축하며 난이도별(Pass Required~Challenge) 평가셋으로 성능을 검증."
+            "engineering_focus": "규칙 기반 필터가 단어 변형만으로 쉽게 우회되는 문제를 해결하기 위해 LLM 기반 AI 가드레일 Kanana Safeguard 시리즈를 자체 개발해 사용자 입력과 AI 출력을 모두 검사하고, 한국어 특화 데이터를 직접 구축하며 난이도별(Pass Required~Challenge) 평가셋으로 성능을 검증.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "8cc59976dbf84e53",
@@ -665,7 +708,8 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "AI 윤리 원칙과 리스크 관리 프레임워크(카카오 ASI)를 4단계 생명주기·7개 항목 체크리스트로 구성하고, 공정성 지표(Fairness Metrics)와 반사실적 설명(Counterfactual Explanations) 등 XAI 기법으로 편향성을 검증·교정하는 거버넌스 체계를 정리."
+            "engineering_focus": "AI 윤리 원칙과 리스크 관리 프레임워크(카카오 ASI)를 4단계 생명주기·7개 항목 체크리스트로 구성하고, 공정성 지표(Fairness Metrics)와 반사실적 설명(Counterfactual Explanations) 등 XAI 기법으로 편향성을 검증·교정하는 거버넌스 체계를 정리.",
+            "title_only_roles": []
           },
           {
             "article_id": "bd4eab33c640d25c",
@@ -673,11 +717,12 @@
             "url": "https://tech.kakao.com/posts/740",
             "similarity": 0.871,
             "roles": [
-              "backend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "수동 검토 부담을 줄이기 위한 유해 이미지 분류 시스템을, 유사 이미지 KNN 검색으로 반복 이미지를 먼저 걸러내고 CNN 앙상블에서 EfficientNet으로 발전시켰으며, 위원회 기반 질의 대신 엔트로피 샘플링 액티브러닝으로 리소스 효율과 처리 속도의 균형을 찾고 인지부하 이론에 기반해 라벨링 UI를 재설계한 구축기."
+            "engineering_focus": "수동 검토 부담을 줄이기 위한 유해 이미지 분류 시스템을, 유사 이미지 KNN 검색으로 반복 이미지를 먼저 걸러내고 CNN 앙상블에서 EfficientNet으로 발전시켰으며, 위원회 기반 질의 대신 엔트로피 샘플링 액티브러닝으로 리소스 효율과 처리 속도의 균형을 찾고 인지부하 이론에 기반해 라벨링 UI를 재설계한 구축기.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "id": "kakao-01",
@@ -794,6 +839,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "data-ai": "파운데이션 모델 학습·서빙과 AI 안전성 검증"
         }
       },
       {
@@ -822,20 +870,18 @@
             "title": "우리가 진짜 문제를 풀고 있었을까? — POPM 과정이 남긴 질문",
             "url": "https://tech.kakao.com/posts/796",
             "similarity": 0.9296,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "PO/PM 대상 교육(POPM)에서 배운 문제 정의-가설-지표-검증-회고 루틴을, 참가 팀들이 실제 릴리스 후 지표 기반 회고와 백로그 우선순위 결정 프로세스에 적용해본 결과를 정리한 회고."
+            "roles": [],
+            "engineering_focus": "PO/PM 대상 교육(POPM)에서 배운 문제 정의-가설-지표-검증-회고 루틴을, 참가 팀들이 실제 릴리스 후 지표 기반 회고와 백로그 우선순위 결정 프로세스에 적용해본 결과를 정리한 회고.",
+            "title_only_roles": []
           },
           {
             "article_id": "02fac25b2824bd74",
-            "title": "POPM 과정은 어떻게 하나의 ‘제품’이 되었나",
+            "title": "POPM 과정은 어떻게 하나의 '제품'이 되었나",
             "url": "https://tech.kakao.com/posts/795",
             "similarity": 0.9178,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "PO/PM 교육 과정(POPM)을 제품처럼 취급해 기수별 만족도·중요도 매트릭스로 기회점수를 계산하고, 이를 기능 우선순위처럼 해석해 세션 수를 8개→6개→5개로 줄이며 반복 개선한 교육 설계 과정."
+            "roles": [],
+            "engineering_focus": "PO/PM 교육 과정(POPM)을 제품처럼 취급해 기수별 만족도·중요도 매트릭스로 기회점수를 계산하고, 이를 기능 우선순위처럼 해석해 세션 수를 8개→6개→5개로 줄이며 반복 개선한 교육 설계 과정.",
+            "title_only_roles": []
           }
         ],
         "id": "kakao-02",
@@ -934,9 +980,7 @@
         "article_count": 22,
         "roles": [
           "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 13,
@@ -950,33 +994,27 @@
             "title": "if(kakao)2026 둘째 날, 기술 세션 소개",
             "url": "https://tech.kakao.com/posts/835",
             "similarity": 0.8863,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "카카오 기술 컨퍼런스 둘째 날 세션 프리뷰로, FinOps 비용 가시화, LLM 기반 데이터센터 냉방 제어, CDC 기반 검색 색인 전환 검증, RAG를 활용한 장애 지식 검색, GPU 추론 처리량 최적화 등 인프라·안정성·AI-DLC 영역의 다양한 엔지니어링 세션을 소개."
+            "roles": [],
+            "engineering_focus": "카카오 기술 컨퍼런스 둘째 날 세션 프리뷰로, FinOps 비용 가시화, LLM 기반 데이터센터 냉방 제어, CDC 기반 검색 색인 전환 검증, RAG를 활용한 장애 지식 검색, GPU 추론 처리량 최적화 등 인프라·안정성·AI-DLC 영역의 다양한 엔지니어링 세션을 소개.",
+            "title_only_roles": []
           },
           {
             "article_id": "251815f8d13a9033",
             "title": "if(kakao)2026 첫째 날, 기술 세션 소개",
             "url": "https://tech.kakao.com/posts/833",
             "similarity": 0.8852,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "카카오 기술 컨퍼런스 첫째 날 세션 프리뷰로, Kanana SLM 개발 노하우, Agentic Search를 위한 검색 모델링, VLM 프롬프트 어택 벤치마크(FENCE), 음성 코덱 LM-SPT 개발, 잠재 공간 압축 기반 고효율 비디오 생성 등 AI 모델·보안 관련 세션을 소개."
+            "roles": [],
+            "engineering_focus": "카카오 기술 컨퍼런스 첫째 날 세션 프리뷰로, Kanana SLM 개발 노하우, Agentic Search를 위한 검색 모델링, VLM 프롬프트 어택 벤치마크(FENCE), 음성 코덱 LM-SPT 개발, 잠재 공간 압축 기반 고효율 비디오 생성 등 AI 모델·보안 관련 세션을 소개.",
+            "title_only_roles": []
           },
           {
             "article_id": "b87b3d46a51ad94f",
             "title": "카카오, if(kakao)26 컨퍼런스 개최... 모든 연결에 지능을",
             "url": "https://tech.kakao.com/posts/834",
             "similarity": 0.8678,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "카카오의 연례 개발자 컨퍼런스 if(kakao)26 개최를 알리는 보도자료로, AI 방향성·거버넌스·안정성과 인프라·AI-DLC 등을 주제로 한 50여개 기술 세션 구성과 일정을 소개."
+            "roles": [],
+            "engineering_focus": "카카오의 연례 개발자 컨퍼런스 if(kakao)26 개최를 알리는 보도자료로, AI 방향성·거버넌스·안정성과 인프라·AI-DLC 등을 주제로 한 50여개 기술 세션 구성과 일정을 소개.",
+            "title_only_roles": []
           },
           {
             "article_id": "26976fec799a757d",
@@ -984,19 +1022,17 @@
             "url": "https://tech.kakao.com/posts/825",
             "similarity": 0.8716,
             "roles": [],
-            "engineering_focus": "카카오테크 부트캠프와 삼성 SSAFY 교육생들이 팀을 이뤄 해양 안전, 민원 접수·처리 등 실제 사회문제를 AI 기반 서비스 프로토타입으로 구현한 해커톤 결과 공유."
+            "engineering_focus": "카카오테크 부트캠프와 삼성 SSAFY 교육생들이 팀을 이뤄 해양 안전, 민원 접수·처리 등 실제 사회문제를 AI 기반 서비스 프로토타입으로 구현한 해커톤 결과 공유.",
+            "title_only_roles": []
           },
           {
             "article_id": "39e2b1f32c094f4d",
             "title": "Vibe Coding하는 비개발자는 개발자인가(3)",
             "url": "https://tech.kakao.com/posts/823",
             "similarity": 0.867,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "비개발자가 AI 에이전트로 개인 업무 도구를 만들며 구글 스프레드시트를 경량 공유 데이터 저장소로 활용하고, 웹훅 연동 시 토큰을 코드에서 분리해 환경변수로 관리하는 보안 습관을 들이고, GA MCP와 skill 조합으로 월간 리포트 자동화를 구축한 경험기."
+            "roles": [],
+            "engineering_focus": "비개발자가 AI 에이전트로 개인 업무 도구를 만들며 구글 스프레드시트를 경량 공유 데이터 저장소로 활용하고, 웹훅 연동 시 토큰을 코드에서 분리해 환경변수로 관리하는 보안 습관을 들이고, GA MCP와 skill 조합으로 월간 리포트 자동화를 구축한 경험기.",
+            "title_only_roles": []
           },
           {
             "article_id": "cbde7c31ac0afec8",
@@ -1004,11 +1040,12 @@
             "url": "https://tech.kakao.com/posts/816",
             "similarity": 0.8662,
             "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "신입 서버 개발자 온보딩에서 TDD로 로또 번호 생성기를 구현하며 의존성 주입(인터페이스 분리)으로 테스트 가능한 구조를 설계하고, 레거시 리팩터링 시 AI에게 맡기는 변경 범위를 작게 쪼개 검증 가능하게 만든 과정을 정리한 회고."
+            "engineering_focus": "신입 서버 개발자 온보딩에서 TDD로 로또 번호 생성기를 구현하며 의존성 주입(인터페이스 분리)으로 테스트 가능한 구조를 설계하고, 레거시 리팩터링 시 AI에게 맡기는 변경 범위를 작게 쪼개 검증 가능하게 만든 과정을 정리한 회고.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "15d5cd7aeeeeeda7",
@@ -1016,11 +1053,10 @@
             "url": "https://tech.kakao.com/posts/815",
             "similarity": 0.8668,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "신입 개발자 온보딩에서 물리적 FK 대신 애플리케이션 레벨에서 무결성을 책임지는 운영 모델과 소프트 딜리트 전략, GIN/GiST 등 인덱스 구조 선택 기준을 익히고, RAG를 통해 할루시네이션을 구조적으로 통제하는 접근을 배운 DB·보안·AI 회고."
+            "engineering_focus": "신입 개발자 온보딩에서 물리적 FK 대신 애플리케이션 레벨에서 무결성을 책임지는 운영 모델과 소프트 딜리트 전략, GIN/GiST 등 인덱스 구조 선택 기준을 익히고, RAG를 통해 할루시네이션을 구조적으로 통제하는 접근을 배운 DB·보안·AI 회고.",
+            "title_only_roles": []
           },
           {
             "article_id": "c92b1ade4d90fb8b",
@@ -1028,7 +1064,8 @@
             "url": "https://tech.kakao.com/posts/814",
             "similarity": 0.9017,
             "roles": [],
-            "engineering_focus": "카카오 신입 공채 코딩테스트 2차 문제 해설로, 비트마스크 완전탐색과 다이나믹 프로그래밍, 단조 deque를 이용한 2차원 슬라이딩 윈도우 최솟값 계산(O(mn)), 백트래킹 기반 격자 경로 탐색 등의 알고리즘 풀이를 정리."
+            "engineering_focus": "카카오 신입 공채 코딩테스트 2차 문제 해설로, 비트마스크 완전탐색과 다이나믹 프로그래밍, 단조 deque를 이용한 2차원 슬라이딩 윈도우 최솟값 계산(O(mn)), 백트래킹 기반 격자 경로 탐색 등의 알고리즘 풀이를 정리.",
+            "title_only_roles": []
           },
           {
             "article_id": "95c6052d18505cd0",
@@ -1036,30 +1073,26 @@
             "url": "https://tech.kakao.com/posts/813",
             "similarity": 0.8925,
             "roles": [],
-            "engineering_focus": "카카오 신입 공채 코딩테스트 1차 문제 해설로, 문자열 구간 중복 판정, 그래프 탐색(DFS/BFS) 기반 감염 시뮬레이션, BFS로 연쇄 이동을 처리하는 격자 시뮬레이션, Union-Find와 간선 가중치 정렬을 이용한 최고 속도 판별 알고리즘 등의 풀이를 정리."
+            "engineering_focus": "카카오 신입 공채 코딩테스트 1차 문제 해설로, 문자열 구간 중복 판정, 그래프 탐색(DFS/BFS) 기반 감염 시뮬레이션, BFS로 연쇄 이동을 처리하는 격자 시뮬레이션, Union-Find와 간선 가중치 정렬을 이용한 최고 속도 판별 알고리즘 등의 풀이를 정리.",
+            "title_only_roles": []
           },
           {
             "article_id": "504aeb58b95d8acb",
             "title": "AI TOP 100이 우리에게 남긴 것들",
             "url": "https://tech.kakao.com/posts/799",
             "similarity": 0.8849,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "2주라는 촉박한 일정 안에 경진대회 시스템을 AI 프로토타이핑과 PoC 중심 애자일로 개발하며, 백엔드 개발자가 AI로 React 화면까지 만들고 사람이 로직을 검증·문서화하는 방식으로 AI 생성 코드의 유지보수성을 확보한 개발 회고."
+            "roles": [],
+            "engineering_focus": "2주라는 촉박한 일정 안에 경진대회 시스템을 AI 프로토타이핑과 PoC 중심 애자일로 개발하며, 백엔드 개발자가 AI로 React 화면까지 만들고 사람이 로직을 검증·문서화하는 방식으로 AI 생성 코드의 유지보수성을 확보한 개발 회고.",
+            "title_only_roles": []
           },
           {
             "article_id": "b4d12691e0e646f9",
             "title": "[AI_TOP_100] 문제 출제 후기 – 기술이 아닌, 사람을 묻다.",
             "url": "https://tech.kakao.com/posts/797",
             "similarity": 0.8996,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 활용 역량을 측정하는 'AI TOP 100' 문제를 단일 정답이 아닌 난이도 사다리(진입 문항-힌트 문항-킬러 문항) 구조로 설계하고, API 문제를 앞쪽에 배치해 참가자가 풀이-제출-피드백 검증까지 이어지는 자동화 파이프라인을 구축하도록 유도한 출제 설계 과정."
+            "roles": [],
+            "engineering_focus": "AI 활용 역량을 측정하는 'AI TOP 100' 문제를 단일 정답이 아닌 난이도 사다리(진입 문항-힌트 문항-킬러 문항) 구조로 설계하고, API 문제를 앞쪽에 배치해 참가자가 풀이-제출-피드백 검증까지 이어지는 자동화 파이프라인을 구축하도록 유도한 출제 설계 과정.",
+            "title_only_roles": []
           },
           {
             "article_id": "9c0342ae9b8adc3a",
@@ -1067,33 +1100,26 @@
             "url": "https://tech.kakao.com/posts/791",
             "similarity": 0.8637,
             "roles": [],
-            "engineering_focus": "카카오 CTO 키노트에서 소개된 AI 네이티브 전환 사례로, Vibe Coding으로 개발자 1인이 일주일 만에 풀스택 프로토타입을 완성하고 오픈소스 검증 시스템 Olive에 AI 도구를 적용해 생산성을 50~100% 끌어올린 실험 결과와, SDLC 전반에 AI 에이전트 역할을 확대하는 방향을 정리."
+            "engineering_focus": "카카오 CTO 키노트에서 소개된 AI 네이티브 전환 사례로, Vibe Coding으로 개발자 1인이 일주일 만에 풀스택 프로토타입을 완성하고 오픈소스 검증 시스템 Olive에 AI 도구를 적용해 생산성을 50~100% 끌어올린 실험 결과와, SDLC 전반에 AI 에이전트 역할을 확대하는 방향을 정리.",
+            "title_only_roles": []
           },
           {
             "article_id": "43d1d23889b1b975",
             "title": "카카오 그룹사 기술 공유의 장, Krew Day",
             "url": "https://tech.kakao.com/posts/793",
             "similarity": 0.8704,
-            "roles": [
-              "backend",
-              "frontend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "카카오 그룹사 기술 교류 행사 Krew Day의 FE 세션에서 공유된, AI 코딩 도구가 강타입 언어에서 더 안정적인 품질을 낸다는 관찰과 플래닝 중심 프롬프트 전략, 컨텍스트 소실 시 대화를 재시작하는 우회법 등 실무 노하우를 정리한 현장 스케치."
+            "roles": [],
+            "engineering_focus": "카카오 그룹사 기술 교류 행사 Krew Day의 FE 세션에서 공유된, AI 코딩 도구가 강타입 언어에서 더 안정적인 품질을 낸다는 관찰과 플래닝 중심 프롬프트 전략, 컨텍스트 소실 시 대화를 재시작하는 우회법 등 실무 노하우를 정리한 현장 스케치.",
+            "title_only_roles": []
           },
           {
             "article_id": "05c9b8debf75e5c5",
             "title": "생산성 혁신의 실험: AI 마일리지 프로그램",
             "url": "https://tech.kakao.com/posts/762",
             "similarity": 0.8839,
-            "roles": [
-              "backend",
-              "frontend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "100여 명의 개발자가 참여한 AI 마일리지 프로그램 시범 운영을 통해, 연차·직군별로 AI 도구 의존도와 활용 수준(학습 가속기 vs 전략적 파트너)이 다르게 나타나는 패턴과 AI 생성 코드의 검토 부담 증가 등 실제 워크플로 개선 효과를 검증한 실험 결과."
+            "roles": [],
+            "engineering_focus": "100여 명의 개발자가 참여한 AI 마일리지 프로그램 시범 운영을 통해, 연차·직군별로 AI 도구 의존도와 활용 수준(학습 가속기 vs 전략적 파트너)이 다르게 나타나는 패턴과 AI 생성 코드의 검토 부담 증가 등 실제 워크플로 개선 효과를 검증한 실험 결과.",
+            "title_only_roles": []
           },
           {
             "article_id": "05b06daf027448ef",
@@ -1101,28 +1127,26 @@
             "url": "https://tech.kakao.com/posts/756",
             "similarity": 0.8838,
             "roles": [],
-            "engineering_focus": "AI와의 협업 개발 표준을 담은 '에이전틱 코딩 가이드북'을 6가지 핵심 원칙과 29가지 실천법(A~F 섹션)으로 구조화하고, Cursor Rule·Claude Memory 같은 도구별 설정 파일과 우수 프롬프트를 중앙 저장소에서 공유하는 표준 룰셋 시스템을 구축."
+            "engineering_focus": "AI와의 협업 개발 표준을 담은 '에이전틱 코딩 가이드북'을 6가지 핵심 원칙과 29가지 실천법(A~F 섹션)으로 구조화하고, Cursor Rule·Claude Memory 같은 도구별 설정 파일과 우수 프롬프트를 중앙 저장소에서 공유하는 표준 룰셋 시스템을 구축.",
+            "title_only_roles": []
           },
           {
             "article_id": "d052aae08912fdef",
             "title": "if(kakao)25 Krew Day AI 패널톡: AI 시대의 개발, 인프라, 전략 (외부 연사 초청 세션)",
             "url": "https://tech.kakao.com/posts/788",
             "similarity": 0.8876,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 인프라 패널 대담으로, GPU를 컨테이너 기반으로 오케스트레이션하는 백엔드.AI가 PTX·컴퓨트 캐퍼빌리티 차이로 인한 GPU 비결정성 문제까지 제어하는 방식과, 구글 검색 결과를 LLM이 재구성해 답하는 AI Overviews 아키텍처, 명세 확정 후 코딩 에이전트로 넘기는 스펙 기반 개발 방식을 논의."
+            "roles": [],
+            "engineering_focus": "AI 인프라 패널 대담으로, GPU를 컨테이너 기반으로 오케스트레이션하는 백엔드.AI가 PTX·컴퓨트 캐퍼빌리티 차이로 인한 GPU 비결정성 문제까지 제어하는 방식과, 구글 검색 결과를 LLM이 재구성해 답하는 AI Overviews 아키텍처, 명세 확정 후 코딩 에이전트로 넘기는 스펙 기반 개발 방식을 논의.",
+            "title_only_roles": []
           },
           {
             "article_id": "9ed173a7ced34714",
             "title": "AI와 함께 안전하게 리팩토링하기: 테스트부터 반복 개선까지",
             "url": "https://tech.kakao.com/posts/729",
             "similarity": 0.8757,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI 리팩토링에서 구조가 흔들리지 않도록, 테스트 없는 레거시는 먼저 테스트 코드를 작성해 안전망을 만들고, AI에게 작은 단위로 승인 게이트를 두어 반복 요청하는 '사람이 주도하는 개발(HDD)' 원칙과 프롬프트 설계를 제시."
+            "roles": [],
+            "engineering_focus": "AI 리팩토링에서 구조가 흔들리지 않도록, 테스트 없는 레거시는 먼저 테스트 코드를 작성해 안전망을 만들고, AI에게 작은 단위로 승인 게이트를 두어 반복 요청하는 '사람이 주도하는 개발(HDD)' 원칙과 프롬프트 설계를 제시.",
+            "title_only_roles": []
           },
           {
             "article_id": "496e5d004ac1acec",
@@ -1130,19 +1154,17 @@
             "url": "https://tech.kakao.com/posts/781",
             "similarity": 0.8845,
             "roles": [],
-            "engineering_focus": "카카오 x 한국정보과학회가 공동 주최하는 AI 에이전트 경진대회 개최 공지로, playMCP 등록이나 Kanana 모델 활용 시 가산점을 부여하는 조건을 안내."
+            "engineering_focus": "카카오 x 한국정보과학회가 공동 주최하는 AI 에이전트 경진대회 개최 공지로, playMCP 등록이나 Kanana 모델 활용 시 가산점을 부여하는 조건을 안내.",
+            "title_only_roles": []
           },
           {
             "article_id": "a0fc343f94266ebb",
             "title": "(FAQ) 카카오 x 한국정보과학회 AI 에이전트 경진대회",
             "url": "https://tech.kakao.com/posts/782",
             "similarity": 0.8737,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 에이전트 경진대회 FAQ로, RAG와 구분되는 에이전트의 행동 수행 특성과 오케스트레이션·상태 관리·재시도 등 아키텍처 구성 요소, 다중 에이전트 협업 프레임워크(LangChain·AutoGen·CrewAI), Kanana 모델을 추론 두뇌로 쓰고 playMCP에 도구를 등록하는 가산점 조건을 안내."
+            "roles": [],
+            "engineering_focus": "AI 에이전트 경진대회 FAQ로, RAG와 구분되는 에이전트의 행동 수행 특성과 오케스트레이션·상태 관리·재시도 등 아키텍처 구성 요소, 다중 에이전트 협업 프레임워크(LangChain·AutoGen·CrewAI), Kanana 모델을 추론 두뇌로 쓰고 playMCP에 도구를 등록하는 가산점 조건을 안내.",
+            "title_only_roles": []
           },
           {
             "article_id": "b286a66f4111ca8d",
@@ -1152,7 +1174,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "PR 기반 코드 리뷰가 평균 수 시간 지연되고 리뷰 기준이 사람마다 달라 SQL 인젝션 같은 결함을 놓치는 문제를, 커밋 즉시 정적 분석과 LLM 리뷰를 실행해 인라인 코멘트로 제공하고 순환 복잡도 등 정량 지표로 품질을 리포트하는 실시간 AI 코드 리뷰 체계로 해결하려는 접근을 정리."
+            "engineering_focus": "PR 기반 코드 리뷰가 평균 수 시간 지연되고 리뷰 기준이 사람마다 달라 SQL 인젝션 같은 결함을 놓치는 문제를, 커밋 즉시 정적 분석과 LLM 리뷰를 실행해 인라인 코멘트로 제공하고 순환 복잡도 등 정량 지표로 품질을 리포트하는 실시간 AI 코드 리뷰 체계로 해결하려는 접근을 정리.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "11ae5396ab547107",
@@ -1160,22 +1185,19 @@
             "url": "https://tech.kakao.com/posts/766",
             "similarity": 0.8774,
             "roles": [
-              "backend",
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "오픈소스 라이선스 관리 시스템 올리브(OLIVE)에서 수동으로 처리하던 미매핑 오픈소스 항목을 AI 에이전트가 처리해 수동 개입을 평균 95% 줄이고, LLM으로 미검토 라이선스 1,350여 건의 법적 의무사항을 분석해 리뷰 시간을 60분에서 10분으로 단축한 사례."
+            "engineering_focus": "오픈소스 라이선스 관리 시스템 올리브(OLIVE)에서 수동으로 처리하던 미매핑 오픈소스 항목을 AI 에이전트가 처리해 수동 개입을 평균 95% 줄이고, LLM으로 미검토 라이선스 1,350여 건의 법적 의무사항을 분석해 리뷰 시간을 60분에서 10분으로 단축한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "89529b0429a4cac6",
             "title": "AI 에디터 활용 사례 및 개발 생산성",
             "url": "https://tech.kakao.com/posts/728",
             "similarity": 0.882,
-            "roles": [
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "GitHub Copilot 자동완성에서 에이전틱 코딩 도구로 이어진 AI 에디터 발전 과정을 정리하며, Copilot 도입 시 코드 작성 시간 11%·웹 검색 시간 12% 감소라는 정량 연구 결과와 스택오버플로우 트래픽 급감을 근거로 개발 방식 자체의 변화를 짚은 글."
+            "roles": [],
+            "engineering_focus": "GitHub Copilot 자동완성에서 에이전틱 코딩 도구로 이어진 AI 에디터 발전 과정을 정리하며, Copilot 도입 시 코드 작성 시간 11%·웹 검색 시간 12% 감소라는 정량 연구 결과와 스택오버플로우 트래픽 급감을 근거로 개발 방식 자체의 변화를 짚은 글.",
+            "title_only_roles": []
           }
         ],
         "id": "kakao-03",
@@ -1262,6 +1284,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "신입 백엔드 개발자의 DB 설계와 TDD 온보딩 회고",
+          "data-ai": "LLM 기반 라이선스 검토·코드 리뷰 자동화"
         }
       },
       {
@@ -1280,8 +1306,7 @@
         ],
         "article_count": 2,
         "roles": [
-          "backend",
-          "data-ai"
+          "backend"
         ],
         "role_counts": {
           "backend": 2,
@@ -1294,10 +1319,12 @@
             "url": "https://tech.kakao.com/posts/774",
             "similarity": 0.944,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "MySQL JSON 데이터 타입이 Type/Key Count/Value Size/Key Entry 등으로 구성된 바이너리 구조로 저장되는 방식을 TEXT 타입과 비교 분석하고, JSON_EXTRACT() 같은 함수 처리 시에는 JSON 타입이, 단순 조회·저장에는 TEXT 타입이 유리하다는 사용 기준을 제시."
+            "engineering_focus": "MySQL JSON 데이터 타입이 Type/Key Count/Value Size/Key Entry 등으로 구성된 바이너리 구조로 저장되는 방식을 TEXT 타입과 비교 분석하고, JSON_EXTRACT() 같은 함수 처리 시에는 JSON 타입이, 단순 조회·저장에는 TEXT 타입이 유리하다는 사용 기준을 제시.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "1d60a50e125e4117",
@@ -1305,10 +1332,12 @@
             "url": "https://tech.kakao.com/posts/778",
             "similarity": 0.9427,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "MySQL의 DATETIME·TIMESTAMP 데이터 타입이 정수부/소수부(Fractional Seconds)를 나눠 바이너리로 패킹해 저장하는 내부 구조와, 타임존 반영 여부 차이에 따른 저장 범위·용도 선택 기준을 분석."
+            "engineering_focus": "MySQL의 DATETIME·TIMESTAMP 데이터 타입이 정수부/소수부(Fractional Seconds)를 나눠 바이너리로 패킹해 저장하는 내부 구조와, 타임존 반영 여부 차이에 따른 저장 범위·용도 선택 기준을 분석.",
+            "title_only_roles": [
+              "backend"
+            ]
           }
         ],
         "id": "kakao-04",
@@ -1387,6 +1416,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "관계형 DB 데이터 타입의 내부 저장 구조 분석"
         }
       },
       {
@@ -1407,9 +1439,7 @@
         "article_count": 11,
         "roles": [
           "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 9,
@@ -1424,11 +1454,10 @@
             "url": "https://tech.kakao.com/posts/829",
             "similarity": 0.9056,
             "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "PR 단위로 격리된 개인 Airflow 테스트 환경 AirZone을, API 서버는 Kubernetes Job 생성만 담당하고 실제 배포는 Job 컨테이너 안에서 Helm 차트로 수행하는 구조로 만들어 테스트 환경 준비 부담과 장애 전파를 줄인 개발기."
+            "engineering_focus": "PR 단위로 격리된 개인 Airflow 테스트 환경 AirZone을, API 서버는 Kubernetes Job 생성만 담당하고 실제 배포는 Job 컨테이너 안에서 Helm 차트로 수행하는 구조로 만들어 테스트 환경 준비 부담과 장애 전파를 줄인 개발기.",
+            "title_only_roles": []
           },
           {
             "article_id": "dc56451ceb1d4ee8",
@@ -1436,10 +1465,12 @@
             "url": "https://tech.kakao.com/posts/824",
             "similarity": 0.872,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "반복적인 Hadoop 기반 추천 지표 분석을 AI 에이전트로 대체하기 위해 AGENTS.md로 분석 맥락(테이블·지표 정의)을 문서화하고, MLflow 기반 E2E 파이프라인으로 에이전트를 헤드리스 실행한 뒤 LLM Judge가 툴콜·실행 트레이스까지 검증하는 회귀 테스트 체계를 구축한 사례."
+            "engineering_focus": "반복적인 Hadoop 기반 추천 지표 분석을 AI 에이전트로 대체하기 위해 AGENTS.md로 분석 맥락(테이블·지표 정의)을 문서화하고, MLflow 기반 E2E 파이프라인으로 에이전트를 헤드리스 실행한 뒤 LLM Judge가 툴콜·실행 트레이스까지 검증하는 회귀 테스트 체계를 구축한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "db540de4aa6a1779",
@@ -1447,11 +1478,12 @@
             "url": "https://tech.kakao.com/posts/822",
             "similarity": 0.8771,
             "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "카카오톡 메시징 서버의 상시 스트레스 테스트 환경(Locust 기반 부하 생성, 실 운영 스펙 서버)에서 endpoint 지표부터 JVM·객체 레벨까지 레이어별로 원인을 좁혀가며, AI에게 반복 작업을 맡기되 성공/검증 기준을 명확히 설계하지 않으면 캐시된 이미지로 잘못된 성능 비교를 하는 등의 오류가 생긴다는 것을 확인한 사례."
+            "engineering_focus": "카카오톡 메시징 서버의 상시 스트레스 테스트 환경(Locust 기반 부하 생성, 실 운영 스펙 서버)에서 endpoint 지표부터 JVM·객체 레벨까지 레이어별로 원인을 좁혀가며, AI에게 반복 작업을 맡기되 성공/검증 기준을 명확히 설계하지 않으면 캐시된 이미지로 잘못된 성능 비교를 하는 등의 오류가 생긴다는 것을 확인한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "85a445dae8813132",
@@ -1459,10 +1491,12 @@
             "url": "https://tech.kakao.com/posts/810",
             "similarity": 0.8909,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "비동기로 분리된 컴포넌트(API 서버-Report 서버) 간 상태 갱신 시점이 어긋나며 발생한 SMS 전송 리포트 유실(Dual Write) 문제를, 읽기/쓰기 트랜잭션 격리가 실제로 필요한지 재검토하고 Single Writer Principle로 쓰기를 직렬화해 경쟁 조건 자체를 제거하는 아키텍처로 전환한 사례."
+            "engineering_focus": "비동기로 분리된 컴포넌트(API 서버-Report 서버) 간 상태 갱신 시점이 어긋나며 발생한 SMS 전송 리포트 유실(Dual Write) 문제를, 읽기/쓰기 트랜잭션 격리가 실제로 필요한지 재검토하고 Single Writer Principle로 쓰기를 직렬화해 경쟁 조건 자체를 제거하는 아키텍처로 전환한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "ae1df0fb24c9e059",
@@ -1470,12 +1504,12 @@
             "url": "https://tech.kakao.com/posts/737",
             "similarity": 0.8945,
             "roles": [
-              "backend",
-              "frontend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "element ID 변경이나 팝업 등으로 쉽게 깨지는 기존 Appium 스크립트 자동화의 한계를 넘기 위해, 접근성 API와 스크린샷·OCR로 화면을 인식하고 LLM이 다음 행동을 판단해 실행하는 인식-결정-실행 루프의 QA 에이전트를 구축하고, APK 정적분석(상향식)과 RAG 기반 도메인 지식(하향식)을 결합해 테스트 시나리오를 자동 생성하는 방향을 제시."
+            "engineering_focus": "element ID 변경이나 팝업 등으로 쉽게 깨지는 기존 Appium 스크립트 자동화의 한계를 넘기 위해, 접근성 API와 스크린샷·OCR로 화면을 인식하고 LLM이 다음 행동을 판단해 실행하는 인식-결정-실행 루프의 QA 에이전트를 구축하고, APK 정적분석(상향식)과 RAG 기반 도메인 지식(하향식)을 결합해 테스트 시나리오를 자동 생성하는 방향을 제시.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "d25f29fbbb6699fc",
@@ -1483,10 +1517,12 @@
             "url": "https://tech.kakao.com/posts/776",
             "similarity": 0.8932,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "PostgreSQL 데이터를 ES에 동기화하던 복잡한 배치+RabbitMQ 파이프라인을, Debezium과 ByLogicalTableRouter로 여러 테이블의 CDC 이벤트를 단일 토픽으로 라우팅하는 Kafka Connect 기반 파이프라인으로 대체해 장애 지점을 줄이고 인덱싱 속도를 47% 개선한 구성기."
+            "engineering_focus": "PostgreSQL 데이터를 ES에 동기화하던 복잡한 배치+RabbitMQ 파이프라인을, Debezium과 ByLogicalTableRouter로 여러 테이블의 CDC 이벤트를 단일 토픽으로 라우팅하는 Kafka Connect 기반 파이프라인으로 대체해 장애 지점을 줄이고 인덱싱 속도를 47% 개선한 구성기.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "b4a0736a84633543",
@@ -1494,10 +1530,12 @@
             "url": "https://tech.kakao.com/posts/775",
             "similarity": 0.8795,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "10년 넘게 유지보수되지 않은 Perl 기반 MHA를 대체하기 위해 Raft 합의 알고리즘 기반 Orchestrator로 MySQL 고가용성 표준을 전환하고, 카카오 DBaaS 연동 솔루션 Protego를 자체 개발했으며 slave_net_timeout 값 조정으로 네트워크 장애 시 페일오버 시간을 5~10초로 단축."
+            "engineering_focus": "10년 넘게 유지보수되지 않은 Perl 기반 MHA를 대체하기 위해 Raft 합의 알고리즘 기반 Orchestrator로 MySQL 고가용성 표준을 전환하고, 카카오 DBaaS 연동 솔루션 Protego를 자체 개발했으며 slave_net_timeout 값 조정으로 네트워크 장애 시 페일오버 시간을 5~10초로 단축.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "2d6f4a0c9f5d6cac",
@@ -1505,21 +1543,21 @@
             "url": "https://tech.kakao.com/posts/777",
             "similarity": 0.8825,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "PostgreSQL to ES CDC 파이프라인 운영 중 Debezium이 변경 없는 테이블에서 LSN 피드백을 보내지 않아 WAL이 쌓여 Disk Full이 발생하는 문제를 heartbeat 설정과 커스텀 스냅샷 쿼리(SnapshotQuery SPI)로 해결하고, ES Sink Connector의 버전 충돌 원인을 디버그 로그 레벨 전환으로 추적한 트러블슈팅기."
+            "engineering_focus": "PostgreSQL to ES CDC 파이프라인 운영 중 Debezium이 변경 없는 테이블에서 LSN 피드백을 보내지 않아 WAL이 쌓여 Disk Full이 발생하는 문제를 heartbeat 설정과 커스텀 스냅샷 쿼리(SnapshotQuery SPI)로 해결하고, ES Sink Connector의 버전 충돌 원인을 디버그 로그 레벨 전환으로 추적한 트러블슈팅기.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "4ab16da1b155377c",
             "title": "바이브코딩의 시작: 데이터 분석과 웹 시각화",
             "url": "https://tech.kakao.com/posts/727",
             "similarity": 0.872,
-            "roles": [
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "스팸 텍스트 라벨링 평가셋을 분석하며 매번 오래 걸리던 시각화·보고서 작성을, Claude Code에 데이터와 원하는 그래프 스타일을 대화식으로 지시해 인터랙티브 대시보드를 즉시 생성하고 데이터 갱신 시 리포트를 자동 재생성하도록 만든 바이브코딩 사례."
+            "roles": [],
+            "engineering_focus": "스팸 텍스트 라벨링 평가셋을 분석하며 매번 오래 걸리던 시각화·보고서 작성을, Claude Code에 데이터와 원하는 그래프 스타일을 대화식으로 지시해 인터랙티브 대시보드를 즉시 생성하고 데이터 갱신 시 리포트를 자동 재생성하도록 만든 바이브코딩 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "72ee1caf988ab3b7",
@@ -1529,7 +1567,8 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "메소드 시그니처와 제어 흐름을 분석해 경계값·예외 케이스를 포함한 JUnit 테스트를 LLM이 자동 생성하고, 실패 로그를 재분석해 생성된 테스트를 스스로 수정하는 루프를 구축했으며, 코드 변경 감지부터 여러 품질 에이전트가 협업하는 에이전틱 워크플로로 Jira·카카오워크·카카오릴리즈와 연동한 자동화 파이프라인을 설계."
+            "engineering_focus": "메소드 시그니처와 제어 흐름을 분석해 경계값·예외 케이스를 포함한 JUnit 테스트를 LLM이 자동 생성하고, 실패 로그를 재분석해 생성된 테스트를 스스로 수정하는 루프를 구축했으며, 코드 변경 감지부터 여러 품질 에이전트가 협업하는 에이전틱 워크플로로 Jira·카카오워크·카카오릴리즈와 연동한 자동화 파이프라인을 설계.",
+            "title_only_roles": []
           },
           {
             "article_id": "8918c21fb0889b0f",
@@ -1537,10 +1576,12 @@
             "url": "https://tech.kakao.com/posts/736",
             "similarity": 0.8874,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "API 스펙 변경마다 반복되는 테스트 코드 유지보수 부담을 줄이기 위해, 자연어 프롬프트와 실제 요청·응답 예시를 LLM에 결합해 API 검증 코드를 자동 생성하고 스펙 변경 시 기존 테스트를 자동 패치하는 TestLAB AI의 동작 흐름을 설계."
+            "engineering_focus": "API 스펙 변경마다 반복되는 테스트 코드 유지보수 부담을 줄이기 위해, 자연어 프롬프트와 실제 요청·응답 예시를 LLM에 결합해 API 검증 코드를 자동 생성하고 스펙 변경 시 기존 테스트를 자동 패치하는 TestLAB AI의 동작 흐름을 설계.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "id": "kakao-05",
@@ -1643,6 +1684,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "CDC·HA·부하테스트로 다지는 백엔드 인프라 안정성",
+          "data-ai": "LLM 기반 테스트·QA 자동화와 지표 분석"
         }
       }
     ],
@@ -1701,10 +1746,7 @@
         ],
         "article_count": 21,
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "backend": 17,
@@ -1718,79 +1760,63 @@
             "title": "새로운 AI 인프라 사이클을 여는 메모리 혁신 2편",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/memory-innovation-powering-a-new-ai-infrastructure-cycle-ep2/",
             "similarity": 0.9152,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "엣지 AI에서 xPU-메모리 간 물리적 거리로 인한 대역폭·전력 한계를, xPU와 HBM을 수직 통합하고 하이브리드 구리 본딩으로 열저항을 낮춘 zHBM, 메모리 내부에서 연산을 처리해 데이터 이동을 줄이는 LPDDR-PIM, 여러 NAND 다이를 수직 통합한 zNAND-O로 각각 완화하는 방안을 다뤘다."
+            "roles": [],
+            "engineering_focus": "엣지 AI에서 xPU-메모리 간 물리적 거리로 인한 대역폭·전력 한계를, xPU와 HBM을 수직 통합하고 하이브리드 구리 본딩으로 열저항을 낮춘 zHBM, 메모리 내부에서 연산을 처리해 데이터 이동을 줄이는 LPDDR-PIM, 여러 NAND 다이를 수직 통합한 zNAND-O로 각각 완화하는 방안을 다뤘다.",
+            "title_only_roles": []
           },
           {
             "article_id": "e54911fcccfe7ca5",
             "title": "새로운 AI 인프라 사이클을 여는 메모리 혁신 1편",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/memory-innovation-powering-a-new-ai-infrastructure-cycle-ep1/",
             "similarity": 0.8907,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "엣지 AI 확산에 따라 제한된 전력·공간 환경에서 메모리의 용량·대역폭·에너지 효율을 동시에 높여야 하는 문제를 정의하고, 연산장치와 메모리 사이의 물리적 거리를 줄이는 새로운 메모리 아키텍처의 필요성을 제시했다."
+            "roles": [],
+            "engineering_focus": "엣지 AI 확산에 따라 제한된 전력·공간 환경에서 메모리의 용량·대역폭·에너지 효율을 동시에 높여야 하는 문제를 정의하고, 연산장치와 메모리 사이의 물리적 거리를 줄이는 새로운 메모리 아키텍처의 필요성을 제시했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "868673caf18d88cc",
             "title": "[FMS 2026 3D & NAND Innovation Award] V10 BV-NAND: 400단을 넘어 AI 스토리지의 한계를 확장하다",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/fms-2026-3d-nand-innovation-award-v10-bv-nand-pushing-the-boundaries-of-ai-storage-beyond-400-layers/",
             "similarity": 0.9012,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "400단 이상 초고적층 NAND 개발에서 발생하는 하판 회로 면적 초과, Word Line Capacitance 증가에 따른 전력·신뢰성 저하, Wafer Warpage 문제를, 회로 병합을 통한 풀 캡핑 설계와 Multi-Stack 정밀 제어를 통한 비선택 스택 전압 저감, 신공정·신막질 도입을 통한 웨이퍼 응력 저감으로 해결한 V10 BV-NAND 개발 과정을 다뤘다."
+            "roles": [],
+            "engineering_focus": "400단 이상 초고적층 NAND 개발에서 발생하는 하판 회로 면적 초과, Word Line Capacitance 증가에 따른 전력·신뢰성 저하, Wafer Warpage 문제를, 회로 병합을 통한 풀 캡핑 설계와 Multi-Stack 정밀 제어를 통한 비선택 스택 전압 저감, 신공정·신막질 도입을 통한 웨이퍼 응력 저감으로 해결한 V10 BV-NAND 개발 과정을 다뤘다.",
+            "title_only_roles": []
           },
           {
             "article_id": "06151cff82a998cf",
             "title": "AI 시대를 위한 통합 패키징 솔루션과 생태계 혁신",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/integrated-packaging-solutions-and-ecosystem-innovation-for-the-ai-era/",
             "similarity": 0.8968,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 시스템의 칩 간 데이터 이동 효율과 전력 문제를, 이종 집적(Heterogeneous Integration)과 실리콘 포토닉스 기반 광 인터커넥트, 전기신호를 광신호로 변환하는 CPO(Co-Packaged Optics) 기술을 패키징과 연계해 해결하는 Advanced Packaging 솔루션을 소개했다."
+            "roles": [],
+            "engineering_focus": "AI 시스템의 칩 간 데이터 이동 효율과 전력 문제를, 이종 집적(Heterogeneous Integration)과 실리콘 포토닉스 기반 광 인터커넥트, 전기신호를 광신호로 변환하는 CPO(Co-Packaged Optics) 기술을 패키징과 연계해 해결하는 Advanced Packaging 솔루션을 소개했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "6f282a0b0c10863d",
             "title": "FMS 2026에서 제시한 3D Memory Architecture 기반 차세대 AI 인프라 비전",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-presents-its-vision-for-next-generation-ai-infrastructure-with-3d-memory-architecture-at-fms-2026/",
             "similarity": 0.931,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "AI 인프라에서 메모리 대역폭·용량과 전력·발열이 시스템 성능의 병목이 되는 문제를, 로직·메모리·스토리지를 수직으로 연결·적층하는 3D 아키텍처(zHBM, zNAND-O, V10 BV-NAND)로 해결하려는 접근을 제시했다."
+            "roles": [],
+            "engineering_focus": "AI 인프라에서 메모리 대역폭·용량과 전력·발열이 시스템 성능의 병목이 되는 문제를, 로직·메모리·스토리지를 수직으로 연결·적층하는 3D 아키텍처(zHBM, zNAND-O, V10 BV-NAND)로 해결하려는 접근을 제시했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "8225eb1c38e6cfab",
             "title": "AI 시대 메모리의 진화, 더 빠르게·더 촘촘하게… 삼성전자, FMS 2026에서 차세대 3D 메모리 비전 공개",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/the-evolution-of-ai-era-memory-faster-denser-computing/",
             "similarity": 0.9206,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "메모리와 프로세서 간 데이터 이동 거리 및 온디바이스 저장 용량·전력 제약 문제를, 프로세서 상단에 직접 적층하고 하이브리드 구리 본딩·멀티 웨이퍼 본딩을 적용한 zHBM, TSV 기반으로 V낸드를 수직 적층한 zNAND-O, 웨이퍼 본딩 기반 400단 이상 적층으로 집적도를 58% 높인 V10 BV-NAND라는 세 가지 3D 구조로 해결했다."
+            "roles": [],
+            "engineering_focus": "메모리와 프로세서 간 데이터 이동 거리 및 온디바이스 저장 용량·전력 제약 문제를, 프로세서 상단에 직접 적층하고 하이브리드 구리 본딩·멀티 웨이퍼 본딩을 적용한 zHBM, TSV 기반으로 V낸드를 수직 적층한 zNAND-O, 웨이퍼 본딩 기반 400단 이상 적층으로 집적도를 58% 높인 V10 BV-NAND라는 세 가지 3D 구조로 해결했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "b69e6a57c5e8f5b7",
             "title": "차세대 Edge AI를 구동하다: 시장 성장에서 확장 가능한 실리콘 혁신까지",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/powering-the-next-wave-of-edge-ai-from-market-momentum-to-scalable-silicon-innovation/",
             "similarity": 0.8834,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "엣지 AI 추론 가속기의 성능·전력 효율과 양산 신뢰성을 동시에 확보하는 문제를, FinFET 공정 기반 파운드리 제조와 설계 서비스·첨단 패키징을 아우르는 원스톱 협업 체계로 지원한 Axelera AI Europa™ 플랫폼 사례를 다뤘다."
+            "roles": [],
+            "engineering_focus": "엣지 AI 추론 가속기의 성능·전력 효율과 양산 신뢰성을 동시에 확보하는 문제를, FinFET 공정 기반 파운드리 제조와 설계 서비스·첨단 패키징을 아우르는 원스톱 협업 체계로 지원한 Axelera AI Europa™ 플랫폼 사례를 다뤘다.",
+            "title_only_roles": []
           },
           {
             "article_id": "64e83341d726e313",
@@ -1798,21 +1824,19 @@
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/breaking-ai-memory-limits-with-cxl-memory-pooling/",
             "similarity": 0.9088,
             "roles": [
-              "backend",
               "data-ai"
             ],
-            "engineering_focus": "LLM 추론에서 컨텍스트 길이 증가로 KV 캐시가 GPU·DRAM 용량을 초과하는 문제를, CXL 스위치 기반 CMM-D 메모리 풀(1TB)과 vLLM·LMCache 스택으로 오프로딩해 8-GPU 환경에서도 DRAM 대비 약 92% 성능을 유지하면서 메모리 확장성을 확보한 평가 사례."
+            "engineering_focus": "LLM 추론에서 컨텍스트 길이 증가로 KV 캐시가 GPU·DRAM 용량을 초과하는 문제를, CXL 스위치 기반 CMM-D 메모리 풀(1TB)과 vLLM·LMCache 스택으로 오프로딩해 8-GPU 환경에서도 DRAM 대비 약 92% 성능을 유지하면서 메모리 확장성을 확보한 평가 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "c661c6bc519d40c1",
             "title": "삼성전자, COMPUTEX 2026에서 AI 시대 반도체 경쟁력의 새로운 기준을 제시하다.",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-showcases-next-generation-ai-semiconductor-innovations-at-computex-2026/",
             "similarity": 0.8783,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "차세대 HBM(HBM4E)의 D2D PHY 발열 문제를 해결하기 위해 Base Die 내 별도 열 전달 경로를 추가하는 HPB(Heat Path Block) 구조를 개발해, 핀당 최대 14Gbps 속도에서도 열 저항을 낮추고 동작 안정성을 확보한 COMPUTEX 2026 공개 사례."
+            "roles": [],
+            "engineering_focus": "차세대 HBM(HBM4E)의 D2D PHY 발열 문제를 해결하기 위해 Base Die 내 별도 열 전달 경로를 추가하는 HPB(Heat Path Block) 구조를 개발해, 핀당 최대 14Gbps 속도에서도 열 저항을 낮추고 동작 안정성을 확보한 COMPUTEX 2026 공개 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "b6327e7a3aaeeff5",
@@ -1820,126 +1844,107 @@
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/from-gaa-to-3d-stacked-fet-expanding-the-transistor-into-the-third-dimension/",
             "similarity": 0.8882,
             "roles": [],
-            "engineering_focus": "로직 반도체 미세화의 한계를 넘어서기 위해 n형·p형 트랜지스터를 수직으로 적층하는 3D Stacked FET를 세 겹의 나노시트 채널과 중간 절연층(MDI) 구조로 구현하고, 42nm 게이트 간격에서 전류 제어 특성과 소자 간 균일성까지 검증해 VLSI Symposium Best Paper로 선정된 연구."
+            "engineering_focus": "로직 반도체 미세화의 한계를 넘어서기 위해 n형·p형 트랜지스터를 수직으로 적층하는 3D Stacked FET를 세 겹의 나노시트 채널과 중간 절연층(MDI) 구조로 구현하고, 42nm 게이트 간격에서 전류 제어 특성과 소자 간 균일성까지 검증해 VLSI Symposium Best Paper로 선정된 연구.",
+            "title_only_roles": []
           },
           {
             "article_id": "35cf0c971952d68a",
-            "title": "AI 시대 반도체 혁신의 연결고리, ‘The Nexus for Silicon Intelligence’",
+            "title": "AI 시대 반도체 혁신의 연결고리, 'The Nexus for Silicon Intelligence'",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/the-nexus-for-silicon-intelligence-connecting-semiconductor-innovation-in-the-ai-era/",
             "similarity": 0.9012,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "AI 반도체 설계에서 PPA(전력·성능·면적) 한계를 극복하기 위해 DTCO 기반 Standard Cell·Block P&R 통합 최적화와 EDA 파트너 협업을 통한 지능형 설계 플로우(Intelligent Design Flow), 첨단 패키징·이종 집적을 지원하는 Multi-Die Design Flow를 적용한 사례를 다뤘다."
+            "roles": [],
+            "engineering_focus": "AI 반도체 설계에서 PPA(전력·성능·면적) 한계를 극복하기 위해 DTCO 기반 Standard Cell·Block P&R 통합 최적화와 EDA 파트너 협업을 통한 지능형 설계 플로우(Intelligent Design Flow), 첨단 패키징·이종 집적을 지원하는 Multi-Die Design Flow를 적용한 사례를 다뤘다.",
+            "title_only_roles": []
           },
           {
             "article_id": "0d12743b4829483b",
             "title": "첨단 패키징과 시스템 레벨 반도체 혁신으로의 전환",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/advanced-packaging-and-the-shift-to-system-level-semiconductor-innovation/",
             "similarity": 0.894,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "모놀리식 스케일링의 한계를 넘어 AI·HPC 시스템 성능을 끌어올리기 위해, TSV·BEOL 인터커넥트로 로직과 HBM을 수평 통합하는 2.xD Cube와 하이브리드 구리 본딩(HCB) 기반 수직 적층 3D IC Cube 등 첨단 패키징을 로직·메모리·패키징 통합 개발 프레임워크로 시스템 레벨 공동 최적화한 삼성 Foundry의 접근."
+            "roles": [],
+            "engineering_focus": "모놀리식 스케일링의 한계를 넘어 AI·HPC 시스템 성능을 끌어올리기 위해, TSV·BEOL 인터커넥트로 로직과 HBM을 수평 통합하는 2.xD Cube와 하이브리드 구리 본딩(HCB) 기반 수직 적층 3D IC Cube 등 첨단 패키징을 로직·메모리·패키징 통합 개발 프레임워크로 시스템 레벨 공동 최적화한 삼성 Foundry의 접근.",
+            "title_only_roles": []
           },
           {
             "article_id": "21b77cee9eacce44",
             "title": "SSD 가상화 기술이 바꾸는 차세대 시스템 아키텍처",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/a-peek-into-ssd-virtualization/",
             "similarity": 0.8687,
-            "roles": [
-              "backend",
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "멀티 테넌트 환경에서 소프트웨어 기반 SSD 가상화의 오버헤드와 격리 한계를 극복하기 위해, SR-IOV로 물리 SSD를 다수의 가상 디바이스로 분할하고 데이터 배치 최적화·가상화된 상태 정보 제공·LBA 할당 추적 기능을 SSD·인터페이스 표준 차원에서 구현한 하드웨어 가상화 기술 소개."
+            "roles": [],
+            "engineering_focus": "멀티 테넌트 환경에서 소프트웨어 기반 SSD 가상화의 오버헤드와 격리 한계를 극복하기 위해, SR-IOV로 물리 SSD를 다수의 가상 디바이스로 분할하고 데이터 배치 최적화·가상화된 상태 정보 제공·LBA 할당 추적 기능을 SSD·인터페이스 표준 차원에서 구현한 하드웨어 가상화 기술 소개.",
+            "title_only_roles": []
           },
           {
             "article_id": "d4b378e5829f0cff",
             "title": "Samsung Foundry 4nm FinFET: 성숙도 위에 확장성을 더하다",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-foundry-4nm-finfet-scaling-built-on-maturity/",
             "similarity": 0.8792,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "4nm FinFET 공정에서 성능과 양산 안정성을 동시에 확보하기 위해 다양한 임계전압(Vth) 옵션으로 설계 유연성을 넓히고 배선 stack 추가로 RC 지연을 약 26% 개선했으며, HBM Base Die 영역에서는 DTCO(설계-공정 공동 최적화)로 전력·배선·신호 무결성 트레이드오프를 구조적으로 풀어낸 공정 개발기."
+            "roles": [],
+            "engineering_focus": "4nm FinFET 공정에서 성능과 양산 안정성을 동시에 확보하기 위해 다양한 임계전압(Vth) 옵션으로 설계 유연성을 넓히고 배선 stack 추가로 RC 지연을 약 26% 개선했으며, HBM Base Die 영역에서는 DTCO(설계-공정 공동 최적화)로 전력·배선·신호 무결성 트레이드오프를 구조적으로 풀어낸 공정 개발기.",
+            "title_only_roles": []
           },
           {
             "article_id": "43b504f932315db3",
             "title": "삼성 CMM-D를 통한 차세대 IMDB 인프라의 메모리 병목 해소",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/breaking-the-memory-wall-with-samsung-cmm-d-for-next-generation-imdb-infrastructure/",
             "similarity": 0.8926,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "SAP HANA 같은 인메모리 데이터베이스에서 메모리 확장 수단으로서 CXL 기반 CMM-D의 적합성을 검증하기 위해, 메인 스토리지·HEX heap Memory를 RDIMM과 CMM-D에 각각 배치해 TPC-C·TPC-DS 워크로드로 비교하고 Outstanding 요청 수 분석으로 성능 차이의 원인을 규명한 연구."
+            "roles": [],
+            "engineering_focus": "SAP HANA 같은 인메모리 데이터베이스에서 메모리 확장 수단으로서 CXL 기반 CMM-D의 적합성을 검증하기 위해, 메인 스토리지·HEX heap Memory를 RDIMM과 CMM-D에 각각 배치해 TPC-C·TPC-DS 워크로드로 비교하고 Outstanding 요청 수 분석으로 성능 차이의 원인을 규명한 연구.",
+            "title_only_roles": []
           },
           {
             "article_id": "5e45e20dc43cf2cb",
             "title": "AI 추론 확장을 위한 KV 캐시 오프로딩: 차세대 AI 시스템 아키텍처와 스토리지의 역할",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/scaling-ai-inference-with-kv-cache-offloading-why-storage-is-becoming-a-key-enabler-for-next-generation-ai-systems/",
             "similarity": 0.9066,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "LLM 추론에서 KV 캐시가 GPU·시스템 메모리 용량을 초과하는 병목을 해소하기 위해 SSD를 새로운 메모리 계층으로 활용하는 KV 캐시 오프로딩 구조(PM1753 기반)를 설계하고, 대용량 블록 단위의 읽기 중심 워크로드 특성을 시스템 레벨로 평가·검증한 사례."
+            "roles": [],
+            "engineering_focus": "LLM 추론에서 KV 캐시가 GPU·시스템 메모리 용량을 초과하는 병목을 해소하기 위해 SSD를 새로운 메모리 계층으로 활용하는 KV 캐시 오프로딩 구조(PM1753 기반)를 설계하고, 대용량 블록 단위의 읽기 중심 워크로드 특성을 시스템 레벨로 평가·검증한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "51a2186f4ca57aaf",
             "title": "모바일 애플리케이션 프로세서의 열 효율 개선을 위한 신규 패키지 아키텍처 도입",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/introducing-a-new-package-architecture-for-improved-thermal-efficiency-in-mobile-application-processors/",
             "similarity": 0.8823,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "기존 PoP 패키지에서 AP 다이 위 DRAM이 열 전달 경로를 가로막던 구조적 한계를, DRAM을 발열 영역과 겹치지 않게 재배치하고 발열원 바로 위에 구리 소재 열전달 블록 HPB를 FoWLP에 최초 적용해 해소한 모바일 AP 패키지 설계."
+            "roles": [],
+            "engineering_focus": "기존 PoP 패키지에서 AP 다이 위 DRAM이 열 전달 경로를 가로막던 구조적 한계를, DRAM을 발열 영역과 겹치지 않게 재배치하고 발열원 바로 위에 구리 소재 열전달 블록 HPB를 FoWLP에 최초 적용해 해소한 모바일 AP 패키지 설계.",
+            "title_only_roles": []
           },
           {
             "article_id": "904c4b7be8ee24e9",
             "title": "고용량 메모리를 활용한 AI 기반 부정거래 탐지 인프라 비용 절감",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/significant-infrastructure-cost-savings-for-ai-fraud-detection-using-high-density-memory/",
             "similarity": 0.8909,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "실시간 부정거래 탐지에 필요한 인메모리 데이터베이스의 DRAM 용량·비용 한계를, CXL 기반 메모리 확장과 AI 오케스트레이션 소프트웨어 Cognos로 보완해 SLA의 지연시간·처리량 목표를 유지하면서 TCO를 4배 개선한 CXL 메모리 솔루션 적용 사례."
+            "roles": [],
+            "engineering_focus": "실시간 부정거래 탐지에 필요한 인메모리 데이터베이스의 DRAM 용량·비용 한계를, CXL 기반 메모리 확장과 AI 오케스트레이션 소프트웨어 Cognos로 보완해 SLA의 지연시간·처리량 목표를 유지하면서 TCO를 4배 개선한 CXL 메모리 솔루션 적용 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "2187c31fa1ed5d48",
             "title": "[CES 2026 혁신상 수상작] Detachable AutoSSD: 업계 최초의 탈부착 가능한 최고 성능의 차량용 SSD",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2026-honoree-interview-detachable-autossd/",
             "similarity": 0.8602,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "임베디드 스토리지의 발열·용량 한계를 해결하기 위해 컨트롤러와 낸드를 분리한 모듈식 E1.A 폼팩터의 차량용 SSD(Detachable AutoSSD)를 설계하고, SED 암호화와 SPDM 기반 플랫폼-SSD 간 인증으로 물리적 분리 구조의 보안 취약점을 보완한 개발기."
+            "roles": [],
+            "engineering_focus": "임베디드 스토리지의 발열·용량 한계를 해결하기 위해 컨트롤러와 낸드를 분리한 모듈식 E1.A 폼팩터의 차량용 SSD(Detachable AutoSSD)를 설계하고, SED 암호화와 SPDM 기반 플랫폼-SSD 간 인증으로 물리적 분리 구조의 보안 취약점을 보완한 개발기.",
+            "title_only_roles": []
           },
           {
             "article_id": "261f28c64c87bccc",
             "title": "Samsung GDDR7: 개인 창작부터 기업 인텔리전스로, 가능성을 확장하다",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-gddr7-bridging-the-gap-between-consumer-creativity-and-enterprise-intelligence/",
             "similarity": 0.8644,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "차세대 그래픽 DRAM(GDDR7) 개발에서 3-level 신호 방식(PAM3)을 업계 최초로 적용해 대역폭을 확대하고, 이전 세대 대비 성능 30%·전력효율 20%·열저항 70% 개선을 동시에 달성했으며, 패키지 신소재와 전력 제어 회로로 24Gb 데이터센터향 모델까지 확장한 개발기."
+            "roles": [],
+            "engineering_focus": "차세대 그래픽 DRAM(GDDR7) 개발에서 3-level 신호 방식(PAM3)을 업계 최초로 적용해 대역폭을 확대하고, 이전 세대 대비 성능 30%·전력효율 20%·열저항 70% 개선을 동시에 달성했으며, 패키지 신소재와 전력 제어 회로로 24Gb 데이터센터향 모델까지 확장한 개발기.",
+            "title_only_roles": []
           },
           {
             "article_id": "67897bcb5c2d5564",
             "title": "[CES 2026 혁신상 수상작] S3SSE2A: 양자 보안의 미래를 여는 하드웨어 PQC",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2026-honoree-interview-s3sse2a/",
             "similarity": 0.8644,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "양자컴퓨팅 시대에 대비해 기존 RSA·ECC와 병행 지원하는 하이브리드 구조의 하드웨어 기반 PQC 보안칩(S3SSE2A)을 개발하며, 아직 확정되지 않은 국제 표준 후보군을 직접 검증하고 알고리즘 교체가 가능하도록 칩 아키텍처를 모듈화해 표준 변경 리스크에 대응한 사례."
+            "roles": [],
+            "engineering_focus": "양자컴퓨팅 시대에 대비해 기존 RSA·ECC와 병행 지원하는 하이브리드 구조의 하드웨어 기반 PQC 보안칩(S3SSE2A)을 개발하며, 아직 확정되지 않은 국제 표준 후보군을 직접 검증하고 알고리즘 교체가 가능하도록 칩 아키텍처를 모듈화해 표준 변경 리스크에 대응한 사례.",
+            "title_only_roles": []
           }
         ],
         "id": "samsung-semiconductor-01",
@@ -2044,6 +2049,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "data-ai": "LLM 추론 KV 캐시 메모리 오프로딩과 확장"
         }
       },
       {
@@ -2075,31 +2083,27 @@
             "title": "GTC 2026에서 만난 삼성전자 AI 반도체의 미래",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/architecting-the-ai-era-samsung-electronics-and-nvidia-define-the-future-at-gtc-2026/",
             "similarity": 0.888,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "GTC 2026에서 HBM4 양산 이후 차세대 HBM4E 실물을 최초 공개하고 엔비디아 Vera Rubin 플랫폼을 겨냥한 메모리·스토리지(SOCAMM2, PM1763) 토털 솔루션과 CMX(Context Memory eXtension) 기술 협력을 소개한 행사 참가기."
+            "roles": [],
+            "engineering_focus": "GTC 2026에서 HBM4 양산 이후 차세대 HBM4E 실물을 최초 공개하고 엔비디아 Vera Rubin 플랫폼을 겨냥한 메모리·스토리지(SOCAMM2, PM1763) 토털 솔루션과 CMX(Context Memory eXtension) 기술 협력을 소개한 행사 참가기.",
+            "title_only_roles": []
           },
           {
             "article_id": "1d2032e1131aa7be",
             "title": "삼성전자, OCP Global Summit 2025: AI 시대를 위한 다양한 개방형 협업을 강조하다.",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-electronics-highlights-open-collaboration-for-the-ai-era-at-ocp-global-summit-2025/",
             "similarity": 0.9223,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "OCP Global Summit 2025에서 HBM4·SOCAMM2·CMM-D 등 AI 데이터센터향 메모리·스토리지 포트폴리오와 Virtual SSD Migration·AiSIO·FDP 데모, CXL 기반 메모리 풀링 실증 사례를 소개한 참가기."
+            "roles": [],
+            "engineering_focus": "OCP Global Summit 2025에서 HBM4·SOCAMM2·CMM-D 등 AI 데이터센터향 메모리·스토리지 포트폴리오와 Virtual SSD Migration·AiSIO·FDP 데모, CXL 기반 메모리 풀링 실증 사례를 소개한 참가기.",
+            "title_only_roles": []
           },
           {
             "article_id": "42b83bc894ca5147",
-            "title": "AI가 가져올 반도체 산업의 미래는? ‘삼성 AI 포럼 2025’에서 살펴보다",
+            "title": "AI가 가져올 반도체 산업의 미래는? '삼성 AI 포럼 2025'에서 살펴보다",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/future-of-semiconductor-industry-with-ai-samsung-ai-forum-2025/",
             "similarity": 0.8972,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "삼성 AI 포럼 2025에서 학계·업계 전문가들이 반도체 설계·제조에 AI를 통합하는 AI-EDA, 에이전틱 AI 기반 제조 이상탐지, AI 파운데이션 모델 등 반도체 특화 AI 연구 성과와 과제를 공유한 컨퍼런스 참관기."
+            "roles": [],
+            "engineering_focus": "삼성 AI 포럼 2025에서 학계·업계 전문가들이 반도체 설계·제조에 AI를 통합하는 AI-EDA, 에이전틱 AI 기반 제조 이상탐지, AI 파운데이션 모델 등 반도체 특화 AI 연구 성과와 과제를 공유한 컨퍼런스 참관기.",
+            "title_only_roles": []
           }
         ],
         "id": "samsung-semiconductor-02",
@@ -2197,10 +2201,7 @@
         ],
         "article_count": 12,
         "roles": [
-          "backend",
-          "data-ai",
-          "frontend",
-          "mobile"
+          "data-ai"
         ],
         "role_counts": {
           "frontend": 2,
@@ -2215,66 +2216,55 @@
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/enss-the-next-frontier-in-mobile-ai-graphics/",
             "similarity": 0.8857,
             "roles": [
-              "frontend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "모바일 GPU에서 전력·발열 제약 속에 고화질과 고프레임을 동시에 구현하기 위해, 커널 예측 기반 AI 업스케일링(NSS)과 셰이딩 변화 예측 기반 AI 프레임 생성(NFG)을 결합하고, GPU 텍스처를 AI 추론 입력 버퍼로 직접 활용하는 벌칸 기반 프레임워크로 메모리 복사 오버헤드를 제거한 ENSS™ 기술을 다뤘다."
+            "engineering_focus": "모바일 GPU에서 전력·발열 제약 속에 고화질과 고프레임을 동시에 구현하기 위해, 커널 예측 기반 AI 업스케일링(NSS)과 셰이딩 변화 예측 기반 AI 프레임 생성(NFG)을 결합하고, GPU 텍스처를 AI 추론 입력 버퍼로 직접 활용하는 벌칸 기반 프레임워크로 메모리 복사 오버헤드를 제거한 ENSS™ 기술을 다뤘다.",
+            "title_only_roles": []
           },
           {
             "article_id": "69aa96aa212f7e9c",
             "title": "진정한 2억 화소 경험은 무엇으로 완성되는가",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/what-defines-a-true-200-megapixel-experience/",
             "similarity": 0.8925,
-            "roles": [
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "초고화소 이미지센서에서 픽셀 크기 축소에 따른 저조도 감도 저하 문제를, 촬영 환경별로 픽셀 구조를 전환하는 리모자이크·픽셀 비닝(테트라² 픽셀, 최대 16개 픽셀 결합)과 크롭 없이 초고해상도 데이터를 활용하는 인센서 줌(4배 줌까지 1250만 화소 유지) 기술로 해결했다."
+            "roles": [],
+            "engineering_focus": "초고화소 이미지센서에서 픽셀 크기 축소에 따른 저조도 감도 저하 문제를, 촬영 환경별로 픽셀 구조를 전환하는 리모자이크·픽셀 비닝(테트라² 픽셀, 최대 16개 픽셀 결합)과 크롭 없이 초고해상도 데이터를 활용하는 인센서 줌(4배 줌까지 1250만 화소 유지) 기술로 해결했다.",
+            "title_only_roles": []
           },
           {
             "article_id": "dbdd4145025ed16b",
             "title": "엑시노스 2600 VPS가 이끄는 AI 기반 모바일 카메라 혁신",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/inside-the-intelligent-mobile-camera-powered-by-exynos-2600-vps/",
             "similarity": 0.9047,
-            "roles": [
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "모바일 카메라를 단일 이미지 처리에서 연속 영상 시퀀스 기반의 지능형 컴퓨터 비전 시스템으로 전환하기 위해 엑시노스 2600에 카메라 전용 AI 서브시스템 VPS를 개발하고, 실시간 관심영역 추출(CAX)과 얼굴 랜드마크 검출을 저전력으로 구현해 카메라 솔루션 전반에서 50% 이상 전력 효율을 개선한 사례."
+            "roles": [],
+            "engineering_focus": "모바일 카메라를 단일 이미지 처리에서 연속 영상 시퀀스 기반의 지능형 컴퓨터 비전 시스템으로 전환하기 위해 엑시노스 2600에 카메라 전용 AI 서브시스템 VPS를 개발하고, 실시간 관심영역 추출(CAX)과 얼굴 랜드마크 검출을 저전력으로 구현해 카메라 솔루션 전반에서 50% 이상 전력 효율을 개선한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "568b71fdc07635f2",
             "title": "온디바이스 AI 진화를 위한 Arm SME2 기반의 CPU 성능 향상",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/expanding-cpu-capabilities-for-on-device-ai-with-arm-sme2/",
             "similarity": 0.9146,
-            "roles": [
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "모바일 CPU에서 대규모 행렬 연산을 효율적으로 처리하기 위해 Arm SME2 확장 명령어를 도입하고, 여러 CPU 코어가 공유하는 별도 SME2 유닛(VPU·Matmul·Memsys)으로 실리콘 면적 증가를 최소화하면서 오브젝트 디텍션 등 AI 워크로드 성능을 최대 70% 향상시킨 엑시노스 2600 아키텍처."
+            "roles": [],
+            "engineering_focus": "모바일 CPU에서 대규모 행렬 연산을 효율적으로 처리하기 위해 Arm SME2 확장 명령어를 도입하고, 여러 CPU 코어가 공유하는 별도 SME2 유닛(VPU·Matmul·Memsys)으로 실리콘 면적 증가를 최소화하면서 오브젝트 디텍션 등 AI 워크로드 성능을 최대 70% 향상시킨 엑시노스 2600 아키텍처.",
+            "title_only_roles": []
           },
           {
             "article_id": "5a017e379ee80b6e",
             "title": "삼성 PM9E1: 개인용 AI 슈퍼컴퓨팅을 위한 고성능 PC 스토리지",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-pm9e1-inside-the-leading-ai-optimized-pcie-gen5-ssd/",
             "similarity": 0.8783,
-            "roles": [
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "온디바이스 AI 연산이 데스크톱 환경으로 확장되며 요구되는 고성능·저전력 스토리지를 위해, 8세대 V낸드와 자체 5나노 컨트롤러 Presto를 초소형 M.2 22x42 폼팩터에 탑재하고 SPDM 기반 펌웨어 무결성 검증으로 보안까지 확보한 PC SSD(PM9E1) 개발기."
+            "roles": [],
+            "engineering_focus": "온디바이스 AI 연산이 데스크톱 환경으로 확장되며 요구되는 고성능·저전력 스토리지를 위해, 8세대 V낸드와 자체 5나노 컨트롤러 Presto를 초소형 M.2 22x42 폼팩터에 탑재하고 SPDM 기반 펌웨어 무결성 검증으로 보안까지 확보한 PC SSD(PM9E1) 개발기.",
+            "title_only_roles": []
           },
           {
             "article_id": "9ce1f8f0ef6d381e",
             "title": "차세대 AI 인프라를 위한 삼성 SOCAMM2, 새로운 LPDDR 기반 서버 메모리 모듈",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/introducing-samsungs-socamm2-new-lpddr-memory-module-empowering-next-generation-ai-infrastructure/",
             "similarity": 0.8835,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "생성형 AI 추론 워크로드 증가에 대응해 LPDDR을 서버용 모듈 폼팩터로 구현한 SOCAMM2를 개발해, 기존 RDIMM 대비 2배 이상의 대역폭과 55% 낮은 전력 소비를 제공하면서 보드 재설계 없이 메모리 교체가 가능한 분리형 구조로 데이터센터 유지보수성을 높인 사례."
+            "roles": [],
+            "engineering_focus": "생성형 AI 추론 워크로드 증가에 대응해 LPDDR을 서버용 모듈 폼팩터로 구현한 SOCAMM2를 개발해, 기존 RDIMM 대비 2배 이상의 대역폭과 55% 낮은 전력 소비를 제공하면서 보드 재설계 없이 메모리 교체가 가능한 분리형 구조로 데이터센터 유지보수성을 높인 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "5eaeb3f65b85c770",
@@ -2282,57 +2272,48 @@
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/unpacking-samsungs-comprehensive-on-device-ai-sdk-toolchain-strategy/",
             "similarity": 0.8802,
             "roles": [
-              "backend",
-              "mobile",
               "data-ai"
             ],
-            "engineering_focus": "클라우드에서 학습된 대형 AI 모델을 Exynos NPU에서 구동 가능한 형태로 변환하기 위해, PyTorch·ONNX·TFLite 등 다양한 모델 포맷을 내부 IR로 통합하는 온디바이스 AI SDK(Exynos AI Studio)를 설계하고 SNR 기반 시뮬레이터와 NPU 에뮬레이터로 그래프 최적화·양자화 단계별 정확도 손실을 검증한 툴체인 개발기."
+            "engineering_focus": "클라우드에서 학습된 대형 AI 모델을 Exynos NPU에서 구동 가능한 형태로 변환하기 위해, PyTorch·ONNX·TFLite 등 다양한 모델 포맷을 내부 IR로 통합하는 온디바이스 AI SDK(Exynos AI Studio)를 설계하고 SNR 기반 시뮬레이터와 NPU 에뮬레이터로 그래프 최적화·양자화 단계별 정확도 손실을 검증한 툴체인 개발기.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "364c066b6220617c",
             "title": "[CES 2026 혁신상 수상작] PM9E1 M.2 22x42: 초소형·고성능의 AI 최적화 PCIe Gen5 NVMe SSD",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2026-honoree-interview-pm9e1-2242/",
             "similarity": 0.8733,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "초소형 M.2 22x42 폼팩터에서 4TB 고용량 PCIe Gen5 SSD(PM9E1)를 구현하기 위해 드라이브 양면에 낸드·DRAM을 배치하는 양면 설계와, 모사 샘플 기반 열 분포 예측을 통한 방열 구조 최적화를 적용한 개발기."
+            "roles": [],
+            "engineering_focus": "초소형 M.2 22x42 폼팩터에서 4TB 고용량 PCIe Gen5 SSD(PM9E1)를 구현하기 위해 드라이브 양면에 낸드·DRAM을 배치하는 양면 설계와, 모사 샘플 기반 열 분포 예측을 통한 방열 구조 최적화를 적용한 개발기.",
+            "title_only_roles": []
           },
           {
             "article_id": "520d6727ecfe8797",
             "title": "[CES 2026 혁신상 수상작] 아이소셀 HP5: 더 많은 빛을 담은 0.5㎛픽셀 이미지 센서",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2026-honoree-interview-isocell-hp5/",
             "similarity": 0.893,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "0.5㎛ 초미세 픽셀에서 2억 화소를 구현하며 발생하는 감도 저하를 DCC(DTI Center Cut) 구조와 High-S DTI, HRI 렌즈로 보완하고, 13비트 색심도와 1:8 변환 CG 구조로 다이내믹 레인지를 확보하면서도 저전력 HDR을 구현한 이미지센서(아이소셀 HP5) 개발기."
+            "roles": [],
+            "engineering_focus": "0.5㎛ 초미세 픽셀에서 2억 화소를 구현하며 발생하는 감도 저하를 DCC(DTI Center Cut) 구조와 High-S DTI, HRI 렌즈로 보완하고, 13비트 색심도와 1:8 변환 CG 구조로 다이내믹 레인지를 확보하면서도 저전력 HDR을 구현한 이미지센서(아이소셀 HP5) 개발기.",
+            "title_only_roles": []
           },
           {
             "article_id": "42ab6c7cf288fb14",
             "title": "[CES 2026 혁신상 수상작] LPDDR6: 고성능 온디바이스 AI에 최적화된 세계 최초의 차세대 저전력 DRAM",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2026-honoree-interview-lpddr6/",
             "similarity": 0.8683,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "온디바이스 AI 시대의 저전력 요구에 대응해, 전압 특성별로 공급 전압을 완전히 분리 설계하고 강화된 DVFS와 Dynamic Efficiency mode를 탑재한 차세대 모바일 DRAM(LPDDR6)을 세계 최초로 개발해 JEDEC 표준화를 주도한 사례."
+            "roles": [],
+            "engineering_focus": "온디바이스 AI 시대의 저전력 요구에 대응해, 전압 특성별로 공급 전압을 완전히 분리 설계하고 강화된 DVFS와 Dynamic Efficiency mode를 탑재한 차세대 모바일 DRAM(LPDDR6)을 세계 최초로 개발해 JEDEC 표준화를 주도한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "51ab653f080fe70a",
             "title": "삼성의 5G CPE 기술, 글로벌 커넥티비티 확산에 기여하다",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/how-samsungs-5g-cpe-technology-is-helping-expand-global-connectivity/",
             "similarity": 0.8696,
-            "roles": [
-              "backend",
-              "mobile",
-              "data-ai"
-            ],
-            "engineering_focus": "유선 인프라가 부족한 지역에 초고속 인터넷을 제공하기 위한 5G CPE 장치에, 고출력 송신·다중 CC·MIMO·빔포밍 기반 모뎀 기술과 AI 기반 신호 경로 최적화를 결합해 안정적인 대역폭과 지연시간을 확보한 기술 소개."
+            "roles": [],
+            "engineering_focus": "유선 인프라가 부족한 지역에 초고속 인터넷을 제공하기 위한 5G CPE 장치에, 고출력 송신·다중 CC·MIMO·빔포밍 기반 모뎀 기술과 AI 기반 신호 경로 최적화를 결합해 안정적인 대역폭과 지연시간을 확보한 기술 소개.",
+            "title_only_roles": []
           },
           {
             "article_id": "fab024e0acf0dad0",
@@ -2340,7 +2321,8 @@
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/inside-isocell-hp5-exploring-05-pixel-technology/",
             "similarity": 0.9006,
             "roles": [],
-            "engineering_focus": "0.5㎛ 초미세 픽셀에서 2억 화소를 구현하며 발생하는 감도 저하와 노이즈 문제를, FDTI·D-VTG로 전하 용량을 확장하고 DCC 구조로 컨버전 게인을 10~20% 높여 저조도 노이즈를 개선했으며, End-to-End AI 리모자이크로 2초 이내 처리 속도를 달성한 아이소셀 HP5 기술 딥다이브."
+            "engineering_focus": "0.5㎛ 초미세 픽셀에서 2억 화소를 구현하며 발생하는 감도 저하와 노이즈 문제를, FDTI·D-VTG로 전하 용량을 확장하고 DCC 구조로 컨버전 게인을 10~20% 높여 저조도 노이즈를 개선했으며, End-to-End AI 리모자이크로 2초 이내 처리 속도를 달성한 아이소셀 HP5 기술 딥다이브.",
+            "title_only_roles": []
           }
         ],
         "id": "samsung-semiconductor-03",
@@ -2419,6 +2401,9 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "data-ai": "온디바이스 AI 모델 변환·추론 최적화"
         }
       }
     ],
@@ -2465,7 +2450,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "세션이 끝나면 사라지는 LLM 기억을 업무 데이터 외부 반출 없이 영속화하기 위해, 원본(raw) 불변·정리본 분리·MOC 목차 구조의 마크다운 위키를 만들고 처리 상태는 별도 대장에서만 관리하며 위키→원본→코드 순으로 검증하는 답변 규칙을 둔 사례."
+            "engineering_focus": "세션이 끝나면 사라지는 LLM 기억을 업무 데이터 외부 반출 없이 영속화하기 위해, 원본(raw) 불변·정리본 분리·MOC 목차 구조의 마크다운 위키를 만들고 처리 상태는 별도 대장에서만 관리하며 위키→원본→코드 순으로 검증하는 답변 규칙을 둔 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "a29d742da2f8f738",
@@ -2475,7 +2463,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "HikariCP \"Failed to validate connection\" WARN이 표준 MySQL idle close 모델로는 설명되지 않던 원인을, Aurora MySQL이 non-interactive 연결에도 wait_timeout과 interactive_timeout을 모두 평가해 작은 값(20초)을 적용하는 비표준 dual timeout 동작으로 규명하고 keepaliveTime(30초)과의 타이밍 어긋남을 파라미터 그룹 조정으로 해소한 사례."
+            "engineering_focus": "HikariCP \"Failed to validate connection\" WARN이 표준 MySQL idle close 모델로는 설명되지 않던 원인을, Aurora MySQL이 non-interactive 연결에도 wait_timeout과 interactive_timeout을 모두 평가해 작은 값(20초)을 적용하는 비표준 dual timeout 동작으로 규명하고 keepaliveTime(30초)과의 타이밍 어긋남을 파라미터 그룹 조정으로 해소한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "18963507d9c62414",
@@ -2485,17 +2476,17 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "동의어 파편화와 롱테일 분포를 가진 고유명사 중심 검색 로그에서, 순서보다 근접성과 전역 관계가 중요하다고 판단해 무거운 언어 모델 대신 Word2Vec으로 연관 키워드 후보를 만들고, 저빈도 단어의 초기화 문제로 생긴 노이즈를 min_count 상향 대신 실제 동시 출현(Co-occurrence) 통계 필터링으로 제거한 하이브리드 파이프라인."
+            "engineering_focus": "동의어 파편화와 롱테일 분포를 가진 고유명사 중심 검색 로그에서, 순서보다 근접성과 전역 관계가 중요하다고 판단해 무거운 언어 모델 대신 Word2Vec으로 연관 키워드 후보를 만들고, 저빈도 단어의 초기화 문제로 생긴 노이즈를 min_count 상향 대신 실제 동시 출현(Co-occurrence) 통계 필터링으로 제거한 하이브리드 파이프라인.",
+            "title_only_roles": []
           },
           {
             "article_id": "e9e41dffce0f9adc",
             "title": "늙어버린 당신의 ai",
             "url": "https://techblog.gccompany.co.kr/늙어버린-당신의-ai-7dc9cc8a7ca7",
             "similarity": 0.8873,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "모델을 교체해도 시스템 프롬프트·설정 튜닝값·지침 문서·에이전트 메모리는 구세대 전제에 남아 에러 없이 손해를 누적시키는 문제를, 벤더 공식 문서 대조 기반의 한 문장 검진과 정정 마커·해소된 지적 제거를 포함한 메모리 감사로 정기화하고 튜닝값 자체를 줄이는 방향으로 자산을 재설계한 사례."
+            "roles": [],
+            "engineering_focus": "모델을 교체해도 시스템 프롬프트·설정 튜닝값·지침 문서·에이전트 메모리는 구세대 전제에 남아 에러 없이 손해를 누적시키는 문제를, 벤더 공식 문서 대조 기반의 한 문장 검진과 정정 마커·해소된 지적 제거를 포함한 메모리 감사로 정기화하고 튜닝값 자체를 줄이는 방향으로 자산을 재설계한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "8c9c58ea08549ab4",
@@ -2505,7 +2496,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "위키가 사람이 넣은 것만 기억해 바쁜 날일수록 기록이 비는 문제를, 출근·중간·퇴근·주간 네 번 도는 데일리 루프로 티켓·MR·슬랙·메일·회의록을 수집하고 미완료 항목을 맥락째 이월하며 하루 요약과 분석 페이지 링크를 위키에 자동 적재하도록 기록 습관 자체를 자동화한 사례."
+            "engineering_focus": "위키가 사람이 넣은 것만 기억해 바쁜 날일수록 기록이 비는 문제를, 출근·중간·퇴근·주간 네 번 도는 데일리 루프로 티켓·MR·슬랙·메일·회의록을 수집하고 미완료 항목을 맥락째 이월하며 하루 요약과 분석 페이지 링크를 위키에 자동 적재하도록 기록 습관 자체를 자동화한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           }
         ],
         "id": "yeogi-01",
@@ -2592,6 +2586,10 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "DB 커넥션 풀 유휴 연결 타임아웃 추적",
+          "data-ai": "검색 로그·업무 기록의 임베딩·LLM 위키 자산화"
         }
       },
       {
@@ -2611,8 +2609,6 @@
         ],
         "article_count": 18,
         "roles": [
-          "backend",
-          "data-ai",
           "frontend",
           "mobile"
         ],
@@ -2629,10 +2625,12 @@
             "url": "https://techblog.gccompany.co.kr/항공-프론트엔드-구축기-1-10-웹-모바일웹-웹뷰를-코드-한-벌로-ca9bec34dddf",
             "similarity": 0.9164,
             "roles": [
-              "frontend",
-              "mobile"
+              "frontend"
             ],
-            "engineering_focus": "웹·모바일웹·앱 웹뷰를 각각 만들 것인지, 로직만 공유할 것인지, 한 벌로 갈 것인지를 비교해 코드 한 벌을 선택하고, 그 전제로 공용 컴포넌트·앱 브릿지 환경 추상화·뒤로가기 제어·레이아웃 컨테이너·인증 다섯 가지를 라이브러리로 만들어 라우트 트리와 레이아웃만 분리하고 화면 구현은 공유하도록 설계한 사례."
+            "engineering_focus": "웹·모바일웹·앱 웹뷰를 각각 만들 것인지, 로직만 공유할 것인지, 한 벌로 갈 것인지를 비교해 코드 한 벌을 선택하고, 그 전제로 공용 컴포넌트·앱 브릿지 환경 추상화·뒤로가기 제어·레이아웃 컨테이너·인증 다섯 가지를 라이브러리로 만들어 라우트 트리와 레이아웃만 분리하고 화면 구현은 공유하도록 설계한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "dde8182f2744e398",
@@ -2642,7 +2640,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "Vue2 디자인 시스템을 React로 재구현하지 않고 이식할 수 있었던 조건(프레임워크 종속 UI 라이브러리 미사용, 컴포넌트 밖에 분리된 디자인 토큰, 양쪽 모두 Tailwind)을 규명해 클래스 문자열을 이식 단위로 삼고, Vue.prototype 전역 플러그인 의존 포맷터 분리와 $listeners 기반 동작 유실 같은 이식 불가 지점을 정리한 사례."
+            "engineering_focus": "Vue2 디자인 시스템을 React로 재구현하지 않고 이식할 수 있었던 조건(프레임워크 종속 UI 라이브러리 미사용, 컴포넌트 밖에 분리된 디자인 토큰, 양쪽 모두 Tailwind)을 규명해 클래스 문자열을 이식 단위로 삼고, Vue.prototype 전역 플러그인 의존 포맷터 분리와 $listeners 기반 동작 유실 같은 이식 불가 지점을 정리한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "aed1c00bbaa9251f",
@@ -2652,7 +2653,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "Tailwind prefix(yf-)를 붙이자 tailwind-merge가 클래스 그룹을 인식하지 못해 className 오버라이드가 에러 없이 무시되던 문제를, 문자열에서 prefix를 떼고 다시 붙이던 1세대 방식 대신 twMergeConfig의 classGroups·conflictingClassGroups에 직접 등록해 병합 규칙 자체를 인식시키는 방식으로 해결한 사례."
+            "engineering_focus": "Tailwind prefix(yf-)를 붙이자 tailwind-merge가 클래스 그룹을 인식하지 못해 className 오버라이드가 에러 없이 무시되던 문제를, 문자열에서 prefix를 떼고 다시 붙이던 1세대 방식 대신 twMergeConfig의 classGroups·conflictingClassGroups에 직접 등록해 병합 규칙 자체를 인식시키는 방식으로 해결한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "93781aaa0596834b",
@@ -2662,7 +2666,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "isWebview 하나로 보였던 환경 판단이 앱 웹뷰 여부·화면 너비·포인터(hover) 가능 여부라는 서로 독립적인 세 질문임을 분리하고, 서버에서 알 수 없는 너비 때문에 생기는 하이드레이션 레이아웃 시프트를 미디어쿼리로 둘 다 그리기와 자리 확보 후 마운트 렌더링 두 방식으로 컴포넌트마다 나눠 처리한 사례."
+            "engineering_focus": "isWebview 하나로 보였던 환경 판단이 앱 웹뷰 여부·화면 너비·포인터(hover) 가능 여부라는 서로 독립적인 세 질문임을 분리하고, 서버에서 알 수 없는 너비 때문에 생기는 하이드레이션 레이아웃 시프트를 미디어쿼리로 둘 다 그리기와 자리 확보 후 마운트 렌더링 두 방식으로 컴포넌트마다 나눠 처리한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "589747c561c08e4b",
@@ -2672,7 +2679,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "브라우저 히스토리와 안드로이드 하드웨어 백키라는 원리가 다른 두 뒤로가기를 하나의 규약으로 묶기 위해, #modal 해시와 popstate 리스너를 모듈 싱글톤이 단독 소유하고 모달은 등록/해제만 하도록 소유권을 옮겨 겹친 모달·연속 개폐·페이지 이동 시 유령 히스토리 엔트리 문제를 해결한 사례."
+            "engineering_focus": "브라우저 히스토리와 안드로이드 하드웨어 백키라는 원리가 다른 두 뒤로가기를 하나의 규약으로 묶기 위해, #modal 해시와 popstate 리스너를 모듈 싱글톤이 단독 소유하고 모달은 등록/해제만 하도록 소유권을 옮겨 겹친 모달·연속 개폐·페이지 이동 시 유령 히스토리 엔트리 문제를 해결한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "d63ddc5778bb5f4a",
@@ -2682,7 +2692,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "헤더·본문·하단 버튼 레이아웃 컨테이너를 웹용/웹뷰용으로 쪼개면 환경 지식이 한 파일에 누적되고 데스크톱·모바일 축까지 곱해지는 문제를 피해, 헤더 그림자 감지·safe-area 하단 여백 재계산·하단 버튼 높이 측정 전 레이아웃 시프트 방지를 각 훅과 컴포넌트가 흡수하도록 환경 분기를 분산시킨 설계."
+            "engineering_focus": "헤더·본문·하단 버튼 레이아웃 컨테이너를 웹용/웹뷰용으로 쪼개면 환경 지식이 한 파일에 누적되고 데스크톱·모바일 축까지 곱해지는 문제를 피해, 헤더 그림자 감지·safe-area 하단 여백 재계산·하단 버튼 높이 측정 전 레이아웃 시프트 방지를 각 훅과 컴포넌트가 흡수하도록 환경 분기를 분산시킨 설계.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "aad6a2edf12f05cf",
@@ -2692,7 +2705,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "앱에만 존재하는 웹뷰 브릿지를 화면마다 isApp으로 분기하던 문제를, iOS messageHandlers.postMessage와 안드로이드 주입 객체 호출 차이, null 인자 규약, 전역 응답 콜백 선등록, 타임아웃·visibility 기반 정리까지 한 모듈이 흡수하게 만들어 웹·웹뷰 구분 없이 동일 함수를 호출하도록 추상화한 사례."
+            "engineering_focus": "앱에만 존재하는 웹뷰 브릿지를 화면마다 isApp으로 분기하던 문제를, iOS messageHandlers.postMessage와 안드로이드 주입 객체 호출 차이, null 인자 규약, 전역 응답 콜백 선등록, 타임아웃·visibility 기반 정리까지 한 모듈이 흡수하게 만들어 웹·웹뷰 구분 없이 동일 함수를 호출하도록 추상화한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "45d98d0321dda514",
@@ -2702,7 +2718,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "웹 쿠키·앱 브릿지 등 환경마다 다른 인증 토큰 유입 경로를 서버 액션으로 httpOnly 쿠키에 모아 SSR 첫 렌더부터 단일 경로로 처리하고, 공용 라이브러리가 Next.js에 종속되지 않도록 인증 훅이 회원 조회·토큰 저장 함수를 주입받게 설계한 사례."
+            "engineering_focus": "웹 쿠키·앱 브릿지 등 환경마다 다른 인증 토큰 유입 경로를 서버 액션으로 httpOnly 쿠키에 모아 SSR 첫 렌더부터 단일 경로로 처리하고, 공용 라이브러리가 Next.js에 종속되지 않도록 인증 훅이 회원 조회·토큰 저장 함수를 주입받게 설계한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "e0e47edffee87ff3",
@@ -2712,7 +2731,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "화면 규모를 근거로 전역 상태 저장소(Zustand/Recoil) 도입을 전제했다가, 상태의 소유권과 수명을 기준으로 서버 데이터는 React Query, URL 값은 nuqs, 화면 전용 값은 Context에 배치하고 전용 컴포넌트 + 루트 단일 로딩/에러 처리 조건 위에서 훅 직접 호출로 props drilling을 없앤 판단 과정."
+            "engineering_focus": "화면 규모를 근거로 전역 상태 저장소(Zustand/Recoil) 도입을 전제했다가, 상태의 소유권과 수명을 기준으로 서버 데이터는 React Query, URL 값은 nuqs, 화면 전용 값은 Context에 배치하고 전용 컴포넌트 + 루트 단일 로딩/에러 처리 조건 위에서 훅 직접 호출로 props drilling을 없앤 판단 과정.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "553eb6fe059a3b2a",
@@ -2722,7 +2744,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "파일 이름만으로는 영향 범위(삭제 가능 여부·재사용 가능 여부)를 알 수 없는 문제를, FSD 전면 도입 대신 `_`(여럿이 공유)와 `+`(해당 파일 전용) 두 기호를 어느 깊이에서든 같은 뜻으로 재귀 적용하는 폴더 규칙으로 해결한 사례."
+            "engineering_focus": "파일 이름만으로는 영향 범위(삭제 가능 여부·재사용 가능 여부)를 알 수 없는 문제를, FSD 전면 도입 대신 `_`(여럿이 공유)와 `+`(해당 파일 전용) 두 기호를 어느 깊이에서든 같은 뜻으로 재귀 적용하는 폴더 규칙으로 해결한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "9964d4ee82f2c620",
@@ -2732,7 +2757,10 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "빈 HTML만 내려주던 반쪽 SSR을 첫 페이지 서버 프리페치와 Hydration으로 바꿔 LCP·TBT를 개선하고, TanStack Query의 gcTime·refetch 억제와 sessionStorage 스크롤 복원, 빈 응답에 대한 재귀적 silent retry, 짧은 리스트의 더보기 버튼 대체, 모바일 Footer 제거로 인피니트 스크롤 엣지 케이스를 처리한 사례."
+            "engineering_focus": "빈 HTML만 내려주던 반쪽 SSR을 첫 페이지 서버 프리페치와 Hydration으로 바꿔 LCP·TBT를 개선하고, TanStack Query의 gcTime·refetch 억제와 sessionStorage 스크롤 복원, 빈 응답에 대한 재귀적 silent retry, 짧은 리스트의 더보기 버튼 대체, 모바일 Footer 제거로 인피니트 스크롤 엣지 케이스를 처리한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "de62b204860515b9",
@@ -2742,27 +2770,32 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "Headless core + React/Vue adapter로 컴포넌트까지 동일 수준 지원하려던 디자인 시스템에서 변경 1건이 코어·양쪽 adapter·검증으로 번지는 동기화 비용이 커지자, 컴포넌트는 React 단일 운영축으로 두고 Vue는 토큰·타이포·시멘틱 컬러·아이콘(currentColor)·섀도 등 파운데이션 소비로 지원 범위를 레이어별로 재정의한 사례."
+            "engineering_focus": "Headless core + React/Vue adapter로 컴포넌트까지 동일 수준 지원하려던 디자인 시스템에서 변경 1건이 코어·양쪽 adapter·검증으로 번지는 동기화 비용이 커지자, 컴포넌트는 React 단일 운영축으로 두고 Vue는 토큰·타이포·시멘틱 컬러·아이콘(currentColor)·섀도 등 파운데이션 소비로 지원 범위를 레이어별로 재정의한 사례.",
+            "title_only_roles": [
+              "frontend"
+            ]
           },
           {
             "article_id": "2a460c8a1f106e47",
             "title": "불안정한 테스트를 신뢰로 바꾸는 과정 playwright flaky test 개선기",
             "url": "https://techblog.gccompany.co.kr/불안정한-테스트를-신뢰로-바꾸는-과정-playwright-flaky-test-개선기-c2ed8be64f3d",
             "similarity": 0.869,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "Robot Framework+Selenium의 headless 요소 탐색 실패와 Sleep 남발로 인한 Flaky Test를 Playwright auto-wait 기반으로 마이그레이션하고, 날짜·재고·필터 개수 같은 변동 데이터는 상품이 풍부한 도시 고정·캘린더 강제 이동·데이터 개수 기반 Dynamic Skip 로직으로 제어해 CI 신뢰도를 높인 사례."
+            "roles": [],
+            "engineering_focus": "Robot Framework+Selenium의 headless 요소 탐색 실패와 Sleep 남발로 인한 Flaky Test를 Playwright auto-wait 기반으로 마이그레이션하고, 날짜·재고·필터 개수 같은 변동 데이터는 상품이 풍부한 도시 고정·캘린더 강제 이동·데이터 개수 기반 Dynamic Skip 로직으로 제어해 CI 신뢰도를 높인 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "ec7447d8661e1061",
-            "title": "️여기어때 date 인원 선택 ui 만들기 swiftui calendar core datetravelerselector 구조 재설계",
+            "title": "여기어때 date 인원 선택 ui 만들기 swiftui calendar core datetravelerselector 구조 재설계",
             "url": "https://techblog.gccompany.co.kr/️여기어때-date-인원-선택-ui-만들기-swiftui-calendar-core-datetravelerselector-구조-재설계-d96c7d5b5ec0",
             "similarity": 0.8706,
             "roles": [
               "mobile"
             ],
-            "engineering_focus": "패키지·국내숙소·해외숙소·찜마다 다른 날짜/인원 정책을 하나의 달력에서 분기하면 복잡해지는 문제를, 화면(DateTravelerSelector)은 도메인별로 분리하되 월·셀·Range 계산을 CalendarRenderContext로 캡슐화하고 변경된 셀만 diff 갱신하는 SwiftUI Calendar Core와 데이터 주도 TravelerView로 공통화한 사례."
+            "engineering_focus": "패키지·국내숙소·해외숙소·찜마다 다른 날짜/인원 정책을 하나의 달력에서 분기하면 복잡해지는 문제를, 화면(DateTravelerSelector)은 도메인별로 분리하되 월·셀·Range 계산을 CalendarRenderContext로 캡슐화하고 변경된 셀만 diff 갱신하는 SwiftUI Calendar Core와 데이터 주도 TravelerView로 공통화한 사례.",
+            "title_only_roles": [
+              "mobile"
+            ]
           },
           {
             "article_id": "ecbc6a46fbf8a161",
@@ -2770,9 +2803,10 @@
             "url": "https://techblog.gccompany.co.kr/전시-도메인에-kotlin-dsl적용하기-11b3b615e66c",
             "similarity": 0.8767,
             "roles": [
-              "mobile"
+              "backend"
             ],
-            "engineering_focus": "숙박 상품 전시 객체 생성 로직에서 카테고리·필터별 노출 조건이 팩토리 메서드와 조건 분기에 흩어져 읽히지 않던 문제를, Lambda with Receiver·Extension Function 기반 Kotlin DSL(motelRoom/buildIf 등)로 도메인 정책을 선언적으로 표현해 복잡도를 Builder 내부로 옮긴 트레이드오프."
+            "engineering_focus": "숙박 상품 전시 객체 생성 로직에서 카테고리·필터별 노출 조건이 팩토리 메서드와 조건 분기에 흩어져 읽히지 않던 문제를, Lambda with Receiver·Extension Function 기반 Kotlin DSL(motelRoom/buildIf 등)로 도메인 정책을 선언적으로 표현해 복잡도를 Builder 내부로 옮긴 트레이드오프.",
+            "title_only_roles": []
           },
           {
             "article_id": "28441282d4888a13",
@@ -2782,7 +2816,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "Endpoint가 많지 않은 신규 서비스를 MSA로 쪼갤 때의 분산 트랜잭션·동시 배포 비용과 모놀리스의 의존 얽힘 사이에서, Spring Modulith로 모듈 경계 위반을 CI에서 차단하고 이벤트 기반 통신(@Externalized, Scenario 테스트)·자동 문서화·모듈 단위 관측성을 갖춘 Modular Monolith를 선택한 사례."
+            "engineering_focus": "Endpoint가 많지 않은 신규 서비스를 MSA로 쪼갤 때의 분산 트랜잭션·동시 배포 비용과 모놀리스의 의존 얽힘 사이에서, Spring Modulith로 모듈 경계 위반을 CI에서 차단하고 이벤트 기반 통신(@Externalized, Scenario 테스트)·자동 문서화·모듈 단위 관측성을 갖춘 Modular Monolith를 선택한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "84e54d5bc3bf9eee",
@@ -2792,18 +2829,17 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "내부 수정이 불가능한 표준 상품 API에 제휴점 100개를 한 번에 요청해 8~10초 걸리던 지도보기 응답을, BFF(Web API)에서 제휴점 수에 따라 최대 3개 window로 동적 분할해 Coroutine async로 병렬 호출하고 결과를 병합하는 호출 구조 재설계로 개선한 사례."
+            "engineering_focus": "내부 수정이 불가능한 표준 상품 API에 제휴점 100개를 한 번에 요청해 8~10초 걸리던 지도보기 응답을, BFF(Web API)에서 제휴점 수에 따라 최대 3개 window로 동적 분할해 Coroutine async로 병렬 호출하고 결과를 병합하는 호출 구조 재설계로 개선한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "5522897539bd173e",
             "title": "테스트를 더 쓰기 전에 어디에 쓸지부터 동적 필터 atdd 실험기",
             "url": "https://techblog.gccompany.co.kr/테스트를-더-쓰기-전에-어디에-쓸지부터-동적-필터-atdd-실험기-6ea3d1246464",
             "similarity": 0.854,
-            "roles": [
-              "frontend",
-              "data-ai"
-            ],
-            "engineering_focus": "다중 카테고리 선택·동적 필터 개발에서 QA 테스트 케이스를 개발 완료 전에 받아 실행 가능한 명세로 자동화(ATDD)하고, 에이전트에 TC 전수 대조와 반박 전담 검증을 맡겨 QA 시작 전 결함 17건을 선처리했으며, 유출 결함 분류로 테스트의 양이 아니라 검증 범위와 명세 고정 시점이 관건임을 데이터로 도출한 실험."
+            "roles": [],
+            "engineering_focus": "다중 카테고리 선택·동적 필터 개발에서 QA 테스트 케이스를 개발 완료 전에 받아 실행 가능한 명세로 자동화(ATDD)하고, 에이전트에 TC 전수 대조와 반박 전담 검증을 맡겨 QA 시작 전 결함 17건을 선처리했으며, 유출 결함 분류로 테스트의 양이 아니라 검증 범위와 명세 고정 시점이 관건임을 데이터로 도출한 실험.",
+            "title_only_roles": []
           }
         ],
         "id": "yeogi-02",
@@ -2916,7 +2952,14 @@
               ]
             }
           ]
-        }
+        },
+        "labels_by_role": {
+          "frontend": "웹·웹뷰 단일 코드베이스 아키텍처와 상태·성능 최적화",
+          "mobile": "iOS 선언형 캘린더 UI 컴포넌트 구조 재설계"
+        },
+        "dropped_roles": [
+          "backend"
+        ]
       },
       {
         "area_name": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
@@ -2952,21 +2995,18 @@
             "title": "ai 코딩 에이전트에게 사고 과정을 설계하다",
             "url": "https://techblog.gccompany.co.kr/ai-코딩-에이전트에게-사고-과정을-설계하다-9c7325e4655d",
             "similarity": 0.8965,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI 코딩 에이전트마다 코드 스타일과 비즈니스 규칙 적용이 달라지고 정책이 흩어져 있던 문제를, Chain of Thought 기반 6단계 인지 흐름과 .claude/ 규칙 체계, 페르소나별 에이전트 분리, /start~/done 워크플로 커맨드, 복잡도 기반 모델 라우팅과 정책 회귀 테스트·품질 게이트로 고정한 사례."
+            "roles": [],
+            "engineering_focus": "AI 코딩 에이전트마다 코드 스타일과 비즈니스 규칙 적용이 달라지고 정책이 흩어져 있던 문제를, Chain of Thought 기반 6단계 인지 흐름과 .claude/ 규칙 체계, 페르소나별 에이전트 분리, /start~/done 워크플로 커맨드, 복잡도 기반 모델 라우팅과 정책 회귀 테스트·품질 게이트로 고정한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "c85414f3307c7f69",
             "title": "ai에게 일을 시키려다 조직도를 그리게 된 이야기",
             "url": "https://techblog.gccompany.co.kr/ai에게-일을-시키려다-조직도를-그리게-된-이야기-e2cc7e22dc5a",
             "similarity": 0.8752,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "8주 안에 사내 공통 채팅 백엔드를 구축하기 위해 구현 전체를 AI 에이전트에 위임하되, 계층적 작업 분해 패턴으로 코디네이터와 API/Core/Batch 트랙 리드 에이전트를 두어 서버 구조에 맞춘 조직을 설계하고, 사람은 API 명세·테스트 결과·ADR 검토와 DB 스키마 실행·외부 협의만 담당하도록 경계를 나눈 사례."
+            "roles": [],
+            "engineering_focus": "8주 안에 사내 공통 채팅 백엔드를 구축하기 위해 구현 전체를 AI 에이전트에 위임하되, 계층적 작업 분해 패턴으로 코디네이터와 API/Core/Batch 트랙 리드 에이전트를 두어 서버 구조에 맞춘 조직을 설계하고, 사람은 API 명세·테스트 결과·ADR 검토와 DB 스키마 실행·외부 협의만 담당하도록 경계를 나눈 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "ea19ae16f3d3b70e",
@@ -2974,10 +3014,10 @@
             "url": "https://techblog.gccompany.co.kr/우리-팀-코드-스타일을-아는-ai-만들기-테스트코드-작성-gitlab-mr-리뷰-만들기-07e573e7648e",
             "similarity": 0.876,
             "roles": [
-              "frontend",
               "data-ai"
             ],
-            "engineering_focus": "구축한 코드 Vector DB를 소비 측에서 활용해, Figma Selection Link·경로·git diff를 입력으로 팀 컨벤션에 맞는 테스트 코드를 생성하는 npm 패키지와, MR 변경분에 유사 기존 코드와 rule.md를 함께 넣어 제한된 프롬프트로 리뷰 코멘트를 만들고 GitLab API로 등록하는 자동 리뷰 시스템을 구현한 사례."
+            "engineering_focus": "구축한 코드 Vector DB를 소비 측에서 활용해, Figma Selection Link·경로·git diff를 입력으로 팀 컨벤션에 맞는 테스트 코드를 생성하는 npm 패키지와, MR 변경분에 유사 기존 코드와 rule.md를 함께 넣어 제한된 프롬프트로 리뷰 코멘트를 만들고 GitLab API로 등록하는 자동 리뷰 시스템을 구현한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "68840bda5f8465d1",
@@ -2987,7 +3027,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "보안 정책상 외부 학습이 불가능한 팀 코드베이스를 AI가 참고하게 하기 위해, 정규식·토큰 단위 청킹 대신 ts-morph AST로 함수·클래스·타입 단위 청킹(긴 함수 재귀 분할, 노이즈가 되는 import 제외)하고 Gemini 임베딩을 500개 배치로 ChromaDB에 레포=컬렉션 단위로 적재해 RAG 기반을 구축한 사례."
+            "engineering_focus": "보안 정책상 외부 학습이 불가능한 팀 코드베이스를 AI가 참고하게 하기 위해, 정규식·토큰 단위 청킹 대신 ts-morph AST로 함수·클래스·타입 단위 청킹(긴 함수 재귀 분할, 노이즈가 되는 import 제외)하고 Gemini 임베딩을 500개 배치로 ChromaDB에 레포=컬렉션 단위로 적재해 RAG 기반을 구축한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "df4c154c2026f79c",
@@ -2997,17 +3040,19 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "GPU 서버 한 대와 3시간짜리 학습 주기에서 검색용 DL 모델을 만들며, 명령 생성은 에이전트가 하고 실행은 사람이 하는 분리, 세션/학습 분리·체크포인트·메모리 감시견·2분 리허설로 루프를 먼저 고정하고, 모순 데이터 제거와 LLM 합성 데이터로 성능을 만들며 verify.sh 회귀 테스트로 도구 교체를 안전하게 한 사례."
+            "engineering_focus": "GPU 서버 한 대와 3시간짜리 학습 주기에서 검색용 DL 모델을 만들며, 명령 생성은 에이전트가 하고 실행은 사람이 하는 분리, 세션/학습 분리·체크포인트·메모리 감시견·2분 리허설로 루프를 먼저 고정하고, 모순 데이터 제거와 LLM 합성 데이터로 성능을 만들며 verify.sh 회귀 테스트로 도구 교체를 안전하게 한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "75ef8c9e1991dc55",
             "title": "에이전트가 디자인 시스템 컴포넌트를 제대로 쓰게 만드는 방법",
             "url": "https://techblog.gccompany.co.kr/에이전트가-디자인-시스템-컴포넌트를-제대로-쓰게-만드는-방법-377bc743b86a",
             "similarity": 0.8732,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "Figma MCP만으로는 에이전트가 복잡한 디자인 시스템 컴포넌트를 잘못 조합하거나 pending/committed 상태 분리를 틀리는 문제를, Code Connect로 Figma 속성과 코드 props를 매핑하고 사용 규칙·조합 패턴·주의사항을 담은 별도 Agent Docs 마크다운을 제공해 3회 반복 실험에서 정확성뿐 아니라 생성 결과의 일관성까지 확보한 사례."
+            "roles": [],
+            "engineering_focus": "Figma MCP만으로는 에이전트가 복잡한 디자인 시스템 컴포넌트를 잘못 조합하거나 pending/committed 상태 분리를 틀리는 문제를, Code Connect로 Figma 속성과 코드 props를 매핑하고 사용 규칙·조합 패턴·주의사항을 담은 별도 Agent Docs 마크다운을 제공해 3회 반복 실험에서 정확성뿐 아니라 생성 결과의 일관성까지 확보한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "a97546794239a78a",
@@ -3017,7 +3062,8 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "아키텍처 리뷰의 RI 비용 산정과 EKS 노드 증설 예측이 담당자마다 달라지던 문제를, AI는 회의록 파싱만 맡고 AWS Pricing API 캐시 기반 단가 계산과 Karpenter bin-packing·AZ 분산·실가용량 95% 보정·Consolidation 이후로 스냅샷 시각 고정 같은 규칙은 코드가 계산하도록 역할을 분리해 재현 가능한 결과를 만든 사례."
+            "engineering_focus": "아키텍처 리뷰의 RI 비용 산정과 EKS 노드 증설 예측이 담당자마다 달라지던 문제를, AI는 회의록 파싱만 맡고 AWS Pricing API 캐시 기반 단가 계산과 Karpenter bin-packing·AZ 분산·실가용량 95% 보정·Consolidation 이후로 스냅샷 시각 고정 같은 규칙은 코드가 계산하도록 역할을 분리해 재현 가능한 결과를 만든 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "a508dbceca8adfbb",
@@ -3025,10 +3071,10 @@
             "url": "https://techblog.gccompany.co.kr/sre-업무에-ai-녹여내기-2편-alert-adviser로-장애-원인-분석-자동화-a8c8e83c2c92",
             "similarity": 0.878,
             "roles": [
-              "backend",
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "Grafana 알림의 원인·영향 범위 파악이 온콜 담당자의 수작업 대시보드·로그 탐색에 의존하던 문제를, Slack Socket Mode 수신·알림 서식 분류·반복 알림 스레드 묶음과 RPS/에러율/HPA 교차 검증 규칙, 변경성 명령 차단과 추측 등급·unknown 강제를 갖춘 AI 분석 봇으로 자동화하고 품질을 떨어뜨린 사내 문서 RAG는 제거한 사례."
+            "engineering_focus": "Grafana 알림의 원인·영향 범위 파악이 온콜 담당자의 수작업 대시보드·로그 탐색에 의존하던 문제를, Slack Socket Mode 수신·알림 서식 분류·반복 알림 스레드 묶음과 RPS/에러율/HPA 교차 검증 규칙, 변경성 명령 차단과 추측 등급·unknown 강제를 갖춘 AI 분석 봇으로 자동화하고 품질을 떨어뜨린 사내 문서 RAG는 제거한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "5629e46a2a5a5e1d",
@@ -3038,7 +3084,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "LGTM 스택의 관측만으로는 완성되지 않는 장애 대응을, Grafana OnCall(API Server·RabbitMQ·Worker·External MySQL·Redis) 위에 Amazon Connect 전화 발신과 Slack 알림 제어, ALB Target Group Unhealthy 감지를 연동해 상용 솔루션 없이 담당자 식별·에스컬레이션까지 자동화한 구성."
+            "engineering_focus": "LGTM 스택의 관측만으로는 완성되지 않는 장애 대응을, Grafana OnCall(API Server·RabbitMQ·Worker·External MySQL·Redis) 위에 Amazon Connect 전화 발신과 Slack 알림 제어, ALB Target Group Unhealthy 감지를 연동해 상용 솔루션 없이 담당자 식별·에스컬레이션까지 자동화한 구성.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "8dc24c34a94f2106",
@@ -3048,7 +3097,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "MSA 환경의 Traces/Metrics/Logs 수집을 OpenTelemetry Operator 자동 계측과 정책을 중앙화한 Gateway Collector로 표준화하고, Kafka를 버퍼로 두어 autocommit 비활성·message_marking 기반 offset 커밋으로 유실을 막고 KEDA lag 기반 오토스케일링으로 트래픽 급증에 대응한 아키텍처."
+            "engineering_focus": "MSA 환경의 Traces/Metrics/Logs 수집을 OpenTelemetry Operator 자동 계측과 정책을 중앙화한 Gateway Collector로 표준화하고, Kafka를 버퍼로 두어 autocommit 비활성·message_marking 기반 offset 커밋으로 유실을 막고 KEDA lag 기반 오토스케일링으로 트래픽 급증에 대응한 아키텍처.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "627831b47e662c5f",
@@ -3058,7 +3110,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "운영 방식·규모·인증 정책이 제각각인 8개 도메인 Kafka 클러스터를 전사 공통 클러스터로 통합하면서, 소규모는 엔드포인트 변경으로 대규모는 MirrorMaker2의 MirrorSource/MirrorCheckpoint/MirrorHeartbeat Connector로 메시지와 Consumer Offset을 유지한 채 점진 무중단 전환한 사례."
+            "engineering_focus": "운영 방식·규모·인증 정책이 제각각인 8개 도메인 Kafka 클러스터를 전사 공통 클러스터로 통합하면서, 소규모는 엔드포인트 변경으로 대규모는 MirrorMaker2의 MirrorSource/MirrorCheckpoint/MirrorHeartbeat Connector로 메시지와 Consumer Offset을 유지한 채 점진 무중단 전환한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "5395a1af0d20beb4",
@@ -3068,7 +3123,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "서비스마다 제각각이던 Kafka 컨슈머 실패 처리를, Spring Kafka RetryTopicConfigurationSupport 확장으로 토픽 네이밍과 DLT payload를 표준화하고 파티션을 막지 않는 non-blocking 재시도와 opt-in 예외, 원본 좌표 보존·중복 방어·저장 실패 시 컨테이너 pause/resume·Slack 알림까지 어노테이션 한 줄로 적용되는 공통 라이브러리로 통합한 사례."
+            "engineering_focus": "서비스마다 제각각이던 Kafka 컨슈머 실패 처리를, Spring Kafka RetryTopicConfigurationSupport 확장으로 토픽 네이밍과 DLT payload를 표준화하고 파티션을 막지 않는 non-blocking 재시도와 opt-in 예외, 원본 좌표 보존·중복 방어·저장 실패 시 컨테이너 pause/resume·Slack 알림까지 어노테이션 한 줄로 적용되는 공통 라이브러리로 통합한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "6e600027fe442cc9",
@@ -3078,7 +3136,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "피크 타임 Redis CPU 100% 장애의 원인을 Spring Data Redis CrudRepository(@RedisHash)가 한 번 저장에 HMSET과 보조 인덱스용 SADD 등 다중 명령을 수행하는 구조로 규명하고, JMH 벤치마크와 MONITOR·키 구조 확인으로 단일 SET/GET을 쓰는 RedisTemplate 전환 효과를 비교한 사례."
+            "engineering_focus": "피크 타임 Redis CPU 100% 장애의 원인을 Spring Data Redis CrudRepository(@RedisHash)가 한 번 저장에 HMSET과 보조 인덱스용 SADD 등 다중 명령을 수행하는 구조로 규명하고, JMH 벤치마크와 MONITOR·키 구조 확인으로 단일 SET/GET을 쓰는 RedisTemplate 전환 효과를 비교한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "185ff82ab601e39c",
@@ -3088,7 +3149,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "이벤트 쿠폰 API의 WebFlux(Netty+R2DBC) 전환 효과 '4배'가 부하 생성기와 서버의 CPU 공유, 로깅 레벨·Appender와 hibernate.show_sql 비대칭, validateConnection 설정, 2코어에 과도한 Tomcat 스레드 1,600 같은 측정 교란 요인 때문임을 규명하고, 조회 경로와 외부 호출·Redis·DB·Kafka가 얽힌 발급 경로에서 결론이 갈림을 확인한 사례."
+            "engineering_focus": "이벤트 쿠폰 API의 WebFlux(Netty+R2DBC) 전환 효과 '4배'가 부하 생성기와 서버의 CPU 공유, 로깅 레벨·Appender와 hibernate.show_sql 비대칭, validateConnection 설정, 2코어에 과도한 Tomcat 스레드 1,600 같은 측정 교란 요인 때문임을 규명하고, 조회 경로와 외부 호출·Redis·DB·Kafka가 얽힌 발급 경로에서 결론이 갈림을 확인한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "a8f3aae8cc48b476",
@@ -3098,7 +3162,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "EKS+ALB에서 Blue/Green과 기본 Canary가 Promote 시 Service selector를 변경해 ALB Readiness Gate와 충돌하며 503이 발생하는 문제를, Argo Rollouts Canary PingPong으로 selector 대신 가중치만 swap하고 Ingress backend를 use-annotation으로 바꿔 ForwardConfig가 적용되도록 해결한 사례."
+            "engineering_focus": "EKS+ALB에서 Blue/Green과 기본 Canary가 Promote 시 Service selector를 변경해 ALB Readiness Gate와 충돌하며 503이 발생하는 문제를, Argo Rollouts Canary PingPong으로 selector 대신 가중치만 swap하고 Ingress backend를 use-annotation으로 바꿔 ForwardConfig가 적용되도록 해결한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "9fbce1d9807802ff",
@@ -3108,7 +3175,10 @@
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "Redshift 단일 클러스터의 재적재 비용·리소스 경합·Spectrum 조회 성능 한계와 벤더 종속을, Apache Iceberg 테이블 포맷과 BigLake Metastore 카탈로그 공유 기반의 컴퓨팅/스토리지 분리 데이터레이크로 전환해 멀티 엔진 조회, 메타데이터 기반 통계, ACID·스키마 진화·Time Travel을 확보한 사례."
+            "engineering_focus": "Redshift 단일 클러스터의 재적재 비용·리소스 경합·Spectrum 조회 성능 한계와 벤더 종속을, Apache Iceberg 테이블 포맷과 BigLake Metastore 카탈로그 공유 기반의 컴퓨팅/스토리지 분리 데이터레이크로 전환해 멀티 엔진 조회, 메타데이터 기반 통계, ACID·스키마 진화·Time Travel을 확보한 사례.",
+            "title_only_roles": [
+              "data-ai"
+            ]
           },
           {
             "article_id": "4abe9ac53dd238ab",
@@ -3116,9 +3186,12 @@
             "url": "https://techblog.gccompany.co.kr/데이터-통합-mongodb-원칙으로-document를-통합하고-동기화를-재설계하다-3-3-cbc65005d51b",
             "similarity": 0.8676,
             "roles": [
-              "data-ai"
+              "backend"
             ],
-            "engineering_focus": "한 문서에 전부 담기와 잘게 쪼개기를 오가며 조회가 느려지던 MongoDB 구조를, 함께 읽히는 데이터를 도메인 단위로 통합해 Read를 단일 문서로 끝내고 그 대가로 무거워진 Write는 동기화별 담당 필드만 부분 갱신(중첩 필드 set, 빈 객체 unset, bulk)하는 공용 변환 함수로 나눠 v1·v2 병행 운영으로 이행한 사례."
+            "engineering_focus": "한 문서에 전부 담기와 잘게 쪼개기를 오가며 조회가 느려지던 MongoDB 구조를, 함께 읽히는 데이터를 도메인 단위로 통합해 Read를 단일 문서로 끝내고 그 대가로 무거워진 Write는 동기화별 담당 필드만 부분 갱신(중첩 필드 set, 빈 객체 unset, bulk)하는 공용 변환 함수로 나눠 v1·v2 병행 운영으로 이행한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "2d7f9f2d4a97b32b",
@@ -3128,7 +3201,10 @@
             "roles": [
               "backend"
             ],
-            "engineering_focus": "Figma 플러그인이 HTTPS·CORS 제약으로 사내 내부 Gateway API를 직접 호출할 수 없는 문제를, 신규 인스턴스 승인 절차를 피해 기존 CMS 인스턴스에 NestJS 프록시를 Docker로 띄우고 프라이빗 도메인·Internal ALB·게스트 전용 GET-only 화이트리스트·ECR/CodeDeploy 배포로 해결한 사례."
+            "engineering_focus": "Figma 플러그인이 HTTPS·CORS 제약으로 사내 내부 Gateway API를 직접 호출할 수 없는 문제를, 신규 인스턴스 승인 절차를 피해 기존 CMS 인스턴스에 NestJS 프록시를 Docker로 띄우고 프라이빗 도메인·Internal ALB·게스트 전용 GET-only 화이트리스트·ECR/CodeDeploy 배포로 해결한 사례.",
+            "title_only_roles": [
+              "backend"
+            ]
           },
           {
             "article_id": "9cf2d7b3e8691009",
@@ -3138,7 +3214,8 @@
             "roles": [
               "frontend"
             ],
-            "engineering_focus": "Figma 플러그인의 UI/Main 격리 스레드 간 통신과 대량 노드 조작 병목을, requestId 매칭과 타임아웃을 갖춘 Promise 기반 메시징, findAll 단일 패스 노드 매핑과 정규식 상수화로 findOne 반복 탐색 제거, 텍스트 우선·이미지 후처리 렌더링, clientStorage 기반 탭 간 데이터 전달로 최적화한 사례."
+            "engineering_focus": "Figma 플러그인의 UI/Main 격리 스레드 간 통신과 대량 노드 조작 병목을, requestId 매칭과 타임아웃을 갖춘 Promise 기반 메시징, findAll 단일 패스 노드 매핑과 정규식 상수화로 findOne 반복 탐색 제거, 텍스트 우선·이미지 후처리 렌더링, clientStorage 기반 탭 간 데이터 전달로 최적화한 사례.",
+            "title_only_roles": []
           },
           {
             "article_id": "7fe89cc9c5e8b4c6",
@@ -3148,7 +3225,10 @@
             "roles": [
               "mobile"
             ],
-            "engineering_focus": "Android에서 AICore 기반 GenAI API(이미지 설명·재작성·요약)와 ML Kit 번역을 온디바이스로 적용해 네트워크·서버 비용 없이 기능을 구현하고, 지원 기기 제약·모델 다운로드 단계·한글 요약 미지원(영어 요약 후 번역)·4,000자 제한 같은 실사용 한계를 확인한 사례."
+            "engineering_focus": "Android에서 AICore 기반 GenAI API(이미지 설명·재작성·요약)와 ML Kit 번역을 온디바이스로 적용해 네트워크·서버 비용 없이 기능을 구현하고, 지원 기기 제약·모델 다운로드 단계·한글 요약 미지원(영어 요약 후 번역)·4,000자 제한 같은 실사용 한계를 확인한 사례.",
+            "title_only_roles": [
+              "mobile"
+            ]
           }
         ],
         "id": "yeogi-03",
@@ -3261,6 +3341,12 @@
               ]
             }
           ]
+        },
+        "labels_by_role": {
+          "backend": "백엔드 성능 최적화와 클라우드 인프라·플랫폼 운영",
+          "frontend": "디자인 툴 플러그인 UI·메인 스레드 성능 최적화",
+          "mobile": "Android 온디바이스 AI 기능 통합",
+          "data-ai": "RAG·벡터DB·데이터레이크와 ML 모델 학습 파이프라인"
         }
       }
     ],

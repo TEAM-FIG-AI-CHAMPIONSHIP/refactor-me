@@ -7,15 +7,15 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-inflab-01",
-      "label": "프런트엔드 UI 구조 설계와 렌더링 제약 대응",
+      "label": "MFE 공통 헤더 통합과 선언적 모달 퍼널 설계",
       "counts": {
         "blog": 2
       },
@@ -25,27 +25,14 @@
       ]
     },
     {
-      "id": "dom-inflab-02",
-      "label": "LLM 서비스 구축과 미디어 처리 파이프라인",
+      "id": "dom-inflab-03",
+      "label": "패키지 매니저 공급망 방어와 디자인시스템 마이그레이션",
       "counts": {
         "blog": 2
       },
       "evidenceIds": [
-        "ev-bf8d35d06e55dca0",
-        "ev-4dc891a90dc184ed"
-      ]
-    },
-    {
-      "id": "dom-inflab-03",
-      "label": "배포 환경·의존성 공급망과 시스템 레벨 디버깅",
-      "counts": {
-        "blog": 4
-      },
-      "evidenceIds": [
         "ev-6515bc5cfe94f94f",
-        "ev-fa91e90d0c65243d",
-        "ev-6e4cc639b7967b6a",
-        "ev-f3de48af92e5da7d"
+        "ev-fa91e90d0c65243d"
       ]
     }
   ],
@@ -53,270 +40,163 @@
     "new": [
       {
         "id": "sg-mfe",
-        "title": "MFE 공유 헤더 스냅샷 스켈레톤 재현",
-        "body": "여러 독립 배포 프론트엔드가 하나의 공유 헤더를 Module Federation으로 불러올 때 fallback 스켈레톤이 req에 접근하지 못해 발생하는 하이드레이션 에러를 재현하고, 컴포넌트 트리 대신 html data attribute와 CSS 변수·속성 셀렉터로 노출 여부를 제어하는 방식으로 우회하는 미니 MFE 데모를 만든다.",
+        "title": "로그인 상태에 따라 깜빡이지 않는 MFE 공통 헤더 만들기",
+        "body": "독립 배포되는 프론트엔드 앱 두세 개를 리버스 프록시 뒤에 묶고, 공통 헤더를 Module Federation 리모트 한 벌로 공유하는 미니 데모를 만든다. 로그인 여부에 따라 헤더 내용이 달라지는데 SSR 시점에 쿠키를 읽어 컴포넌트 트리를 분기하면 서버와 클라이언트의 쿠키 값이 어긋날 때 하이드레이션 에러가 난다. 직전 렌더링에 쓴 값을 스냅샷 쿠키로 남기고 html 태그의 data attribute와 CSS 변수·속성 셀렉터로만 스켈레톤 노출을 제어해, 컴포넌트 트리는 그대로 둔 채 깜빡임을 없애는 것이 이 프로젝트의 핵심이다. 실제 서비스 없이도 재현과 검증이 가능하므로 에러를 일부러 만들고 고친 과정을 기록으로 남기는 것이 포트폴리오 가치가 크다.",
         "steps": [
-          "Module Federation으로 헤더 모듈을 원격에서 불러오는 미니 MFE 데모 두 개(호스트·리모트) 구성하기",
-          "fallback 스켈레톤이 req 정보를 못 읽는 상황을 재현해 하이드레이션 에러 발생시키기",
-          "html data attribute에 상태값을 주입하고 CSS 변수·속성 셀렉터로 스켈레톤 노출 여부를 제어하도록 리팩터링하기",
-          "리팩터링 전후 하이드레이션 에러 발생 여부 비교 기록하기"
+          "Next.js 앱 두 개와 헤더 리모트 앱 하나를 Module Federation으로 연결한 로컬 MFE 데모를 구성한다",
+          "로그인 쿠키를 SSR 컴포넌트에서 직접 읽어 헤더를 분기시키고 하이드레이션 에러를 콘솔에 재현한다",
+          "직전 렌더링에 사용한 사용자 상태를 스냅샷 쿠키로 저장하는 미들웨어를 작성한다",
+          "html 태그의 data attribute에 스냅샷 값을 주입하고 CSS 속성 셀렉터로 스켈레톤 노출 여부를 제어한다",
+          "스켈레톤에 들어갈 닉네임·알림 개수 같은 텍스트를 CSS 변수로 내려 그린다",
+          "쿠키가 없는 첫 방문과 CDN 캐시로 서버·클라이언트 값이 어긋난 경우를 각각 확인한다",
+          "Module Federation fallback 스켈레톤이 요청 객체에 접근하지 못하는 제약과 우회 방법을 README에 정리한다"
         ],
         "domainId": "dom-inflab-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-0764139f4ca20e67"
-        ]
-      },
-      {
-        "id": "sg-funnelstep-usefunnel",
-        "title": "온보딩 퍼널에 FunnelStep 기반 useFunnel 훅 적용",
-        "body": "온보딩이나 결제 완료처럼 여러 모달·안내가 조건부로 연쇄 실행되는 도메인에 condition과 fire/cleanup을 갖는 FunnelStep 배열 구조를 적용해 나만의 useFunnel 훅을 설계하고, 강하게 결합된 handleClose 체이닝 방식과 비교한다.",
-        "steps": [
-          "handleClose에서 다음 모달을 직접 호출하는 기존 방식으로 3단계 이상 온보딩 모달 체인 구현하기",
-          "condition·fire·cleanup을 갖는 FunnelStep 타입 정의하고 startFunnel·nextStep API를 제공하는 useFunnel 훅 작성하기",
-          "기존 체이닝 모달을 FunnelStep 배열 기반 구조로 교체하기",
-          "새 모달 단계를 추가할 때 두 방식의 수정 범위(파일 수·코드 라인) 비교 기록하기"
+        "coversItemIds": [
+          "component-split",
+          "auth-access",
+          "render-performance"
         ],
-        "domainId": "dom-inflab-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-f691508707d3b92f"
-        ]
-      },
-      {
-        "id": "sg-gpu",
-        "title": "GPU 합성 기반 스크롤 헤더 성능 비교 프로젝트",
-        "body": "카드가 많은 리스트 페이지에서 스크롤에 반응해 접히는 헤더를 height 기반과 GPU composite(transform) 기반 두 가지로 구현하고, 리플로우와 프레임 드랍 차이를 실측한다.",
-        "steps": [
-          "카드 100개 이상 리스트 페이지와 스크롤 시 접히는 검색바 UI 만들기",
-          "height 값을 직접 변경하는 방식으로 스크롤 헤더 구현하기",
-          "transform 기반 GPU composite 방식으로 동일 UI 다시 구현하기",
-          "브라우저 개발자 도구 Rendering 패널로 두 방식의 reflow 발생 여부와 프레임 드랍 측정해 기록하기"
-        ],
-        "domainId": "dom-inflab-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-0764139f4ca20e67"
-        ]
-      },
-      {
-        "id": "sg-avif-gif-mp4-lcp",
-        "title": "AVIF·GIF→MP4 폴백 이미지 컴포넌트로 LCP 개선",
-        "body": "이미지 응답 크기와 LCP를 줄이기 위해 AVIF·WebP·원본 순서로 폴백하는 picture 컴포넌트를 만들고, 움직이는 GIF는 MP4로 변환해 내려주는 파이프라인을 구현해 실제 크기·LCP 개선을 측정한다.",
-        "steps": [
-          "동일 이미지를 원본·WebP·AVIF 세 포맷으로 준비하기",
-          "picture 태그와 source 순서로 AVIF→WebP→원본 폴백 컴포넌트 구현하기",
-          "움직이는 GIF 파일을 FFmpeg로 MP4 변환해 video 태그로 대체하는 컴포넌트 만들기",
-          "Lighthouse 등으로 적용 전후 이미지 응답 크기(P90)와 LCP 수치 비교 기록하기"
-        ],
-        "domainId": "dom-inflab-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-4dc891a90dc184ed"
-        ]
-      },
-      {
-        "id": "sg-pnpm-cool-down",
-        "title": "pnpm Cool-Down 설정으로 공급망 공격 방어선 구축",
-        "body": "npm postinstall 스크립트를 악용한 공급망 공격을 막기 위해, pnpm의 minimumReleaseAge 기반 Cool-Down과 빌드 스크립트 차단 설정을 프로젝트에 직접 적용하고 실제로 설치가 차단되는지 검증한다.",
-        "steps": [
-          "postinstall 스크립트가 포함된 테스트용 npm 패키지 만들기",
-          "pnpm-workspace.yaml에 minimumReleaseAge 기반 Cool-Down 설정 추가하기",
-          "strictDepBuilds 등 빌드 스크립트 차단 옵션 적용하기",
-          "방금 배포된 신규 버전 패키지를 설치했을 때 실제로 차단되는지 확인하기"
-        ],
-        "domainId": "dom-inflab-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-6515bc5cfe94f94f"
-        ]
-      },
-      {
-        "id": "sg-pr-preview",
-        "title": "PR 라벨 기반 쿠키 라우팅 Preview 환경 미니 구축",
-        "body": "PR에 라벨을 붙이면 격리된 미리보기 환경이 자동 생성되고, 서브도메인 대신 쿠키 값으로 트래픽을 분기하는 구조를 경량 리버스 프록시로 직접 구성한다.",
-        "steps": [
-          "GitHub PR 웹훅을 받아 preview 라벨 여부를 감지하는 간단한 스크립트 만들기",
-          "라벨이 붙은 PR마다 격리된 미니 환경(컨테이너 또는 포트 분리)을 생성하는 파이프라인 구성하기",
-          "쿠키 값에 따라 동일 URL에서 다른 PR 환경으로 라우팅하는 리버스 프록시 규칙 작성하기",
-          "PR이 닫히면 생성된 환경이 자동으로 정리되는지 확인하기"
-        ],
-        "domainId": "dom-inflab-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-f3de48af92e5da7d"
-        ]
-      }
-    ],
-    "deepen": [
-      {
-        "id": "sg-module-federation",
-        "from": "Module Federation으로 원격 모듈을 불러와 렌더링해봤다면",
-        "to": "req에 접근할 수 없는 fallback 제약까지 재현하고 CSS 변수·data attribute 우회 패턴을 직접 구현해보기",
-        "body": "Module Federation의 fallback 스켈레톤이 서버 요청 정보에 접근하지 못하는 제약과 쿠키 기반 조건부 렌더링이 하이드레이션 에러를 유발하는 상황을 직접 만들어보고, 이를 우회하는 패턴을 체득한다.",
-        "steps": [
-          "쿠키 값에 따라 조건부로 다른 UI를 렌더링하는 SSR 컴포넌트 만들기",
-          "CDN 캐싱 등으로 서버·클라이언트 쿠키 값이 달라지는 상황을 의도적으로 재현해 하이드레이션 에러 발생시키기",
-          "컴포넌트 트리 분기 대신 html data attribute와 CSS 변수로 렌더링을 제어하도록 수정하기",
-          "수정 후 하이드레이션 에러가 사라지는지 확인하기"
-        ],
-        "domainId": "dom-inflab-01",
-        "fromItemIds": [],
         "evidenceIds": [
           "ev-0764139f4ca20e67"
         ]
       },
       {
         "id": "sg-suggestion",
-        "from": "여러 앱을 리버스 프록시로 묶어 배포해봤다면",
-        "to": "공통 헤더를 앱쉘 한 벌로 통합하는 구조까지 확장해보기",
-        "body": "리버스 프록시로 여러 애플리케이션을 하나의 도메인처럼 묶은 뒤, 각 앱이 개별적으로 갖고 있던 헤더를 앱쉘 하나로 통합해 중복 구현을 제거하는 구조를 직접 만들어본다.",
+        "title": "완강·결제 안내 모달을 순서대로 띄우는 선언적 퍼널 훅 만들기",
+        "body": "학습 진도율 달성, 완강, 쿠폰 만료처럼 여러 안내 모달이 조건에 따라 연달아 떠야 하는 화면을 만들고, 그 순서를 관리하는 useFunnel 훅을 직접 설계한다. 모달의 handleClose에서 다음 모달을 직접 호출하면 모달끼리 강하게 결합되어 순서를 바꿀 때마다 여러 컴포넌트를 함께 고쳐야 한다. condition과 fire/cleanup을 가진 FunnelStep 배열을 선언하고 startFunnel·nextStep API로만 진행을 제어하면, 개별 모달은 자기가 언제 떠야 하는지 몰라도 되게 만들 수 있다. 모달 타입과 함수 타입 스텝을 한 배열에 섞어도 순서가 보장되는지가 설계의 승부처다.",
         "steps": [
-          "두 개 이상의 독립 프론트엔드 앱을 리버스 프록시로 하나의 경로 아래 묶기",
-          "각 앱에 개별 구현된 헤더 컴포넌트를 비교해 공통 요소 정리하기",
-          "공통 헤더를 별도 앱쉘 모듈로 분리해 각 앱이 이를 불러오도록 연결하기",
-          "앱쉘 헤더 변경 시 나머지 앱을 재배포하지 않고도 반영되는지 확인하기"
+          "condition·fire·cleanup 필드를 갖는 FunnelStep 타입을 정의한다",
+          "스텝 배열을 받아 조건을 통과한 스텝만 차례대로 실행하는 useFunnel 훅을 구현한다",
+          "모달 컴포넌트 안에서 다음 모달을 직접 여는 코드를 걷어내고 nextStep 호출로 대체한다",
+          "모달을 띄우는 스텝과 함수만 실행하는 스텝을 한 배열에 섞어 선언해도 순서가 지켜지는지 확인한다",
+          "진도율 달성과 완강처럼 조건이 동시에 만족될 때의 우선순위 규칙을 코드로 옮긴다",
+          "퍼널 실행 도중 새로고침이 일어났을 때 남은 스텝을 어떻게 처리할지 정해 구현한다",
+          "선언한 스텝이 기대한 순서로 노출되는지 검증하는 테스트를 작성한다"
         ],
         "domainId": "dom-inflab-01",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-0764139f4ca20e67"
-        ]
-      },
-      {
-        "id": "sg-handleclose",
-        "from": "모달을 handleClose에서 직접 체이닝 호출해봤다면",
-        "to": "FunnelStep 배열 기반 선언적 구조로 리팩터링해 결합도 낮추기",
-        "body": "진도율·완강 시점처럼 여러 모달이 연쇄 실행되는 상황을 handleClose 체이닝으로 먼저 구현해본 뒤, FunnelStep 배열 기반 선언적 구조로 리팩터링하며 결합도 차이를 체감한다.",
-        "steps": [
-          "진도율 달성·완강 시점에 순서대로 뜨는 모달 3개를 handleClose 체이닝 방식으로 구현하기",
-          "모달 순서를 바꾸거나 하나를 제거할 때 얼마나 많은 코드를 고쳐야 하는지 기록하기",
-          "condition·fire/cleanup을 갖는 FunnelStep 배열 구조로 동일 기능 리팩터링하기",
-          "리팩터링 후 같은 순서 변경·제거 작업의 수정 범위를 다시 측정해 비교하기"
+        "coversItemIds": [
+          "shared-state",
+          "rule-engine",
+          "component-split"
         ],
-        "domainId": "dom-inflab-01",
-        "fromItemIds": [],
         "evidenceIds": [
           "ev-f691508707d3b92f"
         ]
       },
       {
-        "id": "sg-css-transform",
-        "from": "CSS transform으로 애니메이션을 구현해봤다면",
-        "to": "reflow 기반 구현과 비교 측정해 GPU composite 방식의 실제 이득을 수치로 검증하기",
-        "body": "transform 기반 애니메이션이 왜 reflow 없이 GPU에서 처리되는지 원리를 이해하고, 동일 UI를 두 방식으로 만들어 실제 성능 차이를 수치로 검증한다.",
+        "id": "sg-postinstall-pnpm",
+        "title": "가짜 postinstall 패키지로 pnpm 설치 차단 설정 뚫어보기",
+        "body": "무해한 로그만 남기는 postinstall 스크립트를 가진 더미 패키지를 만들어 로컬 레지스트리에 올리고, 그 패키지를 직접 의존성이 아니라 간접 의존성으로 끌어들이는 워크스페이스를 구성한다. 공급망 공격은 npm lifecycle scripts를 타고 간접 의존성 트리에서 실행되기 때문에 lock 파일만 봐서는 눈에 잘 띄지 않는다. pnpm 11의 minimumReleaseAge 기반 Cool-Down과 strictDepBuilds를 하나씩 켜고 끄면서 어떤 설정이 어떤 경로를 막는지, 막지 못하는 구멍은 무엇인지 직접 설치해 확인하는 보안 데모다. 실제 악성 코드 없이도 공격 경로 재현이 가능하다는 점을 README에 분명히 밝혀 두는 것이 좋다.",
         "steps": [
-          "top·height 등 레이아웃 속성을 직접 바꾸는 방식으로 스크롤 애니메이션 구현하기",
-          "동일 애니메이션을 transform 기반으로 다시 구현하기",
-          "Chrome DevTools Performance 탭에서 두 방식의 레이아웃(reflow) 발생 횟수 비교하기",
-          "측정 결과를 표로 정리해 GPU composite 방식의 실제 이득 문서화하기"
+          "무해한 로그만 출력하는 postinstall 스크립트를 가진 더미 npm 패키지를 만든다",
+          "verdaccio 같은 로컬 레지스트리에 더미 패키지를 게시해 설치 대상으로 삼는다",
+          "더미 패키지를 다른 패키지의 간접 의존성으로 끌어들이는 워크스페이스를 구성한다",
+          "pnpm-workspace.yaml에 minimumReleaseAge를 설정하고 방금 게시한 버전이 설치에서 제외되는지 확인한다",
+          "strictDepBuilds를 켠 상태에서 허용 목록에 없는 빌드 스크립트가 설치를 비정상 종료시키는지 확인한다",
+          "같은 워크스페이스를 npm으로 설치했을 때 postinstall이 그대로 실행되는지 비교한다",
+          "설정별로 막힌 공격 경로와 막지 못한 경로를 표로 정리해 README에 남긴다"
+        ],
+        "domainId": "dom-inflab-03",
+        "coversItemIds": [
+          "devex-tooling",
+          "quality-automation",
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-6515bc5cfe94f94f"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-height",
+        "from": "스크롤하면 접히는 헤더나 검색바를 height 값 애니메이션으로 만들어 봤다면",
+        "to": "같은 헤더를 transform: translateY 기반으로 다시 구현하고 두 버전의 reflow 발생 구간과 프레임 드랍을 측정해 비교한다",
+        "body": "height를 줄이는 방식은 매 프레임 렌더 트리의 레이아웃을 다시 계산하게 만들어, 카드가 많이 깔린 리스트 페이지에서 프레임이 눈에 띄게 밀린다. 같은 모션을 Composite 단계에서 GPU로 처리되는 transform으로 바꾸면 reflow 없이 같은 화면을 만들 수 있다. 두 구현을 나란히 두고 개발자 도구로 차이를 수치로 남기면, '더 빠르다더라'가 아니라 어떤 단계에서 시간이 줄었는지 설명할 수 있게 된다.",
+        "steps": [
+          "스크롤에 따라 접히는 헤더를 height 값 변경 방식으로 구현한다",
+          "같은 동작을 transform: translateY() 방식으로 다시 구현해 두 버전을 나란히 둔다",
+          "카드 수백 개가 깔린 리스트 페이지를 두 구현에 동일하게 붙인다",
+          "개발자 도구 Rendering 패널의 Paint flashing으로 다시 그려지는 영역을 확인한다",
+          "Performance 탭 기록에서 Layout 단계와 Composite 단계에 쓰인 시간을 두 구현끼리 비교한다",
+          "저사양 CPU 스로틀링을 걸고 초당 프레임 수를 다시 측정한다",
+          "측정 수치를 표로 정리해 README에 남긴다"
         ],
         "domainId": "dom-inflab-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "component-split"
+        ],
         "evidenceIds": [
           "ev-0764139f4ca20e67"
         ]
       },
       {
-        "id": "sg-img",
-        "from": "img 태그로 이미지를 단순 표시해봤다면",
-        "to": "S3 Inventory·Athena로 객체 크기 분포를 분석하듯 이미지 크기 통계를 내고 최적화 전략을 설계하기",
-        "body": "실제 서비스에 쓰인 이미지들의 크기 분포를 분석해, 어떤 이미지들을 우선적으로 압축·포맷 변환할지 데이터 기반으로 결정하는 과정을 재현한다.",
-        "steps": [
-          "테스트용 이미지 100장 이상을 크기·포맷별로 수집하기",
-          "이미지 크기 분포를 히스토그램으로 분석하는 스크립트 작성하기",
-          "상위 크기 구간 이미지들만 골라 AVIF 변환 시 절감되는 용량을 계산하기",
-          "분석 결과를 바탕으로 우선 변환 대상 규칙(예: 500KB 이상)을 문서로 정리하기"
-        ],
-        "domainId": "dom-inflab-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-4dc891a90dc184ed"
-        ]
-      },
-      {
-        "id": "sg-cdn",
-        "from": "정적 이미지 CDN을 그냥 사용해봤다면",
-        "to": "PutObject·CopyObject·Lifecycle rule 기반 점진적 티어링 정책까지 설계해 비용 절감 구조 재현하기",
-        "body": "이미지·미디어 보관 비용이 누적되는 상황을 가정해, 접근 빈도에 따라 저장 등급을 점진적으로 낮추는 Lifecycle 정책을 직접 설계하고 예상 절감액을 계산한다.",
-        "steps": [
-          "업로드 후 시간 경과에 따른 이미지 접근 빈도 가상 데이터 만들기",
-          "PutObject·CopyObject로 접근 빈도가 낮은 객체를 저비용 스토리지 클래스로 옮기는 스크립트 작성하기",
-          "Lifecycle rule을 점진적으로 적용했을 때와 한 번에 적용했을 때의 리스크 차이 정리하기",
-          "적용 전후 예상 보관 비용을 계산해 절감률 산출하기"
-        ],
-        "domainId": "dom-inflab-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-4dc891a90dc184ed"
-        ]
-      },
-      {
-        "id": "sg-npm-install",
-        "from": "npm install 스크립트를 그냥 신뢰하고 써봤다면",
-        "to": "minimumReleaseAge·strictDepBuilds 설정으로 postinstall 기반 공급망 공격을 실제로 막아보기",
-        "body": "간접 의존성의 postinstall 스크립트가 악용될 수 있다는 것을 전제로, pnpm의 방어 설정들이 각각 어떤 공격 경로를 막는지 직접 설치해보며 확인한다.",
-        "steps": [
-          "postinstall에서 무해한 로그만 남기는 더미 패키지를 만들어 간접 의존성으로 추가하기",
-          "방어 설정 없이 설치해 postinstall 스크립트가 자동 실행되는지 확인하기",
-          "pnpm 11의 minimumReleaseAge·strictDepBuilds 설정을 켠 뒤 동일 패키지 재설치하기",
-          "설정 적용 전후 postinstall 실행 여부 차이를 기록하기"
-        ],
-        "domainId": "dom-inflab-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-6515bc5cfe94f94f"
-        ]
-      },
-      {
-        "id": "sg-strace",
-        "from": "strace를 한 번도 써본 적 없다면",
-        "to": "병렬 스레드의 디렉토리 생성 경합을 newfstatat·mkdirat 시스템콜 추적으로 직접 규명해보기",
-        "body": "여러 스레드가 동시에 같은 디렉토리를 생성하려 할 때 발생하는 미세한 시간차 경합을 strace로 시스템콜 단위까지 추적해 원인을 규명하는 디버깅 과정을 재현한다.",
-        "steps": [
-          "여러 스레드가 동시에 같은 출력 디렉토리를 생성하도록 만드는 병렬 파일 처리 프로그램 작성하기",
-          "간헐적으로 발생하는 파일 쓰기 오류를 재현하기",
-          "strace로 newfstatat·mkdirat 시스템콜 호출 순서와 타임스탬프를 추적하기",
-          "디렉토리 생성 함수의 반환값(EEXIST) 처리 로직을 확인해 오판 여부 점검하기"
-        ],
-        "domainId": "dom-inflab-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-6e4cc639b7967b6a"
-        ]
-      },
-      {
         "id": "sg-suggestion-2",
-        "from": "디렉토리 생성 실패를 무조건 에러로 처리해봤다면",
-        "to": "create_directories의 EEXIST 반환값 처리 버그를 재현하고 올바르게 고쳐보기",
-        "body": "이미 존재하는 디렉토리를 생성하려 할 때 반환되는 EEXIST를 무조건 에러로 처리하는 코드 결함을 재현하고, 경합 상황에서도 정상 동작하도록 수정한다.",
+        "from": "이메일·프로필·약관 동의를 나눠 받는 다단계 회원가입 폼을 단계 번호 상태로 만들어 봤다면",
+        "to": "각 단계를 condition과 fire/cleanup을 가진 FunnelStep으로 선언해 nextStep 호출만으로 진행되게 바꾸고, 약관 동의 퍼널을 회원가입 퍼널의 한 스텝에서 중첩 실행하면서 즉시 실행할 스텝과 제외할 스텝을 지정한다",
+        "body": "단계 번호를 증감시키는 방식은 단계가 늘거나 조건부로 건너뛰는 단계가 생기는 순간 분기문이 폼 컴포넌트 안에 쌓인다. 각 단계를 선언적인 FunnelStep 배열로 바꾸면 진행 로직이 한곳에 모이고, 퍼널 안에서 다른 퍼널을 중첩 실행하는 것도 스텝 목록 조합 문제로 바뀐다. 중첩 시 즉시 실행할 스텝과 제외할 스텝을 선언으로 다루는 부분이 이 실습에서 가장 까다롭다.",
         "steps": [
-          "디렉토리 생성 함수가 EEXIST를 무조건 에러로 처리하는 코드를 작성하기",
-          "여러 스레드가 동시에 같은 디렉토리를 생성해 EEXIST가 발생하는 상황 재현하기",
-          "EEXIST는 정상 상태로 처리하고 그 외 에러만 실패로 처리하도록 로직 수정하기",
-          "수정 후 동시성 테스트를 반복 실행해 오류가 사라지는지 확인하기"
+          "다단계 회원가입 폼의 각 단계를 condition·fire·cleanup을 가진 FunnelStep 선언으로 옮긴다",
+          "단계 이동을 컴포넌트 내부 상태 변경 대신 nextStep 호출 하나로 통일한다",
+          "입력값 검증 결과를 condition에 연결해 조건에 맞지 않는 단계는 건너뛰게 만든다",
+          "약관 동의 퍼널을 회원가입 퍼널의 한 스텝에서 중첩 실행하도록 구현한다",
+          "중첩 실행되는 퍼널에서 즉시 실행할 스텝과 제외할 스텝을 선언하는 옵션을 만든다",
+          "브라우저 뒤로가기로 이전 단계에 돌아왔을 때 cleanup이 한 번만 호출되는지 확인한다",
+          "기대한 단계 실행 순서를 적어 두고 실제 호출 순서와 비교하는 테스트를 작성한다"
         ],
-        "domainId": "dom-inflab-03",
-        "fromItemIds": [],
+        "domainId": "dom-inflab-01",
+        "fromItemIds": [
+          "form-submit",
+          "shared-state"
+        ],
         "evidenceIds": [
-          "ev-6e4cc639b7967b6a"
+          "ev-f691508707d3b92f"
         ]
       },
       {
-        "id": "sg-develop-qa",
-        "from": "develop 단일 환경에서 QA 순서를 기다려봤다면",
-        "to": "HTTPRoute 쿠키 값 라우팅으로 동일 URL에서 병렬 Preview 환경에 접속하는 구조까지 구현하기",
-        "body": "하나의 QA 환경을 여러 PR이 순서대로 기다려 쓰는 병목을 없애기 위해, 동일 URL에서도 쿠키 값에 따라 서로 다른 PR의 Preview 환경으로 라우팅되는 구조를 직접 구현한다.",
+        "id": "sg-ui-import-props",
+        "from": "UI 라이브러리 메이저 버전을 올리며 import 경로와 props를 손으로 고쳐 봤다면",
+        "to": "공식 문서를 md와 manifest.json 색인으로 로컬에 받아 두고 변환·테스트·검증 절차를 커맨드 파일로 고정해, AI 에이전트가 컴포넌트마다 같은 순서를 밟게 만든다",
+        "body": "버전 업그레이드를 에이전트에게 자유 프롬프트로 시키면 매번 다른 판단을 하고, 문서에 없는 props를 그럴듯하게 지어내기도 한다. 공식 문서를 로컬 1차 출처로 내려두고 컴포넌트 이름으로 찾을 수 있게 색인을 붙인 다음, 변환·테스트·검증 순서를 커맨드 파일로 못 박으면 같은 입력에 같은 결과가 나오는지 비교할 수 있다. 절차가 없을 때와 있을 때의 diff를 나란히 남기는 것이 이 실습의 결과물이다.",
         "steps": [
-          "동일한 도메인으로 접근 가능한 PR별 미니 환경 두 개 이상 준비하기",
-          "요청 쿠키 값을 확인해 어느 PR 환경으로 보낼지 결정하는 라우팅 규칙 작성하기",
-          "쿠키 값을 바꿔가며 같은 URL에서 서로 다른 PR 환경이 응답하는지 확인하기",
-          "쿠키가 없는 신규 방문자에게는 기본 환경으로 라우팅되도록 처리하기"
+          "옮기려는 UI 라이브러리의 공식 문서를 md 파일로 내려받아 저장소 안에 둔다",
+          "내려받은 문서를 컴포넌트 이름으로 찾을 수 있게 manifest.json 색인을 만든다",
+          "컴포넌트 하나를 옮기는 변환·테스트·검증 순서를 커맨드 파일로 고정한다",
+          "같은 컴포넌트를 자유 프롬프트로 한 번, 커맨드 파일로 한 번 옮겨 결과 diff를 비교한다",
+          "문서에 없는 props를 에이전트가 만들어냈는지 걸러내는 검증 단계를 절차에 넣는다",
+          "컴포넌트 열 개를 절차대로 옮기며 매번 같은 결과가 나오는지 기록한다"
         ],
         "domainId": "dom-inflab-03",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "visual-tokens",
+          "quality-automation"
+        ],
         "evidenceIds": [
-          "ev-f3de48af92e5da7d"
+          "ev-fa91e90d0c65243d"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "공통 버튼·모달을 묶어 사내용 디자인 시스템 패키지로 만들어 봤다면",
+        "to": "구버전과 신버전 컴포넌트가 한 앱에서 동시에 뜨도록 Provider와 CSS 프리픽스를 분리하고, codemod와 프리뷰 스토리북으로 화면 단위씩 옮긴다",
+        "body": "여러 애플리케이션이 의존하는 디자인 시스템을 한 번에 갈아끼우면 실패 지점이 배포 하나에 몰린다. 구버전과 신버전이 한 애플리케이션 안에서 공존하게 만들어 두면 화면 단위로 나눠 옮기고 문제가 생긴 화면만 되돌릴 수 있다. 스타일 충돌을 막는 CSS 프리픽스 분리, 의존성 격리, props 이름을 일괄 치환하는 codemod, 전후를 나란히 보는 프리뷰 스토리북까지 갖추면 리스크를 쪼갠 마이그레이션이 어떤 모양인지 직접 경험할 수 있다.",
+        "steps": [
+          "구버전과 신버전 UI 라이브러리를 한 저장소에 동시에 설치해 충돌 지점을 확인한다",
+          "두 버전의 스타일이 섞이지 않도록 CSS 클래스 프리픽스를 서로 다르게 지정한다",
+          "구버전 Provider와 신버전 Provider를 함께 감싸는 래퍼를 만들어 한 화면에 두 버전 컴포넌트를 렌더한다",
+          "새 버전 의존성을 peerDependencies 대신 dependencies로 두었을 때의 중복 설치 영향을 확인한다",
+          "바뀐 props 이름을 일괄 치환하는 codemod를 작성해 화면 하나에 적용한다",
+          "옮기기 전후 컴포넌트를 나란히 보여주는 프리뷰 스토리북을 띄워 시각 차이를 확인한다",
+          "화면 하나만 새 버전으로 옮긴 상태에서 되돌리는 절차를 실제로 한 번 실행해 본다"
+        ],
+        "domainId": "dom-inflab-03",
+        "fromItemIds": [
+          "visual-tokens",
+          "legacy-migration"
+        ],
+        "evidenceIds": [
+          "ev-fa91e90d0c65243d"
         ]
       }
     ]
@@ -337,20 +217,6 @@
       "url": "https://tech.inflab.com/20250921-react-funnel-hook/"
     },
     {
-      "id": "ev-bf8d35d06e55dca0",
-      "title": "학습에이전트 - Building the Brain",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.inflab.com/20260621-study-agent/학습에이전트 - Building the Brain/"
-    },
-    {
-      "id": "ev-4dc891a90dc184ed",
-      "title": "Amazon S3 보관 비용과 이미지 CDN 트래픽 최적화",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.inflab.com/20251029-optimize-s3/"
-    },
-    {
       "id": "ev-6515bc5cfe94f94f",
       "title": "소프트웨어 공급망 공격, pnpm으로 1차 방어선 구축하기",
       "publishedAt": "",
@@ -363,20 +229,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.inflab.com/20260606-ds-migration-ai/"
-    },
-    {
-      "id": "ev-6e4cc639b7967b6a",
-      "title": "strace 추적으로 8μs 차이의 동시성 버그 찾기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.inflab.com/20251210-strace-shaka-packager-debugging/"
-    },
-    {
-      "id": "ev-f3de48af92e5da7d",
-      "title": "Argo CD, Linkerd 기반 QA 병목 제거: PR Preview 환경 구축",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.inflab.com/20251121-pr-preview/"
     }
   ]
 }

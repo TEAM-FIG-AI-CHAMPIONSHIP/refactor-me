@@ -7,15 +7,15 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-line-plus-01",
-      "label": "데이터 플랫폼 및 대규모 데이터 처리",
+      "label": "대규모 데이터 레이크와 콘텐츠 모더레이션",
       "counts": {
         "blog": 5
       },
@@ -29,57 +29,53 @@
     },
     {
       "id": "dom-line-plus-02",
-      "label": "코드 품질·서비스 신뢰성(SLO)·AI 활용 도구화 잡다 사례",
+      "label": "LLM 활용 개발 도구와 온디바이스 AI 모델",
       "counts": {
         "blog": 5
       },
       "evidenceIds": [
-        "ev-85ac372029536172",
         "ev-468431b8d6341b94",
-        "ev-f3f7a07e40c61276",
-        "ev-7b2ced627ac54470",
+        "ev-d79b592842b1ef3a",
+        "ev-06db977f83407f24",
+        "ev-55240cda3659fef2",
         "ev-ff858639672af3af"
       ]
     },
     {
       "id": "dom-line-plus-03",
-      "label": "AI 에이전트 개발 및 조직 도입",
+      "label": "LLM 에이전트·MCP 기반 사내 개발 자동화",
       "counts": {
-        "blog": 12
+        "blog": 17
       },
       "evidenceIds": [
         "ev-c7d00573c02ce3e7",
         "ev-1d86f7e2ccf0bff9",
+        "ev-fc584354289ef378",
         "ev-732d4cb0f1da0625",
+        "ev-c815a66246add949",
         "ev-4c6013a7a5627112",
         "ev-be7ddeff2dd41ce4",
         "ev-dbdf3a6e20e207ec",
         "ev-22095dc9b999f659",
         "ev-8333f5f757073f6f",
+        "ev-12e695132f428fee",
+        "ev-9682e7e1ff73a994",
+        "ev-b1326b198fcbd8fd",
+        "ev-80a653d5f3b7f721",
         "ev-3bfa0d87bfb39ff2",
         "ev-ebd12886f6888a58",
-        "ev-a04342e1e15895b2",
         "ev-4304943751d9463a"
       ]
     },
     {
-      "id": "dom-line-plus-04",
-      "label": "백엔드 인프라 및 분산 시스템 아키텍처",
-      "counts": {
-        "blog": 1
-      },
-      "evidenceIds": [
-        "ev-9f93d4ffe8d3de12"
-      ]
-    },
-    {
       "id": "dom-line-plus-05",
-      "label": "AI 보안 및 가드레일",
+      "label": "AI 에이전트 보안과 가드레일 모델 고도화",
       "counts": {
-        "blog": 6
+        "blog": 7
       },
       "evidenceIds": [
         "ev-9cf6399309a56819",
+        "ev-705232e2bf2451de",
         "ev-b2d7ebfb743a97fe",
         "ev-a1dc6e658ae1888b",
         "ev-46d2696d24341575",
@@ -91,105 +87,235 @@
   "suggestions": {
     "new": [
       {
-        "id": "sg-llm",
-        "title": "비전 임베딩+경량 분류기+멀티모달 LLM 단계형 이미지 검수 파이프라인",
-        "body": "대규모 이미지 콘텐츠를 다루는 서비스에서 정책이 자주 바뀌고 추론 비용이 부담될 때, 사전학습 비전 표현으로 임베딩을 뽑아 경량 분류 계층에서 1차 판정하고 애매한 케이스만 멀티모달 LLM으로 넘기는 단계형 파이프라인을 구현해본다. 정책 변경 시 경량 분류기만 재학습하면 되도록 설계해 정책 대응 비용을 낮추는 것이 핵심이다.",
+        "id": "sg-namenode",
+        "title": "블록 수가 많은 디렉터리를 골라 스몰 파일을 자동 병합하고 NameNode 조회 시간 비교하기",
+        "body": "라인플러스는 1EB급 HDFS를 연계하면서 작은 파일이 쌓인 테이블이 NameNode 메타데이터 부하를 키우는 문제를 겪었습니다. Docker로 띄운 단일 노드 HDFS나 로컬 파일시스템으로 같은 구조를 축소해, 디렉터리별 파일 수·평균 크기·블록 수를 주기적으로 집계하고 임계치를 넘는 곳을 골라 compaction을 돌리는 배치를 직접 만들어 보세요. 병합 전후의 메타데이터 조회 시간을 숫자로 남기면 왜 스몰 파일이 문제인지 설명할 근거가 생깁니다.",
         "steps": [
-          "사전학습 비전 모델(CLIP 등)로 이미지 임베딩을 추출하는 전처리 모듈을 구현한다.",
-          "임베딩을 입력으로 받는 경량 분류 계층(로지스틱 회귀 또는 소형 MLP)을 학습시켜 1차 판정 API를 만든다.",
-          "경량 분류기의 확신도가 낮은 케이스만 멀티모달 LLM API로 넘겨 2차 판정하는 라우팅 로직을 구현한다.",
-          "정책 카테고리를 하나 추가했을 때 경량 분류기만 재학습해 전체 파이프라인을 갱신하는 시나리오를 재현하고 소요 시간을 측정한다."
+          "디렉터리별 파일 수와 평균 파일 크기, 블록 수를 주기적으로 집계하는 잡을 만든다",
+          "임계치를 넘는 디렉터리를 스몰 파일 후보로 자동 선별하는 규칙을 코드로 정의한다",
+          "블록 수가 많은 디렉터리의 작은 파일들을 하나의 큰 파일로 합치는 compaction 작업을 실행한다",
+          "병합 전후의 NameNode 메타데이터 조회 시간과 블록 수를 측정해 표로 비교한다",
+          "병합 도중 실패했을 때 원본을 보존하고 다시 시도하는 경로를 만든다"
         ],
         "domainId": "dom-line-plus-01",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "ingest-load",
+          "scheduled-job",
+          "perf-tuning"
+        ],
         "evidenceIds": [
-          "ev-3e331a33fd4c18ba"
+          "ev-23cf6350ff5eb6c3"
         ]
       },
       {
-        "id": "sg-q-a",
-        "title": "의미 단위 컨텍스트 저장소를 갖춘 사내 문서 Q&A 에이전트",
-        "body": "에이전트가 모든 대화·문서를 매번 프롬프트에 욱여넣는 대신, 컨텍스트를 의미 단위로 저장하고 필요한 조각만 선택·지연 로딩하는 구조를 직접 구현해본다. 사용된 컨텍스트 조각의 실제 사용 효과를 추적해 불필요한 조각을 폐기하는 로직까지 포함한다.",
+        "id": "sg-cdc-iceberg-delete",
+        "title": "주문 변경 로그를 CDC로 받아 Iceberg에 증분 반영하고 delete 파일 팽창 막기",
+        "body": "전체 덤프로 테이블을 매번 다시 쓰면 반영이 늦어지는 문제를 라인플러스는 CDC와 Iceberg Merge-on-Read로 바꿔 풀었습니다. 직접 정한 도메인(주문 상태 변경 같은)으로 MySQL 변경분을 캡처해 Iceberg 테이블에 upsert하는 작은 파이프라인을 만들고, identifier field를 지정했을 때와 빠뜨렸을 때 equality delete 파일이 어떻게 달라지는지 직접 확인해 보세요. 전체 덤프 대비 반영 지연이 얼마나 줄었는지가 이 프로젝트의 결과물입니다.",
         "steps": [
-          "문서·대화를 의미 단위 청크로 분리해 메타데이터와 함께 저장하는 스토어를 구현한다.",
-          "질의마다 관련 청크만 선택해 지연 로딩하는 검색·조립 로직을 만든다.",
-          "응답 생성 후 각 청크가 실제로 답변에 기여했는지 추적하는 로깅을 추가한다.",
-          "사용 효과가 낮은 청크를 주기적으로 폐기하는 배치 작업을 구현하고 토큰 사용량 변화를 측정한다."
-        ],
-        "domainId": "dom-line-plus-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-be7ddeff2dd41ce4"
-        ]
-      }
-    ],
-    "deepen": [
-      {
-        "id": "sg-iceberg",
-        "from": "Iceberg 테이블에 데이터를 배치로 적재해봤다면",
-        "to": "CDC·Flink 기반 Merge-on-Read 구조로 전환해 반영 지연을 직접 줄여본다",
-        "body": "Hive 전체 덤프 방식의 재작성 지연 문제를 Iceberg의 Merge-on-Read와 CDC 스트림으로 해결한 구조를 소규모로 재현한다. identifier field를 명시해 equality delete 팽창을 제어하는 설정까지 직접 실험해 반영 시간이 실제로 단축되는지 측정한다.",
-        "steps": [
-          "소규모 MySQL 테이블에 CDC 도구를 연결해 변경분을 Kafka로 스트리밍한다.",
-          "Flink Job으로 변경분을 읽어 Iceberg 테이블에 Merge-on-Read 방식으로 반영한다.",
-          "identifier field를 명시하지 않은 상태와 명시한 상태 각각에서 equality delete 파일 크기 증가 추이를 비교한다.",
-          "배치 전체 재작성 방식과 CDC·MoR 방식의 반영 시간을 동일 데이터량 기준으로 측정해 비교한다."
+          "MySQL 주문 테이블의 변경분을 Debezium으로 캡처해 Kafka 토픽으로 흘려보낸다",
+          "Flink 잡에서 변경 이벤트를 읽어 Iceberg 테이블에 upsert로 반영한다",
+          "Iceberg 테이블에 identifier field를 지정한 경우와 빠뜨린 경우의 delete 파일 크기를 비교한다",
+          "전체 덤프 방식과 증분 반영 방식의 반영 지연 시간을 같은 데이터로 측정한다",
+          "체크포인트 도중 잡을 강제 종료한 뒤 재시작해 중복되거나 사라진 행이 있는지 확인한다"
         ],
         "domainId": "dom-line-plus-01",
-        "fromItemIds": [],
+        "coversItemIds": [
+          "ingest-load",
+          "pipeline-flow",
+          "incremental-load"
+        ],
         "evidenceIds": [
           "ev-c11b5345951a8b7b"
         ]
       },
       {
         "id": "sg-suggestion",
-        "from": "장애 알림을 받고 로그·메트릭을 수동으로 뒤져본 적이 있다면",
-        "to": "메트릭·로그·트레이스를 자동으로 상관 분석하는 진단 도구까지 만들어본다",
-        "body": "SRE Observer처럼 장애 알림 발생 시 여러 관측 도구를 순회하던 수작업을 자동화하는 구조를 재현한다. 원인 분석은 자동화하되 실제 상태 변경 조치는 승인 기반으로 분리해 안전장치를 두는 설계까지 구현한다.",
+        "title": "짧은 채팅방 이름·설명의 유해성을 토큰 확률로 판정하는 경량 분류기 만들기",
+        "body": "라인플러스는 오픈챗 이름·설명처럼 문맥이 거의 없는 짧은 텍스트를 판별하려고 경량 가드레일 모델을 LoRA로 학습하고, 이분법 대신 위반 토큰 확률을 점수로 써서 임계값을 조정했습니다. 공개 유해 표현 데이터로 같은 구조를 만들되 판정 결과를 확률 점수로 뽑아, 임계값을 움직였을 때 정밀도·재현율과 사람이 검수해야 할 건수가 어떻게 맞바뀌는지 측정해 보세요. 짧은 문장은 오탐이 쉽게 나므로 검수 구간을 남기는 설계가 핵심입니다.",
         "steps": [
-          "임의의 Spring Boot 서비스에 메트릭·로그·트레이스 수집을 연결한다.",
-          "알림이 발생하면 관련 시간대의 메트릭·로그·트레이스를 자동으로 상관 분석하는 로직을 구현한다.",
-          "분석 결과를 바탕으로 원인 후보를 제시하되, 실제 조치(재시작, 롤백 등)는 사람의 승인 없이 실행되지 않도록 분리한다.",
-          "승인 전·후 단계를 로그로 남겨 조치 이력을 추적할 수 있게 만든다."
+          "채팅방 이름·설명처럼 짧은 문장을 유해/정상 라벨과 함께 모아 학습 세트로 정리한다",
+          "경량 가드레일 모델을 LoRA로 미세조정해 짧은 문장 판별에 맞춘다",
+          "모델이 내놓는 위반 토큰 확률을 점수로 뽑아 임계값별 정밀도와 재현율을 표로 만든다",
+          "임계값 근처의 애매한 건만 사람 검수로 넘기도록 분리하고 검수 대상 비율을 측정한다",
+          "학습한 모델을 불러와 문장을 입력받고 판정 점수를 돌려주는 추론 API를 만든다"
         ],
         "domainId": "dom-line-plus-02",
-        "fromItemIds": [],
+        "coversItemIds": [
+          "feature-transform",
+          "train-compare",
+          "predict-serve"
+        ],
         "evidenceIds": [
-          "ev-85ac372029536172"
+          "ev-d79b592842b1ef3a"
         ]
       },
       {
-        "id": "sg-adk",
-        "from": "ADK로 단일 에이전트를 하나 만들어봤다면",
-        "to": "sub-agent 분리와 context filter까지 적용해 토큰 사용량 절감을 직접 측정해본다",
-        "body": "ADK 에이전트가 context rot과 토큰 낭비를 겪는 문제를 State·include_contents·도구 필터링·sub-agent·context filter로 해결한 구조를 재현한다. 기법을 하나씩 추가하며 토큰 사용량이 실제로 줄어드는지 단계별로 측정한다.",
+        "id": "sg-suggestion-2",
+        "title": "에이전트 맥락을 의미 단위로 쪼개 필요한 조각만 불러오는 컨텍스트 저장소 만들기",
+        "body": "프롬프트에 모든 정보를 밀어 넣는 token stuffing은 비용도 늘고 정확도도 떨어진다는 것이 라인플러스가 짚은 문제였습니다. 문서·규칙·이전 대화를 의미 단위 조각으로 저장해 두고 질문마다 필요한 조각만 골라 넣는 저장소를 직접 만들어 보세요. 조각마다 수명과 인용 횟수를 기록해 두면, 실제로 답에 쓰이지 않는 맥락이 무엇인지 데이터로 드러납니다.",
         "steps": [
-          "단일 에이전트로 도구 필터링 없이 작업을 수행하는 v1 버전을 ADK로 구현한다.",
-          "sub-agent로 역할을 분리하고 tool_filter를 적용한 v2 버전을 구현한다.",
-          "context filter로 컨텍스트 수명과 범위를 분리하는 v3 버전을 추가로 구현한다.",
-          "각 버전에서 동일 작업 수행 시 토큰 사용량을 측정해 단계별 절감 효과를 비교 정리한다."
+          "에이전트에 넣던 긴 프롬프트를 의미 단위 조각으로 쪼개 저장소에 적재한다",
+          "질문마다 어떤 조각을 넣을지 고르는 선택 규칙을 구현한다",
+          "조각마다 수명을 정해 오래된 맥락을 자동으로 폐기하게 만든다",
+          "조각이 답변에 인용된 횟수를 기록해 쓸모없는 조각을 찾아낸다",
+          "전부 밀어 넣는 방식과 골라 넣는 방식의 토큰 사용량과 정답률을 같은 질문 세트로 비교한다"
         ],
         "domainId": "dom-line-plus-03",
-        "fromItemIds": [],
+        "coversItemIds": [
+          "context-assembly",
+          "agent-loop",
+          "tool-calling"
+        ],
         "evidenceIds": [
-          "ev-22095dc9b999f659"
+          "ev-be7ddeff2dd41ce4"
         ]
       },
       {
-        "id": "sg-jwt",
-        "from": "JWT 기반 서비스 간 인증을 구현해봤다면",
-        "to": "중앙 IdP 신뢰와 scope 기반 위임 인가까지 확장한 ID-JAG 흐름을 직접 설계해본다",
-        "body": "AI 에이전트가 여러 기업·서비스 API를 대신 호출할 때 필요한 위임 권한 표현 방식인 ID-JAG의 핵심 개념을 학습하고, 기존 JWT 인증 구조에 위임 인가 계층을 추가로 설계해본다.",
+        "id": "sg-suggestion-3",
+        "title": "공격·정상 샘플을 자동 생성해 가드레일의 오탐·미탐을 반복 측정하는 평가 루프 만들기",
+        "body": "가드레일을 만들어도 평가할 데이터가 없어 성능을 말할 수 없는 문제를 라인플러스는 코딩 에이전트로 샘플을 생성해 풀었습니다. 프롬프트 인젝션·탈옥 같은 공격 카테고리와 정상 요청 카테고리를 먼저 정의하고, 카테고리별 샘플 생성부터 판정 수집, 오탐·미탐 집계까지 한 번의 명령으로 돌아가는 루프를 만들어 보세요. 미탐이 많은 카테고리만 다시 생성해 재평가하도록 닫아 두면 평가셋이 스스로 자랍니다.",
         "steps": [
-          "기존 서비스 간 JWT 인증 구조에 에이전트가 대리 호출하는 시나리오를 추가한다.",
-          "중앙 IdP를 신뢰 기준점으로 삼아 scope 기반 grant를 발급하는 인가 서버를 구현한다.",
-          "에이전트가 위임받은 scope를 넘어선 API를 호출하려 할 때 거부되는지 검증한다.",
-          "ID-JAG 표준 문서와 자신의 구현을 비교해 어떤 부분이 단순화됐는지 정리한다."
+          "프롬프트 인젝션·탈옥 등 공격 카테고리와 정상 요청 카테고리를 목록으로 정의한다",
+          "코딩 에이전트로 카테고리별 공격 샘플과 정상 샘플을 자동 생성한다",
+          "생성한 샘플을 가드레일 판정 API에 넣어 결과를 모은다",
+          "카테고리별 오탐률과 미탐률을 집계해 리포트로 출력한다",
+          "미탐이 많은 카테고리만 샘플을 다시 생성해 평가를 반복하도록 자동화한다"
         ],
         "domainId": "dom-line-plus-05",
-        "fromItemIds": [],
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard",
+          "experiment-compare"
+        ],
         "evidenceIds": [
-          "ev-b2d7ebfb743a97fe"
+          "ev-a1dc6e658ae1888b"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-spark",
+        "from": "Spark 배치 잡을 로컬에서 돌려 로그 파일을 집계해 봤다면",
+        "to": "Spark Structured Streaming을 로컬 쿠버네티스에 올리고 Kafka 부하 테스트로 처리량과 spill 동작을 측정한다",
+        "body": "라인플러스 광고 데이터 팀은 YARN/HDFS에 묶여 생기는 자원 경합을 피하려고 스트리밍 잡을 쿠버네티스로 옮겼고, Kafka로 부하를 밀어 넣어 처리량과 spill을 확인했습니다. 배치만 돌려 본 경험을 이어서, 같은 집계를 스트리밍으로 바꾸고 executor 메모리와 오버헤드 비율을 움직였을 때 spill과 OOM 종료가 어떻게 달라지는지 직접 재현해 보세요.",
+        "steps": [
+          "Kafka 토픽으로 클릭 로그 같은 이벤트를 계속 흘려보내는 생성기를 만든다",
+          "Spark Structured Streaming 잡을 로컬 쿠버네티스 클러스터에 배포해 실행한다",
+          "초당 이벤트 수를 단계별로 올리며 처리량과 지연 시간을 측정한다",
+          "executor 메모리와 오버헤드 비율을 바꿔가며 spill 발생과 OOM 종료 횟수를 기록한다",
+          "같은 잡을 YARN에서 돌렸을 때와 자원 격리가 어떻게 달라지는지 정리한다"
+        ],
+        "domainId": "dom-line-plus-01",
+        "fromItemIds": [
+          "pipeline-flow",
+          "orchestration-ops"
+        ],
+        "evidenceIds": [
+          "ev-61b374ee9d7ece39"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "from": "이미지 분류 모델을 학습해 정확도를 재봤다면",
+        "to": "사전학습 비전 표현은 고정하고 경량 분류 계층만 다시 학습해 정책 변경 비용을 재고, 애매한 건만 멀티모달 LLM으로 넘긴다",
+        "body": "라인플러스는 모더레이션 정책이 바뀔 때마다 모델을 통째로 다시 학습하는 비용을 피하려고 표현 학습과 분류 계층을 분리했고, 판단이 어려운 이미지에만 멀티모달 LLM을 붙였습니다. 라벨 기준이 바뀐 상황을 만들어 두 방식의 재학습 시간과 정확도를 비교하고, LLM으로 넘어가는 비율이 건당 비용을 얼마나 바꾸는지 계산해 보세요.",
+        "steps": [
+          "사전학습 비전 인코더를 고정하고 그 위에 경량 분류 계층만 붙여 학습한다",
+          "라벨 기준이 바뀐 상황을 가정해 분류 계층만 다시 학습하는 데 걸리는 시간을 측정한다",
+          "모델 전체를 다시 미세조정하는 방식과 분류 계층만 갱신하는 방식의 정확도를 비교한다",
+          "경량 분류기가 애매하다고 판단한 이미지만 멀티모달 LLM으로 다시 판정하게 연결한다",
+          "멀티모달 LLM으로 넘어간 비율과 건당 추론 비용을 계산해 표로 남긴다"
+        ],
+        "domainId": "dom-line-plus-01",
+        "fromItemIds": [
+          "train-compare",
+          "feature-transform"
+        ],
+        "evidenceIds": [
+          "ev-3e331a33fd4c18ba"
+        ]
+      },
+      {
+        "id": "sg-rag",
+        "from": "문서를 임베딩해 검색하고 답을 만드는 RAG 챗봇을 만들어 봤다면",
+        "to": "ChromaDB 컬렉션과 메타데이터 사용법을 스킬로 묶어, 검색 절차를 필요한 시점에만 불러오게 바꾼다",
+        "body": "라인플러스는 대량 기술 문서를 에이전트가 참조할 때 검색 절차 자체를 매번 프롬프트에 싣는 대신 스킬로 패키징해 필요한 순간에만 로딩했습니다. 이미 만든 RAG에서 '어떤 컬렉션을 어떤 메타데이터로 검색하는가'라는 지식만 떼어내 스킬 문서로 만들고, 스킬이 있을 때와 없을 때 입력 토큰과 검색 정확도가 어떻게 달라지는지 같은 질문 세트로 채점해 보세요.",
+        "steps": [
+          "기술 문서 수백 건을 청크로 나눠 ChromaDB 컬렉션에 적재한다",
+          "컬렉션 이름과 메타데이터 필드 사용법만 담은 검색 절차 스킬 문서를 작성한다",
+          "검색 절차를 매번 프롬프트에 싣는 방식과 필요할 때만 불러오는 방식의 입력 토큰 수를 비교한다",
+          "같은 질문 세트로 검색 결과의 정확도를 채점해 두 방식의 차이를 기록한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "fromItemIds": [
+          "retrieval-grounding",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-9682e7e1ff73a994"
+        ]
+      },
+      {
+        "id": "sg-grafana",
+        "from": "Grafana 대시보드에 메트릭을 띄워 놓고 이상이 보이면 눈으로 훑어봤다면",
+        "to": "메트릭·Loki·Tempo를 도구로 등록해 자연어 질문을 상관 분석으로 바꾸고, 근거가 없으면 답을 만들지 않게 막는다",
+        "body": "라인플러스 SRELens는 장애 분석에서 사람이 대시보드를 옮겨 다니며 하던 탐색을 에이전트에 맡기되, 조회 결과에 근거가 없으면 답을 제한하도록 설계했습니다. 실습용 서비스에 메트릭·로그·트레이스를 함께 내보내 두고, 자연어 질문을 받아 어떤 조회를 할지 정하고 결과를 엮는 루프를 만든 뒤 장애를 주입해 원인 판정이 맞는지 채점해 보세요.",
+        "steps": [
+          "Grafana에 메트릭·로그·트레이스를 함께 보내는 실습용 서비스를 띄운다",
+          "메트릭과 Loki, Tempo를 조회하는 함수를 에이전트 도구로 등록한다",
+          "자연어 질문을 받아 어떤 조회를 할지 정하고 결과를 엮어 분석하는 실행 루프를 구현한다",
+          "조회 결과에 근거가 없으면 답을 만들지 않고 모른다고 답하도록 출력 검증을 넣는다",
+          "의도적으로 장애를 주입해 에이전트가 짚은 원인이 실제 원인과 맞는지 채점한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "fromItemIds": [
+          "observability",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-1d86f7e2ccf0bff9"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "from": "프롬프트를 손으로 고쳐가며 결과가 좋아지는지 눈으로 확인해 봤다면",
+        "to": "후보 생성과 변이, LLM 평가, Pareto 기준 선택을 반복하는 최적화 루프로 프롬프트를 자동으로 개선한다",
+        "body": "라인플러스는 수작업 프롬프트 튜닝을 유전 알고리즘형 루프로 바꿔, 후보를 변이시키고 평가해 남길 후보를 Pareto 기준으로 골랐습니다. 먼저 채점 함수와 평가셋을 고정해 두고 세대를 돌리면서 점수와 토큰 비용 두 축을 함께 보면, 손으로 고칠 때는 보이지 않던 트레이드오프가 드러납니다.",
+        "steps": [
+          "프롬프트 후보를 채점할 평가 함수와 고정 데이터셋을 먼저 정한다",
+          "기존 후보를 변이시켜 새 프롬프트 후보를 만드는 생성 단계를 구현한다",
+          "평가 점수와 토큰 비용을 두 축으로 두고 Pareto 기준으로 남길 후보를 고른다",
+          "세대별 최고 점수 변화를 기록해 손으로 튜닝한 프롬프트와 비교한다",
+          "평가 호출을 병렬로 돌려 한 세대를 도는 시간을 줄인다"
+        ],
+        "domainId": "dom-line-plus-05",
+        "fromItemIds": [
+          "context-assembly",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-9cf6399309a56819"
+        ]
+      },
+      {
+        "id": "sg-suggestion-6",
+        "from": "공개된 이미지 캡션 모델을 불러와 캡션을 뽑아 봤다면",
+        "to": "캡션 데이터를 짧게 재구성하고 다단계 knowledge distillation으로 비자기회귀 생성 모델을 학습해 지연을 줄인다",
+        "body": "라인플러스는 온디바이스 이미지 캡션에서 토큰을 하나씩 내는 자동회귀 방식의 지연이 문제라, 캡션을 짧게 재구성하고 단계적으로 지식을 증류해 한 번에 생성하는 모델을 만들었습니다. 이미 캡션을 뽑아 본 경험 위에, 같은 입력으로 자동회귀 방식과 비자기회귀 방식의 지연과 품질을 나란히 재 보세요.",
+        "steps": [
+          "이미지 캡션 데이터셋의 긴 문장을 짧은 캡션 형태로 재구성한다",
+          "자동회귀 교사 모델의 출력을 학생 모델에 증류하는 학습 루프를 만든다",
+          "캡션 토큰을 한 번에 생성하는 비자기회귀 디코더를 구현한다",
+          "같은 입력으로 자동회귀 방식과 비자기회귀 방식의 생성 지연을 측정한다",
+          "짧은 캡션에 맞는 품질 지표를 정해 두 방식의 품질 차이를 기록한다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "fromItemIds": [
+          "predict-serve",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-ff858639672af3af"
         ]
       }
     ]
@@ -225,17 +351,10 @@
     },
     {
       "id": "ev-c05502800f7d06e0",
-      "title": "Scaling to Infinity: íê³ë¥¼ ëì´ìë LY Corporationì ê´ì¸¡ ê°ë¥ì± íë«í¼ ì§íê¸°",
+      "title": "Scaling to Infinity: 한계를 넘어서는 LY Corporation의 관측 가능성 플랫폼 진화기",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/the-evolution-of-the-ly-observability-platform"
-    },
-    {
-      "id": "ev-85ac372029536172",
-      "title": "장애 Alert의 원인을 스스로 찾다: SRE Observer 개발기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/building-sre-observer-for-alert-root-cause-analysis"
     },
     {
       "id": "ev-468431b8d6341b94",
@@ -245,22 +364,29 @@
       "url": "https://techblog.lycorp.co.jp/ko/llm-wiki-code-driven-knowledge-ssot"
     },
     {
-      "id": "ev-f3f7a07e40c61276",
-      "title": "SRE 팀의 반복 작업을 10분의 1로 줄인 SRE 봇 개발기",
+      "id": "ev-d79b592842b1ef3a",
+      "title": "오픈챗 이름 및 설명 글로 유해성 판단하는 모델 개발하기",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/reduce-repetitive-tasks-with-sre-bot"
+      "url": "https://techblog.lycorp.co.jp/ko/developing-harmfulness-detection-model-for-open-chat-metadata"
     },
     {
-      "id": "ev-7b2ced627ac54470",
-      "title": "LINE DEV AI ë¦¬í¬í°ì¦ì ì¬ì ì ê³µì í©ëë¤!",
+      "id": "ev-06db977f83407f24",
+      "title": "ODW #1: AI로 리뷰 정체를 해소하다 - PR 리뷰 지원과 사내 워크숍으로 리뷰 문화 바꾸기",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/introducing-the-journey-of-the-line-dev-ai-reporters"
+      "url": "https://techblog.lycorp.co.jp/ko/resolving-pr-review-bottlenecks-with-ai-and-transforming-review-culture"
+    },
+    {
+      "id": "ev-55240cda3659fef2",
+      "title": "Claude Code Action: 조직 전반의 코드 품질을 지키는 AI 코드 리뷰 플랫폼화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/building-ai-code-review-platform-with-claude-code-action"
     },
     {
       "id": "ev-ff858639672af3af",
-      "title": "ë©ì ì ì© ì¨ëë°ì´ì¤ ì´ë¯¸ì§ ëª¨ë¸ íìµê¸° 2í¸: ì´ì ì§ì° ë¹ìê¸°íê·(non-autoregressive) ìº¡ì  ìì± ì ëµ",
+      "title": "메신저용 온디바이스 이미지 모델 학습기 2편: 초저지연 비자기회귀(non-autoregressive) 캡션 생성 전략",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/on-device-image-model-trainer-for-messenger-2"
@@ -280,11 +406,25 @@
       "url": "https://techblog.lycorp.co.jp/ko/analyzing-incident-root-causes-in-grafana-using-natural-language-with-llm-agent"
     },
     {
+      "id": "ev-fc584354289ef378",
+      "title": "AI 에이전트를 위한 Android CLI: 대규모 모바일 개발 환경에 적용하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/android-cli-for-ai-agents-at-scale"
+    },
+    {
       "id": "ev-732d4cb0f1da0625",
       "title": "프롬프팅에서 워크플로로, AI로 프런트엔드 개발 생산성 끌어올리기",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/techverse2026-10"
+    },
+    {
+      "id": "ev-c815a66246add949",
+      "title": "AI 에이전트끼리 토론한다면? 멀티 에이전트 협업으로 재설계하는 개발 프로세스",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/techverse2026-219"
     },
     {
       "id": "ev-4c6013a7a5627112",
@@ -322,6 +462,34 @@
       "url": "https://techblog.lycorp.co.jp/ko/git-automation-mcp-vs-agent-skills-pros-and-cons"
     },
     {
+      "id": "ev-12e695132f428fee",
+      "title": "AI는 QA를 대체하지 않았다, 대신 확장했다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/ai-augments-qa-rather-than-replacing-it"
+    },
+    {
+      "id": "ev-9682e7e1ff73a994",
+      "title": "ODW #5: 벡터 DB와 에이전트 스킬로 RAG 시스템 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/building-rag-system-with-vector-db-and-agent-skills"
+    },
+    {
+      "id": "ev-b1326b198fcbd8fd",
+      "title": "ODW #4: 코파일럿에서 파일럿으로, 에이전틱 코딩으로 구현부터 PR까지 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/from-copilot-to-pilot-agentic-coding-implementation-to-pr-automation"
+    },
+    {
+      "id": "ev-80a653d5f3b7f721",
+      "title": "ODW #3: MCP 서버를 안전하게 활용해 개발 효율 높이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/improving-development-efficiency-with-secure-mcp-servers"
+    },
+    {
       "id": "ev-3bfa0d87bfb39ff2",
       "title": "ODW #2: ADK로 싱글/멀티 에이전트를 개발해 사내 시스템과 통합",
       "publishedAt": "",
@@ -336,25 +504,11 @@
       "url": "https://techblog.lycorp.co.jp/ko/building-an-llm-service-for-enterprise-2-agent-engineering"
     },
     {
-      "id": "ev-a04342e1e15895b2",
-      "title": "IUI 2025 ì°¸ê´ê¸°: AIì ì§ìì±ê³¼ ì¸ê° ì¤ì¬ì AIì ëí´ì",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/iui-2025-recap"
-    },
-    {
       "id": "ev-4304943751d9463a",
-      "title": "ìí°íë¼ì´ì¦ LLM ìë¹ì¤ êµ¬ì¶ê¸° 1: ì»¨í ì¤í¸ ìì§ëì´ë§",
+      "title": "엔터프라이즈 LLM 서비스 구축기 1: 컨텍스트 엔지니어링",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/building-an-llm-service-for-enterprise-1-context-engineering"
-    },
-    {
-      "id": "ev-9f93d4ffe8d3de12",
-      "title": "LY Corporation의 클라우드 인프라 개편: 거대한 두 개의 클라우드를 통합한 차세대 플랫폼 Flava의 아키텍처 소개",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/ly-corporation-next-generation-cloud-platform-flava-introduction"
     },
     {
       "id": "ev-9cf6399309a56819",
@@ -362,6 +516,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/techverse2026-60"
+    },
+    {
+      "id": "ev-705232e2bf2451de",
+      "title": "ID-JAG The Hard Way: 실패로 배우는 AI 에이전트 보안 핸즈온",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/id-jag-the-hard-way-learning-ai-agent-authz-through-failure"
     },
     {
       "id": "ev-b2d7ebfb743a97fe",
@@ -386,14 +547,14 @@
     },
     {
       "id": "ev-cfc971c40af32324",
-      "title": "AI ì í ê°ë° ì¤ ë§ì£¼ì¹ ì ìë ë³´ì ìí ì¬ë¡ì ëì± ë°©ì",
+      "title": "AI 제품 개발 중 마주칠 수 있는 보안 위협 사례와 대응 방안",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/risks-and-mitigations-in-ai-products-development"
     },
     {
       "id": "ev-91f7d0703240603d",
-      "title": "ìì ì ê¸°ë³¸, ë¹ì© ì ê°ì ë¤: AI ìë¹ì¤ì ë³ë ê°ëë ì¼ì´ íìí ì´ì",
+      "title": "안전 기본, 비용 절감은 덤: AI 서비스에 별도 가드레일이 필요한 이유",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/safety-and-cost-saving-why-separate-guardrails-are-necessary"

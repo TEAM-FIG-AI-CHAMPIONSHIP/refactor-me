@@ -49,7 +49,7 @@
 | `body` | ✅ | 화면 `NewSuggestion.body` 그대로 |
 | `steps` | ✅ | 문자열 배열. 최소 1개. 화면 `steps[]` 그대로 |
 | `domainId` | ✅ | **입력 팩 Area의 `id`** (예: `"socar-01"`). `dom-` 접두사는 붙이지 마세요 — 변환기가 붙입니다 |
-| `coversItemIds` | 1차엔 생략 가능 | `data/experience.json` item id 배열. **1차(이슈 #134 결정)엔 채우지 않아도 됩니다** — 빈 배열이면 변환기가 그대로 통과시킵니다(안 드롭). 경험 id 연결은 후속 단계(#134 7-②) |
+| `coversItemIds` | ✅ | 이 제안을 **시작하려면 있어야 하는** `data/experience.json` item id 배열. 프롬프트 DATA의 `experience_items`(그 직무에서 고를 수 있는 항목)에서만 고르고, **요구하는 것을 빠짐없이 2~3개** 적습니다 (심화의 `fromItemIds`는 1~2개) — 화면이 모자란 개수로 제안을 세 칸에 나누기 때문입니다(#140, #163). 무효 id는 변환기가 지우고, 0개가 돼도 제안은 안 드롭합니다 |
 | `evidence` | ✅ | `{article_id, quote}` 배열. `article_id`는 입력 팩 해당 Area `evidence[].article_id` 중 하나. `quote`는 그 article의 `engineering_focus`(또는 원문)에 실제로 있는 구절 |
 
 ## DeepenSuggestionDraft
@@ -79,7 +79,7 @@
 | `body` | ✅ | |
 | `steps` | ✅ | |
 | `domainId` | ✅ | NewSuggestionDraft와 동일 규칙 |
-| `fromItemIds` | 1차엔 생략 가능 | `data/experience.json` item id 배열. `coversItemIds`와 동일 규칙 — 1차엔 빈 배열로 둬도 됩니다 |
+| `fromItemIds` | ✅ | `data/experience.json` item id 배열. `coversItemIds`와 같은 규칙이되 **1~2개**입니다 — `from`이 "…만들었다면"으로 보통 결과물 하나를 가리켜서, 전제를 늘리면 `from` 문장과 어긋납니다 |
 | `evidence` | ✅ | NewSuggestionDraft와 동일 |
 
 ## 변환기가 대신 처리하는 것 (생성기가 신경 쓰지 않아도 됨)
@@ -88,9 +88,9 @@
 - `domainId`의 `dom-` 접두사, `evidenceIds`의 `ev-` 접두사.
 - quote 근거 검증(article_id 존재 + engineering_focus/원문 겹침) — 통과 못 한
   근거는 변환기가 지웁니다. 근거가 0개가 된 제안은 드롭됩니다.
-- `coversItemIds`/`fromItemIds` 검증·드롭은 **1차엔 하지 않습니다**
-  (`link_experience=False`가 기본값). 카탈로그 대조 후 무효 id 제거·
-  0개면 드롭하는 동작은 경험 연결 단계(#134 7-②)가 착수되면 켭니다.
+- `coversItemIds`/`fromItemIds` — 카탈로그에 없는 id를 변환기가 지웁니다
+  (`link_experience=True`가 기본값). **제안은 드롭하지 않습니다** — 0개가 된
+  제안도 남고, 화면은 그것을 "아직 빈 곳" 으로 그립니다(#140).
 - 게시 여부 판단(게이트) — 스키마와 무관하게 결정적 규칙으로 처리합니다.
 
 ## 지켜야 하는 것
@@ -107,5 +107,5 @@
   없는 Area는 `evidence[].engineering_focus`만 보고 새로 만드세요 — 팩에
   proposals가 없다고 그 Area를 건너뛰지 마세요.
 - 개수: 신규 2~3개, 심화 3개 이상을 목표로 하세요 (검증 단계에서 일부가
-  지워져도 게시 최소 기준 — 신규 1개, 블로그 근거 5편 — 을 넘기기
+  지워져도 게시 최소 기준 — 신규 1개, 블로그 근거 2편 — 을 넘기기
   위함입니다). 정확히 이 개수를 강제하지는 않습니다.

@@ -26,11 +26,21 @@ from typing import Any
 
 JsonObject = Mapping[str, Any]
 
-# 기능명세: "신규 제안 2~3개", "심화 제안 3개 이상" 에서 하한만 취합니다.
-# 상한(신규 3개)은 참조 무결성과 무관한 생성 단계의 몫이라 여기서는 강제하지
-# 않습니다.
+# 기능명세: 직접 풀어 볼 문제 2~6개, 따라 해 볼 사례 3~6개.
+#
+# 하한이 비대칭인 이유는 두 무리가 읽히는 방식이 다르기 때문입니다. 신규는
+# 조건 없이 누구나 고를 수 있어서 2개면 고를 거리가 됩니다. 심화는 "…를
+# 만들었다면" 이라 그 경험이 없는 사람에게는 카드가 없는 것과 같고, 장수가
+# 줄면 걸릴 확률이 같이 떨어집니다 — 실제로 세어 보면 심화 2장은 경험 카탈로그
+# 29개 항목 중 2개만 덮고, 3장이면 4개, 5장이면 7개를 덮습니다.
+#
+# 상한을 두는 이유는 카드가 2열 격자라서입니다. 일곱 장이 넘어가면 넉 줄이
+# 되고, 그쯤에서 읽는 사람이 끝까지 안 봅니다. 근거가 20건 넘는 조합도 실제
+# 생성량은 신규 4·심화 5 언저리라 6은 넉넉한 상한입니다.
 MIN_NEW_SUGGESTIONS = 2
+MAX_NEW_SUGGESTIONS = 6
 MIN_DEEPEN_SUGGESTIONS = 3
+MAX_DEEPEN_SUGGESTIONS = 6
 
 
 class AnalysisValidationError(ValueError):
@@ -320,6 +330,8 @@ def validate_analysis(
     *,
     min_new_suggestions: int = MIN_NEW_SUGGESTIONS,
     min_deepen_suggestions: int = MIN_DEEPEN_SUGGESTIONS,
+    max_new_suggestions: int = MAX_NEW_SUGGESTIONS,
+    max_deepen_suggestions: int = MAX_DEEPEN_SUGGESTIONS,
 ) -> None:
     """Analysis 하나가 게시해도 되는 상태인지 확인합니다.
 
@@ -329,6 +341,8 @@ def validate_analysis(
         experience_catalog: ``data/experience.json`` 과 같은 모양의 dict.
         min_new_suggestions: 신규 제안 개수 하한. 미달이면 거부합니다.
         min_deepen_suggestions: 심화 제안 개수 하한. 미달이면 거부합니다.
+        max_new_suggestions: 신규 제안 개수 상한. 초과하면 거부합니다.
+        max_deepen_suggestions: 심화 제안 개수 상한. 초과하면 거부합니다.
 
     검증 항목:
         - 필수 필드·타입: ``generatedAt``, ``company``, ``job``, ``window``,
@@ -340,7 +354,8 @@ def validate_analysis(
         - ``domains[].evidenceIds`` ⊆ ``evidence[].id``
         - ``coversItemIds``(신규) / ``fromItemIds``(심화) ⊆ 경험 카탈로그 item id
         - 제안 id는 ``suggestions.new``/``suggestions.deepen``을 합친 범위에서 유일
-        - 개수 하한: 신규 ≥ ``min_new_suggestions``, 심화 ≥ ``min_deepen_suggestions``
+        - 개수 범위: 신규 ``min_new_suggestions`` ~ ``max_new_suggestions``,
+          심화 ``min_deepen_suggestions`` ~ ``max_deepen_suggestions``
 
     Raises:
         AnalysisValidationError: 깨진 필드·참조를 전부 모아 한 번에 알려줍니다.
@@ -401,6 +416,16 @@ def validate_analysis(
         errors.append(
             f"suggestions.deepen has {len(deepen_suggestions)} item(s), "
             f"below the minimum of {min_deepen_suggestions}"
+        )
+    if len(new_suggestions) > max_new_suggestions:
+        errors.append(
+            f"suggestions.new has {len(new_suggestions)} item(s), "
+            f"above the maximum of {max_new_suggestions}"
+        )
+    if len(deepen_suggestions) > max_deepen_suggestions:
+        errors.append(
+            f"suggestions.deepen has {len(deepen_suggestions)} item(s), "
+            f"above the maximum of {max_deepen_suggestions}"
         )
 
     if errors:

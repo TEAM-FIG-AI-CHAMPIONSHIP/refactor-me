@@ -92,8 +92,8 @@ def _synthetic_generator_output() -> dict:
                     "evidence": [{"article_id": "art2", "quote": "말도 안되는 근거 문장입니다"}],
                 },
                 {
-                    # coversItemIds가 빈 배열 → 1차 기본값(link_experience=False)에서는
-                    # 드롭되지 않고 그대로 통과한다 (이슈 #134: 1차엔 이 필드를 안 채움)
+                    # coversItemIds가 빈 배열 → 드롭되지 않고 그대로 통과한다
+                    # (이슈 #140: 화면이 빈 배열을 "아직 빈 곳" 으로 그린다)
                     "title": "모니터링 대시보드 구축 실습",
                     "body": "본문3",
                     "steps": ["step1"],
@@ -168,15 +168,14 @@ class TestQuoteValidationDropsProposal:
         assert "결제 재시도 로직 실험" in dropped_titles
 
 
-class TestExperienceLinkingDefaultsOff:
-    """1차 변환기 기본값(link_experience=False) — 이슈 #134 7-② 결정.
+class TestExperienceLinkingKeepsEmptySuggestions:
+    """경험 id가 0개인 제안도 남는다 — 이슈 #140.
 
-    1차 생성은 coversItemIds/fromItemIds를 채우지 않는다. linker가
-    유효 경험 id 0개인 제안을 드롭하므로, 기본값으로 이 단계를 꺼서
-    빈 배열이어도 드롭되지 않게 한다.
+    화면(#163)이 빈 배열을 "아직 빈 곳" 으로 읽어 정상적으로 그린다.
+    드롭하면 그 조합이 게시 하한에 걸려 페이지가 통째로 사라질 수 있다.
     """
 
-    def test_empty_covers_item_ids_does_not_drop_by_default(self, experience_catalog):
+    def test_empty_covers_item_ids_keeps_suggestion(self, experience_catalog):
         result = convert_to_analysis(
             _synthetic_generator_output(),
             _synthetic_areas(),
@@ -188,11 +187,13 @@ class TestExperienceLinkingDefaultsOff:
         )
         titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
         assert "모니터링 대시보드 구축 실습" in titles
-        assert result["dropped_new_experience"] == []
+        assert [s["title"] for s in result["empty_new_experience"]] == [
+            "모니터링 대시보드 구축 실습"
+        ]
 
 
-class TestExperienceLinkingDropsInvalidIds:
-    def test_unknown_experience_id_drops_the_proposal_when_enabled(self, experience_catalog):
+class TestExperienceLinkingStripsInvalidIds:
+    def test_unknown_experience_id_is_stripped_not_dropped(self, experience_catalog):
         generator_output = _synthetic_generator_output()
         generator_output["suggestions"]["new"][2]["coversItemIds"] = ["존재하지-않는-경험-id"]
 
@@ -204,17 +205,21 @@ class TestExperienceLinkingDropsInvalidIds:
             window_from="2025-09-16",
             window_to="2026-09-16",
             min_blog_evidence=0,
-            link_experience=True,
         )
-        titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
-        assert "모니터링 대시보드 구축 실습" not in titles
-        dropped_titles = [s["title"] for s in result["dropped_new_experience"]]
-        assert "모니터링 대시보드 구축 실습" in dropped_titles
+        kept = [
+            s
+            for s in result["analysis"]["suggestions"]["new"]
+            if s["title"] == "모니터링 대시보드 구축 실습"
+        ]
+        assert len(kept) == 1
+        assert kept[0]["coversItemIds"] == []
+        empty_titles = [s["title"] for s in result["empty_new_experience"]]
+        assert "모니터링 대시보드 구축 실습" in empty_titles
 
 
 class TestGateDecidesPublish:
     def test_below_min_blog_evidence_does_not_publish(self, experience_catalog):
-        # 기본 게이트 임계값(blog >= 5)을 그대로 두면 합성 데이터(3건)는 게시되지 않는다.
+        # 합성 데이터는 근거가 3건뿐이라, 임계값을 4로 올리면 게시되지 않는다.
         result = convert_to_analysis(
             _synthetic_generator_output(),
             _synthetic_areas(),
@@ -222,6 +227,7 @@ class TestGateDecidesPublish:
             generated_at="2026-09-16T00:00:00Z",
             window_from="2025-09-16",
             window_to="2026-09-16",
+            min_blog_evidence=4,
         )
         assert result["publish"] is False
         assert "below_min_blog_evidence" in result["gate"]["reasons"]

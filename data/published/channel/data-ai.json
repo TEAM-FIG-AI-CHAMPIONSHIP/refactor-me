@@ -7,78 +7,31 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
-      "id": "dom-channel-01",
-      "label": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
-      "counts": {
-        "blog": 16
-      },
-      "evidenceIds": [
-        "ev-e56cec027f86766a",
-        "ev-92a5ba02f1eb3609",
-        "ev-bb28d0e7e479be5b",
-        "ev-a375b29449450009",
-        "ev-33808c9dff896a82",
-        "ev-059d0e0b54903aef",
-        "ev-58832fb0042aad14",
-        "ev-99581b9a1c820609",
-        "ev-d2644428ad6b1b71",
-        "ev-022253ebf0dd90d2",
-        "ev-309f0c55753235f1",
-        "ev-40093360baa5299f",
-        "ev-98ad60d061a18805",
-        "ev-69df9a89b647010a",
-        "ev-8b4f4c4ed9e7687b",
-        "ev-fa28a8205c5730c0"
-      ]
-    },
-    {
-      "id": "dom-channel-02",
-      "label": "Kubernetes 서비스 메시와 모니터링 인프라 운영",
-      "counts": {
-        "blog": 4
-      },
-      "evidenceIds": [
-        "ev-8759bdc3be00844a",
-        "ev-779aeac5547171d2",
-        "ev-c11c826ccb4e0433",
-        "ev-14159fadaee03b36"
-      ]
-    },
-    {
       "id": "dom-channel-03",
-      "label": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+      "label": "열 지향 DB 기반 고객 타게팅 분석 인프라",
       "counts": {
-        "blog": 9
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-24d02d3e58b26831",
-        "ev-d9b89cbae2217c68",
-        "ev-d36ef86b16167499",
-        "ev-e3933c28d1508ec2",
-        "ev-62fe0d8e89c5ce8c",
-        "ev-0b6290932d145420",
-        "ev-4e449e45411b4e35",
-        "ev-17836ca7cc4860cd",
-        "ev-831bcec5f9a6db12"
+        "ev-4e449e45411b4e35"
       ]
     },
     {
       "id": "dom-channel-04",
-      "label": "상담 AI 에이전트와 음성·대화 데이터 처리",
+      "label": "상담 AI 에이전트의 음성·RAG 모델링과 평가 파이프라인",
       "counts": {
-        "blog": 10
+        "blog": 9
       },
       "evidenceIds": [
         "ev-76e231d8e3bf4056",
         "ev-b159516533a98c5d",
-        "ev-843a615245abe9ac",
         "ev-8fff0851cc993ec9",
         "ev-cad35eadc7ced51b",
         "ev-7b4e5cda2b1d3d5b",
@@ -92,270 +45,243 @@
   "suggestions": {
     "new": [
       {
-        "id": "sg-llm",
-        "title": "LLM 에이전트용 컨텍스트 예산 관리 라이브러리 만들기",
-        "body": "채널랩스 사내 AI 에이전트가 파일 본문을 DB 대신 S3+메타데이터로 분리하고 read_file/search_file 같은 범위 제한 lazy-loading 도구로 컨텍스트 비용을 줄인 방식을 참고해, 파일 첨부와 도구 응답을 reference로만 넘기고 실제 본문은 명시적 tool call 시에만 컨텍스트에 들어가게 하는 미들웨어를 직접 만든다. 압축은 사후에 하지 않고 애초에 작게 들어오도록 설계하는 것이 핵심이다.",
-        "steps": [
-          "파일/도구 응답을 요약 참조(reference)와 원문으로 분리해 저장하는 구조를 설계한다",
-          "read_file/search_file처럼 조회 범위를 제한하는 lazy-loading 도구를 구현한다",
-          "동일 대화를 전체 본문 주입 방식과 lazy-loading 방식으로 각각 돌려 누적 토큰 사용량을 비교 측정한다",
-          "세션이 길어질수록 두 방식의 토큰 증가 곡선이 어떻게 달라지는지 그래프로 정리한다"
-        ],
-        "domainId": "dom-channel-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-33808c9dff896a82"
-        ]
-      },
-      {
-        "id": "sg-ai-mcp",
-        "title": "서비스 의존성 지식 그래프 기반 AI 코딩 어시스턴트용 MCP 서버",
-        "body": "MSA 환경에서 AI 코딩 도구가 단일 레포만 보고 숨은 서비스 간 의존성을 놓치는 문제를 Neo4j 그래프와 MCP 서버로 해결한 Channel Knowledge 사례를 참고해, 3~4개 서비스로 구성된 토이 MSA의 코드와 API 호출 관계를 그래프 DB에 적재하고 AI 에이전트가 멀티홉 질의로 영향 범위를 조회할 수 있는 MCP 도구를 직접 만든다.",
-        "steps": [
-          "토이 MSA 서비스들의 API 호출·테이블 접근 정보를 정적 분석으로 추출한다",
-          "Service·APIEndpoint·DomainEntity 같은 노드 타입과 CALLS_API 관계로 Neo4j 스키마를 설계한다",
-          "특정 API를 수정했을 때 몇 단계 뒤 서비스까지 영향을 주는지 멀티홉으로 조회하는 MCP 도구를 구현한다",
-          "AI 코딩 에이전트에 이 MCP 도구를 연결해 실제로 숨은 의존성을 놓치지 않는지 검증한다"
-        ],
-        "domainId": "dom-channel-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-40093360baa5299f"
-        ]
-      },
-      {
         "id": "sg-suggestion",
-        "title": "파티션-오디널 고정 방식의 나만의 시계열 인게스트 파이프라인",
-        "body": "Grafana Mimir의 ingest-storage 아키텍처가 ingester pod ordinal과 Kafka partition을 1:1로 고정하는 특수한 컨슈머 모델을 쓴 점을 참고해, Prometheus remote-write 수신기와 in-memory 시계열 저장소를 직접 만들고 StatefulSet ordinal로 읽을 partition을 결정하는 나만의 ingest-storage 파이프라인을 구현한다.",
+        "title": "통화 침묵을 말끝남·말하는중·맞장구로 갈라내는 턴 판단 모델 만들기",
+        "body": "전화 상담에서 AI가 끼어들 시점을 잡으려면 침묵이 '말이 끝났다'인지 '아직 생각 중'인지 '맞장구'인지 구분해야 합니다. 채널톡은 이 문제를 발화 3종 라벨링과 자동 라벨러로 데이터를 불린 뒤, 오디오 인코더의 생성 헤드를 분류 헤드로 바꿔 100ms대 추론을 만들어 풀었습니다. 공개 통화 코퍼스나 직접 녹음한 주문 대화 수백 건이면 노트북에서도 같은 구조를 실험할 수 있고, 라벨 기준을 둘로 나눌 때와 셋으로 나눌 때 모델이 언제 끼어드는지가 어떻게 달라지는지를 직접 비교하는 게 이 프로젝트의 핵심 재미입니다. 정확도만 보지 말고 전처리 시간까지 포함한 지연을 함께 재야 실시간 판단기로서 의미가 생깁니다.",
         "steps": [
-          "간단한 Prometheus remote-write 수신 엔드포인트와 in-memory 시계열 저장소를 만든다",
-          "컨슈머를 StatefulSet으로 배포하고 pod ordinal과 Kafka partition을 1:1로 매핑하는 로직을 구현한다",
-          "scale-out/scale-in 시 partition owner 매핑이 깨지지 않는지 확인한다",
-          "일반 consumer group rebalance 방식과 ordinal 고정 방식의 데이터 유실 여부를 비교한다"
-        ],
-        "domainId": "dom-channel-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-8759bdc3be00844a"
-        ]
-      },
-      {
-        "id": "sg-control-plane",
-        "title": "control-plane 연결 상태 메트릭 기반 이상 탐지 파이프라인",
-        "body": "istiod와의 xDS 연결 끊김을 탐지하기 어려운 문제를 control_plane.connected_state 메트릭 기반 커스텀 readinessProbe로 대응한 사례를 참고해, 여러 워크로드의 연결 상태 메트릭을 시계열로 수집하고 이상 패턴(연결 끊김 지속 시간, 재연결 빈도)을 탐지하는 파이프라인을 직접 만든다.",
-        "steps": [
-          "여러 워크로드의 연결 상태 메트릭을 주기적으로 수집해 시계열 데이터로 쌓는다",
-          "정상 연결 패턴과 끊김 패턴을 구분하는 기준(지속 시간, 재연결 빈도)을 정의한다",
-          "임계치 기반 탐지와 간단한 통계 기반 이상 탐지 두 방식을 각각 구현해 비교한다",
-          "인위적으로 연결을 끊어보며 탐지까지 걸리는 시간을 측정한다"
-        ],
-        "domainId": "dom-channel-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-779aeac5547171d2"
-        ]
-      },
-      {
-        "id": "sg-olap",
-        "title": "여러 OLAP 엔진 비교 벤치마크와 하이브리드 타게팅 아키텍처",
-        "body": "고객 행동 데이터를 정교하게 타게팅하기 위해 PostgreSQL/Druid/BigQuery/StarRocks와 비교해 ClickHouse를 OLAP 시스템으로 도입한 사례를 참고해, 동일한 고객 행동 데이터셋으로 최소 2개 이상의 OLAP 엔진을 직접 비교 벤치마크하고 갱신 지연이 심한 쿼리는 Key-Value Store와 병행하는 하이브리드 구조를 설계한다.",
-        "steps": [
-          "장바구니·쿠폰 사용 같은 이벤트성 고객 행동 데이터셋을 합성으로 만든다",
-          "같은 데이터셋을 ClickHouse와 다른 OLAP 엔진(PostgreSQL 등)에 각각 적재한다",
-          "동일한 타게팅 쿼리를 두 엔진에서 실행해 응답 시간과 갱신 지연을 비교한다",
-          "갱신 지연이 큰 쿼리를 Key-Value Store로 우회하는 하이브리드 구조를 구현해 효과를 검증한다"
-        ],
-        "domainId": "dom-channel-03",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-4e449e45411b4e35"
-        ]
-      },
-      {
-        "id": "sg-3-turn-detection",
-        "title": "3구간 라벨링 기반 나만의 Turn Detection 모델",
-        "body": "전화 상담에서 AI가 언제 답해야 할지 판단하기 위해 907개 발화를 말끝남/말하는중/맞장구 3종으로 라벨링하고 사후 정보를 활용한 자동 라벨러로 대량 데이터를 만든 뒤 분류 헤드로 학습한 사례를 참고해, 소규모 통화 데이터로 3구간 라벨 Turn Detection 모델을 직접 만든다.",
-        "steps": [
-          "소규모 통화 음성 데이터를 말끝남/말하는중/맞장구 3종으로 수동 라벨링한다",
-          "사후 정보를 활용해 나머지 데이터를 자동으로 라벨링하는 라벨러를 만든다",
-          "오디오 인코더 모델에 분류 헤드를 붙여 3구간 분류기를 학습한다",
-          "모델 추론 지연을 측정해 실시간 응답에 쓸 수 있는 수준인지 확인한다"
+          "공개 통화 코퍼스나 직접 녹음한 주문 대화를 발화 단위로 잘라 데이터셋으로 정리한다",
+          "발화 끝 지점마다 말끝남·말하는중·맞장구 3종 라벨을 손으로 붙인 시드 세트를 만든다",
+          "뒤이어 나온 발화 정보를 이용해 라벨을 자동으로 붙이는 자동 라벨러를 구현해 학습 데이터를 늘린다",
+          "오디오 인코더 모델의 텍스트 생성 헤드를 3-class 분류 헤드로 교체해 학습시킨다",
+          "침묵 길이 임계값만 쓰는 규칙 기반 판단기를 기준선으로 두고 클래스별 정확도를 비교한다",
+          "음성 전처리 시간과 모델 추론 시간을 따로 측정해 한 번의 판단이 몇 ms에 끝나는지 기록한다",
+          "맞장구를 말끝남으로 잘못 예측한 사례를 모아 오답 유형을 정리한다"
         ],
         "domainId": "dom-channel-04",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "feature-transform",
+          "model-architecture",
+          "train-compare"
+        ],
         "evidenceIds": [
+          "ev-76e231d8e3bf4056",
           "ev-76e231d8e3bf4056"
+        ]
+      },
+      {
+        "id": "sg-ai",
+        "title": "챗봇 대화 그래프의 모든 경로를 AI 유저와 대화시켜 자동 검증하기",
+        "body": "LLM 챗봇은 같은 입력에도 매번 다르게 답해서, 프롬프트를 고칠 때마다 사람이 손으로 수십 가지 흐름을 다시 눌러봐야 합니다. 채널톡은 태스크를 그래프로 보고 DFS로 경로를 뽑아 시나리오를 만든 뒤, 사용자 역할을 연기하는 LLM과 봇을 대화시켜 이 반복을 자동화했습니다. 직접 만든 예약봇·상담봇 하나면 시작할 수 있고, 외부 API를 기대값으로 대체해 실행을 결정론적으로 만드는 부분과 '어느 노드를 밟았는가'가 아니라 '의도가 해결됐는가'로 채점하는 부분이 설계의 승부처입니다.",
+        "steps": [
+          "만든 챗봇의 대화 흐름을 노드와 분기로 이루어진 태스크 그래프로 정의한다",
+          "시작 노드에서 종료 노드까지 가능한 경로를 DFS로 모두 뽑아 시나리오 목록을 만든다",
+          "목표와 페르소나만 받고 사용자 역할을 연기하는 LLM 대화 상대를 구현한다",
+          "결제·예약 같은 외부 API 호출을 미리 정한 기대값을 돌려주는 가짜 구현으로 바꿔 실행 결과를 고정한다",
+          "대화 종료 신호를 폴링 대신 webhook 이벤트로 받아 다음 시나리오를 이어 실행하게 만든다",
+          "밟은 노드가 아니라 고객 의도가 실제로 해결됐는지를 판정하는 LLM 채점 프롬프트를 작성한다",
+          "같은 시나리오를 여러 번 반복 실행해 통과율이 흔들리는 케이스를 표로 남긴다"
+        ],
+        "domainId": "dom-channel-04",
+        "coversItemIds": [
+          "llm-in-service",
+          "tool-calling",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-cad35eadc7ced51b",
+          "ev-cad35eadc7ced51b"
+        ]
+      },
+      {
+        "id": "sg-rag",
+        "title": "내 RAG 프로젝트용 (질문·정답 청크) 골드셋 만들어 검색 전략 채점하기",
+        "body": "RAG를 만들면 검색이 잘 되는지 감으로만 판단하기 쉽습니다. 채널톡은 외부 벤치마크 점수가 자기 서비스 성능을 보장하지 않는다고 보고, 실제 쿼리에서 후보 문서를 뽑아 LLM이 cue sentence로 silver label을 만들고 사람이 보정하는 방식으로 자체 리트리벌 벤치마크를 만들었습니다. 이 방식은 문서 수백 개짜리 개인 프로젝트에서도 그대로 통합니다. 골드셋이 생기면 BM25·vector search·hybrid search를 같은 자로 재고, 어떤 질의 유형에서 어느 전략이 이기는지 근거를 갖고 말할 수 있게 됩니다.",
+        "steps": [
+          "내 RAG 프로젝트에 실제로 들어올 법한 질문 50개를 모아 평가 쿼리 목록을 만든다",
+          "각 질문으로 벡터 검색을 돌려 상위 후보 청크를 뽑아 채점 대상 풀을 구성한다",
+          "후보 청크에서 답의 근거가 되는 cue sentence를 LLM이 표시하게 해 silver label을 생성한다",
+          "LLM이 붙인 라벨을 직접 읽고 틀린 것을 손으로 고쳐 골드셋으로 확정한다",
+          "BM25 검색, vector search, 두 점수를 합친 hybrid search를 같은 골드셋으로 각각 실행한다",
+          "Hit@k, Recall@k, nDCG@k를 계산하는 평가 스크립트를 만들어 세 전략의 점수를 한 표에 모은다",
+          "세 전략의 점수 차가 가장 크게 벌어진 질의를 뽑아 왜 갈렸는지 정성 분석을 정리한다"
+        ],
+        "domainId": "dom-channel-04",
+        "coversItemIds": [
+          "retrieval-grounding",
+          "metric-definition",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-c7f6f03d30b41b63",
+          "ev-c7f6f03d30b41b63"
+        ]
+      },
+      {
+        "id": "sg-must-should",
+        "title": "상담 로그를 군집화해 MUST/SHOULD 규칙 문서로 바꾸는 파이프라인 만들기",
+        "body": "상담 데이터를 모아 놓아도 'AI가 이 상황에서 무엇을 해야 하는가'는 사람이 손으로 정리해 왔습니다. 채널톡은 상담 데이터를 임베딩과 클러스터링으로 재현 가능하게 분류하고, RFC 2119 키워드로 강도를 구분한 SOP 문서로 동작 규칙을 구조화해 이 과정을 자동화했습니다. 공개 고객상담 데이터셋이면 노트북에서 전부 돌아가고, 클러스터 하나에 상담이 몰려버리는 쏠림을 어떻게 잡느냐와 같은 입력에서 같은 SOP가 다시 나오게 하는 재현성이 이 파이프라인의 난이도입니다.",
+        "steps": [
+          "공개 고객상담 대화 데이터셋을 받아 상담 한 건을 한 줄 요약으로 만드는 전처리 코드를 작성한다",
+          "상담 요약문을 임베딩하고 모델 버전과 시드를 고정해 같은 입력이면 같은 벡터가 나오게 한다",
+          "임베딩을 클러스터링해 상담 유형을 나누고 클러스터 개수를 바꿔가며 분포 쏠림을 확인한다",
+          "클러스터마다 대표 상담을 추려 공통 처리 절차를 LLM이 요약하게 한다",
+          "추출한 절차를 MUST/SHOULD/MAY로 강도를 구분한 SOP 문서 형식으로 옮긴다",
+          "상담 유형마다 문의 응답·정보 수집·담당자 이관 같은 대화 유형 라벨을 붙이는 매핑 규칙을 구현한다",
+          "같은 데이터셋으로 파이프라인을 두 번 돌려 나온 SOP 문서가 서로 얼마나 일치하는지 비교한다"
+        ],
+        "domainId": "dom-channel-04",
+        "coversItemIds": [
+          "feature-transform",
+          "pipeline-flow",
+          "llm-in-service"
+        ],
+        "evidenceIds": [
+          "ev-7b4e5cda2b1d3d5b",
+          "ev-7b4e5cda2b1d3d5b"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-ai",
-        "from": "팀챗에 멘션하면 AI가 답하는 봇을 만들어본 적이 있다면",
-        "to": "실행 harness와 세션 밖 메모리 계층까지 갖춘 조직 단위 AI 실행 시스템으로",
-        "body": "hollon-ai가 팀챗을 공용 인터페이스로 삼아 실행 harness와 세션 밖에 남는 메모리 계층을 얹어 보안 대응·배포 관측·코드 수정이 같은 스레드에서 이어지도록 만든 구조를 재현한다. 단발성 질의응답 봇이 아니라 여러 작업이 하나의 스레드 맥락 위에서 이어지는 시스템을 직접 만들어본다.",
+        "id": "sg-postgresql-group-by",
+        "from": "고객 이벤트 로그를 PostgreSQL 한 테이블에 쌓고 GROUP BY로 세그먼트를 뽑아 봤다면",
+        "to": "같은 데이터를 ClickHouse ReplacingMergeTree에 넣어 중복 제거 지연과 FINAL의 비용을 재고, 최신 상태는 Key-Value Store가 맡는 하이브리드 조회 경로로 다시 짜기",
+        "body": "장바구니에 담아두고 결제하지 않은 고객, 쿠폰을 받고 안 쓴 고객처럼 조건이 겹친 타게팅 질의는 행 단위 DB에서 금방 느려집니다. 채널톡은 PostgreSQL·Druid·BigQuery·StarRocks를 비교한 끝에 ClickHouse를 택했지만, ReplacingMergeTree가 머지 전까지 중복 행을 그대로 보여주고 FINAL을 붙이면 쿼리가 느려지는 문제를 만났습니다. 가짜 이벤트 수천만 행이면 이 트레이드오프를 로컬에서 그대로 겪을 수 있고, 자주 바뀌는 최신 상태만 Key-Value Store로 빼는 하이브리드 구조까지 가 보면 왜 열 지향 DB 하나로 끝나지 않는지가 손에 잡힙니다.",
         "steps": [
-          "팀챗 스레드 하나에서 여러 종류의 작업(코드 조회, 배포 상태 확인 등)을 순서대로 요청해볼 수 있는 봇을 구현한다",
-          "세션이 끝나도 남는 메모리 계층을 별도 저장소로 분리해 다음 대화에서 이전 맥락을 이어받을 수 있게 만든다",
-          "같은 스레드 안에서 작업 종류가 바뀌어도 맥락이 유지되는지, 메모리 계층이 없을 때와 비교해본다",
-          "여러 작업이 동시에 들어올 때 harness가 순서를 어떻게 처리하는지 관찰한다"
-        ],
-        "domainId": "dom-channel-01",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-059d0e0b54903aef"
-        ]
-      },
-      {
-        "id": "sg-ai-2",
-        "from": "AI가 짠 코드를 사람이 리뷰해서 반복 실수를 잡아본 적이 있다면",
-        "to": "정적 분석과 지식 그래프로 반복 실수를 시스템적으로 차단하는 수준으로",
-        "body": "560개 이상의 PR을 커스텀 Go AST 아키텍처 정적 분석과 서비스 의존성 지식 그래프 MCP 서버로 시스템적으로 검증한 사례를 재현해, 사람이 매번 리뷰하지 않아도 LLM의 반복 실수를 코드 레벨에서 자동으로 차단하는 파이프라인을 만든다.",
-        "steps": [
-          "LLM이 반복적으로 저지르는 실수 유형(예: 금지된 의존 방향)을 먼저 수집한다",
-          "AST 기반 정적 분석 규칙을 작성해 CI에서 해당 실수를 자동 탐지하게 만든다",
-          "지식 그래프 MCP 도구를 AI 에이전트에 연결해 실수를 저지르기 전에 미리 조회하게 만든다",
-          "정적 분석 도입 전후로 같은 유형의 실수가 실제로 줄어드는지 PR 단위로 비교한다"
-        ],
-        "domainId": "dom-channel-01",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-022253ebf0dd90d2"
-        ]
-      },
-      {
-        "id": "sg-ai-3",
-        "from": "AI가 생성한 코드를 그냥 로컬에서 실행해봤다면",
-        "to": "DB 접속 정보를 분리한 Kernel/샌드박스 구조로 안전하게 실행하는 수준으로",
-        "body": "AI가 생성한 미검증 코드를 프로덕션에서 실행하기 위해 인증·권한을 관리하는 Kernel 제어 계층과 실제 DB 접속 정보를 갖지 않는 샌드박스 실행 환경을 분리한 구조를 재현해, AI가 생성한 데이터 분석 스크립트를 안전하게 실행해주는 미니 서비스를 만든다.",
-        "steps": [
-          "코드 실행 요청을 받는 제어 서버와 실제 코드가 도는 워커를 분리한다",
-          "워커에는 DB 접속 정보를 주지 않고, 데이터 조회는 제어 서버가 대신 수행하는 프록시를 만든다",
-          "세션 상태를 워커 밖 저장소에 두어 워커가 죽어도 이어갈 수 있는지 검증한다",
-          "AI가 생성한 임의의 분석 코드를 워커에서 실행시켜 DB 접속 정보가 새어나가지 않는지 확인한다"
-        ],
-        "domainId": "dom-channel-01",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-a375b29449450009"
-        ]
-      },
-      {
-        "id": "sg-kafka-consumer-group",
-        "from": "Kafka consumer group을 기본 설정 그대로 써본 적이 있다면",
-        "to": "zone-aware 3-zone 구성의 제약까지 감안해 파티션 소유권을 설계하는 수준으로",
-        "body": "min_partition_owners_count 설정과 zone-aware 3-zone 구성의 제약을 파악해 운영에 반영한 사례를 재현해, 존 장애 시에도 최소 파티션 소유자 수를 보장하는 컨슈머 배치 전략을 직접 실험한다.",
-        "steps": [
-          "3개 zone에 컨슈머를 분산 배치하는 로컬 환경을 구성한다",
-          "min_partition_owners_count에 해당하는 최소 소유자 수 제약을 직접 구현한다",
-          "한 zone을 강제로 내려 다른 zone의 소유자 수가 제약을 만족하는지 확인한다",
-          "zone 장애 시 파티션 재분배가 걸리는 시간을 측정한다"
-        ],
-        "domainId": "dom-channel-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-8759bdc3be00844a"
-        ]
-      },
-      {
-        "id": "sg-suggestion-2",
-        "from": "큰 요청을 보냈을 때 서버가 에러를 낸 걸 본 적이 있다면",
-        "to": "507 retry buffer 초과를 직접 재현하고 버퍼 크기별 트레이드오프를 측정하는 수준으로",
-        "body": "대용량 payload의 retry buffer limit 초과로 발생한 507 Insufficient Storage 문제를 재현해, buffer 크기를 바꿔가며 메모리 사용량과 재시도 성공률의 트레이드오프를 직접 측정한다.",
-        "steps": [
-          "일부러 큰 payload 요청과 upstream 장애 주입으로 507을 재현한다",
-          "per_connection_buffer_limit_bytes 같은 buffer 크기 설정을 여러 값으로 바꿔가며 재시도 성공률을 측정한다",
-          "buffer를 늘렸을 때 메모리 사용량이 어떻게 증가하는지 함께 기록한다",
-          "retry를 아예 끄는 방법과 buffer를 늘리는 방법의 트레이드오프를 정리한다"
-        ],
-        "domainId": "dom-channel-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-779aeac5547171d2"
-        ]
-      },
-      {
-        "id": "sg-envoy",
-        "from": "Envoy나 서비스 메시를 블랙박스로만 써봤다면",
-        "to": "internal listener와 tunneling_config까지 config 수준에서 직접 추적하는 수준으로",
-        "body": "Istio Ambient mode의 HBONE 터널링과 traffic redirection이 Envoy의 internal listener, transport_socket_match, tunneling_config, iptables REDIRECT로 어떻게 구현되는지 config를 직접 추적해 해부한 사례를 재현한다.",
-        "steps": [
-          "로컬에 Istio Ambient mode 클러스터를 띄운다",
-          "istioctl proxy-config로 internal listener와 transport_socket_match 설정을 하나씩 확인한다",
-          "HTTP/2 CONNECT 요청이 HBONE 터널을 수립하는 과정을 패킷 캡처로 관찰한다",
-          "in-mesh와 out-of-mesh 케이스에서 동일 cluster의 endpoint 설정이 어떻게 달라지는지 비교 정리한다"
-        ],
-        "domainId": "dom-channel-02",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-14159fadaee03b36"
-        ]
-      },
-      {
-        "id": "sg-cpu",
-        "from": "이미지에 세그멘테이션 마스크를 CPU에서 픽셀 단위로 적용해본 적이 있다면",
-        "to": "GPU 텍스처에 직접 접근하는 WebGL 쉐이더 파이프라인으로 옮기는 수준으로",
-        "body": "MediaPipe 세그멘테이션 마스크를 CPU 픽셀 순회 대신 WebGL 프래그먼트 쉐이더로 병렬 처리해 CPU 사용률을 낮춘 사례를 재현해, 모델 추론 결과를 후처리하는 파이프라인을 CPU에서 GPU로 옮기는 최적화를 직접 경험한다.",
-        "steps": [
-          "MediaPipe 같은 세그멘테이션 모델로 마스크를 얻는 파이프라인을 CPU 픽셀 순회 방식으로 먼저 구현한다",
-          "같은 후처리를 WebGL 프래그먼트 쉐이더로 옮겨 GPU에서 병렬 처리하도록 재구현한다",
-          "GPU 텍스처를 CPU로 복사하지 않고 직접 접근하는 방식을 적용한다",
-          "두 방식의 CPU 사용률과 프레임 처리 시간을 Chrome DevTools로 비교 측정한다"
+          "주문·장바구니·쿠폰 이벤트를 흉내 낸 가짜 데이터 수천만 행을 만들어 ClickHouse 테이블에 적재한다",
+          "같은 주문 키에 구매완료와 환불 이벤트를 반복 삽입해 ReplacingMergeTree에 중복 행을 쌓는다",
+          "FINAL 없이 조회했을 때와 FINAL을 붙였을 때의 결과 차이와 쿼리 시간을 각각 기록한다",
+          "동일한 집계 쿼리를 PostgreSQL에서도 실행해 읽는 데이터 양과 응답 시간을 비교한다",
+          "자주 바뀌는 최신 상태 값을 Key-Value Store에 따로 두고 집계는 ClickHouse가 맡는 조회 경로를 구현한다",
+          "쿠폰 미사용 고객처럼 조건 서너 개가 겹친 타게팅 질의를 작성해 두 구조의 응답 시간을 잰다"
         ],
         "domainId": "dom-channel-03",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "ingest-load",
+          "analytics-model"
+        ],
         "evidenceIds": [
-          "ev-831bcec5f9a6db12"
+          "ev-4e449e45411b4e35",
+          "ev-4e449e45411b4e35"
         ]
       },
       {
-        "id": "sg-suggestion-3",
-        "from": "임베딩과 클러스터링으로 데이터를 분류해본 적이 있다면",
-        "to": "클러스터가 한쪽으로 쏠리는 실패를 직접 겪고 하한 공식으로 보완하는 수준으로",
-        "body": "상담 데이터를 임베딩+클러스터링으로 재현 가능하게 분류하고 RFC 2119 키워드 기반 Agent SOP 문서로 AI 동작 규칙을 구조화한 파이프라인을 재현하며, 클러스터가 한쪽으로 쏠리는 실패를 직접 경험하고 보완한다.",
+        "id": "sg-rag-2",
+        "from": "문서를 업로드받아 파싱·청킹·임베딩까지 백그라운드 태스크로 처리하는 RAG 인입 기능을 만들어 봤다면",
+        "to": "전처리 단계를 에셋 중심 DAG로 다시 표현하고, 로컬 쿠버네티스에서 실행마다 별도 파드를 띄워 문서 하나의 실패가 다른 문서로 번지지 않게 만들기",
+        "body": "FastAPI background tasks로 문서 전처리를 돌리면 프로세스가 죽는 순간 어디까지 처리됐는지 알 수 없고, 큰 PDF 하나가 메모리를 먹어 같은 인스턴스의 다른 작업까지 끌고 내려갑니다. 채널톡은 이 파이프라인을 dagster로 옮겨 단계마다 산출물을 가진 에셋으로 표현하고, K8sRunLauncher로 실행마다 파드를 따로 띄워 리소스를 격리했습니다. minikube나 kind로 로컬에서 같은 구조를 세워 보면 '재시도'와 '격리'가 왜 별개의 문제인지 구분이 됩니다.",
         "steps": [
-          "공개 대화 데이터셋을 임베딩하고 K-Means로 클러스터링한다",
-          "특정 클러스터에 데이터가 과도하게 쏠리는 현상이 나타나는지 확인한다",
-          "클러스터당 최소 샘플 수를 강제하는 하한 공식을 적용해 다시 클러스터링한다",
-          "RFC 2119 키워드(MUST/SHOULD 등)로 클러스터별 SOP 문서를 구조화해 작성한다"
+          "파싱·청킹·임베딩 단계를 각각 산출물을 가진 에셋으로 선언한 dagster DAG로 옮긴다",
+          "PDF·엑셀·웹페이지를 각각 입력으로 넣어 단계별 산출물이 따로 저장되는지 확인한다",
+          "minikube나 kind로 로컬 쿠버네티스를 띄우고 K8sRunLauncher로 실행마다 파드가 생기게 설정한다",
+          "파드별 메모리 상한을 다르게 주고 큰 문서가 들어왔을 때 어느 설정에서 죽는지 기록한다",
+          "깨진 PDF를 정상 문서들 사이에 섞어 동시에 올리고 나머지 문서의 처리가 끝까지 가는지 확인한다",
+          "실패한 에셋만 골라 다시 실행해 앞 단계를 반복하지 않고 복구되는지 확인한다",
+          "FastAPI background tasks로 처리하던 기존 방식과 동시 요청 시 실패율을 비교한다"
         ],
         "domainId": "dom-channel-04",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-7b4e5cda2b1d3d5b"
-        ]
-      },
-      {
-        "id": "sg-fastapi-background-task",
-        "from": "FastAPI background task로 파일 전처리를 돌려본 적이 있다면",
-        "to": "dagster로 에셋 중심 DAG와 파드별 리소스 격리를 갖춘 파이프라인으로 옮기는 수준으로",
-        "body": "FastAPI background tasks 기반으로 불안정하던 문서 전처리 파이프라인을 Airflow·Temporal·Prefect과 비교해 에셋 중심 DAG 표현과 K8sRunLauncher 기반 파드별 리소스 격리를 제공하는 dagster로 재구성한 사례를 재현한다.",
-        "steps": [
-          "문서(PDF·엑셀) 파싱-청킹-임베딩 파이프라인을 FastAPI background task로 먼저 구현한다",
-          "동시 요청이 몰릴 때 리소스 경합이나 실패 전파가 발생하는지 확인한다",
-          "같은 파이프라인을 dagster의 에셋 중심 DAG로 재구성한다",
-          "K8sRunLauncher로 실행마다 별도 파드를 띄워 한 문서의 실패가 다른 문서 처리에 영향을 주지 않는지 부하 테스트로 검증한다"
+        "fromItemIds": [
+          "pipeline-flow",
+          "container-env"
         ],
-        "domainId": "dom-channel-04",
-        "fromItemIds": [],
         "evidenceIds": [
+          "ev-c4c27d489f9a3e0a",
           "ev-c4c27d489f9a3e0a"
         ]
       },
       {
-        "id": "sg-tts",
-        "from": "오픈소스 TTS 모델을 그대로 써본 적이 있다면",
-        "to": "CER 기반 GRPO와 선호쌍 기반 DPO로 직접 파인튜닝하는 수준으로",
-        "body": "오픈소스 TTS 모델에 CER 기반 GRPO로 명료도를, 선호쌍 기반 Iterative DPO로 단조로운 발화를 개선한 Channel-TTS 개발 사례를 재현해, 검증 가능한 보상 기반 강화학습으로 음성 모델을 직접 파인튜닝해본다.",
+        "id": "sg-react",
+        "from": "도구를 호출하며 여러 턴을 도는 ReAct 에이전트를 하나 만들어 봤다면",
+        "to": "질문 답변은 상태를 남기지 않는 Agent Loop로, 환불처럼 여러 단계를 밟는 작업은 진행 상태를 저장하는 Task로 갈라 구현하고 maxTurns에서 정리하며 끝내게 만들기",
+        "body": "무한 자율 루프 패턴은 코드 작업처럼 실패해도 되돌리기 쉬운 일에는 맞지만, 환불이나 배송지 변경처럼 한 번 실행하면 되돌릴 수 없는 고객 응대에는 그대로 쓸 수 없습니다. 채널톡은 질문-답변용 Stateless Agent Loop와 다단계 액션용 Stateful Task를 나누고, TaskMemory·노드별 재실행·승인 대기를 Task 쪽에만 두었습니다. 내 에이전트에 두 실행 모드를 갈라 넣어 보면, 중간 실패를 어디서부터 다시 시작할지가 프롬프트가 아니라 상태 설계의 문제라는 게 드러납니다.",
         "steps": [
-          "오픈소스 TTS 모델을 준비하고 CER을 계산하는 평가 스크립트를 만든다",
-          "CER을 검증 가능한 보상으로 삼아 GRPO 강화학습을 적용해본다",
-          "동일 입력에 대한 (win, lose) 선호쌍 데이터를 수집한다",
-          "선호쌍으로 DPO 학습을 적용해 명료도 개선과 발화 자연스러움 개선을 순차적으로 검증한다"
+          "질문 답변 요청과 다단계 액션 요청을 입구에서 구분해 서로 다른 실행 모드로 보내는 분기를 만든다",
+          "상태를 저장하지 않는 Agent Loop 경로를 구현해 단순 질문이 한 번의 루프에서 끝나게 한다",
+          "단계별 진행 상황과 중간 결과를 보관하는 TaskMemory 구조를 정의한다",
+          "실패한 노드부터 다시 실행할 수 있도록 노드 단위 재실행 함수를 구현한다",
+          "환불처럼 되돌릴 수 없는 단계 앞에 사람 승인을 기다렸다가 이어서 진행하는 대기 상태를 넣는다",
+          "maxTurns를 넘기면 지금까지의 작업을 요약해 응답하고 루프를 끝내는 종료 처리를 붙인다",
+          "도구 호출이 계속 실패하는 입력을 넣어 에이전트가 무한히 돌지 않고 멈추는지 확인한다"
         ],
         "domainId": "dom-channel-04",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "agent-loop",
+          "tool-calling"
+        ],
         "evidenceIds": [
+          "ev-5b453441e082713e",
+          "ev-5b453441e082713e"
+        ]
+      },
+      {
+        "id": "sg-llm",
+        "from": "LLM을 붙인 프로젝트에서 프롬프트나 모델을 바꿔가며 눈으로 결과를 확인해 봤다면",
+        "to": "내 서비스 요청으로 대표 케이스와 재발방지 케이스 세트를 만들고 능력별 지표·통과율·비용·응답 시간을 함께 채점해 모델을 고른 뒤, 트래픽 일부만 새 모델로 보내는 A/B로 바꾸기",
+        "body": "새 모델이 나올 때마다 공개 벤치마크 점수가 올랐다고 갈아타면, 정작 내 서비스에서 예전에 고쳐 놓은 실수가 되살아나는 일이 생깁니다. 채널톡은 모델 교체를 판단할 때 공개 벤치마크 대신 자체 워크로드 기반 벤치마크를 만들어 능력별 지표와 케이스 통과율, 비용과 레이턴시를 함께 봤습니다. 케이스 수십 개와 API 키 두 개면 같은 판단 구조를 만들 수 있고, 여기서 중요한 건 점수 한 줄이 아니라 품질·비용·속도를 트레이드오프로 놓고 고르는 과정입니다.",
+        "steps": [
+          "내 서비스에 실제로 들어오는 요청을 모아 대표 케이스 세트를 만든다",
+          "과거에 모델이 틀렸던 사례를 따로 모아 재발방지 케이스 세트를 만든다",
+          "정보 노출·단계별 동작·일관성·지시 준수·액션 충실성처럼 능력별로 나눈 채점 기준을 문서로 정의한다",
+          "같은 케이스를 여러 번 반복 실행해 통과율로 채점하는 실행기를 구현한다",
+          "케이스마다 토큰 비용과 응답 시간을 함께 기록하도록 로깅을 붙인다",
+          "후보 모델 두 개 이상을 동일한 케이스 세트로 돌려 지표와 비용을 한 표에 정리한다",
+          "트래픽 일부만 새 모델로 보내는 분기를 넣고 지표가 나빠지면 되돌리는 기준을 미리 정해 둔다"
+        ],
+        "domainId": "dom-channel-04",
+        "fromItemIds": [
+          "llm-in-service",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-b159516533a98c5d",
+          "ev-b159516533a98c5d"
+        ]
+      },
+      {
+        "id": "sg-rag-3",
+        "from": "문서를 고정 길이로 잘라 벡터 검색으로 근거를 찾아오는 RAG를 만들어 봤다면",
+        "to": "제목 계층을 살려 청킹하고 상위 목차를 먼저 검색한 뒤 필요한 절만 펼쳐 읽는 계층적 progressive disclosure 검색으로 바꾸고, BM25와 벡터 검색의 역할을 갈라 붙이기",
+        "body": "고정 길이 청킹은 표나 절 중간을 잘라 근거 문장만 남기고 맥락을 버립니다. 채널톡은 문서 구조를 따라 청킹하고, 한 번에 전부 던지는 대신 상위 단위를 먼저 고른 뒤 필요한 부분만 펼치는 계층적 검색을 씁니다. 여기에 고유명사·오타가 섞인 질의는 BM25가, 뜻이 비슷한 질의는 벡터 검색이 맡도록 역할을 나눕니다. 같은 문서 세트를 두 방식으로 각각 색인해 비교하면, 검색 품질이 임베딩 모델보다 청킹 경계에서 더 크게 갈린다는 걸 확인할 수 있습니다.",
+        "steps": [
+          "마크다운 문서의 제목 단계를 파싱해 청크가 절 경계를 넘지 않게 자르는 청커를 구현한다",
+          "각 청크에 상위 제목 경로를 메타데이터로 붙여 검색 결과에서 맥락을 알 수 있게 한다",
+          "문서 요약과 목차만 담은 상위 인덱스를 따로 만들어 1차 검색 대상으로 쓴다",
+          "1차 검색으로 고른 문서 안에서만 하위 청크를 다시 찾는 2단계 검색 경로를 구현한다",
+          "고유명사와 오타가 섞인 질의는 BM25, 의미가 비슷한 질의는 벡터 검색이 맡도록 두 결과를 합치는 규칙을 정한다",
+          "같은 질문을 여러 번 실행해 답이 흔들리는 정도를 pass@k로 재는 스크립트를 만든다",
+          "새 문서를 색인에 반영하기 전에 평가를 통과해야 넘어가는 게이트를 파이프라인에 넣는다"
+        ],
+        "domainId": "dom-channel-04",
+        "fromItemIds": [
+          "retrieval-grounding",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-8fff0851cc993ec9",
+          "ev-8fff0851cc993ec9"
+        ]
+      },
+      {
+        "id": "sg-tts",
+        "from": "오픈소스 TTS 모델을 받아 텍스트를 음성으로 합성해 봤다면",
+        "to": "한국어 데이터로 이어서 사전학습해 화자 일관성을 잡고, CER을 보상으로 쓰는 GRPO로 명료도를 올린 뒤 선호쌍 DPO로 단조로운 발화를 고치기",
+        "body": "상용 TTS를 그대로 쓰면 상담사처럼 일관된 말투를 유지하기 어렵고, 숫자·영어가 섞인 한국어 문장에서 발음이 흔들립니다. 채널톡은 오픈소스 모델에 한국어 continual pre-training을 하고 한 화자의 음성으로 일관성을 잡은 뒤, CER을 검증 가능한 보상으로 삼아 GRPO로 명료도를 올리고 선호쌍 기반 Iterative DPO로 단조로움을 고쳤습니다. 데이터 규모를 줄이면 개인 GPU에서도 같은 순서를 밟을 수 있고, '측정 가능한 목표는 강화학습으로, 취향 문제는 선호쌍으로'라는 분업을 몸으로 익히게 됩니다.",
+        "steps": [
+          "한국어 음성-텍스트 공개 데이터로 오픈소스 TTS 모델에 continual pre-training을 돌린다",
+          "한 화자의 음성만 모아 학습시키고 합성 결과에서 목소리가 일정하게 유지되는지 확인한다",
+          "합성한 음성을 STT로 되돌려 CER을 계산하는 자동 채점 함수를 만든다",
+          "CER을 보상으로 삼는 GRPO 학습 루프를 붙여 정답 음성 없이 텍스트만으로 학습을 돌린다",
+          "같은 문장으로 생성한 여러 음성을 듣고 win/lose 선호쌍 데이터를 모은다",
+          "모은 선호쌍으로 DPO 학습을 돌리고 억양이 단조로운 문제가 줄었는지 학습 전후 샘플로 비교한다",
+          "숫자와 영어가 섞인 한국어 문장을 따로 모아 발음이 틀리는 구간을 정리한다"
+        ],
+        "domainId": "dom-channel-04",
+        "fromItemIds": [
+          "train-compare",
+          "predict-serve"
+        ],
+        "evidenceIds": [
+          "ev-29751e7437fb43bd",
           "ev-29751e7437fb43bd"
         ]
       }
@@ -363,207 +289,11 @@
   },
   "evidence": [
     {
-      "id": "ev-e56cec027f86766a",
-      "title": "OpenAI에서 직접 알려주는 Codex 사용법",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/361daeef"
-    },
-    {
-      "id": "ev-92a5ba02f1eb3609",
-      "title": "AI가 읽는 디자인 시스템: 추상화를 다시 설계한 이유",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/25f43e18"
-    },
-    {
-      "id": "ev-bb28d0e7e479be5b",
-      "title": "RxJS로 우아하게 사이드 이펙트 통제하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/8b85a1b8"
-    },
-    {
-      "id": "ev-a375b29449450009",
-      "title": "AI가 방금 짠 코드, 저희 서버에서 돌아갑니다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/11966c9d"
-    },
-    {
-      "id": "ev-33808c9dff896a82",
-      "title": "사내 AI 에이전트 개선기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/b085ab62"
-    },
-    {
-      "id": "ev-059d0e0b54903aef",
-      "title": "AI Native 레포에서 조직으로: hollon-ai 구축기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/9436b86d"
-    },
-    {
-      "id": "ev-58832fb0042aad14",
-      "title": "제품 개발 이후, 그 바깥의 AI - 버그 잡는 디자이너",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/b053eb17"
-    },
-    {
-      "id": "ev-99581b9a1c820609",
-      "title": "프로덕트 디자이너의 실전 AI 활용기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/e724390c"
-    },
-    {
-      "id": "ev-d2644428ad6b1b71",
-      "title": "AI가 실행을 맡는 시대, 디자이너의 경쟁력",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/61e3ab02"
-    },
-    {
-      "id": "ev-022253ebf0dd90d2",
-      "title": "6개월간 코드 한 줄도 안 쓰고, 100만 줄 기여하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/69c5a365"
-    },
-    {
-      "id": "ev-309f0c55753235f1",
-      "title": "AI가 규칙을 \"알잘딱\" 지키는 백엔드 레포 만들기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/98c23cdb"
-    },
-    {
-      "id": "ev-40093360baa5299f",
-      "title": "이 서비스만 고치면 되겠지? AI가 놓치는 숨은 의존성을 추적하는 법",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/9fef77a3"
-    },
-    {
-      "id": "ev-98ad60d061a18805",
-      "title": "Notion DB를 활용한 Figma 플러그인 만들기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/03d17d96"
-    },
-    {
-      "id": "ev-69df9a89b647010a",
-      "title": "아직도 버그를 직접 해결하시나요?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/73a8f3d9"
-    },
-    {
-      "id": "ev-8b4f4c4ed9e7687b",
-      "title": "개발 까막눈 디자이너, 바이브 코딩과 사랑에 빠지다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/791e7d67"
-    },
-    {
-      "id": "ev-fa28a8205c5730c0",
-      "title": "채널톡 프로덕트 디자이너는 어떤 일을 할까?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/d91332b4"
-    },
-    {
-      "id": "ev-8759bdc3be00844a",
-      "title": "Grafana Mimir에 Kafka를 도입하기 전 미리 알았다면",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/c2580480"
-    },
-    {
-      "id": "ev-779aeac5547171d2",
-      "title": "Istio 3-4편: 507 status code와 istiod disconnected 탐지",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/e92ce438"
-    },
-    {
-      "id": "ev-c11c826ccb4e0433",
-      "title": "Istio 3-1편: 503과 Half-open Connection",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/82576790"
-    },
-    {
-      "id": "ev-14159fadaee03b36",
-      "title": "Istio 2편: Envoy config로 해부하는 Ambient mode",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/c5193569"
-    },
-    {
-      "id": "ev-24d02d3e58b26831",
-      "title": "AWS가 DynamoDB를 만든 방법",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/0e09a182"
-    },
-    {
-      "id": "ev-d9b89cbae2217c68",
-      "title": "느려터진 에디터 좀 고쳐줘를 AI에게 시켜봤다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/2d39f66f"
-    },
-    {
-      "id": "ev-d36ef86b16167499",
-      "title": "AI를 활용한 Web 성능개선 실전 사례",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/dc49411c"
-    },
-    {
-      "id": "ev-e3933c28d1508ec2",
-      "title": "biz-crm IndexedDAO 적용기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/fcb35d5d"
-    },
-    {
-      "id": "ev-62fe0d8e89c5ce8c",
-      "title": "메시지 전송 트래픽 100배에도 끄떡 없는 User 테이블로 뜯어고치기 (2)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/ece3f7e9"
-    },
-    {
-      "id": "ev-0b6290932d145420",
-      "title": "급증하는 트래픽 안정적으로 처리하기: 개선편(1) 동적 스케일링",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/6748dc7e"
-    },
-    {
       "id": "ev-4e449e45411b4e35",
       "title": "고객 타게팅을 좀 더 정교하게, ClickHouse 도입기",
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.channel.io/kr/articles/16084dd4"
-    },
-    {
-      "id": "ev-17836ca7cc4860cd",
-      "title": "메시지 트래픽 100배에도 끄떡 없게 고객 테이블 뜯어고치기 (1)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/6ace7347"
-    },
-    {
-      "id": "ev-831bcec5f9a6db12",
-      "title": "WebGL 활용한 화상회의 배경 블러 처리 개선",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/68510682"
     },
     {
       "id": "ev-76e231d8e3bf4056",
@@ -578,13 +308,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.channel.io/kr/articles/d1671db1"
-    },
-    {
-      "id": "ev-843a615245abe9ac",
-      "title": "AI는 미래지만, 기본은 현재입니다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/1fe635f5"
     },
     {
       "id": "ev-8fff0851cc993ec9",

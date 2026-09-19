@@ -10,8 +10,16 @@ LLM이 생성한 제안에 붙은 근거(`quote`)가 실제 원본 문서에 존
 | 순서 | 레이어 | 설명 | 드롭 사유 |
 |---|---|---|---|
 | 1 | article_id 존재 | corpus에 해당 article_id가 없으면 탈락 | `unknown_article_id` |
-| 2 | engineering_focus 유효성 | `title` 키워드가 `engineering_focus`에 겹치는지 확인 (title 없으면 스킵) | `invalid_engineering_focus` |
-| 3 | quote 겹침 | `quote` 토큰이 `engineering_focus` (또는 전체 본문)에 ≥10% 겹치는지 확인 | `quote_not_grounded` |
+| 2 | quote 겹침 | `quote` 토큰이 `engineering_focus` (또는 전체 본문)에 ≥10% 겹치는지 확인 | `quote_not_grounded` |
+
+> **제거된 레이어 (#150).** `title` 키워드가 `engineering_focus`에 30% 이상
+> 겹치는지 보는 검사가 레이어 2에 있었습니다. 할루시네이션 탐지가 목적이었지만
+> 실제로 걸러낸 것은 은유적 제목(`달리는 기차 바퀴 칠하기: 7년만의 컬러 시스템
+> 업데이트`)과 영문 제목 + 한글 요약(`es-toolkit: How a Small Internal
+> Library…`)이었습니다. 정제된 제목은 토큰이 5개 안팎이라 한 개를 맞혀도
+> 0.2여서 임계값 0.3을 넘지 못합니다. 79조합 전수에서 근거의 39%를 버렸고
+> 표본 오탐률은 100%였습니다. focus가 엉뚱한 기사를 설명하는 경우는 quote
+> 겹침이 그대로 잡습니다 — 그 focus에서 뽑은 quote는 근거를 얻지 못합니다.
 
 ---
 
@@ -83,7 +91,7 @@ report = validate_proposals(proposals, corpus, content_by_id=content_by_id)
 
 > **corpus**: `engineering_focus_by_article.json` 1,338개 아티클  
 > **입력**: `consolidated.json` 12개 회사, 제안 295개 근거 인용  
-> **레이어 2 스킵**: title 미제공으로 engineering_focus 유효성 검사 스킵
+> **주의**: 이 표는 레이어 2(engineering_focus 유효성)가 있던 시점의 값입니다. 그 레이어는 제거됐습니다(#150).
 
 | 회사 | 신규 | 심화 | 근거 유효 | 드롭 |
 |---|---|---|---|---|
@@ -118,7 +126,6 @@ report = validate_proposals(
     proposals={"new": [...], "deep_dive": [...]},
     corpus=[{"article_id": "...", "title": "...", "engineering_focus": "..."}],
     content_by_id={"article_id": "원문 전체..."},  # 선택
-    min_title_overlap=0.3,   # engineering_focus 유효성 임계값
     min_quote_overlap=0.1,   # quote 겹침 임계값
 )
 

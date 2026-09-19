@@ -7,316 +7,354 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-15T04:04:31Z",
+  "generatedAt": "2026-09-18T18:22:01Z",
   "window": {
-    "from": "2025-09-15",
-    "to": "2026-09-15"
+    "from": "2025-09-18",
+    "to": "2026-09-18"
   },
   "domains": [
     {
       "id": "dom-line-plus-01",
-      "label": "데이터 플랫폼 및 대규모 데이터 처리",
+      "label": "실험 플랫폼과 관측 가능성 인프라 운영",
       "counts": {
-        "blog": 4
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-c11b5345951a8b7b",
-        "ev-61b374ee9d7ece39",
         "ev-053eae56df51295d",
         "ev-c05502800f7d06e0"
       ]
     },
     {
       "id": "dom-line-plus-02",
-      "label": "코드 품질·서비스 신뢰성(SLO)·AI 활용 도구화 잡다 사례",
+      "label": "SRE 신뢰성 관리와 백엔드 인프라 자동화",
       "counts": {
         "blog": 9
       },
       "evidenceIds": [
         "ev-85ac372029536172",
-        "ev-468431b8d6341b94",
         "ev-40f038baf58fc5af",
         "ev-d1b66e8b336967f1",
+        "ev-57acbddedaa06dc7",
         "ev-f3f7a07e40c61276",
         "ev-36d8190c8c8e408e",
         "ev-2c140725c8dd2462",
-        "ev-55240cda3659fef2",
+        "ev-a4ac63c37eb16c78",
         "ev-0742f8731dd04686"
       ]
     },
     {
       "id": "dom-line-plus-03",
-      "label": "AI 에이전트 개발 및 조직 도입",
+      "label": "API Gateway 개발과 빠른 검증 전략",
       "counts": {
-        "blog": 9
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-0f88518ee5166e38",
-        "ev-1d86f7e2ccf0bff9",
-        "ev-732d4cb0f1da0625",
-        "ev-4c6013a7a5627112",
-        "ev-22095dc9b999f659",
-        "ev-80a653d5f3b7f721",
-        "ev-3bfa0d87bfb39ff2",
-        "ev-ebd12886f6888a58",
-        "ev-4304943751d9463a"
+        "ev-4c6013a7a5627112"
       ]
     },
     {
       "id": "dom-line-plus-04",
-      "label": "백엔드 인프라 및 분산 시스템 아키텍처",
+      "label": "메시징·클라우드 인프라와 서비스 메시 아키텍처",
       "counts": {
-        "blog": 4
+        "blog": 5
       },
       "evidenceIds": [
         "ev-57b5d5c29ee22548",
         "ev-16275ef72e55adbc",
         "ev-9f93d4ffe8d3de12",
-        "ev-f69313e11cb88b90"
+        "ev-87b9bb66ba4ebb4a",
+        "ev-c16cd0c4b15bdfb6"
+      ]
+    },
+    {
+      "id": "dom-line-plus-05",
+      "label": "AI 에이전트 인증 표준과 보안 훈련",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-705232e2bf2451de",
+        "ev-b2d7ebfb743a97fe",
+        "ev-f3c7f0078025d943"
       ]
     }
   ],
   "suggestions": {
     "new": [
       {
-        "id": "sg-cdc-flink-iceberg",
-        "title": "CDC·Flink 기반 Iceberg 증분 적재 파이프라인 구축",
-        "body": "라인플러스가 Hive 전체 덤프 방식의 데이터 지연 문제를 CDC·Flink·Iceberg Merge-on-Read 구조로 전환하고 identifier field를 명시해 equality delete 팽창을 제어한 사례를 참고해, MySQL이나 MongoDB의 변경분을 CDC로 캡처해 Iceberg 테이블에 증분 반영하는 자신만의 파이프라인을 Flink로 직접 구현합니다. identifier field를 지정한 경우와 지정하지 않은 경우의 equality delete 파일 크기와 조회 성능 차이를 실제로 측정해 정리합니다.",
+        "id": "sg-a-b-api",
+        "title": "요청 시점에 사용자 속성을 평가해 실험군을 배정하는 A/B 할당 API",
+        "body": "실험 시작 시점에 사용자를 한 번 나눠 고정해 두면, 가입한 지 7일이 지난 사용자나 특정 앱 버전 사용자처럼 조건이 나중에 충족되는 사용자군을 실험에 넣을 수 없습니다. 라인플러스는 사용자 속성을 요청 시점에 평가하는 동적 세그먼테이션을 A/B 할당 과정에 붙여 이 한계를 풀었습니다. 같은 구조를 직접 만들어 보면 세그먼트 규칙 평가와 버킷 배정을 분리해 설계하는 감각이 생깁니다. 사용자가 실험 도중 세그먼트를 들락날락할 때 어떤 변형을 보여줄지가 이 프로젝트에서 가장 설명하기 어려운 지점이니, 그 판단 근거를 README에 적어 두면 면접에서 그대로 쓸 수 있습니다.",
         "steps": [
-          "MySQL 또는 MongoDB 샘플 테이블에 CDC(Debezium 등)를 연결한다.",
-          "Flink 잡으로 CDC 변경분을 Iceberg 테이블에 Merge-on-Read 방식으로 적재한다.",
-          "identifier field를 지정한 케이스와 지정하지 않은 케이스 각각에서 equality delete 파일 크기를 측정한다.",
-          "두 케이스의 조회 쿼리 응답 시간을 비교해 표로 정리한다."
+          "실험·변형·트래픽 비율을 담는 실험 정의 스키마를 설계한다",
+          "국가·가입 경과일·앱 버전 같은 사용자 속성 조건을 조합해 평가하는 세그먼트 규칙 평가기를 구현한다",
+          "같은 사용자에게 항상 같은 변형이 나오도록 해시 기반 버킷 배정 함수를 만든다",
+          "세그먼트 조건이 실험 도중 바뀐 사용자를 어떻게 처리할지 정책을 코드로 명시한다",
+          "가짜 사용자 10만 명을 생성해 세그먼트별 노출 비율이 설계값과 일치하는지 검증하는 테스트를 작성한다",
+          "할당 조회 엔드포인트의 요청·응답 규약과 실험이 없을 때의 오류 코드를 정리한다"
         ],
         "domainId": "dom-line-plus-01",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-c11b5345951a8b7b",
-          "ev-c11b5345951a8b7b"
-        ]
-      },
-      {
-        "id": "sg-rca",
-        "title": "가설-주도 RCA 진단 도우미",
-        "body": "SRE Observer가 장애 알림 후 사람이 여러 관측 도구를 순회하던 초동 분석을 자동화하기 위해 메트릭·로그·트레이스를 상관 분석하고 상태 변경 조치는 승인 기반으로 분리한 구조를 참고해, Spring Boot 애플리케이션의 로그·메트릭을 입력받아 원인 후보를 상관 분석하는 진단 도우미를 만듭니다. 실제 상태를 바꾸는 조치는 자동 실행하지 않고 승인 절차를 거치도록 분리합니다.",
-        "steps": [
-          "메트릭·로그·트레이스를 함께 조회할 수 있는 저장소를 구성한다.",
-          "여러 신호를 상관 분석해 장애 원인 후보를 제시하는 로직을 구현한다.",
-          "상태를 변경하는 조치는 자동 실행하지 않고 승인 단계를 거치도록 분리한다."
+        "coversItemIds": [
+          "rule-engine",
+          "http-contract",
+          "data-model"
         ],
-        "domainId": "dom-line-plus-02",
-        "coversItemIds": [],
         "evidenceIds": [
-          "ev-85ac372029536172"
-        ]
-      },
-      {
-        "id": "sg-cuj-sli-slo",
-        "title": "CUJ 기반 SLI/SLO 대시보드",
-        "body": "핵심 사용자 여정에서 성공률·지연 시간 SLI와 SLO·error budget을 정의하고 이를 온콜과 정기 신뢰성 리뷰에 연결한 방식을 참고해, Spring Boot 서비스의 핵심 사용자 여정을 식별하고 SLI를 계산해 error budget 소진율을 보여주는 대시보드를 직접 구축합니다.",
-        "steps": [
-          "서비스의 핵심 사용자 여정(CUJ) 목록을 정의한다.",
-          "각 CUJ에 대한 성공률·지연 시간 SLI를 계산하는 로직을 구현한다.",
-          "SLO 대비 error budget 소진율을 시각화하는 대시보드를 만든다.",
-          "온콜 알림 조건을 error budget 소진 속도에 연동해 설계한다."
-        ],
-        "domainId": "dom-line-plus-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-d1b66e8b336967f1"
-        ]
-      },
-      {
-        "id": "sg-ssot",
-        "title": "소스 코드 SSOT 기반 자동 최신화 도메인 위키",
-        "body": "코드와 문서의 불일치를 줄이기 위해 소스 코드를 SSOT로 삼아 LLM이 도메인 규칙을 추출·갱신하고 사람이 모호성을 검토하는 자동 최신화 Wiki 구조를 참고해, 자신의 Spring Boot 프로젝트 소스 코드에서 비즈니스 규칙을 추출해 문서를 자동 생성·갱신하는 도구를 만듭니다.",
-        "steps": [
-          "소스 코드에서 도메인 규칙으로 볼 수 있는 부분(검증 로직, 상수 등)을 식별한다.",
-          "LLM으로 해당 코드에서 규칙을 추출해 문서 초안을 생성하는 파이프라인을 만든다.",
-          "코드 변경 시 문서를 자동으로 갱신하도록 CI에 연결한다.",
-          "LLM이 모호하다고 판단한 부분은 사람이 검토하도록 별도 표시하는 단계를 추가한다."
-        ],
-        "domainId": "dom-line-plus-02",
-        "coversItemIds": [],
-        "evidenceIds": [
-          "ev-468431b8d6341b94"
+          "ev-053eae56df51295d"
         ]
       },
       {
         "id": "sg-suggestion",
-        "title": "근거 제한형 자연어 장애 분석 에이전트",
-        "body": "Grafana 장애 분석의 수작업 데이터 탐색을 줄이기 위해 LLM 에이전트가 메트릭·Loki·Tempo를 자연어로 조회·상관 분석하고 근거가 없는 경우 답을 제한하는 SRELens 구조를 참고해, 자신의 모니터링 스택에 자연어로 질의하면 메트릭·로그를 조회해 답하되 근거 데이터가 부족하면 답변을 제한하는 에이전트를 만듭니다.",
+        "title": "구현을 교체하기 전에 옛 로직과 새 로직을 같은 입력으로 돌려 결과 차이를 모으는 검증 하네스",
+        "body": "명세가 남아 있지 않은 코드를 다시 짤 때 가장 어려운 일은 '똑같이 동작한다'를 증명하는 것입니다. 라인플러스는 같은 입력을 옛 시스템과 새 시스템에 함께 흘려보내고 결과 diff를 쌓아 기능 동등성을 보였습니다. 개인 프로젝트에서도 할인 계산이나 정산처럼 규칙이 얽힌 로직 하나를 골라 같은 하네스를 만들 수 있습니다. 새 구현의 예외가 실제 응답을 망가뜨리지 않게 비교 경로를 떼어 두는 것이 이 구조의 핵심이고, 차이 건수 추이가 곧 전환 근거가 됩니다.",
         "steps": [
-          "메트릭·로그 저장소에 자연어로 질의할 수 있는 도구를 에이전트에 연결한다.",
-          "질의 결과를 상관 분석해 답변을 생성하는 로직을 구현한다.",
-          "근거 데이터가 부족한 경우 답변을 제한하거나 '근거 부족'으로 표시하는 가드레일을 추가한다."
+          "같은 인터페이스를 옛 구현과 새 구현 두 벌로 나누고 호출을 양쪽에 함께 보내는 라우터를 만든다",
+          "두 결과를 필드 단위로 비교해 다른 항목만 뽑아내는 diff 함수를 구현한다",
+          "새 구현에서 예외가 나도 사용자 응답에는 영향이 없도록 비교 경로를 별도 실행 흐름으로 떼어 낸다",
+          "diff 기록을 저장하고 발생 빈도가 높은 차이 유형부터 정렬해 보여주는 화면을 붙인다",
+          "차이 건수가 기준치를 넘으면 알림이 가도록 조건을 설정한다",
+          "무작위 입력을 대량으로 생성해 두 구현의 결과가 갈리는 경계 값을 찾아낸다"
         ],
-        "domainId": "dom-line-plus-03",
-        "coversItemIds": [],
+        "domainId": "dom-line-plus-02",
+        "coversItemIds": [
+          "write-tests",
+          "layer-boundary",
+          "error-contract"
+        ],
         "evidenceIds": [
-          "ev-1d86f7e2ccf0bff9"
+          "ev-36d8190c8c8e408e"
         ]
       },
       {
-        "id": "sg-kafka",
-        "title": "봉투 암호화 기반 Kafka 메시지 필드 보호 서비스",
-        "body": "초당 100만 건 Kafka 메시지의 기밀성을 확보하기 위해 Producer-Consumer 간 envelope encryption과 무중단 키 회전을 설계한 사례를 참고해, Kafka 메시지의 특정 필드(개인정보 등)를 envelope encryption으로 암호화해 전송하고 허가된 컨슈머만 복호화할 수 있는 라이브러리를 Spring Boot로 구현합니다.",
+        "id": "sg-suggestion-2",
+        "title": "비트 플래그 조건 탓에 인덱스를 타지 못하는 조회를 함수형 인덱스로 되살리는 실험대",
+        "body": "권한이나 상태 플래그를 정수 한 컬럼에 비트로 눌러 담으면 저장은 깔끔하지만 WHERE 절에 비트 연산이 들어가는 순간 인덱스가 무용지물이 됩니다. 라인플러스는 이 MySQL 슬로우 쿼리를 함수형 인덱스와 복합 조건으로 풀었습니다. 노트북에서 수백만 행짜리 가짜 데이터만 있으면 같은 상황을 재현할 수 있고, 실행 계획과 측정값이 그대로 포트폴리오 근거가 됩니다. 쿼리의 표현식과 인덱스 정의 표현식이 조금만 달라도 인덱스가 선택되지 않는다는 점, 그리고 조건을 바꾼 뒤 결과 집합이 같은지 따로 증명해야 한다는 점이 이 작업에서 실수가 나오는 자리입니다.",
         "steps": [
-          "대칭 키로 메시지를 암호화하고 비대칭 키로 그 대칭 키를 다시 암호화하는 envelope encryption 로직을 구현한다.",
-          "프로듀서 인터셉터에서 암호화를, 컨슈머 디시리얼라이저에서 복호화를 수행하도록 연결한다.",
-          "키를 교체해도 서비스 중단 없이 기존 메시지를 복호화할 수 있는 무중단 키 회전 로직을 추가한다.",
-          "최대 트래픽을 가정한 부하 테스트로 암호화 오버헤드를 측정한다."
+          "권한이나 상태를 비트 플래그 한 컬럼에 담는 테이블을 설계하고 500만 행 규모의 가짜 데이터를 채운다",
+          "비트 연산 WHERE 조건으로 조회할 때의 실행 계획을 EXPLAIN으로 확인해 스캔 행 수를 기록한다",
+          "자주 쓰는 비트 조건을 표현식 그대로 담는 함수형 인덱스를 추가한다",
+          "쿼리에 쓴 표현식과 인덱스 정의 표현식이 글자 단위로 같은지 점검하는 체크 목록을 만든다",
+          "인덱스 도입 전후의 응답 시간과 스캔 행 수를 같은 데이터셋에서 측정해 비교표로 정리한다",
+          "바꾼 조건이 원래 조건과 같은 행 집합을 돌려주는지 전수 대조 쿼리로 검증한다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "coversItemIds": [
+          "data-model",
+          "schema-change"
+        ],
+        "evidenceIds": [
+          "ev-0742f8731dd04686"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "title": "남은 호출 할당량을 계산해 스스로 재시도를 멈추는 외부 발송 클라이언트",
+        "body": "외부 푸시·결제 API가 느려질 때 무턱대고 재시도하면 남은 할당량만 태우고 장애를 키웁니다. 라인플러스의 Pushsphere는 클라이언트 쪽 로드 밸런싱과 할당량을 아는 재시도, 엔드포인트별 서킷 브레이커를 묶어 이 문제를 다뤘습니다. 가짜 수신 서버 몇 대만 띄우면 같은 실험을 노트북에서 할 수 있습니다. 정책마다 성공률과 총 재시도 횟수를 숫자로 남겨 두면 '왜 이 재시도 정책인가'를 근거로 말할 수 있게 됩니다.",
+        "steps": [
+          "여러 엔드포인트 목록을 두고 라운드 로빈으로 요청을 나눠 보내는 클라이언트를 구현한다",
+          "직전 시도에서 실패한 엔드포인트를 다음 재시도 후보에서 빼는 선택 로직을 만든다",
+          "응답 헤더의 남은 할당량을 읽어 재시도를 더 할지 판단하는 규칙을 구현한다",
+          "엔드포인트마다 독립된 서킷 브레이커를 붙여 연속 실패 시 일정 시간 차단한다",
+          "5xx와 긴 지연을 돌려주는 가짜 수신 서버를 띄워 장애를 주입한다",
+          "정책을 껐을 때와 켰을 때의 성공률·총 재시도 횟수를 같은 부하에서 측정해 비교한다"
         ],
         "domainId": "dom-line-plus-04",
-        "coversItemIds": [],
+        "coversItemIds": [
+          "third-party-api",
+          "error-contract",
+          "job-recovery"
+        ],
+        "evidenceIds": [
+          "ev-87b9bb66ba4ebb4a"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "title": "개인정보 컬럼을 봉투 암호화로 저장하고 마스터 키를 멈춤 없이 교체하는 저장소",
+        "body": "전화번호나 주소를 평문으로 두지 않으려고 암호화를 붙이면, 그 다음에 반드시 키 교체라는 숙제가 따라옵니다. 라인플러스는 Kafka 메시지를 지킬 때 데이터 키를 다시 마스터 키로 감싸는 봉투 암호화와 무중단 키 회전을 설계했고, 최대 부하에서 오버헤드까지 쟀습니다. 같은 구조를 데이터베이스 컬럼 단위로 옮겨 오면, 암호문마다 어떤 키 버전으로 감쌌는지 기록해 두는 설계가 왜 필요한지 몸으로 알게 됩니다. 암호화를 켠 뒤의 쓰기 지연을 직접 재 보는 것까지 해야 이야기가 완결됩니다.",
+        "steps": [
+          "전화번호·주소 컬럼을 데이터 키로 암호화하고 그 데이터 키는 마스터 키로 감싸 함께 저장하는 구조를 설계한다",
+          "암호문마다 어느 마스터 키 버전으로 감쌌는지 식별자를 같이 기록한다",
+          "새 마스터 키를 추가한 뒤에도 예전 키로 감싼 데이터를 읽도록 복호화 경로를 버전별로 유지한다",
+          "기존 행의 데이터 키만 새 마스터 키로 다시 감싸는 배치 작업을 만든다",
+          "암호화를 켠 경우와 끈 경우의 쓰기 지연 시간을 같은 부하에서 측정해 오버헤드를 기록한다",
+          "복호화 권한이 없는 호출자가 평문을 얻지 못하는지 확인하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-line-plus-04",
+        "coversItemIds": [
+          "data-model",
+          "environment-config",
+          "schema-change"
+        ],
         "evidenceIds": [
           "ev-57b5d5c29ee22548"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "title": "사용자 대신 움직이는 에이전트에게 범위를 좁힌 위임 토큰을 발급하는 인가 서버",
+        "body": "에이전트가 사용자를 대신해 다른 서비스 API를 부르기 시작하면, 로그인한 사람이 누구인가와 지금 이 호출이 어디까지 허용되는가가 뒤섞입니다. 라인플러스가 분석한 ID-JAG는 중앙 IdP 신뢰와 scope 기반 grant를 이어 이 둘을 갈라 놓습니다. 인가 서버와 자원 서버를 직접 만들어 보면 토큰의 대상 서비스 값과 scope가 각각 어디서 검증돼야 하는지가 분명해집니다. 위임 감사 로그를 남겨 '누가 누구를 대신해 무엇을 호출했는가'를 되짚을 수 있게 만드는 것까지가 이 프로젝트의 완성입니다.",
+        "steps": [
+          "사용자 로그인으로 받은 토큰을 에이전트용 위임 토큰으로 바꿔 주는 교환 엔드포인트를 구현한다",
+          "위임 토큰에 대상 서비스와 허용 범위를 담고 만료를 짧게 두는 클레임 구조를 설계한다",
+          "자원 서버가 토큰의 대상 서비스 값이 자신과 다르면 거부하도록 검증 로직을 넣는다",
+          "에이전트가 요청한 범위가 사용자 본인의 권한보다 넓으면 교환을 거절하는 규칙을 구현한다",
+          "누가 누구를 대신해 무엇을 호출했는지 남기는 위임 감사 로그를 설계한다",
+          "허용되지 않은 범위로 호출했을 때 돌려줄 상태 코드와 오류 본문을 규약으로 정리한다"
+        ],
+        "domainId": "dom-line-plus-05",
+        "coversItemIds": [
+          "external-idp-auth",
+          "auth-access",
+          "http-contract"
+        ],
+        "evidenceIds": [
+          "ev-b2d7ebfb743a97fe"
         ]
       }
     ],
     "deepen": [
       {
-        "id": "sg-hive",
-        "from": "Hive 배치 집계로 데이터를 처리해 본 경험",
-        "to": "CDC·Flink·Iceberg MoR 구조로 전환해 반영 지연을 줄이는 경험까지",
-        "body": "라인플러스가 Hive 전체 덤프의 재작성 부담과 데이터 지연을 CDC·Flink·Iceberg Merge-on-Read 구조로 전환해 해결한 흐름을 그대로 따라가며, 기존 Hive 배치 집계 파이프라인을 CDC 기반 증분 파이프라인으로 단계적으로 마이그레이션해 봅니다.",
+        "id": "sg-prometheus-grafana-cpu",
+        "from": "서비스에 Prometheus와 Grafana를 붙여 CPU·메모리 대시보드를 만들어 봤다면",
+        "to": "서비스 여러 개의 메트릭을 한 저장소로 모으고, 자연어 질문을 정해 둔 메트릭 질의로 바꿔 이상 구간을 찾아 주는 조회 계층을 붙인다",
+        "body": "대시보드 한 장은 서비스가 하나일 때만 편합니다. LY Corporation은 흩어져 있던 대규모 메트릭 저장소와 운영 도구를 하나의 관측 가능성 플랫폼으로 다시 설계하고, 모인 데이터 위에서 자연어로 운영 질문을 던지는 데까지 갔습니다. 개인 환경에서도 서비스 두세 개의 메트릭을 한곳에 모으는 순간 라벨 설계와 보존 기간이라는 문제가 똑같이 생깁니다. 자연어 처리를 정교하게 만들기보다, 자주 묻는 질문을 미리 질의문으로 고정해 두고 고르게 하는 편이 실제로 잘 동작합니다.",
         "steps": [
-          "기존 Hive 배치 집계 파이프라인의 재작성 범위와 지연 시간을 측정한다.",
-          "동일 데이터를 CDC로 캡처해 Flink로 Iceberg에 증분 반영하도록 전환한다.",
-          "전환 전후의 데이터 반영 지연 시간을 비교해 개선폭을 정리한다."
+          "서비스 두 개 이상의 메트릭을 하나의 저장소로 모으고 서비스 라벨로 구분한다",
+          "운영 중 자주 던지는 질문 열 개를 정하고 각각에 대응하는 메트릭 질의문을 표로 정리한다",
+          "자연어 질문을 받아 미리 정의한 질의문 중 하나를 고르는 변환 계층을 구현한다",
+          "질의 결과에서 평소 범위를 벗어난 구간을 표시하는 이상 판정 규칙을 추가한다",
+          "보존 기간과 해상도를 낮췄을 때 저장 용량이 얼마나 줄어드는지 측정한다"
         ],
         "domainId": "dom-line-plus-01",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "observability"
+        ],
         "evidenceIds": [
-          "ev-c11b5345951a8b7b"
+          "ev-c05502800f7d06e0"
         ]
       },
       {
-        "id": "sg-suggestion-2",
-        "from": "여러 모니터링 도구를 수동으로 순회하며 장애 원인을 찾던 경험",
-        "to": "메트릭·로그·트레이스 상관 분석 자동화 + 승인 기반 조치 가드레일까지 구현하는 경험",
-        "body": "SRE Observer가 장애 알림 후 사람이 여러 관측 도구를 순회하던 초동 분석을 자동화한 구조를 그대로 재현합니다. 여러 신호를 자동으로 상관 분석하되, 상태를 바꾸는 조치는 사람 승인을 거치게 하는 가드레일까지 구현합니다.",
+        "id": "sg-slack",
+        "from": "예외가 발생하면 Slack으로 알림을 보내는 코드를 넣어 봤다면",
+        "to": "한 장애에서 쏟아지는 알림을 시간과 호출 관계로 묶어 하나의 인시던트로 만들고, 상태를 바꾸는 조치는 승인을 받은 뒤에만 실행되게 나눈다",
+        "body": "알림이 오면 대시보드, 로그 검색, 트레이스를 차례로 열어 보는 일은 사람이 매번 똑같이 반복하는 작업입니다. 라인플러스의 SRE Observer는 그 초동 분석을 메트릭·로그·트레이스 상관 분석으로 옮기고, 재시작 같은 위험한 조치는 승인 뒤에만 나가도록 갈라 두었습니다. 여기서 배울 지점은 상관 분석 알고리즘의 정교함보다, 자동으로 해도 되는 일과 사람이 눌러야 하는 일의 경계를 코드에서 분명히 긋는 방식입니다. 묶기 규칙의 가중치를 바꿔 가며 결과가 어떻게 달라지는지 기록해 두면 설계 근거가 남습니다.",
         "steps": [
-          "장애 상황을 가정한 메트릭·로그·트레이스 샘플 데이터셋을 만든다.",
-          "이를 자동으로 상관 분석해 원인 후보를 좁히는 로직을 구현한다.",
-          "상태 변경 조치를 승인 없이 자동 실행했을 때와 승인 게이트를 뒀을 때의 차이를 비교한다."
+          "알림마다 발생 시각·서비스·지표 이름을 구조화한 필드로 저장한다",
+          "일정 시간 창 안에 들어온 알림들을 하나의 인시던트 후보로 묶는 규칙을 구현한다",
+          "서비스 간 호출 관계 그래프를 만들어 상류 알림과 하류 알림에 다른 가중치를 준다",
+          "지표가 급변한 구간과 같은 시각의 로그·트레이스를 한 화면에 모아 보여준다",
+          "재시작이나 스케일 변경처럼 상태를 바꾸는 조치는 승인 절차를 통과한 뒤에만 실행되도록 분리한다",
+          "묶기 가중치를 바꿔 가며 하나로 묶이는 알림 수가 어떻게 변하는지 기록한다"
         ],
         "domainId": "dom-line-plus-02",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "observability",
+          "incident-diagnosis"
+        ],
         "evidenceIds": [
-          "ev-85ac372029536172",
           "ev-85ac372029536172"
         ]
       },
       {
-        "id": "sg-sre",
-        "from": "SRE에게 들어오는 반복 요청을 수작업으로 처리해 본 경험",
-        "to": "Slack 봇의 구조화된 워크플로·권한 검증·자동 실행으로 전환하는 경험",
-        "body": "반복적인 SRE 요청을 Slack 봇의 구조화된 워크플로·권한 검증·자동 실행으로 전환해 수작업 시간을 크게 줄인 구조를 재현합니다. 반복되는 운영 요청 하나를 골라 Slack 봇으로 자동화합니다.",
+        "id": "sg-api",
+        "from": "API의 응답 시간과 오류를 로그로 남기고 가끔 들여다본 적이 있다면",
+        "to": "핵심 사용자 여정 단위로 성공률·지연 시간 SLI를 정하고 error budget이 얼마나 남았는지 계산해 배포를 멈추는 기준으로 쓴다",
+        "body": "지표를 남기는 것과 그 지표로 무엇을 결정하는가는 다른 이야기입니다. 라인플러스는 핵심 사용자 여정마다 성공률과 지연 시간 SLI를 정하고 SLO와 error budget을 온콜·정기 리뷰에 연결해 운영 기준으로 삼았습니다. 개인 프로젝트에서도 '로그인부터 첫 화면까지'처럼 여정을 먼저 고르면, 어떤 오류를 실패로 셀지가 비로소 정해집니다. 남은 예산이 기준보다 빨리 줄면 배포를 막는 조건까지 걸어야 SLO가 장식이 아니게 됩니다.",
         "steps": [
-          "반복적으로 들어오는 운영 요청 유형을 하나 정한다.",
-          "요청자의 권한을 검증하는 단계를 Slack 봇에 구현한다.",
-          "권한이 확인되면 구조화된 워크플로로 자동 실행되도록 만든다.",
-          "처리 기록을 운영 데이터로 남겨 이후 분석에 쓸 수 있게 한다."
+          "사용자가 반드시 지나가는 여정 세 개를 골라 각각의 시작 지점과 끝 지점을 정의한다",
+          "여정마다 성공으로 인정할 응답 조건과 목표 지연 시간을 숫자로 적는다",
+          "기간별 목표치를 정하고 남은 error budget을 계산하는 집계 쿼리를 만든다",
+          "예산 소진 속도가 기준을 넘으면 배포 파이프라인이 중단되도록 조건을 건다",
+          "여정별 현재 상태와 최근 이벤트 이력을 한 페이지에서 보여주는 상태 화면을 만든다"
         ],
         "domainId": "dom-line-plus-02",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "observability",
+          "deploy-pipeline"
+        ],
         "evidenceIds": [
-          "ev-f3f7a07e40c61276"
+          "ev-d1b66e8b336967f1"
         ]
       },
       {
-        "id": "sg-suggestion-3",
-        "from": "단일 에이전트에 모든 컨텍스트를 한꺼번에 넣어본 경험",
-        "to": "State·도구 필터링·sub-agent·context filter로 분리해 토큰 40% 절감까지 재현하는 경험",
-        "body": "ADK 에이전트의 context rot과 토큰 낭비를 줄이기 위해 State·include_contents·도구 필터링·sub-agent·context filter로 컨텍스트 수명과 범위를 분리해 토큰 사용량을 약 40% 절감한 실험을 재현합니다. 단일 에이전트 버전과 컨텍스트 분리 버전을 각각 만들어 토큰 사용량을 직접 비교합니다.",
+        "id": "sg-swagger-ui-api",
+        "from": "Swagger UI로 API 문서를 뽑아 보고 코드가 바뀔 때마다 문서를 다시 생성해 봤다면",
+        "to": "OpenAPI 문서를 코드보다 앞선 기준으로 두고 실제 응답이 스펙과 어긋나면 테스트가 깨지게 만들며, 전체 테스트가 수십 초 안에 끝나는 로컬 환경을 고정한다",
+        "body": "AI 코딩 도구를 쓸수록 생성된 코드가 스펙에서 조용히 벗어나는 일이 늘어납니다. Flava API Gateway 팀은 OpenAPI를 단일 기준으로 삼고 에이전트에게는 축약한 스펙을 주며, 로컬에서 곧바로 돌아가는 짧은 피드백 루프로 이 비결정성을 눌렀습니다. 여기서 흉내 낼 가치가 있는 건 특정 도구가 아니라 '스펙 위반이 사람 눈이 아니라 테스트에서 걸린다'는 구조입니다. 테스트 전체 실행 시간을 재고 느린 것부터 손보는 일까지 해야 루프가 실제로 짧아집니다.",
         "steps": [
-          "모든 컨텍스트를 하나의 에이전트에 넣는 v1 버전을 먼저 구현한다.",
-          "State·도구 필터링·sub-agent·context filter를 적용한 v2 버전을 구현한다.",
-          "두 버전의 토큰 사용량을 측정해 절감률을 비교한다."
+          "OpenAPI 문서를 저장소의 기준 파일로 두고 핸들러 코드가 그 문서에서 생성되도록 바꾼다",
+          "응답 본문이 스펙 스키마와 다르면 실패하는 검증 래퍼를 테스트 경로에 끼워 넣는다",
+          "데이터베이스와 인증 서버를 포함한 로컬 실행 환경이 명령 한 번으로 올라오게 만든다",
+          "전체 테스트 실행 시간을 측정하고 가장 느린 테스트 열 개의 원인을 기록한다",
+          "AI 코딩 도구에 넘길 축약 스펙 파일을 따로 만들어 전체 문서 대신 참조하게 한다",
+          "기준 파일이 바뀌면 관련 테스트가 자동으로 다시 실행되도록 감시 명령을 구성한다"
         ],
         "domainId": "dom-line-plus-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-22095dc9b999f659"
-        ]
-      },
-      {
-        "id": "sg-suggestion-4",
-        "from": "하나의 에이전트가 모든 작업을 순서 없이 처리하게 해본 경험",
-        "to": "역할별 싱글·멀티 에이전트를 오케스트레이션해 사내 업무를 자동화하는 경험",
-        "body": "ADK에서 역할별 싱글·멀티 에이전트를 구성하고 Jira·Confluence MCP를 연결해 작업 분석→보고서 생성→번역을 순차 오케스트레이션한 구조를 재현합니다. 역할을 나눈 여러 에이전트가 순서대로 작업을 넘겨받는 파이프라인을 직접 구현합니다.",
-        "steps": [
-          "작업 분석, 보고서 생성, 번역 등 역할별 에이전트를 각각 정의한다.",
-          "MCP로 외부 도구(Jira·Confluence 또는 대체 API)를 연결한다.",
-          "역할별 에이전트가 순차적으로 결과를 넘겨받아 처리하는 오케스트레이션을 구현한다."
+        "fromItemIds": [
+          "http-contract",
+          "write-tests"
         ],
-        "domainId": "dom-line-plus-03",
-        "fromItemIds": [],
         "evidenceIds": [
-          "ev-3bfa0d87bfb39ff2"
+          "ev-4c6013a7a5627112"
         ]
       },
       {
-        "id": "sg-plan-and-execute",
-        "from": "Plan-and-Execute 방식으로 에이전트를 무겁게 설계해 본 경험",
-        "to": "ReAct 루프와 점진적 도구 노출로 지연·복잡성을 줄이는 경험",
-        "body": "엔터프라이즈 LLM 에이전트에서 Plan-and-Execute·과도한 멀티 에이전트의 지연과 복잡성을 줄이기 위해 ReAct 루프, 점진적 도구 노출과 검색 컨텍스트 압축을 적용한 구조를 재현합니다. 기존에 만든 무거운 멀티 에이전트 파이프라인을 ReAct 루프 기반으로 단순화합니다.",
+        "id": "sg-suggestion-6",
+        "from": "서버 인스턴스 두 대를 로드밸런서 뒤에 붙여 트래픽을 나눠 봤다면",
+        "to": "엔드포인트 가중치와 카나리 비율을 컨트롤 플레인에서 내려받아 클라이언트가 직접 분산하게 바꾸고, 프록시를 거치는 경로와 지연 시간을 비교한다",
+        "body": "로드밸런서 한 대 뒤에 서버를 붙이는 구조는 서비스 수가 늘면 설정이 여기저기 흩어집니다. 라인플러스는 Central Dogma 기반 xDS 컨트롤 플레인으로 디스커버리·가중치·카나리 정책을 한곳에서 관리하고, 사이드카 없이 클라이언트가 직접 고르게 했습니다. 축소해서 만들어 보면 설정을 Git에 두는 것의 이점과, 컨트롤 플레인이 죽었을 때 클라이언트가 어떻게 버텨야 하는지가 같이 보입니다. 지연 시간 비교 수치를 남겨 두면 이 구조를 고른 이유를 말할 수 있게 됩니다.",
         "steps": [
-          "Plan-and-Execute 방식의 에이전트 파이프라인을 먼저 구현하고 지연 시간을 측정한다.",
-          "동일 작업을 ReAct 루프 기반으로 재구현한다.",
-          "도구를 한꺼번에 노출하지 않고 점진적으로 노출하도록 바꾼다.",
-          "두 방식의 지연 시간과 복잡성을 비교 정리한다."
-        ],
-        "domainId": "dom-line-plus-03",
-        "fromItemIds": [],
-        "evidenceIds": [
-          "ev-ebd12886f6888a58"
-        ]
-      },
-      {
-        "id": "sg-kafka-2",
-        "from": "Kafka 메시지를 평문으로 주고받아 본 경험",
-        "to": "무중단 키 회전까지 포함한 종단 간 암호화 오버헤드를 실측하는 경험",
-        "body": "초당 100만 건 트래픽에서 Producer-Consumer 간 envelope encryption과 무중단 키 회전을 설계하고 E2EE 오버헤드를 검증한 과정을 재현합니다. 평문으로 주고받던 Kafka 메시지에 암호화를 추가하고, 키를 교체하는 중에도 서비스가 끊기지 않는지 직접 검증합니다.",
-        "steps": [
-          "평문 Kafka 메시지 처리 파이프라인을 먼저 구현하고 처리량을 측정한다.",
-          "envelope encryption을 적용한 뒤 동일한 조건에서 처리량을 다시 측정한다.",
-          "키 회전을 수행하는 동안 기존 메시지 복호화가 끊기지 않는지 검증한다."
+          "서비스 목록과 엔드포인트 가중치를 담은 설정을 Git 저장소에 두고 변경을 커밋으로 남긴다",
+          "설정이 바뀌면 재시작 없이 새 값을 받아 가는 구독 방식을 클라이언트에 구현한다",
+          "xDS 형식으로 엔드포인트와 가중치를 내려 주는 간단한 컨트롤 플레인을 만든다",
+          "가중치를 95대 5로 내려 카나리 트래픽이 실제로 그 비율로 흐르는지 측정한다",
+          "프록시를 거치는 경로와 클라이언트가 직접 고르는 경로의 지연 시간을 같은 부하에서 비교한다",
+          "컨트롤 플레인이 멈췄을 때 클라이언트가 마지막으로 받은 설정으로 계속 동작하는지 확인한다"
         ],
         "domainId": "dom-line-plus-04",
-        "fromItemIds": [],
+        "fromItemIds": [
+          "container-env",
+          "network-boundary"
+        ],
         "evidenceIds": [
-          "ev-57b5d5c29ee22548"
+          "ev-c16cd0c4b15bdfb6"
+        ]
+      },
+      {
+        "id": "sg-oauth",
+        "from": "구글이나 카카오 OAuth 로그인을 붙여 사용자 토큰을 받아 봤다면",
+        "to": "그 토큰을 다른 서비스용 위임 토큰으로 교환하는 흐름을 세우고, scope와 대상 값을 일부러 틀리게 넣어 어느 단계에서 거절되는지 표로 정리한다",
+        "body": "로그인 연동까지는 대부분 해 보지만, 받은 토큰을 다른 서비스 호출 권한으로 바꾸는 단계에서 인증과 인가가 뒤섞이기 시작합니다. 라인플러스는 ID-JAG의 Token Exchange와 JWT grant 흐름을 일부러 실패시키며 scope와 신뢰 경계를 확인하는 방식으로 이 구분을 잡았습니다. 성공 경로만 따라가면 남는 게 없고, 401과 403이 각각 어디서 나오는지를 기록해야 흐름이 머리에 남습니다. 실패 시나리오 표 자체가 설명 자료가 됩니다.",
+        "steps": [
+          "인가 서버와 자원 서버를 각각 띄우고 둘 사이의 신뢰 관계 설정을 코드로 남긴다",
+          "사용자 토큰을 다른 대상 서비스용 토큰으로 바꾸는 교환 요청을 직접 호출해 본다",
+          "토큰 없이 보호된 자원을 호출해 돌아오는 상태 코드와 응답 본문을 기록한다",
+          "요청 scope를 하나 빼고 호출해 거절이 인가 서버에서 나는지 자원 서버에서 나는지 확인한다",
+          "대상 서비스 값을 다른 서비스로 바꿔 발급한 토큰이 거부되는지 검증한다",
+          "실패 사례별로 원인·발생 지점·응답 코드를 한 장의 표로 정리한다"
+        ],
+        "domainId": "dom-line-plus-05",
+        "fromItemIds": [
+          "external-idp-auth"
+        ],
+        "evidenceIds": [
+          "ev-705232e2bf2451de"
         ]
       }
     ]
   },
   "evidence": [
     {
-      "id": "ev-c11b5345951a8b7b",
-      "title": "Hive에서 Iceberg로: 데이터 반영 속도 12배 향상의 비밀",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/from-hive-to-iceberg-12x-faster-data-updates"
-    },
-    {
-      "id": "ev-61b374ee9d7ece39",
-      "title": "LINE 서비스의 대규모 광고 데이터를 처리하기 위한 Spark on Kubernetes 적용기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/processing-large-scale-data-with-spark-on-kubernetes"
-    },
-    {
       "id": "ev-053eae56df51295d",
-      "title": "ëì  ì¬ì©ì ë¶í ì íì©í ìë¡ì´ A/B í ì¤í¸ ìì¤í ì ìê°í©ëë¤Â",
+      "title": "동적 사용자 분할을 활용한 새로운 A/B 테스트 시스템을 소개합니다",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/advanced-ab-test-system-with-dynamic-user-segmentation"
     },
     {
       "id": "ev-c05502800f7d06e0",
-      "title": "Scaling to Infinity: íê³ë¥¼ ëì´ìë LY Corporationì ê´ì¸¡ ê°ë¥ì± íë«í¼ ì§íê¸°",
+      "title": "Scaling to Infinity: 한계를 넘어서는 LY Corporation의 관측 가능성 플랫폼 진화기",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/the-evolution-of-the-ly-observability-platform"
@@ -327,13 +365,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/building-sre-observer-for-alert-root-cause-analysis"
-    },
-    {
-      "id": "ev-468431b8d6341b94",
-      "title": "LLM Wiki: 코드 기준으로 자동 최신화되는 도메인 지식 SSOT 만들기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/llm-wiki-code-driven-knowledge-ssot"
     },
     {
       "id": "ev-40f038baf58fc5af",
@@ -348,6 +379,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/sli-and-slo-for-improving-reliability-3"
+    },
+    {
+      "id": "ev-57acbddedaa06dc7",
+      "title": "도메인에 의존하지 않는 채팅 플랫폼은 어떻게 만들었을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/how-we-built-a-domain-agnostic-chat-platform"
     },
     {
       "id": "ev-f3f7a07e40c61276",
@@ -371,39 +409,18 @@
       "url": "https://techblog.lycorp.co.jp/ko/using-sli-slo-for-improving-reliability-1-developing-framework-and-line-status"
     },
     {
-      "id": "ev-55240cda3659fef2",
-      "title": "Claude Code Action: ì¡°ì§ ì ë°ì ì½ë íì§ì ì§í¤ë AI ì½ë ë¦¬ë·° íë«í¼í",
+      "id": "ev-a4ac63c37eb16c78",
+      "title": "LINE 앱의 다자간 대화 기능 통합",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/building-ai-code-review-platform-with-claude-code-action"
+      "url": "https://techblog.lycorp.co.jp/ko/unification-of-group-chat-on-the-line-app"
     },
     {
       "id": "ev-0742f8731dd04686",
-      "title": "ì¬ë¡ì° ì¿¼ë¦¬ í´ê²°ê¸°: í¨ìí ì¸ë±ì¤ë¡ ë¹í¸ ì°ì° ì¿¼ë¦¬ ìµì ííê¸°",
+      "title": "슬로우 쿼리 해결기: 함수형 인덱스로 비트 연산 쿼리 최적화하기",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/solving-slow-queries-optimizing-bitwise-operation-queries-with-functional-indexes"
-    },
-    {
-      "id": "ev-0f88518ee5166e38",
-      "title": "AI를 전제로 다시 설계하다, Tech-Verse 2026 참관기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/tech-verse-2026-ai-driven-development-review"
-    },
-    {
-      "id": "ev-1d86f7e2ccf0bff9",
-      "title": "Grafana에서 자연어로 장애 원인을 분석하기: LLM 에이전트 기반 SRELens 개발기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/analyzing-incident-root-causes-in-grafana-using-natural-language-with-llm-agent"
-    },
-    {
-      "id": "ev-732d4cb0f1da0625",
-      "title": "프롬프팅에서 워크플로로, AI로 프런트엔드 개발 생산성 끌어올리기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/techverse2026-10"
     },
     {
       "id": "ev-4c6013a7a5627112",
@@ -411,41 +428,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/techverse2026-223"
-    },
-    {
-      "id": "ev-22095dc9b999f659",
-      "title": "ODW #7: 세 가지 방법으로 토큰 소비량 40% 절감! ADK를 이용한 컨텍스트 엔지니어링",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/cut-token-usage-40-percent-with-adk-context-engineering"
-    },
-    {
-      "id": "ev-80a653d5f3b7f721",
-      "title": "ODW #3: MCP 서버를 안전하게 활용해 개발 효율 높이기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/improving-development-efficiency-with-secure-mcp-servers"
-    },
-    {
-      "id": "ev-3bfa0d87bfb39ff2",
-      "title": "ODW #2: ADK로 싱글/멀티 에이전트를 개발해 사내 시스템과 통합",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/developing-single-and-multi-agent-systems-with-adk-and-integrating-into-internal-systems"
-    },
-    {
-      "id": "ev-ebd12886f6888a58",
-      "title": "엔터프라이즈 LLM 서비스 구축기 2: 에이전트 엔지니어링",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/building-an-llm-service-for-enterprise-2-agent-engineering"
-    },
-    {
-      "id": "ev-4304943751d9463a",
-      "title": "ìí°íë¼ì´ì¦ LLM ìë¹ì¤ êµ¬ì¶ê¸° 1: ì»¨í ì¤í¸ ìì§ëì´ë§",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/building-an-llm-service-for-enterprise-1-context-engineering"
     },
     {
       "id": "ev-57b5d5c29ee22548",
@@ -469,11 +451,39 @@
       "url": "https://techblog.lycorp.co.jp/ko/ly-corporation-next-generation-cloud-platform-flava-introduction"
     },
     {
-      "id": "ev-f69313e11cb88b90",
-      "title": "Athenz ìì§ëì´ë ì Kubestronautì ëì íëê°?",
+      "id": "ev-87b9bb66ba4ebb4a",
+      "title": "Pushsphere: LINE 메신저를 빠르고 신뢰할 수 있는 대량 푸시 알림 비법",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/why-did-an-athenz-engineer-take-on-the-kubestronaut-challenge"
+      "url": "https://techblog.lycorp.co.jp/ko/pushsphere-reliable-and-prompt-high-volume-push-notification"
+    },
+    {
+      "id": "ev-c16cd0c4b15bdfb6",
+      "title": "Central Dogma 컨트롤 플레인으로 LY Corporation의 수천 개 서비스를 연결하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/connecting-thousands-of-services-with-central-dogma-control-plane"
+    },
+    {
+      "id": "ev-705232e2bf2451de",
+      "title": "ID-JAG The Hard Way: 실패로 배우는 AI 에이전트 보안 핸즈온",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/id-jag-the-hard-way-learning-ai-agent-authz-through-failure"
+    },
+    {
+      "id": "ev-b2d7ebfb743a97fe",
+      "title": "AI 시대에 인증 과제를 해결할 차세대 표준 후보, ID-JAG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/id-jag-next-generation-authentication-ai-era"
+    },
+    {
+      "id": "ev-f3c7f0078025d943",
+      "title": "커뮤니티와 함께 성장하는 실무 보안 지식, LINE CTF",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/line-ctf-practical-security-knowledge-that-grows-with-community"
     }
   ]
 }

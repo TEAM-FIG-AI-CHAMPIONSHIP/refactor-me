@@ -1,7 +1,12 @@
 """C안(회사×직무) 생성 입력 팩을 조립합니다.
 
-``data/fixtures/index.json`` 의 112개 조합이 정본입니다. Area 원본과
-공고 매칭은 **한국어 회사명**으로만 붙입니다.
+``data/published/index.json`` 의 선언 조합이 정본입니다. 재라벨 뒤
+근거를 다시 세어 재생성된 파일이라, 게이트(근거 2편)를 넘을 조합만
+들어 있습니다. ``data/fixtures/index.json`` 은 재라벨 이전 목록이라
+쓰지 않습니다 — 그쪽을 보면 게시될 수 없는 조합까지 프롬프트를
+만들게 됩니다.
+
+Area 원본과 공고 매칭은 **한국어 회사명**으로만 붙입니다.
 
 조인하면 안 되는 것
     ``index.json`` 의 하이픈 슬러그(``gs-retail``, ``line-plus``)와
@@ -130,6 +135,11 @@ def _areas_for_job(company_obj: dict, job_slug: str) -> list[dict]:
     for area in company_obj.get("areas") or []:
         if not isinstance(area, dict):
             continue
+        # 재분류(role_relabel ④)가 "이 직무로는 안 묶인다"고 판정한 영역.
+        # ``roles`` 로는 표현할 수 없다 — 빈 배열이 "게이트 없음"이라
+        # 네 직무가 전부 드롭된 영역이 오히려 전부 열리기 때문이다.
+        if job_slug in (area.get("dropped_roles") or []):
+            continue
         roles = area.get("roles")
         if roles and job_slug not in roles:
             continue
@@ -167,11 +177,11 @@ def build_input_packs(
     *,
     area_filenames: tuple[str, ...] = AREA_GROUP_FILES,
 ) -> InputPackReport:
-    """``index.json`` 112조합에 대한 입력 팩과 경고를 만듭니다.
+    """선언된 회사×직무 조합에 대한 입력 팩과 경고를 만듭니다.
 
     Area 원본이나 공고 매칭이 없어도 예외를 내지 않습니다.
     """
-    index_path = repo_root / "data" / "fixtures" / "index.json"
+    index_path = repo_root / "data" / "published" / "index.json"
     research_dir = repo_root / "data" / "research" / "tech_blog_engineering_focus_29"
     match_index_path = repo_root / "data" / "research" / "area_postings_match" / "json" / "index.json"
 
