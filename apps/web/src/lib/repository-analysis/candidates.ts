@@ -30,7 +30,9 @@ import type {
 const IMPLEMENTATION_KINDS = new Set(["source", "test"]);
 
 /**
- * 이보다 얇게 인용하고 `strong_signal` 을 주장하면 등급을 낮춥니다.
+ * **구현 파일에서 짚은 고유한 줄**이 이보다 적으면서 `strong_signal` 을
+ * 주장하면 등급을 낮춥니다. 무엇을 세는지는 `countImplementationLines` 에
+ * 적었습니다 — 구현이 아닌 줄이나 겹치는 인용으로 채울 수 없습니다.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * 종류 기준(`IMPLEMENTATION_KINDS`)만으로는 **소스 파일이면 네 줄이어도
@@ -45,7 +47,8 @@ const IMPLEMENTATION_KINDS = new Set(["source", "test"]);
  * 개요로 줄인 파일은 따로 빼지 않아도 됩니다. 위에서 `1 ~ 파일 전체 줄 수` 로
  * 덮어쓰기 때문에 얇게 잡히지 않습니다.
  *
- * 5 는 보관된 판정 3회분에 임계값을 바꿔 가며 대 본 값입니다. 모델이
+ * 5 는 보관된 판정 3회분에 임계값을 바꿔 가며 대 본 값입니다(세는 대상을
+ * 구현 줄로 좁힌 뒤 다시 쟀고, 이 표본에는 위 세 우회가 없어 숫자가 같습니다). 모델이
  * `strong_signal` 이라 한 103건 중 §11.2 를 통과한 100건 기준으로, 이 규칙이
  * **추가로** 낮추는 건수입니다.
  *
@@ -60,6 +63,46 @@ const IMPLEMENTATION_KINDS = new Set(["source", "test"]);
  * ─────────────────────────────────────────────────────────────────────────
  */
 const MIN_STRONG_EVIDENCE_LINES = 5;
+
+/**
+ * 구현 파일에서 **실제로 짚은 줄이 몇 줄인가.**
+ *
+ * 단순히 더하면 세 가지로 부풀려집니다. 셋 다 표본이 아니라 리뷰에서
+ * 재현된 것입니다([#178](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/pull/178)).
+ *
+ * ```
+ * service.ts 4-7 + package.json 1-40   구현은 4줄인데 44줄로 샘
+ * service.ts 4-7 + service.ts   5-8    고유 4-8 = 5줄인데 8줄로 샘
+ * service.ts 4-6 + service.ts   4-6    고유 3줄인데 6줄로 샘
+ * ```
+ *
+ * 첫째가 특히 나쁩니다 — §11.2 가 있는 이유가 *"모델이 manifest 를 근거로
+ * 든다"* 인데, 그 manifest 를 **같이** 인용하면 이 축이 통째로 무력화됩니다.
+ *
+ * 그래서 **구현 파일만**, **파일별로 구간을 합쳐서** 셉니다. 등급을 정하는 두
+ * 축(`citedImplementation` 과 줄 수)이 같은 대상을 보게 하는 것이 핵심입니다.
+ */
+function countImplementationLines(
+  ranges: Map<string, Array<[number, number]>>,
+): number {
+  let total = 0;
+  for (const spans of ranges.values()) {
+    const sorted = [...spans].sort((a, b) => a[0] - b[0]);
+    let [, end] = sorted[0];
+    total += sorted[0][1] - sorted[0][0] + 1;
+    for (const [start, stop] of sorted.slice(1)) {
+      if (start > end) {
+        total += stop - start + 1;
+        end = stop;
+      } else if (stop > end) {
+        /* 겹칩니다. 이미 센 끝 뒤쪽만 더합니다. */
+        total += stop - end;
+        end = stop;
+      }
+    }
+  }
+  return total;
+}
 
 export type RejectedCandidate = {
   reason:
@@ -131,6 +174,8 @@ export function reviewCandidates(
     }
 
     const evidence: CandidateEvidence[] = [];
+    /** 구현 파일의 인용 구간. 파일별로 모아 두었다가 합집합으로 셉니다. */
+    const implementationRanges = new Map<string, Array<[number, number]>>();
     let citedImplementation = false;
     let brokenPath: string | null = null;
     let brokenLine: string | null = null;
@@ -163,7 +208,12 @@ export function reviewCandidates(
         continue;
       }
 
-      if (IMPLEMENTATION_KINDS.has(file.kind)) citedImplementation = true;
+      if (IMPLEMENTATION_KINDS.has(file.kind)) {
+        citedImplementation = true;
+        const spans = implementationRanges.get(path) ?? [];
+        spans.push([startLine, endLine]);
+        implementationRanges.set(path, spans);
+      }
       evidence.push({
         repositoryUrl: context.repositoryUrl,
         commitSha: context.commitSha,
@@ -194,13 +244,9 @@ export function reviewCandidates(
       entry.evidenceLevel === "strong_signal"
         ? "strong_signal"
         : "needs_confirmation";
-    /* 인용한 줄을 전부 더합니다. 파일이 몇 개인지가 아니라 **얼마나 짚었는지**
-       를 봅니다 — 한 파일에서 40줄을 인용한 것과 네 파일에서 한 줄씩 인용한
-       것은 다릅니다. */
-    const citedLines = evidence.reduce(
-      (sum, item) => sum + (item.endLine - item.startLine + 1),
-      0,
-    );
+    /* 구현 파일에서 짚은 고유한 줄 수. 파일이 몇 개인지가 아니라 **얼마나
+       짚었는지**를 봅니다. */
+    const citedLines = countImplementationLines(implementationRanges);
     const level: EvidenceLevel =
       claimed === "strong_signal" &&
       (!citedImplementation || citedLines < MIN_STRONG_EVIDENCE_LINES)

@@ -342,23 +342,102 @@ describe("응답 검증", () => {
     expect(downgraded).toEqual(["http-contract"]);
   });
 
-  it("줄 수는 인용을 전부 더해서 센다 — 파일 수가 아니다", () => {
-    /* 세 파일에서 두 줄씩이면 여섯 줄이라 통과한다. 반대로 한 파일에서 네
-       줄이면 위 경우처럼 낮아진다. 보는 것은 "얼마나 짚었는가" 다. */
+  it("줄 수는 파일 수가 아니라 짚은 줄로 센다", () => {
+    /* 서로 다른 세 구현 파일에서 두 줄씩 = 여섯 줄이라 통과한다. 파일이
+       몇 개인지가 아니라 얼마나 짚었는지를 본다. */
+    const { candidates, downgraded } = reviewCandidates(
+      {
+        candidates: [
+          {
+            ...good.candidates[0],
+            evidence: [
+              { path: "src/order/service.ts", startLine: 1, endLine: 2, summary: "a" },
+              { path: "src/order/repo.ts", startLine: 1, endLine: 2, summary: "b" },
+              { path: "src/order/dto.ts", startLine: 1, endLine: 2, summary: "c" },
+            ],
+          },
+        ],
+      },
+      {
+        repositoryUrl: REPO.url,
+        commitSha: REPO.commitSha,
+        files: [
+          file("src/order/service.ts", "source"),
+          file("src/order/repo.ts", "source"),
+          file("src/order/dto.ts", "source"),
+        ],
+        selectableIds,
+      },
+    );
+    expect(candidates[0].evidenceLevel).toBe("strong_signal");
+    expect(downgraded).toEqual([]);
+  });
+
+  it("경계 — 구현 4줄은 낮추고 5줄은 통과한다", () => {
+    const at = (endLine: number) =>
+      review({
+        candidates: [
+          {
+            ...good.candidates[0],
+            evidence: [
+              { path: "src/order/service.ts", startLine: 1, endLine, summary: "x" },
+            ],
+          },
+        ],
+      }).candidates[0].evidenceLevel;
+    expect(at(4)).toBe("needs_confirmation");
+    expect(at(5)).toBe("strong_signal");
+  });
+
+  it("manifest 를 같이 인용해도 얇은 구현을 가리지 못한다", () => {
+    /* §11.2 가 있는 이유가 "모델이 manifest 를 근거로 든다" 인데, 그 manifest
+       를 같이 인용해서 줄 수를 채우면 이 축이 통째로 무력화된다. 구현 파일의
+       줄만 센다. */
     const { candidates, downgraded } = review({
       candidates: [
         {
           ...good.candidates[0],
           evidence: [
-            { path: "src/order/service.ts", startLine: 1, endLine: 2, summary: "a" },
-            { path: "src/order/service.ts", startLine: 5, endLine: 6, summary: "b" },
-            { path: "src/order/service.ts", startLine: 9, endLine: 10, summary: "c" },
+            { path: "src/order/service.ts", startLine: 4, endLine: 7, summary: "구현 4줄" },
+            { path: "package.json", startLine: 1, endLine: 20, summary: "의존성" },
           ],
         },
       ],
     });
-    expect(candidates[0].evidenceLevel).toBe("strong_signal");
-    expect(downgraded).toEqual([]);
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    expect(downgraded).toEqual(["http-contract"]);
+  });
+
+  it("겹치는 범위를 두 번 세지 않는다", () => {
+    /* 4-6 과 5-7 은 고유하게 4,5,6,7 네 줄이다. 단순 합산이면 3+3=6줄이라
+       통과했을 자리다. */
+    const { candidates } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 4, endLine: 6, summary: "a" },
+            { path: "src/order/service.ts", startLine: 5, endLine: 7, summary: "b" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+  });
+
+  it("똑같은 인용을 두 번 줘도 두 번 세지 않는다", () => {
+    const { candidates } = review({
+      candidates: [
+        {
+          ...good.candidates[0],
+          evidence: [
+            { path: "src/order/service.ts", startLine: 4, endLine: 6, summary: "a" },
+            { path: "src/order/service.ts", startLine: 4, endLine: 6, summary: "a" },
+          ],
+        },
+      ],
+    });
+    expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
   });
 
   it("개요 파일 인용은 얇다고 보지 않는다", () => {
