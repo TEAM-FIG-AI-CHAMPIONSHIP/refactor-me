@@ -48,8 +48,19 @@ export type VarianceReport = {
     cited: number[];
     sent: number;
     total: number;
-    /** 합계 기준 최댓값 − 최솟값. 회차 기록에 적는 "잴 수 있는 최소 차이" 입니다. */
+    /** 합계 기준 최댓값 − 최솟값. **혼자 쓰면 안 됩니다** — 아래를 보세요. */
     citedSpread: number;
+    /**
+     * 조합별 폭을 그냥 더한 값. 합계 폭보다 이쪽을 씁니다.
+     *
+     * 5회차에서 조합별 폭이 1·0·1·2·0 인데 **합계 폭이 0** 으로 나왔습니다.
+     * 한 조합이 올라간 만큼 다른 조합이 내려가 상쇄된 것입니다. 그걸 보고
+     * "안 흔들린다" 고 하면 다음 회차에서 2~3건 차이를 효과라고 쓰게 됩니다.
+     *
+     * 상쇄는 우연이고 다음 회차에 같이 움직일 수도 있으므로, **조합별 폭의
+     * 합을 보수적인 상한으로 씁니다.**
+     */
+    comboSpreadSum: number;
   };
 };
 
@@ -102,6 +113,7 @@ export function measureVariance(
       sent: Math.max(...reports.map((r) => r.totals.requirements.sent)),
       total: reports[0]?.totals.requirements.total ?? 0,
       citedSpread: spread(citedTotals),
+      comboSpreadSum: combos.reduce((sum, combo) => sum + combo.citedSpread, 0),
     },
   };
 }
@@ -145,12 +157,20 @@ export function renderVarianceReport(report: VarianceReport): string {
   lines.push("## 이 눈금으로 무엇을 말할 수 있나");
   lines.push("");
   lines.push(
-    `  같은 입력에 인용 수가 최대 ${report.totals.citedSpread}건 흔들립니다` +
+    `  조합별 폭을 더하면 ${report.totals.comboSpreadSum}건입니다` +
       ` (요구사항 ${report.totals.total}건 중).`,
   );
   lines.push(
-    "  이보다 작은 변화는 어떤 변경의 효과라고 말할 수 없습니다.",
+    "  **이보다 작은 변화는 어떤 변경의 효과라고 말할 수 없습니다.**",
   );
+  if (report.totals.citedSpread < report.totals.comboSpreadSum) {
+    lines.push("");
+    lines.push(
+      `  합계만 보면 ${report.totals.citedSpread}건으로 보이지만 그건 조합끼리` +
+        " 상쇄된 것입니다.",
+    );
+    lines.push("  상쇄는 우연이라 다음 회차에 같이 움직일 수 있습니다.");
+  }
   lines.push("");
   return lines.join("\n");
 }

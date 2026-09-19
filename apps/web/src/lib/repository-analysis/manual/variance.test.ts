@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -100,6 +100,36 @@ describe("measureVariance", () => {
     expect(report.combos[0].total).toBe(4);
   });
 
+  it("조합끼리 상쇄돼 합계 폭이 0 이어도 흔들림을 숨기지 않는다", () => {
+    // 5회차에서 실제로 나온 모양입니다. 한 조합이 올라간 만큼 다른 조합이
+    // 내려가 합계가 그대로였습니다. 그걸 "안 흔들린다" 로 읽으면 다음 회차에서
+    // 2~3건 차이를 효과라고 쓰게 됩니다.
+    const two: ManualPromptManifest = {
+      ...manifest,
+      entries: [
+        manifest.entries[0],
+        { ...manifest.entries[0], key: "other__backend" },
+      ],
+    } as ManualPromptManifest;
+    const root = mkdtempSync(join(tmpdir(), "manual-variance-"));
+    for (const rep of ["rep1", "rep2"]) mkdirSync(join(root, rep, "responses"), { recursive: true });
+    // 첫 조합은 1 → 2, 둘째는 2 → 1. 합계는 3 으로 같습니다.
+    writeRep(root, "rep1", ["polls/views.py"]);
+    writeRep(root, "rep2", ["polls/views.py", "polls/models.py"]);
+    writeFileSync(
+      join(root, "rep1", "responses", "django-board__backend.json"),
+      readFileSync(join(root, "rep2", "responses", "django-board__backend.json"), "utf8"),
+      "utf8",
+    );
+
+    const report = measureVariance(two, root, ["rep1", "rep2"]);
+
+    expect(report.totals.comboSpreadSum).toBeGreaterThanOrEqual(
+      report.totals.citedSpread,
+    );
+    expect(renderVarianceReport(report)).toContain("조합별 폭을 더하면");
+  });
+
   it("전부 같으면 폭이 0 이다", () => {
     const root = mkdtempSync(join(tmpdir(), "manual-variance-"));
     writeRep(root, "rep1", ["polls/views.py"]);
@@ -108,7 +138,7 @@ describe("measureVariance", () => {
     const report = measureVariance(manifest, root, ["rep1", "rep2"]);
 
     expect(report.totals.citedSpread).toBe(0);
-    expect(renderVarianceReport(report)).toContain("최대 0건 흔들립니다");
+    expect(renderVarianceReport(report)).toContain("더하면 0건입니다");
   });
 });
 
