@@ -17,7 +17,8 @@
       "id": "dom-buzzvil-02",
       "label": "메시지 스트리밍 파이프라인과 기능 플래그 API 성능 개선",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 2
       },
       "evidenceIds": [
         "ev-1902e54789bee9a1",
@@ -28,7 +29,8 @@
       "id": "dom-buzzvil-03",
       "label": "인메모리 캐시·NoSQL DB 병목 분석과 CI 파이프라인 단축",
       "counts": {
-        "blog": 4
+        "blog": 4,
+        "job": 0
       },
       "evidenceIds": [
         "ev-2fd0d64cfa6f6ee1",

@@ -17,7 +17,8 @@
       "id": "dom-kurly-01",
       "label": "임베딩·전문 검색 하이브리드 RAG 지식 검색",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 8
       },
       "evidenceIds": [
         "ev-af35676d951f30da"
@@ -27,7 +28,8 @@
       "id": "dom-kurly-02",
       "label": "배송 사진 객체 탐지와 온디바이스 오배송 판별",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 6
       },
       "evidenceIds": [
         "ev-28c5d3f6886a300b",
@@ -38,7 +40,8 @@
       "id": "dom-kurly-03",
       "label": "로컬 RAG 기반 AI 에이전트 병렬 오케스트레이션",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 1
       },
       "evidenceIds": [
         "ev-382b5718424ac290"

@@ -17,7 +17,8 @@
       "id": "dom-ahnlab-cloudmate-01",
       "label": "MCP 서버 권한 설계와 Go 동시성 수집 파이프라인",
       "counts": {
-        "blog": 2
+        "blog": 2,
+        "job": 1
       },
       "evidenceIds": [
         "ev-0b39632a213eff20",
@@ -28,7 +29,8 @@
       "id": "dom-ahnlab-cloudmate-02",
       "label": "로드밸런서 헬스체크 로그 기반 장애 원인 진단",
       "counts": {
-        "blog": 1
+        "blog": 1,
+        "job": 0
       },
       "evidenceIds": [
         "ev-22bfb2e20158c5dc"
@@ -38,7 +40,8 @@
       "id": "dom-ahnlab-cloudmate-03",
       "label": "커넥션 풀·인덱스 튜닝과 HTTP/3, 블루/그린 배포",
       "counts": {
-        "blog": 3
+        "blog": 3,
+        "job": 0
       },
       "evidenceIds": [
         "ev-a46b3b69c984549e",
