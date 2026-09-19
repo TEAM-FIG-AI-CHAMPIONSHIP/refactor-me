@@ -114,7 +114,9 @@ export function MyStages({
               <h2 className="text-h2 font-semibold text-ink">
                 {STAGE_TITLE[stage]}
               </h2>
-              <StageBadge stage={stage} label={STAGE_TITLE[stage]} />
+              {/* 옆의 제목이 이미 "이미 한 것" 을 말하므로 배지는 코드만
+                  답니다. 색을 못 보는 경우를 위해 코드는 남깁니다. */}
+              <StageBadge stage={stage} label={null} />
               <span className="text-caption text-ink-muted">
                 {STAGE_NOTE[stage]}
               </span>
@@ -129,20 +131,29 @@ export function MyStages({
                   <li key={row.id}>
                     <article
                       className={cardStyle("static", {
-                        className: "flex flex-col gap-1.5 p-5 sm:p-6",
+                        className: "flex flex-col overflow-hidden",
                       })}
                     >
-                      {row.from && (
-                        <p className="text-caption text-ink-muted">{row.from}</p>
-                      )}
-                      <h3 className="text-h3 font-semibold text-pretty">
-                        {row.title}
-                      </h3>
+                      <div className="flex flex-col gap-1.5 p-5 sm:p-6">
+                        {row.from && (
+                          <p className="text-caption text-ink-muted">
+                            {row.from}
+                          </p>
+                        )}
+                        <h3 className="text-h3 font-semibold text-pretty">
+                          {row.title}
+                        </h3>
+                      </div>
                       {/* `step` 에만 적습니다. `far` 는 모자란 것이 여럿이라
                           늘어놓으면 할 일 목록처럼 읽히고, `fit` 은 모자란
-                          것이 없습니다. */}
+                          것이 없습니다.
+
+                          역매칭의 회사 카드와 같게 바탕을 파서 구분합니다.
+                          본문에 이어 붙이면 제목의 보조 설명처럼 읽히는데,
+                          이건 설명이 아니라 "하면 열린다" 는 다른 종류의
+                          말입니다. */}
                       {stage === "step" && row.missing.length === 1 && (
-                        <p className="text-body-sm text-ink-soft">
+                        <p className="border-t border-line bg-sunken px-5 py-3 text-body-sm break-keep text-ink sm:px-6">
                           한 걸음 — {itemLabels[row.missing[0]] ?? row.missing[0]}
                         </p>
                       )}
@@ -151,7 +162,13 @@ export function MyStages({
                 ))}
               </ul>
             ) : (
-              <p className="text-body-sm text-ink-soft">{STAGE_EMPTY[stage]}</p>
+              /* 역매칭 화면의 빈 칸과 같은 그릇을 씁니다. 맨 문장으로 두면
+                 칸이 비었다는 사실보다 "아직 안 만든 화면" 처럼 보입니다. */
+              <div className={cardStyle("empty", { className: "p-6" })}>
+                <p className="text-body-sm break-keep text-ink-muted">
+                  {STAGE_EMPTY[stage]}
+                </p>
+              </div>
             )}
           </section>
         );
