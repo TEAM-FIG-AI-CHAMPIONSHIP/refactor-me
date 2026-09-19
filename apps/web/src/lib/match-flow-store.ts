@@ -75,10 +75,31 @@ function safeAnalyses(value: unknown): Record<string, RepositoryAnalysis> {
         ? row.keywords.filter((k): k is string => typeof k === "string")
         : [],
       versions: row.versions as RepositoryAnalysis["versions"],
-      candidates: row.candidates as RepositoryAnalysis["candidates"],
+      candidates: (
+        row.candidates as RepositoryAnalysis["candidates"]
+      ).filter(hasEvidence),
     };
   }
   return out;
+}
+
+/* 후보 카드는 근거 한 곳을 링크로 연다. 근거가 없거나 모양이 깨진 후보는
+   렌더와 병합(`merge.ts`)에서 던지므로 읽을 때 걸러 낸다. */
+function hasEvidence(candidate: unknown): boolean {
+  if (typeof candidate !== "object" || candidate === null) return false;
+  const evidence = (candidate as { evidence?: unknown }).evidence;
+  return (
+    Array.isArray(evidence) &&
+    evidence.length > 0 &&
+    evidence.every(
+      (e) =>
+        typeof e === "object" &&
+        e !== null &&
+        typeof (e as { path?: unknown }).path === "string" &&
+        typeof (e as { repositoryUrl?: unknown }).repositoryUrl === "string" &&
+        typeof (e as { commitSha?: unknown }).commitSha === "string",
+    )
+  );
 }
 
 function readRaw(): string | null {

@@ -6,10 +6,14 @@ import type { ExperienceCatalog, ExperienceInput } from "@/types/data";
 import { CheckboxCard } from "@/components/ui/CheckOption";
 import { Button } from "@/components/ui/Button";
 import { useExperience, saveExperience } from "@/lib/experience-store";
-import { finishMatchFlow, useMatchFlow } from "@/lib/match-flow-store";
+import {
+  finishMatchFlow,
+  useMatchCandidates,
+  useMatchFlow,
+} from "@/lib/match-flow-store";
 import { routes } from "@/lib/routes";
 import { StepNav } from "@/components/ui/StepNav";
-import { itemIdsFromRepositoryKeywords } from "@/lib/keyword-experience";
+import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
 type Draft = { itemIds: string[] };
@@ -75,6 +79,7 @@ export function ExperienceForm({
   const router = useRouter();
   const stored = useExperience(catalog.version);
   const flow = useMatchFlow(role);
+  const candidates = useMatchCandidates(role);
   const [draft, setDraft] = useState<Draft | null>(null);
 
   const groups = catalog.groups.filter(
@@ -83,22 +88,23 @@ export function ExperienceForm({
   const allowedItemIds = new Set(
     groups.flatMap((group) => group.items.map((item) => item.id)),
   );
-  const suggestedItemIds = itemIdsFromRepositoryKeywords(
-    flow?.repositoryKeywords,
-    allowedItemIds,
+  /* 이 직무에서 고를 수 없는 id 는 물어보지 않습니다. 서버가 이미 거르지만
+     (`candidates.ts` 의 selectableIds), 세션에 담긴 판정은 직무를 바꾸기
+     전에 만들어졌을 수 있습니다. */
+  const askable = candidates.filter((candidate) =>
+    allowedItemIds.has(candidate.experienceId),
   );
-  const suggestedItemIdSet = new Set(suggestedItemIds);
+  const askableIdSet = new Set(askable.map((c) => c.experienceId));
 
   /* 저장소를 실제로 준 적이 있는지. 세션(역매칭 흐름)이든 저장된 입력이든
      한 곳에라도 있으면 준 것으로 봅니다. */
   const hasRepository =
     (flow?.repositories?.length ?? 0) > 0 || (stored?.repos?.length ?? 0) > 0;
 
-  const current: Draft = draft ?? {
-    // 저장된 값이 있어도(빈 배열이어도) GitHub 키워드 제안을 항상 반영한다 —
-    // ?? 는 빈 배열을 "값 있음"으로 보고 제안을 통째로 무시해 버리는 문제가 있었다.
-    itemIds: [...new Set([...(stored?.itemIds ?? []), ...suggestedItemIds])],
-  };
+  /* 미리 체크되는 것은 없습니다. 전에는 저장소 키워드로 고른 항목을 켜 두었는데,
+     §6 이 기각한 방식이고 §5.1 의 "모든 후보는 사용자의 확인을 거친다" 와도
+     어긋났습니다. 확인 칸(`CandidateConfirm`)이 그 자리를 맡습니다. */
+  const current: Draft = draft ?? { itemIds: stored?.itemIds ?? [] };
   const { itemIds } = current;
 
   // 경험을 하나 이상 고르면 넘어갑니다. 예전에는 "프로젝트 종류" 그룹과
@@ -146,6 +152,15 @@ export function ExperienceForm({
 
   return (
     <div className="flex flex-col gap-11">
+      {/* 카탈로그보다 먼저 묻습니다. 아래 목록을 훑고 내려온 뒤에 "사실 저장소
+          에서 이런 걸 봤는데요" 라고 하면, 이미 손으로 고른 것과 겹쳐서 무엇을
+          답하는 질문인지 흐려집니다. */}
+      <CandidateConfirm
+        candidates={askable}
+        checkedIds={new Set(itemIds)}
+        onToggle={toggle}
+      />
+
       {groups.map((group) => (
         <section key={group.id} className="flex flex-col gap-3.5">
           <div className="flex flex-wrap items-baseline gap-2.5 border-b border-line-strong pb-2.5">
@@ -167,9 +182,10 @@ export function ExperienceForm({
                 description={item.description}
                 checked={itemIds.includes(item.id)}
                 onChange={() => toggle(item.id)}
-                badge={
-                  suggestedItemIdSet.has(item.id) ? "GitHub 제안" : undefined
-                }
+                /* 위 확인 칸에 올라간 항목은 배지를 답니다. 같은 항목이 두 곳에
+                   보이는데 표시가 없으면, 위에서 체크한 것이 왜 여기서도 켜져
+                   있는지 설명이 없습니다. */
+                badge={askableIdSet.has(item.id) ? "코드 근거" : undefined}
               />
             ))}
           </div>

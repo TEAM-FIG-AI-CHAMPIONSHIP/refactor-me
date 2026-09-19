@@ -138,6 +138,10 @@ export function reviewCandidates(
         startLine,
         endLine,
         summary,
+        /* 줄 번호가 우리가 덮어쓴 값이라는 것을 화면까지 들고 갑니다. 여기서
+           안 실으면 그 사실이 서버 경계에서 사라지고, 화면은 `1-158` 을 정말
+           그 범위를 짚은 것으로 그립니다. */
+        ...(file.outlined ? { outlined: true } : {}),
       });
     }
 

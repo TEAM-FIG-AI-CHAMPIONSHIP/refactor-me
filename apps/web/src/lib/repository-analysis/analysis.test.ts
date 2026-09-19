@@ -209,6 +209,41 @@ describe("응답 검증", () => {
     expect(candidates[0].evidence[0].repositoryUrl).toBe(REPO.url);
   });
 
+  it("개요 파일에서 나온 근거는 그렇다고 표시해 내보낸다", () => {
+    /* 개요 파일은 줄 번호를 지운 채 보냈으므로 여기서 `1 ~ 파일 전체 줄 수` 로
+       덮어쓴다. 그 사실을 같이 싣지 않으면 화면이 `1-40` 을 정말 그 범위를 짚은
+       것으로 그린다 — `1-1` 이 아니라서 줄 번호만 보고는 구분할 수 없다. */
+    const outlinedFiles = [file("src/big/view.ts", "source", 40, true)];
+    const { candidates } = reviewCandidates(
+      {
+        candidates: [
+          {
+            ...good.candidates[0],
+            evidence: [
+              { path: "src/big/view.ts", startLine: 7, endLine: 9, summary: "요약" },
+            ],
+          },
+        ],
+      },
+      {
+        repositoryUrl: REPO.url,
+        commitSha: REPO.commitSha,
+        files: outlinedFiles,
+        selectableIds,
+      },
+    );
+    expect(candidates[0].evidence[0]).toMatchObject({
+      outlined: true,
+      startLine: 1,
+      endLine: 40,
+    });
+  });
+
+  it("개요가 아닌 파일에는 표시를 붙이지 않는다", () => {
+    const { candidates } = review(good);
+    expect(candidates[0].evidence[0].outlined).toBeUndefined();
+  });
+
   it("목록에 없는 경험 id 는 버린다", () => {
     const { candidates, rejected } = review({
       candidates: [{ ...good.candidates[0], experienceId: "지어낸-id" }],

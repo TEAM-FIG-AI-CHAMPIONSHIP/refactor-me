@@ -14,6 +14,17 @@ export type CandidateEvidence = {
   startLine: number;
   endLine: number;
   summary: string;
+  /**
+   * 이 근거가 **개요로 줄인 파일**에서 나왔는가.
+   *
+   * 개요 파일은 앞부분과 정의 줄만 추려 보내면서 줄 번호를 지웁니다. 그래서
+   * 모델이 돌려준 번호를 믿을 수 없고, `candidates.ts` 가 `1 ~ 파일 전체 줄 수`
+   * 로 덮어씁니다. 뜻은 "이 파일 어딘가" 입니다.
+   *
+   * 이 표시가 없으면 화면은 그 사실을 알 길이 없습니다 — `1-158` 은 158줄을
+   * 콕 집은 것과 모양이 같아서, 정밀해 보이는 딱지를 달게 됩니다.
+   */
+  outlined?: boolean;
 };
 
 export type ExperienceCandidate = {
