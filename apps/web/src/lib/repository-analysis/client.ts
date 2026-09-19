@@ -1,0 +1,243 @@
+import Anthropic from "@anthropic-ai/sdk";
+import type { ExperienceCatalog } from "@/types/data";
+import type { PreparedEvidenceFile } from "@/lib/repository-evidence";
+import { buildSystemPrompt, buildEvidenceMessage } from "./prompt";
+import type { AnalysisUsage, RepositoryAnalysisFailure } from "./types";
+
+/**
+ * Claude 를 한 번 부르고, 돌아온 JSON 을 파싱해 **검증 전 상태**로 넘깁니다.
+ *
+ * 여기서는 모양만 봅니다. 내용이 말이 되는지 — 고를 수 있는 id 인지, 인용한
+ * 파일을 우리가 실제로 보냈는지 — 는 `candidates.ts` 가 봅니다. 두 일을 한
+ * 함수에 두면 "모델이 이상한 걸 줬다" 와 "우리가 그걸 걸렀다" 가 같은 자리에서
+ * 섞여 어느 쪽이 문제인지 구분이 안 됩니다.
+ */
+
+/**
+ * §11.4 는 모델을 설계 시점에 확정하지 않았습니다 — 같은 표본을 Haiku 와
+ * Sonnet 에 돌려 기준을 만족하는 가장 싼 쪽을 고르라고 되어 있습니다.
+ * 그래서 환경 변수로 바꿀 수 있게 두고, 기본값은 싼 쪽에서 시작합니다.
+ */
+export const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
+
+/** §11.4 가정: 출력 800~1,500 토큰. 넘칠 때를 대비해 조금 위로 잡습니다. */
+const MAX_OUTPUT_TOKENS = 2_000;
+
+/**
+ * §18 은 화면 기준 20~30초를 목표로 둡니다. 그 안에는 GitHub 수집도 들어가
+ * 있어서, 모델 호출에는 그보다 짧은 상한을 줍니다.
+ */
+const REQUEST_TIMEOUT_MS = 60_000;
+
+/**
+ * 한 번의 분석이 태울 수 있는 입력 토큰 상한.
+ *
+ * 근거 묶음은 이미 글자 수로 잘라서 오지만, 글자와 토큰의 비율은 언어와
+ * 내용에 따라 달라집니다. 값을 실제로 보내기 전에 세어 보고 넘으면
+ * 부릅니다 — §12 의 `analysis_budget_exceeded` 가 이 자리입니다.
+ */
+const MAX_INPUT_TOKENS = 60_000;
+
+export type { AnalysisUsage };
+
+export type AnalysisCallResult =
+  | { ok: true; raw: unknown; usage: AnalysisUsage }
+  | { ok: false; reason: RepositoryAnalysisFailure; usage?: AnalysisUsage };
+
+export type AnalysisCallInput = {
+  catalog: ExperienceCatalog;
+  roleId: string;
+  repository: { url: string; commitSha: string };
+  files: PreparedEvidenceFile[];
+};
+
+/** 환경 변수는 서버에서만 읽습니다. `NEXT_PUBLIC_` 를 붙이면 브라우저로 나갑니다. */
+function apiKey(): string | undefined {
+  return process.env.ANTHROPIC_API_KEY;
+}
+
+function model(): string {
+  return process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
+}
+
+/**
+ * 부르지 않고 무엇을 보낼지만 돌려줍니다.
+ *
+ * 첫 유료 호출 전에 실제로 몇 토큰이 나가는지 세기 위한 자리입니다. 프롬프트
+ * 조립을 두 번 쓰지 않도록 호출 경로와 같은 함수를 씁니다 — 재 보는 것과
+ * 보내는 것이 갈라지면 센 값을 믿을 수 없습니다.
+ */
+export function buildRequest(input: AnalysisCallInput): {
+  system: string;
+  message: string;
+} {
+  return {
+    system: buildSystemPrompt(input.catalog, input.roleId),
+    message: buildEvidenceMessage(input.repository, input.files),
+  };
+}
+
+/**
+ * 세어 본 결과. **왜 못 셌는지까지 말합니다.**
+ *
+ * 처음에는 실패를 전부 `null` 로 돌려줬는데, 그러면 "키를 안 넣었다" 와
+ * "결제가 막혔다" 가 화면에서 똑같이 보입니다. 실제로 그것 때문에 잔액이
+ * 0 인 것을 키가 없는 것으로 한참 오해했습니다. 셋을 갈라 둡니다.
+ */
+export type TokenCount =
+  | { ok: true; tokens: number }
+  | { ok: false; reason: "no_key" | "billing" | "unavailable"; detail?: string };
+
+/**
+ * 토큰을 세되 과금하지 않습니다.
+ *
+ * `count_tokens` 는 무료입니다. 글자 수로 어림하지 않고 이걸 쓰는 이유는,
+ * 한글과 코드가 섞인 입력에서 어림값이 크게 빗나가기 때문입니다 —
+ * 예산 상한을 어림값으로 걸면 상한이 상한 노릇을 못 합니다.
+ */
+export async function countInputTokens(
+  input: AnalysisCallInput,
+): Promise<TokenCount> {
+  const key = apiKey();
+  if (!key) return { ok: false, reason: "no_key" };
+
+  const { system, message } = buildRequest(input);
+  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
+
+  try {
+    const counted = await client.messages.countTokens({
+      model: model(),
+      system,
+      messages: [{ role: "user", content: message }],
+    });
+    return { ok: true, tokens: counted.input_tokens };
+  } catch (error) {
+    if (error instanceof Anthropic.APIError) {
+      const detail = String((error as { message?: unknown }).message ?? "");
+      /* 잔액 부족은 400 으로 옵니다 — 요청이 잘못된 게 아니라 계정
+         문제인데 상태 코드만 보면 구분이 안 됩니다. 본문을 봐야 합니다. */
+      if (detail.includes("credit balance")) {
+        return { ok: false, reason: "billing", detail };
+      }
+      return { ok: false, reason: "unavailable", detail };
+    }
+    return { ok: false, reason: "unavailable" };
+  }
+}
+
+/**
+ * 모델이 JSON 밖에 설명을 덧붙여도 **객체 하나**만 끄집어냅니다.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 여기서 돌려주는 모양이 그대로 `reviewCandidates()` 로 들어갑니다. 그래서
+ * 프롬프트가 내라고 한 모양과 **글자 하나까지 같아야** 합니다.
+ *
+ * 프롬프트(`buildSystemPrompt`)는 `{ "candidates": [...] }` 를 내라고 하고,
+ * 검증기는 `raw.candidates` 를 읽습니다. 전에는 여기서 첫 `[` 부터 마지막
+ * `]` 까지를 잘라 **안쪽 배열만** 돌려줬는데, 그러면 검증기가 받는 것이
+ * 객체가 아니라 배열이라 `isRecord()` 에서 걸려 **후보가 전부 버려집니다.**
+ * 모델이 완벽하게 답해도 라우트가 `invalid_llm_response` 를 냈습니다.
+ *
+ * 두 조각은 각각 맞았고 이어붙인 적이 없어서 났던 일입니다 — 실제 호출을
+ * 한 번도 못 해 봐서 드러나지 않았습니다. 이음매를 테스트로 못 박았습니다
+ * (`analysis.test.ts` 의 "client → candidates 이음매").
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+export function parseCandidatePayload(
+  text: string,
+): Record<string, unknown> | null {
+  const trimmed = text.trim();
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
+  if (start === -1 || end === -1 || end < start) return null;
+
+  try {
+    const parsed: unknown = JSON.parse(trimmed.slice(start, end + 1));
+    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 모델이 준 것 중 후보 목록의 길이. "뭔가 주긴 했는가" 를 가릅니다. */
+export function candidateCount(raw: unknown): number {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return 0;
+  const list = (raw as Record<string, unknown>).candidates;
+  return Array.isArray(list) ? list.length : 0;
+}
+
+export async function callAnalysis(
+  input: AnalysisCallInput,
+): Promise<AnalysisCallResult> {
+  const key = apiKey();
+  if (!key) return { ok: false, reason: "llm_unavailable" };
+
+  const { system, message } = buildRequest(input);
+  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
+  const chosenModel = model();
+
+  /* 보내기 전에 셉니다. 넘치면 부르지 않습니다 — 상한을 넘겼다는 것을
+     청구서로 알게 되면 상한이 아무 일도 안 한 것입니다. */
+  const counted = await countInputTokens(input);
+  if (counted.ok && counted.tokens > MAX_INPUT_TOKENS) {
+    return { ok: false, reason: "analysis_budget_exceeded" };
+  }
+  /* 잔액이 없으면 본 호출도 같은 이유로 막힙니다. 한 번 더 부르지
+     않고 여기서 끝냅니다. */
+  if (!counted.ok && counted.reason === "billing") {
+    return { ok: false, reason: "llm_unavailable" };
+  }
+
+  let response;
+  try {
+    response = await client.messages.create({
+      model: chosenModel,
+      max_tokens: MAX_OUTPUT_TOKENS,
+      /* 고정 접두어에 캐시를 겁니다. 같은 직무면 저장소가 바뀌어도 이
+         블록은 한 글자도 안 바뀌어서, 두 번째 저장소부터는 다시 안
+         보냅니다. 근거 묶음은 매번 달라 캐시를 걸지 않습니다. */
+      system: [
+        { type: "text", text: system, cache_control: { type: "ephemeral" } },
+      ],
+      messages: [{ role: "user", content: message }],
+    });
+  } catch (error) {
+    if (error instanceof Anthropic.APIError) {
+      /* 408·504 는 시간이 모자란 것이고 429·5xx 는 저쪽 사정입니다.
+         화면이 "다시 해 보세요" 와 "지금은 안 됩니다" 를 갈라 말해야
+         해서 이유를 나눕니다. */
+      if (error.status === 408 || error.status === 504) {
+        return { ok: false, reason: "analysis_timeout" };
+      }
+      return { ok: false, reason: "llm_unavailable" };
+    }
+    return { ok: false, reason: "llm_unavailable" };
+  }
+
+  const usage: AnalysisUsage = {
+    inputTokens: response.usage.input_tokens,
+    outputTokens: response.usage.output_tokens,
+    cacheReadTokens: response.usage.cache_read_input_tokens ?? 0,
+    cacheWriteTokens: response.usage.cache_creation_input_tokens ?? 0,
+    model: chosenModel,
+  };
+
+  /* 길이로 끊긴 응답은 JSON 이 닫히지 않아 파싱이 실패합니다. 파싱 실패로
+     묶어 버리면 "모델이 이상하게 답했다" 와 "출력 상한이 낮다" 가 같은
+     이유로 보고돼, 상한을 올려야 할 때를 놓칩니다. */
+  if (response.stop_reason === "max_tokens") {
+    return { ok: false, reason: "invalid_llm_response", usage };
+  }
+
+  const text = response.content
+    .filter((block) => block.type === "text")
+    .map((block) => block.text)
+    .join("");
+
+  const raw = parseCandidatePayload(text);
+  if (raw === null) return { ok: false, reason: "invalid_llm_response", usage };
+
+  return { ok: true, raw, usage };
+}

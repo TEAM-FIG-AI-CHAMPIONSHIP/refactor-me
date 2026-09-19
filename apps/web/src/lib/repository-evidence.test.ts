@@ -137,7 +137,7 @@ describe("selectRepositoryEvidenceFiles", () => {
     // 두 칸이 거기 나가던 것을 멈추고, 구현 코드가 자리를 가져갑니다.
     const files = [
       treeFile("README.md"),
-      treeFile("package.json"),
+      treeFile("package.json", 900),
       treeFile("Dockerfile"),
       treeFile("src/server.ts", 6_000),
       treeFile("src/routes/users.ts", 5_000),
@@ -174,6 +174,89 @@ describe("selectRepositoryEvidenceFiles", () => {
 
     expect(selected.map((file) => file.path)).toContain("README.md");
     expect(selected.map((file) => file.path)).toContain("Dockerfile");
+  });
+
+  it("예약 자리를 너무 작은 파일에 쓰지 않는다", () => {
+    // 45바이트짜리 fastlane Gemfile 이 매니페스트 예약석을 가져가고, 정작 볼 구현이
+    // 8칸 밖으로 밀리던 문제입니다(선별 v12).
+    const files = [
+      treeFile("Gemfile", 45),
+      ...Array.from({ length: 10 }, (_, index) =>
+        treeFile(`src/feature${index}/service.ts`, 5_000 + index),
+      ),
+    ];
+
+    const selected = selectRepositoryEvidenceFiles(files, "backend");
+
+    expect(selected.map((file) => file.path)).not.toContain("Gemfile");
+    expect(selected).toHaveLength(8);
+  });
+
+  it("도구가 만들어 준 예제 테스트는 진짜 테스트에 자리를 내준다", () => {
+    const files = [
+      treeFile("app/src/test/java/ExampleUnitTest.kt", 350),
+      treeFile("app/src/test/java/RunningSessionTest.kt", 4_200),
+      ...Array.from({ length: 8 }, (_, index) =>
+        treeFile(`src/feature${index}/service.ts`, 5_000 + index),
+      ),
+    ];
+
+    const paths = selectRepositoryEvidenceFiles(files, "backend").map(
+      (file) => file.path,
+    );
+
+    expect(paths).toContain("app/src/test/java/RunningSessionTest.kt");
+    expect(paths).not.toContain("app/src/test/java/ExampleUnitTest.kt");
+  });
+
+  it("예약 자리를 못 쓸 뿐 작은 매니페스트를 금지하지는 않는다", () => {
+    // 금지가 아니라 예약 해제입니다. 후보가 모자란 저장소에서는 여전히 들어옵니다.
+    const files = [treeFile("Gemfile", 45), treeFile("src/app.rb", 5_000)];
+
+    const selected = selectRepositoryEvidenceFiles(files, "backend");
+
+    expect(selected.map((file) => file.path)).toContain("Gemfile");
+  });
+
+  it("프레임워크가 만들어 준 진입점을 뒤로 보낸다", () => {
+    // django-board 는 8칸 중 넷을 이런 파일이 가져가고 polls/models.py 와
+    // polls/forms.py 가 밀려났습니다. 크기가 같아 알파벳순으로 정해지던 자리입니다.
+    const files = [
+      treeFile("manage.py", 661),
+      treeFile("board/asgi.py", 387),
+      treeFile("board/wsgi.py", 387),
+      treeFile("polls/apps.py", 142),
+      treeFile("polls/models.py", 312),
+      treeFile("polls/forms.py", 267),
+      treeFile("polls/views.py", 1_868),
+    ];
+
+    const paths = selectRepositoryEvidenceFiles(files, "backend", {
+      maxFiles: 3,
+      maxFileBytes: 100_000,
+    }).map((file) => file.path);
+
+    expect(paths).toContain("polls/views.py");
+    expect(paths).toContain("polls/models.py");
+    expect(paths).toContain("polls/forms.py");
+  });
+
+  it("사람이 손대는 프레임워크 파일까지 밀어내지는 않는다", () => {
+    // settings.py 와 admin.py 는 목록에 넣지 않았습니다 — 실제로 작성하는 파일이고,
+    // 비어 있으면 크기 점수가 알아서 밀어냅니다.
+    const files = [
+      treeFile("board/settings.py", 3_391),
+      treeFile("manage.py", 661),
+      treeFile("polls/views.py", 1_868),
+    ];
+
+    const paths = selectRepositoryEvidenceFiles(files, "backend", {
+      maxFiles: 2,
+      maxFileBytes: 100_000,
+    }).map((file) => file.path);
+
+    expect(paths).toContain("board/settings.py");
+    expect(paths).not.toContain("manage.py");
   });
 
   it("is deterministic when scores tie", () => {

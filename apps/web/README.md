@@ -22,6 +22,50 @@ Moved to [`docs/repository-evidence.md`](../../docs/repository-evidence.md) —
 the dev preview, the selection rules, and the selection benchmark
 (`npm run bench:evidence`) are documented there.
 
+## Repository analysis (`POST /api/repository-analysis`)
+
+Design contract: §12 of
+[the design doc](../../docs/superpowers/specs/2026-09-13-github-experience-company-matching-design.md).
+The route collects evidence (§10), builds the prompt (§11.3), calls Claude, and
+then re-checks what came back (§11.2) before answering. The last step is not
+skippable — a model response is a claim, not a fact.
+
+Calling it for real needs a key in `.env.local`. Neither the key nor the file is
+committed, and the key is read on the server only.
+
+```bash
+ANTHROPIC_API_KEY=your_api_key
+ANTHROPIC_MODEL=claude-haiku-4-5-20251001   # optional, this is the default
+```
+
+Send `dryRun: true` to see what *would* go out without calling the model. Both
+paths assemble the request with the same function, so the counted prompt and the
+sent prompt cannot drift apart.
+
+```bash
+curl -s localhost:3000/api/repository-analysis \
+  -H 'content-type: application/json' \
+  -d '{"url":"https://github.com/owner/repo","roleId":"backend","dryRun":true}'
+```
+
+Token counting uses `count_tokens`, which is not billed. When it cannot run, the
+reply carries `inputTokens: null` together with a `tokenCountError` saying why —
+a missing key and an empty credit balance are different problems and must not
+look alike.
+
+Results are cached in process memory only, keyed by commit SHA plus the four
+versions. An analysis result is a judgement about what someone built, so storing
+it anywhere longer-lived needs §13 and the consent scope settled first.
+
+**Whether any of this is actually any good is a separate question**, and answering
+it does not need a paid key. `src/lib/repository-analysis/manual/README.md` walks
+through running the judgement end to end by pasting into claude.ai — the same
+detour the backend takes in `pipeline/experiments/c_an_generation/`. It is what
+tells you whether the file selection was worth sending, whether the prompt earns
+its tokens, and whether the experiences that come back are the right ones. Route
+and detour are one loop: read the results, change the prompt or the limits, run
+it again.
+
 ## Reverse match result card preview
 
 `/match/{role}/result` leaves its three stages (fit/step/far) empty while
