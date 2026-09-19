@@ -114,12 +114,14 @@ export function ReverseCompanyCard({ match }: { match: ReverseMatch }) {
   /* 미게시 회사는 링크를 걸지 않습니다. 회사 선택 화면도 같은 이유로
      collecting 회사를 누르지 못하게 둡니다(CompanyList 의 aria-disabled 분기).
 
-     지금 fixture 에는 collecting 회사의 분석 파일도 빈 껍데기로 들어 있어서
-     경로 자체는 열립니다 — 그래서 눌러도 404 가 아니라 아무것도 없는 결과
-     화면이 나옵니다. "이 회사가 잘 맞아요" 라고 해 놓고 빈 화면으로 보내는
-     쪽이 더 나쁩니다. 파이프라인 산출물(data/published)로 넘어가면 그 조합은
-     파일이 아예 없어지고, `/companies/{회사}/{직무}` 는 dynamicParams=false
-     라 그때는 진짜 404 가 됩니다. 어느 쪽이든 막다른 길입니다. */
+     "이 회사가 잘 맞아요" 라고 해 놓고 빈 화면으로 보내는 쪽이 더 나쁩니다.
+
+     전에는 여기에 "data/published 로 넘어가면 그 조합은 파일이 아예 없어지고
+     dynamicParams=false 라 그때는 진짜 404 가 된다" 고 적어 두었는데, 더 이상
+     사실이 아닙니다(#157). 라우트가 디렉터리가 아니라 index.json 선언에서
+     나오게 되면서(#136) 게시본은 선언 79 = 파일 79 로 맞고, 미게시 조합은
+     선언 자체가 없어 링크가 그려지지 않습니다. 지금 이 분기는 fixture 로
+     되돌아갔을 때를 위한 방어입니다. */
   return (
     <li className="flex">
       {company.status === "published" ? (

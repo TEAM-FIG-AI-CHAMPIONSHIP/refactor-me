@@ -52,10 +52,6 @@ export function getCompanyIndex(): CompanyIndex {
   return readJson<CompanyIndex>(join(sourceDir(), "index.json"));
 }
 
-export function getPublishedCompanies(): Company[] {
-  return getCompanyIndex().companies.filter((c) => c.status === "published");
-}
-
 export function getExperienceCatalog(): ExperienceCatalog {
   return readJson<ExperienceCatalog>(join(DATA_ROOT, "experience.json"));
 }
