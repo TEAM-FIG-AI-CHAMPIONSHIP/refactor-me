@@ -1,7 +1,10 @@
 "use client";
 
 import type { MergedCandidate } from "@/lib/repository-analysis/merge";
-import { evidenceLink } from "@/lib/repository-analysis/evidence-link";
+import {
+  evidenceLink,
+  primaryEvidence,
+} from "@/lib/repository-analysis/evidence-link";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { CheckMark } from "@/components/ui/CheckMark";
@@ -77,6 +80,7 @@ function CandidateCard({
 }) {
   const { statement, confirmationQuestion, evidence, evidenceLevel } =
     candidate;
+  const primary = primaryEvidence(evidence);
 
   return (
     /* 카드 전체를 `<label>` 로 감싸지 않습니다 — 안에 근거 링크가 있어서,
@@ -140,14 +144,16 @@ function CandidateCard({
           "이거 직접 만드셨나요?" 하나입니다. 경로는 그 판단에 쓰이지 않으면서
           카드에서 가장 눈에 띄는 자리를 차지하고 있었습니다. */}
       <p className="text-caption text-ink-soft">
-        <a
-          href={evidenceLink(evidence[0])}
-          target="_blank"
-          rel="noreferrer"
-          className="underline decoration-line-strong underline-offset-2 hover:text-ink"
-        >
-          근거 보기
-        </a>
+        {primary && (
+          <a
+            href={evidenceLink(primary)}
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-line-strong underline-offset-2 hover:text-ink"
+          >
+            근거 보기
+          </a>
+        )}
         {/* 링크는 한 곳만 엽니다. 그래서 개수는 링크 글자에 넣지 않고 밖에
             적습니다 — `근거 3곳 보기` 로 적으면 눌렀을 때 세 곳이 열릴 것처럼
             읽힙니다. */}

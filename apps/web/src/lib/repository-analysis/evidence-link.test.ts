@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evidenceLink } from "./evidence-link";
+import { evidenceLink, primaryEvidence } from "./evidence-link";
 import type { CandidateEvidence } from "./types";
 
 /**
@@ -61,5 +61,23 @@ describe("evidenceLink", () => {
 
   it("경로 구분자는 인코딩하지 않는다 — 하면 디렉터리가 파일 이름이 된다", () => {
     expect(evidenceLink(evidence({ path: "a/b/c.ts" }))).toContain("/a/b/c.ts");
+  });
+});
+
+describe("primaryEvidence", () => {
+  it("줄 범위가 정확한 근거를 개요 파일 근거보다 먼저 고른다", () => {
+    const outlined = evidence({ path: "a.py", outlined: true });
+    const exact = evidence({ path: "b.py" });
+    expect(primaryEvidence([outlined, exact])).toBe(exact);
+  });
+
+  it("모두 개요 파일이면 첫 번째를 고른다", () => {
+    const first = evidence({ path: "a.py", outlined: true });
+    const second = evidence({ path: "b.py", outlined: true });
+    expect(primaryEvidence([first, second])).toBe(first);
+  });
+
+  it("근거가 없으면 undefined — 카드가 링크를 생략할 수 있어야 한다", () => {
+    expect(primaryEvidence([])).toBeUndefined();
   });
 });

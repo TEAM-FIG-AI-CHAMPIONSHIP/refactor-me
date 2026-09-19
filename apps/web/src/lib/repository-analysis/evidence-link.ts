@@ -37,3 +37,15 @@ function lineAnchor(evidence: CandidateEvidence): string {
   if (startLine === endLine) return `#L${startLine}`;
   return `#L${startLine}-L${endLine}`;
 }
+
+/**
+ * 링크로 열 근거 하나를 고릅니다.
+ *
+ * 개요 파일 근거는 줄 앵커가 없어 파일 맨 위로 가므로, 줄 범위가 정확한
+ * 근거가 있으면 그쪽을 먼저 씁니다. 모두 개요 파일이면 첫 번째입니다.
+ */
+export function primaryEvidence(
+  evidence: CandidateEvidence[],
+): CandidateEvidence | undefined {
+  return evidence.find((e) => !e.outlined) ?? evidence[0];
+}
