@@ -1,0 +1,448 @@
+{
+  "company": {
+    "slug": "samsung",
+    "name": "삼성"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-samsung-01",
+      "label": "환각 차단형 멀티 에이전트·RAG 아키텍처",
+      "counts": {
+        "blog": 11
+      },
+      "evidenceIds": [
+        "ev-e5e2f9ed77417740",
+        "ev-85d8ee391ccef1f4",
+        "ev-5a0ffd626115acdc",
+        "ev-88078bf1c32cf65d",
+        "ev-8e20ca34c1f3f5ad",
+        "ev-23100c170cb7f18f",
+        "ev-646c5b0645783f5f",
+        "ev-757949a60495c88a",
+        "ev-ad46bb5fa01860f9",
+        "ev-c239bf2a8232b571",
+        "ev-5869213276df5caf"
+      ]
+    },
+    {
+      "id": "dom-samsung-02",
+      "label": "저지연 통신·미디어 신호처리 AI 최적화",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-a75e395640b6c563",
+        "ev-e55c103c78b77a66",
+        "ev-91702e7ddf326324",
+        "ev-6b4f64cdbf544dc5",
+        "ev-73ab7bd118331db2"
+      ]
+    },
+    {
+      "id": "dom-samsung-03",
+      "label": "도메인 전문가 참여형 자연어-SQL 에이전트 학습 플랫폼",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-f27b37a1c3ea4c67"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-llm",
+        "title": "숫자 계산을 LLM에서 떼어낸 매출 데이터 질의 분석기",
+        "body": "같은 질문에도 담당자마다 다른 수치가 나오던 문제를 삼성은 LLM에게 질의 해석만 맡기고 WHERE 조립기와 집계 규칙 같은 결정적 코드가 수치를 계산하게 나눠서 풀었습니다. 공개 판매 데이터나 직접 만든 수천만 행 더미 테이블로 같은 경계선을 그어 보세요. 포트폴리오에서 설득력을 만드는 것은 파이프라인 그림이 아니라, 손으로 검산한 기준값을 고정해 둔 오라클 테스트와 질문-정답 골드 평가셋이 리팩터링 때마다 회귀를 잡아냈다는 기록입니다.",
+        "steps": [
+          "자연어 질문에서 기간·카테고리·집계 함수만 뽑아내도록 LLM 출력 스키마를 JSON으로 고정한다",
+          "추출된 조건을 SQL WHERE 절로 조립하는 결정적 조립기를 코드로 구현한다",
+          "합계·평균·비율 계산 규칙을 한 모듈에 모아 두고 다른 경로로는 계산하지 못하게 막는다",
+          "손으로 검산한 기준값을 상수로 박아 둔 오라클 테스트를 작성한다",
+          "질문과 정답 쌍 30개짜리 골드 평가셋을 만들어 조건 추출 정확도를 집계한다",
+          "LLM에게 덧셈까지 맡긴 버전과 코드가 계산한 버전의 답을 같은 입력으로 대조한다"
+        ],
+        "domainId": "dom-samsung-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "metric-definition",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-88078bf1c32cf65d"
+        ]
+      },
+      {
+        "id": "sg-pdf",
+        "title": "논문 PDF 수십 편을 클러스터로 추려 넣는 심층 요약 보고서 생성기",
+        "body": "긴 문서를 통째로 넣으면 가운데 내용이 묻히는 위치 편향(Lost in the Middle)을 삼성은 청크 임베딩과 클러스터링 기반 계층적 요약으로 우회했습니다. 손에 있는 PDF 묶음으로 같은 구조를 만들되, 압축이 잘 되더라는 인상평 대신 문서 한가운데에만 있는 사실을 묻는 질문 세트를 만들어 전체 본문을 그대로 넣은 요약과 정답률을 숫자로 갈라 두세요. Query Rewrite와 Document Profiling은 나중에 붙이지 말고 처음부터 단계로 분리해야 어느 장치가 점수를 올렸는지 구분됩니다.",
+        "steps": [
+          "PDF 본문을 청크로 쪼개 임베딩하고 K개 클러스터로 묶는 전처리를 구현한다",
+          "각 클러스터에서 중심에 가장 가까운 청크만 골라 요약 입력으로 넘기는 선별 로직을 작성한다",
+          "문서의 종류·길이·주제를 먼저 분류하는 Document Profiling 단계를 파이프라인 앞에 붙인다",
+          "사용자 질문을 검색에 맞게 다시 쓰는 Query Rewrite 단계를 넣고 재작성 전후 검색 결과를 기록한다",
+          "문서 중간에만 등장하는 사실을 묻는 질문 세트로 전체 본문을 통째로 넣은 요약과 정답률을 비교한다",
+          "클러스터 개수 K를 바꿔가며 누락된 핵심 문장 수를 표로 남긴다"
+        ],
+        "domainId": "dom-samsung-01",
+        "coversItemIds": [
+          "retrieval-grounding",
+          "feature-transform",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-ad46bb5fa01860f9"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "분석 불가부터 판정하는 앱 크래시 로그 초도 분석기",
+        "body": "삼성 WOA Agent의 핵심은 잘 분석하는 프롬프트가 아니라, 규칙으로 정해지는 전처리는 코드에 두고 근거가 모자란 입력은 LLM에 넘기지 않고 분석 불가로 끊는 경계였습니다. 크래시·ANR·화면 흑화 유형별 더미 로그를 직접 만들어 같은 게이트를 세워 보세요. 게이트가 없을 때 모델이 빈 로그에도 그럴듯한 원인을 지어내는 장면을 먼저 기록해 두면, 게이트가 왜 기능인지 설명할 필요가 없어집니다.",
+        "steps": [
+          "크래시·ANR·화면 흑화 유형별로 더미 로그 세트를 만들어 입력 샘플을 준비한다",
+          "덤프 수집·압축 해제·난독화 해제처럼 규칙으로 정해지는 전처리를 코드로만 구현한다",
+          "필수 로그가 없거나 불충분하면 모델 호출 없이 분석 불가로 종료하는 게이트를 넣는다",
+          "이슈 유형별로 다른 프롬프트를 두고 판정된 유형에 따라 프롬프트를 고르게 만든다",
+          "과거 이슈 설명을 임베딩해 유사 사례를 검색하고 검색 결과를 모델 입력에 붙인다",
+          "걸러낸 건수와 통과 건수를 집계해 잘못 끊긴 사례를 손으로 검토한다"
+        ],
+        "domainId": "dom-samsung-01",
+        "coversItemIds": [
+          "rule-engine",
+          "retrieval-grounding",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-e5e2f9ed77417740"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "유휴 시간에만 깨어나 모델을 다시 학습시키는 야간 재학습 스케줄러",
+        "body": "GPU 없는 기지국에서 삼성은 심야 유휴 CPU 리소스로 On-Site Training을 돌려 지역별 데이터 특성에 모델을 계속 맞췄습니다. 노트북이나 홈서버 한 대로도 같은 제약을 재현할 수 있습니다. 어려운 지점은 학습을 돌리는 것이 아니라 사용률이 올라간 순간 깔끔하게 멈췄다가 이어서 재개하는 것, 그리고 학습이 도는 동안 추론 지연이 실제로 늘었는지를 재는 것입니다.",
+        "steps": [
+          "CPU 사용률을 주기적으로 샘플링해 유휴 구간을 판정하는 감시 루프를 만든다",
+          "유휴 판정이 나면 학습을 시작하고 사용률이 올라가면 즉시 중단하며 체크포인트를 저장하게 구현한다",
+          "중단된 지점부터 이어서 진행되는지 확인하는 재시작 테스트를 작성한다",
+          "재학습 전후 모델을 같은 검증셋으로 평가해 정확도 변화를 기록한다",
+          "추론 요청의 응답 지연을 함께 측정해 밀리세컨드 단위로 느려지는 구간이 있는지 확인한다",
+          "지역마다 분포가 다른 데이터를 흉내 낸 스트림을 만들어 날마다 다른 입력으로 적응시킨다"
+        ],
+        "domainId": "dom-samsung-02",
+        "coversItemIds": [
+          "scheduled-job",
+          "train-compare",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-73ab7bd118331db2"
+        ]
+      },
+      {
+        "id": "sg-sql-lab",
+        "title": "메타데이터와 예시만 넣으면 자연어-SQL 에이전트가 만들어지는 미니 Lab 화면",
+        "body": "삼성 BDA 2.0은 개발 지식이 없는 도메인 전문가가 웹 UI에서 메타데이터와 Train/Test Set을 넣어 자연어-SQL 에이전트를 직접 훈련·검증·배포하게 했습니다. 판매·재고 같은 더미 DB 하나로 축소판을 만들어 보세요. 채점을 생성된 SQL 문자열 비교가 아니라 실행 결과 비교로 잡아야 의미가 같은 다른 SQL이 오답으로 새지 않고, 틀린 케이스에서 어떤 메타데이터가 비어 있었는지 되짚는 루프가 이 화면의 값어치입니다.",
+        "steps": [
+          "테이블·컬럼 설명과 용어 사전을 웹 폼으로 입력받아 저장하는 메타데이터 화면을 만든다",
+          "자연어 질문과 정답 SQL 쌍을 Train Set과 Test Set으로 나눠 등록하게 한다",
+          "등록된 정보를 묶어 프롬프트를 조립하고 SQL을 생성하는 실행 경로를 구현한다",
+          "생성된 SQL을 샘플 DB에서 돌려 정답 쿼리의 결과 집합과 일치하는지 채점하는 코드를 만든다",
+          "Test Set 정확도를 표로 보여주고 실패 케이스의 질문·생성 결과·정답을 나란히 출력한다",
+          "실패 케이스에서 부족했던 설명이나 예시를 추천해 다시 등록하도록 유도하는 루프를 붙인다"
+        ],
+        "domainId": "dom-samsung-03",
+        "coversItemIds": [
+          "analytics-model",
+          "context-assembly",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-f27b37a1c3ea4c67"
+        ]
+      },
+      {
+        "id": "sg-end-to-end",
+        "title": "잡음이 심한 채널에서 의미가 먼저 살아남는 end-to-end 이미지 전송 신경망",
+        "body": "삼성은 6G 물리계층 실험에서 소스 코딩·채널 코딩·변조를 따로 두는 대신 하나의 신경망으로 함께 학습하는 JSCM 구조를 썼습니다. 오디오 대신 저해상도 이미지로 바꾸면 노트북에서도 같은 실험이 됩니다. 비교 대상인 분리형 파이프라인을 반드시 같이 구현해야 하고, 평가를 비트 오류율이 아니라 사람이 느끼는 유사도 지표로 잡아야 의미 전달을 우선한다는 전제가 결과로 드러납니다.",
+        "steps": [
+          "이미지 인코더와 디코더 사이에 잡음을 더하는 채널 계층을 넣어 하나의 신경망으로 묶는다",
+          "압축·오류정정·변조를 따로 거치는 기존 파이프라인을 같은 데이터로 구현해 비교 대상을 만든다",
+          "SNR을 단계적으로 낮춰가며 두 방식의 복원 품질을 측정한다",
+          "비트 단위 무결성 대신 지각적 유사도를 재는 지표를 골라 평가 기준으로 삼는다",
+          "학습 중 채널 잡음 세기를 무작위로 바꿔 넣고 한 가지 조건으로만 학습했을 때와 성능 곡선을 비교한다"
+        ],
+        "domainId": "dom-samsung-02",
+        "coversItemIds": [
+          "model-architecture",
+          "train-compare",
+          "feature-transform"
+        ],
+        "evidenceIds": [
+          "ev-e55c103c78b77a66"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-llm-2",
+        "from": "로그 파일을 통째로 LLM에 붙여 넣어 원인을 요약시켜 봤다면",
+        "to": "모든 주장에 [SOURCE] 출처 인용을 강제하고 고정 출력 구조로 받아 지어낸 로그 줄을 걸러낸다",
+        "body": "삼성은 수백 MB 로그를 그대로 넣는 방식이 실패한 뒤 결정적 전처리로 로그를 정제하고 인용 규칙과 고정 출력 구조로 환각을 막았습니다. 인용 규칙은 프롬프트에 문장을 추가하는 것으로 끝나지 않습니다. 응답에 적힌 출처 줄이 원본 로그에 정말 존재하는지 코드로 대조해야 규칙이 지켜졌는지 알 수 있고, 규칙을 껐을 때의 허위 인용 건수와 나란히 두면 그 차이가 그대로 결과물이 됩니다.",
+        "steps": [
+          "여러 프로세스의 로그가 뒤섞인 더미 덤프를 만들어 입력으로 쓴다",
+          "타임스탬프 정규화와 노이즈 제거를 담당하는 결정적 전처리 파이프라인을 코드로 작성한다",
+          "모든 주장 뒤에 [SOURCE] 출처 표기를 붙이도록 프롬프트 규칙을 작성한다",
+          "출력 스키마를 고정하고 형식을 어긴 응답은 재요청하도록 검증 코드를 넣는다",
+          "응답이 인용한 줄이 원본에 실제로 존재하는지 대조하는 검사기를 만든다",
+          "인용 규칙을 켠 경우와 끈 경우의 허위 인용 건수를 세어 비교한다"
+        ],
+        "domainId": "dom-samsung-01",
+        "fromItemIds": [
+          "llm-in-service",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-5a0ffd626115acdc"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "도구 몇 개를 붙인 단일 에이전트 챗봇을 만들어 봤다면",
+        "to": "Supervisor가 질문을 나눠 Extractor·Analyzer·Researcher에게 넘기는 LangGraph 그래프로 다시 짜고 도구 오호출 횟수를 센다",
+        "body": "삼성 Big Data Assistant는 단일 에이전트가 엉뚱한 도구를 부르거나 없는 데이터를 지어내는 문제를 역할 분담 멀티 에이전트로 바꿔 줄였습니다. 이 전환의 효과는 구조도가 아니라 숫자로 보여야 합니다. 먼저 단일 에이전트 버전에서 실패한 대화를 모아 두고, 같은 질문 묶음을 두 버전에 똑같이 넣어 오호출 횟수를 비교하세요. 각 노드가 쓸 수 있는 도구를 좁게 묶는 것이 실제로 효과를 내는 지점입니다.",
+        "steps": [
+          "단일 에이전트가 엉뚱한 도구를 부르거나 없는 데이터를 지어낸 대화를 모아 실패 목록을 만든다",
+          "질문을 받아 담당자를 고르는 Supervisor 노드를 정의한다",
+          "데이터 추출·분석·조사를 각각 맡는 에이전트를 별도 노드로 분리해 그래프로 연결한다",
+          "노드마다 호출 가능한 도구 목록을 좁게 제한한다",
+          "같은 질문 묶음을 두 버전에 넣어 오호출 횟수와 응답 시간을 집계한다"
+        ],
+        "domainId": "dom-samsung-01",
+        "fromItemIds": [
+          "agent-loop",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-646c5b0645783f5f"
+        ]
+      },
+      {
+        "id": "sg-llm-api",
+        "from": "특정 상용 LLM API 하나에 맞춰 호출 코드를 짜 봤다면",
+        "to": "프록시 계층을 사이에 두고 Open-Weight 모델로 갈아끼운 뒤 같은 취약 코드 세트로 자동 패치 생성 성공률을 비교한다",
+        "body": "삼성은 외부 LLM을 못 쓰는 제약 아래에서 AIxCC 우승 시스템을 사내화하며 LiteLLM 프록시로 모델을 갈아끼우고 시드 공유로 자원을 아꼈습니다. 여기서 배울 것은 특정 모델을 고르는 감각이 아니라, 모델이 언제든 바뀔 수 있다는 전제 위에 호출부를 설계하는 습관입니다. OSS-Fuzz 예제처럼 공개된 취약 코드로 평가 세트를 고정해 두면 모델을 바꿔 끼울 때마다 성공률과 비용이 그대로 비교표가 됩니다.",
+        "steps": [
+          "모델 호출부를 어댑터 뒤로 감춰 호출 코드가 특정 제공자에 묶이지 않게 고친다",
+          "LiteLLM 같은 프록시를 앞에 두고 상용 모델과 로컬 Open-Weight 모델을 설정만으로 바꾸게 만든다",
+          "OSS-Fuzz 예제처럼 공개된 취약 코드 몇 개를 골라 평가 대상 세트를 만든다",
+          "생성된 패치가 크래시를 없애는지 재현 입력으로 검증한다",
+          "모델별 성공 건수와 토큰 비용을 표로 정리해 비교한다",
+          "여러 실행이 시드를 공유하도록 저장소를 두고 중복 탐색이 줄어드는지 확인한다"
+        ],
+        "domainId": "dom-samsung-01",
+        "fromItemIds": [
+          "llm-in-service",
+          "layer-boundary"
+        ],
+        "evidenceIds": [
+          "ev-757949a60495c88a"
+        ]
+      },
+      {
+        "id": "sg-diffusion",
+        "from": "이미지 한 장을 확대 복원하는 Diffusion 모델을 돌려 봤다면",
+        "to": "시공간 Tiling과 K·V attention 전파를 붙여 긴 영상에서 프레임 간 색과 디테일이 흔들리지 않게 만든다",
+        "body": "삼성은 GPU 메모리 때문에 짧은 영상만 처리되던 한계를 시공간 Tiling으로 넘었고, 타일을 나누면 필연적으로 생기는 경계 불일치를 K·V attention 전파로 눌렀습니다. 한 장 복원과 영상 복원의 난이도 차이가 바로 이 경계에 있습니다. Tiling만 적용한 결과와 전파까지 적용한 결과를 같은 클립으로 나란히 두고, 클립 길이별 GPU 메모리 사용량을 함께 기록하면 왜 이 기법이 필요했는지가 드러납니다.",
+        "steps": [
+          "저화질로 다운스케일한 옛 영상 클립을 만들어 복원 입력과 정답 쌍을 준비한다",
+          "프레임을 공간 타일과 시간 구간으로 쪼개 순차 처리하는 루프를 구현한다",
+          "인접한 타일 사이에 K·V attention을 전파해 경계에서 색이 어긋나는 정도를 줄인다",
+          "타일을 나누지 않고 처리한 결과와 경계 아티팩트를 나란히 비교한다",
+          "클립 길이별 GPU 메모리 사용량과 처리 시간을 측정해 기록한다",
+          "여러 프로세스로 타일을 나눠 처리하는 병렬 파이프라인으로 확장한다"
+        ],
+        "domainId": "dom-samsung-02",
+        "fromItemIds": [
+          "predict-serve"
+        ],
+        "evidenceIds": [
+          "ev-6b4f64cdbf544dc5"
+        ]
+      },
+      {
+        "id": "sg-llm-3",
+        "from": "LLM에게 함수 하나를 짜 달라고 시켜 봤다면",
+        "to": "맥락·전략·코드생성·검증으로 역할을 나눈 에이전트가 SIMD 최적화 커널을 만들게 하고 직접 짠 구현과 속도를 잰다",
+        "body": "삼성 vRAN 팀은 마이크로초 단위 제약을 만족하는 SIMD C++ 코드를 Context·Strategy·Code Generation·Verification 역할로 쪼갠 Multi-Agent 컴파일러로 생성했습니다. 혼자 하나의 프롬프트에 전부 맡기는 방식과 갈리는 지점은 두 가지입니다. 하드웨어 정보를 맥락으로 얼마나 정확히 넣어 주는가, 그리고 생성된 커널이 정답을 내는지 컴파일·실행으로 검증하는 단계가 파이프라인 안에 있는가입니다. 프롬프트 정보량을 단계별로 늘려가며 실행 시간을 재면 그 영향이 곡선으로 보입니다.",
+        "steps": [
+          "행렬곱과 Conv1D처럼 성격이 다른 연산 두 개를 생성 대상으로 고른다",
+          "CPU의 벡터 명령어 지원 범위와 캐시 크기를 정리해 맥락 담당 에이전트 입력으로 넣는다",
+          "최적화 전략을 세우는 에이전트와 코드를 작성하는 에이전트를 분리해 호출 순서를 정한다",
+          "생성된 C++ 커널을 컴파일·실행해 기준 구현과 결과가 일치하는지 검증하는 단계를 넣는다",
+          "연산 이름만 준 프롬프트부터 하드웨어 정보까지 준 프롬프트까지 정보량을 단계별로 늘려 실행 시간을 측정한다",
+          "직접 손으로 작성한 구현과 생성 결과의 처리 속도를 같은 입력 크기로 비교한다"
+        ],
+        "domainId": "dom-samsung-02",
+        "fromItemIds": [
+          "llm-in-service",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-a75e395640b6c563"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "from": "표 형태 데이터로 회귀·분류 모델을 학습하고 평가해 봤다면",
+        "to": "인접 셀 간섭을 그래프로 모델링해 GNN으로 예측하고 강화학습으로 파라미터 조합을 고르게 만든다",
+        "body": "기지국 파라미터 하나를 건드리면 인접 셀로 간섭이 번지는 비선형 문제를 삼성은 GNN 기반 상호작용 모델링과 강화학습, 그리고 Digital Twin 합성 데이터로 풀었습니다. 표 데이터 모델링과 갈리는 핵심은 이웃 관계 자체가 입력이라는 점입니다. 노드 특성만 쓰는 일반 회귀 모델을 기준선으로 함께 학습해 두면 그래프 구조가 실제로 예측 오차를 줄였는지 확인할 수 있고, 학습한 예측 모델을 보상으로 삼아야 강화학습 단계가 실험 가능한 크기로 줄어듭니다.",
+        "steps": [
+          "셀을 노드로, 인접 관계를 엣지로 두는 그래프 데이터셋을 합성 데이터로 만든다",
+          "이웃 노드의 파라미터 변경이 성능에 미치는 영향을 예측하는 GNN을 학습시킨다",
+          "노드 특성만 사용하는 일반 회귀 모델을 기준선으로 두고 예측 오차를 같은 검증셋으로 비교한다",
+          "학습한 예측 모델을 보상 함수로 삼아 파라미터 조합을 고르는 강화학습 에이전트를 붙인다",
+          "지형과 트래픽 분포를 바꾼 시뮬레이터에서 조정 전후 성능 지표를 측정한다"
+        ],
+        "domainId": "dom-samsung-02",
+        "fromItemIds": [
+          "train-compare",
+          "feature-transform"
+        ],
+        "evidenceIds": [
+          "ev-91702e7ddf326324"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-e5e2f9ed77417740",
+      "title": "AI에게 분석을 맡기기 전에, '분석할 수 없음' 부터 가르치세요 — Wear OS 이슈 초도 분석을 자동화한 WOA Agent 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/95"
+    },
+    {
+      "id": "ev-85d8ee391ccef1f4",
+      "title": "한 명의 개발자가 여러 전문가와 일하는 방법: 역할형 AI 에이전트로 AWS 인프라 포털 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/94"
+    },
+    {
+      "id": "ev-5a0ffd626115acdc",
+      "title": "LLM에게 수백 MB 로그를 통째로 주지 마세요 — 근거를 \"검증\"할 수 있는 AI 이슈 분석 에이전트 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/93"
+    },
+    {
+      "id": "ev-88078bf1c32cf65d",
+      "title": "LLM에게 계산을 시키지 마세요 — 숫자를 '신뢰'할 수 있는 AI 데이터 애널리스트 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/92"
+    },
+    {
+      "id": "ev-8e20ca34c1f3f5ad",
+      "title": "가전제품 MCU 펌웨어, AI가 100% 개발하는 시나리오 가능한가",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/90"
+    },
+    {
+      "id": "ev-23100c170cb7f18f",
+      "title": "Agentic Search 시스템 구축기: 사내 검색 환경을 재정의하기 위해 우리가 선택한 것들",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/82"
+    },
+    {
+      "id": "ev-646c5b0645783f5f",
+      "title": "생성형 AI와 빅데이터의 만남: 에이전틱 AI로 진화하는 Big Data Assistant",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/78"
+    },
+    {
+      "id": "ev-757949a60495c88a",
+      "title": "AI Cyber Challenge 우승 시스템을 삼성에 적용하기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/77"
+    },
+    {
+      "id": "ev-ad46bb5fa01860f9",
+      "title": "업무 생산성 향상을 위한 Agentic RAG 기반 서비스",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/76"
+    },
+    {
+      "id": "ev-c239bf2a8232b571",
+      "title": "파인튜닝으로 LLM 편향 개선하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/75"
+    },
+    {
+      "id": "ev-5869213276df5caf",
+      "title": "Agentic AI는 어떻게 '생각하는 동료'가 되었나?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/73"
+    },
+    {
+      "id": "ev-a75e395640b6c563",
+      "title": "전문가를 넘어선 AI – 5G vRAN 추론 코드 자동 생성을 위한 Multi-Agent 컴파일러",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/91"
+    },
+    {
+      "id": "ev-e55c103c78b77a66",
+      "title": "6G를 위한 AI/ML 물리계층 – JSCM 기반 오디오 전송",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/88"
+    },
+    {
+      "id": "ev-91702e7ddf326324",
+      "title": "AI-Native RAN: 기지국 최적화의 패러다임을 바꾸는 Network Foundation Model",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/85"
+    },
+    {
+      "id": "ev-6b4f64cdbf544dc5",
+      "title": "생성형 AI 기술로 고전 드라마 화질을 4K급으로 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/83"
+    },
+    {
+      "id": "ev-73ab7bd118331db2",
+      "title": "기지국에 딱 맞는 AI모델: On-Site Training과 추론 가속화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/79"
+    },
+    {
+      "id": "ev-f27b37a1c3ea4c67",
+      "title": "인간과 AI, 함께 데이터를 탐험하다 - BDA 2.0 서비스의 탄생, 현재 그리고 미래",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/81"
+    }
+  ]
+}

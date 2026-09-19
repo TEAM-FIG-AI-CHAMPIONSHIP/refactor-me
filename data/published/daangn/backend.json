@@ -1,0 +1,276 @@
+{
+  "company": {
+    "slug": "daangn",
+    "name": "당근마켓 / 당근"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-daangn-01",
+      "label": "배치 작업용 컨테이너 클러스터 운영과 오토스케일링",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-905ea0bb68b92abf",
+        "ev-0e4d257161a6ccd5"
+      ]
+    },
+    {
+      "id": "dom-daangn-02",
+      "label": "내부 플랫폼화와 서비스 경계 설계",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-6d0b51f2ec0f5077",
+        "ev-a9d6e3afe08d48ce",
+        "ev-1d810734338642f7"
+      ]
+    },
+    {
+      "id": "dom-daangn-03",
+      "label": "결제·인증 도메인 백엔드 아키텍처",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-75d1f9653594bba8",
+        "ev-7c4adef4ea09dfd8",
+        "ev-520a54257b136b7a"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "배치 파드를 몇 개 노드에 몰아 넣어 빈 노드를 만드는 스케줄링 시뮬레이터",
+        "body": "중단하기 어려운 Job 파드가 노드마다 흩어지면 Scale-in이 영영 일어나지 않습니다. 파드를 고르게 퍼뜨리는 기본 스케줄러와 소수 노드에 몰아 넣는 Bin-packing을 시뮬레이터로 직접 구현해, 몰아 넣을수록 비는 노드가 늘어나는 대신 정시 파드 폭주로 노드 한 곳의 부하가 커지는 트레이드오프를 숫자로 확인해 보세요. 노드당 최대 파드 수(maxPods) 상한이 그 부하를 어떻게 누르는지가 볼거리입니다.",
+        "steps": [
+          "노드 5개에 CronJob 파드 수백 개를 배치하는 시뮬레이터에서 파드를 고르게 분산하는 배치 전략을 구현한다",
+          "같은 라벨의 파드가 많이 올라간 노드일수록 점수를 높이는 스코어 함수(PodAffinity의 weight sum 방식)로 파드를 몰아 넣는 배치 전략을 구현한다",
+          "10분마다, 정시마다 파드가 한꺼번에 생기는 부하 패턴을 만들어 두 전략에서 노드별 동시 파드 수 최댓값을 비교한다",
+          "노드당 최대 파드 수 상한을 60과 234로 바꿔 가며 빈 노드 수와 노드별 부하가 어떻게 달라지는지 표로 정리한다",
+          "실행 중인 잡이 있는 노드는 제거 후보에서 빼는 규칙을 넣고, Scale-in으로 실제 회수할 수 있는 노드 수를 전략별로 측정한다"
+        ],
+        "domainId": "dom-daangn-01",
+        "coversItemIds": [
+          "orchestration-ops",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-905ea0bb68b92abf"
+        ]
+      },
+      {
+        "id": "sg-a-b-1-api",
+        "title": "같은 화면의 A/B 실험이 겹치지 않도록 사용자를 1만 슬롯으로 나눠 배정하는 실험 배정 API",
+        "body": "같은 지면에서 실험 둘이 동시에 돌면 어느 변화의 효과인지 가려낼 수 없습니다. 사용자 ID 해시로 1~10,000번 슬롯에 고정 배정하고, 실험·레이어별로 슬롯 구간을 나눠 상호배제 그룹을 만들어 보세요. 홀드아웃 레이어와 서로 직교하는 레이어를 함께 두면 슬롯 합이 100%를 넘어 보이는 구조도 직접 검증할 수 있고, 슬롯을 나눌수록 실험당 표본이 줄어드는 한계도 수치로 볼 수 있습니다.",
+        "steps": [
+          "사용자 ID를 해시해 1부터 10,000까지 슬롯에 배정하고 같은 사용자는 항상 같은 슬롯에 들어가는지 검증한다",
+          "실험 A에는 1~3000번, 실험 B에는 3001~6000번 슬롯을 주는 상호배제 그룹을 만들고 한 사용자가 두 실험에 함께 노출되지 않음을 테스트한다",
+          "홀드아웃 10%, 전용 레이어 10%, 남은 80%를 서로 직교하는 두 레이어가 공유하는 슬롯 구조를 표현하는 설정 형식을 설계한다",
+          "사용자 ID를 넣으면 실험별 변형(A/B)을 돌려주는 배정 HTTP 엔드포인트를 만들고 잘못된 레이어 설정은 명확한 오류로 응답한다",
+          "가짜 사용자 10만 명으로 슬롯 분포가 고른지 확인하고 슬롯을 10개 실험이 나눠 쓸 때 실험당 표본 수가 얼마나 줄어드는지 기록한다"
+        ],
+        "domainId": "dom-daangn-02",
+        "coversItemIds": [
+          "rule-engine",
+          "http-contract"
+        ],
+        "evidenceIds": [
+          "ev-6d0b51f2ec0f5077"
+        ]
+      },
+      {
+        "id": "sg-pr",
+        "title": "머지된 PR 설명을 모아 배포 내역을 비개발자 말로 풀어 쓰는 일일 릴리즈 노트 생성기",
+        "body": "\"이 기능 언제 나갔어요?\" 같은 질문에 매번 git log를 뒤지는 비용을 없애는 문제입니다. 배포 데이터를 먼저 정형화해 쌓고 그 위에 LLM 요약을 얹는 순서로 만들어 보세요. diff를 넣으면 토큰이 늘고 LLM이 코드를 다시 해석하므로 PR description을 입력으로 씁니다. 내부 식별자를 쉬운 표현으로 바꾸는 용어 변환 규칙과 '입력 PR 수 = 출력 항목 수' 검증이 품질을 좌우합니다.",
+        "steps": [
+          "squash merge 커밋 제목 끝의 (#번호)를 정규식으로 뽑아 이번 배포에 포함된 PR 목록을 만든다",
+          "PR 제목·설명·배포 날짜를 SQLite 같은 저장소에 upsert하고 같은 배포를 두 번 기록해도 중복되지 않게 한다",
+          "매일 정해진 시각에 어제 배포된 PR 설명만 모아 LLM에 넘기는 예약 작업을 만들고 KST와 UTC 날짜 경계에서 하루치가 빠지지 않는지 확인한다",
+          "notification-batch 같은 내부 식별자를 쉬운 표현으로 바꾸는 용어 변환 표를 프롬프트에 넣고 넣기 전후 출력을 비교한다",
+          "출력 항목 수가 입력 PR 수와 다르거나 PR 번호가 빠진 응답을 코드로 검사해 다시 생성하게 한다"
+        ],
+        "domainId": "dom-daangn-02",
+        "coversItemIds": [
+          "scheduled-job",
+          "llm-in-service",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-1d810734338642f7"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "전화번호가 바뀌어도 같은 사람의 계정을 잇고 다중 번호 가입을 막는 본인확인 연결 서비스",
+        "body": "전화번호 점유만 확인하면 번호를 해지하고 재배정받은 사람이 새 계정을 만들고, 사기꾼은 번호를 수백 개 만들어 계정을 찍어냅니다. 임의의 고유 식별자를 비가역 해시한 'CI 유사값'을 계정에 묶어, 번호가 바뀌어도 같은 사람이면 계정이 이어지고 제재된 사람의 재가입은 막히는 가입 흐름을 직접 만들어 보세요. 이미 번호만으로 가입한 기존 사용자를 강제하지 않고 인증으로 유도하는 방식도 설계 대상입니다.",
+        "steps": [
+          "가짜 SMS 발송기를 두고 전화번호 인증번호를 확인해야 가입되는 흐름을 만든다",
+          "가상의 실명 정보를 비가역 해시해 만든 CI 유사값을 계정에 저장하고 같은 값을 가진 계정은 하나만 허용한다",
+          "번호를 바꾼 사용자가 본인인증을 하면 이전 번호로 만든 옛 계정을 그대로 이어 받는 계정 승계 흐름을 구현한다",
+          "서로 다른 번호 수십 개로 가입을 시도하는 스크립트를 짜서 본인인증 도입 전과 후에 만들어지는 계정 수를 비교한다",
+          "제재된 CI 값으로 새 번호를 받아 재가입하려는 시도를 막는 규칙을 넣고 테스트로 검증한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "coversItemIds": [
+          "auth-access",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-75d1f9653594bba8"
+        ]
+      },
+      {
+        "id": "sg-qr",
+        "title": "만료되는 QR 결제 코드를 발급하고 승인 요청에서 사용자를 찾아 잔액을 차감하는 모의 결제 서버",
+        "body": "카드 결제 전문에는 회원 정보가 없어서, QR을 발급할 때 미리 저장해 둔 값과 승인 요청의 QR 데이터를 맞춰 사용자를 찾아야 합니다. Tag-Length-Value 구조로 QR 페이로드를 만들고 Base64로 인코딩해 만료 시각과 함께 내려주는 발급 API, 그리고 모의 단말기가 보내는 승인 요청을 처리하는 서버를 만들어 보세요. 한 QR이 두 번 승인되지 않게 막는 것이 핵심 난점입니다.",
+        "steps": [
+          "태그·길이·값 구조를 중첩까지 지원하는 TLV 인코더와 디코더를 만들고 라운드트립 테스트를 쓴다",
+          "발급 API가 TLV 페이로드를 Base64로 인코딩해 만료 시각과 함께 응답하도록 만들고 발급 정보는 키-값 저장소에 만료 시간을 걸어 넣는다",
+          "모의 단말기가 QR 데이터를 TCP나 HTTP로 보내면 저장된 값과 대조해 사용자를 찾고 잔액을 차감하는 승인 서버를 구현한다",
+          "같은 QR로 승인 요청 두 개를 동시에 보내도 잔액이 한 번만 차감되도록 중복 승인을 막는다",
+          "만료된 QR, 잔액 부족, 알 수 없는 태그 같은 실패를 서로 다른 승인 응답 코드로 구분한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "coversItemIds": [
+          "state-flow",
+          "concurrency-guard"
+        ],
+        "evidenceIds": [
+          "ev-520a54257b136b7a"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-kind-cronjob-daemonset-ip",
+        "from": "kind 클러스터에 CronJob과 DaemonSet을 올려 파드마다 클러스터 IP를 하나씩 받는 것을 확인해 봤다",
+        "to": "Job 파드에는 hostNetwork와 ClusterFirstWithHostNet을 자동으로 넣되 리스닝 포트를 여는 파드는 어노테이션으로 제외하는 admission webhook을 만들고, DaemonSet 적용 전후 파드 IP 소비량과 Job 파드 시작 시간을 비교한다",
+        "body": "당근은 DaemonSet에 hostNetwork를 켜 2,000개 넘는 IP를 아꼈고, Job 파드에는 어드미션 컨트롤러로 자동 주입해 IP 할당 지연을 없앴습니다. 대신 리스닝 포트를 여는 잡은 포트 충돌이 나서 예외 처리가 필요했습니다. 이 트레이드오프를 멀티 노드 kind 클러스터에서 재현해 보세요.",
+        "steps": [
+          "멀티 노드 kind 클러스터에서 DaemonSet에 hostNetwork를 켜기 전과 후의 파드 IP 소비량을 각각 세어 비교한다",
+          "파드가 Job에서 만들어졌는지 확인해 hostNetwork와 dnsPolicy를 넣어 주는 mutating admission webhook을 직접 작성한다",
+          "주입 제외를 표시하는 어노테이션을 정의하고 이 표시가 있는 파드에는 설정이 들어가지 않는지 테스트한다",
+          "리스닝 포트를 여는 Job 두 개를 같은 노드에 띄워 Address already in use 로그가 나는지 확인하고 로그로 충돌을 감지하는 검사를 만든다"
+        ],
+        "domainId": "dom-daangn-01",
+        "fromItemIds": [
+          "orchestration-ops"
+        ],
+        "evidenceIds": [
+          "ev-0e4d257161a6ccd5"
+        ]
+      },
+      {
+        "id": "sg-api",
+        "from": "게시글·댓글 API를 한 애플리케이션으로 만들고 저장 시 여러 테이블을 하나의 트랜잭션으로 묶어 봤다",
+        "to": "같은 코드베이스를 api와 worker 두 실행 단위로 나눠 띄우고, 게시글 저장 커밋 뒤 이벤트로 검색 색인·알림을 처리하며, 외부 플랫폼 응답을 내부 모델로 바꾸는 어댑터를 두고 모듈 의존 방향을 아키텍처 테스트로 막는다",
+        "body": "당근 커뮤니티 시스템은 하나의 서버앱을 api, worker, batch, console로 나눠 실행하고, 전사 플랫폼 모델을 내부 모델로 변환하는 공유 플랫폼 모듈로 외부 변화가 도메인에 번지는 것을 차단합니다. 검색 색인이 실패해도 글쓰기는 막히지 않아야 합니다. 이 격리 구조를 토이 앱에서 재현해 보세요.",
+        "steps": [
+          "하나의 저장소에서 api와 worker를 서로 다른 진입점으로 실행하고 worker는 큐의 이벤트만 처리하게 한다",
+          "게시글 저장 트랜잭션이 커밋된 뒤에 생성 이벤트를 발행해 검색 색인과 알림을 worker가 처리하게 하고, 색인 작업을 일부러 실패시켜도 글 작성 응답은 성공하는지 확인한다",
+          "가짜 지역 플랫폼의 응답 모델을 내부 모델로 바꾸는 어댑터를 만들고 호출에 타임아웃과 예외 변환을 넣는다",
+          "모듈 사이의 의존 방향을 검사하는 아키텍처 테스트를 작성해 CI에서 위반 시 빌드가 실패하게 한다"
+        ],
+        "domainId": "dom-daangn-02",
+        "fromItemIds": [
+          "http-contract",
+          "transaction-boundary"
+        ],
+        "evidenceIds": [
+          "ev-a9d6e3afe08d48ce"
+        ]
+      },
+      {
+        "id": "sg-controller-service-repository-api",
+        "from": "Controller-Service-Repository 계층형 구조로 송금 API와 사용자 테이블을 만들어 봤다",
+        "to": "Service끼리 서로 호출하는 순환 참조를 일부러 만들어 확인한 뒤 domain·usecase·adapter 모듈로 나누고, Strangler Fig 방식으로 유스케이스를 하나씩 옮기며 Feature Toggle로 옛 경로와 새 경로를 오간다",
+        "body": "당근페이 Money 프로젝트는 Service 계층 사이의 순환 참조와 Spring 기술의 코드베이스 침투 때문에 헥사고날 구조로 옮겼습니다. domain은 어떤 모듈에도 의존하지 않고, usecase는 domain만 참조하며, adapter가 구현을 담당합니다. 한 번에 갈아엎지 않고 유스케이스 단위로 점진 전환한 방식을 송금 CRUD 앱에서 재현해 보세요.",
+        "steps": [
+          "송금 서비스 두 개가 서로를 호출하게 만들어 순환 참조와 테스트 작성이 어려워지는 지점을 기록한다",
+          "domain 모듈은 프레임워크에 의존하지 않는 순수 객체로 만들고, usecase는 domain만 참조하도록 빌드 설정으로 의존 방향을 강제한다",
+          "송금 유스케이스 하나를 새 모듈로 옮기고 나머지는 옛 계층형 코드에 그대로 두는 상태를 만든다",
+          "플래그 하나로 옛 경로와 새 경로를 오가게 하고 두 경로가 같은 결과를 내는지 테스트로 비교한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "fromItemIds": [
+          "http-contract",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-7c4adef4ea09dfd8"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-905ea0bb68b92abf",
+      "title": "Our Journey to Autoscaling EKS Node Groups for Job Workloads",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/our-journey-to-autoscaling-eks-node-groups-for-job-workloads-e8a6a7ed845e"
+    },
+    {
+      "id": "ev-0e4d257161a6ccd5",
+      "title": "Our Journey to Using Host Network in Kubernetes Pods",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/our-journey-to-using-host-network-in-kubernetes-pods-c87e19b63c78"
+    },
+    {
+      "id": "ev-6d0b51f2ec0f5077",
+      "title": "실험을 더 편하게 설계할 수 있게: 당근 실험플랫폼 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EC%8B%A4%ED%97%98%EC%9D%84-%EB%8D%94-%ED%8E%B8%ED%95%98%EA%B2%8C-%EC%84%A4%EA%B3%84%ED%95%A0-%EC%88%98-%EC%9E%88%EA%B2%8C-%EB%8B%B9%EA%B7%BC-%EC%8B%A4%ED%97%98%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%9D%B4%EC%95%BC%EA%B8%B0-3fa344b4391b?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-a9d6e3afe08d48ce",
+      "title": "천만 MAU를 지탱하는 커뮤니티 시스템을 소개해요",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EC%B2%9C%EB%A7%8C-mau%EB%A5%BC-%EC%A7%80%ED%83%B1%ED%95%98%EB%8A%94-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%84-%EC%86%8C%EA%B0%9C%ED%95%B4%EC%9A%94-090fb4021e20?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-1d810734338642f7",
+      "title": "누구나 찾아볼 수 있는 중고거래 서버 LLM 릴리즈 노트 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EC%B0%BE%EC%95%84%EB%B3%BC-%EC%88%98-%EC%9E%88%EB%8A%94-%EC%A4%91%EA%B3%A0%EA%B1%B0%EB%9E%98-%EC%84%9C%EB%B2%84-llm-%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8-%EB%8F%84%EC%9E%85%EA%B8%B0-93afe203d766?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-75d1f9653594bba8",
+      "title": "당근의 인증은 어떻게 달라져 왔을까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-%EC%9D%B8%EC%A6%9D%EC%9D%80-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%8B%AC%EB%9D%BC%EC%A0%B8-%EC%99%94%EC%9D%84%EA%B9%8C%EC%9A%94-a50dd4b7b44c?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-7c4adef4ea09dfd8",
+      "title": "당근페이 백엔드 아키텍처가 걸어온 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EA%B0%80-%EA%B1%B8%EC%96%B4%EC%98%A8-%EC%97%AC%EC%A0%95-98615d5a6b06"
+    },
+    {
+      "id": "ev-520a54257b136b7a",
+      "title": "QR을 찍으면 무슨 일이 벌어질까? 당근페이 현장 결제의 모든 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/qr%EC%9D%84-%EC%B0%8D%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%8A%A8-%EC%9D%BC%EC%9D%B4-%EB%B2%8C%EC%96%B4%EC%A7%88%EA%B9%8C-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%ED%98%84%EC%9E%A5%EA%B2%B0%EC%A0%9C%EC%9D%98-%EB%AA%A8%EB%93%A0-%EA%B2%83-c311780b9b75"
+    }
+  ]
+}

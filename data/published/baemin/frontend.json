@@ -1,0 +1,223 @@
+{
+  "company": {
+    "slug": "baemin",
+    "name": "우아한형제들 / 배달의민족"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-baemin-01",
+      "label": "AI·LLM 서비스 개발 및 플랫폼화",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-e2f31b92a471dc06",
+        "ev-c9dc1cb1599a6a1a"
+      ]
+    },
+    {
+      "id": "dom-baemin-02",
+      "label": "웹뷰 클라이언트 배포·디버깅 인프라",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-644c85d190688071",
+        "ev-bbc3a7096110b868",
+        "ev-1fd94c6f399f4472",
+        "ev-3fbb71e3eb3326d0",
+        "ev-5810faa416a6eb3d"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "네이티브 탭바에 가려지지 않는 바텀시트를 투명 오버레이 페이지로 띄우기",
+        "body": "하단 탭바가 웹 화면 위에 떠 있는 하이브리드 앱에서는 바텀시트나 다이얼로그를 웹 안에 그려도 네이티브 영역 뒤로 가려집니다. 노트북에서는 탭바를 그린 호스트 페이지 위에 전체 화면 투명 iframe을 얹어 이 상황을 흉내 낼 수 있습니다. 팝업을 그 투명 페이지로 옮기면 호출 페이지와 팝업 페이지가 서로 데이터를 주고받아야 하고, URL 쿼리 파라미터의 크기 제한이나 postMessage 대상 참조 문제를 직접 겪게 됩니다. 이때 팝업 컴포넌트는 한 벌만 두고 중개 컴포넌트가 렌더링 주체를 나누게 하는 것이 설계의 핵심입니다.",
+        "steps": [
+          "탭바가 웹 콘텐츠 위에 겹쳐 떠 있는 모의 네이티브 셸 페이지를 만들고, 그 안에서 바텀시트가 탭바 뒤로 가려지는 현상을 재현한다",
+          "팝업 UI 컴포넌트와 상태·로직 컴포넌트를 분리하고, 결과 선택을 onClose 이벤트로 넘기도록 바꾼다",
+          "호출 쪽 Caller와 오버레이 페이지 쪽 Callee 중개 컴포넌트를 만들어 팝업을 투명 전체 화면 페이지로 띄운다",
+          "JSON 직렬화한 props를 쿼리 파라미터로 넘길 때 잘리는 크기를 측정하고, 저장소 기반 교환 방식으로 바꿔 비교한다",
+          "오버레이를 지원하지 않는 구버전 모드에서는 같은 팝업 컴포넌트가 페이지 안에서 그대로 렌더링되도록 분기를 구현한다",
+          "팝업이 로딩되기 전에 뒤로 가기로 닫아도 호출 쪽에 닫힘 이벤트가 전달되도록 포커스 복귀 처리를 추가한다"
+        ],
+        "domainId": "dom-baemin-02",
+        "coversItemIds": [
+          "component-split",
+          "shared-state"
+        ],
+        "evidenceIds": [
+          "ev-644c85d190688071"
+        ]
+      },
+      {
+        "id": "sg-import-css-vite",
+        "title": "import 순서를 바꿔도 CSS 우선순위가 그대로인 Vite 빌드 만들기",
+        "body": "모듈 단위로 스타일을 관리하는 디자인 시스템 패키지는 멀티 엔트리와 import 순서에 따라 최종 style.css 안의 청크 순서가 뒤바뀔 수 있고, reset보다 컴포넌트 스타일이 앞서면 화면이 깨집니다. 빈 저장소에서 VanillaExtract 같은 모듈 CSS로 작은 컴포넌트 패키지를 만들면 이 현상을 그대로 재현할 수 있습니다. Vite가 ESM import 순서대로 load하고 CSS 청크를 순차적으로 이어 붙인다는 점을 먼저 확인한 뒤, 청크 앞에 삭제되지 않는 식별 주석을 남기고 빌드 후 우선순위 목록으로 재정렬하는 방식으로 풀어 보세요.",
+        "steps": [
+          "reset, shared, 컴포넌트 스타일 세 종류의 css.ts 모듈로 멀티 엔트리 라이브러리를 만들고 export 순서를 바꿔 style.css의 청크 순서가 달라지는 것을 재현한다",
+          "빌드 훅에서 각 CSS 청크가 어떤 순서로 load되고 이어 붙는지 로그로 남겨 원인을 확인한다",
+          "transform 단계에서 각 청크 맨 앞에 빌드 최적화로 지워지지 않는 뱅코멘트 식별자를 삽입하는 플러그인을 작성한다",
+          "빌드 후 style.css를 뱅코멘트 식별자와 우선순위 목록 기준으로 재배열하는 플러그인을 작성한다",
+          "코어 스타일을 확장한 테마 패키지 두 개를 함께 import해도 코어 스타일이 항상 최상단에 오는지 검증한다",
+          "import 순서를 조합별로 바꿔 빌드하고 결과 style.css가 모두 동일한지 비교하는 스크립트를 작성한다"
+        ],
+        "domainId": "dom-baemin-02",
+        "coversItemIds": [
+          "visual-tokens",
+          "devex-tooling"
+        ],
+        "evidenceIds": [
+          "ev-5810faa416a6eb3d"
+        ]
+      },
+      {
+        "id": "sg-api",
+        "title": "도메인이 갈라진 프런트와 API 사이에서 쿠키 없이 로그인 유지하기",
+        "body": "같은 도메인에서 서비스하던 프런트와 API를 도메인으로 분리하면 브라우저의 SameSite 기본값 때문에 쿠키가 전송되지 않고, 루트 도메인에 쿠키를 심으면 더 구체적인 도메인의 쿠키가 우선하거나 헤더 크기 제한에 걸립니다. 노트북에서는 localhost와 127.0.0.1처럼 서로 다른 site로 취급되는 주소 둘로 프런트와 API를 띄워 이 문제를 그대로 겪을 수 있습니다. SameSite=None으로 우회하는 대신 쿠키를 걷어내고 비대칭 키로 암호화한 값으로 인증 데이터를 주고받게 바꿔, 어디까지 단순해지는지 확인해 보세요.",
+        "steps": [
+          "localhost와 127.0.0.1로 프런트와 API를 각각 띄우고 SameSite 미지정 쿠키가 요청에 실리지 않는 현상을 개발자 도구에서 확인한다",
+          "루트 도메인 쿠키와 서버 도메인 쿠키를 함께 설정해 어느 쪽이 전송되는지와 쿠키 헤더 크기가 커지는 문제를 실험한다",
+          "SameSite=None과 Secure로 우회했을 때의 CSRF 위험을 시나리오로 정리한다",
+          "쿠키 대신 공개키로 암호화한 인증 데이터를 요청 헤더로 보내고 서버가 개인키로 복호화하도록 구현한다",
+          "로그인 여부와 역할에 따라 접근 범위가 나뉘는 페이지 두세 개로 새 흐름이 기존 동작과 같은지 검증한다",
+          "인증 필요 API와 공개 API를 컨트롤러 단위로 분리해 인증 누락을 한눈에 확인할 수 있게 정리한다"
+        ],
+        "domainId": "dom-baemin-02",
+        "coversItemIds": [
+          "auth-access",
+          "api-client-layer"
+        ],
+        "evidenceIds": [
+          "ev-1fd94c6f399f4472"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-fetch",
+        "from": "브라우저 콘솔 로그와 fetch 요청을 수집해 화면에 목록으로 보여주는 간단한 로깅 기능을 만들어 봤다",
+        "to": "fetch 요청과 응답을 가로채 CDP 이벤트 형식으로 변환해 웹소켓 서버에 기록방 ID별로 저장하고, 독립 실행한 devtools_app.html이 그 기록을 재생하도록 만든다",
+        "body": "수집한 로그를 자체 UI로 보여주는 데서 한 걸음 나아가, 오픈소스 devtools-frontend의 UI를 그대로 재사용해 Network 패널에 당시 요청을 되살리는 방향입니다. Protocol Monitor로 Network.requestWillBeSent, Network.responseReceived, Network.getResponseBody 같은 Method와 Event가 오가는 순서를 먼저 관찰하면 어떤 메시지를 저장하고 어떤 요청에 응답해야 하는지 분명해집니다.",
+        "steps": [
+          "about:blank에서 Protocol Monitor를 켜고 fetch 한 번에 Network.requestWillBeSent와 Network.responseReceived 등이 오가는 순서를 기록한다",
+          "devtools-frontend를 빌드해 devtools_app.html을 wss 쿼리 파라미터로 웹소켓 서버에 연결해 실행한다",
+          "fetch 요청과 응답을 가로채 CDP 이벤트 형식으로 바꿔 웹소켓 서버로 전송하는 SDK를 작성한다",
+          "서버가 CDP 메시지를 기록방 ID별로 DB에 저장하고 접속하면 순서대로 재생하며 Network.getResponseBody 요청에 저장된 본문으로 응답하게 한다",
+          "이전 페이지의 기록을 이어 붙여 장바구니에서 주문 완료까지 여러 화면에 걸친 흐름을 한 기록방에서 볼 수 있게 한다"
+        ],
+        "domainId": "dom-baemin-02",
+        "fromItemIds": [
+          "incident-diagnosis",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-3fbb71e3eb3326d0"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "from": "로컬 개발 서버를 띄우고 같은 네트워크의 휴대폰 브라우저에서 접속해 화면을 확인해 봤다",
+        "to": "엣지 함수에서 요청의 프로파일 파라미터로 대상 여부를 판별해 302로 프록시에 보내고, 웹소켓으로 이어진 개발자 로컬 서버가 요청 ID로 응답을 되돌려주게 만든다",
+        "body": "휴대폰과 노트북이 같은 망에 있어야 하는 제약을 벗어나, 개발자 쪽이 프록시에 웹소켓 연결을 먼저 여는 역방향 터널로 바꾸는 방향입니다. 대상이 아닌 요청은 원래 목적지로 그대로 흘려보내야 다른 사용자에게 영향이 없고, 하나의 연결 위에서 여러 리소스 요청이 섞이므로 요청 ID로 짝을 맞춰야 합니다.",
+        "steps": [
+          "요청의 프로파일 파라미터를 읽어 대상이면 프록시로 302 redirect하고 아니면 요청을 그대로 통과시키는 엣지 함수 로직을 작성한다",
+          "로컬 클라이언트가 프록시에 먼저 웹소켓을 열고 유지하며 프록시가 프로파일과 연결된 터널을 라우팅 규칙으로 고르게 구현한다",
+          "요청마다 고유 ID를 붙여 하나의 웹소켓 위에서 HTML, JS, CSS 응답이 뒤섞이지 않고 원래 요청과 매칭되게 한다",
+          "터널이 끊기거나 규칙이 없을 때 원래 환경으로 되돌려 보내는 폴백을 구현한다",
+          "리다이렉트로 도메인이 바뀔 때 쿠키 범위와 동일 출처 정책이 어떻게 달라지는지 실험한다"
+        ],
+        "domainId": "dom-baemin-02",
+        "fromItemIds": [
+          "devex-tooling"
+        ],
+        "evidenceIds": [
+          "ev-bbc3a7096110b868"
+        ]
+      },
+      {
+        "id": "sg-spa-cdn",
+        "from": "SPA를 빌드해 정적 호스팅과 CDN에 올리고 배포까지 자동화해 봤다",
+        "to": "페이지마다 엔트리 index.html이 따로 있는 MPA를 엣지 함수로 경로별 index.html에 라우팅하고, 파일 해시 기반 캐시 정책과 배포 시 무효화를 적용해 로딩 시간을 전후로 측정한다",
+        "body": "SPA는 모든 경로를 index.html 하나로 돌리면 끝나지만, MPA는 요청 경로에 맞는 엔트리를 찾아야 하고 index.html의 캐시와 JS 파일 해시 정책도 프런트가 스스로 통제해야 합니다. 배포 자동화 이후 캐시 무효화 범위와 성능 지표까지 확인해 보는 방향입니다.",
+        "steps": [
+          "/dashboard 같은 경로 요청을 S3의 /dashboard/index.html로 매핑하는 엣지 라우팅 함수를 작성한다",
+          "번들 파일명에 contenthash를 넣고 index.html과 정적 리소스에 서로 다른 캐시 정책을 지정한다",
+          "빌드가 끝나면 업로드와 CDN 캐시 무효화가 이어지도록 배포 파이프라인을 구성한다",
+          "index.html을 백엔드가 서빙하던 방식과 정적 호스팅 방식의 로딩 시간과 Lighthouse Performance 점수를 각각 측정해 비교한다"
+        ],
+        "domainId": "dom-baemin-02",
+        "fromItemIds": [
+          "deploy-pipeline",
+          "render-performance"
+        ],
+        "evidenceIds": [
+          "ev-1fd94c6f399f4472"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-e2f31b92a471dc06",
+      "title": "AI가 분석한 리서치 결과, 어떻게 만들고 전달할까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/27381/"
+    },
+    {
+      "id": "ev-c9dc1cb1599a6a1a",
+      "title": "사람도 AI도 놓친 번역 누락, ESLint 플러그인을 만들어 해결하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/26388/"
+    },
+    {
+      "id": "ev-644c85d190688071",
+      "title": "웹과 네이티브, 조화로운 공존은 가능한가? 플로팅웹뷰 도입으로 찾은 희망",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/24165/"
+    },
+    {
+      "id": "ev-bbc3a7096110b868",
+      "title": "배포 없이 앱과 로컬 웹을 잇다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/26729/"
+    },
+    {
+      "id": "ev-1fd94c6f399f4472",
+      "title": "우리 팀엔 자바스크립트 상차만 하는 프런트엔드가 있었다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/24066/"
+    },
+    {
+      "id": "ev-3fbb71e3eb3326d0",
+      "title": "우아한 디버깅 툴 1부: 웹뷰/웹페이지 원격으로 디버깅하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/23343/"
+    },
+    {
+      "id": "ev-5810faa416a6eb3d",
+      "title": "Vite에서 CSS 우선순위를 지키는 법: 우아한공방의 문제 해결기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/23866/"
+    }
+  ]
+}

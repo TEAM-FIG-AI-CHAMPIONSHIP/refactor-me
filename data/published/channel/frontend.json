@@ -1,0 +1,239 @@
+{
+  "company": {
+    "slug": "channel",
+    "name": "채널코퍼레이션 / 채널톡"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-channel-01",
+      "label": "디자인 시스템 컴포넌트 구조화와 SDK 상태 관리",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-92a5ba02f1eb3609",
+        "ev-bb28d0e7e479be5b"
+      ]
+    },
+    {
+      "id": "dom-channel-03",
+      "label": "화상회의·에디터 클라이언트 렌더링 성능 최적화",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-d9b89cbae2217c68",
+        "ev-d36ef86b16167499",
+        "ev-831bcec5f9a6db12",
+        "ev-f42494a07ccbe533"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-prop",
+        "title": "prop 조합을 잘못 쓰면 타입 검사에서 막히는 목적별 리스트 컴포넌트 묶음",
+        "body": "채널톡이 ListItem 하나로 드롭다운·내비게이션·섹션 항목을 모두 그리다가, AI 에이전트가 접근성 속성을 빠뜨린 코드를 만들어내던 문제에서 출발합니다. children을 자유롭게 받는 만능 컴포넌트 대신 DropdownMenuItem·NavigationItem·SectionItem처럼 목적별로 나누고 공통 마크업만 BaseItem 한 곳에 모은 뒤, href와 onClick 중 무엇이 오느냐로 렌더링 태그와 role이 결정되는 union 타입을 설계합니다. 규칙을 문서나 프롬프트로 설명하는 대신 잘못된 조합이 아예 컴파일되지 않게 만드는 것이 이 프로젝트의 승부처이고, 두 버전에 같은 지시문을 주고 LLM이 만든 코드를 비교하면 그 차이가 숫자로 드러납니다.",
+        "steps": [
+          "만능 ListItem 하나로 드롭다운·내비게이션·섹션 항목을 모두 그리는 버전을 먼저 만들어 둔다",
+          "DropdownMenuItem·NavigationItem·SectionItem으로 컴포넌트를 목적별로 분리하고 공통 마크업만 BaseItem으로 뽑는다",
+          "href가 오면 a 태그로, onClick이 오면 button으로 렌더링되도록 props를 union 타입으로 정의한다",
+          "role·aria-selected·키보드 포커스 규칙을 BaseItem 안에 고정해 쓰는 쪽에서 빠뜨릴 수 없게 만든다",
+          "같은 화면 요구사항을 두 버전에 각각 주고 LLM이 만든 코드에서 잘못된 prop 조합과 접근성 누락 건수를 세어 표로 정리한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "component-split",
+          "visual-tokens",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-92a5ba02f1eb3609"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "초당 수백 건 소켓 이벤트가 쏟아져도 입력이 끊기지 않는 상담 대화 목록",
+        "body": "실시간 채팅 SaaS인 Desk에서 대화 목록이 커질수록 화면이 느려진 원인은, 이벤트 하나마다 배열 전체를 훑는 O(n²) 순회와 화면과 상관없는 소켓 이벤트까지 전부 상태 갱신으로 이어지던 구조였습니다. 가짜 이벤트 생성기로 초당 수백 건의 메시지·읽음·타이핑 이벤트를 쏟아붓는 환경을 노트북에서 만들고, 배열 순회를 Map 기반 조회로 바꾸고 이벤트를 dedup·filter·batch 단계로 걸러내는 파이프라인을 직접 설계합니다. 빨라졌다는 주장 대신 이벤트 폭주 시나리오를 고정해 두고 개선 전후 수치를 남기는 것이 이 결과물의 값어치를 만듭니다.",
+        "steps": [
+          "대화 1만 건과 초당 수백 건의 메시지·읽음·타이핑 이벤트를 만들어내는 가짜 소켓 서버를 띄운다",
+          "대화 목록 갱신에서 배열 전체를 순회하는 지점을 찾아 Map 기반 O(1) 조회로 바꾼다",
+          "같은 대화에 연달아 도착하는 이벤트를 dedup·filter·batch 단계로 묶어 상태 갱신 횟수를 줄인다",
+          "화면에 보이지 않는 대화에 대한 이벤트는 상태에 반영하지 않고 버리는 규칙을 넣는다",
+          "이벤트 폭주 시나리오를 고정해 두고 개선 전후의 입력 지연과 프레임 드랍을 표로 기록한다"
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [
+          "live-view",
+          "render-performance",
+          "shared-state"
+        ],
+        "evidenceIds": [
+          "ev-d36ef86b16167499"
+        ]
+      },
+      {
+        "id": "sg-cpu-gpu-cpu",
+        "title": "CPU 대신 GPU에서 도는 웹캠 이펙트 만들고 CPU 점유율 나란히 재기",
+        "body": "채널톡 화상회의의 배경 블러는 저사양 기기에서 CPU를 50~60%까지 잡아먹었는데, 원인은 세그멘테이션 마스크 픽셀을 CPU로 복사해 하나씩 순회한 데 있었습니다. getUserMedia로 받은 웹캠 영상에 MediaPipe 세그멘테이션을 붙이고, 같은 이펙트를 Canvas 2D 픽셀 순회 버전과 WebGL 프래그먼트 쉐이더 버전으로 각각 만들어 CPU 사용률과 프레임 처리 시간을 나란히 측정합니다. 배경 블러 대신 색 보정이나 가상 배경 합성을 골라도 되고, 어떤 단계를 GPU로 옮기고 어떤 단계를 Canvas 2D에 남길지 스스로 판단한 근거가 결과물의 내용이 됩니다.",
+        "steps": [
+          "getUserMedia로 받은 웹캠 영상에 MediaPipe 세그멘테이션 마스크를 붙여 사람과 배경을 분리한다",
+          "마스크 픽셀을 CPU에서 순회해 이펙트를 입히는 Canvas 2D 버전을 먼저 구현한다",
+          "같은 이펙트를 WebGL 프래그먼트 쉐이더로 옮겨 픽셀 연산을 GPU에서 병렬로 돌린다",
+          "마스크 텍스처를 CPU로 내려받지 않고 GPU 메모리에서 바로 읽도록 파이프라인을 고친다",
+          "두 버전을 같은 해상도와 프레임레이트로 돌리며 CPU 사용률과 프레임당 처리 시간을 측정해 비교한다"
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [
+          "render-performance",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-831bcec5f9a6db12"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion-2",
+        "from": "전역 상태 관리에서 비동기 요청과 소켓 연결을 처리해 봤다",
+        "to": "boot과 shutdown이 겹쳐 불릴 때 소켓 재연결이 무한히 실패하는 상황을 재현하고 RxJS 스트림으로 직렬화한다",
+        "body": "포트폴리오의 전역 상태 코드는 대개 요청이 겹쳐 들어오는 상황을 가정하지 않습니다. 채널톡 메신저 SDK는 boot → shutdown → boot이 연달아 호출될 때 네트워크 응답만 보고 액션을 완료로 처리하는 바람에, 뒤따르던 소켓 연결이 다음 액션에 밟혀 무한히 실패했습니다. 같은 구조를 임베드 위젯 형태로 재현한 뒤 mergeMap과 switchMap 중 무엇을 쓰느냐로 중첩 호출의 결과가 어떻게 갈리는지 직접 확인하고, 구독 해제 시점을 액션의 완료 시점으로 정의해 메모리 누수까지 함께 잡습니다.",
+        "steps": [
+          "호스트 페이지에서 boot과 shutdown을 아무 때나 호출할 수 있는 임베드 위젯 예제를 만든다",
+          "boot 직후 shutdown, 그 직후 다시 boot을 호출해 소켓 연결이 실패한 채로 남는 상황을 재현한다",
+          "네트워크 응답이 아니라 소켓 연결까지 끝난 시점을 액션 완료로 보도록 상태 전이를 다시 정의한다",
+          "이전 요청 대기·요청·소켓 연결을 하나의 RxJS 파이프로 묶고 mergeMap과 switchMap을 바꿔가며 결과 차이를 기록한다",
+          "위젯을 여러 번 띄웠다 닫으며 구독이 남아 메모리가 늘어나는지 DevTools 메모리 스냅샷으로 확인한다"
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [
+          "shared-state",
+          "live-view"
+        ],
+        "evidenceIds": [
+          "ev-bb28d0e7e479be5b"
+        ]
+      },
+      {
+        "id": "sg-react-memo-usememo",
+        "from": "React 앱에서 memo와 useMemo로 불필요한 리렌더링을 줄여 봤다",
+        "to": "긴 문서에서 타이핑하는 시나리오로 INP와 Long Task를 재는 벤치마크 페이지를 만들고, 점수가 오르면 남기고 떨어지면 되돌리는 루프로 최적화를 돌린다",
+        "body": "채널톡은 위지윅 에디터의 입력 지연을 고칠 때 사람이 일일이 손보는 대신, 변경을 적용하고 점수를 재서 오르면 keep 아니면 revert하는 Auto Research 루프를 50회 돌려 그중 5개만 머지했습니다. 이 방식의 진짜 난이도는 루프가 아니라 점수표에 있습니다. 기능 테스트를 성능 점수로 대신 쓰면 숫자는 오르는데 타이핑 체감은 그대로인 일이 벌어지므로, 큰 문서에서 실제로 타이핑하는 시나리오로 INP와 Long Task를 재는 전용 벤치마크 페이지를 먼저 세워야 합니다.",
+        "steps": [
+          "긴 문서를 띄우고 자동으로 타이핑을 흉내 내는 벤치마크 전용 페이지를 만든다",
+          "INP와 Long Task 발생 시간을 수집해 실행 한 번마다 점수로 남기는 스크립트를 붙인다",
+          "같은 시나리오를 여러 번 돌려 측정값이 얼마나 흔들리는지 오차 범위를 먼저 구한다",
+          "변경을 적용하고 점수가 오르면 남기고 떨어지면 되돌리는 실험 루프를 스크립트로 자동화한다",
+          "합격 기준을 느슨하게 그리고 엄격하게 바꿔가며 오차 범위 안의 변경이 머지되어 버리는지 관찰한다"
+        ],
+        "domainId": "dom-channel-03",
+        "fromItemIds": [
+          "render-performance",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-d9b89cbae2217c68",
+          "ev-d9b89cbae2217c68"
+        ]
+      },
+      {
+        "id": "sg-css-grid",
+        "from": "CSS Grid로 카드 목록을 화면 크기에 따라 재배치해 봤다",
+        "to": "참여자 수와 화면 공유 여부가 바뀔 때마다 가능한 그리드 조합을 전부 시뮬레이션해 총 면적이 가장 큰 배치를 고른다",
+        "body": "CSS의 자동 배치는 보기 좋게까지는 해주지만, 화상회의처럼 참여자 수와 디바이스 비율이 계속 변하고 화면 공유 타일만 크게 잡아야 하는 조건에서는 어떤 그리드가 더 나은지 스스로 계산해야 합니다. 채널톡은 그리드 조합을 완전 탐색하고 화면 공유를 별도 노드로 떼어낸 재귀적 FlexNode 트리로 이 문제를 풀었습니다. 참여자 7명에서 3x3과 2x4가 면적과 빈 공간에서 실제로 어떻게 갈리는지 숫자로 확인하는 것이 이 실습의 목표입니다.",
+        "steps": [
+          "참여자 수와 컨테이너 비율을 입력하면 가능한 행·열 조합을 모두 만들어내는 함수를 구현한다",
+          "각 조합마다 타일 한 개의 면적과 남는 빈 공간을 계산해 점수를 매긴다",
+          "화면 공유 타일을 별도 노드로 분리하고 나머지 참여자를 하위 노드로 두는 재귀 트리 구조로 레이아웃을 표현한다",
+          "횡 배치와 종 배치를 각각 시뮬레이션해 총 면적이 큰 쪽을 고르는 비교 로직을 넣는다",
+          "참여자 7명일 때 3x3과 2x4 중 어느 쪽이 선택되는지 단위 테스트로 고정한다",
+          "마지막 행에 남은 타일을 가운데로 모아 넓게 배치하는 마무리 처리를 더한다"
+        ],
+        "domainId": "dom-channel-03",
+        "fromItemIds": [
+          "component-split",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-f42494a07ccbe533"
+        ]
+      },
+      {
+        "id": "sg-react-devtools-profiler",
+        "from": "React DevTools Profiler로 어떤 컴포넌트가 다시 그려지는지 확인해 봤다",
+        "to": "Profiler에 잡히지 않는 상태 관리 미들웨어와 Worker postMessage 구간을 Chrome DevTools flame chart로 추적해 메인 스레드를 막는 함수를 짚어낸다",
+        "body": "React DevTools Profiler는 렌더 단계만 보여주기 때문에, Redux saga 같은 미들웨어에서 도는 계산이나 Worker와 주고받는 postMessage가 메인 스레드를 잡아먹을 때는 기록에 아무것도 남지 않습니다. 채널톡은 Desk의 렌더링 지연을 Chrome DevTools flame chart로 끝까지 따라가 원인 구간을 짚어냈습니다. 본인이 만든 앱에 일부러 무거운 미들웨어 계산과 Worker 왕복을 심어 두고, 두 도구가 각각 무엇을 보여주고 무엇을 놓치는지 직접 비교해 보면 프로파일링을 어디서 멈추면 안 되는지가 손에 잡힙니다.",
+        "steps": [
+          "직접 만든 앱에 상태 변경마다 무거운 계산을 도는 미들웨어와 Worker postMessage 왕복을 추가한다",
+          "React DevTools Profiler로 먼저 측정해 기록에 잡히지 않는 구간을 목록으로 적는다",
+          "Chrome DevTools Performance 탭에서 flame chart를 떠 메인 스레드를 막고 있는 함수 호출을 찾아낸다",
+          "performance.mark와 performance.measure를 코드에 심어 측정 구간이 flame chart에서 바로 읽히게 만든다",
+          "가장 오래 걸린 구간을 하나 골라 고친 뒤 flame chart를 다시 떠 길이가 줄었는지 확인한다"
+        ],
+        "domainId": "dom-channel-03",
+        "fromItemIds": [
+          "render-performance",
+          "shared-state"
+        ],
+        "evidenceIds": [
+          "ev-d36ef86b16167499"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-92a5ba02f1eb3609",
+      "title": "AI가 읽는 디자인 시스템: 추상화를 다시 설계한 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/25f43e18"
+    },
+    {
+      "id": "ev-bb28d0e7e479be5b",
+      "title": "RxJS로 우아하게 사이드 이펙트 통제하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/8b85a1b8"
+    },
+    {
+      "id": "ev-d9b89cbae2217c68",
+      "title": "느려터진 에디터 좀 고쳐줘를 AI에게 시켜봤다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/2d39f66f"
+    },
+    {
+      "id": "ev-d36ef86b16167499",
+      "title": "AI를 활용한 Web 성능개선 실전 사례",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/dc49411c"
+    },
+    {
+      "id": "ev-831bcec5f9a6db12",
+      "title": "WebGL 활용한 화상회의 배경 블러 처리 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/68510682"
+    },
+    {
+      "id": "ev-f42494a07ccbe533",
+      "title": "화상회의 참여자 화면 최적 배치 알고리즘 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c1b9c86c"
+    }
+  ]
+}

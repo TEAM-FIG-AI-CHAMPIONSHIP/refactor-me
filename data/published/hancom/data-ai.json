@@ -1,0 +1,282 @@
+{
+  "company": {
+    "slug": "hancom",
+    "name": "한컴"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-hancom-01",
+      "label": "에이전틱 AI 시스템 아키텍처 설계",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-3e75a1688318a73b",
+        "ev-98555bc43cdad273",
+        "ev-45c640f712f9832f",
+        "ev-032f7c128173bed8",
+        "ev-4e3bc98c48f41740"
+      ]
+    },
+    {
+      "id": "dom-hancom-02",
+      "label": "AI 학습용 문서 데이터 추출 전략",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-e123ef9a40aa0513"
+      ]
+    },
+    {
+      "id": "dom-hancom-03",
+      "label": "생성형 AI 기반 업무 자동화",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-c681b3402aa80e75",
+        "ev-655f591fd59c0607"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-api-planner-caller-generator",
+        "title": "공공 API를 부르는 에이전트를 Planner·Caller·Generator 셋으로 쪼개 토큰 사용량 비교하기",
+        "body": "한컴은 대형 LLM 에이전트가 매 단계 다시 계획하느라 토큰과 지연을 낭비한다고 보고, SLM에 계획·호출·생성 역할을 나눠 맡겼습니다. 같은 실험은 공개 API 몇 개와 평가용 질의 세트만 있으면 노트북에서도 재현됩니다. 구조를 바꿨을 때 토큰과 성공률이 어떻게 움직이는지 숫자로 남기는 것이 결과물의 중심입니다.",
+        "steps": [
+          "기상·교통 같은 공개 API 5개 이상을 함수 스키마로 정의해 에이전트가 고를 수 있게 만든다",
+          "계획 수립만 담당하는 Planner, 함수 인자만 채우는 Caller, 최종 답변만 쓰는 Generator로 모델 호출을 분리한다",
+          "매 단계 재계획하는 ReAct 방식 에이전트를 비교군으로 하나 더 구현한다",
+          "질의 하나를 처리할 때 소비한 입력·출력 토큰 수를 단계별로 기록하는 계측 코드를 붙인다",
+          "도구 하나로 끝나는 질의와 도구를 연달아 써야 하는 질의를 각각 50개씩 만들어 성공률 표를 만든다"
+        ],
+        "domainId": "dom-hancom-01",
+        "coversItemIds": [
+          "tool-calling",
+          "agent-loop",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-032f7c128173bed8"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "생성한 답을 다른 컨텍스트에서 다시 검사해 통과·반려를 가르는 이중 검토 루프",
+        "body": "한컴은 같은 모델이라도 결과가 갈리는 원인을 하네스 설계에서 찾으면서, 생성 컨텍스트와 검토 컨텍스트를 떼어 놓고 LLM-as-judge에 테스트·스키마 검증 같은 결정론적 검사를 함께 걸었습니다. 빈 저장소에서 시작할 수 있는 주제이고, 판정이 엇갈린 사례를 모아두면 심사자가 무엇을 놓치는지가 드러납니다.",
+        "steps": [
+          "생성 단계와 검토 단계가 서로의 대화 기록을 보지 못하도록 컨텍스트를 분리한 실행기를 만든다",
+          "모델이 내놓은 JSON을 스키마로 검증하고 실패하면 재시도하게 하는 결정론적 검사기를 붙인다",
+          "생성 결과를 채점하는 LLM-as-judge 프롬프트를 작성하고 판정 근거를 함께 남기게 한다",
+          "스키마 검사와 judge 판정이 엇갈린 사례만 따로 모아 원인별로 분류한 표를 만든다",
+          "일부러 규격을 어긴 입력 20건을 만들어 검토 루프가 이를 잡아내는 비율을 측정한다"
+        ],
+        "domainId": "dom-hancom-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-3e75a1688318a73b"
+        ]
+      },
+      {
+        "id": "sg-hwpx-pdf",
+        "title": "HWPX에서 바로 뽑은 표와 PDF 거쳐 뽑은 표를 맞대보는 한글 문서 추출기",
+        "body": "한컴은 HWP/HWPX를 AI 학습 데이터로 쓰려면 구조 정보를 의미 단위로 살려 꺼내는 Open Data Loader가 필요하다고 봤습니다. HWPX는 공개 포맷이라 샘플 문서 몇 개만 있으면 section.xml을 직접 열어볼 수 있습니다. 병합 셀처럼 PDF를 거치면 사라지는 정보가 무엇인지 목록으로 남기는 것이 이 프로젝트의 값입니다.",
+        "steps": [
+          "HWPX 압축을 풀어 section.xml의 태그를 읽고 문단·표·제목으로 분류하는 파서를 만든다",
+          "pyhwp·hwplib 같은 기존 라이브러리로 같은 문서를 처리해 추출 결과의 차이를 목록으로 적는다",
+          "문서를 PDF로 변환한 뒤 텍스트를 뽑는 경로를 따로 구현해 처리 시간을 측정한다",
+          "병합 셀이 있는 표와 다단 편집 문서를 포함한 샘플 20건으로 구조 보존 여부를 판정하는 검사 스크립트를 만든다",
+          "추출 결과를 문단 단위 JSON으로 저장하고 제목 계층을 메타데이터로 붙인다"
+        ],
+        "domainId": "dom-hancom-02",
+        "coversItemIds": [
+          "ingest-load",
+          "feature-transform",
+          "data-validation"
+        ],
+        "evidenceIds": [
+          "ev-e123ef9a40aa0513"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "요구사항 문서를 넣으면 경계값·예외 시나리오 테스트 케이스 표를 뽑는 생성기",
+        "body": "한컴은 QA 테스트 케이스 작성이 반복 업무라는 점에서 출발해 요구사항·출력 형식·제약을 구조화한 프롬프트로 초안을 만들고, 고위험 시나리오는 사람이 검증하게 했습니다. 오픈소스 프로젝트의 이슈 문서만 있어도 시작할 수 있습니다. 모델이 반복해서 빠뜨리는 예외 유형을 기록해 두면 프롬프트를 어디서 고쳐야 하는지가 보입니다.",
+        "steps": [
+          "요구사항 문장, 출력 열 이름, 금지 조건을 각각 자리로 나눈 프롬프트 템플릿을 작성한다",
+          "생성된 케이스를 사전조건·입력·기대결과 열을 가진 CSV로 고정 출력하게 하고 형식 위반 시 다시 생성시킨다",
+          "이미 테스트 코드가 있는 오픈소스 기능 하나를 골라 자동 생성분과 기존 테스트의 커버 범위를 비교한 목록을 만든다",
+          "사람이 직접 채워 넣은 고위험·예외 시나리오를 따로 표시해 유형별로 집계한다"
+        ],
+        "domainId": "dom-hancom-03",
+        "coversItemIds": [
+          "context-assembly",
+          "llm-in-service",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-c681b3402aa80e75"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-openai-api",
+        "from": "OpenAI API에 문장을 넣어 맞춤법을 고쳐주는 데모를 만들어 봤다면",
+        "to": "규칙 기반 교정을 앞단에 두고 KoBART(Soyoung97/gec_kr)로 나머지를 고친 뒤 글자 수 변화로 과교정을 걸러내는 하이브리드 파이프라인으로 다시 짜기",
+        "body": "범용 LLM만 쓰면 같은 문장을 넣어도 교정 결과가 달라지고 멀쩡한 표현까지 바꿉니다. 한컴은 유효성 검사·규칙 교정·모델 교정·검증 필터로 단계를 끊어 이 문제를 줄였습니다. 단계마다 몇 건이 걸러졌는지 세어 보면 규칙과 모델이 각각 어디까지 감당하는지 알 수 있습니다.",
+        "steps": [
+          "띄어쓰기·조사처럼 규칙으로 확정할 수 있는 교정 항목을 사전과 정규식으로 먼저 처리한다",
+          "KoBART 기반 gec_kr 모델을 불러와 규칙 단계를 통과한 문장만 교정하도록 연결한다",
+          "교정 전후 글자 수 변화가 기준을 넘으면 원문을 그대로 돌려주는 검증 필터를 구현한다",
+          "같은 문장 100개를 열 번씩 넣어 결과가 매번 같은지 세는 일관성 측정 스크립트를 만든다",
+          "과교정으로 판정된 사례를 모아 규칙 단계로 옮길 항목과 모델에 남길 항목으로 나눈다"
+        ],
+        "domainId": "dom-hancom-01",
+        "fromItemIds": [
+          "llm-in-service",
+          "predict-serve"
+        ],
+        "evidenceIds": [
+          "ev-45c640f712f9832f"
+        ]
+      },
+      {
+        "id": "sg-api-llm",
+        "from": "API 키 하나로 클라우드 LLM을 호출하는 에이전트를 만들어 봤다면",
+        "to": "가벼운 요청은 로컬 SLM이 처리하고 어려운 요청만 클라우드 LLM에 넘기는 위임 구조로 나누고, 파일 삭제 같은 실행 권한 앞에 승인 단계를 두기",
+        "body": "한컴은 온디바이스 에이전트 OpenClaw가 로컬·클라우드·하이브리드로 처리를 나누는 방식과, 외부 스킬 생태계에서 실행 권한이 넓어질 때 생기는 위협을 함께 정리했습니다. 로컬에 띄운 SLM과 클라우드 API를 한 흐름에 두면 노트북에서도 위임 구조가 재현됩니다. 어떤 요청을 로컬에 남길지 정하는 기준이 실습의 진짜 결과물입니다.",
+        "steps": [
+          "로컬에 띄운 SLM과 클라우드 LLM을 같은 인터페이스로 호출하도록 어댑터를 만든다",
+          "입력 길이와 도구 사용 여부를 기준으로 로컬 처리와 클라우드 위임을 가르는 라우팅 규칙을 코드로 옮긴다",
+          "요청 종류별 응답 시간과 외부로 전송된 데이터량을 기록해 위임 비율을 조절한다",
+          "파일 삭제·쓰기처럼 되돌릴 수 없는 도구는 실행 전 사용자 승인을 받도록 실행기를 고친다",
+          "외부에서 받은 스킬 정의가 요청할 수 있는 권한을 화이트리스트로 제한한다"
+        ],
+        "domainId": "dom-hancom-01",
+        "fromItemIds": [
+          "agent-loop",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-98555bc43cdad273"
+        ]
+      },
+      {
+        "id": "sg-llm",
+        "from": "하나의 LLM에 모든 요청을 보내는 챗봇을 만들어 봤다면",
+        "to": "이미지 질의는 VLM, 짧은 분류는 SLM, 긴 추론은 대형 LLM으로 작업 특성에 따라 갈라 보내는 오케스트레이션 계층 만들기",
+        "body": "한컴은 단일 거대 LLM의 비용·지연·환각·보안 한계를 두고 모델을 작업 특성별로 조합하는 Composable AI 아키텍처를 분석했습니다. 요청 유형을 몇 갈래로 나누고 각각 어떤 모델이 더 싸고 빠른지 직접 재 보면 조합을 고른 근거가 생깁니다.",
+        "steps": [
+          "들어온 요청을 이미지 이해·짧은 분류·긴 추론 같은 작업 유형으로 판별하는 라우터를 구현한다",
+          "작업 유형마다 호출할 모델을 바꿔 끼울 수 있도록 모델 호출부를 공통 인터페이스 뒤로 감춘다",
+          "같은 요청 집합을 대형 모델 하나로만 처리한 경우와 비교해 응답 시간과 호출 비용을 표로 정리한다",
+          "유형을 잘못 고른 요청을 모아 분류 기준을 다시 손본다"
+        ],
+        "domainId": "dom-hancom-01",
+        "fromItemIds": [
+          "llm-in-service",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-4e3bc98c48f41740"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "스크립트나 자동화 도구로 문의 데이터를 옮기는 워크플로를 만들어 봤다면",
+        "to": "정형 조회는 REST API 노드로 곧장 처리하고 비정형 문의만 기존 API를 tool로 감싼 AI Agent 노드로 넘기는 분기 구조 짜기",
+        "body": "한컴은 REST API의 고정 구조와 LLM의 한계를 함께 보완하려고, 정형 작업은 API로 처리하고 복잡한 작업은 MCP Wrapping Layer로 감싼 도구와 AI Agent에 맡기는 하이브리드 구조를 제안했습니다. n8n은 로컬 컨테이너로 띄울 수 있어 가짜 문의 데이터만 있으면 재현됩니다. 두 경로의 처리 시간과 토큰 비용을 같이 기록해야 분기 기준을 말할 수 있습니다.",
+        "steps": [
+          "고객 문의 처리 워크플로를 n8n에 구성하고 조회·수정처럼 형식이 고정된 작업을 REST API 노드로 처리한다",
+          "기존 API를 tool과 resource 형태로 감싸는 MCP 계층을 만들어 AI Agent 노드에 연결한다",
+          "들어온 요청이 정형인지 비정형인지 판별해 두 경로로 나누는 분기 노드를 넣는다",
+          "경로별 처리 시간과 LLM 토큰 사용량을 실행 로그에 남겨 비교표로 정리한다",
+          "AI Agent 경로가 실패했을 때 사람 확인 큐로 보내는 대체 흐름을 추가한다"
+        ],
+        "domainId": "dom-hancom-03",
+        "fromItemIds": [
+          "third-party-api",
+          "pipeline-flow"
+        ],
+        "evidenceIds": [
+          "ev-655f591fd59c0607"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-3e75a1688318a73b",
+      "title": "같은 LLM인데 왜 결과가 다를까? 답은 하네스에 있다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/harness-engineering/"
+    },
+    {
+      "id": "ev-98555bc43cdad273",
+      "title": "OpenClaw와 MoltBook로 살펴보는 2026년 에이전틱 AI 기술 동향",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/openclaw-moltbook-2026-agentic-ai-trends/"
+    },
+    {
+      "id": "ev-45c640f712f9832f",
+      "title": "나만의 맞춤법 검사기 만들기: 개발 과정과 노하우 공유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/custom-spell-checker-development-process-and-best-practices/"
+    },
+    {
+      "id": "ev-032f7c128173bed8",
+      "title": "SLM 기반 Agentic AI: Planner–Caller–Generator 구조 설계와 성능 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/slm-agentic-ai-planner-caller-generator/"
+    },
+    {
+      "id": "ev-4e3bc98c48f41740",
+      "title": "Post-LLM 시대: 조합형 AI 생태계에 대한 아키텍처 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/post-llm/"
+    },
+    {
+      "id": "ev-e123ef9a40aa0513",
+      "title": "AX 시대를 위한 한글 문서: 오픈소스 생태계 현황 분석과 활성화 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/ax-era-open-source-ecosystem-strategy-hwp/"
+    },
+    {
+      "id": "ev-c681b3402aa80e75",
+      "title": "생성형 AI와 테스트 케이스 자동 생성: 반복 업무 자동화로 품질 혁신",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/generative-ai-test-case-automation/"
+    },
+    {
+      "id": "ev-655f591fd59c0607",
+      "title": "워크플로 자동화 도구(n8n)의 서비스 자동화 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.hancom.com/workflow-n8n-service/"
+    }
+  ]
+}

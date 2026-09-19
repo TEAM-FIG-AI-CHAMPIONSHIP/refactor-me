@@ -1,0 +1,458 @@
+{
+  "company": {
+    "slug": "naver",
+    "name": "네이버"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-naver-01",
+      "label": "로그 자동화와 AI 콘텐츠 보호 연구",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-e7e8fbdc61a4c351",
+        "ev-c961c5529d3c348d",
+        "ev-7af78d03b40210c4",
+        "ev-40441941d5aea15c"
+      ]
+    },
+    {
+      "id": "dom-naver-02",
+      "label": "AI 에이전트 자동화와 GPU·LLM 서빙 인프라",
+      "counts": {
+        "blog": 14
+      },
+      "evidenceIds": [
+        "ev-ba2630374af70b64",
+        "ev-656380f79e5f57c1",
+        "ev-d29247449890e158",
+        "ev-7f67977ea0da7a12",
+        "ev-d7ec3a40fe1a5f93",
+        "ev-037151ef501fe071",
+        "ev-1fcd6d6bac70356c",
+        "ev-8f18abb60dc88041",
+        "ev-a12bafdb9bb97a55",
+        "ev-f2591e1e77a7a2e1",
+        "ev-5c3bccda349c5fde",
+        "ev-1d4fd3b6f78ab213",
+        "ev-42e28aa06ee7b27c",
+        "ev-aca18fd9fae6433d"
+      ]
+    },
+    {
+      "id": "dom-naver-03",
+      "label": "워크플로 스케줄러의 멀티프로세싱 성능 분석",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-57837176f27ed4e7"
+      ]
+    },
+    {
+      "id": "dom-naver-04",
+      "label": "데이터 파이프라인과 LLM 활용 사례",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-35bbd26c591463a2",
+        "ev-eaa27ba5c7b19f6c",
+        "ev-c741ed9c5f22ffdc"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "우선순위별 실시간 보장 비율로 로그를 걸러 내는 트래픽 셰이퍼",
+        "body": "하루 수백억 건 로그가 몰릴 때 중요한 로그와 덜 중요한 로그가 똑같이 밀리는 문제에서 출발합니다. 가짜 로그 발생기로 초당 수천 건을 만들고, Kafka 컨슈머 랙이 임계치를 넘으면 우선순위 3 로그는 실시간 보장 비율만큼만 흘리고 나머지는 후처리 토픽에 쌓아 두는 셰이퍼를 직접 짭니다. 평시와 지연 상황에서 우선순위별 처리량이 어떻게 갈리는지 그래프로 보여 주는 것이 결과물입니다.",
+        "steps": [
+          "초당 1,000건 안팎의 가짜 로그를 우선순위 1·2·3 라벨로 발생시키는 생성기를 만든다",
+          "컨슈머 랙이 임계치를 넘으면 mayday 모드로 전환하는 판정 로직을 작성한다",
+          "우선순위별 최대 처리 속도와 실시간 보장 비율을 설정 파일로 받아 처리량을 제한한다",
+          "제한을 넘은 로그를 후처리용 별도 토픽에 쌓았다가 랙이 풀리면 다시 흘려보낸다",
+          "랙을 인위적으로 만든 뒤 우선순위별 처리 속도 변화를 시계열 그래프로 비교한다"
+        ],
+        "domainId": "dom-naver-01",
+        "coversItemIds": [
+          "pipeline-flow",
+          "rule-engine",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-e7e8fbdc61a4c351"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "영역별 보호 강도를 달리해 웹툰 이미지에 학습 방지 왜곡 넣기",
+        "body": "생성형 AI의 무단 파인튜닝을 막으려 이미지에 보호 왜곡을 넣되, 평탄한 만화 그림에서는 왜곡이 눈에 잘 띄는 문제를 다룹니다. 밝기·대비·표준편차·엔트로피 같은 지표로 사람 눈에 덜 민감한 영역을 계산해 그곳에 강한 왜곡을 몰아 주는 방식을 공개 이미지 몇십 장으로 실험합니다. 비가시성과 보호 효과의 균형을 수치로 확인하는 것이 목표입니다.",
+        "steps": [
+          "공개 라이선스 만화풍 이미지 수십 장을 모아 원본 세트를 준비한다",
+          "밝기 적응·대비 마스킹·표준편차·엔트로피로 픽셀별 인지 민감도 맵을 계산한다",
+          "이미지 전체에 같은 강도로 적대적 왜곡을 넣은 기준 결과를 만든다",
+          "민감도 맵에 따라 영역별로 왜곡 강도를 다르게 준 결과를 만들고 기준과 비교한다",
+          "PSNR과 LPIPS 거리로 눈에 띄는 정도를 재고 보호 효과는 소형 생성 모델 파인튜닝 결과로 확인한다"
+        ],
+        "domainId": "dom-naver-01",
+        "coversItemIds": [
+          "feature-transform",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-c961c5529d3c348d"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "title": "스펙 문서가 바뀌면 프롬프트 결함을 찾아 고치는 폐쇄 루프",
+        "body": "입력 스펙이 자주 바뀌는 답변 생성 모델에서 사람이 프롬프트를 매번 손보는 비용을 줄이는 문제입니다. 스펙 파일을 바꾸면 결함 탐지, 프롬프트 재작성, 회귀 데이터셋 검증이 자동으로 돌아 개선 여부를 판정하도록 만듭니다. 스펙 한 줄 수정이 프롬프트와 테스트 데이터에 어떻게 반영됐는지 실험별로 남깁니다.",
+        "steps": [
+          "답변 규칙을 담은 스펙 파일과 그 스펙으로 채점할 검증 질문 30개를 만든다",
+          "스펙을 바꾸면 기존 프롬프트 응답 중 스펙 위반 항목을 찾아내는 결함 탐지 단계를 작성한다",
+          "결함 목록을 입력으로 프롬프트를 다시 쓰게 하고 이전 버전과 통과율을 비교한다",
+          "통과율이 떨어지면 새 프롬프트를 버리고 이전 버전으로 되돌리는 판정 규칙을 넣는다",
+          "실험마다 스펙 변경, 프롬프트 버전, 통과율을 기록해 표로 남긴다"
+        ],
+        "domainId": "dom-naver-02",
+        "coversItemIds": [
+          "context-assembly",
+          "output-guard",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-037151ef501fe071"
+        ]
+      },
+      {
+        "id": "sg-45",
+        "title": "규칙 45개를 통째로 넣을 때와 골라 읽을 때의 호출당 토큰 비교",
+        "body": "코딩 에이전트에게 도메인 규칙을 도구 호출마다 전부 주입하면 호출당 6,900토큰이 들고 엉뚱한 규칙을 참조하는 문제가 생겼습니다. 같은 규칙 묶음을 매번 전부 주입하는 방식과, 색인 파일만 두고 필요한 규칙 파일만 읽게 하는 방식을 각각 구현해 같은 과제를 시키고 토큰과 오참조 횟수를 비교합니다.",
+        "steps": [
+          "모델 유형별 접두사가 붙은 규칙 파일 20개 이상을 각각 Problem, Wrong, Correct 형식으로 작성한다",
+          "모든 규칙을 매 호출에 붙여 넣는 방식의 에이전트 루프를 만들고 호출당 토큰을 기록한다",
+          "규칙 색인 파일만 먼저 보여 주고 필요한 규칙 파일을 스스로 읽게 하는 방식의 루프를 만든다",
+          "같은 과제 10개를 두 방식으로 돌려 호출당 토큰과 결과 정답률을 표로 비교한다",
+          "작업과 무관한 규칙을 참조한 횟수를 세어 두 방식의 오참조 빈도를 비교한다"
+        ],
+        "domainId": "dom-naver-02",
+        "coversItemIds": [
+          "agent-loop",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-ba2630374af70b64"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "title": "거래 이력만 저장하고 지분율을 계산해 저장된 현재값과 대조하기",
+        "body": "엑셀에 현재 지분율만 적어 두면 왜 그 숫자인지 설명할 수 없다는 문제에서 출발합니다. 신규 투자, 유상증자, 구주 양수도, 감자를 시간순 거래로만 저장하고 보유 주식 수와 지분율을 계산하며, 따로 저장한 현재값과 어긋나면 확인 항목으로 띄웁니다. 규칙 위반과 사람이 봐야 할 차이를 구분해 보고하는 것까지 만듭니다.",
+        "steps": [
+          "신규 투자, 유상증자, 구주 양수도, 감자, 청산을 담는 거래 이력 테이블을 설계한다",
+          "거래를 시간순으로 재생해 발행 주식 수, 보유 주식 수, 지분율을 계산하는 함수를 만든다",
+          "지분율 합계 오류와 청산 이후 신규 거래를 확정 오류로 잡는 규칙을 작성한다",
+          "계산 결과와 별도 저장된 현재값이 다른 법인을 확인 목록으로 출력한다",
+          "가짜 거래 데이터 수백 건에 오류를 일부러 심어 검출되는지 테스트한다"
+        ],
+        "domainId": "dom-naver-04",
+        "coversItemIds": [
+          "analytics-model",
+          "data-validation",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-35bbd26c591463a2"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-kafka",
+        "from": "Kafka 토픽을 컨슈머 하나로 소비해 처리하는 로그 파이프라인을 만들어 봤다",
+        "to": "컨슈머를 여러 그룹으로 나눠 하나씩 재시작하고, 파티션별 랙과 중복 처리율을 측정해 무중단에 가까운 배포가 되는지 확인한다",
+        "body": "단일 소비 구조는 배포 때마다 전체 파티션이 멈춥니다. 소비 주체를 나누고 파티션 할당 전략을 바꿔 가며 재시작하면 지연이 일부 파티션에만 생기는지 수치로 볼 수 있습니다.",
+        "steps": [
+          "같은 토픽을 컨슈머 그룹 여러 개로 나눠 소비하도록 구성한다",
+          "그룹을 하나씩 내렸다 올리며 파티션별 컨슈머 랙 변화를 기록한다",
+          "range와 sticky 할당 전략을 바꿔 컨슈머를 강제 종료했을 때 중복 처리 비율을 비교한다",
+          "단일 컨슈머 구성과 나눈 구성의 재시작 중 최대 지연을 표로 정리한다"
+        ],
+        "domainId": "dom-naver-01",
+        "fromItemIds": [
+          "pipeline-flow"
+        ],
+        "evidenceIds": [
+          "ev-e7e8fbdc61a4c351"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "from": "이미지 분류 모델을 학습시키고 정확도로 평가해 봤다",
+        "to": "삽입기, 공격 레이어, 추출기로 나뉜 워터마킹 모델을 학습시켜 JPEG 압축과 회전을 가한 뒤에도 워터마크가 복원되는지 오류율과 PSNR로 확인한다",
+        "body": "워터마킹은 비가시성, 강인성, 삽입량이 서로 상충해 한 지표만 올리면 다른 지표가 무너집니다. 공격을 미분 가능한 레이어로 넣어 end-to-end로 학습하고 세 지표를 함께 봅니다.",
+        "steps": [
+          "작은 이미지 데이터셋으로 워터마크 비트열을 넣는 삽입기와 꺼내는 추출기를 만든다",
+          "JPEG 압축, 블러, 노이즈, 크기 조정, 회전을 미분 가능한 공격 레이어로 구현해 두 모듈 사이에 넣는다",
+          "이미지 재구성 손실과 패턴 재구성 손실을 함께 두고 학습해 가중치 비율에 따른 결과를 비교한다",
+          "공격 강도별 추출 오류율과 원본 대비 PSNR을 표로 기록한다"
+        ],
+        "domainId": "dom-naver-01",
+        "fromItemIds": [
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-c961c5529d3c348d"
+        ]
+      },
+      {
+        "id": "sg-llm-api",
+        "from": "LLM에게 API 문서를 주고 테스트 코드를 한 번에 생성시켜 봤다",
+        "to": "요약, 의존성 정리, 시나리오 작성, 코드 작성, 검증의 다섯 단계로 나누고 단계마다 작업·비평·수정 에이전트를 두어 의존 API를 먼저 호출하는 E2E 테스트를 만든다",
+        "body": "검색 엔진처럼 API끼리 의존이 강하면 검색 테스트 전에 문서 입력 호출이 필요합니다. 한 번에 생성할 때와 단계를 나눌 때 테스트가 실행되는 비율이 어떻게 다른지 봅니다.",
+        "steps": [
+          "문서 입력, 검색, 삭제 API를 가진 작은 REST 서버와 API 문서를 준비한다",
+          "API 문서를 표준 JSON 요약 문서로 바꾸는 단계를 만든다",
+          "요약을 바탕으로 선행 호출 API와 사이드 이펙트 원복 절차를 담은 의존성 문서를 작성한다",
+          "작업·비평·수정 에이전트를 분리해 시나리오를 만들고 하나의 에이전트로 처리했을 때와 실행 성공률을 비교한다"
+        ],
+        "domainId": "dom-naver-02",
+        "fromItemIds": [
+          "llm-in-service",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-aca18fd9fae6433d"
+        ]
+      },
+      {
+        "id": "sg-suggestion-6",
+        "from": "하이퍼파라미터를 바꿔 가며 실험 결과를 기록해 봤다",
+        "to": "에이전트가 코드를 수정하고 빌드해 시뮬레이터로 실험한 뒤 QoE 점수로 채택 여부를 판정하는 루프를 돌리고, 회귀 검사로 개선 여부를 걸러 낸다",
+        "body": "사람이 직접 튜닝하면 시간이 많이 드는 스트리밍 ABR 로직을 대상으로, 수정·빌드·실험·판정을 자동 반복합니다. 통계적으로 의미 있는 개선만 남기는 회귀 검사가 핵심입니다.",
+        "steps": [
+          "오픈소스 플레이어의 ABR 로직과 네트워크 트레이스 기반 시뮬레이션 환경을 준비한다",
+          "재생 끊김과 화질 변화를 합친 QoE 점수 계산식을 정의한다",
+          "코드 수정, 빌드, 실험, 채택 또는 폐기 판정을 한 바퀴로 묶은 루프를 만든다",
+          "여러 시나리오에서 이전 결과보다 나빠지면 자동 폐기하는 회귀 검사를 넣는다",
+          "반복 횟수별 QoE 개선 폭을 그래프로 정리한다"
+        ],
+        "domainId": "dom-naver-02",
+        "fromItemIds": [
+          "experiment-compare",
+          "agent-loop"
+        ],
+        "evidenceIds": [
+          "ev-5c3bccda349c5fde"
+        ]
+      },
+      {
+        "id": "sg-multiprocessing",
+        "from": "multiprocessing으로 작업을 병렬 실행하는 스크립트를 만들어 봤다",
+        "to": "같은 작업을 fork와 spawn 방식으로 각각 띄워 프로세스 생성 시간과 메모리 사용량을 실측해 Copy-on-Write 특성 차이를 확인한다",
+        "body": "워크플로 스케줄러는 task마다 병렬성과 격리성이 필요해 프로세스 생성 방식이 성능과 안정성에 직결됩니다. 큰 객체를 미리 올려 둔 부모 프로세스에서 자식 수를 늘리며 두 방식을 비교합니다.",
+        "steps": [
+          "큰 딕셔너리를 메모리에 올린 부모 프로세스에서 자식 프로세스를 10개, 50개, 100개로 늘려 띄운다",
+          "fork와 spawn 각각의 프로세스 생성 시간을 측정한다",
+          "자식이 데이터를 수정할 때와 읽기만 할 때의 총 메모리 사용량을 비교한다",
+          "fork 방식에서 스레드가 있는 부모가 자식을 만들 때 멈추는 현상이 재현되는지 확인한다"
+        ],
+        "domainId": "dom-naver-03",
+        "fromItemIds": [
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-57837176f27ed4e7"
+        ]
+      },
+      {
+        "id": "sg-airflow-dag",
+        "from": "Airflow DAG로 일별 적재 작업을 스케줄해 봤다",
+        "to": "dbt 모델 간 의존을 계보로 잡아 필요한 하위 모델만 되돌려 실행하고, 파티션 누락을 찾는 점검 단계로 과거 데이터 재적재 범위를 좁힌다",
+        "body": "과거 데이터 재적재와 파이프라인 복구가 잦으면 운영 비용이 커집니다. 모델 의존 관계를 명시하면 특정 날짜의 오류가 어느 하위 모델까지 퍼지는지 계산할 수 있습니다.",
+        "steps": [
+          "원천 테이블에서 파생되는 dbt 모델 세 단계를 만들고 의존 관계를 선언한다",
+          "특정 날짜 원천 데이터를 일부러 누락시킨 뒤 영향받는 하위 모델만 골라 재실행한다",
+          "파티션별 행 수를 비교해 누락된 날짜를 찾아내는 점검 쿼리를 작성한다",
+          "전체 재적재와 계보 기반 부분 재적재의 소요 시간을 비교한다"
+        ],
+        "domainId": "dom-naver-04",
+        "fromItemIds": [
+          "pipeline-flow",
+          "incremental-load"
+        ],
+        "evidenceIds": [
+          "ev-c741ed9c5f22ffdc"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-e7e8fbdc61a4c351",
+      "title": "비용, 성능, 안정성을 목표로 한 지능형 로그 파이프라인 도입",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/0004394"
+    },
+    {
+      "id": "ev-c961c5529d3c348d",
+      "title": "웹툰 창작 생태계 보호를 위한 연구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4571155"
+    },
+    {
+      "id": "ev-7af78d03b40210c4",
+      "title": "경험이 쌓일수록 똑똑해지는 네이버 통합검색 LLM Devops Agent",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4199466"
+    },
+    {
+      "id": "ev-40441941d5aea15c",
+      "title": "AI와 함께하는 프로젝트 자동화 : 더 빠르고, 더 스마트하게",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3691494"
+    },
+    {
+      "id": "ev-ba2630374af70b64",
+      "title": "우리 팀만의 vLLM 플러그인 만들기 2편 - 모델 변환부터 배포까지 AI-native로 자동화하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/7337586"
+    },
+    {
+      "id": "ev-656380f79e5f57c1",
+      "title": "AI 에이전트 회사 차리기: 설립부터 어디서든 동기화까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3897377"
+    },
+    {
+      "id": "ev-d29247449890e158",
+      "title": "Kelos - 쿠버네티스 네이티브 자율 코딩 에이전트 프레임워크",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3015479"
+    },
+    {
+      "id": "ev-7f67977ea0da7a12",
+      "title": "SNOW의 Automatic Sharding 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4394359"
+    },
+    {
+      "id": "ev-d7ec3a40fe1a5f93",
+      "title": "사람과 AI Agent를 위한 통합 Context Provider 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/7056385"
+    },
+    {
+      "id": "ev-037151ef501fe071",
+      "title": "스펙만 바꾸면 프롬프트가 따라옵니다 - 답변 생성 모델 자동화 파이프라인",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/2852215"
+    },
+    {
+      "id": "ev-1fcd6d6bac70356c",
+      "title": "도구에서 동료로 — AI 에이전트 자율 성장 프레임워크",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4399330"
+    },
+    {
+      "id": "ev-8f18abb60dc88041",
+      "title": "AI 에이전트를 위한 Playwright E2E 테스트 하네스 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/6811215"
+    },
+    {
+      "id": "ev-a12bafdb9bb97a55",
+      "title": "MLXP : Kubernetes LLM Serving 최적화 기술 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/1059238"
+    },
+    {
+      "id": "ev-f2591e1e77a7a2e1",
+      "title": "AI국민비서: 공공 특화 에이전트 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/6647064"
+    },
+    {
+      "id": "ev-5c3bccda349c5fde",
+      "title": "AI 에이전트가 코드를 실험하고 개선하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/8061804"
+    },
+    {
+      "id": "ev-1d4fd3b6f78ab213",
+      "title": "VLOps:Event-driven MLOps & Omni-Evaluator",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/0931890"
+    },
+    {
+      "id": "ev-42e28aa06ee7b27c",
+      "title": "ARC로 확장가능한 GPU 서비스 개발 인프라 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/0548704"
+    },
+    {
+      "id": "ev-aca18fd9fae6433d",
+      "title": "AI로 E2E 테스트를 찍어내다: MAFT",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3088532"
+    },
+    {
+      "id": "ev-57837176f27ed4e7",
+      "title": "Python의 멀티프로세싱과 Airflow, 그리고 관련된 문제 해결기 1편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4452165"
+    },
+    {
+      "id": "ev-35bbd26c591463a2",
+      "title": "[AI 해커톤 후기] AI 해커톤 1위 팀이 AI에게 맡기지 않은 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/4821538"
+    },
+    {
+      "id": "ev-eaa27ba5c7b19f6c",
+      "title": "Iceberg Low-Latency Queries with Materialized Views (feat. 실시간 거래 리포트)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/9290684"
+    },
+    {
+      "id": "ev-c741ed9c5f22ffdc",
+      "title": "DBT, Airflow를 활용한 데이터 계보 중심 파이프라인 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/8992409"
+    }
+  ]
+}

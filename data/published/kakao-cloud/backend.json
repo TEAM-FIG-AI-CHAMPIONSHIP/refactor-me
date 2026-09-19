@@ -1,0 +1,147 @@
+{
+  "company": {
+    "slug": "kakao-cloud",
+    "name": "카카오엔터프라이즈 / 카카오클라우드"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-kakao-cloud-01",
+      "label": "클라우드 플랫폼 API와 코드형 인프라 자동화",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-15aabeca747fd4fe",
+        "ev-29e7c589b99017a3"
+      ]
+    },
+    {
+      "id": "dom-kakao-cloud-02",
+      "label": "레거시 애플리케이션 컨테이너 기반 MSA 전환",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-8158b3f056746f15"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-rest-api-vpc-terraform",
+        "title": "가짜 클라우드 REST API의 VPC·서브넷을 Terraform으로 선언해 관리하기",
+        "body": "카카오클라우드 인턴이 OpenAPI 위에 Terraform Provider를 얹어 리소스를 코드로 관리한 흐름에서 착안했다. VPC와 서브넷을 만들고 지우는 작은 REST 서버를 직접 세우고, 그 위에 선언한 상태와 실제 상태를 맞추는 Provider를 만들어 IaC가 API 계약에 얼마나 기대는지 몸으로 확인한다.",
+        "steps": [
+          "VPC와 서브넷을 생성·조회·수정·삭제하는 REST 엔드포인트를 만들고 상태 코드와 오류 응답 형식을 정한다",
+          "리소스 생성 요청 후 available 같은 상태로 바뀌는 비동기 상태 전이를 API에 넣는다",
+          "Terraform Provider에 VPC·서브넷 리소스의 Create·Read·Update·Delete 함수를 구현한다",
+          "apply를 두 번 실행해도 변경이 없도록 API 응답을 상태 파일과 비교하는 로직을 만든다",
+          "서버에서 리소스를 직접 지웠을 때 다음 plan이 이를 감지해 재생성하도록 Read 함수를 처리한다",
+          "같은 API를 스크립트로 호출하는 방식과 Provider 방식의 재실행 결과를 비교해 표로 정리한다"
+        ],
+        "domainId": "dom-kakao-cloud-01",
+        "coversItemIds": [
+          "http-contract",
+          "error-contract",
+          "state-flow"
+        ],
+        "evidenceIds": [
+          "ev-15aabeca747fd4fe"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "title": "수백만 행 범죄 통계를 인메모리 집계로 응답시간 줄이기",
+        "body": "형정원 사례는 대용량 통계 조회가 느려지자 인메모리 처리와 OLAP 기능을 도입해 개선했다. 가짜 범죄·형사사법 통계 데이터를 직접 만들어 관계형 DB에서 느린 다차원 조회를 측정하고, 메모리에 올린 집계 구조로 얼마나 빨라지는지 숫자로 보여준다.",
+        "steps": [
+          "연도·지역·죄종·연령대 축을 가진 가짜 통계 데이터 수백만 행을 생성해 관계형 DB에 적재한다",
+          "연도별·지역별 교차 집계 쿼리의 응답시간을 측정하고 실행 계획으로 느린 구간을 찾아 기록한다",
+          "차원 조합별 집계값을 메모리에 미리 계산해 두는 조회 계층을 구현한다",
+          "연도에서 월로, 지역에서 시군구로 내려가는 드릴다운 API를 만든다",
+          "같은 조회 100건을 두 방식으로 돌려 평균·p95 응답시간과 메모리 사용량을 비교한다"
+        ],
+        "domainId": "dom-kakao-cloud-02",
+        "coversItemIds": [
+          "perf-tuning",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-8158b3f056746f15"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-docker-compose-db",
+        "from": "Docker Compose로 앱과 DB를 한 서버에 띄워 본 경험",
+        "to": "Terraform으로 네트워크·서버·쿠버네티스 노드 계층을 나눠 정의하고 Kubespray로 3-Master 클러스터를 올려 앱까지 배포하는 파이프라인을 재현한다",
+        "body": "이기하 리더는 Terraform Provider와 Kubespray를 결합해 인프라부터 플랫폼까지 한 번에 구성되는 K-PaaS Lite 배포를 완성했다. 공개된 3-Layer Terraform 구조를 따라 개인 환경에서 재현하며 재현 가능한 레퍼런스 아키텍처가 무엇인지 확인한다.",
+        "steps": [
+          "VPC·서브넷, 서버 인스턴스, 쿠버네티스 노드를 각각 별도 Terraform 계층으로 나누고 계층 간 출력값을 넘긴다",
+          "3-Master 구성의 노드 목록을 Terraform 출력에서 만들어 Kubespray 인벤토리로 자동 변환한다",
+          "destroy 후 다시 apply해 같은 클러스터가 재현되는지 확인하고 실패한 지점을 기록한다",
+          "마스터 노드 한 대를 내려도 API 서버가 응답하는지 확인한다"
+        ],
+        "domainId": "dom-kakao-cloud-01",
+        "fromItemIds": [
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-29e7c589b99017a3"
+        ]
+      },
+      {
+        "id": "sg-spring-dockerfile",
+        "from": "Spring 앱 하나를 Dockerfile로 컨테이너화해 본 경험",
+        "to": "서버에 직접 설치하던 상용 미들웨어까지 전부 컨테이너 이미지로 만들고, 사용자 트래픽과 관리 트래픽의 네트워크 경로를 분리한다",
+        "body": "형정원은 Lift&Shift 대신 상용 솔루션과 미들웨어를 100% 컨테이너로 옮기고 관리용 경로를 분리했다. 설치형 미들웨어를 이미지로 만들 때 설정 파일·상태 저장·포트 노출이 어디서 까다로운지 축소 재현한다.",
+        "steps": [
+          "설치형 웹·WAS 미들웨어의 설치 절차를 Dockerfile로 옮기고 설정값을 환경 변수와 볼륨으로 분리한다",
+          "애플리케이션을 기능별 컨테이너 서비스 여러 개로 나누고 한 서비스를 죽여도 나머지가 응답하는지 확인한다",
+          "사용자용 진입 경로와 관리용 진입 경로를 별도 네트워크와 포트로 나누고 외부에서 관리 경로가 막히는지 검증한다",
+          "컨테이너로 옮기며 막힌 지점과 해결법을 항목별로 정리한다"
+        ],
+        "domainId": "dom-kakao-cloud-02",
+        "fromItemIds": [
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-8158b3f056746f15"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-15aabeca747fd4fe",
+      "title": "<크루 인터뷰> 가천SW아카데미 4인 4색의 실전 정복기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/259"
+    },
+    {
+      "id": "ev-29e7c589b99017a3",
+      "title": "<인터뷰> K-PaaS 리더가 말하는 '클라우드 네이티브'의 정석: 왜 카카오클라우드인가?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/256"
+    },
+    {
+      "id": "ev-8158b3f056746f15",
+      "title": "<고객 사례> 비용절감에서 ESG🌿까지, 소규모 공공기관의 '100% 클라우드 네이티브' 전환 사례 : 한국형사법무정책연구원",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/263"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "company": {
+    "slug": "oliveyoung",
+    "name": "CJ올리브영"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-oliveyoung-02",
+      "label": "마이크로프론트엔드·모듈 페더레이션 아키텍처",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-d6e59f8e2a2fce9a",
+        "ev-4383843a6f09baad",
+        "ev-49c86c1127091f88",
+        "ev-406b459df2131062"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-react-vue",
+        "title": "React 앱과 Vue 앱에 그대로 붙는 주문 상태 조회 위젯 만들기",
+        "body": "백오피스가 React·Vue·JSP로 갈라져 있으면 같은 조회 화면을 프레임워크 수만큼 다시 만들게 됩니다. 프레임워크를 고르지 않는 커스텀 엘리먼트 하나로 위젯을 만들어 두고, 호스트와는 속성과 커스텀 이벤트로만 주고받게 계약을 좁히면 중복 구현이 사라집니다. Shadow DOM으로 스타일을 가두면 호스트의 전역 CSS가 위젯을 깨뜨리지 못한다는 점까지 직접 확인해 보세요.",
+        "steps": [
+          "주문 상태 조회 위젯을 커스텀 엘리먼트로 등록해 script 한 줄로 쓸 수 있게 만든다",
+          "위젯이 받는 속성과 밖으로 내보내는 커스텀 이벤트 목록을 계약 문서로 정리한다",
+          "Shadow DOM을 켠 상태와 끈 상태에서 호스트 전역 CSS가 위젯 스타일을 침범하는지 비교한다",
+          "같은 위젯을 React 데모 페이지와 Vue 데모 페이지에 각각 붙여 동작을 확인한다",
+          "빌드 도구가 없는 정적 HTML 페이지에도 위젯을 붙여 화면이 뜨는지 확인한다",
+          "위젯 안에서 쓰는 색·간격 값을 CSS 변수로 열어 호스트가 덮어쓸 수 있게 만든다"
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "coversItemIds": [
+          "component-split",
+          "visual-tokens",
+          "layer-boundary"
+        ],
+        "evidenceIds": [
+          "ev-d6e59f8e2a2fce9a"
+        ]
+      },
+      {
+        "id": "sg-remote-host-remote",
+        "title": "Remote 모듈 타입이 어긋나면 배포 전에 빌드가 깨지는 Host·Remote 예제 앱 만들기",
+        "body": "Module Federation은 런타임에 코드를 합치기 때문에 Remote가 먼저 배포되고 Host가 가진 타입은 옛날 것으로 남는 순간이 생깁니다. 올리브영 PoC도 원격 모듈 설정과 타입 관리에서 운영상 한계를 확인했습니다. Remote가 노출하는 모듈의 타입 선언을 빌드 산출물로 함께 내보내고 Host가 그것을 받아 검사하게 만들면, 화면이 흰 채로 뜨는 대신 CI에서 먼저 걸립니다.",
+        "steps": [
+          "Next.js Host 앱과 Remote 앱을 각각 만들어 Webpack Module Federation으로 연결한다",
+          "Remote가 expose하는 모듈의 타입 선언 파일을 빌드 산출물에 함께 내보낸다",
+          "Host 빌드 단계에서 Remote 타입 선언을 내려받아 타입 검사에 포함시킨다",
+          "Remote 컴포넌트의 props를 일부러 바꿔 배포한 뒤 Host 빌드가 실패하는지 확인한다",
+          "원격 번들을 내려받지 못했을 때 보여줄 대체 화면을 Host에 구현한다",
+          "Remote 주소와 버전 정보를 코드에 박지 않고 환경별 설정으로 주입한다"
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "coversItemIds": [
+          "component-split",
+          "quality-automation",
+          "deploy-pipeline"
+        ],
+        "evidenceIds": [
+          "ev-49c86c1127091f88"
+        ]
+      },
+      {
+        "id": "sg-pda",
+        "title": "바코드 스캐너 키 입력을 가로채 재고를 세는 PDA용 실사 화면 만들기",
+        "body": "물류 현장 PDA는 스캐너가 키보드처럼 문자열을 쏟아내고 마지막에 엔터를 찍습니다. 입력창에 포커스가 없으면 스캔이 그냥 사라지고, 물리 키패드만 있는 단말에서는 탭 순서가 곧 작업 속도입니다. PWA standalone 모드로 띄워 주소창을 지우고 좁은 해상도에서 눌러 보면 어떤 버튼이 안 눌리는지 바로 드러납니다.",
+        "steps": [
+          "문서 전역 keydown을 모아 짧은 간격으로 들어온 문자열과 엔터를 하나의 스캔으로 판정하는 로직을 만든다",
+          "사람이 손으로 친 입력과 스캐너 입력을 키 간격 기준으로 구분해 처리한다",
+          "포커스가 어느 요소에 있든 스캔 결과가 실사 목록에 반영되게 만든다",
+          "물리 키패드의 방향키와 엔터만으로 실사 등록을 끝까지 마칠 수 있게 탭 순서를 정리한다",
+          "manifest와 서비스워커를 붙여 PWA standalone 모드로 화면을 띄운다",
+          "가로 320px 해상도에서 버튼 터치 영역이 겹치지 않는지 확인하고 레이아웃을 고친다"
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "coversItemIds": [
+          "form-submit",
+          "shared-state"
+        ],
+        "evidenceIds": [
+          "ev-406b459df2131062"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion",
+        "from": "앱과 컴포넌트 여러 개를 한 저장소에 모아 모노레포로 관리해 봤다",
+        "to": "Nx 프로젝트 그래프로 의존 관계를 뽑고 Affected로 바뀐 프로젝트만 빌드·테스트하도록 CI를 바꾸기",
+        "body": "모노레포는 앱이 늘어날수록 전체 빌드 시간이 같이 늘어납니다. Nx는 프로젝트 그래프로 무엇이 무엇에 기대는지 알기 때문에, 커밋이 건드린 프로젝트와 그에 기대는 프로젝트만 골라 돌릴 수 있습니다. 계산 캐시까지 붙이면 같은 입력에는 작업을 건너뛰므로, 도메인별 독립 배포를 얹기 전에 먼저 확보해야 할 토대입니다.",
+        "steps": [
+          "Nx 워크스페이스로 앱 두 개와 공유 라이브러리 하나를 구성한다",
+          "프로젝트 그래프를 출력해 라이브러리와 앱의 의존 방향을 확인한다",
+          "CI 스크립트를 nx affected 기반으로 바꿔 변경 영향 범위만 빌드·테스트하게 한다",
+          "공유 라이브러리만 고친 커밋과 앱 하나만 고친 커밋의 CI 소요 시간을 비교해 기록한다",
+          "계산 캐시를 켰을 때와 껐을 때 같은 커밋의 빌드 시간 차이를 측정한다",
+          "앱이 다른 앱을 직접 import하지 못하도록 모듈 경계 규칙을 걸고 위반 시 실패하게 한다"
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "fromItemIds": [
+          "deploy-pipeline",
+          "devex-tooling"
+        ],
+        "evidenceIds": [
+          "ev-4383843a6f09baad"
+        ]
+      },
+      {
+        "id": "sg-react",
+        "from": "React 앱 하나를 단일 번들로 빌드해 배포해 봤다",
+        "to": "공통 UI를 Remote 앱으로 떼어내 Host가 런타임에 내려받게 만들고 shared 의존성 버전이 어긋날 때 무슨 일이 생기는지 확인하기",
+        "body": "단일 번들에서는 버튼 하나를 고쳐도 전체를 다시 빌드해 배포해야 합니다. Module Federation은 Host가 런타임에 Remote 번들을 내려받게 해서 배포 단위를 쪼개지만, React처럼 공유해야 하는 의존성이 Host와 Remote에서 서로 다른 버전으로 올라오면 런타임에 훅 오류가 터집니다. 직접 경계를 깨뜨려 봐야 원격 모듈 구성이 무엇을 보장하고 무엇을 보장하지 않는지 알게 됩니다.",
+        "steps": [
+          "공통 버튼과 모달 컴포넌트를 Remote 앱으로 분리해 expose 설정을 작성한다",
+          "Host 앱이 빌드 시점이 아니라 런타임에 원격 번들을 내려받도록 remotes 설정을 구성한다",
+          "React를 shared singleton으로 선언하고 Host와 Remote의 React 버전을 다르게 맞춰 실행 결과를 관찰한다",
+          "Remote 서버를 내린 상태로 Host를 열어 화면이 어떻게 깨지는지 기록한다",
+          "Host와 Remote를 서로 다른 포트로 따로 띄워 개별 배포하는 로컬 실행 절차를 정리한다"
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "fromItemIds": [
+          "component-split",
+          "deploy-pipeline"
+        ],
+        "evidenceIds": [
+          "ev-49c86c1127091f88"
+        ]
+      },
+      {
+        "id": "sg-react-2",
+        "from": "관리자 화면 여러 개를 한 React 앱 안에 라우트로 모아 만들어 봤다",
+        "to": "화면 하나를 모노레포에서 따로 빌드해 S3·CDN에 올리고 부모 앱이 로그인 컨텍스트를 넘겨 런타임에 끼워 넣게 바꾸기",
+        "body": "화면을 iframe으로 끼우면 인증 쿠키와 스토리지가 프레임 경계에서 막혀 로그인 흐름을 자식 쪽에서 다시 만들어야 합니다. 올리브영도 이 제약 때문에 방향을 바꿨습니다. 자식 화면을 따로 빌드해 CDN에 올리고 부모가 가진 토큰을 속성이나 주입 함수로 넘기면, 자식은 인증을 다시 구현하지 않고 화면 로직에만 집중할 수 있습니다.",
+        "steps": [
+          "관리자 화면 하나를 별도 패키지로 떼어내 단독으로 빌드되게 설정한다",
+          "떼어낸 화면의 번들을 S3 같은 정적 저장소에 올리고 CDN 주소로 접근되게 구성한다",
+          "부모 앱이 보관한 액세스 토큰을 자식 화면에 넘기는 주입 방식을 정해 구현한다",
+          "토큰이 만료되면 자식 화면이 직접 갱신하지 않고 부모에게 갱신을 요청하는 이벤트를 정의한다",
+          "관리자 화면을 iframe으로 붙였을 때와 부모 앱에 직접 끼웠을 때의 로그인 유지 동작을 비교한다",
+          "CDN에 올린 번들을 이전 버전 주소로 되돌려 배포를 롤백해 본다"
+        ],
+        "domainId": "dom-oliveyoung-02",
+        "fromItemIds": [
+          "auth-access",
+          "deploy-pipeline"
+        ],
+        "evidenceIds": [
+          "ev-d6e59f8e2a2fce9a"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-d6e59f8e2a2fce9a",
+      "title": "프레임워크에 구애받지 않는 통합 백오피스 구축하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-07-14/building-integrated-backoffice-with-vue-web-components/"
+    },
+    {
+      "id": "ev-4383843a6f09baad",
+      "title": "대규모 프론트엔드 아키텍처의 새로운 패러다임 - Part 3. Nx를 활용한 마이크로프론트엔드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-11-10/what-is-MFE-part3/"
+    },
+    {
+      "id": "ev-49c86c1127091f88",
+      "title": "대규모 프론트엔드 아키텍처의 새로운 패러다임 - Part 2. 모듈 페더레이션 PoC",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-11-06/what-is-MFE-part2/"
+    },
+    {
+      "id": "ev-406b459df2131062",
+      "title": "\"이 버튼 왜 안 눌려요?\" 물류 현장의 목소리로 PDA 시스템 완성하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2025-09-24/wms-pda-web-app/"
+    }
+  ]
+}

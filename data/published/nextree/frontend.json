@@ -1,0 +1,587 @@
+{
+  "company": {
+    "slug": "nextree",
+    "name": "넥스트리"
+  },
+  "job": {
+    "slug": "frontend",
+    "name": "웹 프론트엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-nextree-01",
+      "label": "백엔드 기능 구현 및 시스템 안정성 트러블슈팅",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-0c178960697c8154",
+        "ev-61469774509ef249",
+        "ev-2d96855089ec0a46",
+        "ev-fdf25c6117f717c0"
+      ]
+    },
+    {
+      "id": "dom-nextree-02",
+      "label": "폼·상태관리와 디자인 시스템 아키텍처",
+      "counts": {
+        "blog": 32
+      },
+      "evidenceIds": [
+        "ev-5abd4c12d89718ac",
+        "ev-60be0dbac8565436",
+        "ev-2e4ab488c19ec238",
+        "ev-729ed8d896a02029",
+        "ev-8957ca474458673f",
+        "ev-56a402f0d1ee36ad",
+        "ev-85dcaf4b5f7f1382",
+        "ev-4659cf091d668f6d",
+        "ev-7b3d99274e870bce",
+        "ev-cb1c73e2dd4198f8",
+        "ev-f4573c19102f3223",
+        "ev-7288bc7d6f4d2312",
+        "ev-99a9d993cc4f8de4",
+        "ev-b776a6133e841323",
+        "ev-42aa9f995ae04272",
+        "ev-998eddcb672d6980",
+        "ev-1fd42c4c0c7d4008",
+        "ev-92ac8d18ac6c0efb",
+        "ev-1b39d3fd2e513f49",
+        "ev-6da79938eaf64baf",
+        "ev-08d5431ee599925c",
+        "ev-c5df8eb7313f2d22",
+        "ev-fdcb133e72334af9",
+        "ev-f7b2cbdec0c4b67b",
+        "ev-8abee98cf5b080cd",
+        "ev-76e952624f932f90",
+        "ev-66e9296fd9cc7448",
+        "ev-313da0c96f23e2c1",
+        "ev-e5b5cfefaa4b0692",
+        "ev-0220d2b8331b3e53",
+        "ev-619e18e5c2dcc519",
+        "ev-3bea9076fc4699c2"
+      ]
+    },
+    {
+      "id": "dom-nextree-03",
+      "label": "요구사항 정의 및 품질관리 프로세스",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-c74547bb0a78f83e"
+      ]
+    },
+    {
+      "id": "dom-nextree-05",
+      "label": "인프라 운영 안정성 및 데이터 파이프라인 관리",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-dc5bc35a4238131e"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "회원 유형에 따라 단계가 갈라지는 가입 폼 엔진 만들기",
+        "body": "넥스트리는 입력 항목이 많은 다단계 폼에서 조건이 바뀔 때 필드 값이 유실되고 복잡도가 불어나는 문제를 겪었습니다. 같은 문제를 Zod discriminatedUnion으로 단계별 스키마를 조합해 풀고, Label과 Control, HelperText를 한 덩어리에 몰아넣지 않는 조합형 Field 컴포넌트로 범위 입력이나 버튼 병기 같은 복합 레이아웃까지 받아내는 폼 엔진을 직접 만들어 보세요. 조건이 바뀔 때 어떤 필드를 비우고 어떤 값을 남길지 정책을 스스로 정해 문서로 남기면 남의 라이브러리를 쓴 것과 구분됩니다.",
+        "steps": [
+          "회원 유형(개인·직장인·프리랜서·사업자)별로 갈라지는 가입 단계를 Zod discriminatedUnion 스키마로 정의한다",
+          "단계별 스키마를 합쳐 최종 제출 스키마를 만드는 조합 함수를 작성한다",
+          "뒤로 갔다 돌아와도 입력값이 살아 있도록 단계 사이 임시 저장 스토어를 붙인다",
+          "조건이 바뀔 때 초기화할 필드와 유지할 필드를 구분하는 리셋 정책을 코드로 구현한다",
+          "Field.Label, Field.Control, Field.HelperText, Field.Group으로 역할을 나눈 공통 Field 컴포넌트를 만든다",
+          "시작일과 종료일 범위 입력을 Field.Group 하나로 묶어 에러 메시지가 두 번 뜨지 않게 처리한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "coversItemIds": [
+          "form-submit",
+          "component-split",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-729ed8d896a02029",
+          "ev-7b3d99274e870bce"
+        ]
+      },
+      {
+        "id": "sg-mui",
+        "title": "브랜드 두 개를 토큰 교체만으로 갈아끼우는 MUI 테마 어댑터 만들기",
+        "body": "넥스트리는 사내 디자인 시스템을 primitive·semantic·component 3계층 토큰으로 구조화하고 token-adapter로 MUI Theme에 값을 밀어 넣어 디자인과 코드를 연결했습니다. 같은 구조를 빈 저장소에서 직접 세워, 컴포넌트 코드는 그대로 두고 토큰 세트만 바꿔 브랜드와 다크 모드가 전환되는 모습을 보여주는 것이 목표입니다. 토큰 값 변경과 토큰 경로 변경을 어댑터 한 겹으로 분리해 두면 제품이 늘어날 때 결합도가 어떻게 달라지는지도 설명할 수 있습니다.",
+        "steps": [
+          "색·간격·타이포그래피를 primitive, semantic, component 3계층 토큰 JSON으로 나눠 정의한다",
+          "semantic 층만 갈아끼우면 라이트와 다크가 전환되도록 토큰 파일을 분리한다",
+          "토큰 JSON을 MUI Theme의 palette, defaultProps, styleOverrides로 옮기는 어댑터 함수를 작성한다",
+          "브랜드 두 벌의 토큰 세트를 만들어 같은 컴포넌트 화면이 어떻게 달라지는지 비교 페이지를 붙인다",
+          "토큰 키 타입을 토큰 파일에서 생성해 이름이 바뀌면 빌드가 깨지게 만든다",
+          "컴포넌트가 primitive 값을 직접 참조하면 경고를 내는 린트 규칙을 추가한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "coversItemIds": [
+          "visual-tokens",
+          "component-split",
+          "devex-tooling"
+        ],
+        "evidenceIds": [
+          "ev-cb1c73e2dd4198f8",
+          "ev-4659cf091d668f6d"
+        ]
+      },
+      {
+        "id": "sg-10",
+        "title": "10만 행 주문 목록을 끊김 없이 스크롤·정렬하는 화면 만들기",
+        "body": "수만 건을 한 화면에서 다루면 렌더링 비용이 그대로 사용자 체감으로 옵니다. 넥스트리는 가상 스크롤과 컬럼 정의 고정, 서버 사이드 페이징·정렬로 이 비용을 줄이고 Container-Presenter로 구조를 잡았습니다. 가짜 주문 데이터만 있으면 노트북 한 대로 같은 문제를 만들 수 있으니, 개선 전후의 렌더 횟수와 스크롤 프레임을 숫자로 남기는 것까지를 결과물로 삼으세요.",
+        "steps": [
+          "가짜 주문 데이터 10만 행을 만드는 시드 스크립트를 작성한다",
+          "가상 스크롤을 적용해 화면에 보이는 행만 그리도록 목록을 구성한다",
+          "컬럼 정의 객체를 useMemo로 고정해 매 렌더마다 그리드가 다시 구성되지 않게 한다",
+          "정렬과 페이징을 서버가 계산하도록 API를 나누고 클라이언트는 한 페이지 분량만 받는다",
+          "데이터 조회와 표현을 Container-Presenter로 분리하고 화면 데이터 타입을 TypeScript로 고정한다",
+          "개선 전후의 렌더 횟수와 스크롤 프레임 저하 구간을 프로파일러로 측정해 기록한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "coversItemIds": [
+          "render-performance",
+          "component-split",
+          "api-client-layer"
+        ],
+        "evidenceIds": [
+          "ev-92ac8d18ac6c0efb",
+          "ev-92ac8d18ac6c0efb"
+        ]
+      },
+      {
+        "id": "sg-import-pdf",
+        "title": "배럴 import 한 줄에 pdf 라이브러리까지 끌려오는 공통 패키지 쪼개기",
+        "body": "넥스트리는 모노레포에서 export * 로 재노출한 배럴 파일 때문에 버튼 하나를 가져다 써도 무거운 라이브러리가 함께 번들링되는 문제를 겪었고, 파일 직접 import와 멀티 엔트리 구성으로 청크를 3.7MB에서 49KB까지 줄였습니다. 같은 함정을 일부러 만들어 놓고 측정하고 걷어내는 과정을 재현하면, 번들 크기를 감으로 말하지 않고 수치로 말할 수 있게 됩니다.",
+        "steps": [
+          "앱 하나와 공통 UI 패키지 하나를 둔 pnpm 워크스페이스 모노레포를 구성한다",
+          "공통 패키지에 pdf 뷰어처럼 무거운 모듈을 넣고 index 파일에서 export * 로 재노출한다",
+          "앱에서 버튼 하나만 가져다 썼을 때 생기는 청크 크기를 번들 분석 도구로 측정해 기록한다",
+          "배럴 대신 파일 경로를 직접 가리키는 import로 바꾼 뒤 청크 크기 변화를 다시 측정한다",
+          "무거운 모듈과 경량 엔트리를 나누도록 Vite 멀티 엔트리 빌드를 구성한다",
+          "청크 크기 상한을 넘으면 빌드가 실패하도록 검사 스크립트를 추가한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "coversItemIds": [
+          "render-performance",
+          "devex-tooling",
+          "layer-boundary"
+        ],
+        "evidenceIds": [
+          "ev-60be0dbac8565436"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "라우터 가드와 사이드 메뉴가 같은 권한 지도를 보게 만들기",
+        "body": "권한 체크가 라우터 가드 따로, 메뉴 렌더링 따로 흩어지면 메뉴에는 보이는데 들어가면 막히는 어긋남이 생깁니다. 넥스트리는 페이지별 권한을 단일 권한 지도로 모으고 커스텀 훅 하나로 통합했습니다. 역할이 서너 개인 관리자 화면을 직접 만들어 같은 구조를 세우고, 어긋남이 생기지 않는다는 것을 테스트로 보여주세요.",
+        "steps": [
+          "페이지 경로별로 허용 역할을 모은 권한 지도 상수를 한 파일에 정의한다",
+          "권한 지도를 읽어 접근 가능 여부를 돌려주는 커스텀 훅을 만든다",
+          "라우터 가드와 사이드 메뉴 렌더링이 모두 같은 훅을 호출하도록 고친다",
+          "권한 없는 경로로 URL을 직접 입력했을 때의 리다이렉트 동작을 구현한다",
+          "역할을 바꿔가며 메뉴 노출과 접근 차단이 어긋나지 않는지 검증하는 테스트를 작성한다",
+          "권한 계산 결과를 useMemo로 붙잡아 역할이 그대로일 때 다시 계산되지 않게 한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "coversItemIds": [
+          "auth-access",
+          "navigation-rule",
+          "shared-state"
+        ],
+        "evidenceIds": [
+          "ev-c5df8eb7313f2d22"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-react-query",
+        "from": "React Query로 목록과 상세 화면 데이터를 불러와 봤다면",
+        "to": "데이터 변경 빈도별 staleTime 기준선을 QueryClient 기본값에 세우고, 쿼리 키 팩토리로 무효화 범위를 계층으로 나누기",
+        "body": "훅마다 캐시 옵션이 흩어지면 갱신이 빠지거나 같은 요청이 반복됩니다. 넥스트리는 기본값으로 기준선을 먼저 세우고 데이터를 변경 빈도로 분류해 staleTime을 정한 뒤, 문자열 키 대신 계층형 prefix를 돌려주는 팩토리로 훅과 prefetch, 무효화가 같은 키를 쓰게 정리했습니다. 이미 만들어 둔 화면 위에서 그대로 적용해 보면 캐시 옵션이 왜 개별 훅의 선택이 아니라 정책인지 알게 됩니다.",
+        "steps": [
+          "화면에서 쓰는 쿼리를 거의 안 바뀌는 데이터와 자주 바뀌는 데이터로 나눠 표로 정리한다",
+          "분류별 staleTime 값을 QueryClient 기본 옵션에 지정하고 훅에 흩어진 옵션을 걷어낸다",
+          "도메인별 계층형 쿼리 키를 돌려주는 팩토리 함수를 만든다",
+          "루트 키로 invalidateQueries를 호출해 하위 키까지 한 번에 무효화되는지 실험으로 확인한다",
+          "수정 직후 화면 반영을 setQueryData 직접 갱신과 낙관적 업데이트 두 방식으로 각각 구현해 실패 시 롤백을 비교한다",
+          "상세 화면 진입 전 prefetch를 붙여 첫 진입 로딩 스피너가 사라지는지 확인한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "fromItemIds": [
+          "server-state-sync",
+          "api-client-layer"
+        ],
+        "evidenceIds": [
+          "ev-f4573c19102f3223",
+          "ev-99a9d993cc4f8de4"
+        ]
+      },
+      {
+        "id": "sg-localstorage",
+        "from": "로그인 토큰이나 사용자 설정을 localStorage에서 직접 읽고 써 봤다면",
+        "to": "KeyValueStorage 인터페이스 뒤로 저장소를 감추고, 중앙 manager를 단일 기준점으로 삼아 key 기반 Observer 구독으로 화면을 동기화하기",
+        "body": "넥스트리의 Dock 모듈은 window와 localStorage에 강하게 붙어 있어 React Native로 옮길 수 없었고, 전역 상태와 저장소가 값을 이중으로 들고 있어 어긋남이 생겼습니다. 해법은 저장소 구현을 인터페이스 뒤로 밀어내고 읽는 경로를 manager 한 곳으로 모은 뒤, key 단위 구독으로만 화면이 값을 받아가게 한 것이었습니다. 기존 프로젝트의 인증 저장 코드를 이 구조로 옮겨 보세요.",
+        "steps": [
+          "get, set, remove만 노출하는 KeyValueStorage 인터페이스를 정의하고 localStorage 구현체를 주입한다",
+          "메모리 기반 구현체를 하나 더 만들어 브라우저 API 없이도 같은 코드가 돌아가는지 확인한다",
+          "저장값을 읽는 경로를 중앙 manager 한 곳으로 모아 화면이 window에 직접 접근하지 않게 한다",
+          "key 단위로 변경을 알리는 Observer를 붙이고 구독 해제를 컴포넌트 언마운트 시점에 맞춘다",
+          "전역 상태와 저장소가 서로 다른 값을 들고 있는 상황을 재현한 뒤 단일 기준점으로 고친 전후를 기록한다",
+          "다른 탭에서 로그아웃했을 때 현재 탭 화면이 따라 갱신되는지 검증한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "fromItemIds": [
+          "shared-state",
+          "layer-boundary"
+        ],
+        "evidenceIds": [
+          "ev-b776a6133e841323"
+        ]
+      },
+      {
+        "id": "sg-useeffect",
+        "from": "브라우저 너비를 재서 요소 크기를 맞추는 컴포넌트를 useEffect로 만들어 봤다면",
+        "to": "첫 페인트 뒤 레이아웃이 튀는 구간을 찾아 useLayoutEffect로 옮기고, 지연 초기화와 resize 리스너 cleanup까지 정리하기",
+        "body": "useEffect는 페인트 이후에 실행되기 때문에 크기 보정 로직이 거기 있으면 사용자는 한 번 잘못 그려진 화면을 보고 나서 고쳐지는 깜빡임을 겪습니다. 넥스트리는 이 계산을 페인트 전에 동기 실행되는 useLayoutEffect로 옮기고 초기값 계산과 리스너 정리를 함께 손봤습니다. 전후를 Performance 기록으로 비교하면 렌더링 타이밍을 말이 아니라 그래프로 설명할 수 있습니다.",
+        "steps": [
+          "너비를 읽어 크기를 보정하는 컴포넌트에서 첫 페인트 직후 깜빡임이 나는 순간을 화면 녹화로 남긴다",
+          "측정과 보정 로직을 useLayoutEffect로 옮겨 페인트 전에 동기 실행되게 바꾼다",
+          "초기 상태를 지연 초기화 함수로 계산해 첫 렌더에서 측정이 반복되지 않게 한다",
+          "resize 리스너를 등록한 effect에 cleanup을 넣고 언마운트 후 핸들러가 남지 않는지 확인한다",
+          "useEffect 버전과 useLayoutEffect 버전의 Performance 패널 기록을 나란히 두고 차이를 정리한다",
+          "동기 실행이 길어질 때 입력 반응이 밀리는지 확인해 useLayoutEffect를 쓰면 안 되는 경우를 적는다"
+        ],
+        "domainId": "dom-nextree-02",
+        "fromItemIds": [
+          "render-performance"
+        ],
+        "evidenceIds": [
+          "ev-1b39d3fd2e513f49"
+        ]
+      },
+      {
+        "id": "sg-swagger-api",
+        "from": "Swagger 문서를 보고 API 응답 타입과 호출 함수를 손으로 적어 봤다면",
+        "to": "OpenAPI 스펙에서 타입과 쿼리 훅을 생성하는 단계를 붙이고, pnpm 모노레포에서 쿼리 라이브러리 버전이 감지되지 않는 문제를 설정 명시로 넘기기",
+        "body": "손으로 옮겨 적은 타입은 스펙이 바뀌는 순간부터 거짓말이 됩니다. 넥스트리는 Swagger 문서를 입력으로 삼아 타입과 호출 함수를 생성하도록 바꿨고, 모노레포 환경에서 TanStack Query 버전을 자동으로 잡지 못하던 문제는 설정에 버전을 직접 적어 넘겼습니다. 이미 만든 서버 통신 계층을 생성 기반으로 바꾸면서 생성물의 경계를 어디에 둘지 정해 보세요.",
+        "steps": [
+          "백엔드 OpenAPI 스펙 문서를 내려받아 저장소에 버전과 함께 보관한다",
+          "스펙에서 타입과 API 호출 함수를 생성하는 명령을 package.json 스크립트로 등록한다",
+          "생성 결과가 TanStack Query 훅 형태로 나오도록 생성기 설정을 작성한다",
+          "pnpm 워크스페이스에서 쿼리 라이브러리 버전이 자동 감지되지 않으면 버전을 설정 파일에 직접 명시한다",
+          "생성된 코드를 직접 수정하지 않도록 래퍼 계층을 두고 커스텀 로직의 위치를 정한다",
+          "스펙이 바뀌면 생성 코드도 다시 만들어지도록 CI에 생성과 차이 검사 단계를 넣는다"
+        ],
+        "domainId": "dom-nextree-02",
+        "fromItemIds": [
+          "api-client-layer",
+          "devex-tooling"
+        ],
+        "evidenceIds": [
+          "ev-fdcb133e72334af9"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "from": "일정 간격 폴링으로 목록 화면을 새로 고쳐 봤다면",
+        "to": "STOMP 웹소켓으로 바꿔 role 기준으로 topic 구독을 나누고, 바뀐 row만 부분 갱신해 하이라이팅하기",
+        "body": "폴링은 주기를 줄일수록 서버 부담이 커지고 늘릴수록 실시간성이 사라집니다. 넥스트리는 리스트 화면의 변경 반영과 하이라이팅 요구에서 이 한계를 판단해 STOMP 웹소켓으로 옮기고, 역할에 따라 topic 구독을 나누고 전체 재조회 대신 변경된 row만 갱신했습니다. 기존 폴링 화면을 가진 프로젝트가 있다면 연결 수명 관리까지 포함해 옮겨 보세요.",
+        "steps": [
+          "폴링 주기와 변경 반영까지 걸리는 시간을 측정해 실시간성이 부족해지는 지점을 기록한다",
+          "STOMP 기반 웹소켓 연결을 붙이고 목록 화면 진입과 이탈에 맞춰 연결과 해제를 처리한다",
+          "역할별로 받아야 할 데이터가 다르도록 topic을 나눠 구독한다",
+          "전체 목록 재조회 대신 변경된 row만 갱신하는 부분 렌더링 경로를 구현한다",
+          "방금 바뀐 row에 하이라이팅을 입히고 일정 시간이 지나면 사라지게 한다",
+          "연결이 끊겼다 붙었을 때 재연결과 그 사이 놓친 데이터 보정 방식을 구현한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "fromItemIds": [
+          "live-view"
+        ],
+        "evidenceIds": [
+          "ev-619e18e5c2dcc519"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-0c178960697c8154",
+      "title": "DOM 캡처 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/dom-kaebcyeo-gaeseon/"
+    },
+    {
+      "id": "ev-61469774509ef249",
+      "title": "리뷰 서비스 품질 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/ribyu-seobiseu-pumjil-gaeseon/"
+    },
+    {
+      "id": "ev-2d96855089ec0a46",
+      "title": "항목 변화 추적과 Rule Engine 기반 상태 처리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/hangmog-byeonhwa-cujeoggwa-rule-engine-giban-sangtae-ceori-coejeoghwa/"
+    },
+    {
+      "id": "ev-fdf25c6117f717c0",
+      "title": "동적 권한 관리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/dongjeog-gweonhan-gwanri-2/"
+    },
+    {
+      "id": "ev-5abd4c12d89718ac",
+      "title": "Nginx 프록시로 에러 화면 통합하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/nginx-peurogsiro-ereo-hwamyeon-tonghabhagi/"
+    },
+    {
+      "id": "ev-60be0dbac8565436",
+      "title": "Loopin의 vault 경량 엔트리 적용기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/loopinyi-vault-gyeongryang-enteuri-jeogyonggi/"
+    },
+    {
+      "id": "ev-2e4ab488c19ec238",
+      "title": "Claude와 함께한 행사용 웹앱 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/claudewa-hamggehan-haengsayong-webaeb-gaebalgi/"
+    },
+    {
+      "id": "ev-729ed8d896a02029",
+      "title": "React Hook Form, Zod로 Form 관리하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/react-hook-form-zodro-form-gwanrihagi/"
+    },
+    {
+      "id": "ev-8957ca474458673f",
+      "title": "최소한의 프론트 셀프 리뷰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/bbareun-peuronteu-gaebaleul-wihan-selpeu-ribyu/"
+    },
+    {
+      "id": "ev-56a402f0d1ee36ad",
+      "title": "React vs React Native: 프로젝트별 선택 가이드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/react-vs-react-native-peurojegteubyeol-seontaeg-gaideu/"
+    },
+    {
+      "id": "ev-85dcaf4b5f7f1382",
+      "title": "SpreadJS Designer -SpreadJS Designer 활용법 및 버그 해결기-",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/spreadjs-designer-2/"
+    },
+    {
+      "id": "ev-4659cf091d668f6d",
+      "title": "멀티 프로덕트 브랜드 아키텍처와 디자인 가이드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/meolti-peurodeogteu-beuraendeu-akitegceowa-dijain-gaideu/"
+    },
+    {
+      "id": "ev-7b3d99274e870bce",
+      "title": "조합형 Form 컴포넌트 설계",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/johabhyeong-form-keomponeonteu-seolgye/"
+    },
+    {
+      "id": "ev-cb1c73e2dd4198f8",
+      "title": "MUI 기반 디자인시스템 VUI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/mui-giban-dijainsiseutem-vui/"
+    },
+    {
+      "id": "ev-f4573c19102f3223",
+      "title": "React Query 캐시 전략에 대한 고찰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/react-query-kaesi-jeonryage-daehan-gocal/"
+    },
+    {
+      "id": "ev-7288bc7d6f4d2312",
+      "title": "Keycloakify의 page_hint 상태 관리 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/keycloakifyyi-page_hint-sangtae-gwanri-gaeseon/"
+    },
+    {
+      "id": "ev-99a9d993cc4f8de4",
+      "title": "React Query Key Factory 패턴 사용기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/react-query-key-factory-paeteon-sayonggi/"
+    },
+    {
+      "id": "ev-b776a6133e841323",
+      "title": "Vizend Dock 리팩터링",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/vizend-dock-ripaegteoring/"
+    },
+    {
+      "id": "ev-42aa9f995ae04272",
+      "title": "React Email 템플릿과 호환성",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/react-email-tempeulrisgwa-hohwanseong/"
+    },
+    {
+      "id": "ev-998eddcb672d6980",
+      "title": "Swing에서 JCEF로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/swingeseo-jcefro/"
+    },
+    {
+      "id": "ev-1fd42c4c0c7d4008",
+      "title": "디자인 시스템, 제품이 되다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/dijain-siseutem-jepumi-doeda/"
+    },
+    {
+      "id": "ev-92ac8d18ac6c0efb",
+      "title": "React 대규모 데이터 처리 최적화 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/react-daegyumo-deiteo-ceori-coejeoghwa-jeonryag/"
+    },
+    {
+      "id": "ev-1b39d3fd2e513f49",
+      "title": "useEffect VS useLayoutEffect -화면 품질 개선을 위한 React 렌더링 타이밍 이해-",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/useeffect-vs-uselayouteffect-2/"
+    },
+    {
+      "id": "ev-6da79938eaf64baf",
+      "title": "레거시 데이터의 탈바꿈 - 바닐라 JS 기반 설문 폼을 현대적 구조로 전환하는 에디터 개발-",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/regeosi-deiteoyi-talbaggum-2/"
+    },
+    {
+      "id": "ev-08d5431ee599925c",
+      "title": "영상 스트리밍 인증 구조 설계 -ReactPlayer 기반 영상 매뉴얼 서비스 구축 사례-",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/yeongsang-seuteuriming-injeung-gujo-seolgye-2/"
+    },
+    {
+      "id": "ev-c5df8eb7313f2d22",
+      "title": "파편화된 권한 로직 하나로 묶기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/papyeonhwadoen-gweonhan-rojig-hanaro-mugggi/"
+    },
+    {
+      "id": "ev-fdcb133e72334af9",
+      "title": "Orval 기반 API 코드 자동화 도입",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/orval-giban-api-kodeu-jadonghwa-doib/"
+    },
+    {
+      "id": "ev-f7b2cbdec0c4b67b",
+      "title": "모노레포 의존성 관리 - Paths, References, Workspace의 명확한 역할 분담 -",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/monorepo-yijonseong-gwanri/"
+    },
+    {
+      "id": "ev-8abee98cf5b080cd",
+      "title": "MFE 운영 효율화를 위한 아키텍처 고찰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/mfe-unyeong-hyoyulhwareul-wihan-akitegceo-gocal/"
+    },
+    {
+      "id": "ev-76e952624f932f90",
+      "title": "피그마 Variables로 끝내는 디자인 시스템 효율화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/pigeuma-variablesro-ggeutnaeneun-dijain-siseutem-hyoyulhwa/"
+    },
+    {
+      "id": "ev-66e9296fd9cc7448",
+      "title": "레거시 데이터의 탈바꿈 - 바닐라 JS 기반 설문 폼을 현대적 구조로 전환하는 에디터 개발-",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/regeosi-deiteoyi-talbaggum/"
+    },
+    {
+      "id": "ev-313da0c96f23e2c1",
+      "title": "Monorepo 환경에서의 CI/CD 최적화 방안 – 변경 기반 빌드 및 배포 전략 구축 사례 –",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/monorepo-hwangyeongeseoyi-ci-cd-coejeoghwa-bangan/"
+    },
+    {
+      "id": "ev-e5b5cfefaa4b0692",
+      "title": "레거시 설문 엔진의 React 전환 및 데이터 표준화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/regeosi-seolmun-enjinyi-react-jeonhwan-mic-deiteo-pyojunhwa/"
+    },
+    {
+      "id": "ev-0220d2b8331b3e53",
+      "title": "마이크로 프론트엔드(Micro-Frontend, MFE) 도입 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/maikeuro-peuronteuendeu-micro-frontend-mfe-doib-jeonryag/"
+    },
+    {
+      "id": "ev-619e18e5c2dcc519",
+      "title": "웹소켓을 활용한 실시간 데이터 반영 및 하이라이팅 기능 구현",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/websokeseul-hwalyonghan-silsigan-deiteo-banyeong-mic-hairaiting-gineung-guhyeon/"
+    },
+    {
+      "id": "ev-3bea9076fc4699c2",
+      "title": "IA List & UI 가이드 시스템 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/ia-list-ui-gaideu-siseutem-gucug-peobeulrising/"
+    },
+    {
+      "id": "ev-c74547bb0a78f83e",
+      "title": "애자일 프로젝트 관리의 지향점 Part 1. 데이터 시각화와 협업 프로세스",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/aejail-peurojegteu-gwanriyi-jihyangjeom/"
+    },
+    {
+      "id": "ev-dc5bc35a4238131e",
+      "title": "선박 배포 모니터링 UI/UX 개선 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/seonbag-baepo-moniteoring-ui-ux-gaeseon-jeonryag/"
+    }
+  ]
+}

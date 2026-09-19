@@ -1,0 +1,131 @@
+{
+  "company": {
+    "slug": "socar",
+    "name": "쏘카"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-socar-02",
+      "label": "Graceful shutdown과 레거시 스키마·ERD 정리",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-4c01c42bcd3d4770",
+        "ev-a635cd49407af9d2"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-null-80",
+        "title": "NULL투성이 80컬럼 계약서 테이블을 문서 종류별 테이블로 쪼개고 테스트 쉽게 만들기",
+        "body": "type 값에 따라 대부분의 컬럼이 NULL이 되는 가상의 계약서 테이블(매매·근로·용역)을 만들어 두면, 엔티티 하나를 세팅하는 데만 시간이 걸려 테스트가 막히는 상황을 그대로 겪을 수 있습니다. 이 테이블을 종류별 테이블로 나누고, 나누기 전후에 테스트 하나를 준비하는 데 드는 코드량을 비교해 보세요. 쏘카 자산개발팀은 ERD와 코드 구조를 같이 고쳐 테스트 가능한 구조를 먼저 만들었습니다.",
+        "steps": [
+          "type 컬럼 하나로 매매·근로·용역 계약서를 함께 담는 컬럼 80개짜리 계약서 테이블과 엔티티를 가짜 데이터로 만든다",
+          "계약서 종류 하나를 검증하는 테스트를 쓰고, 엔티티를 세팅하는 코드 줄 수를 기록한다",
+          "종류별 테이블로 나누고 공통 정보만 계약서 테이블에 남기도록 ERD를 다시 그린다",
+          "나눈 구조에서 같은 테스트를 다시 쓰고 세팅 코드 줄 수를 이전과 비교한다",
+          "ERD만 보고 계약서 종류별 업무 흐름이 읽히는지 스스로 점검해 보고, 안 읽히는 관계를 표시한다"
+        ],
+        "domainId": "dom-socar-02",
+        "coversItemIds": [
+          "write-tests",
+          "data-model",
+          "schema-change"
+        ],
+        "evidenceIds": [
+          "ev-4c01c42bcd3d4770"
+        ]
+      },
+      {
+        "id": "sg-5",
+        "title": "종료 타임아웃이 지나도 5분간 안 죽는 배치 컨슈머 재현하고 고치기",
+        "body": "Promise.race로 종료 대기 시간을 걸어도, 패배한 배치 프로미스 안의 await sleep 같은 비동기 작업이 이벤트 루프에 남아 프로세스가 계속 살아 있는 문제를 로컬에서 재현합니다. 앱 타임아웃과 Kubernetes terminationGracePeriodSeconds 값을 바꿔 가며 언제 SIGKILL로 끝나는지 로그로 남기고, 앱 타임아웃을 grace period보다 짧게 맞추는 해법을 검증합니다. 이미 시작된 배치는 끝까지 보장하는 정책을 택할지도 스스로 판단해 보세요.",
+        "steps": [
+          "루프 안에서 10초씩 await sleep을 하며 job을 처리하는 Node.js 배치 컨슈머를 만든다",
+          "SIGTERM을 받으면 Promise.race로 2분 타임아웃을 걸고 대기하는 종료 훅을 구현한다",
+          "타임아웃 이후에도 배치가 계속 돌아 프로세스가 종료되지 않는 현상을 시각별 로그로 기록한다",
+          "앱 타임아웃과 terminationGracePeriodSeconds를 여러 조합으로 바꿔 어느 조합에서 SIGKILL로 끝나는지 표로 정리한다",
+          "앱 타임아웃을 grace period보다 짧게 두는 설정을 적용하고 정상 종료되는지 확인한다",
+          "종료 시 처리 중이던 job 중 끝나지 못한 것을 다음 실행에서 다시 처리하도록 표시하는 로직을 넣는다"
+        ],
+        "domainId": "dom-socar-02",
+        "coversItemIds": [
+          "scheduled-job",
+          "job-recovery"
+        ],
+        "evidenceIds": [
+          "ev-a635cd49407af9d2"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion",
+        "from": "테이블에 컬럼을 추가하는 마이그레이션 스크립트를 짜 본 경험",
+        "to": "운영 중인 zones 같은 테이블에서 컬럼을 지우기 전에 코드 참조를 먼저 걷어내고, SELECT * 쿼리가 남지 않았는지 확인한 뒤 ALTER TABLE로 삭제하는 3단계를 재현한다",
+        "body": "쏘카는 컬럼 삭제를 코드 참조 제거 후 배포, 안전 확인, DROP COLUMN 순으로 진행했고 이원화 기간마다 현재 상태·목표 상태·롤백 방법을 문서로 남겼습니다. MySQL 8.0 Online DDL에서 읽기·쓰기가 가능한지도 직접 확인해 볼 수 있습니다.",
+        "steps": [
+          "MySQL 8.0에 zones 테이블과 legacy_flag 컬럼을 만들고, 그 컬럼을 읽는 쿼리를 가진 예제 앱을 띄운다",
+          "예제 앱 코드에서 legacy_flag 참조를 제거하고 SELECT * 쿼리가 남지 않았는지 전수 검색한다",
+          "새 컬럼과 기존 컬럼에 값이 이중으로 쌓이는지 비교하는 검증 쿼리를 작성한다",
+          "쿼리를 계속 던지는 상태에서 ALTER TABLE DROP COLUMN을 실행해 읽기·쓰기가 막히지 않는지 관찰한다",
+          "현재 상태, 목표 상태, 롤백 방법 세 문서를 써서 다른 사람이 읽고 되돌릴 수 있는지 점검한다"
+        ],
+        "domainId": "dom-socar-02",
+        "fromItemIds": [
+          "schema-change"
+        ],
+        "evidenceIds": [
+          "ev-4c01c42bcd3d4770"
+        ]
+      },
+      {
+        "id": "sg-node-js-dockerfile",
+        "from": "Node.js 앱을 Dockerfile로 컨테이너에 담아 실행해 본 경험",
+        "to": "node dist/main을 PID 1로 직접 실행할 때와 dumb-init을 ENTRYPOINT로 둘 때 SIGTERM이 앱까지 전달되는지 비교하고, 자식 프로세스 정리까지 확인한다",
+        "body": "쏘카 모두의주차장 배치 컨슈머는 종료 시그널이 제대로 전달되지 않아 SIGKILL로 강제 종료되던 문제를 dumb-init으로 풀었습니다. 시그널 핸들러가 없으면 PID 1이 시그널을 무시한다는 리눅스 커널 동작을 컨테이너 안에서 직접 확인해 보세요.",
+        "steps": [
+          "SIGTERM 핸들러가 없는 Node.js 앱을 dumb-init 없이 컨테이너 PID 1로 실행하고 docker stop 시 종료 시간을 잰다",
+          "같은 앱에 dumb-init을 ENTRYPOINT로 붙여 docker stop 시 종료 시간을 다시 잰다",
+          "npm start와 node dist/main 두 실행 방식에서 SIGTERM이 앱 프로세스에 도달하는지 각각 로그로 확인한다",
+          "자식 프로세스를 띄우는 앱에서 dumb-init 유무에 따라 좀비 프로세스가 남는지 ps로 비교한다"
+        ],
+        "domainId": "dom-socar-02",
+        "fromItemIds": [
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-a635cd49407af9d2"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-4c01c42bcd3d4770",
+      "title": "팀 레거시 개선 (3) 쏘카존 관리 시스템 - 6년간 진행된 팀 레거시 코드 및 문서 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.socar.kr/dev/2026/02/14/legacy-code-and-docs-improvement"
+    },
+    {
+      "id": "ev-a635cd49407af9d2",
+      "title": "Node.js 컨테이너, 왜 깔끔하게 안 죽을까? (feat. Graceful shutdown)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.socar.kr/dev/2026/01/20/nodejs-graceful-shutdown"
+    }
+  ]
+}

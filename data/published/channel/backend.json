@@ -1,0 +1,429 @@
+{
+  "company": {
+    "slug": "channel",
+    "name": "채널코퍼레이션 / 채널톡"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-channel-01",
+      "label": "AI 에이전트 실행을 지원하는 백엔드 인프라 구축",
+      "counts": {
+        "blog": 7
+      },
+      "evidenceIds": [
+        "ev-ff2fd8377845cdb7",
+        "ev-a375b29449450009",
+        "ev-33808c9dff896a82",
+        "ev-059d0e0b54903aef",
+        "ev-022253ebf0dd90d2",
+        "ev-309f0c55753235f1",
+        "ev-40093360baa5299f"
+      ]
+    },
+    {
+      "id": "dom-channel-02",
+      "label": "서비스 메시와 모니터링 인프라 운영",
+      "counts": {
+        "blog": 6
+      },
+      "evidenceIds": [
+        "ev-8759bdc3be00844a",
+        "ev-779aeac5547171d2",
+        "ev-ddee0874890209ed",
+        "ev-026ef3526a0b92c7",
+        "ev-c11c826ccb4e0433",
+        "ev-14159fadaee03b36"
+      ]
+    },
+    {
+      "id": "dom-channel-03",
+      "label": "대용량 트래픽 처리와 데이터 저장소 엔지니어링",
+      "counts": {
+        "blog": 5
+      },
+      "evidenceIds": [
+        "ev-24d02d3e58b26831",
+        "ev-e3933c28d1508ec2",
+        "ev-62fe0d8e89c5ce8c",
+        "ev-0b6290932d145420",
+        "ev-17836ca7cc4860cd"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "첨부 파일 본문을 참조로만 넘기고 범위 지정 도구로만 읽는 에이전트 서버 만들기",
+        "body": "채널랩스가 부딪힌 문제는 파일 본문과 tool response가 통째로 컨텍스트에 쌓여, 대화가 길어질수록 토큰과 비용이 계속 누적된다는 것이었습니다. 같은 문제를 노트북에서 재현하려면 문서 수십 개가 붙은 대화형 에이전트를 만들고, 본문은 오브젝트 스토리지에 두고 프롬프트에는 메타데이터만 넣은 뒤 read_file·search_file 같은 범위 제한 도구를 호출할 때만 본문 일부가 들어오게 설계하면 됩니다. 응답을 사후에 요약해 줄이는 방식과, 처음부터 작게 들어오게 하는 방식의 누적 토큰 곡선을 같은 시나리오로 비교하면 차이가 눈으로 드러납니다.",
+        "steps": [
+          "파일 본문은 오브젝트 스토리지에 저장하고 프롬프트에는 파일 id·경로·크기 메타데이터만 넣는 구조를 구현한다",
+          "줄 범위나 검색어로 본문 일부만 돌려주는 read_file·search_file 도구를 정의하고 모델에 연결한다",
+          "도구 응답 크기에 서버 측 상한을 걸고 초과분은 잘라낸 뒤 이어서 조회할 위치를 함께 돌려준다",
+          "같은 질문 시나리오를 본문 전체 주입 방식과 lazy-loading 방식으로 각각 돌려 누적 토큰 수를 기록한다",
+          "자주 바뀌는 목록 데이터는 선택된 값만 프롬프트에 넣고 나머지는 조회 도구로 빼는 방식을 적용한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "context-assembly",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-33808c9dff896a82"
+        ]
+      },
+      {
+        "id": "sg-db-ai",
+        "title": "DB 접속 정보를 모르는 샌드박스에서 AI가 짠 코드를 돌리는 실행 서버 만들기",
+        "body": "미검증 코드를 서버에서 실행해야 할 때 가장 위험한 것은, 실행 환경이 뚫리는 순간 DB 자격 증명까지 함께 새어 나간다는 점입니다. 채널톡이 택한 방식대로 인증·권한·실행 환경 수명을 관리하는 제어 계층과 실제 코드가 도는 실행 환경을 갈라놓고, 질의는 실행 환경이 아니라 별도 데이터 접근 서비스가 대신 수행하게 만들면 경계가 생깁니다. 세션 상태를 실행 환경 밖에 두면 컨테이너를 언제 죽여도 이어서 실행할 수 있어, 유휴 환경을 회수하는 정책까지 같이 설계할 수 있습니다.",
+        "steps": [
+          "코드 실행 요청의 인증·권한 검사와 실행 환경 수명 관리를 맡는 제어 서버를 별도 프로세스로 만든다",
+          "실행 컨테이너에는 DB 접속 정보를 주입하지 않고 질의는 별도 데이터 접근 서비스가 대신 수행하게 한다",
+          "실행 세션의 변수와 진행 상태를 실행 환경 밖 저장소에 기록해 컨테이너를 재생성해도 이어지게 만든다",
+          "접속 정보나 내부 네트워크에 접근하려는 코드를 일부러 실행해 차단되는지 확인하는 테스트를 작성한다",
+          "유휴 세션을 일정 시간 뒤 회수하고 다음 요청에 새 실행 환경을 붙이는 정책을 구현한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "auth-access",
+          "container-env",
+          "job-recovery"
+        ],
+        "evidenceIds": [
+          "ev-a375b29449450009"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "워커당 대기 작업 수로 벌크 작업 워커를 늘렸다 줄이는 큐 스케일러 만들기",
+        "body": "대량 벌크 요청은 평소엔 한산하다가 한 번에 몰리기 때문에, 큐 길이 절대값만 보고 워커를 조절하면 늘렸다 줄였다를 반복하는 Oscillation에 빠집니다. 채널톡은 대기 작업 수를 현재 워커 수로 나눈 Per-Worker Queue Depth라는 상대 지표를 쓰고, 올릴 때는 배수로 빠르게, 내릴 때는 Time Decay로 보수적으로 움직여 이 진동을 없앴습니다. 가짜 벌크 요청 생성기만 있으면 노트북에서 두 방식의 워커 수 곡선을 나란히 그려 비교할 수 있습니다.",
+        "steps": [
+          "대량 벌크 요청을 잘게 쪼개 큐에 넣고 여러 워커가 나눠 처리하는 배치 실행기를 만든다",
+          "대기 작업 수를 현재 워커 수로 나눈 Per-Worker Queue Depth를 주기적으로 계산해 시계열로 기록한다",
+          "지표가 임계치를 넘으면 워커 수를 배수로 늘리는 Scale Up 규칙을 구현한다",
+          "부하가 내려갈 때 Time Decay를 적용해 워커를 천천히 줄이는 Scale Down 규칙을 구현한다",
+          "단순 큐 길이 임계치 방식으로 같은 스파이크 트래픽을 돌려 워커 수가 요동치는 구간을 그래프로 비교한다",
+          "외부 API Rate Limit 때문에 등록 초기에 큐가 급등하는 상황을 모의로 만들어 스케일 판단이 흔들리는지 확인한다"
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [
+          "async-queue",
+          "container-env",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-0b6290932d145420"
+        ]
+      },
+      {
+        "id": "sg-1000",
+        "title": "인덱스를 타는 조건만 허용하는 검색 요청 계층으로 1000만 행 백오피스 조회 고치기",
+        "body": "biz-crm에서 8초가 걸리던 검색의 원인은 데이터가 많아서가 아니라, 범용 필터 메서드가 컬럼에 LOWER()를 씌우면서 인덱스를 무력화한 것이었습니다. 채널톡은 실제 조회 패턴이 늘 채널ID를 포함한다는 사실을 확인한 뒤, 요청 자체를 SearchRequest로 좁히고 인덱스 히트를 보장하는 DAO만 노출해 200ms대로 줄였습니다. 더미 데이터 1000만 행이면 같은 실행 계획과 같은 개선 폭을 노트북에서 그대로 확인할 수 있습니다.",
+        "steps": [
+          "1000만 행 이상 더미 데이터를 넣은 테이블에 대소문자 무시 검색을 걸어 Full Table Scan이 찍히는 실행 계획을 확인한다",
+          "필수 필터와 선택 필터를 구분해 표현하는 SearchRequest 타입을 정의하고 조회 API가 이 타입만 받게 한다",
+          "인덱스 선두 컬럼이 조건에 없으면 질의를 거부하거나 다른 경로로 보내는 DAO를 구현한다",
+          "함수 기반 인덱스 추가·코드에서 LOWER 제거·전용 DAO 세 대안의 응답 시간을 데이터 규모별로 측정해 표로 정리한다",
+          "개선 전후 p95 응답 시간을 같은 질의 집합으로 측정해 기록한다"
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [
+          "data-model",
+          "layer-boundary",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-e3933c28d1508ec2"
+        ]
+      },
+      {
+        "id": "sg-ip-l4",
+        "title": "IP가 재활용돼도 죽은 커넥션을 다시 쓰지 않는 커넥션 풀을 가진 L4 프록시 만들기",
+        "body": "채널톡이 겪은 간헐적 503은 워크로드가 재시작될 때 프록시의 커넥션 풀이 IP:Port만을 키로 삼아, 사라진 인스턴스의 IP를 물려받은 새 인스턴스에 죽은 커넥션을 그대로 재사용한 데서 나왔습니다. 이 설계 차이를 직접 만져 보려면 작은 L4 포워드 프록시를 짜고, 풀 키를 IP:Port만으로 잡은 구현과 워크로드 식별자를 함께 묶은 구현을 둘 다 둔 뒤 컨테이너를 반복해서 죽였다 살리면 됩니다. 실패한 요청 수와 패킷 캡처가 두 방식의 차이를 숫자로 보여 줍니다.",
+        "steps": [
+          "TCP 요청을 뒤쪽 인스턴스로 넘기는 최소 L4 포워드 프록시를 직접 구현한다",
+          "컨테이너를 반복해서 지우고 다시 띄워 같은 IP가 다른 인스턴스에 재할당되는 상황을 스크립트로 만든다",
+          "커넥션 풀 키를 목적지 IP:Port로만 잡은 구현과 워크로드 식별자를 함께 묶은 구현을 둘 다 준비한다",
+          "두 구현에서 재시작 중 실패한 요청 수와 응답 지연을 부하 도구로 측정해 비교한다",
+          "종료된 대상의 커넥션을 감지해 풀에서 버리고 재시도하는 경로를 추가한다",
+          "tcpdump로 패킷을 캡처해 핸드셰이크 없이 데이터가 먼저 도착하는 구간을 찾아 기록한다"
+        ],
+        "domainId": "dom-channel-02",
+        "coversItemIds": [
+          "container-env",
+          "network-boundary",
+          "incident-diagnosis"
+        ],
+        "evidenceIds": [
+          "ev-c11c826ccb4e0433"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-suggestion-3",
+        "from": "레이어를 나눈 백엔드 레포에서 패키지 의존 규칙을 문서로만 적어 봤다면",
+        "to": "모듈 간 직접 import를 검사하는 AST 테스트를 CI에 걸어 위반 시 빌드를 실패시키기",
+        "body": "채널톡은 CLAUDE.md에 적어 둔 모듈 간 의존 금지 규칙이 계속 무시되자, 규칙을 문서가 아니라 코드로 강제하는 쪽으로 방향을 바꿨습니다. 도메인마다 공개 진입점 파일을 하나 두고 그 밖의 내부 패키지 참조를 AST 수준에서 잡아내면, 사람이든 AI든 리뷰 전에 CI가 먼저 막습니다. 자연어 지침만 줬을 때와 테스트로 강제했을 때의 위반 횟수를 세어 보면 이 전환의 효과를 정량으로 말할 수 있습니다.",
+        "steps": [
+          "서브도메인 간 직접 import 금지 같은 아키텍처 규칙을 문장 목록으로 먼저 정리한다",
+          "소스의 AST를 순회해 금지된 import 경로를 찾아내는 테스트를 작성한다",
+          "도메인마다 외부에 공개할 진입점 파일을 하나 두고 그 밖의 내부 패키지 참조를 위반으로 판정한다",
+          "일부러 규칙을 어긴 커밋을 올려 CI가 실패하는지 확인한다",
+          "같은 규칙을 자연어 지침으로만 줬을 때와 테스트로 강제했을 때의 위반 발생 횟수를 세어 비교한다"
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [
+          "layer-boundary",
+          "quality-automation"
+        ],
+        "evidenceIds": [
+          "ev-309f0c55753235f1"
+        ]
+      },
+      {
+        "id": "sg-http-msa",
+        "from": "서비스 두세 개가 HTTP로 서로 호출하는 토이 MSA를 만들어 봤다면",
+        "to": "서비스·API·도메인 엔티티를 노드로 적재한 그래프에 멀티홉 질의를 걸어 영향 범위를 답하는 MCP 서버 붙이기",
+        "body": "단일 레포만 보는 코딩 도구는 '이 API를 고치면 어디까지 영향이 가는가'를 자주 틀립니다. 채널톡은 코드 분석과 도메인 지식을 Service·APIEndpoint·DomainEntity 같은 노드와 호출 관계로 그래프에 적재하고, 이를 MCP 서버로 노출해 AI가 실시간으로 조회하게 만들었습니다. 토이 MSA 위에서 같은 구조를 만들면 가변 길이 경로 질의 한 줄이 여러 단계 간접 호출 체인을 한 번에 답하는 감각을 얻을 수 있습니다.",
+        "steps": [
+          "각 서비스의 API 엔드포인트와 호출 대상을 소스에서 추출하는 파서를 만든다",
+          "Service·APIEndpoint·DomainEntity를 노드로, 호출 관계를 간선으로 그래프 DB에 적재한다",
+          "특정 API를 바꿀 때 몇 단계 뒤 서비스까지 영향이 가는지 돌려주는 가변 길이 경로 질의를 작성한다",
+          "그래프 질의를 도구로 노출하는 MCP 서버를 만들고 코딩 에이전트에서 실제로 호출한다",
+          "같은 질문을 레포 전체 검색으로 답했을 때와 그래프 질의로 답했을 때의 누락 건수를 비교한다"
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [
+          "http-contract",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-40093360baa5299f"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "from": "쿠버네티스에 앱을 올리고 롤링 업데이트로 배포해 봤다면",
+        "to": "ztunnel을 노드 단위 blue-green으로 점진 drain하며 무중단 업그레이드 절차를 런북대로 실행하기",
+        "body": "노드마다 하나씩 도는 데이터플레인 컴포넌트는 일반 롤링 업데이트로 올리면 그 노드의 트래픽이 통째로 끊기는 구간이 생깁니다. 채널톡은 istio-cni는 in-place로 올리되 ztunnel만 노드 단위 blue-green으로 옮기는 런북을 만들어 이 구간을 없앴습니다. kind 클러스터에 노드 그룹을 둘로 나눠 두면 cordon과 drain을 반복하며 5xx 수치가 어떻게 달라지는지 직접 볼 수 있습니다.",
+        "steps": [
+          "노드 그룹을 둘로 나누고 nodeSelector로 구버전과 신버전 ztunnel을 서로 다른 노드에 배치한다",
+          "istiod가 신뢰하는 ztunnel 서비스 계정 목록에 두 리소스 이름을 모두 등록한다",
+          "istio-cni는 in-place로 올리고 ztunnel만 노드 단위로 교체하는 순서를 런북 문서로 작성한다",
+          "구버전 노드를 하나씩 cordon·drain하며 5xx와 TCP reset 수치를 기록한다",
+          "일반 롤링 업데이트로 같은 업그레이드를 다시 돌려 끊김 구간의 차이를 측정한다"
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [
+          "orchestration-ops",
+          "deploy-pipeline"
+        ],
+        "evidenceIds": [
+          "ev-ddee0874890209ed"
+        ]
+      },
+      {
+        "id": "sg-prometheus-grafana",
+        "from": "Prometheus와 Grafana로 서비스 지표 대시보드를 만들어 봤다면",
+        "to": "Kafka 기반 ingest-storage로 Mimir를 띄우고 ingester ordinal과 partition이 1:1로 묶이는 제약 확인하기",
+        "body": "Mimir의 ingest-storage는 일반적인 Kafka consumer group과 달리 ingester pod의 ordinal이 partition 번호에 고정됩니다. 그래서 replica를 줄이거나 StatefulSet 이름을 바꾸는 평범한 운영 동작이 수집 자체를 멈추게 만들 수 있고, min_partition_owners_count와 zone 구성이 그 경계를 결정합니다. 대시보드만 만들어 본 단계에서 한 칸 더 들어가려면 이 제약을 직접 건드려 보는 것이 빠릅니다.",
+        "steps": [
+          "Mimir를 Kafka 기반 ingest-storage 구성으로 띄우고 remote_write로 지표를 흘려 넣는다",
+          "ingester StatefulSet의 ordinal과 Kafka partition 번호가 어떻게 대응되는지 로그와 설정에서 확인해 정리한다",
+          "min_partition_owners_count 값을 바꿔 가며 replica를 줄였을 때 쓰기가 막히는 지점을 관찰한다",
+          "zone-aware 3-zone 구성으로 바꾼 뒤 한 zone을 내렸을 때 수집이 이어지는지 확인한다",
+          "committed offset이 없는 새 consumer group을 만들어 partition 처음부터 replay가 도는 상황을 재현한다"
+        ],
+        "domainId": "dom-channel-02",
+        "fromItemIds": [
+          "observability",
+          "orchestration-ops"
+        ],
+        "evidenceIds": [
+          "ev-8759bdc3be00844a"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "from": "테이블 스키마를 바꾸며 마이그레이션 스크립트를 돌려 봤다면",
+        "to": "Export와 ETL 변환·Import로 새 테이블을 만들고 Dual Write와 임시 병합 테이블로 읽기 전환까지 끝내기",
+        "body": "16억 건 규모에서는 레코드를 한 줄씩 읽어 옮기는 방식이 시간과 비용 모두에서 무너집니다. 채널톡은 테이블을 Export로 스토리지에 내리고 Glue ETL로 변환한 뒤 Import로 새 테이블을 만들고, 그 사이 변경분은 Dual Write와 TmpUserBadge 병합으로 메웠습니다. 작은 데이터로 같은 파이프라인을 짜 보면 빈 값 처리 때문에 Import가 통째로 실패하는 함정과 버전 기반 병합의 필요성을 직접 겪게 됩니다.",
+        "steps": [
+          "원본 테이블을 Export로 스토리지에 내리고 옮길 필드만 남기는 ETL 변환 스크립트를 작성한다",
+          "값이 비어 있는 필드가 Import 실패를 일으키는지 확인하고 빈 값을 제거하는 처리를 넣는다",
+          "Import로 만든 새 테이블과 원본에 같은 변경을 동시에 쓰는 Dual Write 구간을 구현한다",
+          "Export 시점 이후의 변경을 임시 테이블에 모았다가 버전 값으로 최신 것만 남겨 병합한다",
+          "전환 전후 레코드 수와 표본 레코드 값을 대조하는 정합성 검증 리포트를 만든다",
+          "한 줄씩 읽어 옮기는 방식과 Export·Import 방식의 소요 시간과 비용을 같은 데이터로 비교한다"
+        ],
+        "domainId": "dom-channel-03",
+        "fromItemIds": [
+          "schema-change",
+          "legacy-migration"
+        ],
+        "evidenceIds": [
+          "ev-62fe0d8e89c5ce8c"
+        ]
+      },
+      {
+        "id": "sg-nosql",
+        "from": "NoSQL 테이블에 보조 인덱스를 걸어 조회 기능을 만들어 봤다면",
+        "to": "한 파티션 키에 쓰기를 몰아 GSI 백프레셔로 메인 테이블 쓰기까지 거부되는 지점을 재현하고 필드를 분리해 측정하기",
+        "body": "채널톡의 User 테이블 쓰로틀링은 읽기 부하가 아니라, 스파이크성으로 갱신되는 Badge 쓰기와 GSI 백프레셔가 겹쳐서 생겼습니다. GSI가 밀리면 메인 테이블 쓰기까지 거부되기 때문에, 자주 바뀌는 필드를 GSI 없는 별도 테이블로 떼는 결정이 나왔습니다. 작은 테이블에 한 채널로 쓰기를 몰아 보면 이 전파 경로와 분리 효과를 지표로 확인할 수 있습니다.",
+        "steps": [
+          "채널 id를 파티션 키로 쓰는 보조 인덱스를 만들고 한 채널에 쓰기를 집중시키는 부하 스크립트를 돌린다",
+          "보조 인덱스 쓰로틀링이 메인 테이블 쓰기 거부로 번지는 시점의 지표를 기록한다",
+          "스파이크성으로 갱신되는 필드를 보조 인덱스 없는 별도 테이블로 분리해 같은 부하를 다시 준다",
+          "분리 전후의 쓰로틀링 횟수와 트랜잭션 충돌 횟수를 비교해 정리한다"
+        ],
+        "domainId": "dom-channel-03",
+        "fromItemIds": [
+          "data-model",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-17836ca7cc4860cd"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-ff2fd8377845cdb7",
+      "title": "이메일 기반 고객 문의를 채널톡 유저챗으로 연결하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9e0ca2ce"
+    },
+    {
+      "id": "ev-a375b29449450009",
+      "title": "AI가 방금 짠 코드, 저희 서버에서 돌아갑니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/11966c9d"
+    },
+    {
+      "id": "ev-33808c9dff896a82",
+      "title": "사내 AI 에이전트 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/b085ab62"
+    },
+    {
+      "id": "ev-059d0e0b54903aef",
+      "title": "AI Native 레포에서 조직으로: hollon-ai 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9436b86d"
+    },
+    {
+      "id": "ev-022253ebf0dd90d2",
+      "title": "6개월간 코드 한 줄도 안 쓰고, 100만 줄 기여하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/69c5a365"
+    },
+    {
+      "id": "ev-309f0c55753235f1",
+      "title": "AI가 규칙을 \"알잘딱\" 지키는 백엔드 레포 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/98c23cdb"
+    },
+    {
+      "id": "ev-40093360baa5299f",
+      "title": "이 서비스만 고치면 되겠지? AI가 놓치는 숨은 의존성을 추적하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/9fef77a3"
+    },
+    {
+      "id": "ev-8759bdc3be00844a",
+      "title": "Grafana Mimir에 Kafka를 도입하기 전 미리 알았다면",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c2580480"
+    },
+    {
+      "id": "ev-779aeac5547171d2",
+      "title": "Istio 3-4편: 507 status code와 istiod disconnected 탐지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/e92ce438"
+    },
+    {
+      "id": "ev-ddee0874890209ed",
+      "title": "Istio 3-3편: Ambient mode 안전하게 업그레이드하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/b004fdb9"
+    },
+    {
+      "id": "ev-026ef3526a0b92c7",
+      "title": "Istio 3-2편: Partially Enrolled Pod와 Untaint Controller",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/1f761f31"
+    },
+    {
+      "id": "ev-c11c826ccb4e0433",
+      "title": "Istio 3-1편: 503과 Half-open Connection",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/82576790"
+    },
+    {
+      "id": "ev-14159fadaee03b36",
+      "title": "Istio 2편: Envoy config로 해부하는 Ambient mode",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/c5193569"
+    },
+    {
+      "id": "ev-24d02d3e58b26831",
+      "title": "AWS가 DynamoDB를 만든 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/0e09a182"
+    },
+    {
+      "id": "ev-e3933c28d1508ec2",
+      "title": "biz-crm IndexedDAO 적용기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/fcb35d5d"
+    },
+    {
+      "id": "ev-62fe0d8e89c5ce8c",
+      "title": "메시지 전송 트래픽 100배에도 끄떡 없는 User 테이블로 뜯어고치기 (2)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/ece3f7e9"
+    },
+    {
+      "id": "ev-0b6290932d145420",
+      "title": "급증하는 트래픽 안정적으로 처리하기: 개선편(1) 동적 스케일링",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/6748dc7e"
+    },
+    {
+      "id": "ev-17836ca7cc4860cd",
+      "title": "메시지 트래픽 100배에도 끄떡 없게 고객 테이블 뜯어고치기 (1)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/6ace7347"
+    }
+  ]
+}

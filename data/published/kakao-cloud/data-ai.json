@@ -1,0 +1,217 @@
+{
+  "company": {
+    "slug": "kakao-cloud",
+    "name": "카카오엔터프라이즈 / 카카오클라우드"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-kakao-cloud-01",
+      "label": "피지컬 AI 센서·영상 스트림 데이터 수집 파이프라인",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-f9a7d43badf338ad"
+      ]
+    },
+    {
+      "id": "dom-kakao-cloud-02",
+      "label": "GPU 기반 AI 모델 서빙·데이터 처리 최적화",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-24bc67191715dc03",
+        "ev-f79ac40e1375abde",
+        "ev-80a8c545fddc26a1"
+      ]
+    },
+    {
+      "id": "dom-kakao-cloud-03",
+      "label": "대규모 GPU 분산학습 클러스터 네트워크 최적화",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-b8f414b5da3e01ed",
+        "ev-c855f7d227813ce6"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "가짜 센서·카메라 스트림을 현장용·사무용 역할로 나눠 적재하기",
+        "body": "제조 현장의 센서·영상 스트림은 실시간으로 쌓이면서도, 현장(OT) 쪽 원본과 사무(IT) 쪽 분석 데이터의 접근 권한이 갈려야 합니다. 노트북에서 가짜 센서 값과 프레임 메타데이터를 만들어 Pub/Sub 방식으로 흘려보내고, 역할에 따라 볼 수 있는 저장 경로가 달라지는 수집 파이프라인을 직접 만들어 봅니다.",
+        "steps": [
+          "초당 수백 건의 가짜 센서 값과 영상 프레임 메타데이터를 만들어 내는 생성기를 작성한다",
+          "생성된 이벤트를 발행·구독 방식의 메시지 큐로 흘려보내고 구독자가 저장소에 적재하게 만든다",
+          "현장 운영자 역할은 원본 스트림 전체를, 사무 분석가 역할은 집계된 요약 테이블만 읽을 수 있게 저장 경로별 권한을 나눈다",
+          "발행 시각과 적재 시각의 차이를 재서 수집 지연시간을 시간대별로 기록한다"
+        ],
+        "domainId": "dom-kakao-cloud-01",
+        "coversItemIds": [
+          "ingest-load",
+          "pipeline-flow",
+          "auth-access"
+        ],
+        "evidenceIds": [
+          "ev-f9a7d43badf338ad"
+        ]
+      },
+      {
+        "id": "sg-ttft-tpot",
+        "title": "동시 요청을 늘리며 TTFT·TPOT이 어떻게 무너지는지 곡선으로 그리기",
+        "body": "LLM 서빙은 TTFT, TPS, TPOT, Concurrency, KV Cache 지표 사이에서 SLO 균형점을 찾는 문제입니다. 작은 오픈 모델을 CPU나 노트북 GPU로 띄우고 동시 요청 수를 단계적으로 올리면서 각 지표가 서로 어떻게 맞바뀌는지 측정해, 지정한 SLO를 지키는 최대 동시 요청 수를 실험으로 찾습니다.",
+        "steps": [
+          "작은 오픈 언어 모델을 로컬에서 스트리밍 응답으로 서빙하는 추론 서버를 띄운다",
+          "동시 요청 수를 1, 4, 16, 64로 올리며 요청마다 TTFT와 토큰당 소요시간(TPOT)을 기록한다",
+          "초당 전체 토큰 처리량(TPS)과 동시 요청 수의 관계를 그래프로 그려 처리량이 꺾이는 지점을 찾는다",
+          "TTFT 상한과 TPOT 상한을 SLO로 정하고 이를 지키는 최대 동시 요청 수를 표로 정리한다"
+        ],
+        "domainId": "dom-kakao-cloud-02",
+        "coversItemIds": [
+          "predict-serve",
+          "observability",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-24bc67191715dc03"
+        ]
+      },
+      {
+        "id": "sg-gpu-1-8-gpu",
+        "title": "GPU를 1장씩 쪼개 줄 때와 8장씩 묶어 줄 때 놀리는 GPU 비율 비교하기",
+        "body": "학습·실험 작업은 필요한 GPU 수가 제각각인데, 할당 단위가 8장이면 점진적 확장 때 놀리는 자원이 커집니다. 가상의 작업 도착 로그를 만들어 두 할당 방식으로 스케줄링을 시뮬레이션하고, 유휴 GPU 비율과 같은 시간에 돌릴 수 있는 실험 수가 얼마나 달라지는지 계산합니다.",
+        "steps": [
+          "GPU 1~8장을 요구하는 학습 작업이 시간에 따라 도착하는 가짜 작업 로그를 생성한다",
+          "1장 단위로 할당하는 정책과 8장 단위로만 할당하는 정책으로 같은 로그를 스케줄링하는 시뮬레이터를 작성한다",
+          "정책별 유휴 GPU 비율과 작업 평균 대기시간을 시간대별로 계산한다",
+          "GPU 시간당 단가를 가정해 두 정책의 월 비용과 동시 실험 가능 개수를 비교한 표를 만든다"
+        ],
+        "domainId": "dom-kakao-cloud-02",
+        "coversItemIds": [
+          "metric-definition",
+          "experiment-compare",
+          "cost-reduction"
+        ],
+        "evidenceIds": [
+          "ev-80a8c545fddc26a1"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-kubernetes",
+        "from": "컨테이너로 만든 배치 스크립트를 Kubernetes에 올려 돌려 봤다",
+        "to": "대용량 NetCDF 기상 데이터를 청크 단위로 변환하는 배치 워커를 Kubernetes에 배포하고, 작업 큐 길이에 따라 HPA가 Pod 수를 늘리고 줄이도록 설정한 뒤 처리량과 응답 지연을 측정한다",
+        "body": "이지스는 쿠버네티스 엔진에서 HPA로 분산 처리 규모를 조절해 NetCDF 데이터 가공 처리량을 3배로 올렸습니다. 부하에 따라 Pod가 늘어나는 것을 눈으로 확인하고 HPA 설정값이 처리량에 주는 영향을 수치로 남기는 데까지 나아갑니다.",
+        "steps": [
+          "공개된 NetCDF 샘플 파일을 시간·공간 청크 단위로 나눠 변환하는 워커 컨테이너를 만든다",
+          "변환 요청 대기열을 두고 워커 Pod가 대기열에서 청크를 가져가 처리하도록 배포한다",
+          "CPU 사용률 목표치를 바꿔 가며 HPA가 Pod 수를 조절하는 과정을 기록한다",
+          "설정값별 처리량과 평균 응답 시간을 비교표로 정리한다"
+        ],
+        "domainId": "dom-kakao-cloud-02",
+        "fromItemIds": [
+          "orchestration-ops"
+        ],
+        "evidenceIds": [
+          "ev-f79ac40e1375abde"
+        ]
+      },
+      {
+        "id": "sg-gpu",
+        "from": "여러 GPU로 분산 학습을 돌리고 학습 시간만 비교해 봤다",
+        "to": "여러 노드에서 NCCL all-reduce 벤치마크를 돌려 실측 대역폭을 이론 대역폭 대비 효율 퍼센트로 계산하고, 네트워크 인터페이스 바인딩과 토폴로지를 바꿔 가며 효율이 떨어지는 지점을 찾는다",
+        "body": "카카오클라우드는 8-Rail Optimized Fat-Tree와 SHARP, 네트워크 인터페이스 고정 같은 정밀 튜닝으로 NCCL 이론치의 95%를 달성했습니다. 학습 속도를 결과로만 보지 않고 GPU 간 통신 병목을 수치로 분리해 보는 실습입니다.",
+        "steps": [
+          "GPU가 있는 노드 두 대 이상(또는 클라우드 GPU 인스턴스)에서 NCCL all-reduce 벤치마크를 메시지 크기별로 실행한다",
+          "측정한 버스 대역폭을 NIC 이론 대역폭으로 나눠 효율 퍼센트를 계산해 로그로 남긴다",
+          "프로세스가 사용하는 네트워크 인터페이스 바인딩을 바꿔 가며 효율 변화를 비교한다",
+          "효율이 크게 떨어진 조건의 원인을 통신 경로 기준으로 정리한다"
+        ],
+        "domainId": "dom-kakao-cloud-03",
+        "fromItemIds": [
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-c855f7d227813ce6"
+        ]
+      },
+      {
+        "id": "sg-kubernetes-gpu",
+        "from": "Kubernetes에 학습 작업을 띄워 GPU를 써 봤다",
+        "to": "두 팀이 GPU 한 풀을 나눠 쓰는 상황을 가정해 네임스페이스별 GPU 쿼터와 우선순위 큐를 설정하고, 같은 작업 묶음을 Slurm 큐에 올렸을 때와 GPU 활용률·대기시간을 비교한다",
+        "body": "카카오클라우드는 B200 255노드에서 Slurm 대비 Kubernetes 멀티테넌시의 GPU 자원 활용 우위를 검증했습니다. 소규모 환경에서 같은 작업 로그로 두 스케줄링 방식의 활용률을 나란히 재 봅니다.",
+        "steps": [
+          "GPU 요구량과 실행시간이 다른 학습 작업 로그를 두 팀 몫으로 나눠 만든다",
+          "Kubernetes 네임스페이스에 팀별 GPU 쿼터와 작업 우선순위를 설정해 작업 묶음을 실행한다",
+          "같은 작업 묶음을 Slurm 파티션과 큐 정책으로 실행한다",
+          "방식별 GPU 활용률과 팀별 평균 대기시간을 나란히 비교한다"
+        ],
+        "domainId": "dom-kakao-cloud-03",
+        "fromItemIds": [
+          "orchestration-ops"
+        ],
+        "evidenceIds": [
+          "ev-b8f414b5da3e01ed"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-f9a7d43badf338ad",
+      "title": "<고객 사례> 🦾 공정 지연 40% 감소의 비결, 피지컬 AI를 위한 디밀리언의 멀티클라우드 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/257"
+    },
+    {
+      "id": "ev-24bc67191715dc03",
+      "title": "현장 스케치 I 증권사 AI 도입 가속화를 위한 AI 인프라 전략 세미나",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/290"
+    },
+    {
+      "id": "ev-f79ac40e1375abde",
+      "title": "<고객 사례> 응답속도 50% 단축, 데이터 처리량 3배 증가시킨 '이지스'",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/289"
+    },
+    {
+      "id": "ev-80a8c545fddc26a1",
+      "title": "<고객 사례> GS리테일 AI 혁신 스토리: GPU 비용 35% 절감 비결은?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/253"
+    },
+    {
+      "id": "ev-b8f414b5da3e01ed",
+      "title": "[Tech] Blackwell B200 GPU 기반 Cloud-Native 분산 학습 플랫폼 구현",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/284"
+    },
+    {
+      "id": "ev-c855f7d227813ce6",
+      "title": "️TOP500 세계 39위! 카카오클라우드 AI 슈퍼컴퓨터 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/283"
+    }
+  ]
+}

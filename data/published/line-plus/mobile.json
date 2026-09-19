@@ -1,0 +1,193 @@
+{
+  "company": {
+    "slug": "line-plus",
+    "name": "라인플러스"
+  },
+  "job": {
+    "slug": "mobile",
+    "name": "모바일"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-line-plus-02",
+      "label": "iOS·크로스플랫폼 앱 설정과 장애 모니터링",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-6629c15e9585409a",
+        "ev-cf27cabaf659cd52"
+      ]
+    },
+    {
+      "id": "dom-line-plus-03",
+      "label": "AI 에이전트용 Android 개발 도구",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-fc584354289ef378"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-ios",
+        "title": "문자열 키 없이 타입으로만 읽고 쓰는 iOS 설정 저장소 만들기",
+        "body": "라인플러스 iOS 설정 글은 설정 항목이 수백 개로 불어나면 문자열 키 파싱이 화면 코드 곳곳으로 새고, 설정 모듈이 도메인 모듈을 거꾸로 참조하게 되는 문제를 다룬다. 같은 문제를 빈 프로젝트에서 일부러 재현한 뒤, AttributedString처럼 키 자체가 값 타입을 데리고 다니는 구조로 다시 설계해 잘못된 키·잘못된 타입이 런타임이 아니라 컴파일 단계에서 걸리게 만드는 것이 이 프로젝트의 목표다. 저장소는 여러 화면에서 동시에 읽히므로 Swift 6 Sendable과 OSAllocatedUnfairLock까지 함께 붙여야 구조가 완성된다.",
+        "steps": [
+          "설정 키 200개 규모의 샘플 iOS 앱을 만들고 Bool·Int·열거형·중첩 구조체가 섞이도록 값 타입을 구성한다",
+          "키 정의가 자기 값 타입을 제네릭 파라미터로 들고 있게 만들어 읽고 쓸 때 캐스팅 코드가 사라지게 한다",
+          "문자열 키를 직접 쓰는 방식과 타입 키 방식을 같은 화면에 나란히 구현해 오타·타입 불일치가 빌드에서 걸리는지 비교한다",
+          "설정 모듈이 도메인 모듈을 참조하지 않도록 프로토콜 경계를 두고 의존 방향을 뒤집는다",
+          "설정 저장소를 Sendable로 만들고 내부 캐시를 OSAllocatedUnfairLock으로 감싼 뒤 동시 읽기·쓰기 테스트를 돌린다",
+          "기본값과 키 이름 변경 마이그레이션 규칙을 테스트로 고정해 키를 추가하거나 지워도 기존 값이 살아남는지 검증한다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "coversItemIds": [
+          "layer-boundary",
+          "environment-config",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-6629c15e9585409a"
+        ]
+      },
+      {
+        "id": "sg-compose-semantics-ui",
+        "title": "Compose 화면 변경을 이미지와 semantics 트리로 판정하는 UI 회귀 검사기 만들기",
+        "body": "라인플러스 Android CLI 글은 AI 에이전트가 코드를 고쳤을 때 \"빌드가 됐다\"만으로는 화면이 의도대로 바뀌었는지 알 수 없다는 문제에서 출발한다. 에뮬레이터를 띄우지 않고 Compose Preview를 렌더링해 이미지를 남기고 semantics 트리를 덤프하면, 사람이 눈으로 확인하던 판정을 기계가 대신할 수 있다. 픽셀 비교만 쓰면 폰트 렌더링 차이에 흔들리므로 semantics 쪽 텍스트 비교를 함께 두는 것이 핵심이고, 이 검사기는 에이전트가 없어도 UI 회귀 테스트로 그대로 쓰인다.",
+        "steps": [
+          "Compose 화면 20개 정도가 들어간 샘플 Android 앱을 만들고 각 화면에 Preview를 붙인다",
+          "에뮬레이터 없이 Preview를 렌더링해 PNG 파일로 저장하는 실행 경로를 구성한다",
+          "렌더링한 화면의 semantics 트리를 덤프해 텍스트·접근성 라벨·클릭 가능 여부를 파일로 남긴다",
+          "기준 이미지와 새 이미지의 픽셀 차이 임계값을 정해 의미 없는 미세 차이는 통과시키도록 조정한다",
+          "색만 바꾼 변경과 버튼을 통째로 지운 변경을 각각 넣어 두 경우가 다르게 판정되는지 확인한다",
+          "판정 결과를 통과 여부와 깨진 항목 목록으로 출력해 로그를 읽지 않고도 원인을 알 수 있게 한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "coversItemIds": [
+          "write-tests",
+          "quality-automation",
+          "devex-tooling"
+        ],
+        "evidenceIds": [
+          "ev-fc584354289ef378"
+        ]
+      },
+      {
+        "id": "sg-flutter",
+        "title": "네트워크가 끊긴 동안 쌓아 뒀다가 복구되면 보내는 Flutter 크래시 리포트 큐 만들기",
+        "body": "라인플러스 장애 모니터링 글은 크래시 자체보다 release·environment·breadcrumb 같은 맥락이 함께 실려야 원인을 좁힐 수 있다고 말한다. 그런데 지하철이나 비행기 모드처럼 전송이 막힌 순간의 크래시는 맥락째로 사라진다. 전송 실패한 이벤트를 로컬에 큐로 쌓아 두고 연결이 돌아오면 순서대로 올려 보내되, 며칠 뒤에 도착해도 어느 빌드에서 난 장애인지 구분되도록 맥락을 이벤트에 박아 두는 것이 이 프로젝트가 푸는 문제다. 전송 직전 필터로 민감한 값을 지우는 단계까지 있어야 저장해 둔 payload가 위험 요소가 되지 않는다.",
+        "steps": [
+          "Flutter 샘플 앱에 의도적으로 예외를 던지는 화면을 만들어 크래시 이벤트를 발생시킨다",
+          "전송에 실패한 이벤트를 로컬 저장소에 큐로 쌓고 앱을 완전히 종료했다 켜도 남아 있게 만든다",
+          "연결이 회복되면 쌓인 이벤트를 순서대로 재전송하고 중복 수신을 막는 고유 식별자를 부여한다",
+          "이벤트마다 release와 environment 값을 함께 저장해 나중에 도착해도 어느 빌드·어느 환경인지 구분되게 한다",
+          "전송 직전 단계에서 토큰·이메일 같은 값을 지우는 필터를 넣고 필터를 거친 payload를 테스트로 검증한다",
+          "비행기 모드 전환과 저장소 가득 참 상황을 시뮬레이션해 큐가 무한히 커지지 않는 상한 정책을 확인한다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "coversItemIds": [
+          "local-offline-data",
+          "observability",
+          "error-contract"
+        ],
+        "evidenceIds": [
+          "ev-cf27cabaf659cd52"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-ios-2",
+        "from": "여러 화면이 같은 상태 객체를 공유하는 iOS 앱을 만들어 봤다",
+        "to": "Swift 6 strict concurrency를 켜고 공유 객체를 Sendable로 정리한 뒤 잠금을 OSAllocatedUnfairLock으로 바꿔 경고 없이 빌드한다",
+        "body": "라인플러스 iOS 설정 글의 절반은 설정 저장소처럼 앱 전역에서 동시에 읽히는 객체를 Swift 6 동시성 모델 위에 올리는 이야기다. 공유 객체에 @MainActor를 붙여 경고만 없애면 읽기마다 메인 스레드로 넘어가 화면 그리기와 경쟁하게 된다. 읽기가 압도적으로 많은 캐시라면 actor 격리 대신 가벼운 잠금이 맞는 선택일 수 있고, 두 방식의 차이를 직접 재 보면 판단 근거가 생긴다.",
+        "steps": [
+          "프로젝트의 Swift 언어 모드를 6으로 올리고 strict concurrency 경고를 전부 목록으로 뽑는다",
+          "공유 객체를 값 타입으로 바꿀 수 있는 것과 잠금이 필요한 것으로 나눠 표로 정리한다",
+          "읽기가 훨씬 많은 캐시에 OSAllocatedUnfairLock을 적용하고 적용 전후의 읽기 지연을 측정해 비교한다",
+          "@MainActor를 붙여 경고만 덮어 둔 지점을 찾아 실제 격리 경계로 다시 설계한다",
+          "여러 스레드가 동시에 읽고 쓰는 스트레스 테스트를 돌려 값이 깨지거나 교착이 생기는지 확인한다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "fromItemIds": [
+          "mvvm-structure"
+        ],
+        "evidenceIds": [
+          "ev-6629c15e9585409a"
+        ]
+      },
+      {
+        "id": "sg-sdk",
+        "from": "크래시 리포팅 SDK를 앱에 붙여 오류가 대시보드에 올라오는 것까지 확인해 봤다",
+        "to": "release·environment·trace·breadcrumb과 기능 단위 태그를 함께 실어 어느 배포의 어떤 흐름에서 난 장애인지 리포트만 보고 가려낸다",
+        "body": "SDK를 붙이기만 하면 스택트레이스는 모이지만 \"이 오류가 어제 올린 빌드에서 새로 생긴 것인지\", \"결제 흐름에서만 나는지\"는 알 수 없다. 라인플러스는 Flutter 앱에서 release·environment로 배포 단위를 가르고 breadcrumb으로 크래시 직전 동선을 남기며 구조화 태그로 기능별 필터를 만들었다. 같은 축을 내 앱에 심어 두면 리포트 목록을 정렬하는 것만으로 원인 후보가 좁혀진다.",
+        "steps": [
+          "앱 버전과 빌드 번호를 release 값으로 실어 배포 단위로 이슈가 묶이는지 대시보드에서 확인한다",
+          "개발·스테이징·운영 빌드가 서로 다른 environment 값을 보내도록 빌드 설정을 나눈다",
+          "화면 전환과 주요 버튼 탭을 breadcrumb으로 남겨 크래시 직전 동선이 리포트에 보이게 한다",
+          "네트워크 호출에 trace 식별자를 붙여 앱 오류와 서버 요청을 같은 흐름으로 이어 본다",
+          "결제·로그인처럼 기능 단위로 태그를 달고 대시보드에서 기능별 오류율을 필터링해 본다"
+        ],
+        "domainId": "dom-line-plus-02",
+        "fromItemIds": [
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-cf27cabaf659cd52"
+        ]
+      },
+      {
+        "id": "sg-ci-android-apk",
+        "from": "CI에서 Android 유닛 테스트와 APK 빌드를 자동으로 돌려 봤다",
+        "to": "CI 스크립트에 뭉쳐 있는 Gradle 호출을 목적별 하위 명령으로 떼어내고 결과를 기계가 읽는 형식으로 내보내 코딩 에이전트가 직접 호출하게 만든다",
+        "body": "CI 스크립트는 사람이 한 번 보고 마는 로그를 남기지만, 에이전트에게는 \"무엇이 왜 실패했는지\"가 구조화된 값으로 필요하다. 라인플러스는 IDE가 하던 빌드·테스트·검증을 CLI 명령으로 꺼내 대규모 Android 프로젝트에서 에이전트가 스스로 돌릴 수 있게 했다. 모듈이 수십 개인 프로젝트에서는 매번 전체 빌드를 돌리면 호출 한 번이 몇 분씩 걸리므로, 변경 범위만 고르는 명령이 함께 있어야 실제로 쓸 만해진다.",
+        "steps": [
+          "CI 스크립트에 뭉쳐 있는 Gradle 호출을 빌드·테스트·정적 검사 하위 명령으로 쪼개고 각 명령의 입력과 출력을 문서로 고정한다",
+          "명령 실행 결과를 JSON으로 출력해 실패 원인을 프로그램이 항목별로 구분할 수 있게 한다",
+          "변경된 모듈만 골라 빌드·테스트하는 명령을 만들어 전체 빌드와 걸리는 시간을 비교한다",
+          "종료 코드 규칙을 정해 컴파일 실패·테스트 실패·환경 문제를 호출한 쪽이 구분하게 한다",
+          "만든 명령들을 코딩 에이전트에 연결해 작은 수정 과제 하나를 사람 개입 없이 끝내게 해 본다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "fromItemIds": [
+          "deploy-pipeline"
+        ],
+        "evidenceIds": [
+          "ev-fc584354289ef378"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-6629c15e9585409a",
+      "title": "AttributedString 구조로 풀어낸 대규모 iOS 설정 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/a-large-scale-ios-configuration-system-implemented-with-an-attributedstring-structure"
+    },
+    {
+      "id": "ev-cf27cabaf659cd52",
+      "title": "앱 성공을 위한 필수 요소: 장애모니터링",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/outage-monitoring-for-app-success"
+    },
+    {
+      "id": "ev-fc584354289ef378",
+      "title": "AI 에이전트를 위한 Android CLI: 대규모 모바일 개발 환경에 적용하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/android-cli-for-ai-agents-at-scale"
+    }
+  ]
+}

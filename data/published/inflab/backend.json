@@ -1,0 +1,263 @@
+{
+  "company": {
+    "slug": "inflab",
+    "name": "인프랩 / 인프런"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-inflab-02",
+      "label": "LLM 게이트웨이·SSE 스트리밍과 미디어 전송 최적화",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-256f073fb240b1e8",
+        "ev-bf8d35d06e55dca0",
+        "ev-4dc891a90dc184ed"
+      ]
+    },
+    {
+      "id": "dom-inflab-03",
+      "label": "PR 프리뷰 환경 구축과 시스템콜 동시성 디버깅",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-6e4cc639b7967b6a",
+        "ev-f3de48af92e5da7d"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-low-medium-high-llm",
+        "title": "모델명 대신 low/medium/high 등급만 노출하는 LLM 호출 중계 서버",
+        "body": "사이드 프로젝트마다 제공 업체 API 키로 LLM을 직접 부르면 키가 흩어지고 모델을 바꿀 때마다 호출부를 전부 고쳐야 합니다. 인프랩은 이 문제를 모델명 대신 비용 상한 기반 등급을 노출하는 게이트웨이로 풀었습니다. 같은 발상을 노트북 위 작은 중계 서버로 옮겨, 등급과 실제 모델의 매핑을 설정으로 빼고 호출부를 건드리지 않은 채 모델이 교체되는지, 서비스·기능 축으로 사용량이 구분돼 쌓이는지를 직접 확인하는 프로젝트입니다.",
+        "steps": [
+          "low/medium/high 등급과 실제 모델을 잇는 매핑 설정 파일 형식을 정의한다",
+          "등급 이름만 받아 해당 모델 제공 업체로 요청을 전달하는 중계 엔드포인트를 구현한다",
+          "제공 업체 API 키를 중계 서버 한 곳에만 두고 클라이언트에는 내부 토큰을 발급한다",
+          "요청 헤더에 담긴 서비스 이름과 기능 이름으로 토큰 사용량을 적재하는 테이블을 만든다",
+          "서비스별·기능별 토큰 사용량과 추정 비용을 보여주는 대시보드 화면을 붙인다",
+          "매핑 설정만 바꿔 호출부 수정 없이 모델이 교체되는지 확인하는 테스트를 작성한다",
+          "제공 업체가 5xx를 돌려줄 때 같은 등급의 다른 모델로 재시도하는 경로를 구현한다"
+        ],
+        "domainId": "dom-inflab-02",
+        "coversItemIds": [
+          "llm-in-service",
+          "third-party-api",
+          "environment-config"
+        ],
+        "evidenceIds": [
+          "ev-256f073fb240b1e8"
+        ]
+      },
+      {
+        "id": "sg-gif-mp4-avif",
+        "title": "업로드된 GIF를 MP4로 바꾸고 AVIF 썸네일을 내려주는 이미지 전송 파이프라인",
+        "body": "인프랩은 엣지 리사이저에 AVIF 변환과 GIF→MP4 변환을 더해 이미지 응답 크기를 줄였습니다. 같은 문제를 가짜 이미지 더미로 재현할 수 있습니다. 요청 시점에 끝나야 하는 리사이즈와 시간이 오래 걸리는 GIF 변환을 갈라, 앞은 즉시 응답하고 뒤는 큐로 넘기는 구조를 만들고 변환 전후 응답 크기 P90을 실제로 재서 얼마나 줄었는지 숫자로 남기는 것이 이 프로젝트의 핵심 결과물입니다.",
+        "steps": [
+          "이미지 업로드를 받아 원본을 오브젝트 스토리지에 저장하는 API를 만든다",
+          "업로드 이벤트를 큐로 넘겨 FFmpeg가 GIF를 MP4로 변환하게 하는 워커를 구현한다",
+          "폭·높이 파라미터를 받아 리사이즈 결과를 즉시 반환하는 리사이저를 구현한다",
+          "Accept 헤더를 보고 AVIF·WebP·원본 중 하나를 골라 내려주는 분기를 넣는다",
+          "변환에 실패한 파일을 다시 처리할 수 있도록 재시도 큐와 상태 컬럼을 둔다",
+          "이미지 수백 장의 변환 전후 응답 크기를 모아 P90 값을 비교한 표를 만든다",
+          "같은 원본에 대한 변환 결과를 캐시해 중복 변환이 일어나지 않게 한다"
+        ],
+        "domainId": "dom-inflab-02",
+        "coversItemIds": [
+          "async-queue",
+          "container-env",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-4dc891a90dc184ed"
+        ]
+      },
+      {
+        "id": "sg-pr",
+        "title": "쿠키 값으로 PR별 프리뷰 환경을 갈라 보내는 라우팅 프록시",
+        "body": "QA 환경이 하나뿐이면 배포 순번을 기다리게 되고, PR마다 주소를 따로 주면 서비스 사이를 오갈 때 맥락이 끊깁니다. 인프랩은 동일 URL을 유지한 채 쿠키 값으로 병렬 Preview 환경을 갈랐습니다. 이 아이디어를 도커 컨테이너 몇 개와 경량 프록시만으로 재현해, 브라우저 탭마다 다른 PR 화면이 뜨면서도 주소는 같은 상태를 직접 만들어 보는 프로젝트입니다.",
+        "steps": [
+          "PR 번호를 담은 쿠키를 심어 주는 진입 페이지를 만든다",
+          "쿠키 값에 따라 같은 URL 요청을 서로 다른 프리뷰 백엔드로 보내는 프록시 규칙을 작성한다",
+          "쿠키가 없는 요청은 기본 환경으로 보내는 폴백 규칙을 정의한다",
+          "프리뷰 대상 컨테이너를 PR 번호별로 띄우고 내리는 스크립트를 작성한다",
+          "여러 프리뷰 환경을 동시에 띄운 채 브라우저 탭마다 다른 화면이 뜨는지 확인한다",
+          "살아 있는 프리뷰 환경 목록과 각각이 가리키는 커밋을 보여주는 상태 페이지를 만든다",
+          "생성된 지 일정 시간이 지난 프리뷰 환경을 자동으로 정리하는 작업을 넣는다"
+        ],
+        "domainId": "dom-inflab-03",
+        "coversItemIds": [
+          "container-env",
+          "deploy-pipeline",
+          "http-contract"
+        ],
+        "evidenceIds": [
+          "ev-f3de48af92e5da7d"
+        ]
+      },
+      {
+        "id": "sg-llm",
+        "title": "골든 데이터셋으로 LLM 답변을 채점해 프롬프트 회귀를 잡는 평가 러너",
+        "body": "프롬프트 한 줄을 고치면 답변 품질이 어디서 나빠졌는지 눈으로는 알기 어렵습니다. 인프랩은 Golden Dataset과 LLM-as-a-Judge로 이 판단을 자동화했습니다. 질문과 기대 근거를 짝지은 데이터셋을 직접 만들고, 심판 모델의 채점 결과를 실행마다 비교해 점수가 떨어진 질문만 골라내는 러너를 만들면 프롬프트 변경을 테스트처럼 다룰 수 있습니다.",
+        "steps": [
+          "질문과 기대 근거를 짝지은 골든 데이터셋 파일 형식을 정한다",
+          "데이터셋의 모든 질문을 한 번에 돌려 답변을 수집하는 실행기를 만든다",
+          "정확성과 근거 일치를 점수로 매기게 하는 심판 모델용 채점 프롬프트를 작성한다",
+          "채점 결과를 항목별 평균 점수로 집계해 리포트 파일로 남긴다",
+          "직전 실행보다 점수가 떨어진 질문만 모아 보여주는 비교 기능을 붙인다",
+          "평가 실행을 CI에 연결하고 기준 점수에 못 미치면 빌드가 실패하게 한다",
+          "같은 질문을 여러 번 돌려 채점 점수가 얼마나 흔들리는지 편차를 기록한다"
+        ],
+        "domainId": "dom-inflab-02",
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-bf8d35d06e55dca0"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-llm-api-api",
+        "from": "LLM API를 호출해 답변을 한 번에 돌려주는 챗봇 API를 만들어 봤다면",
+        "to": "Spring MVC와 Virtual Thread로 토큰을 SSE로 흘려보내고, 동시 접속을 늘려가며 쓰레드가 고갈되는 지점을 측정한다",
+        "body": "LLM 채팅은 한 요청이 수십 초간 연결을 붙잡고 있어서, 요청당 플랫폼 쓰레드를 물리는 구조로는 동시 접속이 조금만 늘어도 쓰레드가 바닥납니다. 인프랩이 Spring MVC에 Virtual Thread를 얹어 이 문제를 푼 것과 같은 조건을 만들어, 옵션을 켠 서버와 끈 서버의 지연·실패율 차이를 직접 재 보세요. blocking 호출을 synchronized 안으로 넣어 pinning까지 재현하면 왜 이 조합이 필요한지가 숫자로 남습니다.",
+        "steps": [
+          "답변 토큰을 받는 대로 SSE로 내보내는 엔드포인트로 응답 방식을 바꾼다",
+          "Virtual Thread 실행 옵션을 켠 서버와 끈 서버를 각각 띄운다",
+          "동시 접속 수를 단계별로 올리며 응답 지연과 실패율을 기록한다",
+          "쓰레드 덤프를 떠서 대기 중인 쓰레드 수가 두 서버에서 어떻게 다른지 비교한다",
+          "synchronized 블록 안에서 블로킹 호출을 하도록 바꿔 pinning이 생기는지 확인한다",
+          "클라이언트가 연결을 끊었을 때 서버 쪽 스트림과 모델 호출이 정리되는지 검증한다"
+        ],
+        "domainId": "dom-inflab-02",
+        "fromItemIds": [
+          "llm-in-service",
+          "third-party-api"
+        ],
+        "evidenceIds": [
+          "ev-bf8d35d06e55dca0"
+        ]
+      },
+      {
+        "id": "sg-suggestion",
+        "from": "업로드 파일을 오브젝트 스토리지에 저장하는 기능을 만들어 봤다면",
+        "to": "객체 크기 분포를 쿼리로 뽑아 Intelligent-Tiering을 크기 구간별로 점진 적용하고, 보관 비용이 얼마나 줄었는지 계산한다",
+        "body": "저장은 쉬운데 쌓인 다음이 문제입니다. 인프랩은 VOD 산출물과 로그가 쌓이며 늘어난 S3 보관 비용을, 객체 크기 분포를 먼저 확인하고 Lifecycle rule과 CopyObject로 스토리지 클래스를 옮기는 방식으로 줄였습니다. 작은 객체는 전환이 오히려 손해라는 점을 포함해, 어떤 기준으로 대상을 고르고 얼마를 아꼈는지 표로 남기는 것이 이 실습의 결과물입니다.",
+        "steps": [
+          "버킷에 쌓인 객체를 크기 구간과 마지막 접근 시점 기준으로 집계하는 쿼리를 작성한다",
+          "스토리지 클래스 전환에서 제외할 최소 객체 크기 기준을 정한다",
+          "Lifecycle rule로 오래된 접두사부터 스토리지 클래스를 바꾸는 규칙을 적용한다",
+          "이미 올라가 있는 객체의 스토리지 클래스를 CopyObject로 바꾸는 스크립트를 돌린다",
+          "적용 전후 월 보관 비용을 크기 구간별로 계산해 절감률 표로 정리한다",
+          "다시 읽지 않는 로그성 데이터에는 만료 규칙을 따로 둔다"
+        ],
+        "domainId": "dom-inflab-02",
+        "fromItemIds": [
+          "third-party-api",
+          "environment-config"
+        ],
+        "evidenceIds": [
+          "ev-4dc891a90dc184ed"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "from": "여러 스레드로 파일을 동시에 처리하는 스크립트를 만들며 간헐적 실패를 겪어 봤다면",
+        "to": "strace로 mkdirat 호출의 순서와 시간 간격을 추적해 디렉토리 생성 경합을 짚고, EEXIST를 에러로 처리하는 코드를 고친다",
+        "body": "재현이 잘 안 되는 간헐적 실패는 로그만 봐서는 원인을 못 잡습니다. 인프랩은 shaka-packager의 Cannot open file to write 오류를 시스템콜 추적으로 내려가 8μs 차이의 디렉토리 생성 경합으로 규명했습니다. 같은 모양의 경합을 직접 만들어 놓고 strace 로그에서 두 mkdirat의 타임스탬프와 반환값을 찾아보면, 애플리케이션 로그보다 한 층 아래에서 원인을 확정하는 방법이 몸에 남습니다.",
+        "steps": [
+          "여러 스레드가 같은 출력 디렉토리를 동시에 만들려 하는 재현 코드를 작성한다",
+          "실패가 나타날 때까지 반복 실행하면서 실패율을 기록한다",
+          "strace로 프로세스의 파일시스템 시스템콜을 타임스탬프와 함께 수집한다",
+          "수집한 로그에서 mkdirat 호출 사이의 시간 간격과 반환값을 찾아 비교한다",
+          "EEXIST를 성공으로 취급하도록 디렉토리 생성 코드를 고쳐 실패가 사라지는지 확인한다",
+          "작업 시작 전 출력 디렉토리를 미리 만들어 두는 우회책과 코드 수정안의 차이를 정리한다"
+        ],
+        "domainId": "dom-inflab-03",
+        "fromItemIds": [
+          "concurrency-guard",
+          "incident-diagnosis"
+        ],
+        "evidenceIds": [
+          "ev-6e4cc639b7967b6a"
+        ]
+      },
+      {
+        "id": "sg-github-actions",
+        "from": "GitHub Actions로 빌드와 배포를 자동화해 봤다면",
+        "to": "Argo CD가 PR 웹훅과 preview 라벨을 보고 PR별 Application을 만들게 하고, Helm 템플릿으로 Ingress 제외와 리소스 축소를 적용한다",
+        "body": "파이프라인이 한 환경에만 배포하면 QA는 결국 순번을 기다립니다. 인프랩은 Argo CD가 PR 웹훅과 라벨을 감지해 PR별 Application을 만들게 하고, 프리뷰 환경에서는 Helm 값으로 Ingress를 빼고 리소스를 줄여 비용을 눌렀습니다. 로컬 클러스터에서 같은 흐름을 만들어 보면 PR이 열릴 때 생기고 닫힐 때 사라지는 환경을 선언으로 다루는 감각을 익힐 수 있습니다.",
+        "steps": [
+          "로컬 쿠버네티스 클러스터에 Argo CD를 설치하고 저장소를 연결한다",
+          "PR 번호를 값으로 받아 네임스페이스와 릴리스 이름을 만드는 Helm 차트를 작성한다",
+          "프리뷰용 값 파일에서 Ingress 생성을 끄고 replica와 리소스 요청량을 줄인다",
+          "preview 라벨이 붙은 PR만 대상으로 삼도록 Pull Request 생성기를 설정한다",
+          "PR이 닫히면 생성됐던 Application과 네임스페이스가 사라지는지 확인한다",
+          "환경 하나를 띄우는 데 걸리는 시간과 점유하는 리소스 양을 측정해 기록한다"
+        ],
+        "domainId": "dom-inflab-03",
+        "fromItemIds": [
+          "deploy-pipeline",
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-f3de48af92e5da7d"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-256f073fb240b1e8",
+      "title": "사내 LLM 요청을 한곳으로 모은 AI Gateway 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260825-ai-gateway/"
+    },
+    {
+      "id": "ev-bf8d35d06e55dca0",
+      "title": "학습에이전트 - Building the Brain",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20260621-study-agent/학습에이전트 - Building the Brain/"
+    },
+    {
+      "id": "ev-4dc891a90dc184ed",
+      "title": "Amazon S3 보관 비용과 이미지 CDN 트래픽 최적화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20251029-optimize-s3/"
+    },
+    {
+      "id": "ev-6e4cc639b7967b6a",
+      "title": "strace 추적으로 8μs 차이의 동시성 버그 찾기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20251210-strace-shaka-packager-debugging/"
+    },
+    {
+      "id": "ev-f3de48af92e5da7d",
+      "title": "Argo CD, Linkerd 기반 QA 병목 제거: PR Preview 환경 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20251121-pr-preview/"
+    }
+  ]
+}

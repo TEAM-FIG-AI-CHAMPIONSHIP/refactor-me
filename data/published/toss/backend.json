@@ -1,0 +1,342 @@
+{
+  "company": {
+    "slug": "toss",
+    "name": "비바리퍼블리카 / 토스"
+  },
+  "job": {
+    "slug": "backend",
+    "name": "서버·백엔드"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-toss-01",
+      "label": "레거시 결제 시스템 재설계와 원장 현대화",
+      "counts": {
+        "blog": 3
+      },
+      "evidenceIds": [
+        "ev-e30cf2aea7bf99b5",
+        "ev-2eefd5404923cb92",
+        "ev-5053c01c02c93589"
+      ]
+    },
+    {
+      "id": "dom-toss-02",
+      "label": "사내 API 연동 자동화 MCP 서버",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-3755653e9731090b"
+      ]
+    },
+    {
+      "id": "dom-toss-03",
+      "label": "백엔드 서비스 E2E 테스트 자동화",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-e33748d0bd6b0959"
+      ]
+    },
+    {
+      "id": "dom-toss-04",
+      "label": "대규모 서버·배치 인프라 운영 체계화",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-3c5a5ca9fa00f33e",
+        "ev-e8a7120bfd539e4f",
+        "ev-9a9e070286376a5d",
+        "ev-50ee8b76b38008f4"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-db-insert-only",
+        "title": "공유 DB에 있던 결제 원장을 INSERT-only 독립 원장으로 떼어내기",
+        "body": "여러 도메인이 같은 결제 원장 테이블을 직접 읽고 쓰면 컬럼 하나 바꾸는 데도 모든 도메인이 함께 묶입니다. 주문·정산 역할을 하는 가짜 서비스가 Kafka로 결제 이벤트를 발행하고, 원장 서비스는 그 이벤트만 구독해 UPDATE 없이 INSERT로만 잔액 변화를 쌓도록 만들어 보세요. 잔액은 행을 덮어쓰는 대신 이벤트를 합산해 계산하고, 기존 단일 테이블과 신규 원장에 비동기로 이중 적재한 뒤 두 결과가 어긋나는 지점을 찾으면 무중단 이관이 왜 이중 적재와 대조부터 시작하는지 체감할 수 있습니다.",
+        "steps": [
+          "주문·정산처럼 결제 이벤트를 발행하는 가짜 도메인 서비스를 두 개 이상 만들고 Kafka 토픽으로 이벤트를 흘려보낸다",
+          "결제 원장 테이블을 UPDATE 없이 INSERT만 허용하는 스키마로 설계하고 잔액을 이벤트 합산으로 계산하는 조회 경로를 구현한다",
+          "같은 결제 이벤트가 두 번 도착해도 원장 행이 중복으로 쌓이지 않도록 멱등 키 처리를 넣는다",
+          "레거시 단일 테이블과 신규 독립 원장에 비동기로 이중 적재하고 두 저장소의 잔액을 대조하는 검증 작업을 작성한다",
+          "신규 원장 쪽 적재만 실패한 상황을 만들어 재처리로 따라잡는 과정을 테스트로 재현한다"
+        ],
+        "domainId": "dom-toss-01",
+        "coversItemIds": [
+          "data-model",
+          "async-queue",
+          "transaction-boundary"
+        ],
+        "evidenceIds": [
+          "ev-e30cf2aea7bf99b5"
+        ]
+      },
+      {
+        "id": "sg-3-api",
+        "title": "가맹점 파라미터 3종을 하나의 결제 세션 요청 객체로 변환하는 결제창 API 만들기",
+        "body": "결제창은 오래될수록 가맹점마다 다른 파라미터와 예외 조건이 코드 곳곳의 분기로 남습니다. 구버전·신버전·모바일 규격을 각각 정의해 두고, 입력 규격마다 Converter를 붙여 공통 SessionCreationRequest 하나로 모은 뒤 할부·간편결제 같은 선택 기능은 Feature 단위로 떼어내 보세요. 코어 세션 생성 로직은 규격을 모르는 채로 두고, 구버전 요청이 재작성 전후로 같은 응답을 주는지 비교하는 테스트가 하위 호환성을 지키는 안전장치가 됩니다.",
+        "steps": [
+          "구버전·신버전·모바일용으로 서로 다른 결제 요청 파라미터 규격 세 벌을 문서로 정의한다",
+          "입력 규격마다 Converter를 두어 공통 SessionCreationRequest 하나로 변환하는 구조를 구현한다",
+          "할부·간편결제처럼 가맹점마다 켜고 끄는 조건을 Feature 단위로 분리해 세션 생성 로직에서 분기문을 걷어낸다",
+          "구버전 파라미터로 보낸 요청이 재작성 전후에 동일한 응답을 주는지 비교하는 하위 호환성 테스트를 작성한다",
+          "지원하지 않는 파라미터 조합이 들어왔을 때 가맹점이 원인을 구분할 수 있는 오류 응답 규약을 정한다"
+        ],
+        "domainId": "dom-toss-01",
+        "coversItemIds": [
+          "http-contract",
+          "rule-engine",
+          "layer-boundary"
+        ],
+        "evidenceIds": [
+          "ev-2eefd5404923cb92"
+        ]
+      },
+      {
+        "id": "sg-openapi-mcp-tool",
+        "title": "OpenAPI 문서를 읽어 에이전트가 호출할 MCP Tool로 바꿔주는 연동 서버 만들기",
+        "body": "사내 API를 붙일 때마다 스펙을 읽고 클라이언트 코드를 쓰는 반복을 줄이려면, 스펙 자체를 에이전트가 이해할 수 있는 형태로 내보내야 합니다. OpenAPI 문서를 파싱해 엔드포인트마다 MCP Tool 스키마를 만들고, 인증 헤더와 필수 파라미터 채우는 방법은 MCP Prompt로 노출해 보세요. 서버가 세션을 들고 있지 않는 Stateless Streamable-HTTP 방식과 오래 걸리는 호출을 위한 ASYNC 실행을 같이 다뤄 보면 도구 호출 규격이 왜 엄격해야 하는지 드러납니다.",
+        "steps": [
+          "OpenAPI 스펙 문서를 파싱해 엔드포인트마다 MCP Tool 스키마를 생성하는 변환기를 구현한다",
+          "인증 헤더와 필수 파라미터 작성 규칙을 MCP Prompt로 노출해 에이전트가 호출 형식을 되묻지 않고 채우게 한다",
+          "세션 상태를 서버에 두지 않는 Stateless Streamable-HTTP 방식으로 도구 호출 응답을 전달한다",
+          "오래 걸리는 API 호출을 ASYNC 모드로 실행하고 진행 상태를 에이전트에게 돌려주는 흐름을 만든다",
+          "스펙에 없는 필드나 잘못된 타입으로 도구가 호출됐을 때 거절하고 수정 힌트를 반환하는 검증을 넣는다"
+        ],
+        "domainId": "dom-toss-02",
+        "coversItemIds": [
+          "third-party-api",
+          "tool-calling",
+          "http-contract"
+        ],
+        "evidenceIds": [
+          "ev-3755653e9731090b"
+        ]
+      },
+      {
+        "id": "sg-db-db",
+        "title": "사용자·DB별로 쿼리를 그룹에 매칭해 동시 실행 수와 대형 쿼리를 제한하는 DB 프록시 만들기",
+        "body": "하나의 분석용 DB를 배치·대시보드·서비스가 같이 쓰면 대형 집계 하나가 나머지를 통째로 밀어냅니다. 쿼리 앞단에 프록시를 두고 접속 사용자·대상 DB·쿼리 타입 조건으로 그룹을 매칭한 뒤, 그룹마다 동시 실행 수와 메모리 상한을 걸어 보세요. 스캔 행 수나 실행 시간이 기준을 넘는 쿼리를 잡아 끊는 규칙까지 넣고 배치와 대시보드 쿼리를 동시에 쏟아부으면, 가중치 설정이 응답 시간에 어떻게 반영되는지 숫자로 볼 수 있습니다.",
+        "steps": [
+          "접속 사용자·대상 DB·쿼리 타입 조건으로 들어온 쿼리를 그룹에 매칭하는 classifier를 구현한다",
+          "그룹마다 동시 실행 쿼리 수 상한과 메모리 상한을 두고 초과 요청은 대기열에 넣는다",
+          "스캔 행 수나 실행 시간이 기준을 넘는 대형 쿼리를 감지해 강제 종료하는 규칙을 넣는다",
+          "배치성 대량 집계와 대시보드 조회를 동시에 실행해 그룹 가중치에 따른 응답 시간 변화를 측정한다",
+          "그룹별 대기 시간과 거절 건수를 지표로 내보내 어떤 그룹이 자원을 과점하는지 확인할 수 있게 한다"
+        ],
+        "domainId": "dom-toss-04",
+        "coversItemIds": [
+          "concurrency-guard",
+          "perf-tuning",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-3c5a5ca9fa00f33e"
+        ]
+      },
+      {
+        "id": "sg-yaml",
+        "title": "계층별 설정을 순서대로 합쳐 수백 대 서버 YAML을 생성하는 설정 빌더 만들기",
+        "body": "서버가 늘어날 때 설정 파일을 복사해 쓰면 JVM 옵션 한 줄이 서버마다 조금씩 달라지고, 장애가 나기 전까지 그 편차를 아무도 모릅니다. global·cluster·app-group·phase·app 같은 계층을 순서대로 병합해 최종 설정을 만드는 오버레이 규칙을 직접 짜고, 길고 반복되는 JVM 옵션은 템플릿으로 뽑아 서버별 값만 끼워 넣어 보세요. 가상 서버 수백 대 분량을 한 번에 생성해 병합 결과를 검사하는 테스트가 핵심 안전장치가 됩니다.",
+        "steps": [
+          "global·cluster·app-group·phase·app 계층을 순서대로 병합해 최종 설정을 만드는 오버레이 규칙을 구현한다",
+          "길고 반복되는 JVM 옵션을 템플릿으로 정의하고 서버별 값만 끼워 넣어 전개하는 기능을 만든다",
+          "가상 서버 수백 대 분량의 설정을 한 번에 생성해 계층 병합 결과가 기대와 다른 항목을 찾아내는 테스트를 작성한다",
+          "설정 변경 전후의 최종 YAML 차이를 출력해 어떤 서버가 영향을 받는지 미리 볼 수 있게 한다",
+          "비밀값은 병합 대상에서 빼고 실행 시점에 주입되도록 분리한다"
+        ],
+        "domainId": "dom-toss-04",
+        "coversItemIds": [
+          "environment-config",
+          "deploy-pipeline",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-9a9e070286376a5d"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-playwright-e2e",
+        "from": "Playwright로 로그인·결제 시나리오 E2E 테스트를 몇 개 작성해 봤다면",
+        "to": "화면 요소와 공통 동작을 함수형 Page Object로 묶고 Worker Threads로 병렬 실행해 실패한 케이스의 비디오·스크린샷을 Slack으로 보내기",
+        "body": "시나리오가 늘어나면 셀렉터와 대기 로직이 테스트마다 복사되어 화면이 조금만 바뀌어도 전부 손봐야 합니다. 공통 동작을 함수형 Page Object로 추출해 한 곳만 고치면 전체가 따라오게 만들고, 실행 시간은 Worker Threads 병렬화로 줄여 보세요. 실패했을 때 비디오와 스크린샷이 리포트에 붙고 요약이 Slack으로 날아오면, 회귀 테스트가 배포 속도를 붙잡지 않고 따라올 수 있습니다.",
+        "steps": [
+          "클릭·입력·대기 같은 공통 동작을 함수형 Page Object로 추출해 시나리오 코드에서 셀렉터를 걷어낸다",
+          "공통 대기 로직을 한 곳에서 고친 뒤 전체 시나리오가 함께 바뀌는지 확인한다",
+          "테스트 시나리오를 Worker Threads로 병렬 실행하고 직렬 실행 대비 총 소요 시간을 기록한다",
+          "실패한 케이스의 비디오와 스크린샷을 저장해 HTML 리포트에 첨부한다",
+          "실행 결과 요약과 실패 목록을 Slack 채널로 전송하는 리포팅을 붙인다"
+        ],
+        "domainId": "dom-toss-03",
+        "fromItemIds": [
+          "write-tests",
+          "quality-automation"
+        ],
+        "evidenceIds": [
+          "ev-e33748d0bd6b0959"
+        ]
+      },
+      {
+        "id": "sg-spring-boot-api-https",
+        "from": "Spring Boot API 서버를 한 대 띄워 HTTPS로 서비스해 봤다면",
+        "to": "기존 경로를 그대로 둔 채 HTTP/3·TLS 1.3 신규 경로를 Two Track으로 함께 띄우고 Multi-Layer Cache를 얹어 두 경로의 응답 지연을 비교하기",
+        "body": "오래된 시스템을 한 번에 갈아엎지 않고 현대화하려면 신규 경로와 레거시 경로가 동시에 서비스되는 기간을 견뎌야 합니다. 같은 API를 HTTP/3와 TLS 1.3을 쓰는 신규 경로로 한 벌 더 띄우고, 조회에는 로컬 캐시와 원격 캐시를 계층으로 쌓아 보세요. 패킷 손실을 넣은 환경에서 두 경로의 지연 분포를 비교하면 프로토콜 교체가 어떤 조건에서 실제 이득인지 알 수 있고, 트래픽을 되돌리는 절차까지 만들어 두면 전환의 전제가 완성됩니다.",
+        "steps": [
+          "기존 HTTP/1.1 경로는 그대로 둔 채 HTTP/3와 TLS 1.3을 지원하는 신규 경로를 따로 띄운다",
+          "로컬 캐시와 원격 캐시를 계층으로 쌓은 Multi-Layer Cache를 조회 API에 적용한다",
+          "패킷 손실과 지연을 인위적으로 주입한 환경에서 두 경로의 응답 지연 분포를 측정해 비교한다",
+          "캐시 계층별 적중률을 지표로 남겨 어느 계층이 실제 부하를 흡수하는지 확인한다",
+          "트래픽 일부만 신규 경로로 보내다가 되돌리는 전환·롤백 절차를 정리하고 실행해 본다"
+        ],
+        "domainId": "dom-toss-01",
+        "fromItemIds": [
+          "deploy-pipeline",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-5053c01c02c93589"
+        ]
+      },
+      {
+        "id": "sg-cron-spring-batch",
+        "from": "cron이나 Spring Batch로 정산 배치를 주기 실행해 봤다면",
+        "to": "Kubernetes CronJob이 같은 배치를 두 번 실행하는 조건을 테스트로 재현한 뒤 Jenkins Job DSL과 Dynamic Provisioning으로 배치 실행 자원까지 코드로 선언하기",
+        "body": "정산처럼 틀리면 안 되는 배치는 스케줄러가 exactly-once를 보장해 주는지부터 확인해야 합니다. Kubernetes CronJob을 노드 재시작이나 실행 지연 상황에 두고 중복 실행을 직접 만들어 본 뒤, 결과가 틀어지지 않도록 실행 단위에 멱등 처리를 넣어 보세요. 그다음 Groovy로 Jenkins Job DSL을 작성해 여러 배치의 공통 설정을 한 곳에서 선언하고, 실행량에 따라 워커를 만들고 회수하는 흐름까지 코드로 남기면 됩니다.",
+        "steps": [
+          "Kubernetes CronJob을 노드 재시작·실행 지연 상황에 두고 같은 배치가 두 번 실행되는 조건을 재현한다",
+          "중복 실행이 발생해도 정산 결과가 틀어지지 않도록 실행 단위에 멱등 처리를 넣는다",
+          "Groovy로 Jenkins Job DSL을 작성해 여러 배치의 공통 설정을 한 곳에서 선언한다",
+          "배치 실행량에 따라 워커 노드를 생성하고 회수하는 Dynamic Provisioning 흐름을 구성한다",
+          "거대 SQL 한 덩어리로 된 정산 로직을 구간별로 쪼개 중단 지점부터 이어서 실행할 수 있게 만든다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [
+          "scheduled-job",
+          "job-recovery"
+        ],
+        "evidenceIds": [
+          "ev-50ee8b76b38008f4"
+        ]
+      },
+      {
+        "id": "sg-aws-access-key-s3-sqs",
+        "from": "AWS Access Key를 환경변수에 넣어 S3나 SQS에 접근해 봤다면",
+        "to": "사설 CA 인증서로 받은 임시 자격 증명을 쓰는 AWS Roles Anywhere 구조로 바꿔 장기 Access Key를 없애고 사내 서버와 클라우드의 접근 경로를 한 방식으로 맞추기",
+        "body": "장기 Access Key는 한 번 유출되면 회수 전까지 계속 유효하고, 사내 서버와 클라우드가 서로 다른 방식으로 자격 증명을 받으면 관리 지점이 둘로 갈립니다. 사설 CA를 세워 서버 인증서를 발급하고 이를 신뢰 앵커로 등록해, 코드가 인증서를 임시 자격 증명으로 교환해 AWS를 호출하도록 바꿔 보세요. 갱신이 실패하는 상황까지 만들어 보면 만료 처리를 어디에 둬야 하는지 분명해집니다.",
+        "steps": [
+          "사설 CA를 만들고 서버 인증서를 발급해 AWS Roles Anywhere 신뢰 앵커로 등록한다",
+          "코드에서 장기 Access Key를 제거하고 인증서로 교환한 임시 자격 증명으로 AWS 리소스를 호출하도록 바꾼다",
+          "임시 자격 증명 만료 시점에 갱신이 실패하는 상황을 만들어 호출 실패와 재발급 동작을 확인한다",
+          "사내 가상 서버와 클라우드 인스턴스가 같은 절차로 자격 증명을 받도록 공통 스크립트로 정리한다",
+          "인증서 주체별로 접근 가능한 리소스를 나눠 최소 권한 정책을 적용한다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [
+          "environment-config",
+          "network-boundary"
+        ],
+        "evidenceIds": [
+          "ev-e8a7120bfd539e4f"
+        ]
+      },
+      {
+        "id": "sg-docker",
+        "from": "Docker로 데이터베이스를 띄워 쿼리 실행 계획과 응답 시간을 비교해 봤다면",
+        "to": "StarRocks 클러스터에 배치·대시보드·서비스 쿼리를 함께 태우고 user 기반과 db 기반 Resource Group 격리를 각각 적용해 간섭 정도를 측정하기",
+        "body": "쿼리 한 건의 성능이 아니라 여러 워크로드가 섞였을 때의 간섭이 실제 운영에서 문제가 됩니다. StarRocks에 대량 집계와 대시보드 조회를 동시에 태워 서로 느려지는 구간을 먼저 기록하고, user 조건으로 나누는 격리와 db 조건으로 나누는 격리를 각각 적용해 결과를 비교해 보세요. cpu_weight와 exclusive_cpu_cores를 바꿔가며 우선순위가 응답 시간에 반영되는 지점을 찾으면 어떤 기준으로 그룹을 나눠야 하는지 판단할 근거가 생깁니다.",
+        "steps": [
+          "StarRocks 클러스터를 띄우고 배치성 대량 집계와 대시보드 조회를 동시에 실행해 서로 느려지는 구간을 기록한다",
+          "user 조건으로 매칭하는 classifier와 db 조건으로 매칭하는 classifier를 각각 구성해 결과를 비교한다",
+          "cpu_weight와 exclusive_cpu_cores 값을 바꿔가며 우선순위가 응답 시간에 반영되는 지점을 찾는다",
+          "big query 제한 값을 조정해 비정상적으로 큰 쿼리가 차단되는 임계값을 실험하고 정리한다"
+        ],
+        "domainId": "dom-toss-04",
+        "fromItemIds": [
+          "container-env",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-3c5a5ca9fa00f33e"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-e30cf2aea7bf99b5",
+      "title": "레거시 결제 원장을 확장 가능한 시스템으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-5"
+    },
+    {
+      "id": "ev-2eefd5404923cb92",
+      "title": "가맹점은 변함없이, 결제창 시스템 전면 재작성하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-2"
+    },
+    {
+      "id": "ev-5053c01c02c93589",
+      "title": "20년 레거시를 넘어 미래를 준비하는 시스템 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-1"
+    },
+    {
+      "id": "ev-3755653e9731090b",
+      "title": "API 연동 자동화를 위한 여정: 토스는 왜 사내 MCP 서버를 개발하였는가? with Spring-AI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/internal-mcp-server"
+    },
+    {
+      "id": "ev-e33748d0bd6b0959",
+      "title": "토스인컴 세금 환급 서비스 : 빠른 속도에서 품질을 지키기 위한 E2E 자동화 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/income-qa-e2e-automation"
+    },
+    {
+      "id": "ev-3c5a5ca9fa00f33e",
+      "title": "StarRocks 운영기: Resource Group으로 멀티테넌트 워크로드 격리하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/operating-starrocks-1"
+    },
+    {
+      "id": "ev-e8a7120bfd539e4f",
+      "title": "레거시 인프라 작살내고 하이브리드 클라우드 만든 썰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-9"
+    },
+    {
+      "id": "ev-9a9e070286376a5d",
+      "title": "수천 개의 API/BATCH 서버를 하나의 설정 체계로 관리하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-8"
+    },
+    {
+      "id": "ev-50ee8b76b38008f4",
+      "title": "레거시 정산 개편기: 신규 시스템 투입 여정부터 대규모 배치 운영 노하우까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/payments-legacy-6"
+    }
+  ]
+}

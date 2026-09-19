@@ -1,0 +1,186 @@
+{
+  "company": {
+    "slug": "ahnlab-cloudmate",
+    "name": "안랩클라우드메이트"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-ahnlab-cloudmate-01",
+      "label": "MCP 연동 자연어 데이터 조회와 임베딩 기반 RAG 검색",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-440bff61e673610d",
+        "ev-15bebabd170db00a",
+        "ev-0b39632a213eff20",
+        "ev-e11faff2a3bc8b8c"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-ai",
+        "title": "파괴적 명령은 승인 큐를 거치게 하는 AI 에이전트용 데이터 작업 권한 정책",
+        "body": "AI 에이전트가 데이터 저장소에 쓰기·삭제 명령을 내릴 때 무엇을 바로 실행하고 무엇을 막고 무엇을 사람에게 물어야 하는지가 문제입니다. 로컬 SQLite에 가짜 주문 데이터를 넣고, 조회는 즉시 실행, 테이블 삭제 같은 명령은 거부, 행 대량 수정은 승인 후 실행되는 3단계 정책 파일을 만들어 에이전트 호출을 통제합니다. 노트북 하나에서 모의 에이전트 호출만으로 검증할 수 있습니다.",
+        "steps": [
+          "allowed_operations, restricted_operations, approval_required 세 등급을 담은 JSON 정책 파일 스키마를 정의한다.",
+          "SQLite 가짜 주문 데이터에 대해 조회 함수와 수정·삭제 함수를 만들고 함수마다 정책 등급을 매핑한다.",
+          "approval_required 등급 명령을 승인 대기 큐에 쌓고 승인 시에만 실행하는 로직을 구현한다.",
+          "restricted_operations 등급 명령이 들어오면 실행하지 않고 사유가 담긴 오류를 돌려주게 한다.",
+          "누가 어떤 명령을 승인·거부했는지 실행 로그 테이블에 남기고 등급별로 집계해 본다."
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "coversItemIds": [
+          "tool-calling",
+          "auth-access",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-0b39632a213eff20"
+        ]
+      },
+      {
+        "id": "sg-cli",
+        "title": "메모 폴더를 병렬로 청킹·임베딩해 의미로 찾는 검색 CLI",
+        "body": "키워드 검색은 문맥을 묻는 질문에 약하고, 수집 속도와 임베딩 API 속도의 차이가 병목이 됩니다. 로컬 마크다운 메모 수백 개를 대상으로 수집 쪽이 청크를 채널에 밀어 넣고 여러 워커가 동시에 임베딩하는 Producer-Consumer 구조를 직접 짜서, 워커 수에 따른 처리 시간을 측정합니다. 임베딩 호출은 가짜 함수나 무료 티어로 대체하면 됩니다.",
+        "steps": [
+          "마크다운 메모 폴더를 순회하며 1,000자 단위로 청킹하는 수집 단계를 만든다.",
+          "버퍼 크기가 제한된 큐에 청크를 넣고 여러 워커가 꺼내 임베딩을 생성하도록 구성한다.",
+          "워커 수를 1, 4, 8로 바꿔 가며 전체 처리 시간을 측정해 표로 정리한다.",
+          "임베딩 호출이 제한 초과 오류를 내면 재시도하도록 처리하고 재시도 횟수를 로그로 남긴다.",
+          "코사인 유사도로 상위 k개 청크를 찾아 질문에 대한 검색 결과로 보여준다."
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "coversItemIds": [
+          "ingest-load",
+          "retrieval-grounding",
+          "feature-transform"
+        ],
+        "evidenceIds": [
+          "ev-e11faff2a3bc8b8c"
+        ]
+      },
+      {
+        "id": "sg-mcp",
+        "title": "공식 문서와 블로그를 함께 검색하는 문서 검색·추천 MCP 서버",
+        "body": "공식 문서만 보면 정확하지만 범위가 좁고, 블로그와 아키텍처 가이드까지 넣으면 넓지만 신뢰도가 섞입니다. 이 차이를 직접 다루기 위해 로컬 마크다운으로 공식 문서 묶음과 블로그 묶음을 만들고, 출처를 구분해 검색하는 search_documentation, read_documentation, recommend 도구를 가진 MCP 서버를 만듭니다. 같은 질문에 출처 범위별 결과가 어떻게 달라지는지 비교하는 것이 핵심입니다.",
+        "steps": [
+          "공식 문서용 마크다운 폴더와 블로그·가이드용 폴더를 나눠 샘플 문서를 준비한다.",
+          "출처 태그를 붙여 두 폴더를 색인하는 적재 스크립트를 작성한다.",
+          "검색어와 출처 범위를 인자로 받는 search_documentation 도구를 MCP 서버에 등록한다.",
+          "문서 경로를 받아 본문을 마크다운으로 돌려주는 read_documentation 도구를 추가한다.",
+          "읽은 문서와 가까운 문서를 출처별로 추천하는 recommend 도구를 만들고 같은 질문 10개의 결과를 출처 범위별로 비교한다."
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "coversItemIds": [
+          "tool-calling",
+          "retrieval-grounding",
+          "ingest-load"
+        ],
+        "evidenceIds": [
+          "ev-15bebabd170db00a"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-llm",
+        "from": "함수 하나를 LLM에 연결해 호출시켜 본 도구 호출 예제",
+        "to": "자연어 명령으로 CSV를 새 테이블로 적재하고 이후 행을 병합하는 MCP 도구를 만든다. 서버는 기본을 읽기 전용으로 띄우고 --allow-write 플래그를 줄 때만 생성·수정 도구가 열리게 하며, 두 모드에서 같은 명령의 결과를 비교한다.",
+        "body": "S3 Tables MCP 서버는 SQL 없이 자연어로 테이블 버킷과 네임스페이스를 만들고 CSV를 테이블로 가져오며, 쓰기는 명시적 플래그가 있어야 허용했습니다. 이 구조를 로컬 저장소로 옮겨 조회와 쓰기 권한의 경계를 직접 확인해 보는 방향입니다.",
+        "steps": [
+          "샘플 고객 CSV를 읽어 한글 컬럼명을 유지한 채 스키마를 자동 추론해 테이블로 만드는 도구를 구현한다.",
+          "새 CSV의 행을 기존 테이블에 병합하고 처리된 행 수를 응답에 담는다.",
+          "쓰기 허용 플래그 없이 실행하면 테이블 생성·수정 도구가 목록에 나타나지 않게 한다.",
+          "읽기 전용 모드와 쓰기 허용 모드에서 같은 자연어 명령을 실행한 응답 로그를 나란히 정리한다."
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "fromItemIds": [
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-440bff61e673610d"
+        ]
+      },
+      {
+        "id": "sg-rag",
+        "from": "문서를 청킹해 임베딩 검색하는 RAG 챗봇",
+        "to": "유사도 0.7 미만 청크는 컨텍스트에서 제외하고, 근거가 남지 않으면 정보가 부족하다고 답하게 만든다. 임계값을 0.5, 0.7, 0.85로 바꿔 가며 같은 질문 20개의 답변 정확도와 환각 수를 비교한다.",
+        "body": "Notion RAG 프로젝트는 청크 크기를 1,000자로 두고 코사인 유사도 임계값 미만의 문서를 걸러 환각을 줄였습니다. 임계값이 검색 결과 수와 답변 품질에 주는 영향을 직접 측정해 보는 방향입니다.",
+        "steps": [
+          "문서를 1,000자 청크로 나눠 임베딩하고 코사인 유사도 기반 상위 k개 검색을 구현한다.",
+          "임계값 미만 청크를 걸러내고 남은 청크가 없을 때는 정보가 부족하다는 고정 답변을 내게 한다.",
+          "질문 20개에 정답 청크를 표시한 평가 세트를 만들어 임계값별 검색 적중률을 계산한다.",
+          "근거 없이 지어낸 답변 수를 임계값별로 세어 표로 비교한다."
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "fromItemIds": [
+          "retrieval-grounding"
+        ],
+        "evidenceIds": [
+          "ev-e11faff2a3bc8b8c"
+        ]
+      },
+      {
+        "id": "sg-cpu",
+        "from": "클러스터 CPU·메모리 지표를 대시보드로 보여준 모니터링",
+        "to": "Kafka 브로커 수, 인스턴스 타입, CPU 사용률 지표를 자연어 질문으로 조회하는 MCP 도구를 만들고, CPU 임계치 초과 상황을 가짜 지표로 재현해 인스턴스 타입 상향과 브로커 증설 중 비용 대비 효과가 큰 조치를 추천하게 한다.",
+        "body": "MSK MCP 서버는 클러스터 상태 조회와 성능 최적화 제안을 자연어로 수행하고 변경 작업은 승인 정책으로 묶었습니다. 지표 조회 도구와 조치 제안 로직을 분리해 만들어 보면 진단 결과가 어떤 근거에서 나오는지 드러납니다.",
+        "steps": [
+          "브로커 수, 인스턴스 타입, CPU 사용률이 담긴 가짜 클러스터 지표 JSON을 만든다.",
+          "클러스터 상태를 돌려주는 조회 도구를 MCP 서버에 등록한다.",
+          "CPU 85% 같은 임계치 초과 사례를 재현하고 임계값을 넘으면 경고를 붙이는 규칙을 작성한다.",
+          "인스턴스 상향과 브로커 증설의 예상 비용과 처리량 변화를 계산해 두 조치를 비교하는 표를 출력한다."
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "fromItemIds": [
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-0b39632a213eff20"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-440bff61e673610d",
+      "title": "Amazon S3 Tables와 MCP, 자연어로 확장하는 데이터 경험",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/amazon-s3-tableswa-mcp-jayeoneoro-hwagjanghaneun-deiteo-gyeongheom/"
+    },
+    {
+      "id": "ev-15bebabd170db00a",
+      "title": "Knowledge MCP vs Documentation MCP",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/knowledge-mcp-vs-documentation-mcp/"
+    },
+    {
+      "id": "ev-0b39632a213eff20",
+      "title": "AI와 함께하는 Kafka 클러스터 관리: Amazon MSK용 MCP 서버 출시",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/aiwa-hamggehaneun-kafka-keulreoseuteo-gwanri-amazon-mskyong-mcp-seobeo-culsi/"
+    },
+    {
+      "id": "ev-e11faff2a3bc8b8c",
+      "title": "Notion RAG 검색 시스템 구축: Go로 구현하는 개인 지식 베이스 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/notion-rag-geomsaeg-siseutem-gucug-goro-guhyeonhaneun-gaein-jisig-beiseu-gucuggi/"
+    }
+  ]
+}

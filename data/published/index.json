@@ -14,7 +14,7 @@
       "mark": "올",
       "logoSrc": "/companies/oliveyoung.png",
       "evidenceCount": 23,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -34,7 +34,7 @@
       "mark": "GS",
       "logoSrc": "/companies/gs-retail.png",
       "evidenceCount": 9,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -53,13 +53,13 @@
       "name": "kt cloud",
       "mark": "kt",
       "logoSrc": "/companies/kt-cloud.png",
-      "evidenceCount": 54,
-      "status": "collecting",
+      "evidenceCount": 55,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 40
+          "evidenceCount": 41
         },
         {
           "slug": "data-ai",
@@ -74,7 +74,7 @@
       "mark": "LG",
       "logoSrc": "/companies/lg-ai-research.png",
       "evidenceCount": 16,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "data-ai",
@@ -89,7 +89,7 @@
       "mark": "N",
       "logoSrc": "/companies/nhn-cloud.png",
       "evidenceCount": 4,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -109,7 +109,7 @@
       "mark": "SK",
       "logoSrc": "/companies/sk-planet.png",
       "evidenceCount": 9,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "frontend",
@@ -129,7 +129,7 @@
       "mark": "가",
       "logoSrc": "/companies/gabia.png",
       "evidenceCount": 9,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -149,7 +149,7 @@
       "mark": "네",
       "logoSrc": "/companies/naver.png",
       "evidenceCount": 38,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -159,7 +159,7 @@
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 5
+          "evidenceCount": 6
         },
         {
           "slug": "mobile",
@@ -178,18 +178,18 @@
       "name": "넥스트리",
       "mark": "넥",
       "logoSrc": "/companies/nextree.png",
-      "evidenceCount": 101,
-      "status": "collecting",
+      "evidenceCount": 115,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 60
+          "evidenceCount": 73
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 32
+          "evidenceCount": 38
         },
         {
           "slug": "mobile",
@@ -199,7 +199,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 6
+          "evidenceCount": 8
         }
       ]
     },
@@ -209,7 +209,7 @@
       "mark": "N",
       "logoSrc": "/companies/nds.svg",
       "evidenceCount": 13,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -224,7 +224,7 @@
       "mark": "당",
       "logoSrc": "/companies/daangn.png",
       "evidenceCount": 14,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -249,7 +249,7 @@
       "mark": "라",
       "logoSrc": "/companies/line-plus.png",
       "evidenceCount": 52,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -274,7 +274,7 @@
       "mark": "라",
       "logoSrc": "/companies/rapportlabs.png",
       "evidenceCount": 9,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -298,8 +298,8 @@
       "name": "마이리얼트립",
       "mark": "마",
       "logoSrc": "/companies/myrealtrip.png",
-      "evidenceCount": 29,
-      "status": "collecting",
+      "evidenceCount": 30,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -309,7 +309,7 @@
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 12
+          "evidenceCount": 13
         },
         {
           "slug": "mobile",
@@ -329,7 +329,7 @@
       "mark": "메",
       "logoSrc": "/companies/megazone.png",
       "evidenceCount": 6,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -349,7 +349,7 @@
       "mark": "버",
       "logoSrc": "/companies/buzzvil.png",
       "evidenceCount": 11,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -369,7 +369,7 @@
       "mark": "토",
       "logoSrc": "/companies/toss.png",
       "evidenceCount": 29,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -394,7 +394,7 @@
       "mark": "삼",
       "logoSrc": "/companies/samsung.png",
       "evidenceCount": 17,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "data-ai",
@@ -409,7 +409,7 @@
       "mark": "반",
       "logoSrc": "/companies/samsung-semiconductor.png",
       "evidenceCount": 3,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "data-ai",
@@ -424,7 +424,7 @@
       "mark": "쏘",
       "logoSrc": "/companies/socar.png",
       "evidenceCount": 7,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -449,7 +449,7 @@
       "mark": "아",
       "logoSrc": "/companies/imweb.png",
       "evidenceCount": 22,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -469,7 +469,7 @@
       "mark": "안",
       "logoSrc": "/companies/ahnlab-cloudmate.png",
       "evidenceCount": 8,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -489,12 +489,12 @@
       "mark": "어",
       "logoSrc": "/companies/afinit.png",
       "evidenceCount": 21,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 2
+          "evidenceCount": 4
         },
         {
           "slug": "data-ai",
@@ -509,7 +509,7 @@
       "mark": "업",
       "logoSrc": "/companies/upstage.png",
       "evidenceCount": 18,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "data-ai",
@@ -523,13 +523,13 @@
       "name": "여기어때",
       "mark": "여",
       "logoSrc": "/companies/yeogieotdae.png",
-      "evidenceCount": 34,
-      "status": "collecting",
+      "evidenceCount": 37,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 12
+          "evidenceCount": 15
         },
         {
           "slug": "frontend",
@@ -553,8 +553,8 @@
       "name": "우아한형제들 / 배달의민족",
       "mark": "배",
       "logoSrc": "/companies/baemin.png",
-      "evidenceCount": 33,
-      "status": "collecting",
+      "evidenceCount": 34,
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -564,7 +564,7 @@
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 5
+          "evidenceCount": 7
         },
         {
           "slug": "data-ai",
@@ -579,7 +579,7 @@
       "mark": "인",
       "logoSrc": "/companies/inflab.png",
       "evidenceCount": 11,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -604,7 +604,7 @@
       "mark": "채",
       "logoSrc": "/companies/channel.png",
       "evidenceCount": 34,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -629,7 +629,7 @@
       "mark": "카",
       "logoSrc": "/companies/kakao.png",
       "evidenceCount": 32,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -649,7 +649,7 @@
       "mark": "K",
       "logoSrc": "/companies/kakao-cloud.png",
       "evidenceCount": 9,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -669,7 +669,7 @@
       "mark": "컬",
       "logoSrc": "/companies/kurly.png",
       "evidenceCount": 10,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -694,7 +694,7 @@
       "mark": "컴",
       "logoSrc": "/companies/com2us.png",
       "evidenceCount": 23,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",
@@ -719,7 +719,7 @@
       "mark": "한",
       "logoSrc": "/companies/hancom.png",
       "evidenceCount": 12,
-      "status": "collecting",
+      "status": "published",
       "jobs": [
         {
           "slug": "backend",

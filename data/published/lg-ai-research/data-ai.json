@@ -1,0 +1,447 @@
+{
+  "company": {
+    "slug": "lg-ai-research",
+    "name": "LG AI연구원"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-lg-ai-research-01",
+      "label": "멀티모달 파운데이션 모델 사전학습·사후학습 설계",
+      "counts": {
+        "blog": 7
+      },
+      "evidenceIds": [
+        "ev-fd2d00a4481851e1",
+        "ev-122c92d856a123eb",
+        "ev-269d1766747d991c",
+        "ev-1cf4e103826407b0",
+        "ev-11abd1ab5b0c3359",
+        "ev-0291d102b8166554",
+        "ev-29796be1ccf980c8"
+      ]
+    },
+    {
+      "id": "dom-lg-ai-research-02",
+      "label": "인과맵 기반 설명 가능한 중장기 가격 예측 모델링",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-0bcbe65d58e4edfb"
+      ]
+    },
+    {
+      "id": "dom-lg-ai-research-03",
+      "label": "Agentic AI 기반 산업 현장 자율 판단·재학습 루프",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-d9e90089a591356e",
+        "ev-aa1cedacf540772a",
+        "ev-0beaff7410ed7e06",
+        "ev-5b03d6e5cf04f745"
+      ]
+    },
+    {
+      "id": "dom-lg-ai-research-04",
+      "label": "LLM 학습·추론 정확도 개선 알고리즘 연구",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-2780c8e7b47d60f7",
+        "ev-eab1d44e332af55f",
+        "ev-74edea99cbcc4d77",
+        "ev-e3b14a608bf8ed0a"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "합성 표 데이터로만 사전학습해 재학습 없이 중고거래 사기를 잡는 예측기",
+        "body": "EXAONE Tabular는 실제 데이터를 한 줄도 쓰지 않고 구조적 인과모형으로 만든 합성 표 데이터로 사전학습한 뒤, 예측 시점에 지지 세트를 문맥으로 넣어 데이터셋마다 다시 학습하지 않고 분류합니다. 사기 유형과 카테고리가 계속 바뀌어 매번 재학습이 부담스러운 중고거래 사기 탐지에 이 구조를 옮겨 보면, 재학습 주기가 아니라 지지 세트 교체만으로 신규 수법에 대응하는 설계를 직접 검증할 수 있습니다. 비교 대상은 매번 다시 학습하는 XGBoost로 잡고, 새 카테고리가 등장한 순간의 대응 속도와 결측치 강건성까지 수치로 남기는 것이 이 프로젝트의 핵심 결과물입니다.",
+        "steps": [
+          "변수 사이의 인과 구조를 가정한 구조적 인과모형으로 표 형태 합성 학습 데이터를 생성하는 스크립트를 작성한다",
+          "지지 세트와 질의 세트를 한 번에 입력받아 가중치 갱신 없이 분류하는 in-context 예측 모델을 구현한다",
+          "공개 사기 거래 데이터셋을 지지 세트로 넣어 매번 재학습하는 XGBoost와 정확도를 비교한다",
+          "학습 때 본 적 없는 신규 거래 카테고리를 추가한 뒤 재학습 없이 예측 성능이 유지되는지 측정한다",
+          "결측치 비율을 0%에서 30%까지 올려 가며 예측 성능이 떨어지는 폭을 기록한다"
+        ],
+        "domainId": "dom-lg-ai-research-01",
+        "coversItemIds": [
+          "feature-transform",
+          "model-architecture",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-fd2d00a4481851e1"
+        ]
+      },
+      {
+        "id": "sg-qa",
+        "title": "가전 설명서 질문에 다이어그램을 문장 앞에 끼워 답하는 QA 챗봇",
+        "body": "VinQA는 답변을 텍스트로만 끝내지 않고, 근거가 되는 다이어그램·차트·표를 그 내용을 설명하는 문장 위치에 직접 삽입하는 Long-Form Answer를 만들고 이를 Visual Source F1으로 채점합니다. 설치 순서나 부품 위치처럼 글만으로는 전달이 어려운 가전·가구 설명서 QA는 같은 문제를 그대로 갖고 있어서, 시각 요소를 인용 단위로 다루는 설계를 노트북 한 대에서도 시험해 볼 수 있습니다. 답변 품질을 '그럴듯한가'가 아니라 '인용한 그림이 실제 근거가 맞는가'로 채점하는 평가 축을 함께 만드는 것이 이 프로젝트의 무게 중심입니다.",
+        "steps": [
+          "공개된 PDF 설명서에서 다이어그램·표 영역을 잘라내 고유 id를 붙인 시각 인용 단위로 저장한다",
+          "답변 문장마다 근거가 되는 시각 요소 id를 함께 내놓도록 출력 형식을 프롬프트에 규정한다",
+          "모델이 지정한 시각 요소를 해당 문장 바로 앞에 삽입해 렌더링하는 답변 조립기를 구현한다",
+          "인용한 시각 요소가 정답 근거와 일치하는 비율을 세는 Visual Source F1 점수를 계산한다",
+          "존재하지 않는 시각 요소 id를 내놓은 답변을 걸러내고 다시 생성하게 하는 검증 단계를 붙인다",
+          "시각 요소 없이 텍스트로만 답한 결과와 사람이 매긴 유용성 점수를 비교한다"
+        ],
+        "domainId": "dom-lg-ai-research-01",
+        "coversItemIds": [
+          "context-assembly",
+          "retrieval-grounding",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-122c92d856a123eb"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "채팅으로 등록한 예외 규칙이 판정에 반영되는 설비 이상탐지 대시보드",
+        "body": "AEGIS는 현장마다 이상치의 정의가 달라 모델 일반화가 무너지는 문제를, 에이전트가 판단 근거를 설명하고 전문가가 그 자리에서 피드백을 넣는 구조로 풀었습니다. 공개 설비 진동·전력 시계열만 있으면 같은 구조를 축소해 만들 수 있고, 핵심은 도메인 지식을 코드 수정이 아니라 대화로 주입해도 판정 로직이 실제로 바뀌게 만드는 것입니다. 자연어 문장을 조건·임계값 구조체로 파싱하는 단계와, 그 규칙이 탐지 결과를 덮어쓰는 적용 계층을 분리해 두면 규칙이 쌓여도 우선순위를 관리할 수 있습니다.",
+        "steps": [
+          "공개 설비 진동·전력 시계열 데이터셋을 불러와 이상 후보 구간을 뽑는 탐지기를 구현한다",
+          "이상으로 판정한 근거를 센서 값과 함께 자연어 설명으로 변환하는 프롬프트를 작성한다",
+          "'야간 가동 중 진동 3.0 이하는 정상'처럼 채팅으로 입력한 문장을 조건·임계값 구조체로 파싱한다",
+          "파싱한 전문가 규칙을 탐지 결과 위에 덮어써 최종 판정을 바꾸는 규칙 적용 계층을 만든다",
+          "서로 충돌하는 규칙이 등록됐을 때 어느 쪽을 먼저 적용할지 정하는 우선순위 판정을 구현한다",
+          "규칙을 다섯 개 등록하기 전과 후의 오탐 건수를 같은 데이터 구간에서 비교한다"
+        ],
+        "domainId": "dom-lg-ai-research-03",
+        "coversItemIds": [
+          "feature-transform",
+          "rule-engine",
+          "llm-in-service"
+        ],
+        "evidenceIds": [
+          "ev-0beaff7410ed7e06"
+        ]
+      },
+      {
+        "id": "sg-pandas",
+        "title": "실행 오류를 오답노트로 바꿔 스스로 고치는 Pandas 코드 생성기",
+        "body": "ReSQL은 중소형 모델이 Text-to-SQL에서 흘리는 실행 오류를 버리지 않고, 오류 추론 데이터로 바꿔 학습에 되먹이고 실제 추론 중에는 비슷한 과거 오류를 검색해 교정합니다. SQL 대신 Pandas 코드 생성으로 옮기면 공개 데이터프레임과 로컬 샌드박스만으로 같은 폐쇄 루프를 만들 수 있습니다. 파인튜닝과 검색 교정을 따로 켜고 끄며 비교해야 어느 쪽이 실제로 실행 성공률을 올리는지 갈라 볼 수 있고, 특히 드물게 나오는 오류 유형에서 검색 교정의 값이 드러납니다.",
+        "steps": [
+          "소형 코드 생성 모델이 만든 Pandas 코드를 샌드박스에서 실행해 오류 메시지를 수집한다",
+          "오류 메시지와 정답 코드를 함께 넣어 모델이 실패 원인을 스스로 설명하게 하는 데이터 생성 스크립트를 만든다",
+          "이렇게 모은 오류-추론 데이터로 LoRA 파인튜닝을 수행한다",
+          "과거 오류 사례 저장소에서 지금 발생한 오류와 가장 비슷한 사례를 검색해 재시도 프롬프트에 붙인다",
+          "파인튜닝만 적용한 모델과 검색 교정까지 붙인 모델의 실행 성공률을 같은 문제 세트에서 비교한다",
+          "드물게 등장하는 오류 유형만 따로 모아 검색 교정의 효과가 더 큰지 확인한다"
+        ],
+        "domainId": "dom-lg-ai-research-04",
+        "coversItemIds": [
+          "llm-in-service",
+          "retrieval-grounding",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-2780c8e7b47d60f7"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "title": "배달앱 리뷰를 문장 구간으로 쪼개 주제를 따로 붙이는 리뷰 토픽 분석기",
+        "body": "SBTA는 문서 하나에 대표 주제 하나를 강제로 붙이면서 생기는 정보 손실을, 주제 할당 단위를 문장·절 수준 세그먼트로 내려 해결했습니다. 한 리뷰 안에 배송·맛·가격 이야기가 뒤섞이는 한국어 앱 리뷰는 이 손실이 가장 크게 드러나는 데이터라 비교 실험을 세우기 좋습니다. 문서 단위 결과와 세그먼트 단위 결과를 같은 코퍼스에서 나란히 돌려 주제 혼재율 차이를 보이고, Shuffle Test로 할당이 문장 순서에 기대고 있지는 않은지까지 확인하면 결과를 방어할 수 있습니다.",
+        "steps": [
+          "공개 한국어 리뷰 데이터를 수집해 반복 실행 가능한 형태로 로컬 저장소에 적재한다",
+          "리뷰 본문을 하나의 생각을 담은 문장·절 단위 세그먼트로 분리하는 전처리기를 만든다",
+          "각 세그먼트에서 주제 후보 구절을 뽑아내는 LLM 추출 단계를 파이프라인에 넣는다",
+          "세그먼트 임베딩을 군집화해 주제를 할당하고 군집 품질 지표를 계산한다",
+          "리뷰 전체에 대표 주제 하나를 붙인 결과와 세그먼트 단위 결과의 주제 혼재율을 비교한다",
+          "세그먼트 순서를 무작위로 섞는 Shuffle Test를 돌려 주제 할당이 순서에 의존하는지 확인한다"
+        ],
+        "domainId": "dom-lg-ai-research-04",
+        "coversItemIds": [
+          "ingest-load",
+          "feature-transform",
+          "llm-in-service"
+        ],
+        "evidenceIds": [
+          "ev-eab1d44e332af55f"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "title": "원인 변수 지도로 근거를 설명하는 원자재 중장기 가격 예측 모델",
+        "body": "리튬 가격 예측에서 LG AI연구원이 부딪힌 문제는 정확도가 아니라 신뢰였습니다. 변동성이 큰 중장기 가격은 숫자만 내놓아서는 의사결정에 쓰이지 못해, 인과맵 기반 메커니즘 모델과 딥러닝 예측, 공급자 행동을 모사하는 시뮬레이터를 묶어 근거를 말할 수 있게 만들었습니다. 공개 원자재 가격·생산량·재고 시계열이면 같은 구조를 축소해 세울 수 있고, 여기서 배우는 것은 모델 하나의 성능이 아니라 예측이 빗나갔을 때 어느 인과 경로가 어긋났는지 되짚는 설계입니다.",
+        "steps": [
+          "공개 원자재 가격·생산량·재고 시계열을 모아 월 단위로 정렬한 데이터셋을 만든다",
+          "가격에 영향을 주는 변수와 영향 방향을 노드·엣지로 적은 인과맵을 문서로 정의한다",
+          "인과맵의 관계식을 코드로 옮긴 메커니즘 모델을 구현한다",
+          "가격이 떨어지면 공급자가 감산하는 반응을 모사하는 도메인 시뮬레이터를 만든다",
+          "메커니즘 모델 예측치와 딥러닝 예측치를 가중 결합한 하이브리드 예측값을 산출한다",
+          "예측이 크게 빗나간 구간에서 어떤 인과 경로가 원인이었는지 짚어 주는 설명 리포트를 자동 생성한다"
+        ],
+        "domainId": "dom-lg-ai-research-02",
+        "coversItemIds": [
+          "ingest-load",
+          "feature-transform",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-0bcbe65d58e4edfb"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-llm",
+        "from": "정답이 명확한 수학·코딩 문제로 소형 LLM을 파인튜닝해 정답률을 재 봤다",
+        "to": "응답 그룹이 전부 오답인 경우에도 작은 음의 보상으로 학습 신호를 뽑아내는 비대칭 샘플링 강화학습을 붙여 정답률을 끌어올린다",
+        "body": "EXAONE 4.5와 K-EXAONE의 사후학습에 공통으로 쓰인 AGAPO는, 그룹 내 응답이 모두 오답이라 보상 편차가 0이 되면 학습에서 버려지던 샘플을 되살립니다. 오픈소스 소형 모델과 채점 가능한 문제만 있으면 GRPO 베이스라인과 비대칭 보상을 같은 학습 예산에서 나란히 돌릴 수 있고, 학습이 진행될수록 전부 오답인 그룹 비율이 어떻게 변하는지 관찰하면 이 설계가 왜 필요한지가 눈에 보입니다.",
+        "steps": [
+          "소형 오픈소스 모델에 GRPO 학습 루프를 붙여 베이스라인 정답률을 기록한다",
+          "프롬프트 하나당 여러 응답을 샘플링해 그룹 전체가 오답인 비율을 학습 스텝별로 집계한다",
+          "모든 응답이 오답인 그룹에 작은 음의 보상을 주는 비대칭 샘플링 보상 함수를 구현한다",
+          "두 학습 방식의 수렴 속도와 최종 정답률을 동일한 학습 예산에서 비교한다",
+          "보상 함수와 샘플링 설정을 실험 기록에 남겨 같은 조건으로 재현되는지 확인한다"
+        ],
+        "domainId": "dom-lg-ai-research-01",
+        "fromItemIds": [
+          "train-compare",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-1cf4e103826407b0"
+        ]
+      },
+      {
+        "id": "sg-suggestion-5",
+        "from": "여러 종류의 피처를 하나로 이어 붙여 분류 모델을 학습해 봤다",
+        "to": "모달리티마다 인코더를 나누고 없는 모달리티는 마스킹해 기여도를 0으로 만드는 통합 모듈을 구현해 결측 상황에서도 예측한다",
+        "body": "MOIRA는 환자마다 받은 검사 종류가 달라 모달리티가 비는 임상 데이터에서, 결측 샘플을 버리는 대신 통합 단계에서 마스킹해 살려 씁니다. 피처를 단순히 concat하는 구조는 한 종류만 비어도 샘플 전체를 못 쓰게 되는데, 통합 모듈을 인코더와 분리해 두면 임의의 인코더에 그대로 붙일 수 있습니다. 결측을 인위적으로 만들어 넣고 '쓸 수 있는 샘플 수'와 정확도를 함께 재는 것이 이 실습의 핵심 비교축입니다.",
+        "steps": [
+          "모달리티별로 인코더를 따로 두고 출력을 합쳐 예측하는 멀티모달 분류 모델을 구현한다",
+          "빠진 모달리티를 마스킹하고 남은 모달리티에 가중치를 재분배하는 통합 모듈을 작성한다",
+          "공개 다중 모달 데이터셋에서 모달리티를 무작위로 비워 결측 상황을 인위적으로 만든다",
+          "완전한 샘플만 학습에 쓴 경우와 결측 샘플까지 쓴 경우의 정확도와 사용 가능 샘플 수를 비교한다",
+          "결측 비율을 단계별로 올리며 성능이 꺾이는 지점을 찾는다"
+        ],
+        "domainId": "dom-lg-ai-research-01",
+        "fromItemIds": [
+          "feature-transform",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-0291d102b8166554"
+        ]
+      },
+      {
+        "id": "sg-suggestion-6",
+        "from": "공개 불량 이미지 데이터셋으로 분류 모델을 학습하고 정확도를 재 봤다",
+        "to": "MC Dropout으로 불확실성을 분해해 다시 라벨링할 샘플을 고르고, 자동 라벨의 노이즈를 임베딩 유사도로 걸러 그룹별로 다른 손실을 적용한다",
+        "body": "자율 비전 검사 프레임워크는 '어떤 샘플을 사람이 다시 봐야 하는가'와 '자동 라벨 중 어떤 것이 틀렸는가'를 서로 다른 장치로 풉니다. 앞은 추론을 여러 번 돌려 얻은 분산을 분해하는 MC Dropout이고, 뒤는 임베딩 공간에서 주변과 라벨이 어긋난 샘플을 짚어내는 방식입니다. 확률값이 낮은 샘플만 뽑는 단순한 방식과 비교해 보면, 노이즈성 샘플에 예산을 낭비하지 않는 차이가 드러납니다.",
+        "steps": [
+          "추론 시에도 Dropout을 켜고 여러 번 예측해 분산으로 불확실성을 분해하는 코드를 작성한다",
+          "확률값이 낮은 샘플만 뽑는 방식과 불확실성 분해로 뽑는 방식의 선별 결과를 나란히 비교한다",
+          "VLM으로 자동 라벨을 붙인 뒤 임베딩 공간에서 주변 샘플과 라벨이 어긋난 샘플을 표시한다",
+          "노이즈로 분류된 그룹과 깨끗한 그룹에 서로 다른 손실을 적용해 재학습 성능을 측정한다",
+          "라벨 노이즈를 거르지 않고 그대로 재학습했을 때의 성능 저하 폭을 같은 실험 조건으로 기록한다"
+        ],
+        "domainId": "dom-lg-ai-research-03",
+        "fromItemIds": [
+          "train-compare",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-d9e90089a591356e"
+        ]
+      },
+      {
+        "id": "sg-llm-2",
+        "from": "도구를 몇 개 붙인 LLM 에이전트를 만들어 실행 로그를 텍스트로 훑어봤다",
+        "to": "에이전트·태스크·도구·데이터를 노드로 둔 온톨로지 지식그래프로 실행 흐름을 재구성하고, 질의로 판단 근거와 루프 구간을 짚어낸다",
+        "body": "에이전트가 길어질수록 텍스트 로그로는 어디서 루프에 빠졌고 어떤 판단이 어떤 도구 결과에 기댔는지 되짚기 어렵습니다. AgentGraph는 실행 흐름을 지식그래프로 구조화해 이 추적을 질의 문제로 바꿨고, Omega는 같은 그래프에 SPARQL을 던져 판단 근거를 자연어로 뽑아냅니다. 자기 에이전트 로그를 대상으로 파서를 만들면 그래프 스키마를 직접 설계해 보게 되고, Action 단위로 쪼갠 실행 경로는 그대로 보안 시나리오 점검에도 쓸 수 있습니다.",
+        "steps": [
+          "에이전트 실행 로그를 에이전트·태스크·도구·데이터 노드와 엣지로 변환하는 파서를 만든다",
+          "변환한 실행 그래프를 저장하고 특정 판단의 상위 경로를 조회하는 질의를 작성한다",
+          "같은 도구가 반복 호출되며 진전이 없는 루프 구간을 그래프에서 탐지하는 질의를 만든다",
+          "조회한 실행 경로를 자연어 설명 문장으로 바꿔 주는 변환기를 붙인다",
+          "실행 경로를 Action 단위로 쪼개 프롬프트 주입 시나리오를 넣고 어느 Action에서 막히는지 기록한다"
+        ],
+        "domainId": "dom-lg-ai-research-03",
+        "fromItemIds": [
+          "tool-calling",
+          "agent-loop"
+        ],
+        "evidenceIds": [
+          "ev-aa1cedacf540772a"
+        ]
+      },
+      {
+        "id": "sg-a",
+        "from": "격자 맵에서 A*로 로봇 한 대의 경로를 찾는 프로그램을 짜 봤다",
+        "to": "같은 레이아웃 파일에 규칙 기반 배차 로직과 MAPPO·QMIX 정책, LLM 플래너를 번갈아 붙여 처리량과 충돌 횟수를 비교한다",
+        "body": "RAPID가 겨냥한 지점은 알고리즘 자체가 아니라, 레이아웃과 제어 전략을 갈아끼우는 데 몇 주가 걸리던 검증 주기입니다. 로봇 한 대의 경로 탐색에서 여러 대의 군집 제어로 넘어오면 정책 종류마다 비교 환경을 다시 세우는 비용이 급격히 커지므로, 배치를 파일로 정의해 재현 가능하게 만들어 두는 설계가 실험 속도를 결정합니다. 규칙 기반·강화학습·LLM 플래너를 같은 레이아웃에서 돌려 봐야 각 방식이 어디서 무너지는지 비교됩니다.",
+        "steps": [
+          "로봇·선반·충전소 배치를 YAML로 정의하고 불러오는 격자 시뮬레이터를 구현한다",
+          "규칙 기반 배차 로직으로 여러 대의 로봇을 움직이는 기준 정책을 만든다",
+          "MAPPO나 QMIX로 다중 에이전트 정책을 학습시켜 동일한 레이아웃에 적용한다",
+          "자연어 작업 지시를 로봇별 목표 지점으로 변환하는 LLM 플래너를 붙인다",
+          "세 가지 제어 방식의 처리량과 충돌 횟수를 같은 레이아웃에서 비교한다",
+          "로봇 대수를 늘려 가며 처리량이 더 이상 늘지 않는 지점을 찾는다"
+        ],
+        "domainId": "dom-lg-ai-research-03",
+        "fromItemIds": [
+          "rule-engine",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-5b03d6e5cf04f745"
+        ]
+      },
+      {
+        "id": "sg-dense",
+        "from": "사전학습된 소형 Dense 모델을 내려받아 파인튜닝해 봤다",
+        "to": "FFN Activation을 Spherical K-means로 나눠 Expert와 Router를 의미 클러스터에 맞춰 초기화하고, Expert 간 유사도와 Routing Entropy로 전문화가 생겼는지 확인한다",
+        "body": "Dense 모델을 MoE로 Upcycling할 때 Expert를 모두 같은 가중치로 복사하면 대칭이 깨지지 않아 전문화가 일어나지 않습니다. 논문은 Calibration 데이터로 뽑은 FFN Activation을 코사인 유사도 기반으로 클러스터링해 초기화 시점부터 Expert를 서로 다르게 만들었습니다. 이 실습에서 볼 것은 최종 정확도보다 Expert 간 유사도가 실제로 낮아지는지, Routing Entropy가 한쪽으로 쏠리지 않고 안정되는지 두 지표입니다.",
+        "steps": [
+          "Calibration 데이터를 흘려보내 Dense 모델의 FFN Activation을 수집한다",
+          "수집한 Activation을 코사인 유사도 기반 Spherical K-means로 정해진 개수의 클러스터로 나눈다",
+          "클러스터 결과를 이용해 MoE Expert와 Router 가중치를 초기화하는 변환 스크립트를 작성한다",
+          "모든 Expert를 같은 가중치로 복사한 기본 Upcycling과 Expert 간 코사인 유사도를 비교한다",
+          "학습 스텝에 따른 Routing Entropy 변화를 두 초기화 방식에서 나란히 기록한다"
+        ],
+        "domainId": "dom-lg-ai-research-04",
+        "fromItemIds": [
+          "model-architecture",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-74edea99cbcc4d77"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-fd2d00a4481851e1",
+      "title": "현장 데이터의 가치를 재발견하다, ‘EXAONE Tabular’ 공개",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=696"
+    },
+    {
+      "id": "ev-122c92d856a123eb",
+      "title": "[CVPR 2026] 텍스트를 넘어, 다이어그램·차트·표 등 문서 속 시각 요소를 활용해 답하는 멀티모달 문서 QA, VinQA",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=660"
+    },
+    {
+      "id": "ev-269d1766747d991c",
+      "title": "[AACR 2026] LG AI연구원-VUMC의 spatial biology와 AI 연구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=644"
+    },
+    {
+      "id": "ev-1cf4e103826407b0",
+      "title": "LG의 첫 공개 Vision Language Model, EXAONE 4.5",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=640"
+    },
+    {
+      "id": "ev-11abd1ab5b0c3359",
+      "title": "독자 기술로 완성한 대한민국 대표 AI: K-EXAONE",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=618"
+    },
+    {
+      "id": "ev-0291d102b8166554",
+      "title": "[CTAD 2025] 불완전한 데이터로 알츠하이머를 더 효과적으로 예측하는 멀티모달 프레임워크 MOIRA",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=600"
+    },
+    {
+      "id": "ev-29796be1ccf980c8",
+      "title": "AI가 기업을 간파하는 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=585"
+    },
+    {
+      "id": "ev-0bcbe65d58e4edfb",
+      "title": "신뢰할 수 있는 AI 예측 시스템을 향한 여정: 중장기 리튬 가격 예측",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=646"
+    },
+    {
+      "id": "ev-d9e90089a591356e",
+      "title": "라벨링부터 배포까지: VLM과 Agentic AI 기반 자율 비전 검사",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=688"
+    },
+    {
+      "id": "ev-aa1cedacf540772a",
+      "title": "[AAAI 2026] Agentic AI를 도입하는 조직을 위한 설계 가이드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=636"
+    },
+    {
+      "id": "ev-0beaff7410ed7e06",
+      "title": "[AAAI 2026] AEGIS: 현장 전문가와 함께 발전하는 산업 이상 탐지 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=632"
+    },
+    {
+      "id": "ev-5b03d6e5cf04f745",
+      "title": "[AAAI 2026] 산업 자동화를 위한 다중 로봇 시뮬레이션 및 제어 기술 연구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=624"
+    },
+    {
+      "id": "ev-2780c8e7b47d60f7",
+      "title": "[ACL 2026] ReSQL: RAG 기반 오류 추론을 통한 자가 개선형 Text-to-SQL 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=675"
+    },
+    {
+      "id": "ev-eab1d44e332af55f",
+      "title": "[ACL 2026] 문서가 아닌 'Segment'에 주제를 할당하다: 토픽 모델링의 재정의",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=673"
+    },
+    {
+      "id": "ev-74edea99cbcc4d77",
+      "title": "[CVPR 2026] Mixture-Of-Experts 구조 내에서 진정한 의미의 Expert를 만드는 Upcycling 방법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=658"
+    },
+    {
+      "id": "ev-e3b14a608bf8ed0a",
+      "title": "유휴 Inference GPU Pool을 이용한 GPU Job 스케줄링",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=650"
+    }
+  ]
+}

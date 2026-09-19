@@ -1,0 +1,245 @@
+{
+  "company": {
+    "slug": "nextree",
+    "name": "넥스트리"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-nextree-01",
+      "label": "Text2SQL·RAG·OCR 등 LLM 기능 구축",
+      "counts": {
+        "blog": 6
+      },
+      "evidenceIds": [
+        "ev-45d1635c10540c71",
+        "ev-1524c6922f8d4a50",
+        "ev-10786a39f4799a9f",
+        "ev-6a18efa9ac836253",
+        "ev-3169cc45109f50fe",
+        "ev-7c042c4826d282bb"
+      ]
+    },
+    {
+      "id": "dom-nextree-02",
+      "label": "프론트엔드 아키텍처, 디자인 시스템 및 모바일/폼 상태관리",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-fac2ff8324472f73"
+      ]
+    },
+    {
+      "id": "dom-nextree-04",
+      "label": "AI 에이전트 기반 개발 워크플로우 및 도구 활용",
+      "counts": {
+        "blog": 1
+      },
+      "evidenceIds": [
+        "ev-f7c6e42098b13b48"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-json",
+        "title": "긴 기술 문서를 섹션 청크로 나눠 JSON으로 받고 서식은 코드로 찍어내기",
+        "body": "넥스트리는 서비스 정의 문서 생성을 LLM에 통째로 맡겼다가 분량이 187쪽까지 불어나고 서식이 문단마다 달라지는 문제를 겪었습니다. 회의록·요구사항 메모 묶음을 넣으면 목차를 확정하고 섹션별로 따로 생성한 뒤 docx로 조립하는 문서 생성기를 직접 만들어 보세요. 모델에게 '예쁘게 써 달라'고 맡기지 말고 내용은 JSON으로만 받고 서식은 렌더러 코드가 책임지도록 경계를 나누는 것이 이 프로젝트의 핵심 설계입니다. 가짜 회의록 텍스트만 있으면 노트북에서 전부 돌려볼 수 있습니다.",
+        "steps": [
+          "문서 목차를 섹션 단위로 쪼개고 섹션마다 필요한 입력 텍스트만 골라 담는 청크 분할기를 구현한다",
+          "섹션 출력에 필수 필드와 길이 상한을 명시한 JSON 스키마를 정의하고 스키마를 어긴 응답은 자동으로 재요청한다",
+          "제목·표·번호 매기기 스타일을 docx 렌더러 코드로 일괄 적용해 모델 출력에서 서식 지시를 완전히 걷어낸다",
+          "같은 입력으로 만든 초안의 총 쪽수와 섹션별 토큰 수를 기록해 분량이 유독 튀는 섹션을 찾아낸다",
+          "중복 문장 비율과 필수 항목 누락 개수를 재는 검사를 붙여 초안 두 개의 품질을 수치로 비교한다"
+        ],
+        "domainId": "dom-nextree-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "context-assembly",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-45d1635c10540c71"
+        ]
+      },
+      {
+        "id": "sg-2-pdf",
+        "title": "2단 편집 문제지 PDF에서 문항 번호와 본문을 짝지어 원래 순서로 되살리기",
+        "body": "넥스트리는 1단과 2단이 섞인 수학 문제 PDF에 OCR을 먼저 돌리면 문항 순서와 번호가 뒤섞이는 문제를 만났고, OCR 앞에 레이아웃 복원 단계를 두어 해결했습니다. 같은 발상으로 2단 편집 문서를 읽어 문항 단위로 잘라내는 전처리 파이프라인을 만들어 보세요. 텍스트를 먼저 읽는 대신 페이지를 그림으로 보고 구조부터 정하는 순서가 이 문제의 갈림길이며, 공개된 문제지 PDF나 직접 조판한 가짜 문제지 몇 장이면 시작할 수 있습니다.",
+        "steps": [
+          "문제지 PDF 페이지를 이미지로 변환하고 문항 영역과 번호 영역에 각각 박스를 친 라벨 데이터를 만든다",
+          "박스 탐지 모델을 학습시켜 페이지에서 문항 박스와 번호 박스의 좌표를 뽑아낸다",
+          "페이지가 1단인지 2단인지 판정해 컬럼을 나눈 뒤 y좌표, x좌표 순서로 박스를 정렬한다",
+          "번호 박스와 문항 박스를 이을 때 거리와 크기 차이에 가중치를 준 매칭 점수를 계산해 짝을 정한다",
+          "정답 순서를 손으로 적어둔 페이지 몇 장으로 복원된 문항 순서의 정확도를 측정한다",
+          "복원한 순서대로 문항 영역만 잘라 OCR에 넘기고 페이지 전체를 그냥 OCR한 결과와 나란히 비교한다"
+        ],
+        "domainId": "dom-nextree-01",
+        "coversItemIds": [
+          "predict-serve",
+          "feature-transform",
+          "pipeline-flow"
+        ],
+        "evidenceIds": [
+          "ev-3169cc45109f50fe"
+        ]
+      },
+      {
+        "id": "sg-rag",
+        "title": "RAG 답변에서 근거 문서에 없는 문장을 찾아내 반려하는 별도 검증 단계 붙이기",
+        "body": "넥스트리는 RAG 답변의 Hallucination을 답변 생성 안에서 막는 대신, 생성과 분리된 Verifier 레이어를 두고 질문·Context·답변을 전달받아 따로 검증하게 했습니다. 이미 만들어 둔 문서 질의응답에 이 검증 단계를 별도 실행 단위로 떼어 붙여 보세요. 생성 쪽 프롬프트를 계속 고치는 것보다, 통과·반려를 판정하는 독립된 단계를 두는 편이 실패 원인을 추적하기 쉽습니다. 공개 문서 몇 십 건과 일부러 틀리게 만든 답변 세트만 있으면 노트북에서 평가까지 끝낼 수 있습니다.",
+        "steps": [
+          "질문·검색된 Context·생성된 답변을 한 건으로 묶은 검증 요청 메시지 규격을 정의한다",
+          "답변의 각 문장이 Context 안 어느 문단에 근거하는지 판정하는 검증 프롬프트를 작성한다",
+          "근거를 찾지 못한 문장이 하나라도 있으면 답변을 통과시키지 않고 실패 사유와 함께 돌려보내는 경로를 만든다",
+          "검증을 답변 생성과 다른 실행 단위로 떼어내 큐에 쌓인 요청을 비동기로 처리하게 한다",
+          "검증 단계마다 입력과 출력을 로그로 남겨 어느 지점에서 걸렸는지 나중에 되짚을 수 있게 한다",
+          "근거에 없는 내용을 섞은 답변 세트를 직접 만들어 탐지율과 오탐률을 측정한다"
+        ],
+        "domainId": "dom-nextree-01",
+        "coversItemIds": [
+          "retrieval-grounding",
+          "output-guard",
+          "llm-in-service"
+        ],
+        "evidenceIds": [
+          "ev-6a18efa9ac836253"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-sql",
+        "from": "테이블 스키마를 프롬프트에 붙여 자연어 질문을 SQL로 바꾸는 데모를 만들어 봤다면",
+        "to": "DDL 메타데이터와 Few-shot 쿼리 예제를 RAG로 골라 넣고, 실행에서 난 SQLException을 모델에 되돌려 쿼리를 스스로 고치게 만든다",
+        "body": "넥스트리는 현업의 반복적인 데이터 추출 요청 병목을 자연어 질의로 풀려고 Text2SQL을 검토하면서, 스키마를 통째로 넣는 대신 필요한 메타데이터와 예제를 검색해 붙이고 실행 오류를 다시 모델에 먹이는 구조를 설계했습니다. 한 번에 맞는 SQL을 뽑으려 애쓰기보다 틀린 SQL이 돌아왔을 때 무엇을 근거로 고치게 할지가 정확도를 가릅니다. 공개 샘플 DB 하나면 재현할 수 있습니다.",
+        "steps": [
+          "테이블·컬럼 주석과 코드값 설명까지 담은 DDL 메타데이터를 문서로 정리해 임베딩한다",
+          "질문 유형별 Few-shot 쿼리 예제를 모아 두고 들어온 질문과 비슷한 예제만 골라 프롬프트에 넣는다",
+          "생성된 SQL을 읽기 전용 계정으로 실행하고 SQLException 메시지를 모델에 다시 전달해 재생성시킨다",
+          "재시도 횟수 상한과 포기 조건을 정해 자가 수정 루프가 끝없이 돌지 않게 막는다",
+          "질문과 정답 SQL 쌍을 서른 개쯤 만들어 결과 행이 일치하는 비율로 정확도를 측정한다"
+        ],
+        "domainId": "dom-nextree-01",
+        "fromItemIds": [
+          "llm-in-service",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-10786a39f4799a9f"
+        ]
+      },
+      {
+        "id": "sg-llm-json",
+        "from": "LLM에게 JSON 형식으로 답하라고 시켜 응답을 파싱해 써 봤다면",
+        "to": "콘텐츠 타입 스키마를 설정으로 분리해 원문에서 뽑은 JSON으로 입력 폼을 채우고, 구버전 데이터를 신버전 스키마로 옮기는 컨버터까지 만든다",
+        "body": "넥스트리는 JSON 기반 동적 CMS에서 콘텐츠 모델을 사람이 일일이 입력하는 반복 작업을 LLM 추출로 줄였고, 스키마가 바뀐 구버전 데이터를 신버전으로 컨버팅하는 경로까지 함께 다뤘습니다. 추출만 붙이면 스키마가 한 번 바뀔 때 기존 데이터가 통째로 멈추므로, 스키마 버전 관리와 컨버터를 같은 크기의 일로 보고 만들어 보세요.",
+        "steps": [
+          "콘텐츠 타입마다 필드 이름·타입·필수 여부를 담은 스키마 정의를 코드 밖 설정 파일로 분리한다",
+          "원문 텍스트를 넣으면 해당 스키마 형태의 JSON만 돌려주게 강제하고 검증에 실패하면 다시 추출한다",
+          "추출한 JSON을 입력 폼 필드에 자동으로 채우고 사람이 고친 값과 원래 값을 함께 저장한다",
+          "스키마 버전을 데이터에 기록하고 구버전 문서를 신버전 필드 구조로 옮기는 컨버터를 작성한다",
+          "컨버팅 결과를 되돌리는 경로를 만들어 잘못 변환된 문서를 이전 버전으로 복구해 본다",
+          "사람이 손댄 비율을 필드별로 집계해 추출이 자주 틀리는 필드를 찾아낸다"
+        ],
+        "domainId": "dom-nextree-01",
+        "fromItemIds": [
+          "llm-in-service",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-1524c6922f8d4a50"
+        ]
+      },
+      {
+        "id": "sg-api",
+        "from": "모델 API 클라이언트를 서비스 코드 한 곳에서 직접 호출해 기능을 붙여 봤다면",
+        "to": "텍스트 모델과 이미지 모델을 이름 붙인 빈으로 나눠 등록하고 모델별 전처리를 Proxy 클래스에 넣어, 호출부가 어떤 모델인지 몰라도 되게 만든다",
+        "body": "넥스트리는 여러 ChatModel을 한 애플리케이션에서 다루면서 @Qualifier로 빈을 구분하고 모델별 전처리를 Proxy 클래스에 캡슐화해 비즈니스 로직과의 결합도를 낮췄습니다. 모델이 두 개째부터는 분기문이 호출부 곳곳에 번지기 시작하므로, 모델이 늘어날 때 무엇이 바뀌는지를 기준으로 경계를 잡아 보세요.",
+        "steps": [
+          "텍스트 모델과 이미지 모델을 서로 다른 이름의 빈으로 등록해 주입 지점에서 골라 쓰게 만든다",
+          "이미지 리사이즈·인코딩 같은 모델별 전처리를 Proxy 클래스 안으로 옮겨 호출부에서 걷어낸다",
+          "새 모델을 하나 더 붙여 보고 호출부 코드가 그대로인지 확인한다",
+          "모델마다 다른 타임아웃과 재시도 값을 설정 파일로 빼 환경별로 다르게 넣어 본다",
+          "Proxy를 가짜 구현으로 바꿔 끼워 외부 호출 없이 비즈니스 로직 테스트를 돌린다"
+        ],
+        "domainId": "dom-nextree-01",
+        "fromItemIds": [
+          "llm-in-service",
+          "third-party-api"
+        ],
+        "evidenceIds": [
+          "ev-7c042c4826d282bb"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-45d1635c10540c71",
+      "title": "LLM으로 대규모 기술 문서 생성",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/llmeuro-daegyumo-gisul-munseo-saengseong/"
+    },
+    {
+      "id": "ev-1524c6922f8d4a50",
+      "title": "Hello AI World ! ㅡ 게으른 백엔드 개발자의 반성 ㅡ 동적 CMS 설계",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/hello-ai-world-2/"
+    },
+    {
+      "id": "ev-10786a39f4799a9f",
+      "title": "Text2SQL 구축 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/text2sql-gucug-iyagi/"
+    },
+    {
+      "id": "ev-6a18efa9ac836253",
+      "title": "N8n 기반 LLM 검증기 활용",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/n8n-giban-llm-geomjeunggi-hwalyong/"
+    },
+    {
+      "id": "ev-3169cc45109f50fe",
+      "title": "OCR을 넘어선 레이아웃 분석 파이프라인",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/ocreul-neomeoseon-reiaus-bunseog-paipeurain/"
+    },
+    {
+      "id": "ev-7c042c4826d282bb",
+      "title": "LangChain4J 멀티 ChatModel 운영 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/langchain4j-meolti-chatmodel-unyeong-jeonryag/"
+    },
+    {
+      "id": "ev-fac2ff8324472f73",
+      "title": "LLM 자동번역 이벤트 기반 아키텍처 LLM 자동번역을 비동기 이벤트 흐름으로 다루기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/llm-jadongbeonyeog-ibenteu-giban-akitegceo/"
+    },
+    {
+      "id": "ev-f7c6e42098b13b48",
+      "title": "Scrum AI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/scrum-ai-2/"
+    }
+  ]
+}

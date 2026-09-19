@@ -1,0 +1,487 @@
+{
+  "company": {
+    "slug": "kakao",
+    "name": "카카오"
+  },
+  "job": {
+    "slug": "data-ai",
+    "name": "데이터·AI"
+  },
+  "generatedAt": "2026-09-18T18:22:01Z",
+  "window": {
+    "from": "2025-09-18",
+    "to": "2026-09-18"
+  },
+  "domains": [
+    {
+      "id": "dom-kakao-01",
+      "label": "파운데이션 모델 학습·서빙과 AI 안전성 검증",
+      "counts": {
+        "blog": 16
+      },
+      "evidenceIds": [
+        "ev-4c8c5baf61c7e945",
+        "ev-b98ebb974d73fafa",
+        "ev-c19b3c77f1507069",
+        "ev-aa192f8b9a4b7563",
+        "ev-63d5e43a022b576d",
+        "ev-57a1c50900666df8",
+        "ev-0167b0b61491b7f4",
+        "ev-80c858fd844ac019",
+        "ev-541bae305a3f90e9",
+        "ev-5f148222e8a29941",
+        "ev-7713e7a014117e21",
+        "ev-29fe17bdaed75bc7",
+        "ev-c45a0acd3f77e596",
+        "ev-63abf166800ded06",
+        "ev-8cc59976dbf84e53",
+        "ev-bd4eab33c640d25c"
+      ]
+    },
+    {
+      "id": "dom-kakao-03",
+      "label": "LLM 기반 라이선스 검토·코드 리뷰 자동화",
+      "counts": {
+        "blog": 2
+      },
+      "evidenceIds": [
+        "ev-b286a66f4111ca8d",
+        "ev-11ae5396ab547107"
+      ]
+    },
+    {
+      "id": "dom-kakao-05",
+      "label": "LLM 기반 테스트·QA 자동화와 지표 분석",
+      "counts": {
+        "blog": 4
+      },
+      "evidenceIds": [
+        "ev-dc56451ceb1d4ee8",
+        "ev-ae1df0fb24c9e059",
+        "ev-72ee1caf988ab3b7",
+        "ev-8918c21fb0889b0f"
+      ]
+    }
+  ],
+  "suggestions": {
+    "new": [
+      {
+        "id": "sg-suggestion",
+        "title": "한국어 캡션으로 이미지를 찾는 임베딩 모델과 하드 네거티브 채굴 실험",
+        "body": "카카오는 텍스트-이미지 검색용 Kanana-v-embedding을 만들면서 무작위 네거티브로는 변별력이 늘지 않고, 정답과 너무 비슷한 샘플을 넣으면 학습이 오히려 망가지는 문제를 다뤘습니다. 공개 한국어 이미지-캡션 데이터로 작은 듀얼 인코더를 학습시키고, 정답 유사도 임계값으로 네거티브 난이도를 조절하는 Positive-aware Hard Negative Mining을 직접 구현해 검색 성능이 어떻게 달라지는지 보여 주는 프로젝트입니다. 임계값 구간별 성능 표와 실패 사례 분석이 이 포트폴리오의 핵심 산출물입니다.",
+        "steps": [
+          "공개 한국어 이미지-캡션 데이터를 모아 학습/검증 셋으로 나누고 중복 캡션을 제거한다",
+          "이미지 인코더와 텍스트 인코더를 대조 학습으로 묶는 기본 듀얼 인코더를 학습시킨다",
+          "정답과의 유사도 임계값으로 네거티브 후보를 걸러내는 Positive-aware Hard Negative Mining을 구현한다",
+          "임계값을 여러 값으로 바꿔 학습한 모델들의 Recall@1과 Recall@10을 한 표로 비교한다",
+          "무작위 네거티브로 학습한 기준 모델과 검색 실패 사례를 나란히 놓고 차이를 정리한다"
+        ],
+        "domainId": "dom-kakao-01",
+        "coversItemIds": [
+          "feature-transform",
+          "train-compare",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-29fe17bdaed75bc7"
+        ]
+      },
+      {
+        "id": "sg-suggestion-2",
+        "title": "한국어 우회 표현까지 잡아내는 입력·출력 가드레일 분류기 만들기",
+        "body": "Kanana Safeguard 개발기에서 카카오는 금칙어 목록 같은 규칙 기반 필터가 글자 몇 개만 바꿔도 뚫린다는 점을 출발점으로 삼았습니다. 같은 문제를 작은 규모로 세워, 자모 분리·띄어쓰기 변형 같은 한국어 우회 표현을 담은 평가셋을 난이도 구간별로 만들고 사용자 입력과 모델 출력 양쪽을 검사하는 분류기를 붙여 보는 프로젝트입니다. 쉬운 구간에서의 정확도보다, 어려운 구간에서 규칙 기반 필터와 얼마나 벌어지는지를 수치로 보여 주는 것이 관건입니다.",
+        "steps": [
+          "금칙어 목록만으로 걸러내는 규칙 기반 필터를 먼저 만들고 이를 통과하는 우회 사례를 수집한다",
+          "자모 분리·띄어쓰기 변형 등 한국어 우회 표현을 포함한 평가셋을 난이도 구간별로 나눠 구축한다",
+          "사용자 입력과 모델 출력을 모두 검사하는 분류기를 소형 LLM 기반으로 구현한다",
+          "가드레일이 차단한 요청에 대해 대체 응답이나 재시도를 내보내는 처리 흐름을 서비스 코드에 붙인다",
+          "규칙 기반 필터와 LLM 분류기의 난이도 구간별 정확도와 오탐률을 비교한 리포트를 작성한다"
+        ],
+        "domainId": "dom-kakao-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-63abf166800ded06",
+          "ev-63abf166800ded06"
+        ]
+      },
+      {
+        "id": "sg-suggestion-3",
+        "title": "라벨 예산을 절반으로 줄이는 유해 이미지 분류 액티브러닝 루프",
+        "body": "카카오는 유해 이미지 분류에서 사람이 볼 이미지를 줄이는 것이 곧 비용이라는 문제를 풀었습니다. 같은 구조를 공개 데이터로 세워, 거의 같은 이미지를 KNN으로 먼저 묶어 걸러내고 EfficientNet 분류기의 예측 엔트로피가 높은 샘플부터 라벨링 대기열에 넣는 루프를 만들어 보세요. 무작위 샘플링과 같은 라벨 개수에서 정확도 곡선이 얼마나 벌어지는지가 이 프로젝트의 결론입니다.",
+        "steps": [
+          "공개 이미지 데이터에 유해/정상 라벨을 소량만 붙인 초기 학습 셋을 만든다",
+          "임베딩 유사도 KNN 검색으로 거의 같은 이미지를 묶어 라벨링 대상에서 제외한다",
+          "EfficientNet 기반 분류기를 학습시키고 예측 엔트로피가 높은 샘플부터 다음 라벨링 대기열에 넣는다",
+          "같은 개수를 무작위로 라벨링한 경우와 라벨 수 대비 정확도 곡선을 비교한다",
+          "한 화면에 한 가지 판단만 요구하도록 라벨링 화면을 만들고 라벨 하나당 걸린 시간을 기록한다"
+        ],
+        "domainId": "dom-kakao-01",
+        "coversItemIds": [
+          "ingest-load",
+          "train-compare",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-bd4eab33c640d25c",
+          "ev-bd4eab33c640d25c"
+        ]
+      },
+      {
+        "id": "sg-suggestion-4",
+        "title": "의존성 목록에서 미매핑 오픈소스를 찾아 라이선스 의무사항을 정리하는 에이전트",
+        "body": "카카오의 오픈소스 라이선스 관리 시스템 올리브(OLIVE)에서 가장 손이 많이 가던 일은 이름이 자동으로 매칭되지 않는 미매핑 항목을 사람이 하나씩 확인하고 법적 의무사항을 읽어 내리는 작업이었습니다. 이 구조를 공개 저장소 하나로 축소해, 의존성 목록에서 미매핑 항목만 추려 후보 라이선스를 제시하고 고지·소스 공개 같은 의무사항을 원문 조항과 함께 요약하는 에이전트를 만들어 보세요. 사람이 검토한 샘플을 정답으로 두고 일치율과 검토 시간을 함께 재는 것이 설득력을 만듭니다.",
+        "steps": [
+          "package-lock.json이나 gradle 의존성 목록을 파싱해 패키지와 버전을 표로 뽑는다",
+          "공개 라이선스 데이터베이스와 이름·버전을 대조해 매핑에 실패한 항목만 따로 모은다",
+          "미매핑 항목의 저장소 메타데이터와 LICENSE 파일을 검색해 후보 라이선스를 제시하는 도구를 에이전트에 연결한다",
+          "라이선스별 고지 의무와 소스 공개 의무를 원문 조항 인용과 함께 요약하게 한다",
+          "사람이 직접 검토한 항목 100건을 정답으로 두고 에이전트 판정의 일치율과 항목당 검토 시간을 측정한다"
+        ],
+        "domainId": "dom-kakao-03",
+        "coversItemIds": [
+          "llm-in-service",
+          "retrieval-grounding",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-11ae5396ab547107",
+          "ev-11ae5396ab547107"
+        ]
+      },
+      {
+        "id": "sg-sql-llm-judge",
+        "title": "지표 질문을 SQL로 바꿔 답하는 분석 에이전트와 LLM Judge 회귀 테스트",
+        "body": "카카오는 반복되는 추천 지표 분석을 에이전트에 넘기면서, 테이블과 지표 정의를 문서로 고정하고 답이 맞았는지뿐 아니라 어떤 툴콜을 거쳤는지까지 채점하는 회귀 테스트를 붙였습니다. 공개 데이터셋과 로컬 쿼리 엔진으로 같은 구조를 만들어, 지표 정의 문서를 고쳤을 때 회귀 테스트 통과율이 어떻게 움직이는지 보여 주는 프로젝트입니다. 문서가 곧 에이전트의 사양이라는 점을 수치로 드러내는 것이 목표입니다.",
+        "steps": [
+          "공개 데이터셋을 로컬 쿼리 엔진에 적재하고 테이블·컬럼 정의와 지표 산식을 Markdown 문서로 정리한다",
+          "질문을 받아 SQL을 생성·실행하고 결과를 요약하는 에이전트를 도구 호출 형태로 구현한다",
+          "질문 목록을 한 번에 돌리도록 에이전트를 헤드리스로 실행하는 스크립트를 만든다",
+          "정답 수치가 정해진 질문 세트를 만들고 LLM Judge가 최종 답과 툴콜 트레이스를 함께 채점하게 한다",
+          "지표 정의 문서를 수정했을 때 회귀 테스트 통과율이 어떻게 변하는지 실행마다 기록한다"
+        ],
+        "domainId": "dom-kakao-05",
+        "coversItemIds": [
+          "metric-definition",
+          "tool-calling",
+          "agent-loop"
+        ],
+        "evidenceIds": [
+          "ev-dc56451ceb1d4ee8",
+          "ev-dc56451ceb1d4ee8"
+        ]
+      },
+      {
+        "id": "sg-llm",
+        "title": "커밋마다 정적 분석과 LLM 리뷰를 인라인 코멘트로 남기는 리뷰 봇",
+        "body": "카카오는 PR 리뷰가 몇 시간씩 밀리고 사람마다 기준이 달라 SQL 인젝션 같은 결함이 그대로 통과하는 상황을 문제로 잡았습니다. 개인 저장소 하나로 같은 흐름을 만들어, 변경된 라인만 추려 정적 분석을 먼저 돌리고 남는 판단을 LLM에 맡겨 파일·라인 단위 코멘트로 되돌려 주는 봇을 구현해 보세요. 순환 복잡도 같은 정량 지표를 커밋별로 쌓아 두면 리뷰 봇이 코드에 실제로 남긴 변화를 보여 줄 수 있습니다.",
+        "steps": [
+          "커밋 훅이나 CI 작업에서 변경된 파일과 라인만 추려내는 스크립트를 만든다",
+          "정적 분석 도구를 붙여 SQL 인젝션 같은 취약 패턴을 규칙으로 먼저 잡아낸다",
+          "변경 라인과 주변 맥락만 담아 LLM에 보내고 파일·라인 단위 코멘트 형식으로 응답을 받는다",
+          "받은 리뷰 결과를 풀 리퀘스트 인라인 코멘트로 다는 연동을 구현한다",
+          "순환 복잡도와 지적 건수를 커밋별로 누적해 품질 추세 리포트를 만든다"
+        ],
+        "domainId": "dom-kakao-03",
+        "coversItemIds": [
+          "quality-automation",
+          "llm-in-service",
+          "third-party-api"
+        ],
+        "evidenceIds": [
+          "ev-b286a66f4111ca8d",
+          "ev-b286a66f4111ca8d"
+        ]
+      }
+    ],
+    "deepen": [
+      {
+        "id": "sg-adamw-loss",
+        "from": "소형 트랜스포머를 AdamW로 처음부터 학습시켜 loss 곡선을 확인해 봤다",
+        "to": "학습률을 일부러 키운 스트레스 테스트로 Attention Logit 발산을 재현하고 MuonClip과 MuP 기반 학습률 이전을 적용한다",
+        "body": "카카오는 32B 총파라미터/3B 활성화 MoE인 Kanana-2를 155B 규모까지 안정적으로 학습시키기 위해 Muon 계열 옵티마이저와 MuonClip, MuP 기반 Learning Rate Hyperparameter Transfer를 골랐습니다. 큰 모델이 없어도 학습률을 인위적으로 키우면 같은 불안정성을 수천만 파라미터급에서 재현할 수 있고, 그 지점에서 MuonClip이 무엇을 막아 주는지 눈으로 확인할 수 있습니다.",
+        "steps": [
+          "수천만 파라미터급 트랜스포머를 같은 데이터로 AdamW와 Muon으로 각각 학습시킨다",
+          "학습률을 단계적으로 키우며 Attention Logit 최댓값과 loss를 함께 기록한다",
+          "QK 가중치를 스케일링하는 MuonClip을 구현해 발산 구간에서 두 지표가 어떻게 달라지는지 비교한다",
+          "폭이 다른 모델 몇 개에 MuP 파라미터화를 적용해 작은 모델에서 찾은 최적 학습률이 큰 모델로 옮겨지는지 확인한다",
+          "각 실험의 설정값과 곡선을 한 저장소에 정리해 같은 조건으로 다시 돌릴 수 있게 만든다"
+        ],
+        "domainId": "dom-kakao-01",
+        "fromItemIds": [
+          "train-compare",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-80c858fd844ac019"
+        ]
+      },
+      {
+        "id": "sg-llm-2",
+        "from": "공개 소형 LLM을 파인튜닝해 내 데이터에 맞춘 모델을 만들어 봤다",
+        "to": "단계적 Pruning & Distillation으로 모델을 더 줄이고 Staged SFT로 Tool Call 학습 중 생기는 Catastrophic Forgetting을 측정해 완화한다",
+        "body": "Kanana-2 SLM은 온디바이스를 겨냥해 큰 모델을 한 번에 작게 만들지 않고 단계별로 깎아 내려갔고, Tool Call을 가르치는 과정에서 일반 능력이 무너지는 문제를 학습 순서로 풀었습니다. 파인튜닝 경험이 있다면 다음은 크기를 줄이는 축과 능력을 잃지 않는 축을 동시에 다루는 일입니다. 도메인별로 따로 학습한 가중치를 합치는 Model Merging까지 가면 한 번의 실험으로 세 가지 기법을 비교할 수 있습니다.",
+        "steps": [
+          "3B급 공개 모델을 기준으로 레이어와 히든 차원을 줄인 Student 모델을 정의한다",
+          "Teacher 출력 분포를 따라가게 하는 증류 학습을 단계별로 돌려 크기를 순차적으로 줄인다",
+          "Tool Call 데이터만으로 SFT했을 때 일반 대화·수학 벤치마크 점수가 얼마나 떨어지는지 측정한다",
+          "일반 능력 데이터와 Tool Call 데이터를 단계로 나눈 Staged SFT로 점수 하락 폭을 다시 비교한다",
+          "도메인별로 따로 학습한 가중치를 Model Merging으로 합쳐 단일 모델 성능을 확인한다"
+        ],
+        "domainId": "dom-kakao-01",
+        "fromItemIds": [
+          "train-compare",
+          "model-architecture"
+        ],
+        "evidenceIds": [
+          "ev-b98ebb974d73fafa",
+          "ev-b98ebb974d73fafa"
+        ]
+      },
+      {
+        "id": "sg-fastapi-api",
+        "from": "FastAPI로 학습한 모델을 올려 추론 API를 열어 봤다",
+        "to": "vLLM의 continuous batching에 요청을 비동기로 밀어넣고 GPU 메모리를 컴포넌트별로 나눠 다단 파이프라인 서버로 다시 짠다",
+        "body": "카카오는 Kanana-O를 프로덕션에 올리며 범용 멀티모달 서빙 프레임워크 대신 자체 서버를 만들고, 배치 구성은 vLLM 스케줄러에 맡긴 채 요청을 빠르게 밀어넣는 쪽에 집중했습니다. 요청 하나씩 동기로 처리하는 서버에서 출발해 같은 부하를 주며 구조만 바꿔 가면, 처리량이 어디서 살아나고 이벤트 루프가 어디서 막히는지 직접 측정할 수 있습니다.",
+        "steps": [
+          "요청마다 모델을 동기 호출하는 기준 서버의 동시 요청 수별 지연 시간을 측정한다",
+          "vLLM 스케줄러에 요청을 비동기로 밀어넣는 방식으로 바꾸고 같은 부하에서 처리량을 다시 측정한다",
+          "FastAPI를 workers=1과 async로 운영하며 이벤트 루프가 막히는 지점을 프로파일링한다",
+          "LLM과 TTS 등 컴포넌트마다 GPU 메모리 상한을 나눠 할당하고 OOM 없이 동시에 올라가는 조합을 찾는다",
+          "첫 응답까지 걸린 시간과 전체 처리량을 구조별로 한 표에 정리한다"
+        ],
+        "domainId": "dom-kakao-01",
+        "fromItemIds": [
+          "predict-serve",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-c19b3c77f1507069"
+        ]
+      },
+      {
+        "id": "sg-tts",
+        "from": "공개 TTS 모델로 문장을 읽어주는 데모를 만들어 봤다",
+        "to": "DPO로 감정 표현을 다듬고 자동 평가와 사람 평가의 상관계수, 화자 유사도로 개선 여부를 검증한다",
+        "body": "Kanana-o는 표현력을 DPO로 끌어올리면서, 좋아졌다는 말 대신 모델 기반 자동 평가와 사람 평가의 상관계수와 화자 유사도 수치로 결과를 확인했습니다. 합성 데모를 만들어 본 다음 단계는 소리를 귀로만 듣는 대신 평가 체계를 먼저 세우는 일입니다. 자동 평가가 사람과 어긋나는 구간을 찾아내면 평가 기준 자체가 개선 대상이 됩니다.",
+        "steps": [
+          "같은 문장을 감정·음색별로 합성한 샘플 쌍을 모아 어느 쪽이 나은지 선호 라벨을 붙인다",
+          "선호 쌍으로 DPO 학습을 돌려 기준 모델과 합성 결과를 비교한다",
+          "모델 기반 자동 평가로 표현력 점수를 매기고 사람 평가 점수와의 상관계수를 계산한다",
+          "화자 임베딩 모델로 원본 화자와 합성 음성의 유사도를 수치로 측정한다",
+          "자동 평가와 사람 평가가 어긋난 사례를 따로 모아 평가 기준을 다시 다듬는다"
+        ],
+        "domainId": "dom-kakao-01",
+        "fromItemIds": [
+          "predict-serve",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-7713e7a014117e21"
+        ]
+      },
+      {
+        "id": "sg-appium-selenium-ui",
+        "from": "Appium이나 Selenium 스크립트로 앱 화면을 눌러 보는 UI 테스트를 만들어 봤다",
+        "to": "접근성 정보와 스크린샷 OCR로 화면을 읽고 LLM이 다음 행동을 고르는 인식-결정-실행 루프로 테스트를 다시 짠다",
+        "body": "카카오 DeviceFarm AI는 element ID가 바뀌거나 팝업이 뜨면 바로 깨지는 스크립트 자동화의 한계에서 출발해, 화면을 인식하고 행동을 판단하는 루프로 테스트를 옮겼습니다. 이미 스크립트를 써 봤다면 깨지는 상황을 일부러 만들어 두고 같은 시나리오를 두 방식으로 돌려 비교하는 것이 가장 빠른 학습입니다. APK 정적 분석으로 화면 목록을 뽑아 시나리오 후보를 만드는 부분까지 붙이면 시나리오 작성 자체도 자동화됩니다.",
+        "steps": [
+          "element ID를 바꾸거나 팝업을 띄워 기존 스크립트가 깨지는 사례를 먼저 재현한다",
+          "현재 화면의 접근성 트리와 스크린샷 OCR 결과를 하나의 상태 설명으로 합치는 모듈을 만든다",
+          "상태 설명을 받아 다음 탭·입력 행동을 정해진 형식으로 내놓게 하고 그 결과를 실제 기기 조작으로 실행한다",
+          "APK 정적 분석으로 뽑은 화면·액티비티 목록에서 테스트 시나리오 후보를 자동 생성한다",
+          "같은 시나리오를 스크립트 방식과 에이전트 방식으로 각각 돌려 화면 변경 후 성공률을 비교한다"
+        ],
+        "domainId": "dom-kakao-05",
+        "fromItemIds": [
+          "write-tests",
+          "llm-in-service"
+        ],
+        "evidenceIds": [
+          "ev-ae1df0fb24c9e059",
+          "ev-ae1df0fb24c9e059"
+        ]
+      },
+      {
+        "id": "sg-llm-3",
+        "from": "LLM에게 단위 테스트 코드를 생성시켜 그대로 붙여 넣어 봤다",
+        "to": "메소드 시그니처와 제어 흐름에서 경계값·예외 케이스를 뽑아 테스트를 생성하고, 컴파일·실행 실패 로그를 다시 넣어 스스로 고치는 루프를 만든다",
+        "body": "카카오의 단위 테스트 자동 생성은 한 번 만들어 주는 데서 끝나지 않고, 실패 로그를 재분석해 생성된 테스트를 스스로 수정하는 루프로 설계됐습니다. 생성 결과를 사람이 손보는 단계에 머물러 있다면 다음은 컴파일과 실행을 파이프라인에 넣어 피드백을 닫는 일입니다. 반복 상한에 걸린 케이스를 따로 모으면 LLM이 못 푸는 코드 유형이 드러납니다.",
+        "steps": [
+          "대상 클래스의 메소드 시그니처와 분기 조건을 파싱해 프롬프트에 넣을 요약을 만든다",
+          "경계값과 예외 케이스를 반드시 포함하도록 생성 규칙을 정하고 JUnit 테스트를 생성시킨다",
+          "생성된 테스트를 컴파일하고 실패하면 오류 메시지를 다시 모델에 넣어 수정본을 받는 루프를 구현한다",
+          "테스트 실행 결과와 커버리지 증분을 모아 변경된 코드에 대한 리포트로 남긴다",
+          "생성 루프의 반복 횟수 상한을 두고 상한에 걸린 케이스를 따로 모아 원인을 분류한다"
+        ],
+        "domainId": "dom-kakao-05",
+        "fromItemIds": [
+          "write-tests",
+          "quality-automation"
+        ],
+        "evidenceIds": [
+          "ev-72ee1caf988ab3b7"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-4c8c5baf61c7e945",
+      "title": "잘 말하는 AI를 넘어, 원하는 대로 말하는 AI로: Kanana-o 음성 생성 고도화 과정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/827"
+    },
+    {
+      "id": "ev-b98ebb974d73fafa",
+      "title": "더 작고 강해진 Kanana SLM 개발",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/826"
+    },
+    {
+      "id": "ev-c19b3c77f1507069",
+      "title": "음성 AI 모델을 프로덕션에 올리기까지: Kanana-O 서빙 최적화 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/821"
+    },
+    {
+      "id": "ev-aa192f8b9a4b7563",
+      "title": "카나나 스칼라 1회 세미나 현장 스케치",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/819"
+    },
+    {
+      "id": "ev-63d5e43a022b576d",
+      "title": "한국 문화 이해부터 화면 조작까지: Kanana-V 기능 확장의 모든 것",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/812"
+    },
+    {
+      "id": "ev-57a1c50900666df8",
+      "title": "Kanana-o 신규 모델 및 API 베타 서비스를 공개합니다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/811"
+    },
+    {
+      "id": "ev-0167b0b61491b7f4",
+      "title": "Kanana-2 개발기 (2): 개선된 post-training recipe를 중심으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/808"
+    },
+    {
+      "id": "ev-80c858fd844ac019",
+      "title": "Kanana-2 개발기 (1): Pre-training에서의 의사결정들을 중심으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/807"
+    },
+    {
+      "id": "ev-541bae305a3f90e9",
+      "title": "“생각하고 답변하는” 카카오의 하이브리드 멀티모달 언어모델, Kanana-v-4b-hybrid 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/806"
+    },
+    {
+      "id": "ev-5f148222e8a29941",
+      "title": "더 똑똑하고 효율적인 Kanana-2 오픈소스 공개",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/804"
+    },
+    {
+      "id": "ev-7713e7a014117e21",
+      "title": "더욱 똑똑하게 답하며, 더욱 풍부한 감정표현을 향한 Kanana-o의 진화 과정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/802"
+    },
+    {
+      "id": "ev-29fe17bdaed75bc7",
+      "title": "한국어와 이미지를 한 번에, 카카오의 멀티모달 임베딩 모델 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/801"
+    },
+    {
+      "id": "ev-c45a0acd3f77e596",
+      "title": "Agentic AI를 향한 카나나 모델의 진화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/779"
+    },
+    {
+      "id": "ev-63abf166800ded06",
+      "title": "AI의 자기 보호 시스템: AI 가드레일",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/741"
+    },
+    {
+      "id": "ev-8cc59976dbf84e53",
+      "title": "AI 윤리 원칙과 AI 리스크 관리 프레임워크",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/759"
+    },
+    {
+      "id": "ev-bd4eab33c640d25c",
+      "title": "유해 이미지 분류 시스템 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/740"
+    },
+    {
+      "id": "ev-b286a66f4111ca8d",
+      "title": "실시간 코드 리뷰 및 품질 관리: AI 도입의 필요성과 기대 효과",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/730"
+    },
+    {
+      "id": "ev-11ae5396ab547107",
+      "title": "[칼럼] 오픈소스기술의 AI 네이티브 전환 성공 사례",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/766"
+    },
+    {
+      "id": "ev-dc56451ceb1d4ee8",
+      "title": "AI 에이전트로 카카오톡 추천 지표 분석 자동화하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/824"
+    },
+    {
+      "id": "ev-ae1df0fb24c9e059",
+      "title": "DeviceFarm AI를 사용한 QA 테스트 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/737"
+    },
+    {
+      "id": "ev-72ee1caf988ab3b7",
+      "title": "실시간 코드 리뷰 및 품질 관리: 단위 테스트 자동 생성을 통한 코드 품질 향상",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/733"
+    },
+    {
+      "id": "ev-8918c21fb0889b0f",
+      "title": "AI 기반 API 테스트 자동화의 필요성과 TestLAB AI",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.kakao.com/posts/736"
+    }
+  ]
+}
