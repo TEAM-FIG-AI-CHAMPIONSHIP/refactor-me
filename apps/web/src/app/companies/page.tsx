@@ -36,8 +36,7 @@ export default function CompaniesPage() {
               프로젝트를 근거와 함께 볼 수 있어요.
             </p>
             <p className="font-mono text-meta text-accent tabular-nums">
-              근거 기준 통과 · 회사 {index.companies.length}곳 · 회사×직무{" "}
-              {combinationCount}개
+              회사 {index.companies.length}곳 · 회사×직무 {combinationCount}개
             </p>
           </header>
 
