@@ -8,6 +8,7 @@ import {
   type MergedCandidate,
 } from "@/lib/repository-analysis/merge";
 import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
+import { isCurrentAnalysis } from "@/lib/repository-analysis/versions";
 
 export type MatchFlow = {
   role: string;
@@ -216,7 +217,7 @@ export function useMatchCandidates(
 }
 
 /**
- * 지금 카탈로그로 낸 판정만 남깁니다.
+ * 지금 기준으로 낸 판정만 남깁니다.
  *
  * 후보는 경험 항목 id 에 붙어 있고, 문장(`statement` · `confirmationQuestion`)
  * 은 모델이 **그때의 카탈로그를 보고** 쓴 것입니다. 카탈로그가 바뀌면 둘의
@@ -229,8 +230,15 @@ export function useMatchCandidates(
  * `#158` 이 라벨 44개를 바꿨고 그때 `version` 은 안 올랐습니다. 그 구간에서는
  * 옛 기준으로 쓰인 문장이 새 라벨 옆에 남았습니다.
  *
- * 버전이 없는 값(예전 판이 쓴 것)도 버립니다. 언제 것인지 모르는 판정을
- * 남겨 두면 지금 것인 척합니다.
+ * ── 카탈로그만 보면 모자랍니다(#197 리뷰) ───────────────────────────────
+ * 처음에는 `catalogVersion` 하나만 봤습니다. 판정을 가르는 값은 넷인데
+ * 하나만 본 것이라, **카탈로그를 안 건드리고 프롬프트만 고치면** 옛 후보가
+ * 그대로 살아남습니다. `#198` 이 정확히 그렇게 합니다 — 프롬프트에서 항목
+ * 8개를 빼고 `PROMPT_VERSION` 만 올리므로, 여기서 안 막으면 서버가 이제
+ * 거부하는 id 를 세션이 들고 있게 됩니다.
+ *
+ * 그래서 서버 캐시 키와 **같은 목록**을 보는 `isCurrentAnalysis` 에 맡깁니다.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 export function candidatesForCatalog(
   flow: MatchFlow,
@@ -239,7 +247,7 @@ export function candidatesForCatalog(
   return flow.repositories.flatMap((url) => {
     const analysis = flow.analyses[url];
     if (!analysis) return [];
-    if (analysis.versions?.catalogVersion !== catalogVersion) return [];
+    if (!isCurrentAnalysis(analysis.versions, catalogVersion)) return [];
     return [{ repositoryUrl: url, candidates: analysis.candidates }];
   });
 }

@@ -1,4 +1,5 @@
 import type { ExperienceCandidate, AnalysisVersions } from "./types";
+import { ANALYSIS_VERSION_FIELDS } from "./versions";
 
 /**
  * 같은 저장소를 두 번 태우지 않기 위한 결과 캐시입니다.
@@ -41,15 +42,14 @@ const MAX_ENTRIES = 200;
 const store = new Map<string, Entry>();
 
 export function cacheKey(input: CacheKeyInput): string {
-  const v = input.versions;
+  /* 세션에 남은 후보를 거르는 자(`isCurrentAnalysis`)와 **같은 목록**을
+     봅니다. 두 장치가 기준을 따로 들고 있으면 한쪽만 늘어납니다 — 실제로
+     그래서 세션 후보가 `catalogVersion` 하나만 보고 있었습니다. */
   return [
     input.repositoryUrl,
     input.commitSha,
     input.roleId,
-    v.analysisVersion,
-    v.promptVersion,
-    v.catalogVersion,
-    v.selectionVersion,
+    ...ANALYSIS_VERSION_FIELDS.map((field) => input.versions[field]),
   ].join("|");
 }
 

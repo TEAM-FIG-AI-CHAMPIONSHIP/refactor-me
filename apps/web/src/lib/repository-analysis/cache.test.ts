@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { cacheKey, readCache, writeCache, clearCache } from "./cache";
 import type { ExperienceCandidate, AnalysisVersions } from "./types";
+import { ANALYSIS_VERSION_FIELDS } from "./versions";
 
 const VERSIONS: AnalysisVersions = {
   analysisVersion: 1,
@@ -31,15 +32,11 @@ beforeEach(clearCache);
 describe("cacheKey", () => {
   /* 캐시가 하는 약속은 "키가 같으면 결과가 같다" 하나입니다. 버전 하나라도
      키에서 빠지면 프롬프트를 고친 뒤에도 옛 결과가 나오는데, 값이 그럴듯해서
-     아무도 눈치채지 못합니다. 그래서 네 버전을 하나씩 흔들어 봅니다. */
-  const fields: (keyof AnalysisVersions)[] = [
-    "analysisVersion",
-    "promptVersion",
-    "catalogVersion",
-    "selectionVersion",
-  ];
+     아무도 눈치채지 못합니다. 그래서 네 버전을 하나씩 흔들어 봅니다.
 
-  for (const field of fields) {
+     목록을 여기 또 적지 않고 가져다 씁니다 — 세션 후보가 `catalogVersion`
+     하나만 보고 있었던 것도 목록이 여러 벌이어서 생긴 일입니다. */
+  for (const field of ANALYSIS_VERSION_FIELDS) {
     it(`${field} 가 바뀌면 키가 달라진다`, () => {
       const other = {
         ...KEY,
