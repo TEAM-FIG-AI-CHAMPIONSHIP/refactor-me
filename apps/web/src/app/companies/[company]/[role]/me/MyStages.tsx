@@ -139,7 +139,15 @@ function PickToggle({
       type="button"
       onClick={onToggle}
       aria-pressed={picked}
-      className="group flex cursor-pointer items-center gap-2 text-body-sm text-ink-soft hover:text-ink"
+      /* `items-start` + `gap-2.5` 는 `StepList` 와 같은 값입니다. `CheckMark`
+         의 inline 이 `mt-[5px]` 로 글줄 중앙에 맞춰져 있어서, 줄을
+         `items-center` 로 두면 그 5px 이 그대로 아래로 밀립니다 — 그래서
+         옆에 선 것과 가운데가 어긋나 보였습니다.
+
+         hover 는 강조색입니다. `ink-soft → ink` 는 다크에서 #b3bac5 → #eceef2
+         라 움직인 티가 나지 않았습니다. 화면의 다른 누르는 자리와도 같은
+         약속이 됩니다. */
+      className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-accent"
     >
       <CheckMark checked={picked} placement="inline" />
       <span className={cn(picked && "text-ink")}>{label}</span>

@@ -54,32 +54,26 @@ export function IssueButton({
 
   if (!open) {
     return (
-      /* 맨 글자 링크가 아니라 테두리가 있는 버튼입니다.
-         ─────────────────────────────────────────────────────────────────
-         강조색만으로는 라이트 테마에서 읽히지 않았습니다. 이 팔레트의 강조는
-         중간 톤 파랑 하나뿐이라 흰 카드 위에서 **주변 글자보다 흐립니다.**
+      /* 글자입니다. 박스로 감싸면 카드 안에서 무게가 제목과 다투고, 원본
+         화면에서는 카드 열한 장에 버튼이 열한 개 섭니다.
 
-           라이트  주변 체크 항목 ink-soft  7.78:1
-                   이슈 링크      accent    5.17:1   ← 33% 낮음, 묻힘
-           다크    주변 체크 항목 ink-soft  9.00:1
-                   이슈 링크      accent    7.76:1   ← 버팀
-
-         색으로는 고칠 수 없어서(강조색은 하나입니다) 형태로 냅니다.
-         `secondary` 는 디자인 시스템이 "부수 동작" 에 정해 둔 것이고, 테두리는
-         색과 무관하게 읽힙니다.
-
-         덤으로 줄이 맞습니다. 글자 링크였을 때는 위 체크 항목과 아이콘 크기도
-         간격도 달라(16+10 vs 15+6) 5px 어긋나 보였는데, 버튼은 줄에 끼는
-         것이 아니라 제 블록을 가지므로 맞출 것이 없습니다.
-         ───────────────────────────────────────────────────────────────── */
-      <Button
-        variant="secondary"
+         라이트 테마에서 안 읽히던 것은 **강조색만으로** 냈기 때문입니다 —
+         이 팔레트의 강조는 중간 톤 파랑 하나뿐이라 흰 카드 위에서 주변
+         글자보다 흐립니다(accent 5.17:1 < ink-soft 7.78:1). 색 하나로는
+         못 넘으니 굵기를 함께 씁니다. hover 는 전역 `a:hover` 와 같게
+         `accent-ink` + 밑줄이라 눌리는 것이 확실해집니다. */
+      <button
+        type="button"
         onClick={() => setOpen(true)}
-        className="self-start"
+        className="inline-flex cursor-pointer items-start gap-2.5 text-body-sm font-medium text-accent transition-colors hover:text-accent-ink hover:underline"
       >
-        <GithubMark size={15} />
+        {/* 체크 항목과 같은 자리에 섭니다 — 아이콘 16px, 간격 10px,
+            글줄 중앙에 맞춘 5px. `CheckMark` 의 inline 과 같은 값입니다. */}
+        <span className="mt-[5px] flex size-4 shrink-0 items-center justify-center">
+          <GithubMark size={15} />
+        </span>
         GitHub 이슈로 만들기
-      </Button>
+      </button>
     );
   }
 
