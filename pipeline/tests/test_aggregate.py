@@ -13,6 +13,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from career_compass_pipeline.aggregate import (
@@ -531,3 +533,102 @@ def test_label_falls_back_to_area_name_without_labels_by_role() -> None:
     ]
 
     assert build_domains(areas, "backend")[0]["label"] == "예전 라벨"
+
+
+# ── evidenceIds 중복 (#188) ──────────────────────────────────────────────
+
+
+def test_deduplicate_ids_keeps_first_occurrence_order() -> None:
+    from career_compass_pipeline.aggregate import deduplicate_ids
+
+    assert deduplicate_ids(["ev-b", "ev-a", "ev-b", "ev-c", "ev-a"]) == [
+        "ev-b",
+        "ev-a",
+        "ev-c",
+    ]
+    assert deduplicate_ids([]) == []
+    assert deduplicate_ids(["ev-a"]) == ["ev-a"]
+
+
+def _published(new_ids: list[str], deepen_ids: list[str], domain_ids: list[str]) -> dict:
+    return {
+        "domains": [{"id": "dom-a", "evidenceIds": domain_ids}],
+        "suggestions": {
+            "new": [{"id": "sg-a", "evidenceIds": new_ids}],
+            "deepen": [{"id": "sg-b", "evidenceIds": deepen_ids}],
+        },
+    }
+
+
+def test_dedupe_published_evidence_ids_folds_repeats_everywhere() -> None:
+    """같은 글을 두 번·세 번 인용한 경우 — 게시본에 실제로 둘 다 있다."""
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published(
+        new_ids=["ev-x", "ev-x"],
+        deepen_ids=["ev-y", "ev-y", "ev-y"],
+        domain_ids=["ev-z", "ev-w"],
+    )
+    assert dedupe_published_evidence_ids(analysis) == 2  # 도메인은 이미 깨끗하다
+    assert analysis["suggestions"]["new"][0]["evidenceIds"] == ["ev-x"]
+    assert analysis["suggestions"]["deepen"][0]["evidenceIds"] == ["ev-y"]
+    assert analysis["domains"][0]["evidenceIds"] == ["ev-z", "ev-w"]
+
+
+def test_dedupe_published_evidence_ids_is_idempotent() -> None:
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published(["ev-x", "ev-x"], ["ev-y"], ["ev-z"])
+    assert dedupe_published_evidence_ids(analysis) == 1
+    assert dedupe_published_evidence_ids(analysis) == 0
+
+
+def test_dedupe_published_evidence_ids_touches_nothing_when_clean() -> None:
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published(["ev-x", "ev-y"], ["ev-y"], ["ev-z"])
+    before = json.dumps(analysis, sort_keys=True)
+    assert dedupe_published_evidence_ids(analysis) == 0
+    assert json.dumps(analysis, sort_keys=True) == before
+
+
+def test_dedupe_published_evidence_ids_keeps_domain_duplicates_in_scope() -> None:
+    """지금 중복은 제안 쪽뿐이지만 도메인도 본다 — 한쪽만 보면 나중에 새는 자리."""
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published(["ev-x"], ["ev-y"], ["ev-z", "ev-z"])
+    assert dedupe_published_evidence_ids(analysis) == 1
+    assert analysis["domains"][0]["evidenceIds"] == ["ev-z"]
+
+
+def test_deduplicate_ids_keeps_non_strings_in_place() -> None:
+    """중복만 뺍니다 — 모양이 이상한 값을 조용히 지우면 안 됩니다 (#189 리뷰).
+
+    지우면 "데이터가 깨진 것을 치운 일" 이 "중복 제거" 로 보고되고, 부르는
+    쪽은 무엇이 사라졌는지 알 수 없습니다.
+    """
+    from career_compass_pipeline.aggregate import deduplicate_ids
+
+    assert deduplicate_ids(["ev-a", None, "ev-a", 7, "ev-b"]) == [
+        "ev-a",
+        None,
+        7,
+        "ev-b",
+    ]
+
+
+def test_dedupe_published_evidence_ids_does_not_drop_broken_entries() -> None:
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published(["ev-x", None, "ev-x"], ["ev-y"], ["ev-z"])
+    assert dedupe_published_evidence_ids(analysis) == 1
+    assert analysis["suggestions"]["new"][0]["evidenceIds"] == ["ev-x", None]
+
+
+def test_dedupe_published_evidence_ids_reports_nothing_for_broken_only() -> None:
+    """비문자열만 있고 중복이 없으면 바꿀 것이 없습니다 — 세지도 않습니다."""
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published([None, 7], ["ev-y"], ["ev-z"])
+    assert dedupe_published_evidence_ids(analysis) == 0
+    assert analysis["suggestions"]["new"][0]["evidenceIds"] == [None, 7]

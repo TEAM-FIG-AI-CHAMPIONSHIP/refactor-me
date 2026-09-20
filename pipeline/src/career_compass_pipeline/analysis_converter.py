@@ -70,6 +70,7 @@ from career_compass_pipeline.aggregate import (
     area_to_domain_id,
     article_id_to_evidence_id,
     build_domains,
+    deduplicate_evidence,
 )
 from career_compass_pipeline.analysis_validation import (
     AnalysisValidationError,
@@ -161,6 +162,20 @@ def _flatten_corpus(areas: list[JsonObject]) -> list[JsonObject]:
     return corpus
 
 
+def _evidence_ids(raw: JsonObject) -> list[str]:
+    """제안 하나가 인용한 글을 화면 근거 id 목록으로 만듭니다.
+
+    ``deduplicate_evidence`` 를 거칩니다. 모델이 **같은 글을 두 번 인용**하는
+    일이 실제로 있고, 그대로 실으면 화면이 같은 링크를 두 줄 그리고 "근거 2건"
+    이라고 셉니다(#188). 도메인 쪽(``build_domains``)이 쓰는 함수와 같은 것을
+    써서 두 경로가 갈리지 않게 합니다.
+    """
+    return [
+        article_id_to_evidence_id(ev["article_id"])
+        for ev in deduplicate_evidence(list(raw.get("evidence") or []))
+    ]
+
+
 def _map_new_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
     """검증을 통과한 생성기 NewSuggestionDraft를 화면 ``NewSuggestion``으로 매핑."""
     title = raw.get("title", "")
@@ -171,11 +186,7 @@ def _map_new_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
         "steps": raw.get("steps") or [],
         "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
         "coversItemIds": raw.get("coversItemIds") or [],
-        "evidenceIds": [
-            article_id_to_evidence_id(ev["article_id"])
-            for ev in raw.get("evidence") or []
-            if ev.get("article_id")
-        ],
+        "evidenceIds": _evidence_ids(raw),
     }
 
 
@@ -190,11 +201,7 @@ def _map_deepen_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
         "steps": raw.get("steps") or [],
         "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
         "fromItemIds": raw.get("fromItemIds") or [],
-        "evidenceIds": [
-            article_id_to_evidence_id(ev["article_id"])
-            for ev in raw.get("evidence") or []
-            if ev.get("article_id")
-        ],
+        "evidenceIds": _evidence_ids(raw),
     }
 
 
