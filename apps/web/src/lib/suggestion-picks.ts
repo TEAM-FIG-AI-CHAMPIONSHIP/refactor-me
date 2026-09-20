@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { Scope } from "./picks-scope";
 
 /**
  * 해볼 것으로 고른 제안 항목.
@@ -16,11 +17,15 @@ import { useSyncExternalStore } from "react";
  * ─────────────────────────────────────────────────────────────────────────
  * 바구니는 회사×직무로 나눠 담습니다
  *
- * 제안 id 는 **조합 안에서만** 유일합니다. 게시본 79조합의 제안 624개 중 고유
- * id 는 305개뿐이고, 한국어 제목은 슬러그로 남는 글자가 없어 208개가
- * `sg-suggestion*` 로 몰립니다. 바구니 키가 제안 id 하나뿐이던 때에는
- * 올리브영에서 담은 할 일이 넥스트리 화면의 내보내기에 섞여 나왔고, 제목도
- * 나중에 담은 쪽이 덮어썼습니다(#185).
+ * 제안 id 는 **조합 안에서만** 유일합니다. 변환기가 그렇게 만듭니다 —
+ * `analysis_converter.py` 의 `seen_ids` 가 조합 하나당 하나이고 new·deepen 이
+ * 그 집합을 함께 쓰기 때문에, `-2`·`-3` 폴백이 조합 안에서만 돕니다. 파일을
+ * 넘어가면 아무것도 보지 않습니다. 세어 보면 게시본 79조합의 제안 624개 중
+ * 고유 id 가 305개인데, 그것은 관측이고 **조합 안 유일성 쪽이 보장**입니다 —
+ * 다음 재생성에서 숫자가 바뀌어도 이 키는 성립합니다.
+ *
+ * 바구니 키가 제안 id 하나뿐이던 때에는 올리브영에서 담은 할 일이 넥스트리
+ * 화면의 내보내기에 섞여 나왔고, 제목도 나중에 담은 쪽이 덮어썼습니다(#185).
  *
  * 화면을 옮길 때 비우는 방법은 쓰지 않습니다. 담아 둔 것을 말없이 잃습니다.
  * 파이프라인이 id 를 전역에서 유일하게 만들어도 이 키는 필요합니다 —
@@ -30,9 +35,6 @@ import { useSyncExternalStore } from "react";
  */
 export type Pick = { title: string; steps: string[] };
 export type Picks = Record<string, Pick>;
-
-/** 바구니를 나누는 키. `{회사}/{직무}` 입니다. */
-export type Scope = string;
 
 const EMPTY: Picks = {};
 
@@ -124,6 +126,11 @@ export function countPicked(all: Picks): number {
  *
  * 제안 순서가 아니라 고른 순서를 따릅니다 — 사용자가 담은 순서가 곧 그 사람이
  * 생각한 순서입니다.
+ *
+ * 정확히는 **그 제안을 마지막으로 만진 순서**입니다. 이미 담은 제안에 줄을
+ * 하나 더 담으면 `togglePick` 이 그 제안을 뺐다가 다시 붙여서 맨 뒤로 갑니다.
+ * 고칠 값어치가 있는지는 아직 모르겠고, 적어도 주석이 사실과 달라서는
+ * 안 됩니다.
  */
 export function toMarkdown(all: Picks, heading: string): string {
   const blocks = Object.values(all).map(({ title, steps }) =>

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { scopeOf } from "./picks-scope";
 import {
   clearPicks,
   countPicked,
@@ -14,8 +15,8 @@ import {
  * 79조합에서 같은 id 가 70개 조합에 걸쳐 나타납니다(#185). 아래 두 조합은
  * 그 상황을 그대로 옮긴 것입니다 — id 는 같고 내용은 남남입니다.
  */
-const OLIVE = "oliveyoung/backend";
-const NEXTREE = "nextree/frontend";
+const OLIVE = scopeOf("oliveyoung", "backend");
+const NEXTREE = scopeOf("nextree", "frontend");
 const ID = "sg-suggestion";
 
 const clearAll = () => {
@@ -26,6 +27,13 @@ const clearAll = () => {
 beforeEach(clearAll);
 
 describe("담기 바구니는 회사×직무로 나뉜다", () => {
+  it("키는 회사와 직무를 모두 지난다", () => {
+    expect(scopeOf("oliveyoung", "backend")).toBe("oliveyoung/backend");
+    /* 회사만 같아도, 직무만 같아도 다른 바구니입니다. */
+    expect(scopeOf("oliveyoung", "frontend")).not.toBe(OLIVE);
+    expect(scopeOf("nextree", "backend")).not.toBe(OLIVE);
+  });
+
   it("같은 id 를 두 조합에서 담아도 제목이 덮어써지지 않는다", () => {
     togglePick(
       OLIVE,

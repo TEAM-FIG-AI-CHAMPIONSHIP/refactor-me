@@ -7,12 +7,8 @@ import { CheckMark } from "@/components/ui/CheckMark";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
-import {
-  isPicked,
-  togglePick,
-  usePicks,
-  type Scope,
-} from "@/lib/suggestion-picks";
+import { isPicked, togglePick, usePicks } from "@/lib/suggestion-picks";
+import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
 

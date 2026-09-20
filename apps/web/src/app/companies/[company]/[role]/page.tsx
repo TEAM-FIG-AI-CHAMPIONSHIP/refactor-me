@@ -15,6 +15,7 @@ import {
 } from "@/components/result/SuggestionCards";
 import { DomainChips } from "@/components/result/DomainChips";
 import { PickedExport } from "@/components/result/PickedExport";
+import { scopeOf } from "@/lib/picks-scope";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
@@ -157,7 +158,7 @@ export default async function CompanyResultPage({ params }: Props) {
   /* 담기 바구니를 나누는 키입니다. 제안 id 는 조합 안에서만 유일해서, 키가
      id 하나뿐이면 다른 회사에서 담은 할 일이 이 화면의 내보내기에 섞여
      나옵니다(#185). */
-  const picksScope = `${company}/${role}`;
+  const picksScope = scopeOf(company, role);
 
   /* 제안 카드는 클라이언트 컴포넌트입니다. Map 이나 함수는 서버 경계를 넘지
      못하므로 평범한 객체로 만들어 넘깁니다. */

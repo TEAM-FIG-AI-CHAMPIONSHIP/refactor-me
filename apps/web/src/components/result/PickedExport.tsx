@@ -8,8 +8,8 @@ import {
   countPicked,
   toMarkdown,
   usePicks,
-  type Scope,
 } from "@/lib/suggestion-picks";
+import type { Scope } from "@/lib/picks-scope";
 
 /**
  * 고른 제안을 밖으로 내보냅니다.
