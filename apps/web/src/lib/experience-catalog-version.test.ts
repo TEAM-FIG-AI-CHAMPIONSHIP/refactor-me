@@ -84,9 +84,19 @@ describe("경험 카탈로그 버전", () => {
        받은 값과 **같은 변수**라 그 자리는 아무것도 안 봤습니다. 검사는 처음부터
        `HASHES[version]` 조회가 다 하고 있었습니다. "묶어서 보면 못 지나간다" 는
        줄을 방금 걷어낸 참이라, 검사처럼 보이지만 검사가 아닌 줄을 하나 더 남겨
-       두지 않습니다(#197 리뷰). */
-    expect(HASHES[version]).toBeDefined();
-    expect(fingerprint()).toBe(HASHES[version]);
+       두지 않습니다(#197 리뷰).
+
+       지문을 먼저 계산해 **실패 메시지에 실어 보냅니다.** 쪼개 놓고 보니
+       버전을 올린 직후(행이 아직 없는 때)에는 `toBeDefined` 에서 먼저 터져
+       새 해시가 안 찍혔습니다 — 아래 꼬리 주석이 적어 둔 갱신 절차의 2번이
+       그 값을 쓰라고 하는데 말입니다. */
+    const actual = fingerprint();
+
+    expect(
+      HASHES[version],
+      `HASHES 에 version ${version} 행이 없습니다. 새 행: ${version}: "${actual}"`,
+    ).toBeDefined();
+    expect(actual).toBe(HASHES[version]);
   });
 
   it("버전마다 지문이 다르다", () => {
