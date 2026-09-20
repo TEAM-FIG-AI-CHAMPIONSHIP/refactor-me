@@ -8,6 +8,7 @@ import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
 import { isPicked, togglePick, usePicks } from "@/lib/suggestion-picks";
+import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
 import { IssueButton } from "@/components/result/IssueButton";
@@ -62,15 +63,17 @@ function FromTo({ from, to }: { from: string; to: string }) {
  * 그으면 반대로 읽힙니다.
  */
 function StepList({
+  scope,
   id,
   title,
   steps,
 }: {
+  scope: Scope;
   id: string;
   title: string;
   steps: string[];
 }) {
-  const picks = usePicks();
+  const picks = usePicks(scope);
   const prefix = useId();
 
   return (
@@ -85,7 +88,7 @@ function StepList({
               type="checkbox"
               checked={checked}
               onChange={(event) =>
-                togglePick(id, title, step, event.target.checked)
+                togglePick(scope, id, title, step, event.target.checked)
               }
               className="sr-only"
             />
@@ -265,19 +268,21 @@ function SuggestionCard({
    들어간 제안이 먼저 와야 할 이유가 없고, 오히려 안 해본 쪽이 배울 것이
    많습니다. 경험을 기준으로 나눠 보는 것은 `/me` 가 맡습니다. */
 export function NewSuggestions({
+  scope,
   suggestions,
   evidence,
   domainLabels,
   catalogVersion,
   source,
 }: {
+  scope: Scope;
   suggestions: Analysis["suggestions"]["new"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
   catalogVersion: number;
   source: Source;
 }) {
-  const picks = usePicks();
+  const picks = usePicks(scope);
 
   return (
     <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -289,7 +294,7 @@ export function NewSuggestions({
               juniorDemand={s.juniorDemand}
             />
             <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
-            <StepList id={s.id} title={s.title} steps={s.steps} />
+            <StepList scope={scope} id={s.id} title={s.title} steps={s.steps} />
             <CardFooter
               issue={
                 <CardIssue
@@ -319,19 +324,21 @@ export function NewSuggestions({
  * 고른 경험과 무관하게 모든 제안을 보여줍니다.
  */
 export function DeepenSuggestions({
+  scope,
   suggestions,
   evidence,
   domainLabels,
   catalogVersion,
   source,
 }: {
+  scope: Scope;
   suggestions: Analysis["suggestions"]["deepen"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
   catalogVersion: number;
   source: Source;
 }) {
-  const picks = usePicks();
+  const picks = usePicks(scope);
   const input = useExperience(catalogVersion);
   /* 이쪽은 순서를 바꿉니다. 출발점이 없는 사람에게는 제안 자체가 성립하지
      않아서, 성립하는 것부터 보는 편이 낫습니다. */
@@ -351,7 +358,7 @@ export function DeepenSuggestions({
               juniorDemand={s.juniorDemand}
             />
             <FromTo from={s.from} to={s.to} />
-            <StepList id={s.id} title={s.to} steps={s.steps} />
+            <StepList scope={scope} id={s.id} title={s.to} steps={s.steps} />
             <CardFooter
               issue={
                 <CardIssue

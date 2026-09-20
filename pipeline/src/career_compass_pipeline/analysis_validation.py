@@ -196,11 +196,32 @@ def _validate_domains(
         evidence_ids = _string_list(
             domain.get("evidenceIds"), f"domain {domain_id}.evidenceIds", errors
         )
+        _check_unique_evidence_ids(evidence_ids, f"domain {domain_id}", errors)
         for evidence_id in evidence_ids:
             if evidence_id not in evidence_by_id:
                 errors.append(f"domain {domain_id} references unknown evidence: {evidence_id}")
 
     return domains_by_id
+
+
+def _check_unique_evidence_ids(ids: list[str], label: str, errors: list[str]) -> None:
+    """근거 id 가 한 목록 안에서 유일한지 봅니다.
+
+    ⊆ 와 길이만 보면 ``["ev-x", "ev-x"]`` 가 통과합니다 — 부분집합이고 길이도
+    2 이기 때문입니다. 그래서 같은 글을 두 번 인용한 제안 107개가 검증을
+    빠져나가 화면에서 같은 링크를 두 줄 그렸습니다(#188).
+
+    ``evidenceIds`` 의 길이는 화면이 "근거 N건" 으로 그대로 보여 주는 수라,
+    중복은 표시 오류이기도 합니다.
+    """
+    seen: set[str] = set()
+    duplicated: list[str] = []
+    for evidence_id in ids:
+        if evidence_id in seen and evidence_id not in duplicated:
+            duplicated.append(evidence_id)
+        seen.add(evidence_id)
+    for evidence_id in duplicated:
+        errors.append(f"{label} lists duplicate evidence: {evidence_id}")
 
 
 def _validate_suggestion_common(
@@ -237,6 +258,7 @@ def _validate_suggestion_common(
     )
     if not evidence_ids:
         errors.append(f"{label} ({suggestion_id}) has no evidence")
+    _check_unique_evidence_ids(evidence_ids, f"{label} ({suggestion_id})", errors)
     for evidence_id in evidence_ids:
         if evidence_id not in evidence_by_id:
             errors.append(f"{label} ({suggestion_id}) references unknown evidence: {evidence_id}")
@@ -351,6 +373,8 @@ def validate_analysis(
           심화 제안의 ``from``/``to`` 도 포함
         - ``suggestions.*.domainId`` ∈ ``domains[].id``
         - ``suggestions.*.evidenceIds`` ⊆ ``evidence[].id`` 이고 길이 ≥ 1
+        - ``suggestions.*.evidenceIds`` · ``domains[].evidenceIds`` 안에
+          같은 id 가 두 번 나오지 않음 — 화면이 같은 링크를 두 줄 그립니다
         - ``domains[].evidenceIds`` ⊆ ``evidence[].id``
         - ``coversItemIds``(신규) / ``fromItemIds``(심화) ⊆ 경험 카탈로그 item id
         - 제안 id는 ``suggestions.new``/``suggestions.deepen``을 합친 범위에서 유일

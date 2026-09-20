@@ -17,8 +17,7 @@
       "id": "dom-megazone-01",
       "label": "AI 서비스 연동 백엔드 파이프라인 구축",
       "counts": {
-        "blog": 2,
-        "job": 143
+        "blog": 2
       },
       "evidenceIds": [
         "ev-d70569387d6131b7",
@@ -29,8 +28,7 @@
       "id": "dom-megazone-02",
       "label": "관리형 사용자 인증 기반 LLM 게이트웨이 인증 구조",
       "counts": {
-        "blog": 1,
-        "job": 1
+        "blog": 1
       },
       "evidenceIds": [
         "ev-89ef5c36a1682929"
@@ -59,7 +57,6 @@
           "environment-config"
         ],
         "evidenceIds": [
-          "ev-d70569387d6131b7",
           "ev-d70569387d6131b7"
         ]
       },
@@ -83,7 +80,6 @@
           "llm-in-service"
         ],
         "evidenceIds": [
-          "ev-89ef5c36a1682929",
           "ev-89ef5c36a1682929"
         ]
       }
@@ -108,7 +104,6 @@
           "observability"
         ],
         "evidenceIds": [
-          "ev-b58ef030b2ff6949",
           "ev-b58ef030b2ff6949"
         ]
       },
@@ -153,7 +148,6 @@
           "auth-access"
         ],
         "evidenceIds": [
-          "ev-89ef5c36a1682929",
           "ev-89ef5c36a1682929"
         ]
       }

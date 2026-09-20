@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from typing import TypedDict
 
+from career_compass_pipeline.posting_counts import label_grounds_count
+
 # ── 출력 타입 ──────────────────────────────────────────────────────────────────
 
 
@@ -86,6 +88,7 @@ def build_domains(
     *,
     source_by_id: dict[str, str] | None = None,
     posting_counts: dict[str, int] | None = None,
+    posting_tokens: dict[str, list[str]] | None = None,
     min_evidence: int = 1,
 ) -> list[Domain]:
     """Area 목록을 Analysis용 ``domains[]``로 변환합니다.
@@ -105,6 +108,9 @@ def build_domains(
         posting_counts: ``Area id → 매칭된 채용 공고 건수``. 있으면 그 Area의
             ``counts["job"]`` 에 넣습니다. 맵에 없는 Area는 ``job`` 키를
             생략합니다 (웹 칩이 ``counts.job`` 없음을 이미 방어합니다).
+        posting_tokens: ``Area id → 공고 매칭에 쓴 이름 토큰``. 있으면 칩 이름
+            (label)에 토큰이 하나도 없는 Area 는 공고 건수가 0보다 커도 ``job``
+            을 생략합니다 (``posting_counts.label_grounds_count``).
         min_evidence: 이 role의 근거가 이 수 미만이면 Area를 제외합니다.
             기본값 1 — 근거가 0건이면 제외.
 
@@ -146,7 +152,7 @@ def build_domains(
         seen_domain_ids.add(domain_id)
 
         # 3) 같은 article_id 중복 제거 (순서 유지)
-        deduped = _deduplicate_evidence(role_evidence)
+        deduped = deduplicate_evidence(role_evidence)
 
         # 4) 출처별 건수 집계 — blog는 항상 포함 (EvidenceCounts.blog는 required)
         counts: dict[str, int] = {"blog": 0}
@@ -155,9 +161,19 @@ def build_domains(
             source = source_by_id.get(aid, _DEFAULT_SOURCE)
             counts[source] = counts.get(source, 0) + 1
 
+        # 라벨은 직무별로 먼저 찾습니다. 재분류(role_relabel ④) 전에는
+        # 영역 라벨이 회사 단위로 한 번만 쓰여 있어, 같은 회사의 네 직무가
+        # 같은 칩을 봤습니다. ``labels_by_role`` 이 없는 영역은 아직
+        # 재분류를 안 거친 것이라 예전 ``area_name`` 으로 떨어집니다.
+        label = (area.get("labels_by_role") or {}).get(role) or area.get("area_name", "")
+
         # 4-1) 매칭된 공고 건수 — evidence가 아니므로 위 집계와 별개로 덮어씁니다.
+        #      칩 이름이 매칭 근거와 이어지지 않으면 붙이지 않습니다.
         if posting_counts is not None and area.get("id") in posting_counts:
-            counts["job"] = posting_counts[area["id"]]
+            count = posting_counts[area["id"]]
+            tokens = None if posting_tokens is None else posting_tokens.get(area["id"])
+            if count == 0 or posting_tokens is None or label_grounds_count(label, tokens):
+                counts["job"] = count
 
         # 5) evidence id 목록
         evidence_ids = [
@@ -165,12 +181,6 @@ def build_domains(
             for ev in deduped
             if ev.get("article_id")
         ]
-
-        # 라벨은 직무별로 먼저 찾습니다. 재분류(role_relabel ④) 전에는
-        # 영역 라벨이 회사 단위로 한 번만 쓰여 있어, 같은 회사의 네 직무가
-        # 같은 칩을 봤습니다. ``labels_by_role`` 이 없는 영역은 아직
-        # 재분류를 안 거친 것이라 예전 ``area_name`` 으로 떨어집니다.
-        label = (area.get("labels_by_role") or {}).get(role) or area.get("area_name", "")
 
         domains.append(
             Domain(
@@ -197,8 +207,17 @@ def _unique_id(base: str, seen: set[str]) -> str:
     return f"{base}-{suffix}"
 
 
-def _deduplicate_evidence(evidence: list[dict]) -> list[dict]:
-    """article_id 기준 중복 제거 (첫 번째 등장 순서 유지)."""
+def deduplicate_evidence(evidence: list[dict]) -> list[dict]:
+    """``article_id`` 기준 중복 제거 (첫 번째 등장 순서 유지).
+
+    ``article_id`` 가 없는 항목도 같이 버립니다 — 근거 id 를 만들 수 없어
+    화면이 가리킬 자리가 없습니다.
+
+    도메인(``build_domains``)과 제안(``analysis_converter``)이 **같은 규칙**을
+    써야 해서 모듈 밖으로 엽니다. 전에는 도메인만 이 함수를 쓰고 제안은 모델이
+    준 배열을 그대로 실어서, 같은 글을 두 번 인용한 제안 107개가 근거를 두 줄로
+    그렸습니다(#188).
+    """
     seen: set[str] = set()
     result: list[dict] = []
     for ev in evidence:
@@ -208,3 +227,59 @@ def _deduplicate_evidence(evidence: list[dict]) -> list[dict]:
         seen.add(aid)
         result.append(ev)
     return result
+
+
+def deduplicate_ids(ids: list[object]) -> list[object]:
+    """id 목록에서 **중복된 문자열만** 뺍니다 (첫 번째 등장 순서 유지).
+
+    ``deduplicate_evidence`` 는 ``article_id`` 를 든 dict 를 접지만, 이미
+    게시된 Analysis 에는 ``ev-`` 접두사가 붙은 문자열만 남아 있습니다. 같은
+    순서 규칙을 문자열에 쓰는 자리입니다.
+
+    문자열이 아닌 항목은 **판정하지 않고 자리도 그대로 둡니다.** 이 함수의
+    약속이 "중복만 뺀다" 라서입니다 — 모양이 이상한 값을 같이 버리면 데이터가
+    깨진 것을 지운 일이 "중복 제거" 로 보고되고, 부르는 쪽은 무엇이 사라졌는지
+    알 수 없습니다. 걸러야 할 값이면 걸러 낸 쪽이 그렇다고 말해야 합니다.
+    """
+    seen: set[str] = set()
+    result: list[object] = []
+    for value in ids:
+        if isinstance(value, str):
+            if value in seen:
+                continue
+            seen.add(value)
+        result.append(value)
+    return result
+
+
+def dedupe_published_evidence_ids(analysis: dict) -> int:
+    """이미 게시된 Analysis 의 ``evidenceIds`` 중복만 제자리에서 뺍니다.
+
+    ``analysis_converter`` 를 고쳐도 **이미 게시된 파일은 안 바뀝니다**. 다시
+    생성하면 제안 문장까지 달라지므로, 게시본은 이 함수로 중복만 접습니다 —
+    순서를 지키며 항목을 빼기만 하는 결정적 변환이라 여러 번 돌려도 같습니다.
+
+    ``domains`` 와 ``suggestions`` 를 모두 봅니다. 지금 중복이 있는 것은 제안
+    쪽뿐이지만(#188), 한쪽만 보면 나중에 다른 쪽이 생겼을 때 조용히 지나갑니다.
+
+    **빼는 것은 중복뿐입니다.** 문자열이 아닌 항목이 섞여 있어도 지우지 않고
+    그대로 둡니다 — 그런 값은 이 스크립트가 조용히 치울 것이 아니라 검증기가
+    잡아야 할 것입니다(``analysis_validation``).
+
+    Returns:
+        중복을 뺀 목록의 수 (도메인 + 제안).
+    """
+    changed = 0
+    buckets: list[dict] = list(analysis.get("domains") or [])
+    for kind in ("new", "deepen"):
+        buckets.extend((analysis.get("suggestions") or {}).get(kind) or [])
+
+    for bucket in buckets:
+        ids = bucket.get("evidenceIds")
+        if not isinstance(ids, list):
+            continue
+        deduped = deduplicate_ids(ids)
+        if deduped != ids:
+            bucket["evidenceIds"] = deduped
+            changed += 1
+    return changed

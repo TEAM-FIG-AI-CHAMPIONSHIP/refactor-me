@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { Scope } from "./picks-scope";
 
 /**
  * 해볼 것으로 고른 제안 항목.
@@ -12,13 +13,33 @@ import { useSyncExternalStore } from "react";
  * 체크리스트는 몇 주에 걸쳐 하는 일이라 기기를 바꾸면 사라집니다. 지켜주지
  * 못할 것을 지켜주는 것처럼 보이는 UI 를 두지 않기로 했습니다. 대신 고른
  * 것을 마크다운으로 내보내 각자 쓰는 도구로 가져가게 합니다.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 바구니는 회사×직무로 나눠 담습니다
+ *
+ * 제안 id 는 **조합 안에서만** 유일합니다. 변환기가 그렇게 만듭니다 —
+ * `analysis_converter.py` 의 `seen_ids` 가 조합 하나당 하나이고 new·deepen 이
+ * 그 집합을 함께 쓰기 때문에, `-2`·`-3` 폴백이 조합 안에서만 돕니다. 파일을
+ * 넘어가면 아무것도 보지 않습니다. 세어 보면 게시본 79조합의 제안 624개 중
+ * 고유 id 가 305개인데, 그것은 관측이고 **조합 안 유일성 쪽이 보장**입니다 —
+ * 다음 재생성에서 숫자가 바뀌어도 이 키는 성립합니다.
+ *
+ * 바구니 키가 제안 id 하나뿐이던 때에는 올리브영에서 담은 할 일이 넥스트리
+ * 화면의 내보내기에 섞여 나왔고, 제목도 나중에 담은 쪽이 덮어썼습니다(#185).
+ *
+ * 화면을 옮길 때 비우는 방법은 쓰지 않습니다. 담아 둔 것을 말없이 잃습니다.
+ * 파이프라인이 id 를 전역에서 유일하게 만들어도 이 키는 필요합니다 —
+ * `toMarkdown()` 은 받은 바구니를 통째로 내보내므로 지금 보고 있는 조합의
+ * 것만 골라 넘기는 일은 어차피 화면 쪽에서 해야 합니다.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 export type Pick = { title: string; steps: string[] };
 export type Picks = Record<string, Pick>;
 
 const EMPTY: Picks = {};
 
-let picks: Picks = EMPTY;
+/** 조합 키 → 그 조합에서 담은 것. */
+let baskets: Record<Scope, Picks> = {};
 const listeners = new Set<() => void>();
 
 function emit(): void {
@@ -33,44 +54,66 @@ function subscribe(onChange: () => void): () => void {
 }
 
 /* getSnapshot 은 값이 같으면 같은 참조를 돌려줘야 합니다. 매번 새 객체를
-   만들면 무한 렌더입니다. */
-function getSnapshot(): Picks {
-  return picks;
+   만들면 무한 렌더입니다. 그래서 빈 조합은 그때그때 `{}` 를 만들지 않고
+   공용 EMPTY 를 돌려줍니다. */
+export function picksFor(scope: Scope): Picks {
+  return baskets[scope] ?? EMPTY;
 }
 
 function getServerSnapshot(): Picks {
   return EMPTY;
 }
 
-export function usePicks(): Picks {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+/** 지금 보고 있는 조합의 바구니만 읽습니다. */
+export function usePicks(scope: Scope): Picks {
+  return useSyncExternalStore(
+    subscribe,
+    () => picksFor(scope),
+    getServerSnapshot,
+  );
 }
 
 /** 항목 하나를 담거나 뺍니다. 마지막 항목을 빼면 제안 자체가 목록에서 빠집니다. */
 export function togglePick(
+  scope: Scope,
   id: string,
   title: string,
   step: string,
   next: boolean,
 ): void {
-  const current = picks[id]?.steps ?? [];
+  const basket = picksFor(scope);
+  const current = basket[id]?.steps ?? [];
   const steps = next
     ? current.includes(step)
       ? current
       : [...current, step]
     : current.filter((kept) => kept !== step);
 
-  const { [id]: _removed, ...rest } = picks;
-  picks = steps.length > 0 ? { ...rest, [id]: { title, steps } } : rest;
+  const { [id]: _removed, ...rest } = basket;
+  const updated = steps.length > 0 ? { ...rest, [id]: { title, steps } } : rest;
+
+  /* 빈 조합은 키까지 지웁니다 — 제안 하나를 다 빼면 목록에서 빠지는 것과 같은
+     규칙입니다. 남겨 둬도 화면은 같지만, 바구니에 빈 칸이 쌓입니다. */
+  baskets =
+    Object.keys(updated).length > 0
+      ? { ...baskets, [scope]: updated }
+      : withoutScope(scope);
   emit();
+}
+
+function withoutScope(scope: Scope): Record<Scope, Picks> {
+  const { [scope]: _dropped, ...others } = baskets;
+  return others;
 }
 
 export function isPicked(all: Picks, id: string, step: string): boolean {
   return all[id]?.steps.includes(step) ?? false;
 }
 
-export function clearPicks(): void {
-  picks = EMPTY;
+/** 지금 보고 있는 조합만 비웁니다. 다른 조합에서 담아 둔 것은 남습니다. */
+export function clearPicks(scope: Scope): void {
+  if (!baskets[scope]) return;
+  baskets = withoutScope(scope);
   emit();
 }
 
@@ -83,6 +126,11 @@ export function countPicked(all: Picks): number {
  *
  * 제안 순서가 아니라 고른 순서를 따릅니다 — 사용자가 담은 순서가 곧 그 사람이
  * 생각한 순서입니다.
+ *
+ * 정확히는 **그 제안을 마지막으로 만진 순서**입니다. 이미 담은 제안에 줄을
+ * 하나 더 담으면 `togglePick` 이 그 제안을 뺐다가 다시 붙여서 맨 뒤로 갑니다.
+ * 고칠 값어치가 있는지는 아직 모르겠고, 적어도 주석이 사실과 달라서는
+ * 안 됩니다.
  */
 export function toMarkdown(all: Picks, heading: string): string {
   const blocks = Object.values(all).map(({ title, steps }) =>

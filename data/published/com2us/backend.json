@@ -17,8 +17,7 @@
       "id": "dom-com2us-01",
       "label": "웹 상점·PG 결제 연동 시스템",
       "counts": {
-        "blog": 1,
-        "job": 37
+        "blog": 1
       },
       "evidenceIds": [
         "ev-8587fd2dd3d4b262"
@@ -65,7 +64,6 @@
           "state-flow"
         ],
         "evidenceIds": [
-          "ev-8587fd2dd3d4b262",
           "ev-8587fd2dd3d4b262"
         ]
       },
@@ -88,7 +86,6 @@
           "network-boundary"
         ],
         "evidenceIds": [
-          "ev-942444a9289494c7",
           "ev-942444a9289494c7"
         ]
       },
@@ -111,7 +108,6 @@
           "observability"
         ],
         "evidenceIds": [
-          "ev-9878fe2fa32e4bb5",
           "ev-9878fe2fa32e4bb5"
         ]
       },
@@ -134,7 +130,6 @@
           "environment-config"
         ],
         "evidenceIds": [
-          "ev-482d5334b647fa0f",
           "ev-482d5334b647fa0f"
         ]
       }
@@ -158,7 +153,6 @@
           "network-boundary"
         ],
         "evidenceIds": [
-          "ev-b4a93d7c6d88747f",
           "ev-b4a93d7c6d88747f"
         ]
       },
@@ -180,7 +174,6 @@
           "concurrency-guard"
         ],
         "evidenceIds": [
-          "ev-9262c468219ec336",
           "ev-9262c468219ec336"
         ]
       },
@@ -202,7 +195,6 @@
           "perf-tuning"
         ],
         "evidenceIds": [
-          "ev-43f935f515169ac2",
           "ev-43f935f515169ac2"
         ]
       },
@@ -224,7 +216,6 @@
           "container-env"
         ],
         "evidenceIds": [
-          "ev-a70cc7ccdbca6460",
           "ev-a70cc7ccdbca6460"
         ]
       },
@@ -246,7 +237,6 @@
           "container-env"
         ],
         "evidenceIds": [
-          "ev-679ba343145c495d",
           "ev-679ba343145c495d"
         ]
       },
@@ -268,7 +258,6 @@
           "observability"
         ],
         "evidenceIds": [
-          "ev-06b74089b194441c",
           "ev-06b74089b194441c"
         ]
       }

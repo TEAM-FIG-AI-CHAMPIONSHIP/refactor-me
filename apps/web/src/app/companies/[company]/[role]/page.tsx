@@ -15,6 +15,7 @@ import {
 } from "@/components/result/SuggestionCards";
 import { DomainChips } from "@/components/result/DomainChips";
 import { PickedExport } from "@/components/result/PickedExport";
+import { scopeOf } from "@/lib/picks-scope";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
@@ -154,6 +155,11 @@ export default async function CompanyResultPage({ params }: Props) {
       />
     );
   }
+  /* 담기 바구니를 나누는 키입니다. 제안 id 는 조합 안에서만 유일해서, 키가
+     id 하나뿐이면 다른 회사에서 담은 할 일이 이 화면의 내보내기에 섞여
+     나옵니다(#185). */
+  const picksScope = scopeOf(company, role);
+
   /* 제안 카드는 클라이언트 컴포넌트입니다. Map 이나 함수는 서버 경계를 넘지
      못하므로 평범한 객체로 만들어 넘깁니다. */
   const evidence = Object.fromEntries(
@@ -238,6 +244,7 @@ export default async function CompanyResultPage({ params }: Props) {
                 직접 풀어 볼 문제
               </GroupTitle>
               <NewSuggestions
+                scope={picksScope}
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
                 domainLabels={domainLabels}
@@ -253,6 +260,7 @@ export default async function CompanyResultPage({ params }: Props) {
                 따라 해 볼 사례
               </GroupTitle>
               <DeepenSuggestions
+                scope={picksScope}
                 suggestions={analysis.suggestions.deepen}
                 evidence={evidence}
                 domainLabels={domainLabels}
@@ -266,6 +274,7 @@ export default async function CompanyResultPage({ params }: Props) {
               아래에 혼자 둡니다 — 결과를 다시 계산하는 경험 입력과 같은 자리에
               놓으면 둘 다 흐려집니다. */}
           <PickedExport
+            scope={picksScope}
             heading={`${analysis.company.name} · ${analysis.job.name} — 다음에 만들 것`}
           />
 

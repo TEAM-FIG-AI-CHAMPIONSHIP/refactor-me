@@ -70,6 +70,7 @@ from career_compass_pipeline.aggregate import (
     area_to_domain_id,
     article_id_to_evidence_id,
     build_domains,
+    deduplicate_evidence,
 )
 from career_compass_pipeline.analysis_validation import (
     AnalysisValidationError,
@@ -161,6 +162,20 @@ def _flatten_corpus(areas: list[JsonObject]) -> list[JsonObject]:
     return corpus
 
 
+def _evidence_ids(raw: JsonObject) -> list[str]:
+    """제안 하나가 인용한 글을 화면 근거 id 목록으로 만듭니다.
+
+    ``deduplicate_evidence`` 를 거칩니다. 모델이 **같은 글을 두 번 인용**하는
+    일이 실제로 있고, 그대로 실으면 화면이 같은 링크를 두 줄 그리고 "근거 2건"
+    이라고 셉니다(#188). 도메인 쪽(``build_domains``)이 쓰는 함수와 같은 것을
+    써서 두 경로가 갈리지 않게 합니다.
+    """
+    return [
+        article_id_to_evidence_id(ev["article_id"])
+        for ev in deduplicate_evidence(list(raw.get("evidence") or []))
+    ]
+
+
 def _map_new_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
     """검증을 통과한 생성기 NewSuggestionDraft를 화면 ``NewSuggestion``으로 매핑."""
     title = raw.get("title", "")
@@ -171,11 +186,7 @@ def _map_new_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
         "steps": raw.get("steps") or [],
         "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
         "coversItemIds": raw.get("coversItemIds") or [],
-        "evidenceIds": [
-            article_id_to_evidence_id(ev["article_id"])
-            for ev in raw.get("evidence") or []
-            if ev.get("article_id")
-        ],
+        "evidenceIds": _evidence_ids(raw),
     }
 
 
@@ -190,11 +201,7 @@ def _map_deepen_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
         "steps": raw.get("steps") or [],
         "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
         "fromItemIds": raw.get("fromItemIds") or [],
-        "evidenceIds": [
-            article_id_to_evidence_id(ev["article_id"])
-            for ev in raw.get("evidence") or []
-            if ev.get("article_id")
-        ],
+        "evidenceIds": _evidence_ids(raw),
     }
 
 
@@ -213,6 +220,7 @@ def convert_to_analysis(
     min_new_suggestions_gate: int | None = None,
     link_experience: bool = True,
     posting_counts: dict[str, int] | None = None,
+    posting_tokens: dict[str, list[str]] | None = None,
 ) -> ConversionResult:
     """생성기 출력 1장을 화면 Analysis로 변환하고 검증·게이트를 통과시킵니다.
 
@@ -232,6 +240,8 @@ def convert_to_analysis(
             카탈로그에 없는 경험 id를 지웁니다. 기본 True — 모듈 docstring
             "경험 연결" 참고.
         posting_counts: ``Area id → 매칭 공고 건수`` (``posting_counts.load_posting_counts``).
+        posting_tokens: ``Area id → 공고 매칭 이름 토큰`` (``load_posting_tokens``).
+            칩 이름에 토큰이 없으면 ``counts.job`` 을 붙이지 않습니다.
             생략하면 ``counts.job`` 을 넣지 않습니다.
 
     Returns:
@@ -240,7 +250,9 @@ def convert_to_analysis(
     """
     role: str = generator_output.get("job", {}).get("slug", "")
 
-    domains = build_domains(areas, role, posting_counts=posting_counts)
+    domains = build_domains(
+        areas, role, posting_counts=posting_counts, posting_tokens=posting_tokens
+    )
     evidence_catalog = build_evidence_catalog(areas, role)
 
     # 2) quote 근거 검증 — 생성기 형식(new/deepen)을 proposal_validator가

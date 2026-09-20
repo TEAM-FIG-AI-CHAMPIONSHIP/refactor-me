@@ -17,8 +17,7 @@
       "id": "dom-kurly-02",
       "label": "이벤트 스트리밍 기반 데이터 동기화와 서비스 점검 제어",
       "counts": {
-        "blog": 3,
-        "job": 6
+        "blog": 3
       },
       "evidenceIds": [
         "ev-22149a05582521a1",
@@ -48,7 +47,6 @@
           "scheduled-job"
         ],
         "evidenceIds": [
-          "ev-22149a05582521a1",
           "ev-22149a05582521a1"
         ]
       },
@@ -70,7 +68,6 @@
           "perf-tuning"
         ],
         "evidenceIds": [
-          "ev-2e83f687543a1a91",
           "ev-2e83f687543a1a91"
         ]
       },
@@ -93,7 +90,6 @@
           "http-contract"
         ],
         "evidenceIds": [
-          "ev-c71736f602da0310",
           "ev-c71736f602da0310"
         ]
       }
@@ -117,7 +113,6 @@
           "async-queue"
         ],
         "evidenceIds": [
-          "ev-22149a05582521a1",
           "ev-22149a05582521a1"
         ]
       },
@@ -160,7 +155,6 @@
           "environment-config"
         ],
         "evidenceIds": [
-          "ev-c71736f602da0310",
           "ev-c71736f602da0310"
         ]
       }
