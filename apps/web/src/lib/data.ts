@@ -52,6 +52,14 @@ export function getCompanyIndex(): CompanyIndex {
   return readJson<CompanyIndex>(join(sourceDir(), "index.json"));
 }
 
+/**
+ * 회사 한 곳의 표식. `Analysis.company` 는 `{slug, name}` 뿐이라 로고·한 글자·
+ * 채용 목록 주소가 필요하면 여기서 가져옵니다.
+ */
+export function getCompany(slug: string): Company | null {
+  return getCompanyIndex().companies.find((c) => c.slug === slug) ?? null;
+}
+
 export function getExperienceCatalog(): ExperienceCatalog {
   return readJson<ExperienceCatalog>(join(DATA_ROOT, "experience.json"));
 }

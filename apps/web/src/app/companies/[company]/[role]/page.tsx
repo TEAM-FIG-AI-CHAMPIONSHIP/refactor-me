@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getAnalysis,
+  getCompany,
   getExperienceCatalog,
   hasContent,
   listCombinations,
@@ -14,6 +15,7 @@ import {
   DeepenSuggestions,
 } from "@/components/result/SuggestionCards";
 import { DomainChips } from "@/components/result/DomainChips";
+import { CareersLink } from "@/components/result/CareersLink";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
 import { AppHeader } from "@/components/ui/AppHeader";
@@ -229,6 +231,14 @@ export default async function CompanyResultPage({ params }: Props) {
                 {`${analysis.job.name}로 접근할 수 있는 주제`}
               </GroupTitle>
               <DomainChips domains={analysis.domains} />
+              {/* 칩이 센 공고를 실제로 보러 나가는 문. 칩 바로 아래가
+                  자리입니다 — `공고 N건` 을 읽은 그 자리에서 "그 N건은
+                  뭔데?" 가 나오기 때문입니다. 주소가 없는 회사에서는
+                  `CareersLink` 가 스스로 아무것도 그리지 않습니다. */}
+              <CareersLink
+                href={getCompany(company)?.careersUrl}
+                companyName={analysis.company.name}
+              />
             </section>
           )}
 
