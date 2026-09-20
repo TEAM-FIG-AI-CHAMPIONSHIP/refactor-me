@@ -54,19 +54,32 @@ export function IssueButton({
 
   if (!open) {
     return (
-      <button
-        type="button"
+      /* 맨 글자 링크가 아니라 테두리가 있는 버튼입니다.
+         ─────────────────────────────────────────────────────────────────
+         강조색만으로는 라이트 테마에서 읽히지 않았습니다. 이 팔레트의 강조는
+         중간 톤 파랑 하나뿐이라 흰 카드 위에서 **주변 글자보다 흐립니다.**
+
+           라이트  주변 체크 항목 ink-soft  7.78:1
+                   이슈 링크      accent    5.17:1   ← 33% 낮음, 묻힘
+           다크    주변 체크 항목 ink-soft  9.00:1
+                   이슈 링크      accent    7.76:1   ← 버팀
+
+         색으로는 고칠 수 없어서(강조색은 하나입니다) 형태로 냅니다.
+         `secondary` 는 디자인 시스템이 "부수 동작" 에 정해 둔 것이고, 테두리는
+         색과 무관하게 읽힙니다.
+
+         덤으로 줄이 맞습니다. 글자 링크였을 때는 위 체크 항목과 아이콘 크기도
+         간격도 달라(16+10 vs 15+6) 5px 어긋나 보였는데, 버튼은 줄에 끼는
+         것이 아니라 제 블록을 가지므로 맞출 것이 없습니다.
+         ───────────────────────────────────────────────────────────────── */
+      <Button
+        variant="secondary"
         onClick={() => setOpen(true)}
-        /* 강조색입니다. `docs/design-system.md` 가 강조를 "링크, $ 프롬프트,
-           선택된 항목, 주 버튼" 에 쓴다고 정해 두었고 이건 그중 링크입니다.
-           중립색(`ink-soft`)으로 두었더니 바로 위 체크 항목과 같은 색이라
-           눌리는 것으로 보이지 않았습니다. hover 도 전역 `a:hover` 와 같은
-           `accent-ink` 로 맞춥니다. */
-        className="inline-flex cursor-pointer items-center gap-1.5 text-body-sm text-accent transition-colors hover:text-accent-ink"
+        className="self-start"
       >
         <GithubMark size={15} />
         GitHub 이슈로 만들기
-      </button>
+      </Button>
     );
   }
 
