@@ -2,7 +2,7 @@
 
 ``run_publish.py`` 는 ``data/work/c_an_outputs`` (gitignore) 에서 제안을
 다시 변환하므로 그 폴더가 없거나 옛 회차면 제안까지 바뀝니다. 이 스크립트는
-``data/published`` 의 기존 파일을 읽어 ``domains[].counts.job`` 만 바꾸고
+``data/published`` 의 기존 파일을 읽어 ``domains[].counts.job`` 만 바꾸고(칩 이름에 매칭 토큰이 없으면 ``job`` 을 지웁니다)
 나머지는 그대로 둡니다. 여러 번 돌려도 결과가 같습니다.
 
 실행 (저장소 루트에서)::
@@ -22,6 +22,7 @@ sys.path.insert(0, str(REPO_ROOT / "pipeline" / "src"))
 from career_compass_pipeline.posting_counts import (  # noqa: E402
     apply_posting_counts,
     load_posting_counts,
+    load_posting_tokens,
 )
 
 PUBLISHED_ROOT = REPO_ROOT / "data" / "published"
@@ -38,12 +39,13 @@ def main() -> int:
         if posting_counts is None:
             missing.append(company["name"])
             continue
+        posting_tokens = load_posting_tokens(POSTING_MATCH_DIR, company["name"])
         for job in company.get("jobs", []):
             path = PUBLISHED_ROOT / company["slug"] / f"{job['slug']}.json"
             if not path.exists():
                 continue
             analysis = json.loads(path.read_text(encoding="utf-8"))
-            changed = apply_posting_counts(analysis, posting_counts)
+            changed = apply_posting_counts(analysis, posting_counts, posting_tokens)
             files += 1
             domains_total += len(analysis["domains"])
             domains_changed += changed
