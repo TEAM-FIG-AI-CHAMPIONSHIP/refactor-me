@@ -98,8 +98,14 @@ export default async function CompanyResultForMePage({ params }: Props) {
             {/* 무내용 문장을 두지 않습니다. 전에는 "고른 경험을 기준으로
                 다시 봤어요" 였는데, 화면이 방금 무슨 일을 했는지는 한 글자도
                 없었습니다. 숫자는 클라이언트만 알 수 있어(경험이 브라우저에만
-                있습니다) `MyStages` 안의 `StageSummary` 가 맡고, 여기는 이
-                화면이 무엇인지만 적습니다. */}
+                있습니다) `MyStages` 안의 `SectionHead` 가 칸마다 맡고, 여기는
+                이 화면이 무엇인지만 적습니다.
+
+                #180 의 "세 칸 위 분포 막대" 는 일부러 안 만들었습니다. 재설계로
+                칸마다 세는 단위가 갈렸습니다 — `fit` 은 제안을, `step`·`far` 는
+                경험을 셉니다(`SectionHead` 의 `unit`). 단위가 다른 셋을 한
+                막대에 그리면 길이가 비교되는 것처럼 보여서 거짓 그림이
+                됩니다. 개수는 칸마다 숫자로 적습니다. */}
             <p className="text-body text-pretty text-ink-soft">
               이 회사가 쓰는 것 {total}개를 내 경험과 맞춰 봤어요.
             </p>
@@ -117,6 +123,10 @@ export default async function CompanyResultForMePage({ params }: Props) {
             <MyStages
               analysis={analysis}
               catalogVersion={catalog.version}
+              /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 제안 id 는
+                 재생성을 넘지 못해서(같은 id 가 다른 카드로 옮겨 갑니다) 판이
+                 다르면 안 읽습니다 — `roadmap-picks.ts` 에 수치를 적었습니다. */
+              dataVersion={analysis.generatedAt.replace(/\D/g, "").slice(0, 12)}
               itemLabels={itemLabels}
               experienceHref={routes.companyExperience(company, role)}
               /* 묶음 이름으로 쓸 수 있는 범위입니다. 이 직무에서 고를 수 있는

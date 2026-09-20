@@ -25,7 +25,13 @@ describe("제안을 모자란 역량으로 묶기", () => {
       "step",
     );
     expect(groups).toEqual([
-      { itemId: "auth-access", suggestions: [s("a", "write-tests", "auth-access"), s("b", "auth-access")] },
+      {
+        itemId: "auth-access",
+        suggestions: [
+          s("a", "write-tests", "auth-access"),
+          s("b", "auth-access"),
+        ],
+      },
     ]);
   });
 
@@ -90,12 +96,18 @@ describe("제안을 모자란 역량으로 묶기", () => {
   });
 
   it("경험이 없으면 묶을 수 없다", () => {
-    expect(groupByMissing([s("a", "write-tests")], null, candidates, "step")).toEqual([]);
+    expect(
+      groupByMissing([s("a", "write-tests")], null, candidates, "step"),
+    ).toEqual([]);
   });
 
   it("적힌 역량이 없는 제안은 어느 묶음에도 안 들어간다", () => {
-    expect(groupByMissing([s("a")], input("write-tests"), candidates, "far")).toEqual([]);
-    expect(groupByMissing([s("a")], input("write-tests"), candidates, "step")).toEqual([]);
+    expect(
+      groupByMissing([s("a")], input("write-tests"), candidates, "far"),
+    ).toEqual([]);
+    expect(
+      groupByMissing([s("a")], input("write-tests"), candidates, "step"),
+    ).toEqual([]);
   });
 });
 
@@ -116,5 +128,46 @@ describe("어느 묶음에도 못 들어간 제안", () => {
     expect(
       ungrouped([s("a", "write-tests", "motion")], input(), candidates),
     ).toEqual([]);
+  });
+
+  /**
+   * 요구 역량이 빈 제안은 `groupByMissing()` 이 묶을 이름이 없어 건너뜁니다.
+   * 여기서도 빠지면 어느 칸에도 안 나와 **화면에서 통째로 사라집니다.**
+   *
+   * 지금 게시본에는 0건이지만 만들어지는 값입니다 — 카탈로그 버전이 오르면
+   * `link_suggestions` 가 없어진 항목 id 를 털고 전부 털린 제안이 빈 배열로
+   * 남습니다. `experience_linker.py:89` 가 그때 제안을 버리지 않는 이유로
+   * 화면이 그것을 그려 준다는 것을 들고 있습니다.
+   */
+  it("요구 역량이 빈 제안은 사라지지 않고 여기로 온다", () => {
+    expect(
+      ungrouped([s("a")], input("write-tests"), candidates).map((x) => x.id),
+    ).toEqual(["a"]);
+    /* 고른 경험이 없어도 마찬가지입니다. */
+    expect(ungrouped([s("a")], input(), candidates).map((x) => x.id)).toEqual([
+      "a",
+    ]);
+  });
+
+  it("어느 묶음에도 안 들어간 제안은 빠짐없이 여기로 온다", () => {
+    /* 두 함수가 같은 입력을 나눠 가집니다. `far` 인데 묶이지도 않고 여기도
+       못 오는 제안이 있으면 화면에서 사라집니다. */
+    const all = [
+      s("a"),
+      s("b", "motion"),
+      s("c", "write-tests", "deploy-pipeline"),
+    ];
+    const chosen = input();
+    const grouped = new Set(
+      groupByMissing(all, chosen, candidates, "far").flatMap((g) =>
+        g.suggestions.map((x) => x.id),
+      ),
+    );
+    const orphans = new Set(
+      ungrouped(all, chosen, candidates).map((x) => x.id),
+    );
+    for (const item of all) {
+      expect(grouped.has(item.id) || orphans.has(item.id)).toBe(true);
+    }
   });
 });

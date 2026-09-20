@@ -178,7 +178,10 @@ function SuggestionRow({
   return (
     <article
       className={cardStyle("static", {
-        className: cn("flex flex-col gap-3 p-4 sm:p-5", picked && "border-accent"),
+        className: cn(
+          "flex flex-col gap-3 p-4 sm:p-5",
+          picked && "border-accent",
+        ),
       })}
     >
       <div className="flex flex-col gap-1">
@@ -314,6 +317,7 @@ function CapabilityGroup({
 export function MyStages({
   analysis,
   catalogVersion,
+  dataVersion,
   itemLabels,
   experienceHref,
   candidateItemIds,
@@ -321,6 +325,8 @@ export function MyStages({
 }: {
   analysis: Analysis;
   catalogVersion: number;
+  /** 데이터 판. 주소에 담긴 선택이 이 판에서 나온 것일 때만 읽습니다. */
+  dataVersion: string;
   /** 경험 항목 id → 사람이 읽는 이름. 화면에 id 를 내보이지 않기 위해 받습니다. */
   itemLabels: Record<string, string>;
   experienceHref: string;
@@ -330,7 +336,7 @@ export function MyStages({
   resultHref: string;
 }) {
   const input = useExperience(catalogVersion);
-  const picks = useRoadmapPicks();
+  const picks = useRoadmapPicks(dataVersion);
 
   const items: Item[] = [
     ...analysis.suggestions.new.map((s) => ({
@@ -444,6 +450,15 @@ export function MyStages({
 
   return (
     <div className="flex flex-col gap-11">
+      {/* 담아 둔 주소를 열었는데 그새 제안이 새로 만들어졌을 때. 말없이 비워
+          두면 담은 것이 사라진 것으로 보입니다. 담기 시작하면 주소에 지금 판이
+          실리므로 이 줄은 저절로 없어집니다. */}
+      {picks.stale && (
+        <p className="text-body-sm break-keep text-ink-soft">
+          제안이 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
+        </p>
+      )}
+
       {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
         <SectionHead stage="fit" count={fit.length} unit="개" />

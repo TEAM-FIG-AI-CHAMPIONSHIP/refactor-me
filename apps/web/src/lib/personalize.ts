@@ -143,8 +143,13 @@ export function groundedSuggestionIds(
  * 데이터에 적힌 사실만 쓰므로 추측이 들어가지 않습니다.
  *
  * 적힌 항목이 없으면 `far` 입니다. 빈 배열을 "전부 겹친다" 로 읽으면 항목을
- * 안 적은 제안이 전부 `fit` 으로 몰립니다 — 실제로 지금 게시본의 제안 대부분이
- * 빈 배열이라, 그렇게 두면 화면이 "당신은 이미 다 해봤다" 고 말하게 됩니다.
+ * 안 적은 제안이 `fit` 으로 몰리고, 화면이 "이미 다 해봤다" 고 말하게 됩니다.
+ *
+ * 지금 게시본에는 빈 배열이 **0건**입니다(`1개 115 · 2개 272 · 3개 237`).
+ * 전에 여기에 "대부분이 빈 배열" 이라고 적혀 있었는데 사실과 반대였습니다.
+ * 그래도 이 분기는 둡니다 — `experience_linker.py:89` 가 카탈로그 버전이
+ * 오를 때 항목이 털려 0개가 되는 경우를 명시하고 있고, 그때 제안을 버리지
+ * 않는 이유가 **화면이 빈 배열을 `far` 로 읽기 때문**입니다.
  */
 export function stageForSuggestion(
   itemIds: string[],
@@ -231,12 +236,13 @@ export function groupByMissing<T extends { itemIds: string[] }>(
 
   for (const suggestion of suggestions) {
     /* 적힌 항목이 없는 제안은 `stageForSuggestion()` 이 `far` 로 두지만, 묶을
-       역량이 없어 이 화면에서는 보여 줄 자리가 없습니다. 아래 `orphans` 가
-       따로 받습니다. */
+       역량이 없어 이 화면에서는 보여 줄 자리가 없습니다. `ungrouped()` 가
+       따로 받아 `far` 칸 맨 아래에 제목만 덧붙입니다. */
     if (suggestion.itemIds.length === 0) continue;
 
     const missing = suggestion.itemIds.filter((id) => !chosen.has(id));
-    const belongs = stage === "step" ? missing.length === 1 : missing.length >= 2;
+    const belongs =
+      stage === "step" ? missing.length === 1 : missing.length >= 2;
     if (!belongs) continue;
 
     for (const itemId of missing) {
@@ -252,11 +258,12 @@ export function groupByMissing<T extends { itemIds: string[] }>(
 
   return [...groups]
     .map(([itemId, list]) => ({ itemId, suggestions: list }))
-    .sort(
-      (a, b) =>
-        b.suggestions.length - a.suggestions.length ||
-        (order.get(a.itemId) ?? 0) - (order.get(b.itemId) ?? 0),
-    );
+    .sort((a, b) => {
+      /* 위에서 `order.has(itemId)` 로 걸렀으므로 여기 오는 것은 모두 `order`
+         에 있습니다. `?? 0` 같은 안 걸리는 폴백을 두지 않습니다. */
+      const byCount = b.suggestions.length - a.suggestions.length;
+      return byCount || order.get(a.itemId)! - order.get(b.itemId)!;
+    });
 }
 
 /**
@@ -273,10 +280,18 @@ export function ungrouped<T extends { itemIds: string[] }>(
 ): T[] {
   if (!input) return [];
   const chosen = new Set(input.itemIds);
-  const candidates = new Set(
-    candidateItemIds.filter((id) => !chosen.has(id)),
-  );
+  const candidates = new Set(candidateItemIds.filter((id) => !chosen.has(id)));
   return suggestions.filter((suggestion) => {
+    /* 요구 역량이 안 적힌 제안. 아래 `missing.length === 0` 은 **다 갖춘**
+       제안(`fit`)을 거르는 자리라, 빈 배열을 먼저 갈라내지 않으면 여기에
+       휩쓸려 화면에서 통째로 사라집니다.
+
+       지금 게시본에는 0건이지만 만들어지는 값입니다 — 카탈로그 버전이 오르면
+       `link_suggestions` 가 없어진 항목 id 를 털고, 전부 털린 제안이 빈
+       배열로 남습니다. `experience_linker.py:89` 가 그때 제안을 버리지 않는
+       이유로 **화면이 그것을 그려 준다는 것**을 들고 있습니다. */
+    if (suggestion.itemIds.length === 0) return true;
+
     const missing = suggestion.itemIds.filter((id) => !chosen.has(id));
     if (missing.length === 0) return false;
     return !missing.some((id) => candidates.has(id));
