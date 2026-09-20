@@ -79,7 +79,7 @@ export function ExperienceForm({
   const router = useRouter();
   const stored = useExperience(catalog.version);
   const flow = useMatchFlow(role);
-  const candidates = useMatchCandidates(role);
+  const candidates = useMatchCandidates(role, catalog.version);
   const [draft, setDraft] = useState<Draft | null>(null);
 
   const groups = catalog.groups.filter(
