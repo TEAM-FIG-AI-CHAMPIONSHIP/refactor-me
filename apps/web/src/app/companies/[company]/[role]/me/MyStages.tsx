@@ -193,7 +193,10 @@ function SuggestionRow({
         <h3 className="text-h3 font-semibold text-pretty">{item.title}</h3>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      {/* 담기는 왼쪽, 이슈는 오른쪽입니다 — 원본 카드와 같은 자리이고
+          `StepNav` 가 기본으로 `justify-end` 를 쓰는 것과도 같습니다.
+          이슈 칸이 열리면 줄 전체를 차지하므로 `w-full` 로 감쌉니다. */}
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <PickToggle
           picked={picked}
           onToggle={onToggle}

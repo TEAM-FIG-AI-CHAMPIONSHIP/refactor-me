@@ -54,24 +54,17 @@ export function IssueButton({
 
   if (!open) {
     return (
-      /* 글자입니다. 박스로 감싸면 카드 안에서 무게가 제목과 다투고, 원본
-         화면에서는 카드 열한 장에 버튼이 열한 개 섭니다.
+      /* 강조색과 굵기로 냅니다. 밑줄은 빼 두었습니다 — 이 화면의 다른 링크는
+         아무도 밑줄을 달고 있지 않아서 여기만 달면 통일성이 깨집니다.
 
-         라이트 테마에서 안 읽히던 것은 **강조색만으로** 냈기 때문입니다 —
-         이 팔레트의 강조는 중간 톤 파랑 하나뿐이라 흰 카드 위에서 주변
-         글자보다 흐립니다(accent 5.17:1 < ink-soft 7.78:1). 색 하나로는
-         못 넘으니 굵기를 함께 씁니다. hover 는 전역 `a:hover` 와 같게
-         `accent-ink` + 밑줄이라 눌리는 것이 확실해집니다. */
+         `items-center` 입니다. 이 줄은 위 체크 항목처럼 여러 줄로 흐르지
+         않고 한 줄이라, 글줄 중앙에 맞추는 `mt` 를 쓰면 아이콘만 내려앉습니다. */
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex cursor-pointer items-start gap-2.5 text-body-sm font-medium text-accent transition-colors hover:text-accent-ink hover:underline"
+        className="inline-flex cursor-pointer items-center gap-2 text-body-sm font-medium text-accent transition-colors hover:text-accent-ink"
       >
-        {/* 체크 항목과 같은 자리에 섭니다 — 아이콘 16px, 간격 10px,
-            글줄 중앙에 맞춘 5px. `CheckMark` 의 inline 과 같은 값입니다. */}
-        <span className="mt-[5px] flex size-4 shrink-0 items-center justify-center">
-          <GithubMark size={15} />
-        </span>
+        <GithubMark size={16} />
         GitHub 이슈로 만들기
       </button>
     );

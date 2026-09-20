@@ -95,7 +95,10 @@ function StepList({
                 `group` 은 hover 가 눌리는 영역에서만 켜지도록 label 에 답니다. */}
             <label
               htmlFor={inputId}
-              className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft"
+              /* 글자도 함께 반응합니다. 네모 테두리만 `border-ink-muted →
+                 border-accent` 로 바뀌면 1px 선 하나라 움직인 티가 나지
+                 않습니다. 강조색은 화면의 다른 누르는 자리와 같은 약속입니다. */
+              className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-accent"
             >
               <CheckMark checked={checked} placement="inline" />
               <span className={cn(checked && "text-ink")}>{step}</span>
@@ -120,8 +123,9 @@ function EvidenceLinks({
   if (items.length === 0) return null;
 
   return (
-    /* mt-auto: 같은 줄 카드들의 근거 줄이 바닥에서 나란히 놓입니다. */
-    <details className="group mt-auto border-t border-line pt-3">
+    /* 바닥에 붙이는 일은 `CardFooter` 가 합니다 — 근거 줄만 내려가면 그 위
+       이슈 줄이 `steps` 뒤에 그대로 남아 카드마다 높이가 어긋납니다. */
+    <details className="group border-t border-line pt-3">
       <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted hover:text-ink">
         근거 {items.length}건 · BLOG
         <ChevronDownIcon
@@ -160,6 +164,32 @@ function EvidenceLinks({
  * 바구니를 건드리지 않으므로 체크 상태와 무관하게 언제나 누를 수 있습니다.
  */
 export type Source = { companyName: string; jobName: string; url?: string };
+
+/**
+ * 카드 바닥. 이슈 줄과 근거 줄이 여기 함께 앉습니다.
+ *
+ * 카드가 격자에 들어가면 같은 줄끼리 높이를 맞춥니다. 그런데 `steps` 개수가
+ * 카드마다 달라서, 이슈 줄을 목록 바로 뒤에 두면 옆 카드와 높이가 어긋나
+ * 들뜬 것처럼 보였습니다. `mt-auto` 로 바닥에 붙여 두면 같은 줄의 카드들이
+ * 같은 높이에서 같은 줄을 보여 줍니다.
+ *
+ * 버튼은 오른쪽입니다 — `StepNav` 가 기본으로 `justify-end` 를 쓰는 것과
+ * 같은 자리입니다.
+ */
+function CardFooter({
+  issue,
+  evidence,
+}: {
+  issue: React.ReactNode;
+  evidence: React.ReactNode;
+}) {
+  return (
+    <div className="mt-auto flex flex-col gap-3">
+      <div className="flex justify-end">{issue}</div>
+      {evidence}
+    </div>
+  );
+}
 
 function CardIssue({
   title,
@@ -256,15 +286,21 @@ export function NewSuggestions({
             />
             <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
             <StepList id={s.id} title={s.title} steps={s.steps} />
-            <CardIssue
-              title={s.title}
-              steps={s.steps}
-              evidenceIds={s.evidenceIds}
-              evidence={evidence}
-              source={source}
-              catalogVersion={catalogVersion}
+            <CardFooter
+              issue={
+                <CardIssue
+                  title={s.title}
+                  steps={s.steps}
+                  evidenceIds={s.evidenceIds}
+                  evidence={evidence}
+                  source={source}
+                  catalogVersion={catalogVersion}
+                />
+              }
+              evidence={
+                <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
+              }
             />
-            <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
           </SuggestionCard>
         </li>
       ))}
@@ -312,16 +348,22 @@ export function DeepenSuggestions({
             />
             <FromTo from={s.from} to={s.to} />
             <StepList id={s.id} title={s.to} steps={s.steps} />
-            <CardIssue
-              title={s.to}
-              from={s.from}
-              steps={s.steps}
-              evidenceIds={s.evidenceIds}
-              evidence={evidence}
-              source={source}
-              catalogVersion={catalogVersion}
+            <CardFooter
+              issue={
+                <CardIssue
+                  title={s.to}
+                  from={s.from}
+                  steps={s.steps}
+                  evidenceIds={s.evidenceIds}
+                  evidence={evidence}
+                  source={source}
+                  catalogVersion={catalogVersion}
+                />
+              }
+              evidence={
+                <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
+              }
             />
-            <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
           </SuggestionCard>
         </li>
       ))}
