@@ -1,4 +1,4 @@
-import type { ExperienceCatalog } from "@/types/data";
+import type { ExperienceCatalog, ExperienceItem } from "@/types/data";
 
 /**
  * 경험 카탈로그를 프롬프트에 넣을 형태로 줄입니다.
@@ -21,6 +21,27 @@ import type { ExperienceCatalog } from "@/types/data";
  * 골라야 하는지 알 수 없습니다. 900자를 아끼려고 오답을 늘릴 이유가
  * 없습니다 — 전체 입력에서 이 정도는 1%도 되지 않습니다.
  */
+/**
+ * 저장소를 보고 판정할 수 있는 항목인가.
+ *
+ * 카탈로그가 `githubAnalysis: false` 로 표시해 둔 항목은 코드에 드러나지
+ * 않습니다 — `operations` 그룹의 성능 병목 개선·장애 원인 분석·비용 최적화
+ * 같은 것들이고, 그룹 캡션도 "저장소만 봐서는 알 수 없어 직접 골라 주세요"
+ * 입니다. 화면은 사람에게 그렇게 말하면서 **모델에게는 고를 수 있다고 알려
+ * 주고 있었습니다**(#196). backend 기준 36개 중 8개(22%)가 그랬습니다.
+ *
+ * 빼는 이유는 둘입니다. 하나는 모델이 README 한 줄로 "장애를 분석해 봤다" 를
+ * 만들어 낼 자리를 없애는 것이고, 다른 하나는 **후보 자리가 여덟 개뿐**이라는
+ * 것입니다(#195). 판정할 수 없는 항목이 그 자리를 먹으면 진짜 후보가
+ * 밀려납니다.
+ *
+ * 플래그가 없으면 판정할 수 있는 것으로 봅니다. 카탈로그 62개 중 54개가
+ * 그렇고, 새 항목을 추가하는 사람에게 기본값을 강요하지 않습니다.
+ */
+function judgeableFromRepository(item: ExperienceItem): boolean {
+  return item.githubAnalysis !== false;
+}
+
 export function renderExperienceCatalogForPrompt(
   catalog: ExperienceCatalog,
   roleId: string,
@@ -31,13 +52,16 @@ export function renderExperienceCatalogForPrompt(
 
   return groups
     .map((group) => {
-      const items = group.items.map((item) =>
-        [item.id, item.label, item.description ?? ""]
-          .filter(Boolean)
-          .join("\t"),
-      );
-      return [`# ${group.title}`, ...items].join("\n");
+      const items = group.items
+        .filter(judgeableFromRepository)
+        .map((item) =>
+          [item.id, item.label, item.description ?? ""]
+            .filter(Boolean)
+            .join("\t"),
+        );
+      return items.length > 0 ? [`# ${group.title}`, ...items].join("\n") : "";
     })
+    .filter(Boolean)
     .join("\n\n");
 }
 
@@ -49,6 +73,8 @@ export function selectableExperienceIds(
   return new Set(
     catalog.groups
       .filter((group) => !group.appliesTo || group.appliesTo.includes(roleId))
-      .flatMap((group) => group.items.map((item) => item.id)),
+      .flatMap((group) =>
+        group.items.filter(judgeableFromRepository).map((item) => item.id),
+      ),
   );
 }

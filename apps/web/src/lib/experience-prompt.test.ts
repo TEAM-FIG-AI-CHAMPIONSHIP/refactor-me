@@ -32,6 +32,27 @@ describe("프롬프트에 넣을 경험 카탈로그", () => {
     }
   });
 
+  it("저장소로 판정할 수 없는 항목은 넣지 않는다", () => {
+    // 카탈로그가 `githubAnalysis: false` 로 표시한 항목입니다 — 성능 병목
+    // 개선·장애 원인 분석처럼 코드에 남지 않는 것들이고, 화면은 "저장소만
+    // 봐서는 알 수 없어 직접 골라 주세요" 라고 말합니다. 모델에게도 같은
+    // 말을 해야 합니다(#196).
+    const rendered = renderExperienceCatalogForPrompt(catalog, "backend");
+    const blind = catalog.groups
+      .flatMap((group) => group.items)
+      .filter((item) => item.githubAnalysis === false);
+
+    expect(blind.length).toBeGreaterThan(0);
+    for (const item of blind) {
+      expect(rendered).not.toContain(item.id);
+      // 서버 검증도 같은 목록을 써야 합니다. 프롬프트에서만 빼면 모델이
+      // 옛 기억으로 답했을 때 그대로 통과합니다.
+      expect(selectableExperienceIds(catalog, "backend").has(item.id)).toBe(
+        false,
+      );
+    }
+  });
+
   it("화면 전용 필드는 넣지 않는다", () => {
     // caption·appliesTo 는 화면이 쓰는 값입니다. 프롬프트에 넣으면 고를 수
     // 없는 것을 설명하는 토큰만 늘어납니다.
