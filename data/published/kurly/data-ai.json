@@ -21,7 +21,15 @@
         "job": 8
       },
       "evidenceIds": [
-        "ev-af35676d951f30da"
+        "ev-af35676d951f30da",
+        "ev-job-0e418579d235c65d",
+        "ev-job-17e5b16334ea4364",
+        "ev-job-235e841cef2f3b8b",
+        "ev-job-746e8fb4f8b2b0ae",
+        "ev-job-a8c2c15898210dbe",
+        "ev-job-ac52359716988614",
+        "ev-job-d005979bc5b2c740",
+        "ev-job-f466044bde36c771"
       ]
     },
     {
@@ -43,7 +51,8 @@
         "job": 1
       },
       "evidenceIds": [
-        "ev-382b5718424ac290"
+        "ev-382b5718424ac290",
+        "ev-job-d005979bc5b2c740"
       ]
     }
   ],
@@ -239,6 +248,70 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://helloworld.kurly.com/blog/ai-orchestration-2/"
+    },
+    {
+      "id": "ev-job-0e418579d235c65d",
+      "title": "커머스 시니어 프론트엔드 개발자",
+      "publishedAt": "2026-05-14",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-17e5b16334ea4364",
+      "title": "FC프로세스 개선 담당자 (송파)",
+      "publishedAt": "2025-03-31",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-235e841cef2f3b8b",
+      "title": "풀필먼트 시니어 프론트엔드 개발자",
+      "publishedAt": "2026-05-06",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-746e8fb4f8b2b0ae",
+      "title": "핀테크 프론트엔드 개발자 (결제)",
+      "publishedAt": "2026-04-20",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-a8c2c15898210dbe",
+      "title": "서버 엔지니어",
+      "publishedAt": "2026-01-16",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-ac52359716988614",
+      "title": "커머스 주니어 프론트엔드 개발자",
+      "publishedAt": "2026-05-14",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-d005979bc5b2c740",
+      "title": "AI·검색 운영지원 담당 (체험형 인턴)",
+      "publishedAt": "2026-08-31",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-f466044bde36c771",
+      "title": "풀필먼트 주니어 프론트엔드 개발자",
+      "publishedAt": "2026-05-06",
+      "source": "job",
+      "url": "https://kurly.career.greetinghr.com/ko/home",
+      "collectedAt": "2026-09-11"
     }
   ]
 }

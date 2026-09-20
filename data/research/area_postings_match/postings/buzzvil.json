@@ -1,0 +1,31 @@
+{
+  "company": "버즈빌",
+  "company_id": "buzzvil",
+  "careers_url": "https://buzzvil.career.greetinghr.com/ko/home",
+  "collected_at": "2026-09-13",
+  "areas": [
+    {
+      "area_id": "buzzvil-01",
+      "postings": []
+    },
+    {
+      "area_id": "buzzvil-02",
+      "postings": [
+        {
+          "opening_id": "215186",
+          "title": "백엔드 개발자(경력 3년 이상 or 전문연구요원 편입/전직 가능)",
+          "open_date": "2026-07-21T07:30:00Z"
+        },
+        {
+          "opening_id": "233330",
+          "title": "[광고 운영 시스템] 백엔드 엔지니어(경력 무관, 전문연구요원 편입/전직 가능)",
+          "open_date": "2026-08-14T10:11:45Z"
+        }
+      ]
+    },
+    {
+      "area_id": "buzzvil-03",
+      "postings": []
+    }
+  ]
+}

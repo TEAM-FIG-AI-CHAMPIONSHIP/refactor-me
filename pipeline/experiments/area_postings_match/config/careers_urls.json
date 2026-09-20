@@ -1,0 +1,11 @@
+{
+  "_comment": "company_id → 사람이 보는 회사 채용 페이지. 공고 근거의 링크 대상입니다. 개별 공고 주소를 쓰지 않는 이유는 #210 참고 — 공고는 내려가고 링크만 남습니다. 기본값은 raw/{company_id}.json 의 source_url 이고, 그게 API 엔드포인트라 사람이 열 수 없는 회사만 여기 적습니다. 값은 전부 커밋된 크롤러 코드에서 나왔습니다(추측 아님).",
+  "_sources": {
+    "line": "sources/custom/line.py:76 이 공고 상세를 https://careers.linecorp.com/ko/jobs/{strapiId} 로 만든다. 그 목록이 /ko/jobs.",
+    "megazone": "sources/ninehire/crawler.py:64 NINEHIRE_COMPANIES['megazone']['base_url'].",
+    "naver": "sources/custom/naver.py:29 REFERER — 크롤러가 목록 API 를 부를 때 내세운 실제 목록 페이지."
+  },
+  "line": "https://careers.linecorp.com/ko/jobs",
+  "megazone": "https://career.megazone.com",
+  "naver": "https://recruit.navercorp.com/rcrt/list.do"
+}

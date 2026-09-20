@@ -35,7 +35,10 @@
       "evidenceIds": [
         "ev-6d0b51f2ec0f5077",
         "ev-a9d6e3afe08d48ce",
-        "ev-1d810734338642f7"
+        "ev-1d810734338642f7",
+        "ev-job-01376536f4c299bf",
+        "ev-job-2610edda509bf86e",
+        "ev-job-b55b63518212d8d4"
       ]
     },
     {
@@ -274,6 +277,30 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/qr%EC%9D%84-%EC%B0%8D%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%8A%A8-%EC%9D%BC%EC%9D%B4-%EB%B2%8C%EC%96%B4%EC%A7%88%EA%B9%8C-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%ED%98%84%EC%9E%A5%EA%B2%B0%EC%A0%9C%EC%9D%98-%EB%AA%A8%EB%93%A0-%EA%B2%83-c311780b9b75"
+    },
+    {
+      "id": "ev-job-01376536f4c299bf",
+      "title": "Brand Designer (계약직) - 브랜딩 (서비스 브랜딩 & UI)",
+      "publishedAt": "",
+      "source": "job",
+      "url": "https://careers.daangn.com/jobs/",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-2610edda509bf86e",
+      "title": "Software Engineer, Backend - 인프라 (공통 서비스 개발, 콘텐츠 서빙)",
+      "publishedAt": "",
+      "source": "job",
+      "url": "https://careers.daangn.com/jobs/",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-b55b63518212d8d4",
+      "title": "Software Engineer, Backend - 서비스 코어 (Identity Service)",
+      "publishedAt": "",
+      "source": "job",
+      "url": "https://careers.daangn.com/jobs/",
+      "collectedAt": "2026-09-11"
     }
   ]
 }

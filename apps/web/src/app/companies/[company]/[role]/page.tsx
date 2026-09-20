@@ -14,6 +14,7 @@ import {
   DeepenSuggestions,
 } from "@/components/result/SuggestionCards";
 import { DomainChips } from "@/components/result/DomainChips";
+import { DomainPostings } from "@/components/result/DomainPostings";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
 import { AppHeader } from "@/components/ui/AppHeader";
@@ -229,6 +230,10 @@ export default async function CompanyResultPage({ params }: Props) {
                 {`${analysis.job.name}로 접근할 수 있는 주제`}
               </GroupTitle>
               <DomainChips domains={analysis.domains} />
+              <DomainPostings
+                domains={analysis.domains}
+                evidence={evidence}
+              />
             </section>
           )}
 
