@@ -16,7 +16,7 @@
 1. ``build_domains`` / ``build_evidence_catalog`` — role 기준 집계
 2. 제안의 quote를 ``proposal_validator``로 검증 — 근거 0개가 된 제안 삭제
 3. 필드 매핑 — ``domainId``에 ``dom-`` 접두사, evidence에 ``ev-`` 접두사
-4. 제안에 결정적 ``id`` 부여 (``sg-{title-slug}``, 충돌 시 ``-2`` 접미사)
+4. 제안에 **내용 기반** ``id`` 부여 (``sg-{내용 해시 16자}``)
 5. ``experience_linker.link_suggestions`` — 카탈로그에 없는 경험 id 제거.
    제안은 버리지 않습니다. 아래 "경험 연결" 참고
 6. ``validate_analysis`` — **참조 무결성만** 확인 (아래 "하한 불일치" 참고)
@@ -63,7 +63,8 @@ LLM 호출 없음, 결정적(deterministic) 변환.
 
 from __future__ import annotations
 
-import re
+import hashlib
+from collections.abc import Sequence
 from typing import Any, TypedDict
 
 from career_compass_pipeline.aggregate import (
@@ -84,8 +85,7 @@ from career_compass_pipeline.publishing_gate import GateResult, check_gate
 JsonObject = dict[str, Any]
 
 _SUGGESTION_ID_PREFIX = "sg-"
-_NON_SLUG_RE = re.compile(r"[^a-z0-9]+")
-_SLUG_MAX_LEN = 40
+_SUGGESTION_ID_HASH_BYTES = 8  # → 16진수 16자. ``ev-`` 와 같은 길이입니다.
 
 
 # ── 출력 타입 ──────────────────────────────────────────────────────────────────
@@ -127,24 +127,36 @@ class ConversionResult(TypedDict):
 # ── id 부여 ───────────────────────────────────────────────────────────────────
 
 
-def _title_to_slug(text: str) -> str:
-    """제목·from 문구를 ASCII kebab-slug로 변환합니다 (id 부여용)."""
-    slug = _NON_SLUG_RE.sub("-", text.lower()).strip("-")[:_SLUG_MAX_LEN]
-    return slug or "suggestion"
+def _normalize(text: str) -> str:
+    """해시에 넣기 전에 공백만 고릅니다.
+
+    같은 제안이 재생성돼서 들여쓰기나 줄바꿈만 달라졌다면 같은 id 여야 합니다.
+    뜻이 바뀌지 않는 차이로 id 가 흔들리면 이 방식을 쓰는 이유가 없어집니다.
+    """
+    return " ".join(text.split())
 
 
-def _unique_suggestion_id(base_text: str, seen: set[str]) -> str:
-    """``sg-{slug}`` id를 만들고, 충돌하면 ``-2``, ``-3``…을 붙입니다."""
-    base = f"{_SUGGESTION_ID_PREFIX}{_title_to_slug(base_text)}"
-    if base not in seen:
-        seen.add(base)
-        return base
-    suffix = 2
-    while f"{base}-{suffix}" in seen:
-        suffix += 1
-    candidate = f"{base}-{suffix}"
-    seen.add(candidate)
-    return candidate
+def _content_id(kind: str, parts: Sequence[str]) -> str:
+    """제안 내용에서 결정적 id 를 만듭니다.
+
+    ``kind`` 를 함께 넣습니다. 신규와 심화가 우연히 같은 글을 갖더라도 서로
+    다른 제안이라 id 가 갈려야 합니다.
+    """
+    joined = "\n".join([kind, *(_normalize(part) for part in parts)])
+    digest = hashlib.blake2b(
+        joined.encode("utf-8"), digest_size=_SUGGESTION_ID_HASH_BYTES
+    ).hexdigest()
+    return f"{_SUGGESTION_ID_PREFIX}{digest}"
+
+
+def new_suggestion_id(title: str, steps: Sequence[str]) -> str:
+    """``suggestions.new[]`` 의 id."""
+    return _content_id("new", [title, *steps])
+
+
+def deepen_suggestion_id(from_text: str, to_text: str, steps: Sequence[str]) -> str:
+    """``suggestions.deepen[]`` 의 id."""
+    return _content_id("deepen", [from_text, to_text, *steps])
 
 
 # ── 필드 매핑 ─────────────────────────────────────────────────────────────────
@@ -176,29 +188,32 @@ def _evidence_ids(raw: JsonObject) -> list[str]:
     ]
 
 
-def _map_new_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
+def _map_new_suggestion(raw: JsonObject) -> JsonObject:
     """검증을 통과한 생성기 NewSuggestionDraft를 화면 ``NewSuggestion``으로 매핑."""
     title = raw.get("title", "")
+    steps: list[str] = raw.get("steps") or []
     return {
-        "id": _unique_suggestion_id(title, seen_ids),
+        "id": new_suggestion_id(title, steps),
         "title": title,
         "body": raw.get("body", ""),
-        "steps": raw.get("steps") or [],
+        "steps": steps,
         "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
         "coversItemIds": raw.get("coversItemIds") or [],
         "evidenceIds": _evidence_ids(raw),
     }
 
 
-def _map_deepen_suggestion(raw: JsonObject, seen_ids: set[str]) -> JsonObject:
+def _map_deepen_suggestion(raw: JsonObject) -> JsonObject:
     """검증을 통과한 생성기 DeepenSuggestionDraft를 화면 ``DeepenSuggestion``으로 매핑."""
     from_text = raw.get("from", "")
+    to_text = raw.get("to", "")
+    steps: list[str] = raw.get("steps") or []
     return {
-        "id": _unique_suggestion_id(from_text, seen_ids),
+        "id": deepen_suggestion_id(from_text, to_text, steps),
         "from": from_text,
-        "to": raw.get("to", ""),
+        "to": to_text,
         "body": raw.get("body", ""),
-        "steps": raw.get("steps") or [],
+        "steps": steps,
         "domainId": area_to_domain_id({"id": raw.get("domainId", "")}),
         "fromItemIds": raw.get("fromItemIds") or [],
         "evidenceIds": _evidence_ids(raw),
@@ -270,9 +285,8 @@ def convert_to_analysis(
     quote_validated_deepen = quote_report["proposals"]["deep_dive"]
 
     # 3~4) 필드 매핑 + id 부여
-    seen_ids: set[str] = set()
-    mapped_new = [_map_new_suggestion(r, seen_ids) for r in quote_validated_new]
-    mapped_deepen = [_map_deepen_suggestion(r, seen_ids) for r in quote_validated_deepen]
+    mapped_new = [_map_new_suggestion(r) for r in quote_validated_new]
+    mapped_deepen = [_map_deepen_suggestion(r) for r in quote_validated_deepen]
 
     # 5) 경험 id 연결·검증 (기본 비활성 — 모듈 docstring "경험 연결은 기본 비활성" 참고)
     if link_experience:
