@@ -107,7 +107,7 @@ export default async function CompanyResultForMePage({ params }: Props) {
                 막대에 그리면 길이가 비교되는 것처럼 보여서 거짓 그림이
                 됩니다. 개수는 칸마다 숫자로 적습니다. */}
             <p className="text-body text-pretty text-ink-soft">
-              이 회사가 쓰는 것 {total}개를 내 경험과 맞춰 봤어요.
+              이 회사에서 만들어 볼 과제 {total}개를 만들 순서대로 놨어요.
             </p>
           </div>
 

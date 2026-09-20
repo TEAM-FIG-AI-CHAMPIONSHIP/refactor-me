@@ -31,12 +31,13 @@ import type { Stage } from "@/lib/personalize";
  * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
  * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
  *
- * 세 절을 가르는 것은 하나뿐입니다 — 제안에 적힌 경험 가운데 고른 경험과
- * 겹치지 않는 것이 **몇 개인가**(`stageForSuggestion()`).
+ * 세 절을 가르는 것은 하나뿐입니다 — 과제가 요구하는 경험 가운데 **아직
+ * 안 해본 것이 몇 개인가**(`stageForSuggestion()`). 곧 지금 착수하면 새로
+ * 배워야 하는 양이고, 그게 그대로 만들 순서입니다.
  *
- *   FIT   모자란 것이 없음   → 지금 바로 시작할 수 있는 제안
- *   STEP  한 개 모자람       → 그 하나만 채우면 FIT 이 되는 제안
- *   FAR   둘 이상 모자람     → 경험을 더 쌓아야 하는 제안
+ *   FIT   새로 배울 것 0개    → 지금 만들기
+ *   STEP  새로 배울 것 1개    → 다음에 만들기
+ *   FAR   새로 배울 것 2개 이상 → 나중에 만들기
  *
  * 그래서 **역량을 앞에 세웁니다.** 전에는 역량이 카드 맨 아래 각주("한 걸음
  * — …")로 붙어 원인과 결과가 뒤집혀 있었습니다. 묶는 일은
@@ -51,34 +52,44 @@ import type { Stage } from "@/lib/personalize";
  * 질문형이고, 단계·결과 화면의 제목은 "여기가 어디인지" 알려 주는 이름표라
  * 짧게 스캔돼야 합니다. 따뜻함은 제목이 아니라 바로 아래 설명 한 줄이 맡습니다.
  *
- * `fit` 은 "이미 한 것" 이 아닙니다 — 제안이 요구하는 경험을 **전부 갖고
- * 있다** 는 뜻이지 그 제안을 해봤다는 뜻이 아닙니다. 옛 이름으로는 로드맵에
- * 담을 때 "이미 한 것을 할 일로 담는" 모순이 생겼습니다.
+ * ── 자격이 아니라 순서입니다 ──────────────────────────────────────────
+ *
+ * 전 이름은 "지금 바로 만들 수 있는 것 / 한 가지만 채우면 만들 수 있는 것 /
+ * 경험을 더 쌓아야 만들 수 있는 것" 이었습니다. 셋 다 **할 수 있다·없다**로
+ * 말해서 자격 심사처럼 읽혔습니다. 그런데 여기서 권하는 것은 *만들어 볼
+ * 과제*이고, 그 과제를 만들면 경험은 어차피 채워집니다 — "경험이 비었다" 는
+ * 결격 사유가 아니라 **한 번에 새로 배워야 하는 양**입니다.
+ *
+ * 그래서 셋을 순서로 부릅니다. 세 칸을 가르는 수(모자란 경험 0 / 1 / 2 이상,
+ * `stageForSuggestion()`)가 그대로 "무엇부터 만들까" 의 답이라 이름과 판정이
+ * 같은 말을 하게 됩니다. 실제로 STEP 하나를 만들면 그 경험이 채워져 FAR 이
+ * STEP·FIT 으로 내려오므로, 세 칸은 분류가 아니라 움직이는 순서입니다(#221).
+ *
+ * "것" 을 셋 다 달고 있던 것도 함께 덜어냅니다 — 제목·설명·카드가 한 화면에서
+ * "것" 을 여남은 번 되풀이하고 있었습니다.
+ * ──────────────────────────────────────────────────────────────────────
  */
 const STAGE_TITLE: Record<Stage, string> = {
-  fit: "지금 바로 만들 수 있는 것",
-  step: "한 가지만 채우면 만들 수 있는 것",
-  far: "경험을 더 쌓아야 만들 수 있는 것",
+  fit: "지금 만들기",
+  step: "다음에 만들기",
+  far: "나중에 만들기",
 };
 
 /**
- * 설명은 세 절이 **같은 짜임**을 씁니다 — 회사 쪽 사실 하나, 내 경험 쪽 사실
- * 하나.
+ * 설명은 세 절이 **같은 짜임**을 씁니다 — 지금 착수하면 **새로 배워야 하는
+ * 경험이 몇 개인가**. 제목이 순서를 말하고, 설명이 그 순서의 근거를 댑니다.
  *
- *   이 회사가 쓰는 것 …  +  고른 경험이 얼마나 겹치나
- *
- * 처음에는 "여기서부터 시작하면 돼요" 처럼 할 일만 적었는데 너무 막연했습니다.
- * 무엇을 보고 그렇게 나눴는지가 빠져 있어서, 읽어도 왜 이 절에 들어왔는지
- * 알 수 없었습니다. 그전에는 제목을 풀어 쓰기만 해서(“필요한 경험을 모두
- * 갖췄어요”) 아는 것이 늘지 않았고요.
- *
- * `겹치다` 는 제품이 이미 쓰는 낱말입니다(`groundedSuggestionIds`). 비유를
- * 새로 들이지 않습니다.
+ * 전에는 "이 회사가 쓰는 것과 고른 경험이 모두 겹쳐요" 였습니다. 두 가지가
+ * 틀렸습니다. 하나는 `이 회사가 쓰는 것` 이 한 화면에서 두 대상을 가리킨
+ * 것입니다 — 제목 위 부제에서는 **과제 수**를, 여기서는 **과제가 요구하는
+ * 경험**을 뜻했습니다. 다른 하나는 `겹치다` 가 무엇과 무엇이 겹치는지 끝내
+ * 말하지 않는다는 것입니다. 지금은 셋 다 세는 대상이 하나입니다 — 새로 배울
+ * 경험(#221).
  */
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "이 회사가 쓰는 것과 고른 경험이 모두 겹쳐요",
-  step: "이 회사가 쓰는 것 중 한 가지만 아직 안 겹쳐요",
-  far: "이 회사가 자주 쓰는데 아직 겹치는 경험이 없어요",
+  fit: "새로 배울 경험이 없어요 — 해본 것만으로 만들어요",
+  step: "새로 배울 경험이 하나뿐이라 바로 이어서 할 수 있어요",
+  far: "한 번에 두 가지 이상 배워야 해서 순서를 뒤로 뒀어요",
 };
 
 type Item = {
@@ -95,11 +106,17 @@ type Item = {
 function SectionHead({
   stage,
   count,
+  noun,
   unit,
 }: {
   stage: Stage;
   count: number;
-  /** `fit` 은 제안을 세고, 나머지는 경험을 셉니다. 단위가 다르면 말도 다릅니다. */
+  /**
+   * 무엇을 센 수인지. `fit` 은 과제를, 나머지는 경험을 셉니다 — 단위가 다른
+   * 세 숫자가 이름 없이 같은 자리에 놓이면 서로 비교되는 것처럼 보입니다.
+   * 리뷰에서 실제로 "3개가 뭐지" 가 나왔습니다(#221).
+   */
+  noun: string;
   unit: string;
 }) {
   return (
@@ -109,9 +126,14 @@ function SectionHead({
           경우를 위해 코드는 남깁니다. */}
       <StageBadge stage={stage} label={null} />
       <span className="text-caption text-ink-muted">{STAGE_NOTE[stage]}</span>
-      <span className="ml-auto font-mono text-meta text-ink-muted tabular-nums">
-        {count}
-        {unit}
+      {/* 세는 이름은 고딕, 수는 고정폭입니다. 고정폭 한글은 자간이 벌어져
+          (`docs/design-system.md` 타이포) 두 글자만 적어도 흩어져 보입니다. */}
+      <span className="ml-auto flex items-baseline gap-1.5 text-caption text-ink-muted">
+        {noun}
+        <span className="font-mono text-meta tabular-nums">
+          {count}
+          {unit}
+        </span>
       </span>
     </div>
   );
@@ -263,7 +285,12 @@ function CapabilityGroup({
 }: {
   label: string;
   count: number;
-  /** 머리 오른쪽에 붙는 말. 칸마다 다릅니다. */
+  /**
+   * 경험 이름 옆에 붙는 말. 칸마다 다릅니다 — `step` 은 배우면서 만들면
+   * 되고, `far` 는 배워도 아직 한 걸음이 더 남습니다. 수는 여기 적지
+   * 않습니다. 오른쪽에 `과제 3개` 가 이미 있어서 한 줄에 같은 수가 두 번
+   * 놓입니다.
+   */
   lead: string;
   defaultOpen: boolean;
   children: React.ReactNode;
@@ -295,8 +322,9 @@ function CapabilityGroup({
         <span className="text-h3 font-semibold text-ink">{label}</span>
         <span className="text-body-sm text-ink-soft">{lead}</span>
         <span className="ml-auto flex items-center gap-3">
-          <span className="font-mono text-meta text-ink-muted tabular-nums">
-            {count}개
+          <span className="flex items-baseline gap-1.5 text-caption text-ink-muted">
+            과제
+            <span className="font-mono text-meta tabular-nums">{count}개</span>
           </span>
           <ChevronDownIcon
             size={14}
@@ -363,7 +391,7 @@ export function MyStages({
       <div className="flex max-w-3xl flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="만든 것을 알려주면 이 회사에서 지금 바로 만들 수 있는 것과 경험이 더 필요한 것으로 나눠 드려요."
+          description="만든 것을 알려주면 이 회사에서 만들어 볼 과제를 만들 순서대로 나눠 드려요."
         />
         <ButtonLink href={experienceHref} className="self-start">
           경험 고르러 가기
@@ -455,13 +483,13 @@ export function MyStages({
           실리므로 이 줄은 저절로 없어집니다. */}
       {picks.stale && (
         <p className="text-body-sm break-keep text-ink-soft">
-          제안이 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
+          과제가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
         </p>
       )}
 
       {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
-        <SectionHead stage="fit" count={fit.length} unit="개" />
+        <SectionHead stage="fit" count={fit.length} noun="과제" unit="개" />
         {fit.length > 0 ? (
           <div className="flex flex-col gap-3">{renderRows(fit)}</div>
         ) : (
@@ -479,13 +507,18 @@ export function MyStages({
       {/* ── 경험 한 가지만 더하면 되는 제안 ── */}
       {step.length > 0 && (
         <section className="flex flex-col gap-3.5">
-          <SectionHead stage="step" count={step.length} unit="가지" />
+          <SectionHead
+            stage="step"
+            count={step.length}
+            noun="경험"
+            unit="가지"
+          />
           <div className="flex flex-col gap-3">
             {step.map((group) => (
               <CapabilityGroup
                 key={group.itemId}
                 label={label(group.itemId)}
-                lead="이 경험만 채우면 바로 만들 수 있어요"
+                lead="이걸 배우면서 만들면 돼요"
                 count={group.suggestions.length}
                 defaultOpen
                 action={groupAction(group)}
@@ -500,13 +533,18 @@ export function MyStages({
       {/* ── 경험이 더 쌓여야 닿는 제안 ── */}
       {(far.length > 0 || orphans.length > 0) && (
         <section className="flex flex-col gap-3.5">
-          <SectionHead stage="far" count={far.length} unit="가지" />
+          <SectionHead
+            stage="far"
+            count={far.length}
+            noun="경험"
+            unit="가지"
+          />
           <div className="flex flex-col gap-3">
             {farHead.map((group) => (
               <CapabilityGroup
                 key={group.itemId}
                 label={label(group.itemId)}
-                lead={`${group.suggestions.length}개가 이 경험을 써요`}
+                lead="이걸 배우면 한 걸음씩 가까워져요"
                 count={group.suggestions.length}
                 defaultOpen={false}
                 action={groupAction(group)}
@@ -520,7 +558,7 @@ export function MyStages({
             {farTail.length > 0 && (
               <details className="group/more">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
-                  나머지 {farTail.length}가지 더 보기
+                  나머지 경험 {farTail.length}가지 더 보기
                   <ChevronDownIcon
                     size={13}
                     className="transition-transform group-open/more:rotate-180"
@@ -531,7 +569,7 @@ export function MyStages({
                     <CapabilityGroup
                       key={group.itemId}
                       label={label(group.itemId)}
-                      lead={`${group.suggestions.length}개가 이 경험을 써요`}
+                      lead="이걸 배우면 한 걸음씩 가까워져요"
                       count={group.suggestions.length}
                       defaultOpen={false}
                       action={groupAction(group)}
@@ -548,7 +586,7 @@ export function MyStages({
             {orphans.length > 0 && (
               <details className="group/rest">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
-                  어느 경험에도 묶이지 않은 것 {orphans.length}개
+                  어느 경험에도 묶이지 않은 과제 {orphans.length}개
                   <ChevronDownIcon
                     size={13}
                     className="transition-transform group-open/rest:rotate-180"
@@ -559,6 +597,21 @@ export function MyStages({
                 </div>
               </details>
             )}
+
+            {/* 세 칸을 순서로 묶는 한 줄.
+
+                이 줄이 없으면 세 칸이 죽은 분류로 읽힙니다 — "나중에 만들기"
+                가 영영 나중인 것처럼 보입니다. 실제로는 위 칸을 만들면 그
+                경험이 채워지고, `stageForSuggestion()` 이 매번 다시 세므로
+                여기 있던 과제가 위로 올라옵니다. 화면이 그 움직임을 한 마디도
+                하지 않아서 "왜 경험이 비었는지 따지느냐" 는 말이 나왔습니다
+                (#221).
+
+                맨 아래에 둡니다. 절 머리에 붙이면 설명 두 줄이 겹쳐 무엇이
+                이 칸의 뜻인지 흐려집니다. */}
+            <p className="text-body-sm break-keep text-ink-muted">
+              위를 만들면 경험이 차서, 여기 있는 과제가 위로 올라와요.
+            </p>
           </div>
         </section>
       )}

@@ -56,7 +56,8 @@ export default async function MatchResultPage({ params }: Props) {
               경험과 맞는 회사
             </h1>
             <p className="text-body text-ink-soft">
-              순위 없이 세 갈래로 나눠 보여드려요.
+              회사마다 만들어 볼 과제가 있어요 — 지금 손댈 수 있는지로 세
+              갈래로 나눴어요.
             </p>
           </div>
 
