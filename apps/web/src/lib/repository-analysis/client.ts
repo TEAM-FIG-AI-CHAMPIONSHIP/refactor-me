@@ -20,14 +20,48 @@ import type { AnalysisUsage, RepositoryAnalysisFailure } from "./types";
  */
 export const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
 
-/** §11.4 가정: 출력 800~1,500 토큰. 넘칠 때를 대비해 조금 위로 잡습니다. */
-const MAX_OUTPUT_TOKENS = 2_000;
+/**
+ * §11.4 는 출력 800~1,500 토큰을 가정했는데 실측이 그보다 큽니다. 표본 셋을
+ * 재 보니 후보 7개짜리가 2,745 토큰이었고, 2,000 에서는 셋 중 둘이 상한에
+ * 걸려 `invalid_llm_response` 로 끝났습니다 — 입력을 다 태우고 출력도 상한까지
+ * 쓴 뒤 통째로 버리는, 가장 비싼 실패입니다.
+ *
+ * 상한일 뿐 청구는 실제로 쓴 만큼이라 올려도 평소 비용은 그대로입니다. 다만
+ * 무한정 올리지는 않습니다 — **출력이 길어지면 사람이 기다리는 시간도 같이
+ * 늘기 때문입니다.** 7회차 실측에서 출력 871 토큰이 10초, 2,626 토큰이 21초였고
+ * (GitHub 수집 포함) §18 이 화면에 건 목표는 20~30초입니다. 8,000 토큰을
+ * 다 쓰는 답이면 그 목표를 명백히 넘깁니다.
+ *
+ * 막는 것은 아래 60초가 아닙니다. 그 값은 우리가 정했고 올릴 수도 있습니다 —
+ * 이 상한을 다시 볼 때 같이 정해야 하는 것은 타임아웃이 아니라 **사람이
+ * 기다려 줄 시간**입니다.
+ *
+ * 분량을 실제로 누르는 일은 프롬프트(후보 8개·근거 1~2개)가 맡고, 이 값은
+ * 그 위의 여유폭입니다.
+ */
+const MAX_OUTPUT_TOKENS = 4_000;
 
 /**
  * §18 은 화면 기준 20~30초를 목표로 둡니다. 그 안에는 GitHub 수집도 들어가
  * 있어서, 모델 호출에는 그보다 짧은 상한을 줍니다.
  */
 const REQUEST_TIMEOUT_MS = 60_000;
+
+/**
+ * 계량(`count_tokens`) 전용 상한. 생성이 없는 호출이라 같은 60초를 쓸 이유가
+ * 없습니다.
+ *
+ * 이쪽은 재시도를 살려 두는데(`countInputTokens` 주석), **SDK 는 타임아웃을
+ * 시도마다 새로 겁니다**(0.126.0 `client.js:806` 의 `buildRequest`). 60초를
+ * 그대로 두면 최악이 60×3 + 백오프 ≈ 192초이고, 뒤이을 유료 호출까지 더하면
+ * 사람이 4분을 기다립니다 — §18 이 건 20~30초와 비교가 안 됩니다.
+ *
+ * 10초는 실측 위에서 고른 값입니다. 7회차에서 **GitHub 수집까지 합쳐** 2.1 ·
+ * 2.1 · 3.8초였고, 계량만 떼면 그보다 훨씬 짧습니다. 3~5배 여유라 정상 호출이
+ * 여기 걸릴 일은 없습니다. 더 짧게 잡지는 않습니다 — 세기가 실패하면 부르는
+ * 쪽이 `MAX_INPUT_TOKENS` 검사를 건너뛴 채 유료 호출로 넘어가기 때문입니다.
+ */
+const COUNT_TIMEOUT_MS = 10_000;
 
 /**
  * 한 번의 분석이 태울 수 있는 입력 토큰 상한.
@@ -86,7 +120,11 @@ export function buildRequest(input: AnalysisCallInput): {
  */
 export type TokenCount =
   | { ok: true; tokens: number }
-  | { ok: false; reason: "no_key" | "billing" | "unavailable"; detail?: string };
+  | {
+      ok: false;
+      reason: "no_key" | "billing" | "unavailable";
+      detail?: string;
+    };
 
 /**
  * 토큰을 세되 과금하지 않습니다.
@@ -102,7 +140,12 @@ export async function countInputTokens(
   if (!key) return { ok: false, reason: "no_key" };
 
   const { system, message } = buildRequest(input);
-  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
+  /* 여기는 재시도를 끄지 않습니다. `count_tokens` 는 무료라 껐을 때 아끼는
+     돈이 0원인 반면, 잃는 것은 있습니다 — 세기가 한 번 삐끗하면
+     (`reason: "unavailable"`) 부르는 쪽이 `MAX_INPUT_TOKENS` 검사를 건너뛴
+     채 유료 호출로 넘어갑니다. 무료 호출의 재시도가 그 상한을 떠받치고
+     있습니다. */
+  const client = new Anthropic({ apiKey: key, timeout: COUNT_TIMEOUT_MS });
 
   try {
     const counted = await client.messages.countTokens({
@@ -153,7 +196,9 @@ export function parseCandidatePayload(
 
   try {
     const parsed: unknown = JSON.parse(trimmed.slice(start, end + 1));
-    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)
+    return typeof parsed === "object" &&
+      parsed !== null &&
+      !Array.isArray(parsed)
       ? (parsed as Record<string, unknown>)
       : null;
   } catch {
@@ -175,7 +220,22 @@ export async function callAnalysis(
   if (!key) return { ok: false, reason: "llm_unavailable" };
 
   const { system, message } = buildRequest(input);
-  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
+  const client = new Anthropic({
+    apiKey: key,
+    timeout: REQUEST_TIMEOUT_MS,
+    /* SDK 기본값은 2회 재시도이고 **타임아웃도 재시도 대상**입니다. 그대로
+       두면 60초짜리 생성을 최대 세 번 태웁니다 — 요청을 끊어도 저쪽은 생성을
+       마치고 청구하므로 그 세 번이 전부 돈입니다. 게다가 이 경로는 예외로
+       던져지는 자리라 `usage` 를 실을 수 없어, 가장 비싼 실패가 장부에 0원으로
+       남습니다.
+
+       429·529 는 요청이 거절된 것이라 생성도 청구도 없어서 재시도가 공짜인데,
+       그것까지 같이 꺼집니다. **알고 끕니다** — 백오프를 기다리면 §18 의
+       20~30초를 어차피 넘겨서, 기다리게 하느니 실패를 돌려주고 사람이 다시
+       누르게 하는 편이 낫습니다. 무료인 `countInputTokens` 는 이 판단이
+       반대라 거기서는 기본값을 씁니다. */
+    maxRetries: 0,
+  });
   const chosenModel = model();
 
   /* 보내기 전에 셉니다. 넘치면 부르지 않습니다 — 상한을 넘겼다는 것을
@@ -195,9 +255,19 @@ export async function callAnalysis(
     response = await client.messages.create({
       model: chosenModel,
       max_tokens: MAX_OUTPUT_TOKENS,
-      /* 고정 접두어에 캐시를 겁니다. 같은 직무면 저장소가 바뀌어도 이
-         블록은 한 글자도 안 바뀌어서, 두 번째 저장소부터는 다시 안
-         보냅니다. 근거 묶음은 매번 달라 캐시를 걸지 않습니다. */
+      /* 고정 접두어에 캐시를 걸어 둡니다 — 같은 직무면 저장소가 바뀌어도 이
+         블록은 한 글자도 안 바뀝니다. 근거 묶음은 매번 달라 걸지 않습니다.
+
+         **다만 지금 모델에서는 실제로 안 걸립니다.** 실호출 응답의
+         `cache_creation_input_tokens` 와 `cache_read_input_tokens` 가 둘 다
+         0 이었습니다. 최소 캐시 프리픽스가 모델마다 있고 haiku-4-5 는 그
+         값이 커서, 시스템 블록(직무별 4,078~4,847자, 대략 2,600~3,600토큰)이
+         미달이면 에러 없이 조용히 넘어갑니다.
+
+         지우지 않고 둡니다. 아끼는 몫이 입력의 5% 안쪽이라 서두를 일이
+         아니고, §11.4 의 모델 선택(Haiku↔Sonnet)을 다시 할 때 이 선언이
+         그대로 살아나는 자리이기 때문입니다. 대신 **동작한다고 적어 두지는
+         않습니다** — 다음 사람이 그 줄을 믿고 비용을 계산하면 틀립니다. */
       system: [
         { type: "text", text: system, cache_control: { type: "ephemeral" } },
       ],
@@ -208,7 +278,15 @@ export async function callAnalysis(
       /* 408·504 는 시간이 모자란 것이고 429·5xx 는 저쪽 사정입니다.
          화면이 "다시 해 보세요" 와 "지금은 안 됩니다" 를 갈라 말해야
          해서 이유를 나눕니다. */
-      if (error.status === 408 || error.status === 504) {
+      /* 클라이언트 타임아웃은 `APIConnectionTimeoutError` 로 오고 **status 가
+         `undefined`** 입니다(SDK 0.126.0 에서 확인). status 만 보면 아래
+         `llm_unavailable` 로 떨어져서, 1분을 기다린 사람이 "다시 시도해
+         주세요" 가 아니라 "지금은 할 수 없어요" 를 봅니다. */
+      if (
+        error instanceof Anthropic.APIConnectionTimeoutError ||
+        error.status === 408 ||
+        error.status === 504
+      ) {
         return { ok: false, reason: "analysis_timeout" };
       }
       return { ok: false, reason: "llm_unavailable" };
