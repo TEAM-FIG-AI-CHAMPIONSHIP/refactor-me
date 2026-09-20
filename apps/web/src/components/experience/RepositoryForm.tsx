@@ -208,9 +208,19 @@ export function RepositoryForm({
               const fallbackKeywords = trimmed
                 ? flow?.repositoryKeywords[trimmed]
                 : undefined;
-              const savedAnalysis = trimmed
-                ? flow?.analyses[trimmed]
-                : undefined;
+              const saved = trimmed ? flow?.analyses[trimmed] : undefined;
+              /* 카탈로그가 바뀐 뒤의 옛 판정은 다음 화면이 버립니다
+                 (`candidatesForCatalog`). 여기서 버전을 안 보면 "경험 후보
+                 8개를 찾았어요" 라고 해 놓고 확인 화면이 비어 있습니다 —
+                 세는 곳과 버리는 곳이 어긋납니다.
+
+                 버리면 그 저장소는 "아직 안 살펴본" 상태로 보이고 `저장소
+                 분석하기` 가 그대로 살아 있어서, 사용자가 다시 누를 수
+                 있습니다. */
+              const savedAnalysis =
+                saved?.versions?.catalogVersion === catalogVersion
+                  ? saved
+                  : undefined;
               /* 이 세션에서 아직 안 눌렀어도 뒤로 갔다 온 것일 수 있습니다.
                  그때는 세션에 남은 분석을 씁니다(§13.1). 분석 없이 키워드만
                  남은 옛 세션이면 키워드만 보여 줍니다. */

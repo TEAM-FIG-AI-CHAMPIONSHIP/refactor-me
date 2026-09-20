@@ -21,45 +21,85 @@ import { getExperienceCatalog } from "@/lib/data";
  * 셋 다 "버전이 다르면 버린다" 로 지켜지는데, **버전을 올리는 일만 사람 손에**
  * 달려 있었습니다. 그 한 칸을 여기서 메웁니다.
  * ─────────────────────────────────────────────────────────────────────────
- *
- * 지문은 **id 와 라벨**로 만듭니다. 설명(`description`)은 넣지 않습니다 —
- * 문장을 다듬는 일은 자주 있고 그때마다 버전을 올리면 사용자의 입력이 이유
- * 없이 버려집니다. 화면에 뜻으로 보이는 것은 라벨이고, 판정이 붙는 것은
- * id 입니다.
  */
-const FINGERPRINT = {
-  version: 4,
-  /** id·라벨을 정렬해 이어 붙인 것의 sha256. 아래 실패 문구가 갱신법입니다. */
-  hash: "2608a123778d468638066152f58d48632690a29e3c9d61885708a55b9ef0d0c5",
-} as const;
 
+/**
+ * 지문이 보는 것 — **프롬프트에 실리는 카탈로그 값 전부**입니다.
+ *
+ * 처음에는 id 와 라벨만 봤습니다. 리뷰(#197)에서 그것으로는 모자란다는 것이
+ * 드러났습니다 — `renderExperienceCatalogForPrompt()` 는 설명과 그룹 제목까지
+ * 실어 보내고, `appliesTo` 는 **어느 그룹이 실리는지 자체**를 정합니다. 셋 중
+ * 무엇이 바뀌어도 모델이 본 목록이 달라지는데 지문은 안 움직였습니다.
+ *
+ * 설명을 빼 둔 원래 이유("화면 문장이라 자주 다듬는다")는 이 코드베이스에서
+ * 성립하지 않습니다. 설명은 화면에만 있는 것이 아니라 **판정의 근거로
+ * 들어갑니다.** 설명 한 문장을 다른 뜻으로 고치면 그것을 읽고 쓰인
+ * `statement` 와 `confirmationQuestion` 이 낡습니다.
+ *
+ * 대가가 있습니다 — **설명만 다듬어도 버전이 올라 사용자가 저장해 둔 경험
+ * 입력이 버려집니다.** `version` 하나가 "입력을 버릴 기준" 과 "판정을 버릴
+ * 기준" 을 겸하고 있어서 생기는 일이고, 둘을 가르려면 값을 하나 더 두어야
+ * 합니다(#196). 지금은 **판정 쪽에 맞춰 넓게 잡습니다** — 낡은 판정을 남기는
+ * 쪽이 입력을 다시 받는 쪽보다 나쁩니다.
+ */
 function fingerprint(): string {
   const catalog = getExperienceCatalog();
   const lines = catalog.groups
-    .flatMap((group) => group.items.map((item) => `${item.id}\t${item.label}`))
+    .flatMap((group) =>
+      group.items.map((item) =>
+        [
+          group.appliesTo?.join(",") ?? "*",
+          group.title,
+          item.id,
+          item.label,
+          item.description ?? "",
+        ].join("\t"),
+      ),
+    )
     .sort();
   return createHash("sha256").update(lines.join("\n")).digest("hex");
 }
 
+/**
+ * 버전마다 그때의 지문. **행을 추가하는 것이 갱신이고, 고치는 것은 아닙니다.**
+ *
+ * 전에는 지문 하나만 두고 "버전과 함께 보니까 그냥은 못 지나간다" 고 적었는데,
+ * 리뷰에서 그게 사실이 아니라는 것이 드러났습니다 — 라벨을 바꾸고 실패 메시지의
+ * 새 해시를 붙여 넣으면 버전이 4 인 채로 통과합니다. 한 `expect` 에 묶든 둘로
+ * 쪼개든 사람이 할 수 있는 일에는 차이가 없습니다.
+ *
+ * 표로 두면 버전을 안 올리고 지나가려면 **기존 행을 덮어써야** 하고, 그것은
+ * diff 에 `- 4: "eadb…"` / `+ 4: "…"` 로 드러나 리뷰가 잡습니다. 정상 갱신
+ * (행 추가)과 우회(행 수정)가 눈으로 구분됩니다.
+ */
+const HASHES: Record<number, string> = {
+  4: "eadbc44046c3bd50bd982f91742eec1726d0fb2855b4dc46c43999506dc1e522",
+};
+
 describe("경험 카탈로그 버전", () => {
   it("내용이 바뀌면 version 도 올라 있다", () => {
-    const catalog = getExperienceCatalog();
+    const { version } = getExperienceCatalog();
 
-    /* 둘을 한 자에서 봅니다. 따로 두면 "지문만 갱신하고 버전은 안 올리는"
-       손쉬운 통과가 생깁니다. */
-    expect({ version: catalog.version, hash: fingerprint() }).toEqual({
-      version: FINGERPRINT.version,
-      hash: FINGERPRINT.hash,
+    expect({ version, hash: fingerprint() }).toEqual({
+      version,
+      hash: HASHES[version],
     });
+  });
+
+  it("버전마다 지문이 다르다", () => {
+    // 같은 해시가 두 버전에 적혀 있으면 둘 중 하나는 잘못 옮겨 적은 것입니다.
+    const hashes = Object.values(HASHES);
+    expect(new Set(hashes).size).toBe(hashes.length);
   });
 });
 
 /*
- * 이 자가 깨졌다면 — data/experience.json 의 id 나 라벨을 바꾼 것입니다.
+ * 이 자가 깨졌다면 — data/experience.json 에서 프롬프트에 실리는 값을 바꾼
+ * 것입니다(id · label · description · 그룹 제목 · appliesTo).
  *
  *   1. data/experience.json 의 `version` 을 1 올립니다.
- *   2. 위 FINGERPRINT 의 version 과 hash 를 새 값으로 바꿉니다.
- *      (실패 메시지의 received 쪽에 둘 다 찍혀 있습니다)
+ *   2. 위 HASHES 에 **새 행을 추가**합니다. 기존 행은 건드리지 않습니다.
+ *      (실패 메시지의 received 쪽에 새 해시가 찍혀 있습니다)
  *
  * 버전을 올리면 사용자가 저장해 둔 경험 입력이 버려집니다. 그것이 맞습니다 —
  * 뜻이 바뀐 항목을 옛 선택으로 들고 있는 것보다 낫습니다.
