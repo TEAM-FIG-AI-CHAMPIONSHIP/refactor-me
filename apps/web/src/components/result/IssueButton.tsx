@@ -54,15 +54,21 @@ export function IssueButton({
 
   if (!open) {
     return (
-      /* 강조색과 굵기로 냅니다. 밑줄은 빼 두었습니다 — 이 화면의 다른 링크는
-         아무도 밑줄을 달고 있지 않아서 여기만 달면 통일성이 깨집니다.
+      /* 글자는 `ink` 입니다. GitHub 공식 마크는 흑백(라이트에선 검정,
+         다크에선 흰색)이라 옆에 강조색 글자를 세우면 마크와 글자가 따로
+         놉니다. 같은 먹색으로 맞춥니다 — 덤으로 라이트에서 17.61:1 이라
+         주변 본문(7.78:1)보다 진해집니다.
 
-         `items-center` 입니다. 이 줄은 위 체크 항목처럼 여러 줄로 흐르지
-         않고 한 줄이라, 글줄 중앙에 맞추는 `mt` 를 쓰면 아이콘만 내려앉습니다. */
+         누를 수 있다는 약속은 hover 가 맡습니다. `Button` 의 `secondary` 가
+         `text-ink hover:text-accent` 로 하는 것과 같은 방식입니다. 밑줄은
+         쓰지 않습니다 — 이 화면의 다른 링크에 아무도 없습니다.
+
+         `items-center` 입니다. 한 줄짜리라 글줄 중앙에 맞추는 `mt` 를 쓰면
+         아이콘만 내려앉습니다. */
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex cursor-pointer items-center gap-2 text-body-sm font-medium text-accent transition-colors hover:text-accent-ink"
+        className="inline-flex cursor-pointer items-center gap-2 text-body-sm font-medium text-ink transition-colors hover:text-accent"
       >
         <GithubMark size={16} />
         GitHub 이슈로 만들기

@@ -173,8 +173,8 @@ export type Source = { companyName: string; jobName: string; url?: string };
  * 들뜬 것처럼 보였습니다. `mt-auto` 로 바닥에 붙여 두면 같은 줄의 카드들이
  * 같은 높이에서 같은 줄을 보여 줍니다.
  *
- * 버튼은 오른쪽입니다 — `StepNav` 가 기본으로 `justify-end` 를 쓰는 것과
- * 같은 자리입니다.
+ * 줄은 왼쪽에서 시작합니다. 카드 안의 다른 줄(제목·해볼 것·근거)이 모두
+ * 왼쪽에서 시작하는데 이것만 오른쪽에 붙으면 혼자 떨어져 보입니다.
  */
 function CardFooter({
   issue,
@@ -185,7 +185,7 @@ function CardFooter({
 }) {
   return (
     <div className="mt-auto flex flex-col gap-3">
-      <div className="flex justify-end">{issue}</div>
+      {issue}
       {evidence}
     </div>
   );
