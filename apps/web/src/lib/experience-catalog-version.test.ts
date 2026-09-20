@@ -41,6 +41,20 @@ import { getExperienceCatalog } from "@/lib/data";
  * 기준" 을 겸하고 있어서 생기는 일이고, 둘을 가르려면 값을 하나 더 두어야
  * 합니다(#196). 지금은 **판정 쪽에 맞춰 넓게 잡습니다** — 낡은 판정을 남기는
  * 쪽이 입력을 다시 받는 쪽보다 나쁩니다.
+ *
+ * ── `githubAnalysis` 가 여섯 번째입니다(#198) ─────────────────────────────
+ * `#198` 이 이 플래그로 항목을 거르기 시작하면서, 이 값 하나가 **모델이 보는
+ * 목록과 서버가 받아 주는 id 집합을 같이** 정하게 됐습니다.
+ *
+ * 그런데 이것은 **데이터**입니다. `data/experience.json` 에서 플래그 하나를
+ * 뒤집으면 코드는 한 줄도 안 바뀌니 `PROMPT_VERSION` 이 오를 이유가 없고,
+ * 지문에 없으면 `catalogVersion` 도 안 오릅니다 — **경계 사이로 빠집니다.**
+ * "코드 변경은 `PROMPT_VERSION` 이, 데이터 변경은 이 지문이 맡는다" 는 경계를
+ * 세워 둔 이상, 이 필드는 여기 있어야 합니다.
+ *
+ * `false` 만 구분하면 됩니다(`-` / `+`). 판정 술어가 `!== false` 라, `true` 와
+ * 플래그 없음은 같은 뜻입니다 — 지문도 같게 봐야 없는 차이를 만들지 않습니다.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 function fingerprint(): string {
   const catalog = getExperienceCatalog();
@@ -53,6 +67,7 @@ function fingerprint(): string {
           item.id,
           item.label,
           item.description ?? "",
+          item.githubAnalysis === false ? "-" : "+",
         ].join("\t"),
       ),
     )
@@ -73,7 +88,12 @@ function fingerprint(): string {
  * (행 추가)과 우회(행 수정)가 눈으로 구분됩니다.
  */
 const HASHES: Record<number, string> = {
-  4: "eadbc44046c3bd50bd982f91742eec1726d0fb2855b4dc46c43999506dc1e522",
+  /* 이 행은 한 번 다시 계산됐습니다 — `githubAnalysis` 를 지문에 더하면서
+     `eadbc440…` 에서 바뀌었습니다(#198). 카탈로그 내용은 한 글자도 안
+     바뀌었고, **재는 자가 넓어진 것**입니다. 위 주석이 말하는 우회와 모양이
+     같으니 지문 함수의 diff 와 같이 보세요 — 아래 꼬리 주석에 그 예외를
+     적어 뒀습니다. */
+  4: "f24e233dcad74604d77c951421daa4cbe9e02f3bb2e632f32c8c361e97c4d7a8",
 };
 
 describe("경험 카탈로그 버전", () => {
@@ -108,7 +128,7 @@ describe("경험 카탈로그 버전", () => {
 
 /*
  * 이 자가 깨졌다면 — data/experience.json 에서 프롬프트에 실리는 값을 바꾼
- * 것입니다(id · label · description · 그룹 제목 · appliesTo).
+ * 것입니다(id · label · description · 그룹 제목 · appliesTo · githubAnalysis).
  *
  *   1. data/experience.json 의 `version` 을 1 올립니다.
  *   2. 위 HASHES 에 **새 행을 추가**합니다. 기존 행은 건드리지 않습니다.
