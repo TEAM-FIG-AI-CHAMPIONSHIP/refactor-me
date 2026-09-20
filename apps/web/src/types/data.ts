@@ -197,6 +197,15 @@ export type ExperienceItem = {
   id: string;
   label: string;
   description?: string;
+  /**
+   * 저장소만 보고 판정할 수 있는 항목인가(`data/experience.json`).
+   *
+   * `false` 면 코드에 드러나지 않는 것입니다 — 성능 병목 개선, 장애 원인
+   * 분석처럼 **한 일**이지 **남은 것**이 아닌 항목입니다. 사람은 직접 고를 수
+   * 있지만 모델에게는 물어보지 않습니다. 빠져 있으면 판정할 수 있는 것으로
+   * 봅니다(카탈로그가 대부분 그렇습니다).
+   */
+  githubAnalysis?: boolean;
 };
 
 /** 사용자가 고른 값. 브라우저에만 저장하고 서버에 보관하지 않습니다. */
