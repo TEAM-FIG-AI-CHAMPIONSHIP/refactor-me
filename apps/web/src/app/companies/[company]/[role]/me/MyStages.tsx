@@ -264,8 +264,19 @@ function CapabilityGroup({
         className: "group flex flex-col overflow-hidden",
       })}
     >
-      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-sunken px-5 py-3.5 sm:px-6">
-        <span className="text-h3 font-semibold text-ink">{label}</span>
+      {/* 카드 전체가 아니라 이 줄만 눌립니다. 그래서 카드는 `static` 이고
+          (`cardStyle` 위), 누를 수 있다는 표시는 **눌리는 영역 안에서만**
+          냅니다 — `docs/design-system.md` 가 `CandidateConfirm` 에 정해 둔
+          방식이고, `CheckMark` 가 `group-hover:border-accent` 로 같은 일을
+          합니다. 카드에 `action` 을 주면 아래 카드 본문처럼 안 눌리는
+          자리에서도 "누르면 열린다" 고 말하게 됩니다.
+
+          `group/head` 로 이름을 붙입니다. 이 안에 `group` 을 쓰는 것이 또
+          있어서(카드 안 `해볼 것` 펼치기) 이름 없이 두면 서로 걸립니다. */}
+      <summary className="group/head flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-sunken px-5 py-3.5 transition-colors group-open:border-b group-open:border-line sm:px-6">
+        <span className="text-h3 font-semibold text-ink transition-colors group-hover/head:text-accent">
+          {label}
+        </span>
         <span className="text-body-sm text-ink-soft">{lead}</span>
         <span className="ml-auto flex items-center gap-3">
           <span className="font-mono text-meta text-ink-muted tabular-nums">
@@ -273,7 +284,7 @@ function CapabilityGroup({
           </span>
           <ChevronDownIcon
             size={14}
-            className="text-ink-muted transition-transform group-open:rotate-180"
+            className="text-ink-muted transition-[transform,color] group-open:rotate-180 group-hover/head:text-accent"
           />
         </span>
       </summary>
