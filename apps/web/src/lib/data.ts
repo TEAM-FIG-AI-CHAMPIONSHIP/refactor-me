@@ -126,7 +126,7 @@ export function getAnalysis(company: string, job: string): Analysis | null {
   const path = join(sourceDir(), company, `${job}.json`);
   if (existsSync(path)) return readJson<Analysis>(path);
 
-  const entry = getCompanyIndex().companies.find((c) => c.slug === company);
+  const entry = getCompany(company);
   const jobEntry = entry?.jobs?.find((j) => j.slug === job);
   if (!entry || !jobEntry) return null;
   return emptyAnalysis(entry, jobEntry);

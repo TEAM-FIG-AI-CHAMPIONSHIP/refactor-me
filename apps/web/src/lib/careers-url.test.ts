@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { CompanyIndex } from "@/types/data";
@@ -64,12 +64,27 @@ const indexes = {
  */
 const WITHOUT_CAREERS_URL = ["nextree", "afinit", "baemin"];
 
-/** 크롤러 소스 전체를 한 덩어리 문자열로. 주소를 거기서 찾기 위한 것입니다. */
+/**
+ * 크롤러 소스 전체를 한 덩어리 문자열로. 주소를 거기서 찾기 위한 것입니다.
+ *
+ * `pipeline/experiments/` 아래라 언젠가 정리될 수 있습니다. 그때 이 함수가
+ * ENOENT 로 죽으면서 "왜 웹 테스트가 깨졌지" 로 읽히지 않게, 무엇이 없어서
+ * 못 세는지 말하고 죽습니다.
+ */
 function crawlerSource(): string {
   const root = new URL(
     "pipeline/experiments/job_postings_crawler",
     REPO_ROOT,
   ).pathname;
+
+  if (!existsSync(root)) {
+    throw new Error(
+      `공고 크롤러 소스가 없습니다: ${root}\n` +
+        "careersUrl 의 출처가 거기라 이 테스트가 대조할 곳이 사라졌습니다. " +
+        "크롤러를 옮겼다면 위 경로를, 없앴다면 이 테스트와 파일 맨 위의 " +
+        "출처 표를 어떻게 할지 함께 정해 주세요.",
+    );
+  }
 
   const read = (dir: string): string =>
     readdirSync(dir)
@@ -111,14 +126,32 @@ describe("회사 채용 목록 주소", () => {
        *
        * 크롤러를 고쳐서 이게 깨지면 회사가 채용 사이트를 옮겼다는 뜻일 수
        * 있으니, 테스트를 고치기 전에 인덱스 쪽을 먼저 보세요.
+       *
+       * **이건 출처를 지키지 목적지를 지키지 않습니다.** 크롤러가 연 주소라고
+       * 해서 사람이 거기서 공고 목록을 보는 것은 아닙니다 — 그리팅은 SSR
+       * 페이로드가 잡히는 아무 경로나 저장하고, 나인하이어는 `companyId` 를
+       * 긁으려고 연 회사 홈을 저장합니다. 그 판단은 사람이 열어 봐야 하고,
+       * 여기서는 못 합니다.
        */
       it("주소는 크롤러 소스에 그대로 있다 — 지어낸 값이 아니다", () => {
         const source = crawlerSource();
+
+        /* 따옴표 경계까지 맞춥니다. 그냥 `includes` 면 긴 주소의 앞부분만
+           맞아도 통과합니다 — 라인플러스가 실제로 그런 경우였습니다
+           (`…/ko/jobs` ⊂ 소스의 `…/ko/jobs/{strapiId}`). 그건 의도한
+           파생이라 `DERIVED_FROM_DETAIL_PATH` 로 따로 빼 둡니다. */
+        const DERIVED_FROM_DETAIL_PATH = ["line-plus"];
+
         const invented = index.companies
-          .filter(
-            (company) =>
-              company.careersUrl && !source.includes(company.careersUrl),
-          )
+          .filter((company) => {
+            const url = company.careersUrl;
+            if (!url) return false;
+            if (DERIVED_FROM_DETAIL_PATH.includes(company.slug))
+              return !source.includes(url);
+            return !(
+              source.includes(`"${url}"`) || source.includes(`'${url}'`)
+            );
+          })
           .map((company) => `${company.slug}: ${company.careersUrl}`);
 
         expect(invented).toEqual([]);
