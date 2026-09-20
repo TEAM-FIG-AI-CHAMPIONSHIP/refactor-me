@@ -30,7 +30,7 @@ export default async function MatchRepositoryPage({ params }: Props) {
             </h1>
             <p className="text-body text-ink-soft">
               공개 저장소에서 기술 키워드를 찾아 보여드려요. 참고용이라 다음
-              단계에서 직접 고른 것이 우선해요.
+              단계에서 직접 고른 것이 우선해요
             </p>
           </div>
 
