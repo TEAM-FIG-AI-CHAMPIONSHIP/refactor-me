@@ -146,7 +146,7 @@ def build_domains(
         seen_domain_ids.add(domain_id)
 
         # 3) 같은 article_id 중복 제거 (순서 유지)
-        deduped = _deduplicate_evidence(role_evidence)
+        deduped = deduplicate_evidence(role_evidence)
 
         # 4) 출처별 건수 집계 — blog는 항상 포함 (EvidenceCounts.blog는 required)
         counts: dict[str, int] = {"blog": 0}
@@ -197,8 +197,17 @@ def _unique_id(base: str, seen: set[str]) -> str:
     return f"{base}-{suffix}"
 
 
-def _deduplicate_evidence(evidence: list[dict]) -> list[dict]:
-    """article_id 기준 중복 제거 (첫 번째 등장 순서 유지)."""
+def deduplicate_evidence(evidence: list[dict]) -> list[dict]:
+    """``article_id`` 기준 중복 제거 (첫 번째 등장 순서 유지).
+
+    ``article_id`` 가 없는 항목도 같이 버립니다 — 근거 id 를 만들 수 없어
+    화면이 가리킬 자리가 없습니다.
+
+    도메인(``build_domains``)과 제안(``analysis_converter``)이 **같은 규칙**을
+    써야 해서 모듈 밖으로 엽니다. 전에는 도메인만 이 함수를 쓰고 제안은 모델이
+    준 배열을 그대로 실어서, 같은 글을 두 번 인용한 제안 107개가 근거를 두 줄로
+    그렸습니다(#188).
+    """
     seen: set[str] = set()
     result: list[dict] = []
     for ev in evidence:
@@ -208,3 +217,49 @@ def _deduplicate_evidence(evidence: list[dict]) -> list[dict]:
         seen.add(aid)
         result.append(ev)
     return result
+
+
+def deduplicate_ids(ids: list[str]) -> list[str]:
+    """id 목록에서 중복을 뺍니다 (첫 번째 등장 순서 유지).
+
+    ``deduplicate_evidence`` 는 ``article_id`` 를 든 dict 를 접지만, 이미
+    게시된 Analysis 에는 ``ev-`` 접두사가 붙은 **문자열만** 남아 있습니다.
+    같은 순서 규칙을 문자열에 쓰는 자리입니다.
+    """
+    seen: set[str] = set()
+    result: list[str] = []
+    for value in ids:
+        if value in seen:
+            continue
+        seen.add(value)
+        result.append(value)
+    return result
+
+
+def dedupe_published_evidence_ids(analysis: dict) -> int:
+    """이미 게시된 Analysis 의 ``evidenceIds`` 중복만 제자리에서 뺍니다.
+
+    ``analysis_converter`` 를 고쳐도 **이미 게시된 파일은 안 바뀝니다**. 다시
+    생성하면 제안 문장까지 달라지므로, 게시본은 이 함수로 중복만 접습니다 —
+    순서를 지키며 항목을 빼기만 하는 결정적 변환이라 여러 번 돌려도 같습니다.
+
+    ``domains`` 와 ``suggestions`` 를 모두 봅니다. 지금 중복이 있는 것은 제안
+    쪽뿐이지만(#188), 한쪽만 보면 나중에 다른 쪽이 생겼을 때 조용히 지나갑니다.
+
+    Returns:
+        중복을 뺀 목록의 수 (도메인 + 제안).
+    """
+    changed = 0
+    buckets: list[dict] = list(analysis.get("domains") or [])
+    for kind in ("new", "deepen"):
+        buckets.extend((analysis.get("suggestions") or {}).get(kind) or [])
+
+    for bucket in buckets:
+        ids = bucket.get("evidenceIds")
+        if not isinstance(ids, list):
+            continue
+        deduped = deduplicate_ids([i for i in ids if isinstance(i, str)])
+        if deduped != ids:
+            bucket["evidenceIds"] = deduped
+            changed += 1
+    return changed

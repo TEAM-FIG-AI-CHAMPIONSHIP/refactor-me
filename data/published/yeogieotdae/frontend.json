@@ -69,7 +69,6 @@
         ],
         "evidenceIds": [
           "ev-45d98d0321dda514",
-          "ev-45d98d0321dda514",
           "ev-a46829b60ed30762"
         ]
       },
@@ -92,7 +91,6 @@
           "write-tests"
         ],
         "evidenceIds": [
-          "ev-aed1c00bbaa9251f",
           "ev-aed1c00bbaa9251f"
         ]
       },
@@ -116,7 +114,6 @@
           "api-client-layer"
         ],
         "evidenceIds": [
-          "ev-aad6a2edf12f05cf",
           "ev-aad6a2edf12f05cf"
         ]
       },
@@ -140,7 +137,6 @@
           "api-client-layer"
         ],
         "evidenceIds": [
-          "ev-9964d4ee82f2c620",
           "ev-9964d4ee82f2c620"
         ]
       },
@@ -164,8 +160,6 @@
           "error-contract"
         ],
         "evidenceIds": [
-          "ev-9cf2d7b3e8691009",
-          "ev-9cf2d7b3e8691009",
           "ev-9cf2d7b3e8691009"
         ]
       }
@@ -190,7 +184,6 @@
           "component-split"
         ],
         "evidenceIds": [
-          "ev-dde8182f2744e398",
           "ev-dde8182f2744e398"
         ]
       },
@@ -213,7 +206,6 @@
           "navigation-rule"
         ],
         "evidenceIds": [
-          "ev-589747c561c08e4b",
           "ev-589747c561c08e4b"
         ]
       },
@@ -236,7 +228,6 @@
           "render-performance"
         ],
         "evidenceIds": [
-          "ev-93781aaa0596834b",
           "ev-93781aaa0596834b"
         ]
       },
@@ -259,7 +250,6 @@
           "server-state-sync"
         ],
         "evidenceIds": [
-          "ev-e0e47edffee87ff3",
           "ev-e0e47edffee87ff3"
         ]
       },
@@ -281,7 +271,6 @@
           "layer-boundary"
         ],
         "evidenceIds": [
-          "ev-553eb6fe059a3b2a",
           "ev-553eb6fe059a3b2a"
         ]
       },
@@ -304,7 +293,6 @@
           "devex-tooling"
         ],
         "evidenceIds": [
-          "ev-de62b204860515b9",
           "ev-de62b204860515b9"
         ]
       }

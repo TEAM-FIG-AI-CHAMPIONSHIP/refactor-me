@@ -461,3 +461,41 @@ def test_multiple_errors_reported_together() -> None:
     message = str(excinfo.value)
     assert "references unknown domain: dom-nope" in message
     assert "has no evidence" in message
+
+
+# ── evidenceIds 중복 (#188) ────────────────────────────────────────────────
+
+
+def test_suggestion_duplicate_evidence_rejected() -> None:
+    """⊆ 와 길이만 보면 통과하던 자리 — 게시본 107건이 여기로 샜다."""
+    analysis = _valid_analysis()
+    only = analysis["suggestions"]["new"][0]["evidenceIds"][0]
+    analysis["suggestions"]["new"][0]["evidenceIds"] = [only, only]
+
+    with pytest.raises(AnalysisValidationError, match="lists duplicate evidence"):
+        validate_analysis(analysis, _experience_catalog())
+
+
+def test_suggestion_triple_evidence_reported_once() -> None:
+    analysis = _valid_analysis()
+    only = analysis["suggestions"]["new"][0]["evidenceIds"][0]
+    analysis["suggestions"]["new"][0]["evidenceIds"] = [only, only, only]
+
+    with pytest.raises(AnalysisValidationError) as excinfo:
+        validate_analysis(analysis, _experience_catalog())
+
+    assert str(excinfo.value).count("lists duplicate evidence") == 1
+
+
+def test_domain_duplicate_evidence_rejected() -> None:
+    analysis = _valid_analysis()
+    only = analysis["domains"][0]["evidenceIds"][0]
+    analysis["domains"][0]["evidenceIds"] = [only, only]
+
+    with pytest.raises(AnalysisValidationError, match="lists duplicate evidence"):
+        validate_analysis(analysis, _experience_catalog())
+
+
+def test_distinct_evidence_ids_pass() -> None:
+    """중복이 없으면 지나간다 — 규칙이 정상 데이터를 막지 않는지 고정한다."""
+    validate_analysis(_valid_analysis(), _experience_catalog())

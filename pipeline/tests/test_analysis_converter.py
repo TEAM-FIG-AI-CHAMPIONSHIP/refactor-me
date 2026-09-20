@@ -296,3 +296,63 @@ class TestGoldenSampleSmoke:
         result = check_gate(golden_analysis)
         assert result["publish"] is True
         assert result["reasons"] == []
+
+
+_CONVERT_KWARGS = {
+    "generated_at": "2026-09-16T00:00:00Z",
+    "window_from": "2025-09-16",
+    "window_to": "2026-09-16",
+    "min_blog_evidence": 0,  # 합성 데이터는 근거가 3건뿐이라 게이트 임계값을 낮춤
+}
+
+
+class TestDuplicateEvidenceCitation:
+    """모델이 같은 글을 두 번 인용해도 근거 id 는 하나만 남는다 (#188).
+
+    전에는 모델이 준 배열을 그대로 실어서, 화면이 같은 링크를 두 줄 그리고
+    "근거 2건" 이라고 셌습니다. 게시본 107개 제안이 그 상태였습니다.
+    """
+
+    def _output_with_repeated_citation(self, times: int) -> dict:
+        output = _synthetic_generator_output()
+        output["suggestions"]["new"] = [output["suggestions"]["new"][0]]
+        output["suggestions"]["new"][0]["evidence"] = [
+            {"article_id": "art1", "quote": "재고 이벤트 처리"} for _ in range(times)
+        ]
+        return output
+
+    def test_same_article_cited_twice_becomes_one_id(self, experience_catalog):
+        result = convert_to_analysis(
+            self._output_with_repeated_citation(2),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        ids = result["analysis"]["suggestions"]["new"][0]["evidenceIds"]
+        assert ids == ["ev-art1"]
+
+    def test_same_article_cited_three_times_becomes_one_id(self, experience_catalog):
+        result = convert_to_analysis(
+            self._output_with_repeated_citation(3),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        assert result["analysis"]["suggestions"]["new"][0]["evidenceIds"] == ["ev-art1"]
+
+    def test_distinct_articles_keep_order_and_count(self, experience_catalog):
+        """중복만 뺍니다 — 서로 다른 글은 순서 그대로 남아야 합니다."""
+        output = _synthetic_generator_output()
+        output["suggestions"]["new"] = [output["suggestions"]["new"][0]]
+        output["suggestions"]["new"][0]["evidence"] = [
+            {"article_id": "art3", "quote": "모니터링 대시보드 구축"},
+            {"article_id": "art1", "quote": "재고 이벤트 처리"},
+            {"article_id": "art3", "quote": "모니터링 대시보드 구축"},
+        ]
+        result = convert_to_analysis(
+            output, _synthetic_areas(), experience_catalog, **_CONVERT_KWARGS
+        )
+        assert result["analysis"]["suggestions"]["new"][0]["evidenceIds"] == [
+            "ev-art3",
+            "ev-art1",
+        ]
