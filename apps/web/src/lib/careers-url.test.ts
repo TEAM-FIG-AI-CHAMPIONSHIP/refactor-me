@@ -15,13 +15,22 @@ import type { CompanyIndex } from "@/types/data";
  * 순간 링크가 통째로 사라집니다.
  *
  * ──────────────────────────────────────────────────────────────────────────
- * 이 주소들이 어디서 왔나
+ * 이 주소들이 어디서 왔나 — 출처가 두 가지입니다
  *
- * 30곳 모두 공고 크롤러(`pipeline/experiments/job_postings_crawler`)가 실제로
- * 연 주소입니다. 값 자체는 `data/work/job_postings/processed/{회사}.json` 의
- * `source_url` 에서 가져왔는데, **그 디렉터리는 `.gitignore` 라 저장소에
- * 없습니다.** 그래서 아래 `크롤러 소스에 있는 주소다` 가 대신 확인합니다 —
- * 크롤러 소스는 저장소에 있고, 30개가 모두 거기 문자열로 박혀 있습니다.
+ * **(1) 크롤러가 연 주소 (26곳).** 값은
+ * `data/work/job_postings/processed/{회사}.json` 의 `source_url` 인데,
+ * **그 디렉터리는 `.gitignore` 라 저장소에 없습니다.** 그래서 아래
+ * `크롤러 소스에 있는 주소다` 가 대신 확인합니다 — 크롤러 소스
+ * (`pipeline/experiments/job_postings_crawler`)는 저장소에 있고, 26개가
+ * 모두 거기 문자열로 박혀 있습니다.
+ *
+ * **(2) 사람이 브라우저로 열어 고친 주소 (4곳, `HUMAN_VERIFIED`).** 크롤러가
+ * 연 주소가 공고 목록 페이지가 아니었던 곳들입니다. 크롤러는 "공고 데이터를
+ * 얻을 수 있는 페이지" 를 저장하지 "사람이 목록을 보는 페이지" 를 저장하지
+ * 않습니다 — 그리팅은 SSR 페이로드가 잡히는 아무 탭이나 쓰고(`/ko/intro`
+ * 처럼 회사 소개 탭이 걸립니다), 나인하이어는 `companyId` 를 긁으려고 연
+ * 회사 홈을 씁니다. 이 넷은 크롤러 소스에 없으니 (1)의 확인을 면제하는
+ * 대신, 주소를 여기 못 박아 둡니다. 인덱스를 말없이 고치면 걸립니다.
  *
  * 그중 **둘**만 `source_url` 을 그대로 쓰지 않았습니다. 브라우저로 열면 JSON
  * 이 뜨는 기계용 엔드포인트라, **같은 크롤러 파일이 사람용 목록으로 함께
@@ -63,6 +72,36 @@ const indexes = {
  * 크롤러가 이 회사들을 잡게 되면 여기서 빼고 인덱스에 주소를 넣습니다.
  */
 const WITHOUT_CAREERS_URL = ["nextree", "afinit", "baemin"];
+
+/**
+ * 크롤러가 준 주소가 목록 페이지가 아니어서 **사람이 브라우저로 열어 고친**
+ * 주소. 2026-09-20 확인.
+ *
+ * 여기 있는 값은 크롤러 소스에 없으므로 출처 확인을 면제받습니다. 대신 이
+ * 표가 주소를 못 박습니다 — 다시 확인하지 않고 인덱스만 고치면 테스트가
+ * 걸립니다. 바꾸려면 **열어 보고** 여기도 같이 고치세요.
+ */
+const HUMAN_VERIFIED: Record<string, { url: string; was: string }> = {
+  /* 크롤러의 `/ko/intro` 는 회사 소개 탭이었습니다. */
+  "ahnlab-cloudmate": {
+    url: "https://ahnlabcloudmate.career.greetinghr.com/ko/guide",
+    was: "https://ahnlabcloudmate.career.greetinghr.com/ko/intro",
+  },
+  "kakao-cloud": {
+    url: "https://careers.kakaoenterprise.com/ko/job",
+    was: "https://careers.kakaoenterprise.com/ko/intro",
+  },
+  /* 나인하이어 `base_url` 은 `companyId` 를 긁으려고 연 회사 홈이라 목록이
+     아니었습니다. `www.` 가 빠진 것도 확인된 그대로입니다. */
+  rapportlabs: {
+    url: "https://rapportlabs.kr/jobs",
+    was: "https://www.rapportlabs.kr",
+  },
+  megazone: {
+    url: "https://career.megazone.com/job_posting",
+    was: "https://career.megazone.com",
+  },
+};
 
 /**
  * 크롤러 소스 전체를 한 덩어리 문자열로. 주소를 거기서 찾기 위한 것입니다.
@@ -146,6 +185,10 @@ describe("회사 채용 목록 주소", () => {
           .filter((company) => {
             const url = company.careersUrl;
             if (!url) return false;
+            /* 사람이 확인한 주소는 크롤러 소스에 없는 게 정상입니다 —
+               크롤러가 틀렸으니 고친 것이라서. 대신 아래에서 값 자체를
+               대조합니다. */
+            if (company.slug in HUMAN_VERIFIED) return false;
             if (DERIVED_FROM_DETAIL_PATH.includes(company.slug))
               return !source.includes(url);
             return !(
@@ -155,6 +198,27 @@ describe("회사 채용 목록 주소", () => {
           .map((company) => `${company.slug}: ${company.careersUrl}`);
 
         expect(invented).toEqual([]);
+      });
+
+      /**
+       * 사람이 확인한 넷은 값이 표와 정확히 같아야 합니다.
+       *
+       * 이 넷은 크롤러 소스 대조를 면제받으므로, 여기서 못 박지 않으면
+       * 아무 주소나 적어도 통과하는 구멍이 됩니다. 크롤러를 다시 돌려
+       * 인덱스를 덮어써도 여기서 걸립니다 — 크롤러는 여전히 목록이 아닌
+       * 주소(`was`)를 내놓기 때문입니다.
+       */
+      it("사람이 확인한 주소는 표와 정확히 같다", () => {
+        const actual = Object.fromEntries(
+          index.companies
+            .filter((company) => company.slug in HUMAN_VERIFIED)
+            .map((company) => [company.slug, company.careersUrl]),
+        );
+        const expected = Object.fromEntries(
+          Object.entries(HUMAN_VERIFIED).map(([slug, v]) => [slug, v.url]),
+        );
+
+        expect(actual).toEqual(expected);
       });
 
       /**
