@@ -71,15 +71,23 @@ export function PickedExport({
         )}
       </div>
 
+      {/* 무엇이 되는지 먼저, 읽히는 크기로 말합니다. 전에는 "붙여 넣으면
+          체크리스트가 됩니다" 가 화면에서 가장 작은 글씨여서, 복사하고 나서도
+          어디에 쓰라는 것인지 보이지 않았습니다. 고르기 전에 결과물을 알아야
+          고를지 말지를 정할 수 있습니다. */}
       {total === 0 ? (
-        <p className="text-caption text-ink-muted">
-          &gt; 해볼 것을 골라 보세요. 체크한 항목만 여기에 모여요.
+        <p className="text-body-sm break-keep text-ink-soft">
+          해볼 것을 체크하면{" "}
+          <span className="text-ink">README·이슈에 그대로 붙일 체크리스트</span>
+          가 돼요. 카드마다 있는{" "}
+          <span className="text-ink">GitHub 이슈로 만들기</span> 로 하나씩 바로
+          넘길 수도 있어요.
         </p>
       ) : (
         <>
-          <p className="text-caption text-ink-muted">
-            &gt; {total}개 담김 · 아래 글을 그대로 붙여 넣으면 체크리스트가
-            됩니다
+          <p className="text-body-sm break-keep text-ink-soft">
+            <span className="text-ink">{total}개</span> 담겼어요. 아래 글을
+            README나 이슈에 그대로 붙여 넣으세요.
           </p>
           {/* 고정폭 그대로 둡니다. 붙여 넣을 곳에서 보일 모양과 같아야 합니다. */}
           <pre className="max-h-64 overflow-auto rounded-card border border-line bg-sunken p-3.5 text-caption whitespace-pre-wrap text-ink-soft">

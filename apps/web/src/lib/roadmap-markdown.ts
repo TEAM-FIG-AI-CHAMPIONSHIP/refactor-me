@@ -1,0 +1,55 @@
+/**
+ * 담은 제안을 **내 순서가 담긴 로드맵**으로 내보냅니다.
+ *
+ * 원본 결과 화면의 `toMarkdown()` 은 담은 순서대로 늘어놓은 평평한
+ * 체크리스트입니다. `/me` 는 원본이 만들 수 없는 것을 하나 갖고 있습니다 —
+ * **순서**입니다. 같은 제안을 "지금 바로 / 한 걸음 더 / 나중에" 로 나눠 두고
+ * 있으니 그 구분을 그대로 글에 싣습니다.
+ *
+ * 그래서 `/me` 는 원본의 부분집합이 아니라 상위집합이 되고, 같은 제안을 두 번
+ * 빼 갈 이유가 생깁니다.
+ *
+ * 칸 제목은 화면에 쓰인 말과 **글자까지 같습니다**. 붙여 넣은 글을 나중에
+ * 다시 보고 화면과 맞춰 볼 사람이 있습니다.
+ */
+export type RoadmapItem = {
+  title: string;
+  /** 심화 제안의 출발점. 신규에는 없습니다. */
+  from?: string;
+  steps: string[];
+};
+
+export type RoadmapSection = {
+  /** 화면의 칸 제목과 같은 말. */
+  title: string;
+  /** "한 걸음" 역량처럼 칸 제목에 덧붙는 말. */
+  note?: string;
+  items: RoadmapItem[];
+};
+
+/**
+ * 빈 칸은 넣지 않습니다. 할 일이 없는 절이 제목만 달고 남으면, 붙여 넣은
+ * 사람이 그 자리에 무언가 빠졌다고 읽습니다.
+ */
+export function toRoadmapMarkdown(
+  heading: string,
+  sections: RoadmapSection[],
+): string {
+  const blocks = sections
+    .filter((section) => section.items.length > 0)
+    .map((section) => {
+      const title = section.note
+        ? `### ${section.title} — ${section.note}`
+        : `### ${section.title}`;
+      const items = section.items.map((item) =>
+        [
+          `#### ${item.title}`,
+          ...(item.from ? [`> ${item.from}`] : []),
+          ...item.steps.map((step) => `- [ ] ${step}`),
+        ].join("\n"),
+      );
+      return [title, ...items].join("\n\n");
+    });
+
+  return [`## ${heading}`, ...blocks].join("\n\n").trim();
+}

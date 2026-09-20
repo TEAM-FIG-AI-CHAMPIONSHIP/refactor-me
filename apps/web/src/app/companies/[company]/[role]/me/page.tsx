@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -7,6 +8,7 @@ import {
   listCombinations,
   dataSource,
 } from "@/lib/data";
+import { roleItemIds } from "@/lib/personalize";
 import { routes } from "@/lib/routes";
 import { PageWidth } from "@/components/ui/PageWidth";
 import { AppHeader } from "@/components/ui/AppHeader";
@@ -66,6 +68,8 @@ export default async function CompanyResultForMePage({ params }: Props) {
   /* 화면에는 항목 이름을 씁니다. id(`write-tests`)를 그대로 내보이면 무엇을
      더 해야 하는지 읽을 수 없습니다. Map 은 서버 경계를 못 넘어 평범한
      객체로 만듭니다. */
+  const total =
+    analysis.suggestions.new.length + analysis.suggestions.deepen.length;
   const itemLabels = Object.fromEntries(
     catalog.groups.flatMap((group) =>
       group.items.map((item) => [item.id, item.label]),
@@ -91,17 +95,47 @@ export default async function CompanyResultForMePage({ params }: Props) {
             <h1 className="text-display font-semibold text-balance">
               {analysis.company.name} {analysis.job.name}
             </h1>
+            {/* 무내용 문장을 두지 않습니다. 전에는 "고른 경험을 기준으로
+                다시 봤어요" 였는데, 화면이 방금 무슨 일을 했는지는 한 글자도
+                없었습니다. 숫자는 클라이언트만 알 수 있어(경험이 브라우저에만
+                있습니다) `MyStages` 안의 `SectionHead` 가 칸마다 맡고, 여기는
+                이 화면이 무엇인지만 적습니다.
+
+                #180 의 "세 칸 위 분포 막대" 는 일부러 안 만들었습니다. 재설계로
+                칸마다 세는 단위가 갈렸습니다 — `fit` 은 제안을, `step`·`far` 는
+                경험을 셉니다(`SectionHead` 의 `unit`). 단위가 다른 셋을 한
+                막대에 그리면 길이가 비교되는 것처럼 보여서 거짓 그림이
+                됩니다. 개수는 칸마다 숫자로 적습니다. */}
             <p className="text-body text-pretty text-ink-soft">
-              고른 경험을 기준으로 다시 봤어요.
+              이 회사가 쓰는 것 {total}개를 내 경험과 맞춰 봤어요.
             </p>
           </div>
 
-          <MyStages
-            analysis={analysis}
-            catalogVersion={catalog.version}
-            itemLabels={itemLabels}
-            experienceHref={routes.companyExperience(company, role)}
-          />
+          {/* `MyStages` 가 담은 것을 주소(`?picked=`)에 싣습니다. 정적으로
+              구운 경로에서 `useSearchParams()` 를 쓰면 가장 가까운 `Suspense`
+              경계까지가 클라이언트에서 그려지므로 여기서 경계를 답니다. 위
+              제목 블록은 그대로 서버가 구워 보냅니다.
+
+              fallback 은 경험이 없을 때의 화면과 같은 높이를 노려 둡니다 —
+              어차피 경험이 브라우저에만 있어 서버가 그릴 수 있는 내용이
+              없습니다. */}
+          <Suspense fallback={<div className="min-h-64" />}>
+            <MyStages
+              analysis={analysis}
+              catalogVersion={catalog.version}
+              /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 제안 id 는
+                 재생성을 넘지 못해서(같은 id 가 다른 카드로 옮겨 갑니다) 판이
+                 다르면 안 읽습니다 — `roadmap-picks.ts` 에 수치를 적었습니다. */
+              dataVersion={analysis.generatedAt.replace(/\D/g, "").slice(0, 12)}
+              itemLabels={itemLabels}
+              experienceHref={routes.companyExperience(company, role)}
+              /* 묶음 이름으로 쓸 수 있는 범위입니다. 이 직무에서 고를 수 있는
+                 항목만 넘깁니다 — 다른 직무 항목을 권하면 경험 입력 화면에서
+                 찾을 수조차 없는 것을 가리킵니다. */
+              candidateItemIds={roleItemIds(catalog, role)}
+              resultHref={routes.companyResult(company, role)}
+            />
+          </Suspense>
 
           <StepNav
             back={
