@@ -11,10 +11,17 @@ import type { RepositoryAnalysisResponse } from "./types";
  * 이 나머지 결과까지 버립니다.
  */
 
-function mockFetch(body: unknown, ok = true): void {
+function mockFetch(body: unknown, ok = true, headers: HeadersInit = {}): void {
   vi.stubGlobal(
     "fetch",
-    vi.fn(async () => ({ ok, json: async () => body }) as unknown as Response),
+    vi.fn(
+      async () =>
+        ({
+          ok,
+          headers: new Headers(headers),
+          json: async () => body,
+        }) as unknown as Response,
+    ),
   );
 }
 
@@ -104,6 +111,31 @@ describe("analyzeRepository", () => {
     if (outcome.ok) return;
     expect(outcome.reason).toBe("analysis_rate_limited");
     expect(outcome.message).not.toContain("GitHub");
+    /* 창이 한 시간이라 "잠시 뒤" 는 거짓말입니다. */
+    expect(outcome.message).not.toContain("잠시 뒤");
+  });
+
+  it("한도 문구는 Retry-After 가 말하는 만큼만 기다리라고 한다", async () => {
+    mockFetch({ ok: false, reason: "analysis_rate_limited" }, false, {
+      "Retry-After": "600",
+    });
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.message).toContain("10분");
+  });
+
+  it("Retry-After 가 없으면 얼마나 기다리라고 말하지 않는다", async () => {
+    /* 모르면서 아는 척하면 문구가 거짓말을 합니다. */
+    mockFetch({ ok: false, reason: "analysis_rate_limited" }, false);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.message).not.toContain("뒤에 다시 할 수 있어요");
   });
 
   it("잔액이 마른 상태에 '잠시 뒤' 를 붙이지 않는다", async () => {

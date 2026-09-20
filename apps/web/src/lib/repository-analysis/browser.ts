@@ -45,8 +45,11 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
     "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뛸게요.",
   github_rate_limited:
     "지금은 GitHub 확인이 지연되고 있어요. 잠시 뒤 다시 시도해 주세요.",
+  /* 창이 한 시간이라 "잠시 뒤" 를 쓰지 않습니다 — 바로 아래
+     `analysis_credit_exhausted` 와 같은 이유입니다. 얼마나 남았는지는 서버가
+     `Retry-After` 로 알려 주고 `retryPhrase()` 가 그 값으로 덧붙입니다. */
   analysis_rate_limited:
-    "짧은 시간에 너무 여러 번 분석했어요. 잠시 뒤 다시 하거나, 경험을 직접 골라 주세요.",
+    "짧은 시간에 너무 여러 번 분석했어요. 경험을 직접 골라 주세요.",
   analysis_timeout: "분석이 오래 걸려 멈췄어요. 다시 시도해 주세요.",
   analysis_budget_exceeded:
     "저장소가 너무 커서 한 번에 못 봤어요. 다른 저장소로 해 보거나 경험을 직접 골라 주세요.",
@@ -64,8 +67,28 @@ function isFailureReason(value: unknown): value is RepositoryAnalysisFailure {
   return typeof value === "string" && value in FAILURE_MESSAGES;
 }
 
-function failed(reason: RepositoryAnalysisFailure): AnalysisOutcome {
-  return { ok: false, reason, message: FAILURE_MESSAGES[reason] };
+function failed(
+  reason: RepositoryAnalysisFailure,
+  extra?: string,
+): AnalysisOutcome {
+  const message = FAILURE_MESSAGES[reason];
+  return { ok: false, reason, message: extra ? `${message} ${extra}` : message };
+}
+
+/**
+ * `Retry-After`(초) 를 사람이 읽을 말로 바꿉니다.
+ *
+ * 값이 없거나 이상하면 **아무 말도 하지 않습니다.** 모르면서 "잠시 뒤" 를
+ * 붙이면 문구가 거짓말을 하고, 사용자는 안 풀린 것을 계속 두드립니다.
+ */
+function retryPhrase(seconds: string | null): string | undefined {
+  const value = Number(seconds);
+  if (!Number.isFinite(value) || value <= 0) return undefined;
+
+  const minutes = Math.ceil(value / 60);
+  return minutes >= 60
+    ? "한 시간쯤 뒤에 다시 할 수 있어요."
+    : `${minutes}분쯤 뒤에 다시 할 수 있어요.`;
 }
 
 /**
@@ -79,12 +102,14 @@ export async function analyzeRepository(
   roleId: string,
 ): Promise<AnalysisOutcome> {
   let data: RepositoryAnalysisResponse;
+  let retryAfter: string | null = null;
   try {
     const response = await fetch("/api/repository-analysis", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url, roleId }),
     });
+    retryAfter = response.headers.get("Retry-After");
     data = (await response.json()) as RepositoryAnalysisResponse;
   } catch {
     return failed("llm_unavailable");
@@ -92,7 +117,11 @@ export async function analyzeRepository(
 
   if (!data.ok) {
     /* 서버가 모르는 이유를 주면 그대로 화면에 내보내지 않습니다. */
-    return failed(isFailureReason(data.reason) ? data.reason : "llm_unavailable");
+    const reason = isFailureReason(data.reason) ? data.reason : "llm_unavailable";
+    return failed(
+      reason,
+      reason === "analysis_rate_limited" ? retryPhrase(retryAfter) : undefined,
+    );
   }
 
   return {

@@ -55,6 +55,12 @@ function firstEntry(value: string): string {
  *
  * 뒤의 둘은 **로컬 개발용 대비책**입니다. `next dev` 에는 앞의 헤더가 없어서,
  * 없으면 `unknown` 한 바구니를 같이 씁니다. 혼자 쓰는 서버라 그래도 됩니다.
+ *
+ * ⚠️ **배포처를 Vercel 밖으로 옮기면 이 함수를 다시 봐야 합니다.** 그때는
+ * `x-vercel-forwarded-for` 가 없어서 아래 둘로 내려가는데, 그 둘은 누구나
+ * 넣어 보낼 수 있습니다 — 한도를 헤더 한 줄로 피할 수 있고, 가짜 키를
+ * `MAX_TRACKED_CLIENTS` 만큼 만들어 정상 클라이언트의 기록을 밀어낼 수도
+ * 있습니다. 새 플랫폼이 채워 주는 헤더로 첫 줄을 바꿔야 합니다.
  */
 export function clientKey(headers: Headers): string {
   const platform = headers.get("x-vercel-forwarded-for");
