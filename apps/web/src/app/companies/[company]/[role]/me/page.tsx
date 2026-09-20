@@ -7,6 +7,7 @@ import {
   listCombinations,
   dataSource,
 } from "@/lib/data";
+import { roleItemIds } from "@/lib/personalize";
 import { routes } from "@/lib/routes";
 import { PageWidth } from "@/components/ui/PageWidth";
 import { AppHeader } from "@/components/ui/AppHeader";
@@ -101,6 +102,10 @@ export default async function CompanyResultForMePage({ params }: Props) {
             catalogVersion={catalog.version}
             itemLabels={itemLabels}
             experienceHref={routes.companyExperience(company, role)}
+            /* 빈 `이미 한 것` 칸이 무엇을 권할지 고르는 범위입니다. 이 직무에서
+               고를 수 있는 항목만 넘깁니다 — 다른 직무 항목을 권하면 경험 입력
+               화면에서 찾을 수조차 없는 것을 가리킵니다. */
+            candidateItemIds={roleItemIds(catalog, role)}
           />
 
           <StepNav

@@ -1,7 +1,11 @@
 "use client";
 
 import type { Analysis } from "@/types/data";
-import { stageForSuggestion, type Stage } from "@/lib/personalize";
+import {
+  stageForSuggestion,
+  unlockNext,
+  type Stage,
+} from "@/lib/personalize";
 import { useExperience } from "@/lib/experience-store";
 import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -33,12 +37,47 @@ const STAGE_NOTE: Record<Stage, string> = {
   far: "겹치는 경험이 아직 없을 뿐, 못 한다는 뜻은 아니에요",
 };
 
-/** 칸마다 빈 것의 뜻이 달라서 문장도 다릅니다. */
+/**
+ * 칸마다 빈 것의 뜻이 달라서 문장도 다릅니다.
+ *
+ * `fit` 은 이 중 가장 자주 쓰이는 문장입니다 — 게시본 79조합에 경험 5개를
+ * 넣어 재면 77.9% 가 이 칸이 빕니다. 그런데 그중 대부분은 **항목 하나만 더
+ * 있으면 채워지는** 상태라, 그때는 이 문장 대신 `UnlockNote` 가 무엇을
+ * 익히면 되는지 말합니다. 여기 남은 것은 정말 열 것이 없을 때입니다.
+ */
 const STAGE_EMPTY: Record<Stage, string> = {
   fit: "겹치는 제안이 아직 없어요. 아래 두 칸을 보세요.",
   step: "한 가지만 더 하면 되는 제안이 없어요.",
   far: "지금 순서를 미뤄 둘 제안이 없어요.",
 };
+
+/**
+ * 빈 `fit` 칸이 할 말.
+ *
+ * "없어요" 로 끝내지 않습니다. 화면에서 가장 위·가장 강조된 자리인데, 거기서
+ * 할 수 있는 가장 쓸모 있는 말은 **무엇을 하나 익히면 이 칸이 채워지는가**
+ * 입니다. `far` 빈 칸이 이미 "좋은 소식" 을 전하는 문장을 갖고 있는 것과 같은
+ * 방식입니다 — 칸을 없애는 대신 칸이 말을 갖게 합니다.
+ *
+ * 칸을 채우려고 판정을 비틀지 않습니다. 이 문장은 `fit` 이 비었다는 사실을
+ * 뒤집지 않고, 그 옆에 다음 걸음을 놓을 뿐입니다.
+ *
+ * 그릇은 다른 빈 칸과 같습니다(#174) — 여기만 다른 모양이면 "아직 안 만든
+ * 화면" 처럼 보입니다.
+ */
+function UnlockNote({ label, opens }: { label: string; opens: number }) {
+  return (
+    <div className={cardStyle("empty", { className: "p-6" })}>
+      <p className="text-body-sm break-keep text-ink-muted">
+        겹치는 제안이 아직 없어요.{" "}
+        <span className="text-ink">
+          <span className="font-semibold">{label}</span> 하나만 익히면 제안{" "}
+          {opens}개가 열려요.
+        </span>
+      </p>
+    </div>
+  );
+}
 
 type Row = {
   id: string;
@@ -56,6 +95,7 @@ export function MyStages({
   catalogVersion,
   itemLabels,
   experienceHref,
+  candidateItemIds,
 }: {
   analysis: Analysis;
   catalogVersion: number;
@@ -63,6 +103,12 @@ export function MyStages({
   itemLabels: Record<string, string>;
   /** 경험 입력 화면. 회사 흐름 전용 주소라 세션에 복귀 경로를 적을 필요가 없습니다. */
   experienceHref: string;
+  /**
+   * 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). 빈 `fit` 칸이 무엇을
+   * 권할지 고르는 범위입니다 — 직무 밖 항목을 권하면 이 사람이 경험 입력
+   * 화면에서 찾을 수조차 없는 것을 가리킵니다.
+   */
+  candidateItemIds: string[];
 }) {
   const input = useExperience(catalogVersion);
 
@@ -103,6 +149,21 @@ export function MyStages({
       ...stageForSuggestion(s.fromItemIds, input),
     })),
   ];
+
+  /* 빈 `fit` 칸에 쓸 "하나만 더". 신규와 심화를 구분하지 않습니다 — 어느 쪽이든
+     열리는 것은 제안 한 장입니다.
+
+     `opens` 가 있는 것만 씁니다. `nears`(가까워지기만 하는 항목)로 이 문장을
+     쓰면 "익히면 열려요" 가 거짓이 됩니다 — 그건 `far` 가 `step` 이 된다는
+     뜻이지 이 칸이 채워진다는 뜻이 아닙니다. */
+  const topUnlock = unlockNext(
+    [
+      ...analysis.suggestions.new.map((s) => s.coversItemIds),
+      ...analysis.suggestions.deepen.map((s) => s.fromItemIds),
+    ],
+    input,
+    candidateItemIds,
+  ).find((unlock) => unlock.opens > 0);
 
   return (
     <div className="flex flex-col gap-8">
@@ -161,6 +222,11 @@ export function MyStages({
                   </li>
                 ))}
               </ul>
+            ) : stage === "fit" && topUnlock ? (
+              <UnlockNote
+                label={itemLabels[topUnlock.itemId] ?? topUnlock.itemId}
+                opens={topUnlock.opens}
+              />
             ) : (
               /* 역매칭 화면의 빈 칸과 같은 그릇을 씁니다. 맨 문장으로 두면
                  칸이 비었다는 사실보다 "아직 안 만든 화면" 처럼 보입니다. */
