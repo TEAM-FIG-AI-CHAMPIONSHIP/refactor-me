@@ -60,10 +60,24 @@ export type ReverseMatch = {
    */
   jobSlug: string;
   stage: Stage;
-  /** 왜 이 칸인지 한 줄. */
+  /**
+   * 왜 이 칸인지 한 줄.
+   *
+   * **문장이 아니라 요약입니다** — `과제 2개`, `LLM 서비스 통합 하나 · 과제
+   * 1개`. 회사 선택 화면의 목록 카드가 같은 자리에 `3개 직무` 를 적는 것과
+   * 같은 형식입니다.
+   *
+   * 처음에는 문장이었습니다("LLM 서비스 통합 하나만 배우면 과제 1개를 시작할
+   * 수 있어요"). 그런데 칸 하나에 카드가 스물셋까지 깔리고, 그 문장의 뼈대는
+   * 칸 머리의 설명("하나만 배우면 시작할 수 있는 과제가 있어요")과 **같은
+   * 말**이라 카드마다 같은 문장이 되풀이됐습니다. 카드마다 다른 것은 경험
+   * 이름과 수 둘뿐이라 그 둘만 남깁니다.
+   *
+   * `far` 만 문장을 지킵니다 — 세는 것이 아니라 이 회사가 무엇을 하는
+   * 곳인지를 말하는 자리라 뼈대를 걷어내면 라벨만 남아 무슨 말인지 없어집니다
+   * (#221).
+   */
   body: string;
-  /** "한 걸음 필요해요" 일 때 그 한 걸음 */
-  step?: string;
 };
 
 /**
@@ -355,16 +369,26 @@ export type ReverseCandidate = {
 };
 
 /**
- * `step` 칸 문장에 쓸 "한 걸음". 걸린 제안이 가장 많은 항목 하나를 고릅니다.
+ * `step` 칸 문장에 쓸 "배울 경험 하나" 와, **그 하나에 걸린 과제 수**.
  *
  * 모자란 것을 전부 늘어놓지 않습니다. `step` 인 제안은 저마다 하나씩
- * 모자란데, 그걸 다 적으면 할 일 목록이 되어 "한 걸음" 이라는 말과 어긋납니다.
- * 동점이면 먼저 나온 것을 씁니다 — `Map` 이 넣은 순서를 지킵니다.
+ * 모자란데, 그걸 다 적으면 할 일 목록이 되어 "하나만 배우면" 이라는 말과
+ * 어긋납니다. 걸린 제안이 가장 많은 항목 하나만 고릅니다. 동점이면 먼저
+ * 나온 것을 씁니다 — `Map` 이 넣은 순서를 지킵니다.
+ *
+ * ── 이름과 개수가 **같은 항목에서** 나와야 합니다 ─────────────────────
+ *
+ * 전에는 이 함수가 이름만 돌려주고, 카드 문장의 개수는 `step` 제안 **전체
+ * 수**를 썼습니다. 둘을 한 문장으로 합치면("부하 테스트 하나만 배우면 과제
+ * 3개") 거짓이 됩니다 — 그 3개 중 일부는 다른 경험이 모자란 것이라
+ * 부하 테스트를 배워도 열리지 않습니다. 그래서 이름과 함께 **그 이름에 걸린
+ * 수만** 돌려줍니다(#221).
+ * ──────────────────────────────────────────────────────────────────────
  */
-function topMissingLabel(
+function topMissing(
   steps: { missing: string[] }[],
   itemLabels: Record<string, string>,
-): string | undefined {
+): { label: string; count: number } | undefined {
   const counts = new Map<string, number>();
   for (const { missing } of steps) {
     const id = missing[0];
@@ -379,9 +403,10 @@ function topMissingLabel(
       bestId = id;
     }
   }
+  if (bestId === undefined) return undefined;
   /* 이름을 못 찾으면 id 를 그대로 둡니다. 화면이 비는 것보다는 낫고,
      비어 있으면 카탈로그가 어긋났다는 것을 우리가 바로 알아챕니다. */
-  return bestId === undefined ? undefined : (itemLabels[bestId] ?? bestId);
+  return { label: itemLabels[bestId] ?? bestId, count: best };
 }
 
 /**
@@ -421,19 +446,23 @@ function foldCompany(
       company,
       jobSlug,
       stage: "fit",
-      body: `지금 경험으로 시작할 수 있는 제안이 ${fitCount}개 있어요`,
+      body: `과제 ${fitCount}개`,
     };
   }
 
   const stepStages = stages.filter(({ stage }) => stage === "step");
   if (stepStages.length > 0) {
-    const label = topMissingLabel(stepStages, itemLabels);
+    const top = topMissing(stepStages, itemLabels);
     return {
       company,
       jobSlug,
       stage: "step",
-      body: `한 가지만 더 하면 제안 ${stepStages.length}개가 열려요`,
-      ...(label ? { step: `한 걸음 — ${label}` } : {}),
+      /* 이름과 개수가 같은 항목에서 나옵니다(`topMissing`). `step` 인 제안은
+         모자란 것이 반드시 하나라 `top` 은 늘 있지만, 카탈로그가 어긋나
+         비는 경우를 위해 이름 없는 형태를 남겨 둡니다. */
+      body: top
+        ? `${top.label} 하나 · 과제 ${top.count}개`
+        : `경험 하나 · 과제 ${stepStages.length}개`,
     };
   }
 
@@ -450,7 +479,7 @@ function foldCompany(
     stage: "far",
     body: topDomain
       ? `${topDomain} 쪽을 자주 다뤄요`
-      : "지금 고른 경험과 겹치는 제안이 아직 없어요",
+      : "지금 경험으로 시작할 수 있는 과제가 아직 없어요",
   };
 }
 

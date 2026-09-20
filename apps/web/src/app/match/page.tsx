@@ -56,7 +56,7 @@ export default function MatchPage() {
               어떤 직무를 찾고 있나요?
             </h1>
             <p className="text-body text-ink-soft">
-              준비하는 직무를 고르면 GitHub 저장소와 경험을 입력할 수 있어요.
+              준비하는 직무를 고르면 GitHub 저장소와 경험을 입력할 수 있어요
             </p>
           </div>
 

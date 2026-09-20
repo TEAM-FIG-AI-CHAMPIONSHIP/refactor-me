@@ -21,13 +21,23 @@ import { routes } from "@/lib/routes";
  * 비었는지 알려 주는 숫자입니다.
  * ─────────────────────────────────────────────────────────────────────────
  *
- * 글자 단계는 넷이고 서로 다른 일을 합니다. 같은 회색으로 여럿을 적으면
+ * 글자 단계는 셋이고 서로 다른 일을 합니다. 같은 회색으로 여럿을 적으면
  * 화면이 "글이 많다" 로만 읽혀서, 무엇을 먼저 볼지가 사라집니다.
  *
  *   회사 이름   text-h3 · ink        카드에서 가장 진한 것
- *   이유        text-body-sm · ink-soft
- *   한 걸음     text-body-sm · ink   바탕을 파서 구분합니다(아래 참고)
+ *   요약        text-body-sm · ink-soft   `LLM 서비스 통합 하나 · 과제 1개`
  *   단계 설명   text-caption · ink-muted   배지가 주인공이라 한 단계 낮춥니다
+ *
+ * 전에는 STEP 카드에만 "한 걸음 — 화면·상태·로직 분리" 가 바탕을 판 띠로 한
+ * 줄 더 붙어 글자 단계가 넷이었습니다. 그 띠를 없앴습니다 — 위의 줄이 개수만
+ * 적고("제안 3개가 열려요") 무엇을 배우면 되는지는 띠에 있어서, 원인과 결과가
+ * 두 줄로 갈라져 있었습니다. 지금은 한 줄이 둘 다 말합니다.
+ *
+ * 그 한 줄은 **문장이 아니라 요약**입니다. 칸 하나에 카드가 스물셋까지
+ * 깔리는데, 문장으로 적으면 뼈대("…하나만 배우면 과제 N개를 시작할 수
+ * 있어요")가 칸 머리의 설명과 같은 말이라 카드마다 되풀이됐습니다. 회사
+ * 목록 카드가 같은 자리에 `3개 직무` 를 적는 것과 같은 형식으로 맞춥니다
+ * (`foldCompany()` 의 `body`, #221).
  */
 
 /**
@@ -36,9 +46,9 @@ import { routes } from "@/lib/routes";
  * 짧게 덧붙입니다.
  */
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "지금 경험이 이 회사가 다루는 문제와 겹쳐요",
-  step: "한 가지만 더 해두면 겹쳐요",
-  far: "겹치는 경험이 아직 없을 뿐, 못 간다는 뜻은 아니에요",
+  fit: "지금 경험만으로 시작할 수 있는 과제가 있어요",
+  step: "하나만 배우면 시작할 수 있는 과제가 있어요",
+  far: "지금 경험과 맞는 과제가 아직 없을 뿐, 못 간다는 뜻은 아니에요",
 };
 
 /**
@@ -48,8 +58,8 @@ const STAGE_NOTE: Record<Stage, string> = {
  * 사실 좋은 소식입니다. 칸마다 빈 것의 뜻이 달라서 문장도 달라야 합니다.
  */
 const STAGE_EMPTY: Record<Stage, string> = {
-  fit: "겹치는 회사가 아직 없어요. 아래 두 칸을 보세요.",
-  step: "한 가지만 더 하면 되는 회사가 없어요.",
+  fit: "지금 시작할 수 있는 회사가 아직 없어요. 아래 두 칸을 보세요.",
+  step: "하나만 배우면 되는 회사가 없어요.",
   far: "지금 순서를 미뤄 둘 회사가 없어요.",
 };
 
@@ -66,7 +76,7 @@ const STAGE_EMPTY: Record<Stage, string> = {
  * 카드마다 "백엔드" 를 적으면 같은 말이 화면에 수십 번 깔립니다.
  */
 export function ReverseCompanyCard({ match }: { match: ReverseMatch }) {
-  const { company, jobSlug, body, step } = match;
+  const { company, jobSlug, body } = match;
 
   const inside = (
     <>
@@ -94,18 +104,6 @@ export function ReverseCompanyCard({ match }: { match: ReverseMatch }) {
           <p className="text-body-sm break-keep text-ink-soft">{body}</p>
         </div>
       </div>
-
-      {/* 한 걸음은 "라벨 + 문장" 이 아니라 바탕을 파서 구분합니다.
-          전에는 `한 걸음` 이라는 고정폭 라벨을 옆에 뒀는데 두 가지가
-          틀렸습니다. 하나는 고정폭 한글이라 자간이 벌어져(text-meta 는
-          0.07em) 글자가 흩어져 보였고, 다른 하나는 STEP 칸의 카드는 전부
-          한 걸음이라 카드마다 같은 라벨을 다는 것이 군더더기였습니다.
-          단계 배지가 이미 그 말을 합니다. */}
-      {step && (
-        <p className="border-t border-line bg-sunken px-4 py-3 text-body-sm break-keep text-ink">
-          {step}
-        </p>
-      )}
     </>
   );
 
