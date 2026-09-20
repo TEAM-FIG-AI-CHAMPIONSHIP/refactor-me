@@ -7,6 +7,7 @@ import {
 } from "@/lib/repository-analysis/evidence-link";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
+import { evidenceBadge } from "@/lib/repository-analysis/evidence-badge";
 import { CheckMark } from "@/components/ui/CheckMark";
 
 /**
@@ -81,49 +82,55 @@ function CandidateCard({
   const { statement, confirmationQuestion, evidence, evidenceLevel } =
     candidate;
   const primary = primaryEvidence(evidence);
+  const badge = evidenceBadge(evidenceLevel);
 
   return (
-    /* 카드 전체를 `<label>` 로 감싸지 않습니다 — 안에 근거 링크가 있어서,
-       감싸면 근거를 열려고 누른 것이 체크를 뒤집습니다. 묻는 부분만 label 이
-       덮고 링크는 그 밖에 둡니다.
+    /* 카드 전체가 `<label>` 이고 `action` 입니다(#218). 카드 어디를 눌러도
+       고르고, hover 도 카드 전체에 걸립니다 — 아래쪽 카탈로그 카드
+       (`CheckboxCard`)와 같은 동작입니다. 한 화면에 두 칸이 같이 있어서 한쪽만
+       체크 네모에서만 반응하면 서로 다른 종류의 선택으로 보입니다.
 
-       **고를 수 있는 카드인데 `action` 이 아니라 `static` 입니다.** 카드 표에
-       따르면 고르는 카드는 `action` 이지만, 그건 카드 전체가 눌릴 때의 이야기
-       입니다. 여기는 아래쪽 `근거 보기` 가 체크를 뒤집지 않아서, 카드 테두리가
-       통째로 hover 에 반응하면 안 눌리는 자리에서도 "누르면 골라진다" 고
-       말하게 됩니다 — 설계 문서의 *"hover 는 누를 수 있다는 약속"* 을 어기는
-       쪽이 오히려 `action` 입니다.
-
-       약속은 `CheckMark` 가 대신 지킵니다. `label` 에 `group` 이 달려 있어
-       **실제로 눌리는 자리에서만** 네모 테두리가 켜집니다. */
-    <div
-      className={cardStyle("static", {
+       전에는 안의 근거 링크가 체크를 뒤집을까 봐 label 을 좁혔습니다. 하지만
+       label 안의 `<a>` 는 그 링크 자체가 눌린 것이라 label 이 동작하지 않습니다
+       (HTML 명세). 그래서 링크를 눌러도 체크는 그대로이고, 링크 밖은 어디든
+       체크를 뒤집습니다. */
+    <label
+      className={cardStyle("action", {
         selected: checked,
-        className: "relative flex h-full flex-col gap-3 p-4",
+        className:
+          "group relative flex h-full cursor-pointer flex-col gap-3 p-4 pr-10",
       })}
     >
-      <label className="group flex cursor-pointer flex-col gap-2 pr-10">
-        <input
-          type="checkbox"
-          checked={checked}
-          onChange={onToggle}
-          className="sr-only"
-        />
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onToggle}
+        className="sr-only"
+      />
+      <div className="flex flex-col gap-2">
         {/* `CheckboxCard` 와 같은 자리·같은 모양입니다. 두 칸이 한 화면에
             같이 있어서 고른 표시가 다르면 다른 종류의 선택으로 보입니다.
             그래서 모양을 여기서 정하지 않고 `CheckMark` 를 같이 씁니다. */}
         <CheckMark checked={checked} />
 
-        <span className="flex flex-wrap items-center gap-1.5">
-          <span className="text-h3 font-semibold text-pretty">
-            {confirmationQuestion}
-          </span>
-          <Chip
-            tone={evidenceLevel === "strong_signal" ? "accent" : "neutral"}
-            className="px-2 py-0.5 font-mono text-meta"
-          >
-            {evidenceLevel === "strong_signal" ? "강한 근거" : "확인 필요"}
-          </Chip>
+        {/* 배지는 제목 옆이 아니라 **첫 줄에 따로** 둡니다. 옆에 두면 질문이
+            길어 줄이 바뀔 때 카드마다 자리가 달라져 훑어 읽을 수 없었습니다
+            (#218). 두 배지 모두 글자를 굵게 하고 테두리를 둬서 읽히게 하고,
+            실선(`found`)과 점선(`uncertain`)으로 갈립니다. 파랑은 누를 수
+            있는 것의 색이라 쓰지 않고, 색이 아니라 테두리 모양과 글자로도 갈립니다. */}
+        <Chip
+          className={
+            badge.kind === "uncertain"
+              ? "self-start border border-dashed border-line-strong bg-transparent font-semibold"
+              : "self-start border border-line-strong font-semibold"
+          }
+        >
+          {badge.mark && <span aria-hidden="true">{badge.mark}</span>}
+          {badge.label}
+        </Chip>
+
+        <span className="text-h3 font-semibold text-pretty">
+          {confirmationQuestion}
         </span>
 
         {/* 모델이 주장한 내용. 질문만 있으면 무엇을 묻는지 알 수 없고, 주장만
@@ -131,7 +138,7 @@ function CandidateCard({
         <span className="text-body-sm break-keep text-pretty text-ink-soft">
           {statement}
         </span>
-      </label>
+      </div>
 
       {/* 근거 파일 경로는 화면에 적지 않습니다.
           자바처럼 패키지가 깊은 저장소는 한 줄이
@@ -159,6 +166,6 @@ function CandidateCard({
             읽힙니다. */}
         {evidence.length > 1 && <span> · 모두 {evidence.length}곳</span>}
       </p>
-    </div>
+    </label>
   );
 }

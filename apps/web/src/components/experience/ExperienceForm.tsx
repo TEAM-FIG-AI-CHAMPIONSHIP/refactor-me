@@ -173,6 +173,18 @@ export function ExperienceForm({
                 {group.caption}
               </p>
             ) : null}
+            {/* 왼쪽 강조선의 범례입니다(#218). 카드마다 뜻을 적으면 카드가
+                무거워지고, 글자 없는 선만으로는 뜻을 모릅니다. 선이 실제로
+                붙은 그룹에서만 한 번 알려 줍니다. */}
+            {group.items.some((item) => askableIdSet.has(item.id)) && (
+              <p className="ml-auto flex items-center gap-1.5 text-caption text-ink-soft">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-3.5 w-1 bg-accent"
+                />
+                저장소에서 찾은 것
+              </p>
+            )}
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.items.map((item) => (
@@ -182,10 +194,10 @@ export function ExperienceForm({
                 description={item.description}
                 checked={itemIds.includes(item.id)}
                 onChange={() => toggle(item.id)}
-                /* 위 확인 칸에 올라간 항목은 배지를 답니다. 같은 항목이 두 곳에
+                /* 위 확인 칸에 올라간 항목은 강조선을 답니다. 같은 항목이 두 곳에
                    보이는데 표시가 없으면, 위에서 체크한 것이 왜 여기서도 켜져
                    있는지 설명이 없습니다. */
-                badge={askableIdSet.has(item.id) ? "코드 근거" : undefined}
+                highlighted={askableIdSet.has(item.id)}
               />
             ))}
           </div>
