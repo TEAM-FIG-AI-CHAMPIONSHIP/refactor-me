@@ -199,6 +199,97 @@ export function saveMatchRepositories(
 }
 
 /**
+ * 지금 기준으로 쓸 수 있는 세션 값만 남긴 것.
+ *
+ * 저장소 화면이 **보여 줄 때도 저장할 때도 이것 하나**를 봅니다. 둘이 갈려
+ * 있어서 "경험 후보 8개를 찾았어요" 를 보여 준 뒤 확인 화면이 비었습니다
+ * (#199).
+ *
+ * 옛 판정을 거르는 자는 확인 화면이 쓰는 것과 같습니다(`isCurrentAnalysis`,
+ * #197). 기준이 바뀌면 여기 한 곳만 고치면 세는 쪽·보여 주는 쪽·저장하는
+ * 쪽이 같이 움직입니다.
+ *
+ * **키워드도 같이 버립니다.** 옛 판정에서 나온 키워드만 남기면 저장소가
+ * "아직 안 살펴본" 상태로 보이는데 칩은 붙어 있습니다(#200 리뷰). 분석이
+ * 아예 없던 주소의 키워드는 다른 이야기라 그대로 둡니다 — 분석 없이
+ * 키워드만 남은 옛 세션입니다.
+ */
+export function carriedFromFlow(
+  flow: MatchFlow | null,
+  catalogVersion: number,
+): Pick<MatchFlow, "analyses" | "repositoryKeywords"> {
+  const analyses: Record<string, RepositoryAnalysis> = {};
+  const dropped = new Set<string>();
+
+  for (const [url, saved] of Object.entries(flow?.analyses ?? {})) {
+    if (isCurrentAnalysis(saved.versions, catalogVersion))
+      analyses[url] = saved;
+    else dropped.add(url);
+  }
+
+  const repositoryKeywords: Record<string, string[]> = {};
+  for (const [url, words] of Object.entries(flow?.repositoryKeywords ?? {})) {
+    if (!dropped.has(url)) repositoryKeywords[url] = words;
+  }
+
+  return { analyses, repositoryKeywords };
+}
+
+/**
+ * 다음 단계로 넘길 때 세션에 담을 분석과 키워드.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * **이번에 누른 것이 없으면 세션에 남은 것을 그대로 들고 갑니다.**
+ *
+ * 전에는 이 자리에서 방금 누른 분석(`statuses`)만 봤습니다. 그런데 그것은
+ * 화면의 지역 상태라 **뒤로 갔다 오면 비어 있습니다.** 그 상태로 넘어가면
+ * `saveMatchRepositories` 가 세션의 `analyses` 를 빈 것으로 덮어써서, 방금
+ * "후보 8개를 찾았어요" 를 본 사용자가 확인 화면에서 아무것도 못 봤습니다
+ * (#199).
+ *
+ * 보여 주는 쪽에는 폴백이 있었고 저장하는 쪽에만 없었습니다. `MatchFlow`
+ * 주석이 적어 둔 §13.1 *"같은 세션에서 뒤로 갔다 돌아오면 분석을
+ * 재사용한다"* 가 절반만 지켜지고 있었습니다.
+ *
+ * 합치지 않고 **화면에 적힌 주소만** 담는 것은 그대로입니다 — 지운 저장소의
+ * 분석이 세션에 남으면 `save…` 라는 이름과 동작이 어긋납니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ *
+ * `fresh` 가 이깁니다. 같은 주소를 다시 분석했으면 그것이 최신입니다.
+ *
+ * 다른 직무의 분석이 섞이지 않는 것은 여기서 거르기 때문이 아니라,
+ * `useMatchFlow(role)` 가 `flow.role === role` 일 때만 흐름을 돌려주기
+ * 때문입니다. `previous` 는 이미 이 직무의 것입니다.
+ */
+export function carryRepositoryAnalyses(
+  urls: string[],
+  fresh: Record<string, RepositoryAnalysis>,
+  previous: Pick<MatchFlow, "analyses" | "repositoryKeywords">,
+): {
+  keywords: Record<string, string[]>;
+  analyses: Record<string, RepositoryAnalysis>;
+} {
+  const keywords: Record<string, string[]> = {};
+  const analyses: Record<string, RepositoryAnalysis> = {};
+
+  for (const url of urls) {
+    const analysis = fresh[url] ?? previous.analyses[url];
+    if (analysis) {
+      /* 키워드는 분석에서 다시 뽑습니다. 따로 들고 오면 분석과 키워드가
+         다른 회차 것이 될 수 있습니다. */
+      analyses[url] = analysis;
+      keywords[url] = analysis.keywords;
+      continue;
+    }
+    /* 분석 없이 키워드만 남은 옛 세션. 키워드까지 잃을 이유는 없습니다. */
+    const saved = previous.repositoryKeywords[url];
+    if (saved) keywords[url] = saved;
+  }
+
+  return { keywords, analyses };
+}
+
+/**
  * 저장소별 분석을 경험 id 하나로 접어 돌려줍니다(§6 4단계).
  *
  * 합친 결과를 저장하지 않고 읽을 때마다 만드는 이유는, 저장소 하나만 다시
