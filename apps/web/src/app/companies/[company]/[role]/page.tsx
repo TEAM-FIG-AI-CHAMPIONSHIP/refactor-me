@@ -234,7 +234,13 @@ export default async function CompanyResultPage({ params }: Props) {
               {/* 칩이 센 공고를 실제로 보러 나가는 문. 칩 바로 아래가
                   자리입니다 — `공고 N건` 을 읽은 그 자리에서 "그 N건은
                   뭔데?" 가 나오기 때문입니다. 주소가 없는 회사에서는
-                  `CareersLink` 가 스스로 아무것도 그리지 않습니다. */}
+                  `CareersLink` 가 스스로 아무것도 그리지 않습니다.
+
+                  **이 링크는 칩 절에 딸려 있어 `domains` 가 비면 같이
+                  사라집니다.** 지금 게시본에는 `domains` 가 빈 조합이 없어
+                  가려지는 회사가 없지만, 칩 구성이 바뀌면(#201·#206 이 회사
+                  화면에서 근거 건수를 걷어낸 것처럼) 바로 드러납니다. 영역과
+                  무관하게 늘 보여야 한다면 이 절 밖으로 빼야 합니다. */}
               <CareersLink
                 href={getCompany(company)?.careersUrl}
                 companyName={analysis.company.name}

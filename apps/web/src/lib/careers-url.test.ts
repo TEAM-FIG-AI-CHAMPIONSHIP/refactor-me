@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { CompanyIndex } from "@/types/data";
 
@@ -12,31 +13,75 @@ import type { CompanyIndex } from "@/types/data";
  * 두 인덱스를 함께 봅니다. 웹은 `published` 에 내용이 있으면 그쪽을, 없으면
  * `fixtures` 를 읽으므로(`lib/data.ts`), 한쪽에만 넣으면 읽는 곳이 바뀌는
  * 순간 링크가 통째로 사라집니다.
+ *
+ * ──────────────────────────────────────────────────────────────────────────
+ * 이 주소들이 어디서 왔나
+ *
+ * 30곳 모두 공고 크롤러(`pipeline/experiments/job_postings_crawler`)가 실제로
+ * 연 주소입니다. 값 자체는 `data/work/job_postings/processed/{회사}.json` 의
+ * `source_url` 에서 가져왔는데, **그 디렉터리는 `.gitignore` 라 저장소에
+ * 없습니다.** 그래서 아래 `크롤러 소스에 있는 주소다` 가 대신 확인합니다 —
+ * 크롤러 소스는 저장소에 있고, 30개가 모두 거기 문자열로 박혀 있습니다.
+ *
+ * 그중 **둘**만 `source_url` 을 그대로 쓰지 않았습니다. 브라우저로 열면 JSON
+ * 이 뜨는 기계용 엔드포인트라, **같은 크롤러 파일이 사람용 목록으로 함께
+ * 적어 둔 상수**로 바꿨습니다.
+ *
+ *   회사        source_url (안 씀)              쓴 주소                       출처
+ *   ─────────── ─────────────────────────────── ───────────────────────────── ────────────────────────
+ *   네이버      rcrt/loadJobList.do             rcrt/list.do                  custom/naver.py REFERER
+ *   라인플러스  …/jobs/page-data.json           careers.linecorp.com/ko/jobs  custom/line.py 의 detail 경로
+ *
+ * SK플래닛도 처음에는 여기 있었는데, 확인해 보니 `source_url` 이 이미 사람용
+ * `www.skcareers.com/Recruit/Index` 였습니다 — 크롤러가 목록을 긁는
+ * `Recruit/GetRecruitList` 와 저장하는 `source_url` 이 다릅니다
+ * (`custom/skcareers.py` 의 `LIST_URL` 과 `INDEX_URL`). 바꿀 게 없었습니다.
+ *
+ * 삼성과 삼성반도체가 같은 주소인 것은 복붙이 아닙니다 — `custom/samsungds.py`
+ * 가 "dsrecruit.com 은 직무 소개 사이트라 공고 목록이 없다. 지원 CTA 가
+ * 삼성커리어스로 향한다" 고 적어 두고 같은 목록에서 DS부문 행만 걸러 씁니다.
+ * ──────────────────────────────────────────────────────────────────────────
  */
+
+const REPO_ROOT = new URL("../../../../", import.meta.url);
 
 const indexes = {
   fixtures: JSON.parse(
-    readFileSync(
-      new URL("../../../../data/fixtures/index.json", import.meta.url),
-      "utf8",
-    ),
+    readFileSync(new URL("data/fixtures/index.json", REPO_ROOT), "utf8"),
   ) as CompanyIndex,
   published: JSON.parse(
-    readFileSync(
-      new URL("../../../../data/published/index.json", import.meta.url),
-      "utf8",
-    ),
+    readFileSync(new URL("data/published/index.json", REPO_ROOT), "utf8"),
   ) as CompanyIndex,
 };
 
 /**
  * 공고 크롤러가 닿지 못한 회사. 이 셋은 `data/work/job_postings/processed`
- * 에 파일이 없어(`data/research/area_postings_match` 의 `posting_source`
- * 도 null) 확인된 주소가 없습니다. 주소를 지어내지 않고 링크를 안 그립니다.
+ * 에 파일이 없고 `data/research/area_postings_match` 의 `posting_source`
+ * 도 null 이라 확인된 주소가 없습니다. 주소를 지어내지 않고 링크를 안
+ * 그립니다.
  *
  * 크롤러가 이 회사들을 잡게 되면 여기서 빼고 인덱스에 주소를 넣습니다.
  */
 const WITHOUT_CAREERS_URL = ["nextree", "afinit", "baemin"];
+
+/** 크롤러 소스 전체를 한 덩어리 문자열로. 주소를 거기서 찾기 위한 것입니다. */
+function crawlerSource(): string {
+  const root = new URL(
+    "pipeline/experiments/job_postings_crawler",
+    REPO_ROOT,
+  ).pathname;
+
+  const read = (dir: string): string =>
+    readdirSync(dir)
+      .map((entry) => {
+        const path = join(dir, entry);
+        if (statSync(path).isDirectory()) return read(path);
+        return path.endsWith(".py") ? readFileSync(path, "utf8") : "";
+      })
+      .join("\n");
+
+  return read(root);
+}
 
 describe("회사 채용 목록 주소", () => {
   for (const [name, index] of Object.entries(indexes)) {
@@ -49,16 +94,67 @@ describe("회사 채용 목록 주소", () => {
         expect(missing.sort()).toEqual([...WITHOUT_CAREERS_URL].sort());
       });
 
-      it("주소는 사람이 열 수 있는 https 목록 페이지다", () => {
+      it("주소는 https 다", () => {
         for (const company of index.companies) {
           if (!company.careersUrl) continue;
           expect(company.careersUrl).toMatch(/^https:\/\//);
+        }
+      });
 
-          /* 크롤러가 쓴 기계용 엔드포인트가 그대로 새어 들어오는 일을
-             막습니다 — `loadJobList.do` · `page-data.json` 처럼 브라우저로
-             열면 JSON 이 뜨는 주소들입니다. */
+      /**
+       * 지어낸 주소가 섞이지 않았는지 봅니다.
+       *
+       * 이 필드의 유일한 약속은 "크롤러가 연 곳" 입니다. 주소가 살아 있는지는
+       * 여기서 못 봅니다 — 사람이 눌러 봐야 합니다. 하지만 **출처가 없는 값**
+       * 은 여기서 잡힙니다. 어느 크롤러 파일에도 없는 주소를 인덱스에 적으면
+       * 그건 누군가 손으로 지어낸 것입니다.
+       *
+       * 크롤러를 고쳐서 이게 깨지면 회사가 채용 사이트를 옮겼다는 뜻일 수
+       * 있으니, 테스트를 고치기 전에 인덱스 쪽을 먼저 보세요.
+       */
+      it("주소는 크롤러 소스에 그대로 있다 — 지어낸 값이 아니다", () => {
+        const source = crawlerSource();
+        const invented = index.companies
+          .filter(
+            (company) =>
+              company.careersUrl && !source.includes(company.careersUrl),
+          )
+          .map((company) => `${company.slug}: ${company.careersUrl}`);
+
+        expect(invented).toEqual([]);
+      });
+
+      /**
+       * 기계용 주소가 새어 들어오는 걸 막습니다. 둘로 나눠서 봅니다.
+       *
+       * **1. 모양으로 잡히는 것** — `.json` 으로 끝나거나 `api.` 호스트.
+       * 라인플러스의 `page-data.json` 과, 나인하이어 네 곳의
+       * `api.ninehire.com/…` 가 걸립니다. 후자는 `job_posting_urls` 로
+       * 되살린 파일의 `source_url` 이 그 값이라, 거기서 다시 뽑으면 그대로
+       * 들어올 수 있습니다.
+       *
+       * **2. 모양으로는 안 잡히는 것** — 네이버의 `loadJobList.do` 는
+       * 확장자도 호스트도 평범해서 규칙으로 구분할 수 없습니다. 그래서 이름을
+       * 박아 둡니다. 이 값이 다시 들어올 경로가 실제로 있습니다 — 인덱스를
+       * 다시 만드는 사람이 `processed/{회사}.json` 의 `source_url` 을 기본으로
+       * 쓰면 네이버는 자동으로 이 주소가 됩니다. 위 표를 못 보고 지나갈 때
+       * 잡아 주는 것이 이 목록입니다.
+       *
+       * 여기 없는 회사도 주소가 죽어 있을 수 있습니다 — 그건 사람이 열어 봐야
+       * 압니다. 진짜 방어선은 정규식이 아니라 이 파일 맨 위의 출처 표입니다.
+       */
+      it("기계용 엔드포인트가 아니다", () => {
+        /** 크롤러가 긁을 때만 쓰는 주소. 사람이 열면 JSON 이 뜹니다. */
+        const MACHINE_ENDPOINTS = [
+          "https://recruit.navercorp.com/rcrt/loadJobList.do",
+          "https://careers.linecorp.com/page-data/ko/jobs/page-data.json",
+        ];
+
+        for (const company of index.companies) {
+          if (!company.careersUrl) continue;
           expect(company.careersUrl).not.toMatch(/\.json($|\?)/);
           expect(company.careersUrl).not.toMatch(/^https:\/\/api\./);
+          expect(MACHINE_ENDPOINTS).not.toContain(company.careersUrl);
         }
       });
     });
