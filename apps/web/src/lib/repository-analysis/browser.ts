@@ -76,7 +76,7 @@ function failed(
 }
 
 /**
- * 본문이 우리 JSON 이 아닐 때, **상태 코드만 보고** 이유를 고릅니다.
+ * 본문이 이유를 말해 주지 않을 때, **상태 코드로** 이유를 고릅니다.
  *
  * 우리 라우트는 실패해도 늘 JSON 을 줍니다(`route.ts` 의 `fail()`). 그러니
  * 파싱이 실패했다는 것은 **이 응답을 만든 것이 우리가 아니라는 뜻**입니다 —
@@ -96,7 +96,7 @@ function failed(
  * "오래 걸렸다" 가 아닙니다. 시간 탓으로 돌리면 문구가 틀린 원인을 말하고,
  * 사용자는 기다렸다 다시 눌러 봐야 같은 자리에서 또 죽는 것을 봅니다.
  */
-function bodilessFailureReason(status: number): RepositoryAnalysisFailure {
+function failureReasonFromStatus(status: number): RepositoryAnalysisFailure {
   return status === 504 || status === 408
     ? "analysis_timeout"
     : "llm_unavailable";
@@ -150,12 +150,21 @@ export async function analyzeRepository(
   try {
     data = (await response.json()) as RepositoryAnalysisResponse;
   } catch {
-    return failed(bodilessFailureReason(response.status));
+    return failed(failureReasonFromStatus(response.status));
   }
 
   if (!data.ok) {
-    /* 서버가 모르는 이유를 주면 그대로 화면에 내보내지 않습니다. */
-    const reason = isFailureReason(data.reason) ? data.reason : "llm_unavailable";
+    /* 서버가 모르는 이유를 주면 그대로 화면에 내보내지 않습니다. 다만 대신
+       내놓을 값을 `llm_unavailable` 로 **못 박지는 않습니다** — 상태 코드로
+       되돌아갑니다.
+
+       못 박으면 본문이 우연히 JSON 으로 읽히는 플랫폼 응답이 504 를 달고도
+       "잠시 뒤 다시 시도해 주세요" 로 떨어집니다. 위에서 고친 것과 같은
+       자리를 뒷문으로 다시 여는 셈입니다(#215). 우리 라우트가 나중에 새 이유를
+       추가해도, 그 이유에 붙은 상태 코드가 낡은 화면을 옳은 쪽으로 이끕니다. */
+    const reason = isFailureReason(data.reason)
+      ? data.reason
+      : failureReasonFromStatus(response.status);
     return failed(
       reason,
       reason === "analysis_rate_limited" ? retryPhrase(retryAfter) : undefined,

@@ -11,13 +11,21 @@ import type { RepositoryAnalysisResponse } from "./types";
  * 이 나머지 결과까지 버립니다.
  */
 
-function mockFetch(body: unknown, ok = true, headers: HeadersInit = {}): void {
+function mockFetch(
+  body: unknown,
+  ok = true,
+  headers: HeadersInit = {},
+  /* 실제 응답에는 늘 상태 코드가 붙습니다. 안 싣고 두면 `undefined` 가 흘러
+     다녀서, 코드를 보고 이유를 고르는 자리가 테스트에서 안 눌립니다. */
+  status = ok ? 200 : 502,
+): void {
   vi.stubGlobal(
     "fetch",
     vi.fn(
       async () =>
         ({
           ok,
+          status,
           headers: new Headers(headers),
           json: async () => body,
         }) as unknown as Response,
@@ -233,6 +241,16 @@ describe("analyzeRepository", () => {
     /* 단절은 응답 자체가 없어서 볼 상태 코드도 없습니다. 위의 504 와 **다른
        이유로 남아야 합니다** — 둘을 다시 뭉치면 #215 가 그대로 돌아옵니다. */
     expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+  });
+
+  it("본문이 JSON 으로 읽혀도 504 면 시간 문제로 읽는다", async () => {
+    /* 플랫폼이나 그 앞의 프록시가 JSON 으로 에러를 줄 수도 있습니다. 그때
+       `llm_unavailable` 로 못 박으면 #215 를 뒷문으로 다시 여는 셈입니다. */
+    mockFetch({ error: "gateway timeout" }, false, {}, 504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
   });
 
   it("모르는 실패 이유는 그대로 화면에 내보내지 않는다", async () => {
