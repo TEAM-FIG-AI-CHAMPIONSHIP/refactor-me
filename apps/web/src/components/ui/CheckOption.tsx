@@ -18,7 +18,7 @@ export function CheckboxCard({
   description?: string;
   checked: boolean;
   onChange: (next: boolean) => void;
-  /** 저장소 분석이 근거로 짚은 항목임을 표시할 때만 넘깁니다. */
+  /** 위 확인 칸에도 올라온 항목임을 알릴 때만 넘깁니다. 제목 옆에 배지로 붙습니다. */
   badge?: string;
 }) {
   return (
@@ -48,8 +48,12 @@ export function CheckboxCard({
         {/* 카드에서 가장 진한 글자입니다. 전에는 설명과 한 단계 차이(14 대 13)
             뿐이라 둘이 한 덩어리로 읽혔습니다. */}
         <span className="text-h3 font-semibold text-pretty">{label}</span>
+        {/* 이 항목이 위 "저장소에서 찾은 것" 에도 올라와 있다는 표시입니다. 같은
+            항목이 두 곳에 보이는데 표시가 없으면, 위에서 체크한 것이 왜 여기서도
+            켜져 있는지 설명이 없습니다. 후보 카드의 배지(`CandidateConfirm`)와
+            같은 모양입니다. 파랑은 누를 수 있는 것의 색이라 쓰지 않습니다(#218). */}
         {badge && (
-          <Chip tone="accent" className="px-2 py-0.5 font-mono text-meta">
+          <Chip className="border border-line-strong font-semibold">
             {badge}
           </Chip>
         )}

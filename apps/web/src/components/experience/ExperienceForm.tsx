@@ -94,7 +94,14 @@ export function ExperienceForm({
   const askable = candidates.filter((candidate) =>
     allowedItemIds.has(candidate.experienceId),
   );
-  const askableIdSet = new Set(askable.map((c) => c.experienceId));
+  /* 카탈로그 카드의 배지는 위 확인 칸에서 그 항목이 받은 등급을 그대로 씁니다.
+     전부 "강한 근거" 로 적으면 `확인 필요` 로 올라간 항목에도 거짓 표시가 됩니다. */
+  const catalogBadge = new Map(
+    askable.map((c) => [
+      c.experienceId,
+      c.evidenceLevel === "strong_signal" ? "강한 근거" : "확인 필요",
+    ]),
+  );
 
   /* 저장소를 실제로 준 적이 있는지. 세션(역매칭 흐름)이든 저장된 입력이든
      한 곳에라도 있으면 준 것으로 봅니다. */
@@ -185,7 +192,7 @@ export function ExperienceForm({
                 /* 위 확인 칸에 올라간 항목은 배지를 답니다. 같은 항목이 두 곳에
                    보이는데 표시가 없으면, 위에서 체크한 것이 왜 여기서도 켜져
                    있는지 설명이 없습니다. */
-                badge={askableIdSet.has(item.id) ? "코드 근거" : undefined}
+                badge={catalogBadge.get(item.id)}
               />
             ))}
           </div>
