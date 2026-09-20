@@ -4,9 +4,11 @@ import { useSyncExternalStore } from "react";
 import { routes } from "@/lib/routes";
 import {
   mergeRepositoryCandidates,
+  type RepositoryCandidates,
   type MergedCandidate,
 } from "@/lib/repository-analysis/merge";
 import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
+import { isCurrentAnalysis } from "@/lib/repository-analysis/versions";
 
 export type MatchFlow = {
   role: string;
@@ -75,9 +77,9 @@ function safeAnalyses(value: unknown): Record<string, RepositoryAnalysis> {
         ? row.keywords.filter((k): k is string => typeof k === "string")
         : [],
       versions: row.versions as RepositoryAnalysis["versions"],
-      candidates: (
-        row.candidates as RepositoryAnalysis["candidates"]
-      ).filter(hasEvidence),
+      candidates: (row.candidates as RepositoryAnalysis["candidates"]).filter(
+        hasEvidence,
+      ),
     };
   }
   return out;
@@ -205,17 +207,49 @@ export function saveMatchRepositories(
  * 순서는 화면에 적어 둔 저장소 순서를 따릅니다 — 분석이 끝난 순서를 따르면
  * 새로 고칠 때마다 목록이 뒤집힙니다.
  */
-export function useMatchCandidates(role: string): MergedCandidate[] {
+export function useMatchCandidates(
+  role: string,
+  catalogVersion: number,
+): MergedCandidate[] {
   const flow = useMatchFlow(role);
   if (!flow) return [];
-  return mergeRepositoryCandidates(
-    flow.repositories.flatMap((url) => {
-      const analysis = flow.analyses[url];
-      return analysis
-        ? [{ repositoryUrl: url, candidates: analysis.candidates }]
-        : [];
-    }),
-  );
+  return mergeRepositoryCandidates(currentCandidates(flow, catalogVersion));
+}
+
+/**
+ * 지금 기준으로 낸 판정만 남깁니다.
+ *
+ * 후보는 경험 항목 id 에 붙어 있고, 문장(`statement` · `confirmationQuestion`)
+ * 은 모델이 **그때의 카탈로그를 보고** 쓴 것입니다. 카탈로그가 바뀌면 둘의
+ * 수명이 갈립니다 — 저장된 경험 입력은 `useExperience(catalogVersion)` 가
+ * 버리고, 서버 캐시는 키에 버전이 들어 있어 안 섞이는데, **세션에 담긴 이
+ * 후보만 아무도 안 봤습니다**(#196).
+ *
+ * 없어진 id 는 `ExperienceForm` 의 `allowedItemIds` 가 걸러 냅니다. 남는 것은
+ * **id 는 그대로인데 뜻이 바뀐 항목**입니다. 실제로 그런 적이 있습니다 —
+ * `#158` 이 라벨 44개를 바꿨고 그때 `version` 은 안 올랐습니다. 그 구간에서는
+ * 옛 기준으로 쓰인 문장이 새 라벨 옆에 남았습니다.
+ *
+ * ── 카탈로그만 보면 모자랍니다(#197 리뷰) ───────────────────────────────
+ * 처음에는 `catalogVersion` 하나만 봤습니다. 판정을 가르는 값은 넷인데
+ * 하나만 본 것이라, **카탈로그를 안 건드리고 프롬프트만 고치면** 옛 후보가
+ * 그대로 살아남습니다. `#198` 이 정확히 그렇게 합니다 — 프롬프트에서 항목
+ * 8개를 빼고 `PROMPT_VERSION` 만 올리므로, 여기서 안 막으면 서버가 이제
+ * 거부하는 id 를 세션이 들고 있게 됩니다.
+ *
+ * 그래서 서버 캐시 키와 **같은 목록**을 보는 `isCurrentAnalysis` 에 맡깁니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+export function currentCandidates(
+  flow: MatchFlow,
+  catalogVersion: number,
+): RepositoryCandidates[] {
+  return flow.repositories.flatMap((url) => {
+    const analysis = flow.analyses[url];
+    if (!analysis) return [];
+    if (!isCurrentAnalysis(analysis.versions, catalogVersion)) return [];
+    return [{ repositoryUrl: url, candidates: analysis.candidates }];
+  });
 }
 
 /** 경험 저장 직전에 임시 흐름을 꺼내고 지웁니다. */
