@@ -430,3 +430,48 @@ class TestSuggestionIdComesFromContent:
         by_title = {s["title"]: s["id"] for s in full}
         for suggestion in trimmed:
             assert suggestion["id"] == by_title[suggestion["title"]]
+
+
+class TestIdenticalSuggestionsDoNotSinkTheCombination:
+    """내용이 같은 제안이 둘이면 **하나만 남깁니다.**
+
+    id 가 내용에서 나오므로 그대로 두면 id 가 겹치고,
+    ``_reject_duplicate_suggestion_ids`` 가 검증 오류를 내고, 오류가 있으면
+    ``publish=False`` 로 떨어집니다. 제목 슬러그를 쓰던 때에는 ``-2`` 가 붙어
+    둘 다 살았으니, 이 방어가 없으면 제안 하나 때문에 조합 하나를 잃습니다.
+    """
+
+    def _duplicated_output(self) -> dict:
+        output = _synthetic_generator_output()
+        first = output["suggestions"]["new"][0]
+        output["suggestions"]["new"].append(json.loads(json.dumps(first)))
+        return output
+
+    def test_duplicate_is_dropped_not_the_whole_combination(self, experience_catalog):
+        result = convert_to_analysis(
+            self._duplicated_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        new_suggestions = result["analysis"]["suggestions"]["new"]
+        ids = [s["id"] for s in new_suggestions]
+        assert len(ids) == len(set(ids))
+        titles = [s["title"] for s in new_suggestions]
+        assert titles.count("재고 이벤트 파이프라인 만들어보기") == 1
+
+    def test_publish_is_not_blocked_by_the_duplicate(self, experience_catalog):
+        """이 방어의 목적입니다 — 게시가 막히면 안 됩니다."""
+        result = convert_to_analysis(
+            self._duplicated_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        baseline = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        assert result["publish"] == baseline["publish"]

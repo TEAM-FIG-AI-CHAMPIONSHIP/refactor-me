@@ -64,6 +64,7 @@ LLM 호출 없음, 결정적(deterministic) 변환.
 from __future__ import annotations
 
 import hashlib
+import unicodedata
 from collections.abc import Sequence
 from typing import Any, TypedDict
 
@@ -128,12 +129,16 @@ class ConversionResult(TypedDict):
 
 
 def _normalize(text: str) -> str:
-    """해시에 넣기 전에 공백만 고릅니다.
+    """해시에 넣기 전에 공백과 유니코드 표현을 고릅니다.
 
     같은 제안이 재생성돼서 들여쓰기나 줄바꿈만 달라졌다면 같은 id 여야 합니다.
     뜻이 바뀌지 않는 차이로 id 가 흔들리면 이 방식을 쓰는 이유가 없어집니다.
+
+    ``NFC`` 도 같은 이유입니다. 한글은 ``한`` 을 한 글자로도, 자모 셋으로도 적을
+    수 있어서 눈으로는 같은데 바이트가 다릅니다. 지금 게시본은 4,331개 문자열이
+    전부 NFC 라 이 줄이 바꾸는 값은 없지만, 없으면 언젠가 조용히 어긋납니다.
     """
-    return " ".join(text.split())
+    return " ".join(unicodedata.normalize("NFC", text).split())
 
 
 def _content_id(kind: str, parts: Sequence[str]) -> str:
@@ -220,6 +225,37 @@ def _map_deepen_suggestion(raw: JsonObject) -> JsonObject:
     }
 
 
+def _ids(suggestions: list[JsonObject]) -> set[str]:
+    return {s["id"] for s in suggestions}
+
+
+def _drop_duplicate_ids(
+    suggestions: list[JsonObject], *, seen: set[str] | None = None
+) -> list[JsonObject]:
+    """id 가 겹치는 제안을 하나만 남깁니다. 순서는 그대로입니다.
+
+    id 가 내용에서 나오므로 여기서 걸리는 것은 **내용이 완전히 같은 제안**
+    입니다. 같은 것을 두 장 그릴 이유가 없습니다.
+
+    그냥 두면 조합이 통째로 빠집니다. ``_reject_duplicate_suggestion_ids`` 가
+    검증 오류를 내고, 오류가 있으면 ``publish=False`` 로 떨어집니다. 제목
+    슬러그를 쓰던 때에는 ``-2`` 꼬리표가 붙어 둘 다 살았으니, 고치지 않으면
+    이 PR 이 **제안 하나 때문에 조합 하나를 잃는 길**을 새로 엽니다.
+
+    모델이 같은 것을 두 번 내는 일은 실제로 있습니다 — 같은 글을 두 번 인용한
+    제안이 107개였습니다(#188). 지금 게시본에 내용이 같은 제안 쌍은 0건이지만,
+    0건이라는 것과 안 생긴다는 것은 다릅니다.
+    """
+    kept: list[JsonObject] = []
+    known = set(seen or ())
+    for suggestion in suggestions:
+        if suggestion["id"] in known:
+            continue
+        known.add(suggestion["id"])
+        kept.append(suggestion)
+    return kept
+
+
 # ── 핵심 변환 함수 ────────────────────────────────────────────────────────────
 
 
@@ -285,8 +321,10 @@ def convert_to_analysis(
     quote_validated_deepen = quote_report["proposals"]["deep_dive"]
 
     # 3~4) 필드 매핑 + id 부여
-    mapped_new = [_map_new_suggestion(r) for r in quote_validated_new]
-    mapped_deepen = [_map_deepen_suggestion(r) for r in quote_validated_deepen]
+    mapped_new = _drop_duplicate_ids([_map_new_suggestion(r) for r in quote_validated_new])
+    mapped_deepen = _drop_duplicate_ids(
+        [_map_deepen_suggestion(r) for r in quote_validated_deepen], seen=_ids(mapped_new)
+    )
 
     # 5) 경험 id 연결·검증 (기본 비활성 — 모듈 docstring "경험 연결은 기본 비활성" 참고)
     if link_experience:
