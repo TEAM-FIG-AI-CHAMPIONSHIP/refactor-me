@@ -27,13 +27,14 @@ export const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
  * 쓴 뒤 통째로 버리는, 가장 비싼 실패입니다.
  *
  * 상한일 뿐 청구는 실제로 쓴 만큼이라 올려도 평소 비용은 그대로입니다. 다만
- * 무한정 올리지는 않습니다 — 출력이 길어지면 생성 시간도 같이 늘기 때문입니다.
- * 8,000 을 줬을 때 실제로 아래 타임아웃에 걸렸습니다.
+ * 무한정 올리지는 않습니다 — **출력이 길어지면 사람이 기다리는 시간도 같이
+ * 늘기 때문입니다.** 실측에서 출력 1,239 토큰이 10초, 2,745 토큰이 24초였고
+ * (GitHub 수집 포함) §18 이 화면에 건 목표는 20~30초입니다. 8,000 토큰을
+ * 다 쓰는 답이면 그 목표를 명백히 넘깁니다.
  *
- * **막는 것이 60초라는 숫자는 아닙니다.** 그 값은 우리가 정했고 올릴 수도
- * 있습니다. 진짜 제약은 §18 이 화면에 건 20~30초입니다 — 그 안에는 GitHub
- * 수집도 들어갑니다. 그러니 이 상한을 다시 볼 때 같이 정해야 하는 것은
- * 타임아웃이 아니라 **사람이 기다려 줄 시간**입니다.
+ * 막는 것은 아래 60초가 아닙니다. 그 값은 우리가 정했고 올릴 수도 있습니다 —
+ * 이 상한을 다시 볼 때 같이 정해야 하는 것은 타임아웃이 아니라 **사람이
+ * 기다려 줄 시간**입니다.
  *
  * 분량을 실제로 누르는 일은 프롬프트(후보 8개·근거 1~2개)가 맡고, 이 값은
  * 그 위의 여유폭입니다.
@@ -123,20 +124,12 @@ export async function countInputTokens(
   if (!key) return { ok: false, reason: "no_key" };
 
   const { system, message } = buildRequest(input);
-  const client = new Anthropic({
-    apiKey: key,
-    timeout: REQUEST_TIMEOUT_MS,
-    /* SDK 기본값은 2회 재시도이고 **타임아웃도 재시도 대상**입니다. 그대로
-       두면 60초짜리 생성을 최대 세 번 태우고(벽시계 180초, §18 목표의 여섯
-       배) 사용자는 `analysis_timeout` 한 줄만 봅니다. 요청을 끊어도 저쪽은
-       생성을 마치고 청구하므로, 그 세 번이 전부 돈입니다.
-
-       게다가 이 경로만 장부에 안 남습니다 — 예외로 던져지는 자리라 `usage`
-       를 받아올 데가 없어서, 가장 비싼 실패가 0원으로 집계됩니다. 재시도는
-       `analysis_timeout` 을 화면에 돌려주고 사람이 다시 누르게 하는 편이
-       낫습니다. 그때는 무엇을 태웠는지 한 번은 보입니다. */
-    maxRetries: 0,
-  });
+  /* 여기는 재시도를 끄지 않습니다. `count_tokens` 는 무료라 껐을 때 아끼는
+     돈이 0원인 반면, 잃는 것은 있습니다 — 세기가 한 번 삐끗하면
+     (`reason: "unavailable"`) 부르는 쪽이 `MAX_INPUT_TOKENS` 검사를 건너뛴
+     채 유료 호출로 넘어갑니다. 무료 호출의 재시도가 그 상한을 떠받치고
+     있습니다. */
+  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
 
   try {
     const counted = await client.messages.countTokens({
@@ -215,14 +208,16 @@ export async function callAnalysis(
     apiKey: key,
     timeout: REQUEST_TIMEOUT_MS,
     /* SDK 기본값은 2회 재시도이고 **타임아웃도 재시도 대상**입니다. 그대로
-       두면 60초짜리 생성을 최대 세 번 태우고(벽시계 180초, §18 목표의 여섯
-       배) 사용자는 `analysis_timeout` 한 줄만 봅니다. 요청을 끊어도 저쪽은
-       생성을 마치고 청구하므로, 그 세 번이 전부 돈입니다.
+       두면 60초짜리 생성을 최대 세 번 태웁니다 — 요청을 끊어도 저쪽은 생성을
+       마치고 청구하므로 그 세 번이 전부 돈입니다. 게다가 이 경로는 예외로
+       던져지는 자리라 `usage` 를 실을 수 없어, 가장 비싼 실패가 장부에 0원으로
+       남습니다.
 
-       게다가 이 경로만 장부에 안 남습니다 — 예외로 던져지는 자리라 `usage`
-       를 받아올 데가 없어서, 가장 비싼 실패가 0원으로 집계됩니다. 재시도는
-       `analysis_timeout` 을 화면에 돌려주고 사람이 다시 누르게 하는 편이
-       낫습니다. 그때는 무엇을 태웠는지 한 번은 보입니다. */
+       429·529 는 요청이 거절된 것이라 생성도 청구도 없어서 재시도가 공짜인데,
+       그것까지 같이 꺼집니다. **알고 끕니다** — 백오프를 기다리면 §18 의
+       20~30초를 어차피 넘겨서, 기다리게 하느니 실패를 돌려주고 사람이 다시
+       누르게 하는 편이 낫습니다. 무료인 `countInputTokens` 는 이 판단이
+       반대라 거기서는 기본값을 씁니다. */
     maxRetries: 0,
   });
   const chosenModel = model();
@@ -267,7 +262,15 @@ export async function callAnalysis(
       /* 408·504 는 시간이 모자란 것이고 429·5xx 는 저쪽 사정입니다.
          화면이 "다시 해 보세요" 와 "지금은 안 됩니다" 를 갈라 말해야
          해서 이유를 나눕니다. */
-      if (error.status === 408 || error.status === 504) {
+      /* 클라이언트 타임아웃은 `APIConnectionTimeoutError` 로 오고 **status 가
+         `undefined`** 입니다(SDK 0.126.0 에서 확인). status 만 보면 아래
+         `llm_unavailable` 로 떨어져서, 1분을 기다린 사람이 "다시 시도해
+         주세요" 가 아니라 "지금은 할 수 없어요" 를 봅니다. */
+      if (
+        error instanceof Anthropic.APIConnectionTimeoutError ||
+        error.status === 408 ||
+        error.status === 504
+      ) {
         return { ok: false, reason: "analysis_timeout" };
       }
       return { ok: false, reason: "llm_unavailable" };
