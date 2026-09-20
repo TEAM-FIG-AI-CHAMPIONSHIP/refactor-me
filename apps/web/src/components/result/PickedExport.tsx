@@ -8,6 +8,7 @@ import {
   countPicked,
   toMarkdown,
   usePicks,
+  type Scope,
 } from "@/lib/suggestion-picks";
 
 /**
@@ -20,9 +21,18 @@ import {
  *
  * 파일로 내려받지 않고 글로 보여줍니다. 붙여 넣을 곳이 대부분 웹 편집기라
  * 파일을 거치면 단계만 하나 늘어납니다.
+ *
+ * 지금 보고 있는 조합(`scope`)의 바구니만 내보냅니다. 제목은 이 회사×직무인데
+ * 내용에 다른 회사 할 일이 섞이면 붙여 넣은 사람이 그것을 걸러야 합니다.
  */
-export function PickedExport({ heading }: { heading: string }) {
-  const picks = usePicks();
+export function PickedExport({
+  scope,
+  heading,
+}: {
+  scope: Scope;
+  heading: string;
+}) {
+  const picks = usePicks(scope);
   const [copied, setCopied] = useState(false);
   const total = countPicked(picks);
 
@@ -47,7 +57,11 @@ export function PickedExport({ heading }: { heading: string }) {
         </p>
         {total > 0 && (
           <div className="flex items-center gap-2">
-            <Button variant="ghost" onClick={clearPicks} className="px-3 py-2">
+            <Button
+              variant="ghost"
+              onClick={() => clearPicks(scope)}
+              className="px-3 py-2"
+            >
               비우기
             </Button>
             <Button variant="primary" onClick={copy} className="px-4 py-2">
