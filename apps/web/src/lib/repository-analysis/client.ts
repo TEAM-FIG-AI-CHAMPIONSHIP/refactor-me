@@ -27,9 +27,16 @@ export const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
  * 쓴 뒤 통째로 버리는, 가장 비싼 실패입니다.
  *
  * 상한일 뿐 청구는 실제로 쓴 만큼이라 올려도 평소 비용은 그대로입니다. 다만
- * 무한정 올리지는 않습니다 — 출력이 길어지면 생성 시간도 같이 늘어 아래 60초
- * 에 걸립니다(8,000 을 줬을 때 실제로 걸렸습니다). 분량을 실제로 누르는 일은
- * 프롬프트(후보 8개·근거 1~2개)가 맡고, 이 값은 그 위의 여유폭입니다.
+ * 무한정 올리지는 않습니다 — 출력이 길어지면 생성 시간도 같이 늘기 때문입니다.
+ * 8,000 을 줬을 때 실제로 아래 타임아웃에 걸렸습니다.
+ *
+ * **막는 것이 60초라는 숫자는 아닙니다.** 그 값은 우리가 정했고 올릴 수도
+ * 있습니다. 진짜 제약은 §18 이 화면에 건 20~30초입니다 — 그 안에는 GitHub
+ * 수집도 들어갑니다. 그러니 이 상한을 다시 볼 때 같이 정해야 하는 것은
+ * 타임아웃이 아니라 **사람이 기다려 줄 시간**입니다.
+ *
+ * 분량을 실제로 누르는 일은 프롬프트(후보 8개·근거 1~2개)가 맡고, 이 값은
+ * 그 위의 여유폭입니다.
  */
 const MAX_OUTPUT_TOKENS = 4_000;
 
@@ -96,7 +103,11 @@ export function buildRequest(input: AnalysisCallInput): {
  */
 export type TokenCount =
   | { ok: true; tokens: number }
-  | { ok: false; reason: "no_key" | "billing" | "unavailable"; detail?: string };
+  | {
+      ok: false;
+      reason: "no_key" | "billing" | "unavailable";
+      detail?: string;
+    };
 
 /**
  * 토큰을 세되 과금하지 않습니다.
@@ -112,7 +123,20 @@ export async function countInputTokens(
   if (!key) return { ok: false, reason: "no_key" };
 
   const { system, message } = buildRequest(input);
-  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
+  const client = new Anthropic({
+    apiKey: key,
+    timeout: REQUEST_TIMEOUT_MS,
+    /* SDK 기본값은 2회 재시도이고 **타임아웃도 재시도 대상**입니다. 그대로
+       두면 60초짜리 생성을 최대 세 번 태우고(벽시계 180초, §18 목표의 여섯
+       배) 사용자는 `analysis_timeout` 한 줄만 봅니다. 요청을 끊어도 저쪽은
+       생성을 마치고 청구하므로, 그 세 번이 전부 돈입니다.
+
+       게다가 이 경로만 장부에 안 남습니다 — 예외로 던져지는 자리라 `usage`
+       를 받아올 데가 없어서, 가장 비싼 실패가 0원으로 집계됩니다. 재시도는
+       `analysis_timeout` 을 화면에 돌려주고 사람이 다시 누르게 하는 편이
+       낫습니다. 그때는 무엇을 태웠는지 한 번은 보입니다. */
+    maxRetries: 0,
+  });
 
   try {
     const counted = await client.messages.countTokens({
@@ -163,7 +187,9 @@ export function parseCandidatePayload(
 
   try {
     const parsed: unknown = JSON.parse(trimmed.slice(start, end + 1));
-    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)
+    return typeof parsed === "object" &&
+      parsed !== null &&
+      !Array.isArray(parsed)
       ? (parsed as Record<string, unknown>)
       : null;
   } catch {
@@ -185,7 +211,20 @@ export async function callAnalysis(
   if (!key) return { ok: false, reason: "llm_unavailable" };
 
   const { system, message } = buildRequest(input);
-  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
+  const client = new Anthropic({
+    apiKey: key,
+    timeout: REQUEST_TIMEOUT_MS,
+    /* SDK 기본값은 2회 재시도이고 **타임아웃도 재시도 대상**입니다. 그대로
+       두면 60초짜리 생성을 최대 세 번 태우고(벽시계 180초, §18 목표의 여섯
+       배) 사용자는 `analysis_timeout` 한 줄만 봅니다. 요청을 끊어도 저쪽은
+       생성을 마치고 청구하므로, 그 세 번이 전부 돈입니다.
+
+       게다가 이 경로만 장부에 안 남습니다 — 예외로 던져지는 자리라 `usage`
+       를 받아올 데가 없어서, 가장 비싼 실패가 0원으로 집계됩니다. 재시도는
+       `analysis_timeout` 을 화면에 돌려주고 사람이 다시 누르게 하는 편이
+       낫습니다. 그때는 무엇을 태웠는지 한 번은 보입니다. */
+    maxRetries: 0,
+  });
   const chosenModel = model();
 
   /* 보내기 전에 셉니다. 넘치면 부르지 않습니다 — 상한을 넘겼다는 것을
@@ -205,9 +244,19 @@ export async function callAnalysis(
     response = await client.messages.create({
       model: chosenModel,
       max_tokens: MAX_OUTPUT_TOKENS,
-      /* 고정 접두어에 캐시를 겁니다. 같은 직무면 저장소가 바뀌어도 이
-         블록은 한 글자도 안 바뀌어서, 두 번째 저장소부터는 다시 안
-         보냅니다. 근거 묶음은 매번 달라 캐시를 걸지 않습니다. */
+      /* 고정 접두어에 캐시를 걸어 둡니다 — 같은 직무면 저장소가 바뀌어도 이
+         블록은 한 글자도 안 바뀝니다. 근거 묶음은 매번 달라 걸지 않습니다.
+
+         **다만 지금 모델에서는 실제로 안 걸립니다.** 실호출 응답의
+         `cache_creation_input_tokens` 와 `cache_read_input_tokens` 가 둘 다
+         0 이었습니다. 최소 캐시 프리픽스가 모델마다 있고 haiku-4-5 는 그
+         값이 커서, 시스템 블록(직무별 4,078~4,847자, 대략 2,600~3,600토큰)이
+         미달이면 에러 없이 조용히 넘어갑니다.
+
+         지우지 않고 둡니다. 아끼는 몫이 입력의 5% 안쪽이라 서두를 일이
+         아니고, §11.4 의 모델 선택(Haiku↔Sonnet)을 다시 할 때 이 선언이
+         그대로 살아나는 자리이기 때문입니다. 대신 **동작한다고 적어 두지는
+         않습니다** — 다음 사람이 그 줄을 믿고 비용을 계산하면 틀립니다. */
       system: [
         { type: "text", text: system, cache_control: { type: "ephemeral" } },
       ],
