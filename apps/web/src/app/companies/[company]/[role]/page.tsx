@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getAnalysis,
+  getCompany,
   getExperienceCatalog,
   hasContent,
   listCombinations,
@@ -14,6 +15,7 @@ import {
   DeepenSuggestions,
 } from "@/components/result/SuggestionCards";
 import { DomainChips } from "@/components/result/DomainChips";
+import { CareersLink } from "@/components/result/CareersLink";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
 import { AppHeader } from "@/components/ui/AppHeader";
@@ -82,11 +84,13 @@ function CollectingResult({
   role,
   companyName,
   jobName,
+  careersUrl,
 }: {
   company: string;
   role: string;
   companyName: string;
   jobName: string;
+  careersUrl?: string;
 }) {
   return (
     <>
@@ -116,6 +120,16 @@ function CollectingResult({
             />
           </div>
 
+          {/* 보여줄 결과가 없는 화면입니다. 전에는 나갈 곳이 back 버튼뿐이라
+              "없다" 로 끝났습니다. 우리가 아직 못 모았을 뿐 회사는 지금도
+              뽑고 있으니, 그 쪽은 열어 둡니다 — 결과가 있는 화면보다 오히려
+              여기서 더 쓸모 있습니다.
+
+              지금 게시 인덱스에는 이 화면을 그리는 조합이 0개라(모든 조합에
+              내용이 있습니다) 눈으로 확인할 수 없습니다. 인덱스에 선언만 된
+              조합이 생기면 그때 보입니다. */}
+          <CareersLink href={careersUrl} companyName={companyName} />
+
           <StepNav
             back={
               <ButtonLink variant="secondary" href={routes.companies}>
@@ -139,6 +153,11 @@ export default async function CompanyResultPage({ params }: Props) {
   const analysis = getAnalysis(company, role);
   if (!analysis) notFound();
 
+  /* 회사 표식은 분석 파일에 없습니다 — `Analysis.company` 는 `{slug, name}`
+     뿐이라 채용 목록 주소는 인덱스에서 가져옵니다. 두 갈래(수집 중 / 결과
+     있음)가 모두 쓰므로 갈라지기 전에 한 번만 읽습니다. */
+  const entry = getCompany(company);
+
   const catalog = getExperienceCatalog();
 
   /* 선언에는 있지만 아직 내용이 없는 조합입니다. 전에는 빈 껍데기 JSON 이
@@ -152,6 +171,7 @@ export default async function CompanyResultPage({ params }: Props) {
         role={role}
         companyName={analysis.company.name}
         jobName={analysis.job.name}
+        careersUrl={entry?.careersUrl}
       />
     );
   }
@@ -229,6 +249,28 @@ export default async function CompanyResultPage({ params }: Props) {
                 {`${analysis.job.name}로 접근할 수 있는 주제`}
               </GroupTitle>
               <DomainChips domains={analysis.domains} />
+              {/* 이 회사가 지금 뽑고 있는 것을 보러 나가는 문.
+
+                  칩 아래에 둡니다. 칩에 `공고 N건` 이 함께 뜨는 쪽에서는
+                  그 숫자를 읽은 자리에서 바로 "그 N건은 뭔데?" 가 이어지고,
+                  블로그 건수만 뜨는 쪽에서도 "이 회사가 이런 걸 한다" 다음에
+                  올 질문은 같습니다. 다만 게시본 79쪽 중 `공고 N건` 이
+                  실제로 보이는 건 24쪽(30%)이니, 이 자리의 근거를 숫자
+                  하나에만 걸지는 않습니다.
+
+                  링크는 직무·영역과 무관하게 회사 채용 목록 전체로 갑니다.
+                  우리가 가진 건 회사 단위 주소 하나뿐이고, 직무로 걸러진
+                  주소를 만들어 내면 그건 추측입니다.
+
+                  주소가 없는 회사에서는 `CareersLink` 가 스스로 아무것도
+                  그리지 않습니다. 이 절은 `domains` 가 있을 때만 그려지는데,
+                  게시본에 `domains` 가 빈 쪽은 0개라 그 때문에 가려지는
+                  회사는 없습니다. 내용이 아예 없는 조합은 여기 닿기 전에
+                  `CollectingResult` 로 갈라지고, 그쪽에도 같은 링크를 답니다. */}
+              <CareersLink
+                href={entry?.careersUrl}
+                companyName={analysis.company.name}
+              />
             </section>
           )}
 
