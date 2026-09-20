@@ -36,6 +36,23 @@ import {
 export const runtime = "nodejs";
 /** 저장소를 실제로 훑기 때문에 빌드 때 구울 수 없습니다. */
 export const dynamic = "force-dynamic";
+/**
+ * 플랫폼이 함수를 끊는 시각.
+ *
+ * **적지 않으면 배포 플랫폼 기본값을 따릅니다. 그 기본값이 10초면 성공하는
+ * 호출까지 전부 잘립니다** — 실측 응답이 10 · 17 · 18 · 21초입니다
+ * (`docs/repository-analysis/runs/2026-09-20-promptv4.md`). 로컬에서는 이
+ * 상한이 없어서, 배포판에서만 드러나는 자리입니다.
+ *
+ * 60 으로 두는 이유는 안쪽 시계와 맞추기 위해서입니다. 유료 호출은
+ * `REQUEST_TIMEOUT_MS`(60초)에 스스로 손을 뗍니다. 플랫폼이 그보다 먼저
+ * 끊으면 화면에는 `analysis_timeout` 대신 정체불명의 504 가 갑니다 —
+ * 무엇이 느렸는지 말할 수 있는 쪽이 끊어야 합니다.
+ *
+ * 앞단 GitHub 수집이 최악 32초라 최악 합계(123초)는 여기서도 잘립니다.
+ * 그 자리는 이미 실패 경로이고, Hobby 에서는 60 보다 더 올리지도 못합니다.
+ */
+export const maxDuration = 60;
 
 function fail(
   reason: RepositoryAnalysisFailure,
