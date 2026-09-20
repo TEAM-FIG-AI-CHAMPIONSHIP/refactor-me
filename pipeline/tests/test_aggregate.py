@@ -599,3 +599,36 @@ def test_dedupe_published_evidence_ids_keeps_domain_duplicates_in_scope() -> Non
     analysis = _published(["ev-x"], ["ev-y"], ["ev-z", "ev-z"])
     assert dedupe_published_evidence_ids(analysis) == 1
     assert analysis["domains"][0]["evidenceIds"] == ["ev-z"]
+
+
+def test_deduplicate_ids_keeps_non_strings_in_place() -> None:
+    """중복만 뺍니다 — 모양이 이상한 값을 조용히 지우면 안 됩니다 (#189 리뷰).
+
+    지우면 "데이터가 깨진 것을 치운 일" 이 "중복 제거" 로 보고되고, 부르는
+    쪽은 무엇이 사라졌는지 알 수 없습니다.
+    """
+    from career_compass_pipeline.aggregate import deduplicate_ids
+
+    assert deduplicate_ids(["ev-a", None, "ev-a", 7, "ev-b"]) == [
+        "ev-a",
+        None,
+        7,
+        "ev-b",
+    ]
+
+
+def test_dedupe_published_evidence_ids_does_not_drop_broken_entries() -> None:
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published(["ev-x", None, "ev-x"], ["ev-y"], ["ev-z"])
+    assert dedupe_published_evidence_ids(analysis) == 1
+    assert analysis["suggestions"]["new"][0]["evidenceIds"] == ["ev-x", None]
+
+
+def test_dedupe_published_evidence_ids_reports_nothing_for_broken_only() -> None:
+    """비문자열만 있고 중복이 없으면 바꿀 것이 없습니다 — 세지도 않습니다."""
+    from career_compass_pipeline.aggregate import dedupe_published_evidence_ids
+
+    analysis = _published([None, 7], ["ev-y"], ["ev-z"])
+    assert dedupe_published_evidence_ids(analysis) == 0
+    assert analysis["suggestions"]["new"][0]["evidenceIds"] == [None, 7]
