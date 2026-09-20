@@ -146,12 +146,25 @@ export async function analyzeRepository(
 
   const retryAfter = response.headers.get("Retry-After");
 
-  let data: RepositoryAnalysisResponse;
+  let payload: unknown;
   try {
-    data = (await response.json()) as RepositoryAnalysisResponse;
+    payload = await response.json();
   } catch {
     return failed(failureReasonFromStatus(response.status));
   }
+
+  /* 위 `catch` 를 지나왔다고 우리 본문인 것은 아닙니다 — `JSON.parse("null")`
+     은 **성공해서** `null` 을 돌려줍니다. 그대로 두면 바로 아래에서 `data.ok`
+     를 읽다 `TypeError` 로 던지는데, 이 함수는 던지면 안 됩니다.
+
+     원시값(`"gateway error"` · `123`)이 지금 안 던지는 것은 맞아서가 아니라
+     원시값 속성 접근이 안 던질 뿐입니다. 모양을 여기서 한 번 보고, 아니면
+     본문을 못 읽은 것과 같이 상태 코드로 이유를 고릅니다. 모양을 본 **뒤에**
+     이름을 붙이는 것이라 아래 `data` 는 읽어도 되는 값입니다. */
+  if (typeof payload !== "object" || payload === null) {
+    return failed(failureReasonFromStatus(response.status));
+  }
+  const data = payload as RepositoryAnalysisResponse;
 
   /* 성공 모양은 **우리 라우트만** 보냅니다 — 200 에, `satisfies
      RepositoryAnalysisResponse` 가 모양을 붙들고 있는 본문으로. 그래서

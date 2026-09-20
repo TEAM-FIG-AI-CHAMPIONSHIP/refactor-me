@@ -54,7 +54,7 @@ export const dynamic = "force-dynamic";
  * 옵니다. 안쪽이 먼저 손을 떼는 경우는 사실상 없습니다.
  *
  * 그래서 최악 합계(123초)는 여기서 잘립니다. 잘렸을 때 **화면 문구는**
- * `browser.ts` 의 `bodilessFailureReason()` 이 플랫폼 504 를 읽어
+ * `browser.ts` 의 `failureReasonFromStatus()` 이 플랫폼 504 를 읽어
  * `analysis_timeout` 으로 맞춥니다(#215) — 다만 그것은 문구를 바로잡은
  * 것이지 **잘리는 것을 막은 것이 아닙니다.** 제대로 고치려면 앞단 시계부터
  * 줄여야 합니다.

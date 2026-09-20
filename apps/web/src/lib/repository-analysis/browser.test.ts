@@ -270,6 +270,33 @@ describe("analyzeRepository", () => {
     expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
   });
 
+  /**
+   * `JSON.parse("null")` 은 **성공합니다** — `mockBodilessResponse` 와 달리
+   * `json()` 의 `catch` 를 그냥 지나가서, 바로 아래에서 `data.ok` 를 읽다
+   * 던집니다.
+   *
+   * 던지면 결과를 잃는 데서 끝나지 않습니다. `RepositoryForm` 이
+   * `setAnalyzing(false)` 를 성공 경로에서만 부르고 `try/finally` 도 없어서,
+   * 화면이 "저장소를 살펴보는 중이에요." 에서 멈추고 누를 버튼도 없습니다.
+   */
+  it("본문이 JSON null 로 읽혀도 던지지 않는다", async () => {
+    mockFetch(null, false, {}, 504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+  });
+
+  it("성공 상태인데 본문이 JSON null 이어도 던지지 않는다", async () => {
+    /* 200 이면 `!response.ok` 가 단락 평가로 걸러 주지도 않습니다 — 실패
+       상태와 **다른 줄**에서 던지므로 따로 못 박습니다. */
+    mockFetch(null, true, {}, 200);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+  });
+
   it("모르는 실패 이유는 그대로 화면에 내보내지 않는다", async () => {
     mockFetch({ ok: false, reason: "서버가 새로 만든 이유" }, false);
 
