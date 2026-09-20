@@ -253,6 +253,23 @@ describe("analyzeRepository", () => {
     expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
   });
 
+  /**
+   * 이 함수의 계약은 **던지지 않는 것**입니다. 부르는 쪽이 저장소 셋을
+   * `Promise.all` 로 묶어서, 하나가 던지면 성공한 나머지 결과까지 버려집니다
+   * (§12.3·결정 로그 11).
+   *
+   * `data.ok` 만 믿으면 그 계약이 깨집니다 — 상태 코드가 실패를 말하는데
+   * 본문이 `ok: true` 로 읽히면 성공 갈래로 들어가 `data.repository.url` 에서
+   * `TypeError` 가 납니다.
+   */
+  it("본문이 ok: true 라 해도 상태 코드가 실패면 던지지 않는다", async () => {
+    mockFetch({ ok: true }, false, {}, 504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+  });
+
   it("모르는 실패 이유는 그대로 화면에 내보내지 않는다", async () => {
     mockFetch({ ok: false, reason: "서버가 새로 만든 이유" }, false);
 

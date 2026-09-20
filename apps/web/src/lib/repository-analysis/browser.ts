@@ -153,7 +153,16 @@ export async function analyzeRepository(
     return failed(failureReasonFromStatus(response.status));
   }
 
-  if (!data.ok) {
+  /* 성공 모양은 **우리 라우트만** 보냅니다 — 200 에, `satisfies
+     RepositoryAnalysisResponse` 가 모양을 붙들고 있는 본문으로. 그래서
+     `data.ok` 만 보지 않고 상태 코드와 **함께** 봅니다.
+
+     `data.ok` 만 보면, 상태 코드가 실패를 말하는데 본문이 어쩌다 `ok: true`
+     로 읽히는 응답이 성공 갈래로 들어옵니다. 거기서 `data.repository.url` 을
+     읽다 `TypeError` 로 **던집니다.** 이 함수는 던지면 안 됩니다 — 부르는
+     쪽이 저장소 셋을 `Promise.all` 로 묶어서, 하나가 던지면 성공한 나머지
+     결과까지 같이 버려집니다(§12.3·결정 로그 11). */
+  if (!response.ok || !data.ok) {
     /* 서버가 모르는 이유를 주면 그대로 화면에 내보내지 않습니다. 다만 대신
        내놓을 값을 `llm_unavailable` 로 **못 박지는 않습니다** — 상태 코드로
        되돌아갑니다.
@@ -162,8 +171,9 @@ export async function analyzeRepository(
        "잠시 뒤 다시 시도해 주세요" 로 떨어집니다. 위에서 고친 것과 같은
        자리를 뒷문으로 다시 여는 셈입니다(#215). 우리 라우트가 나중에 새 이유를
        추가해도, 그 이유에 붙은 상태 코드가 낡은 화면을 옳은 쪽으로 이끕니다. */
-    const reason = isFailureReason(data.reason)
-      ? data.reason
+    const declared = data.ok ? undefined : data.reason;
+    const reason = isFailureReason(declared)
+      ? declared
       : failureReasonFromStatus(response.status);
     return failed(
       reason,
