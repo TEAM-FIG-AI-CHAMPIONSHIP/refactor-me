@@ -15,6 +15,7 @@ import { ArrowLeftIcon, PlusIcon } from "@/components/ui/icons";
 import { useExperience } from "@/lib/experience-store";
 import {
   carriedFromFlow,
+  repositoriesToAnalyze,
   carryRepositoryAnalyses,
   saveMatchRepositories,
   useMatchExit,
@@ -164,15 +165,20 @@ export function RepositoryForm({
       .map((repository) => repository.trim())
       .filter((repository) => parseGithubUrl(repository) !== null);
 
+    /* 부를 것과 담을 것은 다릅니다(#204). `analyzed` 가 곧 `다시 살펴보기` 라,
+       그 라벨로 누른 것이면 전부 다시 봅니다. 왜 그렇게 가르는지는
+       `repositoriesToAnalyze` 에 적었습니다. */
+    const toAnalyze = repositoriesToAnalyze(urls, carried, analyzed);
+
     setAnalyzing(true);
     setStatuses((prev) => {
       const next = { ...prev };
-      for (const url of urls) next[url] = { kind: "loading" };
+      for (const url of toAnalyze) next[url] = { kind: "loading" };
       return next;
     });
 
     const results = await Promise.all(
-      urls.map(async (url) => {
+      toAnalyze.map(async (url) => {
         const outcome = await analyzeRepository(url, role);
         return [
           url,
@@ -184,17 +190,23 @@ export function RepositoryForm({
     );
 
     const nextStatuses: Record<string, FieldStatus> = { ...statuses };
-    const keywordsByUrl: Record<string, string[]> = {};
-    const analysesByUrl: Record<string, RepositoryAnalysis> = {};
+    const fresh: Record<string, RepositoryAnalysis> = {};
     for (const [url, status] of results) {
       nextStatuses[url] = status;
-      if (status.kind !== "done") continue;
-      keywordsByUrl[url] = status.analysis.keywords;
-      analysesByUrl[url] = status.analysis;
+      if (status.kind === "done") fresh[url] = status.analysis;
     }
     setStatuses(nextStatuses);
 
-    saveMatchRepositories(role, urls, keywordsByUrl, analysesByUrl);
+    /* 담는 것은 `toAnalyze` 가 아니라 `urls` 입니다. 이번 결과만 담으면 안 부른
+       저장소가 세션 목록에서 빠져, 새로고침하면 입력칸에서 사라집니다 —
+       `#199` 와 같은 자리입니다. 건너뛴 주소는 세션에 있던 것을 그대로 들고
+       가면 되고, 그 일은 `goNext` 와 같은 함수가 합니다. */
+    const { keywords, analyses } = carryRepositoryAnalyses(
+      urls,
+      fresh,
+      carried,
+    );
+    saveMatchRepositories(role, urls, keywords, analyses);
     setAnalyzed(true);
     setAnalyzing(false);
   };

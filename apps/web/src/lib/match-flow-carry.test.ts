@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   carriedFromFlow,
   carryRepositoryAnalyses,
+  repositoriesToAnalyze,
   type MatchFlow,
 } from "@/lib/match-flow-store";
 import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
@@ -214,5 +215,50 @@ describe("carriedFromFlow", () => {
       analyses: {},
       repositoryKeywords: {},
     });
+  });
+});
+
+/**
+ * 이미 본 저장소를 다시 부르지 않는지 보는 자입니다(#204).
+ *
+ * 모델 비용이 아니라 GitHub 한도를 아끼는 규칙입니다 — 서버 캐시가 맞아도
+ * 수집은 이미 끝난 뒤라(캐시 키가 `commitSha` 를 씁니다) 요청 12~13회가
+ * 그대로 나갑니다. 미인증 한도가 IP당 시간당 60회입니다.
+ */
+describe("repositoriesToAnalyze", () => {
+  const seen = { analyses: { a: analysis("a", ["spring"]) } };
+
+  it("이미 지금 버전 판정이 있는 주소는 안 부른다", () => {
+    expect(repositoriesToAnalyze(["a", "b"], seen, false)).toEqual(["b"]);
+  });
+
+  it("`다시 살펴보기` 로 누른 것이면 전부 다시 부른다", () => {
+    /* 그 라벨은 분석 뒤 칸을 하나도 안 건드렸을 때만 뜬다. 누른 것은 "같은
+       입력으로 새로" 라는 뜻이고, 새 커밋을 볼 수 있는 유일한 자리다. */
+    expect(repositoriesToAnalyze(["a", "b"], seen, true)).toEqual(["a", "b"]);
+  });
+
+  it("실패한 주소는 따로 챙기지 않아도 다시 불린다", () => {
+    /* 실패는 `analyses` 에 담기지 않으므로 저절로 남는다. */
+    expect(repositoriesToAnalyze(["a", "실패한주소"], seen, false)).toEqual([
+      "실패한주소",
+    ]);
+  });
+
+  it("옛 버전이라 걸러진 판정은 다시 부른다", () => {
+    /* `carriedFromFlow` 가 이미 버전으로 걸러 낸 뒤의 값을 받는다. 그래서
+       여기서 버전을 다시 볼 필요가 없다. */
+    expect(repositoriesToAnalyze(["a"], { analyses: {} }, false)).toEqual(["a"]);
+  });
+
+  it("전부 이미 봤으면 아무것도 안 부른다", () => {
+    expect(repositoriesToAnalyze(["a"], seen, false)).toEqual([]);
+  });
+
+  it("순서를 바꾸지 않는다", () => {
+    expect(repositoriesToAnalyze(["c", "b"], { analyses: {} }, false)).toEqual([
+      "c",
+      "b",
+    ]);
   });
 });
