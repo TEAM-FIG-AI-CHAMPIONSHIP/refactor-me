@@ -210,7 +210,7 @@ export function RepositoryForm({
                 ? flow?.repositoryKeywords[trimmed]
                 : undefined;
               const saved = trimmed ? flow?.analyses[trimmed] : undefined;
-              /* 옛 판정은 다음 화면이 버립니다(`candidatesForCatalog`).
+              /* 옛 판정은 다음 화면이 버립니다(`currentCandidates`).
                  여기서 같은 자를 안 쓰면 "경험 후보 8개를 찾았어요" 라고 해
                  놓고 확인 화면이 비어 있습니다 — 세는 곳과 버리는 곳이
                  어긋납니다. 그래서 **버리는 쪽과 같은 술어**를 부릅니다.

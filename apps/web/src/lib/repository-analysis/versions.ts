@@ -7,8 +7,11 @@ import { ANALYSIS_VERSION, PROMPT_VERSION, type AnalysisVersions } from "./types
  * ─────────────────────────────────────────────────────────────────────────
  * 왜 한곳으로 모으는가 — 두 장치가 서로 다른 기준으로 같은 판단을 했습니다.
  *
- *   서버 캐시   cacheKey()              네 버전을 다 봄
- *   세션 후보   candidatesForCatalog()  catalogVersion 하나만 봄
+ *   서버 캐시   cacheKey()                네 버전을 다 봄
+ *   세션 후보   candidatesForCatalog()    catalogVersion 하나만 봄
+ *
+ * 세션 쪽은 이름부터 그랬습니다. 넷을 보게 되면서 `currentCandidates` 로
+ * 바꿨습니다 — 이름이 기준을 좁게 말하고 있으면 다음 사람도 좁게 고칩니다.
  *
  * `#198` 이 이 틈으로 들어옵니다. 그 PR 은 프롬프트에서 항목 8개를 빼면서
  * `PROMPT_VERSION` 만 올리고 `data/experience.json` 은 안 건드립니다 —
@@ -46,6 +49,17 @@ export const ANALYSIS_VERSION_FIELDS = [
  * 그 값도 결국 `EVIDENCE_SELECTION_VERSION` 이라 여기와 같습니다 — 다른
  * 자리에서 오는 같은 값이므로, 한쪽만 바뀌면 세션 후보가 통째로 버려지는
  * 쪽으로 틀립니다(남기는 쪽으로 틀리지 않습니다).
+ *
+ * ── `selectionVersion` 은 필요 이상으로 엄격합니다. 알고 넣었습니다 ──────
+ * 근거는 커밋 sha 로 고정돼 있어서, 파일 선별 규칙이 바뀌어도 **이미 나온
+ * 후보가 틀려지지는 않습니다.** 그러니 이 값이 올랐다고 세션을 버리는 것은
+ * 엄격한 쪽입니다.
+ *
+ * 그래도 넣습니다. 빼 두면 다음 사람에게는 **누락으로 보이고**, "왜 셋인가"
+ * 를 다시 판단해야 합니다. 규칙을 둘로 두지 않는 값이 그 엄격함보다 큽니다
+ * (#197 리뷰). 버려진 저장소는 "아직 안 살펴본" 상태로 보이고 `저장소
+ * 분석하기` 가 살아 있어서, 다시 누르면 됩니다.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 export function currentAnalysisVersions(catalogVersion: number): AnalysisVersions {
   return {

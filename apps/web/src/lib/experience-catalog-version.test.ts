@@ -16,7 +16,7 @@ import { getExperienceCatalog } from "@/lib/data";
  *
  *   서버 분석 캐시   키에 catalogVersion 이 들어감  → 옛 판정을 계속 재사용
  *   저장된 경험 입력  useExperience(catalogVersion) → 없어진 id 를 품은 채 생존
- *   세션의 후보      candidatesForCatalog()        → 옛 문장이 새 라벨 옆에
+ *   세션의 후보      currentCandidates()        → 옛 문장이 새 라벨 옆에
  *
  * 셋 다 "버전이 다르면 버린다" 로 지켜지는데, **버전을 올리는 일만 사람 손에**
  * 달려 있었습니다. 그 한 칸을 여기서 메웁니다.
@@ -80,10 +80,13 @@ describe("경험 카탈로그 버전", () => {
   it("내용이 바뀌면 version 도 올라 있다", () => {
     const { version } = getExperienceCatalog();
 
-    expect({ version, hash: fingerprint() }).toEqual({
-      version,
-      hash: HASHES[version],
-    });
+    /* 전에는 `{ version, hash }` 를 통째로 비교했는데, 기대값 쪽 `version` 이
+       받은 값과 **같은 변수**라 그 자리는 아무것도 안 봤습니다. 검사는 처음부터
+       `HASHES[version]` 조회가 다 하고 있었습니다. "묶어서 보면 못 지나간다" 는
+       줄을 방금 걷어낸 참이라, 검사처럼 보이지만 검사가 아닌 줄을 하나 더 남겨
+       두지 않습니다(#197 리뷰). */
+    expect(HASHES[version]).toBeDefined();
+    expect(fingerprint()).toBe(HASHES[version]);
   });
 
   it("버전마다 지문이 다르다", () => {
@@ -100,6 +103,10 @@ describe("경험 카탈로그 버전", () => {
  *   1. data/experience.json 의 `version` 을 1 올립니다.
  *   2. 위 HASHES 에 **새 행을 추가**합니다. 기존 행은 건드리지 않습니다.
  *      (실패 메시지의 received 쪽에 새 해시가 찍혀 있습니다)
+ *
+ * 예외가 하나 있습니다 — 지문 함수(`fingerprint()`)를 고치면 저장된 행이
+ * **전부** 무효가 되어 다시 계산해야 합니다. 그때는 행 수정이 정상입니다.
+ * 우회와 모양이 같으니, 함수 diff 와 같이 보세요.
  *
  * 버전을 올리면 사용자가 저장해 둔 경험 입력이 버려집니다. 그것이 맞습니다 —
  * 뜻이 바뀐 항목을 옛 선택으로 들고 있는 것보다 낫습니다.

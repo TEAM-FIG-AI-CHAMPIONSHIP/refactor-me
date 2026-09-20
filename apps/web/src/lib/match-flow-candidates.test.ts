@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { candidatesForCatalog, type MatchFlow } from "@/lib/match-flow-store";
+import { currentCandidates, type MatchFlow } from "@/lib/match-flow-store";
 import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
 import type { AnalysisVersions } from "@/lib/repository-analysis/types";
 import {
@@ -67,9 +67,9 @@ function flow(analyses: RepositoryAnalysis[]): MatchFlow {
   };
 }
 
-describe("candidatesForCatalog", () => {
+describe("currentCandidates", () => {
   it("지금 기준으로 낸 판정은 남긴다", () => {
-    const kept = candidatesForCatalog(flow([analysis("a")]), CATALOG_VERSION);
+    const kept = currentCandidates(flow([analysis("a")]), CATALOG_VERSION);
 
     expect(kept).toHaveLength(1);
     expect(kept[0].candidates[0].experienceId).toBe("http-contract");
@@ -83,7 +83,7 @@ describe("candidatesForCatalog", () => {
         [field]: currentAnalysisVersions(CATALOG_VERSION)[field] + 1,
       });
 
-      expect(candidatesForCatalog(flow([stale]), CATALOG_VERSION)).toEqual([]);
+      expect(currentCandidates(flow([stale]), CATALOG_VERSION)).toEqual([]);
     });
   }
 
@@ -92,7 +92,7 @@ describe("candidatesForCatalog", () => {
     // 여기서 막는 것은 id 가 그대로인 채 뜻만 바뀐 경우입니다.
     const stale = flow([analysis("a", { catalogVersion: 3 })]);
 
-    expect(candidatesForCatalog(stale, CATALOG_VERSION)).toEqual([]);
+    expect(currentCandidates(stale, CATALOG_VERSION)).toEqual([]);
   });
 
   it("버전이 없는 옛 판정도 버린다", () => {
@@ -104,12 +104,12 @@ describe("candidatesForCatalog", () => {
     } as unknown as RepositoryAnalysis;
 
     expect(
-      candidatesForCatalog(flow([withoutVersions]), CATALOG_VERSION),
+      currentCandidates(flow([withoutVersions]), CATALOG_VERSION),
     ).toEqual([]);
   });
 
   it("섞여 있으면 지금 것만 남는다", () => {
-    const kept = candidatesForCatalog(
+    const kept = currentCandidates(
       flow([
         analysis("old-catalog", { catalogVersion: 3 }),
         analysis("old-prompt", {

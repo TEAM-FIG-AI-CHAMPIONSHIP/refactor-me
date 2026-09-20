@@ -213,7 +213,7 @@ export function useMatchCandidates(
 ): MergedCandidate[] {
   const flow = useMatchFlow(role);
   if (!flow) return [];
-  return mergeRepositoryCandidates(candidatesForCatalog(flow, catalogVersion));
+  return mergeRepositoryCandidates(currentCandidates(flow, catalogVersion));
 }
 
 /**
@@ -240,7 +240,7 @@ export function useMatchCandidates(
  * 그래서 서버 캐시 키와 **같은 목록**을 보는 `isCurrentAnalysis` 에 맡깁니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
-export function candidatesForCatalog(
+export function currentCandidates(
   flow: MatchFlow,
   catalogVersion: number,
 ): RepositoryCandidates[] {
