@@ -122,10 +122,14 @@ export type NewSuggestion = {
   steps: string[];
   domainId: string;
   /**
-   * 이 제안이 쓰는 경험 항목(`data/experience.json` 의 item id).
+   * 이 제안을 **시작하려면 있어야 하는** 경험 항목(`data/experience.json` 의
+   * item id). 요구하는 것을 빠짐없이 2~3개 적습니다.
    *
-   * 고른 경험과 겹치면 카드에 "내 경험과 겹침" 이름표가 붙습니다. 순서는
-   * 바꾸지 않습니다 — 쉬운 것이 먼저 와야 할 이유가 없습니다.
+   * 전에 "이 제안이 쓰는 경험" 이라고 적혀 있었는데 계약과 달랐습니다 —
+   * `pipeline/src/career_compass_pipeline/C_AN_SCHEMA.md` 가 기준이고, 거기서
+   * 이 필드는 전제입니다. "쓰는" 으로 읽으면 개수가 0이어도 이상하지 않지만
+   * 전제라면 빠짐없이 적혀 있어야 하고, 화면이 **모자란 개수**로 카드를 세
+   * 절에 나누는 것도 전제라는 뜻 위에서만 성립합니다.
    */
   coversItemIds: string[];
   evidenceIds: string[];
