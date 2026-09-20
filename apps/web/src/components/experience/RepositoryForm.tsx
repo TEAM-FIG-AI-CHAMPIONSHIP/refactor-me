@@ -14,6 +14,7 @@ import { RepoField } from "@/components/ui/RepoField";
 import { ArrowLeftIcon, PlusIcon } from "@/components/ui/icons";
 import { useExperience } from "@/lib/experience-store";
 import {
+  carriedFromFlow,
   carryRepositoryAnalyses,
   saveMatchRepositories,
   useMatchExit,
@@ -23,7 +24,6 @@ import {
   analyzeRepository,
   type RepositoryAnalysis,
 } from "@/lib/repository-analysis/browser";
-import { isCurrentAnalysis } from "@/lib/repository-analysis/versions";
 import { parseGithubUrl } from "@/lib/repo-keywords";
 import { routes } from "@/lib/routes";
 
@@ -90,28 +90,9 @@ export function RepositoryForm({
         ? experience.repos.map(normalizeLegacyRepo)
         : [""]);
 
-  /**
-   * 세션에서 들고 갈 분석과 키워드.
-   *
-   * **보여 줄 때와 저장할 때 같은 값을 씁니다.** 둘이 갈려 있어서, 화면은
-   * "경험 후보 8개를 찾았어요" 라고 하는데 넘어가면 확인 화면이 비었습니다
-   * (#199) — 세는 쪽에만 폴백이 있고 저장하는 쪽에는 없었습니다.
-   *
-   * 옛 판정을 거르는 일도 여기서 한 번만 합니다(`isCurrentAnalysis`,
-   * `#197`). 확인 화면이 버리는 것과 같은 술어라, 기준이 바뀌면 여기 한
-   * 곳만 고치면 **세는 쪽·보여 주는 쪽·저장하는 쪽이 같이** 움직입니다.
-   *
-   * 버려진 저장소는 "아직 안 살펴본" 상태로 보이고 `저장소 분석하기` 가
-   * 그대로 살아 있어서, 사용자가 다시 누를 수 있습니다.
-   */
-  const carried = {
-    analyses: Object.fromEntries(
-      Object.entries(flow?.analyses ?? {}).filter(([, saved]) =>
-        isCurrentAnalysis(saved.versions, catalogVersion),
-      ),
-    ),
-    repositoryKeywords: flow?.repositoryKeywords ?? {},
-  };
+  /* 화면과 저장이 같은 값을 봅니다(#199). 옛 판정과 그 키워드를 거르는
+     일은 `carriedFromFlow` 한 곳에서 합니다. */
+  const carried = carriedFromFlow(flow, catalogVersion);
 
   const nothingToAnalyze = repositories.every(
     (repository) => parseGithubUrl(repository.trim()) === null,

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { carryRepositoryAnalyses } from "@/lib/match-flow-store";
+import {
+  carriedFromFlow,
+  carryRepositoryAnalyses,
+  type MatchFlow,
+} from "@/lib/match-flow-store";
 import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
+import { currentAnalysisVersions } from "@/lib/repository-analysis/versions";
 
 /**
  * 다음 단계로 넘어갈 때 세션에 남은 분석을 흘리지 않는지 보는 자입니다(#199).
@@ -133,5 +138,81 @@ describe("carryRepositoryAnalyses", () => {
     );
 
     expect(keywords).toEqual({ a: ["spring", "jpa"] });
+  });
+});
+
+/**
+ * 세션에서 무엇을 들고 갈지 고르는 쪽(#200 리뷰).
+ *
+ * 옛 판정은 확인 화면이 버리는데, 그 판정에서 나온 키워드만 남으면 저장소가
+ * "아직 안 살펴본" 상태로 보이면서 칩은 붙어 있습니다.
+ */
+/* 상수를 베껴 적으면 버전이 오를 때 이 자가 조용히 낡습니다. 지금 코드가
+   붙이는 값을 그대로 씁니다. */
+const CURRENT = currentAnalysisVersions(4);
+
+function flow(
+  analyses: RepositoryAnalysis[],
+  keywords: Record<string, string[]>,
+): MatchFlow {
+  return {
+    role: "backend",
+    returnTo: "/match/backend/result",
+    repositories: analyses.map((a) => a.url),
+    repositoryKeywords: keywords,
+    analyses: Object.fromEntries(analyses.map((a) => [a.url, a])),
+  };
+}
+
+function withVersions(
+  url: string,
+  versions: RepositoryAnalysis["versions"],
+): RepositoryAnalysis {
+  return { ...analysis(url, ["spring"]), versions };
+}
+
+describe("carriedFromFlow", () => {
+  it("지금 기준의 판정과 그 키워드는 남는다", () => {
+    const now = withVersions("a", CURRENT);
+
+    const carried = carriedFromFlow(flow([now], { a: ["spring"] }), 4);
+
+    expect(Object.keys(carried.analyses)).toEqual(["a"]);
+    expect(carried.repositoryKeywords).toEqual({ a: ["spring"] });
+  });
+
+  it("옛 판정은 키워드까지 같이 버린다", () => {
+    /* 판정만 버리면 저장소가 "아직 안 살펴본" 으로 보이는데 칩은 남습니다. */
+    const old = withVersions("a", {
+      ...CURRENT,
+      promptVersion: CURRENT.promptVersion - 1,
+    });
+
+    const carried = carriedFromFlow(flow([old], { a: ["spring"] }), 4);
+
+    expect(carried.analyses).toEqual({});
+    expect(carried.repositoryKeywords).toEqual({});
+  });
+
+  it("분석이 아예 없던 주소의 키워드는 그대로 둔다", () => {
+    // 분석 없이 키워드만 남은 옛 세션. 버릴 판정이 애초에 없습니다.
+    const carried = carriedFromFlow(flow([], { a: ["spring"] }), 4);
+
+    expect(carried.repositoryKeywords).toEqual({ a: ["spring"] });
+  });
+
+  it("카탈로그 판이 다르면 버린다", () => {
+    const old = withVersions("a", { ...CURRENT, catalogVersion: 3 });
+
+    expect(carriedFromFlow(flow([old], { a: ["spring"] }), 4).analyses).toEqual(
+      {},
+    );
+  });
+
+  it("흐름이 없으면 빈 것을 준다", () => {
+    expect(carriedFromFlow(null, 4)).toEqual({
+      analyses: {},
+      repositoryKeywords: {},
+    });
   });
 });

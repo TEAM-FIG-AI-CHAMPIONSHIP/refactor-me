@@ -199,6 +199,43 @@ export function saveMatchRepositories(
 }
 
 /**
+ * 지금 기준으로 쓸 수 있는 세션 값만 남긴 것.
+ *
+ * 저장소 화면이 **보여 줄 때도 저장할 때도 이것 하나**를 봅니다. 둘이 갈려
+ * 있어서 "경험 후보 8개를 찾았어요" 를 보여 준 뒤 확인 화면이 비었습니다
+ * (#199).
+ *
+ * 옛 판정을 거르는 자는 확인 화면이 쓰는 것과 같습니다(`isCurrentAnalysis`,
+ * #197). 기준이 바뀌면 여기 한 곳만 고치면 세는 쪽·보여 주는 쪽·저장하는
+ * 쪽이 같이 움직입니다.
+ *
+ * **키워드도 같이 버립니다.** 옛 판정에서 나온 키워드만 남기면 저장소가
+ * "아직 안 살펴본" 상태로 보이는데 칩은 붙어 있습니다(#200 리뷰). 분석이
+ * 아예 없던 주소의 키워드는 다른 이야기라 그대로 둡니다 — 분석 없이
+ * 키워드만 남은 옛 세션입니다.
+ */
+export function carriedFromFlow(
+  flow: MatchFlow | null,
+  catalogVersion: number,
+): Pick<MatchFlow, "analyses" | "repositoryKeywords"> {
+  const analyses: Record<string, RepositoryAnalysis> = {};
+  const dropped = new Set<string>();
+
+  for (const [url, saved] of Object.entries(flow?.analyses ?? {})) {
+    if (isCurrentAnalysis(saved.versions, catalogVersion))
+      analyses[url] = saved;
+    else dropped.add(url);
+  }
+
+  const repositoryKeywords: Record<string, string[]> = {};
+  for (const [url, words] of Object.entries(flow?.repositoryKeywords ?? {})) {
+    if (!dropped.has(url)) repositoryKeywords[url] = words;
+  }
+
+  return { analyses, repositoryKeywords };
+}
+
+/**
  * 다음 단계로 넘길 때 세션에 담을 분석과 키워드.
  *
  * ─────────────────────────────────────────────────────────────────────────
