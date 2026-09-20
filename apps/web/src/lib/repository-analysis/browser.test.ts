@@ -11,15 +11,47 @@ import type { RepositoryAnalysisResponse } from "./types";
  * 이 나머지 결과까지 버립니다.
  */
 
-function mockFetch(body: unknown, ok = true, headers: HeadersInit = {}): void {
+function mockFetch(
+  body: unknown,
+  ok = true,
+  headers: HeadersInit = {},
+  /* 실제 응답에는 늘 상태 코드가 붙습니다. 안 싣고 두면 `undefined` 가 흘러
+     다녀서, 코드를 보고 이유를 고르는 자리가 테스트에서 안 눌립니다. */
+  status = ok ? 200 : 502,
+): void {
   vi.stubGlobal(
     "fetch",
     vi.fn(
       async () =>
         ({
           ok,
+          status,
           headers: new Headers(headers),
           json: async () => body,
+        }) as unknown as Response,
+    ),
+  );
+}
+
+/**
+ * 플랫폼이 끼어든 응답 — 본문이 우리 JSON 이 아닙니다.
+ *
+ * `maxDuration` 에 걸려 함수가 잘리면 응답을 만드는 것은 우리 라우트가 아니라
+ * 플랫폼이고, 본문은 HTML 에러 페이지입니다. 그래서 `response.json()` 이
+ * `SyntaxError` 를 던집니다 — 여기서 재현하는 것이 그 자리입니다.
+ */
+function mockBodilessResponse(status: number): void {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      async () =>
+        ({
+          ok: false,
+          status,
+          headers: new Headers(),
+          json: async () => {
+            throw new SyntaxError("Unexpected token '<'");
+          },
         }) as unknown as Response,
     ),
   );
@@ -151,6 +183,50 @@ describe("analyzeRepository", () => {
     expect(outcome.message).toContain("직접 골라");
   });
 
+  /**
+   * #215 — 플랫폼이 끊었을 때 화면이 무슨 말을 하는가.
+   *
+   * `maxDuration` 에 걸리면 응답을 만드는 것은 우리가 아니라 플랫폼이고,
+   * 본문은 우리 JSON 이 아닙니다. 전에는 그 파싱 실패가 네트워크 단절과 같은
+   * `catch` 로 들어와 `llm_unavailable`("잠시 뒤 다시 시도해 주세요") 이
+   * 나갔습니다. 느린 저장소는 다시 눌러도 같은 자리에서 또 끊기는데, 문구가
+   * 기다리면 풀릴 것처럼 말하니 재시도가 한도 한 자리와 GitHub 호출 최대
+   * 12회를 태웁니다(#213).
+   */
+  it("플랫폼이 끊으면 시간이 모자랐다고 말한다", async () => {
+    mockBodilessResponse(504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.reason).toBe("analysis_timeout");
+    expect(outcome.message).toContain("오래 걸려");
+    /* 기다린다고 풀리는 것이 아니라 시간이 모자란 것입니다. */
+    expect(outcome.message).not.toContain("잠시 뒤");
+  });
+
+  it("408 도 같은 자리로 읽는다 — client.ts 가 모델 쪽에서 쓰는 짝이다", async () => {
+    mockBodilessResponse(408);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+  });
+
+  /**
+   * 반대쪽 못도 박습니다. 본문을 못 읽었다고 **전부** 타임아웃으로 돌리면,
+   * 이번에는 죽은 함수(502)를 "오래 걸렸어요" 라고 말하게 됩니다. 틀린 원인을
+   * 말하는 것은 방향만 바뀌었을 뿐 같은 종류의 실수입니다.
+   */
+  it("본문을 못 읽어도 시간 문제가 아니면 타임아웃이라 하지 않는다", async () => {
+    mockBodilessResponse(502);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+  });
+
   it("네트워크가 끊겨도 던지지 않는다", async () => {
     vi.stubGlobal(
       "fetch",
@@ -160,6 +236,62 @@ describe("analyzeRepository", () => {
     );
 
     // 던지면 Promise.all 이 나머지 저장소 결과까지 버립니다.
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    /* 단절은 응답 자체가 없어서 볼 상태 코드도 없습니다. 위의 504 와 **다른
+       이유로 남아야 합니다** — 둘을 다시 뭉치면 #215 가 그대로 돌아옵니다. */
+    expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+  });
+
+  it("본문이 JSON 으로 읽혀도 504 면 시간 문제로 읽는다", async () => {
+    /* 플랫폼이나 그 앞의 프록시가 JSON 으로 에러를 줄 수도 있습니다. 그때
+       `llm_unavailable` 로 못 박으면 #215 를 뒷문으로 다시 여는 셈입니다. */
+    mockFetch({ error: "gateway timeout" }, false, {}, 504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+  });
+
+  /**
+   * 이 함수의 계약은 **던지지 않는 것**입니다. 부르는 쪽이 저장소 셋을
+   * `Promise.all` 로 묶어서, 하나가 던지면 성공한 나머지 결과까지 버려집니다
+   * (§12.3·결정 로그 11).
+   *
+   * `data.ok` 만 믿으면 그 계약이 깨집니다 — 상태 코드가 실패를 말하는데
+   * 본문이 `ok: true` 로 읽히면 성공 갈래로 들어가 `data.repository.url` 에서
+   * `TypeError` 가 납니다.
+   */
+  it("본문이 ok: true 라 해도 상태 코드가 실패면 던지지 않는다", async () => {
+    mockFetch({ ok: true }, false, {}, 504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+  });
+
+  /**
+   * `JSON.parse("null")` 은 **성공합니다** — `mockBodilessResponse` 와 달리
+   * `json()` 의 `catch` 를 그냥 지나가서, 바로 아래에서 `data.ok` 를 읽다
+   * 던집니다.
+   *
+   * 던지면 결과를 잃는 데서 끝나지 않습니다. `RepositoryForm` 이
+   * `setAnalyzing(false)` 를 성공 경로에서만 부르고 `try/finally` 도 없어서,
+   * 화면이 "저장소를 살펴보는 중이에요." 에서 멈추고 누를 버튼도 없습니다.
+   */
+  it("본문이 JSON null 로 읽혀도 던지지 않는다", async () => {
+    mockFetch(null, false, {}, 504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+  });
+
+  it("성공 상태인데 본문이 JSON null 이어도 던지지 않는다", async () => {
+    /* 200 이면 `!response.ok` 가 단락 평가로 걸러 주지도 않습니다 — 실패
+       상태와 **다른 줄**에서 던지므로 따로 못 박습니다. */
+    mockFetch(null, true, {}, 200);
+
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
     expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
