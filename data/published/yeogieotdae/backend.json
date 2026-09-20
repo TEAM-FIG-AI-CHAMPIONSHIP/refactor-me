@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-18T18:22:01Z",
+  "generatedAt": "2026-09-20T08:45:23Z",
   "window": {
     "from": "2025-09-18",
     "to": "2026-09-18"
@@ -62,7 +62,7 @@
   "suggestions": {
     "new": [
       {
-        "id": "sg-kafka-dlt",
+        "id": "sg-f70ccb432afc93a1",
         "title": "어노테이션 한 줄로 붙는 Kafka 재시도·DLT 공통 라이브러리 만들기",
         "body": "컨슈머마다 try-catch와 수동 재시도가 제각각으로 흩어지는 문제에서 출발합니다. Spring Kafka의 RetryTopicConfigurationSupport를 확장해 재시도 토픽 네이밍과 DLT payload 형식을 한 곳에서 정하고, 파티션을 막지 않는 non-blocking 재시도와 원본 좌표 보존·중복 방어까지 라이브러리 쪽으로 밀어 넣는 것이 핵심 결과물입니다. 컨슈머 애플리케이션은 어노테이션만 붙이고 실패 처리 코드를 한 줄도 갖지 않는 상태를 목표로 잡으면 설계 경계가 분명해집니다.",
         "steps": [
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "id": "sg-mysql",
+        "id": "sg-ccaf44d03de45f1d",
         "title": "MySQL 타임아웃 조합별로 커넥션 풀 검증 실패를 재현하는 실험 하네스 만들기",
         "body": "커넥션 풀의 Failed to validate connection WARN은 DB가 유휴 연결을 언제 끊는지와 풀이 언제 연결을 확인하는지가 어긋날 때 생깁니다. wait_timeout과 interactive_timeout을 조합별로 바꾼 MySQL 컨테이너를 띄우고 HikariCP 설정을 변수로 돌려, 어떤 조합에서 WARN이 재현되는지를 표로 만드는 프로젝트입니다. 엔진이 non-interactive 연결에 어느 값을 적용하는지 문서가 아니라 실제 끊김 시각으로 판정하게 만드는 것이 이 하네스의 값어치입니다.",
         "steps": [
@@ -107,7 +107,7 @@
         ]
       },
       {
-        "id": "sg-mongodb",
+        "id": "sg-00b1cec0435deb84",
         "title": "조회는 문서 하나로 끝내고 갱신은 필드 단위로 쪼갠 MongoDB 문서 구조 설계하기",
         "body": "한 문서에 전부 담으면 Write가 무거워지고 잘게 쪼개면 조회가 여러 번 나가는, MongoDB 스키마의 양 극단을 직접 겪어 보는 프로젝트입니다. 함께 읽히는 데이터를 도메인 단위로 통합해 Read를 단일 문서로 끝내고, 대신 무거워진 Write는 동기화 주체별 담당 필드만 부분 갱신하는 공용 변환 함수로 나눕니다. 가짜 데이터로 v1·v2 구조를 동시에 채워 두면 조회 지연과 갱신 비용의 맞바꿈을 숫자로 보여 줄 수 있습니다.",
         "steps": [
@@ -129,7 +129,7 @@
         ]
       },
       {
-        "id": "sg-get-api",
+        "id": "sg-066b57add85a23f5",
         "title": "게스트 전용 GET 요청만 통과시키는 내부 API 프록시 서버 만들기",
         "body": "브라우저 안에서 도는 플러그인이 HTTPS·CORS 제약 때문에 내부 Gateway API를 직접 호출하지 못하는 상황을 그대로 가져옵니다. 중간에 프록시를 한 겹 두되, 읽기 전용 화이트리스트를 두어 통과 가능한 경로와 메서드를 좁히는 것이 설계의 중심입니다. 화이트리스트를 설정으로 분리하면 프록시가 여는 구멍의 크기를 코드 변경 없이 검토할 수 있습니다.",
         "steps": [
@@ -153,7 +153,7 @@
     ],
     "deepen": [
       {
-        "id": "sg-spring-data-redis-redishash-crudreposito",
+        "id": "sg-38c0668af092533c",
         "from": "Spring Data Redis의 @RedisHash와 CrudRepository로 데이터를 저장해 봤다면",
         "to": "MONITOR로 한 번 저장에 나가는 HMSET·SADD 명령을 세고, JMH 벤치마크로 RedisTemplate 단일 SET/GET 전환 전후 처리량을 비교하기",
         "body": "CrudRepository는 편하지만 한 번 저장에 HMSET과 보조 인덱스용 SADD 등 여러 명령을 보내기 때문에, 피크 타임에는 명령 개수가 그대로 Redis CPU로 돌아옵니다. 추상화 뒤에서 실제로 무슨 명령이 나가는지 MONITOR로 보고, 같은 데이터를 RedisTemplate로 저장했을 때와 벤치마크로 비교하면 편의와 비용의 교환비가 눈에 보입니다.",
@@ -173,7 +173,7 @@
         ]
       },
       {
-        "id": "sg-rest-api-rps",
+        "id": "sg-038d1f07fd0c4fa1",
         "from": "REST API에 부하 테스트를 돌려 RPS와 응답 시간을 재 본 적이 있다면",
         "to": "WebFlux(Netty+R2DBC) 전환 전후의 측정 조건을 맞추고, 단순 조회 경로와 외부 호출이 얽힌 발급 경로를 나눠 다시 측정하기",
         "body": "전환 효과가 몇 배라는 수치는 대개 측정 교란에서 나옵니다. 부하 생성기와 서버가 CPU를 나눠 쓰거나, 두 구현의 로깅 설정과 SQL 출력 여부가 다르거나, 코어 수에 비해 스레드 수가 과한 상태면 비교 자체가 성립하지 않습니다. 조건을 하나씩 맞춰 가며 숫자가 어떻게 줄어드는지 기록하면 부하 테스트 결과를 읽는 눈이 생깁니다.",
@@ -195,7 +195,7 @@
         ]
       },
       {
-        "id": "sg-kubernetes",
+        "id": "sg-b3820280968f4b43",
         "from": "Kubernetes에 앱을 올리고 롤링 업데이트로 새 버전을 배포해 봤다면",
         "to": "Promote 순간 ALB Readiness Gate와 충돌해 503이 나는 상황을 재현하고, Argo Rollouts Canary PingPong으로 selector 대신 가중치만 swap해 없애기",
         "body": "ALB를 쓰는 클러스터에서는 Service selector를 바꾸는 순간 타깃 등록 상태와 트래픽 전환 시점이 어긋나 짧은 503 구간이 생깁니다. selector를 건드리지 않고 두 서비스 사이 가중치만 바꾸는 방식으로 전략을 바꾸면 이 구간이 사라지는데, Ingress backend 설정이 함께 바뀌어야 가중치가 실제로 반영됩니다.",
@@ -216,7 +216,7 @@
         ]
       },
       {
-        "id": "sg-suggestion",
+        "id": "sg-5c16297427da7305",
         "from": "서비스에 메트릭이나 로그 수집을 붙여 대시보드를 만들어 봤다면",
         "to": "OpenTelemetry Operator 자동 계측과 Gateway Collector로 수집 정책을 한곳에 모으고, Kafka를 버퍼로 둔 수집 파이프라인으로 유실 없이 받기",
         "body": "서비스가 늘어나면 계측 코드와 샘플링 정책이 저장소마다 복사되고, 트래픽이 튀면 수집 백엔드가 먼저 무너집니다. Operator로 계측을 자동화하고 정책을 Gateway Collector에 모은 뒤 Kafka를 완충 지대로 두면, 급증 구간을 큐 길이로 흡수하면서 커밋 시점을 직접 통제할 수 있습니다.",
@@ -237,7 +237,7 @@
         ]
       },
       {
-        "id": "sg-slack",
+        "id": "sg-c3c5647a106eacbe",
         "from": "Slack 봇으로 알림을 받아 메시지를 보내 봤다면",
         "to": "Socket Mode로 받은 알림을 서식별로 분류하고, RPS·에러율·HPA를 교차 검증해 원인 후보와 확신 등급을 함께 내놓는 분석 봇으로 만들기",
         "body": "알림을 전달만 하는 봇과 원인을 좁혀 주는 봇의 차이는 검증 규칙과 안전장치에 있습니다. 지표 몇 개를 교차로 확인해 서로 어긋나는지 보고, 근거가 모자라면 그럴듯한 문장을 만드는 대신 unknown으로 답하게 강제해야 온콜에서 믿고 쓸 수 있습니다. 문서 검색을 붙이는 것이 늘 품질을 올리지는 않는다는 점도 같은 샘플로 확인해 볼 만합니다.",
@@ -259,7 +259,7 @@
         ]
       },
       {
-        "id": "sg-kafka",
+        "id": "sg-5a128d52728801d2",
         "from": "Kafka 프로듀서와 컨슈머를 붙여 토픽 하나를 다뤄 봤다면",
         "to": "MirrorMaker2의 MirrorSource·MirrorCheckpoint·MirrorHeartbeat Connector로 두 클러스터 사이에 메시지와 Consumer Offset을 옮겨 컨슈머를 멈추지 않고 이전하기",
         "body": "클러스터를 합치는 일에서 어려운 부분은 메시지 복제가 아니라 Consumer Offset을 잃지 않는 것입니다. 오프셋이 초기화되면 재처리나 유실이 그대로 장애가 되므로, Checkpoint Connector가 옮겨 놓은 오프셋으로 컨슈머가 이어서 읽는지 직접 확인해야 합니다. 규모가 작은 애플리케이션은 엔드포인트만 바꾸면 되고 큰 쪽만 복제를 거치므로, 전환 대상을 나누는 기준도 함께 정리해 보세요.",

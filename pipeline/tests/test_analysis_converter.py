@@ -5,7 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from career_compass_pipeline.analysis_converter import convert_to_analysis
+from career_compass_pipeline.analysis_converter import (
+    convert_to_analysis,
+    deepen_suggestion_id,
+    new_suggestion_id,
+)
 from career_compass_pipeline.analysis_validation import (
     AnalysisValidationError,
     validate_analysis,
@@ -356,3 +360,118 @@ class TestDuplicateEvidenceCitation:
             "ev-art3",
             "ev-art1",
         ]
+
+
+class TestSuggestionIdComesFromContent:
+    """제안 id 는 **내용**에서 나옵니다 (#192).
+
+    전에는 ``sg-{제목 슬러그}`` 였는데 한국어 제목은 ASCII 로 남는 글자가 없어
+    ``sg-suggestion`` 으로 폴백했고, ``-2``·``-3`` 은 그 파일에서 몇 번째로
+    나왔는지였습니다. 제안이 하나 늘거나 빠지면 같은 id 가 다른 카드에
+    붙었습니다 — 실제 전량 재생성(``28b3fa2``) 앞뒤 71조합에서 살아남은 id
+    122개가 **하나도 빠짐없이** 다른 제안을 가리켰습니다.
+    """
+
+    def test_same_content_gives_same_id(self):
+        assert new_suggestion_id("재고 이벤트 파이프라인", ["가", "나"]) == new_suggestion_id(
+            "재고 이벤트 파이프라인", ["가", "나"]
+        )
+
+    def test_different_content_gives_different_id(self):
+        base = new_suggestion_id("재고 이벤트 파이프라인", ["가", "나"])
+        assert base != new_suggestion_id("결제 재시도 로직", ["가", "나"])
+        assert base != new_suggestion_id("재고 이벤트 파이프라인", ["가", "다"])
+
+    def test_new_and_deepen_do_not_collide(self):
+        """신규와 심화는 글이 같아도 서로 다른 제안입니다."""
+        assert new_suggestion_id("같은 글", ["가"]) != deepen_suggestion_id(
+            "같은 글", "같은 글", ["가"]
+        )
+
+    def test_whitespace_only_difference_keeps_id(self):
+        """줄바꿈·들여쓰기가 달라졌다고 담아 둔 것이 끊기면 안 됩니다."""
+        assert new_suggestion_id("  재고   이벤트 ", ["가"]) == new_suggestion_id(
+            "재고 이벤트", ["가"]
+        )
+
+    def test_id_shape_matches_evidence_ids(self, experience_catalog):
+        """``ev-{16진수 16자}`` 와 같은 모양입니다."""
+        result = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        for suggestion in result["analysis"]["suggestions"]["new"]:
+            assert suggestion["id"].startswith("sg-")
+            digest = suggestion["id"].removeprefix("sg-")
+            assert len(digest) == 16
+            int(digest, 16)
+
+    def test_dropping_a_suggestion_does_not_shift_other_ids(self, experience_catalog):
+        """**이 이슈의 핵심입니다.**
+
+        앞 제안이 빠져도 뒤 제안의 id 가 그대로여야 합니다. 등장 순서가 id 에
+        들어가던 때에는 여기서 밀렸습니다.
+        """
+        full = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )["analysis"]["suggestions"]["new"]
+
+        trimmed_output = _synthetic_generator_output()
+        del trimmed_output["suggestions"]["new"][0]
+        trimmed = convert_to_analysis(
+            trimmed_output, _synthetic_areas(), experience_catalog, **_CONVERT_KWARGS
+        )["analysis"]["suggestions"]["new"]
+
+        by_title = {s["title"]: s["id"] for s in full}
+        for suggestion in trimmed:
+            assert suggestion["id"] == by_title[suggestion["title"]]
+
+
+class TestIdenticalSuggestionsDoNotSinkTheCombination:
+    """내용이 같은 제안이 둘이면 **하나만 남깁니다.**
+
+    id 가 내용에서 나오므로 그대로 두면 id 가 겹치고,
+    ``_reject_duplicate_suggestion_ids`` 가 검증 오류를 내고, 오류가 있으면
+    ``publish=False`` 로 떨어집니다. 제목 슬러그를 쓰던 때에는 ``-2`` 가 붙어
+    둘 다 살았으니, 이 방어가 없으면 제안 하나 때문에 조합 하나를 잃습니다.
+    """
+
+    def _duplicated_output(self) -> dict:
+        output = _synthetic_generator_output()
+        first = output["suggestions"]["new"][0]
+        output["suggestions"]["new"].append(json.loads(json.dumps(first)))
+        return output
+
+    def test_duplicate_is_dropped_not_the_whole_combination(self, experience_catalog):
+        result = convert_to_analysis(
+            self._duplicated_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        new_suggestions = result["analysis"]["suggestions"]["new"]
+        ids = [s["id"] for s in new_suggestions]
+        assert len(ids) == len(set(ids))
+        titles = [s["title"] for s in new_suggestions]
+        assert titles.count("재고 이벤트 파이프라인 만들어보기") == 1
+
+    def test_publish_is_not_blocked_by_the_duplicate(self, experience_catalog):
+        """이 방어의 목적입니다 — 게시가 막히면 안 됩니다."""
+        result = convert_to_analysis(
+            self._duplicated_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        baseline = convert_to_analysis(
+            _synthetic_generator_output(),
+            _synthetic_areas(),
+            experience_catalog,
+            **_CONVERT_KWARGS,
+        )
+        assert result["publish"] == baseline["publish"]

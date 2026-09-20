@@ -7,7 +7,7 @@ import { readPicked } from "./roadmap-picks";
  * 카드**를 가리킵니다. 그래서 판이 다른 주소는 읽지 않습니다 — 틀린 복원보다
  * 빈 복원이 낫습니다.
  */
-const NOW = "202609181822";
+const NOW = "20260918182201"; // YYYYMMDDHHMMSS — 초까지
 
 describe("담은 주소는 같은 판에서 나온 것만 읽는다", () => {
   it("판이 같으면 그대로 읽는다", () => {
@@ -17,7 +17,7 @@ describe("담은 주소는 같은 판에서 나온 것만 읽는다", () => {
   });
 
   it("판이 다르면 하나도 읽지 않는다", () => {
-    const { picked, stale } = readPicked("sg-a,sg-b", "202512010900", NOW);
+    const { picked, stale } = readPicked("sg-a,sg-b", "20251201090000", NOW);
     expect(picked.size).toBe(0);
     expect(stale).toBe(true);
   });
@@ -34,7 +34,7 @@ describe("담은 주소는 같은 판에서 나온 것만 읽는다", () => {
      주세요" 가 뜨면 안 됩니다. */
   it("담은 것이 없으면 판을 따지지 않는다", () => {
     expect(readPicked("", null, NOW).stale).toBe(false);
-    expect(readPicked("", "202512010900", NOW).stale).toBe(false);
+    expect(readPicked("", "20251201090000", NOW).stale).toBe(false);
   });
 
   it("빈 조각을 걸러 낸다", () => {

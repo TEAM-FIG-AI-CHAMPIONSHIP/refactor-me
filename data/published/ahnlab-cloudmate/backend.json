@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-18T18:22:01Z",
+  "generatedAt": "2026-09-20T08:45:23Z",
   "window": {
     "from": "2025-09-18",
     "to": "2026-09-18"
@@ -52,7 +52,7 @@
   "suggestions": {
     "new": [
       {
-        "id": "sg-3-ai-mcp",
+        "id": "sg-a1f43c7709aafd85",
         "title": "조회·승인·금지 3등급으로 AI 에이전트의 서버 조작을 막는 MCP 서버",
         "body": "AI 에이전트에게 서버 조작을 맡길 때 가장 먼저 부딪히는 문제는 '무엇까지 허용할 것인가'입니다. MSK MCP 서버는 allowed_operations, restricted_operations, approval_required로 작업을 나눠 에이전트 접근 범위를 제한했습니다. 이 구조를 가져와 노트북의 Docker 컨테이너나 로컬 Redis 같은 가짜 인프라를 대상으로 등급형 권한 정책을 갖춘 MCP 서버를 직접 만들어 봅니다.",
         "steps": [
@@ -72,7 +72,7 @@
         ]
       },
       {
-        "id": "sg-suggestion",
+        "id": "sg-2f5b496cff4ea7b2",
         "title": "헬스체크 로그 파일에서 타임아웃과 앱 오류, 부분 장애 인스턴스 가려내기",
         "body": "ALB Target Health 화면만으로는 실패 원인을 알기 어려웠고, Health Check Logs의 응답 코드·지연시간·실패 사유 필드로 타임아웃과 애플리케이션 오류를 구분했습니다. 실제 ALB 없이도 같은 형식의 gzip 로그를 가짜로 생성해 파서를 만들 수 있습니다. 10대 중 2대만 실패하는 부분 장애를 로그만으로 짚어내는 분석기를 만들어 봅니다.",
         "steps": [
@@ -91,7 +91,7 @@
         ]
       },
       {
-        "id": "sg-200",
+        "id": "sg-2e74335d4fe6adb5",
         "title": "인보이스 200건 일괄 발송에서 쿼리 타임아웃과 커넥션 고갈 재현해 잡기",
         "body": "빌링 3.0은 인보이스 200건을 한꺼번에 발송하자 DB 쿼리 타임아웃과 'Too many connection' 오류가 동시에 터졌습니다. 가짜 인보이스 데이터로 이 상황을 로컬에서 재현하고, 원인을 하나씩 분리해 고쳐 봅니다. KeyId별 최신 batchDate를 찾는 쿼리는 인덱스 없이 느려지는 것을 먼저 확인한 뒤 복합 인덱스로 개선하고, 커넥션 풀 상한과 max_connections 변화에 따른 결과도 측정합니다.",
         "steps": [
@@ -113,7 +113,7 @@
     ],
     "deepen": [
       {
-        "id": "sg-rag-cli",
+        "id": "sg-ec76706dd44eaa75",
         "from": "문서를 순차 루프로 하나씩 임베딩해 검색하는 RAG CLI를 만들어 봤다",
         "to": "Go의 goroutine과 버퍼 채널로 수집 Producer와 임베딩 Consumer 워커 풀을 나눠 병렬 처리하고, 429 응답에는 고정 딜레이 후 재시도하게 만든다",
         "body": "Notion API 응답은 느리고 임베딩 API는 빠르다는 속도 차이를 Producer-Consumer 구조와 버퍼 채널의 backpressure 로 흡수한 사례입니다. 워커 수를 바꿔 가며 처리량이 어떻게 달라지는지 직접 재 보는 것이 핵심입니다.",
@@ -133,7 +133,7 @@
         ]
       },
       {
-        "id": "sg-docker",
+        "id": "sg-1a0c40a828038e67",
         "from": "Docker 이미지를 만들어 컨테이너로 띄워 보고 배포해 봤다",
         "to": "ECS 서비스를 ALB 연동 블루/그린 배포로 구성하고 1초 간격 curl 루프로 트래픽이 한 시점에 그린으로 전환되는지 검증한다",
         "body": "롤링 업데이트 대신 ECS 기본 제공 블루/그린 배포를 쓰면, 그린 태스크가 헬스 체크를 모두 통과한 뒤에 ALB 대상 그룹이 한 번에 전환됩니다. 두 버전이 동시에 떠 있는 구간에도 트래픽이 섞이지 않는지 눈으로 확인하는 것이 이 실습의 목적입니다.",
@@ -153,7 +153,7 @@
         ]
       },
       {
-        "id": "sg-spring-boot-rest-api",
+        "id": "sg-7ea6dbf3a9021fa3",
         "from": "Spring Boot 로 REST API 엔드포인트를 만들어 봤다",
         "to": "Spring Cloud Gateway 에 netty-incubator-codec-http3 와 SSL bundle 설정으로 HTTP/3 엔드포인트를 올리고 HTTP/2 와 응답 크기별 전송 속도를 실측한다",
         "body": "안랩클라우드메이트 AIPD팀은 게이트웨이 성능 최적화 관점에서 QUIC 의 실효성을 확인했고, 데이터 용량이 클수록 QUIC 이 TCP 기반 통신보다 빨랐습니다. 응답 크기를 바꿔 가며 직접 측정해 그 경향이 재현되는지 확인합니다.",

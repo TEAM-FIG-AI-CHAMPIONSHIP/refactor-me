@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-18T18:22:01Z",
+  "generatedAt": "2026-09-20T08:45:23Z",
   "window": {
     "from": "2025-09-18",
     "to": "2026-09-18"
@@ -40,7 +40,7 @@
   "suggestions": {
     "new": [
       {
-        "id": "sg-rest-api-vpc-terraform",
+        "id": "sg-8949f9601e8f995f",
         "title": "가짜 클라우드 REST API의 VPC·서브넷을 Terraform으로 선언해 관리하기",
         "body": "카카오클라우드 인턴이 OpenAPI 위에 Terraform Provider를 얹어 리소스를 코드로 관리한 흐름에서 착안했다. VPC와 서브넷을 만들고 지우는 작은 REST 서버를 직접 세우고, 그 위에 선언한 상태와 실제 상태를 맞추는 Provider를 만들어 IaC가 API 계약에 얼마나 기대는지 몸으로 확인한다.",
         "steps": [
@@ -62,7 +62,7 @@
         ]
       },
       {
-        "id": "sg-suggestion",
+        "id": "sg-be93d90a5ac1a0aa",
         "title": "수백만 행 범죄 통계를 인메모리 집계로 응답시간 줄이기",
         "body": "형정원 사례는 대용량 통계 조회가 느려지자 인메모리 처리와 OLAP 기능을 도입해 개선했다. 가짜 범죄·형사사법 통계 데이터를 직접 만들어 관계형 DB에서 느린 다차원 조회를 측정하고, 메모리에 올린 집계 구조로 얼마나 빨라지는지 숫자로 보여준다.",
         "steps": [
@@ -84,7 +84,7 @@
     ],
     "deepen": [
       {
-        "id": "sg-docker-compose-db",
+        "id": "sg-fb9a818db52bd843",
         "from": "Docker Compose로 앱과 DB를 한 서버에 띄워 본 경험",
         "to": "Terraform으로 네트워크·서버·쿠버네티스 노드 계층을 나눠 정의하고 Kubespray로 3-Master 클러스터를 올려 앱까지 배포하는 파이프라인을 재현한다",
         "body": "이기하 리더는 Terraform Provider와 Kubespray를 결합해 인프라부터 플랫폼까지 한 번에 구성되는 K-PaaS Lite 배포를 완성했다. 공개된 3-Layer Terraform 구조를 따라 개인 환경에서 재현하며 재현 가능한 레퍼런스 아키텍처가 무엇인지 확인한다.",
@@ -103,7 +103,7 @@
         ]
       },
       {
-        "id": "sg-spring-dockerfile",
+        "id": "sg-376bee7278290875",
         "from": "Spring 앱 하나를 Dockerfile로 컨테이너화해 본 경험",
         "to": "서버에 직접 설치하던 상용 미들웨어까지 전부 컨테이너 이미지로 만들고, 사용자 트래픽과 관리 트래픽의 네트워크 경로를 분리한다",
         "body": "형정원은 Lift&Shift 대신 상용 솔루션과 미들웨어를 100% 컨테이너로 옮기고 관리용 경로를 분리했다. 설치형 미들웨어를 이미지로 만들 때 설정 파일·상태 저장·포트 노출이 어디서 까다로운지 축소 재현한다.",
