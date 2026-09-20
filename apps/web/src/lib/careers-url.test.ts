@@ -17,20 +17,29 @@ import type { CompanyIndex } from "@/types/data";
  * ──────────────────────────────────────────────────────────────────────────
  * 이 주소들이 어디서 왔나 — 출처가 두 가지입니다
  *
- * **(1) 크롤러가 연 주소 (26곳).** 값은
+ * 2026-09-20 에 30곳을 브라우저로 전부 열어 **"공고 목록이 보이는가"** 로
+ * 봤습니다. 8곳이 목록이 아니어서 고쳤고 22곳은 그대로 맞았습니다.
+ *
+ * **(1) 크롤러가 연 주소 (22곳).** 값은
  * `data/work/job_postings/processed/{회사}.json` 의 `source_url` 인데,
  * **그 디렉터리는 `.gitignore` 라 저장소에 없습니다.** 그래서 아래
  * `크롤러 소스에 있는 주소다` 가 대신 확인합니다 — 크롤러 소스
  * (`pipeline/experiments/job_postings_crawler`)는 저장소에 있고, 26개가
  * 모두 거기 문자열로 박혀 있습니다.
  *
- * **(2) 사람이 브라우저로 열어 고친 주소 (4곳, `HUMAN_VERIFIED`).** 크롤러가
+ * **(2) 사람이 브라우저로 열어 고친 주소 (8곳, `HUMAN_VERIFIED`).** 크롤러가
  * 연 주소가 공고 목록 페이지가 아니었던 곳들입니다. 크롤러는 "공고 데이터를
  * 얻을 수 있는 페이지" 를 저장하지 "사람이 목록을 보는 페이지" 를 저장하지
- * 않습니다 — 그리팅은 SSR 페이로드가 잡히는 아무 탭이나 쓰고(`/ko/intro`
- * 처럼 회사 소개 탭이 걸립니다), 나인하이어는 `companyId` 를 긁으려고 연
- * 회사 홈을 씁니다. 이 넷은 크롤러 소스에 없으니 (1)의 확인을 면제하는
- * 대신, 주소를 여기 못 박아 둡니다. 인덱스를 말없이 고치면 걸립니다.
+ * 않습니다 — 그리팅은 SSR 페이로드가 잡히는 아무 탭이나 쓰고, 나인하이어는
+ * `companyId` 를 긁으려고 연 회사 홈을 씁니다. 이 여덟은 크롤러 소스에
+ * 없으니 (1)의 확인을 면제하는 대신, 주소를 여기 못 박아 둡니다. 인덱스를
+ * 말없이 고치면 걸립니다.
+ *
+ * **그리팅 탭 이름에는 규칙이 없습니다.** 목록이 `/ko/home` 인 곳
+ * (마이리얼트립·버즈빌), `/ko/guide` 인 곳(한컴·안랩), `/ko/recruiting`
+ * (컬리), `/ko/apply`(여기어때), `/ko/job`(카카오엔터프라이즈),
+ * `/ko/jobs1`(올리브영)이 다 있습니다. **경로 모양으로 짐작하지 말고 한 번
+ * 열어 보세요.**
  *
  * 그중 **둘**만 `source_url` 을 그대로 쓰지 않았습니다. 브라우저로 열면 JSON
  * 이 뜨는 기계용 엔드포인트라, **같은 크롤러 파일이 사람용 목록으로 함께
@@ -82,6 +91,23 @@ const WITHOUT_CAREERS_URL = ["nextree", "afinit", "baemin"];
  * 걸립니다. 바꾸려면 **열어 보고** 여기도 같이 고치세요.
  */
 const HUMAN_VERIFIED: Record<string, { url: string; was: string }> = {
+  /* 그리팅 — 크롤러가 문 탭이 목록이 아니었습니다. */
+  oliveyoung: {
+    url: "https://career.oliveyoung.com/ko/jobs1",
+    was: "https://career.oliveyoung.com/ko/home",
+  },
+  kurly: {
+    url: "https://kurly.career.greetinghr.com/ko/recruiting",
+    was: "https://kurly.career.greetinghr.com/ko/home",
+  },
+  yeogieotdae: {
+    url: "https://gccompany.career.greetinghr.com/ko/apply",
+    was: "https://gccompany.career.greetinghr.com/ko/home",
+  },
+  upstage: {
+    url: "https://careers.upstage.ai/ko/upstage",
+    was: "https://careers.upstage.ai/ko/hiring",
+  },
   /* 크롤러의 `/ko/intro` 는 회사 소개 탭이었습니다. */
   "ahnlab-cloudmate": {
     url: "https://ahnlabcloudmate.career.greetinghr.com/ko/guide",
