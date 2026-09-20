@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { issueUrl, parseRepo, type IssueDraft } from "@/lib/github-issue";
-import { GithubIcon, ExternalIcon, CloseIcon } from "@/components/ui/icons";
+import { ExternalIcon, CloseIcon } from "@/components/ui/icons";
+import { GithubMark } from "@/components/ui/GithubMark";
+import { cardStyle } from "@/components/ui/Card";
 import { RepoField } from "@/components/ui/RepoField";
 import { Button } from "@/components/ui/Button";
 
@@ -57,19 +59,27 @@ export function IssueButton({
         onClick={() => setOpen(true)}
         className="inline-flex cursor-pointer items-center gap-1.5 text-body-sm text-ink-soft hover:text-ink"
       >
-        <GithubIcon size={15} />
+        <GithubMark size={15} />
         GitHub 이슈로 만들기
       </button>
     );
   }
 
   return (
-    <div className="flex w-full flex-col gap-2.5 rounded-card border border-line bg-sunken p-3.5">
+    /* 디자인 시스템의 카드를 씁니다(`docs/design-system.md` 카드). 면 일부만
+       눌리므로 `static` 입니다 — `action` 을 주면 안 눌리는 자리에서도 "누르면
+       골라진다" 고 말하게 됩니다. */
+    <div
+      className={cardStyle("static", {
+        className: "flex w-full flex-col gap-3 p-4",
+      })}
+    >
       <div className="flex items-start justify-between gap-3">
-        {/* 한계를 밝힙니다. 후보를 보여 준다고 해서 그 저장소에 맞는 작업이라는
-            뜻은 아닙니다 — 저장소를 읽어 고른 것이 아닙니다. */}
-        <p className="text-caption break-keep text-ink-muted">
-          어느 저장소에 만들까요? 저장소 내용을 보고 고른 제안은 아니에요.
+        {/* 할 일을 적습니다. 무엇을 안 했는지 밝히는 문장은 여기에 두지
+            않습니다 — 저장소를 대신 고르지 않는다는 사실은 고르게 하는 것
+            자체로 이미 말하고 있습니다. */}
+        <p className="text-body-sm break-keep text-ink">
+          이 제안을 진행할 저장소를 골라 주세요.
         </p>
         <button
           type="button"
@@ -107,8 +117,10 @@ export function IssueButton({
             aria-label="이슈를 만들 저장소"
           />
         </div>
+        {/* `primary` 는 한 화면에 하나뿐입니다(`docs/design-system.md` 버튼).
+            이 패널은 카드마다 열릴 수 있어 `secondary` 를 씁니다. */}
         <Button
-          variant="primary"
+          variant="secondary"
           disabled={!href}
           onClick={() => href && window.open(href, "_blank", "noreferrer")}
           className="px-3 py-2"

@@ -31,11 +31,12 @@ import type { Stage } from "@/lib/personalize";
  * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
  * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
  *
- * 세 칸이 사용자에게 할 말은 사실 같은 축 위에 있습니다.
+ * 세 절을 가르는 것은 하나뿐입니다 — 제안에 적힌 경험 가운데 고른 경험과
+ * 겹치지 않는 것이 **몇 개인가**(`stageForSuggestion()`).
  *
- *   FIT   이건 네가 가진 것          → 지금 이걸로 이 회사 일을 할 수 있다
- *   STEP  이것 하나만 더 하면        → 이게 열린다
- *   FAR   이걸 익히면                → 이 회사에 더 맞는 사람이 된다
+ *   FIT   모자란 것이 없음   → 지금 바로 시작할 수 있는 제안
+ *   STEP  한 개 모자람       → 그 하나만 채우면 FIT 이 되는 제안
+ *   FAR   둘 이상 모자람     → 경험을 더 쌓아야 하는 제안
  *
  * 그래서 **역량을 앞에 세웁니다.** 전에는 역량이 카드 맨 아래 각주("한 걸음
  * — …")로 붙어 원인과 결과가 뒤집혀 있었습니다. 묶는 일은
@@ -56,17 +57,24 @@ import type { Stage } from "@/lib/personalize";
  */
 const STAGE_TITLE: Record<Stage, string> = {
   fit: "지금 바로 시작할 수 있는 제안",
-  step: "경험 한 가지만 더하면 되는 제안",
-  far: "경험이 더 쌓여야 닿는 제안",
+  step: "한 가지만 채우면 시작할 수 있는 제안",
+  far: "경험을 더 쌓아야 하는 제안",
 };
 
 /**
- * 설명은 한 문장입니다. 낱말은 제품이 쓰는 것으로 맞춥니다 — 화면 전체가
- * `경험` 을 쓰므로 `역량` 을 새로 들이지 않습니다.
+ * 설명은 한 문장이고, **무엇이 겹치고 무엇이 모자란지**를 그대로 적습니다.
+ *
+ * 전에는 "바로 시작할 수 있어요" 처럼 결과만 말해서 무엇을 시작한다는 것인지
+ * 겉돌았습니다. 세 절을 가르는 것은 하나뿐입니다 — 제안에 적힌 경험 가운데
+ * 고른 경험과 겹치지 않는 것이 **몇 개인가**(`stageForSuggestion()`). 그
+ * 사실을 그대로 적으면 뜻이 저절로 통합니다.
+ *
+ * 낱말은 제품이 쓰는 것으로 맞춥니다 — 화면 전체가 `경험` 을 쓰므로 `역량` 을
+ * 새로 들이지 않습니다.
  */
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "고른 경험이 이 제안에 필요한 것을 모두 채워요",
-  step: "적힌 경험 한 가지만 더하면 바로 시작할 수 있어요",
+  fit: "이 제안에 필요한 경험을 모두 갖췄어요",
+  step: "필요한 경험 가운데 한 가지만 아직 없어요",
   far: "이 회사가 자주 쓰는데 아직 겹치는 경험이 없어요",
 };
 
@@ -267,48 +275,6 @@ function CapabilityGroup({
   );
 }
 
-/**
- * 화면이 방금 무슨 일을 했는지 한 줄.
- *
- * 제목 아래 첫 문장이 "고른 경험을 기준으로 다시 봤어요" 였습니다 — 무슨 일이
- * 일어났는지는 한 글자도 없었습니다. 숫자는 경험이 있어야 나오고 경험은
- * 브라우저에만 있어서, 서버가 구운 문장이 아니라 여기서 그립니다.
- *
- * `fit` 이 비는 것이 예사(경험 5개 기준 77.9%)라, 비었을 때 "없다" 로
- * 끝내지 않고 가장 가까운 것을 가리킵니다.
- */
-function StageSummary({
-  fit,
-  step,
-  nextLabel,
-}: {
-  fit: number;
-  step: number;
-  nextLabel?: string;
-}) {
-  return (
-    <p className="text-body break-keep text-ink-soft">
-      {fit > 0 ? (
-        <>
-          고른 경험으로 지금 바로 시작할 수 있는 제안이{" "}
-          <span className="font-semibold text-ink">{fit}개</span> 있어요.
-        </>
-      ) : nextLabel ? (
-        <>
-          지금 바로 시작할 수 있는 제안은 아직 없어요.{" "}
-          <span className="font-semibold text-ink">{nextLabel}</span> 한 가지를
-          더하면 <span className="font-semibold text-ink">{step}개</span>를
-          시작할 수 있어요.
-        </>
-      ) : (
-        <>
-          아직 겹치는 경험이 없어요. 아래에서 어떤 경험부터 쌓을지 골라 보세요.
-        </>
-      )}
-    </p>
-  );
-}
-
 /* ── 화면 ────────────────────────────────────────────────────────────── */
 
 export function MyStages({
@@ -382,7 +348,7 @@ export function MyStages({
 
   /* `far` 는 꼬리가 깁니다 — 올리브영 백엔드에 경험 5개면 묶음 16개가 나오고
      그중 13개가 제안 1~2개짜리입니다. 많이 쓰이는 것 셋만 펴고 나머지는
-     접습니다. "이걸 익히면 더 맞아진다" 는 말은 **무엇부터** 가 있어야
+     접습니다. "경험을 더 쌓아야 한다" 는 말은 **무엇부터** 가 있어야
      쓸모가 있습니다. */
   const FAR_LEAD = 3;
   const farHead = far.slice(0, FAR_LEAD);
@@ -444,12 +410,6 @@ export function MyStages({
 
   return (
     <div className="flex flex-col gap-11">
-      <StageSummary
-        fit={fit.length}
-        step={step[0]?.suggestions.length ?? 0}
-        nextLabel={step[0] ? label(step[0].itemId) : undefined}
-      />
-
       {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
         <SectionHead stage="fit" count={fit.length} unit="개" />
@@ -460,9 +420,10 @@ export function MyStages({
              상태라, 화면에서 가장 위·가장 강조된 자리가 늘 빈 상자가 됩니다.
              한 줄로 줄이고 아래 칸이 화면을 이끌게 둡니다. 무엇이 가장
              가까운지는 제목 아래 요약이 이미 말했습니다. */
-          <p className="text-body-sm text-ink-muted">
-            아직 없어요. 아래 절이 가장 가깝습니다.
-          </p>
+          /* 빈 상태는 "무엇이 없다" 한 문장입니다(`docs/design-system.md`
+             말투). 아래 절을 가리키는 안내를 덧붙이지 않습니다 — 바로 아래에
+             있어 눈으로 이어집니다. */
+          <p className="text-body-sm text-ink-muted">아직 없어요.</p>
         )}
       </section>
 
@@ -475,7 +436,7 @@ export function MyStages({
               <CapabilityGroup
                 key={group.itemId}
                 label={label(group.itemId)}
-                lead="이 경험을 더하면 아래를 시작할 수 있어요"
+                lead="이 경험만 채우면 바로 시작할 수 있어요"
                 count={group.suggestions.length}
                 defaultOpen
                 action={groupAction(group)}
