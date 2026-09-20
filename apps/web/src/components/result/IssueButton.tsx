@@ -2,54 +2,59 @@
 
 import { useState } from "react";
 import { issueUrl, parseRepo, type IssueDraft } from "@/lib/github-issue";
-import { GithubIcon, ExternalIcon } from "@/components/ui/icons";
+import { GithubIcon, ExternalIcon, CloseIcon } from "@/components/ui/icons";
 import { RepoField } from "@/components/ui/RepoField";
 import { Button } from "@/components/ui/Button";
 
 /**
- * 제안 하나를 GitHub 이슈로 바로 엽니다.
+ * 제안 하나를 GitHub 이슈 작성 화면으로 넘깁니다.
  *
- * md 복사는 붙여 넣을 곳을 사용자가 정해야 해서 행동 직전에서 멈춥니다.
- * 이슈는 개발자가 실제로 일하는 자리라 한 번에 닿습니다. 인증도 API 도 없이
- * 주소 하나로 되고, 담기 바구니를 건드리지 않습니다.
+ * md 복사는 붙여 넣을 곳을 사람이 정해야 해서 행동 직전에서 멈춥니다. 이슈는
+ * 개발자가 실제로 일하는 자리라 한 번에 닿습니다. 인증도 API 도 없이 주소
+ * 하나이고, 담기 바구니를 읽지도 쓰지도 않습니다.
  *
- * 저장소를 알 때가 있습니다 — 역매칭 흐름을 거쳐 왔다면 그때 넣은 값이
- * `ExperienceInput.repos` 에 남아 있습니다. 회사 흐름으로 바로 온 사람은
- * GitHub 단계를 지나지 않으므로, 그때만 한 번 물어봅니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ * 저장소를 **대신 고르지 않습니다.**
+ *
+ * 처음에는 경험 입력에 적힌 저장소 중 첫 번째를 모든 카드에 자동으로 붙였는데,
+ * 그건 하면 안 되는 일이었습니다.
+ *
+ *   · 그 저장소가 이 제안과 관련 있다는 근거가 어디에도 없습니다. 저장소를
+ *     읽어 "여기에 이어서 할 수 있는 작업" 을 가려낸 적이 없습니다.
+ *   · 저장소가 여럿일 때 첫 번째를 고르는 데 이유가 없습니다.
+ *   · 팀·조직 저장소가 섞여 있습니다. 이슈를 열 수 없는 곳으로 보낼 수
+ *     있습니다.
+ *
+ * 그래서 누를 때 묻습니다. 적어 둔 저장소가 있으면 **후보로 보여 주되 고르는
+ * 것은 사람**입니다. 우리가 아는 것은 "이 제안이 무엇인지" 까지이고, 어디에
+ * 둘지는 그 코드를 아는 사람이 압니다.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 export function IssueButton({
   repos,
   draft,
 }: {
+  /** 경험 입력에 적어 둔 저장소. 자동 선택이 아니라 후보로만 씁니다. */
   repos: string[];
   draft: IssueDraft;
 }) {
-  const known = repos.map(parseRepo).find(Boolean) ?? null;
-  const [asking, setAsking] = useState(false);
+  const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
 
-  const href = issueUrl(known ?? typed, draft);
+  /* 중복과 못 읽는 값을 걸러 후보를 만듭니다. */
+  const candidates = [...new Set(repos.map(parseRepo).filter(Boolean))] as string[];
+  const href = issueUrl(typed, draft);
 
-  if (known) {
-    return (
-      <a
-        href={href ?? "#"}
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex items-center gap-1.5 text-body-sm text-ink-soft hover:text-ink"
-      >
-        <GithubIcon size={15} />
-        {known} 에 이슈로 만들기
-        <ExternalIcon size={12} strokeWidth={1.5} />
-      </a>
-    );
+  function go(repo: string) {
+    const url = issueUrl(repo, draft);
+    if (url) window.open(url, "_blank", "noreferrer");
   }
 
-  if (!asking) {
+  if (!open) {
     return (
       <button
         type="button"
-        onClick={() => setAsking(true)}
+        onClick={() => setOpen(true)}
         className="inline-flex cursor-pointer items-center gap-1.5 text-body-sm text-ink-soft hover:text-ink"
       >
         <GithubIcon size={15} />
@@ -59,21 +64,58 @@ export function IssueButton({
   }
 
   return (
-    <div className="flex w-full flex-wrap items-center gap-2">
-      <RepoField
-        value={typed}
-        onChange={setTyped}
-        placeholder="owner/repo"
-        aria-label="이슈를 만들 저장소"
-      />
-      <Button
-        variant="secondary"
-        disabled={!href}
-        onClick={() => href && window.open(href, "_blank", "noreferrer")}
-        className="px-3 py-2"
-      >
-        이슈 열기
-      </Button>
+    <div className="flex w-full flex-col gap-2.5 rounded-card border border-line bg-sunken p-3.5">
+      <div className="flex items-start justify-between gap-3">
+        {/* 한계를 밝힙니다. 후보를 보여 준다고 해서 그 저장소에 맞는 작업이라는
+            뜻은 아닙니다 — 저장소를 읽어 고른 것이 아닙니다. */}
+        <p className="text-caption break-keep text-ink-muted">
+          어느 저장소에 만들까요? 저장소 내용을 보고 고른 제안은 아니에요.
+        </p>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="닫기"
+          className="shrink-0 cursor-pointer text-ink-muted hover:text-ink"
+        >
+          <CloseIcon size={14} />
+        </button>
+      </div>
+
+      {candidates.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {candidates.map((repo) => (
+            <li key={repo}>
+              <Button
+                variant="secondary"
+                onClick={() => go(repo)}
+                className="px-3 py-1.5 text-body-sm"
+              >
+                {repo}
+                <ExternalIcon size={12} strokeWidth={1.5} />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="flex flex-wrap items-start gap-2">
+        <div className="min-w-56 grow">
+          <RepoField
+            value={typed}
+            onChange={setTyped}
+            placeholder="owner/repo"
+            aria-label="이슈를 만들 저장소"
+          />
+        </div>
+        <Button
+          variant="primary"
+          disabled={!href}
+          onClick={() => href && window.open(href, "_blank", "noreferrer")}
+          className="px-3 py-2"
+        >
+          이슈 열기
+        </Button>
+      </div>
     </div>
   );
 }

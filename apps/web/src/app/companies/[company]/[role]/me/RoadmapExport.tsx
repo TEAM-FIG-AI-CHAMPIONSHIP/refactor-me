@@ -26,7 +26,7 @@ export type PickedItem = {
   from?: string;
   steps: string[];
   stage: Stage;
-  /** `step` 이면 그 한 걸음 역량 이름. 칸 제목에 덧붙습니다. */
+  /** `step` 이면 더해야 할 경험 이름. 절 제목에 덧붙습니다. */
   note?: string;
 };
 
@@ -111,15 +111,15 @@ export function RoadmapExport({
         /* 무엇이 되는지 먼저 말합니다. 고르기 전에 결과물을 알아야 고를지
            말지를 정할 수 있습니다. */
         <p className="text-body-sm break-keep text-ink-soft">
-          담은 제안이 <span className="text-ink">지금 바로 / 한 걸음 더 /
-          나중에</span> 순서로 정리돼요. 그대로 README 나 이슈에 붙이면 몇 주치
+          담은 제안이 <span className="text-ink">지금 바로 시작할 수 있는 것
+          부터</span> 순서대로 정리돼요. README 나 이슈에 그대로 붙이면 몇 주치
           할 일 목록이 됩니다.
         </p>
       ) : (
         <>
           <p className="text-body-sm break-keep text-ink-soft">
-            제안 <span className="text-ink">{picked.length}개</span>가 내 순서로
-            정리됐어요. README 나 이슈에 그대로 붙이세요.
+            제안 <span className="text-ink">{picked.length}개</span>를 내
+            경험 순서로 정리했어요. README 나 이슈에 그대로 붙여 넣으세요.
           </p>
           <pre className="max-h-64 overflow-auto rounded-card border border-line bg-sunken p-3.5 text-caption whitespace-pre-wrap text-ink-soft">
             {markdown}

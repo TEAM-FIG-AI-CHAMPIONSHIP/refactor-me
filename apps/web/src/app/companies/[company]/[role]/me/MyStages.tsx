@@ -45,21 +45,29 @@ import type { Stage } from "@/lib/personalize";
  * 이름이 없고, 바로 할 수 있는 것이라 카드가 가장 커야 합니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
+/**
+ * 절 제목은 **명사구**입니다(`docs/design-system.md` 말투). 묻는 화면만
+ * 질문형이고, 단계·결과 화면의 제목은 "여기가 어디인지" 알려 주는 이름표라
+ * 짧게 스캔돼야 합니다. 따뜻함은 제목이 아니라 바로 아래 설명 한 줄이 맡습니다.
+ *
+ * `fit` 은 "이미 한 것" 이 아닙니다 — 제안이 요구하는 경험을 **전부 갖고
+ * 있다** 는 뜻이지 그 제안을 해봤다는 뜻이 아닙니다. 옛 이름으로는 로드맵에
+ * 담을 때 "이미 한 것을 할 일로 담는" 모순이 생겼습니다.
+ */
 const STAGE_TITLE: Record<Stage, string> = {
-  /* "이미 한 것" 이 아닙니다. `fit` 은 제안이 요구하는 경험을 **내가 전부
-     갖고 있다** 는 뜻이지 그 제안을 해봤다는 뜻이 아닙니다. 옛 이름으로는
-     로드맵에 담을 때 "이미 한 것을 할 일로 담는" 모순이 생겼습니다.
-     `STAGE_NOTE.fit` 과 `foldCompany()` 는 처음부터 이렇게 말하고
-     있었습니다. */
-  fit: "바로 쓸 수 있는 강점",
-  step: "하나만 더 하면 열려요",
-  far: "이걸 익히면 더 맞아져요",
+  fit: "지금 바로 시작할 수 있는 제안",
+  step: "경험 한 가지만 더하면 되는 제안",
+  far: "경험이 더 쌓여야 닿는 제안",
 };
 
+/**
+ * 설명은 한 문장입니다. 낱말은 제품이 쓰는 것으로 맞춥니다 — 화면 전체가
+ * `경험` 을 쓰므로 `역량` 을 새로 들이지 않습니다.
+ */
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "이 회사가 쓰는 것 중 네가 이미 가진 거예요",
-  step: "역량 하나를 채우면 바로 할 수 있는 것들이에요",
-  far: "이 회사가 자주 쓰는데 아직 안 해본 것들이에요",
+  fit: "고른 경험이 이 제안에 필요한 것을 모두 채워요",
+  step: "적힌 경험 한 가지만 더하면 바로 시작할 수 있어요",
+  far: "이 회사가 자주 쓰는데 아직 겹치는 경험이 없어요",
 };
 
 type Item = {
@@ -80,7 +88,7 @@ function SectionHead({
 }: {
   stage: Stage;
   count: number;
-  /** `fit` 은 제안을 세고, 나머지는 역량을 셉니다. 단위가 다르면 말도 다릅니다. */
+  /** `fit` 은 제안을 세고, 나머지는 경험을 셉니다. 단위가 다르면 말도 다릅니다. */
   unit: string;
 }) {
   return (
@@ -170,7 +178,7 @@ function SuggestionRow({
 
       <details className="group border-t border-line pt-3">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted hover:text-ink">
-          해볼 것 {item.steps.length}줄
+          해볼 것 {item.steps.length}가지
           {links.length > 0 && ` · 근거 ${links.length}건`}
           <ChevronDownIcon
             size={13}
@@ -210,10 +218,10 @@ function SuggestionRow({
 }
 
 /**
- * 역량 하나와 그것이 여는 제안들.
+ * 경험 하나와 그것이 여는 제안들.
  *
- * 머리가 역량이고 몸이 제안입니다. 이 순서가 이 화면의 요점입니다 — "이걸
- * 하면 → 이게 열린다". 전에는 제안이 머리였고 역량이 각주였습니다.
+ * 머리가 경험이고 몸이 제안입니다. 이 순서가 이 화면의 요점입니다 — "이걸
+ * 하면 → 이게 열린다". 전에는 제안이 머리였고 경험이 각주였습니다.
  */
 function CapabilityGroup({
   label,
@@ -282,17 +290,20 @@ function StageSummary({
     <p className="text-body break-keep text-ink-soft">
       {fit > 0 ? (
         <>
-          지금 경험으로 바로 시작할 수 있는 게{" "}
+          고른 경험으로 지금 바로 시작할 수 있는 제안이{" "}
           <span className="font-semibold text-ink">{fit}개</span> 있어요.
         </>
       ) : nextLabel ? (
         <>
-          바로 쓸 강점은 아직 없지만,{" "}
-          <span className="font-semibold text-ink">{nextLabel}</span> 하나면{" "}
-          <span className="font-semibold text-ink">{step}개</span>가 열려요.
+          지금 바로 시작할 수 있는 제안은 아직 없어요.{" "}
+          <span className="font-semibold text-ink">{nextLabel}</span> 한 가지를
+          더하면 <span className="font-semibold text-ink">{step}개</span>를
+          시작할 수 있어요.
         </>
       ) : (
-        <>아직 겹치는 게 없어요. 아래에서 무엇부터 익히면 좋을지 골라 보세요.</>
+        <>
+          아직 겹치는 경험이 없어요. 아래에서 어떤 경험부터 쌓을지 골라 보세요.
+        </>
       )}
     </p>
   );
@@ -346,7 +357,7 @@ export function MyStages({
       <div className="flex max-w-3xl flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="만든 것을 알려주면 이 회사의 일 중에 지금 바로 쓸 수 있는 강점과, 하나만 더 하면 열리는 것을 갈라 드려요."
+          description="만든 것을 알려주면 이 회사의 제안을 지금 바로 시작할 수 있는 것과 경험이 더 필요한 것으로 나눠 드려요."
         />
         <ButtonLink href={experienceHref} className="self-start">
           경험 고르러 가기
@@ -369,7 +380,7 @@ export function MyStages({
   const far = groupByMissing(items, input, candidateItemIds, "far");
   const orphans = ungrouped(items, input, candidateItemIds);
 
-  /* `far` 는 꼬리가 깁니다 — 올리브영 백엔드에 경험 5개면 역량 16개가 나오고
+  /* `far` 는 꼬리가 깁니다 — 올리브영 백엔드에 경험 5개면 묶음 16개가 나오고
      그중 13개가 제안 1~2개짜리입니다. 많이 쓰이는 것 셋만 펴고 나머지는
      접습니다. "이걸 익히면 더 맞아진다" 는 말은 **무엇부터** 가 있어야
      쓸모가 있습니다. */
@@ -418,12 +429,15 @@ export function MyStages({
     const allPicked = ids.every((id) => picks.has(id));
     if (ids.length < 2) return null;
     return (
+      /* `ghost` 는 마우스를 올리기 전까지 누를 수 있는 것으로 보이지
+         않았습니다. 테두리가 있는 형태로 바꿉니다 — 테두리는 조작할 수 있다는
+         약속이고, 여기는 실제로 누르는 자리입니다. */
       <Button
-        variant="ghost"
+        variant="secondary"
         onClick={() => (allPicked ? picks.remove(ids) : picks.add(ids))}
         className="self-start px-3 py-1.5 text-body-sm"
       >
-        {allPicked ? "이 묶음 빼기" : `이 ${ids.length}개 통째로 담기`}
+        {allPicked ? `${ids.length}개 모두 빼기` : `${ids.length}개 모두 담기`}
       </Button>
     );
   };
@@ -436,7 +450,7 @@ export function MyStages({
         nextLabel={step[0] ? label(step[0].itemId) : undefined}
       />
 
-      {/* ── 바로 쓸 수 있는 강점 ── */}
+      {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
         <SectionHead stage="fit" count={fit.length} unit="개" />
         {fit.length > 0 ? (
@@ -447,12 +461,12 @@ export function MyStages({
              한 줄로 줄이고 아래 칸이 화면을 이끌게 둡니다. 무엇이 가장
              가까운지는 제목 아래 요약이 이미 말했습니다. */
           <p className="text-body-sm text-ink-muted">
-            아직 없어요. 아래 한 걸음이 가장 가까워요.
+            아직 없어요. 아래 절이 가장 가깝습니다.
           </p>
         )}
       </section>
 
-      {/* ── 하나만 더 하면 열려요 ── */}
+      {/* ── 경험 한 가지만 더하면 되는 제안 ── */}
       {step.length > 0 && (
         <section className="flex flex-col gap-3.5">
           <SectionHead stage="step" count={step.length} unit="가지" />
@@ -461,7 +475,7 @@ export function MyStages({
               <CapabilityGroup
                 key={group.itemId}
                 label={label(group.itemId)}
-                lead="이거 하나면 아래를 할 수 있어요"
+                lead="이 경험을 더하면 아래를 시작할 수 있어요"
                 count={group.suggestions.length}
                 defaultOpen
                 action={groupAction(group)}
@@ -473,7 +487,7 @@ export function MyStages({
         </section>
       )}
 
-      {/* ── 이걸 익히면 더 맞아져요 ── */}
+      {/* ── 경험이 더 쌓여야 닿는 제안 ── */}
       {(far.length > 0 || orphans.length > 0) && (
         <section className="flex flex-col gap-3.5">
           <SectionHead stage="far" count={far.length} unit="가지" />
@@ -482,7 +496,7 @@ export function MyStages({
               <CapabilityGroup
                 key={group.itemId}
                 label={label(group.itemId)}
-                lead={`제안 ${group.suggestions.length}개가 이걸 써요`}
+                lead={`제안 ${group.suggestions.length}개가 이 경험을 써요`}
                 count={group.suggestions.length}
                 defaultOpen={false}
                 action={groupAction(group)}
@@ -491,7 +505,7 @@ export function MyStages({
               </CapabilityGroup>
             ))}
 
-            {/* 꼬리는 한 겹 더 접습니다. 제안 1~2개짜리 역량이 열 개 넘게
+            {/* 꼬리는 한 겹 더 접습니다. 제안 1~2개짜리 묶음이 열 개 넘게
                 늘어서면 "무엇부터" 가 사라집니다. */}
             {farTail.length > 0 && (
               <details className="group">
@@ -507,7 +521,7 @@ export function MyStages({
                     <CapabilityGroup
                       key={group.itemId}
                       label={label(group.itemId)}
-                      lead={`제안 ${group.suggestions.length}개가 이걸 써요`}
+                      lead={`제안 ${group.suggestions.length}개가 이 경험을 써요`}
                       count={group.suggestions.length}
                       defaultOpen={false}
                       action={groupAction(group)}
@@ -519,12 +533,12 @@ export function MyStages({
               </details>
             )}
 
-            {/* 요구 역량이 안 적힌 제안. 묶을 이름이 없을 뿐 존재하는
+            {/* 요구 경험이 안 적힌 제안. 묶을 이름이 없을 뿐 존재하는
                 제안이라 지우지 않습니다. */}
             {orphans.length > 0 && (
               <details className="group">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted hover:text-ink">
-                  어느 역량에도 안 묶인 제안 {orphans.length}개
+                  어느 경험에도 묶이지 않은 제안 {orphans.length}개
                   <ChevronDownIcon
                     size={13}
                     className="transition-transform group-open:rotate-180"
