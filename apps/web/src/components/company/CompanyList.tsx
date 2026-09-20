@@ -150,8 +150,6 @@ export function CompanyList({ companies }: { companies: Company[] }) {
                       </span>
                       <span className="mt-0.5 block font-mono text-meta text-ink-muted tabular-nums">
                         {jobCount}개 직무
-                        {typeof company.evidenceCount === "number" &&
-                          ` · 근거 ${company.evidenceCount}건`}
                       </span>
                     </span>
                   </button>
@@ -272,8 +270,6 @@ export function CompanyList({ companies }: { companies: Company[] }) {
                 </h2>
                 <p className="mt-0.5 font-mono text-meta text-ink-muted tabular-nums">
                   {selectedCompany.jobs?.length ?? 0}개 직무
-                  {typeof selectedCompany.evidenceCount === "number" &&
-                    ` · 근거 ${selectedCompany.evidenceCount}건`}
                 </p>
               </div>
             </div>
