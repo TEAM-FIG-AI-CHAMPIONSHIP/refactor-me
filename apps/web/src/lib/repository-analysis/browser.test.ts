@@ -88,6 +88,37 @@ describe("analyzeRepository", () => {
     expect(outcome.message).toContain("건너뛸게요");
   });
 
+  /**
+   * #172 — 새 이유 둘이 기존 이유로 뭉개지지 않는가.
+   *
+   * 뭉개지면 화면 문구가 틀립니다. 우리가 건 한도인데 GitHub 탓을 하거나,
+   * 기다려도 안 풀리는 상태에 "잠시 뒤 다시 시도해 주세요" 를 답니다. 둘 다
+   * 사용자가 계속 재시도하게 만들고, 재시도는 GitHub 예산을 태웁니다.
+   */
+  it("우리가 건 한도를 GitHub 탓으로 돌리지 않는다", async () => {
+    mockFetch({ ok: false, reason: "analysis_rate_limited" }, false);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.reason).toBe("analysis_rate_limited");
+    expect(outcome.message).not.toContain("GitHub");
+  });
+
+  it("잔액이 마른 상태에 '잠시 뒤' 를 붙이지 않는다", async () => {
+    mockFetch({ ok: false, reason: "analysis_credit_exhausted" }, false);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.reason).toBe("analysis_credit_exhausted");
+    expect(outcome.message).not.toContain("잠시 뒤");
+    /* 대신 갈 길을 알려 줘야 합니다 — 결정 로그 11(직접 입력으로 진행). */
+    expect(outcome.message).toContain("직접 골라");
+  });
+
   it("네트워크가 끊겨도 던지지 않는다", async () => {
     vi.stubGlobal(
       "fetch",

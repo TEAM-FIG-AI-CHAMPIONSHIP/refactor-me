@@ -245,9 +245,12 @@ export async function callAnalysis(
     return { ok: false, reason: "analysis_budget_exceeded" };
   }
   /* 잔액이 없으면 본 호출도 같은 이유로 막힙니다. 한 번 더 부르지
-     않고 여기서 끝냅니다. */
+     않고 여기서 끝냅니다.
+
+     `llm_unavailable` 이 아니라 제 이름으로 돌려줍니다 — 저쪽이 잠깐 안 되는
+     것과 우리 잔액이 마른 것은 사용자가 할 일이 다릅니다(#172). */
   if (!counted.ok && counted.reason === "billing") {
-    return { ok: false, reason: "llm_unavailable" };
+    return { ok: false, reason: "analysis_credit_exhausted" };
   }
 
   let response;

@@ -45,9 +45,15 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
     "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뛸게요.",
   github_rate_limited:
     "지금은 GitHub 확인이 지연되고 있어요. 잠시 뒤 다시 시도해 주세요.",
+  analysis_rate_limited:
+    "짧은 시간에 너무 여러 번 분석했어요. 잠시 뒤 다시 하거나, 경험을 직접 골라 주세요.",
   analysis_timeout: "분석이 오래 걸려 멈췄어요. 다시 시도해 주세요.",
   analysis_budget_exceeded:
     "저장소가 너무 커서 한 번에 못 봤어요. 다른 저장소로 해 보거나 경험을 직접 골라 주세요.",
+  /* 기다려도 풀리지 않는 상태라 "잠시 뒤" 를 적지 않습니다 — 적으면 사용자가
+     계속 재시도하면서 GitHub 예산만 태웁니다. 갈 길을 알려 줍니다. */
+  analysis_credit_exhausted:
+    "지금은 저장소 분석을 쓸 수 없어요 — 경험을 직접 골라 주세요.",
   llm_unavailable: "지금은 분석을 할 수 없어요. 잠시 뒤 다시 시도해 주세요.",
   invalid_llm_response: "분석 결과를 읽지 못했어요. 다시 시도해 주세요.",
   no_usable_evidence:

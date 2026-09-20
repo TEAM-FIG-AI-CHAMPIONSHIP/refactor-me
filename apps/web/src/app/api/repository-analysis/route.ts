@@ -12,6 +12,7 @@ import {
 } from "@/lib/repository-analysis/client";
 import { reviewCandidates } from "@/lib/repository-analysis/candidates";
 import { readCache, writeCache } from "@/lib/repository-analysis/cache";
+import { clientKey, takeSlot } from "@/lib/repository-analysis/rate-limit";
 import {
   ANALYSIS_VERSION,
   PROMPT_VERSION,
@@ -41,10 +42,11 @@ function fail(
   reason: RepositoryAnalysisFailure,
   status: number,
   usage?: AnalysisUsage,
+  headers?: HeadersInit,
 ): Response {
   return Response.json(
     { ok: false, reason, ...(usage ? { usage } : {}) } satisfies RepositoryAnalysisResponse,
-    { status },
+    { status, ...(headers ? { headers } : {}) },
   );
 }
 
@@ -73,6 +75,11 @@ function statusFor(reason: RepositoryAnalysisFailure): number {
       return 404;
     case "github_rate_limited":
       return 429;
+    case "analysis_rate_limited":
+      return 429;
+    case "analysis_credit_exhausted":
+      /* 503 입니다. 잘못 보낸 요청이 아니라 우리 쪽이 지금 못 하는 것입니다. */
+      return 503;
     case "analysis_timeout":
       return 504;
     case "analysis_budget_exceeded":
@@ -104,6 +111,25 @@ export async function POST(request: Request): Promise<Response> {
   /* 고를 수 있는 항목이 없는 직무면 모델을 부를 이유가 없습니다. 불러 봐야
      검증이 전부 버립니다. */
   if (selectableIds.size === 0) return fail("no_usable_evidence", 422);
+
+  /* ── 0. 한도 ─────────────────────────────────────────────────────────
+     **자리를 여기 둔 것이 이 PR 의 판단입니다.**
+
+     위의 두 검사(주소 모양·고를 항목 없는 직무)는 밖으로 아무것도 안 내보내고
+     끝나서 세지 않습니다. 반대로 여기서부터는 캐시 적중이든 `dryRun` 이든
+     GitHub 수집이 **먼저 다 나갑니다** — 저장소당 최대 12회, 한 번에 3개면
+     36회입니다. 캐시와 `dryRun` 분기가 모두 수집 뒤에 있어서, 모델 호출
+     직전에 세면 그 36회는 아무도 안 셉니다.
+
+     그래서 "유료 호출을 셌는가" 가 아니라 **"밖으로 요청을 내보냈는가"** 로
+     셉니다. GitHub 쪽이 Anthropic 쪽보다 먼저 터지는 제약이기도 합니다
+     (익명이면 IP 당 시간 60회, 그 IP 는 방문자 전원이 나눠 쓰는 서버 IP). */
+  const slot = takeSlot(clientKey(request.headers));
+  if (!slot.allowed) {
+    return fail("analysis_rate_limited", 429, undefined, {
+      "Retry-After": String(slot.retryAfterSeconds),
+    });
+  }
 
   /* ── 1. 수집 ─────────────────────────────────────────────────────── */
   let bundle;

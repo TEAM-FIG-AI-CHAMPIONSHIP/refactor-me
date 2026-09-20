@@ -59,8 +59,23 @@ export type RepositoryAnalysisFailure =
   | "invalid_url"
   | "not_found_or_private"
   | "github_rate_limited"
+  /**
+   * **우리가** 막았습니다(#172). `github_rate_limited` 와 갈라 둡니다.
+   *
+   * 재사용하면 우리가 건 한도인데 GitHub 탓으로 안내가 나가고, 로그에서도
+   * 둘이 구분이 안 됩니다 — 심사 중에 호출이 튀었을 때 원인을 못 가립니다.
+   */
+  | "analysis_rate_limited"
   | "analysis_timeout"
   | "analysis_budget_exceeded"
+  /**
+   * 계정 잔액이 없습니다. `llm_unavailable` 에서 갈라 나왔습니다(#172).
+   *
+   * 뭉쳐 두면 화면이 "잠시 뒤 다시 시도해 주세요" 를 내보내는데, 이건
+   * **기다려도 풀리지 않는 상태**입니다. 사용자는 계속 재시도하면서 GitHub
+   * 예산만 태웁니다. 선불 잔액이라 실제로 일어날 수 있는 일입니다.
+   */
+  | "analysis_credit_exhausted"
   | "llm_unavailable"
   | "invalid_llm_response"
   | "no_usable_evidence";
