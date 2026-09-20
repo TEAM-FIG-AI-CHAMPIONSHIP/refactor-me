@@ -219,6 +219,10 @@ export function saveMatchRepositories(
  * ─────────────────────────────────────────────────────────────────────────
  *
  * `fresh` 가 이깁니다. 같은 주소를 다시 분석했으면 그것이 최신입니다.
+ *
+ * 다른 직무의 분석이 섞이지 않는 것은 여기서 거르기 때문이 아니라,
+ * `useMatchFlow(role)` 가 `flow.role === role` 일 때만 흐름을 돌려주기
+ * 때문입니다. `previous` 는 이미 이 직무의 것입니다.
  */
 export function carryRepositoryAnalyses(
   urls: string[],
