@@ -57,7 +57,12 @@ export function IssueButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex cursor-pointer items-center gap-1.5 text-body-sm text-ink-soft hover:text-ink"
+        /* 강조색입니다. `docs/design-system.md` 가 강조를 "링크, $ 프롬프트,
+           선택된 항목, 주 버튼" 에 쓴다고 정해 두었고 이건 그중 링크입니다.
+           중립색(`ink-soft`)으로 두었더니 바로 위 체크 항목과 같은 색이라
+           눌리는 것으로 보이지 않았습니다. hover 도 전역 `a:hover` 와 같은
+           `accent-ink` 로 맞춥니다. */
+        className="inline-flex cursor-pointer items-center gap-1.5 text-body-sm text-accent transition-colors hover:text-accent-ink"
       >
         <GithubMark size={15} />
         GitHub 이슈로 만들기

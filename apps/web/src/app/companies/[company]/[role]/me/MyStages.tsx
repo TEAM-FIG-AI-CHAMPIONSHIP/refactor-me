@@ -271,6 +271,12 @@ function CapabilityGroup({
           합니다. 카드에 `action` 을 주면 아래 카드 본문처럼 안 눌리는
           자리에서도 "누르면 열린다" 고 말하게 됩니다.
 
+반응하는 것은 **글자와 화살표**입니다. 바탕도 함께 움직여 볼까 했는데
+          이 줄은 `sunken` 위에 있어서 `accent-tint` 로 가도 라이트 테마에서
+          RGB 차가 16뿐이라 눈에 안 띕니다(`ghost` 버튼이 먹히는 것은 투명에서
+          출발해 차가 39이기 때문입니다). 글자는 `ink → accent` 로 252라
+          이쪽이 실제 신호입니다. 안 보이는 규칙은 두지 않습니다.
+
           `group/head` 로 이름을 붙입니다. 이 안에 `group` 을 쓰는 것이 또
           있어서(카드 안 `해볼 것` 펼치기) 이름 없이 두면 서로 걸립니다. */}
       <summary className="group/head flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-sunken px-5 py-3.5 transition-colors group-open:border-b group-open:border-line sm:px-6">
