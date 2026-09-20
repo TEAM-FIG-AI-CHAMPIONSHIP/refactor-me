@@ -25,6 +25,30 @@ function mockFetch(body: unknown, ok = true, headers: HeadersInit = {}): void {
   );
 }
 
+/**
+ * 플랫폼이 끼어든 응답 — 본문이 우리 JSON 이 아닙니다.
+ *
+ * `maxDuration` 에 걸려 함수가 잘리면 응답을 만드는 것은 우리 라우트가 아니라
+ * 플랫폼이고, 본문은 HTML 에러 페이지입니다. 그래서 `response.json()` 이
+ * `SyntaxError` 를 던집니다 — 여기서 재현하는 것이 그 자리입니다.
+ */
+function mockBodilessResponse(status: number): void {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      async () =>
+        ({
+          ok: false,
+          status,
+          headers: new Headers(),
+          json: async () => {
+            throw new SyntaxError("Unexpected token '<'");
+          },
+        }) as unknown as Response,
+    ),
+  );
+}
+
 const success: RepositoryAnalysisResponse = {
   ok: true,
   analysisVersion: 1,
@@ -151,6 +175,50 @@ describe("analyzeRepository", () => {
     expect(outcome.message).toContain("직접 골라");
   });
 
+  /**
+   * #215 — 플랫폼이 끊었을 때 화면이 무슨 말을 하는가.
+   *
+   * `maxDuration` 에 걸리면 응답을 만드는 것은 우리가 아니라 플랫폼이고,
+   * 본문은 우리 JSON 이 아닙니다. 전에는 그 파싱 실패가 네트워크 단절과 같은
+   * `catch` 로 들어와 `llm_unavailable`("잠시 뒤 다시 시도해 주세요") 이
+   * 나갔습니다. 느린 저장소는 다시 눌러도 같은 자리에서 또 끊기는데, 문구가
+   * 기다리면 풀릴 것처럼 말하니 재시도가 한도 한 자리와 GitHub 호출 최대
+   * 12회를 태웁니다(#213).
+   */
+  it("플랫폼이 끊으면 시간이 모자랐다고 말한다", async () => {
+    mockBodilessResponse(504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.reason).toBe("analysis_timeout");
+    expect(outcome.message).toContain("오래 걸려");
+    /* 기다린다고 풀리는 것이 아니라 시간이 모자란 것입니다. */
+    expect(outcome.message).not.toContain("잠시 뒤");
+  });
+
+  it("408 도 같은 자리로 읽는다 — client.ts 가 모델 쪽에서 쓰는 짝이다", async () => {
+    mockBodilessResponse(408);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+  });
+
+  /**
+   * 반대쪽 못도 박습니다. 본문을 못 읽었다고 **전부** 타임아웃으로 돌리면,
+   * 이번에는 죽은 함수(502)를 "오래 걸렸어요" 라고 말하게 됩니다. 틀린 원인을
+   * 말하는 것은 방향만 바뀌었을 뿐 같은 종류의 실수입니다.
+   */
+  it("본문을 못 읽어도 시간 문제가 아니면 타임아웃이라 하지 않는다", async () => {
+    mockBodilessResponse(502);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+  });
+
   it("네트워크가 끊겨도 던지지 않는다", async () => {
     vi.stubGlobal(
       "fetch",
@@ -162,6 +230,8 @@ describe("analyzeRepository", () => {
     // 던지면 Promise.all 이 나머지 저장소 결과까지 버립니다.
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
+    /* 단절은 응답 자체가 없어서 볼 상태 코드도 없습니다. 위의 504 와 **다른
+       이유로 남아야 합니다** — 둘을 다시 뭉치면 #215 가 그대로 돌아옵니다. */
     expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
   });
 

@@ -76,6 +76,33 @@ function failed(
 }
 
 /**
+ * 본문이 우리 JSON 이 아닐 때, **상태 코드만 보고** 이유를 고릅니다.
+ *
+ * 우리 라우트는 실패해도 늘 JSON 을 줍니다(`route.ts` 의 `fail()`). 그러니
+ * 파싱이 실패했다는 것은 **이 응답을 만든 것이 우리가 아니라는 뜻**입니다 —
+ * 함수가 답하기 전에 플랫폼이 끼어들어 제 에러 페이지를 보냈습니다.
+ *
+ * 504·408 은 시간이 모자란 것입니다. `maxDuration` 에 걸려 함수가 잘리면
+ * 플랫폼이 504 를 줍니다. 이때 `analysis_timeout`("분석이 오래 걸려
+ * 멈췄어요") 이 아니라 `llm_unavailable`("잠시 뒤 다시 시도해 주세요") 이
+ * 나가던 것이 #215 입니다. 느린 저장소는 다시 눌러도 같은 자리에서 또
+ * 끊기는데, 문구가 기다리면 풀릴 것처럼 말해 재시도를 부르고 그 한 번이
+ * 한도 한 자리와 GitHub 호출 최대 12회를 태웁니다.
+ *
+ * `client.ts` 가 모델 쪽에서 같은 두 코드를 `analysis_timeout` 으로 읽고
+ * 있어서, 앞단도 같게 읽습니다.
+ *
+ * **502 는 여기 넣지 않습니다.** 플랫폼에서 502 는 "함수가 죽었다" 이지
+ * "오래 걸렸다" 가 아닙니다. 시간 탓으로 돌리면 문구가 틀린 원인을 말하고,
+ * 사용자는 기다렸다 다시 눌러 봐야 같은 자리에서 또 죽는 것을 봅니다.
+ */
+function bodilessFailureReason(status: number): RepositoryAnalysisFailure {
+  return status === 504 || status === 408
+    ? "analysis_timeout"
+    : "llm_unavailable";
+}
+
+/**
  * `Retry-After`(초) 를 사람이 읽을 말로 바꿉니다.
  *
  * 값이 없거나 이상하면 **아무 말도 하지 않습니다.** 모르면서 "잠시 뒤" 를
@@ -101,18 +128,29 @@ export async function analyzeRepository(
   url: string,
   roleId: string,
 ): Promise<AnalysisOutcome> {
-  let data: RepositoryAnalysisResponse;
-  let retryAfter: string | null = null;
+  /* 보내기와 본문 읽기를 **따로** 감쌉니다.
+
+     하나로 묶으면 네트워크 단절과 플랫폼이 끊은 것이 같은 `catch` 로 들어와,
+     **상태 코드를 볼 기회 자체가 사라집니다**(#215). 단절 쪽은 응답이 아예
+     없어서 볼 코드도 없고, 끊긴 쪽은 코드가 유일한 단서입니다. */
+  let response: Response;
   try {
-    const response = await fetch("/api/repository-analysis", {
+    response = await fetch("/api/repository-analysis", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url, roleId }),
     });
-    retryAfter = response.headers.get("Retry-After");
-    data = (await response.json()) as RepositoryAnalysisResponse;
   } catch {
     return failed("llm_unavailable");
+  }
+
+  const retryAfter = response.headers.get("Retry-After");
+
+  let data: RepositoryAnalysisResponse;
+  try {
+    data = (await response.json()) as RepositoryAnalysisResponse;
+  } catch {
+    return failed(bodilessFailureReason(response.status));
   }
 
   if (!data.ok) {
