@@ -1,8 +1,7 @@
 "use client";
 
 import type { ExperienceCatalog } from "@/types/data";
-import { describeExperience } from "@/lib/personalize";
-import { useExperience } from "@/lib/experience-store";
+import { useDoneExperience } from "@/lib/experience-done";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { ButtonLink } from "@/components/ui/Button";
 import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
@@ -27,7 +26,6 @@ export function ExperiencePanel({
   catalog,
   role,
   experienceHref,
-  meHref,
 }: {
   catalog: ExperienceCatalog;
   /** 직무별 항목만 요약에 보여주는 데 씁니다. */
@@ -38,19 +36,13 @@ export function ExperiencePanel({
    * 단계가 머리와 "이전" 에 남습니다.
    */
   experienceHref: string;
-  /** 고른 경험으로 제안을 세 칸에 나눠 보는 화면. */
-  meHref: string;
 }) {
-  const input = useExperience(catalog.version);
+  /* 빈 배열이면 경험이 없는 것과 같습니다 — 왜 입력 유무만 보면 안 되는지는
+     `useDoneExperience` 주석에 있습니다. 맨 아래 단계 이동 줄
+     (`ResultStepNav`)도 같은 값을 봅니다. */
+  const done = useDoneExperience(catalog, role);
 
-  /* 고른 항목이 하나도 없으면 입력이 없는 것과 같습니다. 타입이 밝혀 둔 대로
-     `itemIds` 는 빈 배열일 수 있고(최소 개수를 강제하지 않습니다), 그때
-     요약을 그리면 칩 한 장 없는 빈 절이 제목과 버튼만 달고 남습니다.
-     실제로 카탈로그 버전이 올라간 뒤 그 상태가 만들어집니다 — 옛 입력이
-     버려진 채로 화면을 한 번 만지면 빈 배열이 저장됩니다. */
-  const done = input ? describeExperience(input, catalog, role) : [];
-
-  if (!input || done.length === 0) {
+  if (done.length === 0) {
     return (
       /* 문구는 경험을 넣으면 실제로 일어나는 일만 적습니다.
          전에는 "맞는 회사까지 찾아드립니다" 였는데, 그때는 여기서 경험이
@@ -76,22 +68,9 @@ export function ExperiencePanel({
     );
   }
 
-  return (
-    <div className="flex flex-col gap-3.5">
-      <ExperienceSummary
-        done={done}
-        editHref={experienceHref}
-        /* 이 화면에서 고른 경험이 하는 일은 아래 버튼 하나입니다. 전에는
-           "겹치는 제안에 ✓ 표시가 붙어요" 라고 적었는데, 그 배지는 카드 단위라
-           정확도가 낮아 세 칸으로 나누는 `/me` 로 대체했습니다. 약한 표시와
-           강한 화면을 한 자리에서 같이 권하면 무엇을 믿을지 흐려집니다. */
-      />
-      {/* 경험을 넣은 사람에게만 보입니다. 넣기 전에는 나눌 기준이 없어서
-          눌러 봐야 빈 화면입니다. */}
-      <ButtonLink variant="secondary" href={meHref} className="self-start">
-        내 경험 기준으로 다시 보기
-        <ArrowRightIcon size={16} />
-      </ButtonLink>
-    </div>
-  );
+  /* 요약만 남습니다. 전에는 여기에 `내 경험 기준으로 다시 보기` 가 붙어
+     있었는데, 카드를 다 읽고 내려온 사람 눈에는 이미 지나간 자리여서 맨 아래
+     단계 이동 줄(`ResultStepNav`)로 내렸습니다. 두 곳에 같이 두지 않습니다 —
+     같은 곳으로 가는 버튼이 한 화면에 둘이면 어느 쪽이 주인지 흐려집니다. */
+  return <ExperienceSummary done={done} editHref={experienceHref} />;
 }
