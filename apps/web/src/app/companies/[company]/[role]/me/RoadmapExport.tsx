@@ -111,15 +111,15 @@ export function RoadmapExport({
         /* 무엇이 되는지 먼저 말합니다. 고르기 전에 결과물을 알아야 고를지
            말지를 정할 수 있습니다. */
         <p className="text-body-sm break-keep text-ink-soft">
-          담은 제안이 <span className="text-ink">지금 바로 시작할 수 있는 것
-          부터</span> 순서대로 정리돼요. README 나 이슈에 그대로 붙이면 몇 주치
-          할 일 목록이 됩니다.
+          담은 것을 <span className="text-ink">지금 바로 만들 수 있는 것부터
+          </span> 순서대로 정리해 드려요. README나 이슈에 붙여 두고 하나씩
+          지워 나가세요.
         </p>
       ) : (
         <>
           <p className="text-body-sm break-keep text-ink-soft">
-            제안 <span className="text-ink">{picked.length}개</span>를 내
-            경험 순서로 정리했어요. README 나 이슈에 그대로 붙여 넣으세요.
+            <span className="text-ink">{picked.length}개</span>를 내 경험
+            순서로 정리했어요. README나 이슈에 그대로 붙여 넣으세요.
           </p>
           <pre className="max-h-64 overflow-auto rounded-card border border-line bg-sunken p-3.5 text-caption whitespace-pre-wrap text-ink-soft">
             {markdown}

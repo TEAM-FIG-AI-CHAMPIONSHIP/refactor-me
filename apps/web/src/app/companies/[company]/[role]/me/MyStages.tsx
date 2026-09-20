@@ -56,9 +56,9 @@ import type { Stage } from "@/lib/personalize";
  * 담을 때 "이미 한 것을 할 일로 담는" 모순이 생겼습니다.
  */
 const STAGE_TITLE: Record<Stage, string> = {
-  fit: "지금 바로 시작할 수 있는 제안",
-  step: "한 가지만 채우면 시작할 수 있는 제안",
-  far: "경험을 더 쌓아야 하는 제안",
+  fit: "지금 바로 만들 수 있는 것",
+  step: "한 가지만 채우면 만들 수 있는 것",
+  far: "경험을 더 쌓아야 만들 수 있는 것",
 };
 
 /**
@@ -71,9 +71,16 @@ const STAGE_TITLE: Record<Stage, string> = {
  *
  * 낱말은 제품이 쓰는 것으로 맞춥니다 — 화면 전체가 `경험` 을 쓰므로 `역량` 을
  * 새로 들이지 않습니다.
+ *
+ * 카드를 **`제안` 이라 부르지 않습니다.** 그건 `data/published` 의 필드
+ * 이름(`suggestions`)이지 화면의 말이 아닙니다. "제안" 은 권하는 쪽과 받는
+ * 쪽이 있는 말이라 "이 제안에 필요한 경험" 처럼 쓰면 누가 누구에게 권하는지가
+ * 어긋납니다. 여기 있는 것은 **사용자가 만들 것**이고, 제품이 이미 그렇게
+ * 부르고 있습니다 — 내보내기 제목이 `다음에 만들 것` 이고, 게시본 제목도
+ * 101건이 `…만들기` 로 끝납니다.
  */
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "이 제안에 필요한 경험을 모두 갖췄어요",
+  fit: "필요한 경험을 모두 갖췄어요",
   step: "필요한 경험 가운데 한 가지만 아직 없어요",
   far: "이 회사가 자주 쓰는데 아직 겹치는 경험이 없어요",
 };
@@ -323,7 +330,7 @@ export function MyStages({
       <div className="flex max-w-3xl flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="만든 것을 알려주면 이 회사의 제안을 지금 바로 시작할 수 있는 것과 경험이 더 필요한 것으로 나눠 드려요."
+          description="만든 것을 알려주면 이 회사에서 지금 바로 만들 수 있는 것과 경험이 더 필요한 것으로 나눠 드려요."
         />
         <ButtonLink href={experienceHref} className="self-start">
           경험 고르러 가기
@@ -436,7 +443,7 @@ export function MyStages({
               <CapabilityGroup
                 key={group.itemId}
                 label={label(group.itemId)}
-                lead="이 경험만 채우면 바로 시작할 수 있어요"
+                lead="이 경험만 채우면 바로 만들 수 있어요"
                 count={group.suggestions.length}
                 defaultOpen
                 action={groupAction(group)}
@@ -457,7 +464,7 @@ export function MyStages({
               <CapabilityGroup
                 key={group.itemId}
                 label={label(group.itemId)}
-                lead={`제안 ${group.suggestions.length}개가 이 경험을 써요`}
+                lead={`${group.suggestions.length}개가 이 경험을 써요`}
                 count={group.suggestions.length}
                 defaultOpen={false}
                 action={groupAction(group)}
@@ -482,7 +489,7 @@ export function MyStages({
                     <CapabilityGroup
                       key={group.itemId}
                       label={label(group.itemId)}
-                      lead={`제안 ${group.suggestions.length}개가 이 경험을 써요`}
+                      lead={`${group.suggestions.length}개가 이 경험을 써요`}
                       count={group.suggestions.length}
                       defaultOpen={false}
                       action={groupAction(group)}
@@ -499,7 +506,7 @@ export function MyStages({
             {orphans.length > 0 && (
               <details className="group">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted hover:text-ink">
-                  어느 경험에도 묶이지 않은 제안 {orphans.length}개
+                  어느 경험에도 묶이지 않은 것 {orphans.length}개
                   <ChevronDownIcon
                     size={13}
                     className="transition-transform group-open:rotate-180"

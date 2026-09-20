@@ -70,8 +70,12 @@ export function IssueButton({
        눌리므로 `static` 입니다 — `action` 을 주면 안 눌리는 자리에서도 "누르면
        골라진다" 고 말하게 됩니다. */
     <div
+      /* 파인 바탕(`bg-sunken`)을 겹칩니다. 이 칸은 창 바탕 카드 **안**에
+         들어가는데 `static` 은 같은 창 바탕이라 경계가 보이지 않았습니다.
+         제품이 이미 쓰는 방식입니다 — 묶음 머리와 "한 걸음" 줄이 같은
+         바탕으로 한 겹 안쪽임을 말합니다. */
       className={cardStyle("static", {
-        className: "flex w-full flex-col gap-3 p-4",
+        className: "flex w-full flex-col gap-3 bg-sunken p-4",
       })}
     >
       <div className="flex items-start justify-between gap-3">
@@ -79,7 +83,7 @@ export function IssueButton({
             않습니다 — 저장소를 대신 고르지 않는다는 사실은 고르게 하는 것
             자체로 이미 말하고 있습니다. */}
         <p className="text-body-sm break-keep text-ink">
-          이 제안을 진행할 저장소를 골라 주세요.
+          이 작업을 진행할 저장소를 골라 주세요.
         </p>
         <button
           type="button"

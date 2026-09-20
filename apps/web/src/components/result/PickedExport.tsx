@@ -73,7 +73,7 @@ export function PickedExport({ heading }: { heading: string }) {
         <>
           <p className="text-body-sm break-keep text-ink-soft">
             <span className="text-ink">{total}개</span> 담겼어요. 아래 글을
-            README 나 이슈에 그대로 붙이면 체크리스트가 됩니다.
+            README나 이슈에 그대로 붙여 넣으세요.
           </p>
           {/* 고정폭 그대로 둡니다. 붙여 넣을 곳에서 보일 모양과 같아야 합니다. */}
           <pre className="max-h-64 overflow-auto rounded-card border border-line bg-sunken p-3.5 text-caption whitespace-pre-wrap text-ink-soft">
