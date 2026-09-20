@@ -28,7 +28,7 @@ export const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
  *
  * 상한일 뿐 청구는 실제로 쓴 만큼이라 올려도 평소 비용은 그대로입니다. 다만
  * 무한정 올리지는 않습니다 — **출력이 길어지면 사람이 기다리는 시간도 같이
- * 늘기 때문입니다.** 실측에서 출력 1,239 토큰이 10초, 2,745 토큰이 24초였고
+ * 늘기 때문입니다.** 7회차 실측에서 출력 871 토큰이 10초, 2,626 토큰이 21초였고
  * (GitHub 수집 포함) §18 이 화면에 건 목표는 20~30초입니다. 8,000 토큰을
  * 다 쓰는 답이면 그 목표를 명백히 넘깁니다.
  *
@@ -46,6 +46,22 @@ const MAX_OUTPUT_TOKENS = 4_000;
  * 있어서, 모델 호출에는 그보다 짧은 상한을 줍니다.
  */
 const REQUEST_TIMEOUT_MS = 60_000;
+
+/**
+ * 계량(`count_tokens`) 전용 상한. 생성이 없는 호출이라 같은 60초를 쓸 이유가
+ * 없습니다.
+ *
+ * 이쪽은 재시도를 살려 두는데(`countInputTokens` 주석), **SDK 는 타임아웃을
+ * 시도마다 새로 겁니다**(0.126.0 `client.js:806` 의 `buildRequest`). 60초를
+ * 그대로 두면 최악이 60×3 + 백오프 ≈ 192초이고, 뒤이을 유료 호출까지 더하면
+ * 사람이 4분을 기다립니다 — §18 이 건 20~30초와 비교가 안 됩니다.
+ *
+ * 10초는 실측 위에서 고른 값입니다. 7회차에서 **GitHub 수집까지 합쳐** 2.1 ·
+ * 2.1 · 3.8초였고, 계량만 떼면 그보다 훨씬 짧습니다. 3~5배 여유라 정상 호출이
+ * 여기 걸릴 일은 없습니다. 더 짧게 잡지는 않습니다 — 세기가 실패하면 부르는
+ * 쪽이 `MAX_INPUT_TOKENS` 검사를 건너뛴 채 유료 호출로 넘어가기 때문입니다.
+ */
+const COUNT_TIMEOUT_MS = 10_000;
 
 /**
  * 한 번의 분석이 태울 수 있는 입력 토큰 상한.
@@ -129,7 +145,7 @@ export async function countInputTokens(
      (`reason: "unavailable"`) 부르는 쪽이 `MAX_INPUT_TOKENS` 검사를 건너뛴
      채 유료 호출로 넘어갑니다. 무료 호출의 재시도가 그 상한을 떠받치고
      있습니다. */
-  const client = new Anthropic({ apiKey: key, timeout: REQUEST_TIMEOUT_MS });
+  const client = new Anthropic({ apiKey: key, timeout: COUNT_TIMEOUT_MS });
 
   try {
     const counted = await client.messages.countTokens({
