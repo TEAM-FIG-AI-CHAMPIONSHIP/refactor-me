@@ -14,6 +14,7 @@ import { RepoField } from "@/components/ui/RepoField";
 import { ArrowLeftIcon, PlusIcon } from "@/components/ui/icons";
 import { useExperience } from "@/lib/experience-store";
 import {
+  carryRepositoryAnalyses,
   saveMatchRepositories,
   useMatchExit,
   useMatchFlow,
@@ -89,6 +90,29 @@ export function RepositoryForm({
         ? experience.repos.map(normalizeLegacyRepo)
         : [""]);
 
+  /**
+   * 세션에서 들고 갈 분석과 키워드.
+   *
+   * **보여 줄 때와 저장할 때 같은 값을 씁니다.** 둘이 갈려 있어서, 화면은
+   * "경험 후보 8개를 찾았어요" 라고 하는데 넘어가면 확인 화면이 비었습니다
+   * (#199) — 세는 쪽에만 폴백이 있고 저장하는 쪽에는 없었습니다.
+   *
+   * 옛 판정을 거르는 일도 여기서 한 번만 합니다(`isCurrentAnalysis`,
+   * `#197`). 확인 화면이 버리는 것과 같은 술어라, 기준이 바뀌면 여기 한
+   * 곳만 고치면 **세는 쪽·보여 주는 쪽·저장하는 쪽이 같이** 움직입니다.
+   *
+   * 버려진 저장소는 "아직 안 살펴본" 상태로 보이고 `저장소 분석하기` 가
+   * 그대로 살아 있어서, 사용자가 다시 누를 수 있습니다.
+   */
+  const carried = {
+    analyses: Object.fromEntries(
+      Object.entries(flow?.analyses ?? {}).filter(([, saved]) =>
+        isCurrentAnalysis(saved.versions, catalogVersion),
+      ),
+    ),
+    repositoryKeywords: flow?.repositoryKeywords ?? {},
+  };
+
   const nothingToAnalyze = repositories.every(
     (repository) => parseGithubUrl(repository.trim()) === null,
   );
@@ -126,19 +150,23 @@ export function RepositoryForm({
   /**
    * 저장소는 선택 사항이라 넘어가기는 언제나 가능합니다. 분석을 했으면 찾은
    * 키워드까지, 안 했으면 적어 둔 주소까지만 들고 넘어갑니다.
+   *
+   * 이번에 안 눌렀어도 세션에 남은 분석이 있으면 그것을 들고 갑니다 —
+   * 아래 `carried` 를 화면과 나눠 쓰는 이유입니다(#199).
    */
   const goNext = () => {
     const valid = repositories
       .map((repository) => repository.trim())
       .filter((repository) => parseGithubUrl(repository) !== null);
-    const keywords: Record<string, string[]> = {};
-    const analyses: Record<string, RepositoryAnalysis> = {};
-    for (const url of valid) {
-      const status = statuses[url];
-      if (status?.kind !== "done") continue;
-      keywords[url] = status.analysis.keywords;
-      analyses[url] = status.analysis;
+    const fresh: Record<string, RepositoryAnalysis> = {};
+    for (const [url, status] of Object.entries(statuses)) {
+      if (status.kind === "done") fresh[url] = status.analysis;
     }
+    const { keywords, analyses } = carryRepositoryAnalyses(
+      valid,
+      fresh,
+      carried,
+    );
     saveMatchRepositories(role, valid, keywords, analyses);
     router.push(routes.matchExperience(role));
   };
@@ -207,22 +235,10 @@ export function RepositoryForm({
             {repositories.map((repository, index) => {
               const trimmed = repository.trim();
               const fallbackKeywords = trimmed
-                ? flow?.repositoryKeywords[trimmed]
+                ? carried.repositoryKeywords[trimmed]
                 : undefined;
-              const saved = trimmed ? flow?.analyses[trimmed] : undefined;
-              /* 옛 판정은 다음 화면이 버립니다(`currentCandidates`).
-                 여기서 같은 자를 안 쓰면 "경험 후보 8개를 찾았어요" 라고 해
-                 놓고 확인 화면이 비어 있습니다 — 세는 곳과 버리는 곳이
-                 어긋납니다. 그래서 **버리는 쪽과 같은 술어**를 부릅니다.
-
-                 버리면 그 저장소는 "아직 안 살펴본" 상태로 보이고 `저장소
-                 분석하기` 가 그대로 살아 있어서, 사용자가 다시 누를 수
-                 있습니다. */
-              const savedAnalysis = isCurrentAnalysis(
-                saved?.versions,
-                catalogVersion,
-              )
-                ? saved
+              const savedAnalysis = trimmed
+                ? carried.analyses[trimmed]
                 : undefined;
               /* 이 세션에서 아직 안 눌렀어도 뒤로 갔다 온 것일 수 있습니다.
                  그때는 세션에 남은 분석을 씁니다(§13.1). 분석 없이 키워드만

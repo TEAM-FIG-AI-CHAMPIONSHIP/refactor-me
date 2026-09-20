@@ -199,6 +199,56 @@ export function saveMatchRepositories(
 }
 
 /**
+ * 다음 단계로 넘길 때 세션에 담을 분석과 키워드.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * **이번에 누른 것이 없으면 세션에 남은 것을 그대로 들고 갑니다.**
+ *
+ * 전에는 이 자리에서 방금 누른 분석(`statuses`)만 봤습니다. 그런데 그것은
+ * 화면의 지역 상태라 **뒤로 갔다 오면 비어 있습니다.** 그 상태로 넘어가면
+ * `saveMatchRepositories` 가 세션의 `analyses` 를 빈 것으로 덮어써서, 방금
+ * "후보 8개를 찾았어요" 를 본 사용자가 확인 화면에서 아무것도 못 봤습니다
+ * (#199).
+ *
+ * 보여 주는 쪽에는 폴백이 있었고 저장하는 쪽에만 없었습니다. `MatchFlow`
+ * 주석이 적어 둔 §13.1 *"같은 세션에서 뒤로 갔다 돌아오면 분석을
+ * 재사용한다"* 가 절반만 지켜지고 있었습니다.
+ *
+ * 합치지 않고 **화면에 적힌 주소만** 담는 것은 그대로입니다 — 지운 저장소의
+ * 분석이 세션에 남으면 `save…` 라는 이름과 동작이 어긋납니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ *
+ * `fresh` 가 이깁니다. 같은 주소를 다시 분석했으면 그것이 최신입니다.
+ */
+export function carryRepositoryAnalyses(
+  urls: string[],
+  fresh: Record<string, RepositoryAnalysis>,
+  previous: Pick<MatchFlow, "analyses" | "repositoryKeywords">,
+): {
+  keywords: Record<string, string[]>;
+  analyses: Record<string, RepositoryAnalysis>;
+} {
+  const keywords: Record<string, string[]> = {};
+  const analyses: Record<string, RepositoryAnalysis> = {};
+
+  for (const url of urls) {
+    const analysis = fresh[url] ?? previous.analyses[url];
+    if (analysis) {
+      /* 키워드는 분석에서 다시 뽑습니다. 따로 들고 오면 분석과 키워드가
+         다른 회차 것이 될 수 있습니다. */
+      analyses[url] = analysis;
+      keywords[url] = analysis.keywords;
+      continue;
+    }
+    /* 분석 없이 키워드만 남은 옛 세션. 키워드까지 잃을 이유는 없습니다. */
+    const saved = previous.repositoryKeywords[url];
+    if (saved) keywords[url] = saved;
+  }
+
+  return { keywords, analyses };
+}
+
+/**
  * 저장소별 분석을 경험 id 하나로 접어 돌려줍니다(§6 4단계).
  *
  * 합친 결과를 저장하지 않고 읽을 때마다 만드는 이유는, 저장소 하나만 다시
