@@ -123,12 +123,12 @@ describe("세 칸을 모두 노출하고 줄을 세우지 않는다", () => {
 });
 
 describe("카드 문장", () => {
-  it("fit — 지금 시작할 수 있는 과제 개수를 적는다", () => {
+  it("fit — 지금 시작할 수 있는 과제 개수만 적는다", () => {
     const matches = reverseMatch(
       [company("toss", [["write-tests"], ["write-tests"], ["x", "y"]])],
       input("write-tests"),
     );
-    expect(matches?.[0].body).toBe("지금 시작할 수 있는 과제가 2개 있어요");
+    expect(matches?.[0].body).toBe("과제 2개");
   });
 
   /**
@@ -140,7 +140,7 @@ describe("카드 문장", () => {
    * 3개" 라는 거짓말이 됩니다 — 나머지 하나는 `인증·권한` 이 모자라
    * 부하 테스트를 배워도 시작할 수 없습니다(#221).
    */
-  it("step — 배울 경험 하나와, 그 하나에 걸린 과제 수만 적는다", () => {
+  it("step — 배울 경험 하나와, 그 하나에 걸린 과제 수를 적는다", () => {
     const matches = reverseMatch(
       [
         company("naver", [
@@ -152,9 +152,7 @@ describe("카드 문장", () => {
       input("write-tests"),
       { "load-test": "부하 테스트", "auth-access": "인증·권한" },
     );
-    expect(matches?.[0].body).toBe(
-      "부하 테스트 하나만 배우면 과제 2개를 시작할 수 있어요",
-    );
+    expect(matches?.[0].body).toBe("부하 테스트 하나 · 과제 2개");
   });
 
   it("step — 카탈로그에 이름이 없으면 id 를 그대로 둔다 (칸이 비지 않게)", () => {
@@ -162,9 +160,7 @@ describe("카드 문장", () => {
       [company("naver", [["write-tests", "unknown-id"]])],
       input("write-tests"),
     );
-    expect(matches?.[0].body).toBe(
-      "unknown-id 하나만 배우면 과제 1개를 시작할 수 있어요",
-    );
+    expect(matches?.[0].body).toBe("unknown-id 하나 · 과제 1개");
   });
 
   it("far — 모자란 것을 늘어놓지 않고 이 조직이 다루는 주제를 적는다", () => {
@@ -185,13 +181,35 @@ describe("카드 문장", () => {
     );
   });
 
+  /**
+   * 카드는 **문장이 아니라 요약**입니다. 칸 머리의 설명이 이미 뼈대를
+   * 말하므로, 카드마다 다른 것(경험 이름·수)만 남깁니다. `far` 만 문장을
+   * 지킵니다 — 세는 자리가 아니라서 뼈대를 걷어내면 라벨만 남습니다(#221).
+   */
+  it("fit·step 은 요약, far 만 문장", () => {
+    const matches = reverseMatch(
+      [
+        company("toss", [["write-tests"]]),
+        company("naver", [["write-tests", "load-test"]]),
+        company("kakao", [["x", "y"]], ["대규모 트랜잭션 처리"]),
+      ],
+      input("write-tests"),
+      { "load-test": "부하 테스트" },
+    );
+    expect(matches?.map((m) => m.body)).toEqual([
+      "과제 1개",
+      "부하 테스트 하나 · 과제 1개",
+      "대규모 트랜잭션 처리 쪽을 자주 다뤄요",
+    ]);
+  });
+
   it("fit 과 far 에는 배울 경험을 적지 않는다 — 셀 것이 아니다", () => {
     const matches = reverseMatch(
       [company("toss", [["write-tests"]]), company("kakao", [["x", "y"]])],
       input("write-tests"),
     );
-    expect(matches?.[0].body).not.toContain("배우면");
-    expect(matches?.[1].body).not.toContain("배우면");
+    expect(matches?.[0].body).not.toContain("하나 ·");
+    expect(matches?.[1].body).not.toContain("하나 ·");
   });
 });
 
