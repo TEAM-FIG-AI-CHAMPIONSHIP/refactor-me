@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { isPicked, togglePick, usePicks } from "@/lib/suggestion-picks";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
+import { IssueButton } from "@/components/result/IssueButton";
 
 /**
  * 카드 맨 윗줄.
@@ -151,6 +152,51 @@ function EvidenceLinks({
   );
 }
 
+/**
+ * 카드 하나를 GitHub 이슈로 넘기는 줄.
+ *
+ * md 는 붙여 넣을 곳을 사용자가 정해야 해서 행동 직전에서 멈춥니다. 여기
+ * 하나를 두면 "체크 → 복사 → 그래서 어디에?" 가 한 번에 끝납니다. 담기
+ * 바구니를 건드리지 않으므로 체크 상태와 무관하게 언제나 누를 수 있습니다.
+ */
+export type Source = { companyName: string; jobName: string; url?: string };
+
+function CardIssue({
+  title,
+  from,
+  steps,
+  evidenceIds,
+  evidence,
+  source,
+  catalogVersion,
+}: {
+  title: string;
+  from?: string;
+  steps: string[];
+  evidenceIds: string[];
+  evidence: Record<string, Evidence>;
+  source: Source;
+  /** 저장소는 경험 입력에 들어 있고, 카탈로그 버전이 맞아야 살아 있습니다. */
+  catalogVersion: number;
+}) {
+  const repos = useExperience(catalogVersion)?.repos ?? [];
+  return (
+    <IssueButton
+      repos={repos}
+      draft={{
+        title,
+        from,
+        steps,
+        evidence: evidenceIds
+          .map((id) => evidence[id])
+          .filter((e): e is Evidence => !!e)
+          .map((e) => ({ title: e.title, url: e.url })),
+        source,
+      }}
+    />
+  );
+}
+
 /** 카드 바깥틀. 두 무리가 같은 골격을 씁니다. */
 function SuggestionCard({
   picked,
@@ -188,10 +234,14 @@ export function NewSuggestions({
   suggestions,
   evidence,
   domainLabels,
+  catalogVersion,
+  source,
 }: {
   suggestions: Analysis["suggestions"]["new"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
+  catalogVersion: number;
+  source: Source;
 }) {
   const picks = usePicks();
 
@@ -206,6 +256,14 @@ export function NewSuggestions({
             />
             <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
             <StepList id={s.id} title={s.title} steps={s.steps} />
+            <CardIssue
+              title={s.title}
+              steps={s.steps}
+              evidenceIds={s.evidenceIds}
+              evidence={evidence}
+              source={source}
+              catalogVersion={catalogVersion}
+            />
             <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
           </SuggestionCard>
         </li>
@@ -225,11 +283,13 @@ export function DeepenSuggestions({
   evidence,
   domainLabels,
   catalogVersion,
+  source,
 }: {
   suggestions: Analysis["suggestions"]["deepen"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
   catalogVersion: number;
+  source: Source;
 }) {
   const picks = usePicks();
   const input = useExperience(catalogVersion);
@@ -252,6 +312,15 @@ export function DeepenSuggestions({
             />
             <FromTo from={s.from} to={s.to} />
             <StepList id={s.id} title={s.to} steps={s.steps} />
+            <CardIssue
+              title={s.to}
+              from={s.from}
+              steps={s.steps}
+              evidenceIds={s.evidenceIds}
+              evidence={evidence}
+              source={source}
+              catalogVersion={catalogVersion}
+            />
             <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
           </SuggestionCard>
         </li>

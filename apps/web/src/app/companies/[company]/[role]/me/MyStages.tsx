@@ -1,94 +1,304 @@
 "use client";
 
-import type { Analysis } from "@/types/data";
+import type { Analysis, Evidence } from "@/types/data";
 import {
+  groupByMissing,
   stageForSuggestion,
-  unlockNext,
-  type Stage,
+  ungrouped,
+  type ByCapability,
 } from "@/lib/personalize";
 import { useExperience } from "@/lib/experience-store";
+import { useRoadmapPicks } from "@/lib/roadmap-picks";
 import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, Button } from "@/components/ui/Button";
 import { cardStyle } from "@/components/ui/Card";
+import { CheckMark } from "@/components/ui/CheckMark";
 import { Empty } from "@/components/ui/state/Empty";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, ChevronDownIcon } from "@/components/ui/icons";
+import { cn } from "@/lib/cn";
+import { RoadmapExport } from "./RoadmapExport";
+import { IssueButton } from "@/components/result/IssueButton";
+import type { Stage } from "@/lib/personalize";
 
 /**
- * 제안을 세 칸으로 나눠 그립니다.
+ * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
  *
- * 칸 이름은 회사를 나누는 화면(`ReverseStages`)과 다릅니다 — 거기서는 회사가
- * "잘 맞아요" 지만 여기서는 제안이 "이미 한 것" 입니다. 색과 코드(FIT/STEP/FAR)
- * 는 그대로 두어 두 화면이 같은 체계로 읽히게 합니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ * 분류가 아니라 **할 말**을 그립니다.
  *
- * 세 칸을 모두 노출합니다. 비어 있어도 접거나 숨기지 않습니다 — "아직 빈 곳"
- * 이 비었다는 것은 좋은 소식이고, 칸이 사라지면 그 소식을 전할 자리가 없습니다.
+ * 전에는 제안을 세 칸에 나눠 놓기만 했습니다. 칸 이름이 "이미 한 것"·"아직
+ * 빈 곳" 처럼 상태를 말할 뿐이라, 카드를 다 읽고도 무엇을 하라는 것인지
+ * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
+ * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
  *
- * 줄을 세우지 않습니다. 칸 안에서는 데이터가 준 순서 그대로입니다.
+ * 세 칸이 사용자에게 할 말은 사실 같은 축 위에 있습니다.
+ *
+ *   FIT   이건 네가 가진 것          → 지금 이걸로 이 회사 일을 할 수 있다
+ *   STEP  이것 하나만 더 하면        → 이게 열린다
+ *   FAR   이걸 익히면                → 이 회사에 더 맞는 사람이 된다
+ *
+ * 그래서 **역량을 앞에 세웁니다.** 전에는 역량이 카드 맨 아래 각주("한 걸음
+ * — …")로 붙어 원인과 결과가 뒤집혀 있었습니다. 묶는 일은
+ * `groupByMissing()` 이 합니다.
+ *
+ * `fit` 은 그대로 제안 카드입니다 — 여기서는 모자란 역량이 없어서 묶을
+ * 이름이 없고, 바로 할 수 있는 것이라 카드가 가장 커야 합니다.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 const STAGE_TITLE: Record<Stage, string> = {
-  fit: "이미 한 것",
-  step: "다음 단계",
-  far: "아직 빈 곳",
+  /* "이미 한 것" 이 아닙니다. `fit` 은 제안이 요구하는 경험을 **내가 전부
+     갖고 있다** 는 뜻이지 그 제안을 해봤다는 뜻이 아닙니다. 옛 이름으로는
+     로드맵에 담을 때 "이미 한 것을 할 일로 담는" 모순이 생겼습니다.
+     `STAGE_NOTE.fit` 과 `foldCompany()` 는 처음부터 이렇게 말하고
+     있었습니다. */
+  fit: "바로 쓸 수 있는 강점",
+  step: "하나만 더 하면 열려요",
+  far: "이걸 익히면 더 맞아져요",
 };
 
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "고른 경험이 이 제안이 쓰는 것과 겹쳐요",
-  step: "한 가지만 더 해두면 겹쳐요",
-  far: "겹치는 경험이 아직 없을 뿐, 못 한다는 뜻은 아니에요",
+  fit: "이 회사가 쓰는 것 중 네가 이미 가진 거예요",
+  step: "역량 하나를 채우면 바로 할 수 있는 것들이에요",
+  far: "이 회사가 자주 쓰는데 아직 안 해본 것들이에요",
 };
 
-/**
- * 칸마다 빈 것의 뜻이 달라서 문장도 다릅니다.
- *
- * `fit` 은 이 중 가장 자주 쓰이는 문장입니다 — 게시본 79조합에 경험 5개를
- * 넣어 재면 77.9% 가 이 칸이 빕니다. 그런데 그중 대부분은 **항목 하나만 더
- * 있으면 채워지는** 상태라, 그때는 이 문장 대신 `UnlockNote` 가 무엇을
- * 익히면 되는지 말합니다. 여기 남은 것은 정말 열 것이 없을 때입니다.
- */
-const STAGE_EMPTY: Record<Stage, string> = {
-  fit: "겹치는 제안이 아직 없어요. 아래 두 칸을 보세요.",
-  step: "한 가지만 더 하면 되는 제안이 없어요.",
-  far: "지금 순서를 미뤄 둘 제안이 없어요.",
+type Item = {
+  id: string;
+  title: string;
+  from?: string;
+  steps: string[];
+  evidenceIds: string[];
+  itemIds: string[];
 };
 
-/**
- * 빈 `fit` 칸이 할 말.
- *
- * "없어요" 로 끝내지 않습니다. 화면에서 가장 위·가장 강조된 자리인데, 거기서
- * 할 수 있는 가장 쓸모 있는 말은 **무엇을 하나 익히면 이 칸이 채워지는가**
- * 입니다. `far` 빈 칸이 이미 "좋은 소식" 을 전하는 문장을 갖고 있는 것과 같은
- * 방식입니다 — 칸을 없애는 대신 칸이 말을 갖게 합니다.
- *
- * 칸을 채우려고 판정을 비틀지 않습니다. 이 문장은 `fit` 이 비었다는 사실을
- * 뒤집지 않고, 그 옆에 다음 걸음을 놓을 뿐입니다.
- *
- * 그릇은 다른 빈 칸과 같습니다(#174) — 여기만 다른 모양이면 "아직 안 만든
- * 화면" 처럼 보입니다.
- */
-function UnlockNote({ label, opens }: { label: string; opens: number }) {
+/* ── 조각들 ──────────────────────────────────────────────────────────── */
+
+function SectionHead({
+  stage,
+  count,
+  unit,
+}: {
+  stage: Stage;
+  count: number;
+  /** `fit` 은 제안을 세고, 나머지는 역량을 셉니다. 단위가 다르면 말도 다릅니다. */
+  unit: string;
+}) {
   return (
-    <div className={cardStyle("empty", { className: "p-6" })}>
-      <p className="text-body-sm break-keep text-ink-muted">
-        겹치는 제안이 아직 없어요.{" "}
-        <span className="text-ink">
-          <span className="font-semibold">{label}</span> 하나만 익히면 제안{" "}
-          {opens}개가 열려요.
-        </span>
-      </p>
+    <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
+      <h2 className="text-h2 font-semibold text-ink">{STAGE_TITLE[stage]}</h2>
+      {/* 옆의 제목이 이미 무엇인지 말하므로 배지는 코드만 답니다. 색을 못 보는
+          경우를 위해 코드는 남깁니다. */}
+      <StageBadge stage={stage} label={null} />
+      <span className="text-caption text-ink-muted">{STAGE_NOTE[stage]}</span>
+      <span className="ml-auto font-mono text-meta text-ink-muted tabular-nums">
+        {count}
+        {unit}
+      </span>
     </div>
   );
 }
 
-type Row = {
-  id: string;
-  /** 신규는 제목, 심화는 도착점. 카드에서 가장 진한 글자입니다. */
-  title: string;
-  /** 심화의 출발점. 신규에는 없습니다. */
-  from?: string;
-  stage: Stage;
-  /** 아직 안 골라 둔 경험 항목. `step` 일 때 한 개입니다. */
-  missing: string[];
-};
+/** 담기 표시. 카드 전체가 아니라 이 줄만 누르게 둡니다 — 카드 안에 펼치기와 링크가 있습니다. */
+function PickToggle({
+  picked,
+  onToggle,
+  label,
+}: {
+  picked: boolean;
+  onToggle: () => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={picked}
+      className="group flex cursor-pointer items-center gap-2 text-body-sm text-ink-soft hover:text-ink"
+    >
+      <CheckMark checked={picked} placement="inline" />
+      <span className={cn(picked && "text-ink")}>{label}</span>
+    </button>
+  );
+}
+
+/**
+ * 제안 하나.
+ *
+ * `steps` 는 접어 둡니다. 원본 결과 화면은 줄마다 체크박스를 깔지만(조합당
+ * 평균 42.7개) 거기서는 그게 화면의 일입니다 — 이번에 할 것을 세밀하게
+ * 추리는 자리니까요. 여기서는 같은 노동을 또 시키지 않습니다. 담기는 **제안
+ * 단위**이고, `steps` 는 무엇을 하게 되는지 확인하고 싶을 때만 펼칩니다.
+ */
+function SuggestionRow({
+  item,
+  evidence,
+  picked,
+  onToggle,
+  issue,
+}: {
+  item: Item;
+  evidence: Record<string, Evidence>;
+  picked: boolean;
+  onToggle: () => void;
+  issue: React.ReactNode;
+}) {
+  const links = item.evidenceIds
+    .map((id) => evidence[id])
+    .filter((e): e is Evidence => !!e);
+
+  return (
+    <article
+      className={cardStyle("static", {
+        className: cn("flex flex-col gap-3 p-4 sm:p-5", picked && "border-accent"),
+      })}
+    >
+      <div className="flex flex-col gap-1">
+        {item.from && (
+          <p className="text-caption text-ink-muted">{item.from}</p>
+        )}
+        <h3 className="text-h3 font-semibold text-pretty">{item.title}</h3>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <PickToggle
+          picked={picked}
+          onToggle={onToggle}
+          label={picked ? "담았어요" : "로드맵에 담기"}
+        />
+        {issue}
+      </div>
+
+      <details className="group border-t border-line pt-3">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted hover:text-ink">
+          해볼 것 {item.steps.length}줄
+          {links.length > 0 && ` · 근거 ${links.length}건`}
+          <ChevronDownIcon
+            size={13}
+            className="transition-transform group-open:rotate-180"
+          />
+        </summary>
+        {/* 펼쳐도 줄마다 체크박스를 깔지 않습니다 — 담기는 제안 단위입니다. */}
+        <ul className="mt-2.5 flex flex-col gap-1.5">
+          {item.steps.map((step) => (
+            <li
+              key={step}
+              className="text-body-sm break-keep text-ink-soft before:mr-2 before:text-ink-muted before:content-['·']"
+            >
+              {step}
+            </li>
+          ))}
+        </ul>
+        {links.length > 0 && (
+          <ul className="mt-3 flex flex-col gap-1.5 border-t border-line pt-2.5">
+            {links.map((e) => (
+              <li key={e.id}>
+                <a
+                  href={e.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-caption"
+                >
+                  {e.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
+    </article>
+  );
+}
+
+/**
+ * 역량 하나와 그것이 여는 제안들.
+ *
+ * 머리가 역량이고 몸이 제안입니다. 이 순서가 이 화면의 요점입니다 — "이걸
+ * 하면 → 이게 열린다". 전에는 제안이 머리였고 역량이 각주였습니다.
+ */
+function CapabilityGroup({
+  label,
+  count,
+  lead,
+  defaultOpen,
+  children,
+  action,
+}: {
+  label: string;
+  count: number;
+  /** 머리 오른쪽에 붙는 말. 칸마다 다릅니다. */
+  lead: string;
+  defaultOpen: boolean;
+  children: React.ReactNode;
+  action?: React.ReactNode;
+}) {
+  return (
+    <details
+      open={defaultOpen}
+      className={cardStyle("static", {
+        className: "group flex flex-col overflow-hidden",
+      })}
+    >
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-sunken px-5 py-3.5 sm:px-6">
+        <span className="text-h3 font-semibold text-ink">{label}</span>
+        <span className="text-body-sm text-ink-soft">{lead}</span>
+        <span className="ml-auto flex items-center gap-3">
+          <span className="font-mono text-meta text-ink-muted tabular-nums">
+            {count}개
+          </span>
+          <ChevronDownIcon
+            size={14}
+            className="text-ink-muted transition-transform group-open:rotate-180"
+          />
+        </span>
+      </summary>
+      <div className="flex flex-col gap-3 p-4 sm:p-5">
+        {action}
+        {children}
+      </div>
+    </details>
+  );
+}
+
+/**
+ * 화면이 방금 무슨 일을 했는지 한 줄.
+ *
+ * 제목 아래 첫 문장이 "고른 경험을 기준으로 다시 봤어요" 였습니다 — 무슨 일이
+ * 일어났는지는 한 글자도 없었습니다. 숫자는 경험이 있어야 나오고 경험은
+ * 브라우저에만 있어서, 서버가 구운 문장이 아니라 여기서 그립니다.
+ *
+ * `fit` 이 비는 것이 예사(경험 5개 기준 77.9%)라, 비었을 때 "없다" 로
+ * 끝내지 않고 가장 가까운 것을 가리킵니다.
+ */
+function StageSummary({
+  fit,
+  step,
+  nextLabel,
+}: {
+  fit: number;
+  step: number;
+  nextLabel?: string;
+}) {
+  return (
+    <p className="text-body break-keep text-ink-soft">
+      {fit > 0 ? (
+        <>
+          지금 경험으로 바로 시작할 수 있는 게{" "}
+          <span className="font-semibold text-ink">{fit}개</span> 있어요.
+        </>
+      ) : nextLabel ? (
+        <>
+          바로 쓸 강점은 아직 없지만,{" "}
+          <span className="font-semibold text-ink">{nextLabel}</span> 하나면{" "}
+          <span className="font-semibold text-ink">{step}개</span>가 열려요.
+        </>
+      ) : (
+        <>아직 겹치는 게 없어요. 아래에서 무엇부터 익히면 좋을지 골라 보세요.</>
+      )}
+    </p>
+  );
+}
+
+/* ── 화면 ────────────────────────────────────────────────────────────── */
 
 export function MyStages({
   analysis,
@@ -96,39 +306,49 @@ export function MyStages({
   itemLabels,
   experienceHref,
   candidateItemIds,
+  resultHref,
 }: {
   analysis: Analysis;
   catalogVersion: number;
   /** 경험 항목 id → 사람이 읽는 이름. 화면에 id 를 내보이지 않기 위해 받습니다. */
   itemLabels: Record<string, string>;
-  /** 경험 입력 화면. 회사 흐름 전용 주소라 세션에 복귀 경로를 적을 필요가 없습니다. */
   experienceHref: string;
-  /**
-   * 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). 빈 `fit` 칸이 무엇을
-   * 권할지 고르는 범위입니다 — 직무 밖 항목을 권하면 이 사람이 경험 입력
-   * 화면에서 찾을 수조차 없는 것을 가리킵니다.
-   */
+  /** 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). 묶음 이름의 범위입니다. */
   candidateItemIds: string[];
+  /** 이슈 본문에 적을 출처. */
+  resultHref: string;
 }) {
   const input = useExperience(catalogVersion);
+  const picks = useRoadmapPicks();
+
+  const items: Item[] = [
+    ...analysis.suggestions.new.map((s) => ({
+      id: s.id,
+      title: s.title,
+      steps: s.steps,
+      evidenceIds: s.evidenceIds,
+      itemIds: s.coversItemIds,
+    })),
+    ...analysis.suggestions.deepen.map((s) => ({
+      id: s.id,
+      title: s.to,
+      from: s.from,
+      steps: s.steps,
+      evidenceIds: s.evidenceIds,
+      itemIds: s.fromItemIds,
+    })),
+  ];
 
   /* 경험이 없으면 나눌 기준이 없습니다. 입력 화면으로 바로 보내지 않고 이
-     화면이 무엇인지 먼저 보여 줍니다 — 링크를 받고 처음 온 사람이 있습니다.
-
-     고른 항목이 하나도 없는 경우도 같습니다. 그대로 두면 모든 제안이
-     `아직 빈 곳` 으로 몰려, 나눠 준 것처럼 보이지만 실은 아무것도 나누지
-     못한 화면이 됩니다. */
+     화면이 무엇인지 먼저 보여 줍니다 — 링크를 받고 처음 온 사람이 있습니다. */
   if (!input || input.itemIds.length === 0) {
     return (
       <div className="flex max-w-3xl flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="만든 것을 알려주면 이 회사의 제안을 이미 한 것·다음 단계·아직 빈 곳으로 나눠 드려요."
+          description="만든 것을 알려주면 이 회사의 일 중에 지금 바로 쓸 수 있는 강점과, 하나만 더 하면 열리는 것을 갈라 드려요."
         />
-        <ButtonLink
-          href={experienceHref}
-          className="self-start"
-        >
+        <ButtonLink href={experienceHref} className="self-start">
           경험 고르러 가기
           <ArrowRightIcon size={16} />
         </ButtonLink>
@@ -136,109 +356,211 @@ export function MyStages({
     );
   }
 
-  const rows: Row[] = [
-    ...analysis.suggestions.new.map((s) => ({
-      id: s.id,
-      title: s.title,
-      ...stageForSuggestion(s.coversItemIds, input),
-    })),
-    ...analysis.suggestions.deepen.map((s) => ({
-      id: s.id,
-      title: s.to,
-      from: s.from,
-      ...stageForSuggestion(s.fromItemIds, input),
-    })),
-  ];
+  const evidence = Object.fromEntries(
+    analysis.evidence.map((item) => [item.id, item]),
+  );
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const label = (id: string) => itemLabels[id] ?? id;
 
-  /* 빈 `fit` 칸에 쓸 "하나만 더". 신규와 심화를 구분하지 않습니다 — 어느 쪽이든
-     열리는 것은 제안 한 장입니다.
+  const fit = items.filter(
+    (item) => stageForSuggestion(item.itemIds, input).stage === "fit",
+  );
+  const step = groupByMissing(items, input, candidateItemIds, "step");
+  const far = groupByMissing(items, input, candidateItemIds, "far");
+  const orphans = ungrouped(items, input, candidateItemIds);
 
-     `opens` 가 있는 것만 씁니다. `nears`(가까워지기만 하는 항목)로 이 문장을
-     쓰면 "익히면 열려요" 가 거짓이 됩니다 — 그건 `far` 가 `step` 이 된다는
-     뜻이지 이 칸이 채워진다는 뜻이 아닙니다. */
-  const topUnlock = unlockNext(
-    [
-      ...analysis.suggestions.new.map((s) => s.coversItemIds),
-      ...analysis.suggestions.deepen.map((s) => s.fromItemIds),
-    ],
-    input,
-    candidateItemIds,
-  ).find((unlock) => unlock.opens > 0);
+  /* `far` 는 꼬리가 깁니다 — 올리브영 백엔드에 경험 5개면 역량 16개가 나오고
+     그중 13개가 제안 1~2개짜리입니다. 많이 쓰이는 것 셋만 펴고 나머지는
+     접습니다. "이걸 익히면 더 맞아진다" 는 말은 **무엇부터** 가 있어야
+     쓸모가 있습니다. */
+  const FAR_LEAD = 3;
+  const farHead = far.slice(0, FAR_LEAD);
+  const farTail = far.slice(FAR_LEAD);
+
+  /* 저장소는 경험 입력에 들어 있습니다(역매칭 흐름을 거쳐 왔다면). 서버는
+     모르는 값이라 여기서 읽습니다. */
+  const repos = input.repos ?? [];
+
+  const issueFor = (item: Item) => (
+    <IssueButton
+      repos={repos}
+      draft={{
+        title: item.title,
+        from: item.from,
+        steps: item.steps,
+        evidence: item.evidenceIds
+          .map((id) => evidence[id])
+          .filter((e): e is Evidence => !!e)
+          .map((e) => ({ title: e.title, url: e.url })),
+        source: {
+          companyName: analysis.company.name,
+          jobName: analysis.job.name,
+          url: resultHref,
+        },
+      }}
+    />
+  );
+
+  const renderRows = (list: Item[]) =>
+    list.map((item) => (
+      <SuggestionRow
+        key={item.id}
+        item={item}
+        evidence={evidence}
+        picked={picks.has(item.id)}
+        onToggle={() => picks.toggle(item.id)}
+        issue={issueFor(item)}
+      />
+    ));
+
+  const groupAction = (group: ByCapability<Item>) => {
+    const ids = group.suggestions.map((s) => s.id);
+    const allPicked = ids.every((id) => picks.has(id));
+    if (ids.length < 2) return null;
+    return (
+      <Button
+        variant="ghost"
+        onClick={() => (allPicked ? picks.remove(ids) : picks.add(ids))}
+        className="self-start px-3 py-1.5 text-body-sm"
+      >
+        {allPicked ? "이 묶음 빼기" : `이 ${ids.length}개 통째로 담기`}
+      </Button>
+    );
+  };
 
   return (
-    <div className="flex flex-col gap-8">
-      {STAGE_ORDER.map((stage) => {
-        const inStage = rows.filter((row) => row.stage === stage);
-        return (
-          <section key={stage} className="flex flex-col gap-3.5">
-            <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-              <h2 className="text-h2 font-semibold text-ink">
-                {STAGE_TITLE[stage]}
-              </h2>
-              {/* 옆의 제목이 이미 "이미 한 것" 을 말하므로 배지는 코드만
-                  답니다. 색을 못 보는 경우를 위해 코드는 남깁니다. */}
-              <StageBadge stage={stage} label={null} />
-              <span className="text-caption text-ink-muted">
-                {STAGE_NOTE[stage]}
-              </span>
-              <span className="ml-auto font-mono text-meta text-ink-muted tabular-nums">
-                {inStage.length}개
-              </span>
-            </div>
+    <div className="flex flex-col gap-11">
+      <StageSummary
+        fit={fit.length}
+        step={step[0]?.suggestions.length ?? 0}
+        nextLabel={step[0] ? label(step[0].itemId) : undefined}
+      />
 
-            {inStage.length > 0 ? (
-              <ul className="flex flex-col gap-3">
-                {inStage.map((row) => (
-                  <li key={row.id}>
-                    <article
-                      className={cardStyle("static", {
-                        className: "flex flex-col overflow-hidden",
-                      })}
+      {/* ── 바로 쓸 수 있는 강점 ── */}
+      <section className="flex flex-col gap-3.5">
+        <SectionHead stage="fit" count={fit.length} unit="개" />
+        {fit.length > 0 ? (
+          <div className="flex flex-col gap-3">{renderRows(fit)}</div>
+        ) : (
+          /* 비었을 때 큰 박스를 세우지 않습니다. 경험 5개 기준 77.9% 가 이
+             상태라, 화면에서 가장 위·가장 강조된 자리가 늘 빈 상자가 됩니다.
+             한 줄로 줄이고 아래 칸이 화면을 이끌게 둡니다. 무엇이 가장
+             가까운지는 제목 아래 요약이 이미 말했습니다. */
+          <p className="text-body-sm text-ink-muted">
+            아직 없어요. 아래 한 걸음이 가장 가까워요.
+          </p>
+        )}
+      </section>
+
+      {/* ── 하나만 더 하면 열려요 ── */}
+      {step.length > 0 && (
+        <section className="flex flex-col gap-3.5">
+          <SectionHead stage="step" count={step.length} unit="가지" />
+          <div className="flex flex-col gap-3">
+            {step.map((group) => (
+              <CapabilityGroup
+                key={group.itemId}
+                label={label(group.itemId)}
+                lead="이거 하나면 아래를 할 수 있어요"
+                count={group.suggestions.length}
+                defaultOpen
+                action={groupAction(group)}
+              >
+                {renderRows(group.suggestions)}
+              </CapabilityGroup>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ── 이걸 익히면 더 맞아져요 ── */}
+      {(far.length > 0 || orphans.length > 0) && (
+        <section className="flex flex-col gap-3.5">
+          <SectionHead stage="far" count={far.length} unit="가지" />
+          <div className="flex flex-col gap-3">
+            {farHead.map((group) => (
+              <CapabilityGroup
+                key={group.itemId}
+                label={label(group.itemId)}
+                lead={`제안 ${group.suggestions.length}개가 이걸 써요`}
+                count={group.suggestions.length}
+                defaultOpen={false}
+                action={groupAction(group)}
+              >
+                {renderRows(group.suggestions)}
+              </CapabilityGroup>
+            ))}
+
+            {/* 꼬리는 한 겹 더 접습니다. 제안 1~2개짜리 역량이 열 개 넘게
+                늘어서면 "무엇부터" 가 사라집니다. */}
+            {farTail.length > 0 && (
+              <details className="group">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted hover:text-ink">
+                  나머지 {farTail.length}가지 더 보기
+                  <ChevronDownIcon
+                    size={13}
+                    className="transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <div className="mt-3 flex flex-col gap-3">
+                  {farTail.map((group) => (
+                    <CapabilityGroup
+                      key={group.itemId}
+                      label={label(group.itemId)}
+                      lead={`제안 ${group.suggestions.length}개가 이걸 써요`}
+                      count={group.suggestions.length}
+                      defaultOpen={false}
+                      action={groupAction(group)}
                     >
-                      <div className="flex flex-col gap-1.5 p-5 sm:p-6">
-                        {row.from && (
-                          <p className="text-caption text-ink-muted">
-                            {row.from}
-                          </p>
-                        )}
-                        <h3 className="text-h3 font-semibold text-pretty">
-                          {row.title}
-                        </h3>
-                      </div>
-                      {/* `step` 에만 적습니다. `far` 는 모자란 것이 여럿이라
-                          늘어놓으면 할 일 목록처럼 읽히고, `fit` 은 모자란
-                          것이 없습니다.
-
-                          역매칭의 회사 카드와 같게 바탕을 파서 구분합니다.
-                          본문에 이어 붙이면 제목의 보조 설명처럼 읽히는데,
-                          이건 설명이 아니라 "하면 열린다" 는 다른 종류의
-                          말입니다. */}
-                      {stage === "step" && row.missing.length === 1 && (
-                        <p className="border-t border-line bg-sunken px-5 py-3 text-body-sm break-keep text-ink sm:px-6">
-                          한 걸음 — {itemLabels[row.missing[0]] ?? row.missing[0]}
-                        </p>
-                      )}
-                    </article>
-                  </li>
-                ))}
-              </ul>
-            ) : stage === "fit" && topUnlock ? (
-              <UnlockNote
-                label={itemLabels[topUnlock.itemId] ?? topUnlock.itemId}
-                opens={topUnlock.opens}
-              />
-            ) : (
-              /* 역매칭 화면의 빈 칸과 같은 그릇을 씁니다. 맨 문장으로 두면
-                 칸이 비었다는 사실보다 "아직 안 만든 화면" 처럼 보입니다. */
-              <div className={cardStyle("empty", { className: "p-6" })}>
-                <p className="text-body-sm break-keep text-ink-muted">
-                  {STAGE_EMPTY[stage]}
-                </p>
-              </div>
+                      {renderRows(group.suggestions)}
+                    </CapabilityGroup>
+                  ))}
+                </div>
+              </details>
             )}
-          </section>
-        );
-      })}
+
+            {/* 요구 역량이 안 적힌 제안. 묶을 이름이 없을 뿐 존재하는
+                제안이라 지우지 않습니다. */}
+            {orphans.length > 0 && (
+              <details className="group">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted hover:text-ink">
+                  어느 역량에도 안 묶인 제안 {orphans.length}개
+                  <ChevronDownIcon
+                    size={13}
+                    className="transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <div className="mt-3 flex flex-col gap-3">
+                  {renderRows(orphans)}
+                </div>
+              </details>
+            )}
+          </div>
+        </section>
+      )}
+
+      <RoadmapExport
+        heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
+        stageTitles={STAGE_TITLE}
+        stageOrder={STAGE_ORDER}
+        picked={[...picks.picked]
+          .map((id) => byId.get(id))
+          .filter((item): item is Item => !!item)
+          .map((item) => ({
+            id: item.id,
+            title: item.title,
+            from: item.from,
+            steps: item.steps,
+            stage: stageForSuggestion(item.itemIds, input).stage,
+            /* `step` 묶음 이름을 칸 제목에 덧붙입니다 — 화면에 보이는 것과
+               같은 말이라야 붙여 넣은 글을 나중에 화면과 맞춰 볼 수 있습니다. */
+            note:
+              stageForSuggestion(item.itemIds, input).missing.length === 1
+                ? label(stageForSuggestion(item.itemIds, input).missing[0])
+                : undefined,
+          }))}
+        onClear={picks.clear}
+      />
     </div>
   );
 }

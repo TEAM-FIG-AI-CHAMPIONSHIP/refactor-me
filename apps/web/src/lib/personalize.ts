@@ -159,111 +159,128 @@ export function stageForSuggestion(
 }
 
 /**
- * 항목 하나를 더 익히면 무엇이 열리는지.
+ * 역량 하나와, 그 역량이 이 회사에서 열어 주는 제안들.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * 왜 필요한가
+ * 왜 제안이 아니라 역량을 축으로 두나
  *
- * `이미 한 것`(`fit`) 칸은 대부분의 사용자에게 비어 있습니다 — 게시본 79조합에
- * 경험 5개를 넣어 재면 **77.9%** 가 빈 칸입니다. 제안이 요구하는 항목이 2~3개인데
- * 고를 수 있는 항목은 직무당 30여 개라 전부 맞는 일이 드뭅니다.
+ * `/me` 는 제안을 세 칸으로 **분류**만 하던 화면이었습니다. 분류 이름("이미
+ * 한 것"·"아직 빈 곳")은 상태를 말할 뿐 사용자에게 하는 말이 없어서, 카드를
+ * 다 읽고도 무엇을 하라는 것인지 보이지 않았습니다.
  *
- * 그런데 같은 조건에서 **항목 하나만 더 있으면 `fit` 이 생기는 경우가 85.6%** 입니다.
- * 화면이 "겹치는 게 없어요" 라고 말하는 자리의 대부분은, 사실 "이거 하나만 하면
- * 열려요" 라고 말할 수 있는 상태입니다.
+ * 세 칸이 사용자에게 할 말은 사실 전부 같은 축 위에 있습니다.
+ *
+ *   FIT   이건 네가 가진 것 — 지금 이걸로 이 회사 일을 할 수 있다
+ *   STEP  이것 하나만 더 하면 — 이게 열린다
+ *   FAR   이걸 익히면 — 이 회사에 더 맞는 사람이 된다
+ *
+ * 셋 다 **역량 → 이 회사에서 쓸 수 있는 것** 입니다. 그래서 역량을 앞에
+ * 세웁니다. 전에는 역량이 카드 맨 아래 각주("한 걸음 — …")로 붙어 있어
+ * 원인과 결과가 뒤집혀 있었습니다.
+ *
+ * 덤으로 `far` 칸이 짧아집니다. 제안 카드로 늘어놓으면 경험 5개 기준 평균
+ * 5.3장이 화면의 68% 를 차지하는데(가장 덜 급한 칸이 가장 큽니다), 역량으로
+ * 접고 많이 쓰이는 것부터 보이면 몇 줄로 끝납니다.
  * ─────────────────────────────────────────────────────────────────────────
- *
- * 새 규칙을 만들지 않습니다. `stageForSuggestion()` 이 이미 돌려주는 `missing`
- * 을 셀 뿐입니다 — 항목마다 판정을 다시 돌릴 필요가 없습니다.
- *
- *   모자란 것이 1개  →  그 하나를 채우면 `fit`   (`opens`)
- *   모자란 것이 2개  →  둘 중 아무거나 채우면 `step` (`nears`)
- *   모자란 것이 3개+ →  하나로는 칸이 안 바뀝니다
- *
- * **`far` 는 항목 하나로 `fit` 이 되지 않습니다.** `far` 는 모자란 것이 2개
- * 이상이라, 하나를 더해도 최선이 `step` 입니다. 그래서 `opens` 는 `step` 인
- * 제안에서만 나옵니다.
  */
-export type Unlock = {
+export type ByCapability<T> = {
   itemId: string;
-  /** 이 항목을 더하면 `step` → `fit` 으로 오는 제안 수. */
-  opens: number;
-  /** 이 항목을 더하면 `far` → `step` 으로 오는 제안 수. */
-  nears: number;
+  /** 이 역량이 모자라서 아직 못 하는(또는 이 역량으로 열리는) 제안. */
+  suggestions: T[];
 };
 
 /**
- * 후보 항목을 열리는 제안이 많은 순으로 돌려줍니다. 하나도 못 여는 항목은
- * 빼고 줍니다.
+ * 제안을 "모자란 역량" 으로 묶습니다.
+ *
+ * `stage` 가 `step` 이면 모자란 것이 딱 하나인 제안만 모읍니다 — 그 하나가
+ * 묶음의 이름이고, 채우면 바로 열립니다.
+ *
+ * `far` 면 모자란 것이 둘 이상인 제안을 모읍니다. **한 제안이 여러 묶음에
+ * 들어갑니다** — 모자란 것이 셋이면 셋 다 "이 제안이 요구하는 역량" 이라서,
+ * 어느 쪽으로 세어도 거짓이 아닙니다. 화면은 "제안 4개가 이걸 써요" 라고
+ * 읽습니다.
+ *
+ * 묶음 순서는 **딸린 제안이 많은 것부터**입니다. 동점이면 카탈로그 순서이고
+ * 거기에 의미를 두지 않습니다.
  *
  * ── 줄을 세우는 것과 점수를 만드는 것은 다릅니다 ──────────────────────
  *
  * 이 파일은 "점수도 퍼센트도 만들지 않는다" 고 적어 두었습니다. 여기서 하는
  * 일은 그것과 다릅니다 — **센 개수를 큰 것부터 보여 줄 뿐**이고, 그 수가
- * 화면에 그대로 나갑니다("제안 2개가 열려요"). 사용자가 카드를 세어 검산할 수
- * 있는 수라, 근거 없는 가중치로 순위를 지어내는 것과는 다릅니다.
- *
- * 규칙을 숨기지 않고 적어 둡니다 — **`opens` 내림차순 → `nears` 내림차순 →
- * 카탈로그 순서.** 마지막 갈래는 `candidateItemIds` 가 온 순서이고, 거기에
- * 의미를 두지 않습니다. 동점을 가를 근거가 없을 때 순서를 정하는 것뿐입니다.
+ * 화면에 그대로 나갑니다("제안 4개가 이걸 써요"). 사용자가 카드를 세어
+ * 검산할 수 있는 수라, 근거 없는 가중치로 순위를 지어내는 것과는 다릅니다.
  * ──────────────────────────────────────────────────────────────────────
  */
-export function unlockNext(
-  /** 제안마다 요구하는 항목 id. 신규(`coversItemIds`)와 심화(`fromItemIds`)를 구분하지 않습니다. */
-  suggestionItemIds: string[][],
+export function groupByMissing<T extends { itemIds: string[] }>(
+  suggestions: T[],
   input: ExperienceInput | null,
-  /** 이 직무에서 고를 수 있는 항목만(`roleItemIds()`). 직무 밖 id 는 문장에 나가면 안 됩니다. */
+  /** 이 직무에서 고를 수 있는 항목만(`roleItemIds()`). */
   candidateItemIds: string[],
-): Unlock[] {
+  stage: "step" | "far",
+): ByCapability<T>[] {
   if (!input) return [];
 
   const chosen = new Set(input.itemIds);
-  /* 이미 고른 것은 후보가 아닙니다 — "더 익히면" 이 성립하지 않습니다. */
-  const candidates = candidateItemIds.filter((id) => !chosen.has(id));
-  const order = new Map(candidates.map((id, index) => [id, index]));
+  const order = new Map(
+    candidateItemIds
+      .filter((id) => !chosen.has(id))
+      .map((id, index) => [id, index] as const),
+  );
 
-  const opens = new Map<string, number>();
-  const nears = new Map<string, number>();
+  const groups = new Map<string, T[]>();
 
-  for (const itemIds of suggestionItemIds) {
-    /* 적힌 항목이 없는 제안은 `stageForSuggestion()` 이 `far` 로 두고, 어떤
-       항목을 더해도 그대로입니다. `missing` 이 빈 배열이라 아래 셈에 끼면
-       `fit` 인 제안과 구분되지 않으므로 여기서 걸러냅니다. */
-    if (itemIds.length === 0) continue;
+  for (const suggestion of suggestions) {
+    /* 적힌 항목이 없는 제안은 `stageForSuggestion()` 이 `far` 로 두지만, 묶을
+       역량이 없어 이 화면에서는 보여 줄 자리가 없습니다. 아래 `orphans` 가
+       따로 받습니다. */
+    if (suggestion.itemIds.length === 0) continue;
 
-    const missing = itemIds.filter((id) => !chosen.has(id));
+    const missing = suggestion.itemIds.filter((id) => !chosen.has(id));
+    const belongs = stage === "step" ? missing.length === 1 : missing.length >= 2;
+    if (!belongs) continue;
 
-    /* 세는 것은 모자란 **전체** 개수이고, 올려 주는 것은 그중 후보인 항목뿐
-       입니다. 둘을 섞으면 안 됩니다 — 후보 밖 항목을 빼고 세면 "하나만
-       모자라다" 가 거짓이 되고, 후보 밖 항목까지 올려 주면 이 화면에서 고를
-       수 없는 것을 권하게 됩니다.
-
-       지금 게시본에는 직무 범위 밖 항목을 요구하는 제안이 0건이라 이 갈림이
-       드러나지 않습니다. 데이터가 바뀌어도 맞게 두려고 이렇게 씁니다. */
-    if (missing.length === 1) {
-      const [id] = missing;
-      if (order.has(id)) opens.set(id, (opens.get(id) ?? 0) + 1);
-    } else if (missing.length === 2) {
-      for (const id of missing) {
-        if (order.has(id)) nears.set(id, (nears.get(id) ?? 0) + 1);
-      }
+    for (const itemId of missing) {
+      /* 직무 밖 항목은 묶음 이름으로 쓰지 않습니다 — 경험 입력 화면에서 찾을
+         수조차 없는 것을 권하게 됩니다. 개수를 셀 때는 빼지 않았습니다(위
+         `missing`). */
+      if (!order.has(itemId)) continue;
+      const bucket = groups.get(itemId);
+      if (bucket) bucket.push(suggestion);
+      else groups.set(itemId, [suggestion]);
     }
-    /* 3개 이상은 하나로 칸이 안 바뀝니다. */
   }
 
-  return candidates
-    .map((itemId) => ({
-      itemId,
-      opens: opens.get(itemId) ?? 0,
-      nears: nears.get(itemId) ?? 0,
-    }))
-    .filter(({ opens: o, nears: n }) => o > 0 || n > 0)
+  return [...groups]
+    .map(([itemId, list]) => ({ itemId, suggestions: list }))
     .sort(
       (a, b) =>
-        b.opens - a.opens ||
-        b.nears - a.nears ||
+        b.suggestions.length - a.suggestions.length ||
         (order.get(a.itemId) ?? 0) - (order.get(b.itemId) ?? 0),
     );
+}
+
+/**
+ * 어느 묶음에도 못 들어간 제안.
+ *
+ * 요구 역량이 안 적힌 제안(게시본에 있습니다)과, 모자란 역량이 전부 직무 밖인
+ * 제안입니다. 묶을 이름이 없을 뿐 존재하는 제안이라 화면에서 지우지 않습니다 —
+ * `far` 칸 맨 아래에 제목만 덧붙입니다.
+ */
+export function ungrouped<T extends { itemIds: string[] }>(
+  suggestions: T[],
+  input: ExperienceInput | null,
+  candidateItemIds: string[],
+): T[] {
+  if (!input) return [];
+  const chosen = new Set(input.itemIds);
+  const candidates = new Set(
+    candidateItemIds.filter((id) => !chosen.has(id)),
+  );
+  return suggestions.filter((suggestion) => {
+    const missing = suggestion.itemIds.filter((id) => !chosen.has(id));
+    if (missing.length === 0) return false;
+    return !missing.some((id) => candidates.has(id));
+  });
 }
 
 /**
