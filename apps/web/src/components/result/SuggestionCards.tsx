@@ -97,8 +97,12 @@ function StepList({
               htmlFor={inputId}
               /* 글자도 함께 반응합니다. 네모 테두리만 `border-ink-muted →
                  border-accent` 로 바뀌면 1px 선 하나라 움직인 티가 나지
-                 않습니다. 강조색은 화면의 다른 누르는 자리와 같은 약속입니다. */
-              className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-accent"
+                 않습니다.
+
+                 먹색입니다 — 이 제품의 약속은 옮겨 가는 것(링크·새 탭)만
+                 강조색이고, 제자리에서 켜고 끄는 것은 먹색입니다. 체크는
+                 옮겨 가지 않습니다. */
+              className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-ink"
             >
               <CheckMark checked={checked} placement="inline" />
               <span className={cn(checked && "text-ink")}>{step}</span>
@@ -125,12 +129,12 @@ function EvidenceLinks({
   return (
     /* 바닥에 붙이는 일은 `CardFooter` 가 합니다 — 근거 줄만 내려가면 그 위
        이슈 줄이 `steps` 뒤에 그대로 남아 카드마다 높이가 어긋납니다. */
-    <details className="group border-t border-line pt-3">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted hover:text-ink">
+    <details className="group/ev border-t border-line pt-3">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted transition-colors hover:text-ink">
         근거 {items.length}건 · BLOG
         <ChevronDownIcon
           size={13}
-          className="transition-transform group-open:rotate-180"
+          className="transition-transform group-open/ev:rotate-180"
         />
       </summary>
       <ul className="mt-2 flex flex-col gap-1.5">

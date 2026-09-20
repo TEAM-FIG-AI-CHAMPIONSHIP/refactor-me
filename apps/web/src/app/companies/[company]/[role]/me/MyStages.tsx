@@ -144,10 +144,12 @@ function PickToggle({
          `items-center` 로 두면 그 5px 이 그대로 아래로 밀립니다 — 그래서
          옆에 선 것과 가운데가 어긋나 보였습니다.
 
-         hover 는 강조색입니다. `ink-soft → ink` 는 다크에서 #b3bac5 → #eceef2
-         라 움직인 티가 나지 않았습니다. 화면의 다른 누르는 자리와도 같은
-         약속이 됩니다. */
-      className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-accent"
+         hover 는 **먹색**입니다. 이 화면의 약속은 하나입니다 — 옮겨 가는
+         것(링크·새 탭)만 강조색이고, 제자리에서 켜고 끄는 것은 먹색입니다.
+         담기는 옮겨 가지 않습니다. 글자만으로는 움직임이 작아 보이지만
+         `CheckMark` 의 네모 테두리가 `group-hover:border-accent` 로 함께
+         반응합니다. */
+      className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-ink"
     >
       <CheckMark checked={picked} placement="inline" />
       <span className={cn(picked && "text-ink")}>{label}</span>
@@ -204,13 +206,17 @@ function SuggestionRow({
         {issue}
       </div>
 
-      <details className="group border-t border-line pt-3">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted hover:text-ink">
+      {/* `group/steps` 로 이름을 붙입니다. 이름 없이 `group` 만 쓰면
+          `group-open:` 이 `:where(.group):is([open]) *` 로 풀려 **조상 중
+          아무 열린 group 이나** 잡습니다 — 묶음이 펼쳐져 있으면 접혀 있는
+          이 줄의 화살표까지 같이 돌아갔습니다. */}
+      <details className="group/steps border-t border-line pt-3">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted transition-colors hover:text-ink">
           해볼 것 {item.steps.length}가지
           {links.length > 0 && ` · 근거 ${links.length}건`}
           <ChevronDownIcon
             size={13}
-            className="transition-transform group-open:rotate-180"
+            className="transition-transform group-open/steps:rotate-180"
           />
         </summary>
         {/* 펼쳐도 줄마다 체크박스를 깔지 않습니다 — 담기는 제안 단위입니다. */}
@@ -271,7 +277,7 @@ function CapabilityGroup({
     <details
       open={defaultOpen}
       className={cardStyle("static", {
-        className: "group flex flex-col overflow-hidden",
+        className: "group/cap flex flex-col overflow-hidden",
       })}
     >
       {/* 카드 전체가 아니라 이 줄만 눌립니다. 그래서 카드는 `static` 이고
@@ -289,10 +295,8 @@ function CapabilityGroup({
 
           `group/head` 로 이름을 붙입니다. 이 안에 `group` 을 쓰는 것이 또
           있어서(카드 안 `해볼 것` 펼치기) 이름 없이 두면 서로 걸립니다. */}
-      <summary className="group/head flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-sunken px-5 py-3.5 transition-colors group-open:border-b group-open:border-line sm:px-6">
-        <span className="text-h3 font-semibold text-ink transition-colors group-hover/head:text-accent">
-          {label}
-        </span>
+      <summary className="group/head flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-sunken px-5 py-3.5 transition-colors group-open/cap:border-b group-open/cap:border-line sm:px-6">
+        <span className="text-h3 font-semibold text-ink">{label}</span>
         <span className="text-body-sm text-ink-soft">{lead}</span>
         <span className="ml-auto flex items-center gap-3">
           <span className="font-mono text-meta text-ink-muted tabular-nums">
@@ -300,7 +304,7 @@ function CapabilityGroup({
           </span>
           <ChevronDownIcon
             size={14}
-            className="text-ink-muted transition-[transform,color] group-open:rotate-180 group-hover/head:text-accent"
+            className="text-ink-muted transition-[transform,color] group-open/cap:rotate-180 group-hover/head:text-ink"
           />
         </span>
       </summary>
@@ -506,12 +510,12 @@ export function MyStages({
             {/* 꼬리는 한 겹 더 접습니다. 제안 1~2개짜리 묶음이 열 개 넘게
                 늘어서면 "무엇부터" 가 사라집니다. */}
             {farTail.length > 0 && (
-              <details className="group">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted hover:text-ink">
+              <details className="group/more">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
                   나머지 {farTail.length}가지 더 보기
                   <ChevronDownIcon
                     size={13}
-                    className="transition-transform group-open:rotate-180"
+                    className="transition-transform group-open/more:rotate-180"
                   />
                 </summary>
                 <div className="mt-3 flex flex-col gap-3">
@@ -534,12 +538,12 @@ export function MyStages({
             {/* 요구 경험이 안 적힌 제안. 묶을 이름이 없을 뿐 존재하는
                 제안이라 지우지 않습니다. */}
             {orphans.length > 0 && (
-              <details className="group">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted hover:text-ink">
+              <details className="group/rest">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
                   어느 경험에도 묶이지 않은 것 {orphans.length}개
                   <ChevronDownIcon
                     size={13}
-                    className="transition-transform group-open:rotate-180"
+                    className="transition-transform group-open/rest:rotate-180"
                   />
                 </summary>
                 <div className="mt-3 flex flex-col gap-3">
