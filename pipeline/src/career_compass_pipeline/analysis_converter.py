@@ -64,6 +64,7 @@ LLM 호출 없음, 결정적(deterministic) 변환.
 from __future__ import annotations
 
 import hashlib
+import re
 import unicodedata
 from collections.abc import Sequence
 from typing import Any, TypedDict
@@ -87,6 +88,8 @@ JsonObject = dict[str, Any]
 
 _SUGGESTION_ID_PREFIX = "sg-"
 _SUGGESTION_ID_HASH_BYTES = 8  # → 16진수 16자. ``ev-`` 와 같은 길이입니다.
+# 눈에 안 보이는데 바이트는 차지하는 것들 — 제로폭 공백·결합자·BOM·soft hyphen.
+_INVISIBLE_RE = re.compile(r"[\u00ad\u200b-\u200f\u2028\u2029\ufeff]")
 
 
 # ── 출력 타입 ──────────────────────────────────────────────────────────────────
@@ -135,10 +138,14 @@ def _normalize(text: str) -> str:
     뜻이 바뀌지 않는 차이로 id 가 흔들리면 이 방식을 쓰는 이유가 없어집니다.
 
     ``NFC`` 도 같은 이유입니다. 한글은 ``한`` 을 한 글자로도, 자모 셋으로도 적을
-    수 있어서 눈으로는 같은데 바이트가 다릅니다. 지금 게시본은 4,331개 문자열이
-    전부 NFC 라 이 줄이 바꾸는 값은 없지만, 없으면 언젠가 조용히 어긋납니다.
+    수 있어서 눈으로는 같은데 바이트가 다릅니다. 제로폭 문자도 같습니다 —
+    눈에 안 보이는 한 글자 때문에 **똑같아 보이는 제안이 다른 id** 를 받습니다.
+
+    지금 게시본은 문자열 4,331개가 전부 NFC 이고 제로폭 문자도 0개라 이 두
+    줄이 바꾸는 값은 없습니다. 없으면 언젠가 조용히 어긋나는 종류라 둡니다.
     """
-    return " ".join(unicodedata.normalize("NFC", text).split())
+    cleaned = _INVISIBLE_RE.sub("", unicodedata.normalize("NFC", text))
+    return " ".join(cleaned.split())
 
 
 def _content_id(kind: str, parts: Sequence[str]) -> str:

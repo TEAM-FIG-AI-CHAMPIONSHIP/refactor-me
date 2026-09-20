@@ -123,10 +123,13 @@ export default async function CompanyResultForMePage({ params }: Props) {
             <MyStages
               analysis={analysis}
               catalogVersion={catalog.version}
-              /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 제안 id 는
-                 재생성을 넘지 못해서(같은 id 가 다른 카드로 옮겨 갑니다) 판이
-                 다르면 안 읽습니다 — `roadmap-picks.ts` 에 수치를 적었습니다. */
-              dataVersion={analysis.generatedAt.replace(/\D/g, "").slice(0, 12)}
+              /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 재생성 뒤에
+                 옛 주소를 열면 담아 둔 것이 왜 비는지 화면이 말해 줍니다 —
+                 `roadmap-picks.ts` 에 적었습니다.
+
+                 **초까지** 싣습니다. 분까지만 쓰면 같은 분 안에 두 번 만든
+                 데이터가 같은 판이 되어, id 는 바뀌었는데 가드가 안 걸립니다. */
+              dataVersion={analysis.generatedAt.replace(/\D/g, "").slice(0, 14)}
               itemLabels={itemLabels}
               experienceHref={routes.companyExperience(company, role)}
               /* 묶음 이름으로 쓸 수 있는 범위입니다. 이 직무에서 고를 수 있는

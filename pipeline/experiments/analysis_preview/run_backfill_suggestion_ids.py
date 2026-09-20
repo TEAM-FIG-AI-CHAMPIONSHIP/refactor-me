@@ -95,7 +95,12 @@ def main() -> int:
                 )
 
     print(f"파일 {files}개 중 {files_changed}개에서 제안 id {ids_changed}개를 다시 매겼습니다")
-    print(f"generatedAt → {stamp}")
+    if files_changed:
+        print(f"generatedAt → {stamp}")
+    else:
+        # 멱등성을 확인하려고 두 번 돌린 사람에게 "또 올렸나?" 로 읽힙니다.
+        # 실제로 안 쓴 값이면 찍지 않습니다.
+        print("바뀐 것이 없어 generatedAt 도 그대로입니다")
     if collisions:
         print("⚠ 내용이 같아 id 가 겹친 조합:", ", ".join(collisions))
         return 1
