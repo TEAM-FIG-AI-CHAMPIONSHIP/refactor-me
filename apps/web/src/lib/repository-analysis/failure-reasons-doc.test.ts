@@ -44,7 +44,12 @@ describe("설계 문서 §12 실패 이유 표", () => {
     const missingFromDoc = [...actual].filter((reason) => !documented.has(reason));
     const notInCode = [...documented].filter((reason) => !actual.has(reason));
 
-    expect(missingFromDoc, "문서 표에 없는 이유 — §12 표에 한 줄 더해 주세요").toEqual([]);
+    /* 표에 적었는데도 여기 걸린다면 대개 첫 칸에 설명을 붙인 것입니다
+       (`` `analysis_timeout` (504) ``). 그래서 형식을 메시지에 같이 적습니다. */
+    expect(
+      missingFromDoc,
+      "문서 표에 없는 이유 — §12 표에 한 줄 더해 주세요. 첫 칸에는 `이유` 만 적습니다",
+    ).toEqual([]);
     expect(notInCode, "코드에 없는 이유 — §12 표에서 빼 주세요").toEqual([]);
   });
 
@@ -54,6 +59,6 @@ describe("설계 문서 §12 실패 이유 표", () => {
       (reason, index) => reasons.indexOf(reason) !== index,
     );
 
-    expect(duplicated).toEqual([]);
+    expect(duplicated, "§12 표에 두 번 적힌 이유 — 하나를 빼 주세요").toEqual([]);
   });
 });
