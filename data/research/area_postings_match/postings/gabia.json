@@ -1,0 +1,46 @@
+{
+  "company": "가비아",
+  "company_id": "gabia",
+  "collected_at": "2026-09-15",
+  "areas": [
+    {
+      "area_id": "gabia-01",
+      "postings": [
+        {
+          "opening_id": "056wsm",
+          "title": "클라우드 엔지니어",
+          "open_date": "2026-08-06 00:00:00"
+        },
+        {
+          "opening_id": "4bl3zu",
+          "title": "가비아 클라우드 B2B 영업",
+          "open_date": "2026-08-06 00:00:00"
+        },
+        {
+          "opening_id": "5s4wbz",
+          "title": "AWS 클라우드 B2B 영업",
+          "open_date": "2026-08-06 00:00:00"
+        },
+        {
+          "opening_id": "itdksa",
+          "title": "공공 클라우드 영업",
+          "open_date": "2026-08-06 00:00:00"
+        }
+      ]
+    },
+    {
+      "area_id": "gabia-02",
+      "postings": [
+        {
+          "opening_id": "3h9qgu",
+          "title": "Security Engineer (SOC운영/정보보안)",
+          "open_date": "2026-08-06 00:00:00"
+        }
+      ]
+    },
+    {
+      "area_id": "gabia-03",
+      "postings": []
+    }
+  ]
+}
