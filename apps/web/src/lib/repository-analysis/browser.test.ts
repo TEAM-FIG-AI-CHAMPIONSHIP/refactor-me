@@ -353,12 +353,45 @@ describe("analyzeRepository", () => {
   });
 
   it("상태 코드가 아무것도 말하지 않으면 지금은 못 한다고 말한다", async () => {
-    mockFetch({ ok: false, reason: "서버가 새로 만든 이유" }, false, {}, 500);
+    mockFetch({ ok: false, reason: "서버가 새로 만든 이유" }, false, {}, 503);
 
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
     expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
   });
+
+  /**
+   * 함수가 죽으면 플랫폼은 대부분 500 을 줍니다(`FUNCTION_INVOCATION_FAILED`).
+   * 우리 라우트는 500 을 보내지 않으니, 500 은 늘 우리가 답하지 못한
+   * 것입니다. 502 와 같은 자리로 읽어야 "잠시 뒤" 가 가장 자주 나올 자리에서
+   * 빠집니다(#228 리뷰).
+   */
+  it("500 도 함수가 죽은 것으로 읽는다", async () => {
+    mockBodilessResponse(500);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_interrupted" });
+    if (outcome.ok) return;
+    expect(outcome.message).not.toContain("잠시 뒤");
+  });
+
+  /**
+   * 이유를 고르는 자가 프로토타입까지 보면, 본문의 `reason` 이 우리 목록에
+   * 없는데도 통과해 문구 자리에 함수가 들어갑니다(#228 리뷰).
+   */
+  it.each(["constructor", "__proto__", "toString"])(
+    "본문의 이유가 %s 여도 목록에 있는 것으로 보지 않는다",
+    async (reason) => {
+      mockFetch({ ok: false, reason }, false, {}, 503);
+
+      const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+      expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+      if (outcome.ok) return;
+      expect(typeof outcome.message).toBe("string");
+    },
+  );
 
   it("직무를 요청에 실어 보낸다", async () => {
     mockFetch(success);

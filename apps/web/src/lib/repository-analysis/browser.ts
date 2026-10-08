@@ -56,9 +56,13 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
   analysis_cut_short:
     "이 저장소는 분석이 너무 오래 걸려 끝까지 못 봤어요. 다른 저장소로 해 보거나 경험을 직접 골라 주세요.",
   /* 일시적인지 모르니 한 번은 권하되, 계속 두드리게 두지 않습니다. 기다린다고
-     풀린다는 근거가 없어 "잠시 뒤" 도 쓰지 않습니다. */
+     풀린다는 근거가 없어 "잠시 뒤" 도 쓰지 않습니다.
+
+     "서버가 멈췄어요" 라고 하지 않습니다 — 사이트가 다운된 것으로 읽히는데,
+     실제로는 이 저장소의 분석 한 번이 끊긴 것이고 옆 칸은 멀쩡할 수
+     있습니다(#228 리뷰). */
   analysis_interrupted:
-    "분석하다 서버가 멈췄어요. 한 번 더 해 보고, 또 멈추면 경험을 직접 골라 주세요.",
+    "분석이 중간에 끊겼어요. 한 번 더 해 보고, 또 끊기면 경험을 직접 골라 주세요.",
   analysis_budget_exceeded:
     "저장소가 너무 커서 한 번에 못 봤어요. 다른 저장소로 해 보거나 경험을 직접 골라 주세요.",
   /* 기다려도 풀리지 않는 상태라 "잠시 뒤" 를 적지 않습니다 — 적으면 사용자가
@@ -71,8 +75,12 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
     "이 저장소에서는 볼 만한 코드를 찾지 못했어요 — 경험을 직접 골라 주세요.",
 };
 
+/* `in` 을 쓰지 않습니다. 프로토타입까지 봐서 본문의 `reason: "constructor"`
+   가 통과하고, 문구 자리에 함수가 들어갑니다 — 칸이 빈 채로 실패하거나
+   (`"constructor"`) React 가 던집니다(`"__proto__"`). 이 함수는 본문이 우리
+   것이 아닐 수 있다는 전제로 쓰입니다(#228 리뷰). */
 function isFailureReason(value: unknown): value is RepositoryAnalysisFailure {
-  return typeof value === "string" && value in FAILURE_MESSAGES;
+  return typeof value === "string" && Object.hasOwn(FAILURE_MESSAGES, value);
 }
 
 function failed(
@@ -101,19 +109,31 @@ function failed(
  * 코드는 같아도 **보낸 쪽이 다릅니다** — 거기는 Anthropic 앞단이 말한
  * 것이라 다시 하면 풀리는 쪽이고, 여기는 우리 함수가 잘린 것입니다.
  *
- * **502 → `analysis_interrupted`.** 플랫폼에서 502 는 "함수가 죽었다" 이지
- * "오래 걸렸다" 가 아니라서 시간 탓으로 돌리지 않습니다. 그렇다고
- * `llm_unavailable` 에 두면 "잠시 뒤" 가 나가는데, 그 저장소에서 나는 예외라면
- * 다시 눌러도 또 죽습니다 — 504 에서 고친 것이 한 칸 옆에서 되풀이됩니다.
- * 일시적일 수도 있어 한 번은 권하고, 그다음 길을 같이 적습니다.
+ * **500 · 502 → `analysis_interrupted`.** 플랫폼에서 둘은 "함수가 죽었다"
+ * 이지 "오래 걸렸다" 가 아니라서 시간 탓으로 돌리지 않습니다.
  *
- * 우리 라우트의 기본 실패 코드도 502 입니다(`route.ts` `statusFor()`). 우리가
+ * ```
+ * FUNCTION_INVOCATION_FAILED   500   런타임이 죽었거나 잡히지 않은 예외
+ * NO_RESPONSE_FROM_FUNCTION    502   응답 없이 끝남
+ * ```
+ *
+ * **주된 경로는 500 입니다.** 라우트의 `try` 는 본문 파싱과 GitHub 수집만
+ * 감싸서, 그 뒤 모델 출력을 다루는 `reviewCandidates` 에서 던지면 Next 가
+ * 500 으로 내보냅니다 — "그 저장소에서 나는 예외" 가 가장 날 법한 자리입니다.
+ * 그리고 우리 라우트는 500 을 **보내지 않습니다**(`statusFor()` 에 없음). 500 은
+ * 늘 우리가 답하지 못했다는 뜻입니다(#228 리뷰).
+ *
+ * `llm_unavailable` 에 두면 "잠시 뒤" 가 나가는데, 그 저장소 탓이면 다시
+ * 눌러도 또 죽습니다 — 504 에서 고친 것이 한 칸 옆에서 되풀이됩니다. 일시적일
+ * 수도 있어 한 번은 권하고, 그다음 길을 같이 적습니다.
+ *
+ * 우리 라우트의 기본 실패 코드는 502 입니다(`statusFor()` default). 우리가
  * 보낸 `llm_unavailable` 의 본문을 못 읽으면 여기로 오는데, "한 번 더, 안
  * 되면 직접" 은 그 경우에도 틀린 말이 아닙니다.
  */
 function failureReasonFromStatus(status: number): RepositoryAnalysisFailure {
   if (status === 504 || status === 408) return "analysis_cut_short";
-  if (status === 502) return "analysis_interrupted";
+  if (status === 500 || status === 502) return "analysis_interrupted";
   return "llm_unavailable";
 }
 

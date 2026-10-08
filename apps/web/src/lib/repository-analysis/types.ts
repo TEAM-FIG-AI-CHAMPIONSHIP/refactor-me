@@ -83,10 +83,10 @@ export type RepositoryAnalysisFailure =
    */
   | "analysis_cut_short"
   /**
-   * 함수가 답하기 전에 죽었습니다(플랫폼 502, #219).
+   * 함수가 답하기 전에 죽었습니다(플랫폼 500 · 502, #219).
    *
    * 앞단에서는 일시적인지 그 저장소 탓인지 모릅니다. 그래서 한 번은 다시
-   * 권하되, 또 멈추면 직접 고르는 길을 같이 줍니다. `analysis_cut_short` 와
+   * 권하되, 또 끊기면 직접 고르는 길을 같이 줍니다. `analysis_cut_short` 와
    * 같이 라우트는 보내지 않습니다.
    */
   | "analysis_interrupted"
