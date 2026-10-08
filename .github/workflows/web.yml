@@ -48,8 +48,8 @@ jobs:
         # data-consistency.test.ts 가 process.cwd() 기준으로 data/ 를 찾습니다.
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm

@@ -22,12 +22,17 @@ on:
       - "data/fixtures/**"
       - "packages/contracts/**"
 
+# `pip install` 이 의존성의 빌드 스크립트를 돌리는데, 쓰기 권한이 필요한
+# 단계는 없습니다(#234).
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
