@@ -1,0 +1,54 @@
+name: Web
+
+# 배포(vercel-deploy.yml)와 따로 둡니다. 배포는 cancel-in-progress 로 서로
+# 취소되고, 문서만 고친 PR 에서 배포를 돌릴 이유가 없습니다(#231).
+on:
+  pull_request:
+    paths:
+      - "apps/web/**"
+      - ".github/workflows/web.yml"
+      # 웹 테스트가 apps/web 밖에서 읽는 것. 여기 없으면 그것만 고친 PR 에서
+      # 아무 체크도 안 돌고 조용히 지나갑니다.
+      #   data/**          카탈로그 지문(#197) · 게시본·fixture 대조
+      #   docs/…/specs/**  설계 문서 §12 실패 이유 표(#229)
+      #   pipeline/…       careersUrl 출처(크롤러 소스) · 회사 slug
+      - "data/**"
+      - "docs/superpowers/specs/**"
+      - "pipeline/experiments/job_postings_crawler/**"
+      - "pipeline/experiments/tech_blog_engineering_focus_29/config/company_slugs.json"
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - ".github/workflows/web.yml"
+      - "data/**"
+      - "docs/superpowers/specs/**"
+      - "pipeline/experiments/job_postings_crawler/**"
+      - "pipeline/experiments/tech_blog_engineering_focus_29/config/company_slugs.json"
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # data-consistency.test.ts 가 process.cwd() 기준으로 data/ 를 찾습니다.
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Test
+        run: npm test
