@@ -15,7 +15,6 @@ import {
   DeepenSuggestions,
 } from "@/components/result/SuggestionCards";
 import { DomainChips } from "@/components/result/DomainChips";
-import { DomainPostings } from "@/components/result/DomainPostings";
 import { CareersLink } from "@/components/result/CareersLink";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
@@ -250,23 +249,17 @@ export default async function CompanyResultPage({ params }: Props) {
                 {`${analysis.job.name}로 접근할 수 있는 주제`}
               </GroupTitle>
               <DomainChips domains={analysis.domains} />
-              {/* 칩이 센 `공고 N건` 의 제목 목록. 접어 둡니다.
+              {/* 칩이 센 `공고 N건` 의 **제목 목록은 그리지 않습니다.**
 
-                  칩은 숫자까지만 말하고 멈춰서, 그 N 건이 어느 공고인지
-                  확인할 길이 없었습니다. 제목을 영역별로 펼칩니다 — 다만
-                  기본은 접힌 상태입니다. 이 페이지의 주인공은 제안이고,
-                  공고 제목 수십 줄이 펼쳐지면 제안이 화면에서 밀립니다.
+                  한 번 그려 봤다가 뺐습니다(#233). 제목을 펼치니 Area×공고
+                  매칭이 이름 토큰 겹침이라 그 영역과 상관없는 공고가 그대로
+                  보였습니다 — 토스 백엔드 영역에 걸린 9건이 `관리`·`대규모
+                  채용`·`인프라(IT·콜)` 같은 흔한 말 때문에 걸린 것이라 백엔드
+                  공고가 하나도 없었습니다. 숫자일 때는 안 보이던 문제입니다.
 
-                  공고 데이터가 없는 회사에서는 `DomainPostings` 가 스스로
-                  아무것도 그리지 않습니다. 게시본 중 공고가 붙는 쪽이 일부라
-                  (`counts.job` 이 보이는 24쪽) 나머지 화면은 이전과 같습니다.
-
-                  링크는 여기 걸지 않습니다. 바로 아래 `CareersLink` 가 같은
-                  일을 하고, 그쪽 주소는 사람이 열어 확인한 것입니다(#216). */}
-              <DomainPostings
-                domains={analysis.domains}
-                evidence={evidence}
-              />
+                  매칭을 고치기 전에는 제목을 내보내지 않습니다(#236). 공고가
+                  "있다" 까지는 건수로 말하고, 그 N 건이 무엇인지는 아래 채용
+                  페이지에서 회사가 직접 답하게 둡니다. */}
               {/* 이 회사가 지금 뽑고 있는 것을 보러 나가는 문.
 
                   칩 아래에 둡니다. 칩에 `공고 N건` 이 함께 뜨는 쪽에서는
