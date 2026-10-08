@@ -26,9 +26,19 @@ on:
       - "pipeline/experiments/job_postings_crawler/**"
       - "pipeline/experiments/tech_blog_engineering_focus_29/config/company_slugs.json"
 
+# PR 에서는 새 커밋이 오면 옛 실행을 취소합니다. main 에서는 취소하지
+# 않습니다 — push 의 ref 는 늘 refs/heads/main 이라, 연달아 머지하면 앞
+# 커밋이 빨간불 대신 "cancelled" 로 남아 어느 커밋이 깨뜨렸는지 모르게
+# 됩니다. 브랜치 보호를 못 거는 플랜이라 main 의 이 실행이 깨진 것을 알려 줄
+# 유일한 곳입니다(#232 리뷰).
 concurrency:
   group: web-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# `npm ci` 가 의존성의 install script 를 돌리는데, 쓰기 권한이 필요한 단계는
+# 없습니다.
+permissions:
+  contents: read
 
 jobs:
   check:
