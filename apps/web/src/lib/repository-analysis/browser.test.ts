@@ -206,18 +206,47 @@ describe("analyzeRepository", () => {
 
     expect(outcome.ok).toBe(false);
     if (outcome.ok) return;
-    expect(outcome.reason).toBe("analysis_timeout");
+    expect(outcome.reason).toBe("analysis_cut_short");
     expect(outcome.message).toContain("오래 걸려");
     /* 기다린다고 풀리는 것이 아니라 시간이 모자란 것입니다. */
     expect(outcome.message).not.toContain("잠시 뒤");
   });
 
-  it("408 도 같은 자리로 읽는다 — client.ts 가 모델 쪽에서 쓰는 짝이다", async () => {
+  /**
+   * 같은 저장소면 다시 눌러도 같은 자리에서 또 잘립니다. 재시도를 권하면
+   * 그 한 번마다 한도 한 자리와 GitHub 호출 최대 12회가 나갑니다(#219).
+   */
+  it("플랫폼이 끊은 것은 다시 누르라 하지 않고 갈 길을 준다", async () => {
+    mockBodilessResponse(504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    if (outcome.ok) throw new Error("실패여야 합니다");
+    expect(outcome.message).not.toContain("다시 시도");
+    expect(outcome.message).toContain("직접 골라");
+  });
+
+  it("408 도 같은 자리로 읽는다", async () => {
     mockBodilessResponse(408);
 
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
-    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_cut_short" });
+  });
+
+  /**
+   * 갈라 놓은 반대쪽입니다. 우리 라우트가 보낸 `analysis_timeout` 은 GitHub
+   * 8초 · 모델 시계에서 온 **일시적인** 것이라 재시도가 맞습니다. 상태 코드가
+   * 같은 504 라고 잘린 것으로 읽으면 이번에는 풀릴 것을 못 하게 막습니다.
+   */
+  it("우리가 보낸 타임아웃은 상태 코드가 같아도 다시 시도를 권한다", async () => {
+    mockFetch({ ok: false, reason: "analysis_timeout" }, false, {}, 504);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    if (outcome.ok) throw new Error("실패여야 합니다");
+    expect(outcome.reason).toBe("analysis_timeout");
+    expect(outcome.message).toContain("다시 시도");
   });
 
   /**
@@ -230,7 +259,23 @@ describe("analyzeRepository", () => {
 
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
-    expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_interrupted" });
+    if (outcome.ok) return;
+    expect(outcome.message).not.toContain("오래 걸려");
+  });
+
+  /**
+   * 죽은 함수는 그 저장소 탓이면 다시 눌러도 또 죽습니다. 일시적일 수도 있어
+   * 한 번은 권하되, 기다리면 풀린다고 약속하지 않고 그다음 길을 줍니다(#219).
+   */
+  it("함수가 죽은 것은 한 번만 더 권하고 그다음 길을 준다", async () => {
+    mockBodilessResponse(502);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    if (outcome.ok) throw new Error("실패여야 합니다");
+    expect(outcome.message).not.toContain("잠시 뒤");
+    expect(outcome.message).toContain("직접 골라");
   });
 
   it("네트워크가 끊겨도 던지지 않는다", async () => {
@@ -256,7 +301,7 @@ describe("analyzeRepository", () => {
 
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
-    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_cut_short" });
   });
 
   /**
@@ -273,7 +318,7 @@ describe("analyzeRepository", () => {
 
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
-    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_cut_short" });
   });
 
   /**
@@ -290,7 +335,7 @@ describe("analyzeRepository", () => {
 
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
-    expect(outcome).toMatchObject({ ok: false, reason: "analysis_timeout" });
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_cut_short" });
   });
 
   it("성공 상태인데 본문이 JSON null 이어도 던지지 않는다", async () => {
@@ -304,12 +349,55 @@ describe("analyzeRepository", () => {
   });
 
   it("모르는 실패 이유는 그대로 화면에 내보내지 않는다", async () => {
+    /* 못 박지 않고 상태 코드로 되돌아갑니다 — 우리 라우트의 기본 실패
+       코드인 502 라 `analysis_interrupted` 입니다. */
     mockFetch({ ok: false, reason: "서버가 새로 만든 이유" }, false);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_interrupted" });
+  });
+
+  it("상태 코드가 아무것도 말하지 않으면 지금은 못 한다고 말한다", async () => {
+    mockFetch({ ok: false, reason: "서버가 새로 만든 이유" }, false, {}, 503);
 
     const outcome = await analyzeRepository("https://github.com/a/b", "backend");
 
     expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
   });
+
+  /**
+   * 함수가 죽으면 플랫폼은 대부분 500 을 줍니다(`FUNCTION_INVOCATION_FAILED`).
+   * 우리 라우트는 500 을 보내지 않으니, 500 은 늘 우리가 답하지 못한
+   * 것입니다. 502 와 같은 자리로 읽어야 "잠시 뒤" 가 가장 자주 나올 자리에서
+   * 빠집니다(#228 리뷰).
+   */
+  it("500 도 함수가 죽은 것으로 읽는다", async () => {
+    mockBodilessResponse(500);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+    expect(outcome).toMatchObject({ ok: false, reason: "analysis_interrupted" });
+    if (outcome.ok) return;
+    expect(outcome.message).not.toContain("잠시 뒤");
+  });
+
+  /**
+   * 이유를 고르는 자가 프로토타입까지 보면, 본문의 `reason` 이 우리 목록에
+   * 없는데도 통과해 문구 자리에 함수가 들어갑니다(#228 리뷰).
+   */
+  it.each(["constructor", "__proto__", "toString"])(
+    "본문의 이유가 %s 여도 목록에 있는 것으로 보지 않는다",
+    async (reason) => {
+      mockFetch({ ok: false, reason }, false, {}, 503);
+
+      const outcome = await analyzeRepository("https://github.com/a/b", "backend");
+
+      expect(outcome).toMatchObject({ ok: false, reason: "llm_unavailable" });
+      if (outcome.ok) return;
+      expect(typeof outcome.message).toBe("string");
+    },
+  );
 
   it("직무를 요청에 실어 보낸다", async () => {
     mockFetch(success);
