@@ -138,8 +138,9 @@ const HUMAN_VERIFIED: Record<string, { url: string; was: string }> = {
  * 못 세는지 말하고 죽습니다.
  */
 function crawlerSource(): string {
-  /* `.pathname` 을 쓰지 않습니다. Windows 에서는 `/C:/Users/...` 가 되어
-     있는 폴더를 없다고 보고 위 안내를 내며 죽었습니다(#231). */
+  /* `.pathname` 을 쓰지 않고 `fileURLToPath` 로 풉니다. `.pathname` 은
+     Windows 에서 `/C:/Users/...` 가 되고(#231), 경로에 한글이 있으면 퍼센트
+     인코딩(`%E1%84%8B…`)이 되어(#233) 있는 폴더를 없다고 보고 죽었습니다. */
   const root = fileURLToPath(
     new URL("pipeline/experiments/job_postings_crawler", REPO_ROOT),
   );

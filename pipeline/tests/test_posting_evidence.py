@@ -242,6 +242,68 @@ def test_empty_area_clears_previous_job_evidence() -> None:
     assert analysis["domains"][0]["evidenceIds"] == ["ev-blog1"]
 
 
+# ── counts.job ────────────────────────────────────────────────────────────────
+
+
+def test_counts_job_is_counted_from_the_table() -> None:
+    """칩 숫자와 목록이 같은 표에서 나와야 합니다.
+
+    메가존클라우드 한 영역이 칩 143건 · 목록 14건이었습니다. 매칭 결과는
+    회사명 접두사로만 걸린 공고까지 세고 표는 그것을 걸러 낸 뒤라서입니다.
+    """
+    analysis = _analysis(("acme-01", ["ev-blog1"]))
+    analysis["domains"][0]["counts"]["job"] = 143
+
+    _apply(analysis, _table(("acme-01", [_posting("P-1"), _posting("P-2")])))
+
+    assert analysis["domains"][0]["counts"]["job"] == 2
+
+
+def test_counts_job_drops_to_zero_when_the_table_is_empty() -> None:
+    """'표에 있는데 비었다' 는 뽑았는데 없는 것이니 숫자도 0 이어야 합니다."""
+    analysis = _analysis(("acme-01", ["ev-blog1"]))
+    analysis["domains"][0]["counts"]["job"] = 5
+
+    _apply(analysis, _table(("acme-01", [])))
+
+    assert analysis["domains"][0]["counts"]["job"] == 0
+
+
+def test_counts_job_is_left_alone_when_the_table_has_no_such_area() -> None:
+    """표가 모르는 영역의 숫자를 0 으로 덮으면 '아직 안 뽑았다' 가 사라집니다."""
+    analysis = _analysis(("acme-01", ["ev-blog1"]))
+    analysis["domains"][0]["counts"]["job"] = 7
+
+    changed = _apply(analysis, _table(("other-99", [_posting("P-1")])))
+
+    assert changed == 0
+    assert analysis["domains"][0]["counts"]["job"] == 7
+
+
+def test_counts_job_is_left_alone_when_the_label_gate_blocks() -> None:
+    """게이트가 지운 ``job`` 키를 이 함수가 0 으로 되살리면 안 됩니다."""
+    analysis = _analysis(("acme-01", ["ev-blog1"]))
+    del analysis["domains"][0]["counts"]["job"]
+
+    _apply(
+        analysis,
+        _table(("acme-01", [_posting("P-1")])),
+        posting_tokens={"acme-01": ["물류"]},  # label 은 "결제 정산"
+    )
+
+    assert "job" not in analysis["domains"][0]["counts"]
+
+
+def test_counts_job_counts_distinct_postings() -> None:
+    """같은 공고가 한 영역에 두 번 걸려도 한 건입니다 — 근거 수와 같아야 합니다."""
+    analysis = _analysis(("acme-01", ["ev-blog1"]))
+
+    _apply(analysis, _table(("acme-01", [_posting("P-1"), _posting("P-1")])))
+
+    jobs = [e for e in analysis["evidence"] if e["source"] == "job"]
+    assert analysis["domains"][0]["counts"]["job"] == len(jobs) == 1
+
+
 # ── 칩 이름 게이트 ────────────────────────────────────────────────────────────
 
 

@@ -21,14 +21,23 @@
 그래서 이 모듈이 만드는 ``Evidence`` 는 뜻이 이렇습니다 —
 **"수집 시점에 이 회사 채용 페이지에 이런 제목의 공고가 있었다."**
 지금 그 공고가 열려 있다고는 말하지 않습니다. 그래서 ``collectedAt`` 을 함께
-싣고 화면이 "N월 N일 기준" 이라고 적습니다.
+싣고 화면이 "2026-09-11 기준" 이라고 적습니다.
 
 입력은 ``data/research/area_postings_match/postings/{company_id}.json`` 입니다.
 ``posting_counts`` 와 같은 약속을 지킵니다 — **공고 원본(``data/work``)은 읽지
 않습니다.** 원본에서 표를 뽑는 일은 ``area_postings_match`` 실험의
 ``export_area_postings.py`` 가 따로 하고, 그 산출물만 커밋합니다.
 
-``counts.job`` 은 건드리지 않습니다.
+**``counts.job`` 도 이 표에서 셉니다.** 전에는 건드리지 않았는데, 그러면 칩과
+목록이 다른 숫자를 봅니다 — 매칭 결과(``posting_count``)는 회사명 접두사로만
+걸린 공고까지 세고, 이 표는 그것을 걸러 낸 뒤라서입니다. 실제로 메가존클라우드
+한 영역이 칩에서는 143건인데 목록은 14건이었습니다. 숫자만 있을 때는 안 보이던
+어긋남이, 바로 아래에 제목을 펼치면서 한 화면에 두 숫자로 드러났습니다.
+
+사본을 맞추는 대신 **세는 곳을 하나로** 합칩니다. 표가 있는 영역에서는
+``counts.job`` 이 그 영역의 ``ev-job-`` 근거 수와 **같아야 하고**, 이 등식은
+``analysis_validation`` 이 지킵니다. 표가 없는 회사의 ``counts.job`` 은
+``apply_posting_counts`` 몫으로 그대로 둡니다.
 """
 
 from __future__ import annotations
@@ -139,9 +148,14 @@ def apply_posting_evidence(
     ``careers_url`` 은 **부르는 쪽이** 넘깁니다. ``index.json`` 의
     ``careersUrl`` 을 그대로 쓰세요 — 모듈 문서 참고. 공고 표에는 주소가 없습니다.
 
-    바꾸는 것은 둘뿐입니다 — ``evidence[]`` 에 ``source: "job"`` 항목을 더하고,
-    해당 ``domains[].evidenceIds`` 에 그 id 를 답니다. ``counts`` · 제안 · 블로그
-    근거는 건드리지 않습니다.
+    바꾸는 것은 셋입니다 — ``evidence[]`` 에 ``source: "job"`` 항목을 더하고,
+    해당 ``domains[].evidenceIds`` 에 그 id 를 달고, **표에 있는 영역의
+    ``counts.job`` 을 그 수로 맞춥니다.** 제안과 블로그 근거는 건드리지 않습니다.
+
+    ``counts.job`` 을 맞추는 범위는 **표에 있고 게이트를 통과한 영역뿐**입니다.
+    게이트에 걸린 영역은 ``apply_posting_counts`` 가 이미 ``job`` 키를 지웠으니
+    그대로 두고, 표가 없는 회사도 손대지 않습니다 — 이 함수가 모르는 수를
+    0 으로 덮어쓰면 "아직 안 뽑았다" 가 "뽑았는데 없다" 로 바뀝니다.
 
     ``posting_tokens`` 가 있으면 ``apply_posting_counts`` 와 **같은 게이트**를
     씁니다. 칩 이름에 매칭 토큰이 하나도 없어서 ``counts.job`` 이 지워진 영역에
@@ -164,11 +178,12 @@ def apply_posting_evidence(
     for domain in analysis.get("domains", []):
         area_id = str(domain.get("id", "")).removeprefix("dom-")
         postings = by_area.get(area_id, [])
-        if (
-            postings
+        gated = (
+            bool(postings)
             and posting_tokens is not None
             and not label_grounds_count(domain.get("label", ""), posting_tokens.get(area_id))
-        ):
+        )
+        if gated:
             postings = []
 
         # 같은 공고가 한 영역에 두 번 걸릴 수 있습니다(제목 토큰이 여러 번
@@ -194,6 +209,13 @@ def apply_posting_evidence(
         if next_ids != domain.get("evidenceIds"):
             domain["evidenceIds"] = next_ids
             changed += 1
+
+        # 칩 숫자를 목록과 같은 출처에서 셉니다. 위 docstring 참고.
+        if area_id in by_area and not gated:
+            counts = domain.setdefault("counts", {})
+            if counts.get("job") != len(by_id):
+                counts["job"] = len(by_id)
+                changed += 1
 
     evidence = analysis.get("evidence") or []
     before = [e for e in evidence if str(e.get("id", "")).startswith(EVIDENCE_ID_PREFIX)]

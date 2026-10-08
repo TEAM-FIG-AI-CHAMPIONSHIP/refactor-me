@@ -124,9 +124,15 @@ def build_domains(
           Area에 ``id``가 없으면 ``area_name``을 kebab으로 변환합니다.
         - domain id 충돌 시 자동으로 숫자 접미사(-2, -3, …)를 붙입니다.
         - ``posting_counts`` 를 쓰지 않을 때 ``counts``의 합계는
-          ``evidenceIds``의 길이와 같습니다. ``posting_counts`` 로 넣은
+          ``evidenceIds``의 길이와 같습니다. 여기서 ``posting_counts`` 로 넣는
           ``counts["job"]`` 은 evidence가 아니라 Area에 매칭된 공고 수라서
           이 합계에 포함되지 않습니다.
+        - **게시 뒤에는 그 숫자가 다시 쓰입니다.** ``posting_evidence`` 가
+          공고 제목을 ``evidenceIds`` 에 올리면서 ``counts["job"]`` 을 공고
+          표에서 다시 세기 때문입니다. 여기 넣는 수는 회사명 접두사로만 걸린
+          공고까지 세지만 표는 그것을 걸러 낸 뒤라, 두 수가 다를 수 있습니다
+          (메가존클라우드 143 → 14). 최종값은 표 쪽이고, 둘이 어긋나면
+          ``analysis_validation`` 이 잡습니다.
     """
     if source_by_id is None:
         source_by_id = {}

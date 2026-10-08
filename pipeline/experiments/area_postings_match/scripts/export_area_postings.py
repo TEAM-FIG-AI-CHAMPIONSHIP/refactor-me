@@ -119,7 +119,11 @@ def build_company(match: dict, pool: dict[str, dict]) -> dict | None:
             picked.append(
                 {
                     "opening_id": str(opening_id),
-                    "title": posting["title"],
+                    # 공백을 한 칸으로 접습니다. 회사가 올린 제목에 두 칸이나
+                    # 끝 공백이 섞여 있는데(238건 중 13건), 화면에서는 공백이
+                    # 접혀 안 보이면서 **같은 제목을 숨기는 비교만 어긋납니다**
+                    # — 공백만 다른 둘이 두 줄로 나옵니다.
+                    "title": " ".join(posting["title"].split()),
                     "open_date": posting.get("open_date"),
                 }
             )
