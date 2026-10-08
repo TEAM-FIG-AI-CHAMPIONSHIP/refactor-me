@@ -34,7 +34,8 @@
         "job": 1
       },
       "evidenceIds": [
-        "ev-3cb9f49e8245015e"
+        "ev-3cb9f49e8245015e",
+        "ev-job-7a794df1d5905492"
       ]
     },
     {
@@ -279,6 +280,14 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://gsretail.tistory.com/94"
+    },
+    {
+      "id": "ev-job-7a794df1d5905492",
+      "title": "[GS리테일] AX본부 검색추천파트 데이터사이언티스트 경력사원 채용",
+      "publishedAt": "2026-09-07",
+      "source": "job",
+      "url": "https://gsretail.recruiter.co.kr/career/job",
+      "collectedAt": "2026-09-13"
     }
   ]
 }

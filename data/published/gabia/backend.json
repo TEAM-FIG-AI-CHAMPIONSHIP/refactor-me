@@ -22,7 +22,11 @@
       },
       "evidenceIds": [
         "ev-92ba969773100041",
-        "ev-c07a24b97ff26bb8"
+        "ev-c07a24b97ff26bb8",
+        "ev-job-0d38ce6a4e04e5b3",
+        "ev-job-145bbaf11e0f06ff",
+        "ev-job-e8864273449c4b12",
+        "ev-job-f598d996efd133a2"
       ]
     },
     {
@@ -216,6 +220,38 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://library.gabia.com/contents/groupware/15307/"
+    },
+    {
+      "id": "ev-job-0d38ce6a4e04e5b3",
+      "title": "AWS 클라우드 B2B 영업",
+      "publishedAt": "2026-08-06",
+      "source": "job",
+      "url": "https://careers.gabia.com/recruit/jobs",
+      "collectedAt": "2026-09-15"
+    },
+    {
+      "id": "ev-job-145bbaf11e0f06ff",
+      "title": "가비아 클라우드 B2B 영업",
+      "publishedAt": "2026-08-06",
+      "source": "job",
+      "url": "https://careers.gabia.com/recruit/jobs",
+      "collectedAt": "2026-09-15"
+    },
+    {
+      "id": "ev-job-e8864273449c4b12",
+      "title": "공공 클라우드 영업",
+      "publishedAt": "2026-08-06",
+      "source": "job",
+      "url": "https://careers.gabia.com/recruit/jobs",
+      "collectedAt": "2026-09-15"
+    },
+    {
+      "id": "ev-job-f598d996efd133a2",
+      "title": "클라우드 엔지니어",
+      "publishedAt": "2026-08-06",
+      "source": "job",
+      "url": "https://careers.gabia.com/recruit/jobs",
+      "collectedAt": "2026-09-15"
     }
   ]
 }

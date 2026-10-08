@@ -78,7 +78,12 @@
       "evidenceIds": [
         "ev-705232e2bf2451de",
         "ev-b2d7ebfb743a97fe",
-        "ev-f3c7f0078025d943"
+        "ev-f3c7f0078025d943",
+        "ev-job-66c9b4ac6c48206b",
+        "ev-job-7bfe57f0639f148e",
+        "ev-job-b813a03f2177060e",
+        "ev-job-c501356bf449c20a",
+        "ev-job-fbbb7e7e3ba957a3"
       ]
     }
   ],
@@ -487,6 +492,46 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/line-ctf-practical-security-knowledge-that-grows-with-community"
+    },
+    {
+      "id": "ev-job-66c9b4ac6c48206b",
+      "title": "AI SaaS Sales & Business Development Manager",
+      "publishedAt": "2026-09-02",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-7bfe57f0639f148e",
+      "title": "LINE Pay 정보보안 담당자",
+      "publishedAt": "2026-04-08",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-b813a03f2177060e",
+      "title": "AI Ad platform PM",
+      "publishedAt": "2026-09-07",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-c501356bf449c20a",
+      "title": "AI/Data Platform Engineer",
+      "publishedAt": "2026-07-31",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-fbbb7e7e3ba957a3",
+      "title": "LINE Taiwan_Senior Product Manager (AI Products)",
+      "publishedAt": "2026-06-29",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
     }
   ]
 }

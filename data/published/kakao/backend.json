@@ -34,7 +34,8 @@
       },
       "evidenceIds": [
         "ev-e0d304f4472a1444",
-        "ev-1d60a50e125e4117"
+        "ev-1d60a50e125e4117",
+        "ev-job-3d0fa873f7c14e9b"
       ]
     },
     {
@@ -349,6 +350,14 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.kakao.com/posts/777"
+    },
+    {
+      "id": "ev-job-3d0fa873f7c14e9b",
+      "title": "AI 데이터 라벨링_어시스턴트",
+      "publishedAt": "2026-09-09",
+      "source": "job",
+      "url": "https://careers.kakao.com/jobs",
+      "collectedAt": "2026-09-11"
     }
   ]
 }

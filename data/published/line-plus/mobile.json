@@ -32,7 +32,11 @@
         "job": 4
       },
       "evidenceIds": [
-        "ev-fc584354289ef378"
+        "ev-fc584354289ef378",
+        "ev-job-66c9b4ac6c48206b",
+        "ev-job-b813a03f2177060e",
+        "ev-job-c501356bf449c20a",
+        "ev-job-fbbb7e7e3ba957a3"
       ]
     }
   ],
@@ -189,6 +193,38 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/android-cli-for-ai-agents-at-scale"
+    },
+    {
+      "id": "ev-job-66c9b4ac6c48206b",
+      "title": "AI SaaS Sales & Business Development Manager",
+      "publishedAt": "2026-09-02",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-b813a03f2177060e",
+      "title": "AI Ad platform PM",
+      "publishedAt": "2026-09-07",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-c501356bf449c20a",
+      "title": "AI/Data Platform Engineer",
+      "publishedAt": "2026-07-31",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-fbbb7e7e3ba957a3",
+      "title": "LINE Taiwan_Senior Product Manager (AI Products)",
+      "publishedAt": "2026-06-29",
+      "source": "job",
+      "url": "https://careers.linecorp.com/ko/jobs",
+      "collectedAt": "2026-09-11"
     }
   ]
 }

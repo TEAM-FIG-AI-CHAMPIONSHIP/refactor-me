@@ -36,7 +36,10 @@
         "ev-c45a0acd3f77e596",
         "ev-63abf166800ded06",
         "ev-8cc59976dbf84e53",
-        "ev-bd4eab33c640d25c"
+        "ev-bd4eab33c640d25c",
+        "ev-job-36bfec34df06b75f",
+        "ev-job-3d0fa873f7c14e9b",
+        "ev-job-ae2d15b84e933bfe"
       ]
     },
     {
@@ -477,6 +480,30 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.kakao.com/posts/736"
+    },
+    {
+      "id": "ev-job-36bfec34df06b75f",
+      "title": "AI Platform 추론 최적화 Engineer(경력)",
+      "publishedAt": "2026-06-11",
+      "source": "job",
+      "url": "https://careers.kakao.com/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-3d0fa873f7c14e9b",
+      "title": "AI 데이터 라벨링_어시스턴트",
+      "publishedAt": "2026-09-09",
+      "source": "job",
+      "url": "https://careers.kakao.com/jobs",
+      "collectedAt": "2026-09-11"
+    },
+    {
+      "id": "ev-job-ae2d15b84e933bfe",
+      "title": "AI Research Engineer (Search & Agent) (경력)",
+      "publishedAt": "2026-08-05",
+      "source": "job",
+      "url": "https://careers.kakao.com/jobs",
+      "collectedAt": "2026-09-11"
     }
   ]
 }
