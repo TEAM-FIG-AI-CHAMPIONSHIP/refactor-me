@@ -75,6 +75,17 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
     "이 저장소에서는 볼 만한 코드를 찾지 못했어요 — 경험을 직접 골라 주세요.",
 };
 
+/**
+ * 실패 이유 전부.
+ *
+ * 타입은 런타임에 없어서 위 문구표의 키로 셉니다. `Record` 라 이유를 하나
+ * 더하면 문구를 안 단 순간 `tsc` 가 막으므로, 이 목록은 늘 타입과 같습니다.
+ * 설계 문서의 이유 표를 대조하는 데 씁니다(#229).
+ */
+export const FAILURE_REASONS = Object.keys(
+  FAILURE_MESSAGES,
+) as RepositoryAnalysisFailure[];
+
 /* `in` 을 쓰지 않습니다. 프로토타입까지 봐서 본문의 `reason: "constructor"`
    가 통과하고, 문구 자리에 함수가 들어갑니다 — 칸이 빈 채로 실패하거나
    (`"constructor"`) React 가 던집니다(`"__proto__"`). 이 함수는 본문이 우리
