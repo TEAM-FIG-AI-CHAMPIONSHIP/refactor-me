@@ -1,5 +1,11 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { analyzeRepository } from "./browser";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  analyzeRepository,
+  settleAnalyses,
+  UNEXPECTED_FAILURE_MESSAGE,
+  type AnalysisOutcome,
+  type RepositoryAnalysis,
+} from "./browser";
 import type { RepositoryAnalysisResponse } from "./types";
 
 /**
@@ -315,5 +321,147 @@ describe("analyzeRepository", () => {
       url: "https://github.com/a/b",
       roleId: "data-ai",
     });
+  });
+});
+
+/**
+ * `RepositoryForm` 이 기대는 바닥입니다(#220).
+ *
+ * 폼은 결과를 받아 칸마다 그리고 세션에 담는데, 그 사이 무엇이 던지면
+ * 성공한 저장소까지 잃었습니다. 여기서는 `analyze` 가 **약속을 어겨도**
+ * 성공한 결과가 남는지, 그리고 부른 저장소마다 끝난 모양이 하나씩 오는지를
+ * 봅니다 — 하나라도 빠지면 그 칸에 "살펴보는 중이에요…" 가 영영 남습니다.
+ */
+describe("settleAnalyses", () => {
+  const A = "https://github.com/a/a";
+  const B = "https://github.com/b/b";
+  const C = "https://github.com/c/c";
+
+  /* 던진 것은 콘솔에 남깁니다. 테스트 출력을 덮지 않게 받아 두고, 남겼는지는
+     아래에서 따로 봅니다. */
+  beforeEach(() => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const analysisOf = (url: string): RepositoryAnalysis => ({
+    url,
+    commitSha: "sha",
+    roleId: "backend",
+    keywords: ["TypeScript"],
+    versions: {
+      analysisVersion: 1,
+      promptVersion: 2,
+      catalogVersion: 3,
+      selectionVersion: 12,
+    },
+    candidates: [],
+  });
+
+  it("하나가 던져도 성공한 나머지는 남는다", async () => {
+    const results = await settleAnalyses([A, B, C], async (url) => {
+      if (url === B) throw new TypeError("다음 뒷문");
+      return { ok: true, analysis: analysisOf(url) };
+    });
+
+    expect(results[A]).toEqual({ kind: "done", analysis: analysisOf(A) });
+    expect(results[C]).toEqual({ kind: "done", analysis: analysisOf(C) });
+    expect(results[B]).toEqual({
+      kind: "error",
+      message: UNEXPECTED_FAILURE_MESSAGE,
+    });
+  });
+
+  it("async 가 아닌 함수가 그 자리에서 던져도 같다", async () => {
+    const analyze = ((url: string) => {
+      if (url === A) throw new Error("동기");
+      return Promise.resolve({ ok: true, analysis: analysisOf(url) });
+    }) as (url: string) => Promise<AnalysisOutcome>;
+
+    const results = await settleAnalyses([A, B], analyze);
+
+    expect(results[A]?.kind).toBe("error");
+    expect(results[B]?.kind).toBe("done");
+  });
+
+  it("모양이 깨진 결과가 와도 던지지 않는다", async () => {
+    const results = await settleAnalyses(
+      [A],
+      async () => undefined as unknown as AnalysisOutcome,
+    );
+
+    expect(results[A]).toEqual({
+      kind: "error",
+      message: UNEXPECTED_FAILURE_MESSAGE,
+    });
+  });
+
+  it("부른 저장소마다 끝난 모양이 하나씩 온다", async () => {
+    const results = await settleAnalyses([A, B, C], async (url) => {
+      if (url === A) throw new Error("던짐");
+      if (url === B)
+        return { ok: false, reason: "llm_unavailable", message: "서버 문구" };
+      return { ok: true, analysis: analysisOf(url) };
+    });
+
+    expect(Object.keys(results).sort()).toEqual([A, B, C].sort());
+  });
+
+  it("서버가 준 실패는 그 문구를 그대로 둔다", async () => {
+    const results = await settleAnalyses([A], async () => ({
+      ok: false,
+      reason: "not_found_or_private",
+      message: "비공개 저장소이거나 찾을 수 없어요",
+    }));
+
+    expect(results[A]).toEqual({
+      kind: "error",
+      message: "비공개 저장소이거나 찾을 수 없어요",
+    });
+  });
+
+  it("던진 저장소에는 기다리라 하지 않고 직접 고르는 길을 준다", () => {
+    /* 무엇이 던졌는지 모르면서 "잠시 뒤" 를 붙이면 안 풀릴 것을 계속
+       두드리게 됩니다(#213 · #217 과 같은 자리). */
+    expect(UNEXPECTED_FAILURE_MESSAGE).not.toContain("잠시 뒤");
+    expect(UNEXPECTED_FAILURE_MESSAGE).toContain("직접 골라");
+  });
+
+  it("던진 것을 버리지 않고 어느 저장소였는지와 함께 남긴다", async () => {
+    /* 화면 문구는 "예상하지 못한 문제" 까지만 말합니다. 원인을 찾을 단서는
+       여기 하나뿐이라, 무엇이 던졌는지가 그대로 남아야 합니다(#226 리뷰). */
+    const thrown = new TypeError("다음 뒷문");
+
+    await settleAnalyses([A, B], async (url) => {
+      if (url === A) throw thrown;
+      return { ok: true, analysis: analysisOf(url) };
+    });
+
+    expect(console.error).toHaveBeenCalledTimes(1);
+    expect(console.error).toHaveBeenCalledWith(
+      expect.any(String),
+      A,
+      thrown,
+    );
+  });
+
+  it("서버가 준 실패는 던진 것이 아니라 남기지 않는다", async () => {
+    await settleAnalyses([A], async () => ({
+      ok: false,
+      reason: "llm_unavailable",
+      message: "서버 문구",
+    }));
+
+    expect(console.error).not.toHaveBeenCalled();
+  });
+
+  it("부를 것이 없으면 빈 결과를 돌려준다", async () => {
+    const analyze = vi.fn();
+
+    expect(await settleAnalyses([], analyze)).toEqual({});
+    expect(analyze).not.toHaveBeenCalled();
   });
 });

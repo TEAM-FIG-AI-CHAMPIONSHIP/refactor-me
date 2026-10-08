@@ -23,7 +23,9 @@ import {
 } from "@/lib/match-flow-store";
 import {
   analyzeRepository,
+  settleAnalyses,
   type RepositoryAnalysis,
+  type SettledAnalysis,
 } from "@/lib/repository-analysis/browser";
 import { parseGithubUrl } from "@/lib/repo-keywords";
 import { routes } from "@/lib/routes";
@@ -62,10 +64,7 @@ function normalizeLegacyRepo(entry: string): string {
   return entry;
 }
 
-type FieldStatus =
-  | { kind: "loading" }
-  | { kind: "done"; analysis: RepositoryAnalysis }
-  | { kind: "error"; message: string };
+type FieldStatus = { kind: "loading" } | SettledAnalysis;
 
 export function RepositoryForm({
   role,
@@ -156,9 +155,14 @@ export function RepositoryForm({
   /**
    * 저장소마다 요청 하나씩 **나란히** 던집니다(설계 §12).
    *
-   * 하나가 실패해도 나머지 결과는 그대로 둡니다(§12.3) — `analyzeRepository`
-   * 가 던지지 않고 `ok: false` 로 돌아오는 이유입니다. 자동 재시도는 하지
+   * 하나가 실패해도 나머지 결과는 그대로 둡니다(§12.3) — 그 일은
+   * `settleAnalyses` 가 저장소마다 따로 받아서 합니다. 자동 재시도는 하지
    * 않습니다(결정 로그 8: 비용을 예측하기 어려움).
+   *
+   * `setAnalyzing(false)` 는 `finally` 에 둡니다. 성공 경로에만 두면 그 사이
+   * 무엇이 던지든 화면이 `AnalysisTerminal` 에 갇히는데, 터미널에는 누를
+   * 버튼이 없어 새로고침 말고는 길이 없습니다(#220). 빠져나오면 폼과
+   * `경험 입력` 이 돌아오므로 결정 로그 11 의 "직접 입력으로 진행" 이 남습니다.
    */
   const runAnalysis = async () => {
     const urls = repositories
@@ -177,38 +181,35 @@ export function RepositoryForm({
       return next;
     });
 
-    const results = await Promise.all(
-      toAnalyze.map(async (url) => {
-        const outcome = await analyzeRepository(url, role);
-        return [
-          url,
-          outcome.ok
-            ? ({ kind: "done", analysis: outcome.analysis } as const)
-            : ({ kind: "error", message: outcome.message } as const),
-        ] as const;
-      }),
-    );
+    try {
+      const results = await settleAnalyses(toAnalyze, (url) =>
+        analyzeRepository(url, role),
+      );
 
-    const nextStatuses: Record<string, FieldStatus> = { ...statuses };
-    const fresh: Record<string, RepositoryAnalysis> = {};
-    for (const [url, status] of results) {
-      nextStatuses[url] = status;
-      if (status.kind === "done") fresh[url] = status.analysis;
+      const nextStatuses: Record<string, FieldStatus> = {
+        ...statuses,
+        ...results,
+      };
+      const fresh: Record<string, RepositoryAnalysis> = {};
+      for (const [url, status] of Object.entries(results)) {
+        if (status.kind === "done") fresh[url] = status.analysis;
+      }
+      setStatuses(nextStatuses);
+
+      /* 담는 것은 `toAnalyze` 가 아니라 `urls` 입니다. 이번 결과만 담으면 안
+         부른 저장소가 세션 목록에서 빠져, 새로고침하면 입력칸에서 사라집니다 —
+         `#199` 와 같은 자리입니다. 건너뛴 주소는 세션에 있던 것을 그대로 들고
+         가면 되고, 그 일은 `goNext` 와 같은 함수가 합니다. */
+      const { keywords, analyses } = carryRepositoryAnalyses(
+        urls,
+        fresh,
+        carried,
+      );
+      saveMatchRepositories(role, urls, keywords, analyses);
+      setAnalyzed(true);
+    } finally {
+      setAnalyzing(false);
     }
-    setStatuses(nextStatuses);
-
-    /* 담는 것은 `toAnalyze` 가 아니라 `urls` 입니다. 이번 결과만 담으면 안 부른
-       저장소가 세션 목록에서 빠져, 새로고침하면 입력칸에서 사라집니다 —
-       `#199` 와 같은 자리입니다. 건너뛴 주소는 세션에 있던 것을 그대로 들고
-       가면 되고, 그 일은 `goNext` 와 같은 함수가 합니다. */
-    const { keywords, analyses } = carryRepositoryAnalyses(
-      urls,
-      fresh,
-      carried,
-    );
-    saveMatchRepositories(role, urls, keywords, analyses);
-    setAnalyzed(true);
-    setAnalyzing(false);
   };
 
   return (

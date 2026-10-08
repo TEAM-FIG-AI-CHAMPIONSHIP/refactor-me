@@ -206,3 +206,56 @@ export async function analyzeRepository(
     },
   };
 }
+
+/** 저장소 하나의 분석이 끝난 모양 — 화면 칸 하나가 그대로 그립니다. */
+export type SettledAnalysis =
+  | { kind: "done"; analysis: RepositoryAnalysis }
+  | { kind: "error"; message: string };
+
+/**
+ * 분석이 **던졌을 때** 칸에 적을 문구.
+ *
+ * 서버가 준 이유가 아니라서 `FAILURE_MESSAGES` 에 두지 않습니다 — 거기는
+ * 라우트의 실패 이유와 1:1 입니다(#172). 무엇이 던졌는지 모르니 "잠시 뒤" 를
+ * 약속하지 않고, 결정 로그 11 대로 직접 고르는 길을 같이 적습니다.
+ */
+export const UNEXPECTED_FAILURE_MESSAGE =
+  "분석하다 예상하지 못한 문제가 생겼어요. 다시 시도하거나 경험을 직접 골라 주세요.";
+
+/**
+ * 저장소 여럿을 나란히 분석해, **저장소마다 끝난 모양 하나씩** 돌려줍니다.
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 던지지 않습니다. `analyzeRepository` 도 던지지 않기로 했지만 그것은 그
+ * 함수 하나의 약속이고, #217 이 그 약속의 뒷문을 두 번 막았습니다. 다음
+ * 뒷문이 열려도 `Promise.all` 이 성공한 나머지 결과까지 버리지 않게, 저장소
+ * 하나씩 따로 받아 그 자리에서 실패로 바꿉니다(§12.3 · #220).
+ *
+ * `analyze` 를 받는 것은 이 바닥을 `fetch` 없이 재기 위해서입니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+export async function settleAnalyses(
+  urls: string[],
+  analyze: (url: string) => Promise<AnalysisOutcome>,
+): Promise<Record<string, SettledAnalysis>> {
+  const entries = await Promise.all(
+    urls.map(async (url): Promise<[string, SettledAnalysis]> => {
+      try {
+        const outcome = await analyze(url);
+        return [
+          url,
+          outcome.ok
+            ? { kind: "done", analysis: outcome.analysis }
+            : { kind: "error", message: outcome.message },
+        ];
+      } catch (error) {
+        /* 여기 오는 것은 **우리가 모르는 문제**입니다. 이 흐름에는 실패를
+           기록하는 곳이 따로 없어서, 남기지 않으면 문구가 떠도 원인을 알 길이
+           없습니다. 화면은 그대로 두고 개발자 도구에만 남깁니다(#226 리뷰). */
+        console.error("[repository-analysis] 분석이 던졌습니다", url, error);
+        return [url, { kind: "error", message: UNEXPECTED_FAILURE_MESSAGE }];
+      }
+    }),
+  );
+  return Object.fromEntries(entries);
+}
