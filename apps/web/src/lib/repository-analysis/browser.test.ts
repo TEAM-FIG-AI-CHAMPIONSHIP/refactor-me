@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   analyzeRepository,
   settleAnalyses,
@@ -337,6 +337,16 @@ describe("settleAnalyses", () => {
   const B = "https://github.com/b/b";
   const C = "https://github.com/c/c";
 
+  /* 던진 것은 콘솔에 남깁니다. 테스트 출력을 덮지 않게 받아 두고, 남겼는지는
+     아래에서 따로 봅니다. */
+  beforeEach(() => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   const analysisOf = (url: string): RepositoryAnalysis => ({
     url,
     commitSha: "sha",
@@ -418,6 +428,34 @@ describe("settleAnalyses", () => {
        두드리게 됩니다(#213 · #217 과 같은 자리). */
     expect(UNEXPECTED_FAILURE_MESSAGE).not.toContain("잠시 뒤");
     expect(UNEXPECTED_FAILURE_MESSAGE).toContain("직접 골라");
+  });
+
+  it("던진 것을 버리지 않고 어느 저장소였는지와 함께 남긴다", async () => {
+    /* 화면 문구는 "예상하지 못한 문제" 까지만 말합니다. 원인을 찾을 단서는
+       여기 하나뿐이라, 무엇이 던졌는지가 그대로 남아야 합니다(#226 리뷰). */
+    const thrown = new TypeError("다음 뒷문");
+
+    await settleAnalyses([A, B], async (url) => {
+      if (url === A) throw thrown;
+      return { ok: true, analysis: analysisOf(url) };
+    });
+
+    expect(console.error).toHaveBeenCalledTimes(1);
+    expect(console.error).toHaveBeenCalledWith(
+      expect.any(String),
+      A,
+      thrown,
+    );
+  });
+
+  it("서버가 준 실패는 던진 것이 아니라 남기지 않는다", async () => {
+    await settleAnalyses([A], async () => ({
+      ok: false,
+      reason: "llm_unavailable",
+      message: "서버 문구",
+    }));
+
+    expect(console.error).not.toHaveBeenCalled();
   });
 
   it("부를 것이 없으면 빈 결과를 돌려준다", async () => {

@@ -248,7 +248,11 @@ export async function settleAnalyses(
             ? { kind: "done", analysis: outcome.analysis }
             : { kind: "error", message: outcome.message },
         ];
-      } catch {
+      } catch (error) {
+        /* 여기 오는 것은 **우리가 모르는 문제**입니다. 이 흐름에는 실패를
+           기록하는 곳이 따로 없어서, 남기지 않으면 문구가 떠도 원인을 알 길이
+           없습니다. 화면은 그대로 두고 개발자 도구에만 남깁니다(#226 리뷰). */
+        console.error("[repository-analysis] 분석이 던졌습니다", url, error);
         return [url, { kind: "error", message: UNEXPECTED_FAILURE_MESSAGE }];
       }
     }),
