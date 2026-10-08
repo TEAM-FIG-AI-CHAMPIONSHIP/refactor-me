@@ -386,14 +386,40 @@ POST /api/repository-analysis
 
 실패 이유:
 
-- `invalid_url`
-- `not_found_or_private`
-- `github_rate_limited`
-- `analysis_timeout`
-- `analysis_budget_exceeded`
-- `llm_unavailable`
-- `invalid_llm_response`
-- `no_usable_evidence`
+정본은 `apps/web/src/lib/repository-analysis/types.ts` 의
+`RepositoryAnalysisFailure` 이고, 이유마다 왜 갈라 놨는지는 그 주석에 있다.
+아래 표는 `failure-reasons-doc.test.ts` 가 정본과 대조한다 — 이유를 더하거나
+빼면 이 표도 고쳐야 테스트가 통과한다(#229).
+
+이유와 화면 문구는 1:1 이다(#172). 이유를 재사용하면 원인이 다른데 같은
+안내가 나간다. 기다려도 풀리지 않는 상태에는 "잠시 뒤" 를 쓰지 않고, 경험을
+직접 고르는 길을 같이 적는다(결정 로그 11).
+
+라우트가 응답 본문에 싣는 이유:
+
+| 이유 | 언제 | 화면이 권하는 것 |
+| --- | --- | --- |
+| `invalid_url` | 주소가 GitHub 저장소 형식이 아니다 | 주소 확인 |
+| `not_found_or_private` | 저장소가 없거나 비공개다 | 건너뛰기 |
+| `github_rate_limited` | GitHub 호출 한도에 걸렸다 | 잠시 뒤 다시 |
+| `analysis_rate_limited` | **우리가** 건 호출 한도에 걸렸다(#213) | 직접 고르기 |
+| `analysis_timeout` | GitHub 수집이나 모델 호출이 제 시계를 넘겼다. 일시적이다 | 다시 시도 |
+| `analysis_budget_exceeded` | 저장소가 커서 입력 예산을 넘는다 | 다른 저장소 · 직접 고르기 |
+| `analysis_credit_exhausted` | 모델 계정의 선불 잔액이 없다(#213) | 직접 고르기 |
+| `llm_unavailable` | 모델을 부를 수 없다 | 잠시 뒤 다시 |
+| `invalid_llm_response` | 모델의 답을 읽지 못했다 | 다시 시도 |
+| `no_usable_evidence` | 저장소에서 볼 만한 코드를 찾지 못했다 | 직접 고르기 |
+
+브라우저가 상태 코드로 고르는 이유 — 응답 본문이 우리 JSON 이 아닐 때,
+즉 함수가 답하기 전에 플랫폼이 끼어든 응답이다. 라우트는 보내지 않는다:
+
+| 이유 | 언제 | 화면이 권하는 것 |
+| --- | --- | --- |
+| `analysis_cut_short` | 504 · 408 — 플랫폼이 `maxDuration` 에서 함수를 잘랐다. 같은 저장소면 또 잘린다(#219) | 다른 저장소 · 직접 고르기 |
+| `analysis_interrupted` | 500 · 502 — 함수가 답하기 전에 죽었다(#219) | 한 번 더, 또 끊기면 직접 고르기 |
+
+본문을 못 읽었는데 상태 코드도 아무것도 말하지 않거나, 요청 자체가 네트워크에서
+끊기면 `llm_unavailable` 로 둔다.
 
 저장소별 요청을 최대 3개까지 브라우저에서 병렬 실행한다. 서버도 저장소 수,
 파일 수와 입력 크기 제한을 다시 검증한다.
