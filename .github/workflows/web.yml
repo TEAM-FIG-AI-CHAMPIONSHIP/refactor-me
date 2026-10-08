@@ -48,6 +48,10 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      # `LayoutProps` 같은 타입은 Next 가 .next/types 에 만들어 둡니다. 그
+      # 폴더는 Git 제외라, 새로 받은 러너에서는 빌드 없이 여기서 만듭니다.
+      - name: Generate route types
+        run: npx next typegen
       - name: Type check
         run: npx tsc --noEmit
       - name: Test
