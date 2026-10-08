@@ -1,0 +1,35 @@
+{
+  "company": "당근마켓 / 당근",
+  "company_id": "daangn",
+  "collected_at": "2026-09-11",
+  "areas": [
+    {
+      "area_id": "daangn-01",
+      "postings": []
+    },
+    {
+      "area_id": "daangn-02",
+      "postings": [
+        {
+          "opening_id": "5046759003",
+          "title": "Software Engineer, Backend - 서비스 코어 (Identity Service)",
+          "open_date": null
+        },
+        {
+          "opening_id": "6589282003",
+          "title": "Brand Designer (계약직) - 브랜딩 (서비스 브랜딩 & UI)",
+          "open_date": null
+        },
+        {
+          "opening_id": "7644271003",
+          "title": "Software Engineer, Backend - 인프라 (공통 서비스 개발, 콘텐츠 서빙)",
+          "open_date": null
+        }
+      ]
+    },
+    {
+      "area_id": "daangn-03",
+      "postings": []
+    }
+  ]
+}

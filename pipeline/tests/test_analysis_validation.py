@@ -499,3 +499,54 @@ def test_domain_duplicate_evidence_rejected() -> None:
 def test_distinct_evidence_ids_pass() -> None:
     """중복이 없으면 지나간다 — 규칙이 정상 데이터를 막지 않는지 고정한다."""
     validate_analysis(_valid_analysis(), _experience_catalog())
+
+
+# ── 칩 숫자 ↔ 공고 근거 수 ────────────────────────────────────────────────────
+
+
+def _job_evidence(suffix: str = "a1") -> dict:
+    return {
+        "id": f"ev-job-{suffix}",
+        "title": f"공고 {suffix}",
+        "publishedAt": "",
+        "source": "job",
+        "url": "https://careers.example/jobs",
+        "collectedAt": "2026-09-11",
+    }
+
+
+def _with_job_evidence(count: int, *, counts_job: int | None) -> dict:
+    analysis = _valid_analysis()
+    jobs = [_job_evidence(f"a{i}") for i in range(count)]
+    analysis["evidence"].extend(jobs)
+    domain = analysis["domains"][0]
+    domain["evidenceIds"] = domain["evidenceIds"] + [j["id"] for j in jobs]
+    if counts_job is not None:
+        domain["counts"]["job"] = counts_job
+    return analysis
+
+
+def test_chip_job_count_must_match_listed_job_evidence() -> None:
+    """칩이 143건인데 목록이 14건이면 둘 중 하나가 틀린 것이다 (#233 리뷰)."""
+    analysis = _with_job_evidence(2, counts_job=143)
+
+    with pytest.raises(AnalysisValidationError, match="but it lists 2 job evidence"):
+        validate_analysis(analysis, _experience_catalog())
+
+
+def test_chip_job_count_matching_evidence_passes() -> None:
+    validate_analysis(_with_job_evidence(2, counts_job=2), _experience_catalog())
+
+
+def test_missing_chip_job_count_with_job_evidence_rejected() -> None:
+    """근거는 달아 놓고 숫자를 안 적으면 칩이 공고를 숨긴다."""
+    with pytest.raises(AnalysisValidationError, match="counts.job is None"):
+        validate_analysis(_with_job_evidence(1, counts_job=None), _experience_catalog())
+
+
+def test_chip_job_count_without_job_evidence_is_not_checked() -> None:
+    """공고 표가 아직 없는 회사. 숫자만 있고 근거가 없는 것이 정상이다."""
+    analysis = _valid_analysis()
+    analysis["domains"][0]["counts"]["job"] = 7
+
+    validate_analysis(analysis, _experience_catalog())

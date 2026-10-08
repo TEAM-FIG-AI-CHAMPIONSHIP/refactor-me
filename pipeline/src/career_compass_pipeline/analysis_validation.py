@@ -24,6 +24,8 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
+from career_compass_pipeline.posting_evidence import EVIDENCE_ID_PREFIX as _JOB_EVIDENCE_PREFIX
+
 JsonObject = Mapping[str, Any]
 
 # 기능명세: 직접 풀어 볼 문제 2~6개, 따라 해 볼 사례 3~6개.
@@ -201,7 +203,41 @@ def _validate_domains(
             if evidence_id not in evidence_by_id:
                 errors.append(f"domain {domain_id} references unknown evidence: {evidence_id}")
 
+        _check_job_count_matches_evidence(domain_id, counts, evidence_ids, errors)
+
     return domains_by_id
+
+
+def _check_job_count_matches_evidence(
+    domain_id: str, counts: JsonObject, evidence_ids: list[str], errors: list[str]
+) -> None:
+    """칩에 적히는 ``공고 N건`` 과 그 아래 펼쳐지는 제목 수가 같은지 봅니다.
+
+    둘은 한동안 출처가 달랐습니다 — ``counts.job`` 은 매칭 결과에서, 제목은
+    공고 표에서 왔고, 표 쪽은 회사명 접두사로만 걸린 공고를 걸러 낸 뒤였습니다.
+    그래서 메가존클라우드 한 영역이 **칩 143건 · 목록 14건**이었습니다. 숫자만
+    있을 때는 아무도 몰랐고, 제목을 바로 아래 펼치고 나서야 사람이 화면에서
+    찾았습니다(#233 리뷰).
+
+    지금은 ``apply_posting_evidence`` 가 둘을 같은 표에서 셉니다. 다시 갈라지면
+    여기서 걸립니다.
+
+    **공고 근거가 하나도 없는 영역은 보지 않습니다.** 공고 표가 아직 없는
+    회사는 ``counts.job`` 만 있고 근거가 없는 것이 정상이라, 그것까지 틀렸다고
+    하면 이 검증이 "아직 안 한 일" 을 오류로 셉니다.
+    """
+    job_evidence = [
+        evidence_id
+        for evidence_id in evidence_ids
+        if evidence_id.startswith(_JOB_EVIDENCE_PREFIX)
+    ]
+    if not job_evidence:
+        return
+    if counts.get("job") != len(job_evidence):
+        errors.append(
+            f"domain {domain_id}.counts.job is {counts.get('job')!r} "
+            f"but it lists {len(job_evidence)} job evidence"
+        )
 
 
 def _check_unique_evidence_ids(ids: list[str], label: str, errors: list[str]) -> None:

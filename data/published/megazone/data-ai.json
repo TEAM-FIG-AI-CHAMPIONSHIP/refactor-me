@@ -18,12 +18,26 @@
       "label": "LLM 캐싱·비용 검증과 파이프라인 최적화",
       "counts": {
         "blog": 3,
-        "job": 143
+        "job": 14
       },
       "evidenceIds": [
         "ev-e3116cf2381f7d40",
         "ev-161ac6d3d2ea1a96",
-        "ev-2523ec7a5a36da2e"
+        "ev-2523ec7a5a36da2e",
+        "ev-job-12953b85496cd806",
+        "ev-job-158426d8ca0856d3",
+        "ev-job-29618c41a38f6fd5",
+        "ev-job-4662392402d199e7",
+        "ev-job-5f09ce4be896582e",
+        "ev-job-675b0c1a5bd961d7",
+        "ev-job-6f3ca0deadca9839",
+        "ev-job-742104a0461baca2",
+        "ev-job-8d52f0784a108a9a",
+        "ev-job-8f827573a6d41314",
+        "ev-job-9a157bdef9a29984",
+        "ev-job-cb4f20aa93d62fd2",
+        "ev-job-ddb3c3b6aaa214f9",
+        "ev-job-e2e796c0f048b76b"
       ]
     }
   ],
@@ -186,6 +200,118 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.megazone.io/2026/08/28/llm-%eb%b9%84%ec%9a%a9%ec%9d%84-71-%ec%a4%84%ec%9d%b8-3%ec%a3%bc%ea%b0%84%ec%9d%98-%ea%b8%b0%eb%a1%9d/"
+    },
+    {
+      "id": "ev-job-12953b85496cd806",
+      "title": "[메가존클라우드] 클라우드 운영 엔지니어(AWS,전담)",
+      "publishedAt": "2026-05-06",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-158426d8ca0856d3",
+      "title": "[메가존] [Physical AI 사업단] 인프라·보안 운영(DevOps/SRE·Security Engineer) 경력 채용",
+      "publishedAt": "2026-09-04",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-29618c41a38f6fd5",
+      "title": "[메가존클라우드] 클라우드 운영 엔지니어(AWS, 고객사 상주 운영)",
+      "publishedAt": "2026-08-24",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-4662392402d199e7",
+      "title": "[메가존] [Physical AI 사업단] AI 모델 개발(ML Engineer) 경력 채용",
+      "publishedAt": "2026-09-04",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-5f09ce4be896582e",
+      "title": "[메가존] [MZD] [제조AX] DevOps / 인프라 엔지니어 채용",
+      "publishedAt": "2026-09-09",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-675b0c1a5bd961d7",
+      "title": "[메가존클라우드] AWS 클라우드 운영 엔지니어",
+      "publishedAt": "2026-05-06",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-6f3ca0deadca9839",
+      "title": "[메가존클라우드]클라우드/AI 기술 교육 전문가 (Business Enablement&Training) (신입)",
+      "publishedAt": "2026-03-16",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-742104a0461baca2",
+      "title": "[메가존] [Physical AI 사업단] [계약직] 품질 검증 지원(Quality Verification Associate) 청년 채용",
+      "publishedAt": "2026-09-04",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-8d52f0784a108a9a",
+      "title": "[메가존클라우드] 클라우드 보안 엔지니어",
+      "publishedAt": "2026-05-06",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-8f827573a6d41314",
+      "title": "[메가존클라우드] 클라우드 보안 아키텍트(Security SA)",
+      "publishedAt": "2026-02-11",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-9a157bdef9a29984",
+      "title": "[메가존클라우드] 클라우드 Devops 운영 엔지니어",
+      "publishedAt": "2026-05-06",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-cb4f20aa93d62fd2",
+      "title": "[메가존] [MZD] 프로젝트 투입 QA/검증 경력 채용",
+      "publishedAt": "2026-09-07",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-ddb3c3b6aaa214f9",
+      "title": "[메가존클라우드] 클라우드 거버넌스 컨설턴트",
+      "publishedAt": "2026-02-12",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
+    },
+    {
+      "id": "ev-job-e2e796c0f048b76b",
+      "title": "[메가존클라우드] 클라우드 인프라 및 비용 관리 컨설턴트 (FinOps 전문가) 채용",
+      "publishedAt": "2026-05-06",
+      "source": "job",
+      "url": "https://career.megazone.com/job_posting",
+      "collectedAt": "2026-09-13"
     }
   ]
 }
