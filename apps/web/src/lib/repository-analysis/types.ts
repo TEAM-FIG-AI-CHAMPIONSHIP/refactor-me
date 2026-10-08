@@ -66,7 +66,30 @@ export type RepositoryAnalysisFailure =
    * 둘이 구분이 안 됩니다 — 심사 중에 호출이 튀었을 때 원인을 못 가립니다.
    */
   | "analysis_rate_limited"
+  /**
+   * GitHub 수집이나 모델 호출이 **제 시계**를 넘겼습니다. 다시 누르면 풀리는
+   * 쪽이라 화면이 재시도를 권합니다.
+   */
   | "analysis_timeout"
+  /**
+   * 플랫폼이 `maxDuration` 에서 함수를 잘랐습니다(504·408). `analysis_timeout`
+   * 에서 갈라 나왔습니다(#219).
+   *
+   * 저 쪽은 다시 누르면 풀리지만 이 쪽은 **같은 저장소면 같은 자리에서 또
+   * 잘립니다.** 한 문구로 두면 재시도가 한도 자리와 GitHub 호출을 태웁니다.
+   *
+   * 우리 라우트는 이 값을 보내지 않습니다 — 잘린 함수는 답을 못 합니다.
+   * 본문이 우리 것이 아닐 때 `browser.ts` 가 상태 코드로 고릅니다.
+   */
+  | "analysis_cut_short"
+  /**
+   * 함수가 답하기 전에 죽었습니다(플랫폼 502, #219).
+   *
+   * 앞단에서는 일시적인지 그 저장소 탓인지 모릅니다. 그래서 한 번은 다시
+   * 권하되, 또 멈추면 직접 고르는 길을 같이 줍니다. `analysis_cut_short` 와
+   * 같이 라우트는 보내지 않습니다.
+   */
+  | "analysis_interrupted"
   | "analysis_budget_exceeded"
   /**
    * 계정 잔액이 없습니다. `llm_unavailable` 에서 갈라 나왔습니다(#172).

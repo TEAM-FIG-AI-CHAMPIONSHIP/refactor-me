@@ -51,6 +51,14 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
   analysis_rate_limited:
     "짧은 시간에 너무 여러 번 분석했어요. 경험을 직접 골라 주세요.",
   analysis_timeout: "분석이 오래 걸려 멈췄어요. 다시 시도해 주세요.",
+  /* 같은 저장소면 다시 눌러도 같은 자리에서 또 잘립니다. 재시도를 권하지
+     않고 갈 길을 적습니다(#219). */
+  analysis_cut_short:
+    "이 저장소는 분석이 너무 오래 걸려 끝까지 못 봤어요. 다른 저장소로 해 보거나 경험을 직접 골라 주세요.",
+  /* 일시적인지 모르니 한 번은 권하되, 계속 두드리게 두지 않습니다. 기다린다고
+     풀린다는 근거가 없어 "잠시 뒤" 도 쓰지 않습니다. */
+  analysis_interrupted:
+    "분석하다 서버가 멈췄어요. 한 번 더 해 보고, 또 멈추면 경험을 직접 골라 주세요.",
   analysis_budget_exceeded:
     "저장소가 너무 커서 한 번에 못 봤어요. 다른 저장소로 해 보거나 경험을 직접 골라 주세요.",
   /* 기다려도 풀리지 않는 상태라 "잠시 뒤" 를 적지 않습니다 — 적으면 사용자가
@@ -82,24 +90,31 @@ function failed(
  * 파싱이 실패했다는 것은 **이 응답을 만든 것이 우리가 아니라는 뜻**입니다 —
  * 함수가 답하기 전에 플랫폼이 끼어들어 제 에러 페이지를 보냈습니다.
  *
- * 504·408 은 시간이 모자란 것입니다. `maxDuration` 에 걸려 함수가 잘리면
- * 플랫폼이 504 를 줍니다. 이때 `analysis_timeout`("분석이 오래 걸려
- * 멈췄어요") 이 아니라 `llm_unavailable`("잠시 뒤 다시 시도해 주세요") 이
- * 나가던 것이 #215 입니다. 느린 저장소는 다시 눌러도 같은 자리에서 또
- * 끊기는데, 문구가 기다리면 풀릴 것처럼 말해 재시도를 부르고 그 한 번이
- * 한도 한 자리와 GitHub 호출 최대 12회를 태웁니다.
+ * **504·408 → `analysis_cut_short`.** `maxDuration` 에 걸려 함수가 잘리면
+ * 플랫폼이 504 를 줍니다. 처음에는 이것이 `llm_unavailable`("잠시 뒤 다시
+ * 시도해 주세요") 로 나갔고(#215), 그다음에는 `analysis_timeout`("다시 시도해
+ * 주세요") 으로 나갔습니다. 둘 다 재시도를 부르는데, 느린 저장소는 다시
+ * 눌러도 같은 자리에서 또 잘리고 그 한 번이 한도 한 자리와 GitHub 호출 최대
+ * 12회를 태웁니다(#219).
  *
- * `client.ts` 가 모델 쪽에서 같은 두 코드를 `analysis_timeout` 으로 읽고
- * 있어서, 앞단도 같게 읽습니다.
+ * `client.ts` 도 모델 쪽 408·504 를 읽지만 그쪽은 `analysis_timeout` 입니다.
+ * 코드는 같아도 **보낸 쪽이 다릅니다** — 거기는 Anthropic 앞단이 말한
+ * 것이라 다시 하면 풀리는 쪽이고, 여기는 우리 함수가 잘린 것입니다.
  *
- * **502 는 여기 넣지 않습니다.** 플랫폼에서 502 는 "함수가 죽었다" 이지
- * "오래 걸렸다" 가 아닙니다. 시간 탓으로 돌리면 문구가 틀린 원인을 말하고,
- * 사용자는 기다렸다 다시 눌러 봐야 같은 자리에서 또 죽는 것을 봅니다.
+ * **502 → `analysis_interrupted`.** 플랫폼에서 502 는 "함수가 죽었다" 이지
+ * "오래 걸렸다" 가 아니라서 시간 탓으로 돌리지 않습니다. 그렇다고
+ * `llm_unavailable` 에 두면 "잠시 뒤" 가 나가는데, 그 저장소에서 나는 예외라면
+ * 다시 눌러도 또 죽습니다 — 504 에서 고친 것이 한 칸 옆에서 되풀이됩니다.
+ * 일시적일 수도 있어 한 번은 권하고, 그다음 길을 같이 적습니다.
+ *
+ * 우리 라우트의 기본 실패 코드도 502 입니다(`route.ts` `statusFor()`). 우리가
+ * 보낸 `llm_unavailable` 의 본문을 못 읽으면 여기로 오는데, "한 번 더, 안
+ * 되면 직접" 은 그 경우에도 틀린 말이 아닙니다.
  */
 function failureReasonFromStatus(status: number): RepositoryAnalysisFailure {
-  return status === 504 || status === 408
-    ? "analysis_timeout"
-    : "llm_unavailable";
+  if (status === 504 || status === 408) return "analysis_cut_short";
+  if (status === 502) return "analysis_interrupted";
+  return "llm_unavailable";
 }
 
 /**

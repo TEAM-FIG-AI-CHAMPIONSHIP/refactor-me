@@ -55,7 +55,7 @@ export const dynamic = "force-dynamic";
  *
  * 그래서 최악 합계(123초)는 여기서 잘립니다. 잘렸을 때 **화면 문구는**
  * `browser.ts` 의 `failureReasonFromStatus()` 이 플랫폼 504 를 읽어
- * `analysis_timeout` 으로 맞춥니다(#215) — 다만 그것은 문구를 바로잡은
+ * `analysis_cut_short` 로 맞춥니다(#215 · #219) — 다만 그것은 문구를 바로잡은
  * 것이지 **잘리는 것을 막은 것이 아닙니다.** 제대로 고치려면 앞단 시계부터
  * 줄여야 합니다.
  *
@@ -109,6 +109,13 @@ function statusFor(reason: RepositoryAnalysisFailure): number {
       return 503;
     case "analysis_timeout":
       return 504;
+    /* 아래 둘은 라우트가 보내지 않습니다(`types.ts`). 그래도 적어 두는 것은,
+       `browser.ts` 가 상태 코드에서 이유를 되짚는 짝과 어긋나지 않게 하기
+       위해서입니다 — default 의 502 로 떨어지면 잘린 것이 죽은 것으로 읽힙니다. */
+    case "analysis_cut_short":
+      return 504;
+    case "analysis_interrupted":
+      return 502;
     case "analysis_budget_exceeded":
       return 413;
     case "no_usable_evidence":
