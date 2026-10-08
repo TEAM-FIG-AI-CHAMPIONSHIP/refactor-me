@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { CompanyIndex } from "@/types/data";
 
@@ -137,10 +138,11 @@ const HUMAN_VERIFIED: Record<string, { url: string; was: string }> = {
  * 못 세는지 말하고 죽습니다.
  */
 function crawlerSource(): string {
-  const root = new URL(
-    "pipeline/experiments/job_postings_crawler",
-    REPO_ROOT,
-  ).pathname;
+  /* `.pathname` 을 쓰지 않습니다. Windows 에서는 `/C:/Users/...` 가 되어
+     있는 폴더를 없다고 보고 위 안내를 내며 죽었습니다(#231). */
+  const root = fileURLToPath(
+    new URL("pipeline/experiments/job_postings_crawler", REPO_ROOT),
+  );
 
   if (!existsSync(root)) {
     throw new Error(
