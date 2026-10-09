@@ -24,7 +24,7 @@ concurrency:
   group: vercel-deploy-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# GITHUB_TOKEN 으로 쓰는 일이 없습니다. 커밋 author 를 바꾸는 것은 러너 안에서만
+# 쓰기 권한이 필요한 단계는 없습니다. 커밋 author 를 바꾸는 것은 러너 안에서만
 # 하고 push 하지 않으며, Vercel 쪽은 VERCEL_TOKEN 시크릿을 씁니다(#234).
 permissions:
   contents: read
@@ -33,7 +33,11 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # checkout 뒤로 원격 git 작업이 없어서 토큰을 러너에 남기지 않습니다.
+      # 이 잡은 vercel CLI 와 빌드에서 남의 코드를 돌립니다(#235 리뷰).
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # Vercel Hobby 플랜은 조직(org) 소유 private 레포에서 팀 소유자 본인이 아닌
       # 사람의 커밋은 자동 배포를 막는다. CI 러너의 로컬 커밋 author만 소유자 계정으로
