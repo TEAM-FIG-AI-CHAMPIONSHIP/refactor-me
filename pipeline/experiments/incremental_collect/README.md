@@ -23,7 +23,9 @@
 | `unreachable` | 그 밖 |
 
 RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scripts/collect.py`)의 것을 그대로 쓴다.
-의존성은 `tech_blog_company_role_census/requirements.txt` 와 같다. 2단계의 브라우저 재시도에는 `playwright` 가 더 필요하다(`pip install playwright && python -m playwright install chromium`).
+의존성은 `tech_blog_company_role_census/requirements.txt` 와 같다. 2단계의 브라우저 재시도에는 `playwright` 가 더 필요하다(`pip install playwright && python -m playwright install chromium`). 새 가상환경에서 `trafilatura` import 가 `lxml_html_clean` 때문에 실패하면 `pip install lxml_html_clean` 을 더 한다.
+
+브라우저가 설치되지 않았거나 띄우지 못하면 안내만 하고 재시도 없이 수집을 계속한다.
 
 결과: `data/research/incremental_collect/access_probe.md`
 
@@ -41,7 +43,9 @@ RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scri
 ⑥ data/work 에 레코드, data/research 에 요약
 ```
 
-- **이미 본 글**: `data/research/tech_blog_engineering_focus_29/group*_areas.json` 의 영역 근거 1,044건. `article_id`(URL sha256 앞 16자)로 대조한다.
+- **이미 본 글**: `data/research/tech_blog_engineering_focus_29/group*_areas.json` 의 영역 근거 1,044건. `article_id`(URL sha256 앞 16자)로 대조한다. 회사와 상관없이 1,044건 전체와 대조해서, config 에서 회사 표기만 바꿔도 기존 글이 새 글로 되살아나지 않는다.
+- **새 회사**: 이름이 기준선에 없고, 기준선 글 중 같은 (호스트, 첫 경로) 가 없을 때만 새 회사로 본다. 첫 경로까지 보는 건 medium.com/daangn 과 medium.com/miridih 처럼 호스트를 나눠 쓰는 블로그를 가르기 위해서다.
+- **블로그 주소가 리다이렉트되면** 최종 주소로 바꿔 수집한다(래블업 `/category/engineering` → `/engineering`). sitemap 글을 "이 블로그 아래인가" 로 거를 때 원래 주소를 쓰면 전부 걸러지기 때문이다. RSS 도 sitemap 도 못 찾으면 요약 비고에 "URL 확인" 을 남긴다.
 - **기준일**: 기존 회사는 `--since`(기본 2026-09-12, 첫 수집 #30 의 하루 전). 기준선에 글이 없는 회사(새로 추가한 회사)는 최근 12개월.
 - **날짜를 모르는 글**은 글 HTML 에서 게시일을 다시 읽는다(`repair_dates.resolve_real_date` — JSON-LD → og → time → `__NEXT_DATA__`). 거기도 없으면 버리지 않고 `needs_review`. sitemap `lastmod` 는 믿지 않는다(#58 · #62).
 - **본문**은 requests 로 먼저 받고, 비어 있거나 403 이면 브라우저(Playwright)로 한 번 더 받는다. 함수는 `fetch_article_content.py` 의 `fetch_via_playwright` 를 그대로 쓴다. playwright 가 없으면 재시도 없이 넘어간다(`--no-browser` 로 끌 수 있다).

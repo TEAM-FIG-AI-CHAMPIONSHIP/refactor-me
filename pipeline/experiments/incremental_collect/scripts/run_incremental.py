@@ -86,19 +86,49 @@ def save_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def load_baseline() -> dict[str, set[str]]:
-    """회사 이름 → 이미 본 article_id 집합."""
-    seen: dict[str, set[str]] = {}
+def site_key(url: str) -> tuple[str, str]:
+    """(호스트, 첫 경로). medium.com/daangn 과 medium.com/miridih 처럼 호스트를 나눠 쓰는 블로그를 가른다."""
+    parsed = urlparse(url)
+    first = next((part for part in parsed.path.split("/") if part), "")
+    return parsed.netloc.lower(), first.lower()
+
+
+def load_baseline() -> tuple[set[str], set[str], set[tuple[str, str]]]:
+    """이미 본 article_id 전체 · 기준선 회사 이름 · 기준선 글의 site_key.
+
+    "이미 본 글" 은 회사와 상관없이 1,044건 전체로 대조한다 — config 에서 회사 표기만
+    바꿔도 기존 글이 새 글로 되살아나지 않게(#243 리뷰).
+    """
+    ids: set[str] = set()
+    names: set[str] = set()
+    sites: set[tuple[str, str]] = set()
     for path in sorted(glob.glob(BASELINE_GLOB)):
         doc = load_json(Path(path))
         companies = doc if isinstance(doc, list) else doc.get("companies", [doc])
         for company in companies:
-            bucket = seen.setdefault(company["company"], set())
+            names.add(company["company"])
             for area in company.get("areas") or []:
                 for ev in area.get("evidence") or []:
                     if ev.get("article_id"):
-                        bucket.add(ev["article_id"])
-    return seen
+                        ids.add(ev["article_id"])
+                    if ev.get("url"):
+                        sites.add(site_key(ev["url"]))
+    return ids, names, sites
+
+
+def resolve_blog_url(session: requests.Session, url: str) -> str:
+    """블로그 주소가 리다이렉트되면 최종 주소를 쓴다 (래블업: /category/engineering → /engineering, 308).
+
+    sitemap 글을 "이 블로그 아래인가" 로 거를 때 원래 주소를 쓰면 전부 걸러진다.
+    """
+    try:
+        response = session.get(url, timeout=TIMEOUT, allow_redirects=True)
+    except requests.RequestException:
+        return url
+    finally:
+        time.sleep(DELAY)
+    final = response.url if response.ok else url
+    return final if urlparse(final).netloc == urlparse(url).netloc else url
 
 
 def discover_by_sitemap(session: requests.Session, source: dict, since: datetime) -> dict[str, dict]:
@@ -192,13 +222,23 @@ class LazyBrowser:
                 print("playwright 가 없어 브라우저 재시도를 건너뜁니다 (pip install playwright)", flush=True)
                 self.enabled = False
                 return None
-            self._playwright = sync_playwright().start()
-            self._browser = self._playwright.chromium.launch()
+            try:
+                self._playwright = sync_playwright().start()
+                self._browser = self._playwright.chromium.launch()
+            except Exception as exc:  # noqa: BLE001 — 브라우저 미설치 등. 재시도만 끄고 수집은 계속한다
+                print(f"브라우저를 띄우지 못해 재시도를 건너뜁니다 ({type(exc).__name__}) — "
+                      "python -m playwright install chromium", flush=True)
+                if self._playwright is not None:
+                    self._playwright.stop()
+                    self._playwright = None
+                self.enabled = False
+                return None
         return self._browser
 
     def close(self) -> None:
         if self._browser is not None:
             self._browser.close()
+        if self._playwright is not None:
             self._playwright.stop()
 
 
@@ -233,6 +273,10 @@ def collect_company(
 ) -> tuple[list[dict], dict]:
     name = source["name"]
     report: dict = {"company": name, "blog_url": source["url"], "since": since.date().isoformat()}
+    resolved = resolve_blog_url(session, source["url"])
+    if resolved != source["url"]:
+        report["blog_url_resolved"] = resolved
+        source = {**source, "url": resolved}
 
     # ② RSS
     found, rss = collect_rss(session, source, since)
@@ -338,8 +382,12 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
     lines = [
         f"# 증분 수집 실행 — {meta['run_id']}",
         "",
-        f"기준일 {meta['since']} · 실행 {meta['as_of']} · 회사 {len(reports)}곳"
+        f"기준일 {meta['since']}"
+        + (f" (새 회사 {sum(1 for r in reports if r.get('new_company'))}곳은 최근 {NEW_COMPANY_MONTHS}개월)"
+           if any(r.get("new_company") for r in reports) else "")
+        + f" · 실행 {meta['as_of']} · 회사 {len(reports)}곳"
         + (" · 본문 추출 생략" if meta["no_content"] else ""),
+        *(["", f"> {meta['note']}"] if meta.get("note") else []),
         "",
         f"**새 글 {total['new']}건 · 확인 필요 {total['needs_review']}건 · 이미 본 글 {total['seen']}건**"
         f" (기준일 이전으로 판명 {total['older']}건)",
@@ -356,8 +404,12 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
             note.append(f"오류: {r['error']}")
         if r.get("new_company"):
             note.append("새 회사 — 최근 12개월 전부")
-        if r.get("strategy") != "none" and not r.get("rss_reaches_since") and "sitemap" not in r.get("strategy", ""):
+        if r.get("strategy") == "none":
+            note.append("RSS · sitemap 모두 못 찾음 — URL 확인")
+        elif not r.get("rss_reaches_since") and "sitemap" not in r.get("strategy", ""):
             note.append("RSS 가 기준일까지 못 닿음")
+        if r.get("blog_url_resolved"):
+            note.append(f"주소 리다이렉트 → {r['blog_url_resolved']}")
         if e.get("by_browser"):
             note.append(f"브라우저로 {e['by_browser']}건 받음")
         if e.get("blocked"):
@@ -389,7 +441,7 @@ def main() -> None:
     sources = load_json(COMPANIES_FILE)
     if args.only:
         sources = [s for s in sources if s["name"] in args.only]
-    baseline = load_baseline()
+    seen_ids, baseline_names, baseline_sites = load_baseline()
     date_cache = load_json(DATE_CACHE) if DATE_CACHE.exists() else {}
 
     session = requests.Session()
@@ -397,8 +449,7 @@ def main() -> None:
     browser = LazyBrowser(enabled=not args.no_browser and not args.no_content)
     records, reports = [], []
     for source in sources:
-        seen_ids = baseline.get(source["name"], set())
-        new_company = not seen_ids
+        new_company = source["name"] not in baseline_names and site_key(source["url"]) not in baseline_sites
         company_since = as_of - relativedelta(months=NEW_COMPANY_MONTHS) if new_company else since
         try:
             found, report = collect_company(session, source, seen_ids, company_since, date_cache, browser, args)
