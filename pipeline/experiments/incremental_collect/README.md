@@ -40,7 +40,8 @@ RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scri
 ③ RSS 가 없거나 기준일까지 못 닿으면 sitemap   census collect_round2.py 의 함수
 ④ 이미 본 글 / 새 글 / 확인 필요로 나누기
 ⑤ 새 글만 본문 추출                      #146 charset 보정 · 실패하면 브라우저(Playwright)로 재시도
-⑥ data/work 에 레코드, data/research 에 요약
+⑥ B 의 검증을 레코드마다 붙이기          career_compass_pipeline.collected_article_validation
+⑦ data/work 에 레코드, data/research 에 요약
 ```
 
 - **이미 본 글**: `data/research/tech_blog_engineering_focus_29/group*_areas.json` 의 영역 근거 1,044건. `article_id`(URL sha256 앞 16자)로 대조한다. 회사와 상관없이 1,044건 전체와 대조해서, config 에서 회사 표기만 바꿔도 기존 글이 새 글로 되살아나지 않는다.
@@ -49,7 +50,8 @@ RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scri
 - **기준일**: 기존 회사는 `--since`(기본 2026-09-12, 첫 수집 #30 의 하루 전). 기준선에 글이 없는 회사(새로 추가한 회사)는 최근 12개월.
 - **날짜를 모르는 글**은 글 HTML 에서 게시일을 다시 읽는다(`repair_dates.resolve_real_date` — JSON-LD → og → time → `__NEXT_DATA__`). 거기도 없으면 버리지 않고 `needs_review`. sitemap `lastmod` 는 믿지 않는다(#58 · #62).
 - **본문**은 requests 로 먼저 받고, 비어 있거나 403 이면 브라우저(Playwright)로 한 번 더 받는다. 함수는 `fetch_article_content.py` 의 `fetch_via_playwright` 를 그대로 쓴다. playwright 가 없으면 재시도 없이 넘어간다(`--no-browser` 로 끌 수 있다).
-- **본문이 아닌 것**: 300자를 넘겨도 사이드바 위젯을 뽑은 경우가 있다(#245, 컴투스 "관련글"). 같은 회사 글 두 편의 본문 단어 집합이 60% 이상 겹치면 `not_article` 로 바꾼다. 위젯끼리는 0.80 이상, 서로 다른 글은 0.21 이하였다.
+- **본문이 아닌 것**: 300자를 넘겨도 사이드바 위젯을 뽑은 경우가 있다(#245, 컴투스 "관련글"). 같은 회사 글 두 편의 본문 단어 집합이 60% 이상 겹치면 `not_article` 로 바꾼다. 위젯끼리는 0.80 이상, 서로 다른 글은 0.21 이하였다. 판정은 `career_compass_pipeline.near_duplicates` 가 하고(B 도 같은 함수를 쓴다), **이전 실행에서 위젯으로 판정된 본문과도 대조**해 한 번만 나온 위젯도 잡는다.
+- **검증**: 레코드마다 B 의 `validate_collected_article` 결과를 `validation` 에 붙인다(`pass` · `fail` · `unknown` + `reasons`). 이 단계 레코드에는 요약(engineering_focus)이 없어 요약 ↔ 원문 대조는 들어가지 않는다 — 추출 상태 · 비한국어 · 요약체 · 12개월 · 404 만 본다.
 - HTML 에서 확인한 게시일은 `data/work/incremental_collect/date_cache.json` 에 남겨 다음 실행부터 다시 열지 않는다.
 
 출력
@@ -71,11 +73,12 @@ RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scri
 | `sitemap_lastmod` | sitemap 이 준 값 (참고용, 판정에 쓰지 않음) |
 | `discovered_by` | `["rss"]` · `["sitemap"]` |
 | `status` | `new` · `needs_review` |
-| `http_status` · `extraction` | 본문 요청 결과. `ok` · `short`(300자 미만) · `blocked`(403/429) · `failed` · `not_article`(위젯 등 본문이 아님) |
+| `http_status` · `extraction` | 본문 요청 결과. `ok` · `short`(300자 미만) · `blocked`(403/429) · `gone`(404/410, 죽은 링크) · `failed` · `not_article`(위젯 등 본문이 아님) |
 | `fetched_by` | `requests` · `playwright` |
 | `content` · `content_length` · `content_hash` · `fetched_at` | 본문 (`new` 이고 추출된 것만) |
+| `validation` | `{"status": "pass" \| "fail" \| "unknown", "reasons": [...]}` — 코드 목록은 `collected_article_validation.py` |
 
-B 의 검증(요약체 · 404 · 12개월)은 ⑤ 다음에 이 레코드를 받아 판정을 덧붙이는 자리에 들어간다.
+B 의 검증은 ⑥ 에서 이 레코드를 받아 `validation` 을 덧붙인다(#246).
 
 ### 알려진 한계
 
@@ -83,4 +86,5 @@ B 의 검증(요약체 · 404 · 12개월)은 ⑤ 다음에 이 레코드를 받
 - 업스테이지: 글 HTML 에 게시일 메타가 없어 `needs_review` 로 남는다.
 - 네이버(D2) · 카카오 · NHN Cloud 는 JS 로 그려져 `requests` 로는 본문이 비고, 당근 · 여기어때는 `requests` 에 403 을 준다. 다섯 곳 모두 브라우저로는 열린다(로컬, 20/20). 브라우저 재시도는 한 건에 15초 안팎이라 느리다.
 - 컴투스처럼 회사 피드에 비기술 글(게임 리뷰 · 행사)이 섞이는 곳이 있다. 걸러 내는 것은 분류 단계 몫이다.
-- `not_article` 은 짝이 있어야 잡힌다. 한 실행에서 한 번만 나온 위젯은 `ok` 로 남는다(2026-10-09 실행: 컴투스 2건).
+- `not_article` 은 같은 실행이나 이전 실행에 짝이 있어야 잡힌다. 처음 보는 종류의 위젯이 한 번만 나오면 `ok` 로 남는다 — 컴투스의 `/life/` · `/content/` 위젯 2건은 이전 실행의 `/tech/` 위젯과 내용이 달라 아직 남는다(2026-10-10 시험).
+- `requests` 의 timeout 은 "응답이 멈춘 시간" 이라 서버가 본문을 조금씩 흘려보내면 오래 붙잡힐 수 있다. 블로그 주소 확인은 본문을 받지 않게 했다(2026-10-10 GS리테일 585초).
