@@ -1,0 +1,341 @@
+"""회사 목록의 기술블로그에서 지난 수집 이후의 새 글만 모은다 (#240 A, #242).
+
+    python pipeline/experiments/incremental_collect/scripts/run_incremental.py
+
+흐름
+
+    ① config/companies.json 에서 회사 읽기 (회사 하나가 한 줄 — 새 회사도 한 줄 추가로 끝)
+    ② RSS 로 글 목록 받기                    census collect.py 의 collect_rss 재사용
+    ③ RSS 가 없거나 기준일까지 못 닿으면 sitemap   census collect_round2.py 의 함수 재사용
+    ④ 이미 본 글 / 새 글 / 확인 필요로 나누기
+    ⑤ 새 글만 본문 추출
+    ⑥ data/work 에 레코드, data/research 에 요약
+
+"이미 본 글" 은 Git 에 있는 영역 근거(group*_areas.json, 1,044건)다. article_id 가
+census 수집기와 같은 방식(URL sha256 앞 16자)이라 ID 로 바로 대조된다.
+기준선에 글이 하나도 없는 회사(새로 추가한 회사)는 최근 12개월 전부를 새 글로 본다.
+
+날짜를 모르는 글은 버리지 않고 "확인 필요" 로 남긴다(#78). sitemap 의 lastmod 는
+수집일로 찍히는 등 믿을 수 없어(#58, #62) 글 HTML 의 게시일로 다시 확인하고,
+HTML 에도 없으면 확인 필요로 둔다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import hashlib
+import json
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import requests
+import trafilatura
+from dateutil.relativedelta import relativedelta
+
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+EXPERIMENT = PROJECT_ROOT / "pipeline" / "experiments" / "incremental_collect"
+CENSUS_SCRIPTS = PROJECT_ROOT / "pipeline" / "experiments" / "tech_blog_company_role_census" / "scripts"
+COMPANIES_FILE = EXPERIMENT / "config" / "companies.json"
+BASELINE_GLOB = str(PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "group*_areas.json")
+WORK_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
+RESEARCH_DIR = PROJECT_ROOT / "data" / "research" / "incremental_collect" / "runs"
+# HTML 에서 확인한 게시일. sitemap lastmod 가 매번 바뀌는 곳(삼성반도체)도 다음 실행부터 다시 열지 않는다.
+DATE_CACHE = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "date_cache.json"
+
+# 수집 · 날짜 · sitemap 규칙은 census 수집기 것을 그대로 쓴다. 여기서 다시 만들면
+# 같은 블로그를 두 규칙으로 읽게 된다.
+sys.path.insert(0, str(CENSUS_SCRIPTS))
+from collect import HEADERS, article_id, collect_rss, parse_date  # noqa: E402
+from collect_round2 import parse_sitemap, robots_sitemaps, under_blog  # noqa: E402
+from repair_dates import resolve_real_date  # noqa: E402  (#62: JSON-LD → og → time → __NEXT_DATA__)
+from url_filters import looks_like_article  # noqa: E402
+
+from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402  (collect_round2 가 경로를 잡는다)
+
+# 첫 수집(#30 census)이 9/13 이라 하루 앞으로 잡는다. 겹치는 글은 ID 로 걸러지므로
+# 넉넉하게 잡아도 "이미 본 글" 로 빠질 뿐이다.
+DEFAULT_SINCE = "2026-09-12"
+NEW_COMPANY_MONTHS = 12
+TIMEOUT = 12
+DELAY = 0.3  # #39: 빠르게 순회하면 Cloudflare 가 IP 단위로 일시 차단한 전례가 있다
+MAX_DATE_CHECKS = 500  # 회사당 HTML 로 게시일을 새로 확인할 최대 글 수 (캐시에 있으면 세지 않는다)
+MIN_CONTENT = 300
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_baseline() -> dict[str, set[str]]:
+    """회사 이름 → 이미 본 article_id 집합."""
+    seen: dict[str, set[str]] = {}
+    for path in sorted(glob.glob(BASELINE_GLOB)):
+        doc = load_json(Path(path))
+        companies = doc if isinstance(doc, list) else doc.get("companies", [doc])
+        for company in companies:
+            bucket = seen.setdefault(company["company"], set())
+            for area in company.get("areas") or []:
+                for ev in area.get("evidence") or []:
+                    if ev.get("article_id"):
+                        bucket.add(ev["article_id"])
+    return seen
+
+
+def discover_by_sitemap(session: requests.Session, source: dict, since: datetime) -> dict[str, dict]:
+    """sitemap 에서 기준일 이후(또는 lastmod 없는) 글 후보를 찾는다. 게시일은 아직 미확정."""
+    blog_url = source["url"]
+    if "medium.com" in urlparse(blog_url).netloc:
+        return {}  # Medium 전역 sitemap 은 블로그 밖 URL 만 준다 (census 와 같은 판단)
+    roots = robots_sitemaps(session, blog_url) + [
+        urljoin(blog_url, "/sitemap.xml"),
+        urljoin(blog_url, "/wp-sitemap.xml"),
+        urljoin(blog_url, "/sitemap_index.xml"),
+    ]
+    raw: dict[str, str | None] = {}
+    visited: set[str] = set()
+    for root in dict.fromkeys(roots):
+        parse_sitemap(session, root, since, visited, raw, [0])
+    return {
+        url: {"url": url, "title": "", "published_at": None, "lastmod": lastmod, "discovered_by": ["sitemap"]}
+        for url, lastmod in raw.items()
+        if under_blog(url, blog_url) and looks_like_article(url, blog_url)
+    }
+
+
+def fetch_published(session: requests.Session, url: str) -> tuple[datetime | None, str, str | None]:
+    """글 HTML 에서 게시일과 제목을 읽는다. 날짜 규칙은 repair_dates 의 것을 그대로 쓴다."""
+    try:
+        response = session.get(url, timeout=TIMEOUT)
+    except requests.RequestException:
+        return None, "", None
+    finally:
+        time.sleep(DELAY)
+    if not response.ok:
+        return None, "", None
+    fix_response_encoding(response)
+    html = response.text
+    value, source = resolve_real_date(html)
+    title = ""
+    for marker in ('property="og:title" content="', "<title>"):
+        start = html.find(marker)
+        if start >= 0:
+            start += len(marker)
+            title = html[start : html.find('"' if marker.endswith('"') else "<", start)].strip()
+            break
+    return parse_date(value), title, source
+
+
+def extract_content(session: requests.Session, url: str) -> dict:
+    """본문을 받아 추출한다. 403 은 blocked 로 따로 센다 (당근 · 여기어때)."""
+    try:
+        response = session.get(url, timeout=TIMEOUT)
+    except requests.RequestException as exc:
+        return {"http_status": None, "extraction": "failed", "error": type(exc).__name__}
+    finally:
+        time.sleep(DELAY)
+    if not response.ok:
+        state = "blocked" if response.status_code in (403, 429) else "failed"
+        return {"http_status": response.status_code, "extraction": state}
+    fix_response_encoding(response)  # #146: charset 없는 사이트의 한글 깨짐
+    content = (trafilatura.extract(response.text, include_comments=False, favor_precision=True) or "").strip()
+    if not content:
+        return {"http_status": response.status_code, "extraction": "failed"}
+    return {
+        "http_status": response.status_code,
+        "extraction": "ok" if len(content) >= MIN_CONTENT else "short",
+        "content": content,
+        "content_length": len(content),
+        "content_hash": hashlib.sha256(content.encode("utf-8")).hexdigest(),
+    }
+
+
+def collect_company(
+    session: requests.Session, source: dict, seen_ids: set[str], since: datetime, date_cache: dict, args
+) -> tuple[list[dict], dict]:
+    name = source["name"]
+    report: dict = {"company": name, "blog_url": source["url"], "since": since.date().isoformat()}
+
+    # ② RSS
+    found, rss = collect_rss(session, source, since)
+    time.sleep(DELAY)
+    report["rss"] = {k: rss[k] for k in ("rss_url", "entry_count", "oldest")}
+    oldest = parse_date(rss.get("oldest"))
+    rss_reaches = bool(rss.get("rss_url") and oldest and oldest <= since)
+    strategy = ["rss"] if rss.get("rss_url") else []
+
+    # ③ RSS 가 없거나 기준일까지 못 닿으면 sitemap 으로 보충
+    if not rss_reaches:
+        extra = discover_by_sitemap(session, source, since)
+        for url, item in extra.items():
+            found.setdefault(url, item)
+        if extra:
+            strategy.append("sitemap")
+        report["sitemap_candidates"] = len(extra)
+    report["strategy"] = "+".join(strategy) or "none"
+    report["rss_reaches_since"] = rss_reaches
+
+    # ④ 나누기 — 날짜를 모르는 새 후보는 HTML 게시일로 한 번 확인한다
+    records, counts = [], {"seen": 0, "new": 0, "needs_review": 0, "older": 0}
+    date_checks = 0
+    for url, item in found.items():
+        aid = article_id(url)
+        if aid in seen_ids:
+            counts["seen"] += 1
+            continue
+        published = parse_date(item.get("published_at"))
+        date_source = "rss" if published else None
+        title = item.get("title") or ""
+        if not published and url in date_cache:
+            cached = date_cache[url]
+            published, date_source = parse_date(cached["published_at"]), f"html:{cached['source']}"
+            title = title or cached.get("title", "")
+        elif not published and date_checks < MAX_DATE_CHECKS:
+            html_date, html_title, html_source = fetch_published(session, url)
+            date_checks += 1
+            if html_date:
+                published, date_source = html_date, f"html:{html_source}"
+                date_cache[url] = {"published_at": html_date.isoformat(), "source": html_source, "title": html_title}
+            title = title or html_title
+        if published and published < since:
+            counts["older"] += 1
+            continue
+        status = "new" if published else "needs_review"
+        counts[status] += 1
+        records.append(
+            {
+                "article_id": aid,
+                "company": name,
+                "blog_url": source["url"],
+                "url": url,
+                "title": title,
+                "published_at": published.isoformat() if published else None,
+                "date_source": date_source,
+                "sitemap_lastmod": item.get("lastmod"),
+                "discovered_by": item.get("discovered_by", []),
+                "status": status,
+            }
+        )
+    report["date_checks"] = date_checks
+
+    # ⑤ 새 글만 본문 추출
+    extraction = {"ok": 0, "short": 0, "blocked": 0, "failed": 0}
+    fetched_at = datetime.now(timezone.utc).isoformat()
+    for record in records:
+        if record["status"] != "new" or args.no_content:
+            continue
+        result = extract_content(session, record["url"])
+        record.update(result, fetched_at=fetched_at)
+        extraction[result["extraction"]] += 1
+    # (#240) B 의 검증 함수(요약체 · 404 · 12개월)는 PR 2 에서 여기에 붙인다.
+
+    report.update(counts=counts, extraction=extraction)
+    return records, report
+
+
+def render_summary(meta: dict, reports: list[dict]) -> str:
+    total = {"seen": 0, "new": 0, "needs_review": 0, "older": 0}
+    blocked = 0
+    for r in reports:
+        for key in total:
+            total[key] += r.get("counts", {}).get(key, 0)
+        blocked += r.get("extraction", {}).get("blocked", 0)
+    lines = [
+        f"# 증분 수집 실행 — {meta['run_id']}",
+        "",
+        f"기준일 {meta['since']} · 실행 {meta['as_of']} · 회사 {len(reports)}곳"
+        + (" · 본문 추출 생략" if meta["no_content"] else ""),
+        "",
+        f"**새 글 {total['new']}건 · 확인 필요 {total['needs_review']}건 · 이미 본 글 {total['seen']}건**"
+        f" (기준일 이전으로 판명 {total['older']}건, 본문 403 {blocked}건)",
+        "",
+        "| 회사 | 방식 | 새 글 | 확인 필요 | 이미 본 글 | 본문 ok/짧음/403/실패 | 비고 |",
+        "|---|---|---:|---:|---:|---|---|",
+    ]
+    for r in reports:
+        c, e = r.get("counts", {}), r.get("extraction", {})
+        note = []
+        if r.get("error"):
+            note.append(f"오류: {r['error']}")
+        if r.get("new_company"):
+            note.append("새 회사 — 최근 12개월 전부")
+        if r.get("strategy") != "none" and not r.get("rss_reaches_since") and "sitemap" not in r.get("strategy", ""):
+            note.append("RSS 가 기준일까지 못 닿음")
+        if e.get("blocked"):
+            note.append("본문 403")
+        if c.get("new") and (e.get("short", 0) + e.get("failed", 0)) == c["new"]:
+            note.append("본문 비어 있음 — JS 렌더 의심")
+        lines.append(
+            f"| {r['company']} | {r.get('strategy', '-')} | {c.get('new', 0)} | {c.get('needs_review', 0)} "
+            f"| {c.get('seen', 0)} | {e.get('ok', 0)}/{e.get('short', 0)}/{e.get('blocked', 0)}/{e.get('failed', 0)} "
+            f"| {' · '.join(note)} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--since", default=DEFAULT_SINCE, help=f"기존 회사의 새 글 기준일 (기본 {DEFAULT_SINCE})")
+    parser.add_argument("--only", action="append", help="이 회사만 (여러 번 지정 가능)")
+    parser.add_argument("--no-content", action="store_true", help="본문 추출을 건너뛴다 (목록만 빠르게)")
+    parser.add_argument("--run-id", help="결과 디렉터리 이름 (기본: 실행 시각)")
+    args = parser.parse_args()
+
+    as_of = datetime.now(timezone.utc)
+    since = datetime.fromisoformat(args.since).replace(tzinfo=timezone.utc)
+    run_id = args.run_id or as_of.strftime("%Y%m%d-%H%M")
+    sources = load_json(COMPANIES_FILE)
+    if args.only:
+        sources = [s for s in sources if s["name"] in args.only]
+    baseline = load_baseline()
+    date_cache = load_json(DATE_CACHE) if DATE_CACHE.exists() else {}
+
+    session = requests.Session()
+    session.headers.update(HEADERS)
+    records, reports = [], []
+    for source in sources:
+        seen_ids = baseline.get(source["name"], set())
+        new_company = not seen_ids
+        company_since = as_of - relativedelta(months=NEW_COMPANY_MONTHS) if new_company else since
+        try:
+            found, report = collect_company(session, source, seen_ids, company_since, date_cache, args)
+        except Exception as exc:  # noqa: BLE001 — 한 회사 실패가 전체를 멈추면 안 된다
+            found, report = [], {"company": source["name"], "blog_url": source["url"], "error": str(exc)[:200]}
+        report["new_company"] = new_company
+        c = report.get("counts", {})
+        print(
+            f"{source['name']:24} {report.get('strategy', 'error'):12} 새 글 {c.get('new', 0):3} · "
+            f"확인 필요 {c.get('needs_review', 0):3} · 이미 본 글 {c.get('seen', 0):3}",
+            flush=True,
+        )
+        records.extend(found)
+        reports.append(report)
+        save_json(DATE_CACHE, date_cache)
+
+    meta = {
+        "run_id": run_id,
+        "as_of": as_of.isoformat(timespec="seconds"),
+        "since": args.since,
+        "no_content": args.no_content,
+        "companies": len(sources),
+    }
+    save_json(WORK_DIR / run_id / "articles.json", records)  # 원문 포함 — Git 제외
+    save_json(WORK_DIR / run_id / "report.json", {**meta, "companies": reports})
+    summary = render_summary(meta, reports)
+    RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
+    (RESEARCH_DIR / f"{run_id}.md").write_text(summary, encoding="utf-8")
+    save_json(RESEARCH_DIR / f"{run_id}.json", {**meta, "companies": reports})  # 원문 없음
+    print()
+    print(summary)
+
+
+if __name__ == "__main__":
+    main()
