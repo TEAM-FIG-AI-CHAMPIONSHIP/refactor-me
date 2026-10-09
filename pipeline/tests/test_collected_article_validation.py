@@ -51,6 +51,13 @@ def test_failed_extraction_is_unknown() -> None:
     assert "failed" in result["reasons"]
 
 
+def test_gone_extraction_is_fail_not_unknown() -> None:
+    """404·410은 판단 불가가 아니라 썩은 근거라 fail (A 리뷰, PR #243)."""
+    result = validate_collected_article(record(extraction="gone", content=None), as_of=AS_OF)
+    assert result["status"] == "fail"
+    assert result["reasons"] == ["http_404"]
+
+
 def test_non_korean_content_is_unknown() -> None:
     result = validate_collected_article(
         record(content="This article is written entirely in English about systems."),

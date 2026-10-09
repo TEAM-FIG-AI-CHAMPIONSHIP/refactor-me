@@ -15,8 +15,12 @@ engineering_focus가 있는 게시본 재검증(#145 15조합)과 C의 GPT 비�
 
   unknown — 원문을 신뢰할 수 없거나(위젯·403·추출 실패·비한국어) 날짜를
             몰라서(needs_review) 판단 자체를 할 수 없는 경우. 탈락이 아니다.
-  fail    — 원문은 있지만 검증 규칙에 걸리는 경우(요약체 오염, 12개월 초과).
+  fail    — 원문은 있지만 검증 규칙에 걸리는 경우(요약체 오염, 12개월 초과,
+            404/410로 죽은 링크).
   pass    — 위 둘 다 아님.
+
+404·410은 "확인 불가"가 아니라 "썩은 근거"라 fail로 본다(A 리뷰, PR #243).
+A의 레코드가 본문 요청이 404·410이면 ``extraction: "gone"``을 내린다.
 """
 
 from __future__ import annotations
@@ -28,8 +32,10 @@ from career_compass_pipeline.grounding import MIN_HANGUL_RATIO, hangul_ratio
 
 MAX_AGE_DAYS = 365
 
-# A의 extraction 값 그대로 재사용 — 같은 걸 두 단어로 안 부른다.
+# A의 extraction 값 그대로 재사용 — 같은 걸 두 단어로 안 부른다. "gone"(404·410)은
+# 판단 불가가 아니라 확정된 실패라 fail 쪽 코드(http_404)로 따로 뺀다.
 _UNUSABLE_EXTRACTIONS = frozenset({"not_article", "short", "blocked", "failed"})
+_EXTRACTION_REASON_CODES = {"gone": "http_404"}
 
 
 def validate_collected_article(record: dict, *, as_of: datetime) -> dict:
@@ -49,7 +55,9 @@ def validate_collected_article(record: dict, *, as_of: datetime) -> dict:
         reasons.append("needs_review")
 
     extraction = record.get("extraction")
-    if extraction in _UNUSABLE_EXTRACTIONS:
+    if extraction in _EXTRACTION_REASON_CODES:
+        reasons.append(_EXTRACTION_REASON_CODES[extraction])
+    elif extraction in _UNUSABLE_EXTRACTIONS:
         reasons.append(extraction)
 
     content = record.get("content")
