@@ -19,6 +19,10 @@
 구조적으로 낮다 — 요약 품질과 무관한 신호라 한글 비중 30% 미만인 원문은
 표본에서 뺀다 (`--min-hangul-ratio`).
 
+이 스크립트는 ``career_compass_pipeline.grounding``의 함수를 그대로 쓴다 —
+기준치를 정한 로직과 실제 쓰는 로직이 갈라지면 다음에 재현할 때 수치가
+안 맞는다.
+
 사용법:
   python pipeline/experiments/tech_blog_engineering_focus_29/scripts/calibrate_grounding_threshold.py
 """
@@ -28,9 +32,13 @@ from __future__ import annotations
 import argparse
 import json
 import random
-import re
 import sys
 from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS_DIR.parents[2] / "src"))
+
+from career_compass_pipeline.grounding import grounding_score, hangul_ratio  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 ENGFOCUS_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "engineering_focus"
@@ -39,24 +47,6 @@ EXCLUSIONS_FILE = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_fo
 
 SELF_SAMPLES_PER_COMPANY = 3
 CONTROL_SAMPLES_PER_SELF = 3
-
-
-def bigrams(text: str) -> set[str]:
-    cleaned = re.sub(r"[^가-힣A-Za-z0-9]", "", text)
-    return {cleaned[i : i + 2] for i in range(len(cleaned) - 1)}
-
-
-def containment(focus_bigrams: set[str], content_bigrams: set[str]) -> float:
-    """focus(요약)의 bigram 중 content(원문)에도 있는 비율. 비대칭 — 요약 쪽이 분모."""
-    if not focus_bigrams:
-        return 0.0
-    return len(focus_bigrams & content_bigrams) / len(focus_bigrams)
-
-
-def hangul_ratio(text: str) -> float:
-    hangul = len(re.findall(r"[가-힣]", text))
-    total = len(re.sub(r"\s", "", text))
-    return hangul / total if total else 0.0
 
 
 def load_companies(min_hangul_ratio: float) -> dict[str, tuple[list[str], dict[str, str], dict[str, str]]]:
@@ -94,12 +84,12 @@ def sample_scores(companies, seed: int) -> tuple[list[float], list[float]]:
 
     for valid_ids, ef_by_id, content_by_id in companies.values():
         for aid in rng.sample(valid_ids, min(SELF_SAMPLES_PER_COMPANY, len(valid_ids))):
-            focus_bg = bigrams(ef_by_id[aid])
-            self_scores.append(containment(focus_bg, bigrams(content_by_id[aid])))
+            summary = ef_by_id[aid]
+            self_scores.append(grounding_score(summary, content_by_id[aid]))
 
             others = [x for x in valid_ids if x != aid]
             sample_others = rng.sample(others, min(CONTROL_SAMPLES_PER_SELF, len(others)))
-            other_ovs = [containment(focus_bg, bigrams(content_by_id[o])) for o in sample_others]
+            other_ovs = [grounding_score(summary, content_by_id[o]) for o in sample_others]
             other_scores.append(sum(other_ovs) / len(other_ovs))
 
     return self_scores, other_scores
