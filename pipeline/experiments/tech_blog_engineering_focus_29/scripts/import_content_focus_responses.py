@@ -16,12 +16,26 @@
      검증(article_id 빠짐/중복/모르는 id 없는지, content·engineering_focus
      둘 다) 후 병합한다. 문제 있는 part는 조용히 잘못 병합하지 않도록
      건너뛰고 알려준다.
+
+#145: "요약하지 말고 거의 그대로 옮기라"는 지시를 어기고 3인칭 요약체로
+재구성한 content가 검증을 그대로 통과해 들어온 사례가 있었다. 그래서 이
+스크립트는 병합 직전에 content 하나하나를 career_compass_pipeline의
+content_contamination.looks_like_summary()로 검사한다. 의심되는 content는
+병합하지 않고 별도로 보고한다 — 사람이 확인한 뒤 fetch_article_content.py로
+다시 채우거나, 오탐이면 수동으로 처리해야 한다.
 """
 
 import json
-
+import sys
 from pathlib import Path
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS_DIR.parents[2] / "src"))
+
+from career_compass_pipeline.content_contamination import (
+    first_sentence,
+    looks_like_summary,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 
@@ -140,6 +154,7 @@ def main():
     focus_by_company = {}
     merged_parts = 0
     skipped_parts = []
+    flagged_summary_like = []
 
     for row in manifest_rows:
         company = row["company"]
@@ -169,8 +184,10 @@ def main():
             skipped_parts.append(
                 (
                     part_label,
-                    '응답이 {"content": [...], "engineering_focus": '
-                    "[...]} 형식이 아님"
+                    (
+                        '응답이 {"content": [...], "engineering_focus": '
+                        "[...]} 형식이 아님"
+                    ),
                 )
             )
             continue
@@ -204,7 +221,16 @@ def main():
             )
             continue
 
+        part_flagged = 0
+
         for article_id, content in content_map.items():
+            if looks_like_summary(content):
+                flagged_summary_like.append(
+                    (company, article_id, first_sentence(content))
+                )
+                part_flagged += 1
+                continue
+
             content_by_company.setdefault(
                 company, {}
             )[article_id] = content
@@ -223,9 +249,14 @@ def main():
             n for n in (content_note, focus_note) if n
         ]
 
+        kept_content = len(content_map) - part_flagged
+        flagged_note = (
+            f", 요약체 의심 {part_flagged}건 보류" if part_flagged else ""
+        )
+
         print(
             f"[병합완료] {part_label} "
-            f"({len(content_map)}/{len(expected_ids)} content, "
+            f"({kept_content}/{len(expected_ids)} content{flagged_note}, "
             f"{len(focus_map)}/{len(expected_ids)} focus)"
             + (f" — {'; '.join(note_parts)}" if note_parts else "")
         )
@@ -295,6 +326,17 @@ def main():
 
         for label, reason in skipped_parts:
             print(f"  - {label}: {reason}")
+
+    if flagged_summary_like:
+        print()
+        print(
+            f"요약체 의심으로 보류 ({len(flagged_summary_like)}건) — "
+            "병합하지 않음, 확인 후 fetch_article_content.py로 다시 채우거나 "
+            "오탐이면 수동으로 처리하세요:"
+        )
+
+        for company, article_id, preview in flagged_summary_like:
+            print(f"  - {company}/{article_id}: {preview}")
 
 
 if __name__ == "__main__":
