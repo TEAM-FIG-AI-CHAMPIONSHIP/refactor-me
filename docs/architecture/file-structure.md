@@ -12,14 +12,24 @@
 |---|---|---|
 | `/` | 두 탐색 방법을 고르는 랜딩 | 없음 |
 | `/companies` | 관심 회사와 직무 선택 | 없음 |
-| `/companies/[company]/[role]` | 회사 기본 결과 + 개인화 결과 | 회사, 직무 |
+| `/companies/[company]/[role]` | 회사 기본 결과 | 회사, 직무 |
+| `/companies/[company]/[role]/experience` | 회사 갈래의 경험 입력 | 회사, 직무 |
+| `/companies/[company]/[role]/me` | 내 경험 기준으로 다시 본 결과 | 회사, 직무 |
 | `/match` | 경험 기반 탐색의 직무 선택 | 없음 |
 | `/match/[role]/repository` | GitHub 저장소 선택 | 직무 |
 | `/match/[role]/experience` | 경험 입력 | 직무 |
 | `/match/[role]/result` | 경험 기반 회사 역매칭 결과 | 직무 |
 
-`/ui`는 디자인 시스템 확인용 내부 페이지이며 사용자의 탐색 흐름에는 포함하지
-않습니다.
+`/dev/*`는 개발 중 확인용 내부 페이지이며 사용자의 탐색 흐름에는 포함하지
+않습니다. `thumbnail`(제출용 썸네일 캡처)을 뺀 나머지는 프로덕션 빌드에서 404를
+돌려줍니다.
+
+| URL | 확인하는 것 |
+|---|---|
+| `/dev/candidate-confirm` | 저장소 분석(`ANTHROPIC_API_KEY`) 없이 경험 후보 확인 칸과 근거 배지 |
+| `/dev/repository-evidence` | GitHub 근거 수집기가 고른 파일 (`POST /api/dev/repository-evidence`) |
+| `/dev/reverse-result` | 역매칭 결과 카드 (목 데이터) |
+| `/dev/thumbnail` | 투표·제출용 1200×630 썸네일 |
 
 핵심 화면을 구분하는 회사와 직무는 경로 세그먼트로 표현합니다. 저장소, 체크한
 경험, 단계 번호처럼 개인적이거나 일시적인 값은 쿼리 파라미터로 만들지 않습니다.
@@ -47,15 +57,18 @@
 /
 └─ /companies
    └─ /companies/[company]/[role]
-      └─ 개인화 입력 시 /match/[role]/repository
-         └─ /match/[role]/experience
-            └─ /companies/[company]/[role] 로 복귀
+      └─ /companies/[company]/[role]/experience
+         └─ /companies/[company]/[role]/me
 ```
 
-회사 결과에서 개인화를 시작하면 공통 저장소·경험 입력 화면을 재사용합니다. 이때
-돌아갈 회사 결과 URL은 `sessionStorage`에 잠시 보관합니다. 입력이 끝나면 해당 값을
-지우고 원래 회사 결과로 돌아갑니다. 따라서 기본 결과와 개인화 결과의 canonical
-URL은 모두 `/companies/[company]/[role]`입니다.
+회사 결과에서 경험을 넣으면 회사 갈래 전용 입력 화면으로 갑니다. 폼
+(`ExperienceForm`)은 역매칭 흐름과 같지만, 회사 갈래에는 GitHub 저장소 단계가
+없어 주소를 따로 둡니다. 이전·다음 주소는 URL의 회사·직무에서 바로 만들고 세션에
+복귀 주소를 적지 않습니다.
+
+개인화 결과는 기본 결과와 다른 주소(`…/me`)입니다. 경험은 브라우저에만 있어
+같은 주소에서 모드를 바꾸면 서버가 구운 화면이 하이드레이션 순간 통째로 바뀝니다.
+자세한 배경은 [ADR-002](./adr-002-company-personalization-routes.md)에 있습니다.
 
 ## Next.js 폴더 구조
 
@@ -68,8 +81,10 @@ apps/web/src/
 │   ├── companies/
 │   │   ├── page.tsx                        /companies
 │   │   └── [company]/[role]/
-│   │       ├── page.tsx                    회사 기본·개인화 결과
-│   │       └── ExperiencePanel.tsx          넣은 경험 요약과 입력 유도 카드
+│   │       ├── page.tsx                    회사 기본 결과
+│   │       ├── ExperiencePanel.tsx          넣은 경험 요약과 입력 유도 카드
+│   │       ├── experience/page.tsx         회사 갈래 경험 입력
+│   │       └── me/page.tsx                 경험 기준 개인화 결과
 │   ├── match/
 │   │   ├── page.tsx                        /match
 │   │   └── [role]/
@@ -79,7 +94,7 @@ apps/web/src/
 │   │       └── result/
 │   │           ├── page.tsx                역매칭 결과
 │   │           └── ReverseResult.tsx        브라우저 경험 기반 결과 영역
-│   └── ui/                                 디자인 시스템 확인용
+│   └── dev/                                개발 중 확인용 (프로덕션에서 대부분 404)
 ├── components/
 │   ├── company/CompanyList.tsx
 │   ├── experience/
@@ -91,7 +106,7 @@ apps/web/src/
 │   ├── data.ts                             게시·fixture 데이터 읽기
 │   ├── routes.ts                           공개 URL 생성 함수
 │   ├── experience-store.ts                 완성된 경험 localStorage 상태
-│   ├── match-flow-store.ts                 입력 중 복귀·저장소 sessionStorage 상태
+│   ├── match-flow-store.ts                 역매칭 입력 중 저장소·분석 sessionStorage 상태
 │   └── personalize.ts
 └── types/data.ts
 ```
@@ -102,12 +117,13 @@ apps/web/src/
 |---|---|---|---|
 | 회사 슬러그 | URL path | 공유 링크 수명 | 결과 화면을 식별함 |
 | 직무 슬러그 | URL path | 공유 링크 수명 | 모든 분석 결과의 필수 맥락임 |
-| 경험 항목·프로젝트 단계 | `localStorage` | 사용자가 지울 때까지 | 다른 회사에서도 재사용하지만 공유하면 안 됨 |
+| 경험 항목·프로젝트 단계 | `localStorage` (키 하나, `refactor.me.experience.v1`) | 사용자가 지울 때까지 | 다른 회사는 물론 **직무가 달라도** 같은 값을 재사용하지만 공유하면 안 됨 |
 | 선택한 GitHub 저장소 | 최종 입력은 `localStorage` | 사용자가 지울 때까지 | 개인 입력이며 URL에 노출하지 않음 |
-| 입력 중 저장소·복귀 URL | `sessionStorage` | 입력 완료 또는 탭 종료까지 | 두 진입로가 같은 입력 화면을 안전하게 재사용함 |
+| 역매칭 입력 중 저장소·분석 결과 | `sessionStorage` | 입력 완료 또는 탭 종료까지 | 같은 세션에서 뒤로 갔다 돌아와도 분석을 다시 부르지 않음 |
 
-브라우저 저장소를 사용할 수 없는 환경에서도 흐름은 동작합니다. 복귀 상태를 읽지
-못하면 `/match/[role]/result`를 기본 목적지로 사용합니다.
+브라우저 저장소를 사용할 수 없는 환경에서도 흐름은 동작합니다. 역매칭 흐름은 세션
+상태를 읽지 못하면 `/match/[role]/result`를 기본 목적지로 사용합니다. 회사 갈래는
+이동 주소를 URL에서 만들므로 세션 상태와 상관없이 회사 결과로 돌아갑니다.
 
 ## 결정과 이유
 
@@ -115,13 +131,15 @@ apps/web/src/
 |---|---|
 | 핵심 흐름에서 쿼리 파라미터를 쓰지 않음 | 단계와 화면 맥락이 URL 경로만으로 읽히고, 새로고침·공유 시 의미가 흐려지지 않습니다 |
 | 회사 결과를 `/companies/[company]/[role]`에 둠 | 회사와 직무가 모두 URL에 드러나며 `match`, `ui`, `api` 같은 최상위 경로와 회사 슬러그가 충돌하지 않습니다 |
-| 회사 기본·개인화 결과가 같은 URL을 사용함 | 개인화는 브라우저 경험값에 따른 표현 차이입니다. 공유 링크에는 개인 경험이 포함되지 않아야 합니다 |
-| 저장소와 경험 입력 화면을 두 진입로가 공유함 | 같은 입력 규칙과 저장 정책을 한 컴포넌트에서 유지하며 중복 화면을 만들지 않습니다 |
+| 회사 개인화 결과를 `…/me`로 나눔 | 경험은 브라우저에만 있어 같은 URL에서 모드를 바꾸면 하이드레이션 순간 화면이 통째로 바뀝니다. 나눠도 공유 링크에는 개인 경험이 포함되지 않습니다 |
+| 경험 입력 폼은 공유하고 주소는 갈래마다 둠 | 같은 입력 규칙과 저장 정책을 한 컴포넌트에서 유지하되, 회사 갈래에 없는 GitHub 단계를 가리키지 않습니다 |
 | 게시 데이터를 빌드 시점에 읽음 | `generateStaticParams`로 유효한 회사×직무와 직무 단계를 미리 만들 수 있고 결과가 즉시 열립니다 |
 | `routes.ts`에서 경로를 생성함 | 링크 문자열이 여러 컴포넌트에서 어긋나는 것을 막습니다 |
 
 상세한 선택 배경과 영향은
-[`adr-001-route-structure.md`](./adr-001-route-structure.md)에 기록합니다.
+[`adr-001-route-structure.md`](./adr-001-route-structure.md)와, 그 일부를 대체한
+[`adr-002-company-personalization-routes.md`](./adr-002-company-personalization-routes.md)에
+기록합니다.
 
 ## 데이터가 바뀌어도 지켜야 할 규칙
 

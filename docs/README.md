@@ -13,7 +13,9 @@
 
 현재 웹 경로와 폴더 구조는
 [`architecture/file-structure.md`](./architecture/file-structure.md), 결정 배경은
-[`architecture/adr-001-route-structure.md`](./architecture/adr-001-route-structure.md)를
+[`architecture/adr-001-route-structure.md`](./architecture/adr-001-route-structure.md)와
+그 일부를 대체한
+[`architecture/adr-002-company-personalization-routes.md`](./architecture/adr-002-company-personalization-routes.md)를
 기준으로 합니다.
 
 저장소에서 경험 후보를 뽑는 일은 **[`repository-analysis.md`](./repository-analysis.md)**
@@ -27,7 +29,9 @@
 경험 카탈로그를 어떤 근거로 다시 짤지는
 [`experience-catalog-draft.md`](./experience-catalog-draft.md) 에 정리했습니다.
 
-화면의 디자인 규칙은 [`design-system.md`](./design-system.md), 지금 어디까지
-되어 있고 다음에 무엇을 할지는 [`work-status.md`](./work-status.md) 를 봅니다.
+화면의 디자인 규칙은 [`design-system.md`](./design-system.md), 지금 무엇이
+게시돼 있고 알려진 한계가 무엇인지는 루트 [`README.md`](../README.md#지금-상태) 의
+"지금 상태" 를 봅니다. 따로 두던 작업 현황 문서(`work-status.md`)는 갱신이 멈춰
+코드와 어긋나서 지웠습니다(#224).
 
 회의 중 임시 메모보다 구현과 검수에 계속 사용될 결정을 우선해 기록합니다.

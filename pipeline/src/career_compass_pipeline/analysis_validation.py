@@ -12,9 +12,9 @@
 ``pipeline/src/career_compass_pipeline/contracts.py`` 와는 검증 대상 문서가
 다릅니다 (contracts.py는 packages/contracts의 role/experience/company-project
 스키마 문서를, 이 모듈은 화면이 읽는 Analysis 형식을 검증합니다). 두 문서
-형식이 아직 갈라져 있다는 점은 docs/work-status.md의
-"계약이 둘로 갈라져 있습니다"를 참고하세요 — 이 모듈은 그 중 화면 쪽 형식을
-우선합니다.
+형식이 아직 갈라져 있다는 점은 packages/contracts/README.md의
+"화면이 읽는 형식과 아직 다릅니다"를 참고하세요 — 이 모듈은 그 중 화면 쪽
+형식을 우선합니다.
 
 LLM 호출 없음, 결정적(deterministic) 검증.
 """
