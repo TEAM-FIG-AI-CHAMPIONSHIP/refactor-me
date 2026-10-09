@@ -1,6 +1,6 @@
 {
-  "run_id": "20261009-0929",
-  "as_of": "2026-10-09T09:29:04+00:00",
+  "run_id": "20261009-0958",
+  "as_of": "2026-10-09T09:58:39+00:00",
   "since": "2026-09-12",
   "no_content": false,
   "companies": [
@@ -26,7 +26,8 @@
         "ok": 5,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -52,7 +53,8 @@
         "ok": 1,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -79,7 +81,8 @@
         "ok": 4,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -102,10 +105,11 @@
         "older": 0
       },
       "extraction": {
-        "ok": 0,
-        "short": 3,
+        "ok": 3,
+        "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 3
       },
       "new_company": false
     },
@@ -131,7 +135,8 @@
         "ok": 1,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -157,7 +162,8 @@
         "ok": 13,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -183,7 +189,8 @@
         "ok": 7,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -206,10 +213,11 @@
         "older": 0
       },
       "extraction": {
-        "ok": 0,
+        "ok": 5,
         "short": 0,
         "blocked": 0,
-        "failed": 5
+        "failed": 0,
+        "by_browser": 5
       },
       "new_company": false
     },
@@ -233,10 +241,11 @@
         "older": 0
       },
       "extraction": {
-        "ok": 14,
-        "short": 1,
+        "ok": 15,
+        "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 1
       },
       "new_company": false
     },
@@ -262,7 +271,8 @@
         "ok": 1,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -285,10 +295,11 @@
         "older": 0
       },
       "extraction": {
-        "ok": 0,
+        "ok": 3,
         "short": 0,
-        "blocked": 3,
-        "failed": 0
+        "blocked": 0,
+        "failed": 0,
+        "by_browser": 3
       },
       "new_company": false
     },
@@ -314,7 +325,8 @@
         "ok": 2,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -340,7 +352,8 @@
         "ok": 1,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -366,7 +379,8 @@
         "ok": 3,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -382,7 +396,7 @@
       "sitemap_candidates": 33,
       "strategy": "rss+sitemap",
       "rss_reaches_since": false,
-      "date_checks": 23,
+      "date_checks": 0,
       "counts": {
         "seen": 0,
         "new": 27,
@@ -393,7 +407,8 @@
         "ok": 27,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -419,7 +434,8 @@
         "ok": 2,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -445,7 +461,8 @@
         "ok": 9,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -471,7 +488,8 @@
         "ok": 5,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -498,7 +516,8 @@
         "ok": 6,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -524,7 +543,8 @@
         "ok": 0,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -550,7 +570,8 @@
         "ok": 4,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -576,7 +597,8 @@
         "ok": 1,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -602,7 +624,8 @@
         "ok": 4,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -629,7 +652,8 @@
         "ok": 0,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -652,10 +676,11 @@
         "older": 0
       },
       "extraction": {
-        "ok": 0,
+        "ok": 3,
         "short": 0,
-        "blocked": 3,
-        "failed": 0
+        "blocked": 0,
+        "failed": 0,
+        "by_browser": 3
       },
       "new_company": false
     },
@@ -681,7 +706,8 @@
         "ok": 6,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -707,7 +733,8 @@
         "ok": 0,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -733,7 +760,8 @@
         "ok": 5,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -756,10 +784,11 @@
         "older": 0
       },
       "extraction": {
-        "ok": 0,
-        "short": 2,
+        "ok": 3,
+        "short": 0,
         "blocked": 0,
-        "failed": 1
+        "failed": 0,
+        "by_browser": 3
       },
       "new_company": false
     },
@@ -785,7 +814,8 @@
         "ok": 0,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -811,7 +841,8 @@
         "ok": 0,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -838,7 +869,8 @@
         "ok": 10,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     },
@@ -864,7 +896,8 @@
         "ok": 0,
         "short": 0,
         "blocked": 0,
-        "failed": 0
+        "failed": 0,
+        "by_browser": 0
       },
       "new_company": false
     }

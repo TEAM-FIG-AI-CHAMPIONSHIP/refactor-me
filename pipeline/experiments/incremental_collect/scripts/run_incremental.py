@@ -39,6 +39,7 @@ from dateutil.relativedelta import relativedelta
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 EXPERIMENT = PROJECT_ROOT / "pipeline" / "experiments" / "incremental_collect"
 CENSUS_SCRIPTS = PROJECT_ROOT / "pipeline" / "experiments" / "tech_blog_company_role_census" / "scripts"
+FOCUS_SCRIPTS = PROJECT_ROOT / "pipeline" / "experiments" / "tech_blog_engineering_focus_29" / "scripts"
 COMPANIES_FILE = EXPERIMENT / "config" / "companies.json"
 BASELINE_GLOB = str(PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "group*_areas.json")
 WORK_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
@@ -55,6 +56,10 @@ from repair_dates import resolve_real_date  # noqa: E402  (#62: JSON-LD → og �
 from url_filters import looks_like_article  # noqa: E402
 
 from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402  (collect_round2 가 경로를 잡는다)
+
+# 브라우저 재시도는 본문 캐시 수집기(fetch_article_content.py)와 같은 함수를 쓴다.
+sys.path.insert(0, str(FOCUS_SCRIPTS))
+from fetch_article_content import fetch_via_playwright  # noqa: E402
 
 # 첫 수집(#30 census)이 9/13 이라 하루 앞으로 잡는다. 겹치는 글은 ID 로 걸러지므로
 # 넉넉하게 잡아도 "이미 본 글" 로 빠질 뿐이다.
@@ -158,8 +163,47 @@ def extract_content(session: requests.Session, url: str) -> dict:
     }
 
 
+class LazyBrowser:
+    """requests 로 본문을 못 받았을 때만 브라우저를 띄운다.
+
+    네이버(D2) · 카카오 · NHN Cloud 는 JS 로 그려져 본문이 비고, 당근 · 여기어때는
+    requests 에 403 을 준다. 둘 다 브라우저로는 열린다(#240 댓글, 20/20).
+    playwright 가 설치돼 있지 않으면 재시도 없이 넘어간다.
+    """
+
+    def __init__(self, enabled: bool) -> None:
+        self.enabled = enabled
+        self._playwright = None
+        self._browser = None
+
+    def get(self):
+        if not self.enabled:
+            return None
+        if self._browser is None:
+            try:
+                from playwright.sync_api import sync_playwright
+            except ImportError:
+                print("playwright 가 없어 브라우저 재시도를 건너뜁니다 (pip install playwright)", flush=True)
+                self.enabled = False
+                return None
+            self._playwright = sync_playwright().start()
+            self._browser = self._playwright.chromium.launch()
+        return self._browser
+
+    def close(self) -> None:
+        if self._browser is not None:
+            self._browser.close()
+            self._playwright.stop()
+
+
 def collect_company(
-    session: requests.Session, source: dict, seen_ids: set[str], since: datetime, date_cache: dict, args
+    session: requests.Session,
+    source: dict,
+    seen_ids: set[str],
+    since: datetime,
+    date_cache: dict,
+    browser: LazyBrowser,
+    args,
 ) -> tuple[list[dict], dict]:
     name = source["name"]
     report: dict = {"company": name, "blog_url": source["url"], "since": since.date().isoformat()}
@@ -226,13 +270,25 @@ def collect_company(
         )
     report["date_checks"] = date_checks
 
-    # ⑤ 새 글만 본문 추출
-    extraction = {"ok": 0, "short": 0, "blocked": 0, "failed": 0}
+    # ⑤ 새 글만 본문 추출 — requests 가 실패하면 브라우저로 한 번 더
+    extraction = {"ok": 0, "short": 0, "blocked": 0, "failed": 0, "by_browser": 0}
     fetched_at = datetime.now(timezone.utc).isoformat()
     for record in records:
         if record["status"] != "new" or args.no_content:
             continue
         result = extract_content(session, record["url"])
+        result["fetched_by"] = "requests"
+        if result["extraction"] != "ok" and (pw := browser.get()) is not None:
+            content, _ = fetch_via_playwright(pw, record["url"])
+            if content:
+                result.update(
+                    extraction="ok",
+                    fetched_by="playwright",
+                    content=content,
+                    content_length=len(content),
+                    content_hash=hashlib.sha256(content.encode("utf-8")).hexdigest(),
+                )
+                extraction["by_browser"] += 1
         record.update(result, fetched_at=fetched_at)
         extraction[result["extraction"]] += 1
     # (#240) B 의 검증 함수(요약체 · 404 · 12개월)는 PR 2 에서 여기에 붙인다.
@@ -269,6 +325,8 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
             note.append("새 회사 — 최근 12개월 전부")
         if r.get("strategy") != "none" and not r.get("rss_reaches_since") and "sitemap" not in r.get("strategy", ""):
             note.append("RSS 가 기준일까지 못 닿음")
+        if e.get("by_browser"):
+            note.append(f"브라우저로 {e['by_browser']}건 받음")
         if e.get("blocked"):
             note.append("본문 403")
         if c.get("new") and (e.get("short", 0) + e.get("failed", 0)) == c["new"]:
@@ -286,6 +344,7 @@ def main() -> None:
     parser.add_argument("--since", default=DEFAULT_SINCE, help=f"기존 회사의 새 글 기준일 (기본 {DEFAULT_SINCE})")
     parser.add_argument("--only", action="append", help="이 회사만 (여러 번 지정 가능)")
     parser.add_argument("--no-content", action="store_true", help="본문 추출을 건너뛴다 (목록만 빠르게)")
+    parser.add_argument("--no-browser", action="store_true", help="requests 로 실패한 본문을 브라우저로 다시 받지 않는다")
     parser.add_argument("--run-id", help="결과 디렉터리 이름 (기본: 실행 시각)")
     args = parser.parse_args()
 
@@ -300,13 +359,14 @@ def main() -> None:
 
     session = requests.Session()
     session.headers.update(HEADERS)
+    browser = LazyBrowser(enabled=not args.no_browser and not args.no_content)
     records, reports = [], []
     for source in sources:
         seen_ids = baseline.get(source["name"], set())
         new_company = not seen_ids
         company_since = as_of - relativedelta(months=NEW_COMPANY_MONTHS) if new_company else since
         try:
-            found, report = collect_company(session, source, seen_ids, company_since, date_cache, args)
+            found, report = collect_company(session, source, seen_ids, company_since, date_cache, browser, args)
         except Exception as exc:  # noqa: BLE001 — 한 회사 실패가 전체를 멈추면 안 된다
             found, report = [], {"company": source["name"], "blog_url": source["url"], "error": str(exc)[:200]}
         report["new_company"] = new_company
@@ -319,6 +379,7 @@ def main() -> None:
         records.extend(found)
         reports.append(report)
         save_json(DATE_CACHE, date_cache)
+    browser.close()
 
     meta = {
         "run_id": run_id,
