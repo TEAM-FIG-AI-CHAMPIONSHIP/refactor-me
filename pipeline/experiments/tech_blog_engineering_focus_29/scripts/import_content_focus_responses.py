@@ -224,6 +224,13 @@ def main():
         part_flagged = 0
 
         for article_id, content in content_map.items():
+            if not isinstance(content, str):
+                flagged_summary_like.append(
+                    (company, article_id, f"(content가 문자열이 아님: {content!r})")
+                )
+                part_flagged += 1
+                continue
+
             if looks_like_summary(content):
                 flagged_summary_like.append(
                     (company, article_id, first_sentence(content))

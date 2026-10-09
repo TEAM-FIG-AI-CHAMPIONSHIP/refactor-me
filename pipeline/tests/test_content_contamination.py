@@ -42,11 +42,18 @@ def test_first_sentence_empty_string() -> None:
     assert first_sentence("") == ""
 
 
+def test_first_sentence_ignores_period_in_abbreviation() -> None:
+    """PR #244 리뷰(ehlung) 재현 — Node.js 처럼 마침표 뒤에 공백이 없으면
+    문장 경계로 보지 않는다."""
+    content = "Node.js 기반 서버의 메모리 누수 대응 경험을 다룬다. 다음 문장."
+    assert first_sentence(content) == "Node.js 기반 서버의 메모리 누수 대응 경험을 다룬다."
+
+
 # ── looks_like_summary: #145에서 실제 확인된 오염 사례 ─────────────────────────
 
 
 def test_hancom_02_contaminated_example_flagged() -> None:
-    """#145 재현 사례 그대로 — 실제로 오탐지됐어야 하는 문장."""
+    """#145 재현 사례 그대로 — 실제로 탐지됐어야 하는 문장."""
     content = (
         "서론에서는 HWPX 파싱 전체 흐름을 정리한다. "
         "문서는 Document→Section→Para 구조로 모델링하고 각 요소를 파싱한다."
@@ -112,7 +119,7 @@ def test_contamination_ratio_all_contaminated() -> None:
 
 def test_contamination_ratio_mixed() -> None:
     contents = [
-        "직접 겪은 장애를 설명합니다.",  # 오염 아님 (마침표 없음 -> 전체가 첫 문장, "설명한다"가 아니라 "설명합니다")
+        "직접 겪은 장애를 설명합니다.",  # 오염 아님 ("설명한다"가 아니라 "설명합니다"라 어미가 안 맞음)
         "이 글은 장애 대응 과정을 다룬다.",  # 오염
         "이 사례는 성능 개선을 분석한다.",  # 오염
         "저희 팀이 실제로 구현한 내용입니다.",  # 오염 아님
