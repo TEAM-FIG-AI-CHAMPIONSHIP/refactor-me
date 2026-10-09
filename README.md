@@ -53,8 +53,6 @@ GitHub 저장소를 넣으면 코드에서 **이미 만들어 본 것**을 찾�
 
 - 79개 중 15개 조합은 근거 인용이 원문과 일치하는지 **확인할 수 없는** 상태입니다 —
   [`data/README.md`](data/README.md#근거-인용-정확도가-검증되지-않은-조합)
-- 영역과 공고는 영역 이름의 토큰이 공고에 들어 있는지로만 이어 붙여서, 상관없는 공고가
-  섞일 수 있습니다 — [#236](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/236)
 
 ## Repository structure
 
