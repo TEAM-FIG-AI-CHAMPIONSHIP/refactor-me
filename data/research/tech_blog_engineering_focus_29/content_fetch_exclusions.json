@@ -1,0 +1,157 @@
+{
+  "description": "fetch_article_content.py가 '성공'(len>=300)으로 집계했지만 실제로는 기사 본문이 아닌 내용(위젯/네비게이션)을 받아온 article_id 목록. proposal_validator의 요약↔원문 대조 측정에서 content_by_id로 넘기면 안 되는 대상이며, '원문 확보 실패'로 따로 집계해야 한다 (unknown ≠ 탈락).",
+  "checked_total": 1044,
+  "excluded_count": 18,
+  "excluded_in_published_740_count": 14,
+  "detection_methods_used": [
+    "exact_duplicate_hash (회사 내 content 완전 중복 탐지)",
+    "title_keyword_overlap (제목 단어가 본문에 전혀 없는 경우 탐지)",
+    "length_under_1000_manual_review (1,000자 미만 32건 전수 수동 확인)"
+  ],
+  "excluded": [
+    {
+      "article_id": "02f656b3b195c65c",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/pie-chart-composition-ratio/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "0352ad82088fc74b",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/game-revenue-currency-standard/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "036415c61ef55976",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/content-flow-analysis/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "047dee9d38ee3c12",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/imagine-2026-ai-design-seminar-review/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": false
+    },
+    {
+      "article_id": "22b2ddb98f8d3d70",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/com2us-tableau-datafest-2025/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": false
+    },
+    {
+      "article_id": "33f762a7b6fa5325",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/common-metric-standard/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "482d5334b647fa0f",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/kubernetes-gitops-argocd-multi-cluster-deployment/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "48d7330d63131f03",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/sd-archive-ai-tool/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": false
+    },
+    {
+      "article_id": "4c112eb025b13710",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/owasp-web-application-security-standard/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": false
+    },
+    {
+      "article_id": "4e09807a4a6b1e5e",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/metric-filter-management/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "59d757d7ca8deafa",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/internal-user-exclusion/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "8587fd2dd3d4b262",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/game-web-shop-community-pg-payment-hive-strategy/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "a248a02b2d6edb36",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/post-launch-time-settings/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "d1d03db512975d07",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/mobile-operations-check/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "dc7805003df88d7f",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/chart-period-comparison/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "e02e9e3269c5dc5b",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/marketing-performance-by-dimension/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "fd5b6e8bdb688fa0",
+      "company": "컴투스",
+      "url": "https://on.com2us.com/tech/hive-analytics-new-version-part2/",
+      "detection_method": "exact_duplicate_hash",
+      "reason": "trafilatura가 기사 본문 대신 '관련글' 사이드바 위젯을 추출함 (17건 전체 동일 내용)",
+      "in_published_740": true
+    },
+    {
+      "article_id": "57837176f27ed4e7",
+      "company": "네이버",
+      "url": "https://d2.naver.com/helloworld/4452165",
+      "detection_method": "length_under_1000_manual_review",
+      "reason": "Playwright로 받았음에도 본문이 아니라 제목 반복+사이트 네비게이션+댓글창 UI+저작권 푸터만 추출됨",
+      "in_published_740": true
+    }
+  ]
+}
