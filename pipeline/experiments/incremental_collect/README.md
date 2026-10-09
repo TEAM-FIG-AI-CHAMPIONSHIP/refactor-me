@@ -45,6 +45,7 @@ RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scri
 - **기준일**: 기존 회사는 `--since`(기본 2026-09-12, 첫 수집 #30 의 하루 전). 기준선에 글이 없는 회사(새로 추가한 회사)는 최근 12개월.
 - **날짜를 모르는 글**은 글 HTML 에서 게시일을 다시 읽는다(`repair_dates.resolve_real_date` — JSON-LD → og → time → `__NEXT_DATA__`). 거기도 없으면 버리지 않고 `needs_review`. sitemap `lastmod` 는 믿지 않는다(#58 · #62).
 - **본문**은 requests 로 먼저 받고, 비어 있거나 403 이면 브라우저(Playwright)로 한 번 더 받는다. 함수는 `fetch_article_content.py` 의 `fetch_via_playwright` 를 그대로 쓴다. playwright 가 없으면 재시도 없이 넘어간다(`--no-browser` 로 끌 수 있다).
+- **본문이 아닌 것**: 300자를 넘겨도 사이드바 위젯을 뽑은 경우가 있다(#245, 컴투스 "관련글"). 같은 회사 글 두 편의 본문 단어 집합이 60% 이상 겹치면 `not_article` 로 바꾼다. 위젯끼리는 0.80 이상, 서로 다른 글은 0.21 이하였다.
 - HTML 에서 확인한 게시일은 `data/work/incremental_collect/date_cache.json` 에 남겨 다음 실행부터 다시 열지 않는다.
 
 출력
@@ -66,7 +67,7 @@ RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scri
 | `sitemap_lastmod` | sitemap 이 준 값 (참고용, 판정에 쓰지 않음) |
 | `discovered_by` | `["rss"]` · `["sitemap"]` |
 | `status` | `new` · `needs_review` |
-| `http_status` · `extraction` | 본문 요청 결과. `ok` · `short`(300자 미만) · `blocked`(403/429) · `failed` |
+| `http_status` · `extraction` | 본문 요청 결과. `ok` · `short`(300자 미만) · `blocked`(403/429) · `failed` · `not_article`(위젯 등 본문이 아님) |
 | `fetched_by` | `requests` · `playwright` |
 | `content` · `content_length` · `content_hash` · `fetched_at` | 본문 (`new` 이고 추출된 것만) |
 
@@ -78,3 +79,4 @@ B 의 검증(요약체 · 404 · 12개월)은 ⑤ 다음에 이 레코드를 받
 - 업스테이지: 글 HTML 에 게시일 메타가 없어 `needs_review` 로 남는다.
 - 네이버(D2) · 카카오 · NHN Cloud 는 JS 로 그려져 `requests` 로는 본문이 비고, 당근 · 여기어때는 `requests` 에 403 을 준다. 다섯 곳 모두 브라우저로는 열린다(로컬, 20/20). 브라우저 재시도는 한 건에 15초 안팎이라 느리다.
 - 컴투스처럼 회사 피드에 비기술 글(게임 리뷰 · 행사)이 섞이는 곳이 있다. 걸러 내는 것은 분류 단계 몫이다.
+- `not_article` 은 짝이 있어야 잡힌다. 한 실행에서 한 번만 나온 위젯은 `ok` 로 남는다(2026-10-09 실행: 컴투스 2건).

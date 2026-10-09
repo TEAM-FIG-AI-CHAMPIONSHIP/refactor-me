@@ -25,7 +25,9 @@ from __future__ import annotations
 import argparse
 import glob
 import hashlib
+import itertools
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -69,6 +71,10 @@ TIMEOUT = 12
 DELAY = 0.3  # #39: 빠르게 순회하면 Cloudflare 가 IP 단위로 일시 차단한 전례가 있다
 MAX_DATE_CHECKS = 500  # 회사당 HTML 로 게시일을 새로 확인할 최대 글 수 (캐시에 있으면 세지 않는다)
 MIN_CONTENT = 300
+# 같은 회사 글 두 편의 본문 단어 집합이 이만큼 겹치면 본문이 아니라 사이드바 위젯 등
+# 공통 블록을 뽑은 것으로 본다. 컴투스 "관련글" 위젯끼리는 0.80 이상, 서로 다른 글은
+# 0.21 이하였다 (2026-10-09 실행, #245 리뷰).
+NEAR_DUPLICATE = 0.6
 
 
 def load_json(path: Path):
@@ -196,6 +202,26 @@ class LazyBrowser:
             self._playwright.stop()
 
 
+def mark_near_duplicates(records: list[dict]) -> int:
+    """같은 회사 안에서 본문이 거의 같은 글을 본문이 아닌 것(not_article)으로 바꾼다.
+
+    300자 기준만 보면 위젯도 "성공" 이 된다(#245). 페이지마다 위젯이 조금씩 달라
+    해시 비교로는 안 잡혀서, 단어 집합 겹침(Jaccard)으로 본다. 한 번만 나온 위젯은
+    비교할 짝이 없어 못 잡는다.
+    """
+    fetched = [r for r in records if r.get("extraction") == "ok" and r.get("content")]
+    tokens = {r["article_id"]: set(re.findall(r"[가-힣A-Za-z0-9]{2,}", r["content"])) for r in fetched}
+    flagged: set[str] = set()
+    for a, b in itertools.combinations(fetched, 2):
+        ta, tb = tokens[a["article_id"]], tokens[b["article_id"]]
+        if ta and tb and len(ta & tb) / len(ta | tb) >= NEAR_DUPLICATE:
+            flagged.update((a["article_id"], b["article_id"]))
+    for record in fetched:
+        if record["article_id"] in flagged:
+            record["extraction"] = "not_article"
+    return len(flagged)
+
+
 def collect_company(
     session: requests.Session,
     source: dict,
@@ -271,7 +297,7 @@ def collect_company(
     report["date_checks"] = date_checks
 
     # ⑤ 새 글만 본문 추출 — requests 가 실패하면 브라우저로 한 번 더
-    extraction = {"ok": 0, "short": 0, "blocked": 0, "failed": 0, "by_browser": 0}
+    extraction = {"ok": 0, "short": 0, "blocked": 0, "failed": 0, "not_article": 0, "by_browser": 0}
     fetched_at = datetime.now(timezone.utc).isoformat()
     for record in records:
         if record["status"] != "new" or args.no_content:
@@ -291,6 +317,9 @@ def collect_company(
                 extraction["by_browser"] += 1
         record.update(result, fetched_at=fetched_at)
         extraction[result["extraction"]] += 1
+    not_article = mark_near_duplicates(records)
+    extraction["ok"] -= not_article
+    extraction["not_article"] += not_article
     # (#240) B 의 검증 함수(요약체 · 404 · 12개월)는 PR 2 에서 여기에 붙인다.
 
     report.update(counts=counts, extraction=extraction)
@@ -299,11 +328,13 @@ def collect_company(
 
 def render_summary(meta: dict, reports: list[dict]) -> str:
     total = {"seen": 0, "new": 0, "needs_review": 0, "older": 0}
-    blocked = 0
+    blocked = ok = not_article = 0
     for r in reports:
         for key in total:
             total[key] += r.get("counts", {}).get(key, 0)
         blocked += r.get("extraction", {}).get("blocked", 0)
+        ok += r.get("extraction", {}).get("ok", 0)
+        not_article += r.get("extraction", {}).get("not_article", 0)
     lines = [
         f"# 증분 수집 실행 — {meta['run_id']}",
         "",
@@ -311,9 +342,11 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
         + (" · 본문 추출 생략" if meta["no_content"] else ""),
         "",
         f"**새 글 {total['new']}건 · 확인 필요 {total['needs_review']}건 · 이미 본 글 {total['seen']}건**"
-        f" (기준일 이전으로 판명 {total['older']}건, 본문 403 {blocked}건)",
+        f" (기준일 이전으로 판명 {total['older']}건)",
         "",
-        "| 회사 | 방식 | 새 글 | 확인 필요 | 이미 본 글 | 본문 ok/짧음/403/실패 | 비고 |",
+        f"새 글 본문: 확보 {ok}건 · 본문 아님 {not_article}건 · 403 {blocked}건",
+        "",
+        "| 회사 | 방식 | 새 글 | 확인 필요 | 이미 본 글 | 본문 ok/짧음/403/실패/본문아님 | 비고 |",
         "|---|---|---:|---:|---:|---|---|",
     ]
     for r in reports:
@@ -329,11 +362,13 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
             note.append(f"브라우저로 {e['by_browser']}건 받음")
         if e.get("blocked"):
             note.append("본문 403")
+        if e.get("not_article"):
+            note.append(f"본문 아님 {e['not_article']}건 — 같은 회사 글끼리 거의 같은 내용(위젯)")
         if c.get("new") and (e.get("short", 0) + e.get("failed", 0)) == c["new"]:
             note.append("본문 비어 있음 — JS 렌더 의심")
         lines.append(
             f"| {r['company']} | {r.get('strategy', '-')} | {c.get('new', 0)} | {c.get('needs_review', 0)} "
-            f"| {c.get('seen', 0)} | {e.get('ok', 0)}/{e.get('short', 0)}/{e.get('blocked', 0)}/{e.get('failed', 0)} "
+            f"| {c.get('seen', 0)} | {e.get('ok', 0)}/{e.get('short', 0)}/{e.get('blocked', 0)}/{e.get('failed', 0)}/{e.get('not_article', 0)} "
             f"| {' · '.join(note)} |"
         )
     return "\n".join(lines) + "\n"
