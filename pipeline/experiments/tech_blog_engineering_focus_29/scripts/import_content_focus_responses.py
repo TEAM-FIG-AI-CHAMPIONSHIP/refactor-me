@@ -339,7 +339,8 @@ def main():
         print(
             f"요약체 의심으로 보류 ({len(flagged_summary_like)}건) — "
             "병합하지 않음, 확인 후 fetch_article_content.py로 다시 채우거나 "
-            "오탐이면 수동으로 처리하세요:"
+            "오탐이면 수동으로 처리하세요. 같은 응답의 engineering_focus는 "
+            "이 검사와 상관없이 그대로 병합됩니다 (#241 회의에서 결정 예정):"
         )
 
         for company, article_id, preview in flagged_summary_like:
