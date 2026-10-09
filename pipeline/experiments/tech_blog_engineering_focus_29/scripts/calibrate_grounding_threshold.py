@@ -19,6 +19,12 @@
 구조적으로 낮다 — 요약 품질과 무관한 신호라 한글 비중 30% 미만인 원문은
 표본에서 뺀다 (`--min-hangul-ratio`).
 
+대조군은 **쌍별로** 넣는다 — 여러 건을 평균 내면 노이즈가 묻혀 실제보다
+낙관적인 오탐률이 나온다(ehlung 리뷰, PR #246: 평균으로는 오탐 0%였는데
+쌍별로 보니 7~8%였다). 실제 채점(C의 GPT 비교, A의 레코드 판정)도 쌍
+하나씩 보므로 쌍별 집계가 맞다. 시드를 여러 개 합쳐 표본을 늘린다
+(`--seeds`).
+
 이 스크립트는 ``career_compass_pipeline.grounding``의 함수를 그대로 쓴다 —
 기준치를 정한 로직과 실제 쓰는 로직이 갈라지면 다음에 재현할 때 수치가
 안 맞는다.
@@ -38,7 +44,7 @@ from pathlib import Path
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR.parents[2] / "src"))
 
-from career_compass_pipeline.grounding import grounding_score, hangul_ratio  # noqa: E402
+from career_compass_pipeline.grounding import grounding_score, hangul_ratio
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 ENGFOCUS_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "engineering_focus"
@@ -79,6 +85,7 @@ def load_companies(min_hangul_ratio: float) -> dict[str, tuple[list[str], dict[s
 
 
 def sample_scores(companies, seed: int) -> tuple[list[float], list[float]]:
+    """자기 글 점수와, **쌍별**(평균 아님) 대조군 점수를 돌려준다."""
     rng = random.Random(seed)
     self_scores, other_scores = [], []
 
@@ -89,8 +96,7 @@ def sample_scores(companies, seed: int) -> tuple[list[float], list[float]]:
 
             others = [x for x in valid_ids if x != aid]
             sample_others = rng.sample(others, min(CONTROL_SAMPLES_PER_SELF, len(others)))
-            other_ovs = [grounding_score(summary, content_by_id[o]) for o in sample_others]
-            other_scores.append(sum(other_ovs) / len(other_ovs))
+            other_scores.extend(grounding_score(summary, content_by_id[o]) for o in sample_others)
 
     return self_scores, other_scores
 
@@ -103,7 +109,7 @@ def error_rates(self_scores: list[float], other_scores: list[float], threshold: 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--seeds", type=int, nargs="+", default=[7, 99, 2024])
     parser.add_argument("--min-hangul-ratio", type=float, default=0.3)
     args = parser.parse_args()
 
@@ -111,8 +117,13 @@ def main() -> None:
     total_articles = sum(len(v[0]) for v in companies.values())
     print(f"대조군 가능한 회사 수: {len(companies)}, 유효 article 수: {total_articles}")
 
-    self_scores, other_scores = sample_scores(companies, args.seed)
-    print(f"표본 수: 자기글 {len(self_scores)}건 / 대조군 {len(other_scores)}건")
+    self_scores, other_scores = [], []
+    for seed in args.seeds:
+        s, o = sample_scores(companies, seed)
+        self_scores += s
+        other_scores += o
+
+    print(f"표본 수(시드 {len(args.seeds)}개 합산): 자기글 {len(self_scores)}건 / 대조군(쌍별) {len(other_scores)}건")
     print()
     print(
         f"자기 글 — min {min(self_scores):.3f} / 평균 {sum(self_scores)/len(self_scores):.3f} "
@@ -124,7 +135,7 @@ def main() -> None:
     )
     print()
     print(f"{'기준치':>6s} {'놓침(FN)':>10s} {'오탐(FP)':>10s}")
-    for t in (0.40, 0.45, 0.48, 0.50, 0.52, 0.55, 0.60, 0.65):
+    for t in (0.45, 0.50, 0.55, 0.58, 0.60, 0.62, 0.65, 0.70):
         fn, fp = error_rates(self_scores, other_scores, t)
         print(f"{t:>6.2f} {fn*100:>9.1f}% {fp*100:>9.1f}%")
 

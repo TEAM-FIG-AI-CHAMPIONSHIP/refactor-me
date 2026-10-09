@@ -36,6 +36,9 @@ MAX_AGE_DAYS = 365
 # 판단 불가가 아니라 확정된 실패라 fail 쪽 코드(http_404)로 따로 뺀다.
 _UNUSABLE_EXTRACTIONS = frozenset({"not_article", "short", "blocked", "failed"})
 _EXTRACTION_REASON_CODES = {"gone": "http_404"}
+_UNKNOWN_REASON_CODES = frozenset(
+    {"needs_review", "non_korean", "no_original", *_UNUSABLE_EXTRACTIONS}
+)
 
 
 def validate_collected_article(record: dict, *, as_of: datetime) -> dict:
@@ -55,13 +58,18 @@ def validate_collected_article(record: dict, *, as_of: datetime) -> dict:
         reasons.append("needs_review")
 
     extraction = record.get("extraction")
-    if extraction in _EXTRACTION_REASON_CODES:
+    if extraction is None:
+        reasons.append("no_original")
+    elif extraction in _EXTRACTION_REASON_CODES:
         reasons.append(_EXTRACTION_REASON_CODES[extraction])
     elif extraction in _UNUSABLE_EXTRACTIONS:
         reasons.append(extraction)
 
+    # content가 있어도 extraction이 "ok"가 아니면 그 content는 못 믿는다 — 위젯
+    # (not_article)이나 300자 미만 조각(short)이 우연히 요약체 어미로 끝나면
+    # "요약체 오염"으로 fail 시키는 셈이라 "모름 ≠ 탈락"과 어긋난다(C·A 리뷰).
     content = record.get("content")
-    if content:
+    if extraction == "ok" and content:
         if hangul_ratio(content) < MIN_HANGUL_RATIO:
             reasons.append("non_korean")
         elif looks_like_summary(content):
@@ -76,8 +84,7 @@ def validate_collected_article(record: dict, *, as_of: datetime) -> dict:
     if not reasons:
         return {"status": "pass", "reasons": []}
 
-    unknown_codes = {"needs_review", "non_korean", *_UNUSABLE_EXTRACTIONS}
-    status = "unknown" if all(r in unknown_codes for r in reasons) else "fail"
+    status = "unknown" if all(r in _UNKNOWN_REASON_CODES for r in reasons) else "fail"
     return {"status": status, "reasons": reasons}
 
 

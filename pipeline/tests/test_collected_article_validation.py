@@ -58,6 +58,37 @@ def test_gone_extraction_is_fail_not_unknown() -> None:
     assert result["reasons"] == ["http_404"]
 
 
+def test_short_extraction_with_summary_like_leftover_is_unknown_not_fail() -> None:
+    """A 레코드는 short일 때도 받은 조각을 content에 남긴다. 그 조각이 우연히
+    요약체 어미로 끝나도 믿을 수 없는 본문이라 summary_like로 fail시키면
+    안 된다 (C·A 리뷰 재현)."""
+    result = validate_collected_article(
+        record(extraction="short", content="이 글은 쿠버네티스 클러스터 운영 경험을 다룬다."),
+        as_of=AS_OF,
+    )
+    assert result["status"] == "unknown"
+    assert result["reasons"] == ["short"]
+
+
+def test_not_article_with_summary_like_leftover_is_unknown_not_fail() -> None:
+    result = validate_collected_article(
+        record(extraction="not_article", content="이 글은 쿠버네티스 클러스터 운영 경험을 다룬다."),
+        as_of=AS_OF,
+    )
+    assert result["status"] == "unknown"
+    assert result["reasons"] == ["not_article"]
+
+
+def test_missing_extraction_is_unknown_no_original() -> None:
+    """--no-content로 돌리면 extraction 필드가 아예 없다. 걸리는 게 없어서
+    pass가 되면 안 된다 (A 리뷰 재현)."""
+    result = validate_collected_article(
+        {"status": "new", "published_at": "2026-09-01T00:00:00+00:00"}, as_of=AS_OF
+    )
+    assert result["status"] == "unknown"
+    assert result["reasons"] == ["no_original"]
+
+
 def test_non_korean_content_is_unknown() -> None:
     result = validate_collected_article(
         record(content="This article is written entirely in English about systems."),

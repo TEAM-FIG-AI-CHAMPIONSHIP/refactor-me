@@ -10,9 +10,12 @@ quote를 원문과 직접 대조하면 정상 제안도 대부분 떨어집니�
 bigram 중 원문에도 있는 비율)입니다 — 요약은 짧고 원문은 길어서 대칭
 Jaccard는 원문 쪽 분모가 커 전부 낮게 깔립니다.
 
-``GROUNDING_THRESHOLD``(0.52)는 #241에서 자기 글(진짜 근거)과 대조군
-(같은 회사 다른 글)의 포함률 분포를 재서 정했습니다 — 오탐 0% · 놓침
-2.1%. 재현: ``pipeline/experiments/tech_blog_engineering_focus_29/scripts/
+``GROUNDING_THRESHOLD``(0.55)는 #241에서 자기 글(진짜 근거)과 대조군
+(같은 회사 다른 글)의 포함률 분포를 재서 정했습니다 — 놓침·오탐 각
+4.2%(쌍별 비교, 자기글 288 / 대조군 864, 시드 3개 합산). 처음엔 대조군을
+3건 평균 내 0.52를 잡아 "오탐 0%"로 보였지만, 실제 채점은 쌍 하나씩이라
+평균이 노이즈를 가려 과도하게 낙관적이었습니다(ehlung 리뷰, PR #246).
+재현: ``pipeline/experiments/tech_blog_engineering_focus_29/scripts/
 calibrate_grounding_threshold.py``.
 
 원문이 한국어가 아니면(업스테이지 등 영어·일본어 보도자료) 요약이 늘
@@ -24,7 +27,7 @@ from __future__ import annotations
 
 import re
 
-GROUNDING_THRESHOLD = 0.52
+GROUNDING_THRESHOLD = 0.55
 MIN_HANGUL_RATIO = 0.3
 
 _NON_WORD_RE = re.compile(r"[^가-힣A-Za-z0-9]")
