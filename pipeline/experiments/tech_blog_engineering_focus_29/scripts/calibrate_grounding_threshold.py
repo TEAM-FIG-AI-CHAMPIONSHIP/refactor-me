@@ -44,7 +44,7 @@ from pathlib import Path
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR.parents[2] / "src"))
 
-from career_compass_pipeline.grounding import grounding_score, hangul_ratio
+from career_compass_pipeline.grounding import MIN_HANGUL_RATIO, grounding_score, hangul_ratio
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 ENGFOCUS_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "engineering_focus"
@@ -110,7 +110,7 @@ def error_rates(self_scores: list[float], other_scores: list[float], threshold: 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="+", default=[7, 99, 2024])
-    parser.add_argument("--min-hangul-ratio", type=float, default=0.3)
+    parser.add_argument("--min-hangul-ratio", type=float, default=MIN_HANGUL_RATIO)
     args = parser.parse_args()
 
     companies = load_companies(args.min_hangul_ratio)

@@ -10,25 +10,33 @@ quote를 원문과 직접 대조하면 정상 제안도 대부분 떨어집니�
 bigram 중 원문에도 있는 비율)입니다 — 요약은 짧고 원문은 길어서 대칭
 Jaccard는 원문 쪽 분모가 커 전부 낮게 깔립니다.
 
-``GROUNDING_THRESHOLD``(0.55)는 #241에서 자기 글(진짜 근거)과 대조군
-(같은 회사 다른 글)의 포함률 분포를 재서 정했습니다 — 놓침·오탐 각
-4.2%(쌍별 비교, 자기글 288 / 대조군 864, 시드 3개 합산). 처음엔 대조군을
-3건 평균 내 0.52를 잡아 "오탐 0%"로 보였지만, 실제 채점은 쌍 하나씩이라
-평균이 노이즈를 가려 과도하게 낙관적이었습니다(ehlung 리뷰, PR #246).
-재현: ``pipeline/experiments/tech_blog_engineering_focus_29/scripts/
-calibrate_grounding_threshold.py``.
+``GROUNDING_THRESHOLD``(0.56)는 #241에서 자기 글(진짜 근거)과 대조군
+(같은 회사 다른 글)의 포함률 분포를 재서 정했습니다 — 놓침 4.2% · 오탐
+3.9%(쌍별 비교, 자기글 288 / 대조군 864, 시드 3개 합산, ``MIN_HANGUL_RATIO``
+수정 반영). 처음엔 대조군을 3건 평균 내 0.52를 잡아 "오탐 0%"로 보였지만,
+실제 채점은 쌍 하나씩이라 평균이 노이즈를 가려 과도하게 낙관적이었습니다
+(ehlung 리뷰, PR #246). 재현: ``pipeline/experiments/
+tech_blog_engineering_focus_29/scripts/calibrate_grounding_threshold.py``.
 
 원문이 한국어가 아니면(업스테이지 등 영어·일본어 보도자료) 요약이 늘
 한국어라 포함률이 구조적으로 낮습니다 — 요약 품질과 무관한 신호이므로
 ``is_grounded``는 이 경우 ``None``(측정 불가)을 돌려줍니다.
+
+``MIN_HANGUL_RATIO``(0.05)는 처음 0.3으로 잡았다가 틀렸다는 게 드러나
+고쳤습니다. 코드·명령어·해시태그가 많은 기술 글(Kubernetes·HWP 파싱
+등)은 **한국어로 쓴 글이어도** 전체 글자 중 한글 비중이 0.3을 쉽게
+밑돕니다 — 실제로 55건을 전수 조사해 보니 절반 가까이(27건)가 이렇게
+잘못 걸린 정상 한국어 글이었습니다(#241 리뷰). 진짜 비한국어(업스테이지
+등)는 한글 비중이 전부 0.024 이하였고, 그다음 값(코드 많은 한국어 글)은
+0.0557부터라 그 사이(0.05)로 기준을 내렸습니다.
 """
 
 from __future__ import annotations
 
 import re
 
-GROUNDING_THRESHOLD = 0.55
-MIN_HANGUL_RATIO = 0.3
+GROUNDING_THRESHOLD = 0.56
+MIN_HANGUL_RATIO = 0.05
 
 _NON_WORD_RE = re.compile(r"[^가-힣A-Za-z0-9]")
 _HANGUL_RE = re.compile(r"[가-힣]")

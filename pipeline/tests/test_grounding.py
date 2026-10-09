@@ -108,4 +108,4 @@ def test_is_grounded_custom_threshold() -> None:
 
 
 def test_grounding_threshold_matches_calibration() -> None:
-    assert GROUNDING_THRESHOLD == 0.55
+    assert GROUNDING_THRESHOLD == 0.56
