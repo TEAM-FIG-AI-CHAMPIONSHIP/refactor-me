@@ -656,6 +656,11 @@ export function rankEvidenceFile(
   ) {
     score -= 30;
   }
+  // `.github` 아래 배포 설정(workflows)은 배포 근거라 그대로 두고, 나머지는 저장소
+  // 운영 자동화입니다 — 배포·프로젝트 동기화 스크립트가 .py·.js·.sh 라 소스로 잡히고
+  // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
+  // 복사해 오는 경우가 많아(automate_playstore.py) 저장소 주인의 구현도 아닙니다.
+  if (kind !== "delivery" && pathSegments(lower)[0] === ".github") score -= 30;
   if (kind === "readme" || kind === "manifest" || kind === "delivery")
     score -= depth * 3;
 
