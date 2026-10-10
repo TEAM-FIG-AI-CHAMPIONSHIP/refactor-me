@@ -50,6 +50,16 @@ LABELS = {
     "blog_evidence_unique": "블로그 근거 (고유 글)",
 }
 STATUSES = ("pass", "fail", "unknown")
+STAGE_KEYS = (
+    "total_unique_evidence",
+    "stage_1_원문확보",
+    "stage_2_한국어측정가능",
+    "stage_3_근거측정",
+    "check_404",
+    "check_신선도_오늘기준",
+    "check_신선도_window기준",
+    "전부_통과",
+)
 
 
 def load_json(path: Path):
@@ -105,6 +115,14 @@ def published_evidence() -> dict:
         return result
 
     stage = load_json(stage_path)
+    # #262 형식(리뷰 반영 전). 칸 이름이 바뀌면 멈추지 않고 무엇이 없는지 대조에 적는다.
+    missing = [key for key in STAGE_KEYS if key not in stage]
+    if missing:
+        result["stages"] = None
+        result["mismatches"].append(
+            f"stage_report.json 형식이 바뀌어 단계 표를 못 읽음 — 없는 칸: {', '.join(missing)}"
+        )
+        return result
     result["stages"] = stage
     expected = {
         "404": stage["check_404"],
@@ -165,11 +183,15 @@ def new_articles(run_id: str) -> dict:
                     f"{row['company']}: 수집 {collected}(새 글 + 확인 필요) ≠ 검증 {validated}"
                 )
 
+    # 글 목록(RSS · sitemap)을 아예 못 받은 회사. "새 글 0건" 과 섞이면 안 된다.
+    not_collected = [row["company"] for row in companies if row["strategy"] == "none"]
+
     return {
         "run_id": run["run_id"],
         "as_of": run.get("as_of"),
         "since": run.get("since"),
         "has_validation": has_validation,
+        "not_collected": not_collected,
         "companies": companies,
         "totals": dict(totals),
         "reasons": dict(reasons.most_common()),
@@ -236,7 +258,10 @@ def render(published: dict, evidence: dict, new: dict) -> str:
         ]
     else:
         lines += [
-            "요약 ↔ 원문: `stage_report.json` 이 아직 없습니다(#262). 404 · 신선도만 냅니다.",
+            (
+                "요약 ↔ 원문: `stage_report.json`(#262)을 읽지 못했습니다(없거나 형식이 다름 —"
+                " 아래 대조 참고). 404 · 신선도만 냅니다."
+            ),
             "",
         ]
 
@@ -283,7 +308,7 @@ def render(published: dict, evidence: dict, new: dict) -> str:
     lines += [
         (
             f"새 글 **{t['new']}** · 확인 필요 {t['needs_review']} · 이미 본 글 {t['seen']} "
-            f"· 본문 아님 {t['not_article']}"
+            f"· 본문 아님 {t['not_article']} · 글 목록을 못 받은 회사 {len(new['not_collected'])}곳"
         ),
         "",
         (
@@ -305,6 +330,9 @@ def render(published: dict, evidence: dict, new: dict) -> str:
 
     for row in new["companies"]:
         name = row["company"] + (" (새 회사)" if row["new_company"] else "")
+        if row["strategy"] == "none":
+            lines.append(f"| ⚠️ {name} | 글 목록 못 받음 | - | - | - | - | - | - | - |")
+            continue
         lines.append(
             f"| {name} | {row['strategy']} | {row['new']} | {row['needs_review']} | {row['seen']} "
             f"| {checked(row)} |"
@@ -320,20 +348,24 @@ def render(published: dict, evidence: dict, new: dict) -> str:
             *(f"| `{code}` | {n} |" for code, n in new["reasons"].items()),
         ]
 
-    mismatches = evidence["mismatches"] + new["mismatches"]
     lines += ["", "## 대조", ""]
-    lines += (
-        [f"- ⚠️ {m}" for m in mismatches]
-        if mismatches
-        else [
-            "- A 의 수집 건수와 B 의 검증 건수가 회사마다 맞습니다"
-            if new["has_validation"]
-            else "- 이 실행은 검증 이전 형식이라 수집 ↔ 검증 대조를 하지 않았습니다",
-            "- B 의 단계 리포트와 글 단위 판정 파일(404 · 신선도)이 맞습니다"
-            if stage
-            else "- B 의 단계 리포트가 없어 404 · 신선도는 글 단위 파일로만 셌습니다",
-        ]
-    )
+    if new["not_collected"]:
+        lines.append(
+            f"- ⚠️ 글 목록을 못 받은 회사 {len(new['not_collected'])}곳 — 새 글 0 이 아니라"
+            f" 수집 실패: {', '.join(new['not_collected'])}"
+        )
+    if not new["has_validation"]:
+        lines.append("- 이 실행은 검증 이전 형식이라 수집 ↔ 검증 대조를 하지 않았습니다")
+    elif new["mismatches"]:
+        lines += [f"- ⚠️ {m}" for m in new["mismatches"]]
+    else:
+        lines.append("- A 의 수집 건수와 B 의 검증 건수가 회사마다 맞습니다")
+    if evidence["mismatches"]:
+        lines += [f"- ⚠️ {m}" for m in evidence["mismatches"]]
+    elif stage:
+        lines.append("- B 의 단계 리포트와 글 단위 판정 파일(404 · 신선도)이 맞습니다")
+    else:
+        lines.append("- B 의 단계 리포트가 없어 404 · 신선도는 글 단위 파일로만 셌습니다")
     return "\n".join(lines) + "\n"
 
 
