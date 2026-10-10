@@ -10,6 +10,13 @@ C가 #251 리뷰(DaeunSon·meteorqz6)에서 부탁한 것 — "우리 요약이 
 인용돼서, 고유 글 수는 740건이다(팀이 쓰는 기준선 숫자와 같음). 판정은
 고유 글 기준으로 한 번만 센다.
 
+글 단위 판정(article_id → status·reason·score, 본문 없음)은
+``grounding_check.json``으로 커밋된다 — ``dead_link_check.json``·
+``freshness_check.json``과 같은 모양이다. 이 스크립트는 원문
+(``data/work``, 사람마다 로컬 커버리지가 다름)이 전 회사에 다 있어야
+돌아가지만, 그 결과 파일만 있으면 원문 없이도 ``stage_report.py``를
+재현할 수 있다(ehlung·meteorqz6 리뷰, PR #262).
+
 사용법:
   python pipeline/experiments/tech_blog_engineering_focus_29/scripts/validate_published_evidence.py
 """
@@ -24,13 +31,14 @@ from pathlib import Path
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR.parents[2] / "src"))
 
-from career_compass_pipeline.grounding import is_grounded
+from career_compass_pipeline.grounding import grounding_score, is_grounded
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
 ENGFOCUS_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "engineering_focus"
 CONTENT_DIR = PROJECT_ROOT / "data" / "work" / "tech_blog_engineering_focus_29" / "manual_content"
 EXCLUSIONS_FILE = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "content_fetch_exclusions.json"
+GROUNDING_CHECK_FILE = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "grounding_check.json"
 
 
 def safe_filename(name: str) -> str:
@@ -41,7 +49,9 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def validate_combo(combo_path: Path, bad_ids: set[str], cache: dict) -> list[tuple[str, str, str | None]]:
+def validate_combo(
+    combo_path: Path, bad_ids: set[str], cache: dict
+) -> list[tuple[str, str, str | None, float | None]]:
     published = load_json(combo_path)
     company_name = published["company"]["name"]
 
@@ -61,36 +71,41 @@ def validate_combo(combo_path: Path, bad_ids: set[str], cache: dict) -> list[tup
         article_id = ev["id"].removeprefix("ev-")
 
         if article_id in bad_ids or article_id not in content_by_id:
-            details.append((article_id, "unknown", "no_original"))
+            details.append((article_id, "unknown", "no_original", None))
             continue
 
         focus = ef_by_id.get(article_id)
         if not focus:
-            details.append((article_id, "unknown", "no_focus"))
+            details.append((article_id, "unknown", "no_focus", None))
             continue
 
-        grounded = is_grounded(focus, content_by_id[article_id])
+        content = content_by_id[article_id]
+        grounded = is_grounded(focus, content)
         if grounded is None:
-            details.append((article_id, "unknown", "non_korean"))
+            details.append((article_id, "unknown", "non_korean", None))
         elif grounded:
-            details.append((article_id, "pass", None))
+            details.append((article_id, "pass", None, grounding_score(focus, content)))
         else:
-            details.append((article_id, "fail", "below_threshold"))
+            details.append((article_id, "fail", "below_threshold", grounding_score(focus, content)))
 
     return details
 
 
 def classify_all() -> tuple[
-    dict[str, tuple[str, str | None]],
+    dict[str, tuple[str, str | None, float | None]],
     dict[str, list[str]],
-    list[tuple[str, str, str | None]],
-    dict[str, list[tuple[str, str, str | None]]],
+    list[tuple[str, str, str | None, float | None]],
+    dict[str, list[tuple[str, str, str | None, float | None]]],
 ]:
-    """79개 조합 전체를 돌려 ``article_id → (status, reason)`` 고유 판정을 낸다.
+    """79개 조합 전체를 돌려 ``article_id → (status, reason, score)`` 고유 판정을 낸다.
 
-    `stage_report.py`(#241 단계별 통합 리포트)가 그라운딩 로직을 다시 쓰지
-    않고 이 함수를 그대로 재사용한다 — "같은 블로그를 두 규칙으로 읽게
-    하지 않는다"와 같은 이유로, 같은 판정을 두 번 계산하지 않는다.
+    이 함수를 돌리려면 원문(`CONTENT_DIR`, `data/work`)이 전 회사에 다
+    있어야 한다 — 사람마다 로컬 커버리지가 다르다. 이 함수의 결과는
+    `main()`이 `grounding_check.json`(article_id → status·reason·score,
+    본문 없음)으로 커밋해서, 원문이 없는 사람(`stage_report.py`를 쓰는
+    C 등)도 그 파일만으로 재현할 수 있게 한다(ehlung·meteorqz6 리뷰,
+    PR #262) — "같은 블로그를 두 규칙으로 읽게 하지 않는다"와 같은
+    이유로, 같은 판정을 두 번 계산하지 않는다.
     """
     bad_ids = {e["article_id"] for e in load_json(EXCLUSIONS_FILE)["excluded"]}
     cache: dict = {}
@@ -121,12 +136,12 @@ def classify_all() -> tuple[
 
     combos_by_id: dict[str, list[str]] = {}
     for combo, details in per_combo.items():
-        for article_id, _, _ in details:
+        for article_id, _, _, _ in details:
             combos_by_id.setdefault(article_id, []).append(combo)
 
-    unique: dict[str, tuple[str, str | None]] = {}
-    for article_id, status, reason in all_details:
-        unique[article_id] = (status, reason)
+    unique: dict[str, tuple[str, str | None, float | None]] = {}
+    for article_id, status, reason, score in all_details:
+        unique[article_id] = (status, reason, score)
 
     return unique, combos_by_id, all_details, per_combo
 
@@ -151,8 +166,8 @@ def main() -> None:
     )
     assert len(all_details) - dup_excess == total  # 인용 총건수 - 중복분 = 고유 글 수
 
-    status_counts = Counter(status for status, _ in unique.values())
-    unknown_reason_counts = Counter(reason for status, reason in unique.values() if status == "unknown")
+    status_counts = Counter(status for status, _, _ in unique.values())
+    unknown_reason_counts = Counter(reason for status, reason, _ in unique.values() if status == "unknown")
 
     measurable = status_counts["pass"] + status_counts["fail"]
 
@@ -176,12 +191,26 @@ def main() -> None:
         "여러 조합에 걸치면 조합마다 한 번씩 세서 위 고유 글 수와 합이 다를 수 있음) ==="
     )
     for combo, details in per_combo.items():
-        counts = Counter(status for _, status, _ in details)
+        counts = Counter(status for _, status, _, _ in details)
         if counts["fail"] or counts["unknown"]:
             print(
                 f"{combo:30s} 전체 {len(details):3d}  pass {counts['pass']:3d}  "
                 f"fail {counts['fail']:3d}  unknown {counts['unknown']:3d}"
             )
+
+    # 글 단위 판정을 커밋한다(본문은 안 넣음) — 404·신선도 체크처럼 다른
+    # 체크도 article_id → 판정 파일을 커밋해 두는 것과 같은 모양으로
+    # 맞춘다. 원문이 없는 사람도 `stage_report.py`를 이 파일만으로 돌릴
+    # 수 있다(ehlung·meteorqz6 리뷰, PR #262).
+    grounding_check = {
+        article_id: {"status": status, "reason": reason, "score": round(score, 4) if score is not None else None}
+        for article_id, (status, reason, score) in unique.items()
+    }
+    GROUNDING_CHECK_FILE.write_text(
+        json.dumps(grounding_check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print()
+    print("완료 —", GROUNDING_CHECK_FILE)
 
     return per_combo
 

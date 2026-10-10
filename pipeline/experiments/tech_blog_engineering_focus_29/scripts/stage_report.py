@@ -5,8 +5,16 @@
 따로 실행되고 따로 보고됐다. 세 체크는 순서가 있는 필터 체인이 아니라
 **게시본 740건 전체에 독립적으로 적용되는 검사**라서, 한 글이 "어느 단계에서
 왜 빠졌는지"를 한 번에 보려면 article_id로 세 결과를 합쳐야 한다. 이 스크립트가
-그 합치는 일을 한다 — 새로 뭘 재는 게 아니라 이미 커밋된 세 결과를 묶기만
-한다(계산을 다시 하는 게 아니라 `classify_all()`을 그대로 재사용).
+그 합치는 일을 한다 — 새로 뭘 재는 게 아니라 이미 커밋된 세 결과(각각
+`grounding_check.json` · `dead_link_check.json` · `freshness_check.json`)만
+읽어서 묶는다.
+
+이 스크립트는 원문(`data/work`, 사람마다 로컬 커버리지가 다름)을 전혀
+읽지 않는다 — 셋 다 article_id 단위 판정만 커밋돼 있어서다. 원문이
+740건 전부 있어야 돌아가는 건 `validate_published_evidence.py`(이
+스크립트가 읽는 `grounding_check.json`을 만드는 쪽) 하나뿐이다
+(ehlung·meteorqz6 리뷰, PR #262 — C처럼 원문 일부만 있는 사람도 이
+스크립트는 그대로 재현할 수 있어야 한다).
 
 추가로, 세 체크를 **동시에 전부 통과**하는 글이 몇 건인지는 지금까지 어디에도
 없던 숫자라 여기서 처음 낸다 — "원문이 있고, 한국어로 측정 가능하고, 근거가
@@ -19,17 +27,12 @@
 from __future__ import annotations
 
 import json
-import sys
 from collections import Counter
 from pathlib import Path
 
-SCRIPTS_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPTS_DIR))
-
-from validate_published_evidence import classify_all
-
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 RESEARCH_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
+GROUNDING_FILE = RESEARCH_DIR / "grounding_check.json"
 DEAD_LINK_FILE = RESEARCH_DIR / "dead_link_check.json"
 FRESHNESS_FILE = RESEARCH_DIR / "freshness_check.json"
 OUTPUT_FILE = RESEARCH_DIR / "stage_report.json"
@@ -40,8 +43,8 @@ def load_json(path: Path) -> dict:
 
 
 def main() -> None:
-    unique, _combos_by_id, _all_details, _per_combo = classify_all()
-    total = len(unique)
+    grounding = load_json(GROUNDING_FILE)
+    total = len(grounding)
 
     dead_link = load_json(DEAD_LINK_FILE)
     freshness_raw = load_json(FRESHNESS_FILE)
@@ -50,11 +53,11 @@ def main() -> None:
 
     # 세 체크가 전부 본 article_id 집합이 같은지 먼저 확인한다 — 다르면
     # 합친 숫자 자체가 틀릴 수 있다.
-    assert set(dead_link) == set(unique), "dead_link_check.json과 grounding 대상 글 목록이 다름"
-    assert set(freshness) == set(unique), "freshness_check.json과 grounding 대상 글 목록이 다름"
+    assert set(dead_link) == set(grounding), "dead_link_check.json과 grounding_check.json 대상 글 목록이 다름"
+    assert set(freshness) == set(grounding), "freshness_check.json과 grounding_check.json 대상 글 목록이 다름"
 
     # ── 1단계: 원문 확보 ──────────────────────────────────────────────────
-    no_original = sum(1 for status, reason in unique.values() if reason == "no_original")
+    no_original = sum(1 for v in grounding.values() if v["reason"] == "no_original")
     has_original = total - no_original
 
     # ── 2단계: 요약이 있고 한국어로 측정 가능 (원문 확보된 것 중) ───────────
@@ -62,16 +65,16 @@ def main() -> None:
     # non_korean(비한국어 원문) 둘 다 "측정 못 함"이다. 지금 데이터엔
     # no_focus가 0건이지만, 하나라도 생기면 이걸 빼먹은 계산은 3단계
     # assert가 메시지 없이 조용히 깨진다(DaeunSon 리뷰, PR #262).
-    no_focus = sum(1 for status, reason in unique.values() if reason == "no_focus")
-    non_korean = sum(1 for status, reason in unique.values() if reason == "non_korean")
+    no_focus = sum(1 for v in grounding.values() if v["reason"] == "no_focus")
+    non_korean = sum(1 for v in grounding.values() if v["reason"] == "non_korean")
     measurable = has_original - no_focus - non_korean  # == pass + fail
 
     # ── 3단계: 요약↔원문 근거 측정 (측정 가능한 것 중) ──────────────────────
-    grounding_pass = sum(1 for status, _ in unique.values() if status == "pass")
-    grounding_fail = sum(1 for status, _ in unique.values() if status == "fail")
+    grounding_pass = sum(1 for v in grounding.values() if v["status"] == "pass")
+    grounding_fail = sum(1 for v in grounding.values() if v["status"] == "fail")
     assert grounding_pass + grounding_fail == measurable, (
         f"측정가능 {measurable}건과 pass+fail {grounding_pass + grounding_fail}건이 다름 — "
-        "unique의 unknown 이유 중 2단계 계산에서 빠진 게 있는지 확인"
+        "grounding_check.json의 unknown 이유 중 2단계 계산에서 빠진 게 있는지 확인"
     )
 
     # ── 별도 체크 1: 404 (740건 전체, 그라운딩과 독립) ──────────────────────
@@ -90,7 +93,8 @@ def main() -> None:
     # 많다. "확실히 문제 있음"과 "아직 확인 안 됨"을 구분해서 본다.
     all_pass = 0
     exclusion_reasons: Counter[str] = Counter()
-    for article_id, (status, reason) in unique.items():
+    for article_id, v in grounding.items():
+        status, reason = v["status"], v["reason"]
         reasons_here = []
         if status == "fail":
             reasons_here.append("grounding_fail")
@@ -117,8 +121,8 @@ def main() -> None:
     # (meteorqz6 리뷰, PR #262).
     all_pass_today = sum(
         1
-        for article_id, (status, _reason) in unique.items()
-        if status == "pass"
+        for article_id, v in grounding.items()
+        if v["status"] == "pass"
         and dead_link[article_id]["status"] != "gone"
         and freshness[article_id]["status"] == "pass"
     )

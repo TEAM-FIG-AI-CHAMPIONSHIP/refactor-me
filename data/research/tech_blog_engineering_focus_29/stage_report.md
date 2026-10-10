@@ -9,8 +9,12 @@
 article_id로 세 결과를 합쳐서 **게시본 740건 전체가 어느 단계에서 왜
 걸렸는지 하나의 흐름**으로 보여준다. 스크립트:
 [`stage_report.py`](../../../pipeline/experiments/tech_blog_engineering_focus_29/scripts/stage_report.py)
-(그라운딩 판정은 `validate_published_evidence.py`의 `classify_all()`을
-그대로 재사용 — 같은 판정을 두 번 계산하지 않는다)
+— 커밋된 세 판정 파일(`grounding_check.json`·`dead_link_check.json`·
+`freshness_check.json`)만 읽는다. 원문(`data/work`, 사람마다 로컬
+커버리지가 다름)을 전혀 안 읽어서, 원문이 일부만 있어도(예: C의 비교
+표본 10개 회사) 그대로 재현된다(ehlung·meteorqz6 리뷰, PR #262).
+원문이 740건 전부 있어야 하는 건 `grounding_check.json`을 만드는
+`validate_published_evidence.py` 하나뿐이다.
 
     python pipeline/experiments/tech_blog_engineering_focus_29/scripts/stage_report.py
 
