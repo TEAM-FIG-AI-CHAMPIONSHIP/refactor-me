@@ -155,6 +155,22 @@ ANTHROPIC_MODEL=claude-sonnet-5-5 RUN_ID=sonnet55-1 npm run analysis:measure
 
 단가는 `measure.script.ts`의 `PRICES`에 있고, 없는 모델은 비용 칸이 비어 나옵니다.
 
+## 시연 결과 고정
+
+시연 저장소는 라우트가 모델을 부르지 않고 미리 받아 둔 결과(`pinned-results.json`)를
+돌려줍니다. 메모리 캐시는 배포판에서 인스턴스마다 따로라 시연 중에 비어 있을 수 있습니다.
+
+```bash
+RUN_ID=baseline-1 KEY=sejong-life-be__backend REVIEWED_BY=DaeunSon NOTE="#264" npm run analysis:pin
+```
+
+`analysis:measure`가 남긴 응답 하나를 라우트와 같은 검증에 통과시켜 넣습니다. **키가 메모리
+캐시와 같아서** 저장소에 커밋이 쌓이거나 버전(분석 · 프롬프트 · 카탈로그 · 선별)이 오르면
+쓰이지 않고 평소처럼 모델을 부릅니다. 그때는 다시 재고 넣습니다. 실행의 버전이 지금 코드와
+다르면 명령이 멈춥니다.
+
+넣기 전에 저장소 주인이나 대신 확인한 사람이 후보를 봐야 합니다(`REVIEWED_BY`).
+
 ## 채팅으로 붙일 때 API와 달라지는 점
 
 API는 `system`과 `message`를 갈라 보내지만 채팅 UI에는 그 자리가 없어 이어 붙입니다.

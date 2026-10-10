@@ -178,18 +178,29 @@ def latest_run() -> str:
     return runs[-1].stem
 
 
-def new_articles(run_id: str) -> dict:
-    run = load_json(RUNS_DIR / f"{run_id}.json")
+def new_articles(run_ids: list[str]) -> dict:
+    """실행 요약을 하나 이상 읽는다. 뒤의 실행이 같은 회사를 덮어쓴다.
+
+    막힌 회사만 `--only` 로 다시 돌린 실행(#270)을 본 실행에 합치기 위해서다.
+    원문 레코드는 손대지 않고 요약만 합친다.
+    """
+    runs = [load_json(RUNS_DIR / f"{run_id}.json") for run_id in run_ids]
+    merged: dict[str, tuple[dict, str]] = {}
+    for run in runs:
+        for report in run["companies"]:
+            merged[report["company"]] = (report, run["run_id"])
+    run_reports = list(merged.values())
+    patched = {company: rid for company, (_, rid) in merged.items() if rid != runs[0]["run_id"]}
     companies = []
     totals = Counter()
     reasons = Counter()
     mismatches = []
     # 수집 중 예외가 난 회사는 리포트에 strategy · validation 없이 error 만 남는다(run_incremental.py).
     # 그 회사 때문에 나머지 회사의 검증 칸까지 꺼지지 않게 빼고 판단한다.
-    collected_reports = [c for c in run["companies"] if "error" not in c]
+    collected_reports = [report for report, _ in run_reports if "error" not in report]
     has_validation = bool(collected_reports) and all("validation" in c for c in collected_reports)
 
-    for report in run["companies"]:
+    for report, _ in run_reports:
         counts = report.get("counts", {})
         extraction = report.get("extraction", {})
         validation = report.get("validation") or {}
@@ -197,6 +208,7 @@ def new_articles(run_id: str) -> dict:
             "company": report["company"],
             "strategy": report.get("strategy"),
             "error": report.get("error"),
+            "blocked_status": report.get("blocked_status"),
             "new_company": report.get("new_company", False),
             "new": counts.get("new", 0),
             "needs_review": counts.get("needs_review", 0),
@@ -226,9 +238,14 @@ def new_articles(run_id: str) -> dict:
     configured = len(load_json(COMPANIES_FILE))
 
     return {
-        "run_id": run["run_id"],
-        "as_of": run.get("as_of"),
-        "since": run.get("since"),
+        "run_ids": run_ids,
+        "run_id": " + ".join(run_ids),
+        "as_of": runs[0].get("as_of"),
+        "since": runs[0].get("since"),
+        "patched": patched,
+        "run_as_of": {run["run_id"]: run.get("as_of") for run in runs},
+        # 첫 실행이 일부 회사만 돈 실행이면 --run 순서가 거꾸로일 가능성이 크다(#272 리뷰).
+        "first_run_partial": len(runs) > 1 and len(runs[0]["companies"]) < configured,
         "has_validation": has_validation,
         "company_count": len(companies),
         "configured_count": configured,
@@ -252,7 +269,7 @@ def render(published: dict, evidence: dict, new: dict) -> str:
         ),
         "",
         "    python pipeline/experiments/number_table/build_number_table.py"
-        + (f" --run {new['run_id']}" if new["run_id"] else ""),
+        + "".join(f" --run {run_id}" for run_id in new["run_ids"]),
         "",
         "## 1. 제출 숫자 vs 현재 게시본",
         "",
@@ -383,8 +400,15 @@ def render(published: dict, evidence: dict, new: dict) -> str:
 
     for row in new["companies"]:
         name = row["company"] + (" (새 회사)" if row["new_company"] else "")
+        if row["company"] in new["patched"]:
+            name += f" ← `{new['patched'][row['company']]}`"
         if row["error"] or row["strategy"] == "none":
-            reason = "수집 중 오류" if row["error"] else "글 목록 못 받음"
+            if row["error"]:
+                reason = "수집 중 오류"
+            elif row["blocked_status"]:
+                reason = f"막힘({row['blocked_status']})"
+            else:
+                reason = "글 목록 못 받음"
             lines.append(f"| ⚠️ {name} | {reason} | - | - | - | - | - | - | - |")
             continue
         lines.append(
@@ -403,6 +427,15 @@ def render(published: dict, evidence: dict, new: dict) -> str:
         ]
 
     lines += ["", "## 대조", ""]
+    lines += [
+        f"- 덮어씀: {company} ← `{run_id}` (실행 {new['run_as_of'][run_id]})"
+        for company, run_id in new["patched"].items()
+    ]
+    if new["first_run_partial"]:
+        lines.append(
+            f"- ⚠️ 첫 `--run`(`{new['run_ids'][0]}`)이 일부 회사만 돈 실행입니다"
+            " — 본 실행을 먼저, 다시 돈 실행을 뒤에 주세요"
+        )
     if new["company_count"] < new["configured_count"]:
         lines.append(
             f"- ⚠️ 이 실행은 {new['company_count']}곳만 돌았습니다(수집 설정 {new['configured_count']}곳)"
@@ -436,13 +469,18 @@ def render(published: dict, evidence: dict, new: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--run", help="data/research/incremental_collect/runs/<run>.json (기본: 가장 최근)"
+        "--run",
+        action="append",
+        help=(
+            "data/research/incremental_collect/runs/<run>.json (기본: 가장 최근). "
+            "여러 번 주면 뒤의 실행이 같은 회사를 덮어쓴다 — 막힌 회사만 다시 돈 실행을 합칠 때"
+        ),
     )
     args = parser.parse_args()
 
     published = count_published()
     evidence = published_evidence()
-    new = new_articles(args.run or latest_run())
+    new = new_articles(args.run or [latest_run()])
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "number_table.json").write_text(

@@ -12,6 +12,7 @@ import {
 } from "@/lib/repository-analysis/client";
 import { reviewCandidates } from "@/lib/repository-analysis/candidates";
 import { readCache, writeCache } from "@/lib/repository-analysis/cache";
+import { readPinned } from "@/lib/repository-analysis/pinned";
 import { clientKey, takeSlot } from "@/lib/repository-analysis/rate-limit";
 import {
   ANALYSIS_VERSION,
@@ -31,7 +32,8 @@ import {
  * 서버가 다시 봅니다.
  *
  * 아무것도 저장하지 않습니다. 결과 캐시는 프로세스 메모리뿐이고(`cache.ts`),
- * 확정된 경험은 브라우저에 남습니다(§13).
+ * 확정된 경험은 브라우저에 남습니다(§13). 시연 저장소만 미리 받아 둔 결과를
+ * 코드에 들고 있습니다(`pinned.ts`).
  */
 
 export const runtime = "nodejs";
@@ -212,7 +214,7 @@ export async function POST(request: Request): Promise<Response> {
 
   /* ── 3. 캐시 ─────────────────────────────────────────────────────── */
   const cacheInput = { repositoryUrl: repository.url, commitSha: repository.commitSha, roleId, versions };
-  const cached = readCache(cacheInput);
+  const cached = readCache(cacheInput) ?? readPinned(cacheInput);
   if (cached) {
     return Response.json({
       ok: true,
