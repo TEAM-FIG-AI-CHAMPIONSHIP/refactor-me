@@ -977,9 +977,9 @@
             "unknown": 0
           },
           "title": {
-            "true": 3,
+            "true": 10,
             "false": 0,
-            "unknown": 7
+            "unknown": 0
           },
           "grounded": {
             "true": 10,
@@ -1021,7 +1021,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": null
             },
@@ -1038,7 +1038,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": null
             },
@@ -1072,7 +1072,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": null
             },
@@ -1089,7 +1089,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": null
             },
@@ -1123,7 +1123,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": null
             },
@@ -1140,7 +1140,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": null
             },
@@ -1157,7 +1157,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": null
             },
@@ -1187,9 +1187,9 @@
             "unknown": 0
           },
           "title": {
-            "true": 1,
+            "true": 8,
             "false": 0,
-            "unknown": 7
+            "unknown": 0
           },
           "grounded": {
             "true": 8,
@@ -1214,7 +1214,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": true
             },
@@ -1231,7 +1231,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": true
             },
@@ -1248,7 +1248,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": true
             },
@@ -1265,7 +1265,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": true
             },
@@ -1282,7 +1282,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": true
             },
@@ -1299,7 +1299,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": true
             },
@@ -1333,7 +1333,7 @@
               "exists": true,
               "same_blog": true,
               "in_window": true,
-              "title": null,
+              "title": true,
               "grounded": true,
               "quote": true
             },
@@ -3603,9 +3603,9 @@
         "unknown": 2
       },
       "title": {
-        "true": 72,
+        "true": 79,
         "false": 0,
-        "unknown": 16
+        "unknown": 9
       },
       "grounded": {
         "true": 88,
@@ -3639,9 +3639,9 @@
         "unknown": 4
       },
       "title": {
-        "true": 54,
+        "true": 61,
         "false": 0,
-        "unknown": 19
+        "unknown": 12
       },
       "grounded": {
         "true": 68,

@@ -39,6 +39,7 @@ import re
 import sys
 from collections import Counter
 from datetime import date
+from itertools import pairwise
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -85,23 +86,36 @@ URL_DATE = re.compile(r"/(20\d{2})[-/]?(\d{2})[-/]?(\d{2})(?:[-/]|$)")  # /2025/
 
 
 class Browser:
-    """Playwright 는 필요할 때 한 번만 띄운다."""
+    """Playwright 는 필요할 때 한 번만 띄운다. 못 띄우면 안내만 하고 브라우저 없이 계속한다."""
 
     def __init__(self):
         self._pw = self._browser = None
+        self._unavailable = False
 
     def get(self):
-        if self._browser is None:
-            from playwright.sync_api import sync_playwright
-
-            self._pw = sync_playwright().start()
-            self._browser = self._pw.chromium.launch(headless=True)
+        if self._browser is None and not self._unavailable:
+            try:
+                from playwright.sync_api import Error as PlaywrightError
+                from playwright.sync_api import sync_playwright
+            except ImportError:
+                print("playwright 가 없어 브라우저 재시도 없이 채점합니다")
+                self._unavailable = True
+                return None
+            try:
+                self._pw = sync_playwright().start()
+                self._browser = self._pw.chromium.launch(headless=True)
+            except PlaywrightError as exc:
+                print(f"브라우저를 띄우지 못해 브라우저 재시도 없이 채점합니다: {exc}")
+                self._unavailable = True
         return self._browser
 
     def html(self, url: str) -> str | None:
+        browser = self.get()
+        if browser is None:
+            return None
         from playwright.sync_api import Error as PlaywrightError
 
-        context = self.get().new_context(user_agent=HEADERS["User-Agent"], locale="ko-KR")
+        context = browser.new_context(user_agent=HEADERS["User-Agent"], locale="ko-KR")
         try:
             page = context.new_page()
             page.goto(url, wait_until="networkidle", timeout=30000)
@@ -207,8 +221,8 @@ def quote_in_content(quote: str | None, content: str | None) -> bool | None:
 
 def fetch_content(url: str, session: requests.Session, browser: Browser) -> str | None:
     content, _ = fetch_via_requests(session, url)
-    if not content:
-        content, _ = fetch_via_playwright(browser.get(), url)
+    if not content and (pw := browser.get()) is not None:
+        content, _ = fetch_via_playwright(pw, url)
     return content
 
 
@@ -225,6 +239,16 @@ def not_found_page(
             f"{parsed.scheme}://{parsed.netloc}/{prefix}{NOT_FOUND_PROBE}", session, browser
         )
     return cache[key]
+
+
+def same_article_group(contents: list[str | None]) -> bool:
+    """주소는 여럿이어도 본문이 모두 같은 글인가 (본문을 모르면 같다고 보지 않는다)."""
+    if len(contents) < 2:
+        return True
+    grams = [bigrams(c) for c in contents if c]
+    if len(grams) < len(contents):
+        return False
+    return all(len(a & b) / len(a | b) >= NOT_FOUND_SIMILARITY for a, b in pairwise(grams))
 
 
 def is_not_found(content: str, not_found: str | None) -> bool:
@@ -441,11 +465,17 @@ def main() -> None:
                     )
                     for item, content in items
                 ]
-            # 서로 다른 글 둘 이상이 같은 페이지 제목을 내면 사이트 공통 제목으로 본다
-            title_counts = Counter(
-                pages[u]["title"] for u in {i["url"] for its in sides.values() for i, _ in its}
-            )
-            generic_titles = {t for t, n in title_counts.items() if t and n > 1}
+            # 서로 다른 글 둘 이상이 같은 페이지 제목을 내면 사이트 공통 제목으로 본다.
+            # 같은 글을 두 주소로 적은 경우(채널톡)는 본문이 같으니 공통 제목이 아니다
+            content_by_url = {i["url"]: c for its in sides.values() for i, c in its}
+            urls_by_title: dict[str, list[str]] = {}
+            for url in content_by_url:
+                urls_by_title.setdefault(pages[url]["title"], []).append(url)
+            generic_titles = {
+                title
+                for title, urls in urls_by_title.items()
+                if title and not same_article_group([content_by_url[u] for u in urls])
+            }
             for side, items in sides.items():
                 scored = [
                     score_evidence(

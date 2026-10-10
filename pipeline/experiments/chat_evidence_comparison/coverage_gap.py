@@ -13,7 +13,8 @@
                  그런데 요약 대상에 없다. 당시 수집 누락 · 기술글/직무 분류에서 빠짐 ·
                  1차 수집(9/13) 이후 게시 중 하나 (Git 에 남은 기록으로는 더 못 가른다)
   unreachable    지금 우리 수집 방식으로도 안 찾힌다 — 수집 구멍 (주소 · 제목 둘 다로 맞춰 봄)
-  collect_failed 지금 이 회사 목록을 아예 못 받았다 (403 등) — 판단 불가
+  collect_failed 지금 이 블로그에 요청 자체가 막혔다 (403 등) — 판단 불가.
+                 요청은 됐는데 그 기간 글이 안 찾히면 unreachable 이다
 
   python pipeline/experiments/chat_evidence_comparison/coverage_gap.py
 
@@ -127,6 +128,16 @@ def load_focus_ids() -> set[str]:
     return ids
 
 
+def blog_reachable(session: requests.Session, blog_url: str) -> bool:
+    """블로그 첫 화면에 요청이 닿는가 — 막힘(403 등)과 "글이 없음" 을 가르려고 본다."""
+    try:
+        response = session.get(blog_url, timeout=15, stream=True)
+        response.close()
+    except requests.RequestException:
+        return False
+    return response.ok
+
+
 def discoverable(
     session: requests.Session, source: dict, since: datetime
 ) -> tuple[set[str], set[str]]:
@@ -186,9 +197,9 @@ def main() -> None:
             continue
 
         since = datetime.fromisoformat(combo["window"]["from"]).replace(tzinfo=UTC)
-        reachable, reachable_titles = discoverable(
-            session, sources[combo["company"]["name"]], since
-        )
+        source = sources[combo["company"]["name"]]
+        reachable, reachable_titles = discoverable(session, source, since)
+        blocked = not reachable and not blog_reachable(session, source["url"])
         gaps = []
         for url, e in chat_only.items():
             area = area_by_url.get(url) or area_by_id.get(matched[url])
@@ -196,7 +207,7 @@ def main() -> None:
                 reason = "other_role"
             elif id_variants(e["url"]) & focus_ids:
                 reason = "not_in_area"
-            elif not reachable:
+            elif blocked:
                 reason = "collect_failed"
             elif url in reachable or norm_title(e.get("title")) in reachable_titles:
                 reason = "discoverable"
@@ -241,7 +252,7 @@ def main() -> None:
         "- `not_in_area` — 요약(engineering_focus)까지 왔다가 영역 단계에서 빠짐",
         "- `discoverable` — 지금 우리 수집 방식으로 찾히지만 요약 대상에 없음 (당시 누락 · 분류 탈락 · 9/13 이후 게시)",
         "- `unreachable` — 지금 우리 수집 방식으로도 안 찾힘 (주소 · 제목 둘 다로 맞춰 봄)",
-        "- `collect_failed` — 지금 이 회사 목록을 아예 못 받음 (403 등) — 판단 불가",
+        "- `collect_failed` — 지금 이 블로그에 요청 자체가 막힘 (403 등) — 판단 불가",
         "",
         "같은 글을 다른 주소로 적는 블로그가 있어(채널톡), 우리 근거와는 본문으로도 맞춰 겹침을 센다.",
         "",
