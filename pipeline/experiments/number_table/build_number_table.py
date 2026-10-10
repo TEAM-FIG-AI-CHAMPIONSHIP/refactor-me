@@ -53,7 +53,7 @@ STATUSES = ("pass", "fail", "unknown")
 STAGE_KEYS = (
     "total_unique_evidence",
     "stage_1_원문확보",
-    "stage_2_한국어측정가능",
+    "stage_2_측정가능",
     "stage_3_근거측정",
     "check_404",
     "check_신선도_오늘기준",
@@ -115,7 +115,7 @@ def published_evidence() -> dict:
         return result
 
     stage = load_json(stage_path)
-    # #262 형식(리뷰 반영 전). 칸 이름이 바뀌면 멈추지 않고 무엇이 없는지 대조에 적는다.
+    # #262 형식(70d12d2). 칸 이름이 바뀌면 멈추지 않고 무엇이 없는지 대조에 적는다.
     missing = [key for key in STAGE_KEYS if key not in stage]
     if missing:
         result["stages"] = None
@@ -238,21 +238,26 @@ def render(published: dict, evidence: dict, new: dict) -> str:
     if stage:
         s1, s2, s3 = (
             stage["stage_1_원문확보"],
-            stage["stage_2_한국어측정가능"],
+            stage["stage_2_측정가능"],
             stage["stage_3_근거측정"],
         )
+        unmeasurable = s1["no_original"] + s2.get("no_focus", 0) + s2["non_korean"]
         lines += [
             "### 요약 ↔ 원문 (단계)",
             "",
             "| 단계 | 대상 | 통과 | 걸러짐 |",
             "|---|---:|---:|---:|",
             f"| 원문 확보 | {total} | {s1['확보']} | {s1['no_original']} (원문 없음) |",
-            f"| 한국어 측정 가능 | {s1['확보']} | {s2['측정가능']} | {s2['non_korean']} (비한국어) |",
+            (
+                f"| 측정 가능 | {s1['확보']} | {s2['측정가능']} | "
+                f"{s1['확보'] - s2['측정가능']} (요약 없음 {s2.get('no_focus', 0)} · "
+                f"비한국어 {s2['non_korean']}) |"
+            ),
             f"| 근거 확인 | {s2['측정가능']} | {s3['pass']} | {s3['fail']} (기준 미달) |",
             "",
             (
                 f"**대표 비율 {rate(s3['pass'], s3['fail'])} ({s3['pass']}/{s3['pass'] + s3['fail']})** "
-                f"— 측정할 수 없었던 {s1['no_original'] + s2['non_korean']}건은 분모에서 뺌"
+                f"— 측정할 수 없었던 {unmeasurable}건은 분모에서 뺌"
             ),
             "",
         ]
@@ -296,6 +301,11 @@ def render(published: dict, evidence: dict, new: dict) -> str:
                 f"**{stage['전부_통과']}/{total}** — 모름도 통과로 치지 않은 보수적 숫자(탈락률 아님)"
             ),
         ]
+        if "전부_통과_오늘기준_비교용" in stage:
+            lines.append(
+                f"(window 대신 {evidence['freshness_as_of']} 기준이면 "
+                f"{stage['전부_통과_오늘기준_비교용']}/{total})"
+            )
 
     t = new["totals"]
     lines += [
