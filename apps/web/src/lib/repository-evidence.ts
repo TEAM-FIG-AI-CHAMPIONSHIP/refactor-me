@@ -253,10 +253,12 @@ const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
  * **금지가 아니라 예약 해제입니다.** 예약 자리를 못 쓸 뿐, 남은 자리는
  * FALLBACK_KIND_ORDER 를 타고 여전히 채울 수 있습니다.
  *
- * 도구가 만들어 준 파일(`isFrameworkBoilerplate`)도 같은 이유로 예약 자리를 쓰지
- * 못합니다. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter 저장소에서
- * `widget_test.dart` 가 유일한 테스트 후보라, 점수와 상관없이 테스트 자리를
- * 가져갔습니다(#258).
+ * 도구가 만들어 준 파일도 같은 이유로 예약 자리를 쓰지 못합니다. **`isFrameworkBoilerplate`
+ * 가 잡는 것 전부입니다** — `FRAMEWORK_BOILERPLATE`(`manage.py` `wsgi.py` `asgi.py`
+ * `apps.py` `mockServiceWorker.js`), `ExampleUnitTest.kt` 꼴의 예제, 템플릿 크기의
+ * `widget_test.dart`. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
+ * 저장소에서 `widget_test.dart` 가 유일한 테스트 후보라, 점수와 상관없이 테스트
+ * 자리를 가져갔습니다(#258). 표본 43개는 이 해제 전후로 결과가 같습니다.
  */
 const QUOTA_MIN_BYTES = 250;
 
@@ -533,10 +535,20 @@ const FRAMEWORK_BOILERPLATE = new Set([
   "asgi.py",
   "apps.py",
   "mockserviceworker.js",
-  // flutter create 의 카운터 예제. 테스트를 따로 쓰지 않은 저장소에서 약 1KB 라
-  // 예약 자리 최소 크기를 넘어 테스트 자리를 가져갔습니다(#258).
-  "widget_test.dart",
 ]);
+
+/**
+ * 이름만으로는 확정할 수 없어 크기까지 보는 생성 파일. 이 크기 미만일 때만
+ * 도구가 만든 그대로라고 봅니다.
+ *
+ * `widget_test.dart` 는 `flutter create` 의 카운터 예제입니다. 테스트를 따로 쓰지
+ * 않은 저장소에서 약 1KB 라 예약 자리 최소 크기를 넘어 테스트 자리를 가져갔습니다
+ * (#258). 그런데 템플릿을 지우지 않고 그 안에 진짜 테스트를 써 넣는 경우도 흔해서,
+ * 이름만 보면 그 파일까지 밀어냅니다(#260 리뷰). 표본 넷의 템플릿은 1,033~1,099B 입니다.
+ */
+const TEMPLATE_UNTIL_BYTES: Record<string, number> = {
+  "widget_test.dart": 2_000,
+};
 
 /**
  * 도구가 만들어 준 예제 파일. `ExampleUnitTest.kt`(안드로이드),
@@ -549,10 +561,12 @@ function isScaffoldExample(stem: string): boolean {
   return /^example[-_.]?(?:unit|instrumented)?(?:test|spec)?$/.test(stem);
 }
 
-function isFrameworkBoilerplate(path: string): boolean {
-  const name = basename(path.toLowerCase());
+function isFrameworkBoilerplate(file: RepositoryTreeFile): boolean {
+  const name = basename(file.path.toLowerCase());
   if (FRAMEWORK_BOILERPLATE.has(name)) return true;
-  return isScaffoldExample(fileStem(path));
+  const templateUntil = TEMPLATE_UNTIL_BYTES[name];
+  if (templateUntil !== undefined) return (file.size ?? 0) < templateUntil;
+  return isScaffoldExample(fileStem(file.path));
 }
 
 function looksLikeDataFile(path: string): boolean {
@@ -681,7 +695,7 @@ export function rankEvidenceFile(
 
   if (looksLikeDataFile(file.path)) score -= 25;
   // 35 부터 평평합니다. 그 아래에서는 벌점을 줘도 같은 점수로 뭉친 무리를 못 넘습니다.
-  if (isFrameworkBoilerplate(file.path)) score -= 40;
+  if (isFrameworkBoilerplate(file)) score -= 40;
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
@@ -714,7 +728,8 @@ export function rankEvidenceFile(
   // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
   // 복사해 오는 경우가 많아(automate_playstore.py) 저장소 주인의 구현도 아닙니다.
   if (kind !== "delivery" && pathSegments(lower)[0] === ".github") score -= 30;
-  if (platformShells.has(pathSegments(lower)[0])) score -= 30;
+  if (kind !== "delivery" && platformShells.has(pathSegments(lower)[0]))
+    score -= 30;
   if (kind === "readme" || kind === "manifest" || kind === "delivery")
     score -= depth * 3;
 
@@ -784,7 +799,7 @@ export function selectRepositoryEvidenceFiles(
         (candidate) =>
           candidate.kind === kind &&
           (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
-          !isFrameworkBoilerplate(candidate.path),
+          !isFrameworkBoilerplate(candidate),
       ),
       quota,
     );

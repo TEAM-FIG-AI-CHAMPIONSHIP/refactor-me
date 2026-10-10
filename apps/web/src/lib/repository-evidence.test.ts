@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  detectPlatformShells,
   detectSubProjects,
   evidenceExclusionReason,
   outlineContent,
@@ -250,6 +251,24 @@ describe("selectRepositoryEvidenceFiles", () => {
     expect(paths.filter((path) => path.startsWith("lib/"))).toHaveLength(7);
   });
 
+  it("사람이 키운 widget_test.dart 는 테스트 자리에 들어온다", () => {
+    // 템플릿을 지우지 않고 그 안에 진짜 테스트를 써 넣는 경우가 흔합니다(#260 리뷰).
+    // 이름만 보면 이 파일까지 예약 자리에서 빠집니다.
+    const files = [
+      treeFile("pubspec.yaml", 1_200),
+      treeFile("test/widget_test.dart", 8_000),
+      ...Array.from({ length: 8 }, (_, index) =>
+        treeFile(`lib/feature${index}/screen.dart`, 5_000 + index),
+      ),
+    ];
+
+    const paths = selectRepositoryEvidenceFiles(files, "mobile").map(
+      (file) => file.path,
+    );
+
+    expect(paths).toContain("test/widget_test.dart");
+  });
+
   it("Dart 매니페스트가 플랫폼 폴더의 매니페스트보다 먼저 온다", () => {
     // pubspec.yaml 을 몰라서, 매니페스트 자리를 flutter create 가 만든
     // android/build.gradle 이 가져갔습니다.
@@ -293,6 +312,21 @@ describe("selectRepositoryEvidenceFiles", () => {
     expect(paths).toContain("lib/screens/recipe_screen.dart");
     expect(paths).toContain("lib/screens/sign_in_screen.dart");
     expect(paths).not.toContain("windows/runner/win32_window.cpp");
+  });
+
+  it("플랫폼 폴더 안의 배포 설정은 깎지 않는다", () => {
+    // 바로 위 .github 감점과 같은 예외입니다. 배포 설정은 어디 있든 배포 근거입니다.
+    const files = [
+      treeFile("pubspec.yaml", 1_200),
+      treeFile("android/app/build.gradle", 1_000),
+      treeFile("ios/Runner/AppDelegate.swift", 400),
+    ];
+    const makefile = treeFile("ios/Makefile", 900);
+    const shells = detectPlatformShells([...files, makefile]);
+
+    expect(
+      rankEvidenceFile(makefile, "mobile", undefined, [], shells)!.score,
+    ).toBe(rankEvidenceFile(makefile, "mobile")!.score);
   });
 
   it.each([
