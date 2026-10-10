@@ -1,0 +1,157 @@
+{
+  "results": [
+    {
+      "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+      "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+      "roleId": "backend",
+      "versions": {
+        "analysisVersion": 1,
+        "promptVersion": 5,
+        "catalogVersion": 4,
+        "selectionVersion": 14
+      },
+      "source": {
+        "runId": "baseline-1",
+        "model": "claude-haiku-4-5-20251001",
+        "reviewedBy": "DaeunSon",
+        "note": "#264 — 시연 커밋 f0b8998 코드 대조, 8/8 맞음"
+      },
+      "candidates": [
+        {
+          "experienceId": "write-tests",
+          "statement": "단위 테스트를 작성하여 서비스 로직의 핵심 동작을 검증했습니다.",
+          "evidenceLevel": "needs_confirmation",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "src/test/java/org/example/sejonglifebe/meeting/MeetingProfileServiceTest.java",
+              "startLine": 1,
+              "endLine": 67,
+              "summary": "MeetingProfileService의 다양한 시나리오에 대한 단위 테스트를 Mockito를 사용하여 작성",
+              "outlined": true
+            }
+          ],
+          "confirmationQuestion": "MeetingProfileServiceTest에서 직접 작성하신 테스트 케이스가 있으신가요?"
+        },
+        {
+          "experienceId": "error-contract",
+          "statement": "예외를 일관된 형식으로 처리하고 호출자가 실패 원인을 구분할 수 있도록 구현했습니다.",
+          "evidenceLevel": "strong_signal",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "src/main/java/org/example/sejonglifebe/exception/GlobalExceptionHandler.java",
+              "startLine": 1,
+              "endLine": 71,
+              "summary": "다양한 예외 타입별로 @ExceptionHandler를 정의하여 ErrorResponse 형식으로 일관되게 처리",
+              "outlined": true
+            }
+          ],
+          "confirmationQuestion": "GlobalExceptionHandler의 예외 처리 로직을 직접 설계하고 구현하셨나요?"
+        },
+        {
+          "experienceId": "data-model",
+          "statement": "엔티티 간 관계와 제약조건을 고려하여 데이터 모델을 설계했습니다.",
+          "evidenceLevel": "strong_signal",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "src/main/java/org/example/sejonglifebe/place/entity/Place.java",
+              "startLine": 1,
+              "endLine": 111,
+              "summary": "Place 엔티티에서 PlaceImage, PlaceTag, PlaceCategory, Review 등 여러 엔티티 간의 관계를 OneToMany, CascadeType, orphanRemoval 등으로 정의",
+              "outlined": true
+            }
+          ],
+          "confirmationQuestion": "Place 엔티티의 관계 설계와 영속성 관련 설정을 직접 구성하셨나요?"
+        },
+        {
+          "experienceId": "environment-config",
+          "statement": "JWT 토큰 생성·검증과 설정 관리를 통해 환경별 설정을 분리했습니다.",
+          "evidenceLevel": "needs_confirmation",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "src/main/java/org/example/sejonglifebe/common/jwt/JwtTokenProvider.java",
+              "startLine": 1,
+              "endLine": 87,
+              "summary": "@Value 어노테이션으로 jwt.secret, jwt.expiration 등 환경별 설정값을 외부화",
+              "outlined": true
+            }
+          ],
+          "confirmationQuestion": "application.properties나 application.yml에서 JWT 관련 설정을 환경별로 관리하고 계신가요?"
+        },
+        {
+          "experienceId": "deploy-pipeline",
+          "statement": "Blue-Green 배포 전략을 적용하여 무중단 배포 자동화를 구현했습니다.",
+          "evidenceLevel": "strong_signal",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "deploy/prod/deploy.sh",
+              "startLine": 8,
+              "endLine": 74,
+              "summary": "현재 컨테이너 상태를 확인하여 반대편 프로필로 배포한 후 헬스체크를 통해 검증하고 Nginx 트래픽을 전환하는 Blue-Green 배포 자동화"
+            }
+          ],
+          "confirmationQuestion": "이 배포 스크립트를 직접 작성하고 운영 환경에서 실행하고 계신가요?"
+        },
+        {
+          "experienceId": "container-env",
+          "statement": "Docker Compose와 컨테이너를 통해 개발·실행 환경을 재현 가능하게 구성했습니다.",
+          "evidenceLevel": "needs_confirmation",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "deploy/prod/deploy.sh",
+              "startLine": 23,
+              "endLine": 31,
+              "summary": "docker compose 명령어로 redis, blue, green 서비스를 관리하는 컨테이너 기반 환경 구성"
+            }
+          ],
+          "confirmationQuestion": "docker-compose.yml 파일을 직접 작성하여 운영 환경을 관리하고 계신가요?"
+        },
+        {
+          "experienceId": "concurrency-guard",
+          "statement": "동시성 제어를 통해 여러 요청이 같은 자원을 동시에 변경할 때 중복을 방지했습니다.",
+          "evidenceLevel": "needs_confirmation",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "src/main/java/org/example/sejonglifebe/review/ReviewService.java",
+              "startLine": 1,
+              "endLine": 73,
+              "summary": "ReviewService에서 @Retryable과 ObjectOptimisticLockingFailureException 처리로 낙관적 잠금 기반 동시성 제어 구현",
+              "outlined": true
+            }
+          ],
+          "confirmationQuestion": "낙관적 잠금이나 비관적 잠금을 직접 구현하여 동시성 문제를 해결하신 경험이 있으신가요?"
+        },
+        {
+          "experienceId": "layer-boundary",
+          "statement": "의존성 경계를 설계하여 외부 기술 변경 시 핵심 로직 영향을 최소화했습니다.",
+          "evidenceLevel": "needs_confirmation",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "path": "src/main/java/org/example/sejonglifebe/place/PlaceService.java",
+              "startLine": 1,
+              "endLine": 82,
+              "summary": "PlaceService에서 ImageStorage 추상화, PlaceViewService 분리, CategoryRepository·TagRepository 등으로 계층 경계를 명확히 설계",
+              "outlined": true
+            }
+          ],
+          "confirmationQuestion": "저장소나 외부 서비스를 인터페이스로 추상화하여 의존성 역전을 적용하신 경험이 있으신가요?"
+        }
+      ]
+    }
+  ]
+}
