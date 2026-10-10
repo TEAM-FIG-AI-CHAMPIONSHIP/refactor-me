@@ -1,6 +1,6 @@
 {
-  "labelVersion": 5,
-  "labeledAt": "2026-09-15",
+  "labelVersion": 6,
+  "labeledAt": "2026-10-10",
   "method": "저장소 파일 트리를 사람이 읽고, '이 사람이 무엇을 해 봤는지 판단하려면 반드시 봐야 하는 파일'을 요구사항 단위로 적었습니다. 서로 바꿔 봐도 같은 판단이 나오는 파일들(라우터 3개, 모델 4개 같은)은 anyOf 한 묶음으로 두고, 그중 하나만 뽑혀도 충족으로 셉니다. shows 는 그 파일이 보여주는 것을 도구 이름 없이 행동으로 적은 자유 서술입니다 — 여기 모인 서술이 경험 카탈로그 초안의 재료가 됩니다. 팀 검토 전이라 이 라벨 자체가 확정은 아닙니다.",
   "sampleSelection": "표본은 '현실적인 저장소'가 아니라 '직무와 저장소 유형을 넓게 덮는 저장소'로 고릅니다. 최종 추천이 맞으려면 저장소→근거→경험 연결이 4개 직무 전부에서 되어야 하고, 그러려면 표본이 그 공간을 덮어야 합니다. 부트캠프 팀 프로젝트(우테코)를 중심에 두고, 극단적으로 작은 저장소와 iOS 네이티브처럼 빠지기 쉬운 유형을 일부러 넣었습니다. 모노레포는 roleId 를 바꿔 여러 번 재고 트리는 한 번만 저장합니다.",
   "samples": {
@@ -2959,6 +2959,282 @@
         "lib/main.dart",
         "pubspec.yaml",
         "android/build.gradle"
+      ]
+    },
+    "chaerok-fe": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "lib/features/film_roll/data/sync/film_roll_sync_service.dart"
+          ],
+          "why": "기기에 먼저 저장한 기록을 서버와 맞추는 동기화",
+          "shows": [
+            "기기에 먼저 저장하고 나중에 서버와 맞추는 흐름을 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/core/database/local_database.dart",
+            "lib/core/database/tables/photos_table.dart",
+            "lib/core/database/tables/film_rolls_table.dart"
+          ],
+          "why": "기기 안 데이터베이스 스키마",
+          "shows": [
+            "기기 안 데이터베이스의 스키마와 마이그레이션을 관리해 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/features/location/data/location_verification_runner.dart",
+            "lib/features/location/data/location_permission_service.dart",
+            "lib/features/location/presentation/location_verification_screen.dart"
+          ],
+          "why": "현재 위치로 방문을 인증하는 흐름과 권한 요청",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다",
+            "사용자 권한 요청 흐름을 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/core/network/interceptors/auth_interceptor.dart",
+            "lib/core/network/token_storage.dart"
+          ],
+          "why": "토큰 보관과 인증 헤더",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/features/film_roll/presentation/page/course_selection_screen.dart",
+            "lib/features/home/presentation/home_dashboard_screen.dart",
+            "lib/features/explore/presentation/explore_screen.dart",
+            "lib/features/film_roll/presentation/page/film_roll_result_screen.dart",
+            "lib/features/film_roll/presentation/page/visit_capture_screen.dart"
+          ],
+          "why": "기능별 data/presentation 으로 나눈 핵심 화면",
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/features/film_roll/data/repository/film_roll_repository_impl.dart",
+            "lib/features/film_roll/data/repository/photo_repository_impl.dart"
+          ],
+          "why": "저장소 인터페이스 뒤에 숨긴 로컬·원격 구현",
+          "shows": [
+            "바깥 기술을 갈아 끼울 수 있게 경계를 나눠 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "test/features/film_roll/sync/film_roll_sync_service_test.dart",
+            "test/features/film_roll/data/repository/film_roll_repository_impl_test.dart",
+            "test/core/database/migration_v5_test.dart"
+          ],
+          "why": "동기화·저장소·마이그레이션 테스트",
+          "shows": [
+            "동작을 검증하는 테스트를 직접 작성해 봤다"
+          ]
+        }
+      ],
+      "notes": "lib/core/database/local_database.g.dart(141KB)는 코드 생성 결과물입니다. .github/scripts/automate_playstore.py 는 다른 저장소에서 복사한 운영 스크립트입니다(#257).",
+      "alsoFine": [
+        "lib/features/explore/presentation/widgets/film_roll_progress_view.dart",
+        "lib/features/home/presentation/widgets/place_detail_sheet.dart",
+        "lib/features/home/presentation/widgets/region_photo_gallery.dart",
+        "lib/core/file/local_photo_storage.dart",
+        "pubspec.yaml"
+      ]
+    },
+    "refrigerator-flutter": {
+      "set": "tuning",
+      "requirements": [
+        {
+          "anyOf": [
+            "lib/screens/recipe_screen.dart",
+            "lib/screens/search_screen.dart"
+          ],
+          "why": "가진 재료로 레시피 찾기",
+          "shows": [
+            "조건으로 찾아 주는 기능을 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/screens/home_screen.dart",
+            "lib/screens/add_ingredients_screen.dart"
+          ],
+          "why": "냉장고 재료 목록과 추가",
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/screens/sign_in_screen.dart",
+            "lib/screens/login_screen.dart",
+            "lib/models/user_auth.dart"
+          ],
+          "why": "회원가입과 로그인",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/models/get_recipe_details.dart",
+            "lib/models/send_ingredients_to_server.dart",
+            "lib/models/get_ingredient_id.dart"
+          ],
+          "why": "서버 호출",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/widgets/ingredients_title.dart",
+            "lib/widgets/bookmark_item.dart"
+          ],
+          "why": "여러 화면이 쓰는 재료·북마크 위젯",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        }
+      ],
+      "notes": "windows/·linux/·macos/ 러너가 그대로 있는 Flutter 저장소입니다. 이 폴더들은 flutter create 가 만들어 준 것입니다(#258).",
+      "alsoFine": [
+        "lib/screens/roulette_screen.dart",
+        "lib/screens/main_tab_bar.dart",
+        "lib/screens/bookmark_screen.dart",
+        "pubspec.yaml"
+      ]
+    },
+    "aimi-flutter": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "lib/screens/chatting_screen.dart",
+            "lib/screens/search_screen.dart"
+          ],
+          "why": "대화로 상품을 안내하는 핵심 화면",
+          "shows": [
+            "화면과 로직을 분리하는 구조로 앱을 짜 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/bubbles/receiver_map_bubble.dart",
+            "lib/bubbles/receiver_cashier_map_bubble.dart",
+            "lib/bubbles/receiver_image_bubble.dart"
+          ],
+          "why": "대화 말풍선 종류별 위젯",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/function/show_goods_location_dialog.dart",
+            "lib/function/show_map_dialog.dart"
+          ],
+          "why": "매장 지도 위에 상품 위치 표시",
+          "shows": [
+            "지도 위에 위치 정보를 그려 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/function/perform_stt.dart",
+            "lib/function/perform_tts.dart",
+            "lib/buttons/speak_button.dart"
+          ],
+          "why": "음성 입력과 음성 안내",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
+        }
+      ],
+      "notes": "build/ 와 .dart_tool/ 이 커밋돼 있고, windows/·linux/·macos/ 러너가 그대로 있습니다(#258).",
+      "alsoFine": [
+        "lib/function/show_goods_dialog.dart",
+        "lib/buttons/more_detail_button.dart",
+        "lib/screens/home_screen.dart",
+        "pubspec.yaml"
+      ]
+    },
+    "balbambalbam-flutter": {
+      "set": "holdout",
+      "requirements": [
+        {
+          "anyOf": [
+            "lib/report/report_screen.dart"
+          ],
+          "why": "발음 분석 결과 리포트",
+          "shows": [
+            "학습 결과를 그래프로 보여 주는 화면을 만들어 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/learning_coures/learning_course_screen.dart",
+            "lib/learning_coures/learning_course_card_list.dart",
+            "lib/learning_coures/syllables/syllabelearningcard.dart",
+            "lib/learning_coures/words/wordlearningcard.dart",
+            "lib/learning_coures/sentecnes/sentencelearningcard.dart"
+          ],
+          "why": "녹음하고 채점받는 학습 카드",
+          "shows": [
+            "기기 기능(카메라·마이크·위치)을 직접 다뤄 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/new/services/api/api_service.dart",
+            "lib/new/services/api/weak_sound_test_api.dart",
+            "lib/new/services/api/today_course_api.dart"
+          ],
+          "why": "서버 호출 계층",
+          "shows": [
+            "서버와 주고받는 규약을 한 겹으로 감싸 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/new/services/social_login_manage.dart",
+            "lib/new/services/api/login_api.dart",
+            "lib/signup/signup_screen.dart"
+          ],
+          "why": "소셜 로그인과 가입",
+          "shows": [
+            "로그인과 권한 부여를 직접 붙여 봤다"
+          ]
+        },
+        {
+          "anyOf": [
+            "lib/home/home_cards.dart",
+            "lib/home/today_learning_card.dart"
+          ],
+          "why": "홈 화면 카드 위젯",
+          "shows": [
+            "화면을 재사용 가능한 단위로 쪼개 봤다"
+          ]
+        }
+      ],
+      "notes": "windows/·linux/·macos/ 러너가 그대로 있습니다. functions/ 는 Firebase 함수입니다.",
+      "alsoFine": [
+        "lib/home/home_screen.dart",
+        "lib/home/saved_cards_screen.dart",
+        "lib/home/missed_cards_screen.dart",
+        "lib/today_course/today_course_learning_card.dart",
+        "lib/home/custom/customsentence_screen.dart",
+        "lib/function.dart",
+        "pubspec.yaml"
       ]
     }
   },
