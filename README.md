@@ -49,6 +49,26 @@ GitHub 저장소를 넣으면 코드에서 **이미 만들어 본 것**을 찾�
 - **저장소 분석** — 배포판에서 `POST /api/repository-analysis` 로 돌아갑니다. 흐름과
   기록은 [`docs/repository-analysis.md`](docs/repository-analysis.md) 에 있습니다.
 
+## 데이터를 어떻게 만들고 지키나
+
+- **새 글만 모은다** — 명령 한 줄로 33개 회사 블로그를 돌며 지난 수집 이후의 글만
+  골라 옵니다. RSS 를 먼저 보고, 없으면 sitemap, 본문이 막히면 브라우저로 다시
+  받습니다. 이미 본 글은 기존 근거와 ID 로 대조합니다. 새 회사는 설정 파일에 한 줄을
+  더하면 최근 12개월을 모읍니다 —
+  [`pipeline/experiments/incremental_collect`](pipeline/experiments/incremental_collect/README.md)
+- **어디서 돌릴 수 있는지 재 봤다** — GitHub Actions 러너에서도 33곳 중 26곳이 그대로
+  수집됩니다. 지금은 로컬에서 돌리고 결과를 PR 로 승인합니다 —
+  [`access_probe.md`](data/research/incremental_collect/access_probe.md)
+- **요약이 원문에 근거하는지 잰다** — 글마다 만든 한 문장 요약이 원문과 얼마나
+  겹치는지 음절 단위로 잽니다. 기준치는 감으로 정하지 않고, 자기 글(평균 약 0.73)과
+  같은 회사 다른 글(평균 약 0.34)의 분포가 갈리는 지점으로 정했습니다 —
+  [`grounding_threshold_calibration.md`](data/research/tech_blog_engineering_focus_29/grounding_threshold_calibration.md)
+- **확인하지 못한 것은 탈락으로 세지 않는다** — 판정은 통과 · 실패 · 모름 셋입니다.
+  본문 대신 사이드바를 받은 글, 날짜를 모르는 글, 한국어가 아닌 원문은 "모름" 으로
+  따로 세고, 죽은 링크(404) · 12개월이 지난 글 · 원문 대신 요약체로 채워진 본문은
+  "실패" 입니다 —
+  [`collected_article_validation.py`](pipeline/src/career_compass_pipeline/collected_article_validation.py)
+
 알려진 한계는 숨기지 않고 적어 둡니다.
 
 - 79개 중 15개 조합은 근거 인용이 원문과 일치하는지 **확인할 수 없는** 상태입니다 —
