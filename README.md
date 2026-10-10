@@ -49,6 +49,11 @@ GitHub 저장소를 넣으면 코드에서 **이미 만들어 본 것**을 찾�
 - **저장소 분석** — 배포판에서 `POST /api/repository-analysis` 로 돌아갑니다. 흐름과
   기록은 [`docs/repository-analysis.md`](docs/repository-analysis.md) 에 있습니다.
 
+알려진 한계는 숨기지 않고 적어 둡니다.
+
+- 79개 중 15개 조합은 근거 인용이 원문과 일치하는지 **확인할 수 없는** 상태입니다 —
+  [`data/README.md`](data/README.md#근거-인용-정확도가-검증되지-않은-조합)
+
 ## 데이터를 어떻게 만들고 지키나
 
 - **새 글만 모은다** — 명령 한 줄로 33개 회사 블로그를 돌며 지난 수집 이후의 글만
@@ -68,11 +73,6 @@ GitHub 저장소를 넣으면 코드에서 **이미 만들어 본 것**을 찾�
   따로 세고, 죽은 링크(404) · 12개월이 지난 글 · 원문 대신 요약체로 채워진 본문은
   "실패" 입니다 —
   [`collected_article_validation.py`](pipeline/src/career_compass_pipeline/collected_article_validation.py)
-
-알려진 한계는 숨기지 않고 적어 둡니다.
-
-- 79개 중 15개 조합은 근거 인용이 원문과 일치하는지 **확인할 수 없는** 상태입니다 —
-  [`data/README.md`](data/README.md#근거-인용-정확도가-검증되지-않은-조합)
 
 ## Repository structure
 
