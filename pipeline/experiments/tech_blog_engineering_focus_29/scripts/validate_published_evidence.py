@@ -100,11 +100,24 @@ def main() -> None:
     # C가 부탁한 숫자는 740(고유 글) 기준 — 같은 글이 여러 조합의 근거로
     # 중복 인용돼도 한 번만 센다. article_id는 URL 기반 해시라 글 하나당
     # 판정도 하나로 고정된다.
+    combos_by_id: dict[str, list[str]] = {}
+    for combo, details in per_combo.items():
+        for article_id, _, _ in details:
+            combos_by_id.setdefault(article_id, []).append(combo)
+
     unique: dict[str, tuple[str, str | None]] = {}
     for article_id, status, reason in all_details:
         unique[article_id] = (status, reason)
 
     total = len(unique)
+    dup_excess = len(all_details) - total  # 중복 인용으로 생긴 초과분
+    dup_ids = [aid for aid, combos in combos_by_id.items() if len(combos) > 1]
+    print(
+        f"여러 조합에 걸쳐 인용된 글: {len(dup_ids)}개 "
+        f"(중복 인용 {dup_excess}건 → {len(all_details)} - {dup_excess} = {total}건으로 줄어듦)"
+    )
+    assert len(all_details) - dup_excess == total  # 인용 총건수 - 중복분 = 고유 글 수
+
     status_counts = Counter(status for status, _ in unique.values())
     unknown_reason_counts = Counter(reason for status, reason in unique.values() if status == "unknown")
 
@@ -117,7 +130,10 @@ def main() -> None:
     print("unknown 세부:", dict(unknown_reason_counts))
 
     print()
-    print("=== 회사당 fail/unknown이 있는 조합만 ===")
+    print(
+        "=== 회사당 fail/unknown이 있는 조합만 (조합 단위 — 같은 글이 "
+        "여러 조합에 걸치면 조합마다 한 번씩 세서 위 고유 글 수와 합이 다를 수 있음) ==="
+    )
     for combo, details in per_combo.items():
         counts = Counter(status for _, status, _ in details)
         if counts["fail"] or counts["unknown"]:
