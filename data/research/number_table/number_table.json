@@ -72,17 +72,17 @@
   },
   "new_articles": {
     "run_ids": [
-      "20261009-0958"
+      "final-1010"
     ],
-    "run_id": "20261009-0958",
-    "as_of": "2026-10-09T09:58:39+00:00",
+    "run_id": "final-1010",
+    "as_of": "2026-10-10T14:17:40+00:00",
     "since": "2026-09-12",
     "patched": {},
     "run_as_of": {
-      "20261009-0958": "2026-10-09T09:58:39+00:00"
+      "final-1010": "2026-10-10T14:17:40+00:00"
     },
     "first_run_partial": false,
-    "has_validation": false,
+    "has_validation": true,
     "company_count": 33,
     "configured_count": 33,
     "not_collected": [],
@@ -98,7 +98,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 5,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -113,7 +113,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 1,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -128,10 +128,10 @@
         "needs_review": 0,
         "seen": 2,
         "not_article": 0,
-        "pass": 0,
+        "pass": 2,
         "fail": 0,
-        "unknown": 0,
-        "non_korean": 0
+        "unknown": 2,
+        "non_korean": 2
       },
       {
         "company": "NHN Cloud",
@@ -143,7 +143,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 3,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -158,7 +158,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 1,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -173,7 +173,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 13,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -188,7 +188,7 @@
         "needs_review": 0,
         "seen": 1,
         "not_article": 0,
-        "pass": 0,
+        "pass": 7,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -203,7 +203,7 @@
         "needs_review": 0,
         "seen": 1,
         "not_article": 0,
-        "pass": 0,
+        "pass": 5,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -218,7 +218,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 15,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -233,7 +233,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 1,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -248,7 +248,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 3,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -263,7 +263,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 2,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -278,7 +278,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 1,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -293,7 +293,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 3,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -308,7 +308,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 27,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -323,7 +323,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 2,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -338,7 +338,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 9,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -353,7 +353,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 5,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -368,9 +368,9 @@
         "needs_review": 1,
         "seen": 36,
         "not_article": 0,
-        "pass": 0,
+        "pass": 6,
         "fail": 0,
-        "unknown": 0,
+        "unknown": 1,
         "non_korean": 0
       },
       {
@@ -398,7 +398,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 4,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -413,7 +413,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 1,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -428,7 +428,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 4,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -445,7 +445,7 @@
         "not_article": 0,
         "pass": 0,
         "fail": 0,
-        "unknown": 0,
+        "unknown": 33,
         "non_korean": 0
       },
       {
@@ -454,11 +454,11 @@
         "error": null,
         "blocked_status": null,
         "new_company": false,
-        "new": 3,
+        "new": 9,
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 9,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -473,7 +473,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 6,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -503,7 +503,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 5,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -518,7 +518,7 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 0,
-        "pass": 0,
+        "pass": 3,
         "fail": 0,
         "unknown": 0,
         "non_korean": 0
@@ -563,9 +563,9 @@
         "needs_review": 0,
         "seen": 0,
         "not_article": 6,
-        "pass": 0,
+        "pass": 4,
         "fail": 0,
-        "unknown": 0,
+        "unknown": 6,
         "non_korean": 0
       },
       {
@@ -585,16 +585,21 @@
       }
     ],
     "totals": {
-      "new": 149,
+      "new": 155,
       "needs_review": 34,
       "seen": 49,
       "not_article": 6,
-      "pass": 0,
+      "pass": 147,
       "fail": 0,
-      "unknown": 0,
-      "non_korean": 0
+      "unknown": 42,
+      "non_korean": 2
     },
-    "reasons": {},
+    "reasons": {
+      "needs_review": 34,
+      "no_original": 34,
+      "not_article": 6,
+      "non_korean": 2
+    },
     "mismatches": []
   }
 }
