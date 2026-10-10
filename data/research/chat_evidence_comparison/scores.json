@@ -1,7 +1,7 @@
 {
   "run": "run1",
   "comparator": "claude.ai 채팅 · Claude Opus 5.5 (effort 높음)",
-  "grounding_threshold": 0.55,
+  "grounding_threshold": 0.56,
   "combos": [
     {
       "combo": "kakao/backend",
@@ -2085,8 +2085,8 @@
         "summary": {
           "evidence": 8,
           "confirmed": 4,
-          "failed": 1,
-          "unknown": 3,
+          "failed": 2,
+          "unknown": 2,
           "exists": {
             "true": 8,
             "false": 0,
@@ -2109,8 +2109,8 @@
           },
           "grounded": {
             "true": 4,
-            "false": 1,
-            "unknown": 3
+            "false": 2,
+            "unknown": 2
           },
           "quote": {
             "true": 6,
@@ -2199,10 +2199,10 @@
               "same_blog": true,
               "in_window": true,
               "title": true,
-              "grounded": null,
+              "grounded": false,
               "quote": false
             },
-            "verdict": "unknown"
+            "verdict": "failed"
           },
           {
             "url": "https://www.lgresearch.ai/blog/view?seq=596",
@@ -3389,8 +3389,8 @@
       "chat": {
         "summary": {
           "evidence": 9,
-          "confirmed": 9,
-          "failed": 0,
+          "confirmed": 8,
+          "failed": 1,
           "unknown": 0,
           "exists": {
             "true": 9,
@@ -3413,8 +3413,8 @@
             "unknown": 0
           },
           "grounded": {
-            "true": 9,
-            "false": 0,
+            "true": 8,
+            "false": 1,
             "unknown": 0
           },
           "quote": {
@@ -3487,10 +3487,10 @@
               "same_blog": true,
               "in_window": true,
               "title": true,
-              "grounded": true,
+              "grounded": false,
               "quote": true
             },
-            "verdict": "confirmed"
+            "verdict": "failed"
           },
           {
             "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3398/",
@@ -3620,9 +3620,9 @@
     },
     "chat": {
       "evidence": 73,
-      "confirmed": 64,
-      "failed": 2,
-      "unknown": 7,
+      "confirmed": 63,
+      "failed": 4,
+      "unknown": 6,
       "exists": {
         "true": 73,
         "false": 0,
@@ -3644,9 +3644,9 @@
         "unknown": 12
       },
       "grounded": {
-        "true": 68,
-        "false": 2,
-        "unknown": 3
+        "true": 67,
+        "false": 4,
+        "unknown": 2
       },
       "quote": {
         "true": 71,

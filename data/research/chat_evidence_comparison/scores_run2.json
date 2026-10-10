@@ -1,7 +1,7 @@
 {
   "run": "run2",
   "comparator": "claude.ai 채팅 · Claude Opus 5.5 (effort 높음)",
-  "grounding_threshold": 0.55,
+  "grounding_threshold": 0.56,
   "combos": [
     {
       "combo": "kakao/backend",
