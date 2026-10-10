@@ -1,0 +1,327 @@
+{
+  "rows": [
+    {
+      "combo": "kakao/backend",
+      "chat": 10,
+      "overlap": 6,
+      "gaps": [
+        {
+          "url": "https://tech.kakao.com/posts/803",
+          "title": "MongoDB 8.0 업그레이드 해야하는 12가지 이유",
+          "published_at": "2025-12-17",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        },
+        {
+          "url": "https://tech.kakao.com/posts/821",
+          "title": "음성 AI 모델을 프로덕션에 올리기까지: Kanana-O 서빙 최적화 여정",
+          "published_at": "2026-05-06",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "other_role",
+          "area_roles": [
+            "data-ai"
+          ]
+        },
+        {
+          "url": "https://tech.kakao.com/posts/831",
+          "title": "같은 장애를 두 번 겪지 않기 위해, 배포 전에 리뷰합니다 — KRIS 개발기",
+          "published_at": "2026-08-31",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        },
+        {
+          "url": "https://tech.kakao.com/posts/835",
+          "title": "if(kakao)26 둘째 날, 기술 세션 소개",
+          "published_at": "2026-09-08",
+          "after_first_collection": false,
+          "verdict": "failed",
+          "reason": "other_role",
+          "area_roles": []
+        }
+      ]
+    },
+    {
+      "combo": "baemin/frontend",
+      "chat": 10,
+      "overlap": 6,
+      "gaps": [
+        {
+          "url": "https://techblog.woowahan.com/23457/",
+          "title": "우아한 디버깅 툴 2부: 좀 더 편하게 일하기 위한 개선들",
+          "published_at": "2025-10-23",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "collect_failed",
+          "area_roles": null
+        },
+        {
+          "url": "https://techblog.woowahan.com/27330/",
+          "title": "집 나간 네트워크는 돌아왔는데 React.lazy는 왜 안 돌아올까",
+          "published_at": "2026-09-15",
+          "after_first_collection": true,
+          "verdict": "confirmed",
+          "reason": "collect_failed",
+          "area_roles": null
+        },
+        {
+          "url": "https://techblog.woowahan.com/24605/",
+          "title": "잃어버린 접근성을 찾아서",
+          "published_at": "2025-12-05",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "collect_failed",
+          "area_roles": null
+        },
+        {
+          "url": "https://techblog.woowahan.com/27604/",
+          "title": "배달의민족 전자계약서 화면 개편기: AI에게 맡긴 것과 사람이 챙긴 것",
+          "published_at": "2026-09-18",
+          "after_first_collection": true,
+          "verdict": "confirmed",
+          "reason": "collect_failed",
+          "area_roles": null
+        }
+      ]
+    },
+    {
+      "combo": "daangn/mobile",
+      "chat": 4,
+      "overlap": 1,
+      "gaps": [
+        {
+          "url": "https://medium.com/daangn/%EC%9B%B9%EB%B7%B0-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A5%BC-%EC%9C%84%ED%95%9C-ios-webview-input-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0%EA%B8%B0-94a5c2882118",
+          "title": "웹뷰 엔지니어를 위한 iOS Webview Input 경험 개선기",
+          "published_at": null,
+          "after_first_collection": false,
+          "verdict": "unknown",
+          "reason": "unreachable",
+          "area_roles": null
+        },
+        {
+          "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%96%89%EB%8F%99-%EB%A1%9C%EA%B7%B8-%EA%B4%80%EB%A6%AC-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EC%84%BC%ED%84%B0-%EA%B0%9C%EB%B0%9C%EA%B8%B0-e3c240945882",
+          "title": "당근의 사용자 행동 로그 관리 플랫폼: 이벤트센터 개발기",
+          "published_at": null,
+          "after_first_collection": false,
+          "verdict": "unknown",
+          "reason": "unreachable",
+          "area_roles": null
+        },
+        {
+          "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-%EC%9D%B8%EC%A6%9D%EC%9D%80-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%8B%AC%EB%9D%BC%EC%A0%B8-%EC%99%94%EC%9D%84%EA%B9%8C%EC%9A%94-a50dd4b7b44c",
+          "title": "당근의 인증은 어떻게 달라져 왔을까요?",
+          "published_at": null,
+          "after_first_collection": false,
+          "verdict": "unknown",
+          "reason": "other_role",
+          "area_roles": [
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "channel/data-ai",
+      "chat": 8,
+      "overlap": 7,
+      "gaps": [
+        {
+          "url": "https://tech.channel.io/kr/articles/tech-graph-db-knowledge-9fef77a3",
+          "title": "이 서비스만 고치면 되겠지? AI가 놓치는 숨은 의존성을 추적하는 법",
+          "published_at": "2026-02-08",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "other_role",
+          "area_roles": [
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "myrealtrip/frontend",
+      "chat": 7,
+      "overlap": 4,
+      "gaps": [
+        {
+          "url": "https://blog.myrealtrip.com/pepe-ios-to-frontend-with-ai/",
+          "title": "Product Engineer: iOS 개발자, 프론트엔드에 도전하다",
+          "published_at": "2026-02-11",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        },
+        {
+          "url": "https://blog.myrealtrip.com/pepe-backend-to-frontend-with-ai/",
+          "title": "Product Engineer: 전직 백엔드 개발자, AI와 함께한 프론트엔드 도전기",
+          "published_at": "2026-03-30",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        },
+        {
+          "url": "https://blog.myrealtrip.com/dolryeosseudeon-teseuteu-hwangyeongeul-gagjayi-hwangyeongeuro-baepo-byeongmogeul-eobsaen-iyagi/",
+          "title": "돌려쓰던 테스트 환경을, 각자의 환경으로: 배포 병목을 없앤 이야기",
+          "published_at": "2026-06-30",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "other_role",
+          "area_roles": [
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "lg-ai-research/data-ai",
+      "chat": 8,
+      "overlap": 2,
+      "gaps": [
+        {
+          "url": "https://www.lgresearch.ai/blog/view?seq=633",
+          "title": "[AAAI 2026] AEGIS: An industry anomaly detection system evolving alongside field experts",
+          "published_at": "2026-03-18",
+          "after_first_collection": false,
+          "verdict": "unknown",
+          "reason": "discoverable",
+          "area_roles": null
+        },
+        {
+          "url": "https://www.lgresearch.ai/blog/view?seq=652",
+          "title": "피지컬 AI 시대를 여는 Robot Foundation Model(RFM)",
+          "published_at": "2026-06-10",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        },
+        {
+          "url": "https://www.lgresearch.ai/blog/view?seq=672",
+          "title": "[CVPR 2026] Beyond Video World Models - 미래의 무엇을 예측해야 하는가",
+          "published_at": "2026-08-05",
+          "after_first_collection": false,
+          "verdict": "unknown",
+          "reason": "discoverable",
+          "area_roles": null
+        },
+        {
+          "url": "https://www.lgresearch.ai/blog/view?seq=596",
+          "title": "[2025 AI 윤리 세미나 EP.2] 편향을 넘어, 공정한 AI로의 여정",
+          "published_at": "2025-11-24",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        },
+        {
+          "url": "https://www.lgresearch.ai/blog/view?seq=593",
+          "title": "[2025 AI 윤리 세미나 EP.1] AI는 인간의 비판적 사고를 어떻게 변화시키는가",
+          "published_at": "2025-11-06",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        },
+        {
+          "url": "https://www.lgresearch.ai/blog/view?seq=637",
+          "title": "[AAAI 2026] A Design Guide for Organizations Implementing Agentic AI",
+          "published_at": "2026-03-24",
+          "after_first_collection": false,
+          "verdict": "unknown",
+          "reason": "discoverable",
+          "area_roles": null
+        }
+      ]
+    },
+    {
+      "combo": "buzzvil/backend",
+      "chat": 7,
+      "overlap": 6,
+      "gaps": [
+        {
+          "url": "https://tech.buzzvil.com/blog/ai-buzzforce-salesforce-crm",
+          "title": "AI와 함께 업무 시스템을 다시 설계하다: Salesforce 대체 CRM 개발기",
+          "published_at": "2026-07-06",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        }
+      ]
+    },
+    {
+      "combo": "gs-retail/data-ai",
+      "chat": 8,
+      "overlap": 6,
+      "gaps": [
+        {
+          "url": "https://gsretail.tistory.com/90",
+          "title": "[사내 지식 AI 만들기 ②·권한] 지식을 한곳에 모았더니, 아무나 다 볼 수 있게 됐다 — payload 필터로 RBAC를 다시 세운 이유",
+          "published_at": "2026-07-02",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "other_role",
+          "area_roles": [
+            "backend"
+          ]
+        },
+        {
+          "url": "https://gsretail.tistory.com/98",
+          "title": "[ AI-DLC 사례 2: 추천 ] AI로 코딩은 빨라졌는데, 왜 실험은 여전히 어려웠을까?",
+          "published_at": "2026-08-20",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "not_in_area",
+          "area_roles": null
+        }
+      ]
+    },
+    {
+      "combo": "inflab/frontend",
+      "chat": 4,
+      "overlap": 3,
+      "gaps": [
+        {
+          "url": "https://tech.inflab.com/20251029-optimize-s3/",
+          "title": "Amazon S3 보관 비용과 이미지 CDN 트래픽 최적화",
+          "published_at": "2025-10-29",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "other_role",
+          "area_roles": [
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
+      "combo": "nds/backend",
+      "chat": 9,
+      "overlap": 8,
+      "gaps": [
+        {
+          "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4320/",
+          "title": "AWS Kiro를 활용한 바이브코딩 협업 및 관리 환경 구축",
+          "published_at": "2026-07-24",
+          "after_first_collection": false,
+          "verdict": "confirmed",
+          "reason": "other_role",
+          "area_roles": []
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "not_in_area": 9,
+    "other_role": 8,
+    "collect_failed": 4,
+    "unreachable": 2,
+    "discoverable": 3
+  }
+}
