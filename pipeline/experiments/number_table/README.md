@@ -10,7 +10,7 @@
 | 표 | 입력 | 담당 |
 |---|---|---|
 | 1. 제출 숫자 vs 현재 게시본 | `data/published` | 다시 셈 |
-| 2. 게시본 근거 (고유 글) | `tech_blog_engineering_focus_29/stage_report.json` · `dead_link_check.json` · `freshness_check.json` | B (#261 · #262) |
+| 2. 게시본 근거 (고유 글) | `tech_blog_engineering_focus_29/stage_report.json` · `grounding_check.json` · `dead_link_check.json` · `freshness_check.json` | B (#261 · #262) |
 | 3. 새 글 | `incremental_collect/runs/<run_id>.json` | A 수집 (#243) + B 검증 (#249) |
 
 출력: `data/research/number_table/number_table.md` · `.json`
@@ -26,7 +26,7 @@
 숫자 확정을 위해 출처끼리 맞는지 확인하고, 어긋나면 표 아래 "대조" 에 ⚠️ 로 적는다.
 
 - A 의 수집 건수(새 글 + 확인 필요) = B 의 검증 건수(`pass + fail + unknown`), 회사마다
-- B 의 단계 리포트 = 글 단위 판정 파일(404 · 신선도)을 다시 센 값
+- B 의 단계 리포트 = 글 단위 판정 파일(`grounding_check.json` · `dead_link_check.json` · `freshness_check.json`)을 다시 센 값
 
 글 목록(RSS · sitemap)을 아예 못 받은 회사(`strategy: none`)는 "새 글 0" 과 섞이지 않게 `⚠️ 글 목록 못 받음` 으로 따로 표시하고 대조에도 올린다.
 

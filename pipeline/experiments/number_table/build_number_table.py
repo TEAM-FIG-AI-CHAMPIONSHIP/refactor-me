@@ -137,6 +137,34 @@ def published_evidence() -> dict:
         result["mismatches"].append(
             f"전체: 단계 리포트 {stage['total_unique_evidence']} ≠ 404 파일 {result['total']}"
         )
+
+    # 요약 ↔ 원문도 글 단위 판정(#262 09359ba)이 있으면 다시 세서 단계 표와 견준다.
+    grounding_path = EVIDENCE_DIR / "grounding_check.json"
+    result["grounding_recounted"] = grounding_path.exists()
+    if grounding_path.exists():
+        grounding = load_json(grounding_path)
+        reasons = Counter(v["reason"] for v in grounding.values())
+        statuses = Counter(v["status"] for v in grounding.values())
+        recount = {
+            "no_original": reasons["no_original"],
+            "no_focus": reasons["no_focus"],
+            "non_korean": reasons["non_korean"],
+            "pass": statuses["pass"],
+            "fail": statuses["fail"],
+        }
+        reported = {
+            "no_original": stage["stage_1_원문확보"]["no_original"],
+            "no_focus": stage["stage_2_측정가능"].get("no_focus", 0),
+            "non_korean": stage["stage_2_측정가능"]["non_korean"],
+            "pass": stage["stage_3_근거측정"]["pass"],
+            "fail": stage["stage_3_근거측정"]["fail"],
+        }
+        if recount != reported:
+            result["mismatches"].append(
+                f"요약 ↔ 원문: 단계 리포트 {reported} ≠ grounding_check.json {recount}"
+            )
+        if set(grounding) != set(dead):
+            result["mismatches"].append("요약 ↔ 원문 판정 파일과 404 파일의 글 목록이 다름")
     return result
 
 
@@ -373,7 +401,11 @@ def render(published: dict, evidence: dict, new: dict) -> str:
     if evidence["mismatches"]:
         lines += [f"- ⚠️ {m}" for m in evidence["mismatches"]]
     elif stage:
-        lines.append("- B 의 단계 리포트와 글 단위 판정 파일(404 · 신선도)이 맞습니다")
+        lines.append(
+            "- B 의 단계 리포트와 글 단위 판정 파일(요약 ↔ 원문 · 404 · 신선도)이 맞습니다"
+            if evidence["grounding_recounted"]
+            else "- B 의 단계 리포트와 글 단위 판정 파일(404 · 신선도)이 맞습니다"
+        )
     else:
         lines.append("- B 의 단계 리포트가 없어 404 · 신선도는 글 단위 파일로만 셌습니다")
     return "\n".join(lines) + "\n"
