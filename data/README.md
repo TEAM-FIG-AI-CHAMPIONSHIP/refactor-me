@@ -37,14 +37,16 @@ raw, intermediate 디렉터리도 work와 같은 이유로 Git에는 커밋하�
 [#134](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/134)
 에 있습니다. 숫자가 자주 바뀌어 여기 옮겨 적지 않습니다.
 
-## 근거 인용 정확도 — #145 재검증 완료
+## 근거 요약의 원문 대조 — #145 재검증 완료
 
 `#145` — 기술 블로그 본문 캐시(`work/tech_blog_engineering_focus_29/manual_content/`)가
 6개 회사에서 원문이 아니라 AI 요약체로 채워져 있던 문제. 아래 **15개 조합(게시 79 중)**
 이 그 영향으로 인용 정확도가 검증되지 않은 채로 있었습니다.
 
 **#241에서 원문을 다시 받아 요약(engineering_focus)↔원문 대조로 재검증을
-완료했습니다.** 자세한 내용과 회사별 수치는
+완료했습니다.** 제안의 `evidence.quote` 자체를 원문과 대조한 것은 아닙니다 —
+quote는 engineering_focus에서 뽑히므로, 요약이 원문에 근거하는지를 봅니다.
+자세한 내용과 회사별 수치는
 [`research/tech_blog_engineering_focus_29/145_revalidation.md`](research/tech_blog_engineering_focus_29/145_revalidation.md).
 
 | 상태 | 건수 | 뜻 |
@@ -94,7 +96,7 @@ raw, intermediate 디렉터리도 work와 같은 이유로 Git에는 커밋하�
 뜻" 이라며, 확인 안 됐다는 이유만으로 15개 조합을 내리지 않고 범위를 밝혀 두는
 쪽을 택했습니다. 재검증 결과 **182건 중 157건(86%)이 실제로 근거가 맞았고**,
 틀린 쪽에 가까운 것도 "경계 케이스"(11건, 같은 주제를 다른 말로 쓴 것)였습니다 —
-당시 판단대로 미리 내렸다면 멀쩍이 정상인 제안 157건까지 같이 없앴을 뻔했습니다.
+당시 판단대로 미리 내렸다면 멀쩡히 정상인 근거 157건까지 같이 없앴을 뻔했습니다.
 
 ## 저장하지 않는 것
 
