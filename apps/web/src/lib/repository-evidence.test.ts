@@ -106,6 +106,28 @@ describe("rankEvidenceFile", () => {
     );
   });
 
+  it(".github 운영 스크립트는 깎고 배포 설정은 그대로 둔다", () => {
+    // 배포·프로젝트 동기화 스크립트는 .py·.js 라 소스로 잡히고 크기까지 커서,
+    // 깎지 않으면 같은 크기의 제품 코드와 나란히 섭니다. workflows 는 배포 근거입니다.
+    const script = treeFile(".github/scripts/automate_playstore.py", 20_000);
+    const product = treeFile("lib/screens/chat_room_screen.dart", 20_000);
+
+    expect(rankEvidenceFile(product, "mobile")!.score).toBeGreaterThan(
+      rankEvidenceFile(script, "mobile")!.score,
+    );
+
+    const workflow = rankEvidenceFile(
+      treeFile(".github/workflows/deploy.yml", 2_000),
+      "backend",
+    )!;
+    const manifests = rankEvidenceFile(
+      treeFile("infra/k8s/deploy.yml", 2_000),
+      "backend",
+    )!;
+    expect(workflow.kind).toBe("delivery");
+    expect(workflow.score).toBe(manifests.score);
+  });
+
   it("reports the exact reason used to exclude each file", () => {
     expect(evidenceExclusionReason({ ...treeFile("src"), type: "tree" })).toBe(
       "not_a_file",
