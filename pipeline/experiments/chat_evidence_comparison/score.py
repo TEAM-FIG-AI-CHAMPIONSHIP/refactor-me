@@ -39,7 +39,7 @@ import re
 import sys
 from collections import Counter
 from datetime import date
-from itertools import pairwise
+from itertools import combinations
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -82,6 +82,7 @@ CHECKS = ("exists", "same_blog", "in_window", "title", "grounded", "quote")
 VERDICT_CHECKS = ("exists", "same_blog", "in_window", "grounded")
 NOT_FOUND_PROBE = "__refactor_me_no_such_page__"
 NOT_FOUND_SIMILARITY = 0.8  # 사이트 404 화면과 bigram Jaccard 가 이 이상이면 본문이 아니다
+SAME_ARTICLE_SIMILARITY = 0.8  # 같은 제목을 내는 주소들의 본문 Jaccard 가 이 이상이면 같은 글
 URL_DATE = re.compile(r"/(20\d{2})[-/]?(\d{2})[-/]?(\d{2})(?:[-/]|$)")  # /2025/09/21/ · /20250921-
 
 
@@ -248,7 +249,12 @@ def same_article_group(contents: list[str | None]) -> bool:
     grams = [bigrams(c) for c in contents if c]
     if len(grams) < len(contents):
         return False
-    return all(len(a & b) / len(a | b) >= NOT_FOUND_SIMILARITY for a, b in pairwise(grams))
+    # 모든 쌍을 본다 — Jaccard 는 전이적이지 않아 이웃끼리만 보면 A~C 를 놓친다.
+    # 본문이 구두점뿐이면 bigram 이 비므로, 비면 같은 글로 보지 않는다(is_not_found 와 같은 가드).
+    return all(
+        bool(a | b) and len(a & b) / len(a | b) >= SAME_ARTICLE_SIMILARITY
+        for a, b in combinations(grams, 2)
+    )
 
 
 def is_not_found(content: str, not_found: str | None) -> bool:
