@@ -33,6 +33,8 @@ export type ExportOptions = {
   outputDir: string;
   /** 비우면 `MANUAL_SAMPLES` 전부. 슬러그로 좁힐 수 있습니다. */
   only?: readonly string[];
+  /** 표본 목록. 비우면 `MANUAL_SAMPLES`. */
+  samples?: readonly ManualSample[];
 };
 
 export type ExportResult = {
@@ -53,7 +55,9 @@ function entryKey(sample: ManualSample): string {
  * 있어서(`chongchong-backend`·`chongchong-frontend` 는 트리가 하나입니다)
  * 슬러그와 트리 이름이 다를 수 있습니다.
  */
-function repositoryUrlFor(slug: string): string {
+function repositoryUrlFor(sample: ManualSample): string {
+  if (sample.url) return sample.url;
+  const slug = sample.slug;
   const labels = loadLabels();
   const label = labels.samples[slug];
   if (!label) throw new Error(`정답지에 없는 표본입니다: ${slug}`);
@@ -66,9 +70,10 @@ function repositoryUrlFor(slug: string): string {
 export async function exportManualPrompts(
   options: ExportOptions,
 ): Promise<ExportResult> {
+  const pool = options.samples ?? MANUAL_SAMPLES;
   const wanted = options.only?.length
-    ? MANUAL_SAMPLES.filter((sample) => options.only!.includes(sample.slug))
-    : MANUAL_SAMPLES;
+    ? pool.filter((sample) => options.only!.includes(sample.slug))
+    : pool;
 
   const catalog = getExperienceCatalog();
   const entries: ManualPromptEntry[] = [];
@@ -76,7 +81,7 @@ export async function exportManualPrompts(
 
   for (const sample of wanted) {
     try {
-      const url = repositoryUrlFor(sample.slug);
+      const url = repositoryUrlFor(sample);
       const bundle = await collectRepositoryEvidence(url, sample.roleId);
       if (bundle.files.length === 0) {
         throw new Error("선별된 파일이 없습니다 (no_usable_evidence)");
