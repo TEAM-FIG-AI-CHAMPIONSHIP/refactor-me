@@ -121,11 +121,19 @@ def main() -> None:
     status_counts = Counter(status for status, _ in unique.values())
     unknown_reason_counts = Counter(reason for status, reason in unique.values() if status == "unknown")
 
+    measurable = status_counts["pass"] + status_counts["fail"]
+
     print(f"고유 글 수: {total}")
     print()
-    print(f"pass:    {status_counts['pass']:4d} ({status_counts['pass']/total*100:.1f}%)")
-    print(f"fail:    {status_counts['fail']:4d} ({status_counts['fail']/total*100:.1f}%)")
-    print(f"unknown: {status_counts['unknown']:4d} ({status_counts['unknown']/total*100:.1f}%)")
+    print(f"pass:    {status_counts['pass']:4d} ({status_counts['pass']/total*100:.1f}% / 전체 {total}건 기준)")
+    print(f"fail:    {status_counts['fail']:4d} ({status_counts['fail']/total*100:.1f}% / 전체 {total}건 기준)")
+    print(f"unknown: {status_counts['unknown']:4d} ({status_counts['unknown']/total*100:.1f}% / 전체 {total}건 기준)")
+    print()
+    # #240/C(#251) 집계 규칙 — unknown은 분모엔 넣되 통과/탈락 비율에서는 뺀다.
+    print(
+        f"대표 비율(측정 가능한 것 {measurable}건 중 pass): "
+        f"{status_counts['pass']/measurable*100:.1f}% ({status_counts['pass']}/{measurable})"
+    )
     print()
     print("unknown 세부:", dict(unknown_reason_counts))
 
