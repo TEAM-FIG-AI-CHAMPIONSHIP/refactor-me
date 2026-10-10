@@ -22,13 +22,15 @@ tech_blog_engineering_focus_29/scripts/calibrate_grounding_threshold.py``.
 한국어라 포함률이 구조적으로 낮습니다 — 요약 품질과 무관한 신호이므로
 ``is_grounded``는 이 경우 ``None``(측정 불가)을 돌려줍니다.
 
-``MIN_HANGUL_RATIO``(0.05)는 처음 0.3으로 잡았다가 틀렸다는 게 드러나
+``MIN_HANGUL_RATIO``(0.04)는 처음 0.3으로 잡았다가 틀렸다는 게 드러나
 고쳤습니다. 코드·명령어·해시태그가 많은 기술 글(Kubernetes·HWP 파싱
 등)은 **한국어로 쓴 글이어도** 전체 글자 중 한글 비중이 0.3을 쉽게
 밑돕니다 — 실제로 55건을 전수 조사해 보니 절반 가까이(27건)가 이렇게
 잘못 걸린 정상 한국어 글이었습니다(#241 리뷰). 진짜 비한국어(업스테이지
 등)는 한글 비중이 전부 0.024 이하였고, 그다음 값(코드 많은 한국어 글)은
-0.0557부터라 그 사이(0.05)로 기준을 내렸습니다.
+0.0557부터였습니다. 그 사이 어디든 결과는 같지만(이 구간에 실제 글이
+없음), 간격 가운데에 둬야 둘 다에서 여유가 같아서 0.04로 잡았습니다
+(0.05는 한국어 쪽 끝에 너무 붙어 있다는 meteorqz6 리뷰, PR #247).
 """
 
 from __future__ import annotations
@@ -36,7 +38,7 @@ from __future__ import annotations
 import re
 
 GROUNDING_THRESHOLD = 0.56
-MIN_HANGUL_RATIO = 0.05
+MIN_HANGUL_RATIO = 0.04
 
 _NON_WORD_RE = re.compile(r"[^가-힣A-Za-z0-9]")
 _HANGUL_RE = re.compile(r"[가-힣]")
