@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 13;
+export const EVIDENCE_SELECTION_VERSION = 14;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -79,6 +79,7 @@ const MANIFEST_NAMES = new Set([
   "cargo.toml",
   "gemfile",
   "composer.json",
+  "pubspec.yaml",
 ]);
 
 const LOCKFILE_NAMES = new Set([
@@ -95,6 +96,7 @@ const LOCKFILE_NAMES = new Set([
   "gemfile.lock",
   "composer.lock",
   "go.sum",
+  "pubspec.lock",
 ]);
 
 const EXCLUDED_SEGMENTS = new Set([
@@ -250,6 +252,13 @@ const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
  *
  * **금지가 아니라 예약 해제입니다.** 예약 자리를 못 쓸 뿐, 남은 자리는
  * FALLBACK_KIND_ORDER 를 타고 여전히 채울 수 있습니다.
+ *
+ * 도구가 만들어 준 파일도 같은 이유로 예약 자리를 쓰지 못합니다. **`isFrameworkBoilerplate`
+ * 가 잡는 것 전부입니다** — `FRAMEWORK_BOILERPLATE`(`manage.py` `wsgi.py` `asgi.py`
+ * `apps.py` `mockServiceWorker.js`), `ExampleUnitTest.kt` 꼴의 예제, 템플릿 크기의
+ * `widget_test.dart`. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
+ * 저장소에서 `widget_test.dart` 가 유일한 테스트 후보라, 점수와 상관없이 테스트
+ * 자리를 가져갔습니다(#258). 표본 43개는 이 해제 전후로 결과가 같습니다.
  */
 const QUOTA_MIN_BYTES = 250;
 
@@ -529,6 +538,19 @@ const FRAMEWORK_BOILERPLATE = new Set([
 ]);
 
 /**
+ * 이름만으로는 확정할 수 없어 크기까지 보는 생성 파일. 이 크기 미만일 때만
+ * 도구가 만든 그대로라고 봅니다.
+ *
+ * `widget_test.dart` 는 `flutter create` 의 카운터 예제입니다. 테스트를 따로 쓰지
+ * 않은 저장소에서 약 1KB 라 예약 자리 최소 크기를 넘어 테스트 자리를 가져갔습니다
+ * (#258). 그런데 템플릿을 지우지 않고 그 안에 진짜 테스트를 써 넣는 경우도 흔해서,
+ * 이름만 보면 그 파일까지 밀어냅니다(#260 리뷰). 표본 넷의 템플릿은 1,033~1,099B 입니다.
+ */
+const TEMPLATE_UNTIL_BYTES: Record<string, number> = {
+  "widget_test.dart": 2_000,
+};
+
+/**
  * 도구가 만들어 준 예제 파일. `ExampleUnitTest.kt`(안드로이드),
  * `example.spec.ts`(Playwright) 처럼 이름이 스스로 예제라고 밝힙니다.
  *
@@ -539,10 +561,12 @@ function isScaffoldExample(stem: string): boolean {
   return /^example[-_.]?(?:unit|instrumented)?(?:test|spec)?$/.test(stem);
 }
 
-function isFrameworkBoilerplate(path: string): boolean {
-  const name = basename(path.toLowerCase());
+function isFrameworkBoilerplate(file: RepositoryTreeFile): boolean {
+  const name = basename(file.path.toLowerCase());
   if (FRAMEWORK_BOILERPLATE.has(name)) return true;
-  return isScaffoldExample(fileStem(path));
+  const templateUntil = TEMPLATE_UNTIL_BYTES[name];
+  if (templateUntil !== undefined) return (file.size ?? 0) < templateUntil;
+  return isScaffoldExample(fileStem(file.path));
 }
 
 function looksLikeDataFile(path: string): boolean {
@@ -607,11 +631,54 @@ function compareFiles(
   return b.score - a.score || a.path.localeCompare(b.path);
 }
 
+/**
+ * 크로스플랫폼 앱이 플랫폼마다 두는 폴더.
+ *
+ * Flutter·React Native 는 앱을 최상위(`lib/`, `src/`)에 쓰고, 이 폴더에는 도구가
+ * 만들어 준 껍데기를 둡니다 — `windows/runner/win32_window.cpp`(8.5KB) 가 크기
+ * 점수로 제품 코드와 나란히 섰습니다(#258). `web/` 은 넣지 않습니다. 프론트엔드
+ * 저장소에서 본론이 사는 이름이기도 합니다.
+ */
+const PLATFORM_SHELL_FOLDERS = new Set([
+  "android",
+  "ios",
+  "windows",
+  "linux",
+  "macos",
+]);
+
+const NO_SHELLS: ReadonlySet<string> = new Set();
+
+/**
+ * 앱을 감싸는 껍데기로 볼 최상위 플랫폼 폴더들.
+ *
+ * 최상위에 앱 매니페스트가 있고 플랫폼 폴더가 둘 이상일 때만 껍데기로 봅니다.
+ * 플랫폼 폴더가 하나뿐이면 그 안이 본론일 수 있고, 매니페스트 없이 `android/`
+ * `ios/` 만 있으면 네이티브 앱 둘을 한 저장소에 둔 것입니다.
+ */
+export function detectPlatformShells(
+  files: readonly RepositoryTreeFile[],
+): ReadonlySet<string> {
+  const folders = new Set<string>();
+  let rootManifest = false;
+  for (const file of files) {
+    if (file.type !== "blob") continue;
+    const segments = pathSegments(file.path);
+    if (segments.length === 1) {
+      if (MANIFEST_NAMES.has(segments[0])) rootManifest = true;
+    } else if (PLATFORM_SHELL_FOLDERS.has(segments[0])) {
+      folders.add(segments[0]);
+    }
+  }
+  return rootManifest && folders.size >= 2 ? folders : NO_SHELLS;
+}
+
 export function rankEvidenceFile(
   file: RepositoryTreeFile,
   roleId: string,
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
   subProjects: readonly { directory: string; roleId: string }[] = [],
+  platformShells: ReadonlySet<string> = NO_SHELLS,
 ): SelectedEvidenceFile | null {
   if (evidenceExclusionReason(file, limits)) return null;
 
@@ -628,7 +695,7 @@ export function rankEvidenceFile(
 
   if (looksLikeDataFile(file.path)) score -= 25;
   // 35 부터 평평합니다. 그 아래에서는 벌점을 줘도 같은 점수로 뭉친 무리를 못 넘습니다.
-  if (isFrameworkBoilerplate(file.path)) score -= 40;
+  if (isFrameworkBoilerplate(file)) score -= 40;
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
@@ -656,6 +723,13 @@ export function rankEvidenceFile(
   ) {
     score -= 30;
   }
+  // `.github` 아래 배포 설정(workflows)은 배포 근거라 그대로 두고, 나머지는 저장소
+  // 운영 자동화입니다 — 배포·프로젝트 동기화 스크립트가 .py·.js·.sh 라 소스로 잡히고
+  // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
+  // 복사해 오는 경우가 많아(automate_playstore.py) 저장소 주인의 구현도 아닙니다.
+  if (kind !== "delivery" && pathSegments(lower)[0] === ".github") score -= 30;
+  if (kind !== "delivery" && platformShells.has(pathSegments(lower)[0]))
+    score -= 30;
   if (kind === "readme" || kind === "manifest" || kind === "delivery")
     score -= depth * 3;
 
@@ -674,8 +748,11 @@ export function selectRepositoryEvidenceFiles(
   if (limits.maxFiles <= 0 || limits.maxFileBytes <= 0) return [];
 
   const subProjects = detectSubProjects(files);
+  const platformShells = detectPlatformShells(files);
   const ranked = files
-    .map((file) => rankEvidenceFile(file, roleId, limits, subProjects))
+    .map((file) =>
+      rankEvidenceFile(file, roleId, limits, subProjects, platformShells),
+    )
     .filter((file): file is SelectedEvidenceFile => file !== null)
     .sort(compareFiles);
 
@@ -720,7 +797,9 @@ export function selectRepositoryEvidenceFiles(
     fill(
       ranked.filter(
         (candidate) =>
-          candidate.kind === kind && (candidate.size ?? 0) >= QUOTA_MIN_BYTES,
+          candidate.kind === kind &&
+          (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
+          !isFrameworkBoilerplate(candidate),
       ),
       quota,
     );

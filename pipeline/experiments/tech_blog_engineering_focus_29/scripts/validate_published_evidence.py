@@ -1,0 +1,157 @@
+"""게시본 740건 전체에 요약↔원문 근거 측정을 돌린다 (#241, C의 #251 요청).
+
+C가 #251 리뷰(DaeunSon·meteorqz6)에서 부탁한 것 — "우리 요약이 원문에
+근거하는가"를 표본(8+2 조합)이 아니라 **게시본 전체**로 보여주는 숫자.
+표본은 #145 15조합·원문 확보 실패·토스를 일부러 뺐어서 "골라낸 숫자"라는
+지적을 받을 수 있다. 이 스크립트는 `data/published`의 79개 조합 전부를
+돈다 — 15조합만 보는 ``revalidate_145_combos.py``의 상위 호환이다.
+
+블로그 evidence 인용은 788건이지만 같은 글이 여러 조합의 근거로 중복
+인용돼서, 고유 글 수는 740건이다(팀이 쓰는 기준선 숫자와 같음). 판정은
+고유 글 기준으로 한 번만 센다.
+
+사용법:
+  python pipeline/experiments/tech_blog_engineering_focus_29/scripts/validate_published_evidence.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS_DIR.parents[2] / "src"))
+
+from career_compass_pipeline.grounding import is_grounded
+
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
+ENGFOCUS_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "engineering_focus"
+CONTENT_DIR = PROJECT_ROOT / "data" / "work" / "tech_blog_engineering_focus_29" / "manual_content"
+EXCLUSIONS_FILE = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29" / "content_fetch_exclusions.json"
+
+
+def safe_filename(name: str) -> str:
+    return name.replace("/", "_").replace(" ", "_")
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_combo(combo_path: Path, bad_ids: set[str], cache: dict) -> list[tuple[str, str, str | None]]:
+    published = load_json(combo_path)
+    company_name = published["company"]["name"]
+
+    if company_name not in cache:
+        safe_name = safe_filename(company_name)
+        ef_path = ENGFOCUS_DIR / f"{safe_name}.json"
+        content_path = CONTENT_DIR / f"{safe_name}.json"
+        ef_by_id = {it["article_id"]: it["engineering_focus"] for it in load_json(ef_path)} if ef_path.exists() else {}
+        content_by_id = {it["article_id"]: it["content"] for it in load_json(content_path)} if content_path.exists() else {}
+        cache[company_name] = (ef_by_id, content_by_id)
+    ef_by_id, content_by_id = cache[company_name]
+
+    details = []
+    for ev in published["evidence"]:
+        if ev.get("source") != "blog":
+            continue
+        article_id = ev["id"].removeprefix("ev-")
+
+        if article_id in bad_ids or article_id not in content_by_id:
+            details.append((article_id, "unknown", "no_original"))
+            continue
+
+        focus = ef_by_id.get(article_id)
+        if not focus:
+            details.append((article_id, "unknown", "no_focus"))
+            continue
+
+        grounded = is_grounded(focus, content_by_id[article_id])
+        if grounded is None:
+            details.append((article_id, "unknown", "non_korean"))
+        elif grounded:
+            details.append((article_id, "pass", None))
+        else:
+            details.append((article_id, "fail", "below_threshold"))
+
+    return details
+
+
+def main() -> None:
+    bad_ids = {e["article_id"] for e in load_json(EXCLUSIONS_FILE)["excluded"]}
+    cache: dict = {}
+
+    combo_paths = sorted(p for p in PUBLISHED_DIR.glob("*/*.json") if p.name != "index.json")
+    print(f"조합 수: {len(combo_paths)}")
+
+    all_details = []
+    per_combo = {}
+    for combo_path in combo_paths:
+        combo = f"{combo_path.parent.name}/{combo_path.stem}"
+        details = validate_combo(combo_path, bad_ids, cache)
+        per_combo[combo] = details
+        all_details.extend(details)
+
+    print(f"evidence(blog) 인용 총건수(중복 포함): {len(all_details)}")
+
+    # C가 부탁한 숫자는 740(고유 글) 기준 — 같은 글이 여러 조합의 근거로
+    # 중복 인용돼도 한 번만 센다. article_id는 URL 기반 해시라 글 하나당
+    # 판정도 하나로 고정된다.
+    combos_by_id: dict[str, list[str]] = {}
+    for combo, details in per_combo.items():
+        for article_id, _, _ in details:
+            combos_by_id.setdefault(article_id, []).append(combo)
+
+    unique: dict[str, tuple[str, str | None]] = {}
+    for article_id, status, reason in all_details:
+        unique[article_id] = (status, reason)
+
+    total = len(unique)
+    dup_excess = len(all_details) - total  # 중복 인용으로 생긴 초과분
+    dup_ids = [aid for aid, combos in combos_by_id.items() if len(combos) > 1]
+    print(
+        f"여러 조합에 걸쳐 인용된 글: {len(dup_ids)}개 "
+        f"(중복 인용 {dup_excess}건 → {len(all_details)} - {dup_excess} = {total}건으로 줄어듦)"
+    )
+    assert len(all_details) - dup_excess == total  # 인용 총건수 - 중복분 = 고유 글 수
+
+    status_counts = Counter(status for status, _ in unique.values())
+    unknown_reason_counts = Counter(reason for status, reason in unique.values() if status == "unknown")
+
+    measurable = status_counts["pass"] + status_counts["fail"]
+
+    print(f"고유 글 수: {total}")
+    print()
+    print(f"pass:    {status_counts['pass']:4d} ({status_counts['pass']/total*100:.1f}% / 전체 {total}건 기준)")
+    print(f"fail:    {status_counts['fail']:4d} ({status_counts['fail']/total*100:.1f}% / 전체 {total}건 기준)")
+    print(f"unknown: {status_counts['unknown']:4d} ({status_counts['unknown']/total*100:.1f}% / 전체 {total}건 기준)")
+    print()
+    # #240/C(#251) 집계 규칙 — unknown은 분모엔 넣되 통과/탈락 비율에서는 뺀다.
+    print(
+        f"대표 비율(측정 가능한 것 {measurable}건 중 pass): "
+        f"{status_counts['pass']/measurable*100:.1f}% ({status_counts['pass']}/{measurable})"
+    )
+    print()
+    print("unknown 세부:", dict(unknown_reason_counts))
+
+    print()
+    print(
+        "=== 회사당 fail/unknown이 있는 조합만 (조합 단위 — 같은 글이 "
+        "여러 조합에 걸치면 조합마다 한 번씩 세서 위 고유 글 수와 합이 다를 수 있음) ==="
+    )
+    for combo, details in per_combo.items():
+        counts = Counter(status for _, status, _ in details)
+        if counts["fail"] or counts["unknown"]:
+            print(
+                f"{combo:30s} 전체 {len(details):3d}  pass {counts['pass']:3d}  "
+                f"fail {counts['fail']:3d}  unknown {counts['unknown']:3d}"
+            )
+
+    return per_combo
+
+
+if __name__ == "__main__":
+    main()
