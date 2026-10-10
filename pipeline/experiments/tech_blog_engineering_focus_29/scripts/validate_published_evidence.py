@@ -80,12 +80,22 @@ def validate_combo(combo_path: Path, bad_ids: set[str], cache: dict) -> list[tup
     return details
 
 
-def main() -> None:
+def classify_all() -> tuple[
+    dict[str, tuple[str, str | None]],
+    dict[str, list[str]],
+    list[tuple[str, str, str | None]],
+    dict[str, list[tuple[str, str, str | None]]],
+]:
+    """79개 조합 전체를 돌려 ``article_id → (status, reason)`` 고유 판정을 낸다.
+
+    `stage_report.py`(#241 단계별 통합 리포트)가 그라운딩 로직을 다시 쓰지
+    않고 이 함수를 그대로 재사용한다 — "같은 블로그를 두 규칙으로 읽게
+    하지 않는다"와 같은 이유로, 같은 판정을 두 번 계산하지 않는다.
+    """
     bad_ids = {e["article_id"] for e in load_json(EXCLUSIONS_FILE)["excluded"]}
     cache: dict = {}
 
     combo_paths = sorted(p for p in PUBLISHED_DIR.glob("*/*.json") if p.name != "index.json")
-    print(f"조합 수: {len(combo_paths)}")
 
     all_details = []
     per_combo = {}
@@ -95,11 +105,6 @@ def main() -> None:
         per_combo[combo] = details
         all_details.extend(details)
 
-    print(f"evidence(blog) 인용 총건수(중복 포함): {len(all_details)}")
-
-    # C가 부탁한 숫자는 740(고유 글) 기준 — 같은 글이 여러 조합의 근거로
-    # 중복 인용돼도 한 번만 센다. article_id는 URL 기반 해시라 글 하나당
-    # 판정도 하나로 고정된다.
     combos_by_id: dict[str, list[str]] = {}
     for combo, details in per_combo.items():
         for article_id, _, _ in details:
@@ -109,6 +114,20 @@ def main() -> None:
     for article_id, status, reason in all_details:
         unique[article_id] = (status, reason)
 
+    return unique, combos_by_id, all_details, per_combo
+
+
+def main() -> None:
+    combo_paths = sorted(p for p in PUBLISHED_DIR.glob("*/*.json") if p.name != "index.json")
+    print(f"조합 수: {len(combo_paths)}")
+
+    unique, combos_by_id, all_details, per_combo = classify_all()
+
+    print(f"evidence(blog) 인용 총건수(중복 포함): {len(all_details)}")
+
+    # C가 부탁한 숫자는 740(고유 글) 기준 — 같은 글이 여러 조합의 근거로
+    # 중복 인용돼도 한 번만 센다. article_id는 URL 기반 해시라 글 하나당
+    # 판정도 하나로 고정된다.
     total = len(unique)
     dup_excess = len(all_details) - total  # 중복 인용으로 생긴 초과분
     dup_ids = [aid for aid, combos in combos_by_id.items() if len(combos) > 1]
