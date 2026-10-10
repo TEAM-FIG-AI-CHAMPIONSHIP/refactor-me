@@ -243,6 +243,9 @@ def new_articles(run_ids: list[str]) -> dict:
         "as_of": runs[0].get("as_of"),
         "since": runs[0].get("since"),
         "patched": patched,
+        "run_as_of": {run["run_id"]: run.get("as_of") for run in runs},
+        # 첫 실행이 일부 회사만 돈 실행이면 --run 순서가 거꾸로일 가능성이 크다(#272 리뷰).
+        "first_run_partial": len(runs) > 1 and len(runs[0]["companies"]) < configured,
         "has_validation": has_validation,
         "company_count": len(companies),
         "configured_count": configured,
@@ -425,9 +428,14 @@ def render(published: dict, evidence: dict, new: dict) -> str:
 
     lines += ["", "## 대조", ""]
     lines += [
-        f"- 덮어씀: {company} ← `{run_id}` (뒤의 실행 결과를 씀)"
+        f"- 덮어씀: {company} ← `{run_id}` (실행 {new['run_as_of'][run_id]})"
         for company, run_id in new["patched"].items()
     ]
+    if new["first_run_partial"]:
+        lines.append(
+            f"- ⚠️ 첫 `--run`(`{new['run_ids'][0]}`)이 일부 회사만 돈 실행입니다"
+            " — 본 실행을 먼저, 다시 돈 실행을 뒤에 주세요"
+        )
     if new["company_count"] < new["configured_count"]:
         lines.append(
             f"- ⚠️ 이 실행은 {new['company_count']}곳만 돌았습니다(수집 설정 {new['configured_count']}곳)"
