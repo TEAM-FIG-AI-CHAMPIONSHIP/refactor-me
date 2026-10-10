@@ -98,10 +98,59 @@ unknown 37건 = `no_original`(원문 확보 실패, #245) 14 + `non_korean`(측�
 requests엔 403, Playwright로는 열림). 새로 발견된 문제는 없다. 결과는
 `dead_link_check.json`에 URL별로 남아 있다.
 
+## 12개월 신선도 — "12개월이 지난 글은 근거에서 뺀다" (#240/#241 완료 기준)
+
+게시본 evidence에는 `publishedAt`이 전부 비어 있어서, 글 HTML을 다시 열어
+날짜를 확인했다 — census의 `repair_dates.resolve_real_date`(JSON-LD →
+og:published_time → time 태그 → __NEXT_DATA__)를 그대로 재사용했다. 같은
+블로그를 두 규칙으로 읽지 않기 위해서다. 스크립트:
+[`check_freshness.py`](../../../pipeline/experiments/tech_blog_engineering_focus_29/scripts/check_freshness.py)
+
+    python pipeline/experiments/tech_blog_engineering_focus_29/scripts/check_freshness.py
+
+| 상태 | 건수 | 비율 |
+|---|---:|---:|
+| pass(12개월 이내) | 565 | 76.4% |
+| fail(12개월 초과) | 26 | 3.5% |
+| unknown(날짜 못 찾음) | 149 | 20.1% |
+
+날짜 출처: JSON-LD 550 · `__NEXT_DATA__` 34 · `<time>` 6 · og:published_time 1.
+
+**fail 26건은 전부 2025-09~10월 날짜다.** 버그가 아니라 **지금(2026-10-10
+기준) 시점에 자연스럽게 생긴 결과**다 — 원래 수집 시점(window 종료
+2026-09-18 전후)에는 12개월 안이었던 글이, 실행 시점이 그보다 늦어지면서
+경계를 막 넘은 것이다. 다시 돌리면 날짜는 그대로지만 기준 시점(`as_of`)이
+매번 "지금"이라, 시간이 더 지나면 fail이 늘어날 수 있다.
+
+**unknown 149건(20.1%)은 8개 사이트에 집중**돼 있고, 합이 정확히
+149다(새로 발견된 원인 없음):
+
+| 사이트 | 건수 |
+|---|---:|
+| d2.naver.com(네이버) | 38 |
+| toss.tech(토스) | 29 |
+| oliveyoung.tech(CJ올리브영) | 23 |
+| upstage.ai(업스테이지) | 18 |
+| techblog.samsung.com(삼성) | 17 |
+| tech.inflab.com(인프랩) | 11 |
+| techtopic.skplanet.com(SK플래닛) | 9 |
+| meetup.nhncloud.com(NHN Cloud) | 4 |
+
+직접 열어 확인했다(`toss.tech`) — JS 렌더링 문제가 아니라 **JSON-LD·
+og:published_time·`<time>`·`__NEXT_DATA__` 중 아무것도 응답 HTML에
+없다.** Playwright로 다시 받아도 똑같다(이미 그렇게 시도했다 — 403이던
+51건은 브라우저로 받았는데 그중에도 unknown이 있었다). sitemap `lastmod`는
+신뢰하지 않기로 했으므로(#58·#62) 기본값으로 채우지 않고 **"모름"으로
+정직하게 남긴다** — 탈락이 아니다.
+
 ## 결론
 
 "요약이 원문에 근거하는지 아무도 확인하지 않았다"(#240 약점 2번)에 대한
 답: **게시본 740건 중 678건(91.6%)이 확인됐다.** 표본이 아니라 전체
-기준이라 "골라낸 숫자" 지적을 받지 않는다. 추가로 **죽은 링크는 0건**
-확인했다 — #240/#241 완료 기준 "404 링크 제외"는 할 게 없었다(원래부터
-없었음).
+기준이라 "골라낸 숫자" 지적을 받지 않는다.
+
+추가로 **죽은 링크는 0건**(404/#240/#241 완료 기준 — 할 게 없었음, 원래부터
+없었음), **12개월 신선도는 565건(76.4%) 통과 · 26건(3.5%) 초과 · 149건
+(20.1%) 날짜를 못 찾음**이다. 날짜를 못 찾은 149건은 8개 사이트에
+집중됐고 전부 "이 방식으로는 날짜를 알 수 없다"는 같은 이유다 — 탈락이
+아니라 모름이다.
