@@ -1,0 +1,35 @@
+name: Collect probe
+
+# #240 1단계 — 기술블로그 수집을 GitHub Actions 러너에서 돌릴 수 있는지 본다.
+# 선정 33곳의 홈 · RSS · robots/sitemap · 글 1편에 요청만 보내고 응답 코드와
+# 차단 신호를 남긴다. 수집은 하지 않는다. 같은 스크립트의 로컬 결과와 비교한다.
+on:
+  push:
+    branches: ["experiment/240-**"]
+    paths:
+      - "pipeline/experiments/incremental_collect/**"
+      - ".github/workflows/collect-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install -r pipeline/experiments/tech_blog_company_role_census/requirements.txt
+      # 결과 표는 잡 요약에, JSON 은 로그 끝에 남긴다 (artifact 없이 gh run view --log 로 읽는다)
+      - name: Probe
+        run: |
+          python pipeline/experiments/incremental_collect/scripts/probe_access.py --label actions --out probe-actions.json
+          echo "=== PROBE JSON ==="
+          cat probe-actions.json
