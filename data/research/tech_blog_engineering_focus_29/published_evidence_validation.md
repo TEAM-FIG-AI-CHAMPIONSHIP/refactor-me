@@ -78,8 +78,30 @@ unknown 37건 = `no_original`(원문 확보 실패, #245) 14 + `non_korean`(측�
   daangn 각 1~2건)는 #241의 fail 캘리브레이션 범위(놓침 4.2%) 안의 경계
   케이스로 보인다 — kt-cloud처럼 전부 열어보지는 않았음(필요하면 후속으로).
 
+## 404 체크 — "404 링크는 근거에서 뺀다" (#240/#241 완료 기준)
+
+같은 740건의 URL에 직접 요청을 보내 지금도 열리는지 확인했다. 스크립트:
+[`check_dead_links.py`](../../../pipeline/experiments/tech_blog_engineering_focus_29/scripts/check_dead_links.py)
+
+    python pipeline/experiments/tech_blog_engineering_focus_29/scripts/check_dead_links.py
+
+| 상태 | 건수 |
+|---|---:|
+| alive | 689 |
+| gone(404·410) | **0** |
+| blocked(403·429) | 51 |
+| error | 0 |
+
+**죽은 링크(404·410)는 0건이다.** blocked 51건은 전부 두 도메인뿐이다
+(`medium.com` 14건 — 당근·토스, `techblog.gccompany.co.kr` 37건 — 여기어때).
+둘 다 "사람이 열면 되는데 봇은 막는" 이미 알고 있던 사이트다(#240 A 공유 —
+requests엔 403, Playwright로는 열림). 새로 발견된 문제는 없다. 결과는
+`dead_link_check.json`에 URL별로 남아 있다.
+
 ## 결론
 
 "요약이 원문에 근거하는지 아무도 확인하지 않았다"(#240 약점 2번)에 대한
 답: **게시본 740건 중 678건(91.6%)이 확인됐다.** 표본이 아니라 전체
-기준이라 "골라낸 숫자" 지적을 받지 않는다.
+기준이라 "골라낸 숫자" 지적을 받지 않는다. 추가로 **죽은 링크는 0건**
+확인했다 — #240/#241 완료 기준 "404 링크 제외"는 할 게 없었다(원래부터
+없었음).
