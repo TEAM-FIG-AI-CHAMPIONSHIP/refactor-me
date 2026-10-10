@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 13;
+export const EVIDENCE_SELECTION_VERSION = 14;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
