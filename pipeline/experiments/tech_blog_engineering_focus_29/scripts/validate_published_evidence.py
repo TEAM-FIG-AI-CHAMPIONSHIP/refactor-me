@@ -97,6 +97,20 @@ def classify_all() -> tuple[
 
     combo_paths = sorted(p for p in PUBLISHED_DIR.glob("*/*.json") if p.name != "index.json")
 
+    # 원문(`CONTENT_DIR`)은 `data/work`라 gitignore 대상이고 사람마다 로컬에
+    # 받아둔 범위가 다르다. 모자란 채로 돌리면 "원문을 아직 안 받음"이 전부
+    # no_original(원문 확보 실패)로 둔갑해서, 숫자가 틀린 채로 조용히 끝난다
+    # — stage_report.py가 그 상태로 결과 파일을 덮어쓴 걸 DaeunSon이 발견
+    # (PR #262). 원문이 모자라면 멈춘다.
+    companies = {load_json(p)["company"]["name"] for p in combo_paths}
+    have_content = {p.stem for p in CONTENT_DIR.glob("*.json")}
+    missing = sorted(c for c in companies if safe_filename(c) not in have_content)
+    if missing:
+        raise SystemExit(
+            f"원문({CONTENT_DIR.relative_to(PROJECT_ROOT)})이 없는 회사 {len(missing)}곳 — "
+            f"먼저 원문을 받아 주세요: {missing[:5]}{' ...' if len(missing) > 5 else ''}"
+        )
+
     all_details = []
     per_combo = {}
     for combo_path in combo_paths:

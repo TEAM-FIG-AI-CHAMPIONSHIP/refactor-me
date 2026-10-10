@@ -57,14 +57,22 @@ def main() -> None:
     no_original = sum(1 for status, reason in unique.values() if reason == "no_original")
     has_original = total - no_original
 
-    # ── 2단계: 한국어로 측정 가능 (원문 확보된 것 중) ───────────────────────
+    # ── 2단계: 요약이 있고 한국어로 측정 가능 (원문 확보된 것 중) ───────────
+    # `validate_combo()`가 내는 unknown 이유 중 no_focus(요약 없음)·
+    # non_korean(비한국어 원문) 둘 다 "측정 못 함"이다. 지금 데이터엔
+    # no_focus가 0건이지만, 하나라도 생기면 이걸 빼먹은 계산은 3단계
+    # assert가 메시지 없이 조용히 깨진다(DaeunSon 리뷰, PR #262).
+    no_focus = sum(1 for status, reason in unique.values() if reason == "no_focus")
     non_korean = sum(1 for status, reason in unique.values() if reason == "non_korean")
-    measurable = has_original - non_korean  # == pass + fail
+    measurable = has_original - no_focus - non_korean  # == pass + fail
 
     # ── 3단계: 요약↔원문 근거 측정 (측정 가능한 것 중) ──────────────────────
     grounding_pass = sum(1 for status, _ in unique.values() if status == "pass")
     grounding_fail = sum(1 for status, _ in unique.values() if status == "fail")
-    assert grounding_pass + grounding_fail == measurable
+    assert grounding_pass + grounding_fail == measurable, (
+        f"측정가능 {measurable}건과 pass+fail {grounding_pass + grounding_fail}건이 다름 — "
+        "unique의 unknown 이유 중 2단계 계산에서 빠진 게 있는지 확인"
+    )
 
     # ── 별도 체크 1: 404 (740건 전체, 그라운딩과 독립) ──────────────────────
     dead_counts = Counter(r["status"] for r in dead_link.values())
@@ -102,16 +110,30 @@ def main() -> None:
             for r in reasons_here:
                 exclusion_reasons[r] += 1
 
+    # 종합은 window 기준을 쓴다 — "수집 규칙이 지켜졌나"는 재실행 시점에
+    # 안 바뀌는 질문이라서다. #240 완료 기준 문장("12개월이 지난 글은
+    # 근거에서 뺀다")만 보면 오늘 기준을 먼저 떠올릴 수 있어서, 같은
+    # 조건을 오늘 기준으로 바꾸면 몇 건인지 비교용으로 같이 낸다
+    # (meteorqz6 리뷰, PR #262).
+    all_pass_today = sum(
+        1
+        for article_id, (status, _reason) in unique.items()
+        if status == "pass"
+        and dead_link[article_id]["status"] != "gone"
+        and freshness[article_id]["status"] == "pass"
+    )
+
     report = {
         "total_unique_evidence": total,
         "stage_1_원문확보": {"확보": has_original, "no_original": no_original},
-        "stage_2_한국어측정가능": {"측정가능": measurable, "non_korean": non_korean},
+        "stage_2_측정가능": {"측정가능": measurable, "no_focus": no_focus, "non_korean": non_korean},
         "stage_3_근거측정": {"pass": grounding_pass, "fail": grounding_fail},
         "check_404": dict(dead_counts),
         "check_신선도_오늘기준": dict(today_counts),
         "check_신선도_window기준": dict(window_counts),
         "전부_통과": all_pass,
         "전부_통과_제외_이유": dict(exclusion_reasons),
+        "전부_통과_오늘기준_비교용": all_pass_today,
     }
 
     OUTPUT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -124,8 +146,8 @@ def main() -> None:
     print("[1단계] 원문 확보")
     print(f"  확보 {has_original} · no_original {no_original}")
     print()
-    print(f"[2단계] 한국어로 측정 가능 (확보된 {has_original}건 중)")
-    print(f"  측정가능 {measurable} · non_korean {non_korean}")
+    print(f"[2단계] 요약 있고 한국어로 측정 가능 (확보된 {has_original}건 중)")
+    print(f"  측정가능 {measurable} · no_focus {no_focus} · non_korean {non_korean}")
     print()
     print(f"[3단계] 요약↔원문 근거 측정 (측정 가능한 {measurable}건 중)")
     print(f"  pass {grounding_pass} · fail {grounding_fail}  (대표 비율 {pct(grounding_pass, measurable)})")
@@ -139,8 +161,9 @@ def main() -> None:
     print(f"[신선도 · as_of={as_of} 기준] {total}건 전체")
     print(f"  {dict(today_counts)}  (대표 비율 {pct(today_counts['pass'], today_counts['pass']+today_counts['fail'])})")
     print()
-    print(f"[종합] 다섯 조건(원문·한국어·근거pass·안죽음·window안) 전부 만족: {all_pass}/{total} ({pct(all_pass, total)})")
+    print(f"[종합 · window 기준] 다섯 조건(원문·한국어·근거pass·안죽음·window안) 전부 만족: {all_pass}/{total} ({pct(all_pass, total)})")
     print(f"  제외 이유(중복 집계 — 한 글이 여러 이유로 빠질 수 있음): {dict(exclusion_reasons)}")
+    print(f"  (비교용) 신선도를 오늘 기준으로 바꾸면: {all_pass_today}/{total} ({pct(all_pass_today, total)})")
     print()
     print("완료 —", OUTPUT_FILE)
 
