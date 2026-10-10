@@ -141,6 +141,23 @@ def load_baseline() -> tuple[set[str], set[str], set[tuple[str, str]]]:
     return ids, names, sites
 
 
+def blocked_status(session: requests.Session, url: str) -> int | None:
+    """블로그 홈이 요청을 막으면(403 · 429) 그 코드를, 아니면 None 을 돌려준다.
+
+    RSS 도 sitemap 도 못 찾았을 때 "주소가 틀렸다" 와 "사이트가 막았다" 를 가른다.
+    우아한형제들 블로그는 Cloudflare 가 요청하는 IP 에 따라 일시적으로 403 을 준다 —
+    같은 시각 다른 컴퓨터에서는 200 이었다(#39 와 같은 현상, 2026-10-10 C 의 사전 실행).
+    """
+    try:
+        response = session.get(url, timeout=TIMEOUT, stream=True)
+        response.close()
+    except requests.RequestException:
+        return None
+    finally:
+        time.sleep(DELAY)
+    return response.status_code if response.status_code in (403, 429) else None
+
+
 def resolve_blog_url(session: requests.Session, url: str) -> str:
     """블로그 주소가 리다이렉트되면 최종 주소를 쓴다 (래블업: /category/engineering → /engineering, 308).
 
@@ -349,6 +366,8 @@ def collect_company(
             strategy.append("sitemap")
         report["sitemap_candidates"] = len(extra)
     report["strategy"] = "+".join(strategy) or "none"
+    if report["strategy"] == "none":
+        report["blocked_status"] = blocked_status(session, source["url"])
     report["rss_reaches_since"] = rss_reaches
 
     # ④ 나누기 — 날짜를 모르는 새 후보는 HTML 게시일로 한 번 확인한다
@@ -480,7 +499,9 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
             note.append(f"오류: {r['error']}")
         if r.get("new_company"):
             note.append("새 회사 — 최근 12개월 전부")
-        if r.get("strategy") == "none":
+        if r.get("strategy") == "none" and r.get("blocked_status"):
+            note.append(f"블로그가 요청을 막음({r['blocked_status']}) — 잠시 뒤 `--only` 로 다시 실행")
+        elif r.get("strategy") == "none":
             note.append("RSS · sitemap 모두 못 찾음 — URL 확인")
         elif not r.get("rss_reaches_since") and "sitemap" not in r.get("strategy", ""):
             note.append("RSS 가 기준일까지 못 닿음")
