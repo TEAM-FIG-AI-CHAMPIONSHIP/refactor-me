@@ -32,6 +32,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
 EVIDENCE_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
 RUNS_DIR = PROJECT_ROOT / "data" / "research" / "incremental_collect" / "runs"
+COMPANIES_FILE = (
+    PROJECT_ROOT / "pipeline" / "experiments" / "incremental_collect" / "config" / "companies.json"
+)
 OUT_DIR = PROJECT_ROOT / "data" / "research" / "number_table"
 
 # #240 "현재 상황" 표 — 제출 시점 게시본.
@@ -181,7 +184,10 @@ def new_articles(run_id: str) -> dict:
     totals = Counter()
     reasons = Counter()
     mismatches = []
-    has_validation = all("validation" in c for c in run["companies"])
+    # 수집 중 예외가 난 회사는 리포트에 strategy · validation 없이 error 만 남는다(run_incremental.py).
+    # 그 회사 때문에 나머지 회사의 검증 칸까지 꺼지지 않게 빼고 판단한다.
+    collected_reports = [c for c in run["companies"] if "error" not in c]
+    has_validation = bool(collected_reports) and all("validation" in c for c in collected_reports)
 
     for report in run["companies"]:
         counts = report.get("counts", {})
@@ -190,6 +196,7 @@ def new_articles(run_id: str) -> dict:
         row = {
             "company": report["company"],
             "strategy": report.get("strategy"),
+            "error": report.get("error"),
             "new_company": report.get("new_company", False),
             "new": counts.get("new", 0),
             "needs_review": counts.get("needs_review", 0),
@@ -203,7 +210,7 @@ def new_articles(run_id: str) -> dict:
             totals[key] += row[key]
         reasons.update(validation.get("reasons", {}))
 
-        if has_validation:
+        if has_validation and not row["error"]:
             collected = row["new"] + row["needs_review"]
             validated = sum(row[s] for s in STATUSES)
             if collected != validated:
@@ -213,13 +220,20 @@ def new_articles(run_id: str) -> dict:
 
     # 글 목록(RSS · sitemap)을 아예 못 받은 회사. "새 글 0건" 과 섞이면 안 된다.
     not_collected = [row["company"] for row in companies if row["strategy"] == "none"]
+    errors = {row["company"]: row["error"] for row in companies if row["error"]}
+    # 실행 요약에는 대상 회사 수가 남지 않는다. --only 로 일부만 돈 실행이면 합계가 작아지므로
+    # 수집 설정의 회사 수와 견준다.
+    configured = len(load_json(COMPANIES_FILE))
 
     return {
         "run_id": run["run_id"],
         "as_of": run.get("as_of"),
         "since": run.get("since"),
         "has_validation": has_validation,
+        "company_count": len(companies),
+        "configured_count": configured,
         "not_collected": not_collected,
+        "errors": errors,
         "companies": companies,
         "totals": dict(totals),
         "reasons": dict(reasons.most_common()),
@@ -232,7 +246,8 @@ def render(published: dict, evidence: dict, new: dict) -> str:
         "# 숫자 비교표 (#240 · #248)",
         "",
         (
-            f"새 글 실행 `{new['run_id']}` (실행 {new['as_of']}, 기준일 {new['since']}) · "
+            f"새 글 실행 `{new['run_id']}` (실행 {new['as_of']}, 기준일 {new['since']}, "
+            f"회사 {new['company_count']}곳) · "
             f"신선도 기준일 {evidence['freshness_as_of']}"
         ),
         "",
@@ -368,8 +383,9 @@ def render(published: dict, evidence: dict, new: dict) -> str:
 
     for row in new["companies"]:
         name = row["company"] + (" (새 회사)" if row["new_company"] else "")
-        if row["strategy"] == "none":
-            lines.append(f"| ⚠️ {name} | 글 목록 못 받음 | - | - | - | - | - | - | - |")
+        if row["error"] or row["strategy"] == "none":
+            reason = "수집 중 오류" if row["error"] else "글 목록 못 받음"
+            lines.append(f"| ⚠️ {name} | {reason} | - | - | - | - | - | - | - |")
             continue
         lines.append(
             f"| {name} | {row['strategy']} | {row['new']} | {row['needs_review']} | {row['seen']} "
@@ -387,6 +403,12 @@ def render(published: dict, evidence: dict, new: dict) -> str:
         ]
 
     lines += ["", "## 대조", ""]
+    if new["company_count"] < new["configured_count"]:
+        lines.append(
+            f"- ⚠️ 이 실행은 {new['company_count']}곳만 돌았습니다(수집 설정 {new['configured_count']}곳)"
+            " — `--only` 로 일부만 돈 실행일 수 있으니 `--run <run_id>` 로 본 실행을 지정하세요"
+        )
+    lines += [f"- ⚠️ 수집 중 오류: {company} — {error}" for company, error in new["errors"].items()]
     if new["not_collected"]:
         lines.append(
             f"- ⚠️ 글 목록을 못 받은 회사 {len(new['not_collected'])}곳 — 새 글 0 이 아니라"
