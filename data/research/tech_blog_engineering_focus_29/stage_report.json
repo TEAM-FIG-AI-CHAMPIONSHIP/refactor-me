@@ -1,0 +1,39 @@
+{
+  "total_unique_evidence": 740,
+  "stage_1_원문확보": {
+    "확보": 726,
+    "no_original": 14
+  },
+  "stage_2_측정가능": {
+    "측정가능": 703,
+    "no_focus": 0,
+    "non_korean": 23
+  },
+  "stage_3_근거측정": {
+    "pass": 678,
+    "fail": 25
+  },
+  "check_404": {
+    "alive": 689,
+    "blocked": 51
+  },
+  "check_신선도_오늘기준": {
+    "pass": 649,
+    "fail": 27,
+    "unknown": 64
+  },
+  "check_신선도_window기준": {
+    "pass": 675,
+    "unknown": 64,
+    "fail": 1
+  },
+  "전부_통과": 636,
+  "전부_통과_제외_이유": {
+    "grounding_fail": 25,
+    "grounding_unknown_no_original": 14,
+    "grounding_unknown_non_korean": 23,
+    "freshness_window_fail": 1,
+    "freshness_window_unknown": 64
+  },
+  "전부_통과_오늘기준_비교용": 611
+}
