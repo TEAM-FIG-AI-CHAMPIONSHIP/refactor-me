@@ -25,14 +25,13 @@ from __future__ import annotations
 import argparse
 import glob
 import hashlib
-import itertools
 import json
-import re
+import signal
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 import requests
 import trafilatura
@@ -57,7 +56,9 @@ from collect_round2 import parse_sitemap, robots_sitemaps, under_blog  # noqa: E
 from repair_dates import resolve_real_date  # noqa: E402  (#62: JSON-LD → og → time → __NEXT_DATA__)
 from url_filters import looks_like_article  # noqa: E402
 
+from career_compass_pipeline.collected_article_validation import validate_collected_article  # noqa: E402
 from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402  (collect_round2 가 경로를 잡는다)
+from career_compass_pipeline.near_duplicates import find_near_duplicates  # noqa: E402
 
 # 브라우저 재시도는 본문 캐시 수집기(fetch_article_content.py)와 같은 함수를 쓴다.
 sys.path.insert(0, str(FOCUS_SCRIPTS))
@@ -68,13 +69,12 @@ from fetch_article_content import fetch_via_playwright  # noqa: E402
 DEFAULT_SINCE = "2026-09-12"
 NEW_COMPANY_MONTHS = 12
 TIMEOUT = 12
+# requests 의 timeout 은 "응답이 멈춘 시간" 이라, 서버가 본문을 조금씩 흘려보내면 끝없이 기다린다
+# (2026-10-10 GS리테일 한 요청 585초). 본문을 받는 요청은 전체 시간도 이 안으로 자른다.
+TOTAL_TIMEOUT = 30
 DELAY = 0.3  # #39: 빠르게 순회하면 Cloudflare 가 IP 단위로 일시 차단한 전례가 있다
 MAX_DATE_CHECKS = 500  # 회사당 HTML 로 게시일을 새로 확인할 최대 글 수 (캐시에 있으면 세지 않는다)
 MIN_CONTENT = 300
-# 같은 회사 글 두 편의 본문 단어 집합이 이만큼 겹치면 본문이 아니라 사이드바 위젯 등
-# 공통 블록을 뽑은 것으로 본다. 컴투스 "관련글" 위젯끼리는 0.80 이상, 서로 다른 글은
-# 0.21 이하였다 (2026-10-09 실행, #245 리뷰).
-NEAR_DUPLICATE = 0.6
 
 
 def load_json(path: Path):
@@ -82,8 +82,33 @@ def load_json(path: Path):
 
 
 def save_json(path: Path, data) -> None:
+    """임시 파일에 다 쓴 뒤 바꿔치기한다 — 중간에 끊겨도 반쯤 쓴 파일이 남지 않는다(#249 리뷰)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def get_with_deadline(session: requests.Session, url: str) -> requests.Response:
+    """전체 시간이 TOTAL_TIMEOUT 을 넘으면 requests.Timeout 을 낸다.
+
+    덩어리 단위로 읽으며 시간을 재면, 서버가 몇 바이트씩 흘려보낼 때 덩어리가 찰 때까지
+    확인할 틈이 없다. 그래서 요청 전체에 알람(SIGALRM)을 건다. 수집은 메인 스레드에서만
+    돌아 쓸 수 있고, 알람이 없는 OS(Windows)에서는 그냥 요청한다.
+    """
+    if not hasattr(signal, "SIGALRM"):
+        return session.get(url, timeout=TIMEOUT)
+
+    def on_alarm(signum, frame):
+        raise requests.Timeout(f"{TOTAL_TIMEOUT}초 안에 응답을 다 받지 못함: {url}")
+
+    previous = signal.signal(signal.SIGALRM, on_alarm)
+    signal.setitimer(signal.ITIMER_REAL, TOTAL_TIMEOUT)
+    try:
+        return session.get(url, timeout=TIMEOUT)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def site_key(url: str) -> tuple[str, str]:
@@ -120,14 +145,21 @@ def resolve_blog_url(session: requests.Session, url: str) -> str:
     """블로그 주소가 리다이렉트되면 최종 주소를 쓴다 (래블업: /category/engineering → /engineering, 308).
 
     sitemap 글을 "이 블로그 아래인가" 로 거를 때 원래 주소를 쓰면 전부 걸러진다.
+
+    최종 주소만 필요하니 본문은 받지 않는다(stream). requests 의 timeout 은 전체 시간이
+    아니라 "응답이 멈춘 시간" 이라, 서버가 본문을 조금씩 흘려보내면 몇 분씩 붙잡힌다
+    (2026-10-10 GS리테일에서 585초).
     """
     try:
-        response = session.get(url, timeout=TIMEOUT, allow_redirects=True)
+        response = session.get(url, timeout=TIMEOUT, allow_redirects=True, stream=True)
+        response.close()
     except requests.RequestException:
         return url
     finally:
         time.sleep(DELAY)
     final = response.url if response.ok else url
+    if unquote(final) == unquote(url):
+        return url  # 한글 경로가 퍼센트 인코딩으로 돌아온 것뿐 (컴투스 /tag/기술이야기/)
     return final if urlparse(final).netloc == urlparse(url).netloc else url
 
 
@@ -155,7 +187,7 @@ def discover_by_sitemap(session: requests.Session, source: dict, since: datetime
 def fetch_published(session: requests.Session, url: str) -> tuple[datetime | None, str, str | None]:
     """글 HTML 에서 게시일과 제목을 읽는다. 날짜 규칙은 repair_dates 의 것을 그대로 쓴다."""
     try:
-        response = session.get(url, timeout=TIMEOUT)
+        response = get_with_deadline(session, url)
     except requests.RequestException:
         return None, "", None
     finally:
@@ -178,13 +210,18 @@ def fetch_published(session: requests.Session, url: str) -> tuple[datetime | Non
 def extract_content(session: requests.Session, url: str) -> dict:
     """본문을 받아 추출한다. 403 은 blocked 로 따로 센다 (당근 · 여기어때)."""
     try:
-        response = session.get(url, timeout=TIMEOUT)
+        response = get_with_deadline(session, url)
     except requests.RequestException as exc:
         return {"http_status": None, "extraction": "failed", "error": type(exc).__name__}
     finally:
         time.sleep(DELAY)
     if not response.ok:
-        state = "blocked" if response.status_code in (403, 429) else "failed"
+        if response.status_code in (404, 410):
+            state = "gone"  # 죽은 링크 — B 검증에서 fail · http_404 (#246)
+        elif response.status_code in (403, 429):
+            state = "blocked"
+        else:
+            state = "failed"
         return {"http_status": response.status_code, "extraction": state}
     fix_response_encoding(response)  # #146: charset 없는 사이트의 한글 깨짐
     content = (trafilatura.extract(response.text, include_comments=False, favor_precision=True) or "").strip()
@@ -242,23 +279,38 @@ class LazyBrowser:
             self._playwright.stop()
 
 
-def mark_near_duplicates(records: list[dict]) -> int:
+def load_widget_references(exclude_run: str) -> dict[str, list[str]]:
+    """이전 실행에서 위젯(not_article)으로 판정된 본문을 회사별로 모은다.
+
+    한 실행에서 한 번만 나온 위젯은 짝이 없어 못 잡는다. 이전 실행의 위젯과도 대조하면
+    잡힌다(#243 B 리뷰 제안). 실행 결과는 data/work 에만 있으니 로컬에 있는 만큼만 쓴다.
+    """
+    references: dict[str, list[str]] = {}
+    for path in sorted(WORK_DIR.glob("*/articles.json")):
+        if path.parent.name == exclude_run:
+            continue
+        try:
+            records = load_json(path)
+        except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+            # 끊긴 실행이 남긴 파일 — 참조가 조금 줄어들 뿐이니 건너뛴다. 이걸로 수집 전체가
+            # 멈추면 안 된다(#249 리뷰)
+            print(f"이전 실행 결과를 읽지 못해 건너뜁니다: {path}", flush=True)
+            continue
+        for record in records if isinstance(records, list) else []:
+            if record.get("extraction") == "not_article" and record.get("content") and record.get("company"):
+                references.setdefault(record["company"], []).append(record["content"])
+    return references
+
+
+def mark_near_duplicates(records: list[dict], references: list[str]) -> int:
     """같은 회사 안에서 본문이 거의 같은 글을 본문이 아닌 것(not_article)으로 바꾼다.
 
-    300자 기준만 보면 위젯도 "성공" 이 된다(#245). 페이지마다 위젯이 조금씩 달라
-    해시 비교로는 안 잡혀서, 단어 집합 겹침(Jaccard)으로 본다. 한 번만 나온 위젯은
-    비교할 짝이 없어 못 잡는다.
+    판정은 ``career_compass_pipeline.near_duplicates`` 가 한다(단어 집합 Jaccard 0.6).
     """
-    fetched = [r for r in records if r.get("extraction") == "ok" and r.get("content")]
-    tokens = {r["article_id"]: set(re.findall(r"[가-힣A-Za-z0-9]{2,}", r["content"])) for r in fetched}
-    flagged: set[str] = set()
-    for a, b in itertools.combinations(fetched, 2):
-        ta, tb = tokens[a["article_id"]], tokens[b["article_id"]]
-        if ta and tb and len(ta & tb) / len(ta | tb) >= NEAR_DUPLICATE:
-            flagged.update((a["article_id"], b["article_id"]))
-    for record in fetched:
-        if record["article_id"] in flagged:
-            record["extraction"] = "not_article"
+    fetched = {r["article_id"]: r for r in records if r.get("extraction") == "ok" and r.get("content")}
+    flagged = find_near_duplicates({aid: r["content"] for aid, r in fetched.items()}, references=references)
+    for aid in flagged:
+        fetched[aid]["extraction"] = "not_article"
     return len(flagged)
 
 
@@ -269,6 +321,8 @@ def collect_company(
     since: datetime,
     date_cache: dict,
     browser: LazyBrowser,
+    widget_references: list[str],
+    as_of: datetime,
     args,
 ) -> tuple[list[dict], dict]:
     name = source["name"]
@@ -341,14 +395,16 @@ def collect_company(
     report["date_checks"] = date_checks
 
     # ⑤ 새 글만 본문 추출 — requests 가 실패하면 브라우저로 한 번 더
-    extraction = {"ok": 0, "short": 0, "blocked": 0, "failed": 0, "not_article": 0, "by_browser": 0}
+    extraction = {"ok": 0, "short": 0, "blocked": 0, "gone": 0, "failed": 0, "not_article": 0, "by_browser": 0}
     fetched_at = datetime.now(timezone.utc).isoformat()
     for record in records:
         if record["status"] != "new" or args.no_content:
             continue
         result = extract_content(session, record["url"])
         result["fetched_by"] = "requests"
-        if result["extraction"] != "ok" and (pw := browser.get()) is not None:
+        # 죽은 링크(gone)는 브라우저로 다시 열어도 살아나지 않는다. 다시 받으면 사이트의 404 화면이
+        # 본문으로 들어가 ok 로 덮인다 — 카카오 · 버즈빌에서 재현(#249 리뷰)
+        if result["extraction"] not in ("ok", "gone") and (pw := browser.get()) is not None:
             content, _ = fetch_via_playwright(pw, record["url"])
             if content:
                 result.update(
@@ -361,19 +417,35 @@ def collect_company(
                 extraction["by_browser"] += 1
         record.update(result, fetched_at=fetched_at)
         extraction[result["extraction"]] += 1
-    not_article = mark_near_duplicates(records)
+    not_article = mark_near_duplicates(records, widget_references)
     extraction["ok"] -= not_article
     extraction["not_article"] += not_article
-    # (#240) B 의 검증 함수(요약체 · 404 · 12개월)는 PR 2 에서 여기에 붙인다.
 
-    report.update(counts=counts, extraction=extraction)
+    # ⑥ B 의 검증 — 레코드마다 {status, reasons} 를 붙인다 (#240 안건 3, #246).
+    # 이 단계 레코드에는 요약(engineering_focus)이 없어 요약 ↔ 원문 대조는 들어가지 않는다.
+    validation: dict = {"pass": 0, "fail": 0, "unknown": 0, "reasons": {}}
+    for record in records:
+        result = validate_collected_article(record, as_of=as_of)
+        record["validation"] = result
+        validation[result["status"]] += 1
+        for code in result["reasons"]:
+            validation["reasons"][code] = validation["reasons"].get(code, 0) + 1
+
+    report.update(counts=counts, extraction=extraction, validation=validation)
     return records, report
 
 
 def render_summary(meta: dict, reports: list[dict]) -> str:
     total = {"seen": 0, "new": 0, "needs_review": 0, "older": 0}
     blocked = ok = not_article = 0
+    checked = {"pass": 0, "fail": 0, "unknown": 0}
+    reason_totals: dict[str, int] = {}
     for r in reports:
+        v = r.get("validation", {})
+        for key in checked:
+            checked[key] += v.get(key, 0)
+        for code, n in v.get("reasons", {}).items():
+            reason_totals[code] = reason_totals.get(code, 0) + n
         for key in total:
             total[key] += r.get("counts", {}).get(key, 0)
         blocked += r.get("extraction", {}).get("blocked", 0)
@@ -394,11 +466,15 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
         "",
         f"새 글 본문: 확보 {ok}건 · 본문 아님 {not_article}건 · 403 {blocked}건",
         "",
-        "| 회사 | 방식 | 새 글 | 확인 필요 | 이미 본 글 | 본문 ok/짧음/403/실패/본문아님 | 비고 |",
-        "|---|---|---:|---:|---:|---|---|",
+        f"검증(새 글 + 확인 필요): **통과 {checked['pass']} · 실패 {checked['fail']} · 모름 {checked['unknown']}**"
+        + (" — " + " · ".join(f"`{k}` {v}" for k, v in sorted(reason_totals.items(), key=lambda t: -t[1]))
+           if reason_totals else ""),
+        "",
+        "| 회사 | 방식 | 새 글 | 확인 필요 | 이미 본 글 | 본문 ok/짧음/403/404/실패/본문아님 | 검증 통과/실패/모름 | 비고 |",
+        "|---|---|---:|---:|---:|---|---|---|",
     ]
     for r in reports:
-        c, e = r.get("counts", {}), r.get("extraction", {})
+        c, e, v = r.get("counts", {}), r.get("extraction", {}), r.get("validation", {})
         note = []
         if r.get("error"):
             note.append(f"오류: {r['error']}")
@@ -414,14 +490,17 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
             note.append(f"브라우저로 {e['by_browser']}건 받음")
         if e.get("blocked"):
             note.append("본문 403")
+        if e.get("gone"):
+            note.append(f"죽은 링크 {e['gone']}건")
         if e.get("not_article"):
             note.append(f"본문 아님 {e['not_article']}건 — 같은 회사 글끼리 거의 같은 내용(위젯)")
         if c.get("new") and (e.get("short", 0) + e.get("failed", 0)) == c["new"]:
             note.append("본문 비어 있음 — JS 렌더 의심")
         lines.append(
             f"| {r['company']} | {r.get('strategy', '-')} | {c.get('new', 0)} | {c.get('needs_review', 0)} "
-            f"| {c.get('seen', 0)} | {e.get('ok', 0)}/{e.get('short', 0)}/{e.get('blocked', 0)}/{e.get('failed', 0)}/{e.get('not_article', 0)} "
-            f"| {' · '.join(note)} |"
+            f"| {c.get('seen', 0)} | {e.get('ok', 0)}/{e.get('short', 0)}/{e.get('blocked', 0)}/{e.get('gone', 0)}"
+            f"/{e.get('failed', 0)}/{e.get('not_article', 0)} "
+            f"| {v.get('pass', 0)}/{v.get('fail', 0)}/{v.get('unknown', 0)} | {' · '.join(note)} |"
         )
     return "\n".join(lines) + "\n"
 
@@ -443,6 +522,7 @@ def main() -> None:
         sources = [s for s in sources if s["name"] in args.only]
     seen_ids, baseline_names, baseline_sites = load_baseline()
     date_cache = load_json(DATE_CACHE) if DATE_CACHE.exists() else {}
+    widget_references = load_widget_references(exclude_run=run_id)
 
     session = requests.Session()
     session.headers.update(HEADERS)
@@ -452,7 +532,10 @@ def main() -> None:
         new_company = source["name"] not in baseline_names and site_key(source["url"]) not in baseline_sites
         company_since = as_of - relativedelta(months=NEW_COMPANY_MONTHS) if new_company else since
         try:
-            found, report = collect_company(session, source, seen_ids, company_since, date_cache, browser, args)
+            found, report = collect_company(
+                session, source, seen_ids, company_since, date_cache, browser,
+                widget_references.get(source["name"], []), as_of, args,
+            )
         except Exception as exc:  # noqa: BLE001 — 한 회사 실패가 전체를 멈추면 안 된다
             found, report = [], {"company": source["name"], "blog_url": source["url"], "error": str(exc)[:200]}
         report["new_company"] = new_company
