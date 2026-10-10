@@ -32,6 +32,11 @@ C가 #251 리뷰(DaeunSon·meteorqz6)에서 부탁한 숫자 — "우리 요약�
 
 unknown 37건 = `no_original`(원문 확보 실패, #245) 14 + `non_korean`(측정 불가) 23.
 
+글 단위 판정(article_id → `status`·`reason`·`score`, 본문 없음)은
+`grounding_check.json`에 커밋돼 있다 — 404·신선도 체크처럼 다른 사람도
+원문 없이 이 결과를 그대로 읽을 수 있다(`stage_report.py`가 이 셋을
+합친다, ehlung·meteorqz6 리뷰, PR #262).
+
 ## #145 15조합과의 교차 검증
 
 이 전체 실행에서 15조합만 추려보면 `#247`(`revalidate_145_combos.py`)의
