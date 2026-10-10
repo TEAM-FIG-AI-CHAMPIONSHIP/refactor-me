@@ -1,0 +1,1078 @@
+{
+  "roleId": "mobile",
+  "url": "https://github.com/TEAM-ALOM/Refrigerator_Flutter",
+  "commitSha": "6804fbfe49bd515868707ba8e23ee17e07fdbc59",
+  "treeTruncated": false,
+  "languages": {},
+  "fetchedAt": "2026-10-10",
+  "files": [
+    {
+      "path": ".gitignore",
+      "type": "blob",
+      "sha": "29a3a5017f048d6d8e6a450eef64435ddee44fb7",
+      "size": 691
+    },
+    {
+      "path": ".metadata",
+      "type": "blob",
+      "sha": "bae49f356ff06734a6eeb33c5a07ff04d032e044",
+      "size": 1706
+    },
+    {
+      "path": "README.md",
+      "type": "blob",
+      "sha": "b987ca660221cf766bca3f3667189bcc35270188",
+      "size": 154
+    },
+    {
+      "path": "analysis_options.yaml",
+      "type": "blob",
+      "sha": "0d2902135caece481a035652d88970c80e29cc7e",
+      "size": 1420
+    },
+    {
+      "path": "android/.gitignore",
+      "type": "blob",
+      "sha": "6f568019d3c69d4966bb5a0f759980a1472afc1e",
+      "size": 285
+    },
+    {
+      "path": "android/app/build.gradle",
+      "type": "blob",
+      "sha": "95df45818392b5f334a1e3842c194e8249806b40",
+      "size": 1933
+    },
+    {
+      "path": "android/app/src/debug/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "399f6981d5d35475eb18e6068ae67cdd7c731978",
+      "size": 378
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "0ae810ef1bfbf392cada1536b775a3deef35f718",
+      "size": 2179
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/example/refrigerator_frontend/MainActivity.kt",
+      "type": "blob",
+      "sha": "97e448434d5ad07faaafa8eaaad8873f2f5124e4",
+      "size": 134
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v21/launch_background.xml",
+      "type": "blob",
+      "sha": "f74085f3f6a2b995f8ad1f9ff7b2c46dc118a9e0",
+      "size": 438
+    },
+    {
+      "path": "android/app/src/main/res/drawable/launch_background.xml",
+      "type": "blob",
+      "sha": "304732f8842013497e14bd02f67a55f2614fb8f7",
+      "size": 434
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "903d80963a0bf7445569902fe8665dcc1eba18af",
+      "size": 2021
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "c7a5945fd069dd2272793ff99858f3c513c04e32",
+      "size": 1327
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "3e0912c45fd927a0fdcc8fdf801be1415fb8fa68",
+      "size": 2888
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "811293c7d9e12423d63cb5798d56cb20400f9ab1",
+      "size": 4778
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "type": "blob",
+      "sha": "c2614cb61be4c2134ab31c67296b5b3ed1420299",
+      "size": 6737
+    },
+    {
+      "path": "android/app/src/main/res/values-night/styles.xml",
+      "type": "blob",
+      "sha": "06952be745f9fa6fa75196e830d9578eb2ee631d",
+      "size": 995
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "type": "blob",
+      "sha": "cb1ef88056edd1caf99a935e434e7ff6943a0ef6",
+      "size": 996
+    },
+    {
+      "path": "android/app/src/profile/AndroidManifest.xml",
+      "type": "blob",
+      "sha": "399f6981d5d35475eb18e6068ae67cdd7c731978",
+      "size": 378
+    },
+    {
+      "path": "android/build.gradle",
+      "type": "blob",
+      "sha": "bc157bd1a12b9084c8bb65ade59863a6b71818c8",
+      "size": 322
+    },
+    {
+      "path": "android/gradle.properties",
+      "type": "blob",
+      "sha": "598d13fee446372f156ecc38527b54c7cdcc8e3b",
+      "size": 79
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "type": "blob",
+      "sha": "e1ca574ef017c1bc00556b96ea372e2c07948771",
+      "size": 202
+    },
+    {
+      "path": "android/settings.gradle",
+      "type": "blob",
+      "sha": "1d6d19b7f8ec7bf59a4e7134091d9d5f6760df44",
+      "size": 791
+    },
+    {
+      "path": "assets/images/font/CookieRun Black.otf",
+      "type": "blob",
+      "sha": "ae4c775af375fac61c99da0a1ab4ff4af187fceb",
+      "size": 929740
+    },
+    {
+      "path": "assets/images/font/CookieRun Bold.otf",
+      "type": "blob",
+      "sha": "857306ea6afbce7a80e50f54cbfff07c965716e9",
+      "size": 978824
+    },
+    {
+      "path": "assets/images/font/CookieRun Regular.otf",
+      "type": "blob",
+      "sha": "804efdb4a48d6aab8dd324a7f5fb9160547b411f",
+      "size": 948700
+    },
+    {
+      "path": "\"assets/images/food/\\352\\271\\200\\354\\271\\230\\353\\263\\266\\354\\235\\214\\353\\260\\245.png\"",
+      "type": "blob",
+      "sha": "86f7427d7b64e0d190bc799bc285477e8776d957",
+      "size": 208151
+    },
+    {
+      "path": "\"assets/images/food/\\353\\235\\274\\353\\263\\266\\354\\235\\264.png\"",
+      "type": "blob",
+      "sha": "cca5ecbf1c82f71bdb48eb879665966a9dfe6350",
+      "size": 155978
+    },
+    {
+      "path": "\"assets/images/food/\\353\\262\\204\\354\\204\\257\\354\\262\\255\\352\\265\\255\\354\\236\\245\\354\\260\\214\\352\\260\\234.png\"",
+      "type": "blob",
+      "sha": "becad4efb3b8f321dd40bfe9cefe401e6e08fabe",
+      "size": 197006
+    },
+    {
+      "path": "\"assets/images/food/\\353\\271\\204\\353\\271\\224\\354\\214\\200\\352\\265\\255\\354\\210\\230.png\"",
+      "type": "blob",
+      "sha": "2055737395b553305a9acf471740e1232f785254",
+      "size": 157780
+    },
+    {
+      "path": "\"assets/images/food/\\354\\260\\270\\354\\271\\230\\352\\271\\200\\354\\271\\230\\354\\260\\214\\352\\260\\234.png\"",
+      "type": "blob",
+      "sha": "d82645b1759722a92df6efc9c42edfef8558fa17",
+      "size": 205525
+    },
+    {
+      "path": "assets/images/ingredients/carrot.svg",
+      "type": "blob",
+      "sha": "bc8f439ff285b34090483df98017a7af3d0b2d89",
+      "size": 1472
+    },
+    {
+      "path": "assets/images/logo.png",
+      "type": "blob",
+      "sha": "4e3403839b626c5d4462d47e5d22c4c2ba8a13fa",
+      "size": 13666
+    },
+    {
+      "path": "assets/images/logo_with_icon.png",
+      "type": "blob",
+      "sha": "689620b35bfb3a274ae648b958175359029d1c40",
+      "size": 36830
+    },
+    {
+      "path": "assets/images/roulette.png",
+      "type": "blob",
+      "sha": "3361cad1a6b94f3c64a2f3ba0b51b3d2125139cf",
+      "size": 37089
+    },
+    {
+      "path": "\"assets/images/\\352\\263\\240\\353\\223\\261\\354\\226\\264\\353\\254\\264\\354\\241\\260\\353\\246\\274.png\"",
+      "type": "blob",
+      "sha": "1935ef83000fa4559f432486adcf104cfa942fbf",
+      "size": 137009
+    },
+    {
+      "path": "ios/.gitignore",
+      "type": "blob",
+      "sha": "7a7f9873ad7dceb4dc17087fb06c800fa0191376",
+      "size": 569
+    },
+    {
+      "path": "ios/Flutter/AppFrameworkInfo.plist",
+      "type": "blob",
+      "sha": "7c56964006274498b0edaa77763cdd72c6d42b6a",
+      "size": 774
+    },
+    {
+      "path": "ios/Flutter/Debug.xcconfig",
+      "type": "blob",
+      "sha": "ec97fc6f30212d34d53ab17751bcabdfab1891d4",
+      "size": 107
+    },
+    {
+      "path": "ios/Flutter/Release.xcconfig",
+      "type": "blob",
+      "sha": "c4855bfe2000b73c8a50783b40073676021cbb68",
+      "size": 109
+    },
+    {
+      "path": "ios/Podfile",
+      "type": "blob",
+      "sha": "d97f17e223fb9b6830509dda6cad72aaf57ea780",
+      "size": 1414
+    },
+    {
+      "path": "ios/Podfile.lock",
+      "type": "blob",
+      "sha": "1604b92e3d5113d2de5de9d9f98c9534cdbcc926",
+      "size": 868
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.pbxproj",
+      "type": "blob",
+      "sha": "eaf6ffcec1f3b85d56a50ae5f39fa05d49de8ea8",
+      "size": 30765
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "type": "blob",
+      "sha": "919434a6254f0e9651f402737811be6634a03e9c",
+      "size": 135
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "type": "blob",
+      "sha": "18d981003d68d0546c4804ac2ff47dd97c6e7921",
+      "size": 238
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "type": "blob",
+      "sha": "f9b0d7c5ea15f194be85eb6ee8e6721a87ff4644",
+      "size": 226
+    },
+    {
+      "path": "ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "type": "blob",
+      "sha": "8e3ca5dfe1936519e96475be8d0b5ff5faa43727",
+      "size": 3647
+    },
+    {
+      "path": "ios/Runner.xcworkspace/contents.xcworkspacedata",
+      "type": "blob",
+      "sha": "21a3cc14c74e969ab1548274a8512ebfecc40f78",
+      "size": 224
+    },
+    {
+      "path": "ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "type": "blob",
+      "sha": "18d981003d68d0546c4804ac2ff47dd97c6e7921",
+      "size": 238
+    },
+    {
+      "path": "ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "type": "blob",
+      "sha": "f9b0d7c5ea15f194be85eb6ee8e6721a87ff4644",
+      "size": 226
+    },
+    {
+      "path": "ios/Runner/AppDelegate.swift",
+      "type": "blob",
+      "sha": "70693e4a8c128fc4350b157416374ca599ac8c7b",
+      "size": 404
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/100.png",
+      "type": "blob",
+      "sha": "fab5d540d973c97aeaa7e9df45c66d9dc47961c0",
+      "size": 2995
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/102.png",
+      "type": "blob",
+      "sha": "80b4e509c42f0bbd951d2a483872d24d74cc0d4d",
+      "size": 2966
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/1024.png",
+      "type": "blob",
+      "sha": "789ae1ef2000094723732f9371e835b35d2352e7",
+      "size": 46893
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/114.png",
+      "type": "blob",
+      "sha": "60633717cfc0493f19be6a008fcc33d9844656b1",
+      "size": 3598
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/120.png",
+      "type": "blob",
+      "sha": "9c1eb1ff4ee626732018f44c2e1f9ee46a82b238",
+      "size": 3801
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/128.png",
+      "type": "blob",
+      "sha": "abe946362d47f7b90fef8065bdfee9d874707fea",
+      "size": 4204
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/144.png",
+      "type": "blob",
+      "sha": "5ca13be1fb260da8c43a3b5b48a2151e9ccabea3",
+      "size": 4736
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/152.png",
+      "type": "blob",
+      "sha": "aecc136c4cbc6f737e406347539f0d4c6786e93f",
+      "size": 4987
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/16.png",
+      "type": "blob",
+      "sha": "3d6ce4fff31e2156037d7bcf7dd1ce5fa8e23521",
+      "size": 513
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/167.png",
+      "type": "blob",
+      "sha": "d3f8b2438e8af8fc725f16517989f7ccb5433c03",
+      "size": 5498
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/172.png",
+      "type": "blob",
+      "sha": "b67edf838169981da02757b23c94f1ae0314e09b",
+      "size": 5670
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/180.png",
+      "type": "blob",
+      "sha": "ff0f7e64677e23fe45b03a1e2cb3bdf4d8c922fb",
+      "size": 6237
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/196.png",
+      "type": "blob",
+      "sha": "1073354643889637ae5a8378341a2b33fde576f3",
+      "size": 6770
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/20.png",
+      "type": "blob",
+      "sha": "df8df2bba5e7e7169e036926e4944076571fe033",
+      "size": 651
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/216.png",
+      "type": "blob",
+      "sha": "ee671c1dd14db7ef9921d50b88191efab8a19bd8",
+      "size": 7535
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/256.png",
+      "type": "blob",
+      "sha": "15c4ec8042e9b99fcb2657773f8032767a7524c7",
+      "size": 10284
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/29.png",
+      "type": "blob",
+      "sha": "a4c2c33dbb7d29642506628effbb5b357123d102",
+      "size": 790
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/32.png",
+      "type": "blob",
+      "sha": "405c09805129148315e2bf74063de06632eaabfd",
+      "size": 911
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/40.png",
+      "type": "blob",
+      "sha": "485e05f2f7160942dd3348b63c861de0250d6f61",
+      "size": 1085
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/48.png",
+      "type": "blob",
+      "sha": "781c25029e62a520f3744e293c732453bda778db",
+      "size": 1288
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/50.png",
+      "type": "blob",
+      "sha": "653d2b03cb303b155bd8f9c266a6dc6446557951",
+      "size": 1320
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/512.png",
+      "type": "blob",
+      "sha": "9590cd948f0895e17740dca1058ea43a048bfe56",
+      "size": 25917
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/55.png",
+      "type": "blob",
+      "sha": "19d8ff8b3f749195907d1885f666a4000cd31b7b",
+      "size": 1507
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/57.png",
+      "type": "blob",
+      "sha": "ab221e2364b53815a4f51476af8c02d0fe32d203",
+      "size": 1624
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/58.png",
+      "type": "blob",
+      "sha": "f110c239e8c88cd399cd0c307a195eae96fc36eb",
+      "size": 1610
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/60.png",
+      "type": "blob",
+      "sha": "bcf94eda82e84ddc9e73c931904b36a919e170cb",
+      "size": 1657
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/64.png",
+      "type": "blob",
+      "sha": "6a508242fe50d84a9324816758f7617131fb9422",
+      "size": 1719
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/66.png",
+      "type": "blob",
+      "sha": "0d4626959744eec4ab1cf3fcd4329ec7f54f2e18",
+      "size": 1753
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/72.png",
+      "type": "blob",
+      "sha": "f12253f4aeaacaf728a813a925988bcb2b5e31f8",
+      "size": 1986
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/76.png",
+      "type": "blob",
+      "sha": "cbed46333c9f624c5b8abb32636af3ebeb1cb8bd",
+      "size": 2094
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/80.png",
+      "type": "blob",
+      "sha": "9bfcc84ef381afd701802061eef008f730192ebd",
+      "size": 2240
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/87.png",
+      "type": "blob",
+      "sha": "5088fbe00186c71880fc72890d808a3ea723f17f",
+      "size": 2519
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/88.png",
+      "type": "blob",
+      "sha": "3232c1e46ac0b4f05b17b8063394320899e3d26a",
+      "size": 2519
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/92.png",
+      "type": "blob",
+      "sha": "7ccf725ffe151772bd03cbfadd812558bc35fc27",
+      "size": 2689
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "ffab2548e677e5e3da12a8582c7763094c5fea90",
+      "size": 7139
+    },
+    {
+      "path": "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+      "type": "blob",
+      "sha": "e603e3b4958b24ce78b6fb8274b4dc94cc339158",
+      "size": 2520
+    },
+    {
+      "path": "ios/Runner/Base.lproj/Main.storyboard",
+      "type": "blob",
+      "sha": "f3c28516fb38e64d88cfcf5fb1791175df078f2f",
+      "size": 1605
+    },
+    {
+      "path": "ios/Runner/Info.plist",
+      "type": "blob",
+      "sha": "4df8799ae01b91730c7d34e4bb4960f5835fa07a",
+      "size": 1669
+    },
+    {
+      "path": "ios/Runner/Runner-Bridging-Header.h",
+      "type": "blob",
+      "sha": "308a2a560b42f17aaf3c36e4e9c8cd07182fbb7e",
+      "size": 38
+    },
+    {
+      "path": "ios/RunnerTests/RunnerTests.swift",
+      "type": "blob",
+      "sha": "86a7c3b1b6119f7dbdb8cec74f1b5b3e076bf949",
+      "size": 285
+    },
+    {
+      "path": "lib/cards.dart",
+      "type": "blob",
+      "sha": "d38d7785cd27baeb6896d960f68ebb8aa32b272b",
+      "size": 1936
+    },
+    {
+      "path": "lib/colors.dart",
+      "type": "blob",
+      "sha": "86ef8d1832e0088b9d701bd1f37d42d38b289b9e",
+      "size": 636
+    },
+    {
+      "path": "lib/main.dart",
+      "type": "blob",
+      "sha": "6d6dad108ddbe4bd9fc05f30444a98ef4dac5026",
+      "size": 1307
+    },
+    {
+      "path": "lib/models/get_ingredient_id.dart",
+      "type": "blob",
+      "sha": "2bc7569df429b8be19c1c851bd7d98a5ecdd6b63",
+      "size": 1174
+    },
+    {
+      "path": "lib/models/get_recipe_details.dart",
+      "type": "blob",
+      "sha": "a29e310efdac5f57512e417383c87c9f665f8604",
+      "size": 2641
+    },
+    {
+      "path": "lib/models/send_ingredients_to_server.dart",
+      "type": "blob",
+      "sha": "8d8e18c19cdc3f8cdf5dbb4ecbb6374d6f755adc",
+      "size": 2296
+    },
+    {
+      "path": "lib/models/user_auth.dart",
+      "type": "blob",
+      "sha": "d9e492fedd6cc99c6cd6f88079fbd697d72deadb",
+      "size": 2015
+    },
+    {
+      "path": "lib/screens/add_ingredients_screen.dart",
+      "type": "blob",
+      "sha": "d55e7fbdc13cf643f039558bfcc5c644a58e65a9",
+      "size": 4039
+    },
+    {
+      "path": "lib/screens/bookmark_screen.dart",
+      "type": "blob",
+      "sha": "62c94e2cd8c0f27357c2292fb4064c7528efe6fe",
+      "size": 2855
+    },
+    {
+      "path": "lib/screens/home_screen.dart",
+      "type": "blob",
+      "sha": "2ed42c35c02aa2a68b04e4f34d6ff5ad4107a48e",
+      "size": 24883
+    },
+    {
+      "path": "lib/screens/login_screen.dart",
+      "type": "blob",
+      "sha": "a429c60b50d19e4654d396ddc577fb09413f6a28",
+      "size": 7831
+    },
+    {
+      "path": "lib/screens/main_tab_bar.dart",
+      "type": "blob",
+      "sha": "23beafb04fee7d23e578fd38ca16f37beb96163c",
+      "size": 2910
+    },
+    {
+      "path": "lib/screens/recipe_screen.dart",
+      "type": "blob",
+      "sha": "85b3bb1a39db6b84a644ed965eab621eaee298ec",
+      "size": 11654
+    },
+    {
+      "path": "lib/screens/roulette_screen.dart",
+      "type": "blob",
+      "sha": "405e63a1613a07f9f9e89cd783b1372242b51be2",
+      "size": 6650
+    },
+    {
+      "path": "lib/screens/search_screen.dart",
+      "type": "blob",
+      "sha": "3c62ca986dc5fae8b9e0556c3d95488b90d4a3e6",
+      "size": 9921
+    },
+    {
+      "path": "lib/screens/sign_in_screen.dart",
+      "type": "blob",
+      "sha": "956ad2212c7c39d23f2a4572cca79c7db2a2e783",
+      "size": 11687
+    },
+    {
+      "path": "lib/widgets/bookmark_item.dart",
+      "type": "blob",
+      "sha": "e79309157fa69a7992072ab199f3f7dce70b1e1d",
+      "size": 5092
+    },
+    {
+      "path": "lib/widgets/custom_textformfield.dart",
+      "type": "blob",
+      "sha": "35cc410c42ebc03f95434c700dfeb3ed9afcdb0a",
+      "size": 2139
+    },
+    {
+      "path": "lib/widgets/duplication_check_button.dart",
+      "type": "blob",
+      "sha": "f83c61d6313e70c0ebbe2b0ca055623cdf4095f0",
+      "size": 1108
+    },
+    {
+      "path": "lib/widgets/ingredients_title.dart",
+      "type": "blob",
+      "sha": "8329f9e0c626c84044be91cbc3d0e922311fe2f3",
+      "size": 14258
+    },
+    {
+      "path": "lib/widgets/materials_in_refri.dart",
+      "type": "blob",
+      "sha": "73eaa457bf7f889714a2e6058a5aa18b5b97a482",
+      "size": 783
+    },
+    {
+      "path": "linux/.gitignore",
+      "type": "blob",
+      "sha": "d3896c98444fbe7288d434169a28c532258a4466",
+      "size": 18
+    },
+    {
+      "path": "linux/CMakeLists.txt",
+      "type": "blob",
+      "sha": "011e724a177c669e6f9d4a3b7e0efb1a0b4a2731",
+      "size": 5455
+    },
+    {
+      "path": "linux/flutter/CMakeLists.txt",
+      "type": "blob",
+      "sha": "d5bd01648a96d50136b2a97c8bb9aa5b711f6c39",
+      "size": 2815
+    },
+    {
+      "path": "linux/flutter/generated_plugin_registrant.cc",
+      "type": "blob",
+      "sha": "d0e7f7978940944b9b550df3c43a71b6a548c244",
+      "size": 510
+    },
+    {
+      "path": "linux/flutter/generated_plugin_registrant.h",
+      "type": "blob",
+      "sha": "e0f0a47bc08f30b550b47b01de4c9206b6824dd9",
+      "size": 303
+    },
+    {
+      "path": "linux/flutter/generated_plugins.cmake",
+      "type": "blob",
+      "sha": "b29e9ba06bc5d2ae8c0e851520ab93dcaa54d824",
+      "size": 770
+    },
+    {
+      "path": "linux/main.cc",
+      "type": "blob",
+      "sha": "e7c5c54370372a4cdde7288a32733998d87bd767",
+      "size": 180
+    },
+    {
+      "path": "linux/my_application.cc",
+      "type": "blob",
+      "sha": "a477d678143a08ea2b1861039245e31dbf7a743d",
+      "size": 4450
+    },
+    {
+      "path": "linux/my_application.h",
+      "type": "blob",
+      "sha": "72271d5e41701cfbffad74d38640bf9cc7c1f7be",
+      "size": 388
+    },
+    {
+      "path": "macos/.gitignore",
+      "type": "blob",
+      "sha": "746adbb6b9e14b7e685c91e280a4d37a672afbd8",
+      "size": 89
+    },
+    {
+      "path": "macos/Flutter/Flutter-Debug.xcconfig",
+      "type": "blob",
+      "sha": "4b81f9b2d200fc807eed25bca04dff9ee9dcc45f",
+      "size": 125
+    },
+    {
+      "path": "macos/Flutter/Flutter-Release.xcconfig",
+      "type": "blob",
+      "sha": "5caa9d1579e481a5894c37e2e56b0da062e95b35",
+      "size": 127
+    },
+    {
+      "path": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "type": "blob",
+      "sha": "15a1671b02c9e1a50ab6e0f6060a872a58667bf7",
+      "size": 409
+    },
+    {
+      "path": "macos/Podfile",
+      "type": "blob",
+      "sha": "c795730db8edb4751a1c18bff5cb2622133a2c68",
+      "size": 1389
+    },
+    {
+      "path": "macos/Runner.xcodeproj/project.pbxproj",
+      "type": "blob",
+      "sha": "3164f62bb307bc8ece93f6bdb183d46321ec8f93",
+      "size": 26525
+    },
+    {
+      "path": "macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "type": "blob",
+      "sha": "18d981003d68d0546c4804ac2ff47dd97c6e7921",
+      "size": 238
+    },
+    {
+      "path": "macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "type": "blob",
+      "sha": "3a759a21c7e2c2e52a80a1a66fa668058ec3d168",
+      "size": 3707
+    },
+    {
+      "path": "macos/Runner.xcworkspace/contents.xcworkspacedata",
+      "type": "blob",
+      "sha": "1d526a16ed0f1cd0c2409d848bf489b93fefa3b2",
+      "size": 152
+    },
+    {
+      "path": "macos/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "type": "blob",
+      "sha": "18d981003d68d0546c4804ac2ff47dd97c6e7921",
+      "size": 238
+    },
+    {
+      "path": "macos/Runner/AppDelegate.swift",
+      "type": "blob",
+      "sha": "d53ef6437726b9d1558eda97582804175c0010a2",
+      "size": 214
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "type": "blob",
+      "sha": "a2ec33f19f110ebff51a23342d7bc29ec9a1aaa6",
+      "size": 1291
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
+      "type": "blob",
+      "sha": "82b6f9d9a33e198f5747104729e1fcef999772a5",
+      "size": 102994
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png",
+      "type": "blob",
+      "sha": "13b35eba55c6dabc3aac36f33d859266c18fa0d0",
+      "size": 5680
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png",
+      "type": "blob",
+      "sha": "0a3f5fa40fb3d1e0710331a48de5d256da3f275d",
+      "size": 520
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png",
+      "type": "blob",
+      "sha": "bdb57226d5f2bd20f11934f4903f16459cf52379",
+      "size": 14142
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png",
+      "type": "blob",
+      "sha": "f083318e09ca1b6b8484b1694a149f0c5d5cac1d",
+      "size": 1066
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png",
+      "type": "blob",
+      "sha": "326c0e72c9d820600887813b3b98d0dd69c5d4e8",
+      "size": 36406
+    },
+    {
+      "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png",
+      "type": "blob",
+      "sha": "2f1632cfddf3d9dade342351e627a0a75609fb46",
+      "size": 2218
+    },
+    {
+      "path": "macos/Runner/Base.lproj/MainMenu.xib",
+      "type": "blob",
+      "sha": "80e867a4e06b4dc26d0a2b327cbd54041addc50a",
+      "size": 23729
+    },
+    {
+      "path": "macos/Runner/Configs/AppInfo.xcconfig",
+      "type": "blob",
+      "sha": "4d9da3f8a29ff3fca190ad9eb2ccb5a41f8e253a",
+      "size": 628
+    },
+    {
+      "path": "macos/Runner/Configs/Debug.xcconfig",
+      "type": "blob",
+      "sha": "36b0fd9464f45b33f482e64bea579787e142affa",
+      "size": 77
+    },
+    {
+      "path": "macos/Runner/Configs/Release.xcconfig",
+      "type": "blob",
+      "sha": "dff4f49561c816f70eaea557d889d31cf63447ac",
+      "size": 79
+    },
+    {
+      "path": "macos/Runner/Configs/Warnings.xcconfig",
+      "type": "blob",
+      "sha": "42bcbf4780b187e80025b7917058bcb882012aa1",
+      "size": 580
+    },
+    {
+      "path": "macos/Runner/DebugProfile.entitlements",
+      "type": "blob",
+      "sha": "dddb8a30c851e7ef5b16a9108934bd1217b6b43f",
+      "size": 348
+    },
+    {
+      "path": "macos/Runner/Info.plist",
+      "type": "blob",
+      "sha": "4789daa6a443eefa7f3f729164a18351e06e9800",
+      "size": 1060
+    },
+    {
+      "path": "macos/Runner/MainFlutterWindow.swift",
+      "type": "blob",
+      "sha": "3cc05eb23491684aae1c51ce94668a142bad5125",
+      "size": 388
+    },
+    {
+      "path": "macos/Runner/Release.entitlements",
+      "type": "blob",
+      "sha": "852fa1a4728ae4789e3bca55dd07caef3b41f2a5",
+      "size": 240
+    },
+    {
+      "path": "macos/RunnerTests/RunnerTests.swift",
+      "type": "blob",
+      "sha": "5418c9f5395573cfd0fb8290b7ac946030f11ec6",
+      "size": 290
+    },
+    {
+      "path": "pubspec.lock",
+      "type": "blob",
+      "sha": "15a98ff6ec625bc3d8629dbe4579dd9a50725b5b",
+      "size": 15260
+    },
+    {
+      "path": "pubspec.yaml",
+      "type": "blob",
+      "sha": "0be7732f6643273e74367b7b8a429a07b569eaac",
+      "size": 4227
+    },
+    {
+      "path": "test/widget_test.dart",
+      "type": "blob",
+      "sha": "e49f058e2bbb7d8dbd93a1129f207d637252ce08",
+      "size": 1072
+    },
+    {
+      "path": "web/favicon.png",
+      "type": "blob",
+      "sha": "8aaa46ac1ae21512746f852a42ba87e4165dfdd1",
+      "size": 917
+    },
+    {
+      "path": "web/icons/Icon-192.png",
+      "type": "blob",
+      "sha": "b749bfef07473333cf1dd31e9eed89862a5d52aa",
+      "size": 5292
+    },
+    {
+      "path": "web/icons/Icon-512.png",
+      "type": "blob",
+      "sha": "88cfd48dff1169879ba46840804b412fe02fefd6",
+      "size": 8252
+    },
+    {
+      "path": "web/icons/Icon-maskable-192.png",
+      "type": "blob",
+      "sha": "eb9b4d76e525556d5d89141648c724331630325d",
+      "size": 5594
+    },
+    {
+      "path": "web/icons/Icon-maskable-512.png",
+      "type": "blob",
+      "sha": "d69c56691fbdb0b7efa65097c7cc1edac12a6d3e",
+      "size": 20998
+    },
+    {
+      "path": "web/index.html",
+      "type": "blob",
+      "sha": "c70679cc13b05ec2b42ccae0ece2028d9f3652f2",
+      "size": 1869
+    },
+    {
+      "path": "web/manifest.json",
+      "type": "blob",
+      "sha": "bb0087ac3d1f1cc031c8d4c63a1a767949083ae7",
+      "size": 938
+    },
+    {
+      "path": "windows/.gitignore",
+      "type": "blob",
+      "sha": "d492d0d98c8fdc9f93ad2543bb4f531803e9df72",
+      "size": 291
+    },
+    {
+      "path": "windows/CMakeLists.txt",
+      "type": "blob",
+      "sha": "8602ce56d3691449c777e35e54ef1b9291e13b74",
+      "size": 4178
+    },
+    {
+      "path": "windows/flutter/CMakeLists.txt",
+      "type": "blob",
+      "sha": "903f4899d6fced0eb941e159f7322b21b320c40c",
+      "size": 3742
+    },
+    {
+      "path": "windows/flutter/generated_plugin_registrant.cc",
+      "type": "blob",
+      "sha": "0c507538547f58e428ce2941d02b3d53db7bf853",
+      "size": 381
+    },
+    {
+      "path": "windows/flutter/generated_plugin_registrant.h",
+      "type": "blob",
+      "sha": "dc139d85a93101cc0f6e9db03a3e1a9f68e8dd7e",
+      "size": 302
+    },
+    {
+      "path": "windows/flutter/generated_plugins.cmake",
+      "type": "blob",
+      "sha": "4fc759c48f3a6c17b7c98daf0d5f90949305074c",
+      "size": 776
+    },
+    {
+      "path": "windows/runner/CMakeLists.txt",
+      "type": "blob",
+      "sha": "394917c053a04daa76d8b94f0a02db0bd99e1034",
+      "size": 1796
+    },
+    {
+      "path": "windows/runner/Runner.rc",
+      "type": "blob",
+      "sha": "7a4aef0c04f28ef045ec7c279a26b204ea4bf114",
+      "size": 3081
+    },
+    {
+      "path": "windows/runner/flutter_window.cpp",
+      "type": "blob",
+      "sha": "955ee3038f988929fac2dedb6a307ebd45dfcfd7",
+      "size": 2122
+    },
+    {
+      "path": "windows/runner/flutter_window.h",
+      "type": "blob",
+      "sha": "6da0652f05f28fc6950cec20ebdfbae89b665479",
+      "size": 928
+    },
+    {
+      "path": "windows/runner/main.cpp",
+      "type": "blob",
+      "sha": "1d76f13e0d4fafc47a4006981cf378b3bfa354d2",
+      "size": 1274
+    },
+    {
+      "path": "windows/runner/resource.h",
+      "type": "blob",
+      "sha": "66a65d1e4a79f230031ec0e0959a721039e7282f",
+      "size": 432
+    },
+    {
+      "path": "windows/runner/resources/app_icon.ico",
+      "type": "blob",
+      "sha": "c04e20caf6370ebb9253ad831cc31de4a9c965f6",
+      "size": 33772
+    },
+    {
+      "path": "windows/runner/runner.exe.manifest",
+      "type": "blob",
+      "sha": "a42ea7687cb67e55af955dc8874a072e087ce3ed",
+      "size": 874
+    },
+    {
+      "path": "windows/runner/utils.cpp",
+      "type": "blob",
+      "sha": "b2b08734db2bf90568fb1980bf46e0f42aea5856",
+      "size": 1788
+    },
+    {
+      "path": "windows/runner/utils.h",
+      "type": "blob",
+      "sha": "3879d54755798567f0f318d63340508d5668eb96",
+      "size": 672
+    },
+    {
+      "path": "windows/runner/win32_window.cpp",
+      "type": "blob",
+      "sha": "60608d0fe5bff3a7a7e05d5a232944a1a8effe5f",
+      "size": 8534
+    },
+    {
+      "path": "windows/runner/win32_window.h",
+      "type": "blob",
+      "sha": "e901dde684ea8ba25c50ea5dc7d5900da31a30d4",
+      "size": 3522
+    }
+  ]
+}

@@ -65,7 +65,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 13;
+export const EVIDENCE_SELECTION_VERSION = 14;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -79,6 +79,7 @@ const MANIFEST_NAMES = new Set([
   "cargo.toml",
   "gemfile",
   "composer.json",
+  "pubspec.yaml",
 ]);
 
 const LOCKFILE_NAMES = new Set([
@@ -95,6 +96,7 @@ const LOCKFILE_NAMES = new Set([
   "gemfile.lock",
   "composer.lock",
   "go.sum",
+  "pubspec.lock",
 ]);
 
 const EXCLUDED_SEGMENTS = new Set([
@@ -250,6 +252,11 @@ const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
  *
  * **금지가 아니라 예약 해제입니다.** 예약 자리를 못 쓸 뿐, 남은 자리는
  * FALLBACK_KIND_ORDER 를 타고 여전히 채울 수 있습니다.
+ *
+ * 도구가 만들어 준 파일(`isFrameworkBoilerplate`)도 같은 이유로 예약 자리를 쓰지
+ * 못합니다. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter 저장소에서
+ * `widget_test.dart` 가 유일한 테스트 후보라, 점수와 상관없이 테스트 자리를
+ * 가져갔습니다(#258).
  */
 const QUOTA_MIN_BYTES = 250;
 
@@ -526,6 +533,9 @@ const FRAMEWORK_BOILERPLATE = new Set([
   "asgi.py",
   "apps.py",
   "mockserviceworker.js",
+  // flutter create 의 카운터 예제. 테스트를 따로 쓰지 않은 저장소에서 약 1KB 라
+  // 예약 자리 최소 크기를 넘어 테스트 자리를 가져갔습니다(#258).
+  "widget_test.dart",
 ]);
 
 /**
@@ -607,11 +617,54 @@ function compareFiles(
   return b.score - a.score || a.path.localeCompare(b.path);
 }
 
+/**
+ * 크로스플랫폼 앱이 플랫폼마다 두는 폴더.
+ *
+ * Flutter·React Native 는 앱을 최상위(`lib/`, `src/`)에 쓰고, 이 폴더에는 도구가
+ * 만들어 준 껍데기를 둡니다 — `windows/runner/win32_window.cpp`(8.5KB) 가 크기
+ * 점수로 제품 코드와 나란히 섰습니다(#258). `web/` 은 넣지 않습니다. 프론트엔드
+ * 저장소에서 본론이 사는 이름이기도 합니다.
+ */
+const PLATFORM_SHELL_FOLDERS = new Set([
+  "android",
+  "ios",
+  "windows",
+  "linux",
+  "macos",
+]);
+
+const NO_SHELLS: ReadonlySet<string> = new Set();
+
+/**
+ * 앱을 감싸는 껍데기로 볼 최상위 플랫폼 폴더들.
+ *
+ * 최상위에 앱 매니페스트가 있고 플랫폼 폴더가 둘 이상일 때만 껍데기로 봅니다.
+ * 플랫폼 폴더가 하나뿐이면 그 안이 본론일 수 있고, 매니페스트 없이 `android/`
+ * `ios/` 만 있으면 네이티브 앱 둘을 한 저장소에 둔 것입니다.
+ */
+export function detectPlatformShells(
+  files: readonly RepositoryTreeFile[],
+): ReadonlySet<string> {
+  const folders = new Set<string>();
+  let rootManifest = false;
+  for (const file of files) {
+    if (file.type !== "blob") continue;
+    const segments = pathSegments(file.path);
+    if (segments.length === 1) {
+      if (MANIFEST_NAMES.has(segments[0])) rootManifest = true;
+    } else if (PLATFORM_SHELL_FOLDERS.has(segments[0])) {
+      folders.add(segments[0]);
+    }
+  }
+  return rootManifest && folders.size >= 2 ? folders : NO_SHELLS;
+}
+
 export function rankEvidenceFile(
   file: RepositoryTreeFile,
   roleId: string,
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
   subProjects: readonly { directory: string; roleId: string }[] = [],
+  platformShells: ReadonlySet<string> = NO_SHELLS,
 ): SelectedEvidenceFile | null {
   if (evidenceExclusionReason(file, limits)) return null;
 
@@ -661,6 +714,7 @@ export function rankEvidenceFile(
   // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
   // 복사해 오는 경우가 많아(automate_playstore.py) 저장소 주인의 구현도 아닙니다.
   if (kind !== "delivery" && pathSegments(lower)[0] === ".github") score -= 30;
+  if (platformShells.has(pathSegments(lower)[0])) score -= 30;
   if (kind === "readme" || kind === "manifest" || kind === "delivery")
     score -= depth * 3;
 
@@ -679,8 +733,11 @@ export function selectRepositoryEvidenceFiles(
   if (limits.maxFiles <= 0 || limits.maxFileBytes <= 0) return [];
 
   const subProjects = detectSubProjects(files);
+  const platformShells = detectPlatformShells(files);
   const ranked = files
-    .map((file) => rankEvidenceFile(file, roleId, limits, subProjects))
+    .map((file) =>
+      rankEvidenceFile(file, roleId, limits, subProjects, platformShells),
+    )
     .filter((file): file is SelectedEvidenceFile => file !== null)
     .sort(compareFiles);
 
@@ -725,7 +782,9 @@ export function selectRepositoryEvidenceFiles(
     fill(
       ranked.filter(
         (candidate) =>
-          candidate.kind === kind && (candidate.size ?? 0) >= QUOTA_MIN_BYTES,
+          candidate.kind === kind &&
+          (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
+          !isFrameworkBoilerplate(candidate.path),
       ),
       quota,
     );
