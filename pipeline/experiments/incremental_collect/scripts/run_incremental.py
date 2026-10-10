@@ -26,6 +26,7 @@ import argparse
 import glob
 import hashlib
 import json
+import signal
 import sys
 import time
 from datetime import datetime, timezone
@@ -68,6 +69,9 @@ from fetch_article_content import fetch_via_playwright  # noqa: E402
 DEFAULT_SINCE = "2026-09-12"
 NEW_COMPANY_MONTHS = 12
 TIMEOUT = 12
+# requests 의 timeout 은 "응답이 멈춘 시간" 이라, 서버가 본문을 조금씩 흘려보내면 끝없이 기다린다
+# (2026-10-10 GS리테일 한 요청 585초). 본문을 받는 요청은 전체 시간도 이 안으로 자른다.
+TOTAL_TIMEOUT = 30
 DELAY = 0.3  # #39: 빠르게 순회하면 Cloudflare 가 IP 단위로 일시 차단한 전례가 있다
 MAX_DATE_CHECKS = 500  # 회사당 HTML 로 게시일을 새로 확인할 최대 글 수 (캐시에 있으면 세지 않는다)
 MIN_CONTENT = 300
@@ -78,8 +82,33 @@ def load_json(path: Path):
 
 
 def save_json(path: Path, data) -> None:
+    """임시 파일에 다 쓴 뒤 바꿔치기한다 — 중간에 끊겨도 반쯤 쓴 파일이 남지 않는다(#249 리뷰)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def get_with_deadline(session: requests.Session, url: str) -> requests.Response:
+    """전체 시간이 TOTAL_TIMEOUT 을 넘으면 requests.Timeout 을 낸다.
+
+    덩어리 단위로 읽으며 시간을 재면, 서버가 몇 바이트씩 흘려보낼 때 덩어리가 찰 때까지
+    확인할 틈이 없다. 그래서 요청 전체에 알람(SIGALRM)을 건다. 수집은 메인 스레드에서만
+    돌아 쓸 수 있고, 알람이 없는 OS(Windows)에서는 그냥 요청한다.
+    """
+    if not hasattr(signal, "SIGALRM"):
+        return session.get(url, timeout=TIMEOUT)
+
+    def on_alarm(signum, frame):
+        raise requests.Timeout(f"{TOTAL_TIMEOUT}초 안에 응답을 다 받지 못함: {url}")
+
+    previous = signal.signal(signal.SIGALRM, on_alarm)
+    signal.setitimer(signal.ITIMER_REAL, TOTAL_TIMEOUT)
+    try:
+        return session.get(url, timeout=TIMEOUT)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
 
 
 def site_key(url: str) -> tuple[str, str]:
@@ -158,7 +187,7 @@ def discover_by_sitemap(session: requests.Session, source: dict, since: datetime
 def fetch_published(session: requests.Session, url: str) -> tuple[datetime | None, str, str | None]:
     """글 HTML 에서 게시일과 제목을 읽는다. 날짜 규칙은 repair_dates 의 것을 그대로 쓴다."""
     try:
-        response = session.get(url, timeout=TIMEOUT)
+        response = get_with_deadline(session, url)
     except requests.RequestException:
         return None, "", None
     finally:
@@ -181,7 +210,7 @@ def fetch_published(session: requests.Session, url: str) -> tuple[datetime | Non
 def extract_content(session: requests.Session, url: str) -> dict:
     """본문을 받아 추출한다. 403 은 blocked 로 따로 센다 (당근 · 여기어때)."""
     try:
-        response = session.get(url, timeout=TIMEOUT)
+        response = get_with_deadline(session, url)
     except requests.RequestException as exc:
         return {"http_status": None, "extraction": "failed", "error": type(exc).__name__}
     finally:
@@ -260,8 +289,15 @@ def load_widget_references(exclude_run: str) -> dict[str, list[str]]:
     for path in sorted(WORK_DIR.glob("*/articles.json")):
         if path.parent.name == exclude_run:
             continue
-        for record in load_json(path):
-            if record.get("extraction") == "not_article" and record.get("content"):
+        try:
+            records = load_json(path)
+        except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+            # 끊긴 실행이 남긴 파일 — 참조가 조금 줄어들 뿐이니 건너뛴다. 이걸로 수집 전체가
+            # 멈추면 안 된다(#249 리뷰)
+            print(f"이전 실행 결과를 읽지 못해 건너뜁니다: {path}", flush=True)
+            continue
+        for record in records if isinstance(records, list) else []:
+            if record.get("extraction") == "not_article" and record.get("content") and record.get("company"):
                 references.setdefault(record["company"], []).append(record["content"])
     return references
 
@@ -366,7 +402,9 @@ def collect_company(
             continue
         result = extract_content(session, record["url"])
         result["fetched_by"] = "requests"
-        if result["extraction"] != "ok" and (pw := browser.get()) is not None:
+        # 죽은 링크(gone)는 브라우저로 다시 열어도 살아나지 않는다. 다시 받으면 사이트의 404 화면이
+        # 본문으로 들어가 ok 로 덮인다 — 카카오 · 버즈빌에서 재현(#249 리뷰)
+        if result["extraction"] not in ("ok", "gone") and (pw := browser.get()) is not None:
             content, _ = fetch_via_playwright(pw, record["url"])
             if content:
                 result.update(
