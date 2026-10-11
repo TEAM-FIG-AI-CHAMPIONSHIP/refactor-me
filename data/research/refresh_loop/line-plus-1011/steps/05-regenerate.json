@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "affected": 3,
+    "combos": 3,
+    "generated": 3,
+    "new": 11,
+    "deepen": 14,
+    "new_article_evidence": 6
+  },
+  "tokens": {
+    "input": 111764,
+    "output": 29828,
+    "cache_read": 12168,
+    "cache_write": 0
+  },
+  "human_touches": 0,
+  "note": "claude-sonnet-5-5 · 3/3조합 생성"
+}

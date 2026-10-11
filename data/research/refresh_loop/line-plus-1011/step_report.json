@@ -1,0 +1,245 @@
+{
+  "loop_id": "line-plus-1011",
+  "company": "라인플러스",
+  "collect_run": "final-1010",
+  "started_at": "2026-10-11T04:38:35+00:00",
+  "finished_at": "2026-10-11T04:42:11+00:00",
+  "status": "completed",
+  "token_budget": 300000,
+  "tokens_used": 162058,
+  "ship": true,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 2,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 2,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 final-1010 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
+        "--collect-run",
+        "final-1010",
+        "--company",
+        "라인플러스",
+        "--loop-dir",
+        "data/research/refresh_loop/line-plus-1011"
+      ],
+      "started_at": "2026-10-11T04:38:35+00:00",
+      "seconds": 5.3,
+      "ended_at": "2026-10-11T04:38:40+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 2,
+          "processed": 2,
+          "engineering": 2,
+          "not_engineering": 0
+        },
+        "tokens": {
+          "input": 8004,
+          "output": 294,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/line-plus-1011",
+        "--company",
+        "라인플러스",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-10-11T04:38:40+00:00",
+      "seconds": 8.8,
+      "ended_at": "2026-10-11T04:38:49+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 2,
+          "assigned": 2,
+          "no_role": 0,
+          "unassigned": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/line-plus-1011",
+        "--company",
+        "라인플러스",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-10-11T04:38:49+00:00",
+      "seconds": 0.0,
+      "ended_at": "2026-10-11T04:38:49+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/line-plus-1011",
+        "--collect-run",
+        "final-1010"
+      ],
+      "started_at": "2026-10-11T04:38:49+00:00",
+      "seconds": 202.0,
+      "ended_at": "2026-10-11T04:42:11+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 3,
+          "combos": 3,
+          "generated": 3,
+          "new": 11,
+          "deepen": 14,
+          "new_article_evidence": 6
+        },
+        "tokens": {
+          "input": 111764,
+          "output": 29828,
+          "cache_read": 12168,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 3/3조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/line-plus-1011",
+        "--collect-run",
+        "final-1010"
+      ],
+      "started_at": "2026-10-11T04:42:11+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-10-11T04:42:11+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 3,
+          "published": 3,
+          "new_article_evidence": 6,
+          "removed_evidence": 14
+        },
+        "human_touches": 0,
+        "note": "line-plus/backend 게시; line-plus/data-ai 게시; line-plus/mobile 게시"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "final-1010",
+        "--only",
+        "라인플러스"
+      ],
+      "started_at": "2026-10-11T04:42:11+00:00",
+      "seconds": 0.0,
+      "ended_at": "2026-10-11T04:42:11+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "final-1010",
+          "companies": 1,
+          "records": 189,
+          "baseline": 0,
+          "settled": 2,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 0,
+          "other_company": 187,
+          "seen_before": 1066,
+          "seen_after": 1068,
+          "retry_after": 0,
+          "last_runs": {
+            "라인플러스": {
+              "run_id": "final-1010",
+              "as_of": "2026-10-10T14:17:40+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}

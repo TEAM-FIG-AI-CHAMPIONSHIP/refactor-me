@@ -2972,7 +2972,7 @@
   },
   {
     "company": "라인플러스",
-    "article_count": 68,
+    "article_count": 70,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.13,
@@ -3855,6 +3855,32 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "6094d55f616e9303",
+            "title": "LLM이 만든 SQL을 믿고 실행하기까지: A2A 기반의 대화형 BI 애플리케이션 개발기",
+            "url": "https://techblog.lycorp.co.jp/ko/a2a-conversational-bi-app",
+            "similarity": 0.8922,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "자연어 질문을 SQL로 변환하는 LLM 기반 대화형 BI 시스템에서 A2A 에이전트 역할 분리, 온톨로지 기반 RAG로 도메인 지식을 제공하고, Query Guardrail로 보안/권한/리소스를 검증해 운영 가능한 신뢰를 확보하는 설계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "ff03b999c30df661",
+            "title": "LLM에게 어디까지 맡길 것인가: AI 에이전트 기반 광고 분석 리포트 자동화",
+            "url": "https://techblog.lycorp.co.jp/ko/ai-agent-ad-report-automation",
+            "similarity": 0.8986,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "광고 성과 데이터의 변동 요인을 자동 분석하는 AI 에이전트 시스템에서 LLM의 계산과 해석을 분리하고, 도구 호출 반복 차단과 탐색 횟수 제한의 가드레일을 적용하며, trace 기반 평가 루프로 품질 개선을 검증하는 방식",
+            "title_only_roles": []
           }
         ],
         "roles": [
