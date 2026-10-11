@@ -23,6 +23,7 @@ import argparse
 import glob
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -48,10 +49,20 @@ def save_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
-def baseline_ids() -> set[str]:
+def baseline_ids(ref: str) -> set[str]:
+    """장부를 처음 만들 때 심는 기준선 — 영역 파일 근거의 article_id.
+
+    작업 트리가 아니라 커밋 ``ref`` 의 영역 파일에서 읽는다. ⑧ 은 ④ · ⑦ 이 영역 파일을 고친 뒤에
+    돌아서, 작업 트리에서 읽으면 이번에 붙은 새 글이 기준선으로 적히고 ⑦ 이 뺀 글은 빠진다
+    (#274 첫 실행: 1,044 가 아니라 1,050).
+    """
     ids: set[str] = set()
     for path in sorted(glob.glob(BASELINE_GLOB)):
-        doc = load_json(Path(path))
+        rel = Path(path).relative_to(PROJECT_ROOT).as_posix()
+        shown = subprocess.run(["git", "show", f"{ref}:{rel}"], cwd=PROJECT_ROOT, capture_output=True, text=True)
+        if shown.returncode != 0:
+            sys.exit(f"{ref} 에서 {rel} 을 읽지 못했습니다: {shown.stderr.strip()}")
+        doc = json.loads(shown.stdout)
         companies = doc if isinstance(doc, list) else doc.get("companies", [doc])
         for company in companies:
             for area in company.get("areas") or []:
@@ -65,6 +76,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run", required=True, help="합칠 수집 실행 ID (data/work/incremental_collect/runs/<ID>)")
     parser.add_argument("--only", action="append", help="이 회사만 장부에 적는다 (여러 번 지정 가능)")
+    parser.add_argument(
+        "--baseline-ref", default="HEAD", help="장부를 처음 만들 때 기준선을 읽을 커밋 (기본 HEAD — 이번 루프가 고치기 전)"
+    )
     parser.add_argument("--dry-run", action="store_true", help="건수만 보이고 장부는 쓰지 않는다")
     args = parser.parse_args()
 
@@ -90,7 +104,7 @@ def main() -> None:
         run_id=args.run,
         as_of=meta["as_of"],
         companies=companies,
-        baseline_ids=baseline_ids() if not SEEN_FILE.exists() else (),
+        baseline_ids=baseline_ids(args.baseline_ref) if not SEEN_FILE.exists() else (),
     )
     summary = {
         "run_id": args.run,

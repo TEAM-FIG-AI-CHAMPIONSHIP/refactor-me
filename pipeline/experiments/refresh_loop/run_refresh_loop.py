@@ -22,6 +22,7 @@
 
     {python}       이 스크립트를 돌린 파이썬
     {company}      REFRESH_COMPANY      시범 회사 (kt cloud)
+    {areas_file}   REFRESH_AREAS_FILE   그 회사가 든 영역 파일 이름 (group1~5_areas.json 중 하나, 실행기가 찾음)
     {collect_run}  REFRESH_COLLECT_RUN  수집 실행 ID — 레코드는 data/work/incremental_collect/runs/<ID>/articles.json
     {loop_dir}     REFRESH_LOOP_DIR     이 바퀴의 결과 폴더 data/research/refresh_loop/<loop_id> (affected.json 도 여기)
                    REFRESH_STEP_REPORT  이 단계가 결과를 남길 JSON 경로 (선택)
@@ -47,7 +48,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 STEPS_FILE = Path(__file__).with_name("steps.json")
 RESEARCH_DIR = PROJECT_ROOT / "data" / "research" / "refresh_loop"
 COLLECT_WORK_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
+AREAS_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
 DEFAULT_TOKEN_BUDGET = 300_000
+# 웹 앱용 설정 파일을 통째로 불러오면 쓰기 권한 없는 GITHUB_TOKEN 이 섞여 push 가 403 이 된다(#274 첫 실행).
+# --ship 의 git · gh 는 이 둘을 빼고 부른다 — gh 는 keyring 의 로그인을 쓴다
+GIT_ENV = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN")}
 TOKEN_KEYS = ("input", "output", "cache_read", "cache_write")
 # --ship 이 한 커밋으로 묶는 곳. 원문이 든 data/work 는 Git 제외라 들어가지 않는다
 SHIP_PATHS = (
@@ -94,7 +99,20 @@ def tokens_used(report: dict) -> int:
 
 
 def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=PROJECT_ROOT, check=check, capture_output=True, text=True)
+    return subprocess.run(["git", *args], cwd=PROJECT_ROOT, check=check, capture_output=True, text=True, env=GIT_ENV)
+
+
+def find_areas_file(company: str) -> str:
+    """그 회사가 든 영역 파일 이름. 영역 파일은 회사별로 group1~5 에 나뉘어 있다."""
+    found = []
+    for path in sorted(AREAS_DIR.glob("group*_areas.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        entries = doc if isinstance(doc, list) else doc.get("companies", [doc])
+        if any(e.get("company") == company for e in entries):
+            found.append(path.name)
+    if len(found) != 1:
+        sys.exit(f"{company} 가 든 영역 파일을 하나로 정하지 못했습니다: {found or '없음'}")
+    return found[0]
 
 
 def ship(report: dict, loop_dir: Path) -> None:
@@ -120,7 +138,9 @@ def ship(report: dict, loop_dir: Path) -> None:
     if push.returncode != 0:
         sys.exit(f"--ship: push 실패 — 커밋은 로컬에 있습니다. 원격을 받아 합친 뒤 git push 하세요\n{push.stderr}")
     print(f"push: origin/{branch}")
-    view = subprocess.run(["gh", "pr", "view", "--json", "url", "-q", ".url"], cwd=PROJECT_ROOT, capture_output=True, text=True)
+    view = subprocess.run(
+        ["gh", "pr", "view", "--json", "url", "-q", ".url"], cwd=PROJECT_ROOT, capture_output=True, text=True, env=GIT_ENV
+    )
     if view.returncode == 0 and view.stdout.strip():
         print(f"PR(이미 있음): {view.stdout.strip()} — push 로 preview 가 다시 뜹니다")
         return
@@ -133,7 +153,7 @@ def ship(report: dict, loop_dir: Path) -> None:
     create = subprocess.run(
         ["gh", "pr", "create", "--draft", "--base", "main",
          "--title", f"experiment: 갱신 루프 한 바퀴 — {report['company']} (#274)", "--body", body],
-        cwd=PROJECT_ROOT, capture_output=True, text=True,
+        cwd=PROJECT_ROOT, capture_output=True, text=True, env=GIT_ENV,
     )
     if create.returncode != 0:
         sys.exit(f"--ship: push 는 됐고 draft PR 만들기에 실패했습니다\n{create.stderr}")
@@ -200,15 +220,18 @@ def main() -> None:
     if args.use_run and not (COLLECT_WORK_DIR / args.use_run / "articles.json").exists():
         sys.exit(f"수집 실행 {args.use_run} 의 레코드가 없습니다: {COLLECT_WORK_DIR / args.use_run}")
 
+    areas_file = find_areas_file(args.company)
     values = {
         "python": sys.executable,
         "company": args.company,
+        "areas_file": areas_file,
         "collect_run": collect_run,
         "loop_dir": str(loop_dir.relative_to(PROJECT_ROOT)),
     }
     env = {
         **os.environ,
         "REFRESH_COMPANY": args.company,
+        "REFRESH_AREAS_FILE": areas_file,
         "REFRESH_COLLECT_RUN": collect_run,
         "REFRESH_LOOP_DIR": values["loop_dir"],
     }

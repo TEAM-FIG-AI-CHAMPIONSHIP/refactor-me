@@ -124,6 +124,13 @@ def main() -> int:
             posting_counts=load_posting_counts(POSTING_MATCH_DIR, name),
             posting_tokens=load_posting_tokens(POSTING_MATCH_DIR, name),
         )
+        # 다시 만든 조합에는 공고 근거가 실리지 않는다(블로그 근거로만 다시 만듦 · 공고는 범위 밖).
+        # 칩의 counts.job 은 9월 공고 매칭 수가 그대로 남아 근거와 어긋나므로, 남은 공고 근거 수로 맞춘다(#274 A)
+        analysis = result["analysis"]
+        job_ids = {e["id"] for e in analysis.get("evidence", []) if e.get("source") == "job"}
+        for domain in analysis.get("domains", []):
+            if "job" in (domain.get("counts") or {}):
+                domain["counts"]["job"] = len(job_ids & set(domain.get("evidenceIds", [])))
         outcome = publish_result(
             result,
             company_slug=slug,
@@ -172,8 +179,14 @@ def main() -> int:
                 "note": "; ".join(f"{r['combo']} {'게시' if r['written'] else '미게시 ' + ','.join(r['reasons'])}" for r in rows),
             },
         )
-    # 하나도 못 썼으면 화면이 그대로라 루프가 이어진 게 아니다 — 멈춘다
-    return 0 if written else 1
+    # 하나도 못 썼으면 화면이 그대로라 루프가 이어진 게 아니다 — 멈춘다.
+    # 다만 다시 만들 조합이 없거나(④ 가 아무것도 못 붙임) 모두 ⑤ 보류(사용 정책 거부)면
+    # "할 일 없음" 이다 — 9월 게시본이 맞는 결과라 ⑧ 까지 잇는다(#274 A)
+    if written or all(r["reasons"] == ["no_generation"] for r in rows):
+        if not written:
+            print("다시 게시할 조합이 없습니다 — 할 일 없음(지금 게시본 유지)")
+        return 0
+    return 1
 
 
 if __name__ == "__main__":

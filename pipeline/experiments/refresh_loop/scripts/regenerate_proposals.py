@@ -26,6 +26,13 @@ analysis_converter 가 본다 — 9월과 같은 자리다.
     3  토큰 한도를 넘는다 — 부르기 전에 입력 토큰을 세고, 출력 상한까지 더해 본다
     4  응답이 형식 · 검증을 통과하지 못했다 (한 번 다시 부른 뒤에도)
 
+사용 정책 거부(stop_reason "refusal")는 형식 오류와 따로 다룬다(#274 A). 근거 본문이 정책에
+걸리는 조합이 있다 — nhn-cloud/backend 는 CVE 를 재현하는 보안 글 본문 때문에 cyber 로 거부됐고,
+응답에 text 가 없어 "JSON 파싱 실패" 로만 보였다. 거부되면 근거 본문(content)을 빼고 요약만 실어
+한 번 더 부른다 — 인용은 요약에서 뽑고 요약과 대조하니 결과 기준은 같다. 그래도 거부되면 그 조합은
+"갱신 보류"(held)로 두고 결과를 쓰지 않는다. ⑥ 은 결과가 없는 조합을 건너뛰어 9월 게시본이
+그대로 남는다. 보류는 멈추는 경우가 아니다 — 다른 조합은 계속 만든다.
+
 토큰 한도는 REFRESH_TOKEN_BUDGET_LEFT(실행기가 남은 한도를 넘겨줄 때)를 먼저 쓰고, 없으면
 --budget-tokens(기본 200,000 = 전체 30만 − ③ 한도 10만)를 쓴다.
 
@@ -104,6 +111,17 @@ def system_text() -> str:
             SYSTEM_PROMPT.strip(),
         ]
     )
+
+
+def summary_only(payload: dict) -> dict:
+    """근거 본문(content)을 뺀 DATA — 사용 정책 거부 뒤 다시 부를 때. 요약 · 제목은 그대로."""
+    return {
+        **payload,
+        "areas": [
+            {**area, "evidence": [{k: v for k, v in ev.items() if k != "content"} for ev in area["evidence"]]}
+            for area in payload["areas"]
+        ],
+    }
 
 
 def user_text(pack: dict, payload: dict) -> str:
@@ -250,7 +268,10 @@ def main() -> int:
     client = Anthropic()
     system = [{"type": "text", "text": system_text(), "cache_control": {"type": "ephemeral"}}]
     usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}
-    counts = {"affected": len(targets), "combos": len(packs), "generated": 0, "new": 0, "deepen": 0, "new_article_evidence": 0}
+    counts = {
+        "affected": len(targets), "combos": len(packs), "generated": 0, "new": 0, "deepen": 0,
+        "new_article_evidence": 0, "summary_only": 0, "held": 0,
+    }
     per_combo = []
     new_ids = set(fresh)
     status = 0
@@ -273,7 +294,9 @@ def main() -> int:
             continue
 
         result, reason, warnings = None, None, []
-        for attempt in (1, 2):
+        current, refused, attempt = payload, None, 0
+        while attempt < 2:
+            attempt += 1
             spent = usage["input"] + usage["output"] + usage["cache_read"] + usage["cache_write"]
             if spent + input_tokens + MAX_OUTPUT_TOKENS > budget:
                 print(f"[{label}] 토큰 한도 {budget:,} — 지금까지 {spent:,}, 이번 최대 {input_tokens + MAX_OUTPUT_TOKENS:,}. 멈춥니다")
@@ -289,18 +312,39 @@ def main() -> int:
             usage["cache_read"] += u.cache_read_input_tokens or 0
             usage["cache_write"] += u.cache_creation_input_tokens or 0
             text = "".join(block.text for block in message.content if block.type == "text")
-            save_json(work_dir / "responses" / f"{pack['company_slug']}__{pack['job_slug']}.{attempt}.json", {"text": text})
+            tag = "summary" if current is not payload else str(attempt)
+            save_json(
+                work_dir / "responses" / f"{pack['company_slug']}__{pack['job_slug']}.{tag}.json",
+                {"text": text, "stop_reason": message.stop_reason},
+            )
+            if message.stop_reason == "refusal":
+                details = getattr(message, "stop_details", None)
+                refused = getattr(details, "category", None) or "unknown"
+                if current is not payload:
+                    reason = f"사용 정책 거부({refused}) — 요약만 실어도 거부"
+                    break
+                print(f"[{label}] 사용 정책 거부({refused}) — 근거 본문을 빼고 요약만 실어 다시 부릅니다")
+                current = summary_only(payload)
+                messages = [{"role": "user", "content": user_text(pack, current)}]
+                input_tokens = client.messages.count_tokens(model=MODEL_NAME, system=system, messages=messages).input_tokens
+                attempt -= 1  # 거부는 형식 재시도 횟수에 넣지 않는다 — 요약만 실은 쪽으로 한 번 더(형식 재시도 포함)
+                continue
             try:
                 raw = parse_response(text)
             except json.JSONDecodeError as e:
                 reason = f"JSON 파싱 실패: {e}"
             else:
-                result, reason, warnings = check_response(raw, pack, payload)
+                result, reason, warnings = check_response(raw, pack, current)
             if result:
                 break
             print(f"[{label}] {attempt}번째 응답이 검증을 못 넘음 — {reason}")
         if status == EXIT_BUDGET:
             break
+        if not result and refused and current is not payload:
+            counts["held"] += 1
+            per_combo.append({"combo": label, "held": f"refusal:{refused}", "error": reason})
+            print(f"[{label}] 갱신 보류 — {reason}. 결과를 쓰지 않아 ⑥ 이 지금 게시본을 그대로 둡니다")
+            continue
         if not result:
             status = EXIT_INVALID
             per_combo.append({"combo": label, "error": reason})
@@ -313,9 +357,12 @@ def main() -> int:
         counts["new"] += len(output["suggestions"]["new"])
         counts["deepen"] += len(output["suggestions"]["deepen"])
         counts["new_article_evidence"] += len(cited & new_ids)
+        if current is not payload:
+            counts["summary_only"] += 1
         per_combo.append(
             {
                 "combo": label,
+                "summary_only": current is not payload,
                 "new": len(output["suggestions"]["new"]),
                 "deepen": len(output["suggestions"]["deepen"]),
                 "cited_new_articles": sorted(cited & new_ids),
