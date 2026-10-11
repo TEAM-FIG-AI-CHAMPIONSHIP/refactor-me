@@ -15,7 +15,7 @@ import {
   usePicks,
   type Picks,
 } from "@/lib/suggestion-picks";
-import { splitFolded } from "@/lib/suggestion-fold";
+import { foldView } from "@/lib/suggestion-fold";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
@@ -319,9 +319,10 @@ function SuggestionCard({
 /**
  * 카드 격자. 처음에는 4장만 펼치고 나머지는 접습니다(#286).
  *
- * 4장을 고르는 규칙은 `splitFolded` 에 있습니다 — 영역이 겹치지 않게, 넘겨받은
- * 순서대로. 펼치면 접혀 있던 카드가 그 아래에 원래 순서대로 붙습니다. 위의
- * 4장이 자리를 바꾸지 않아야 펼치기 전에 보던 카드를 다시 찾지 않습니다.
+ * 4장을 고르는 규칙과 펼친 순서는 `foldView` 에 있습니다 — 영역이 겹치지 않게,
+ * 넘겨받은 순서대로(`first` 가 있으면 그 카드부터). 펼치면 접혀 있던 카드가 그
+ * 아래에 원래 순서대로 붙고, 펼친 순서는 체크해도 바뀌지 않습니다. 위의 카드가
+ * 자리를 바꾸지 않아야 보던 카드를 다시 찾지 않습니다.
  *
  * 체크한 카드는 접어도 보입니다. 한 번 보인 카드는 "접기" 를 누를 때까지
  * 남깁니다 — 체크를 모두 풀었다고 방금 누른 카드가 손 밑에서 사라지면 안
@@ -335,10 +336,13 @@ function SuggestionCard({
 function FoldedGrid<T extends { id: string; domainId: string }>({
   items,
   picks,
+  first,
   renderCard,
 }: {
   items: T[];
   picks: Picks;
+  /** 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드 */
+  first?: ReadonlySet<string>;
   renderCard: (item: T) => React.ReactNode;
 }) {
   const listId = useId();
@@ -350,8 +354,11 @@ function FoldedGrid<T extends { id: string; domainId: string }>({
   if (pickedIds.some((id) => !keep.has(id))) {
     setKeep(new Set([...keep, ...pickedIds]));
   }
-  const { shown, folded } = splitFolded(items, keep);
-  const visible = open ? [...shown, ...folded] : shown;
+  const { visible, hiddenCount, showToggle } = foldView(items, {
+    open,
+    keep,
+    first,
+  });
 
   return (
     <div className="flex flex-col gap-3">
@@ -360,7 +367,7 @@ function FoldedGrid<T extends { id: string; domainId: string }>({
           <li key={item.id}>{renderCard(item)}</li>
         ))}
       </ul>
-      {folded.length > 0 && (
+      {showToggle && (
         <Button
           variant="secondary"
           aria-expanded={open}
@@ -376,8 +383,8 @@ function FoldedGrid<T extends { id: string; domainId: string }>({
           ) : (
             <span>
               프로젝트{" "}
-              <span className="font-mono tabular-nums">{folded.length}</span>개
-              더 보기
+              <span className="font-mono tabular-nums">{hiddenCount}</span>개 더
+              보기
             </span>
           )}
           <ChevronDownIcon
@@ -482,6 +489,7 @@ export function DeepenSuggestions({
     <FoldedGrid
       items={ordered}
       picks={picks}
+      first={grounded}
       renderCard={(s) => (
         <SuggestionCard picked={!!picks[s.id]}>
           <CardMeta

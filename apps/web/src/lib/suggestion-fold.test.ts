@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitFolded } from "./suggestion-fold";
+import { foldView, splitFolded } from "./suggestion-fold";
 
 const card = (id: string, domainId: string) => ({ id, domainId });
 const ids = (items: { id: string }[]) => items.map((item) => item.id);
@@ -56,9 +56,48 @@ describe("splitFolded", () => {
       card("e", "d1"),
       card("f", "d2"),
     ];
-    const { shown, folded } = splitFolded(items, new Set(["f"]));
+    const { shown, folded } = splitFolded(items, { keep: new Set(["f"]) });
     expect(ids(shown)).toEqual(["a", "b", "c", "d", "f"]);
     expect(ids(folded)).toEqual(["e"]);
+  });
+
+  it("first 를 주면 그 카드 안에서 먼저 번갈아 고르고, 남는 자리를 나머지로 채운다", () => {
+    // 경험과 맞는 g1 g2 g3 은 모두 d1, 안 맞는 u1 u2 는 d2 · d3
+    const items = [
+      card("g1", "d1"),
+      card("g2", "d1"),
+      card("g3", "d1"),
+      card("u1", "d2"),
+      card("u2", "d3"),
+    ];
+    // 한 층이면 맞는 g3 이 접히고 안 맞는 u1 · u2 가 펼쳐진다
+    expect(ids(splitFolded(items).folded)).toEqual(["g3"]);
+    // 두 층이면 맞는 카드 셋이 먼저, 남은 한 자리를 나머지에서
+    const { shown, folded } = splitFolded(items, {
+      first: new Set(["g1", "g2", "g3"]),
+    });
+    expect(ids(shown)).toEqual(["g1", "g2", "g3", "u1"]);
+    expect(ids(folded)).toEqual(["u2"]);
+  });
+
+  it("맞는 카드가 4장 이상이면 펼친 4장이 모두 맞는 카드다", () => {
+    const items = [
+      card("g1", "d1"),
+      card("g2", "d2"),
+      card("g3", "d1"),
+      card("g4", "d2"),
+      card("g5", "d1"),
+      card("u1", "d3"),
+    ];
+    const { shown } = splitFolded(items, {
+      first: new Set(["g1", "g2", "g3", "g4", "g5"]),
+    });
+    expect(ids(shown)).toEqual(["g1", "g2", "g3", "g4"]);
+  });
+
+  it("id 가 겹쳐도 끝난다", () => {
+    const items = [card("a", "d1"), card("a", "d1"), card("b", "d2")];
+    expect(ids(splitFolded(items).shown)).toEqual(["a", "a", "b"]);
   });
 
   it("같은 입력이면 늘 같은 결과다", () => {
@@ -66,5 +105,40 @@ describe("splitFolded", () => {
       card(`s${i}`, `d${i % 3}`),
     );
     expect(splitFolded(items)).toEqual(splitFolded(items));
+  });
+});
+
+describe("foldView", () => {
+  const items = [
+    card("a", "d1"),
+    card("b", "d2"),
+    card("c", "d3"),
+    card("d", "d4"),
+    card("e", "d1"),
+    card("f", "d2"),
+  ];
+
+  it("접으면 4장과 남은 수, 펼치면 모두를 보인다", () => {
+    const closed = foldView(items, { open: false, keep: new Set() });
+    expect(ids(closed.visible)).toEqual(["a", "b", "c", "d"]);
+    expect(closed.hiddenCount).toBe(2);
+    expect(closed.showToggle).toBe(true);
+    const open = foldView(items, { open: true, keep: new Set() });
+    expect(ids(open.visible)).toEqual(["a", "b", "c", "d", "e", "f"]);
+  });
+
+  it("펼친 상태에서 접힌 쪽 카드를 체크해도 순서가 그대로다", () => {
+    const before = foldView(items, { open: true, keep: new Set() });
+    const after = foldView(items, { open: true, keep: new Set(["f"]) });
+    expect(ids(after.visible)).toEqual(ids(before.visible));
+  });
+
+  it("체크한 카드는 접어도 남고, 접힌 카드가 없으면 토글을 숨긴다", () => {
+    const one = foldView(items, { open: false, keep: new Set(["f"]) });
+    expect(ids(one.visible)).toEqual(["a", "b", "c", "d", "f"]);
+    expect(one.hiddenCount).toBe(1);
+    const all = foldView(items, { open: false, keep: new Set(["e", "f"]) });
+    expect(all.hiddenCount).toBe(0);
+    expect(all.showToggle).toBe(false);
   });
 });
