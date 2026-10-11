@@ -1,9 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
-import { applyAnswer, cardUnits, pickFollowUpQuestions } from "./follow-up";
-import { markFollowUpShown, wasFollowUpShown } from "./follow-up-shown";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { applyAnswer, cardsOf, pickFollowUpQuestions } from "./follow-up";
+import {
+  markFollowUpShown,
+  rememberRepositoryAsked,
+  repositoryAskedIds,
+  wasFollowUpShown,
+} from "./follow-up-shown";
 import type { Analysis } from "@/types/data";
 
-/** 회사 흐름처럼 카드 한 장이 한 단위. */
 const pick = (
   cards: string[][],
   chosen: string[],
@@ -11,7 +15,7 @@ const pick = (
   alreadyAskedIds: string[] = [],
 ) =>
   pickFollowUpQuestions({
-    units: cards.map((card) => [card]),
+    cards,
     chosen,
     askableItemIds,
     alreadyAskedIds,
@@ -56,6 +60,12 @@ describe("후속 질문 고르기", () => {
     expect(pick(cards, [], ["a", "b", "c", "d"])).toEqual(["a"]);
   });
 
+  it("앞 질문에 아니요 해도 혼자서 카드를 옮기는 항목만 묻는다", () => {
+    // c 를 가정해야만 d·e 가 [c,d,e] 를 옮긴다. c 에 아니요 면 d·e 는 아무것도 못 옮긴다.
+    const cards = [["c", "x"], ["c", "y"], ["c", "d", "e"], ["c", "d", "e"]];
+    expect(pick(cards, [], ["c", "d", "e", "x", "y"])).toEqual(["c", "x", "y"]);
+  });
+
   it("이미 고른 항목과 이미 물어본 항목은 다시 묻지 않는다", () => {
     // a 를 골라도 [d,e] · [f,g] 가 far 라 절반 이상이 남는다
     const cards = [["a", "b"], ["a", "c"], ["d", "e"], ["f", "g"]];
@@ -74,38 +84,8 @@ describe("후속 질문 고르기", () => {
   });
 });
 
-describe("역매칭처럼 회사 하나가 한 단위일 때", () => {
-  const pickUnits = (units: string[][][], chosen: string[], askable: string[]) =>
-    pickFollowUpQuestions({ units, chosen, askableItemIds: askable, alreadyAskedIds: [] });
-
-  it("회사 단위로 far 가 절반 미만이면 카드가 대부분 far 여도 묻지 않는다", () => {
-    // 카드 6장 중 4장이 far 지만, 회사로 접으면 둘 다 fit 이 하나씩 있다
-    const units = [
-      [["a"], ["b", "c"], ["d", "e"]],
-      [["a"], ["f", "g"], ["h", "i"]],
-    ];
-    expect(pickUnits(units, ["a"], ["a", "b", "c", "d", "e", "f", "g", "h", "i"])).toEqual([]);
-  });
-
-  it("이미 fit 인 회사 안의 카드를 옮기는 항목은 세지 않는다", () => {
-    // 회사1 은 [a] 로 이미 fit. b 는 회사1 안의 카드 둘을 옮기지만 회사 칸은 그대로다.
-    // d 는 far 인 회사2·회사3 을 step 으로 옮긴다.
-    const units = [
-      [["a"], ["b", "x"], ["b", "y"]],
-      [["d", "e"]],
-      [["d", "f"]],
-    ];
-    expect(pickUnits(units, ["a"], ["b", "d", "e", "f", "x", "y"])[0]).toBe("d");
-  });
-
-  it("카드가 없는 회사는 far 로 센다", () => {
-    const units = [[], [["a", "b"]]];
-    expect(pickUnits(units, [], ["a", "b"])).toEqual(["a", "b"]);
-  });
-});
-
-describe("회사 흐름 단위 만들기", () => {
-  it("new 는 coversItemIds, deepen 은 fromItemIds 로 카드 한 장씩 단위가 된다", () => {
+describe("/me 카드 모으기", () => {
+  it("new 는 coversItemIds, deepen 은 fromItemIds 를 카드 한 장씩 모은다", () => {
     const analysis = {
       suggestions: {
         new: [{ coversItemIds: ["a"] }],
@@ -113,7 +93,7 @@ describe("회사 흐름 단위 만들기", () => {
       },
     } as unknown as Analysis;
 
-    expect(cardUnits(analysis)).toEqual([[["a"]], [["b", "c"]]]);
+    expect(cardsOf(analysis)).toEqual([["a"], ["b", "c"]]);
   });
 });
 
@@ -152,17 +132,32 @@ describe("질문을 이미 보여 줬는지", () => {
     setItem: (k: string, v: string) => void memory.set(k, v),
   };
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    memory.clear();
+  });
+
   it("보여 준 결과 주소만 기억한다", () => {
     vi.stubGlobal("sessionStorage", storage);
     expect(wasFollowUpShown("/companies/a/b/me")).toBe(false);
     markFollowUpShown("/companies/a/b/me");
     expect(wasFollowUpShown("/companies/a/b/me")).toBe(true);
     expect(wasFollowUpShown("/companies/c/d/me")).toBe(false);
-    vi.unstubAllGlobals();
   });
 
-  it("저장소를 못 쓰면 보여 준 적 없는 것으로 본다", () => {
+  it("저장소 확인 칸에 올렸던 항목은 마지막 제출 것으로 기억한다", () => {
+    vi.stubGlobal("sessionStorage", storage);
+    expect(repositoryAskedIds()).toEqual([]);
+    rememberRepositoryAsked(["a", "b"]);
+    expect(repositoryAskedIds()).toEqual(["a", "b"]);
+    rememberRepositoryAsked(["c"]);
+    expect(repositoryAskedIds()).toEqual(["c"]);
+  });
+
+  it("저장소를 못 쓰면 보여 준 적도, 물어본 것도 없는 것으로 본다", () => {
     expect(wasFollowUpShown("/companies/a/b/me")).toBe(false);
     expect(() => markFollowUpShown("/companies/a/b/me")).not.toThrow();
+    expect(repositoryAskedIds()).toEqual([]);
+    expect(() => rememberRepositoryAsked(["a"])).not.toThrow();
   });
 });

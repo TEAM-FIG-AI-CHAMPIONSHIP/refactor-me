@@ -11,11 +11,15 @@ import {
 import { saveExperience, useExperience } from "@/lib/experience-store";
 import {
   applyAnswer,
-  cardUnits,
+  cardsOf,
   pickFollowUpQuestions,
   type FollowUpAnswer,
 } from "@/lib/follow-up";
-import { markFollowUpShown, wasFollowUpShown } from "@/lib/follow-up-shown";
+import {
+  markFollowUpShown,
+  repositoryAskedIds,
+  wasFollowUpShown,
+} from "@/lib/follow-up-shown";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
 import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
@@ -431,10 +435,12 @@ export function MyStages({
       ids: wasFollowUpShown(selfHref)
         ? []
         : pickFollowUpQuestions({
-            units: cardUnits(analysis),
+            cards: cardsOf(analysis),
             chosen: input.itemIds,
             askableItemIds: roleItems.map((item) => item.id),
-            alreadyAskedIds: [],
+            /* 역매칭의 저장소 확인 칸에서 이미 물어본 것. 켜지 않은 항목을
+               결과 화면이 또 묻지 않습니다. */
+            alreadyAskedIds: repositoryAskedIds(),
           }),
       answers: {},
     });

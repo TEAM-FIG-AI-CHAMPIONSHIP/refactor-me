@@ -15,6 +15,7 @@ import { routes } from "@/lib/routes";
 import { StepNav } from "@/components/ui/StepNav";
 import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import { ArrowLeftIcon } from "@/components/ui/icons";
+import { rememberRepositoryAsked } from "@/lib/follow-up-shown";
 
 type Draft = { itemIds: string[] };
 
@@ -133,6 +134,9 @@ export function ExperienceForm({
 
   const submit = () => {
     if (!canSubmit) return;
+    /* `/me` 의 후속 질문이 확인 칸에서 이미 물어본 것을 다시 묻지 않게
+       남깁니다. 아래 `finishMatchFlow()` 가 세션의 후보를 지웁니다. */
+    rememberRepositoryAsked(askable.map((c) => c.experienceId));
     /* 받은 주소가 있으면 세션 흐름을 건드리지 않습니다. 회사 흐름은 GitHub
        단계를 안 거쳐 담아 둔 저장소가 없고, 흐름을 끝내 버리면 다른 갈래가
        진행 중이었을 때 그것까지 지웁니다. */

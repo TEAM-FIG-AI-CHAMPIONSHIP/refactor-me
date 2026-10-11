@@ -12,10 +12,11 @@
  */
 
 const KEY = "refactor.me.follow-up-shown.v1";
+const REPOSITORY_KEY = "refactor.me.repository-asked.v1";
 
-function read(): string[] {
+function read(key = KEY): string[] {
   try {
-    const raw = sessionStorage.getItem(KEY);
+    const raw = sessionStorage.getItem(key);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : [];
   } catch {
@@ -35,4 +36,26 @@ export function markFollowUpShown(resultPath: string): void {
   } catch {
     /* 저장 실패는 넘깁니다. 다음에 한 번 더 물을 뿐입니다. */
   }
+}
+
+/**
+ * 저장소 확인 칸(`CandidateConfirm`)에 올렸던 항목. `/me` 가 다시 묻지 않게
+ * 경험 입력을 제출할 때 적어 둡니다.
+ *
+ * 세션의 후보는 `finishMatchFlow()` 가 제출하면서 지웁니다. 그래서 `/me` 에서
+ * `useMatchCandidates()` 를 읽어도 이미 비어 있습니다. 확인 칸에서 사용자가
+ * 켜지 않은 항목은 "아니라고 답한" 것이라, 결과 화면이 같은 것을 또 물으면 이
+ * 이슈가 피하려던 중복 질문이 됩니다. 제출마다 덮어씁니다 — 마지막으로 본
+ * 확인 칸이 기준입니다.
+ */
+export function rememberRepositoryAsked(ids: string[]): void {
+  try {
+    sessionStorage.setItem(REPOSITORY_KEY, JSON.stringify(ids));
+  } catch {
+    /* 저장 실패는 넘깁니다. `/me` 가 한 번 더 물을 뿐입니다. */
+  }
+}
+
+export function repositoryAskedIds(): string[] {
+  return read(REPOSITORY_KEY);
 }

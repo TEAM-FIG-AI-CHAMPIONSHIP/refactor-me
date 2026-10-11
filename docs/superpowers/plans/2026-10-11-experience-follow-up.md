@@ -1,5 +1,7 @@
 # 경험 입력 후속 질문 Implementation Plan
 
+> **폐기된 계획입니다. 이 문서로 구현하지 마세요.** 처음 계획(경험 입력의 "다음" 뒤 질문 단계)을 기록으로 남겨 둔 것입니다. 실제 구현은 #277 에 맞춰 **`/me` 맨 위에서만** 묻고, 경험 입력 화면은 `main` 과 같습니다. 기준은 스펙 `docs/superpowers/specs/2026-10-10-experience-follow-up-design.md` 입니다.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 경험 입력이 부족해 결과 카드가 `far` 로 쏠릴 때, 답하면 카드를 앞 칸으로 옮기는 질문을 최대 3개 던져 빈 곳을 채운다(#256).
