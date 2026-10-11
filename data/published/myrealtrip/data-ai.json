@@ -17,8 +17,7 @@
       "id": "dom-myrealtrip-01",
       "label": "사내 자동화용 OCR·LLM 데이터 파이프라인",
       "counts": {
-        "blog": 6,
-        "job": 0
+        "blog": 6
       },
       "evidenceIds": [
         "ev-f8e3c8cd4878d182",
@@ -33,8 +32,7 @@
       "id": "dom-myrealtrip-02",
       "label": "LLM 기반 여행 데이터 처리 정확도 개선",
       "counts": {
-        "blog": 6,
-        "job": 1
+        "blog": 6
       },
       "evidenceIds": [
         "ev-28e671593f55f163",
@@ -42,8 +40,7 @@
         "ev-966287395c8c46c7",
         "ev-c5e719033a92aeea",
         "ev-702ab303802d5b39",
-        "ev-c2df188edaff4093",
-        "ev-job-eb14bb1454a98869"
+        "ev-c2df188edaff4093"
       ]
     }
   ],
@@ -342,14 +339,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.myrealtrip.com/ai-stay-discovery-no-reviews/"
-    },
-    {
-      "id": "ev-job-eb14bb1454a98869",
-      "title": "패키지실 신사업 팀장 (맞춤여행)",
-      "publishedAt": "2026-08-26",
-      "source": "job",
-      "url": "https://myrealtrip.career.greetinghr.com/ko/home",
-      "collectedAt": "2026-09-11"
     }
   ]
 }

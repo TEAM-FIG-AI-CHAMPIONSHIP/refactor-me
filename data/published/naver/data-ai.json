@@ -30,8 +30,7 @@
       "id": "dom-naver-02",
       "label": "AI 에이전트 자동화와 GPU·LLM 서빙 인프라",
       "counts": {
-        "blog": 14,
-        "job": 3
+        "blog": 14
       },
       "evidenceIds": [
         "ev-ba2630374af70b64",
@@ -47,18 +46,14 @@
         "ev-5c3bccda349c5fde",
         "ev-1d4fd3b6f78ab213",
         "ev-42e28aa06ee7b27c",
-        "ev-aca18fd9fae6433d",
-        "ev-job-a0191fdacfd47f44",
-        "ev-job-a3a669e879571367",
-        "ev-job-da17794b7eadcf38"
+        "ev-aca18fd9fae6433d"
       ]
     },
     {
       "id": "dom-naver-03",
       "label": "워크플로 스케줄러의 멀티프로세싱 성능 분석",
       "counts": {
-        "blog": 1,
-        "job": 0
+        "blog": 1
       },
       "evidenceIds": [
         "ev-57837176f27ed4e7"
@@ -68,8 +63,7 @@
       "id": "dom-naver-04",
       "label": "데이터 파이프라인과 LLM 활용 사례",
       "counts": {
-        "blog": 3,
-        "job": 0
+        "blog": 3
       },
       "evidenceIds": [
         "ev-35bbd26c591463a2",
@@ -459,30 +453,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/8992409"
-    },
-    {
-      "id": "ev-job-a0191fdacfd47f44",
-      "title": "[NAVER Cloud] 네이버 클라우드 플랫폼(NCP) IaaS/AI Factory 상품 기획 (경력)",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://recruit.navercorp.com/rcrt/list.do",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-a3a669e879571367",
-      "title": "[네이버웹툰] AI 서비스 기획 (체험형 인턴)",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://recruit.navercorp.com/rcrt/list.do",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-da17794b7eadcf38",
-      "title": "[네이버웹툰] Search Intelligence Engineer (경력)",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://recruit.navercorp.com/rcrt/list.do",
-      "collectedAt": "2026-09-11"
     }
   ]
 }

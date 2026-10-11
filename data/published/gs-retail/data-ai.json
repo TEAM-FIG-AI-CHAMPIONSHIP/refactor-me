@@ -17,29 +17,25 @@
       "id": "dom-gs-retail-01",
       "label": "사내 문서 수집·색인과 AgenticRAG 검색 품질 개선",
       "counts": {
-        "blog": 4,
-        "job": 1
+        "blog": 4
       },
       "evidenceIds": [
         "ev-97419c83be6e1db4",
         "ev-088f0fd3dd7d8107",
         "ev-569c8941488ddaf3",
-        "ev-11886ba25cf13f3e",
-        "ev-job-7a794df1d5905492"
+        "ev-11886ba25cf13f3e"
       ]
     },
     {
       "id": "dom-gs-retail-02",
       "label": "자연어 질의 이해와 영상 콘텐츠 임베딩 기반 검색·추천",
       "counts": {
-        "blog": 3,
-        "job": 1
+        "blog": 3
       },
       "evidenceIds": [
         "ev-0c9c9a8791ff4b9c",
         "ev-3cb9f49e8245015e",
-        "ev-b99913fc4b0ae232",
-        "ev-job-7a794df1d5905492"
+        "ev-b99913fc4b0ae232"
       ]
     }
   ],
@@ -298,14 +294,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://gsretail.tistory.com/87"
-    },
-    {
-      "id": "ev-job-7a794df1d5905492",
-      "title": "[GS리테일] AX본부 검색추천파트 데이터사이언티스트 경력사원 채용",
-      "publishedAt": "2026-09-07",
-      "source": "job",
-      "url": "https://gsretail.recruiter.co.kr/career/job",
-      "collectedAt": "2026-09-13"
     }
   ]
 }

@@ -17,8 +17,7 @@
       "id": "dom-line-plus-01",
       "label": "대규모 데이터 레이크와 콘텐츠 모더레이션",
       "counts": {
-        "blog": 5,
-        "job": 0
+        "blog": 5
       },
       "evidenceIds": [
         "ev-23cf6350ff5eb6c3",
@@ -32,19 +31,14 @@
       "id": "dom-line-plus-02",
       "label": "LLM 활용 개발 도구와 온디바이스 AI 모델",
       "counts": {
-        "blog": 5,
-        "job": 4
+        "blog": 5
       },
       "evidenceIds": [
         "ev-468431b8d6341b94",
         "ev-d79b592842b1ef3a",
         "ev-06db977f83407f24",
         "ev-55240cda3659fef2",
-        "ev-ff858639672af3af",
-        "ev-job-66c9b4ac6c48206b",
-        "ev-job-b813a03f2177060e",
-        "ev-job-c501356bf449c20a",
-        "ev-job-fbbb7e7e3ba957a3"
+        "ev-ff858639672af3af"
       ]
     },
     {
@@ -77,8 +71,7 @@
       "id": "dom-line-plus-05",
       "label": "AI 에이전트 보안과 가드레일 모델 고도화",
       "counts": {
-        "blog": 7,
-        "job": 5
+        "blog": 7
       },
       "evidenceIds": [
         "ev-9cf6399309a56819",
@@ -87,12 +80,7 @@
         "ev-a1dc6e658ae1888b",
         "ev-46d2696d24341575",
         "ev-cfc971c40af32324",
-        "ev-91f7d0703240603d",
-        "ev-job-66c9b4ac6c48206b",
-        "ev-job-7bfe57f0639f148e",
-        "ev-job-b813a03f2177060e",
-        "ev-job-c501356bf449c20a",
-        "ev-job-fbbb7e7e3ba957a3"
+        "ev-91f7d0703240603d"
       ]
     }
   ],
@@ -570,46 +558,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/safety-and-cost-saving-why-separate-guardrails-are-necessary"
-    },
-    {
-      "id": "ev-job-66c9b4ac6c48206b",
-      "title": "AI SaaS Sales & Business Development Manager",
-      "publishedAt": "2026-09-02",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-7bfe57f0639f148e",
-      "title": "LINE Pay 정보보안 담당자",
-      "publishedAt": "2026-04-08",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-b813a03f2177060e",
-      "title": "AI Ad platform PM",
-      "publishedAt": "2026-09-07",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-c501356bf449c20a",
-      "title": "AI/Data Platform Engineer",
-      "publishedAt": "2026-07-31",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-fbbb7e7e3ba957a3",
-      "title": "LINE Taiwan_Senior Product Manager (AI Products)",
-      "publishedAt": "2026-06-29",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
     }
   ]
 }

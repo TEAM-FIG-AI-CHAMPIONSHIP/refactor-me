@@ -17,8 +17,7 @@
       "id": "dom-sk-planet-01",
       "label": "주행 음향·영상 Late Fusion 기반 노면 결빙 감지",
       "counts": {
-        "blog": 1,
-        "job": 0
+        "blog": 1
       },
       "evidenceIds": [
         "ev-3b388e61f6c2df18"
@@ -28,8 +27,7 @@
       "id": "dom-sk-planet-02",
       "label": "Text2SQL 에이전트와 RAG·벡터 검색 기반 데이터 조회",
       "counts": {
-        "blog": 3,
-        "job": 0
+        "blog": 3
       },
       "evidenceIds": [
         "ev-b11ea943a5059f09",
@@ -41,8 +39,7 @@
       "id": "dom-sk-planet-03",
       "label": "외부 LLM 활용 서비스와 음성 변환 파이프라인",
       "counts": {
-        "blog": 2,
-        "job": 0
+        "blog": 2
       },
       "evidenceIds": [
         "ev-bf70edc62cc5bb94",

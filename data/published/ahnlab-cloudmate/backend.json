@@ -28,8 +28,7 @@
       "id": "dom-ahnlab-cloudmate-02",
       "label": "로드밸런서 헬스체크 로그 기반 장애 원인 진단",
       "counts": {
-        "blog": 1,
-        "job": 0
+        "blog": 1
       },
       "evidenceIds": [
         "ev-22bfb2e20158c5dc"
@@ -39,8 +38,7 @@
       "id": "dom-ahnlab-cloudmate-03",
       "label": "커넥션 풀·인덱스 튜닝과 HTTP/3, 블루/그린 배포",
       "counts": {
-        "blog": 3,
-        "job": 0
+        "blog": 3
       },
       "evidenceIds": [
         "ev-a46b3b69c984549e",

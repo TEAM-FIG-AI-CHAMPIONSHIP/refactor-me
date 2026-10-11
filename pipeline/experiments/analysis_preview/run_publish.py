@@ -30,15 +30,10 @@ sys.path.insert(0, str(REPO_ROOT / "pipeline" / "src"))
 
 from career_compass_pipeline.analysis_converter import convert_to_analysis  # noqa: E402
 from career_compass_pipeline.c_an_input import load_area_companies_by_name  # noqa: E402
-from career_compass_pipeline.posting_counts import (  # noqa: E402
-    load_posting_counts,
-    load_posting_tokens,
-)
 from career_compass_pipeline.publish import publish_result  # noqa: E402
 
 FIXTURES_INDEX_PATH = REPO_ROOT / "data" / "fixtures" / "index.json"
 GROUP_AREA_DIR = REPO_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
-POSTING_MATCH_DIR = REPO_ROOT / "data" / "research" / "area_postings_match" / "json"
 EXPERIENCE_PATH = REPO_ROOT / "data" / "experience.json"
 DEFAULT_OUTPUTS_DIR = REPO_ROOT / "data" / "work" / "c_an_outputs"
 PUBLISHED_ROOT = REPO_ROOT / "data" / "published"
@@ -96,8 +91,6 @@ def main() -> int:
         name = company["name"]
         area_entry = areas_by_name.get(name)
         areas = area_entry[0].get("areas", []) if area_entry else []
-        posting_counts = load_posting_counts(POSTING_MATCH_DIR, name)
-        posting_tokens = load_posting_tokens(POSTING_MATCH_DIR, name)
 
         for job in company.get("jobs", []):
             job_slug = job["slug"]
@@ -117,8 +110,7 @@ def main() -> int:
                 generated_at=generated_at,
                 window_from=window_from,
                 window_to=window_to,
-                posting_counts=posting_counts,
-                posting_tokens=posting_tokens,
+                # 공고 매칭 수(counts.job)는 넘기지 않는다 — 공고는 분석 출처가 아니다(#281)
             )
 
             outcome = publish_result(

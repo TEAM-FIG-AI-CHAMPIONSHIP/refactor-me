@@ -17,8 +17,7 @@
       "id": "dom-myrealtrip-01",
       "label": "사내 업무 자동화 API·워크플로우 연동",
       "counts": {
-        "blog": 4,
-        "job": 0
+        "blog": 4
       },
       "evidenceIds": [
         "ev-f07f5203bdc48040",
@@ -31,8 +30,7 @@
       "id": "dom-myrealtrip-02",
       "label": "여행 데이터 실시간 연동 서버·인프라 구축",
       "counts": {
-        "blog": 12,
-        "job": 1
+        "blog": 12
       },
       "evidenceIds": [
         "ev-edeadf211c465b87",
@@ -46,8 +44,7 @@
         "ev-7c2e131a247f2518",
         "ev-966287395c8c46c7",
         "ev-c5e719033a92aeea",
-        "ev-58a58e75acd3352c",
-        "ev-job-eb14bb1454a98869"
+        "ev-58a58e75acd3352c"
       ]
     }
   ],
@@ -390,14 +387,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.myrealtrip.com/sherpa-server-codegen/"
-    },
-    {
-      "id": "ev-job-eb14bb1454a98869",
-      "title": "패키지실 신사업 팀장 (맞춤여행)",
-      "publishedAt": "2026-08-26",
-      "source": "job",
-      "url": "https://myrealtrip.career.greetinghr.com/ko/home",
-      "collectedAt": "2026-09-11"
     }
   ]
 }
