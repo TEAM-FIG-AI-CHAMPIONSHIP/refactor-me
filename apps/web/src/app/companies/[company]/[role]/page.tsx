@@ -24,7 +24,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { Empty } from "@/components/ui/state/Empty";
-import { InfoHint } from "@/components/ui/InfoHint";
 import { ExperiencePanel } from "./ExperiencePanel";
 import { ResultStepNav } from "./ResultStepNav";
 import { ArrowLeftIcon } from "@/components/ui/icons";
@@ -231,21 +230,14 @@ export default async function CompanyResultPage({ params }: Props) {
                 전에는 칩 위에 "{직무}로 접근할 수 있는 주제" 라는 제목과
                 "아래 제안은 모두 여기서 나왔어요" 라는 설명이 따로 있었는데,
                 제목 블록과 칩 사이에 가로줄(GroupTitle 의 border-b)까지 있어
-                둘이 멀어 보였습니다. 설명은 늘 보여야 할 만큼 중요하지
-                않지만 지워서는 안 되는 말이라, 칩 옆 `InfoHint` 로 옮기고
-                누르거나 올려야 보이게 합니다.
+                둘이 멀어 보였습니다.
 
-                아이콘을 바깥 flex 로 얹지 않고 `DomainChips` 의 `after` 로
-                같은 목록 안에 넣습니다 — 영역이 많아 칩이 줄바꿈되면 바깥
-                flex 는 줄바꿈된 덩어리 전체를 기준으로 가운데 정렬해
-                아이콘이 엉뚱한 높이에 떴습니다. */}
+                설명을 인포 아이콘 호버로 옮겨 봤지만, 회의에서 설명 자체를
+                없애기로 했습니다 — 칩 이름이 스스로 뭘 말하는지 읽히면
+                되고, 그걸 뒷받침하는 문장을 또 하나 얹을 필요가 없다는
+                판단입니다. */}
             {analysis.domains.length > 0 && (
-              <DomainChips
-                domains={analysis.domains}
-                after={
-                  <InfoHint description="이 회사 블로그 글에서 이 직무로 다룰 수 있는 주제예요. 아래 제안은 모두 여기서 나왔어요." />
-                }
-              />
+              <DomainChips domains={analysis.domains} />
             )}
           </div>
 
