@@ -13,7 +13,10 @@ export type CompanyIndex = {
   sourcePullRequests?: number[];
   /** 직무를 노출하기 위한 회사별 최소 evidence 글 수. */
   threshold?: number;
-  /** 회사×직무 조합 총수. 화면에서는 companies 로 다시 계산해 검증합니다. */
+  /**
+   * 회사×직무 조합 총수. `data-consistency.test.ts` 가 companies 로 다시 세어
+   * 검증합니다. 화면에는 내보이지 않습니다 (#291).
+   */
   pairCount?: number;
   companies: Company[];
 };
