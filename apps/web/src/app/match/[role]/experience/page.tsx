@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getExperienceCatalog, listRoles } from "@/lib/data";
+import { getAnalysesForJob, getExperienceCatalog, listRoles } from "@/lib/data";
+import { suggestionItemIdsOf } from "@/lib/follow-up";
 import { ExperienceForm } from "@/components/experience/ExperienceForm";
 import { StepHeader } from "@/components/ui/StepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
@@ -33,7 +34,11 @@ export default async function MatchExperiencePage({ params }: Props) {
             </p>
           </div>
 
-          <ExperienceForm catalog={catalog} role={role} />
+          <ExperienceForm
+            catalog={catalog}
+            role={role}
+            suggestionItemIds={suggestionItemIdsOf(getAnalysesForJob(role))}
+          />
         </PageWidth>
       </main>
     </>

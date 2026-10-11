@@ -15,6 +15,11 @@ import { routes } from "@/lib/routes";
 import { StepNav } from "@/components/ui/StepNav";
 import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import { ArrowLeftIcon } from "@/components/ui/icons";
+import {
+  FollowUpQuestions,
+  type FollowUpAnswer,
+} from "@/components/experience/FollowUpQuestions";
+import { pickFollowUpQuestions } from "@/lib/follow-up";
 
 type Draft = { itemIds: string[] };
 
@@ -55,6 +60,7 @@ export function ExperienceForm({
   backLabel,
   doneHref,
   doneLabel,
+  suggestionItemIds,
 }: {
   catalog: ExperienceCatalog;
   /** 직무별 항목을 걸러내고 입력 흐름을 이어가는 데 씁니다. */
@@ -75,12 +81,25 @@ export function ExperienceForm({
    * 쓰면 눌러서 가는 곳과 다른 말을 하게 됩니다.
    */
   doneLabel?: string;
+  /**
+   * 결과 화면이 나눌 카드마다 전제하는 경험 항목(`suggestionItemIdsOf()`).
+   * 경험이 모자란지, 무엇을 더 물을지 정하는 데만 씁니다(#256).
+   */
+  suggestionItemIds: string[][];
 }) {
   const router = useRouter();
   const stored = useExperience(catalog.version);
   const flow = useMatchFlow(role);
   const candidates = useMatchCandidates(role, catalog.version);
   const [draft, setDraft] = useState<Draft | null>(null);
+  /* 질문은 한 번만 정합니다. 답할 때마다 다시 고르면 보고 있던 질문이
+     바뀝니다. "이전" 으로 돌아가도 지우지 않아서, 다시 "다음" 을 누르면
+     또 묻지 않고 바로 넘어갑니다. */
+  const [followUp, setFollowUp] = useState<{
+    ids: string[];
+    answers: Record<string, FollowUpAnswer>;
+  } | null>(null);
+  const [asking, setAsking] = useState(false);
 
   const groups = catalog.groups.filter(
     (g) => !g.appliesTo || g.appliesTo.includes(role),
@@ -133,6 +152,38 @@ export function ExperienceForm({
 
   const submit = () => {
     if (!canSubmit) return;
+    if (followUp === null) {
+      const ids = pickFollowUpQuestions({
+        suggestionItemIds,
+        chosen: itemIds,
+        askableItemIds: [...allowedItemIds],
+        alreadyAskedIds: askable.map((c) => c.experienceId),
+      });
+      if (ids.length > 0) {
+        setFollowUp({ ids, answers: {} });
+        setAsking(true);
+        window.scrollTo({ top: 0 });
+        return;
+      }
+    }
+    leave();
+  };
+
+  /* "해 봤어요" 는 고른 것에 넣고 바로 저장합니다. "아니요" 는 저장하지
+     않지만, 앞서 "해 봤어요" 로 넣은 것을 되돌리는 것이면 뺍니다. */
+  const answer = (id: string, value: FollowUpAnswer) => {
+    if (!followUp) return;
+    setFollowUp({ ...followUp, answers: { ...followUp.answers, [id]: value } });
+    const has = itemIds.includes(id);
+    if (value === "yes" && !has) {
+      persist({ ...current, itemIds: [...itemIds, id] });
+    }
+    if (value === "no" && has) {
+      persist({ ...current, itemIds: itemIds.filter((x) => x !== id) });
+    }
+  };
+
+  const leave = () => {
     /* 받은 주소가 있으면 세션 흐름을 건드리지 않습니다. 회사 흐름은 GitHub
        단계를 안 거쳐 담아 둔 저장소가 없고, 흐름을 끝내 버리면 다른 갈래가
        진행 중이었을 때 그것까지 지웁니다. */
@@ -149,6 +200,39 @@ export function ExperienceForm({
   const goBack = () => {
     router.push(backHref ?? routes.matchRepository(role));
   };
+
+  if (asking && followUp) {
+    const itemById = new Map(
+      groups.flatMap((g) => g.items).map((item) => [item.id, item]),
+    );
+    return (
+      <div className="flex flex-col gap-11">
+        <FollowUpQuestions
+          items={followUp.ids.flatMap((id) => itemById.get(id) ?? [])}
+          answers={followUp.answers}
+          onAnswer={answer}
+        />
+        <StepNav
+          back={
+            <Button variant="secondary" onClick={() => setAsking(false)}>
+              <ArrowLeftIcon size={14} strokeWidth={1.7} />
+              경험 고르기
+            </Button>
+          }
+          next={
+            <>
+              <Button variant="ghost" onClick={leave}>
+                건너뛰기
+              </Button>
+              <Button variant="primary" onClick={leave}>
+                {doneLabel ?? "맞는 회사 찾기"}
+              </Button>
+            </>
+          }
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-11">
