@@ -18,6 +18,7 @@ import { DomainChips } from "@/components/result/DomainChips";
 import { CareersLink } from "@/components/result/CareersLink";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
+import { SUGGESTION_GROUPS } from "@/lib/suggestion-groups";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
@@ -292,8 +293,8 @@ export default async function CompanyResultPage({ params }: Props) {
 
           {analysis.suggestions.new.length > 0 && (
             <section className="flex flex-col gap-4">
-              <GroupTitle caption="이 회사가 겪은 문제를 내 프로젝트로 만들어요">
-                직접 풀어 볼 문제
+              <GroupTitle caption={SUGGESTION_GROUPS.new.caption}>
+                {SUGGESTION_GROUPS.new.title}
               </GroupTitle>
               <NewSuggestions
                 scope={picksScope}
@@ -308,8 +309,8 @@ export default async function CompanyResultPage({ params }: Props) {
 
           {analysis.suggestions.deepen.length > 0 && (
             <section className="flex flex-col gap-4">
-              <GroupTitle caption="이 회사가 실제로 쓴 방법을 재현하고 넓혀 봐요">
-                따라 해 볼 사례
+              <GroupTitle caption={SUGGESTION_GROUPS.deepen.caption}>
+                {SUGGESTION_GROUPS.deepen.title}
               </GroupTitle>
               <DeepenSuggestions
                 scope={picksScope}
@@ -322,12 +323,18 @@ export default async function CompanyResultPage({ params }: Props) {
             </section>
           )}
 
-          {/* 고른 제안은 여기서 밖으로 나갑니다. 세션을 끝내는 행동이라 맨
-              아래에 혼자 둡니다 — 결과를 다시 계산하는 경험 입력과 같은 자리에
+          {/* 결과물은 여기서 밖으로 나갑니다 — 고른 것이 있으면 고른 것만,
+              없으면 이 페이지 전체(#300). 세션을 끝내는 행동이라 맨 아래에
+              혼자 둡니다 — 결과를 다시 계산하는 경험 입력과 같은 자리에
               놓으면 둘 다 흐려집니다. */}
           <PickedExport
             scope={picksScope}
             heading={`${analysis.company.name} · ${analysis.job.name} — 다음에 만들 것`}
+            company={company}
+            role={role}
+            suggestions={analysis.suggestions}
+            evidence={evidence}
+            catalogVersion={catalog.version}
           />
 
           {/* 카드를 다 읽고 내려온 자리입니다. 전에는 `회사 선택` 하나뿐이라

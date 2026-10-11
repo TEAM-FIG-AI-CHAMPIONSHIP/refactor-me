@@ -23,10 +23,10 @@ import type { Scope } from "./picks-scope";
  * `sg-suggestion*` 로 몰렸습니다(#185).
  *
  * **그 원인은 `#192` 가 없앴습니다.** id 는 이제 내용 해시라 조합을 넘어서도
- * 유일합니다. 그래도 이 키는 그대로 둡니다 — `toMarkdown()` 은 받은 바구니를
- * 통째로 내보내므로, 올리브영 화면에서 복사했을 때 넥스트리에서 담은 것이
- * 따라 나오지 않게 하려면 **지금 보고 있는 조합의 것만 골라 넘기는 일**을
- * 어차피 여기서 해야 합니다. id 중복은 두 증상 중 하나였을 뿐입니다.
+ * 유일합니다. 그래도 이 키는 그대로 둡니다 — `비우기` 는 지금 보고 있는
+ * 조합만 비워야 하고, 내보내기(`selectExport`)가 "고른 것이 있는지" 를 볼 때도
+ * 다른 조합에서 담은 것이 끼면 안 됩니다. 바구니가 id 규칙에 기대지 않아야
+ * id 규칙이 또 바뀌어도 이 둘이 그대로 맞습니다.
  *
  * 화면을 옮길 때 비우는 방법은 쓰지 않습니다. 담아 둔 것을 말없이 잃습니다.
  * ─────────────────────────────────────────────────────────────────────────
@@ -127,28 +127,9 @@ export function countPicked(all: Picks): number {
  *
  * 이것이 맞추는 것은 **카드의 분수뿐**입니다. 탭을 연 채로 `steps` 가
  * 바뀌어 예전 줄이 바구니에 남으면(바구니는 새로고침하면 비므로 그때뿐입니다)
- * 아래 합계(`countPicked`)와 내보내기(`toMarkdown`)는 그 줄까지 셉니다 — 그
- * 경우 카드 수를 더한 값과 합계가 다릅니다. 드문 경우라 거기까지 맞추지는
- * 않았습니다.
+ * 아래 합계(`countPicked`)는 그 줄까지 셉니다. 내보내기(`selectExport`)는
+ * 이 함수처럼 카드의 지금 `steps` 에서 세므로 그 줄을 싣지 않습니다.
  */
 export function countPickedIn(all: Picks, id: string, steps: string[]): number {
   return steps.filter((step) => isPicked(all, id, step)).length;
-}
-
-/**
- * 고른 항목을 마크다운 체크리스트로 만듭니다.
- *
- * 제안 순서가 아니라 고른 순서를 따릅니다 — 사용자가 담은 순서가 곧 그 사람이
- * 생각한 순서입니다.
- *
- * 정확히는 **그 제안을 마지막으로 만진 순서**입니다. 이미 담은 제안에 줄을
- * 하나 더 담으면 `togglePick` 이 그 제안을 뺐다가 다시 붙여서 맨 뒤로 갑니다.
- * 고칠 값어치가 있는지는 아직 모르겠고, 적어도 주석이 사실과 달라서는
- * 안 됩니다.
- */
-export function toMarkdown(all: Picks, heading: string): string {
-  const blocks = Object.values(all).map(({ title, steps }) =>
-    [`### ${title}`, ...steps.map((step) => `- [ ] ${step}`)].join("\n"),
-  );
-  return [`## ${heading}`, ...blocks].join("\n\n").trim();
 }
