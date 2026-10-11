@@ -47,20 +47,6 @@ describe("splitFolded", () => {
     expect(ids(folded)).toEqual(["c", "f"]);
   });
 
-  it("체크한 카드는 접힌 쪽에 있어도 보인다", () => {
-    const items = [
-      card("a", "d1"),
-      card("b", "d2"),
-      card("c", "d3"),
-      card("d", "d4"),
-      card("e", "d1"),
-      card("f", "d2"),
-    ];
-    const { shown, folded } = splitFolded(items, { keep: new Set(["f"]) });
-    expect(ids(shown)).toEqual(["a", "b", "c", "d", "f"]);
-    expect(ids(folded)).toEqual(["e"]);
-  });
-
   it("first 를 주면 그 카드 안에서 먼저 번갈아 고르고, 남는 자리를 나머지로 채운다", () => {
     // 경험과 맞는 g1 g2 g3 은 모두 d1, 안 맞는 u1 u2 는 d2 · d3
     const items = [
@@ -140,5 +126,25 @@ describe("foldView", () => {
     const all = foldView(items, { open: false, keep: new Set(["e", "f"]) });
     expect(all.hiddenCount).toBe(0);
     expect(all.showToggle).toBe(false);
+  });
+
+  it("접은 화면은 펼친 화면의 앞부분이라, 토글해도 위 카드가 칸을 옮기지 않는다", () => {
+    // b 는 a 와 같은 영역이라 처음 4장(a x y z)에 들지 않는다. b 를 체크한 채 접음
+    const items = [
+      card("a", "d1"),
+      card("b", "d1"),
+      card("c", "d1"),
+      card("x", "d2"),
+      card("y", "d3"),
+      card("z", "d4"),
+    ];
+    const keep = new Set(["b"]);
+    const closed = foldView(items, { open: false, keep });
+    const open = foldView(items, { open: true, keep });
+    expect(ids(closed.visible)).toEqual(["a", "x", "y", "z", "b"]);
+    expect(ids(open.visible)).toEqual(["a", "x", "y", "z", "b", "c"]);
+    expect(ids(open.visible).slice(0, closed.visible.length)).toEqual(
+      ids(closed.visible),
+    );
   });
 });

@@ -51,12 +51,9 @@ function pickAlternating<T extends Card>(
 export function splitFolded<T extends Card>(
   items: T[],
   {
-    keep = new Set(),
     first,
     limit = VISIBLE_BY_DEFAULT,
   }: {
-    /** 접혀 있어도 보여야 하는 카드 — 체크한 카드가 접힌 쪽으로 사라지면 안 됩니다. */
-    keep?: ReadonlySet<string>;
     /** 먼저 고를 카드(두 층 고르기). 없으면 한 층입니다. */
     first?: ReadonlySet<string>;
     limit?: number;
@@ -75,9 +72,6 @@ export function splitFolded<T extends Card>(
     chosen,
     limit,
   );
-  for (const item of items) {
-    if (keep.has(item.id)) chosen.add(item.id);
-  }
   return {
     shown: items.filter((item) => chosen.has(item.id)),
     folded: items.filter((item) => !chosen.has(item.id)),
@@ -89,7 +83,11 @@ export function splitFolded<T extends Card>(
  *
  * **펼친 순서는 체크와 상관없이** 정합니다. 체크한 카드를 남기는 `keep` 을
  * 펼친 순서에까지 반영하면, 펼쳐 둔 채 아래쪽 카드를 체크하는 순간 그 카드가
- * 앞으로 건너뛰어 2열에서 칸을 옮깁니다. `keep` 은 접었을 때만 씁니다.
+ * 앞으로 건너뛰어 2열에서 칸을 옮깁니다.
+ *
+ * 접은 화면은 **펼친 화면의 앞부분**입니다 — 고른 4장 뒤에, 접힌 쪽에서 남길
+ * 카드만 원래 순서로 붙입니다. 그래서 "더 보기" · "접기" 를 눌러도 아래에만
+ * 붙고 빠지며, 위 카드는 칸을 옮기지 않습니다.
  */
 export function foldView<T extends Card>(
   items: T[],
@@ -99,18 +97,19 @@ export function foldView<T extends Card>(
     first,
   }: { open: boolean; keep: ReadonlySet<string>; first?: ReadonlySet<string> },
 ): { visible: T[]; hiddenCount: number; showToggle: boolean } {
-  const base = splitFolded(items, { first });
+  const { shown, folded } = splitFolded(items, { first });
   if (open) {
     return {
-      visible: [...base.shown, ...base.folded],
+      visible: [...shown, ...folded],
       hiddenCount: 0,
-      showToggle: base.folded.length > 0,
+      showToggle: folded.length > 0,
     };
   }
-  const closed = splitFolded(items, { keep, first });
+  const kept = folded.filter((item) => keep.has(item.id));
+  const hiddenCount = folded.length - kept.length;
   return {
-    visible: closed.shown,
-    hiddenCount: closed.folded.length,
-    showToggle: closed.folded.length > 0,
+    visible: [...shown, ...kept],
+    hiddenCount,
+    showToggle: hiddenCount > 0,
   };
 }
