@@ -96,11 +96,15 @@ function StepList({
         <p id={labelId} className="text-caption text-ink-soft">
           이번에 해볼 것을 골라 담으세요
         </p>
+        {/* `aria-atomic` 이 없으면 바뀐 숫자 노드 하나("2")만 읽혀서 무엇의
+            수인지 들리지 않습니다. 0일 때도 `ink-soft` 입니다 — `ink-muted` 는
+            라이트에서 3.99:1 이라 13px 글자 기준(4.5:1)에 못 미칩니다. */}
         <p
           aria-live="polite"
+          aria-atomic="true"
           className={cn(
             "flex items-baseline gap-1 text-caption",
-            count > 0 ? "text-ink" : "text-ink-muted",
+            count > 0 ? "text-ink" : "text-ink-soft",
           )}
         >
           <span className="font-mono text-meta tabular-nums">
