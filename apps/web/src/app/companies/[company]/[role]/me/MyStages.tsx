@@ -193,16 +193,20 @@ function SuggestionRow({
   picked,
   onToggle,
   issue,
+  continuingExperience,
 }: {
   item: Item;
   evidence: Record<string, Evidence>;
   picked: boolean;
   onToggle: () => void;
   issue: React.ReactNode;
+  /** FIT 카드에만. 이 과제와 이어지는, 이미 해 본 경험 이름. */
+  continuingExperience?: string;
 }) {
   const links = item.evidenceIds
     .map((id) => evidence[id])
     .filter((e): e is Evidence => !!e);
+  const blogCount = links.filter((e) => e.source === "blog").length;
 
   return (
     <article
@@ -218,6 +222,11 @@ function SuggestionRow({
           <p className="text-caption text-ink-muted">{item.from}</p>
         )}
         <h3 className="text-h3 font-semibold text-pretty">{item.title}</h3>
+        {continuingExperience && (
+          <p className="text-body-sm break-keep text-ink-soft">
+            이어지는 내 경험: {continuingExperience}
+          </p>
+        )}
       </div>
 
       {/* 둘 다 왼쪽에서 시작합니다. 카드 안의 다른 줄이 모두 왼쪽 정렬이라
@@ -238,7 +247,7 @@ function SuggestionRow({
       <details className="group/steps border-t border-line pt-3">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted transition-colors hover:text-ink">
           해볼 것 {item.steps.length}가지
-          {links.length > 0 && ` · 근거 ${links.length}건`}
+          {blogCount > 0 && ` · 이 회사 블로그 글 ${blogCount}편`}
           <ChevronDownIcon
             size={13}
             className="transition-transform group-open/steps:rotate-180"
@@ -453,7 +462,15 @@ export function MyStages({
     />
   );
 
-  const renderRows = (list: Item[]) =>
+  const continuingExperience = (item: Item) => {
+    const chosen = new Set(input.itemIds);
+    const names = item.itemIds
+      .filter((id) => chosen.has(id))
+      .map((id) => label(id));
+    return names.length > 0 ? names.join(" · ") : undefined;
+  };
+
+  const renderRows = (list: Item[], showContinuing = false) =>
     list.map((item) => (
       <SuggestionRow
         key={item.id}
@@ -462,6 +479,9 @@ export function MyStages({
         picked={picks.has(item.id)}
         onToggle={() => picks.toggle(item.id)}
         issue={issueFor(item)}
+        continuingExperience={
+          showContinuing ? continuingExperience(item) : undefined
+        }
       />
     ));
 
@@ -498,7 +518,7 @@ export function MyStages({
       <section className="flex flex-col gap-3.5">
         <SectionHead stage="fit" count={fit.length} noun="과제" unit="개" />
         {fit.length > 0 ? (
-          <div className="flex flex-col gap-3">{renderRows(fit)}</div>
+          <div className="flex flex-col gap-3">{renderRows(fit, true)}</div>
         ) : (
           /* 비었을 때 큰 박스를 세우지 않습니다. 경험 5개 기준 77.9% 가 이
              상태라, 화면에서 가장 위·가장 강조된 자리가 늘 빈 상자가 됩니다.

@@ -25,7 +25,7 @@ import { routes } from "@/lib/routes";
  * 화면이 "글이 많다" 로만 읽혀서, 무엇을 먼저 볼지가 사라집니다.
  *
  *   회사 이름   text-h3 · ink        카드에서 가장 진한 것
- *   요약        text-body-sm · ink-soft   `LLM 서비스 통합 하나 · 과제 1개`
+ *   요약        text-body-sm · ink-soft   `지금 만들 과제 1개`
  *   단계 설명   text-caption · ink-muted   배지가 주인공이라 한 단계 낮춥니다
  *
  * 전에는 STEP 카드에만 "한 걸음 — 화면·상태·로직 분리" 가 바탕을 판 띠로 한
@@ -41,14 +41,18 @@ import { routes } from "@/lib/routes";
  */
 
 /**
- * 배지가 이미 "잘 맞아요 / 한 걸음 필요해요 / 지금은 거리가 있어요" 를
- * 말합니다. 그래서 여기서는 같은 말을 되풀이하지 않고, 배지가 못 하는 말만
- * 짧게 덧붙입니다.
+ * 배지는 `/me` 와 같은 순서 이름입니다. 여기 설명은 그 칸의 과제만 말합니다.
  */
+const STAGE_BADGE: Record<Stage, string> = {
+  fit: "지금 만들기",
+  step: "다음에 만들기",
+  far: "나중에 만들기",
+};
+
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "지금 경험만으로 시작할 수 있는 과제가 있어요",
-  step: "하나만 배우면 시작할 수 있는 과제가 있어요",
-  far: "지금 경험과 맞는 과제가 아직 없을 뿐, 못 간다는 뜻은 아니에요",
+  fit: "해 본 경험이 그대로 이어지는 과제가 있어요",
+  step: "처음 다뤄 볼 경험이 하나뿐인 과제가 있어요",
+  far: "처음 다뤄 볼 경험이 여럿인 과제가 있어요",
 };
 
 /**
@@ -124,7 +128,7 @@ export function ReverseCompanyCard({ match }: { match: ReverseMatch }) {
     <li className="flex">
       {company.status === "published" ? (
         <CardLink
-          href={routes.companyResult(company.slug, jobSlug)}
+          href={routes.companyResultForMe(company.slug, jobSlug)}
           className={shape}
         >
           {inside}
@@ -145,7 +149,7 @@ export function ReverseStages({ matches }: { matches: ReverseMatch[] | null }) {
         return (
           <section key={stage} className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <StageBadge stage={stage} />
+              <StageBadge stage={stage} label={STAGE_BADGE[stage]} />
               <span className="text-caption text-ink-muted">
                 {STAGE_NOTE[stage]}
               </span>

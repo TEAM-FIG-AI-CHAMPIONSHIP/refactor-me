@@ -63,9 +63,9 @@ export type ReverseMatch = {
   /**
    * 왜 이 칸인지 한 줄.
    *
-   * **문장이 아니라 요약입니다** — `과제 2개`, `LLM 서비스 통합 하나 · 과제
-   * 1개`. 회사 선택 화면의 목록 카드가 같은 자리에 `3개 직무` 를 적는 것과
-   * 같은 형식입니다.
+   * **문장이 아니라 요약입니다** — `지금 만들 과제 2개`, `부하 테스트를 새로
+   * 다뤄 볼 과제 1개`. 회사 선택 화면의 목록 카드가 같은 자리에 `3개 직무` 를
+   * 적는 것과 같은 형식입니다.
    *
    * 처음에는 문장이었습니다("LLM 서비스 통합 하나만 배우면 과제 1개를 시작할
    * 수 있어요"). 그런데 칸 하나에 카드가 스물셋까지 깔리고, 그 문장의 뼈대는
@@ -430,6 +430,15 @@ function topMissing(
  * 않습니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
+/** 목적격 조사. 한글이 아니거나 받침이 없으면 `를`. */
+function objectParticle(word: string): "을" | "를" {
+  const last = word.at(-1);
+  if (!last) return "를";
+  const code = last.charCodeAt(0);
+  if (code < 0xac00 || code > 0xd7a3) return "를";
+  return (code - 0xac00) % 28 === 0 ? "를" : "을";
+}
+
 function foldCompany(
   candidate: ReverseCandidate,
   input: ExperienceInput,
@@ -446,7 +455,7 @@ function foldCompany(
       company,
       jobSlug,
       stage: "fit",
-      body: `과제 ${fitCount}개`,
+      body: `지금 만들 과제 ${fitCount}개`,
     };
   }
 
@@ -461,8 +470,8 @@ function foldCompany(
          모자란 것이 반드시 하나라 `top` 은 늘 있지만, 카탈로그가 어긋나
          비는 경우를 위해 이름 없는 형태를 남겨 둡니다. */
       body: top
-        ? `${top.label} 하나 · 과제 ${top.count}개`
-        : `경험 하나 · 과제 ${stepStages.length}개`,
+        ? `${top.label}${objectParticle(top.label)} 새로 다뤄 볼 과제 ${top.count}개`
+        : `새로 다뤄 볼 과제 ${stepStages.length}개`,
     };
   }
 

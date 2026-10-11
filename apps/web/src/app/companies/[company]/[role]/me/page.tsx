@@ -16,7 +16,7 @@ import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
-import { ArrowLeftIcon } from "@/components/ui/icons";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 import { MyStages } from "./MyStages";
 
 type Props = { params: Promise<{ company: string; role: string }> };
@@ -144,10 +144,19 @@ export default async function CompanyResultForMePage({ params }: Props) {
             back={
               <ButtonLink
                 variant="secondary"
-                href={routes.companyResult(company, role)}
+                href={routes.matchResult(role)}
               >
                 <ArrowLeftIcon size={14} strokeWidth={1.7} />
+                다른 회사 보기
+              </ButtonLink>
+            }
+            next={
+              <ButtonLink
+                variant="secondary"
+                href={routes.companyResult(company, role)}
+              >
                 전체 제안 보기
+                <ArrowRightIcon size={16} />
               </ButtonLink>
             }
           />
