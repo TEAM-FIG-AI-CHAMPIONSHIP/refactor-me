@@ -1,7 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import type { Analysis, Evidence } from "@/types/data";
-import { ChevronDownIcon, ExternalIcon } from "@/components/ui/icons";
+import {
+  ArrowRightIcon,
+  ChevronDownIcon,
+  ExternalIcon,
+} from "@/components/ui/icons";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
@@ -11,6 +16,7 @@ import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
 import { IssueButton } from "@/components/result/IssueButton";
 import { StepList } from "@/components/result/StepList";
+import { routes } from "@/lib/routes";
 
 /**
  * 카드 맨 윗줄.
@@ -116,6 +122,26 @@ function EvidenceLinks({
 export type Source = { companyName: string; jobName: string; url?: string };
 
 /**
+ * 카드 한 장을 상세 페이지로 펼치는 링크(#254). 카드에는 제안 설명(`body`)과
+ * 전제 경험이 들어갈 자리가 없어서, 고른 것을 가지고 "그래서 무엇부터" 를
+ * 보려면 한 장을 따로 열어야 합니다.
+ *
+ * 옮겨 가는 것이라 강조색입니다(기본 링크 색). 체크와 무관하게 늘 보입니다 —
+ * 담기 바구니를 읽지도 쓰지도 않습니다.
+ */
+export function DetailLink({ href }: { href: string }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-1.5 text-body-sm font-medium"
+    >
+      자세히 보기
+      <ArrowRightIcon size={14} />
+    </Link>
+  );
+}
+
+/**
  * 카드 바닥. 이슈 줄과 근거 줄이 여기 함께 앉습니다.
  *
  * 카드가 격자에 들어가면 같은 줄끼리 높이를 맞춥니다. 그런데 `steps` 개수가
@@ -212,6 +238,8 @@ function SuggestionCard({
    많습니다. 경험을 기준으로 나눠 보는 것은 `/me` 가 맡습니다. */
 export function NewSuggestions({
   scope,
+  company,
+  role,
   suggestions,
   evidence,
   domainLabels,
@@ -219,6 +247,8 @@ export function NewSuggestions({
   source,
 }: {
   scope: Scope;
+  company: string;
+  role: string;
   suggestions: Analysis["suggestions"]["new"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
@@ -240,14 +270,19 @@ export function NewSuggestions({
             <StepList scope={scope} id={s.id} title={s.title} steps={s.steps} />
             <CardFooter
               issue={
-                <SuggestionIssue
-                  title={s.title}
-                  steps={s.steps}
-                  evidenceIds={s.evidenceIds}
-                  evidence={evidence}
-                  source={source}
-                  catalogVersion={catalogVersion}
-                />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <DetailLink
+                    href={routes.suggestionDetail("new", company, role, s.id)}
+                  />
+                  <SuggestionIssue
+                    title={s.title}
+                    steps={s.steps}
+                    evidenceIds={s.evidenceIds}
+                    evidence={evidence}
+                    source={source}
+                    catalogVersion={catalogVersion}
+                  />
+                </div>
               }
               evidence={
                 <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
@@ -268,6 +303,8 @@ export function NewSuggestions({
  */
 export function DeepenSuggestions({
   scope,
+  company,
+  role,
   suggestions,
   evidence,
   domainLabels,
@@ -275,6 +312,8 @@ export function DeepenSuggestions({
   source,
 }: {
   scope: Scope;
+  company: string;
+  role: string;
   suggestions: Analysis["suggestions"]["deepen"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
@@ -304,15 +343,20 @@ export function DeepenSuggestions({
             <StepList scope={scope} id={s.id} title={s.to} steps={s.steps} />
             <CardFooter
               issue={
-                <SuggestionIssue
-                  title={s.to}
-                  from={s.from}
-                  steps={s.steps}
-                  evidenceIds={s.evidenceIds}
-                  evidence={evidence}
-                  source={source}
-                  catalogVersion={catalogVersion}
-                />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <DetailLink
+                    href={routes.suggestionDetail("deepen", company, role, s.id)}
+                  />
+                  <SuggestionIssue
+                    title={s.to}
+                    from={s.from}
+                    steps={s.steps}
+                    evidenceIds={s.evidenceIds}
+                    evidence={evidence}
+                    source={source}
+                    catalogVersion={catalogVersion}
+                  />
+                </div>
               }
               evidence={
                 <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />

@@ -29,8 +29,11 @@ import { CheckMark } from "@/components/ui/CheckMark";
 import { Empty } from "@/components/ui/state/Empty";
 import { ArrowRightIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
+import { routes } from "@/lib/routes";
 import { RoadmapExport } from "./RoadmapExport";
 import { IssueButton } from "@/components/result/IssueButton";
+import { DetailLink } from "@/components/result/SuggestionCards";
+import { fromMeQuery, type SuggestionKind } from "@/lib/suggestion-detail";
 import type { Stage } from "@/lib/personalize";
 
 /**
@@ -114,6 +117,8 @@ const STAGE_NOTE: Record<Stage, string> = {
 
 type Item = {
   id: string;
+  /** 상세 주소를 고릅니다 — `new` 는 문제, `deepen` 은 사례(#254). */
+  kind: SuggestionKind;
   title: string;
   from?: string;
   steps: string[];
@@ -218,6 +223,7 @@ function SuggestionRow({
   picked,
   onToggle,
   issue,
+  detailHref,
   continuingExperience,
 }: {
   item: Item;
@@ -225,6 +231,8 @@ function SuggestionRow({
   picked: boolean;
   onToggle: () => void;
   issue: React.ReactNode;
+  /** 이 카드의 상세 페이지. `/me` 로 돌아올 값(`?from=me…`)까지 실려 있습니다. */
+  detailHref: string;
   /** FIT 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
   continuingExperience?: string;
 }) {
@@ -262,6 +270,7 @@ function SuggestionRow({
           onToggle={onToggle}
           label={picked ? "담았어요" : "로드맵에 담기"}
         />
+        <DetailLink href={detailHref} />
         {issue}
       </div>
 
@@ -465,6 +474,7 @@ export function MyStages({
   const items: Item[] = [
     ...analysis.suggestions.new.map((s) => ({
       id: s.id,
+      kind: "new" as const,
       title: s.title,
       steps: s.steps,
       evidenceIds: s.evidenceIds,
@@ -472,6 +482,7 @@ export function MyStages({
     })),
     ...analysis.suggestions.deepen.map((s) => ({
       id: s.id,
+      kind: "deepen" as const,
       title: s.to,
       from: s.from,
       steps: s.steps,
@@ -555,6 +566,12 @@ export function MyStages({
           picked={picks.has(item.id)}
           onToggle={() => picks.toggle(item.id)}
           issue={issueFor(item, links)}
+          detailHref={`${routes.suggestionDetail(
+            item.kind,
+            analysis.company.slug,
+            analysis.job.slug,
+            item.id,
+          )}${fromMeQuery([...picks.picked].join(","), dataVersion)}`}
           continuingExperience={names || undefined}
         />
       );

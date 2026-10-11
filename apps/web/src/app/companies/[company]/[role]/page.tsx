@@ -297,6 +297,8 @@ export default async function CompanyResultPage({ params }: Props) {
               </GroupTitle>
               <NewSuggestions
                 scope={picksScope}
+                company={company}
+                role={role}
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
                 domainLabels={domainLabels}
@@ -313,6 +315,8 @@ export default async function CompanyResultPage({ params }: Props) {
               </GroupTitle>
               <DeepenSuggestions
                 scope={picksScope}
+                company={company}
+                role={role}
                 suggestions={analysis.suggestions.deepen}
                 evidence={evidence}
                 domainLabels={domainLabels}
