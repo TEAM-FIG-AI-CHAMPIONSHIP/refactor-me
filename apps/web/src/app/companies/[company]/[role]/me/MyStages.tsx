@@ -159,6 +159,18 @@ function SectionHead({
   );
 }
 
+/**
+ * 칸에 프로젝트가 없을 때의 한 줄.
+ *
+ * 세 칸은 비어도 제목을 남깁니다(#278). FIT만 자리를 지키고 STEP·FAR는
+ * 통째로 빠지면, 고른 경험에 따라 단계가 한두 개로 줄어 보입니다.
+ * 마침표는 찍지 않습니다. 절 안의 짧은 상태 표시라, 위 설명과 아래 묶음
+ * 머리말이 마침표 없이 이어집니다.
+ */
+function EmptyStage() {
+  return <p className="text-body-sm text-ink-muted">아직 없어요</p>;
+}
+
 /** 담기 표시. 카드 전체가 아니라 이 줄만 누르게 둡니다 — 카드 안에 펼치기와 링크가 있습니다. */
 function PickToggle({
   picked,
@@ -609,28 +621,20 @@ export function MyStages({
         ) : (
           /* 비었을 때 큰 박스를 세우지 않습니다. 경험 5개 기준 77.9% 가 이
              상태라, 화면에서 가장 위·가장 강조된 자리가 늘 빈 상자가 됩니다.
-             한 줄로 줄이고 아래 칸이 화면을 이끌게 둡니다. 무엇이 가장
-             가까운지는 제목 아래 요약이 이미 말했습니다. */
-          /* 빈 상태는 "무엇이 없다" 한 문장입니다(`docs/design-system.md`
-             말투). 아래 절을 가리키는 안내를 덧붙이지 않습니다 — 바로 아래에
-             있어 눈으로 이어집니다.
-
-             마침표는 찍지 않습니다. 이 줄은 절 안에 홀로 놓이는 짧은 상태
-             표시라, 바로 위 절 설명과 아래 묶음 머리말이 전부 마침표가 없는데
-             여기만 찍혀 있었습니다. */
-          <p className="text-body-sm text-ink-muted">아직 없어요</p>
+             한 줄로 줄이고 아래 칸이 화면을 이끌게 둡니다. */
+          <EmptyStage />
         )}
       </section>
 
       {/* ── 경험 한 가지만 더하면 되는 제안 ── */}
-      {step.length > 0 && (
-        <section className="flex flex-col gap-3.5">
-          <SectionHead
-            stage="step"
-            count={step.length}
-            noun="경험"
-            unit="가지"
-          />
+      <section className="flex flex-col gap-3.5">
+        <SectionHead
+          stage="step"
+          count={step.length}
+          noun="경험"
+          unit="가지"
+        />
+        {step.length > 0 ? (
           <div className="flex flex-col gap-3">
             {step.map((group) => (
               <CapabilityGroup
@@ -645,18 +649,20 @@ export function MyStages({
               </CapabilityGroup>
             ))}
           </div>
-        </section>
-      )}
+        ) : (
+          <EmptyStage />
+        )}
+      </section>
 
       {/* ── 경험이 더 쌓여야 닿는 제안 ── */}
-      {(far.length > 0 || orphans.length > 0) && (
-        <section className="flex flex-col gap-3.5">
-          <SectionHead
-            stage="far"
-            count={far.length}
-            noun="경험"
-            unit="가지"
-          />
+      <section className="flex flex-col gap-3.5">
+        <SectionHead
+          stage="far"
+          count={far.length}
+          noun="경험"
+          unit="가지"
+        />
+        {far.length > 0 || orphans.length > 0 ? (
           <div className="flex flex-col gap-3">
             {farHead.map((group) => (
               <CapabilityGroup
@@ -716,8 +722,10 @@ export function MyStages({
               </details>
             )}
           </div>
-        </section>
-      )}
+        ) : (
+          <EmptyStage />
+        )}
+      </section>
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
