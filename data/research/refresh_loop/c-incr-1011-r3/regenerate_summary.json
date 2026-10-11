@@ -1,0 +1,106 @@
+{
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input": 216533,
+    "output": 21314,
+    "cache_read": 20280,
+    "cache_write": 4056
+  },
+  "combos": [
+    {
+      "combo": "kt-cloud/backend",
+      "summary_only": false,
+      "new": 1,
+      "deepen": 1,
+      "cited_new_articles": [
+        "2ec6c0842ae8e333",
+        "b10c52163dbd4517"
+      ],
+      "warnings": [],
+      "kept": 12,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 1,
+      "added_deepen": 1,
+      "added_citing_new": 2,
+      "cited_more": []
+    },
+    {
+      "combo": "kt-cloud/data-ai",
+      "summary_only": false,
+      "new": 1,
+      "deepen": 1,
+      "cited_new_articles": [
+        "9c2a1a4d7c868c2b",
+        "cedde8f75ea4421b"
+      ],
+      "warnings": [],
+      "kept": 8,
+      "trimmed": 0,
+      "removed": 1,
+      "added_new": 1,
+      "added_deepen": 1,
+      "added_citing_new": 2,
+      "cited_more": [
+        {
+          "id": "sg-1fef321fa02c9eaa",
+          "card": "규칙 엔진이 판정하고 LLM은 설명만 쓰는 PR 리뷰 봇",
+          "article_id": "0c6e2de5625145aa"
+        }
+      ]
+    },
+    {
+      "combo": "line-plus/backend",
+      "summary_only": false,
+      "new": 1,
+      "deepen": 1,
+      "cited_new_articles": [
+        "6094d55f616e9303",
+        "ff03b999c30df661"
+      ],
+      "warnings": [],
+      "kept": 12,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 1,
+      "added_deepen": 1,
+      "added_citing_new": 2,
+      "cited_more": []
+    },
+    {
+      "combo": "line-plus/mobile",
+      "summary_only": false,
+      "new": 1,
+      "deepen": 0,
+      "cited_new_articles": [
+        "ff03b999c30df661"
+      ],
+      "warnings": [],
+      "kept": 6,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 1,
+      "added_deepen": 0,
+      "added_citing_new": 1,
+      "cited_more": []
+    },
+    {
+      "combo": "line-plus/data-ai",
+      "summary_only": false,
+      "new": 2,
+      "deepen": 0,
+      "cited_new_articles": [
+        "6094d55f616e9303",
+        "ff03b999c30df661"
+      ],
+      "warnings": [],
+      "kept": 11,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 2,
+      "added_deepen": 0,
+      "added_citing_new": 2,
+      "cited_more": []
+    }
+  ]
+}
