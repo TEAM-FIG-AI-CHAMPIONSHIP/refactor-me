@@ -18,17 +18,17 @@ export type Stage = "fit" | "step" | "far";
 const STAGES = {
   fit: {
     code: "FIT",
-    label: "지금 만들기",
+    label: "잘 맞아요",
     className: "border-stage-fit-edge bg-stage-fit-tint text-stage-fit",
   },
   step: {
     code: "STEP",
-    label: "다음에 만들기",
+    label: "한 걸음 필요해요",
     className: "border-stage-step-edge bg-stage-step-tint text-stage-step",
   },
   far: {
     code: "FAR",
-    label: "나중에 만들기",
+    label: "지금은 거리가 있어요",
     className: "border-stage-far-edge bg-stage-far-tint text-stage-far",
   },
 } as const;
@@ -40,8 +40,10 @@ export function StageBadge({
 }: {
   stage: Stage;
   /**
-   * 기본 이름은 세 칸의 순서입니다 — `지금 / 다음에 / 나중에 만들기`.
-   * 결과 화면과 `/me` 가 같은 말을 씁니다.
+   * 기본 이름을 갈아 끼웁니다. 같은 세 단계라도 무엇을 나누느냐에 따라 부르는
+   * 말이 달라집니다 — 회사를 나눌 때는 "잘 맞아요" 지만, 한 회사 안에서 제안을
+   * 나눌 때는 "이미 한 것" 입니다. 색은 그대로 두어 두 화면이 같은 체계로
+   * 읽히게 합니다.
    *
    * `null` 을 주면 이름 없이 코드(`FIT`·`STEP`·`FAR`)만 답니다. 옆에 있는
    * 제목이 이미 같은 말을 하고 있을 때 씁니다 — 배지가 제목을 되풀이하면

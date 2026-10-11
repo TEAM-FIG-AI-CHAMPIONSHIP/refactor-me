@@ -9,7 +9,7 @@ import {
 } from "@/lib/personalize";
 import { useExperience } from "@/lib/experience-store";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
-import { StageBadge, STAGE_ORDER, stageLabel } from "@/components/ui/StageBadge";
+import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
 import { ButtonLink, Button } from "@/components/ui/Button";
 import { cardStyle } from "@/components/ui/Card";
 import { CheckMark } from "@/components/ui/CheckMark";
@@ -35,9 +35,9 @@ import type { Stage } from "@/lib/personalize";
  * 안 해본 것이 몇 개인가**(`stageForSuggestion()`). 곧 지금 착수하면 새로
  * 배워야 하는 양이고, 그게 그대로 만들 순서입니다.
  *
- *   FIT   새로 배울 것 0개    → 지금 만들기
- *   STEP  새로 배울 것 1개    → 다음에 만들기
- *   FAR   새로 배울 것 2개 이상 → 나중에 만들기
+ *   FIT   새로 배울 것 0개    → 지금 바로 시작
+ *   STEP  새로 배울 것 1개    → 다음 목표
+ *   FAR   새로 배울 것 2개 이상 → 도전해보기
  *
  * 그래서 **역량을 앞에 세웁니다.** 전에는 역량이 카드 맨 아래 각주("한 걸음
  * — …")로 붙어 원인과 결과가 뒤집혀 있었습니다. 묶는 일은
@@ -69,6 +69,11 @@ import type { Stage } from "@/lib/personalize";
  * "것" 을 여남은 번 되풀이하고 있었습니다.
  * ──────────────────────────────────────────────────────────────────────
  */
+const STAGE_TITLE: Record<Stage, string> = {
+  fit: "지금 바로 시작",
+  step: "다음 목표",
+  far: "도전해보기",
+};
 
 /**
  * 설명은 세 절이 **같은 짜임**을 씁니다 — 지금 착수하면 **새로 배워야 하는
@@ -84,7 +89,7 @@ import type { Stage } from "@/lib/personalize";
  * 세 줄은 **한 마디씩, 완전히 같은 꼴**입니다. 길이가 제각각이면 셋을
  * 나란히 놓고 견줄 수가 없고, 절마다 다른 것을 말하는 것처럼 보입니다.
  * 처음에는 "…라 바로 이어서 할 수 있어요", "…해서 순서를 뒤로 뒀어요" 처럼
- * 뒷말을 붙여 봤는데, 그건 제목(`지금 / 다음에 / 나중에 만들기`)이 이미
+ * 뒷말을 붙여 봤는데, 그건 제목(`지금 바로 시작 / 다음 목표 / 도전해보기`)이 이미
  * 하는 말이라 같은 줄에 두 번 놓였습니다. 설명이 맡을 몫은 **근거 하나**
  * 입니다.
  */
@@ -123,7 +128,7 @@ function SectionHead({
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-      <h2 className="text-h2 font-semibold text-ink">{stageLabel(stage)}</h2>
+      <h2 className="text-h2 font-semibold text-ink">{STAGE_TITLE[stage]}</h2>
       {/* 옆의 제목이 이미 무엇인지 말하므로 배지는 코드만 답니다. 색을 못 보는
           경우를 위해 코드는 남깁니다. */}
       <StageBadge stage={stage} label={null} />
@@ -637,11 +642,7 @@ export function MyStages({
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
-        stageTitles={{
-          fit: stageLabel("fit"),
-          step: stageLabel("step"),
-          far: stageLabel("far"),
-        }}
+        stageTitles={STAGE_TITLE}
         stageOrder={STAGE_ORDER}
         picked={[...picks.picked]
           .map((id) => byId.get(id))

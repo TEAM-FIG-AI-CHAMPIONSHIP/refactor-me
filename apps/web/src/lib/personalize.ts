@@ -549,7 +549,7 @@ export function reverseMatch(
   input: ExperienceInput | null,
   itemLabels: Record<string, string> = {},
   /**
-   * 경험 목록 순서. 다음에 만들기에서 걸린 수가 같으면 이 순서에서 앞선
+   * 경험 목록 순서. 다음 목표에서 걸린 수가 같으면 이 순서에서 앞선
    * 경험을 고릅니다. `/me` 묶음(`groupByMissing`)과 같게 맞추기 위함입니다.
    */
   catalogOrder: string[] = [],
