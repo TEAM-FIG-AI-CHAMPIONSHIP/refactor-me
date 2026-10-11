@@ -1,0 +1,187 @@
+[
+  {
+    "article_id": "6992621e055f69b9",
+    "company": "kt cloud",
+    "title": "[분석] 보이지 않는 생명줄, 데이터센터 접지(Grounding) 설비",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-data-center-grounding-maintenance",
+    "published_at": "2026-10-08T07:56:57+00:00",
+    "content_hash": "85001013c3ec7b32ed182368020aca1d74731addc37652fe29fd48171fb6296c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "데이터센터의 누전·서지 위험으로부터 장비와 인명을 보호하기 위해 메쉬 접지와 캐드웰딩 공법으로 접지망을 설계·시공하고, 주기적 저항 측정과 보강으로 노후화에 대응하는 방식."
+  },
+  {
+    "article_id": "cedde8f75ea4421b",
+    "company": "kt cloud",
+    "title": "[기술해설] Agentic AI 시대의 Kubernetes 인프라 활용: Agent Sandbox 입문",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-kubernetes-agent-sandbox-crd",
+    "published_at": "2026-10-08T07:35:37+00:00",
+    "content_hash": "d477168c3b6ef8d81ecd7982da2d68981cdfd6c86187d07e320be573beb10256",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "자율형 AI 에이전트의 stateful 특성과 외부·비신뢰 코드 실행 환경을 Kubernetes에서 안전하게 격리·관리하기 위해 Agent Sandbox CRD를 도입하여 StatefulSet 대비 운영 복잡도를 단순화하는 방식."
+  },
+  {
+    "article_id": "f64aed630bd1f67c",
+    "company": "kt cloud",
+    "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out",
+    "published_at": "2026-10-08T05:46:29+00:00",
+    "content_hash": "5d688cd6f508c641c51da1a355e3552cd7f4bc99b9648d9fb03db8a36a3dec73",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "대규모 AI 학습을 효율적으로 지원하기 위해 NVLink 기반 서버 내부 GPU 연결, InfiniBand·고속 Ethernet 기반 서버 간 외부 네트워크, 전력·냉각·스토리지를 유기적으로 설계하여 GPU 클러스터의 연결 구조와 운영 완성도를 결정하는 방식."
+  },
+  {
+    "article_id": "b10c52163dbd4517",
+    "company": "kt cloud",
+    "title": "[플랫폼설계] DevOps에서 Platform Engineering으로: kt cloud의 여정",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-platform-engineering-developer-portal",
+    "published_at": "2026-10-02T04:47:18+00:00",
+    "content_hash": "d0064defe0c5e9a73794609782a2d9234a8b6f0bd789fc902751693d3b977b54",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "개발자의 인프라 복잡성 인지 부담을 줄이기 위해 ArgoCD, Kyverno, Harbor, Vault 등을 통합한 Platform Portal에서 서비스 카탈로그와 골든 패스를 제공하고, GitOps 엔진과 정책 엔진으로 보안·표준을 자동 내장하는 방식."
+  },
+  {
+    "article_id": "0c6e2de5625145aa",
+    "company": "kt cloud",
+    "title": "[AI활용] AI 자동화, 어디서부터 시작해야 할까?",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ai-automation-maintainable-design",
+    "published_at": "2026-10-02T04:34:26+00:00",
+    "content_hash": "e3abe578e5895336e7c5d3d47bbc5f84582ac8e32be73677cfb6ca3a7e1aa5a3",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI를 활용한 인프라 자동화에서 유지보수 가능성을 확보하기 위해 암묵지를 CSV·YAML 같은 기계 가독 데이터로 구조화하고, 비즈니스 로직을 하드코딩 대신 독립된 설정 레이어로 분리하는 방식."
+  },
+  {
+    "article_id": "cb2da25dbb558a4c",
+    "company": "kt cloud",
+    "title": "케클s피드 9월호｜kt cloud summit 2026, 고객의 AX를 현실로 만드는 인프라 전략",
+    "url": "https://tech.ktcloud.com/entry/202609-ktcloud-newsletter",
+    "published_at": "2026-09-30T04:40:02+00:00",
+    "content_hash": "58a562b32dca01fc4b2015008412c68494a73180c56573564320e0bc05825e64",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "5c34ef5fe2b10eb4",
+    "company": "kt cloud",
+    "title": "[인사이트] 발전소에서 서버 랙까지, AI 시대 데이터센터 전력의 대장정",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-ai-datacenter-power-grid",
+    "published_at": "2026-09-29T01:41:33+00:00",
+    "content_hash": "d0d86185b28ce46dcd018ba044931836f282ee6f98f8cf72949fbcc12e8bb149",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 데이터센터의 대규모 전력 수요를 충당하기 위해 발전·송배전 계통의 병목을 파악하고, 입지 분산·현장 발전·ESS·800VDC 아키텍처·액체냉각으로 전력 효율을 최적화하는 방식."
+  },
+  {
+    "article_id": "445e775646c40e1d",
+    "company": "kt cloud",
+    "title": "[활용사례] DevOps 엔지니어가 주목하는 MCP 생태계와 kt cloud PLATFORM 적용기",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-devops-mcp-integration",
+    "published_at": "2026-09-23T02:31:16+00:00",
+    "content_hash": "2eb9b8efa17629bcb4434b101c0c78390535652e5501d5ea13c7eb01b0b07ce3",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "MCP(Model Context Protocol) 표준을 통해 AI가 Kubernetes·GitHub·ArgoCD·Slack 등 DevOps 도구에 타입 안전하게 직접 접근하여 실시간 인프라 상태를 분석하고 배포 실패 원인을 자동 종합하는 방식."
+  },
+  {
+    "article_id": "9c2a1a4d7c868c2b",
+    "company": "kt cloud",
+    "title": "[기술분석] AI 추론 메모리 병목과 서버 아키텍처 변화",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-ai-inference-memory-bottleneck",
+    "published_at": "2026-09-23T02:17:51+00:00",
+    "content_hash": "34d88a612d7599848c76a217d04f1dd32ca52411f1e02b2b4e173772173c96b6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 추론 서비스의 메모리 병목을 GPU HBM, Host DRAM, CPU, DPU, NIC, NVMe SSD가 통합된 다층 메모리 구조와 데이터 흐름 최적화로 해결하는 서버 아키텍처 설계"
+  },
+  {
+    "article_id": "59bdf45f8537e775",
+    "company": "kt cloud",
+    "title": "[현장 스케치] 당신의 비즈니스를 위한 AX, kt cloud summit 2026",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-summit",
+    "published_at": "2026-09-23T00:23:42+00:00",
+    "content_hash": "e5330c97883776d99834834ba88483ff11f9fa8695bfdda85230779f8b49642d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "2ec6c0842ae8e333",
+    "company": "kt cloud",
+    "title": "[구현사례] 신규 프로젝트를 복제 한 번으로 시작하기: 보일러플레이트 템플릿 표준화",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-boilerplate-ai-coding-standards",
+    "published_at": "2026-09-22T01:30:11+00:00",
+    "content_hash": "a66b5e48fa22c1b7b9a50b00e5926c1f2161f5d5d38ab89f1b5089e705077fcc",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "신규 프로젝트마다 반복되는 기반 구현 비용을 보일러플레이트 템플릿, AI 코딩 지침, AI Skill로 표준화하고 Kotlin 스택에서 인증·권한·로깅·배포·보안 검증을 자동화하는 플랫폼 엔지니어링 체계"
+  },
+  {
+    "article_id": "fa1ffc48712d78ca",
+    "company": "kt cloud",
+    "title": "[아키텍처] 이기종 데이터 통합 설계, 모니터링 통합에서 얻은 3가지 경계",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-data-integration-architecture-boundaries",
+    "published_at": "2026-09-22T00:31:04+00:00",
+    "content_hash": "efafd163597ed2ce4d9ccf5b45044bec8231cb2051d0d1c955819a70342cae1f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "다수의 이기종 모니터링 소스를 통합관제 시스템으로 수렴할 때 수집·식별·소비 경계를 명확히 하고 read model과 공통 약속으로 신규 데이터 소스 유입에 대한 영향도를 제한하는 아키텍처 설계"
+  },
+  {
+    "article_id": "65d06cab72323306",
+    "company": "kt cloud",
+    "title": "[kt cloud 웨비나] AI 시대, 데이터센터 운영의 기준을 높이다",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-webinar",
+    "published_at": "2026-09-16T05:57:27+00:00",
+    "content_hash": "0c2ae10fc8acb09259d5cf75e455ecc4987409f5a0fdaa64d2004fc875f5efe1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  }
+]
