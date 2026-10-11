@@ -13,12 +13,12 @@
 
 | 항목 | 결정 |
 |---|---|
-| "부족하다"의 기준 | 지금 입력으로 계산한 카드 중 `far` 가 **절반 이상**이고, 카드를 옮길 수 있는 질문이 하나라도 있을 때 |
+| "부족하다"의 기준 | 지금 입력으로 계산한 **결과 단위** 중 `far` 가 **절반 이상**이고, 단위를 옮길 수 있는 질문이 하나라도 있을 때. 결과 단위는 결과 화면이 한 칸에 놓는 것 — 회사 흐름은 카드, 역매칭은 회사(안의 카드 중 가장 앞 칸을 따름, `foldCompany()` 와 같은 규칙) |
 | 무엇을 묻나 | 아직 안 고른 항목 중 "해 봤다" 고 답하면 카드를 가장 많이 앞 칸으로 옮기는 것 |
 | 몇 개 | 최대 3개. 카드를 한 장도 못 옮기는 질문은 내지 않는다 |
 | 형태 | 질문마다 "해 봤어요 / 아니요". 맨 아래 "건너뛰기" · "결과 보기" |
 | 언제 | "다음" 을 눌렀을 때 같은 화면이 질문 단계로 바뀐다. 충분하면 지금처럼 바로 넘어간다 |
-| 범위 | 회사 흐름은 그 회사·직무의 제안, 역매칭 흐름은 그 직무 전체 회사의 제안을 합쳐 계산 |
+| 범위 | 회사 흐름은 그 회사·직무의 카드, 역매칭 흐름은 그 직무의 회사들(`listReverseCandidates()`) |
 
 ## 판정 규칙 — `apps/web/src/lib/follow-up.ts`
 
@@ -26,8 +26,8 @@
 
 ```ts
 export function pickFollowUpQuestions(args: {
-  /** 카드마다 전제하는 경험 항목. new 는 coversItemIds, deepen 은 fromItemIds. */
-  suggestionItemIds: string[][];
+  /** 결과 단위마다 그 안 카드들의 전제 항목. 회사 흐름은 cardUnits(), 역매칭은 회사별 suggestionItemIds. */
+  units: string[][][];
   /** 지금 고른 항목. */
   chosen: string[];
   /** 이 직무에서 고를 수 있는 항목, 카탈로그 순서. */
@@ -50,7 +50,7 @@ export function pickFollowUpQuestions(args: {
 
 ## 화면 — `ExperienceForm` + `FollowUpQuestions`
 
-- `ExperienceForm` 은 새 prop `suggestionItemIds: string[][]` 를 받는다.
+- `ExperienceForm` 은 새 prop `resultUnits: string[][][]` 를 받는다.
 - `submit()` 에서 `pickFollowUpQuestions()` 가 항목을 돌려주면 이동하지 않고
   질문 단계로 바꾼다. 빈 배열이면 지금과 같이 이동한다.
 - 질문 목록은 질문 단계에 들어갈 때 한 번 정해 고정한다. 답할 때마다 다시
@@ -59,6 +59,7 @@ export function pickFollowUpQuestions(args: {
   - 문구는 카탈로그의 `label` 을 질문으로, `description` 을 보조 설명으로 쓴다.
   - "해 봤어요" → 그 항목을 `itemIds` 에 넣고 바로 `saveExperience()`.
     다시 누르면 뺀다.
+  - 이미 눌린 답을 다시 누르면 답을 지운다("해 봤어요" 였으면 항목도 뺀다).
   - "아니요" → 화면에 답한 표시만 남기고 저장하지 않는다. 저장 형식
     (`ExperienceInput`)은 바꾸지 않는다.
   - "건너뛰기" · "결과 보기" → 둘 다 원래 이동 경로(`doneHref` 또는
@@ -69,13 +70,13 @@ export function pickFollowUpQuestions(args: {
 
 ## 데이터 전달
 
-페이지는 서버 컴포넌트라 거기서 `string[][]` 만 만들어 넘긴다. 제안 본문·근거는
+페이지는 서버 컴포넌트라 거기서 `string[][][]` 만 만들어 넘긴다. 제안 본문·근거는
 클라이언트로 보내지 않는다.
 
 - 회사 흐름 `app/companies/[company]/[role]/experience/page.tsx`
-  → `getAnalysis(company, role)` 의 `new[].coversItemIds` + `deepen[].fromItemIds`
+  → `cardUnits(getAnalysis(company, role))` — 카드 한 장이 한 단위
 - 역매칭 흐름 `app/match/[role]/experience/page.tsx`
-  → `getAnalysesForJob(role)` 전체를 합친 같은 목록
+  → `listReverseCandidates(role)` 의 회사별 `suggestionItemIds` — 회사 하나가 한 단위(결과 화면과 같은 재료)
 
 ## 경계 상황
 

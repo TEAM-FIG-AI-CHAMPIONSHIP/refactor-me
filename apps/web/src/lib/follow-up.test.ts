@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { pickFollowUpQuestions, suggestionItemIdsOf } from "./follow-up";
+import { cardUnits, pickFollowUpQuestions } from "./follow-up";
 import type { Analysis } from "@/types/data";
 
+/** 회사 흐름처럼 카드 한 장이 한 단위. */
 const pick = (
-  suggestionItemIds: string[][],
+  cards: string[][],
   chosen: string[],
   askableItemIds: string[],
   alreadyAskedIds: string[] = [],
 ) =>
   pickFollowUpQuestions({
-    suggestionItemIds,
+    units: cards.map((card) => [card]),
     chosen,
     askableItemIds,
     alreadyAskedIds,
@@ -72,18 +73,45 @@ describe("후속 질문 고르기", () => {
   });
 });
 
-describe("카드별 전제 항목 모으기", () => {
-  it("new 는 coversItemIds, deepen 은 fromItemIds 를 여러 분석에 걸쳐 모은다", () => {
-    const analysis = (news: string[][], deepens: string[][]) =>
-      ({
-        suggestions: {
-          new: news.map((coversItemIds) => ({ coversItemIds })),
-          deepen: deepens.map((fromItemIds) => ({ fromItemIds })),
-        },
-      }) as unknown as Analysis;
+describe("역매칭처럼 회사 하나가 한 단위일 때", () => {
+  const pickUnits = (units: string[][][], chosen: string[], askable: string[]) =>
+    pickFollowUpQuestions({ units, chosen, askableItemIds: askable, alreadyAskedIds: [] });
 
-    expect(
-      suggestionItemIdsOf([analysis([["a"]], [["b", "c"]]), analysis([["d"]], [])]),
-    ).toEqual([["a"], ["b", "c"], ["d"]]);
+  it("회사 단위로 far 가 절반 미만이면 카드가 대부분 far 여도 묻지 않는다", () => {
+    // 카드 6장 중 4장이 far 지만, 회사로 접으면 둘 다 fit 이 하나씩 있다
+    const units = [
+      [["a"], ["b", "c"], ["d", "e"]],
+      [["a"], ["f", "g"], ["h", "i"]],
+    ];
+    expect(pickUnits(units, ["a"], ["a", "b", "c", "d", "e", "f", "g", "h", "i"])).toEqual([]);
+  });
+
+  it("이미 fit 인 회사 안의 카드를 옮기는 항목은 세지 않는다", () => {
+    // 회사1 은 [a] 로 이미 fit. b 는 회사1 안의 카드 둘을 옮기지만 회사 칸은 그대로다.
+    // d 는 far 인 회사2·회사3 을 step 으로 옮긴다.
+    const units = [
+      [["a"], ["b", "x"], ["b", "y"]],
+      [["d", "e"]],
+      [["d", "f"]],
+    ];
+    expect(pickUnits(units, ["a"], ["b", "d", "e", "f", "x", "y"])[0]).toBe("d");
+  });
+
+  it("카드가 없는 회사는 far 로 센다", () => {
+    const units = [[], [["a", "b"]]];
+    expect(pickUnits(units, [], ["a", "b"])).toEqual(["a", "b"]);
+  });
+});
+
+describe("회사 흐름 단위 만들기", () => {
+  it("new 는 coversItemIds, deepen 은 fromItemIds 로 카드 한 장씩 단위가 된다", () => {
+    const analysis = {
+      suggestions: {
+        new: [{ coversItemIds: ["a"] }],
+        deepen: [{ fromItemIds: ["b", "c"] }],
+      },
+    } as unknown as Analysis;
+
+    expect(cardUnits(analysis)).toEqual([[["a"]], [["b", "c"]]]);
   });
 });

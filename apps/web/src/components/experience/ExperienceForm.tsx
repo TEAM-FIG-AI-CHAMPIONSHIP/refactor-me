@@ -60,7 +60,7 @@ export function ExperienceForm({
   backLabel,
   doneHref,
   doneLabel,
-  suggestionItemIds,
+  resultUnits,
 }: {
   catalog: ExperienceCatalog;
   /** 직무별 항목을 걸러내고 입력 흐름을 이어가는 데 씁니다. */
@@ -82,10 +82,11 @@ export function ExperienceForm({
    */
   doneLabel?: string;
   /**
-   * 결과 화면이 나눌 카드마다 전제하는 경험 항목(`suggestionItemIdsOf()`).
-   * 경험이 모자란지, 무엇을 더 물을지 정하는 데만 씁니다(#256).
+   * 결과 화면에 한 칸씩 놓이는 단위와 그 안 카드들의 전제 항목. 회사 흐름은
+   * 카드 한 장(`cardUnits()`), 역매칭은 회사 하나가 한 단위입니다. 경험이
+   * 모자란지, 무엇을 더 물을지 정하는 데만 씁니다(#256).
    */
-  suggestionItemIds: string[][];
+  resultUnits: string[][][];
 }) {
   const router = useRouter();
   const stored = useExperience(catalog.version);
@@ -154,7 +155,7 @@ export function ExperienceForm({
     if (!canSubmit) return;
     if (followUp === null) {
       const ids = pickFollowUpQuestions({
-        suggestionItemIds,
+        units: resultUnits,
         chosen: itemIds,
         askableItemIds: [...allowedItemIds],
         alreadyAskedIds: askable.map((c) => c.experienceId),
@@ -170,15 +171,22 @@ export function ExperienceForm({
   };
 
   /* "해 봤어요" 는 고른 것에 넣고 바로 저장합니다. "아니요" 는 저장하지
-     않지만, 앞서 "해 봤어요" 로 넣은 것을 되돌리는 것이면 뺍니다. */
+     않지만, 앞서 "해 봤어요" 로 넣은 것을 되돌리는 것이면 뺍니다. 이미 눌린
+     답을 다시 누르면 답을 지웁니다 — 버튼이 `aria-pressed` 라 켜고 끄는
+     것으로 읽히기 때문입니다. */
   const answer = (id: string, value: FollowUpAnswer) => {
     if (!followUp) return;
-    setFollowUp({ ...followUp, answers: { ...followUp.answers, [id]: value } });
+    const next = followUp.answers[id] === value ? undefined : value;
+    const answers = { ...followUp.answers };
+    if (next) answers[id] = next;
+    else delete answers[id];
+    setFollowUp({ ...followUp, answers });
+
     const has = itemIds.includes(id);
-    if (value === "yes" && !has) {
+    if (next === "yes" && !has) {
       persist({ ...current, itemIds: [...itemIds, id] });
     }
-    if (value === "no" && has) {
+    if (next !== "yes" && has) {
       persist({ ...current, itemIds: itemIds.filter((x) => x !== id) });
     }
   };
