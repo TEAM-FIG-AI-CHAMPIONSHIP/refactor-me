@@ -226,7 +226,10 @@ function SuggestionRow({
         <PickToggle
           picked={picked}
           onToggle={onToggle}
-          label={picked ? "담았어요" : "로드맵에 담기"}
+          /* 담은 뒤에도 문구는 그대로입니다. 상태는 네모 · 카드 테두리 ·
+             글자 진하기가 이미 말하고 있어서, 글까지 바꾸면 바뀐 글을 다시
+             읽어야 합니다. 결과 화면 체크박스도 체크해도 글이 그대로입니다. */
+          label="로드맵에 담기"
         />
         {issue}
       </div>

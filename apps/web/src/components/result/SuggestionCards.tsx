@@ -94,7 +94,7 @@ function StepList({
           머리와 같은 규칙). */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <p id={labelId} className="text-caption text-ink-soft">
-          이번에 해볼 것을 골라 담으세요
+          해볼 것 고르기
         </p>
         {/* `aria-atomic` 이 없으면 바뀐 숫자 노드 하나("2")만 읽혀서 무엇의
             수인지 들리지 않습니다. 0일 때도 `ink-soft` 입니다 — `ink-muted` 는
