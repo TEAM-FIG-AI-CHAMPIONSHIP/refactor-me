@@ -88,7 +88,14 @@ function StepList({
   const count = countPickedIn(picks, id, steps);
 
   return (
-    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-3">
+    /* 제목과의 거리(카드 `gap-3.5` + `mt-2.5` = 24px)를 라벨과 목록 사이(12px)의
+       두 배로 둡니다. 둘이 비슷하면 라벨이 제목에 붙은 설명인지 목록의 머리인지
+       갈리지 않습니다. */
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      className="mt-2.5 flex flex-col gap-3"
+    >
       {/* 줄바꿈을 허락합니다 — 좁은 화면에서 개수가 아래 줄로 내려가도 가로로
           넘치지 않게 합니다. 수는 고정폭입니다(`/me` 단계 머리와 같은 규칙). */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
