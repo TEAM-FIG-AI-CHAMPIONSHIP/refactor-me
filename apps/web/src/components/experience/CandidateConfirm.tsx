@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import type { MergedCandidate } from "@/lib/repository-analysis/merge";
 import {
   evidenceLink,
@@ -9,16 +10,65 @@ import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { evidenceBadge } from "@/lib/repository-analysis/evidence-badge";
 import { CheckMark } from "@/components/ui/CheckMark";
+import { GithubMark } from "@/components/ui/GithubMark";
+import { parseGithubUrl } from "@/lib/repo-keywords";
+
+/**
+ * 카드에 적을 저장소 이름. 저장소가 둘 이상일 때만 만듭니다.
+ *
+ * 저장소를 여럿 넣으면 카드만 봐서는 어느 저장소에서 나온 경험인지 알 수
+ * 없습니다. 질문이 "MeetingProfileServiceTest 를 직접 작성하셨나요?" 처럼
+ * 파일을 짚는데, 어느 저장소의 파일인지 모르면 답하기 어렵습니다. 하나뿐이면
+ * 뻔해서 적지 않습니다.
+ *
+ * 주소 전체는 길어서 저장소 이름만 적습니다. 다른 사람의 같은 이름 저장소가
+ * 같이 들어왔을 때만 그 둘을 `owner/이름` 으로 적어 가릅니다.
+ *
+ * 주소는 입력칸이 아니라 **근거의** `repositoryUrl` 에서 셉니다. 입력칸
+ * 주소는 사람이 친 그대로라 대소문자나 끝의 `/` 가 달라, 근거와 짝지어지지
+ * 않을 수 있습니다. 근거 주소는 서버가 한 가지 모양으로 붙입니다.
+ */
+function repositoryNames(
+  candidates: MergedCandidate[],
+): Map<string, string> | null {
+  const urls = [
+    ...new Set(
+      candidates.flatMap((c) => c.evidence.map((e) => e.repositoryUrl)),
+    ),
+  ];
+  if (urls.length < 2) return null;
+
+  const parsed = urls.map((url) => ({ url, parts: parseGithubUrl(url) }));
+  const sameName = new Map<string, number>();
+  for (const { parts } of parsed) {
+    if (parts) sameName.set(parts.repo, (sameName.get(parts.repo) ?? 0) + 1);
+  }
+
+  return new Map(
+    parsed.map(({ url, parts }) => [
+      url,
+      !parts
+        ? url
+        : (sameName.get(parts.repo) ?? 0) > 1
+          ? `${parts.owner}/${parts.repo}`
+          : parts.repo,
+    ]),
+  );
+}
 
 /**
  * 저장소에서 찾은 경험 후보를 사용자에게 **묻는** 칸.
+ *
+ * GitHub 저장소 화면에서 분석 결과로 바로 보여 줍니다. 전에는 다음 단계인
+ * 경험 입력 화면 맨 위에 있었는데, 그러면 분석 화면에는 언어 칩만 남아
+ * 분석해서 무엇을 찾았는지 보이지 않았습니다.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * 설계 §5.1 이 정한 것은 한 줄입니다 — **판정 결과는 매칭 데이터가 아니라
  * 확인을 요청할 후보입니다.** 그래서 여기서 체크하기 전에는 어떤 후보도
  * 경험으로 세지 않습니다. 미리 체크해 두지 않는 것이 이 칸의 전부입니다.
  *
- * 전에는 아래 카탈로그 목록에도 `GitHub 제안` 배지가 있었습니다. 저장소
+ * 전에는 경험 입력 화면의 카탈로그 목록에도 `GitHub 제안` 배지가 있었습니다. 저장소
  * **키워드**로 고른 것이라 근거가 "package.json 에 next 가 있었다" 수준인데
  * 미리 체크까지 됐습니다. §6 이 기각한 방식이고 §5.1 과도 어긋나서, 이 칸이
  * 생기면서 지웠습니다. 여기는 모델이 **코드 줄을 짚어** 낸 것이라 물어볼
@@ -44,6 +94,7 @@ export function CandidateConfirm({
   const confirmed = candidates.filter((c) =>
     checkedIds.has(c.experienceId),
   ).length;
+  const names = repositoryNames(candidates);
 
   return (
     <section className="flex flex-col gap-3.5">
@@ -61,6 +112,7 @@ export function CandidateConfirm({
           <CandidateCard
             key={candidate.experienceId}
             candidate={candidate}
+            names={names}
             checked={checkedIds.has(candidate.experienceId)}
             onToggle={() => onToggle(candidate.experienceId)}
           />
@@ -72,23 +124,40 @@ export function CandidateConfirm({
 
 function CandidateCard({
   candidate,
+  names,
   checked,
   onToggle,
 }: {
   candidate: MergedCandidate;
+  /** 근거 주소 → 적을 저장소 이름. 저장소가 하나뿐이면 `null` 입니다. */
+  names: Map<string, string> | null;
   checked: boolean;
   onToggle: () => void;
 }) {
   const { statement, confirmationQuestion, evidence, evidenceLevel } =
     candidate;
-  const primary = primaryEvidence(evidence);
   const badge = evidenceBadge(evidenceLevel);
+
+  /* 링크는 저장소마다 하나입니다. 저장소가 하나면 그 하나가 `근거 보기` 이고,
+     여럿이면 저장소 이름이 곧 그 저장소의 근거로 가는 링크입니다. 순서는
+     근거가 온 순서(= 입력칸 순서)를 따릅니다. */
+  const links = [...new Set(evidence.map((e) => e.repositoryUrl))].flatMap(
+    (url) => {
+      const primary = primaryEvidence(
+        evidence.filter((e) => e.repositoryUrl === url),
+      );
+      return primary
+        ? [{ url, name: names?.get(url), href: evidenceLink(primary) }]
+        : [];
+    },
+  );
 
   return (
     /* 카드 전체가 `<label>` 이고 `action` 입니다(#218). 카드 어디를 눌러도
-       고르고, hover 도 카드 전체에 걸립니다 — 아래쪽 카탈로그 카드
-       (`CheckboxCard`)와 같은 동작입니다. 한 화면에 두 칸이 같이 있어서 한쪽만
-       체크 네모에서만 반응하면 서로 다른 종류의 선택으로 보입니다.
+       고르고, hover 도 카드 전체에 걸립니다 — 다음 화면의 카탈로그 카드
+       (`CheckboxCard`)와 같은 동작입니다. 여기서 고른 것이 바로 그 목록에서
+       켜지므로, 한쪽만 체크 네모에서만 반응하면 서로 다른 종류의 선택으로
+       보입니다.
 
        전에는 안의 근거 링크가 체크를 뒤집을까 봐 label 을 좁혔습니다. 하지만
        label 안의 `<a>` 는 그 링크 자체가 눌린 것이라 label 이 동작하지 않습니다
@@ -108,8 +177,8 @@ function CandidateCard({
         className="sr-only"
       />
       <div className="flex flex-col gap-2">
-        {/* `CheckboxCard` 와 같은 자리·같은 모양입니다. 두 칸이 한 화면에
-            같이 있어서 고른 표시가 다르면 다른 종류의 선택으로 보입니다.
+        {/* `CheckboxCard` 와 같은 자리·같은 모양입니다. 여기서 고른 것이 다음
+            화면 목록에서 켜지므로 고른 표시가 다르면 다른 종류의 선택으로 보입니다.
             그래서 모양을 여기서 정하지 않고 `CheckMark` 를 같이 씁니다. */}
         <CheckMark checked={checked} />
 
@@ -150,22 +219,42 @@ function CandidateCard({
           줄이거나 접어서 넣을 수도 있었지만, 이 카드에서 사람이 답하는 것은
           "이거 직접 만드셨나요?" 하나입니다. 경로는 그 판단에 쓰이지 않으면서
           카드에서 가장 눈에 띄는 자리를 차지하고 있었습니다. */}
-      <p className="text-caption text-ink-soft">
-        {primary && (
-          <a
-            href={evidenceLink(primary)}
-            target="_blank"
-            rel="noreferrer"
-            className="underline decoration-line-strong underline-offset-2 hover:text-ink"
-          >
-            근거 보기
-          </a>
-        )}
-        {/* 링크는 한 곳만 엽니다. 그래서 개수는 링크 글자에 넣지 않고 밖에
-            적습니다 — `근거 3곳 보기` 로 적으면 눌렀을 때 세 곳이 열릴 것처럼
-            읽힙니다. */}
-        {evidence.length > 1 && <span> · 모두 {evidence.length}곳</span>}
-      </p>
+      {/* 링크 하나가 한 곳을 엽니다. 전에는 `근거 보기 · 모두 2곳` 이었는데,
+          링크는 그중 한 곳만 열어 나머지는 볼 길이 없었고, 저장소가 둘이면
+          질문과 다른 저장소의 코드가 열리기도 했습니다 — `primaryEvidence` 는
+          줄 범위가 정확한 근거를 먼저 고를 뿐 저장소는 보지 않습니다.
+
+          개수는 적지 않습니다. 한 저장소 안에 근거가 여럿이어도 대표 한 곳만
+          여는데, 숫자를 남기면 같은 어긋남이 다시 생깁니다. 근거가 얼마나
+          확실한지는 위 배지가 말합니다.
+
+          저장소 이름에는 위 입력칸과 같은 마크를 달아 어느 칸의 저장소인지
+          바로 짝지어지게 합니다. */}
+      {links.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-caption text-ink-soft">
+          {links.map((link, index) => (
+            <Fragment key={link.url}>
+              {index > 0 && <span aria-hidden="true">·</span>}
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-w-0 items-center gap-1.5 underline decoration-line-strong underline-offset-2 hover:text-ink"
+              >
+                {link.name ? (
+                  <>
+                    <GithubMark size={12} />
+                    <span className="sr-only">근거 보기: </span>
+                    <span className="font-mono break-all">{link.name}</span>
+                  </>
+                ) : (
+                  "근거 보기"
+                )}
+              </a>
+            </Fragment>
+          ))}
+        </div>
+      )}
     </label>
   );
 }

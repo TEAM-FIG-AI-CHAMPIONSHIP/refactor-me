@@ -13,7 +13,6 @@ import {
 } from "@/lib/match-flow-store";
 import { routes } from "@/lib/routes";
 import { StepNav } from "@/components/ui/StepNav";
-import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 import { rememberRepositoryAsked } from "@/lib/follow-up-shown";
 
@@ -104,7 +103,8 @@ export function ExperienceForm({
 
   /* 미리 체크되는 것은 없습니다. 전에는 저장소 키워드로 고른 항목을 켜 두었는데,
      §6 이 기각한 방식이고 §5.1 의 "모든 후보는 사용자의 확인을 거친다" 와도
-     어긋났습니다. 확인 칸(`CandidateConfirm`)이 그 자리를 맡습니다. */
+     어긋났습니다. 확인은 앞 단계인 GitHub 화면의 확인 칸(`CandidateConfirm`)이
+     맡고, 거기서 고른 것이 여기 `itemIds` 로 들어옵니다. */
   const current: Draft = draft ?? { itemIds: stored?.itemIds ?? [] };
   const { itemIds } = current;
 
@@ -156,15 +156,6 @@ export function ExperienceForm({
 
   return (
     <div className="flex flex-col gap-11">
-      {/* 카탈로그보다 먼저 묻습니다. 아래 목록을 훑고 내려온 뒤에 "사실 저장소
-          에서 이런 걸 봤는데요" 라고 하면, 이미 손으로 고른 것과 겹쳐서 무엇을
-          답하는 질문인지 흐려집니다. */}
-      <CandidateConfirm
-        candidates={askable}
-        checkedIds={new Set(itemIds)}
-        onToggle={toggle}
-      />
-
       {groups.map((group) => (
         <section key={group.id} className="flex flex-col gap-3.5">
           <div className="flex flex-wrap items-baseline gap-2.5 border-b border-line-strong pb-2.5">
@@ -198,9 +189,9 @@ export function ExperienceForm({
                 description={item.description}
                 checked={itemIds.includes(item.id)}
                 onChange={() => toggle(item.id)}
-                /* 위 확인 칸에 올라간 항목은 강조선을 답니다. 같은 항목이 두 곳에
-                   보이는데 표시가 없으면, 위에서 체크한 것이 왜 여기서도 켜져
-                   있는지 설명이 없습니다. */
+                /* 앞 단계 확인 칸에 올라갔던 항목은 강조선을 답니다. 표시가
+                   없으면, 이 화면에서 고른 적 없는 것이 왜 켜져 있는지 설명이
+                   없습니다. */
                 highlighted={askableIdSet.has(item.id)}
               />
             ))}

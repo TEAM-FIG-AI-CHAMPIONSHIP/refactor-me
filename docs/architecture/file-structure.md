@@ -26,7 +26,7 @@
 
 | URL | 확인하는 것 |
 |---|---|
-| `/dev/candidate-confirm` | 저장소 분석(`ANTHROPIC_API_KEY`) 없이 경험 후보 확인 칸과 근거 배지 |
+| `/dev/candidate-confirm` | 저장소 분석(`ANTHROPIC_API_KEY`) 없이 GitHub 저장소 화면의 경험 후보 확인 칸과 근거 배지 (저장소 2개) |
 | `/dev/repository-evidence` | GitHub 근거 수집기가 고른 파일 (`POST /api/dev/repository-evidence`) |
 | `/dev/reverse-result` | 역매칭 결과 카드 (목 데이터) |
 | `/dev/thumbnail` | 투표·제출용 1200×630 썸네일 |

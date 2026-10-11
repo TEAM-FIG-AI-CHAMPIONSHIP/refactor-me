@@ -9,10 +9,11 @@ import {
   AnalysisTerminal,
   type TerminalStep,
 } from "@/components/ui/state/AnalysisTerminal";
-import { Chip } from "@/components/ui/Chip";
 import { RepoField } from "@/components/ui/RepoField";
 import { ArrowLeftIcon, PlusIcon } from "@/components/ui/icons";
-import { useExperience } from "@/lib/experience-store";
+import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
+import type { ExperienceCatalog } from "@/types/data";
+import { saveExperience, useExperience } from "@/lib/experience-store";
 import {
   carriedFromFlow,
   repositoriesToAnalyze,
@@ -27,6 +28,8 @@ import {
   type RepositoryAnalysis,
   type SettledAnalysis,
 } from "@/lib/repository-analysis/browser";
+import { mergeRepositoryCandidates } from "@/lib/repository-analysis/merge";
+import { roleItemIds } from "@/lib/personalize";
 import { parseGithubUrl } from "@/lib/repo-keywords";
 import { routes } from "@/lib/routes";
 
@@ -68,11 +71,12 @@ type FieldStatus = { kind: "loading" } | SettledAnalysis;
 
 export function RepositoryForm({
   role,
-  catalogVersion,
+  catalog,
 }: {
   role: string;
-  catalogVersion: number;
+  catalog: ExperienceCatalog;
 }) {
+  const catalogVersion = catalog.version;
   const router = useRouter();
   const flow = useMatchFlow(role);
   const exit = useMatchExit(role);
@@ -81,6 +85,9 @@ export function RepositoryForm({
   const [statuses, setStatuses] = useState<Record<string, FieldStatus>>({});
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzed, setAnalyzed] = useState(false);
+  /* 고른 경험. 저장이 막힌 브라우저에서도 이 화면은 화면 상태로 돌게
+     `ExperienceForm` 의 `draft` 와 같은 식으로 둡니다. */
+  const [picked, setPicked] = useState<string[] | null>(null);
 
   const repositories =
     draft ??
@@ -93,6 +100,46 @@ export function RepositoryForm({
   /* 화면과 저장이 같은 값을 봅니다(#199). 옛 판정과 그 키워드를 거르는
      일은 `carriedFromFlow` 한 곳에서 합니다. */
   const carried = carriedFromFlow(flow, catalogVersion);
+
+  /* 칸 하나의 상태. 이번에 누른 결과가 먼저고, 이 세션에서 아직 안
+     눌렀으면 뒤로 갔다 온 것일 수 있어 세션에 남은 분석을 씁니다(§13.1). */
+  const statusOf = (url: string): FieldStatus | undefined => {
+    const saved = carried.analyses[url];
+    return (
+      statuses[url] ?? (saved ? { kind: "done", analysis: saved } : undefined)
+    );
+  };
+
+  /* 찾은 경험은 저장소마다 따로 늘어놓지 않고 경험 하나로 접습니다. 저장소
+     셋에서 같은 경험이 나오면 같은 질문을 세 번 하게 됩니다(결정 로그 4).
+     이 직무에서 고를 수 없는 항목은 묻지 않습니다 — 다음 화면 목록에 없어
+     골라도 이어지지 않습니다. */
+  const selectable = new Set(roleItemIds(catalog, role));
+  const candidates = mergeRepositoryCandidates(
+    repositories.flatMap((repository) => {
+      const url = repository.trim();
+      const status = url ? statusOf(url) : undefined;
+      return status?.kind === "done"
+        ? [{ repositoryUrl: url, candidates: status.analysis.candidates }]
+        : [];
+    }),
+  ).filter((candidate) => selectable.has(candidate.experienceId));
+
+  const itemIds = picked ?? experience?.itemIds ?? [];
+
+  /* 고르는 즉시 경험 입력에 담습니다. 다음 화면 목록에서 켜진 채로 보이고,
+     거기서 끄면 여기서도 꺼집니다 — 같은 `itemIds` 를 봅니다. */
+  const toggleCandidate = (id: string) => {
+    const next = itemIds.includes(id)
+      ? itemIds.filter((current) => current !== id)
+      : [...itemIds, id];
+    saveExperience({
+      catalogVersion,
+      itemIds: next,
+      repos: flow?.repositories ?? experience?.repos ?? [],
+    });
+    setPicked(next);
+  };
 
   const nothingToAnalyze = repositories.every(
     (repository) => parseGithubUrl(repository.trim()) === null,
@@ -230,25 +277,7 @@ export function RepositoryForm({
           <div className="flex flex-col gap-3">
             {repositories.map((repository, index) => {
               const trimmed = repository.trim();
-              const fallbackKeywords = trimmed
-                ? carried.repositoryKeywords[trimmed]
-                : undefined;
-              const savedAnalysis = trimmed
-                ? carried.analyses[trimmed]
-                : undefined;
-              /* 이 세션에서 아직 안 눌렀어도 뒤로 갔다 온 것일 수 있습니다.
-                 그때는 세션에 남은 분석을 씁니다(§13.1). 분석 없이 키워드만
-                 남은 옛 세션이면 키워드만 보여 줍니다. */
-              const status: FieldStatus | undefined = trimmed
-                ? (statuses[trimmed] ??
-                  (savedAnalysis
-                    ? { kind: "done", analysis: savedAnalysis }
-                    : undefined))
-                : undefined;
-              const keywords =
-                status?.kind === "done"
-                  ? status.analysis.keywords
-                  : (fallbackKeywords ?? []);
+              const status = trimmed ? statusOf(trimmed) : undefined;
               const candidateCount =
                 status?.kind === "done" ? status.analysis.candidates.length : 0;
               const formatError =
@@ -283,15 +312,6 @@ export function RepositoryForm({
                       <span className="text-caption text-ink-soft">
                         저장소를 살펴보는 중이에요…
                       </span>
-                    )}
-                    {keywords.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
-                        {keywords.map((keyword) => (
-                          <Chip key={keyword} tone="accent">
-                            {keyword}
-                          </Chip>
-                        ))}
-                      </div>
                     )}
                     {status?.kind === "done" && (
                       <span className="text-caption text-ink-soft">
@@ -335,13 +355,23 @@ export function RepositoryForm({
                   ? "다시 살펴보기"
                   : "저장소 분석하기"}
             </Button>
-            {analyzed && !analyzing && (
+            {analyzed && !analyzing && candidates.length > 0 && (
               <span className="text-caption text-ink-soft">
-                찾은 경험은 다음 단계에서 하나씩 확인해요
+                찾은 경험은 아래에서 골라 주세요
               </span>
             )}
           </div>
         </TerminalWindow>
+      )}
+
+      {/* 분석하는 동안에는 감춥니다. 다시 살펴보면 목록이 바뀌는데, 그사이
+          옛 카드를 누를 수 있게 두면 무엇을 고른 것인지 흐려집니다. */}
+      {!analyzing && (
+        <CandidateConfirm
+          candidates={candidates}
+          checkedIds={new Set(itemIds)}
+          onToggle={toggleCandidate}
+        />
       )}
 
       <StepNav
