@@ -218,7 +218,9 @@ export function RepositoryForm({
         <AnalysisTerminal
           steps={SCAN_STEPS}
           title={`refactor.me — ${role}/repository — bash`}
-          label="저장소를 살펴보는 중이에요."
+          /* 저장소마다 나란히 부르고, 하나가 서버에서 길면 60초까지 갑니다
+             (`route.ts` 의 `maxDuration`). */
+          label="저장소를 살펴보는 중이에요. 길면 1분쯤 걸려요."
         />
       ) : (
         <TerminalWindow
