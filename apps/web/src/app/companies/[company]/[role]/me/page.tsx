@@ -123,7 +123,8 @@ export default async function CompanyResultForMePage({
                 막대에 그리면 길이가 비교되는 것처럼 보여서 거짓 그림이
                 됩니다. 개수는 칸마다 숫자로 적습니다. */}
             <p className="text-body text-pretty text-ink-soft">
-              이 회사에서 만들어 볼 프로젝트 {total}개를 순서대로 놨어요
+              {analysis.company.name} {analysis.job.name} 직무에 맞는 프로젝트를{" "}
+              {total}개 제안할게요. 고른 경험에 따라 순서대로 놨어요.
             </p>
           </div>
 
