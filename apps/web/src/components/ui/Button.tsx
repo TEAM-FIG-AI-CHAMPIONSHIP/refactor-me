@@ -23,19 +23,46 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const BASE = [
-  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2",
-  "rounded-btn border px-5 py-3 text-body-sm leading-none font-medium",
+  "inline-flex cursor-pointer items-center justify-center gap-2",
+  "border text-body-sm leading-none",
   "transition-colors no-underline hover:no-underline",
   "disabled:cursor-default disabled:border-line disabled:bg-sunken disabled:text-ink-muted",
 ].join(" ");
 
+/**
+ * 높이 · 여백 · 굵기는 여기서 고릅니다. 화면에서 `px-0` 처럼 덮어쓰면 `cn` 이
+ * 클래스를 합치기만 해서 기본값(`px-5`)이 이길 수 있습니다 — 아이콘 버튼이
+ * 44px 안에 4px 만 남아 점으로 찌그러진 적이 있습니다.
+ *
+ *  text     기본. 44px
+ *  icon     글자 없이 아이콘만 있는 44px 정사각형. 무엇을 하는지는
+ *           `aria-label` 로 알립니다
+ *  compact  GitHub 의 `New issue` 같은 작은 버튼. 아이콘 없이 굵은 글자
+ *           하나로 섭니다. 36px 라 손가락 히트 영역(44px)보다 작으므로, 한
+ *           화면의 가장 중요한 버튼이 아니라 패널 안 동작에만 씁니다.
+ *           모서리는 GitHub 처럼 6px 로 조금 더 둥급니다 — 작은 버튼에 3px 를
+ *           주면 각진 네모로 보여 누를 것처럼 읽히지 않습니다
+ */
+const SHAPES = {
+  text: "min-h-11 rounded-btn px-5 py-3 font-medium",
+  icon: "size-11 shrink-0 rounded-btn p-0 font-medium",
+  compact: "min-h-9 rounded-md px-4 py-2 font-semibold",
+} as const;
+
 export function Button({
   variant = "secondary",
+  shape = "text",
   className,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: Variant;
+  shape?: keyof typeof SHAPES;
+}) {
   return (
-    <button className={cn(BASE, VARIANTS[variant], className)} {...props} />
+    <button
+      className={cn(BASE, SHAPES[shape], VARIANTS[variant], className)}
+      {...props}
+    />
   );
 }
 
@@ -52,7 +79,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={cn(BASE, VARIANTS[variant], className)}
+      className={cn(BASE, SHAPES.text, VARIANTS[variant], className)}
       {...props}
     />
   );

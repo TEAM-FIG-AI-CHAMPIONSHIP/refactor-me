@@ -18,6 +18,7 @@ import { DomainChips } from "@/components/result/DomainChips";
 import { CareersLink } from "@/components/result/CareersLink";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
+import { SUGGESTION_GROUPS } from "@/lib/suggestion-groups";
 import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
@@ -295,8 +296,8 @@ export default async function CompanyResultPage({ params }: Props) {
           {analysis.suggestions.new.length > 0 && (
             <SuggestionWindow
               command="refactor suggest --new"
-              title="새 프로젝트 아이디어"
-              caption="이 회사가 겪은 문제로 새 프로젝트를 생성해요"
+              title={SUGGESTION_GROUPS.new.title}
+              caption={SUGGESTION_GROUPS.new.caption}
             >
               <NewSuggestions
                 scope={picksScope}
@@ -309,8 +310,8 @@ export default async function CompanyResultPage({ params }: Props) {
           {analysis.suggestions.deepen.length > 0 && (
             <SuggestionWindow
               command="refactor suggest --deepen"
-              title="내 프로젝트 업그레이드"
-              caption="이 회사의 문제 해결 방법을 내 프로젝트에 적용해요"
+              title={SUGGESTION_GROUPS.deepen.title}
+              caption={SUGGESTION_GROUPS.deepen.caption}
             >
               <DeepenSuggestions
                 scope={picksScope}
@@ -321,11 +322,16 @@ export default async function CompanyResultPage({ params }: Props) {
             </SuggestionWindow>
           )}
 
-          {/* 고른 제안은 여기서 밖으로 나갑니다. 세션을 끝내는 행동이라 맨
-              아래에 혼자 둡니다. */}
+          {/* 고른 제안은 여기서 밖으로 나갑니다(#300). 세션을 끝내는 행동이라
+              맨 아래에 혼자 둡니다. */}
           <PickedExport
             scope={picksScope}
             heading={`${analysis.company.name} · ${analysis.job.name} — 다음에 만들 것`}
+            company={company}
+            role={role}
+            suggestions={analysis.suggestions}
+            evidence={evidence}
+            catalogVersion={catalog.version}
           />
 
           {/* 카드를 다 읽고 내려온 자리입니다. 경험 입력 흐름을 이 화면에서
