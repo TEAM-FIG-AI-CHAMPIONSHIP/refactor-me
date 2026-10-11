@@ -1,10 +1,11 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { Analysis, Evidence } from "@/types/data";
 import { ChevronDownIcon, ExternalIcon } from "@/components/ui/icons";
 import { CheckMark } from "@/components/ui/CheckMark";
 import { cardStyle } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
 import {
@@ -12,7 +13,9 @@ import {
   isPicked,
   togglePick,
   usePicks,
+  type Picks,
 } from "@/lib/suggestion-picks";
+import { foldView } from "@/lib/suggestion-fold";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
@@ -314,6 +317,87 @@ function SuggestionCard({
 }
 
 /**
+ * 카드 격자. 처음에는 4장만 펼치고 나머지는 접습니다(#286).
+ *
+ * 4장을 고르는 규칙과 펼친 순서는 `foldView` 에 있습니다 — 영역이 겹치지 않게,
+ * 넘겨받은 순서대로(`first` 가 있으면 그 카드부터). 펼치면 접혀 있던 카드가 그
+ * 아래에 원래 순서대로 붙고, 펼친 순서는 체크해도 바뀌지 않습니다. 위의 카드가
+ * 자리를 바꾸지 않아야 보던 카드를 다시 찾지 않습니다.
+ *
+ * 체크한 카드는 접어도 보입니다. 한 번 보인 카드는 "접기" 를 누를 때까지
+ * 남깁니다 — 체크를 모두 풀었다고 방금 누른 카드가 손 밑에서 사라지면 안
+ * 됩니다. `keep` 은 렌더 중에 늘리는데, 체크가 새로 생겼을 때만 바뀌어서 한
+ * 번 더 그리고 멈춥니다(React 의 "props 가 바뀔 때 state 맞추기" 방식).
+ *
+ * 토글은 테두리가 있는 버튼입니다. 묶음 전체를 여닫는 컨트롤이라 본문 글자
+ * 사이의 맨 글자 토글(근거 펼치기)과 무게가 다릅니다. 수에는 무엇을 센 것인지
+ * 붙입니다 — `프로젝트 2개`(design-system).
+ */
+function FoldedGrid<T extends { id: string; domainId: string }>({
+  items,
+  picks,
+  first,
+  renderCard,
+}: {
+  items: T[];
+  picks: Picks;
+  /** 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드 */
+  first?: ReadonlySet<string>;
+  renderCard: (item: T) => React.ReactNode;
+}) {
+  const listId = useId();
+  const [open, setOpen] = useState(false);
+  const pickedIds = items
+    .filter((item) => picks[item.id])
+    .map((item) => item.id);
+  const [keep, setKeep] = useState<ReadonlySet<string>>(() => new Set());
+  if (pickedIds.some((id) => !keep.has(id))) {
+    setKeep(new Set([...keep, ...pickedIds]));
+  }
+  const { visible, hiddenCount, showToggle } = foldView(items, {
+    open,
+    keep,
+    first,
+  });
+
+  return (
+    <div className="flex flex-col gap-3">
+      <ul id={listId} className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        {visible.map((item) => (
+          <li key={item.id}>{renderCard(item)}</li>
+        ))}
+      </ul>
+      {showToggle && (
+        <Button
+          variant="secondary"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => {
+            if (open) setKeep(new Set(pickedIds));
+            setOpen(!open);
+          }}
+          className="self-start"
+        >
+          {open ? (
+            "접기"
+          ) : (
+            <span>
+              프로젝트{" "}
+              <span className="font-mono tabular-nums">{hiddenCount}</span>개 더
+              보기
+            </span>
+          )}
+          <ChevronDownIcon
+            size={14}
+            className={cn("transition-transform", open && "rotate-180")}
+          />
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/**
  * 새로 시작할 것.
  *
  * 만든 게 없어도 착수할 수 있는 제안입니다. 순서는 파이프라인이 준 순서를
@@ -340,35 +424,33 @@ export function NewSuggestions({
   const picks = usePicks(scope);
 
   return (
-    <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-      {suggestions.map((s) => (
-        <li key={s.id}>
-          <SuggestionCard picked={!!picks[s.id]}>
-            <CardMeta
-              domain={domainLabels[s.domainId]}
-              juniorDemand={s.juniorDemand}
-            />
-            <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
-            <StepList scope={scope} id={s.id} title={s.title} steps={s.steps} />
-            <CardFooter
-              issue={
-                <CardIssue
-                  title={s.title}
-                  steps={s.steps}
-                  evidenceIds={s.evidenceIds}
-                  evidence={evidence}
-                  source={source}
-                  catalogVersion={catalogVersion}
-                />
-              }
-              evidence={
-                <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
-              }
-            />
-          </SuggestionCard>
-        </li>
-      ))}
-    </ul>
+    <FoldedGrid
+      items={suggestions}
+      picks={picks}
+      renderCard={(s) => (
+        <SuggestionCard picked={!!picks[s.id]}>
+          <CardMeta
+            domain={domainLabels[s.domainId]}
+            juniorDemand={s.juniorDemand}
+          />
+          <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
+          <StepList scope={scope} id={s.id} title={s.title} steps={s.steps} />
+          <CardFooter
+            issue={
+              <CardIssue
+                title={s.title}
+                steps={s.steps}
+                evidenceIds={s.evidenceIds}
+                evidence={evidence}
+                source={source}
+                catalogVersion={catalogVersion}
+              />
+            }
+            evidence={<EvidenceLinks ids={s.evidenceIds} evidence={evidence} />}
+          />
+        </SuggestionCard>
+      )}
+    />
   );
 }
 
@@ -404,35 +486,34 @@ export function DeepenSuggestions({
   const ordered = groundedFirst(suggestions, grounded);
 
   return (
-    <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-      {ordered.map((s) => (
-        <li key={s.id}>
-          <SuggestionCard picked={!!picks[s.id]}>
-            <CardMeta
-              domain={domainLabels[s.domainId]}
-              juniorDemand={s.juniorDemand}
-            />
-            <FromTo from={s.from} to={s.to} />
-            <StepList scope={scope} id={s.id} title={s.to} steps={s.steps} />
-            <CardFooter
-              issue={
-                <CardIssue
-                  title={s.to}
-                  from={s.from}
-                  steps={s.steps}
-                  evidenceIds={s.evidenceIds}
-                  evidence={evidence}
-                  source={source}
-                  catalogVersion={catalogVersion}
-                />
-              }
-              evidence={
-                <EvidenceLinks ids={s.evidenceIds} evidence={evidence} />
-              }
-            />
-          </SuggestionCard>
-        </li>
-      ))}
-    </ul>
+    <FoldedGrid
+      items={ordered}
+      picks={picks}
+      first={grounded}
+      renderCard={(s) => (
+        <SuggestionCard picked={!!picks[s.id]}>
+          <CardMeta
+            domain={domainLabels[s.domainId]}
+            juniorDemand={s.juniorDemand}
+          />
+          <FromTo from={s.from} to={s.to} />
+          <StepList scope={scope} id={s.id} title={s.to} steps={s.steps} />
+          <CardFooter
+            issue={
+              <CardIssue
+                title={s.to}
+                from={s.from}
+                steps={s.steps}
+                evidenceIds={s.evidenceIds}
+                evidence={evidence}
+                source={source}
+                catalogVersion={catalogVersion}
+              />
+            }
+            evidence={<EvidenceLinks ids={s.evidenceIds} evidence={evidence} />}
+          />
+        </SuggestionCard>
+      )}
+    />
   );
 }
