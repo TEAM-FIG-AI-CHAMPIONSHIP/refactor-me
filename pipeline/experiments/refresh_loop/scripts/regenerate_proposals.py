@@ -272,7 +272,8 @@ def main() -> int:
         "affected": len(targets), "combos": len(packs), "generated": 0, "new": 0, "deepen": 0,
         "new_article_evidence": 0, "summary_only": 0, "held": 0,
     }
-    per_combo = []
+    # 건너뛴 조합도 적는다 — ⑥ 이 "보류" 와 가르려고 읽는다(빈 조합은 12개월 지난 근거가 게시본에 남는다)
+    per_combo = [{"combo": f"{slug}/{job}", "skipped": "no_area_evidence"} for slug, job in sorted(missing)]
     new_ids = set(fresh)
     status = 0
 
@@ -294,7 +295,7 @@ def main() -> int:
             continue
 
         result, reason, warnings = None, None, []
-        current, refused, attempt = payload, None, 0
+        current, refused, last_refused, attempt = payload, None, False, 0
         while attempt < 2:
             attempt += 1
             spent = usage["input"] + usage["output"] + usage["cache_read"] + usage["cache_write"]
@@ -312,12 +313,13 @@ def main() -> int:
             usage["cache_read"] += u.cache_read_input_tokens or 0
             usage["cache_write"] += u.cache_creation_input_tokens or 0
             text = "".join(block.text for block in message.content if block.type == "text")
-            tag = "summary" if current is not payload else str(attempt)
+            tag = f"summary.{attempt}" if current is not payload else str(attempt)
             save_json(
                 work_dir / "responses" / f"{pack['company_slug']}__{pack['job_slug']}.{tag}.json",
                 {"text": text, "stop_reason": message.stop_reason},
             )
-            if message.stop_reason == "refusal":
+            last_refused = message.stop_reason == "refusal"
+            if last_refused:
                 details = getattr(message, "stop_details", None)
                 refused = getattr(details, "category", None) or "unknown"
                 if current is not payload:
@@ -340,7 +342,8 @@ def main() -> int:
             print(f"[{label}] {attempt}번째 응답이 검증을 못 넘음 — {reason}")
         if status == EXIT_BUDGET:
             break
-        if not result and refused and current is not payload:
+        # 보류는 마지막 응답까지 거부였을 때만이다. 요약만 실은 뒤 형식 오류로 끝나면 형식 오류(4)다
+        if not result and last_refused and current is not payload:
             counts["held"] += 1
             per_combo.append({"combo": label, "held": f"refusal:{refused}", "error": reason})
             print(f"[{label}] 갱신 보류 — {reason}. 결과를 쓰지 않아 ⑥ 이 지금 게시본을 그대로 둡니다")

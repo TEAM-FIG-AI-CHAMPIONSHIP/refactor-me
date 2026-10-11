@@ -84,6 +84,7 @@ def main() -> int:
 
     index = load_json(index_path)
     slug_by_name = {c["name"]: c["slug"] for c in index["companies"]}
+    published_combos = {(c["slug"], j["slug"]) for c in index["companies"] for j in c.get("jobs", [])}
     name_by_slug = {v: k for k, v in slug_by_name.items()}
     affected = load_json(loop_dir / "affected.json")
     targets = sorted({(slug_by_name.get(a["company"], a["company"]), a["role"]) for a in affected})
@@ -99,14 +100,23 @@ def main() -> int:
     experience_catalog = load_json(EXPERIENCE_PATH)
     areas_by_name = load_area_companies_by_name(GROUP_AREA_DIR)
 
+    summary_path = WORK_DIR / loop_dir.name / "regenerate_summary.json"
+    held = set()
+    if summary_path.exists():
+        held = {c["combo"] for c in load_json(summary_path).get("combos", []) if c.get("held")}
+
     rows = []
     for slug, job in targets:
         name = name_by_slug.get(slug, slug)
         label = f"{slug}/{job}"
         output_path = outputs_dir / slug / f"{job}.json"
+        if (slug, job) not in published_combos:
+            rows.append({"combo": label, "written": False, "reasons": ["not_published"]})
+            print(f"[{label}] 게시 조합이 아니라 건너뜀")
+            continue
         if not output_path.exists():
-            rows.append({"combo": label, "written": False, "reasons": ["no_generation"]})
-            print(f"[{label}] ⑤ 결과가 없어 건너뜀 — 지금 게시본을 그대로 둡니다")
+            rows.append({"combo": label, "written": False, "reasons": ["held" if label in held else "no_generation"]})
+            print(f"[{label}] ⑤ 결과가 없어 건너뜀({'보류' if label in held else '생성 없음'}) — 지금 게시본을 그대로 둡니다")
             continue
 
         published_path = published_root / slug / f"{job}.json"
@@ -169,14 +179,16 @@ def main() -> int:
                 "note": "; ".join(f"{r['combo']} {'게시' if r['written'] else '미게시 ' + ','.join(r['reasons'])}" for r in rows),
             },
         )
-    # 하나도 못 썼으면 화면이 그대로라 루프가 이어진 게 아니다 — 멈춘다.
-    # 다만 다시 만들 조합이 없거나(④ 가 아무것도 못 붙임) 모두 ⑤ 보류(사용 정책 거부)면
-    # "할 일 없음" 이다 — 9월 게시본이 맞는 결과라 ⑧ 까지 잇는다(#274 A)
-    if written or all(r["reasons"] == ["no_generation"] for r in rows):
-        if not written:
-            print("다시 게시할 조합이 없습니다 — 할 일 없음(지금 게시본 유지)")
-        return 0
-    return 1
+    # 영향받은 조합은 모두 게시되거나 ⑤ 보류(사용 정책 거부 — 9월 게시본이 맞는 결과)여야 ⑧ 까지 잇는다.
+    # 그 밖에 못 쓴 조합(게시 기준 미달 · ⑤ 가 근거 없어 건너뜀)은 12개월 지난 근거나 이전 제안이
+    # 화면에 남으니 멈춘다 — 사람이 보고 정한다. 대상이 0개면 "할 일 없음" 으로 잇는다(#274)
+    left = [r["combo"] for r in rows if not r["written"] and r["reasons"] not in (["held"], ["not_published"])]
+    if left:
+        print(f"게시도 보류도 아닌 조합 {left} — 지금 게시본에 지난 근거가 남을 수 있어 멈춥니다")
+        return 1
+    if not written:
+        print("다시 게시할 조합이 없습니다 — 할 일 없음(지금 게시본 유지)")
+    return 0
 
 
 if __name__ == "__main__":
