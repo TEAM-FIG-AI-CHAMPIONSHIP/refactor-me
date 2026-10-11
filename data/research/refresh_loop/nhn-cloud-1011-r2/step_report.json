@@ -1,0 +1,163 @@
+{
+  "loop_id": "nhn-cloud-1011-r2",
+  "company": "NHN Cloud",
+  "collect_run": "final-1010",
+  "started_at": "2026-10-11T04:59:28+00:00",
+  "finished_at": "2026-10-11T05:00:48+00:00",
+  "status": "failed",
+  "token_budget": 300000,
+  "tokens_used": 63300,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 3,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 3,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 final-1010 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/nhn-cloud-1011-r2",
+        "--company",
+        "NHN Cloud",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-10-11T04:59:28+00:00",
+      "seconds": 8.8,
+      "ended_at": "2026-10-11T04:59:37+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 3,
+          "assigned": 1,
+          "assigned_same_roles": 1,
+          "no_role": 0,
+          "unassigned": 2
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/nhn-cloud-1011-r2",
+        "--company",
+        "NHN Cloud",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-10-11T04:59:37+00:00",
+      "seconds": 0.0,
+      "ended_at": "2026-10-11T04:59:37+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/nhn-cloud-1011-r2",
+        "--collect-run",
+        "final-1010"
+      ],
+      "started_at": "2026-10-11T04:59:37+00:00",
+      "seconds": 70.8,
+      "ended_at": "2026-10-11T05:00:48+00:00",
+      "returncode": 4,
+      "report": {
+        "counts": {
+          "affected": 2,
+          "combos": 2,
+          "generated": 1,
+          "new": 2,
+          "deepen": 2,
+          "new_article_evidence": 0
+        },
+        "tokens": {
+          "input": 41545,
+          "output": 9587,
+          "cache_read": 12168,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 1/2조합 생성"
+      },
+      "status": "failed"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "status": "not_run"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "status": "not_run"
+    }
+  ]
+}
