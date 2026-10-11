@@ -485,16 +485,22 @@ export function DeepenSuggestions({
           picked={!!picks[s.id]}
           onExpandChange={onExpandChange}
         >
-          {/* 출발점이 이 카드에서 가장 큰 줄입니다. 이 무리가 "내 프로젝트에
-              더한다" 는 것을 말하는 줄이라, 작게 두면 카드가 새 프로젝트
-              카드와 똑같이 읽혔습니다. 색은 `ink-soft` 입니다 — 강조색은
-              누르는 것에만 쓰여서 링크로 읽혔습니다. 갈 곳은 한 단계 작은
-              `text-h3` 로 둬서 출발점 아래에 딸린 줄로 읽히게 합니다. */}
-          <div className="flex flex-col gap-1">
-            <p className="text-h2 font-semibold text-pretty text-ink-soft">
-              {s.from}
+          {/* 출발점은 셸의 `#` 주석 줄입니다. 창이 `refactor suggest
+              --deepen` 이라, 코드에서 주석이 "아래 줄의 맥락" 이듯 출발점이
+              아래 업그레이드의 맥락으로 읽힙니다. 크기 · 색 · 라벨로만
+              나누면 두 문장이 서로 다른 제목처럼 겨뤘습니다.
+
+              색은 셸 주석 줄 색(`comment`)입니다. `#` 만 고정폭이고 문장은
+              고딕입니다 — 고정폭 한글은 자간이 벌어집니다. 줄이 넘어가도
+              `#` 아래로 들어가지 않게 기호를 따로 세웁니다. */}
+          <div className="flex flex-col gap-1.5">
+            <p className="flex gap-2 text-body text-pretty text-comment">
+              <span aria-hidden="true" className="shrink-0 font-mono">
+                #
+              </span>
+              <span>{s.from}</span>
             </p>
-            <h3 className="text-h3 font-semibold text-pretty">{s.to}</h3>
+            <h3 className="text-h2 font-semibold text-pretty">{s.to}</h3>
           </div>
         </ProjectCard>
       )}
