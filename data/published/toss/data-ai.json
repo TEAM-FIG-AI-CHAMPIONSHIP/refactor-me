@@ -17,8 +17,7 @@
       "id": "dom-toss-01",
       "label": "LLM 프로덕션 적용과 서빙 엔지니어링",
       "counts": {
-        "blog": 6,
-        "job": 19
+        "blog": 6
       },
       "evidenceIds": [
         "ev-9bb8e6b96e74d36e",
@@ -26,26 +25,7 @@
         "ev-1aed3551b553f04e",
         "ev-fd707c368cc0b2c5",
         "ev-b5b6b1b14b30f290",
-        "ev-47bf9aa9c5c21614",
-        "ev-job-01caddb180742586",
-        "ev-job-157970e232d1dc79",
-        "ev-job-187c2f4ab2be4751",
-        "ev-job-284fdb9f3ad3fa62",
-        "ev-job-28fce7a0f5899f3c",
-        "ev-job-3d4cefea4f67a0f3",
-        "ev-job-4a370c9f5f4869c9",
-        "ev-job-52d19331b872a635",
-        "ev-job-6476c16c4b5ee270",
-        "ev-job-65188402d5e297b5",
-        "ev-job-7aa6d072738aa451",
-        "ev-job-a2e4c743da5451b4",
-        "ev-job-b90693e5de07bc50",
-        "ev-job-c9cb41466c3ebf3a",
-        "ev-job-cc92610c38bd0493",
-        "ev-job-d068179941c5f1ff",
-        "ev-job-e352835d1585be1e",
-        "ev-job-f9d7204b42c5570c",
-        "ev-job-fc1600a0a1df3091"
+        "ev-47bf9aa9c5c21614"
       ]
     },
     {
@@ -75,19 +55,11 @@
       "id": "dom-toss-05",
       "label": "비즈니스 데이터 지표 설계와 분석",
       "counts": {
-        "blog": 2,
-        "job": 7
+        "blog": 2
       },
       "evidenceIds": [
         "ev-306dc8138da3748c",
-        "ev-a04d78ea98c4ddde",
-        "ev-job-1062536f67b396b0",
-        "ev-job-4109238368cf81a7",
-        "ev-job-5be565ca64062439",
-        "ev-job-7c19d5ef8581ce4b",
-        "ev-job-b90693e5de07bc50",
-        "ev-job-e9f08ca57da401b0",
-        "ev-job-f8408689b776b75c"
+        "ev-a04d78ea98c4ddde"
       ]
     }
   ],
@@ -447,206 +419,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://toss.tech/article/toss-da-mtvi"
-    },
-    {
-      "id": "ev-job-01caddb180742586",
-      "title": "AI Product Team Leader",
-      "publishedAt": "2026-06-29",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-1062536f67b396b0",
-      "title": "토스페이먼츠 데이터 엔지니어 공개채용 (7년 이하) (~9/10)",
-      "publishedAt": "2026-08-26",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-157970e232d1dc79",
-      "title": "AI Engineer (Brain, AIOC)",
-      "publishedAt": "2026-03-02",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-187c2f4ab2be4751",
-      "title": "AI Engineer (WM)",
-      "publishedAt": "2026-08-05",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-284fdb9f3ad3fa62",
-      "title": "Privacy Manager (AI)",
-      "publishedAt": "2026-07-06",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-28fce7a0f5899f3c",
-      "title": "AI Engineer (Model)",
-      "publishedAt": "2026-06-09",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-3d4cefea4f67a0f3",
-      "title": "ML Engineer (LLM)",
-      "publishedAt": "2025-12-31",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-4109238368cf81a7",
-      "title": "토스쇼핑 음성 데이터 검수 스태프 (팀원)",
-      "publishedAt": "2026-06-24",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-4a370c9f5f4869c9",
-      "title": "Product Manager (LLM)",
-      "publishedAt": "2026-01-29",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-52d19331b872a635",
-      "title": "Data Product Manager (AI)",
-      "publishedAt": "2025-08-08",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-5be565ca64062439",
-      "title": "IT Planning Manager (데이터 변경통제)",
-      "publishedAt": "2026-09-02",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-6476c16c4b5ee270",
-      "title": "Technical Product Owner (AI)",
-      "publishedAt": "2025-04-04",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-65188402d5e297b5",
-      "title": "Product Owner (User Journey)",
-      "publishedAt": "2026-07-14",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-7aa6d072738aa451",
-      "title": "AI Platform Engineer (Platform)",
-      "publishedAt": "2026-02-27",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-7c19d5ef8581ce4b",
-      "title": "Security Audit Manager (개인정보 및 데이터관리 담당)",
-      "publishedAt": "2025-04-29",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-a2e4c743da5451b4",
-      "title": "ML Engineer (ML/LLM Ops)",
-      "publishedAt": "2023-02-02",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-b90693e5de07bc50",
-      "title": "Data Engineer (금융데이터/AI)",
-      "publishedAt": "2026-07-29",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-c9cb41466c3ebf3a",
-      "title": "AI Engineer (Ads)",
-      "publishedAt": "2026-09-09",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-cc92610c38bd0493",
-      "title": "AI Manager",
-      "publishedAt": "2026-08-14",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-d068179941c5f1ff",
-      "title": "AI Engineer (Commerce)",
-      "publishedAt": "2025-04-15",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-e352835d1585be1e",
-      "title": "Server Developer (AI Platform)",
-      "publishedAt": "2026-05-13",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-e9f08ca57da401b0",
-      "title": "Data Engineer (금융데이터/재무)",
-      "publishedAt": "2026-08-05",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-f8408689b776b75c",
-      "title": "Data Engineer (금융데이터/자문)",
-      "publishedAt": "2026-08-07",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-f9d7204b42c5570c",
-      "title": "AI Platform Engineer (Serving)",
-      "publishedAt": "2026-06-26",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-fc1600a0a1df3091",
-      "title": "AI Platform Engineer (Inference Pipeline)",
-      "publishedAt": "2026-09-04",
-      "source": "job",
-      "url": "https://toss.im/career/jobs",
-      "collectedAt": "2026-09-11"
     }
   ]
 }

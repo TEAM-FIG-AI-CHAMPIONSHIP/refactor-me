@@ -21,8 +21,8 @@ import { Chip, ChipCount } from "@/components/ui/Chip";
  * 없습니다. 틀렸는지 볼 수 없는 숫자를 근거처럼 적어 두면, 근거를 붙인 것이
  * 오히려 신뢰를 깎습니다. 매칭을 고치면 그때 다시 켭니다.
  *
- * 데이터는 그대로 둡니다 — `counts.job` 과 `ev-job-` 근거는 게시본에 남아
- * 있고, 둘이 어긋나지 않는지는 `analysis_validation` 이 계속 지킵니다.
+ * 데이터에서도 뺐습니다(#281) — 채용 공고는 분석 출처가 아니라는 팀 결정으로
+ * 게시본에 `counts.job` 과 `ev-job-` 근거가 없습니다.
  */
 export function DomainChips({ domains }: { domains: Analysis["domains"] }) {
   return (

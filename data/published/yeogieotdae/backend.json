@@ -17,8 +17,7 @@
       "id": "dom-yeogi-01",
       "label": "DB 커넥션 풀 유휴 연결 타임아웃 추적",
       "counts": {
-        "blog": 1,
-        "job": 0
+        "blog": 1
       },
       "evidenceIds": [
         "ev-a29d742da2f8f738"
@@ -28,8 +27,7 @@
       "id": "dom-yeogi-02",
       "label": "웹·웹뷰 단일 코드베이스 프론트엔드 아키텍처와 도메인 설계",
       "counts": {
-        "blog": 3,
-        "job": 0
+        "blog": 3
       },
       "evidenceIds": [
         "ev-ecbc6a46fbf8a161",
@@ -41,8 +39,7 @@
       "id": "dom-yeogi-03",
       "label": "백엔드 성능 최적화와 클라우드 인프라·플랫폼 운영",
       "counts": {
-        "blog": 11,
-        "job": 0
+        "blog": 11
       },
       "evidenceIds": [
         "ev-a97546794239a78a",

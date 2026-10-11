@@ -27,8 +27,7 @@
       "id": "dom-channel-04",
       "label": "상담 AI 에이전트의 음성·RAG 모델링과 평가 파이프라인",
       "counts": {
-        "blog": 9,
-        "job": 5
+        "blog": 9
       },
       "evidenceIds": [
         "ev-76e231d8e3bf4056",
@@ -39,12 +38,7 @@
         "ev-5b453441e082713e",
         "ev-c4c27d489f9a3e0a",
         "ev-c7f6f03d30b41b63",
-        "ev-29751e7437fb43bd",
-        "ev-job-5694a4c8ea707707",
-        "ev-job-8ac37bb4e8750285",
-        "ev-job-aea80e8eb241c51c",
-        "ev-job-d646b1d2e76533ab",
-        "ev-job-fd7b9a95307f1e04"
+        "ev-29751e7437fb43bd"
       ]
     }
   ],
@@ -353,46 +347,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.channel.io/kr/articles/406f203b"
-    },
-    {
-      "id": "ev-job-5694a4c8ea707707",
-      "title": "AI-BPO Business Development, Senior",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://channel.io/kr/careers",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-8ac37bb4e8750285",
-      "title": "AI Product Owner",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://channel.io/kr/careers",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-aea80e8eb241c51c",
-      "title": "Applied AI Engineer",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://channel.io/kr/careers",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-d646b1d2e76533ab",
-      "title": "음성 데이터 라벨링(단기 계약직)",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://channel.io/kr/careers",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-fd7b9a95307f1e04",
-      "title": "AI-BPO AX Business Operation, Senior",
-      "publishedAt": "",
-      "source": "job",
-      "url": "https://channel.io/kr/careers",
-      "collectedAt": "2026-09-11"
     }
   ]
 }
