@@ -374,9 +374,10 @@ export type ReverseCandidate = {
  * 모자란 것을 전부 늘어놓지 않습니다. `step` 인 제안은 저마다 하나씩
  * 모자란데, 그걸 다 적으면 할 일 목록이 되어 "하나만 배우면" 이라는 말과
  * 어긋납니다. 걸린 제안이 가장 많은 항목 하나만 고릅니다. 동점이면 카탈로그
- * 순서에서 앞선 것을 씁니다. `/me` 의 `groupByMissing()` 과 같아서
- * 카드에 적힌 경험이 들어가서 처음 보이는 묶음과 같습니다. 순서를
- * 안 주면 먼저 센 쪽을 씁니다.
+ * 순서에서 앞선 것을 씁니다. 순서를 받았으면 그 목록에 없는 id 는
+ * 세지 않습니다. `/me` 의 `groupByMissing()` 이 직무 밖 항목으로
+ * 묶음을 만들지 않으므로, 카드가 그 묶음에 없는 이름을 적지 않습니다.
+ * 순서를 안 주면 먼저 센 쪽을 쓰고, 직무 밖도 셉니다.
  *
  * ── 이름과 개수가 **같은 항목에서** 나와야 합니다 ─────────────────────
  *
@@ -392,10 +393,13 @@ function topMissing(
   itemLabels: Record<string, string>,
   catalogOrder: string[] = [],
 ): { label: string; count: number } | undefined {
+  const allowed =
+    catalogOrder.length > 0 ? new Set(catalogOrder) : undefined;
   const counts = new Map<string, number>();
   for (const { missing } of steps) {
     const id = missing[0];
-    if (id) counts.set(id, (counts.get(id) ?? 0) + 1);
+    if (!id || (allowed && !allowed.has(id))) continue;
+    counts.set(id, (counts.get(id) ?? 0) + 1);
   }
 
   const order = new Map(catalogOrder.map((id, index) => [id, index]));
@@ -420,6 +424,21 @@ function topMissing(
 }
 
 /**
+ * 목적격 조사. 괄호 안을 뺀 뒤 마지막 한글을 봅니다.
+ * `부하 테스트(k6)` 는 `를`, 한글로 끝나지 않으면 `을(를)`.
+ */
+function objectParticle(word: string): "을" | "를" | "을(를)" {
+  const bare = word.replace(/\([^)]*\)/g, "");
+  let last: number | undefined;
+  for (const char of bare) {
+    const code = char.charCodeAt(0);
+    if (code >= 0xac00 && code <= 0xd7a3) last = code;
+  }
+  if (last === undefined) return "을(를)";
+  return (last - 0xac00) % 28 === 0 ? "를" : "을";
+}
+
+/**
  * 회사 하나를 어느 칸에 넣을지 정하고, 왜 거기인지를 한 줄로 적습니다.
  *
  * ─────────────────────────────────────────────────────────────────────────
@@ -440,15 +459,6 @@ function topMissing(
  * 않습니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
-/** 목적격 조사. 한글이 아니거나 받침이 없으면 `를`. */
-function objectParticle(word: string): "을" | "를" {
-  const last = word.at(-1);
-  if (!last) return "를";
-  const code = last.charCodeAt(0);
-  if (code < 0xac00 || code > 0xd7a3) return "를";
-  return (code - 0xac00) % 28 === 0 ? "를" : "을";
-}
-
 function foldCompany(
   candidate: ReverseCandidate,
   input: ExperienceInput,
@@ -499,7 +509,7 @@ function foldCompany(
     stage: "far",
     body: topDomain
       ? `${topDomain} 쪽을 자주 다뤄요`
-      : "지금 경험으로 시작할 수 있는 프로젝트가 아직 없어요",
+      : "처음 다뤄 볼 경험이 여럿인 프로젝트예요",
   };
 }
 

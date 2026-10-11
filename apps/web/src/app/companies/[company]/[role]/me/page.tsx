@@ -19,7 +19,10 @@ import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 import { MyStages } from "./MyStages";
 
-type Props = { params: Promise<{ company: string; role: string }> };
+type Props = {
+  params: Promise<{ company: string; role: string }>;
+  searchParams: Promise<{ from?: string | string[] }>;
+};
 
 export const dynamicParams = false;
 
@@ -55,8 +58,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * 경험이 없을 때 입력 화면으로 바로 보내지 않습니다. 링크를 받고 처음 온
  * 사람이 이 화면이 무엇인지 보고 나서 정할 수 있어야 합니다.
  */
-export default async function CompanyResultForMePage({ params }: Props) {
+export default async function CompanyResultForMePage({
+  params,
+  searchParams,
+}: Props) {
   const { company, role } = await params;
+  const { from } = await searchParams;
+  /* 결과 카드만 `?from=match` 를 붙입니다. 회사 페이지·경험 입력에서 온
+     사람은 역매칭을 거친 적이 없어서, 뒤로가 그쪽으로 가면 안 됩니다. */
+  const fromMatch = from === "match";
   const analysis = getAnalysis(company, role);
   if (!analysis) notFound();
 
@@ -142,22 +152,34 @@ export default async function CompanyResultForMePage({ params }: Props) {
 
           <StepNav
             back={
-              <ButtonLink
-                variant="secondary"
-                href={routes.matchResult(role)}
-              >
-                <ArrowLeftIcon size={14} strokeWidth={1.7} />
-                다른 회사 보기
-              </ButtonLink>
+              fromMatch ? (
+                <ButtonLink
+                  variant="secondary"
+                  href={routes.matchResult(role)}
+                >
+                  <ArrowLeftIcon size={14} strokeWidth={1.7} />
+                  다른 회사 보기
+                </ButtonLink>
+              ) : (
+                <ButtonLink
+                  variant="secondary"
+                  href={routes.companyResult(company, role)}
+                >
+                  <ArrowLeftIcon size={14} strokeWidth={1.7} />
+                  전체 제안 보기
+                </ButtonLink>
+              )
             }
             next={
-              <ButtonLink
-                variant="secondary"
-                href={routes.companyResult(company, role)}
-              >
-                전체 제안 보기
-                <ArrowRightIcon size={16} />
-              </ButtonLink>
+              fromMatch ? (
+                <ButtonLink
+                  variant="secondary"
+                  href={routes.companyResult(company, role)}
+                >
+                  전체 제안 보기
+                  <ArrowRightIcon size={16} />
+                </ButtonLink>
+              ) : undefined
             }
           />
         </PageWidth>

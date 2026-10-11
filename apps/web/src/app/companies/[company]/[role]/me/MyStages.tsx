@@ -9,7 +9,7 @@ import {
 } from "@/lib/personalize";
 import { useExperience } from "@/lib/experience-store";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
-import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
+import { StageBadge, STAGE_ORDER, stageLabel } from "@/components/ui/StageBadge";
 import { ButtonLink, Button } from "@/components/ui/Button";
 import { cardStyle } from "@/components/ui/Card";
 import { CheckMark } from "@/components/ui/CheckMark";
@@ -69,11 +69,6 @@ import type { Stage } from "@/lib/personalize";
  * "것" 을 여남은 번 되풀이하고 있었습니다.
  * ──────────────────────────────────────────────────────────────────────
  */
-const STAGE_TITLE: Record<Stage, string> = {
-  fit: "지금 만들기",
-  step: "다음에 만들기",
-  far: "나중에 만들기",
-};
 
 /**
  * 설명은 세 절이 **같은 짜임**을 씁니다 — 지금 착수하면 **새로 배워야 하는
@@ -128,7 +123,7 @@ function SectionHead({
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-      <h2 className="text-h2 font-semibold text-ink">{STAGE_TITLE[stage]}</h2>
+      <h2 className="text-h2 font-semibold text-ink">{stageLabel(stage)}</h2>
       {/* 옆의 제목이 이미 무엇인지 말하므로 배지는 코드만 답니다. 색을 못 보는
           경우를 위해 코드는 남깁니다. */}
       <StageBadge stage={stage} label={null} />
@@ -189,31 +184,24 @@ function PickToggle({
  */
 function SuggestionRow({
   item,
-  evidence,
+  links,
   picked,
   onToggle,
   issue,
   continuingExperience,
 }: {
   item: Item;
-  evidence: Record<string, Evidence>;
+  links: Evidence[];
   picked: boolean;
   onToggle: () => void;
   issue: React.ReactNode;
-  /** FIT 카드에만. 이 과제와 이어지는, 이미 해 본 경험 이름. */
+  /** FIT 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
   continuingExperience?: string;
 }) {
-  const links = item.evidenceIds
-    .map((id) => evidence[id])
-    .filter((e): e is Evidence => !!e);
-  const blogCount = links.filter((e) => e.source === "blog").length;
-  const jobCount = links.filter((e) => e.source === "job").length;
-  const evidenceSummary = [
-    blogCount > 0 ? `이 회사 블로그 글 ${blogCount}편` : null,
-    jobCount > 0 ? `채용 공고 ${jobCount}건` : null,
-  ]
-    .filter((part) => part !== null)
-    .join(" · ");
+  let blogCount = 0;
+  for (const link of links) {
+    if (link.source === "blog") blogCount += 1;
+  }
 
   return (
     <article
@@ -252,9 +240,22 @@ function SuggestionRow({
           아무 열린 group 이나** 잡습니다 — 묶음이 펼쳐져 있으면 접혀 있는
           이 줄의 화살표까지 같이 돌아갔습니다. */}
       <details className="group/steps border-t border-line pt-3">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted transition-colors hover:text-ink">
-          해볼 것 {item.steps.length}가지
-          {evidenceSummary && ` · ${evidenceSummary}`}
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-caption text-ink-muted transition-colors hover:text-ink">
+          해볼 것
+          <span className="font-mono text-meta tabular-nums">
+            {item.steps.length}
+          </span>
+          가지
+          {blogCount > 0 && (
+            <>
+              <span aria-hidden="true">·</span>
+              이 회사 블로그 글
+              <span className="font-mono text-meta tabular-nums">
+                {blogCount}
+              </span>
+              편
+            </>
+          )}
           <ChevronDownIcon
             size={13}
             className="transition-transform group-open/steps:rotate-180"
@@ -449,17 +450,14 @@ export function MyStages({
      모르는 값이라 여기서 읽습니다. */
   const repos = input.repos ?? [];
 
-  const issueFor = (item: Item) => (
+  const issueFor = (item: Item, links: Evidence[]) => (
     <IssueButton
       repos={repos}
       draft={{
         title: item.title,
         from: item.from,
         steps: item.steps,
-        evidence: item.evidenceIds
-          .map((id) => evidence[id])
-          .filter((e): e is Evidence => !!e)
-          .map((e) => ({ title: e.title, url: e.url })),
+        evidence: links.map((e) => ({ title: e.title, url: e.url })),
         source: {
           companyName: analysis.company.name,
           jobName: analysis.job.name,
@@ -469,28 +467,26 @@ export function MyStages({
     />
   );
 
-  const continuingExperience = (item: Item) => {
-    const chosen = new Set(input.itemIds);
-    const names = item.itemIds
-      .filter((id) => chosen.has(id))
-      .map((id) => label(id));
-    return names.length > 0 ? names.join(" · ") : undefined;
-  };
-
   const renderRows = (list: Item[], showContinuing = false) =>
-    list.map((item) => (
-      <SuggestionRow
-        key={item.id}
-        item={item}
-        evidence={evidence}
-        picked={picks.has(item.id)}
-        onToggle={() => picks.toggle(item.id)}
-        issue={issueFor(item)}
-        continuingExperience={
-          showContinuing ? continuingExperience(item) : undefined
-        }
-      />
-    ));
+    list.map((item) => {
+      const links = item.evidenceIds
+        .map((id) => evidence[id])
+        .filter((e): e is Evidence => !!e);
+      const names = showContinuing
+        ? item.itemIds.map((id) => label(id)).join(" · ")
+        : "";
+      return (
+        <SuggestionRow
+          key={item.id}
+          item={item}
+          links={links}
+          picked={picks.has(item.id)}
+          onToggle={() => picks.toggle(item.id)}
+          issue={issueFor(item, links)}
+          continuingExperience={names || undefined}
+        />
+      );
+    });
 
   const groupAction = (group: ByCapability<Item>) => {
     const ids = group.suggestions.map((s) => s.id);
@@ -641,7 +637,11 @@ export function MyStages({
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
-        stageTitles={STAGE_TITLE}
+        stageTitles={{
+          fit: stageLabel("fit"),
+          step: stageLabel("step"),
+          far: stageLabel("far"),
+        }}
         stageOrder={STAGE_ORDER}
         picked={[...picks.picked]
           .map((id) => byId.get(id))

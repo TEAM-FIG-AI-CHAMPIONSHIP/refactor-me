@@ -129,12 +129,18 @@ function EvidenceLinks({
   const items = ids.map((id) => evidence[id]).filter((e): e is Evidence => !!e);
   if (items.length === 0) return null;
 
+  const blogCount = items.filter((item) => item.source === "blog").length;
+
   return (
     /* 바닥에 붙이는 일은 `CardFooter` 가 합니다 — 근거 줄만 내려가면 그 위
-       이슈 줄이 `steps` 뒤에 그대로 남아 카드마다 높이가 어긋납니다. */
+       이슈 줄이 `steps` 뒤에 그대로 남아 카드마다 높이가 어긋납니다.
+       한글 문장은 고딕, 수만 고정폭입니다. 제안 근거에는 채용 공고가
+       붙지 않아 `/me` 와 같은 말로 셉니다. */
     <details className="group/ev border-t border-line pt-3">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted transition-colors hover:text-ink">
-        근거 {items.length}건 · BLOG
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-caption text-ink-muted transition-colors hover:text-ink">
+        이 회사 블로그 글
+        <span className="font-mono text-meta tabular-nums">{blogCount}</span>
+        편
         <ChevronDownIcon
           size={13}
           className="transition-transform group-open/ev:rotate-180"
