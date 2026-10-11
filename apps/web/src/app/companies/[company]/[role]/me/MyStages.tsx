@@ -162,8 +162,8 @@ function PickToggle({
       onClick={onToggle}
       aria-pressed={picked}
       /* `items-start` + `gap-2.5` 는 `StepList` 와 같은 값입니다. `CheckMark`
-         의 inline 이 `mt-[5px]` 로 글줄 중앙에 맞춰져 있어서, 줄을
-         `items-center` 로 두면 그 5px 이 그대로 아래로 밀립니다 — 그래서
+         의 inline 이 `mt-[3.5px]` 로 글줄 중앙에 맞춰져 있어서, 줄을
+         `items-center` 로 두면 그 여백이 그대로 아래로 밀립니다 — 그래서
          옆에 선 것과 가운데가 어긋나 보였습니다.
 
          hover 는 **먹색**입니다. 이 화면의 약속은 하나입니다 — 옮겨 가는
