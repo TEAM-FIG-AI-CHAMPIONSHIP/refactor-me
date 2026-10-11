@@ -5,6 +5,7 @@ import {
   countPicked,
   countPickedIn,
   isPicked,
+  pickCard,
   picksFor,
   togglePick,
   toMarkdown,
@@ -195,5 +196,30 @@ describe("카드 하나에서 고른 수", () => {
 
     expect(countPickedIn(picksFor(OLIVE), ID, STEPS)).toBe(0);
     expect(countPickedIn(picksFor(NEXTREE), ID, STEPS)).toBe(2);
+  });
+});
+
+describe("카드 하나를 통째로 담기", () => {
+  it("담으면 할 일 전부가 내보내기에 들어간다", () => {
+    pickCard(OLIVE, "a", "주문 API", ["하나", "둘", "셋"], true);
+    expect(toMarkdown(picksFor(OLIVE), "올리브영")).toBe(
+      "## 올리브영\n\n### 주문 API\n- [ ] 하나\n- [ ] 둘\n- [ ] 셋",
+    );
+    expect(countPickedIn(picksFor(OLIVE), "a", ["하나", "둘", "셋"])).toBe(3);
+  });
+
+  it("빼면 제안이 빠지고, 빈 조합은 키까지 지운다", () => {
+    pickCard(OLIVE, "a", "주문 API", ["하나"], true);
+    pickCard(OLIVE, "a", "주문 API", ["하나"], false);
+    expect(picksFor(OLIVE)).toEqual({});
+  });
+
+  it("다른 카드와 다른 조합의 바구니는 그대로 둔다", () => {
+    pickCard(OLIVE, "a", "주문 API", ["하나"], true);
+    pickCard(OLIVE, "b", "결제", ["둘"], true);
+    pickCard(NEXTREE, "a", "화면", ["셋"], true);
+    pickCard(OLIVE, "a", "주문 API", ["하나"], false);
+    expect(Object.keys(picksFor(OLIVE))).toEqual(["b"]);
+    expect(Object.keys(picksFor(NEXTREE))).toEqual(["a"]);
   });
 });

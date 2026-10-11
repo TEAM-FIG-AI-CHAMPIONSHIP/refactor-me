@@ -25,6 +25,7 @@ import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { Empty } from "@/components/ui/state/Empty";
 import { ResultStepNav } from "./ResultStepNav";
+import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
 type Props = { params: Promise<{ company: string; role: string }> };
@@ -43,23 +44,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * 제안 무리의 제목.
+ * 제안 무리 하나를 담는 창(#298).
  *
- * 카드 제목보다 큰 글자를 씁니다. 라벨이 그 아래 내용보다 작으면 카드만 눈에
- * 들어와 두 무리가 왜 나뉘어 있는지 보이지 않습니다.
+ * 두 무리는 같은 모양의 카드가 이어져 있어, 제목 한 줄로는 서로 다른 말을
+ * 한다는 것이 보이지 않았습니다. 무리마다 창 하나로 감싸 한눈에 갈리게 합니다.
+ * 창은 입력과 출력이 오가는 곳에만 두는데, 두 무리는 분석 명령의 **출력**이라
+ * 그 규칙 안입니다 — 창 제목도 그 명령입니다.
+ *
+ * 무리 이름은 창 안의 큰 제목입니다(#297). 카드 제목(`text-h2`)보다 커야
+ * 무리가 카드보다 먼저 읽힙니다. 창 몸통은 바탕색이라 흰 카드가 그 위에
+ * 뜹니다 — 창도 흰색이면 카드 테두리만 남아 창과 카드가 한 면으로 붙습니다.
  */
-function GroupTitle({
-  children,
+function SuggestionWindow({
+  command,
+  title,
   caption,
+  children,
 }: {
-  children: string;
+  command: string;
+  title: string;
   caption: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-      <h2 className="text-h2 font-semibold text-ink">{children}</h2>
-      <span className="text-caption text-ink-muted">{caption}</span>
-    </div>
+    <TerminalWindow title={command} bodyClassName="bg-paper p-4 sm:p-6">
+      {/* 창 몸통의 기본 글꼴은 고정폭이라 고딕으로 되돌립니다. */}
+      <section className="flex flex-col gap-5 font-sans">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-h1 font-semibold text-ink">{title}</h2>
+          <p className="text-body text-ink-soft">{caption}</p>
+        </div>
+        {children}
+      </section>
+    </TerminalWindow>
   );
 }
 
@@ -112,14 +129,16 @@ function ResultTitle({
  * 화면 순서는 이렇습니다.
  *
  *  1. 이 조직이 반복해서 다루는 일   — 제목 바로 아래 배지
- *  2. 새로 시작할 것
- *  3. 이미 만든 것을 발전시킬 것
+ *  2. 새 프로젝트 아이디어          — 창 하나(`SuggestionWindow`)
+ *  3. 내 프로젝트 업그레이드        — 창 하나
  *
- * 영역 배지가 위에 있는 이유는 제안 카드마다 그 영역 이름이 태그로 붙기
- * 때문입니다. 배지가 아래에 있으면 태그에 쓰인 말을 화면 끝에 가서야 배웁니다.
+ * 영역 배지는 이 화면에서 한 번, 제목 바로 아래에만 둡니다. 전에는 제안
+ * 카드마다 그 영역 이름이 태그로 붙었는데, 카드 맨 윗줄이 제목보다 먼저 눈에
+ * 들어와 카드가 한 겹 더 무거워졌습니다. 카드에서는 뺐습니다.
  *
  * 두 제안 무리를 한 절로 묶지 않습니다. 바깥 제목을 하나 더 두면 무리 제목이
- * 가운데 눌려 카드 제목보다 작아집니다.
+ * 가운데 눌려 카드 제목보다 작아집니다. 무리마다 창이 따로인 것도 같은
+ * 까닭입니다 — 두 창이 각자 자기 무리의 틀입니다.
  *
  * 경험 입력 유도·요약(`ExperiencePanel`)은 이 화면에서 뺐습니다(#295). 경험은
  * 여전히 심화 무리 정렬(`groundedFirst`)에 쓰이지만, 넣는 자리는 역매칭
@@ -225,16 +244,6 @@ export default async function CompanyResultPage({ params }: Props) {
   const evidence = Object.fromEntries(
     analysis.evidence.map((item) => [item.id, item]),
   );
-  const domainLabels = Object.fromEntries(
-    analysis.domains.map((domain) => [domain.id, domain.label]),
-  );
-  /* 이슈 본문 맨 아래에 적을 출처. 이슈만 보고도 어디서 온 제안인지 알 수
-     있어야 합니다. */
-  const source = {
-    companyName: analysis.company.name,
-    jobName: analysis.job.name,
-    url: routes.companyResult(company, role),
-  };
 
   return (
     <>
@@ -284,35 +293,32 @@ export default async function CompanyResultPage({ params }: Props) {
           </div>
 
           {analysis.suggestions.new.length > 0 && (
-            <section className="flex flex-col gap-4">
-              <GroupTitle caption="이 회사가 겪은 문제를 내 프로젝트로 만들어요">
-                직접 풀어 볼 문제
-              </GroupTitle>
+            <SuggestionWindow
+              command="refactor suggest --new"
+              title="새 프로젝트 아이디어"
+              caption="이 회사가 겪은 문제로 새 프로젝트를 생성해요"
+            >
               <NewSuggestions
                 scope={picksScope}
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
-                domainLabels={domainLabels}
-                catalogVersion={catalog.version}
-                source={source}
               />
-            </section>
+            </SuggestionWindow>
           )}
 
           {analysis.suggestions.deepen.length > 0 && (
-            <section className="flex flex-col gap-4">
-              <GroupTitle caption="이 회사가 실제로 쓴 방법을 재현하고 넓혀 봐요">
-                따라 해 볼 사례
-              </GroupTitle>
+            <SuggestionWindow
+              command="refactor suggest --deepen"
+              title="내 프로젝트 업그레이드"
+              caption="이 회사의 문제 해결 방법을 내 프로젝트에 적용해요"
+            >
               <DeepenSuggestions
                 scope={picksScope}
                 suggestions={analysis.suggestions.deepen}
                 evidence={evidence}
-                domainLabels={domainLabels}
                 catalogVersion={catalog.version}
-                source={source}
               />
-            </section>
+            </SuggestionWindow>
           )}
 
           {/* 고른 제안은 여기서 밖으로 나갑니다. 세션을 끝내는 행동이라 맨
