@@ -99,6 +99,31 @@ export function togglePick(
   emit();
 }
 
+/**
+ * 카드 하나를 통째로 담거나 뺍니다 — 새 프로젝트 아이디어 카드의 체크.
+ *
+ * 담으면 그 카드의 할 일 **전부**가 들어갑니다(전체 선택). 새 프로젝트는 할 일
+ * 일부만 골라 하는 것이 아니라 한 프로젝트로 통째로 해 보는 것이라, 카드에는
+ * 체크를 하나만 두고 할 일은 그 아래 목록으로만 보입니다. 빼면 제안 자체가
+ * 목록에서 빠집니다. 담는 순서 규칙은 `togglePick` 과 같습니다 — 맨 뒤로 갑니다.
+ */
+export function pickCard(
+  scope: Scope,
+  id: string,
+  title: string,
+  steps: string[],
+  next: boolean,
+): void {
+  const { [id]: _removed, ...rest } = picksFor(scope);
+  const updated =
+    next && steps.length > 0 ? { ...rest, [id]: { title, steps } } : rest;
+  baskets =
+    Object.keys(updated).length > 0
+      ? { ...baskets, [scope]: updated }
+      : withoutScope(scope);
+  emit();
+}
+
 function withoutScope(scope: Scope): Record<Scope, Picks> {
   const { [scope]: _dropped, ...others } = baskets;
   return others;

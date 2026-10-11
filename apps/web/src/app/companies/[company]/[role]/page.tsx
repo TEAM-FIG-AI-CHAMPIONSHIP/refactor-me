@@ -44,28 +44,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * 절 제목 — 지금은 영역 칩 줄 위에만 씁니다. 제안 두 무리의 제목은 창 안으로
- * 옮겼습니다(`SuggestionWindow`, #298).
- *
- * 그 아래 내용보다 큰 글자를 씁니다. 라벨이 내용보다 작으면 내용만 눈에
- * 들어와 절이 왜 나뉘어 있는지 보이지 않습니다.
- */
-function GroupTitle({
-  children,
-  caption,
-}: {
-  children: string;
-  caption: string;
-}) {
-  return (
-    <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-      <h2 className="text-h2 font-semibold text-ink">{children}</h2>
-      <span className="text-caption text-ink-muted">{caption}</span>
-    </div>
-  );
-}
-
-/**
  * 제안 무리 하나를 담는 창(#298).
  *
  * 두 무리는 같은 모양의 카드가 이어져 있어, 제목 한 줄로는 서로 다른 말을
@@ -154,8 +132,9 @@ function ResultTitle({
  *  2. 새 프로젝트 아이디어          — 창 하나(`SuggestionWindow`)
  *  3. 내 프로젝트 업그레이드        — 창 하나
  *
- * 영역 배지가 위에 있는 이유는 제안 카드마다 그 영역 이름이 태그로 붙기
- * 때문입니다. 배지가 아래에 있으면 태그에 쓰인 말을 화면 끝에 가서야 배웁니다.
+ * 영역 배지는 이 화면에서 한 번, 제목 바로 아래에만 둡니다. 전에는 제안
+ * 카드마다 그 영역 이름이 태그로 붙었는데, 카드 맨 윗줄이 제목보다 먼저 눈에
+ * 들어와 카드가 한 겹 더 무거워졌습니다. 카드에서는 뺐습니다.
  *
  * 두 제안 무리를 한 절로 묶지 않습니다. 바깥 제목을 하나 더 두면 무리 제목이
  * 가운데 눌려 카드 제목보다 작아집니다. 무리마다 창이 따로인 것도 같은
@@ -265,9 +244,6 @@ export default async function CompanyResultPage({ params }: Props) {
   const evidence = Object.fromEntries(
     analysis.evidence.map((item) => [item.id, item]),
   );
-  const domainLabels = Object.fromEntries(
-    analysis.domains.map((domain) => [domain.id, domain.label]),
-  );
 
   return (
     <>
@@ -326,7 +302,6 @@ export default async function CompanyResultPage({ params }: Props) {
                 scope={picksScope}
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
-                domainLabels={domainLabels}
               />
             </SuggestionWindow>
           )}
@@ -341,7 +316,6 @@ export default async function CompanyResultPage({ params }: Props) {
                 scope={picksScope}
                 suggestions={analysis.suggestions.deepen}
                 evidence={evidence}
-                domainLabels={domainLabels}
                 catalogVersion={catalog.version}
               />
             </SuggestionWindow>
