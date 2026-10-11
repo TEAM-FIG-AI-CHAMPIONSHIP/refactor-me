@@ -80,6 +80,12 @@ export default async function CompanyResultForMePage({
      객체로 만듭니다. */
   const total =
     analysis.suggestions.new.length + analysis.suggestions.deepen.length;
+  const itemById = new Map(
+    catalog.groups.flatMap((group) => group.items).map((item) => [item.id, item]),
+  );
+  const roleItems = roleItemIds(catalog, role).flatMap(
+    (id) => itemById.get(id) ?? [],
+  );
   const itemLabels = Object.fromEntries(
     catalog.groups.flatMap((group) =>
       group.items.map((item) => [item.id, item.label]),
@@ -147,6 +153,8 @@ export default async function CompanyResultForMePage({
                  찾을 수조차 없는 것을 가리킵니다. */
               candidateItemIds={roleItemIds(catalog, role)}
               resultHref={routes.companyResult(company, role)}
+              roleItems={roleItems}
+              selfHref={routes.companyResultForMe(company, role)}
             />
           </Suspense>
 
