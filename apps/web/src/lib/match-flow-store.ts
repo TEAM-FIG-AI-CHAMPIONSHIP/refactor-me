@@ -321,6 +321,48 @@ export function carryRepositoryAnalyses(
 }
 
 /**
+ * 카드가 사라진 경험의 체크를 같이 풉니다(#309 리뷰).
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ * 저장소 화면에서 고른 경험은 그 자리에서 경험 입력(`itemIds`)에 담깁니다.
+ * 그 뒤 저장소를 지우거나 다시 살펴봐서 카드가 없어지면 체크만 남아, 저장소
+ * 화면은 `0/6` 인데 다음 화면에는 강조선 없이 켜진 항목이 생겼습니다.
+ * 전에는 저장소를 확정한 뒤에 물었기 때문에 생기지 않던 경우입니다.
+ *
+ * 그대로 두는 것은 둘입니다 — 남은 저장소에서도 나온 경험, 그리고 처음부터
+ * 저장소 후보가 아니었던 경험(다음 화면 목록에서 직접 고른 것).
+ *
+ * **가를 수 없는 것이 하나 있습니다.** 사라진 저장소의 후보였던 항목을 다음
+ * 화면 목록에서 직접 고른 적이 있어도 같이 풀립니다. `itemIds` 는 어디서
+ * 골랐는지 남기지 않습니다. 풀린 항목은 다음 화면 목록에 그대로 있어 다시
+ * 고를 수 있습니다.
+ *
+ * 부르는 때는 세션에 분석을 담는 순간(분석 · 다음 단계로 넘어가기)뿐입니다.
+ * 주소를 고칠 때마다 부르면 한 글자씩 칠 때 고치다 만 주소 때문에 체크가
+ * 풀립니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ *
+ * `before` 는 화면에 보였던 분석, `after` 는 이번에 세션에 담는 분석입니다.
+ */
+export function releaseDroppedPicks(
+  itemIds: readonly string[],
+  before: readonly RepositoryAnalysis[],
+  after: readonly RepositoryAnalysis[],
+): string[] {
+  const idsOf = (analyses: readonly RepositoryAnalysis[]) =>
+    new Set(
+      analyses.flatMap((analysis) =>
+        analysis.candidates.map((candidate) => candidate.experienceId),
+      ),
+    );
+  const wasCandidate = idsOf(before);
+  const stillCandidate = idsOf(after);
+  return itemIds.filter(
+    (id) => !wasCandidate.has(id) || stillCandidate.has(id),
+  );
+}
+
+/**
  * 저장소별 분석을 경험 id 하나로 접어 돌려줍니다(§6 4단계).
  *
  * 합친 결과를 저장하지 않고 읽을 때마다 만드는 이유는, 저장소 하나만 다시

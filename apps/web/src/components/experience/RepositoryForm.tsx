@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/state/AnalysisTerminal";
 import { RepoField } from "@/components/ui/RepoField";
 import { ArrowLeftIcon, PlusIcon } from "@/components/ui/icons";
+import { cn } from "@/lib/cn";
 import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import type { ExperienceCatalog } from "@/types/data";
 import { saveExperience, useExperience } from "@/lib/experience-store";
@@ -18,6 +19,7 @@ import {
   carriedFromFlow,
   repositoriesToAnalyze,
   carryRepositoryAnalyses,
+  releaseDroppedPicks,
   saveMatchRepositories,
   useMatchExit,
   useMatchFlow,
@@ -141,6 +143,38 @@ export function RepositoryForm({
     setPicked(next);
   };
 
+  /**
+   * 세션에 분석을 담습니다. 분석할 때와 다음 단계로 넘어갈 때 둘 다 여기를
+   * 지납니다.
+   *
+   * 담으면서 카드가 사라진 경험의 체크도 같이 풉니다. 왜 이때만 하는지는
+   * `releaseDroppedPicks` 에 적었습니다. "화면에 보였던 분석" 은 세션에 남은
+   * 것과 이번 화면에서 받은 것(`statuses`)을 합친 것입니다 — 칸을 지운 뒤
+   * 다시 분석하면 세션에서는 이미 빠져 있습니다.
+   */
+  const persistRepositories = (
+    urls: string[],
+    fresh: Record<string, RepositoryAnalysis>,
+  ) => {
+    const { keywords, analyses } = carryRepositoryAnalyses(
+      urls,
+      fresh,
+      carried,
+    );
+    saveMatchRepositories(role, urls, keywords, analyses);
+
+    const shown = [
+      ...Object.values(carried.analyses),
+      ...Object.values(statuses).flatMap((status) =>
+        status.kind === "done" ? [status.analysis] : [],
+      ),
+    ];
+    const next = releaseDroppedPicks(itemIds, shown, Object.values(analyses));
+    if (next.length === itemIds.length) return;
+    saveExperience({ catalogVersion, itemIds: next, repos: urls });
+    setPicked(next);
+  };
+
   const nothingToAnalyze = repositories.every(
     (repository) => parseGithubUrl(repository.trim()) === null,
   );
@@ -190,12 +224,7 @@ export function RepositoryForm({
     for (const [url, status] of Object.entries(statuses)) {
       if (status.kind === "done") fresh[url] = status.analysis;
     }
-    const { keywords, analyses } = carryRepositoryAnalyses(
-      valid,
-      fresh,
-      carried,
-    );
-    saveMatchRepositories(role, valid, keywords, analyses);
+    persistRepositories(valid, fresh);
     router.push(routes.matchExperience(role));
   };
 
@@ -247,12 +276,7 @@ export function RepositoryForm({
          부른 저장소가 세션 목록에서 빠져, 새로고침하면 입력칸에서 사라집니다 —
          `#199` 와 같은 자리입니다. 건너뛴 주소는 세션에 있던 것을 그대로 들고
          가면 되고, 그 일은 `goNext` 와 같은 함수가 합니다. */
-      const { keywords, analyses } = carryRepositoryAnalyses(
-        urls,
-        fresh,
-        carried,
-      );
-      saveMatchRepositories(role, urls, keywords, analyses);
+      persistRepositories(urls, fresh);
       setAnalyzed(true);
     } finally {
       setAnalyzing(false);
@@ -278,8 +302,15 @@ export function RepositoryForm({
             {repositories.map((repository, index) => {
               const trimmed = repository.trim();
               const status = trimmed ? statusOf(trimmed) : undefined;
-              const candidateCount =
-                status?.kind === "done" ? status.analysis.candidates.length : 0;
+              /* 이 직무에서 물을 수 있는 후보가 있는지만 봅니다. 개수는 적지
+                 않습니다 — 아래 카드 칸은 저장소끼리 겹치는 것을 합치고 직무로
+                 거른 수라, 칸마다 적은 수와 한 화면에서 어긋나 보였습니다
+                 (#309 리뷰). */
+              const found =
+                status?.kind === "done" &&
+                status.analysis.candidates.some((candidate) =>
+                  selectable.has(candidate.experienceId),
+                );
               const formatError =
                 trimmed !== "" && !parseGithubUrl(trimmed)
                   ? "GitHub 저장소 주소를 적어 주세요."
@@ -315,8 +346,8 @@ export function RepositoryForm({
                     )}
                     {status?.kind === "done" && (
                       <span className="text-caption text-ink-soft">
-                        {candidateCount > 0
-                          ? `경험 후보 ${candidateCount}개를 찾았어요.`
+                        {found
+                          ? "경험 후보를 찾았어요."
                           : "이 저장소에서는 경험 후보를 찾지 못했어요."}
                       </span>
                     )}
@@ -337,7 +368,15 @@ export function RepositoryForm({
             >
               <PlusIcon size={14} strokeWidth={1.7} />
               저장소 추가
-              <span className="font-mono text-caption text-ink-muted">
+              {/* 글자 대비 4.5:1 을 맞추려 `ink-soft` 입니다(#309 리뷰). 꺼졌을
+                  때는 색을 따로 주지 않고 버튼의 꺼진 색을 따릅니다 — 숫자만
+                  진하면 꺼진 버튼에서 숫자가 라벨보다 도드라집니다. */}
+              <span
+                className={cn(
+                  "font-mono text-caption",
+                  repositories.length < MAX_REPOSITORIES && "text-ink-soft",
+                )}
+              >
                 {repositories.length}/{MAX_REPOSITORIES}
               </span>
             </Button>

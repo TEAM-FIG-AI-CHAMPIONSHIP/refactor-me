@@ -90,7 +90,7 @@ function Output({
       <span className={failed ? "text-warn" : "text-ink-soft"}>
         {text}
         {elapsed != null && (
-          <span className="text-ink-muted"> {formatElapsed(elapsed)}</span>
+          <span className="text-ink-soft"> {formatElapsed(elapsed)}</span>
         )}
       </span>
     </div>
