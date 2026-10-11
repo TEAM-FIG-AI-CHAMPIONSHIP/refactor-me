@@ -132,6 +132,45 @@ manifest가 본문까지 박제하는 이유가 있습니다. 검증은 "인용�
 
 표본을 늘리려면 `samples.ts`에 추가하고, 그 저장소가 `labels.json`에 있어야 합니다.
 
+## 실제 API로 재기 (과금)
+
+잔액이 있으면 붙여넣기 칸을 라우트가 쓰는 `callAnalysis()`로 바꿔 한 번에 돕니다.
+모델 · 시스템 프롬프트 · 출력 상한 · 응답 파싱이 제품과 같아서, 채팅으로는 안 보이는
+`max_tokens` 잘림과 비용 · 시간까지 나옵니다.
+
+```bash
+ONLY=notification-system RUN_ID=trial-1 npm run analysis:measure   # 하나만 먼저
+RUN_ID=baseline-1 npm run analysis:measure                         # 표본 10개 전부
+ANTHROPIC_MODEL=claude-sonnet-5-5 RUN_ID=sonnet55-1 npm run analysis:measure
+```
+
+**표본 하나에 한 번씩 과금됩니다.** Haiku 4.5로 10개를 한 번 돌리면 약 $0.25입니다(#264).
+결과는 `data/work/repository_analysis/api_runs/<RUN_ID>/`에 프롬프트 · 응답 · `measure_report.json`
+으로 남고, 표는 `analysis:import`와 같은 것에 호출별 토큰 · 비용 · 시간이 붙습니다.
+시간은 모델 호출만 잽니다(GitHub 수집 제외).
+
+표본은 `samples.ts`의 `MEASURE_SAMPLES`입니다. 팀원 저장소를 앞에 둔 이유는 정답지가
+"봐야 할 파일"까지만 적혀 있어서 **경험이 맞는지는 저장소 주인이 후보를 보고 확인해야**
+하기 때문입니다. 정답지가 없는 저장소(시연 저장소)는 `url`을 직접 적어 넣습니다.
+
+단가는 `measure.script.ts`의 `PRICES`에 있고, 없는 모델은 비용 칸이 비어 나옵니다.
+
+## 시연 결과 고정
+
+시연 저장소는 라우트가 모델을 부르지 않고 미리 받아 둔 결과(`pinned-results.json`)를
+돌려줍니다. 메모리 캐시는 배포판에서 인스턴스마다 따로라 시연 중에 비어 있을 수 있습니다.
+
+```bash
+RUN_ID=baseline-1 KEY=sejong-life-be__backend REVIEWED_BY=DaeunSon NOTE="#264" npm run analysis:pin
+```
+
+`analysis:measure`가 남긴 응답 하나를 라우트와 같은 검증에 통과시켜 넣습니다. **키가 메모리
+캐시와 같아서** 저장소에 커밋이 쌓이거나 버전(분석 · 프롬프트 · 카탈로그 · 선별)이 오르면
+쓰이지 않고 평소처럼 모델을 부릅니다. 그때는 다시 재고 넣습니다. 실행의 버전이 지금 코드와
+다르면 명령이 멈춥니다.
+
+넣기 전에 저장소 주인이나 대신 확인한 사람이 후보를 봐야 합니다(`REVIEWED_BY`).
+
 ## 채팅으로 붙일 때 API와 달라지는 점
 
 API는 `system`과 `message`를 갈라 보내지만 채팅 UI에는 그 자리가 없어 이어 붙입니다.

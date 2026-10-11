@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { reverseMatch, type ReverseCandidate } from "./personalize";
+import {
+  groupByMissing,
+  reverseMatch,
+  type ReverseCandidate,
+} from "./personalize";
 import type { ExperienceInput } from "@/types/data";
 
 const input = (...itemIds: string[]): ExperienceInput => ({
@@ -128,7 +132,7 @@ describe("카드 문장", () => {
       [company("toss", [["write-tests"], ["write-tests"], ["x", "y"]])],
       input("write-tests"),
     );
-    expect(matches?.[0].body).toBe("과제 2개");
+    expect(matches?.[0].body).toBe("지금 만들 프로젝트 2개");
   });
 
   /**
@@ -152,7 +156,7 @@ describe("카드 문장", () => {
       input("write-tests"),
       { "load-test": "부하 테스트", "auth-access": "인증·권한" },
     );
-    expect(matches?.[0].body).toBe("부하 테스트 하나 · 과제 2개");
+    expect(matches?.[0].body).toBe("부하 테스트를 새로 다뤄 볼 프로젝트 2개");
   });
 
   it("step — 카탈로그에 이름이 없으면 id 를 그대로 둔다 (칸이 비지 않게)", () => {
@@ -160,7 +164,100 @@ describe("카드 문장", () => {
       [company("naver", [["write-tests", "unknown-id"]])],
       input("write-tests"),
     );
-    expect(matches?.[0].body).toBe("unknown-id 하나 · 과제 1개");
+    expect(matches?.[0].body).toBe("unknown-id을(를) 새로 다뤄 볼 프로젝트 1개");
+  });
+
+  it("step 동점이면 카탈로그에서 앞선 경험을 고르고 /me 첫 묶음과 같다", () => {
+    /* 제안 순서는 b 가 먼저입니다. 카탈로그는 a 가 앞입니다. 둘 다 1개라
+       카드 문장과 묶음 첫 이름이 둘 다 a 여야 합니다. */
+    const suggestions = [
+      { itemIds: ["write-tests", "b"] },
+      { itemIds: ["write-tests", "a"] },
+    ];
+    const catalogOrder = ["a", "b"];
+    const matches = reverseMatch(
+      [company("naver", suggestions.map((s) => s.itemIds))],
+      input("write-tests"),
+      { a: "에이", b: "비" },
+      catalogOrder,
+    );
+    expect(matches?.[0].body).toBe("에이를 새로 다뤄 볼 프로젝트 1개");
+
+    const groups = groupByMissing(
+      suggestions,
+      input("write-tests"),
+      catalogOrder,
+      "step",
+    );
+    expect(groups[0]?.itemId).toBe("a");
+  });
+
+  it("step 직무 밖 항목은 세지 않아 카드와 /me 첫 묶음이 같다", () => {
+    /* x 는 카탈로그 밖이고 두 번 모자랍니다. a 는 안이고 한 번입니다.
+       카드가 x 를 적으면 /me 에는 a 묶음만 있습니다. */
+    const suggestions = [
+      { itemIds: ["write-tests", "x"] },
+      { itemIds: ["write-tests", "x"] },
+      { itemIds: ["write-tests", "a"] },
+    ];
+    const catalogOrder = ["a", "b"];
+    const matches = reverseMatch(
+      [company("naver", suggestions.map((s) => s.itemIds))],
+      input("write-tests"),
+      { a: "에이", x: "밖" },
+      catalogOrder,
+    );
+    expect(matches?.[0].body).toBe("에이를 새로 다뤄 볼 프로젝트 1개");
+
+    const groups = groupByMissing(
+      suggestions,
+      input("write-tests"),
+      catalogOrder,
+      "step",
+    );
+    expect(groups.map((group) => group.itemId)).toEqual(["a"]);
+  });
+
+  it("step 이 전부 직무 밖이면 묶음 이름을 짓지 않는다", () => {
+    const matches = reverseMatch(
+      [company("naver", [["write-tests", "x"], ["write-tests", "y"]])],
+      input("write-tests"),
+      { x: "밖", y: "바깥" },
+      ["a"],
+    );
+    expect(matches?.[0].stage).toBe("step");
+    expect(matches?.[0].body).toBe("새로 다뤄 볼 프로젝트 2개");
+    expect(
+      groupByMissing(
+        [
+          { itemIds: ["write-tests", "x"] },
+          { itemIds: ["write-tests", "y"] },
+        ],
+        input("write-tests"),
+        ["a"],
+        "step",
+      ),
+    ).toEqual([]);
+  });
+
+  it("조사는 괄호를 빼고 보고, 한글이 없으면 을(를) 이다", () => {
+    const withParen = reverseMatch(
+      [company("naver", [["write-tests", "k6"]])],
+      input("write-tests"),
+      { k6: "부하 테스트(k6)" },
+      ["k6"],
+    );
+    expect(withParen?.[0].body).toBe(
+      "부하 테스트(k6)를 새로 다뤄 볼 프로젝트 1개",
+    );
+
+    const latin = reverseMatch(
+      [company("toss", [["write-tests", "oauth"]])],
+      input("write-tests"),
+      { oauth: "OAuth 2.0" },
+      ["oauth"],
+    );
+    expect(latin?.[0].body).toBe("OAuth 2.0을(를) 새로 다뤄 볼 프로젝트 1개");
   });
 
   it("far — 모자란 것을 늘어놓지 않고 이 조직이 다루는 주제를 적는다", () => {
@@ -177,7 +274,7 @@ describe("카드 문장", () => {
       input("write-tests"),
     );
     expect(matches?.[0].body).toBe(
-      "지금 경험으로 시작할 수 있는 과제가 아직 없어요",
+      "처음 다뤄 볼 경험이 여럿인 프로젝트예요",
     );
   });
 
@@ -197,8 +294,8 @@ describe("카드 문장", () => {
       { "load-test": "부하 테스트" },
     );
     expect(matches?.map((m) => m.body)).toEqual([
-      "과제 1개",
-      "부하 테스트 하나 · 과제 1개",
+      "지금 만들 프로젝트 1개",
+      "부하 테스트를 새로 다뤄 볼 프로젝트 1개",
       "대규모 트랜잭션 처리 쪽을 자주 다뤄요",
     ]);
   });
