@@ -45,19 +45,31 @@ function CardMeta({
 }
 
 /**
- * 이미 만든 것 → 갈 곳.
+ * 내 프로젝트 → 업그레이드.
  *
- * 기호도 라벨도 쓰지 않습니다. 출발점 문장이 "…만들었다면" 으로 끝나 스스로
- * 조건이라고 말하고 있어서, 앞에 라벨을 붙이면 같은 말을 두 번 합니다.
- * 화살표도 마찬가지로 제목 첫 글자를 밀어낼 뿐 새로 말해 주는 것이 없습니다.
+ * 무리 이름(`내 프로젝트 업그레이드`, #297)의 두 말을 카드에서도 씁니다 —
+ * 출발점은 `내 프로젝트` 라벨을 단 파인 칸, 갈 곳은 `↳` 를 단 제목입니다.
+ * 전에는 라벨도 기호도 없이 명도와 크기로만 관계를 말했는데, 그러면 새 프로젝트
+ * 카드와 모양이 같아 두 무리가 다른 말을 한다는 것이 보이지 않았습니다(#298).
  *
- * 관계는 명도와 크기로 말합니다 — 조건은 작고 흐리게, 갈 곳은 크고 진하게.
+ * 강조는 갈 곳 하나입니다. 출발점은 작은 글자로 칸 안에 넣어 조건으로 물러나고,
+ * 갈 곳은 새 프로젝트 카드의 제목과 같은 크기입니다. `↳` 는 누르는 것이 아니라
+ * 강조색을 쓰지 않습니다. 라벨은 고딕 굵게입니다 — 고정폭 한글은 자간이 벌어져
+ * `내  프로젝트` 로 끊겨 읽힙니다.
  */
 function FromTo({ from, to }: { from: string; to: string }) {
   return (
-    <div className="flex flex-col gap-1">
-      <p className="text-caption text-ink-muted">{from}</p>
-      <h3 className="text-h3 font-semibold text-pretty">{to}</h3>
+    <div className="flex flex-col gap-2">
+      <p className="rounded-btn bg-sunken px-3 py-2 text-caption text-ink-soft">
+        <span className="mr-1.5 font-semibold">내 프로젝트</span>
+        {from}
+      </p>
+      <h3 className="text-h2 font-semibold text-pretty">
+        <span aria-hidden="true" className="mr-1.5 text-ink-muted">
+          ↳
+        </span>
+        {to}
+      </h3>
     </div>
   );
 }
@@ -123,9 +135,14 @@ function StepList({
           <span className="sr-only"> 골랐어요</span>
         </p>
       </div>
-      {/* 줄 사이를 넉넉히 둡니다. 한 줄이 두 줄로 접히는 일이 많아서, 간격이
-          줄높이보다 작으면 어디서 다음 항목이 시작하는지 흐려집니다. */}
-      <ul className="flex flex-col gap-4">
+      {/* 할 일은 카드 제목과 위계가 갈리게 둡니다(#298). 비슷한 무게면 체크
+          줄이 제목과 같은 층으로 읽혀 카드가 무엇을 하자는 건지 묻힙니다.
+          그래서 제목을 키우고(`text-h2`) 줄 사이를 좁혀 목록을 한 덩어리로
+          묶습니다. 글자 크기 · 색은 그대로입니다 — 13px 로 줄이면 체크 네모가
+          첫 줄 가운데(`CheckMark` 의 14px 기준)에서 어긋나고, `ink-muted` 는
+          글자 대비 기준(4.5:1)에 못 미칩니다. 간격은 한 줄이 두 줄로 접혀도
+          다음 항목이 어디서 시작하는지 갈리는 만큼은 남깁니다. */}
+      <ul className="flex flex-col gap-2.5">
         {steps.map((step, index) => {
           const inputId = `${prefix}-${index}`;
           const checked = isPicked(picks, id, step);
@@ -368,7 +385,7 @@ export function NewSuggestions({
             domain={domainLabels[s.domainId]}
             juniorDemand={s.juniorDemand}
           />
-          <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
+          <h3 className="text-h2 font-semibold text-pretty">{s.title}</h3>
           <StepList scope={scope} id={s.id} title={s.title} steps={s.steps} />
           <CardFooter
             evidence={<EvidenceLinks ids={s.evidenceIds} evidence={evidence} />}
