@@ -54,6 +54,7 @@ SHIP_PATHS = (
     "data/research/tech_blog_engineering_focus_29",  # ④ ⑦ 이 고친 group*_areas.json
     "data/published",  # ⑥
     "data/research/incremental_collect/seen_articles.json",  # ⑧
+    "data/research/refresh_loop/unassigned_pool.json",  # ④ 가 못 붙인 글 대기 목록
 )
 
 

@@ -37,6 +37,12 @@ kt cloud MCP · 보일러플레이트 글(유사도 0.88)이 그랬다. 두 영�
 어느 쪽에 붙든 사용자가 보는 것이 같다. 직무가 갈리면 지금처럼 붙이지 않는다 — 배민
 React.lazy(프론트 글)는 1위가 AI·LLM 영역(data-ai)이라 붙이면 틀린 화면에 나온다.
 
+못 붙인 글은 `data/research/refresh_loop/unassigned_pool.json` 대기 목록에 회사별로 남긴다(#274 A).
+이 루프는 9월 영역에 붙이기만 하고 새 영역을 만들지 않는다. 못 붙은 글은 ⑧ 장부에 본 글로
+적혀 다음 수집에 다시 오지 않으니, 나중에 비슷한 글이 쌓이면 새 영역을 제안할 재료를 여기 모은다.
+원문은 싣지 않는다(제목 · 링크 · 요약 · 가장 가까운 영역 두 개 · 못 붙은 이유). 나중에 붙으면 뺀다.
+`--pool-only` 는 영역 파일 · affected.json · 단계 기록을 건드리지 않고 대기 목록만 채운다(지난 실행분 채우기).
+
 steps.json(run_refresh_loop.py)의 ④ 칸이 부르는 명령이다.
 
 사용법(직접 돌릴 때):
@@ -60,6 +66,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 EVIDENCE_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
 PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
 
+POOL_FILE = PROJECT_ROOT / "data" / "research" / "refresh_loop" / "unassigned_pool.json"
 MODEL_NAME = "intfloat/multilingual-e5-small"
 ASSIGN_THRESHOLD = 0.86
 MARGIN_THRESHOLD = 0.0032
@@ -100,6 +107,18 @@ def embed_area(model: SentenceTransformer, name: str, description: str) -> np.nd
     return model.encode("query: " + name + ". " + (description or ""), normalize_embeddings=True)
 
 
+def update_pool(company: str, pooled: dict[str, dict], assigned_ids: set[str]) -> dict[str, dict]:
+    """대기 목록에서 이 회사의 못 붙은 글을 넣고(같은 글이면 덮어씀), 이번에 붙은 글은 뺀다."""
+    pool = load_json(POOL_FILE) if POOL_FILE.exists() else {"companies": {}}
+    entries = pool["companies"].setdefault(company, {})
+    for aid in assigned_ids:
+        entries.pop(aid, None)
+    entries.update(pooled)
+    pool["companies"] = {c: dict(sorted(e.items())) for c, e in sorted(pool["companies"].items()) if e}
+    save_json(POOL_FILE, pool)
+    return pool["companies"].get(company, {})
+
+
 def find_company(areas_doc: list[dict], company: str) -> dict:
     for entry in areas_doc:
         if entry["company"] == company:
@@ -126,6 +145,9 @@ def main() -> None:
     )
     parser.add_argument("--company", default=os.getenv("REFRESH_COMPANY"), help="기본: REFRESH_COMPANY")
     parser.add_argument("--areas-file", required=True, help="group5_areas.json 처럼 파일명만")
+    parser.add_argument(
+        "--pool-only", action="store_true", help="영역 파일 · affected.json 은 그대로 두고 못 붙은 글 대기 목록만 채운다"
+    )
     args = parser.parse_args()
 
     if not args.loop_dir or not args.company:
@@ -172,6 +194,8 @@ def main() -> None:
     same_roles_count = 0
     no_role_count = 0
     unassigned = []
+    pooled: dict[str, dict] = {}
+    assigned_ids: set[str] = set()
     skipped_unpublished_roles: set[str] = set()
     affected: dict[tuple[str, str], set[str]] = {}
 
@@ -199,7 +223,22 @@ def main() -> None:
 
         if not assigned:
             unassigned.append(article["article_id"])
+            pooled[article["article_id"]] = {
+                "title": article["title"],
+                "url": article["url"],
+                "published_at": article.get("published_at"),
+                "engineering_focus": article["engineering_focus"],
+                "reason": "below_threshold" if best_sim < ASSIGN_THRESHOLD else "margin_roles_differ",
+                "nearest": [
+                    {"area_id": areas[i]["id"], "area_name": areas[i]["area_name"], "similarity": round(float(sims[i]), 4)}
+                    for i in (best_i, second_i)
+                ],
+                "loop_id": loop_dir.name,
+            }
             print(f"  미배정 (유사도 {best_sim:.4f}, margin {margin:.4f}): {article['title']}")
+            continue
+        assigned_ids.add(article["article_id"])
+        if args.pool_only:
             continue
 
         area = areas[best_i]
@@ -229,6 +268,11 @@ def main() -> None:
                 skipped_unpublished_roles.add(role)
                 continue
             affected.setdefault((args.company, role), set()).add("new_evidence")
+
+    company_pool = update_pool(args.company, pooled, assigned_ids)
+    print(f"대기 목록: 이번 {len(pooled)}건 · {args.company} 누적 {len(company_pool)}건 ({POOL_FILE.relative_to(PROJECT_ROOT)})")
+    if args.pool_only:
+        return
 
     company_entry["article_count"] = company_entry.get("article_count", 0) + assigned_count
 
@@ -262,6 +306,7 @@ def main() -> None:
                     "assigned_same_roles": same_roles_count,
                     "no_role": no_role_count,
                     "unassigned": len(unassigned),
+                    "pooled_total": len(company_pool),
                 },
                 "tokens": {"input": 0, "output": 0, "cache_read": 0},
                 "human_touches": 0,
