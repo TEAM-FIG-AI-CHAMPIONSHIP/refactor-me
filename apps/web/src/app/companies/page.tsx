@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getCompanyIndex } from "@/lib/data";
+import { getCompanyIndex, getRoleCatalog } from "@/lib/data";
+import { roleFilterOptions } from "@/lib/company-filter";
 import { CompanyList } from "@/components/company/CompanyList";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
@@ -12,10 +13,7 @@ export const metadata: Metadata = {
 /** S1 회사 선택 — 회사를 고르면 그 자리에서 직무가 펼쳐집니다. */
 export default function CompaniesPage() {
   const index = getCompanyIndex();
-  const combinationCount = index.companies.reduce(
-    (total, company) => total + (company.jobs?.length ?? 0),
-    0,
-  );
+  const roles = roleFilterOptions(getRoleCatalog().roles, index.companies);
 
   return (
     <>
@@ -32,15 +30,12 @@ export default function CompaniesPage() {
               어떤 회사가 궁금하세요?
             </h1>
             <p className="text-body text-pretty text-ink-soft sm:text-base sm:leading-[1.8] lg:whitespace-nowrap">
-              회사와 직무를 고르면 그 회사가 반복해서 다루는 문제와 다음
-              프로젝트를 근거와 함께 볼 수 있어요
-            </p>
-            <p className="font-mono text-meta text-accent tabular-nums">
-              회사 {index.companies.length}곳 · 회사×직무 {combinationCount}개
+              회사와 직무를 고르면 그 회사가 다루는 문제와 그 문제로 해 볼 수
+              있는 프로젝트를 볼 수 있어요
             </p>
           </header>
 
-          <CompanyList companies={index.companies} />
+          <CompanyList companies={index.companies} roles={roles} />
         </PageWidth>
       </main>
     </>

@@ -65,6 +65,51 @@ function GroupTitle({
 }
 
 /**
+ * 회사·직무 제목과, 그 옆에 붙는 채용 페이지 링크.
+ *
+ * 링크는 전에 영역 칩 줄 아래에 있었습니다. 칩이 `공고 N건` 을 말하던 때는
+ * 그 숫자를 읽은 자리에서 바로 이어졌지만, 건수를 뺀 뒤로(#237) 칩 아래에
+ * 둘 까닭이 없어졌습니다. 링크는 직무·영역과 무관하게 **회사** 채용 목록
+ * 전체로 가니, 회사 이름이 적힌 제목 옆이 그 말에 맞는 자리입니다(#294).
+ *
+ * 한 줄에 두고 `flex-wrap` 으로 엽니다. 넓은 화면에서는 제목 옆에 서고, 좁은
+ * 화면에서 자리가 모자라면 제목 아래로 내려갑니다 — 가로로 넘치지 않습니다.
+ * `items-baseline` 이라 글자 크기가 크게 달라도 제목 첫 줄의 글자선에 맞춰
+ * 앉습니다.
+ *
+ * 주소가 없는 회사에서는 `CareersLink` 가 스스로 아무것도 그리지 않으므로
+ * 제목만 남습니다. 결과가 있는 화면과 `CollectingResult` 가 이 컴포넌트를
+ * 함께 써서 두 갈래의 링크 자리가 어긋나지 않습니다.
+ */
+function ResultTitle({
+  company,
+  role,
+  companyName,
+  jobName,
+  careersUrl,
+}: {
+  company: string;
+  role: string;
+  companyName: string;
+  jobName: string;
+  careersUrl?: string;
+}) {
+  return (
+    <div className="flex max-w-3xl flex-col gap-3">
+      <CommandLine>
+        analyze {company}/{role}
+      </CommandLine>
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <h1 className="min-w-0 text-display font-semibold text-balance">
+          {companyName} {jobName}
+        </h1>
+        <CareersLink href={careersUrl} companyName={companyName} />
+      </div>
+    </div>
+  );
+}
+
+/**
  * 화면 순서는 이렇습니다.
  *
  *  1. 이 조직이 반복해서 다루는 일   — 제목 바로 아래 배지
@@ -104,14 +149,22 @@ function CollectingResult({
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
-          <div className="flex max-w-3xl flex-col gap-3">
-            <CommandLine>
-              analyze {company}/{role}
-            </CommandLine>
-            <h1 className="text-display font-semibold text-balance">
-              {companyName} {jobName}
-            </h1>
-          </div>
+          {/* 보여줄 결과가 없는 화면입니다. 전에는 나갈 곳이 back 버튼뿐이라
+              "없다" 로 끝났습니다. 우리가 아직 못 모았을 뿐 회사는 지금도
+              뽑고 있으니, 그 쪽은 열어 둡니다 — 결과가 있는 화면보다 오히려
+              여기서 더 쓸모 있습니다. 링크 자리는 결과가 있는 화면과 같은
+              제목 옆입니다(`ResultTitle`).
+
+              지금 게시 인덱스에는 이 화면을 그리는 조합이 0개라(모든 조합에
+              내용이 있습니다) 눈으로 확인할 수 없습니다. 인덱스에 선언만 된
+              조합이 생기면 그때 보입니다. */}
+          <ResultTitle
+            company={company}
+            role={role}
+            companyName={companyName}
+            jobName={jobName}
+            careersUrl={careersUrl}
+          />
 
           <div className="max-w-3xl">
             <Empty
@@ -119,16 +172,6 @@ function CollectingResult({
               description="이 회사·직무는 목록에 올라와 있지만 아직 결과가 없어요. 근거가 모인 조합만 보여드려요."
             />
           </div>
-
-          {/* 보여줄 결과가 없는 화면입니다. 전에는 나갈 곳이 back 버튼뿐이라
-              "없다" 로 끝났습니다. 우리가 아직 못 모았을 뿐 회사는 지금도
-              뽑고 있으니, 그 쪽은 열어 둡니다 — 결과가 있는 화면보다 오히려
-              여기서 더 쓸모 있습니다.
-
-              지금 게시 인덱스에는 이 화면을 그리는 조합이 0개라(모든 조합에
-              내용이 있습니다) 눈으로 확인할 수 없습니다. 인덱스에 선언만 된
-              조합이 생기면 그때 보입니다. */}
-          <CareersLink href={careersUrl} companyName={companyName} />
 
           <StepNav
             back={
@@ -212,71 +255,42 @@ export default async function CompanyResultPage({ params }: Props) {
             붙어 있어 셋이 한 덩어리로 보였습니다. */}
         <PageWidth className="flex flex-col gap-11">
           <div className="flex flex-col gap-3">
-            {/* `max-w-3xl` 은 제목 글줄 길이만 줄입니다 — 회사명·직무명이
-                길어도 한 줄에 다 눌러 담기지 않게 하려는 것뿐입니다. 칩
-                목록까지 같이 가두면 가로로 넓은 화면에서도 칩이 꺾여
-                나왔습니다(#293 뱃지 정렬 후속). 칩은 아래에서 `PageWidth`
-                전체 너비를 그대로 씁니다. */}
-            <div className="flex max-w-3xl flex-col gap-3">
-              <CommandLine>
-                analyze {company}/{role}
-              </CommandLine>
-              <h1 className="text-display font-semibold text-balance">
-                {analysis.company.name} {analysis.job.name}
-              </h1>
-            </div>
+            <ResultTitle
+              company={company}
+              role={role}
+              companyName={analysis.company.name}
+              jobName={analysis.job.name}
+              careersUrl={entry?.careersUrl}
+            />
 
             {/* 영역 칩을 제목 바로 아래에 둡니다(#293).
                 전에는 칩 위에 "{직무}로 접근할 수 있는 주제" 라는 제목과
                 "아래 제안은 모두 여기서 나왔어요" 라는 설명이 따로 있었는데,
                 제목 블록과 칩 사이에 가로줄(GroupTitle 의 border-b)까지 있어
-                둘이 멀어 보였습니다.
+                둘이 멀어 보였습니다. 설명을 인포 아이콘 호버로 옮겨 봤지만,
+                회의에서 설명 자체를 없애기로 했습니다 — 칩 이름이 스스로 뭘
+                말하는지 읽히면 되고, 그걸 뒷받침하는 문장을 또 하나 얹을
+                필요가 없다는 판단입니다.
 
-                설명을 인포 아이콘 호버로 옮겨 봤지만, 회의에서 설명 자체를
-                없애기로 했습니다 — 칩 이름이 스스로 뭘 말하는지 읽히면
-                되고, 그걸 뒷받침하는 문장을 또 하나 얹을 필요가 없다는
-                판단입니다. */}
+                `ResultTitle` 은 스스로 `max-w-3xl` 을 두르므로, 칩은 그
+                다음 형제로 둬서 `PageWidth` 전체 너비를 그대로 씁니다 —
+                가두면 가로로 넓은 화면에서도 칩이 꺾여 나왔습니다(#293
+                뱃지 정렬 후속).
+
+                이 자리에서 공고는 **아무것도 그리지 않습니다** — 제목
+                목록도, 칩의 `공고 N건` 도. 한 번 그려 봤다가
+                뺐습니다(#233 → #237) — Area×공고 매칭이 이름 토큰
+                겹침이라 그 영역과 상관없는 공고가 그대로 보였습니다
+                (토스 백엔드 영역에 걸린 9건에 백엔드 공고가 하나도
+                없었습니다). 건수도 같은 매칭에서 나온 값이라 같이
+                뺐습니다. 매칭을 고치면(#236) 그때 다시 켭니다. 채용
+                페이지 링크(`CareersLink`)는 공고 매칭과 무관하게 맞는
+                말이라 그대로 두지만, 자리는 회사 제목 옆으로
+                옮겼습니다(#294, `ResultTitle`). */}
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />
             )}
           </div>
-
-          {analysis.domains.length > 0 && (
-            <section className="flex flex-col gap-3.5">
-              {/* 이 절에서 공고는 **아무것도 그리지 않습니다** — 제목 목록도,
-                  칩의 `공고 N건` 도.
-
-                  한 번 그려 봤다가 뺐습니다(#233 → #237). 제목을 펼치니 Area×
-                  공고 매칭이 이름 토큰 겹침이라 그 영역과 상관없는 공고가 그대로
-                  보였습니다 — 토스 백엔드 영역에 걸린 9건이 `관리`·`대규모
-                  채용`·`인프라(IT·콜)` 같은 흔한 말 때문에 걸린 것이라 백엔드
-                  공고가 하나도 없었습니다.
-
-                  건수도 같은 매칭에서 나온 값이라 같이 뺐습니다. 오히려 제목을
-                  볼 수 없게 되면서 **그 숫자가 틀렸는지 확인할 방법까지
-                  없어졌습니다.** 매칭을 고치면(#236) 그때 둘 다 다시 켭니다.
-
-                  그래도 이 자리에 채용 페이지 링크는 남깁니다. 그 링크는 공고
-                  매칭이 아니라 사람이 직접 열어 확인한 회사 주소에서 오고(#216),
-                  "이 회사가 이런 일을 한다" 다음에 "그래서 지금 뭘 뽑나" 로
-                  이어지는 자리는 숫자가 빠져도 그대로이기 때문입니다. */}
-              {/* 이 회사가 지금 뽑고 있는 것을 보러 나가는 문.
-
-                  링크는 직무·영역과 무관하게 회사 채용 목록 전체로 갑니다.
-                  우리가 가진 건 회사 단위 주소 하나뿐이고, 직무로 걸러진
-                  주소를 만들어 내면 그건 추측입니다.
-
-                  주소가 없는 회사에서는 `CareersLink` 가 스스로 아무것도
-                  그리지 않습니다. 이 절은 `domains` 가 있을 때만 그려지는데,
-                  게시본에 `domains` 가 빈 쪽은 0개라 그 때문에 가려지는
-                  회사는 없습니다. 내용이 아예 없는 조합은 여기 닿기 전에
-                  `CollectingResult` 로 갈라지고, 그쪽에도 같은 링크를 답니다. */}
-              <CareersLink
-                href={entry?.careersUrl}
-                companyName={analysis.company.name}
-              />
-            </section>
-          )}
 
           <ExperiencePanel
             catalog={catalog}
