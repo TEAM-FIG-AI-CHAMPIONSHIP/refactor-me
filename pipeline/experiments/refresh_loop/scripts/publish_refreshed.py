@@ -169,6 +169,7 @@ def main() -> int:
             fixtures_index_path=FIXTURES_INDEX_PATH,
         )
         after = load_json(published_path) if outcome["written"] else before
+        new_evidence = evidence_ids(after) & new_ids if new_ids else evidence_ids(after) - evidence_ids(before)
         row = {
             "combo": label,
             "written": outcome["written"],
@@ -176,11 +177,18 @@ def main() -> int:
             "evidence_before": len(evidence_ids(before)),
             "evidence_after": len(evidence_ids(after)),
             # 수집 기록이 없으면 게시본에 없던 근거를 새 글로 센다(④ 는 새 글만 붙인다)
-            "new_article_evidence": sorted(evidence_ids(after) & new_ids if new_ids else evidence_ids(after) - evidence_ids(before)),
+            "new_article_evidence": sorted(new_evidence),
             "removed_evidence": sorted(evidence_ids(before) - evidence_ids(after)),
             "suggestions_before": suggestion_count(before),
             "suggestions_after": suggestion_count(after),
             "suggestions_unchanged": len(suggestion_ids(before) & suggestion_ids(after)),
+            # 화면에서 새 글이 보이는 곳은 카드 근거다 — 새 글을 인용한 카드 수
+            "cards_citing_new": sum(
+                1
+                for v in after.get("suggestions", {}).values()
+                for s in v
+                if {e.removeprefix("ev-") for e in s["evidenceIds"]} & set(new_evidence)
+            ),
             "mode": "incremental" if "kept" in output else "full",
         }
         rows.append(row)
@@ -188,7 +196,7 @@ def main() -> int:
             print(
                 f"[{label}] 게시 — 근거 {row['evidence_before']} → {row['evidence_after']}"
                 f"(새 글 {len(row['new_article_evidence'])} · 빠짐 {len(row['removed_evidence'])}) · "
-                f"제안 {row['suggestions_before']} → {row['suggestions_after']}(그대로 {row['suggestions_unchanged']})"
+                f"제안 {row['suggestions_before']} → {row['suggestions_after']}(그대로 {row['suggestions_unchanged']}) · 새 글 인용 카드 {row['cards_citing_new']}"
             )
         else:
             print(f"[{label}] 게시 기준 미달 — 지금 게시본을 그대로 둡니다: {outcome['reasons']}")
@@ -208,6 +216,7 @@ def main() -> int:
                     "removed_evidence": sum(len(r["removed_evidence"]) for r in written),
                     "suggestions_after": sum(r["suggestions_after"] for r in written),
                     "suggestions_unchanged": sum(r["suggestions_unchanged"] for r in written),
+                    "cards_citing_new": sum(r["cards_citing_new"] for r in written),
                 },
                 "human_touches": 0,
                 "note": "; ".join(f"{r['combo']} {'게시' if r['written'] else '미게시 ' + ','.join(r['reasons'])}" for r in rows),

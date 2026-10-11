@@ -9,6 +9,9 @@
     - 바꿈: 페이지가 상한(6)에 차 있으면 새 글 제안은 같은 영역 · 같은 종류의 기존 카드보다
       나을 때만 그 카드와 바꾼다(replaces · replaceReason). 상한은 화면이 2열이라 읽기 위해 둔
       수라, 자리만을 이유로 맞는 카드를 빼지 않는다. 낫지 않으면 내지 않고 새 글은 근거로만 붙는다
+    - 인용 보태기(citeMore): 새 글이 같은 영역의 남긴 카드를 뒷받침하면 카드 글은 그대로 두고 근거에
+      새 글을 더한다(카드 하나에 하나). quote 는 9월과 같은 대조를 거치고, 못 넘으면 그 항목만 버린다.
+      꽉 찬 페이지에서 새 글이 칩 숫자에만 들어가고 카드에서는 안 보이던 것(c-incr-1011)을 메운다
     남긴 제안은 출력의 "kept" 에 게시본 모양 그대로 싣고, ⑥ 이 더한 제안과 합쳐 검증 · 게이트를
     다시 본다. 루프 전 게시본은 --before-ref(기본 HEAD) 커밋에서 읽는다.
 
@@ -69,6 +72,7 @@ sys.path.insert(0, str(EXPERIMENTS / "c_an_generation"))
 sys.path.insert(0, str(EXPERIMENTS / "tech_blog_engineering_focus_29" / "scripts"))
 
 from career_compass_pipeline.c_an_input import build_input_packs  # noqa: E402
+from career_compass_pipeline.proposal_validator import build_corpus_index, is_quote_grounded  # noqa: E402
 from export_prompts import (  # noqa: E402
     OUTPUT_FORMAT_SPEC,
     SYSTEM_PROMPT,
@@ -356,6 +360,14 @@ def refresh_text(plan: dict) -> str:
             "REMOVED 는 근거 글이 12개월을 넘어 빠진 제안입니다. 같은 결과물을 남은 근거로 억지로 다시 세우지 말고, "
             "DATA 에 남은 글로 설 수 있는 제안만 내세요.",
         ]
+    if plan["add_slots"]:
+        lines += [
+            "3. 인용 보태기: 새 글이 같은 domainId 의 EXISTING 카드를 **그대로 뒷받침**하면, 카드는 고치지 말고 "
+            'JSON 최상위에 "citeMore": [{"id": "<EXISTING id>", "article_id": "<NEW_ARTICLES 의 글>", '
+            '"quote": "<그 글의 engineering_focus 에 실제로 있는 구절>"}] 로 근거만 보태세요. '
+            "카드 하나에 새 글 하나까지입니다. 새 카드를 더하거나 바꾸는 것보다 이쪽이 맞으면 이쪽을 고르세요. "
+            "뒷받침하지 않는 카드에 억지로 붙이지 마세요.",
+        ]
     lines += [
         "- EXISTING 과 같은 결과물을 가리키지 마세요(규칙 5).",
         "- 더할 것이 없으면 빈 배열로 내세요. 억지로 만들지 마세요(규칙 4).",
@@ -423,6 +435,40 @@ def check_additions(result: GeneratorOutput, plan: dict, swaps: dict) -> str | N
     if plain > plan["replace"]["new"] + plan["replace"]["deepen"]:
         return f"새 글을 인용하지 않은 제안 {plain}개 — 빠진 자리 {plan['replace']['new'] + plan['replace']['deepen']}개"
     return None
+
+
+def apply_cite_more(plan: dict, raw: dict, payload: dict) -> tuple[list[dict], list[str]]:
+    """인용 보태기 — 새 글을 같은 영역의 남긴 카드 근거에 더한다. 카드 글은 그대로라 id 도 같다.
+
+    quote 는 9월 변환기와 같은 대조(proposal_validator, engineering_focus 겹침)를 거친다. 조건을 못
+    지킨 항목은 그 항목만 버리고 경고로 남긴다 — 변환기가 대조를 못 넘은 근거만 지우는 것과 같다.
+    """
+    new_by_area = plan["new_by_area"]
+    corpus = build_corpus_index([e for a in payload["areas"] for e in a["evidence"]])
+    cards = {s["id"]: s for k in ("new", "deepen") for s in plan["kept"][k]}
+    added, warnings, used = [], [], set()
+    for item in raw.get("citeMore") or []:
+        card = cards.get(item.get("id"))
+        aid = item.get("article_id", "")
+        if not card:
+            warnings.append(f"citeMore: EXISTING 에 없는 id {item.get('id')}")
+            continue
+        area = card["domainId"].removeprefix("dom-")
+        if aid not in new_by_area.get(area, []):
+            warnings.append(f"citeMore: {card['id']} ← {aid} 는 같은 영역의 새 글이 아님")
+            continue
+        if card["id"] in used:
+            warnings.append(f"citeMore: {card['id']} 에 새 글을 두 번 보탬")
+            continue
+        if not is_quote_grounded(item.get("quote", ""), aid, corpus):
+            warnings.append(f"citeMore: {card['id']} ← {aid} quote 가 engineering_focus 와 안 맞음")
+            continue
+        card["evidenceIds"] = [*card["evidenceIds"], f"ev-{aid}"]
+        used.add(card["id"])
+        added.append(
+            {"id": card["id"], "card": card.get("title") or f"{card['from']} → {card['to']}", "article_id": aid}
+        )
+    return added, warnings
 
 
 def apply_swaps(plan: dict, output: dict, swaps: dict) -> list[dict]:
@@ -533,7 +579,7 @@ def main() -> int:
     counts = {
         "affected": len(targets), "combos": len(packs), "generated": 0, "new": 0, "deepen": 0,
         "new_article_evidence": 0, "summary_only": 0, "held": 0,
-        "kept": 0, "trimmed": 0, "removed": 0, "replaced": 0, "no_call": 0,
+        "kept": 0, "trimmed": 0, "removed": 0, "replaced": 0, "cited_more": 0, "no_call": 0,
     }
     # 건너뛴 조합도 적는다 — ⑥ 이 "보류" 와 가르려고 읽는다(빈 조합은 12개월 지난 근거가 게시본에 남는다)
     per_combo = [{"combo": f"{slug}/{job}", "skipped": "no_area_evidence"} for slug, job in sorted(missing)]
@@ -658,8 +704,17 @@ def main() -> int:
         output = to_output(result)
         if plan:
             replaced = apply_swaps(plan, output, swaps)
+            cited_more, cite_warnings = apply_cite_more(plan, raw, current)
+            warnings += cite_warnings
             output["kept"] = plan["kept"]
-            output["refresh"] = {**refresh_record(plan, output, new_ids_in(plan)), "replaced": replaced}
+            output["refresh"] = {
+                **refresh_record(plan, output, new_ids_in(plan)),
+                "replaced": replaced,
+                "cited_more": cited_more,
+            }
+            counts["cited_more"] += len(cited_more)
+            for c in cited_more:
+                print(f"[{label}] 인용 보탬 {c['card']} ← {c['article_id']}")
             counts["replaced"] += len(replaced)
             counts["kept"] -= len(replaced)
             for r in replaced:
