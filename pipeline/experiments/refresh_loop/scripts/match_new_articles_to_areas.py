@@ -21,8 +21,14 @@
 `affected.json`({loop_dir}/)에 영향받은 회사×직무를 적는다.
 
 새 evidence 필드 7개(기존 evidence와 동일 — ehlung 확인, #274):
-  article_id · title · url · similarity · roles(영역 roles - dropped_roles)
-  · engineering_focus · title_only_roles([])
+  article_id · title · url · similarity · roles · engineering_focus · title_only_roles([])
+
+roles = (영역 roles - dropped_roles) ∩ 그 영역 기존 근거가 받은 직무(#274 C 리뷰).
+영역 `roles` 는 9월 재라벨 전의 키워드 판정이라 부풀려져 있다 — kt-cloud-03(데이터센터
+전력·냉각)은 영역 roles 가 backend · data-ai · frontend 인데, 재라벨이 근거 32건 모두에
+직무를 주지 않아 어느 화면에도 나오지 않던 영역이다. 영역 roles 를 그대로 물려주면 새 글
+몇 건으로 그 영역이 화면에 되살아난다. 재라벨이 그 영역에 준 직무만 물려주면, 직무를 못
+받은 새 글은 영역 파일에는 남되 어느 조합에도 들어가지 않는다(no_role).
 
 steps.json(run_refresh_loop.py)의 ④ 칸이 부르는 명령이다.
 
@@ -144,9 +150,14 @@ def main() -> None:
     existing_ids = {
         ev["article_id"] for a in areas for ev in a.get("evidence", [])
     }
+    # 9월 재라벨이 이 영역 근거에 실제로 준 직무 — 이번에 붙이는 새 근거가 섞이기 전에 잰다
+    relabeled_roles = {
+        a["id"]: {role for ev in a.get("evidence", []) for role in ev.get("roles") or []} for a in areas
+    }
 
     valid_roles = published_roles(args.company)
     assigned_count = 0
+    no_role_count = 0
     unassigned = []
     skipped_unpublished_roles: set[str] = set()
     affected: dict[tuple[str, str], set[str]] = {}
@@ -172,7 +183,9 @@ def main() -> None:
         area = areas[best_i]
         area_roles = set(area.get("roles") or [])
         dropped = set(area.get("dropped_roles") or [])
-        roles = sorted(area_roles - dropped)
+        roles = sorted((area_roles - dropped) & relabeled_roles[area["id"]])
+        if not roles:
+            no_role_count += 1
 
         evidence_item = {
             "article_id": article["article_id"],
@@ -185,7 +198,10 @@ def main() -> None:
         }
         area.setdefault("evidence", []).append(evidence_item)
         assigned_count += 1
-        print(f"  ✓ {area['area_name']} (유사도 {best_sim:.4f}, margin {margin:.4f}): {article['title']}")
+        print(
+            f"  ✓ {area['area_name']} (유사도 {best_sim:.4f}, margin {margin:.4f}) "
+            f"직무 {roles or '없음 — 재라벨이 이 영역에 직무를 주지 않음'}: {article['title']}"
+        )
 
         for role in roles:
             if role not in valid_roles:
@@ -222,6 +238,7 @@ def main() -> None:
                 "counts": {
                     "input": len(new_articles),
                     "assigned": assigned_count,
+                    "no_role": no_role_count,
                     "unassigned": len(unassigned),
                 },
                 "tokens": {"input": 0, "output": 0, "cache_read": 0},
@@ -231,7 +248,10 @@ def main() -> None:
         )
 
     print()
-    print(f"배정됨 {assigned_count} · 미배정 {len(unassigned)} (어느 영역에도 안 붙음, 개수만 기록)")
+    print(
+        f"배정됨 {assigned_count}(그중 직무 없음 {no_role_count} — 어느 조합에도 안 들어감) · "
+        f"미배정 {len(unassigned)} (어느 영역에도 안 붙음, 개수만 기록)"
+    )
     if skipped_unpublished_roles:
         print(
             f"게시본에 없는 역할이라 영향받은 조합에서 뺌: {sorted(skipped_unpublished_roles)} "
