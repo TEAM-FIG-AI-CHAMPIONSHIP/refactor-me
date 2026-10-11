@@ -168,3 +168,12 @@ export const ArrowLeftIcon = (p: IconProps) => (
     <path d="M9 6l-4 4 4 4" />
   </Icon>
 );
+
+/** 안내 문구를 여는 자리에 쓴다. AlertIcon과 점·기둥 위치가 반대다(경고는 위가 선, 안내는 위가 점). */
+export const InfoIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="10" cy="10" r="7.2" />
+    <path d="M10 9.2v4.2" />
+    <path d="M10 6.6v.2" />
+  </Icon>
+);
