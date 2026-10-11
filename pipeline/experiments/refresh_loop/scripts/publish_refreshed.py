@@ -35,8 +35,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "src"))
 
 from career_compass_pipeline.analysis_converter import convert_to_analysis  # noqa: E402
+from career_compass_pipeline.analysis_validation import AnalysisValidationError, validate_analysis  # noqa: E402
 from career_compass_pipeline.c_an_input import load_area_companies_by_name  # noqa: E402
 from career_compass_pipeline.publish import publish_result  # noqa: E402
+from career_compass_pipeline.publishing_gate import check_gate  # noqa: E402
 
 GROUP_AREA_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
 EXPERIENCE_PATH = PROJECT_ROOT / "data" / "experience.json"
@@ -58,6 +60,30 @@ def save_json(path: Path, data) -> None:
 def evidence_ids(analysis: dict) -> set[str]:
     """게시본 근거 id(ev-<article_id>)에서 article_id 를 꺼낸다."""
     return {e["id"].removeprefix("ev-") for e in analysis.get("evidence", [])}
+
+
+def merge_kept(result: dict, kept: dict, experience_catalog: dict) -> dict:
+    """⑤ 갱신이 남긴 제안(게시본 그대로)을 더한 제안 앞에 붙이고, 검증 · 게이트를 합친 것으로 다시 본다.
+
+    남긴 제안은 9월에 인용 대조를 통과한 것이라 다시 대조하지 않는다 — 게시본에는 quote 가 없다.
+    인용 목록은 ⑤ 가 영역에 남은 글로 줄여 두었다. 근거 목록 · 칩은 convert_to_analysis 가
+    지금 영역 파일로 다시 만든 것을 쓴다.
+    """
+    analysis = result["analysis"]
+    for kind in ("new", "deepen"):
+        kept_ids = {s["id"] for s in kept[kind]}
+        analysis["suggestions"][kind] = kept[kind] + [s for s in analysis["suggestions"][kind] if s["id"] not in kept_ids]
+    errors: list[str] = []
+    try:
+        validate_analysis(analysis, experience_catalog, min_new_suggestions=0, min_deepen_suggestions=0)
+    except AnalysisValidationError as exc:
+        errors = [line.removeprefix("- ") for line in str(exc).split("\n") if line.startswith("- ")] or [str(exc)]
+    gate = None if errors else check_gate(analysis)
+    return {**result, "analysis": analysis, "validation_errors": errors, "gate": gate, "publish": bool(gate and gate["publish"])}
+
+
+def suggestion_ids(analysis: dict) -> set[str]:
+    return {s["id"] for v in analysis.get("suggestions", {}).values() for s in v}
 
 
 def suggestion_count(analysis: dict) -> int:
@@ -122,8 +148,9 @@ def main() -> int:
         published_path = published_root / slug / f"{job}.json"
         before = load_json(published_path) if published_path.exists() else {}
         area_entry = areas_by_name.get(name)
+        output = load_json(output_path)
         result = convert_to_analysis(
-            load_json(output_path),
+            output,
             area_entry[0].get("areas", []) if area_entry else [],
             experience_catalog,
             generated_at=generated_at,
@@ -131,6 +158,8 @@ def main() -> int:
             window_to=window_to.isoformat(),
             # 공고 매칭 수(counts.job)는 넘기지 않는다 — 공고는 분석 출처가 아니다(#281)
         )
+        if "kept" in output:
+            result = merge_kept(result, output["kept"], experience_catalog)
         outcome = publish_result(
             result,
             company_slug=slug,
@@ -146,17 +175,20 @@ def main() -> int:
             "reasons": outcome["reasons"],
             "evidence_before": len(evidence_ids(before)),
             "evidence_after": len(evidence_ids(after)),
-            "new_article_evidence": sorted(evidence_ids(after) & new_ids),
+            # 수집 기록이 없으면 게시본에 없던 근거를 새 글로 센다(④ 는 새 글만 붙인다)
+            "new_article_evidence": sorted(evidence_ids(after) & new_ids if new_ids else evidence_ids(after) - evidence_ids(before)),
             "removed_evidence": sorted(evidence_ids(before) - evidence_ids(after)),
             "suggestions_before": suggestion_count(before),
             "suggestions_after": suggestion_count(after),
+            "suggestions_unchanged": len(suggestion_ids(before) & suggestion_ids(after)),
+            "mode": "incremental" if "kept" in output else "full",
         }
         rows.append(row)
         if outcome["written"]:
             print(
                 f"[{label}] 게시 — 근거 {row['evidence_before']} → {row['evidence_after']}"
                 f"(새 글 {len(row['new_article_evidence'])} · 빠짐 {len(row['removed_evidence'])}) · "
-                f"제안 {row['suggestions_before']} → {row['suggestions_after']}"
+                f"제안 {row['suggestions_before']} → {row['suggestions_after']}(그대로 {row['suggestions_unchanged']})"
             )
         else:
             print(f"[{label}] 게시 기준 미달 — 지금 게시본을 그대로 둡니다: {outcome['reasons']}")
@@ -174,6 +206,8 @@ def main() -> int:
                     "published": len(written),
                     "new_article_evidence": sum(len(r["new_article_evidence"]) for r in written),
                     "removed_evidence": sum(len(r["removed_evidence"]) for r in written),
+                    "suggestions_after": sum(r["suggestions_after"] for r in written),
+                    "suggestions_unchanged": sum(r["suggestions_unchanged"] for r in written),
                 },
                 "human_touches": 0,
                 "note": "; ".join(f"{r['combo']} {'게시' if r['written'] else '미게시 ' + ','.join(r['reasons'])}" for r in rows),
