@@ -144,8 +144,12 @@ export function PickedExport({
   return (
     <TerminalWindow
       title="refactor.me — export"
-      bodyClassName="flex flex-col gap-3 p-4 sm:p-5"
+      bodyClassName="flex flex-col gap-3 bg-paper p-4 sm:p-5"
     >
+      {/* 창 몸통은 위의 제안 창(`SuggestionWindow`)처럼 바탕색입니다.
+          말풍선 본문은 흰 면(`surface`)이라, 제안 창의 흰 카드처럼 바탕 위에
+          떠 보입니다 — GitHub 댓글도 회색 바탕 위 흰 본문입니다. 오른쪽 여백(`pr-6`)은 왼쪽보다 넓게 둡니다 — 긴 할 일
+          줄이 테두리에 붙어 꺾이면 답답하게 읽힙니다. */}
       {/* 무엇이 되는지 먼저, 읽히는 크기로 말하고 같은 줄 오른쪽에 내보내기
           단추를 둡니다 — GitHub 이슈 화면의 `New issue` 와 그 옆 복사 단추처럼,
           작은 primary 하나와 테두리 없는 복사 아이콘 하나를 붙여 세웁니다.
@@ -226,7 +230,7 @@ export function PickedExport({
             aria-hidden="true"
             className="absolute top-3 -left-[7px] hidden size-3 rotate-45 border-b border-l border-accent-line bg-accent-tint sm:block"
           />
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-t-card border-b border-accent-line bg-accent-tint px-3.5 py-2 text-caption">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-t-card border-b border-accent-line bg-accent-tint py-2 pr-6 pl-3.5 text-caption">
             <span className="font-semibold text-ink">refactor.me</span>
             <span className="text-ink-muted">
               {picked ? "가 정리했어요" : "가 정리해 드려요"}
@@ -241,11 +245,11 @@ export function PickedExport({
           </div>
           {picked ? (
             /* 고정폭 그대로 둡니다. 붙여 넣을 곳에서 보일 모양과 같아야 합니다. */
-            <pre className="max-h-64 overflow-auto p-3.5 text-caption whitespace-pre-wrap text-ink-soft">
+            <pre className="max-h-96 overflow-auto py-3.5 pr-6 pl-3.5 text-caption whitespace-pre-wrap text-ink-soft">
               {markdown}
             </pre>
           ) : (
-            <p className="px-3.5 py-6 text-body-sm break-keep text-ink-muted">
+            <p className="py-6 pr-6 pl-3.5 text-body-sm break-keep text-ink-muted">
               카드의 별을 눌러 담으면 여기에{" "}
               <span className="text-ink-soft">
                 README·이슈에 그대로 붙일 체크리스트
