@@ -24,7 +24,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { Empty } from "@/components/ui/state/Empty";
-import { ExperiencePanel } from "./ExperiencePanel";
 import { ResultStepNav } from "./ResultStepNav";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
@@ -115,13 +114,17 @@ function ResultTitle({
  *  1. 이 조직이 반복해서 다루는 일   — 제목 바로 아래 배지
  *  2. 새로 시작할 것
  *  3. 이미 만든 것을 발전시킬 것
- *  4. 내 경험                        — 유도 카드와 요약이 같은 자리를 씁니다
  *
  * 영역 배지가 위에 있는 이유는 제안 카드마다 그 영역 이름이 태그로 붙기
  * 때문입니다. 배지가 아래에 있으면 태그에 쓰인 말을 화면 끝에 가서야 배웁니다.
  *
  * 두 제안 무리를 한 절로 묶지 않습니다. 바깥 제목을 하나 더 두면 무리 제목이
  * 가운데 눌려 카드 제목보다 작아집니다.
+ *
+ * 경험 입력 유도·요약(`ExperiencePanel`)은 이 화면에서 뺐습니다(#295). 경험은
+ * 여전히 심화 무리 정렬(`groundedFirst`)에 쓰이지만, 넣는 자리는 역매칭
+ * 흐름(`/match`)과 `/me` 뿐입니다 — 맨 아래 단계 이동 줄의 `내 경험으로
+ * 회사 찾기` 가 그 입구입니다.
  */
 /** 선언은 됐지만 아직 근거가 모이지 않은 조합. 404 가 아닙니다. */
 function CollectingResult({
@@ -292,12 +295,6 @@ export default async function CompanyResultPage({ params }: Props) {
             )}
           </div>
 
-          <ExperiencePanel
-            catalog={catalog}
-            role={role}
-            experienceHref={routes.companyExperience(company, role)}
-          />
-
           {analysis.suggestions.new.length > 0 && (
             <section className="flex flex-col gap-4">
               <GroupTitle caption="이 회사가 겪은 문제를 내 프로젝트로 만들어요">
@@ -331,18 +328,16 @@ export default async function CompanyResultPage({ params }: Props) {
           )}
 
           {/* 고른 제안은 여기서 밖으로 나갑니다. 세션을 끝내는 행동이라 맨
-              아래에 혼자 둡니다 — 결과를 다시 계산하는 경험 입력과 같은 자리에
-              놓으면 둘 다 흐려집니다. */}
+              아래에 혼자 둡니다. */}
           <PickedExport
             scope={picksScope}
             heading={`${analysis.company.name} · ${analysis.job.name} — 다음에 만들 것`}
           />
 
-          {/* 카드를 다 읽고 내려온 자리입니다. 전에는 `회사 선택` 하나뿐이라
-              다음에 할 수 있는 일이 되돌아가기뿐이었습니다. 경험을 넣었으면
-              `내 경험 기준으로 다시 보기` 가 오른쪽에 붙습니다 — 경험 유무를
-              봐야 해서 클라이언트에서 그립니다. */}
-          <ResultStepNav catalog={catalog} role={role} company={company} />
+          {/* 카드를 다 읽고 내려온 자리입니다. 경험 입력 흐름을 이 화면에서
+              뺀 뒤(#295), 오른쪽은 `내 경험으로 회사 찾기`(역매칭 입구)로
+              고정됩니다. */}
+          <ResultStepNav />
         </PageWidth>
       </main>
 
