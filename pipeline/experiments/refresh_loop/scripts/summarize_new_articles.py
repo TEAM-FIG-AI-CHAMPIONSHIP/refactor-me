@@ -16,10 +16,15 @@
 표시 문구는 기존 NO_CONTENT_MARKERS(import_manual_focus_responses.py)
 그대로 재사용한다 — 한 글자라도 다르면 안 걸러진다.
 
-사용법:
+steps.json(run_refresh_loop.py)의 ③ 칸이 부르는 명령이다 — {collect_run}·
+{company}·{loop_dir}는 orchestrator가 채우고, REFRESH_STEP_REPORT가
+가리키는 경로에 건수·토큰을 남긴다.
+
+사용법(직접 돌릴 때):
   export ANTHROPIC_API_KEY=...
   python pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py \
-      --run-id final-1010 --company "kt cloud" --budget-tokens 100000
+      --collect-run final-1010 --company "kt cloud" --loop-dir data/research/refresh_loop/dev \
+      --budget-tokens 100000
 """
 
 from __future__ import annotations
@@ -30,7 +35,6 @@ import json
 import os
 import re
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 from anthropic import Anthropic
@@ -38,7 +42,6 @@ from pydantic import BaseModel
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 RUNS_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
-OUT_DIR = PROJECT_ROOT / "data" / "research" / "refresh_loop"
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(
@@ -207,27 +210,37 @@ def extract_focus_batch(client: Anthropic, articles: list[dict]) -> tuple[list[F
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-id", required=True, help="data/work/incremental_collect/runs/<run_id>")
-    parser.add_argument("--company", default=None, help="이 회사만 (비우면 run 전체)")
+    parser.add_argument(
+        "--collect-run",
+        default=os.getenv("REFRESH_COLLECT_RUN"),
+        help="data/work/incremental_collect/runs/<이 값> (기본: REFRESH_COLLECT_RUN)",
+    )
+    parser.add_argument("--company", default=os.getenv("REFRESH_COMPANY"), help="이 회사만 (기본: REFRESH_COMPANY)")
+    parser.add_argument(
+        "--loop-dir",
+        default=os.getenv("REFRESH_LOOP_DIR"),
+        help="결과를 쓸 data/research/refresh_loop/<loop_id> (기본: REFRESH_LOOP_DIR)",
+    )
     parser.add_argument(
         "--budget-tokens", type=int, default=100_000, help="누적 추정 입력 토큰이 이 값을 넘으면 멈춤"
     )
     args = parser.parse_args()
 
+    if not args.collect_run or not args.loop_dir:
+        raise SystemExit("--collect-run · --loop-dir 가 필요합니다 (또는 REFRESH_COLLECT_RUN · REFRESH_LOOP_DIR).")
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise SystemExit("ANTHROPIC_API_KEY가 설정돼 있지 않습니다.")
 
-    targets = load_target_articles(args.run_id, args.company)
+    targets = load_target_articles(args.collect_run, args.company)
     if not targets:
-        raise SystemExit(f"대상 글이 없습니다 (run_id={args.run_id}, company={args.company})")
+        raise SystemExit(f"대상 글이 없습니다 (collect_run={args.collect_run}, company={args.company})")
 
-    print(f"대상 {len(targets)}건 (검증 pass·본문 있음, run_id={args.run_id})")
+    print(f"대상 {len(targets)}건 (검증 pass·본문 있음, collect_run={args.collect_run})")
 
     client = Anthropic()
     results: list[dict] = []
     budget_used = 0
     stopped_for_budget = False
-    started_at = datetime.now(UTC)
     usage_totals = {"input_tokens": 0, "output_tokens": 0}
 
     for start in range(0, len(targets), BATCH_SIZE):
@@ -264,33 +277,37 @@ def main() -> None:
             print(f"  {marker} [{article['company']}] {article['title']}")
             print(f"      → {focus}")
 
-    ended_at = datetime.now(UTC)
     eng_count = sum(1 for r in results if r["engineering"]["status"] == "ok")
     not_eng_count = len(results) - eng_count
 
-    out_path = OUT_DIR / args.run_id / "summaries.json"
+    loop_dir = PROJECT_ROOT / args.loop_dir
+    out_path = loop_dir / "summaries.json"
     save_json(out_path, results)
 
-    report = {
-        "step": "3_summarize",
-        "run_id": args.run_id,
-        "company": args.company,
-        "model": MODEL_NAME,
-        "started_at": started_at.isoformat(),
-        "ended_at": ended_at.isoformat(),
-        "seconds": (ended_at - started_at).total_seconds(),
-        "input_count": len(targets),
-        "processed_count": len(results),
-        "engineering_count": eng_count,
-        "not_engineering_count": not_eng_count,
-        "stopped_for_budget": stopped_for_budget,
-        "estimated_input_tokens": budget_used,
-        "usage_totals": usage_totals,
-    }
-    save_json(OUT_DIR / args.run_id / "step_report_3.json", report)
+    step_report_path = os.getenv("REFRESH_STEP_REPORT")
+    if step_report_path:
+        save_json(
+            Path(step_report_path),
+            {
+                "counts": {
+                    "input": len(targets),
+                    "processed": len(results),
+                    "engineering": eng_count,
+                    "not_engineering": not_eng_count,
+                },
+                "tokens": {
+                    "input": usage_totals["input_tokens"],
+                    "output": usage_totals["output_tokens"],
+                    "cache_read": 0,
+                },
+                "human_touches": 0,
+                "note": f"예산 초과로 중단됨 (추정 {budget_used:,} 토큰)" if stopped_for_budget else "",
+            },
+        )
 
     print()
     print(f"처리 {len(results)}/{len(targets)}건 — 기술 글 {eng_count} · 비기술 {not_eng_count}")
+    print(f"실제 토큰 — 입력 {usage_totals['input_tokens']:,} · 출력 {usage_totals['output_tokens']:,}")
     print(f"결과: {out_path}")
 
 

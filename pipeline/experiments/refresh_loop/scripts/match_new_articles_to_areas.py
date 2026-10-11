@@ -14,20 +14,21 @@
     1·2위 유사도 차(margin) >= MARGIN_THRESHOLD(0.0032)
     (build_areas_per_company.py:match_articles_to_areas)
 
-입력: ③ 결과(data/research/refresh_loop/<run_id>/summaries.json) 중
-`engineering.status == "ok"`인 것만. 비기술 글은 여기 안 들어온다.
+입력: ③ 결과({loop_dir}/summaries.json) 중 `engineering.status == "ok"`
+인 것만. 비기술 글은 여기 안 들어온다.
 
 출력: `group5_areas.json`을 제자리에서 고친다(새 evidence 추가) +
-`affected.json`(data/research/refresh_loop/<run_id>/)에 영향받은
-회사×직무를 적는다.
+`affected.json`({loop_dir}/)에 영향받은 회사×직무를 적는다.
 
 새 evidence 필드 7개(기존 evidence와 동일 — ehlung 확인, #274):
   article_id · title · url · similarity · roles(영역 roles - dropped_roles)
   · engineering_focus · title_only_roles([])
 
-사용법:
+steps.json(run_refresh_loop.py)의 ④ 칸이 부르는 명령이다.
+
+사용법(직접 돌릴 때):
   python pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py \
-      --run-id final-1010 --company "kt cloud" --areas-file group5_areas.json
+      --loop-dir data/research/refresh_loop/dev --company "kt cloud" --areas-file group5_areas.json
 """
 
 from __future__ import annotations
@@ -35,6 +36,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -43,7 +45,6 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 EVIDENCE_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
-OUT_DIR = PROJECT_ROOT / "data" / "research" / "refresh_loop"
 PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
 
 MODEL_NAME = "intfloat/multilingual-e5-small"
@@ -107,18 +108,24 @@ def published_roles(company: str) -> set[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-id", required=True)
-    parser.add_argument("--company", required=True)
+    parser.add_argument(
+        "--loop-dir", default=os.getenv("REFRESH_LOOP_DIR"), help="③ 결과가 있는 폴더 (기본: REFRESH_LOOP_DIR)"
+    )
+    parser.add_argument("--company", default=os.getenv("REFRESH_COMPANY"), help="기본: REFRESH_COMPANY")
     parser.add_argument("--areas-file", required=True, help="group5_areas.json 처럼 파일명만")
     args = parser.parse_args()
 
-    summaries_path = OUT_DIR / args.run_id / "summaries.json"
+    if not args.loop_dir or not args.company:
+        raise SystemExit("--loop-dir · --company 가 필요합니다 (또는 REFRESH_LOOP_DIR · REFRESH_COMPANY).")
+
+    loop_dir = PROJECT_ROOT / args.loop_dir
+    summaries_path = loop_dir / "summaries.json"
     summaries = load_json(summaries_path)
     new_articles = [
         s for s in summaries if s["company"] == args.company and s["engineering"]["status"] == "ok"
     ]
     if not new_articles:
-        raise SystemExit(f"기술 글이 없습니다 (run_id={args.run_id}, company={args.company})")
+        raise SystemExit(f"기술 글이 없습니다 (loop_dir={args.loop_dir}, company={args.company})")
 
     areas_path = EVIDENCE_DIR / args.areas_file
     areas_doc = load_json(areas_path)
@@ -190,7 +197,7 @@ def main() -> None:
 
     save_json(areas_path, areas_doc)
 
-    affected_path = OUT_DIR / args.run_id / "affected.json"
+    affected_path = loop_dir / "affected.json"
     existing_affected = load_json(affected_path) if affected_path.exists() else []
     merged: dict[tuple[str, str], set[str]] = {
         (e["company"], e["role"]): set(e["reasons"]) for e in existing_affected
@@ -201,6 +208,27 @@ def main() -> None:
         affected_path,
         [{"company": c, "role": r, "reasons": sorted(reasons)} for (c, r), reasons in sorted(merged.items())],
     )
+
+    step_report_path = os.getenv("REFRESH_STEP_REPORT")
+    if step_report_path:
+        note = (
+            f"게시본에 없는 역할이라 영향받은 조합에서 뺌: {sorted(skipped_unpublished_roles)}"
+            if skipped_unpublished_roles
+            else ""
+        )
+        save_json(
+            Path(step_report_path),
+            {
+                "counts": {
+                    "input": len(new_articles),
+                    "assigned": assigned_count,
+                    "unassigned": len(unassigned),
+                },
+                "tokens": {"input": 0, "output": 0, "cache_read": 0},
+                "human_touches": 0,
+                "note": note,
+            },
+        )
 
     print()
     print(f"배정됨 {assigned_count} · 미배정 {len(unassigned)} (어느 영역에도 안 붙음, 개수만 기록)")

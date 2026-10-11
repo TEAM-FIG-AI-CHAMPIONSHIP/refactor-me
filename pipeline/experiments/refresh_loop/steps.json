@@ -11,21 +11,21 @@
     "step": "③",
     "name": "새 글 요약 · 기술 글 판정",
     "owner": "B",
-    "command": null
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py", "--collect-run", "{collect_run}", "--company", "{company}", "--loop-dir", "{loop_dir}"]
   },
   {
     "key": "attach",
     "step": "④",
     "name": "기존 영역에 붙이기",
     "owner": "B",
-    "command": null
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py", "--loop-dir", "{loop_dir}", "--company", "{company}", "--areas-file", "group5_areas.json"]
   },
   {
     "key": "drop_stale",
     "step": "⑦",
     "name": "12개월 지난 근거 빼기",
     "owner": "B",
-    "command": null
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py", "--loop-dir", "{loop_dir}", "--company", "{company}", "--areas-file", "group5_areas.json"]
   },
   {
     "key": "regenerate",

@@ -8,20 +8,22 @@
 ⑤(제안 재생성) 앞에 돌려야 한다 — 빠진 근거를 인용한 제안이 남아있는
 채로 ⑤를 돌리면 없는 근거를 인용하게 된다(ehlung 리뷰, #274).
 
-사용법:
+steps.json(run_refresh_loop.py)의 ⑦ 칸이 부르는 명령이다.
+
+사용법(직접 돌릴 때):
   python pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py \
-      --run-id final-1010 --company "kt cloud" --areas-file group5_areas.json
+      --loop-dir data/research/refresh_loop/dev --company "kt cloud" --areas-file group5_areas.json
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 EVIDENCE_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
-OUT_DIR = PROJECT_ROOT / "data" / "research" / "refresh_loop"
 PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
 
 
@@ -51,11 +53,17 @@ def find_company(areas_doc: list[dict], company: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-id", required=True, help="affected.json을 남길 실행 ID")
-    parser.add_argument("--company", required=True)
+    parser.add_argument(
+        "--loop-dir", default=os.getenv("REFRESH_LOOP_DIR"), help="affected.json을 남길 폴더 (기본: REFRESH_LOOP_DIR)"
+    )
+    parser.add_argument("--company", default=os.getenv("REFRESH_COMPANY"), help="기본: REFRESH_COMPANY")
     parser.add_argument("--areas-file", required=True)
     args = parser.parse_args()
 
+    if not args.loop_dir or not args.company:
+        raise SystemExit("--loop-dir · --company 가 필요합니다 (또는 REFRESH_LOOP_DIR · REFRESH_COMPANY).")
+
+    loop_dir = PROJECT_ROOT / args.loop_dir
     freshness = load_json(EVIDENCE_DIR / "freshness_check.json")["results"]
     areas_path = EVIDENCE_DIR / args.areas_file
     areas_doc = load_json(areas_path)
@@ -83,14 +91,21 @@ def main() -> None:
                 if role in valid_roles:
                     affected.setdefault((args.company, role), set()).add("stale_removed")
 
+    step_report_path = os.getenv("REFRESH_STEP_REPORT")
+
     if removed_total == 0:
         print(f"뺄 근거가 없습니다 ({args.company}, 오늘 기준 12개월 안)")
+        if step_report_path:
+            save_json(
+                Path(step_report_path),
+                {"counts": {"removed": 0}, "tokens": {"input": 0, "output": 0, "cache_read": 0}, "human_touches": 0, "note": ""},
+            )
         return
 
     company_entry["article_count"] = max(0, company_entry.get("article_count", 0) - removed_total)
     save_json(areas_path, areas_doc)
 
-    affected_path = OUT_DIR / args.run_id / "affected.json"
+    affected_path = loop_dir / "affected.json"
     existing = load_json(affected_path) if affected_path.exists() else []
     merged: dict[tuple[str, str], set[str]] = {(e["company"], e["role"]): set(e["reasons"]) for e in existing}
     for key, reasons in affected.items():
@@ -99,6 +114,17 @@ def main() -> None:
         affected_path,
         [{"company": c, "role": r, "reasons": sorted(reasons)} for (c, r), reasons in sorted(merged.items())],
     )
+
+    if step_report_path:
+        save_json(
+            Path(step_report_path),
+            {
+                "counts": {"removed": removed_total},
+                "tokens": {"input": 0, "output": 0, "cache_read": 0},
+                "human_touches": 0,
+                "note": "",
+            },
+        )
 
     print()
     print(f"총 {removed_total}건 뺌")
