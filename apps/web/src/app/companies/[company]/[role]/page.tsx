@@ -212,13 +212,21 @@ export default async function CompanyResultPage({ params }: Props) {
             블록과 블록 사이는 gap-11. 전에는 제목·영역·내 경험이 gap-4 로
             붙어 있어 셋이 한 덩어리로 보였습니다. */}
         <PageWidth className="flex flex-col gap-11">
-          <div className="flex max-w-3xl flex-col gap-3">
-            <CommandLine>
-              analyze {company}/{role}
-            </CommandLine>
-            <h1 className="text-display font-semibold text-balance">
-              {analysis.company.name} {analysis.job.name}
-            </h1>
+          <div className="flex flex-col gap-3">
+            {/* `max-w-3xl` 은 제목 글줄 길이만 줄입니다 — 회사명·직무명이
+                길어도 한 줄에 다 눌러 담기지 않게 하려는 것뿐입니다. 칩
+                목록까지 같이 가두면 가로로 넓은 화면에서도 칩이 꺾여
+                나왔습니다(#293 뱃지 정렬 후속). 칩은 아래에서 `PageWidth`
+                전체 너비를 그대로 씁니다. */}
+            <div className="flex max-w-3xl flex-col gap-3">
+              <CommandLine>
+                analyze {company}/{role}
+              </CommandLine>
+              <h1 className="text-display font-semibold text-balance">
+                {analysis.company.name} {analysis.job.name}
+              </h1>
+            </div>
+
             {/* 영역 칩을 제목 바로 아래에 둡니다(#293).
                 전에는 칩 위에 "{직무}로 접근할 수 있는 주제" 라는 제목과
                 "아래 제안은 모두 여기서 나왔어요" 라는 설명이 따로 있었는데,

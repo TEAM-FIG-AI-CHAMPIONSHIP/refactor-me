@@ -46,11 +46,16 @@ export function InfoHint({
         <InfoIcon size={16} />
         <span className="sr-only">무엇인지 설명 보기</span>
       </button>
+      {/* 너비를 고정값 하나로 정하지 않습니다. `w-max` 가 글자 수만큼 먼저
+          넓어지고, `max-w-[...]` 는 그 너비가 화면보다 커지는 것만 막습니다
+          — 작은 화면에서는 뷰포트 너비(`calc(100vw-2rem)`)가, 큰 화면에서는
+          24rem 이 상한입니다. 폭을 하나로 박아 두면 화면이 넓어도 좁게
+          꺾이고, 화면이 좁으면 양옆이 잘립니다. */}
       <span
         id={tooltipId}
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute top-full left-0 z-10 mt-2 w-60 rounded-card border border-line-strong bg-surface px-3 py-2 text-caption text-ink-soft transition-opacity",
+          "pointer-events-none absolute top-full left-0 z-10 mt-2 w-max max-w-[min(24rem,calc(100vw-2rem))] rounded-card border border-line-strong bg-surface px-3 py-2 text-caption text-ink-soft transition-opacity",
           open ? "opacity-100" : "opacity-0",
         )}
       >
