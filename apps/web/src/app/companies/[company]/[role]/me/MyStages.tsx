@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Analysis, Evidence, ExperienceItem } from "@/types/data";
 import {
-  stageForSuggestion,
+  mePlacement,
   type Stage,
 } from "@/lib/personalize";
 import { saveExperience, useExperience } from "@/lib/experience-store";
@@ -41,12 +41,13 @@ import { IssueButton } from "@/components/result/IssueButton";
  * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
  * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
  *
- * 세 절을 가르는 것은 하나뿐입니다 — 프로젝트가 다루는 경험 가운데 **아직
- * 안 해본 것이 몇 개인가**(`stageForSuggestion()`). 그 수가 만들 순서입니다.
+ * 세 절을 가르는 것은 카드에 적을 수 있는 경험, 곧 이 직무에서 아직 안 해본
+ * 것이 몇 개인가입니다(`mePlacement()`).
  *
- *   FIT   얻을 경험 0개    → 지금 바로 시작
- *   STEP  얻을 경험 1개    → 다음 목표
- *   FAR   얻을 경험 2개 이상 → 도전해보기
+ *   FIT     얻을 경험 0개, 요구를 다 갖춤 → 지금 바로 시작
+ *   STEP    얻을 경험 1개               → 다음 목표
+ *   FAR     얻을 경험 2개 이상           → 도전해보기
+ *   unnamed 아직 못 하는데 적을 이름이 없음 → 도전해보기 맨 아래
  *
  * `다음 목표`와 `도전해보기`는 프로젝트를 앞에 둡니다. 카드에는 그 프로젝트를
  * 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에 세워 "이걸 배워야
@@ -107,16 +108,19 @@ function SectionHead({
   count,
   noun,
   unit,
+  showNote = false,
 }: {
   stage: Stage;
   count: number;
   /**
-   * 무엇을 센 수인지. `fit` 은 과제를, 나머지는 경험을 셉니다 — 단위가 다른
-   * 세 숫자가 이름 없이 같은 자리에 놓이면 서로 비교되는 것처럼 보입니다.
-   * 리뷰에서 실제로 "3개가 뭐지" 가 나왔습니다(#221).
+   * 무엇을 센 수인지. 세 칸 모두 프로젝트 수입니다. 이름 없이 숫자만 놓이면
+   * 서로 비교되는 것처럼 보입니다. 리뷰에서 실제로 "3개가 뭐지" 가
+   * 나왔습니다(#221).
    */
   noun: string;
   unit: string;
+  /** 아래 목록이 이 문장과 맞을 때만. 빈 칸의 `아직 없어요`와는 같이 두지 않습니다. */
+  showNote?: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
@@ -124,7 +128,9 @@ function SectionHead({
       {/* 옆의 제목이 이미 무엇인지 말하므로 배지는 코드만 답니다. 색을 못 보는
           경우를 위해 코드는 남깁니다. */}
       <StageBadge stage={stage} label={null} />
-      <span className="text-caption text-ink-muted">{STAGE_NOTE[stage]}</span>
+      {showNote && (
+        <span className="text-caption text-ink-muted">{STAGE_NOTE[stage]}</span>
+      )}
       {/* 0이면 숫자 줄을 두지 않습니다. `프로젝트 0개`는 바로 아래 `아직 없어요`와
           같은 말을 두 번 합니다. 세는 이름은 고딕, 수는 고정폭입니다. */}
       {count > 0 && (
@@ -418,23 +424,19 @@ export function MyStages({
   const evidence = Object.fromEntries(
     analysis.evidence.map((item) => [item.id, item]),
   );
-  const byId = new Map(items.map((item) => [item.id, item]));
   const label = (id: string) => itemLabels[id] ?? id;
 
-  const stageOf = (item: Item) => stageForSuggestion(item.itemIds, input);
-  const fit = items.filter((item) => stageOf(item).stage === "fit");
-  const stepItems = items.filter((item) => stageOf(item).stage === "step");
-  const farItems = items.filter((item) => stageOf(item).stage === "far");
-
-  /* 이 프로젝트를 하면 새로 얻게 되는 경험. 이미 고른 것은 빼고, 이 직무
-     목록에 있는 이름만 보여 줍니다. */
-  const gainedNames = (item: Item) => {
-    const missing = new Set(stageOf(item).missing);
-    return candidateItemIds
-      .filter((id) => missing.has(id))
-      .map(label)
-      .join(" · ");
-  };
+  /* 칸과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
+     개수로 나누므로, 칸 설명과 카드 줄이 같은 수를 말합니다. */
+  const placed = items.map((item) => ({
+    item,
+    ...mePlacement(item.itemIds, input, candidateItemIds),
+  }));
+  const fit = placed.filter((row) => row.bucket === "fit");
+  const stepItems = placed.filter((row) => row.bucket === "step");
+  const farItems = placed.filter((row) => row.bucket === "far");
+  const unnamed = placed.filter((row) => row.bucket === "unnamed");
+  const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
 
   /* 저장소는 경험 입력에 들어 있습니다(역매칭 흐름을 거쳐 왔다면). 서버는
      모르는 값이라 여기서 읽습니다. */
@@ -458,10 +460,10 @@ export function MyStages({
   );
 
   const renderRows = (
-    list: Item[],
+    list: typeof placed,
     kind: "continuing" | "gained" | "plain" = "plain",
   ) =>
-    list.map((item) => {
+    list.map(({ item, gainedIds }) => {
       const links = item.evidenceIds
         .map((id) => evidence[id])
         .filter((e): e is Evidence => !!e);
@@ -469,7 +471,7 @@ export function MyStages({
         kind === "continuing"
           ? item.itemIds.map((id) => label(id)).join(" · ")
           : "";
-      const gained = kind === "gained" ? gainedNames(item) : "";
+      const gained = kind === "gained" ? gainedLabel(gainedIds) : "";
       return (
         <SuggestionRow
           key={item.id}
@@ -521,7 +523,13 @@ export function MyStages({
 
       {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
-        <SectionHead stage="fit" count={fit.length} noun="프로젝트" unit="개" />
+        <SectionHead
+          stage="fit"
+          count={fit.length}
+          noun="프로젝트"
+          unit="개"
+          showNote={fit.length > 0}
+        />
         {fit.length > 0 ? (
           <div className="flex flex-col gap-3">{renderRows(fit, "continuing")}</div>
         ) : (
@@ -539,6 +547,7 @@ export function MyStages({
           count={stepItems.length}
           noun="프로젝트"
           unit="개"
+          showNote={stepItems.length > 0}
         />
         {stepItems.length > 0 ? (
           <div className="flex flex-col gap-3">
@@ -553,13 +562,31 @@ export function MyStages({
       <section className="flex flex-col gap-3.5">
         <SectionHead
           stage="far"
-          count={farItems.length}
+          count={farItems.length + unnamed.length}
           noun="프로젝트"
           unit="개"
+          showNote={farItems.length > 0}
         />
-        {farItems.length > 0 ? (
+        {farItems.length > 0 || unnamed.length > 0 ? (
           <div className="flex flex-col gap-3">
             {renderRows(farItems, "gained")}
+            {/* 요구 경험이 안 적혔거나 전부 직무 밖인 프로젝트. 이름을 붙일
+                수 없을 뿐 존재하는 프로젝트라 지우지 않습니다. 위 문장은
+                이름이 있는 카드에만 해당합니다. */}
+            {unnamed.length > 0 && (
+              <details className="group/rest">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
+                  어느 경험에도 묶이지 않은 프로젝트 {unnamed.length}개
+                  <ChevronDownIcon
+                    size={13}
+                    className="transition-transform group-open/rest:rotate-180"
+                  />
+                </summary>
+                <div className="mt-3 flex flex-col gap-3">
+                  {renderRows(unnamed)}
+                </div>
+              </details>
+            )}
           </div>
         ) : (
           <EmptyStage />
@@ -571,15 +598,15 @@ export function MyStages({
         stageTitles={STAGE_TITLE}
         stageOrder={STAGE_ORDER}
         picked={[...picks.picked]
-          .map((id) => byId.get(id))
-          .filter((item): item is Item => !!item)
-          .map((item) => ({
-            id: item.id,
-            title: item.title,
-            from: item.from,
-            steps: item.steps,
-            stage: stageOf(item).stage,
-            note: gainedNames(item) || undefined,
+          .map((id) => placed.find((row) => row.item.id === id))
+          .filter((row): row is (typeof placed)[number] => !!row)
+          .map((row) => ({
+            id: row.item.id,
+            title: row.item.title,
+            from: row.item.from,
+            steps: row.item.steps,
+            stage: row.bucket === "unnamed" ? "far" : row.bucket,
+            gained: gainedLabel(row.gainedIds) || undefined,
           }))}
         onClear={picks.clear}
       />

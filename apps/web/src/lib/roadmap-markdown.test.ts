@@ -47,4 +47,32 @@ describe("로드맵 마크다운", () => {
   it("아무것도 안 담았으면 제목만 남는다", () => {
     expect(toRoadmapMarkdown("제목", [])).toBe("## 제목");
   });
+
+  it("얻을 경험은 칸 제목이 아니라 프로젝트 아래에 둔다", () => {
+    const md = toRoadmapMarkdown("제목", [
+      {
+        title: "도전해보기",
+        items: [
+          {
+            title: "쿠폰 큐",
+            gained: "비동기 작업 분리 · 실패 작업 복구",
+            steps: ["큐를 둔다"],
+          },
+          {
+            title: "재처리",
+            gained: "모니터링·관측성 구성",
+            steps: ["아침 리포트를 만든다"],
+          },
+        ],
+      },
+    ]);
+    expect(md).toContain("### 도전해보기\n\n#### 쿠폰 큐");
+    expect(md).not.toContain("### 도전해보기 —");
+    expect(md).toContain(
+      "#### 쿠폰 큐\n> 얻을 경험: 비동기 작업 분리 · 실패 작업 복구\n- [ ] 큐를 둔다",
+    );
+    expect(md).toContain(
+      "#### 재처리\n> 얻을 경험: 모니터링·관측성 구성\n- [ ] 아침 리포트를 만든다",
+    );
+  });
 });
