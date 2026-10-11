@@ -4,7 +4,6 @@ import { useId, useState } from "react";
 import type { Analysis, Evidence } from "@/types/data";
 import { ChevronDownIcon, ExternalIcon, StarIcon } from "@/components/ui/icons";
 import { cardStyle } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { pickCard, usePicks, type Picks } from "@/lib/suggestion-picks";
 import { foldView } from "@/lib/suggestion-fold";
@@ -310,9 +309,12 @@ function ProjectCard({
  * 됩니다. `keep` 은 렌더 중에 늘리는데, 체크가 새로 생겼을 때만 바뀌어서 한
  * 번 더 그리고 멈춥니다(React 의 "props 가 바뀔 때 state 맞추기" 방식).
  *
- * 토글은 테두리가 있는 버튼입니다. 묶음 전체를 여닫는 컨트롤이라 본문 글자
- * 사이의 맨 글자 토글(근거 펼치기)과 무게가 다릅니다. 수에는 무엇을 센 것인지
- * 붙입니다 — `프로젝트 2개`(design-system).
+ * 토글은 격자 아래 가운데의 맨 글자 `더보기` 입니다. 테두리가 있는 버튼으로
+ * 두면 흰 상자가 카드 옆에 하나 더 놓여 카드처럼 보였습니다. 가운데에 두어
+ * 목록이 아래로 이어진다는 것을 말합니다. 글자만 있어도 누르는 높이는 44px
+ * (`min-h-11`) 입니다 — 버튼과 같은 최소 히트 영역입니다. 글자는 본문
+ * 크기(`text-body`)에 조금 굵게 둡니다 — 카드 안 보조 글(14px)과 같으면 묶음
+ * 전체를 여닫는 컨트롤이 카드 속 한 줄처럼 묻혔습니다.
  *
  * 같은 줄의 카드는 높이를 맞춥니다. 카드 바닥 줄(`mt-auto`)이 제목 줄 수와
  * 상관없이 옆 카드와 같은 높이에 놓입니다. 다만 카드 안을 펼치면(`expanded`)
@@ -376,30 +378,24 @@ function FoldedGrid<T extends { id: string; domainId: string }>({
         })}
       </ul>
       {showToggle && (
-        <Button
-          variant="secondary"
+        <button
+          type="button"
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => {
             if (open) setKeep(new Set(pickedIds));
             setOpen(!open);
           }}
-          className="self-start"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 self-center px-4 text-body font-medium text-ink-soft transition-colors hover:text-ink"
         >
-          {open ? (
-            "접기"
-          ) : (
-            <span>
-              프로젝트{" "}
-              <span className="font-mono tabular-nums">{hiddenCount}</span>개 더
-              보기
-            </span>
-          )}
+          {open ? "접기" : "더보기"}
+          {/* 스크린리더에는 몇 장이 접혀 있는지 함께 읽힙니다. */}
+          {!open && <span className="sr-only">, 프로젝트 {hiddenCount}개</span>}
           <ChevronDownIcon
-            size={14}
+            size={16}
             className={cn("transition-transform", open && "rotate-180")}
           />
-        </Button>
+        </button>
       )}
     </div>
   );
