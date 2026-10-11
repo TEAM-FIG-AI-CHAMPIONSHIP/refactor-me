@@ -29,7 +29,8 @@ export default async function MatchExperiencePage({ params }: Props) {
               경험 입력
             </h1>
             <p className="text-body text-ink-soft">
-              {job.name} 직무로 맞는 회사를 찾으려면 만들어 본 것이 필요해요
+              {job.name} 직무로 맞는 회사를 찾으려면 만들어 본 것이 필요해요.
+              해본 것을 하나 이상 골라 주세요
             </p>
           </div>
 

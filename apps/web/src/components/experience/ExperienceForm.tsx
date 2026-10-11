@@ -108,11 +108,16 @@ export function ExperienceForm({
   const current: Draft = draft ?? { itemIds: stored?.itemIds ?? [] };
   const { itemIds } = current;
 
+  /* 이 직무 목록에 보이는 것만 셉니다. 다른 직무로 했던 입력이 남아 있으면
+     `itemIds` 에는 여기 없는 항목이 섞일 수 있는데, 그것까지 세면 화면에는
+     하나도 안 켜져 있는데 "2개 골랐어요" 가 되고 버튼도 켜집니다. */
+  const pickedCount = itemIds.filter((id) => allowedItemIds.has(id)).length;
+
   // 경험을 하나 이상 고르면 넘어갑니다. 예전에는 "프로젝트 종류" 그룹과
   // "프로젝트 진행 수준" 을 하나씩 더 강제했는데, 전자는 프로젝트 형태지
   // 경험이 아니라 카탈로그 버전 3 에서(설계 §1), 후자는 세 값이 하나의
   // 단계가 아니라 동시에 성립할 수 있어서 버전 4 에서 없앴습니다(설계 §9.4).
-  const canSubmit = itemIds.length > 0;
+  const canSubmit = pickedCount > 0;
 
   const persist = (next: Draft) => {
     const input: ExperienceInput = {
@@ -199,11 +204,13 @@ export function ExperienceForm({
         </section>
       ))}
 
-      {!canSubmit && (
-        <span className="text-[0.8125rem] leading-[1.7] text-ink-soft">
-          해본 것을 하나 이상 골라 주세요
-        </span>
-      )}
+      {/* 아래 버튼이 왜 꺼졌는지 말하는 줄입니다. 골라도 지우지 않고 개수로
+          바꿉니다 — 지우면 줄이 빠지면서 버튼이 튀어 오르고, 다 끄면 다시
+          나타나 경고가 깜빡이는 것처럼 보였습니다. "하나 이상" 이라는 규칙은
+          고르기 전에 알아야 해서 페이지 머리에 적습니다. */}
+      <p className="text-[0.8125rem] leading-[1.7] text-ink-soft">
+        {pickedCount > 0 ? `${pickedCount}개 골랐어요` : "아직 고른 게 없어요"}
+      </p>
 
       <StepNav
         back={

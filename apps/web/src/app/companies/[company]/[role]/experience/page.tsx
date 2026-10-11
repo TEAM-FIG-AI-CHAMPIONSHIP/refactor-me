@@ -64,8 +64,8 @@ export default async function CompanyExperiencePage({ params }: Props) {
               무엇을 만들어 봤나요?
             </h1>
             <p className="text-body text-pretty text-ink-soft">
-              고른 것을 기준으로 {analysis.company.name} {analysis.job.name}{" "}
-              제안을 이미 한 것과 다음 단계로 나눠 드려요
+              해본 것을 하나 이상 고르면 {analysis.company.name}{" "}
+              {analysis.job.name} 제안을 이미 한 것과 다음 단계로 나눠 드려요
             </p>
           </div>
 
