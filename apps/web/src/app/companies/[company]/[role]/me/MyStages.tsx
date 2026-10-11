@@ -174,8 +174,8 @@ function PickToggle({
       onClick={onToggle}
       aria-pressed={picked}
       /* `items-start` + `gap-2.5` 는 `StepList` 와 같은 값입니다. `CheckMark`
-         의 inline 이 `mt-[5px]` 로 글줄 중앙에 맞춰져 있어서, 줄을
-         `items-center` 로 두면 그 5px 이 그대로 아래로 밀립니다 — 그래서
+         의 inline 이 `mt-[3.5px]` 로 글줄 중앙에 맞춰져 있어서, 줄을
+         `items-center` 로 두면 그 여백이 그대로 아래로 밀립니다 — 그래서
          옆에 선 것과 가운데가 어긋나 보였습니다.
 
          hover 는 **먹색**입니다. 이 화면의 약속은 하나입니다 — 옮겨 가는
@@ -255,7 +255,10 @@ function SuggestionRow({
         <PickToggle
           picked={picked}
           onToggle={onToggle}
-          label={picked ? "담았어요" : "로드맵에 담기"}
+          /* 담은 뒤에도 문구는 그대로입니다. 상태는 네모 · 카드 테두리 ·
+             글자 진하기가 이미 말하고 있어서, 글까지 바꾸면 바뀐 글을 다시
+             읽어야 합니다. 결과 화면 체크박스도 체크해도 글이 그대로입니다. */
+          label="로드맵에 담기"
         />
         {issue}
       </div>
