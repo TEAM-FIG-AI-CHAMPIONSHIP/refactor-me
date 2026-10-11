@@ -1,6 +1,6 @@
 """⑤ 영향받은 조합만 제안을 다시 만든다 — C안 프롬프트를 API 로 (#274 C).
 
-갱신(--mode incremental) — 게시된 제안을 남기고, 바뀐 만큼만 더한다. 실제 API 로 full 과 견줘 본 뒤 기본으로 바꾼다
+갱신(--mode incremental, 기본) — 게시된 제안을 남기고, 바뀐 만큼만 더한다(c-incr-1011-r3 로 full 과 견줘 기본으로)
     처음부터 다시 쓰면(full) 새 글 1 ~ 2건에 페이지의 제안이 모두 바뀐다 — 시범 10조합에서
     94 → 83개, 그대로 남은 것 0개, 새 글을 인용한 것 15개였다. 그래서
     - 남김: 인용한 글이 영역에 남은 제안은 그대로(id 도 같다). 일부만 남으면 인용만 줄인다
@@ -483,8 +483,8 @@ def main() -> int:
     parser.add_argument(
         "--mode",
         choices=("incremental", "full"),
-        default="full",
-        help="incremental: 게시된 제안을 남기고 빠진 자리 · 새 글 몫만 더한다. full: 조합을 처음부터 다시 쓴다(기본 — 실제 API 로 견줘 본 뒤 incremental 로 바꾼다)",
+        default="incremental",
+        help="incremental: 게시된 제안을 남기고 빠진 자리 · 새 글 몫만 더한다(기본). full: 조합을 처음부터 다시 쓴다(9월 방식)",
     )
     parser.add_argument("--before-ref", default="HEAD", help="루프 전 게시본을 읽을 커밋 (기본 HEAD)")
     args = parser.parse_args()
