@@ -3,6 +3,7 @@ import { scopeOf } from "./picks-scope";
 import {
   clearPicks,
   countPicked,
+  countPickedIn,
   isPicked,
   picksFor,
   togglePick,
@@ -162,5 +163,37 @@ describe("조합 안에서의 담기 규칙은 그대로다", () => {
     togglePick(OLIVE, ID, "제목", "첫 줄", false);
 
     expect(picksFor(OLIVE)).toBe(picksFor(NEXTREE));
+  });
+});
+
+describe("카드 하나에서 고른 수", () => {
+  const STEPS = ["첫 줄", "둘째 줄", "셋째 줄"];
+
+  it("그 카드에서 고른 줄만 센다", () => {
+    togglePick(OLIVE, ID, "제목", "첫 줄", true);
+    togglePick(OLIVE, ID, "제목", "셋째 줄", true);
+    togglePick(OLIVE, "sg-other", "다른 제목", "다른 줄", true);
+
+    expect(countPickedIn(picksFor(OLIVE), ID, STEPS)).toBe(2);
+  });
+
+  it("아무것도 안 골랐으면 0 이다", () => {
+    expect(countPickedIn(picksFor(OLIVE), ID, STEPS)).toBe(0);
+  });
+
+  /* 데이터가 바뀌어 예전 줄이 바구니에 남아 있어도 "4/3" 이 되면 안 됩니다. */
+  it("카드에 없는 줄은 세지 않는다", () => {
+    togglePick(OLIVE, ID, "제목", "첫 줄", true);
+    togglePick(OLIVE, ID, "제목", "예전에 있던 줄", true);
+
+    expect(countPickedIn(picksFor(OLIVE), ID, STEPS)).toBe(1);
+  });
+
+  it("다른 조합에서 같은 id 로 담은 것은 섞이지 않는다", () => {
+    togglePick(NEXTREE, ID, "제목", "첫 줄", true);
+    togglePick(NEXTREE, ID, "제목", "둘째 줄", true);
+
+    expect(countPickedIn(picksFor(OLIVE), ID, STEPS)).toBe(0);
+    expect(countPickedIn(picksFor(NEXTREE), ID, STEPS)).toBe(2);
   });
 });

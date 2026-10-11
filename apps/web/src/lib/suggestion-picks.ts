@@ -120,6 +120,17 @@ export function countPicked(all: Picks): number {
 }
 
 /**
+ * 카드 하나에서 고른 줄 수.
+ *
+ * 바구니가 아니라 **카드의 지금 `steps`** 를 기준으로 셉니다. 바구니에는
+ * 데이터가 바뀌기 전에 담은 줄이 남아 있을 수 있어서, 바구니 쪽을 세면
+ * "4/3 골랐어요" 처럼 전체보다 많아집니다.
+ */
+export function countPickedIn(all: Picks, id: string, steps: string[]): number {
+  return steps.filter((step) => isPicked(all, id, step)).length;
+}
+
+/**
  * 고른 항목을 마크다운 체크리스트로 만듭니다.
  *
  * 제안 순서가 아니라 고른 순서를 따릅니다 — 사용자가 담은 순서가 곧 그 사람이
