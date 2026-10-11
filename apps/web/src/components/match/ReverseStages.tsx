@@ -25,7 +25,7 @@ import { routes } from "@/lib/routes";
  * 화면이 "글이 많다" 로만 읽혀서, 무엇을 먼저 볼지가 사라집니다.
  *
  *   회사 이름   text-h3 · ink        카드에서 가장 진한 것
- *   요약        text-body-sm · ink-soft   `지금 만들 과제 1개`
+ *   요약        text-body-sm · ink-soft   `지금 만들 프로젝트 1개`
  *   단계 설명   text-caption · ink-muted   배지가 주인공이라 한 단계 낮춥니다
  *
  * 전에는 STEP 카드에만 "한 걸음 — 화면·상태·로직 분리" 가 바탕을 판 띠로 한
@@ -50,9 +50,9 @@ const STAGE_BADGE: Record<Stage, string> = {
 };
 
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "해 본 경험이 그대로 이어지는 과제가 있어요",
-  step: "처음 다뤄 볼 경험이 하나뿐인 과제가 있어요",
-  far: "처음 다뤄 볼 경험이 여럿인 과제가 있어요",
+  fit: "해 본 경험이 그대로 이어지는 프로젝트가 있어요",
+  step: "처음 다뤄 볼 경험이 하나뿐인 프로젝트가 있어요",
+  far: "처음 다뤄 볼 경험이 여럿인 프로젝트가 있어요",
 };
 
 /**

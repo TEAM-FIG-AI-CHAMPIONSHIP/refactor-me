@@ -207,6 +207,13 @@ function SuggestionRow({
     .map((id) => evidence[id])
     .filter((e): e is Evidence => !!e);
   const blogCount = links.filter((e) => e.source === "blog").length;
+  const jobCount = links.filter((e) => e.source === "job").length;
+  const evidenceSummary = [
+    blogCount > 0 ? `이 회사 블로그 글 ${blogCount}편` : null,
+    jobCount > 0 ? `채용 공고 ${jobCount}건` : null,
+  ]
+    .filter((part) => part !== null)
+    .join(" · ");
 
   return (
     <article
@@ -247,7 +254,7 @@ function SuggestionRow({
       <details className="group/steps border-t border-line pt-3">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted transition-colors hover:text-ink">
           해볼 것 {item.steps.length}가지
-          {blogCount > 0 && ` · 이 회사 블로그 글 ${blogCount}편`}
+          {evidenceSummary && ` · ${evidenceSummary}`}
           <ChevronDownIcon
             size={13}
             className="transition-transform group-open/steps:rotate-180"
@@ -339,7 +346,7 @@ function CapabilityGroup({
         <span className="text-body-sm text-ink-soft">{lead}</span>
         <span className="ml-auto flex items-center gap-3">
           <span className="flex items-baseline gap-1.5 text-caption text-ink-muted">
-            과제
+            프로젝트
             <span className="font-mono text-meta tabular-nums">{count}개</span>
           </span>
           <ChevronDownIcon
@@ -407,7 +414,7 @@ export function MyStages({
       <div className="flex max-w-3xl flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="만든 것을 알려주면 이 회사에서 만들어 볼 과제를 만들 순서대로 나눠 드려요."
+          description="만든 것을 알려주면 이 회사에서 만들어 볼 프로젝트를 만들 순서대로 나눠 드려요."
         />
         <ButtonLink href={experienceHref} className="self-start">
           경험 고르러 가기
@@ -510,13 +517,13 @@ export function MyStages({
           실리므로 이 줄은 저절로 없어집니다. */}
       {picks.stale && (
         <p className="text-body-sm break-keep text-ink-soft">
-          과제가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
+          프로젝트가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
         </p>
       )}
 
       {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
-        <SectionHead stage="fit" count={fit.length} noun="과제" unit="개" />
+        <SectionHead stage="fit" count={fit.length} noun="프로젝트" unit="개" />
         {fit.length > 0 ? (
           <div className="flex flex-col gap-3">{renderRows(fit, true)}</div>
         ) : (
@@ -617,7 +624,7 @@ export function MyStages({
             {orphans.length > 0 && (
               <details className="group/rest">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
-                  어느 경험에도 묶이지 않은 과제 {orphans.length}개
+                  어느 경험에도 묶이지 않은 프로젝트 {orphans.length}개
                   <ChevronDownIcon
                     size={13}
                     className="transition-transform group-open/rest:rotate-180"

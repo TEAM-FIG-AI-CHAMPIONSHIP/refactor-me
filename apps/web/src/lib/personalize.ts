@@ -63,8 +63,8 @@ export type ReverseMatch = {
   /**
    * 왜 이 칸인지 한 줄.
    *
-   * **문장이 아니라 요약입니다** — `지금 만들 과제 2개`, `부하 테스트를 새로
-   * 다뤄 볼 과제 1개`. 회사 선택 화면의 목록 카드가 같은 자리에 `3개 직무` 를
+   * **문장이 아니라 요약입니다** — `지금 만들 프로젝트 2개`, `부하 테스트를 새로
+   * 다뤄 볼 프로젝트 1개`. 회사 선택 화면의 목록 카드가 같은 자리에 `3개 직무` 를
    * 적는 것과 같은 형식입니다.
    *
    * 처음에는 문장이었습니다("LLM 서비스 통합 하나만 배우면 과제 1개를 시작할
@@ -373,8 +373,10 @@ export type ReverseCandidate = {
  *
  * 모자란 것을 전부 늘어놓지 않습니다. `step` 인 제안은 저마다 하나씩
  * 모자란데, 그걸 다 적으면 할 일 목록이 되어 "하나만 배우면" 이라는 말과
- * 어긋납니다. 걸린 제안이 가장 많은 항목 하나만 고릅니다. 동점이면 먼저
- * 나온 것을 씁니다 — `Map` 이 넣은 순서를 지킵니다.
+ * 어긋납니다. 걸린 제안이 가장 많은 항목 하나만 고릅니다. 동점이면 카탈로그
+ * 순서에서 앞선 것을 씁니다. `/me` 의 `groupByMissing()` 과 같아서
+ * 카드에 적힌 경험이 들어가서 처음 보이는 묶음과 같습니다. 순서를
+ * 안 주면 먼저 센 쪽을 씁니다.
  *
  * ── 이름과 개수가 **같은 항목에서** 나와야 합니다 ─────────────────────
  *
@@ -388,6 +390,7 @@ export type ReverseCandidate = {
 function topMissing(
   steps: { missing: string[] }[],
   itemLabels: Record<string, string>,
+  catalogOrder: string[] = [],
 ): { label: string; count: number } | undefined {
   const counts = new Map<string, number>();
   for (const { missing } of steps) {
@@ -395,12 +398,19 @@ function topMissing(
     if (id) counts.set(id, (counts.get(id) ?? 0) + 1);
   }
 
+  const order = new Map(catalogOrder.map((id, index) => [id, index]));
   let bestId: string | undefined;
   let best = 0;
+  let bestOrder = Number.POSITIVE_INFINITY;
   for (const [id, n] of counts) {
-    if (n > best) {
+    const position = order.get(id);
+    const rank = position ?? Number.POSITIVE_INFINITY;
+    const earlier =
+      n === best && position !== undefined && rank < bestOrder;
+    if (n > best || earlier) {
       best = n;
       bestId = id;
+      bestOrder = rank;
     }
   }
   if (bestId === undefined) return undefined;
@@ -443,6 +453,7 @@ function foldCompany(
   candidate: ReverseCandidate,
   input: ExperienceInput,
   itemLabels: Record<string, string>,
+  catalogOrder: string[],
 ): ReverseMatch {
   const { company, jobSlug, domains, suggestionItemIds } = candidate;
   const stages = suggestionItemIds.map((itemIds) =>
@@ -455,13 +466,13 @@ function foldCompany(
       company,
       jobSlug,
       stage: "fit",
-      body: `지금 만들 과제 ${fitCount}개`,
+      body: `지금 만들 프로젝트 ${fitCount}개`,
     };
   }
 
   const stepStages = stages.filter(({ stage }) => stage === "step");
   if (stepStages.length > 0) {
-    const top = topMissing(stepStages, itemLabels);
+    const top = topMissing(stepStages, itemLabels, catalogOrder);
     return {
       company,
       jobSlug,
@@ -470,8 +481,8 @@ function foldCompany(
          모자란 것이 반드시 하나라 `top` 은 늘 있지만, 카탈로그가 어긋나
          비는 경우를 위해 이름 없는 형태를 남겨 둡니다. */
       body: top
-        ? `${top.label}${objectParticle(top.label)} 새로 다뤄 볼 과제 ${top.count}개`
-        : `새로 다뤄 볼 과제 ${stepStages.length}개`,
+        ? `${top.label}${objectParticle(top.label)} 새로 다뤄 볼 프로젝트 ${top.count}개`
+        : `새로 다뤄 볼 프로젝트 ${stepStages.length}개`,
     };
   }
 
@@ -488,7 +499,7 @@ function foldCompany(
     stage: "far",
     body: topDomain
       ? `${topDomain} 쪽을 자주 다뤄요`
-      : "지금 경험으로 시작할 수 있는 과제가 아직 없어요",
+      : "지금 경험으로 시작할 수 있는 프로젝트가 아직 없어요",
   };
 }
 
@@ -527,9 +538,14 @@ export function reverseMatch(
   candidates: ReverseCandidate[],
   input: ExperienceInput | null,
   itemLabels: Record<string, string> = {},
+  /**
+   * 경험 목록 순서. 다음에 만들기에서 걸린 수가 같으면 이 순서에서 앞선
+   * 경험을 고릅니다. `/me` 묶음(`groupByMissing`)과 같게 맞추기 위함입니다.
+   */
+  catalogOrder: string[] = [],
 ): ReverseMatch[] | null {
   if (!input || input.itemIds.length === 0) return null;
   return candidates.map((candidate) =>
-    foldCompany(candidate, input, itemLabels),
+    foldCompany(candidate, input, itemLabels, catalogOrder),
   );
 }
