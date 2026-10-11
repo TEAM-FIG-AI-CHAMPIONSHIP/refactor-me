@@ -17,8 +17,7 @@
       "id": "dom-line-plus-01",
       "label": "실험 플랫폼과 관측 가능성 인프라 운영",
       "counts": {
-        "blog": 2,
-        "job": 0
+        "blog": 2
       },
       "evidenceIds": [
         "ev-053eae56df51295d",
@@ -57,8 +56,7 @@
       "id": "dom-line-plus-04",
       "label": "메시징·클라우드 인프라와 서비스 메시 아키텍처",
       "counts": {
-        "blog": 5,
-        "job": 0
+        "blog": 5
       },
       "evidenceIds": [
         "ev-57b5d5c29ee22548",
@@ -72,18 +70,12 @@
       "id": "dom-line-plus-05",
       "label": "AI 에이전트 인증 표준과 보안 훈련",
       "counts": {
-        "blog": 3,
-        "job": 5
+        "blog": 3
       },
       "evidenceIds": [
         "ev-705232e2bf2451de",
         "ev-b2d7ebfb743a97fe",
-        "ev-f3c7f0078025d943",
-        "ev-job-66c9b4ac6c48206b",
-        "ev-job-7bfe57f0639f148e",
-        "ev-job-b813a03f2177060e",
-        "ev-job-c501356bf449c20a",
-        "ev-job-fbbb7e7e3ba957a3"
+        "ev-f3c7f0078025d943"
       ]
     }
   ],
@@ -492,46 +484,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/line-ctf-practical-security-knowledge-that-grows-with-community"
-    },
-    {
-      "id": "ev-job-66c9b4ac6c48206b",
-      "title": "AI SaaS Sales & Business Development Manager",
-      "publishedAt": "2026-09-02",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-7bfe57f0639f148e",
-      "title": "LINE Pay 정보보안 담당자",
-      "publishedAt": "2026-04-08",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-b813a03f2177060e",
-      "title": "AI Ad platform PM",
-      "publishedAt": "2026-09-07",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-c501356bf449c20a",
-      "title": "AI/Data Platform Engineer",
-      "publishedAt": "2026-07-31",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
-    },
-    {
-      "id": "ev-job-fbbb7e7e3ba957a3",
-      "title": "LINE Taiwan_Senior Product Manager (AI Products)",
-      "publishedAt": "2026-06-29",
-      "source": "job",
-      "url": "https://careers.linecorp.com/ko/jobs",
-      "collectedAt": "2026-09-11"
     }
   ]
 }

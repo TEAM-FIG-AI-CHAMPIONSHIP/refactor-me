@@ -21,6 +21,11 @@ export type ManualSample = {
   roleId: string;
   /** 왜 이 표본을 골랐는지. 결과를 읽을 때 이 문장이 가설입니다. */
   why: string;
+  /**
+   * 정답지가 없는 저장소를 넣을 때만 씁니다. 있으면 `labels.json` 을 거치지
+   * 않고 이 주소를 받으며, 인용된 파일은 전부 "미표시" 로 셉니다.
+   */
+  url?: string;
 };
 
 /**
@@ -58,3 +63,31 @@ export const MANUAL_SAMPLES: readonly ManualSample[] = [
     why: "모바일(811개). 요구사항 8개로 가장 촘촘하게 라벨링된 표본이고, 모바일은 아직 한 번도 판정을 돌려 보지 않았다",
   },
 ] as const;
+
+/**
+ * 실제 API 로 결과 품질을 재는 표본(`npm run analysis:measure`).
+ *
+ * 팀원 저장소를 앞에 둡니다. 정답지는 "봐야 할 파일" 까지만 적혀 있어서,
+ * 뽑힌 경험이 맞는지는 저장소 주인이 후보를 보고 직접 확인해야 하기
+ * 때문입니다. 마지막은 시연 저장소라 정답지가 없습니다.
+ *
+ * `chongchong-backend` 는 정답지 커밋 뒤로 파일 300개가 바뀌어 낭비율을
+ * 믿을 수 없습니다. 요구사항 파일은 모두 남아 있어 재현율만 씁니다.
+ */
+export const MEASURE_SAMPLES: readonly ManualSample[] = [
+  { slug: "notification-system", roleId: "backend", why: "팀원(다은) 채용 과제. 동시성·메시징 근거가 있는지" },
+  { slug: "trafficlens", roleId: "data-ai", why: "팀원(다은) 데이터 팀프로젝트. 노트북이 섞인 작은 저장소" },
+  { slug: "django-board", roleId: "backend", why: "팀원(서현) 작은 저장소(38개). 8칸이 남아도는 쪽" },
+  { slug: "romrom-fe", roleId: "mobile", why: "팀원(서현) 공동 작업 Flutter 앱. #257 이후 결과" },
+  { slug: "chaerok-fe", roleId: "mobile", why: "팀원(서현) Flutter 앱. 진짜 테스트가 있는 저장소" },
+  { slug: "rust-wasm-api", roleId: "backend", why: "팀원(예령) Rust 저장소. 선별 재현율 100% 가 판정에서도 이어지는지" },
+  { slug: "chongchong-backend", roleId: "backend", why: "큰 저장소(848개). 재현율만 본다(정답지 이후 파일 300개 변경)" },
+  { slug: "documind-rag", roleId: "data-ai", why: "외부 RAG 저장소. 선별 재현율이 낮은 쪽" },
+  { slug: "interactive-portfolio-2026", roleId: "frontend", why: "외부 작은 프론트엔드(35개). 팀원 프론트 정답지가 없어 대신 넣음" },
+  {
+    slug: "sejong-life-be",
+    roleId: "backend",
+    why: "시연 저장소(지우). 정답지가 없어 후보를 사람이 확인한다",
+    url: "https://github.com/greedy-team/sejong-life-be",
+  },
+];

@@ -24,6 +24,8 @@ permalink 를 박아 두면 죽은 링크만 남습니다.
 실행 (저장소 루트에서)::
 
     python pipeline/experiments/analysis_preview/run_backfill_job_evidence.py
+
+**더 쓰지 않습니다 (#281).** 공고는 분석 출처가 아니라 게시본에서 뺐습니다 — ``run_drop_job_evidence.py``.
 """
 
 from __future__ import annotations
@@ -47,6 +49,7 @@ AREA_POSTINGS_DIR = REPO_ROOT / "data" / "research" / "area_postings_match" / "p
 
 
 def main() -> int:
+    sys.exit("#281: 공고 근거 · 칩 공고 수는 게시본에서 뺐습니다. 이 스크립트는 더 쓰지 않습니다 (run_drop_job_evidence.py)")
     index = json.loads((PUBLISHED_ROOT / "index.json").read_text(encoding="utf-8"))
     files = files_changed = 0
     skipped: list[str] = []

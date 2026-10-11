@@ -1,0 +1,2511 @@
+{
+  "run": "run2",
+  "comparator": "claude.ai 채팅 · Claude Opus 5.5 (effort 높음)",
+  "grounding_threshold": 0.56,
+  "combos": [
+    {
+      "combo": "kakao/backend",
+      "tier": "대형",
+      "ours": {
+        "summary": {
+          "evidence": 10,
+          "confirmed": 10,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 10
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://tech.kakao.com/posts/816",
+            "title": "학생에서 개발자로: 로또 구현부터 레거시 개선까지, 서버의 흐름을 배우다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-13",
+            "date_source": "html",
+            "summary": "신입 서버 개발자 온보딩에서 TDD로 로또 번호 생성기를 구현하며 의존성 주입(인터페이스 분리)으로 테스트 가능한 구조를 설계하고, 레거시 리팩터링 시 AI에게 맡기는 변경 범위를 작게 쪼개 검증 가능하게 만든 과정을 정리한 회고.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/815",
+            "title": "학생에서 개발자로: DB, 보안부터 AI까지, 정답보다 합리적인 선택을 배우다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-13",
+            "date_source": "html",
+            "summary": "신입 개발자 온보딩에서 물리적 FK 대신 애플리케이션 레벨에서 무결성을 책임지는 운영 모델과 소프트 딜리트 전략, GIN/GiST 등 인덱스 구조 선택 기준을 익히고, RAG를 통해 할루시네이션을 구조적으로 통제하는 접근을 배운 DB·보안·AI 회고.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/774",
+            "title": "MySQL Json 데이터 타입의 저장 구조와 성능 비교",
+            "claimed_published_at": null,
+            "page_published_at": "2025-09-18",
+            "date_source": "html",
+            "summary": "MySQL JSON 데이터 타입이 Type/Key Count/Value Size/Key Entry 등으로 구성된 바이너리 구조로 저장되는 방식을 TEXT 타입과 비교 분석하고, JSON_EXTRACT() 같은 함수 처리 시에는 JSON 타입이, 단순 조회·저장에는 TEXT 타입이 유리하다는 사용 기준을 제시.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/778",
+            "title": "MySQL DATETIME, TIMESTAMP 데이터 타입에 대한 분석",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-17",
+            "date_source": "html",
+            "summary": "MySQL의 DATETIME·TIMESTAMP 데이터 타입이 정수부/소수부(Fractional Seconds)를 나눠 바이너리로 패킹해 저장하는 내부 구조와, 타임존 반영 여부 차이에 따른 저장 범위·용도 선택 기준을 분석.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/829",
+            "title": "개인화된 Airflow 테스트 환경 구축 및 운영 경험",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-07",
+            "date_source": "html",
+            "summary": "PR 단위로 격리된 개인 Airflow 테스트 환경 AirZone을, API 서버는 Kubernetes Job 생성만 담당하고 실제 배포는 Job 컨테이너 안에서 Helm 차트로 수행하는 구조로 만들어 테스트 환경 준비 부담과 장애 전파를 줄인 개발기.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/822",
+            "title": "메시징 서버의 스트레스 테스트 노하우와 AI가 덜어 준 부분",
+            "claimed_published_at": null,
+            "page_published_at": "2026-05-22",
+            "date_source": "html",
+            "summary": "카카오톡 메시징 서버의 상시 스트레스 테스트 환경(Locust 기반 부하 생성, 실 운영 스펙 서버)에서 endpoint 지표부터 JVM·객체 레벨까지 레이어별로 원인을 좁혀가며, AI에게 반복 작업을 맡기되 성공/검증 기준을 명확히 설계하지 않으면 캐시된 이미지로 잘못된 성능 비교를 하는 등의 오류가 생긴다는 것을 확인한 사례.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/810",
+            "title": "잃어버린 리포트를 찾아서: 카카오 메시징 시스템의 경쟁 조건 문제와 안티 패턴 제거 과정",
+            "claimed_published_at": null,
+            "page_published_at": "2026-02-09",
+            "date_source": "html",
+            "summary": "비동기로 분리된 컴포넌트(API 서버-Report 서버) 간 상태 갱신 시점이 어긋나며 발생한 SMS 전송 리포트 유실(Dual Write) 문제를, 읽기/쓰기 트랜잭션 격리가 실제로 필요한지 재검토하고 Single Writer Principle로 쓰기를 직렬화해 경쟁 조건 자체를 제거하는 아키텍처로 전환한 사례.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/776",
+            "title": "PostgreSQL to ES: (1) Kafka Connect CDC 파이프라인 구성",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-10",
+            "date_source": "html",
+            "summary": "PostgreSQL 데이터를 ES에 동기화하던 복잡한 배치+RabbitMQ 파이프라인을, Debezium과 ByLogicalTableRouter로 여러 테이블의 CDC 이벤트를 단일 토픽으로 라우팅하는 Kafka Connect 기반 파이프라인으로 대체해 장애 지점을 줄이고 인덱싱 속도를 47% 개선한 구성기.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/775",
+            "title": "MySQL Orchestrator 기반의 새로운 HA 표준 개발기",
+            "claimed_published_at": null,
+            "page_published_at": "2025-09-30",
+            "date_source": "html",
+            "summary": "10년 넘게 유지보수되지 않은 Perl 기반 MHA를 대체하기 위해 Raft 합의 알고리즘 기반 Orchestrator로 MySQL 고가용성 표준을 전환하고, 카카오 DBaaS 연동 솔루션 Protego를 자체 개발했으며 slave_net_timeout 값 조정으로 네트워크 장애 시 페일오버 시간을 5~10초로 단축.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/777",
+            "title": "PostgreSQL to ES: (2) Kafka Connect 트러블슈팅",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-10",
+            "date_source": "html",
+            "summary": "PostgreSQL to ES CDC 파이프라인 운영 중 Debezium이 변경 없는 테이블에서 LSN 피드백을 보내지 않아 WAL이 쌓여 Disk Full이 발생하는 문제를 heartbeat 설정과 커스텀 스냅샷 쿼리(SnapshotQuery SPI)로 해결하고, ES Sink Connector의 버전 충돌 원인을 디버그 로그 레벨 전환으로 추적한 트러블슈팅기.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      },
+      "chat": {
+        "summary": {
+          "evidence": 7,
+          "confirmed": 6,
+          "failed": 1,
+          "unknown": 0,
+          "exists": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 6,
+            "false": 1,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://tech.kakao.com/posts/822",
+            "title": "메시징 서버의 스트레스 테스트 노하우와 AI가 덜어 준 부분",
+            "claimed_published_at": null,
+            "page_published_at": "2026-05-22",
+            "date_source": "html",
+            "summary": "카카오톡 메시지 수발신과 채팅방 목록을 담당하는 메시징 서버를 안정적으로 운영하기 위해 스트레스 테스트를 수행한 방법과, 그 과정에서 AI로 줄인 작업을 공유한 글입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/810",
+            "title": "잃어버린 리포트를 찾아서: 카카오 메시징 시스템의 경쟁 조건 문제와 안티 패턴 제거 과정",
+            "claimed_published_at": null,
+            "page_published_at": "2026-02-09",
+            "date_source": "html",
+            "summary": "통합 메시징 서비스(KIMS)에서 발송 기록은 있지만 리포트가 유실되는 경쟁 조건 문제의 원인을 추적하고, 관련 안티 패턴을 제거한 과정을 다룬 글입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/803",
+            "title": "MongoDB 8.0 업그레이드 해야하는 12가지 이유",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-17",
+            "date_source": "html",
+            "summary": "새 GA 버전을 약 1년간 검증한 뒤 업그레이드하는 카카오의 DB 운영 원칙에 따라 MongoDB 8.0으로 올려야 하는 근거를 정리한 글입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/821",
+            "title": "음성 AI 모델을 프로덕션에 올리기까지: Kanana-O 서빙 최적화 여정",
+            "claimed_published_at": null,
+            "page_published_at": "2026-05-06",
+            "date_source": "html",
+            "summary": "멀티모달 모델 Kanana-O를 실시간 음성 대화 서비스로 제공하면서 마주한 엔지니어링 문제와 서빙 서버 Kanana-Omni Server의 핵심 최적화 기법을 소개한 글입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/831",
+            "title": "같은 장애를 두 번 겪지 않기 위해, 배포 전에 리뷰합니다 — KRIS 개발기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-31",
+            "date_source": "html",
+            "summary": "사내 AI 코드 리뷰 서비스 코드버디의 후속으로, 과거 장애 사례를 바탕으로 배포 전에 위험 변경을 리뷰해 같은 장애의 재발을 막는 KRIS를 개발한 과정을 다룬 글입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/835",
+            "title": "if(kakao)26 둘째 날, 기술 세션 소개",
+            "claimed_published_at": null,
+            "page_published_at": "2026-09-08",
+            "date_source": "html",
+            "summary": "유휴 서버 정리에서 하이브리드 클라우드와 Unit Economics로 이어진 FinOps 여정 등 안정성과 인프라 트랙을 포함한 컨퍼런스 둘째 날 기술 세션을 소개한 글입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": false,
+              "quote": true
+            },
+            "verdict": "failed"
+          },
+          {
+            "url": "https://tech.kakao.com/posts/829",
+            "title": "개인화된 Airflow 테스트 환경 구축 및 운영 경험",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-07",
+            "date_source": "html",
+            "summary": "여러 하둡 클러스터의 Airflow 위에서 수천 개의 DAG를 운영하는 데이터서비스 조직이 파이프라인 개발과 개선을 위해 개인화된 Airflow 테스트 환경을 구축하고 운영한 경험을 공유한 글입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "baemin/frontend",
+      "tier": "대형",
+      "ours": {
+        "summary": {
+          "evidence": 7,
+          "confirmed": 7,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 7
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://techblog.woowahan.com/27381/",
+            "title": "AI가 분석한 리서치 결과, 어떻게 만들고 전달할까요?",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-31",
+            "date_source": "html",
+            "summary": "리서치 분석을 LLM에 위임할 때 분류 기준이 흔들리는 문제를 단계별 프롬프트 분해와 Agentic RAG 기반 유저골 선별, Langfuse 추적으로 개선하고, 장시간 분석 결과 전달 문제를 SSE 기반 진행률 스트리밍과 Web Audio API 알림음, React 외부 세션 관리로 해결했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://techblog.woowahan.com/26388/",
+            "title": "사람도 AI도 놓친 번역 누락, ESLint 플러그인을 만들어 해결하기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-23",
+            "date_source": "html",
+            "summary": "다국어 라이브러리 사용 컨벤션(번역 API 누락, 기수·서수형 오용, Trans 컴포넌트 남용)을 AI와 사람의 리뷰만으로는 잡아내기 어려운 문제를, typescript-eslint 기반 AST 분석으로 커스텀 ESLint 규칙을 직접 구현해 결정론적으로 탐지하고 교정은 AI에 맡기는 하이브리드 구조로 해결했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://techblog.woowahan.com/24165/",
+            "title": "웹과 네이티브, 조화로운 공존은 가능한가? 플로팅웹뷰 도입으로 찾은 희망",
+            "claimed_published_at": null,
+            "page_published_at": "2025-11-18",
+            "date_source": "html",
+            "summary": "네이티브 UI 영역과 겹쳐 팝업이 가려지는 문제를, 최상위 투명 웹뷰(플로팅웹뷰)에 팝업을 분리하는 Caller/Callee 중개 컴포넌트 구조와 앱 내부 스토리지 기반 페이지 간 데이터 교환 방식으로 해결했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://techblog.woowahan.com/26729/",
+            "title": "배포 없이 앱과 로컬 웹을 잇다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-04",
+            "date_source": "html",
+            "summary": "하이브리드 앱의 웹뷰 코드 변경을 확인하려면 매번 베타 배포가 필요했던 문제를, CloudFront Function 기반 302 redirect와 WebSocket 터널링으로 특정 프로파일의 요청만 개발자 로컬 서버로 우회시키는 프록시 시스템(ITDA)으로 해결했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://techblog.woowahan.com/24066/",
+            "title": "우리 팀엔 자바스크립트 상차만 하는 프런트엔드가 있었다",
+            "claimed_published_at": null,
+            "page_published_at": "2025-11-20",
+            "date_source": "html",
+            "summary": "index.html과 정적 리소스가 백엔드 리포지터리에 종속돼 프런트엔드가 배포와 캐시 정책을 통제할 수 없었던 문제를, 프런트엔드·백엔드 도메인 완전 분리와 Lambda@Edge 기반 MPA 라우팅, 쿠키 제거 및 비대칭 키 암호화 전환으로 해결해 로딩 시간을 70%대로 줄였다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://techblog.woowahan.com/23343/",
+            "title": "우아한 디버깅 툴 1부: 웹뷰/웹페이지 원격으로 디버깅하기",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-23",
+            "date_source": "html",
+            "summary": "간헐적으로만 재현되는 프론트엔드 버그를 원인 분석하기 어려운 문제를, 오픈소스 devtools-frontend를 독립 실행하고 Chrome DevTools Protocol 메시지를 웹소켓 서버에 저장했다가 재생하는 원격 디버깅 플랫폼으로 해결했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://techblog.woowahan.com/23866/",
+            "title": "Vite에서 CSS 우선순위를 지키는 법: 우아한공방의 문제 해결기",
+            "claimed_published_at": null,
+            "page_published_at": "2025-11-14",
+            "date_source": "html",
+            "summary": "Vite에서 CSS 모듈이 import 순서대로 순차 결합되어 컴포넌트 추가 시 스타일 우선순위가 뒤바뀌는 문제를, VanillaExtract 청크에 식별자를 삽입하는 BangCommentPlugin과 빌드 후 우선순위 목록 기준으로 재정렬하는 ReorderPlugin을 직접 구현해 해결했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "daangn/mobile",
+      "tier": "대형",
+      "ours": {
+        "summary": {
+          "evidence": 2,
+          "confirmed": 0,
+          "failed": 0,
+          "unknown": 2,
+          "exists": {
+            "true": 2,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 2,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 0,
+            "false": 0,
+            "unknown": 2
+          },
+          "title": {
+            "true": 0,
+            "false": 0,
+            "unknown": 2
+          },
+          "grounded": {
+            "true": 2,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 2
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://medium.com/daangn/%EC%9B%B9%EB%B7%B0-%EB%8B%A4%EC%9D%8C%EC%9D%98-%EB%A0%88%EC%9D%BC%EC%9D%84-%EA%B9%94%EB%8B%A4-%EB%8B%B9%EA%B7%BC%EC%9D%B4-lynx%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0-34dd50abbfb7?source=rss----4505f82a2dbd---4",
+            "title": "웹뷰 다음의 레일을 깔다: 당근이 Lynx를 선택한 이유",
+            "claimed_published_at": null,
+            "page_published_at": null,
+            "date_source": null,
+            "summary": "웹뷰 화면의 네트워크 기반 초기 로딩 비용을 SSR이나 서비스 워커 캐싱으로는 근본적으로 없앨 수 없다고 보고, 런타임 초기화 비용이 낮은 PrimJS(QuickJS)와 메인/백그라운드 이중 스레드 구조의 IFR을 제공하는 Lynx를 평가해 Rspeedy 툴체인과 CDN 번들 분리 배포, LynxView 기반 Brownfield 점진 도입으로 프로덕션 앱에 적용한 기술 선택 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": null,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "unknown"
+          },
+          {
+            "url": "https://medium.com/daangn/%EC%98%A4%EB%8A%98%EB%8F%84-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EA%B0%80-%EB%90%9C%EB%8B%A4%EA%B3%A0-%EB%A7%90%ED%96%88%EB%8B%A4-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EA%B0%9C%ED%8E%B8%EA%B8%B0-89ca764ef5eb",
+            "title": "오늘도 엔지니어가 된다고 말했다 — 당근페이 이용 내역 개편기",
+            "claimed_published_at": null,
+            "page_published_at": null,
+            "date_source": null,
+            "summary": "카드·통장 출시로 표시 정보가 늘어나면서 서버 드리븐 UI가 디자인 변경마다 서버 인터페이스 협의를 요구하던 문제를, 클라이언트가 필요한 데이터를 스키마에서 직접 선택하는 GraphQL 기반 구조로 전환하되 금융 서비스 안정성을 위해 처음에는 GraphQL을 REST처럼 쓰는 단계적 도입 방식을 택한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": null,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "channel/data-ai",
+      "tier": "중견",
+      "ours": {
+        "summary": {
+          "evidence": 10,
+          "confirmed": 10,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 10,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 10
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://tech.channel.io/kr/articles/16084dd4",
+            "title": "고객 타게팅을 좀 더 정교하게, ClickHouse 도입기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-02-04",
+            "date_source": "html",
+            "summary": "커머스 연동 고객 행동 데이터(장바구니, 미사용 쿠폰 등)를 정교하게 타게팅하기 위해 PostgreSQL/Druid/BigQuery/StarRocks와 비교해 ClickHouse를 OLAP 시스템으로 도입하고, ReplacingMergeTree의 갱신 지연과 대규모 워크로드에서의 파일 스캔 한계를 Key-Value Store와 병행하는 하이브리드 아키텍처로 우회한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/df1ca834",
+            "title": "Voice Turn Detection 모델 개발기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-09-10",
+            "date_source": "html",
+            "summary": "전화 상담에서 AI가 언제 답해야 할지 판단하는 문제를 풀기 위해 907개 발화를 말끝남/말하는중/맞장구 3종으로 라벨링하고 사후 정보를 활용한 자동 라벨러로 대량 데이터를 만든 뒤, 오디오 인코더 모델의 텍스트 생성 헤드를 분류 헤드로 교체해 100ms대 실시간 추론이 가능한 Turn Detection 모델을 학습하고 사내 주문 전화에 연결한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/d1671db1",
+            "title": "채널톡이 글로벌 상담 Agent를 GPT-5.6 Luna로 갈아탄 이유",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-24",
+            "date_source": "html",
+            "summary": "가격이 크게 내려간 신규 LLM으로 상담 에이전트의 메인 모델을 교체할지 판단하기 위해 공개 벤치마크 대신 자체 워크로드 기반 벤치마크(5가지 능력 지표, 대표 케이스/재발방지 케이스 통과율, 비용·레이턴시)를 만들어 다각도로 평가하고 점진적 A/B 배포로 전환한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/4052f1f4",
+            "title": "AI ENGINEER NIGHT Q&A 총정리",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-12",
+            "date_source": "html",
+            "summary": "채널톡 AI팀이 RAG 문서 구조 기반 청킹과 계층적 progressive disclosure 검색, BM25와 벡터 검색의 역할 분담, ReAct 기반 자체 상담 에이전트 구현, pass@1/pass@k 재현성 평가와 게이트를 둔 지식 반영 같은 실전 운영 노하우를 Q&A로 정리한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/23a19040",
+            "title": "팀장님이 QA 100번 시키길래 만들었습니다.",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-11",
+            "date_source": "html",
+            "summary": "비결정적 AI 상담 태스크를 수십 가지 시나리오로 자동 QA하기 위해 태스크 그래프에서 DFS로 경로를 뽑아 시나리오를 생성하고, 사용자 역할을 흉내내는 LLM과 봇을 대화시키며 외부 API 호출은 결정론적으로 주입한 기대값으로 대체하고 webhook 기반 이벤트로 폴링을 없앤 자동 QA 에이전트 개발 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/5e13175f",
+            "title": "상담 데이터 분석을 통해 메뉴얼 추출하기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-04-23",
+            "date_source": "html",
+            "summary": "고객사 ALF 도입 초기 세팅 전 단계인 상담 프로세스 정의를 자동화하기 위해 상담 데이터를 임베딩+클러스터링으로 재현 가능하게 분류하고 RFC 2119 키워드 기반 Agent SOP 문서로 AI 동작 규칙을 구조화해, 상담 흐름을 ALF의 7가지 대화 유형으로 자동 매핑하는 파이프라인을 만든 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/9a2e654c",
+            "title": "Ralph Loop, OpenClaw",
+            "claimed_published_at": null,
+            "page_published_at": "2026-02-11",
+            "date_source": "html",
+            "summary": "고객 응대 AI 에이전트에 Ralph Loop·OpenClaw류의 무한 자율 루프 패턴을 그대로 쓸 수 없다고 판단해, 질문-답변용 Stateless Agent Loop와 다단계 액션(환불 등)을 위한 Stateful Task(TaskMemory, 노드별 재실행, 승인 대기)를 분리하고 maxTurns 같은 공통 종료 조건을 설계한 에이전틱 워크플로우 아키텍처 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/854ff19c",
+            "title": "팀 내 전처리 프레임워크 dagster 도입기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-01-30",
+            "date_source": "html",
+            "summary": "ALF 상담 에이전트의 문서(PDF·엑셀·웹사이트) 전처리(파싱-청킹-임베딩) 파이프라인이 FastAPI background tasks 기반으로 불안정했던 문제를, Airflow·Temporal·Prefect과 비교해 에셋 중심 DAG 표현과 K8sRunLauncher 기반 파드별 리소스 격리를 제공하는 dagster로 재구성해 하루 1만 건 이상의 전처리를 안정적으로 처리하게 만든 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/63847003",
+            "title": "채널 AI팀은 왜 새로운 ML 모델 벤치마크가 필요로 했을까?",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-23",
+            "date_source": "html",
+            "summary": "외부 벤치마크 점수가 ALF 성능 향상을 보장하지 않는다는 문제의식으로 자체 리트리벌 벤치마크를 구축하며, 실제 고객 쿼리에서 후보 문서를 뽑아 LLM이 cue sentence로 silver label을 만들고 사람이 보정한 데이터셋으로 Hit@k/Recall@k/nDCG@k를 측정해 hybrid search가 vector·BM25 단독보다 우수함을 검증한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.channel.io/kr/articles/406f203b",
+            "title": "상담사향 TTS 만들기",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-10",
+            "date_source": "html",
+            "summary": "상용 TTS의 상담사향 프로소디 일관성 부족과 한국어 특화 발화 처리 한계를 풀기 위해, 오픈소스 모델에 한국어 continual pre-training을 하고 실제 상담사 16시간 음성으로 화자 일관성을 확보한 뒤 CER 기반 GRPO로 명료도를, 선호쌍 기반 Iterative DPO로 단조로운 발화를 개선한 자체 TTS(Channel-TTS) 개발 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "myrealtrip/frontend",
+      "tier": "중견",
+      "ours": {
+        "summary": {
+          "evidence": 13,
+          "confirmed": 13,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 13
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://blog.myrealtrip.com/mueoseul-jadonghwahalggaboda-mueoseul-meonjeo-jeongrihalgga-du-sarami-jeongcaeg-unyeongeul-dasi-jjan-iyagi/",
+            "title": "\"무엇을 자동화할까보다, 무엇을 먼저 정리할까\": 두 사람이 정책 운영을 다시 짠 이야기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-05-29",
+            "date_source": "html",
+            "summary": "정책 알림·검수 업무를 담당하는 2인 팀이 OCR을 활용해 상품 이미지 내 텍스트를 등록 시점에 자동 점검하는 구조로 전환하고, UT 설문 도구·FAQ 페이지 등 반복 업무용 소도구를 자체 제작.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/ai-native-hr-pr-decision/",
+            "title": "AI Native 전환, 그리고 마이리얼트립 인사·홍보 조직이 내린 결정",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-20",
+            "date_source": "html",
+            "summary": "개발 경험이 없는 HR·커뮤니케이션 조직이 GitHub 레포와 Claude Code를 활용해 회사소개 웹페이지, 조직도, 온보딩 체크리스트, 채용 퍼널 대시보드 등을 2주 만에 자체 제작·배포.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/pepe-ta-leader-ai-usage/",
+            "title": "마이리얼트립에서 가장 큰 조직, T&A실의 리더는 어떻게 AI를 활용하는가",
+            "claimed_published_at": null,
+            "page_published_at": "2026-04-14",
+            "date_source": "html",
+            "summary": "10개 팀 회의록·KPI·Slack 이슈를 매일 자동 취합해 긴급도별로 분류하고 우선순위 Top3를 추려주는 리더십 대시보드(T&A Control Tower)를, 1년간 쌓은 판단 기준을 문서화해 AI 파이프라인으로 구현.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/pepe-pr-builds-corp-site/",
+            "title": "PR인의 글빨(?)로 회사 소개 사이트 개발·배포 도전기",
+            "claimed_published_at": null,
+            "page_published_at": "2025-09-29",
+            "date_source": "html",
+            "summary": "PR 담당자가 개발 경험 없이 Lovable(초안)과 Cursor(정교화)를 조합해 흩어진 채용/블로그/보도자료 페이지를 하나의 기업 허브 웹사이트로 2주 만에 직접 개발·배포하고 git 기반 리뷰·배포 구조로 운영권을 확보.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/pepe-android-to-frontend-with-ai/",
+            "title": "Product Engineer: 안드로이드 개발자가 AI로 프론트엔드까지 넘겨본 이유",
+            "claimed_published_at": null,
+            "page_published_at": "2026-01-13",
+            "date_source": "html",
+            "summary": "안드로이드 개발자가 AI(Cursor)로 프로젝트 구조·API 흐름을 먼저 파악하는 top-down 방식으로 프론트엔드(리셀마켓) 개발에 투입되어, 작성한 코드를 직접 설명할 수 있어야 한다는 기준과 기존 컨벤션 준수를 조건으로 2주 만에 배포.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/han-goseseo-eodiseona-deo-jal-boige-mairieolteuribi-pateuneoege-saero-yeon-se-gaji/",
+            "title": "한 곳에서, 어디서나, 더 잘 보이게: 마이리얼트립이 파트너에게 새로 연 세 가지",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-06",
+            "date_source": "html",
+            "summary": "파트너의 예약·매출·후기·정산 정보가 여러 화면에 흩어져 있던 문제를 파트너 홈 대시보드와 모바일 파트너 앱으로 통합하고, 운영 데이터 기준 우수판매자 배지·노출 시스템을 만들어 여행자 화면에 노출.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/yeyageseo-ggeutnaji-anhneun-yeohaeng-han-myeongi-10yeo-gae-reporeul-garojilreo-mandeun-hanggong-yeojeong-keeo/",
+            "title": "예약에서 끝나지 않는 여행: 한 명이 10여 개 레포를 가로질러 만든 항공 여정 케어",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-24",
+            "date_source": "html",
+            "summary": "상용 항공 데이터(Cirium)를 실시간으로 연동해 항공편 상태 변화를 필터링·중복 제거·시간대 정규화한 뒤 서버·iOS·Android·웹·인프라·데이터 등 10여 개 레포에 걸쳐 잠금화면 위젯(Live Activities/RemoteViews) 알림까지 한 명이 구현한 항공 여정 케어 시스템.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/cwisoreul-ggeuti-anira-sijagjeomeuro-cwiso-hwamyeoneseo-daeum-yeohaengeul-jeanhan-iyagi/",
+            "title": "취소를 끝이 아니라 시작점으로: 취소 화면에서 다음 여행을 제안한 이야기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-19",
+            "date_source": "html",
+            "summary": "예약 취소 시점에 대안 상품을 추천하는 기능을 오디언스·서피스·트리거·콘텐츠 네 축으로 조립 가능한 공통 추천 구조로 설계하고, 운영 조직이 직접 노출 정책을 관리할 수 있는 어드민 도구를 구축해 관찰 데이터로 재예약률 개선을 검증.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/pepe-marketer-codes-with-ai/",
+            "title": "마케터의 개발 도전: AI로 업무 한계를 넘다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-17",
+            "date_source": "html",
+            "summary": "비개발자 마케터가 럭키글라이드 항공권 탐색 기능을 파트너 전용 페이지로 재구성하고, 예약 클릭 시 자동으로 파트너 트래킹 링크(마이링크)가 생성되도록 만들어 파트너의 수동 링크 생성 작업을 제거.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/pepe-travel-product-bulk-5000/",
+            "title": "Product Engineer: 클릭 몇 번으로 여행 상품 5,000개를 만들다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-04-17",
+            "date_source": "html",
+            "summary": "연동사 상품 ID 입력만으로 번역·상세페이지 HTML 생성(11개 컬러 테마·2개 레이아웃 자동 선택)·카테고리 자동 분류까지 처리하는 상품 자동 등록 시스템을 구축해 하루 20개였던 등록 한도를 5,000개 이상으로 확장.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/pepe-self-healing-locator/",
+            "title": "끊기던 자동화 위에 다리를 놓다: 셀프힐링 로케이터로 유지보수의 벽을 넘다",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-06",
+            "date_source": "html",
+            "summary": "UI 변경마다 끊기던 QA 회귀 테스트 자동화를, 요소 탐색 실패 시 AI가 DOM을 다시 읽어 로케이터를 재탐색·검증·갱신하는 셀프힐링 로케이터 구조로 개선해 테스트 작성 방식을 XPath 수집에서 자연어 설명(description) 기반으로 전환.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/lucky-glide-1-month-results/",
+            "title": "사용자가 찾아오는 제품: AI로 만든 항공가 스캐너 '럭키글라이드'의 한 달",
+            "claimed_published_at": null,
+            "page_published_at": "2025-11-10",
+            "date_source": "html",
+            "summary": "마케팅 실장이 항공 캘린더 API를 직접 분석해 6개월치 노선별 가격 분포(제1사분위수 기준 특가 플래그)를 계산하고 Supabase 캐시와 D3.js 시각화로 구성한 항공가 발견형 서비스(럭키글라이드)를 8시간 만에 프로토타입으로 완성하고 소스를 파트너에 공개.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://blog.myrealtrip.com/gwansimeun-cungbunhaessseubnida-donghaengmaecingeseo-geulsseugireul-yoguhaji-anhgiro-han-iyu/",
+            "title": "눈팅만 하던 여행자들을 위한 설계: '동행매칭' 개편기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-31",
+            "date_source": "html",
+            "summary": "여러 게시판으로 흩어진 커뮤니티를 동행매칭 단일 서비스로 재설계하면서 글쓰기 요구 없이 조건 선택만으로 콘텐츠(카드)가 생성되는 참여 구조를 만들고, 반복 작업을 자동화하는 AI 개발 하네스를 직접 구축해 빠른 실험 주기를 확보.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "lg-ai-research/data-ai",
+      "tier": "AI 전문",
+      "ours": {
+        "summary": {
+          "evidence": 16,
+          "confirmed": 16,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 16,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 16,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 16,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 16,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 16,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 16
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=696",
+            "title": "현장 데이터의 가치를 재발견하다, ‘EXAONE Tabular’ 공개",
+            "claimed_published_at": null,
+            "page_published_at": "2026-09-09",
+            "date_source": "html",
+            "summary": "정형(표) 데이터의 분류·회귀 예측에서 매번 재학습이 필요한 한계를 해결하기 위해, 실제 데이터 없이 구조적 인과모형(SCM) 기반 합성 데이터만으로 사전학습하고 지지/질의 세트 기반 in-context learning으로 재학습 없이 예측하는 20.8M 파라미터급 경량 파운데이션 모델(EXAONE Tabular)을 구축하고 TabArena·BCCO·TALENT·ScoringBench 벤치마크로 검증",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=660",
+            "title": "[CVPR 2026] 텍스트를 넘어, 다이어그램·차트·표 등 문서 속 시각 요소를 활용해 답하는 멀티모달 문서 QA, VinQA",
+            "claimed_published_at": null,
+            "page_published_at": "2026-07-15",
+            "date_source": "html",
+            "summary": "실제 문서의 다이어그램·차트·표 등 시각 요소를 텍스트 답변에 통합하지 못하는 기존 멀티모달 문서 QA의 한계를 해결하기 위해, 근거 시각 요소를 적절한 문장 위치에 삽입하는 Long-Form Answer 생성 데이터셋(VinQA)과 Visual Source F1·Visual G-Eval 평가 프레임워크를 구축하고 Qwen2.5-VL-7B 파인튜닝으로 상용 모델과의 격차를 좁힘",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=644",
+            "title": "[AACR 2026] LG AI연구원-VUMC의 spatial biology와 AI 연구",
+            "claimed_published_at": null,
+            "page_published_at": "2026-04-21",
+            "date_source": "html",
+            "summary": "종양 미세환경을 단일 조직 단면만으로는 충분히 해석할 수 없는 한계를 해결하기 위해, 3D 공간 멀티오믹스 통합·H&E 기반 단백질 예측(ProteoBridge)·EXAONE Path 기반 ROI 자동 선정·병리-분자 신호 결합 파운데이션 모델 등 공간생물학과 AI를 접목한 여러 연구를 VUMC와 공동 수행",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=640",
+            "title": "LG의 첫 공개 Vision Language Model, EXAONE 4.5",
+            "claimed_published_at": null,
+            "page_published_at": "2026-04-09",
+            "date_source": "html",
+            "summary": "언어 처리 중심이던 기존 LLM을 시각 정보까지 처리하도록 확장하기 위해, 자체 Visual Encoder를 통합해 텍스트·이미지를 처음부터 함께 학습하는 네이티브 멀티모달 사전학습 구조를 설계하고, 사후학습에서는 오답 샘플에서도 학습 신호를 추출하는 비대칭 샘플링 기반 AGAPO 강화학습 알고리즘을 적용해 문서 이해·STEM 벤치마크 성능을 확보(EXAONE 4.5)",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=618",
+            "title": "독자 기술로 완성한 대한민국 대표 AI: K-EXAONE",
+            "claimed_published_at": null,
+            "page_published_at": "2026-01-12",
+            "date_source": "html",
+            "summary": "제한된 인프라 환경에서 글로벌 수준 성능의 대규모 언어모델을 구축하기 위해, 128개 Expert 중 상위 8개+공유 1개만 활성화하는 MoE 구조와 멀티토큰 예측, 고도화된 토크나이저로 학습·추론 효율을 높이고, 가상 도구 사용 환경 기반 SFT와 비대칭 샘플링 기반 AGAPO 강화학습으로 사후학습을 수행해 최대 26만 토큰 컨텍스트를 처리하는 K-EXAONE을 개발",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=600",
+            "title": "[CTAD 2025] 불완전한 데이터로 알츠하이머를 더 효과적으로 예측하는 멀티모달 프레임워크 MOIRA",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-03",
+            "date_source": "html",
+            "summary": "임상 환경에서 환자마다 검사 종류가 달라 발생하는 불완전 모달리티 문제로 인해 멀티모달 질병 예측 모델의 데이터 활용도가 제한되는 한계를 해결하기 위해, 임의의 인코더·예측 모듈에 적용 가능한 멀티모달 통합 프레임워크(MOIRA)를 제안하고 ROSMAP·ADNI 데이터셋에서 각각 0.920, 0.911의 정확도로 결측 모달리티 상황에서도 최고 수준 알츠하이머 예측 성능을 검증",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=585",
+            "title": "AI가 기업을 간파하는 방법",
+            "claimed_published_at": null,
+            "page_published_at": "2025-09-22",
+            "date_source": "html",
+            "summary": "복잡한 금융 정보를 단순히 LLM에 통째로 입력하는 방식으로는 기업 분석이 어려운 문제를 해결하기 위해, 텍스트·수치·피처엔지니어링 데이터를 통합 활용하는 기업 분석 에이전트(GanphA)를 기반으로 Forecaster·Analyst·Decision-Maker·Journalist 역할의 멀티 에이전트 파이프라인을 구성해 매일 자동으로 주가 전망 점수와 해설 리포트를 생성하는 솔루션(EXAONE BI)을 구축",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=646",
+            "title": "신뢰할 수 있는 AI 예측 시스템을 향한 여정: 중장기 리튬 가격 예측",
+            "claimed_published_at": null,
+            "page_published_at": "2026-05-14",
+            "date_source": "html",
+            "summary": "높은 변동성을 가진 중장기 리튬 가격 예측에서 정확도만으로는 의사결정 신뢰를 확보하기 어려운 문제를 해결하기 위해, 인과맵 기반 메커니즘 모델과 딥러닝 모델, 공급자 의사결정을 모사하는 도메인 시뮬레이터를 결합한 하이브리드 예측 시스템을 구축해 예측 근거를 설명 가능하게 함",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=688",
+            "title": "라벨링부터 배포까지: VLM과 Agentic AI 기반 자율 비전 검사",
+            "claimed_published_at": null,
+            "page_published_at": "2026-09-02",
+            "date_source": "html",
+            "summary": "산업 비전 검사에서 데이터 선별부터 라벨링, 재학습까지 자동화하기 위해 MC Dropout 기반 불확실성 분해로 모호 샘플을 선별하고 VLM 자동 라벨링에서 발생하는 노이즈 라벨을 임베딩 유사도 기반 그룹별 차등 학습 정책으로 걸러낸 뒤, Agentic AI의 Tool Orchestration으로 무인 재학습·지속 배포(Continuous Deployment) 루프를 완성",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=636",
+            "title": "[AAAI 2026] Agentic AI를 도입하는 조직을 위한 설계 가이드",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-24",
+            "date_source": "html",
+            "summary": "자율적으로 계획·실행하는 Agentic AI의 판단 과정이 블랙박스화되는 문제를 해결하기 위해, Ontology 기반 지식그래프로 에이전트의 실행 흐름을 구조화하는 디버깅 도구(AgentGraph), 실행 경로 전체를 Action 단위로 분해해 Jailbreak·Red Team 시뮬레이션을 수행하는 보안 검증 도구(AgentSeer), SPARQL 쿼리로 에이전트 판단 근거를 자연어 설명으로 변환하는 도구(Omega) 등 관측 가능하고 신뢰할 수 있는 에이전트 설계 사례를 정리",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=632",
+            "title": "[AAAI 2026] AEGIS: 현장 전문가와 함께 발전하는 산업 이상 탐지 시스템",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-18",
+            "date_source": "html",
+            "summary": "산업 현장마다 달라지는 이상치 정의로 인해 AI 모델의 일반화 성능이 급격히 저하되는 문제를 해결하기 위해, LLM 기반 에이전트가 이상치 판단 근거를 현장 전문가에게 설명하고 전문가 피드백을 통해 시스템을 지속 개선하는 산업 이상 탐지 플랫폼(AEGIS)을 구축하고, 보안이 중요한 산업 데이터 특성에 맞춰 On-Premise 경량화·도메인 특화 파인튜닝 배포를 지향",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=624",
+            "title": "[AAAI 2026] 산업 자동화를 위한 다중 로봇 시뮬레이션 및 제어 기술 연구",
+            "claimed_published_at": null,
+            "page_published_at": "2026-02-13",
+            "date_source": "html",
+            "summary": "대규모 로봇 군집을 활용한 산업 자동화 레이아웃·제어 전략 검증에 기존 시뮬레이션 플랫폼이 수 주~수개월의 복잡한 설정 시간을 요구하는 문제를 해결하기 위해, 규칙 기반 로직·MAPPO/QMIX 등 다중 에이전트 강화학습 정책·EXAONE 기반 LLM 플래너를 모두 지원하는 빠른 프로토타이핑 시뮬레이션 플랫폼(RAPID)을 개발",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=675",
+            "title": "[ACL 2026] ReSQL: RAG 기반 오류 추론을 통한 자가 개선형 Text-to-SQL 시스템",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-27",
+            "date_source": "html",
+            "summary": "엔터프라이즈 환경의 중소형 LLM이 Text-to-SQL 수행 시 겪는 실행 오류와 제한적 자가교정 능력을 해결하기 위해, 검색증강생성(RAG) 기반 오류 추론으로 반복 교정하는 자가개선 프레임워크(ReSQL)를 제안하고 SPIDER·BIRD 벤치마크에서 7~9B급 모델이 GPT-4 수준을 넘어서는 성능을 달성",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=673",
+            "title": "[ACL 2026] 문서가 아닌 'Segment'에 주제를 할당하다: 토픽 모델링의 재정의",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-14",
+            "date_source": "html",
+            "summary": "토픽 모델링에서 문서 전체에 하나의 대표 주제를 강제 할당함으로써 발생하는 정보 손실 문제를 해결하기 위해, 주제를 문서가 아닌 문장 단위 Segment에 할당하는 방식(SBTA)으로 재정의하고 LLM(o3-mini) 기반 세그먼트 추출과 SemEval-STM 데이터셋 구축, 군집 품질 지표 및 Shuffle Test로 성능을 검증",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=658",
+            "title": "[CVPR 2026] Mixture-Of-Experts 구조 내에서 진정한 의미의 Expert를 만드는 Upcycling 방법",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-26",
+            "date_source": "html",
+            "summary": "Dense 모델을 MoE로 Upcycling할 때 모든 Expert를 동일 파라미터로 초기화해 전문화가 이루어지지 않는 문제를 해결하기 위해, FFN Activation을 Spherical K-means로 클러스터링해 Expert와 Router를 의미적 클러스터에 맞춰 초기화하는 Cluster-Aware Upcycling과 EMA 기반 Dense Ensemble Teacher를 활용한 EESD 손실 함수를 제안하고 CLIP ViT-B/32·B/16 실험으로 Expert 간 유사도 감소 및 Routing Entropy 안정화를 검증",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://www.lgresearch.ai/blog/view?seq=650",
+            "title": "유휴 Inference GPU Pool을 이용한 GPU Job 스케줄링",
+            "claimed_published_at": null,
+            "page_published_at": "2026-05-26",
+            "date_source": "html",
+            "summary": "LLM 서비스 특유의 불균일한 자원 소비로 인해 전통적인 요청/자원 지표 기반 오토스케일링이 어려운 문제를 해결하기 위해, 트래픽 감소 시간대의 유휴 Inference GPU를 Docker 이미지·스텝 기반 Argo Workflows 파이프라인으로 학습·추론 작업에 Best-effort 방식으로 재할당하는 GPU Job 스케줄링 시스템을 구축",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "buzzvil/backend",
+      "tier": "소형·비IT",
+      "ours": {
+        "summary": {
+          "evidence": 6,
+          "confirmed": 6,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 6,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 6,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 6,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 6,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 6,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 6
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://tech.buzzvil.com/blog/feature-flag-api-p99-latency-improvement",
+            "title": "Feature Flag API의 p99 레이턴시 개선기 (+오픈소스 기여)",
+            "claimed_published_at": null,
+            "page_published_at": "2026-05-02",
+            "date_source": "html",
+            "summary": "go-feature-flag의 S3Export가 mutex를 잡은 채 동기적으로 Jitter sleep과 S3 업로드를 수행해 p99·max latency가 급증한 문제를 jitter 비활성화, export 주기 조정, AsyncExporter 비동기 래퍼 도입으로 해결하고 오픈소스에 PR을 기여",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/buzzvil-supply-product-backend-team",
+            "title": "5대 금융사를 품은 버즈베네핏의 백엔드 팀은 무슨 일을 할까요?",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-31",
+            "date_source": "html",
+            "summary": "Kafka 기반 Confluent Platform의 JDBC Source/Sink Connector로 DB 간 CDC 파이프라인을 구축하고, 참여 이벤트를 S3에 적재해 Argo Workflow로 주기적 랭킹 집계를 자동화했으며 Feature Flag의 평가(Client)와 등록(Manager) 인터페이스를 분리해 Test in Production을 지원",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/memorydb-tracking-items-1",
+            "title": "Memory DB는 무엇으로 가득 차 있었을까 - 1부 : 클라이언트 캐싱과 tracking item",
+            "claimed_published_at": null,
+            "page_published_at": "2026-09-05",
+            "date_source": "html",
+            "summary": "Redis 클라이언트 사이드 캐싱의 tracking table(Radix Tree)에서 존재하지 않는 유령 키에 대한 tracking item이 TTL 없이 계속 누적되어 MemoryDB 메모리 사용량이 급증한 원인을 소스 코드 분석과 강제 무효화 실험으로 규명",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/cpu-dynamo",
+            "title": "피크 타임 Pod 245개를 100여개로 — DynamoDB SDK v2 전환으로 Go 서버 CPU 절반 줄이기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-07-04",
+            "date_source": "html",
+            "summary": "Pyroscope profiling으로 Go 서버 CPU 병목이 guregu/dynamo 하위 AWS SDK v1의 JSON unmarshal·reflection 호출임을 특정하고 SDK v2로 전환해 요청당 CPU 59%와 HPA 파드 수를 절반 이하로 줄임",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/dynamo-query-limit-rcu-optimization",
+            "title": "DynamoDB Limit 설정으로 RCU 97% 절감한 이야기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-01-23",
+            "date_source": "html",
+            "summary": "guregu/dynamo 라이브러리에서 필터 사용 시 Limit 파라미터가 전달되지 않아 페이지 전체(최대 1MB)가 조회되던 문제와 불필요한 Strong Consistent Read 사용을 SearchLimit 적용 및 Eventually Consistent Read 전환으로 해결해 DynamoDB RCU를 87~97% 절감",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/python2-ci-test",
+            "title": "Python 2.7 서버의 CI Test 개선 - 13분에서 3분으로",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-18",
+            "date_source": "html",
+            "summary": "중복 실행되던 ci-test 트리거를 최적화하고 컨테이너-호스트 간 캐시 미스 문제를 $GITHUB_WORKSPACE 경로 기반 pip 패키지 캐싱으로 해결해 Python 2.7 서버의 CI 테스트 시간을 13분에서 3분으로 단축",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      },
+      "chat": {
+        "summary": {
+          "evidence": 7,
+          "confirmed": 7,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://tech.buzzvil.com/blog/cpu-dynamo",
+            "title": "피크 타임 Pod 245개를 100여개로 — DynamoDB SDK v2 전환으로 Go 서버 CPU 절반 줄이기",
+            "claimed_published_at": "2026-07-04",
+            "page_published_at": "2026-07-04",
+            "date_source": "html",
+            "summary": "Pyroscope 프로파일링으로 AWS SDK v1의 reflection 기반 JSON unmarshal이 CPU 병목임을 찾아 guregu/dynamo v2(AWS SDK v2)로 전환해 요청당 CPU와 HPA 파드 수를 절반 이하로 줄인 작업입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/feature-flag-api-p99-latency-improvement",
+            "title": "Feature Flag API의 p99 레이턴시 개선기 (+오픈소스 기여)",
+            "claimed_published_at": "2026-05-02",
+            "page_published_at": "2026-05-02",
+            "date_source": "html",
+            "summary": "go-feature-flag가 mutex를 잡은 채 S3 export와 jitter sleep을 수행해 생긴 p99 spike를 추적하고, AsyncExporter 래퍼 도입과 오픈소스 PR로 lock scope를 줄여 해결한 과정입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/dynamo-query-limit-rcu-optimization",
+            "title": "DynamoDB Limit 설정으로 RCU 97% 절감한 이야기",
+            "claimed_published_at": "2026-01-23",
+            "page_published_at": "2026-01-23",
+            "date_source": "html",
+            "summary": "배포 이력 교차 분석으로 Limit 미설정과 불필요한 Strong Consistent Read가 RCU 급증의 원인임을 찾고, SearchLimit 적용과 Eventually Consistent Read 전환으로 RCU를 크게 줄인 사례입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/memorydb-tracking-items-1",
+            "title": "Memory DB는 무엇으로 가득 차 있었을까 - 1부 : 클라이언트 캐싱과 tracking item",
+            "claimed_published_at": "2026-09-05",
+            "page_published_at": "2026-09-05",
+            "date_source": "html",
+            "summary": "광고 할당 시스템의 MemoryDB 메모리 사용률 85% 알림을 계기로 malloc 통계와 Redis 소스를 분석해, 클라이언트 사이드 캐싱의 tracking item이 존재하지 않는 '유령 키' 조회로 누적되는 원인을 규명한 조사입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/buzzvil-supply-product-backend-team",
+            "title": "5대 금융사를 품은 버즈베네핏의 백엔드 팀은 무슨 일을 할까요?",
+            "claimed_published_at": "2025-10-31",
+            "page_published_at": "2025-10-31",
+            "date_source": "html",
+            "summary": "버즈베네핏 백엔드 팀이 Confluent JDBC Connector 기반 CDC와 Kafka 이벤트 파이프라인, Argo Workflow 랭킹 집계, Datadog·Grafana 모니터링, Feature Flag 시스템을 구축한 사례를 소개합니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/python2-ci-test",
+            "title": "Python 2.7 서버의 CI Test 개선 - 13분에서 3분으로",
+            "claimed_published_at": "2025-12-18",
+            "page_published_at": "2025-12-18",
+            "date_source": "html",
+            "summary": "허니스크린 Python 2.7 서버의 GitHub Actions CI에서 중복 트리거·불필요한 설치를 제거하고, $GITHUB_WORKSPACE 기반 APT·site-packages 캐싱과 tmpfs MySQL을 적용해 테스트 시간을 단축한 작업입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.buzzvil.com/blog/ai-buzzforce-salesforce-crm",
+            "title": "AI와 함께 업무 시스템을 다시 설계하다: Salesforce 대체 CRM 개발기",
+            "claimed_published_at": "2026-07-06",
+            "page_published_at": "2026-07-06",
+            "date_source": "html",
+            "summary": "Salesforce를 대체하는 내재화 CRM 버즈포스를 만들며 OppAccount·AccountContact·OppBilling 같은 관계 테이블 중심으로 데이터 모델을 재설계하고, AI Agent와 분업해 데이터 마이그레이션과 업무 전환을 진행한 과정입니다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "gs-retail/data-ai",
+      "tier": "소형·비IT",
+      "ours": {
+        "summary": {
+          "evidence": 7,
+          "confirmed": 7,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 0,
+            "false": 0,
+            "unknown": 7
+          },
+          "grounded": {
+            "true": 7,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 7
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://gsretail.tistory.com/95",
+            "title": "[사내 지식 AI 만들기 ⑤·수집] 좋은 답변의 90%는 검색 전에 결정된다 — Notion 회사와는 차원이 다른 20년치 수집",
+            "claimed_published_at": null,
+            "page_published_at": "2026-07-12",
+            "date_source": "html",
+            "summary": "20년치 이질적 포맷의 사내 문서를 RAG에 넣기 위해 소스별 connector와 Temporal 워크플로로 수집하고, PII 스크럽과 다단계 중복제거, 보안 위반만 하드 차단하는 검수 게이트(QUARANTINE/REJECT/HOLD/PROCEED)를 설계한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/93",
+            "title": "[사내 지식 AI 만들기 ③-2부·대화] RAG Score와 Answer Readiness는 다른 질문이다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-07-10",
+            "date_source": "html",
+            "summary": "문서 검색 정확도(RAG Score)와 실제 사용자에게 답이 되는지(Answer Readiness)를 구분해, Query Expansion과 장기 기억 기반 대화 재작성·조직별 우선순위 라우팅으로 멀티턴 사내 지식봇의 실사용 품질을 높인 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/92",
+            "title": "[사내 지식 AI 만들기 ③-1부·대화] 사용자는 한 줄로 묻지 않았다 — 그런데 정확도 1.0으로도 부족했다 (RAG → AgenticRAG)",
+            "claimed_published_at": null,
+            "page_published_at": "2026-07-10",
+            "date_source": "html",
+            "summary": "사람이 지식베이스를 수동 선택하던 RAG를, 대화 맥락과 사용자 권한으로 KB scope를 동적으로 고르는 멀티인텐트 AgenticRAG(intent classifier + Supervisor 패턴 + Temporal 워크플로)로 전환하고 KB 선택 점수 포화로 인한 회귀 버그를 롤백·격리 분석으로 해결한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/89",
+            "title": "[사내 지식 AI 만들기 ①·저장] 컬렉션이 KB만큼 늘어나기 시작했다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-30",
+            "date_source": "html",
+            "summary": "KB마다 벡터 DB 컬렉션이 늘어나는 문제를 해결하기 위해 OpenSearch에서 Qdrant로 옮기고, named vector와 payload 기반 멀티테넌시로 통합 컬렉션을 설계했으며 결정적 point ID와 blue/green alias 전환으로 무중단 재색인을 구현한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/97",
+            "title": "[ AI-DLC 사례 1: 검색 ] AI-DLC로 3일, 뷰티 자연어 검색을 만드는 여정",
+            "claimed_published_at": null,
+            "page_published_at": "2026-08-14",
+            "date_source": "html",
+            "summary": "자연어 문장형 쇼핑 질의를 속성으로 구조화하기 위해 Claude Haiku tool use로 Query Understanding을 만들고, BGE-M3 임베딩과 OpenSearch 하이브리드(BM25+벡터+속성 facet) 검색을 결합해 자연어 검색 MVP를 구현한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/88",
+            "title": "쇼핑에 영상을 더하다: Part 3. 이해한 영상을 추천으로 연결하기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-04-09",
+            "date_source": "html",
+            "summary": "영상에서 추출한 소구 포인트 임베딩(OpenSearch)과 사용자 클릭·시청 행동 기반 선호 신호(Redis, 반감기 적용)를 결합해 숏폼 추천의 최종 점수를 산출하는 온라인 서빙 구조를 만든 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/87",
+            "title": "쇼핑에 영상을 더하다: Part 2. 영상을 '이해'하기 시작하다",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-30",
+            "date_source": "html",
+            "summary": "홈쇼핑·숏폼 영상에서 의미를 추출하기 위해 TwelveLabs Pegasus로 영상을 설명 텍스트로 변환하고 Claude로 소구 포인트 키워드를 뽑은 뒤 Cohere 임베딩과 OpenSearch 인덱싱으로 추천 후보 검색 가능한 형태를 만든 파이프라인 구축 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      },
+      "chat": {
+        "summary": {
+          "evidence": 8,
+          "confirmed": 8,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 8,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 8,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 8,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 0,
+            "false": 0,
+            "unknown": 8
+          },
+          "grounded": {
+            "true": 8,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 7,
+            "false": 1,
+            "unknown": 0
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://gsretail.tistory.com/97",
+            "title": "[ AI-DLC 사례 1: 검색 ] AI-DLC로 3일, 뷰티 자연어 검색을 만드는 여정",
+            "claimed_published_at": "2026-08-14",
+            "page_published_at": "2026-08-14",
+            "date_source": "html",
+            "summary": "Bedrock Claude Haiku로 문장형 질의에서 뷰티 속성을 구조화하고, TEI로 서빙한 BGE-M3 임베딩과 OpenSearch BM25·kNN·속성 facet을 결합한 하이브리드 검색 API를 만들고 포함률·p95 지연으로 오프라인 평가했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/87",
+            "title": "쇼핑에 영상을 더하다: Part 2. 영상을 '이해'하기 시작하다",
+            "claimed_published_at": "2026-03-30",
+            "page_published_at": "2026-03-30",
+            "date_source": "html",
+            "summary": "S3의 홈쇼핑 영상을 TwelveLabs Pegasus(Bedrock)로 설명하고 Claude로 소구 포인트를 추출한 뒤 Cohere 임베딩과 OpenSearch 인덱싱으로 연결하는 AWS 내 영상 이해 파이프라인을 설계했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/88",
+            "title": "쇼핑에 영상을 더하다: Part 3. 이해한 영상을 추천으로 연결하기",
+            "claimed_published_at": "2026-04-09",
+            "page_published_at": "2026-04-09",
+            "date_source": "html",
+            "summary": "소구 포인트 임베딩(OpenSearch)과 반감기를 적용한 Redis 행동 선호를 결합해 기존 추천 위에 영상 신호를 얹은 Hybrid 점수 계산·MMR 후처리·fallback 서빙 구조를 만들고 A/B 테스트로 검증했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/98",
+            "title": "[ AI-DLC 사례 2: 추천 ] AI로 코딩은 빨라졌는데, 왜 실험은 여전히 어려웠을까?",
+            "claimed_published_at": "2026-08-20",
+            "page_published_at": "2026-08-20",
+            "date_source": "html",
+            "summary": "상품 상세 하단 추천 후보군 개선 실험에서 공통 데이터·평가 기간·결과 형식을 통일하고, order_NDCG@16 지표 도입, 미래 정보 누출(leakage) 검증, STOP/PARK/KEEP_SOURCE 판단 라벨과 leaderboard 대시보드를 만들었다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/89",
+            "title": "[사내 지식 AI 만들기 ①·저장] 컬렉션이 KB만큼 늘어나기 시작했다",
+            "claimed_published_at": "2026-06-30",
+            "page_published_at": "2026-06-30",
+            "date_source": "html",
+            "summary": "벡터 DB를 OpenSearch에서 Qdrant로 옮기고 KB별 컬렉션을 named vector·payload 멀티테넌시 기반 통합 컬렉션으로 재설계했으며, 멱등 point_id·blue/green alias·Neo4j 그래프 검증 경로를 다뤘다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/90",
+            "title": "[사내 지식 AI 만들기 ②·권한] 지식을 한곳에 모았더니, 아무나 다 볼 수 있게 됐다 — payload 필터로 RBAC를 다시 세운 이유",
+            "claimed_published_at": "2026-07-02",
+            "page_published_at": "2026-07-02",
+            "date_source": "html",
+            "summary": "통합 컬렉션에서 Qdrant payload 필터와 Casbin RBAC/ABAC, Azure AD SSO, HR 조직 코드 동기화로 4-tier 권한을 구현하고 무필터 검색을 fail-closed로 차단했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": false
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/93",
+            "title": "[사내 지식 AI 만들기 ③-2부·대화] RAG Score와 Answer Readiness는 다른 질문이다",
+            "claimed_published_at": "2026-07-10",
+            "page_published_at": "2026-07-10",
+            "date_source": "html",
+            "summary": "규칙 기반과 LLM 기반을 결합한 쿼리 확장, 대화 문맥을 자립형 질의로 바꾸는 재작성 프롬프트와 폴백·관측, 조직·장기 기억 기반 개인화로 실사용 답변 준비도를 높였다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://gsretail.tistory.com/95",
+            "title": "[사내 지식 AI 만들기 ⑤·수집] 좋은 답변의 90%는 검색 전에 결정된다 — Notion 회사와는 차원이 다른 20년치 수집",
+            "claimed_published_at": "2026-07-12",
+            "page_published_at": "2026-07-12",
+            "date_source": "html",
+            "summary": "Confluence·Jira·SharePoint 등 소스별 connector와 Temporal 스케줄링, fingerprint 기반 증분 수집, PII 스크럽·품질 판정을 하는 ingestion gate, 다단계 중복 제거를 거쳐 Qdrant에 적재하는 수집 파이프라인을 구축했다.",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": null,
+              "grounded": true,
+              "quote": true
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "inflab/frontend",
+      "tier": "추가",
+      "ours": {
+        "summary": {
+          "evidence": 4,
+          "confirmed": 4,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 4,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 4,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 4,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 4,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 4,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 4
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://tech.inflab.com/20260305-new-header/",
+            "title": "MFE 환경에서 공통 헤더(GNB) 개편하기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-03-05",
+            "date_source": "url",
+            "summary": "여러 앱이 리버스 프록시로 묶인 MFE 환경에서 공통 헤더를 앱쉘 한 벌로 통합하면서, Module Federation fallback 스켈레톤이 req에 접근할 수 없고 쿠키 기반 조건부 렌더링이 하이드레이션 에러를 유발하는 제약을 html data attribute와 CSS 변수·속성 셀렉터로 우회해 스냅샷 스켈레톤을 구현하고 스크롤 모션을 reflow 대신 GPU composite 기반으로 바꾼 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.inflab.com/20250921-react-funnel-hook/",
+            "title": "강의실 모달 지옥에서 탈출하기: React useFunnel hook 설계",
+            "claimed_published_at": null,
+            "page_published_at": "2025-09-21",
+            "date_source": "url",
+            "summary": "강의실에서 진도율·완강 시점에 연쇄 실행되는 모달들이 handleClose에서 다음 모달을 직접 호출해 강하게 결합되던 문제를, condition과 fire/cleanup을 갖는 FunnelStep 배열과 startFunnel·nextStep API의 React useFunnel hook으로 선언적 순차 실행 구조로 리팩터링한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.inflab.com/20260601-supply-chain-attack/",
+            "title": "소프트웨어 공급망 공격, pnpm으로 1차 방어선 구축하기",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-01",
+            "date_source": "url",
+            "summary": "npm lifecycle scripts(postinstall)를 악용해 간접 의존성 트리를 오염시키는 공급망 공격을 막기 위해, pnpm 11의 minimumReleaseAge 기반 Cool-Down과 strictDepBuilds 등 빌드 스크립트 차단 설정을 적용하고 패키지 매니저를 pnpm으로 통합하며 메이저 버전을 단계별로 올려 마이그레이션한 설치 시점 방어 구축 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.inflab.com/20260606-ds-migration-ai/",
+            "title": "AI로 디자인시스템 마이그레이션하기 (1): 여정의 시작",
+            "claimed_published_at": null,
+            "page_published_at": "2026-06-06",
+            "date_source": "url",
+            "summary": "20여 개 애플리케이션이 의존하는 Mantine v6 래핑 디자인시스템을 v8로 옮기는 대규모 마이그레이션을, 공식 문서를 md와 manifest.json 색인으로 로컬 1차 출처화하고 변환·테스트·검증 절차를 커맨드(스킬) 파일로 고정해 AI 에이전트가 일관되게 수행하게 하며, v6·v8 공존 Provider와 프리뷰 스토리북, codemod로 리스크를 쪼개 검증한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "combo": "nds/backend",
+      "tier": "추가",
+      "ours": {
+        "summary": {
+          "evidence": 13,
+          "confirmed": 13,
+          "failed": 0,
+          "unknown": 0,
+          "exists": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "same_blog": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "in_window": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "title": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "grounded": {
+            "true": 13,
+            "false": 0,
+            "unknown": 0
+          },
+          "quote": {
+            "true": 0,
+            "false": 0,
+            "unknown": 13
+          }
+        },
+        "evidence": [
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4359/",
+            "title": "AWS로 구현한 Internet Gateway가 없는 연구환경, 신뢰연구환경(TRE) 솔루션 NDS AI·RE",
+            "claimed_published_at": null,
+            "page_published_at": "2026-09-08",
+            "date_source": "html",
+            "summary": "인터넷이 차단된 격리 VPC(Enclave)와 반출 전 자동 검사·승인 체계를 Amazon Bedrock, Terraform, Packer 등 AWS 관리형 서비스로 구현해 보안 통제를 유지하면서 생성형 AI 기반 연구 분석 환경을 제공하는 신뢰연구환경(TRE)을 설계한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/ai/4225/",
+            "title": "Bedrock API Key 하나가 수 천만원 청구서로 돌아온 이유",
+            "claimed_published_at": null,
+            "page_published_at": "2026-07-22",
+            "date_source": "html",
+            "summary": "탈취된 AWS credential을 통한 Bedrock API 대량 호출(LLMjacking)로 인한 비용 피해를 막기 위해 IAM 권한을 모델 단위로 최소화하고 CloudTrail·Model Invocation Logging·CloudWatch로 호출을 추적하는 보안 거버넌스 체계를 정리한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3395/",
+            "title": "EKS에서 EBS 볼륨의 AZ 종속성으로 인해 발생하는 파드 장애 사례",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-12",
+            "date_source": "html",
+            "summary": "멀티 AZ EKS 클러스터에서 EBS 볼륨이 단일 AZ에 종속되어 파드가 다른 AZ 노드로 스케줄될 때 볼륨 어태치가 실패하는 문제를 Node Affinity로 파드를 특정 AZ에 고정하거나 멀티 AZ 접근이 가능한 EFS로 전환해 해결한 RabbitMQ 운영 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/container/3388/",
+            "title": "Amazon EKS에서 Amazon Linux 지원 종료 대응하기",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-12",
+            "date_source": "html",
+            "summary": "EKS에서 Amazon Linux 1 지원 종료에 대응해 기존 클러스터의 RBAC, IRSA, Addon, CI/CD 구조와 DNS·엔드포인트를 유지한 채 NodeGroup만 교체해 OS를 최신화하는 방식과 아키텍처 재설계가 필요할 때 신규 클러스터를 생성하는 방식을 비교한 운영 전략 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/management-governance/3369/",
+            "title": "AWS CloudWatch Agent .json 이슈",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-10",
+            "date_source": "html",
+            "summary": "CloudWatch Agent가 사용자 작성한 .json 설정이 아니라 fetch-config 실행 시 생성되는 .toml 파일을 기준으로 동작한다는 구조를 설명하고 설정이 반영되지 않는 것처럼 보이는 문제를 .json 원본 백업과 fetch-config 재실행 절차로 해결하는 방법을 정리한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3285/",
+            "title": "AWS Backup 기술 소개 – 클라우드 시대의 생존 전략과 데이터 복원 체계",
+            "claimed_published_at": null,
+            "page_published_at": "2025-10-21",
+            "date_source": "html",
+            "summary": "RPO·RTO 지표를 기준으로 백업 주기와 보존 정책을 설계하고 Backup Vault, Backup Plan, Resource Assignment 세 요소와 태그 기반 자동 리소스 할당, Cross-Region 및 Cross-Account 복제를 통해 EC2 등 다양한 리소스의 중앙집중식 백업·복원 체계를 구축하는 AWS Backup 활용법을 정리한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3398/",
+            "title": "Direct Connect Gateway와 Transit Gateway 연결 – 동일 리전 TGW는 1개의 제약",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-12",
+            "date_source": "html",
+            "summary": "Direct Connect Gateway가 문서상 최대 3개의 Transit Gateway와 연결 가능하다고 안내되지만 실제로는 리전당 1개의 TGW만 라우팅이 활성화된다는 제약을 발견하고 나머지 계정은 해당 TGW에 VPC Attachment로만 연결하는 방식으로 멀티계정 온프레미스 통신 아키텍처를 재설계한 사례",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3510/",
+            "title": "Amazon S3 를 활용한 정적 웹 사이트 구성하기 – 2",
+            "claimed_published_at": null,
+            "page_published_at": "2026-01-14",
+            "date_source": "html",
+            "summary": "S3로 호스팅한 정적 웹사이트를 AWS Amplify를 통해 배포하고 Route 53 호스팅 영역과 NS 레코드, SSL 인증서를 구성해 사용자 지정 도메인과 연결하는 절차를 정리한 실습 가이드",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3469/",
+            "title": "Amazon S3 를 활용한 정적 웹 사이트 구성하기 – 1",
+            "claimed_published_at": null,
+            "page_published_at": "2026-01-14",
+            "date_source": "html",
+            "summary": "Amazon S3 버킷의 정적 웹사이트 호스팅을 활성화하고 퍼블릭 액세스 차단 해제와 버킷 정책 설정, 인덱스·오류 문서 업로드를 통해 정적 웹사이트를 구성하는 절차를 정리한 실습 가이드",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3463/",
+            "title": "AWS S3 Lifecycle 규칙이 여러 개일 때, 실제로 적용되는 기준은 무엇일까?",
+            "claimed_published_at": null,
+            "page_published_at": "2026-01-09",
+            "date_source": "html",
+            "summary": "여러 개의 S3 Lifecycle 규칙이 동일 객체에 겹칠 때 규칙 순서나 이름이 아니라 필터 조건의 구체성과 비용 절감 효과에 따라 적용 규칙이 결정된다는 동작 원리를 실제 사례로 검증한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3330/",
+            "title": "AWS S3 복제 (선택 기준 & 비용)",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-10",
+            "date_source": "html",
+            "summary": "대규모·교차계정 및 리전 간 S3 객체 복제 시 AWS CLI와 S3 Batch Operations의 적합한 사용 시나리오를 비교하고 Job 요청 요금과 객체당 요금으로 구성된 Batch Operations의 비용 구조를 예시로 계산해 정리한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3352/",
+            "title": "AWS S3 교차계정/리전 간 복제 및 배치",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-10",
+            "date_source": "html",
+            "summary": "S3 복제 규칙이 신규 객체부터만 적용되는 한계를 해결하기 위해 교차계정·교차리전 환경에서 IAM Role의 신뢰관계와 권한, 소스/대상/매니페스트 버킷 정책을 구성하고 Batch Operations로 기존 객체까지 일괄 복제하는 절차를 JSON 설정 예시와 함께 정리한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          },
+          {
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3322/",
+            "title": "AWS S3 버킷 삭제 작업 (수명 주기 정책)",
+            "claimed_published_at": null,
+            "page_published_at": "2025-12-10",
+            "date_source": "html",
+            "summary": "객체가 대량으로 누적된 S3 버킷을 삭제할 때 CLI나 콘솔의 Empty Bucket 방식이 세션 유지 문제로 비효율적인 점을 지적하고 현재 버전 만료, 이전 버전 영구 삭제, 삭제 마커 삭제를 분리한 두 개의 Lifecycle 규칙을 구성해 버킷을 자동으로 비우는 방법을 정리한 글",
+            "checks": {
+              "exists": true,
+              "same_blog": true,
+              "in_window": true,
+              "title": true,
+              "grounded": true,
+              "quote": null
+            },
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "ours": {
+      "evidence": 88,
+      "confirmed": 86,
+      "failed": 0,
+      "unknown": 2,
+      "exists": {
+        "true": 88,
+        "false": 0,
+        "unknown": 0
+      },
+      "same_blog": {
+        "true": 88,
+        "false": 0,
+        "unknown": 0
+      },
+      "in_window": {
+        "true": 86,
+        "false": 0,
+        "unknown": 2
+      },
+      "title": {
+        "true": 79,
+        "false": 0,
+        "unknown": 9
+      },
+      "grounded": {
+        "true": 88,
+        "false": 0,
+        "unknown": 0
+      },
+      "quote": {
+        "true": 0,
+        "false": 0,
+        "unknown": 88
+      }
+    },
+    "chat": {
+      "evidence": 22,
+      "confirmed": 21,
+      "failed": 1,
+      "unknown": 0,
+      "exists": {
+        "true": 22,
+        "false": 0,
+        "unknown": 0
+      },
+      "same_blog": {
+        "true": 22,
+        "false": 0,
+        "unknown": 0
+      },
+      "in_window": {
+        "true": 22,
+        "false": 0,
+        "unknown": 0
+      },
+      "title": {
+        "true": 14,
+        "false": 0,
+        "unknown": 8
+      },
+      "grounded": {
+        "true": 21,
+        "false": 1,
+        "unknown": 0
+      },
+      "quote": {
+        "true": 21,
+        "false": 1,
+        "unknown": 0
+      }
+    }
+  }
+}

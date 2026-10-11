@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from career_compass_pipeline.grounding import (
     GROUNDING_THRESHOLD,
+    MIN_HANGUL_RATIO,
     bigrams,
     grounding_score,
     hangul_ratio,
@@ -99,6 +100,39 @@ def test_is_grounded_none_for_non_korean_content() -> None:
     assert is_grounded(summary, content) is None
 
 
+# ehlung·meteorqz6 리뷰(PR #247) — 코드·명령어·해시태그가 많은 정상적인
+# 한국어 기술 글(한글 비중 약 0.058, kt-cloud 실제 사례와 비슷한 구성)이
+# MIN_HANGUL_RATIO 때문에 non_korean(None)으로 잘못 빠지면 안 된다.
+_CODE_HEAVY_KOREAN_CONTENT = (
+    "#Kubernetes #GatewayAPI #Policy #ClientSettingsPolicy #BackendTLSPolicy "
+    "#ArgoCD #FluxCD #GitOps #HelmRelease\n"
+    + (
+        "apiVersion: gateway.networking.k8s.io/v1\n"
+        "kind: HTTPRoute\n"
+        "metadata:\n"
+        "  name: example-route\n"
+        "spec:\n"
+        "  parentRefs:\n"
+        "    - name: example-gateway\n"
+        "  rules:\n"
+        "    - matches:\n"
+        "        - path:\n"
+        "            type: PathPrefix\n"
+        "            value: /foo\n"
+    )
+    * 5
+    + "안녕하세요. 이번 글에서는 Kubernetes 클러스터의 Gateway API 정책 적용 "
+    "경험을 공유합니다. 실제 운영 환경에 적용하면서 겪은 여러 문제와 해결 "
+    "과정을 정리했습니다."
+)
+
+
+def test_code_heavy_korean_content_is_not_non_korean() -> None:
+    ratio = hangul_ratio(_CODE_HEAVY_KOREAN_CONTENT)
+    assert 0.04 < ratio < 0.3, f"fixture ratio {ratio} 가 검증하려는 구간 밖입니다"
+    assert is_grounded("Kubernetes Gateway API 정책 적용 경험", _CODE_HEAVY_KOREAN_CONTENT) is not None
+
+
 def test_is_grounded_custom_threshold() -> None:
     summary = "가나다라마바사"
     content = "가나다라 전혀 다른 내용"
@@ -108,4 +142,8 @@ def test_is_grounded_custom_threshold() -> None:
 
 
 def test_grounding_threshold_matches_calibration() -> None:
-    assert GROUNDING_THRESHOLD == 0.55
+    assert GROUNDING_THRESHOLD == 0.56
+
+
+def test_min_hangul_ratio_matches_calibration() -> None:
+    assert MIN_HANGUL_RATIO == 0.04

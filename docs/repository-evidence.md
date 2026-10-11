@@ -49,6 +49,29 @@ npm run bench:evidence
 
 선별 버전과 별개입니다. 선별기를 안 건드리고 **재는 자만** 바꾼 기록입니다.
 
+### labelVersion 6 — 공동 작업 앱 하나와 Flutter 표본 넷을 넣음
+
+표본 42개 → 47개. 모바일이 iOS·Android 네이티브로만 차 있어, 팀 모바일 저장소가 전부
+Flutter 인데도 Flutter 가 하나도 없었습니다. 그 사이 선별기가 Flutter 저장소에서 8칸 중
+2~4칸을 `flutter create` 가 만든 파일에 쓰고 있었는데, 잴 표본이 없어 보이지 않았습니다.
+
+| 표본 | 저장소 | 세트 | 넣은 이유 |
+| --- | --- | --- | --- |
+| `romrom-fe` | `TEAM-ROMROM/RomRom-FE` | tuning | `.github/` 운영 스크립트 84개가 소스 자리를 가져감(#257) |
+| `chaerok-fe` | `team-chaerok/chaerok-fe` | tuning | 기능 단위 구조와 진짜 테스트가 있는 Flutter 앱 |
+| `refrigerator-flutter` | `TEAM-ALOM/Refrigerator_Flutter` | tuning | 데스크톱 러너가 그대로 있는 작은 Flutter 앱 |
+| `aimi-flutter` | `24-2-Capstone/Frontend` | holdout | `build/` `.dart_tool/` 까지 커밋된 저장소 |
+| `balbambalbam-flutter` | `Capstone-4Potato/frontend` | holdout | 화면 파일이 큰 Flutter 앱 |
+
+정답지는 **작성자를 따지지 않고 저장소 구조만** 봅니다. 공동 작업 저장소에서 다른 사람의
+코드가 근거로 뽑히는 문제는 선별기가 아니라 제품의 한계라 이 자로 재지 않습니다.
+
+`romrom-fe` 는 #257 에서 버전을 올리지 않고 들어갔습니다. 이 판에서 함께 기록합니다.
+
+같은 선별기(v13 + `.github` 감점)로 쟀을 때 전체 재현율 70.8% · 낭비율 14.6%(43개) →
+70.3% · 17.1%(47개). **선별기는 그대로이고 자가 넓어진 것입니다** — 그래서 v13 이전 숫자와
+나란히 놓으면 안 됩니다.
+
 ### labelVersion 5 — AI·에이전트 표본을 넣고 `rpchat` 을 다시 라벨링
 
 표본 36개가 YAPP·디프만의 제품 앱과 데이터 저장소로만 차 있었습니다. 2026년 포트폴리오에
@@ -106,6 +129,49 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 
 `EVIDENCE_SELECTION_VERSION` 을 올릴 때마다 무엇을 왜 바꿨고 숫자가 어떻게 움직였는지
 남깁니다. 지금 값이 얼마인지는 벤치마크를 돌리면 나오므로 여기 적지 않습니다.
+
+### v14 — 저장소 운영 스크립트와 크로스플랫폼 껍데기를 내림
+
+두 PR 에 걸친 변경입니다. #259(#257)가 규칙을 바꾸고도 버전을 올리지 않은 채 머지돼서,
+#260(#258)에서 함께 올렸습니다.
+
+**바꾼 것 1 — `.github` 운영 스크립트 감점(30, #257).** `.github/scripts/*.py`,
+`.github/util/**/*.js` 같은 배포·프로젝트 동기화 스크립트가 확장자 때문에 소스(70점)로
+잡히고 크기 가산점까지 받았습니다. `RomRom-FE` 에서는 8칸 중 5칸이었고, 템플릿에서 그대로
+복사해 오는 경우가 많습니다(`automate_playstore.py` 는 두 저장소에서 blob sha 가 같음).
+`.github/workflows` 는 `delivery` 라 그대로 둡니다 — 정답지가 배포 파이프라인 근거로 씁니다.
+`romrom-fe` 재현율 1/7 → 3/7, 낭비 6/8 → 2/8. 다른 표본 42개는 표본별로 그대로입니다.
+
+**바꾼 것 2 — `pubspec.yaml` 을 매니페스트로(#258).** 몰라서 Flutter 표본 넷 모두 매니페스트
+자리를 `android/build.gradle` 이 가져갔습니다. `pubspec.lock` 은 lock 파일로 넣었습니다.
+
+**바꾼 것 3 — 크로스플랫폼 껍데기 감점(30, #258).** 최상위에 앱 매니페스트가 있고
+`android` `ios` `windows` `linux` `macos` 중 둘 이상이 있으면, 그 폴더 안을 도구가 만든
+껍데기로 봅니다(`detectPlatformShells`). `windows/runner/win32_window.cpp`(8.5KB)가 크기
+점수로 제품 코드와 나란히 섰습니다. `web/` 은 프론트엔드 저장소에서 본론이 사는 이름이라
+넣지 않았고, 배포 설정은 `.github` 와 같이 예외입니다.
+
+**바꾼 것 4 — 도구가 만든 파일은 예약 자리를 못 씀(#258).** `isFrameworkBoilerplate` 가 잡는
+것 전부입니다. `widget_test.dart`(카운터 예제)를 넣었는데 감점만으로는 모자랐습니다 —
+테스트를 따로 쓰지 않은 저장소에서는 유일한 테스트 후보라 점수와 상관없이 예약 자리를
+가져갔습니다. 템플릿을 지우지 않고 진짜 테스트를 써 넣는 경우가 있어 **2,000B 미만일
+때만** 템플릿으로 봅니다(표본의 템플릿은 1,033~1,099B).
+
+| | 규칙 없음 | v14 |
+| --- | ---: | ---: |
+| `refrigerator-flutter` (tuning) | 4/5 · 4/8 | **5/5 · 2/8** |
+| `chaerok-fe` (tuning) | 3/7 · 3/8 | 3/7 · **2/8** |
+| `aimi-flutter` (holdout) | 3/4 · 4/8 | 3/4 · **2/8** |
+| `balbambalbam-flutter` (holdout) | 3/5 · 3/8 | 3/5 · **2/8** |
+| 전체 (47개) | 70.3% · 17.1% | **70.7% · 15.5%** |
+
+Flutter 가 아닌 표본 43개는 표본별로 그대로입니다. 규칙 3 은 규칙 2 가 있어야 작동합니다
+— 혼자 켜면 Flutter 표본에서는 최상위 매니페스트를 못 찾아 아무 일도 안 하고, `romrom-fe`
+에서는 매니페스트 자리가 Firebase `functions/package.json` 으로 밀려 나빠집니다(17.4%).
+
+**남은 한계.** 앱이 하위 폴더(`app/pubspec.yaml` + `app/windows/…`)에 있으면 껍데기를 못
+잡습니다. 이 모양의 표본이 없어 재지 못했습니다. 재현율은 거의 그대로입니다 — 비운 자리를
+큰 화면 파일이 다시 채웁니다.
 
 ### v13 — `example` 접두사 오탐을 막는다
 
