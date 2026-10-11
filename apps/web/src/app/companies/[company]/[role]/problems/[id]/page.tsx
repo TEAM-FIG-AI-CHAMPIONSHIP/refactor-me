@@ -13,7 +13,11 @@ import {
   readDetailQuery,
 } from "@/lib/suggestion-detail";
 import { DetailShell, itemLabelsOf } from "@/components/detail/DetailShell";
-import { DetailSection } from "@/components/detail/DetailSection";
+import {
+  AsideBlock,
+  DetailAside,
+  DetailSection,
+} from "@/components/detail/DetailSection";
 import { EvidenceList } from "@/components/detail/EvidenceList";
 import { PrereqExperience } from "@/components/detail/PrereqExperience";
 import { StepList } from "@/components/result/StepList";
@@ -57,13 +61,14 @@ export default async function ProblemPage({ params, searchParams }: Props) {
     <DetailShell
       companyName={analysis.company.name}
       jobName={analysis.job.name}
-      command={`refactor problem ${id}`}
+      kindLabel="직접 풀어볼 문제"
       chip={domain?.label}
       heading={
         <h1 className="text-display font-semibold text-balance">
           {suggestion.title}
         </h1>
       }
+      lead={suggestion.body}
       back={detailBack(company, role, query)}
       next={
         nextId
@@ -73,22 +78,38 @@ export default async function ProblemPage({ params, searchParams }: Props) {
             }
           : undefined
       }
+      aside={
+        <DetailAside>
+          <AsideBlock title="시작하려면 필요한 경험">
+            <PrereqExperience
+              itemIds={suggestion.coversItemIds}
+              itemLabels={itemLabelsOf(catalog)}
+              catalogVersion={catalog.version}
+              experienceHref={routes.companyExperience(company, role)}
+            />
+          </AsideBlock>
+          {links.length > 0 && (
+            <AsideBlock title="이 문제가 나온 회사 글">
+              <EvidenceList items={links} />
+            </AsideBlock>
+          )}
+          <AsideBlock>
+            <SuggestionIssue
+              title={suggestion.title}
+              steps={suggestion.steps}
+              evidenceIds={suggestion.evidenceIds}
+              evidence={evidence}
+              source={{
+                companyName: analysis.company.name,
+                jobName: analysis.job.name,
+                url: routes.companyProblem(company, role, id),
+              }}
+              catalogVersion={catalog.version}
+            />
+          </AsideBlock>
+        </DetailAside>
+      }
     >
-      <DetailSection title="무엇을 만드나">
-        <p className="text-body text-pretty break-keep text-ink-soft">
-          {suggestion.body}
-        </p>
-      </DetailSection>
-
-      <DetailSection title="시작하려면 필요한 경험">
-        <PrereqExperience
-          itemIds={suggestion.coversItemIds}
-          itemLabels={itemLabelsOf(catalog)}
-          catalogVersion={catalog.version}
-          experienceHref={routes.companyExperience(company, role)}
-        />
-      </DetailSection>
-
       <DetailSection
         title="해볼 것"
         caption="체크하면 전체 제안 화면의 체크리스트에 담겨요"
@@ -100,27 +121,6 @@ export default async function ProblemPage({ params, searchParams }: Props) {
           steps={suggestion.steps}
         />
       </DetailSection>
-
-      {links.length > 0 && (
-        <DetailSection title="이 문제가 나온 회사 글">
-          <EvidenceList items={links} />
-        </DetailSection>
-      )}
-
-      <div className="max-w-3xl">
-        <SuggestionIssue
-          title={suggestion.title}
-          steps={suggestion.steps}
-          evidenceIds={suggestion.evidenceIds}
-          evidence={evidence}
-          source={{
-            companyName: analysis.company.name,
-            jobName: analysis.job.name,
-            url: routes.companyProblem(company, role, id),
-          }}
-          catalogVersion={catalog.version}
-        />
-      </div>
     </DetailShell>
   );
 }

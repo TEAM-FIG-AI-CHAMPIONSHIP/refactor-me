@@ -14,7 +14,12 @@ import {
   readDetailQuery,
 } from "@/lib/suggestion-detail";
 import { DetailShell, itemLabelsOf } from "@/components/detail/DetailShell";
-import { DetailSection } from "@/components/detail/DetailSection";
+import {
+  AsideBlock,
+  DetailAside,
+  DetailSection,
+} from "@/components/detail/DetailSection";
+import { cardStyle } from "@/components/ui/Card";
 import { EvidenceList } from "@/components/detail/EvidenceList";
 import { PrereqExperience } from "@/components/detail/PrereqExperience";
 import { StepList } from "@/components/result/StepList";
@@ -59,17 +64,44 @@ export default async function CasePage({ params, searchParams }: Props) {
     <DetailShell
       companyName={analysis.company.name}
       jobName={analysis.job.name}
-      command={`refactor case ${id}`}
+      kindLabel="따라 해 볼 사례"
       chip={domain?.label}
       heading={
         /* 카드의 `FromTo` 와 같은 위계입니다 — "…해 봤다면" 은 작게, 그다음
-           어디까지 갈지가 제목입니다. */
-        <div className="flex flex-col gap-1">
-          <p className="text-body text-ink-muted">{suggestion.from}</p>
-          <h1 className="text-display font-semibold text-balance">
+           어디까지 갈지가 제목입니다. 제목이 대개 두세 줄짜리 문장이라 문제
+           페이지보다 한 단계 작게 씁니다. 가장 큰 글씨로 두면 화면을
+           덮어서 아래 무엇을 해야 하는지가 밀려납니다. */
+        <div className="flex flex-col gap-2">
+          <p className="text-body-sm break-keep text-ink-muted">
+            <span className="font-medium text-ink-soft">출발점</span>{" "}
+            {suggestion.from}
+          </p>
+          <h1 className="text-h1 font-semibold text-balance break-keep">
             {suggestion.to}
           </h1>
         </div>
+      }
+      lead={suggestion.body}
+      feature={
+        /* 사례는 회사가 한 일을 따라가는 것이라 근거 글을 본문 앞에 크게
+           둡니다. 원문을 먼저 읽어야 아래 단계가 무엇을 재현하는지 보입니다. */
+        links.length > 0 && (
+          <section
+            className={cardStyle("static", {
+              className: "flex flex-col gap-3 p-5 sm:p-6",
+            })}
+          >
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 className="text-body-sm font-semibold text-ink">
+                회사가 실제로 한 일
+              </h2>
+              <span className="text-caption text-ink-muted">
+                원문을 먼저 읽고 아래를 따라 해 보세요
+              </span>
+            </div>
+            <EvidenceList items={links} large />
+          </section>
+        )
       }
       back={detailBack(company, role, query)}
       next={
@@ -80,41 +112,42 @@ export default async function CasePage({ params, searchParams }: Props) {
             }
           : undefined
       }
+      aside={
+        <DetailAside>
+          <AsideBlock title="출발점 경험">
+            <PrereqExperience
+              itemIds={suggestion.fromItemIds}
+              itemLabels={itemLabelsOf(catalog)}
+              catalogVersion={catalog.version}
+              experienceHref={routes.companyExperience(company, role)}
+              fallback={
+                starter
+                  ? {
+                      title: starter.title,
+                      href: `${routes.companyProblem(company, role, starter.id)}${carry}`,
+                    }
+                  : undefined
+              }
+            />
+          </AsideBlock>
+          <AsideBlock>
+            <SuggestionIssue
+              title={suggestion.to}
+              from={suggestion.from}
+              steps={suggestion.steps}
+              evidenceIds={suggestion.evidenceIds}
+              evidence={evidence}
+              source={{
+                companyName: analysis.company.name,
+                jobName: analysis.job.name,
+                url: routes.companyCase(company, role, id),
+              }}
+              catalogVersion={catalog.version}
+            />
+          </AsideBlock>
+        </DetailAside>
+      }
     >
-      {/* 사례는 회사가 한 일을 따라가는 것이라 근거 글이 맨 위입니다. 원문을
-          먼저 읽어야 아래 단계가 무엇을 재현하는지 보입니다. */}
-      {links.length > 0 && (
-        <DetailSection
-          title="회사가 실제로 한 일"
-          caption="원문을 먼저 읽고 아래를 따라 해 보세요"
-        >
-          <EvidenceList items={links} />
-        </DetailSection>
-      )}
-
-      <DetailSection title="왜 해 보나">
-        <p className="text-body text-pretty break-keep text-ink-soft">
-          {suggestion.body}
-        </p>
-      </DetailSection>
-
-      <DetailSection title="출발점">
-        <PrereqExperience
-          itemIds={suggestion.fromItemIds}
-          itemLabels={itemLabelsOf(catalog)}
-          catalogVersion={catalog.version}
-          experienceHref={routes.companyExperience(company, role)}
-          fallback={
-            starter
-              ? {
-                  title: starter.title,
-                  href: `${routes.companyProblem(company, role, starter.id)}${carry}`,
-                }
-              : undefined
-          }
-        />
-      </DetailSection>
-
       <DetailSection
         title="따라 하기"
         caption="체크하면 전체 제안 화면의 체크리스트에 담겨요"
@@ -126,22 +159,6 @@ export default async function CasePage({ params, searchParams }: Props) {
           steps={suggestion.steps}
         />
       </DetailSection>
-
-      <div className="max-w-3xl">
-        <SuggestionIssue
-          title={suggestion.to}
-          from={suggestion.from}
-          steps={suggestion.steps}
-          evidenceIds={suggestion.evidenceIds}
-          evidence={evidence}
-          source={{
-            companyName: analysis.company.name,
-            jobName: analysis.job.name,
-            url: routes.companyCase(company, role, id),
-          }}
-          catalogVersion={catalog.version}
-        />
-      </div>
     </DetailShell>
   );
 }
