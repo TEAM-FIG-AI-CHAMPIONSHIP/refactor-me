@@ -36,11 +36,9 @@ sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "src"))
 
 from career_compass_pipeline.analysis_converter import convert_to_analysis  # noqa: E402
 from career_compass_pipeline.c_an_input import load_area_companies_by_name  # noqa: E402
-from career_compass_pipeline.posting_counts import load_posting_counts, load_posting_tokens  # noqa: E402
 from career_compass_pipeline.publish import publish_result  # noqa: E402
 
 GROUP_AREA_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
-POSTING_MATCH_DIR = PROJECT_ROOT / "data" / "research" / "area_postings_match" / "json"
 EXPERIENCE_PATH = PROJECT_ROOT / "data" / "experience.json"
 FIXTURES_INDEX_PATH = PROJECT_ROOT / "data" / "fixtures" / "index.json"
 PUBLISHED_ROOT = PROJECT_ROOT / "data" / "published"
@@ -121,16 +119,8 @@ def main() -> int:
             generated_at=generated_at,
             window_from=window_from.isoformat(),
             window_to=window_to.isoformat(),
-            posting_counts=load_posting_counts(POSTING_MATCH_DIR, name),
-            posting_tokens=load_posting_tokens(POSTING_MATCH_DIR, name),
+            # 공고 매칭 수(counts.job)는 넘기지 않는다 — 공고는 분석 출처가 아니다(#281)
         )
-        # 다시 만든 조합에는 공고 근거가 실리지 않는다(블로그 근거로만 다시 만듦 · 공고는 범위 밖).
-        # 칩의 counts.job 은 9월 공고 매칭 수가 그대로 남아 근거와 어긋나므로, 남은 공고 근거 수로 맞춘다(#274 A)
-        analysis = result["analysis"]
-        job_ids = {e["id"] for e in analysis.get("evidence", []) if e.get("source") == "job"}
-        for domain in analysis.get("domains", []):
-            if "job" in (domain.get("counts") or {}):
-                domain["counts"]["job"] = len(job_ids & set(domain.get("evidenceIds", [])))
         outcome = publish_result(
             result,
             company_slug=slug,
