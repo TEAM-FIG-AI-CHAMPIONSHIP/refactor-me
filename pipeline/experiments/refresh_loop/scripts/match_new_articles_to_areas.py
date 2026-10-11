@@ -1,0 +1,217 @@
+"""④ 새 글을 기존 영역에 붙인다 (#274 B).
+
+`match_articles_to_areas.py`(옛 areas_v1 실험)는 `group5_areas.json`을
+읽지도 쓰지도 않아서 그대로 못 쓴다(meteorqz6 리뷰, #274). 그래서 이
+스크립트는 그 파일의 **임베딩·배정 로직만** 가져오고, 입출력은
+`group5_areas.json`에 맞춰 새로 짰다.
+
+같은 기준(9월과 동일, 재계산 안 함, #274 B 코멘트):
+  - 모델: intfloat/multilingual-e5-small (embed_v4.py)
+  - 글 임베딩: "passage: "+제목 0.3 + "passage: "+engineering_focus 0.7,
+    정규화(embed_v4.py:create_article_embedding)
+  - 영역 임베딩: "query: "+영역명+". "+영역설명 (build_areas_per_company.py)
+  - 배정: 가장 비슷한 영역과의 유사도 >= ASSIGN_THRESHOLD(0.86) AND
+    1·2위 유사도 차(margin) >= MARGIN_THRESHOLD(0.0032)
+    (build_areas_per_company.py:match_articles_to_areas)
+
+입력: ③ 결과(data/research/refresh_loop/<run_id>/summaries.json) 중
+`engineering.status == "ok"`인 것만. 비기술 글은 여기 안 들어온다.
+
+출력: `group5_areas.json`을 제자리에서 고친다(새 evidence 추가) +
+`affected.json`(data/research/refresh_loop/<run_id>/)에 영향받은
+회사×직무를 적는다.
+
+새 evidence 필드 7개(기존 evidence와 동일 — ehlung 확인, #274):
+  article_id · title · url · similarity · roles(영역 roles - dropped_roles)
+  · engineering_focus · title_only_roles([])
+
+사용법:
+  python pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py \
+      --run-id final-1010 --company "kt cloud" --areas-file group5_areas.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+from pathlib import Path
+
+import numpy as np
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+EVIDENCE_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_focus_29"
+OUT_DIR = PROJECT_ROOT / "data" / "research" / "refresh_loop"
+PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
+
+MODEL_NAME = "intfloat/multilingual-e5-small"
+ASSIGN_THRESHOLD = 0.86
+MARGIN_THRESHOLD = 0.0032
+TITLE_WEIGHT = 0.3
+FOCUS_WEIGHT = 0.7
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def normalize_text(text: str) -> str:
+    return html.unescape(text or "").strip()
+
+
+def normalize_vector(vector: np.ndarray) -> np.ndarray:
+    norm = np.linalg.norm(vector)
+    return vector if norm == 0 else vector / norm
+
+
+def embed_article(model: SentenceTransformer, title: str, focus: str) -> np.ndarray:
+    """embed_v4.py:create_article_embedding과 같은 식(제목 0.3 + 요약 0.7)."""
+    title = normalize_text(title)
+    focus_embedding = model.encode("passage: " + normalize_text(focus), normalize_embeddings=True)
+    if not title:
+        return focus_embedding
+    title_embedding = model.encode("passage: " + title, normalize_embeddings=True)
+    return normalize_vector(TITLE_WEIGHT * title_embedding + FOCUS_WEIGHT * focus_embedding)
+
+
+def embed_area(model: SentenceTransformer, name: str, description: str) -> np.ndarray:
+    """build_areas_per_company.py:match_articles_to_areas와 같은 식."""
+    return model.encode("query: " + name + ". " + (description or ""), normalize_embeddings=True)
+
+
+def find_company(areas_doc: list[dict], company: str) -> dict:
+    for entry in areas_doc:
+        if entry["company"] == company:
+            return entry
+    raise SystemExit(f"{company}를 찾을 수 없습니다 (areas 파일 확인)")
+
+
+def published_roles(company: str) -> set[str]:
+    """이 회사의 실제 게시본 조합(역할)만. 영역의 `roles`에는 게시본에
+    없는 역할(예: 글이 적어 조합으로 안 만들어진 직무)이 섞여 있을 수
+    있어서, `affected.json`은 실제 조합이 있는 역할로만 좁힌다 — 아니면
+    C의 ⑤가 존재하지 않는 조합을 받게 된다(직접 재현해서 발견)."""
+    index = load_json(PUBLISHED_DIR / "index.json")
+    for entry in index["companies"]:
+        if entry["name"] == company:
+            return {job["slug"] for job in entry["jobs"]}
+    return set()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--company", required=True)
+    parser.add_argument("--areas-file", required=True, help="group5_areas.json 처럼 파일명만")
+    args = parser.parse_args()
+
+    summaries_path = OUT_DIR / args.run_id / "summaries.json"
+    summaries = load_json(summaries_path)
+    new_articles = [
+        s for s in summaries if s["company"] == args.company and s["engineering"]["status"] == "ok"
+    ]
+    if not new_articles:
+        raise SystemExit(f"기술 글이 없습니다 (run_id={args.run_id}, company={args.company})")
+
+    areas_path = EVIDENCE_DIR / args.areas_file
+    areas_doc = load_json(areas_path)
+    company_entry = find_company(areas_doc, args.company)
+    areas = company_entry["areas"]
+    if len(areas) < 2:
+        raise SystemExit("영역이 2개 미만이라 margin을 계산할 수 없습니다.")
+
+    print(f"새 글 {len(new_articles)}건 · 영역 {len(areas)}개 ({args.company})")
+
+    model = SentenceTransformer(MODEL_NAME)
+    area_embeddings = np.stack(
+        [embed_area(model, a["area_name"], a.get("area_description", "")) for a in areas]
+    )
+
+    existing_ids = {
+        ev["article_id"] for a in areas for ev in a.get("evidence", [])
+    }
+
+    valid_roles = published_roles(args.company)
+    assigned_count = 0
+    unassigned = []
+    skipped_unpublished_roles: set[str] = set()
+    affected: dict[tuple[str, str], set[str]] = {}
+
+    for article in new_articles:
+        if article["article_id"] in existing_ids:
+            print(f"  이미 근거로 있음, 건너뜀: {article['article_id']}")
+            continue
+
+        article_embedding = embed_article(model, article["title"], article["engineering_focus"])
+        sims = cosine_similarity(article_embedding.reshape(1, -1), area_embeddings)[0]
+        ranked = sorted(range(len(areas)), key=lambda i: sims[i], reverse=True)
+        best_i, second_i = ranked[0], ranked[1]
+        best_sim, second_sim = float(sims[best_i]), float(sims[second_i])
+        margin = best_sim - second_sim
+        assigned = best_sim >= ASSIGN_THRESHOLD and margin >= MARGIN_THRESHOLD
+
+        if not assigned:
+            unassigned.append(article["article_id"])
+            print(f"  미배정 (유사도 {best_sim:.4f}, margin {margin:.4f}): {article['title']}")
+            continue
+
+        area = areas[best_i]
+        area_roles = set(area.get("roles") or [])
+        dropped = set(area.get("dropped_roles") or [])
+        roles = sorted(area_roles - dropped)
+
+        evidence_item = {
+            "article_id": article["article_id"],
+            "title": article["title"],
+            "url": article["url"],
+            "similarity": round(best_sim, 4),
+            "roles": roles,
+            "engineering_focus": article["engineering_focus"],
+            "title_only_roles": [],
+        }
+        area.setdefault("evidence", []).append(evidence_item)
+        assigned_count += 1
+        print(f"  ✓ {area['area_name']} (유사도 {best_sim:.4f}, margin {margin:.4f}): {article['title']}")
+
+        for role in roles:
+            if role not in valid_roles:
+                skipped_unpublished_roles.add(role)
+                continue
+            affected.setdefault((args.company, role), set()).add("new_evidence")
+
+    company_entry["article_count"] = company_entry.get("article_count", 0) + assigned_count
+
+    save_json(areas_path, areas_doc)
+
+    affected_path = OUT_DIR / args.run_id / "affected.json"
+    existing_affected = load_json(affected_path) if affected_path.exists() else []
+    merged: dict[tuple[str, str], set[str]] = {
+        (e["company"], e["role"]): set(e["reasons"]) for e in existing_affected
+    }
+    for key, reasons in affected.items():
+        merged.setdefault(key, set()).update(reasons)
+    save_json(
+        affected_path,
+        [{"company": c, "role": r, "reasons": sorted(reasons)} for (c, r), reasons in sorted(merged.items())],
+    )
+
+    print()
+    print(f"배정됨 {assigned_count} · 미배정 {len(unassigned)} (어느 영역에도 안 붙음, 개수만 기록)")
+    if skipped_unpublished_roles:
+        print(
+            f"게시본에 없는 역할이라 영향받은 조합에서 뺌: {sorted(skipped_unpublished_roles)} "
+            f"(evidence에는 그대로 남아있음 — roles 필드는 영역 기준)"
+        )
+    print(f"영역 파일 갱신: {areas_path}")
+    print(f"영향받은 조합: {affected_path}")
+
+
+if __name__ == "__main__":
+    main()
