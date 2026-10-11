@@ -3,15 +3,17 @@
 import type { ExperienceItem } from "@/types/data";
 import { Button } from "@/components/ui/Button";
 import { cardStyle } from "@/components/ui/Card";
-
-export type FollowUpAnswer = "yes" | "no";
+import type { FollowUpAnswer } from "@/lib/follow-up";
 
 /**
- * 경험이 모자랄 때 "다음" 뒤에 한 번 더 묻는 칸(#256).
+ * 경험이 모자랄 때 한 번 더 묻는 칸(#256).
  *
- * 무엇을 물을지는 `pickFollowUpQuestions()` 가 정합니다. 여기는 그리기만
- * 합니다. 문구는 카탈로그의 `label` · `description` 을 그대로 씁니다 —
- * 질문용 문장을 따로 두면 같은 항목이 두 이름을 갖게 됩니다.
+ * 경험 입력의 "다음" 뒤와 `/me` 맨 위, 두 곳에서 씁니다. 무엇을 물을지는
+ * `pickFollowUpQuestions()`, 답을 어떻게 반영할지는 `applyAnswer()` 가
+ * 정합니다. 여기는 그리기만 합니다.
+ *
+ * 문구는 카탈로그의 `label` · `description` 을 그대로 씁니다 — 질문용
+ * 문장을 따로 두면 같은 항목이 두 이름을 갖게 됩니다.
  *
  * "아니요" 는 저장하지 않습니다. 고르지 않은 것과 같은 뜻이라 저장 형식을
  * 바꿀 이유가 없고, 화면에 답한 표시만 남깁니다.

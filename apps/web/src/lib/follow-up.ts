@@ -118,3 +118,33 @@ export function pickFollowUpQuestions({
   }
   return picked;
 }
+
+export type FollowUpAnswer = "yes" | "no";
+
+/**
+ * 질문 하나에 답했을 때 답 목록과 고른 항목이 어떻게 바뀌는지.
+ *
+ * "해 봤어요" 는 항목을 넣습니다. "아니요" 는 저장하지 않지만, 앞서
+ * "해 봤어요" 로 넣은 것을 되돌리는 것이면 뺍니다. 이미 눌린 답을 다시 누르면
+ * 답을 지웁니다 — 버튼이 `aria-pressed` 라 켜고 끄는 것으로 읽히기
+ * 때문입니다. 경험 입력 화면과 `/me` 가 같은 규칙을 씁니다.
+ *
+ * 항목이 그대로면 같은 배열을 돌려줍니다. 부르는 쪽이 저장할지 말지를
+ * 참조 비교로 정합니다.
+ */
+export function applyAnswer(
+  state: { answers: Record<string, FollowUpAnswer>; itemIds: string[] },
+  id: string,
+  value: FollowUpAnswer,
+): { answers: Record<string, FollowUpAnswer>; itemIds: string[] } {
+  const next = state.answers[id] === value ? undefined : value;
+  const answers = { ...state.answers };
+  if (next) answers[id] = next;
+  else delete answers[id];
+
+  const has = state.itemIds.includes(id);
+  let itemIds = state.itemIds;
+  if (next === "yes" && !has) itemIds = [...itemIds, id];
+  if (next !== "yes" && has) itemIds = itemIds.filter((x) => x !== id);
+  return { answers, itemIds };
+}

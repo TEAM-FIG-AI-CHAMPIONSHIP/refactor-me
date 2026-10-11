@@ -15,11 +15,13 @@ import { routes } from "@/lib/routes";
 import { StepNav } from "@/components/ui/StepNav";
 import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import { ArrowLeftIcon } from "@/components/ui/icons";
+import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import {
-  FollowUpQuestions,
+  applyAnswer,
+  pickFollowUpQuestions,
   type FollowUpAnswer,
-} from "@/components/experience/FollowUpQuestions";
-import { pickFollowUpQuestions } from "@/lib/follow-up";
+} from "@/lib/follow-up";
+import { markFollowUpShown } from "@/lib/follow-up-shown";
 
 type Draft = { itemIds: string[] };
 
@@ -161,6 +163,9 @@ export function ExperienceForm({
         alreadyAskedIds: askable.map((c) => c.experienceId),
       });
       if (ids.length > 0) {
+        /* 결과 화면(`/me`)이 같은 질문을 또 내밀지 않게 적어 둡니다.
+           역매칭은 `/me` 를 거치지 않아 적을 곳이 없습니다. */
+        if (doneHref) markFollowUpShown(doneHref);
         setFollowUp({ ids, answers: {} });
         setAsking(true);
         window.scrollTo({ top: 0 });
@@ -170,25 +175,11 @@ export function ExperienceForm({
     leave();
   };
 
-  /* "해 봤어요" 는 고른 것에 넣고 바로 저장합니다. "아니요" 는 저장하지
-     않지만, 앞서 "해 봤어요" 로 넣은 것을 되돌리는 것이면 뺍니다. 이미 눌린
-     답을 다시 누르면 답을 지웁니다 — 버튼이 `aria-pressed` 라 켜고 끄는
-     것으로 읽히기 때문입니다. */
   const answer = (id: string, value: FollowUpAnswer) => {
     if (!followUp) return;
-    const next = followUp.answers[id] === value ? undefined : value;
-    const answers = { ...followUp.answers };
-    if (next) answers[id] = next;
-    else delete answers[id];
-    setFollowUp({ ...followUp, answers });
-
-    const has = itemIds.includes(id);
-    if (next === "yes" && !has) {
-      persist({ ...current, itemIds: [...itemIds, id] });
-    }
-    if (next !== "yes" && has) {
-      persist({ ...current, itemIds: itemIds.filter((x) => x !== id) });
-    }
+    const next = applyAnswer({ answers: followUp.answers, itemIds }, id, value);
+    setFollowUp({ ...followUp, answers: next.answers });
+    if (next.itemIds !== itemIds) persist({ ...current, itemIds: next.itemIds });
   };
 
   const leave = () => {

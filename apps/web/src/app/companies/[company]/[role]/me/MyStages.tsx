@@ -1,13 +1,22 @@
 "use client";
 
-import type { Analysis, Evidence } from "@/types/data";
+import { useEffect, useState } from "react";
+import type { Analysis, Evidence, ExperienceItem } from "@/types/data";
 import {
   groupByMissing,
   stageForSuggestion,
   ungrouped,
   type ByCapability,
 } from "@/lib/personalize";
-import { useExperience } from "@/lib/experience-store";
+import { saveExperience, useExperience } from "@/lib/experience-store";
+import {
+  applyAnswer,
+  cardUnits,
+  pickFollowUpQuestions,
+  type FollowUpAnswer,
+} from "@/lib/follow-up";
+import { markFollowUpShown, wasFollowUpShown } from "@/lib/follow-up-shown";
+import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
 import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
 import { ButtonLink, Button } from "@/components/ui/Button";
@@ -357,6 +366,8 @@ export function MyStages({
   experienceHref,
   candidateItemIds,
   resultHref,
+  roleItems,
+  selfHref,
 }: {
   analysis: Analysis;
   catalogVersion: number;
@@ -369,9 +380,46 @@ export function MyStages({
   candidateItemIds: string[];
   /** 이슈 본문에 적을 출처. */
   resultHref: string;
+  /** 이 직무에서 고를 수 있는 항목, 카탈로그 순서. 후속 질문 문구와 범위입니다. */
+  roleItems: ExperienceItem[];
+  /** 이 화면의 주소. 후속 질문을 이 탭에서 이미 보여 줬는지 적는 열쇠입니다. */
+  selfHref: string;
 }) {
   const input = useExperience(catalogVersion);
   const picks = useRoadmapPicks(dataVersion);
+
+  /* ── 후속 질문(#256) ──────────────────────────────────────────────────
+     경험 입력의 "다음" 만 거쳐 오지 않습니다. 회사 결과 화면의 "내 경험
+     기준으로 다시 보기" 는 이 화면으로 바로 오고, 경험은 회사끼리 같이 써서
+     다른 회사에서 넣은 것 하나만으로도 그 버튼이 보입니다. 그래서 결과가
+     쏠려 있으면 여기서도 묻습니다.
+
+     질문은 경험을 처음 읽었을 때 한 번만 정합니다. 답할 때마다 다시 고르면
+     보고 있던 질문이 바뀝니다. 입력 화면에서 이미 보여 줬으면 묻지 않습니다
+     (`follow-up-shown.ts`). 렌더 중에 정하는 것은 경험이 하이드레이션 뒤에야
+     읽히기 때문이고, 보여 줬다고 적는 쓰기는 effect 로 미룹니다 — 렌더가 두 번
+     돌 때 첫 번째가 적어 버리면 두 번째가 질문을 지웁니다. */
+  const [followUp, setFollowUp] = useState<{
+    ids: string[];
+    answers: Record<string, FollowUpAnswer>;
+  } | null>(null);
+  if (followUp === null && input && input.itemIds.length > 0) {
+    setFollowUp({
+      ids: wasFollowUpShown(selfHref)
+        ? []
+        : pickFollowUpQuestions({
+            units: cardUnits(analysis),
+            chosen: input.itemIds,
+            askableItemIds: roleItems.map((item) => item.id),
+            alreadyAskedIds: [],
+          }),
+      answers: {},
+    });
+  }
+  const asking = (followUp?.ids.length ?? 0) > 0;
+  useEffect(() => {
+    if (asking) markFollowUpShown(selfHref);
+  }, [asking, selfHref]);
 
   const items: Item[] = [
     ...analysis.suggestions.new.map((s) => ({
@@ -483,8 +531,32 @@ export function MyStages({
     );
   };
 
+  const answer = (id: string, value: FollowUpAnswer) => {
+    if (!followUp) return;
+    const next = applyAnswer(
+      { answers: followUp.answers, itemIds: input.itemIds },
+      id,
+      value,
+    );
+    setFollowUp({ ...followUp, answers: next.answers });
+    if (next.itemIds !== input.itemIds) {
+      saveExperience({ ...input, itemIds: next.itemIds });
+    }
+  };
+  const roleItemById = new Map(roleItems.map((item) => [item.id, item]));
+
   return (
     <div className="flex flex-col gap-11">
+      {/* 칸들보다 위에 둡니다. 답하면 바로 아래 칸이 바뀌는 것이 보여야
+          "답하면 결과에 바로 반영돼요" 가 말이 됩니다. */}
+      {followUp && asking && (
+        <FollowUpQuestions
+          items={followUp.ids.flatMap((id) => roleItemById.get(id) ?? [])}
+          answers={followUp.answers}
+          onAnswer={answer}
+        />
+      )}
+
       {/* 담아 둔 주소를 열었는데 그새 제안이 새로 만들어졌을 때. 말없이 비워
           두면 담은 것이 사라진 것으로 보입니다. 담기 시작하면 주소에 지금 판이
           실리므로 이 줄은 저절로 없어집니다. */}

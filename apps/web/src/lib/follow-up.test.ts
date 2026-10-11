@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { cardUnits, pickFollowUpQuestions } from "./follow-up";
+import { describe, expect, it, vi } from "vitest";
+import { applyAnswer, cardUnits, pickFollowUpQuestions } from "./follow-up";
+import { markFollowUpShown, wasFollowUpShown } from "./follow-up-shown";
 import type { Analysis } from "@/types/data";
 
 /** 회사 흐름처럼 카드 한 장이 한 단위. */
@@ -113,5 +114,55 @@ describe("회사 흐름 단위 만들기", () => {
     } as unknown as Analysis;
 
     expect(cardUnits(analysis)).toEqual([[["a"]], [["b", "c"]]]);
+  });
+});
+
+describe("답 반영하기", () => {
+  it("해 봤어요 는 항목을 넣고 답을 남긴다", () => {
+    expect(applyAnswer({ answers: {}, itemIds: ["x"] }, "a", "yes")).toEqual({
+      answers: { a: "yes" },
+      itemIds: ["x", "a"],
+    });
+  });
+
+  it("같은 답을 다시 누르면 답을 지우고, 해 봤어요 였으면 항목도 뺀다", () => {
+    expect(applyAnswer({ answers: { a: "yes" }, itemIds: ["x", "a"] }, "a", "yes")).toEqual({
+      answers: {},
+      itemIds: ["x"],
+    });
+  });
+
+  it("해 봤어요 에서 아니요 로 바꾸면 항목을 뺀다", () => {
+    expect(applyAnswer({ answers: { a: "yes" }, itemIds: ["a"] }, "a", "no")).toEqual({
+      answers: { a: "no" },
+      itemIds: [],
+    });
+  });
+
+  it("아니요 는 저장된 항목을 건드리지 않는다", () => {
+    const state = { answers: {}, itemIds: ["x"] };
+    expect(applyAnswer(state, "a", "no").itemIds).toBe(state.itemIds);
+  });
+});
+
+describe("질문을 이미 보여 줬는지", () => {
+  const memory = new Map<string, string>();
+  const storage = {
+    getItem: (k: string) => memory.get(k) ?? null,
+    setItem: (k: string, v: string) => void memory.set(k, v),
+  };
+
+  it("보여 준 결과 주소만 기억한다", () => {
+    vi.stubGlobal("sessionStorage", storage);
+    expect(wasFollowUpShown("/companies/a/b/me")).toBe(false);
+    markFollowUpShown("/companies/a/b/me");
+    expect(wasFollowUpShown("/companies/a/b/me")).toBe(true);
+    expect(wasFollowUpShown("/companies/c/d/me")).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
+  it("저장소를 못 쓰면 보여 준 적 없는 것으로 본다", () => {
+    expect(wasFollowUpShown("/companies/a/b/me")).toBe(false);
+    expect(() => markFollowUpShown("/companies/a/b/me")).not.toThrow();
   });
 });
