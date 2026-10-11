@@ -2,11 +2,11 @@
   "loop_id": "kt-cloud-1011",
   "company": "kt cloud",
   "collect_run": "final-1010",
-  "started_at": "2026-10-11T02:52:28+00:00",
-  "finished_at": "2026-10-11T02:55:43+00:00",
+  "started_at": "2026-10-11T03:23:35+00:00",
+  "finished_at": "2026-10-11T03:23:46+00:00",
   "status": "completed",
   "token_budget": 300000,
-  "tokens_used": 170668,
+  "tokens_used": 0,
   "ship": true,
   "steps": [
     {
@@ -33,36 +33,10 @@
       "step": "③",
       "name": "새 글 요약 · 기술 글 판정",
       "owner": "B",
-      "command": [
-        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
-        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
-        "--collect-run",
-        "final-1010",
-        "--company",
-        "kt cloud",
-        "--loop-dir",
-        "data/research/refresh_loop/kt-cloud-1011"
-      ],
-      "started_at": "2026-10-11T02:52:28+00:00",
-      "seconds": 20.1,
-      "ended_at": "2026-10-11T02:52:48+00:00",
-      "returncode": 0,
+      "status": "skipped",
       "report": {
-        "counts": {
-          "input": 13,
-          "processed": 13,
-          "engineering": 10,
-          "not_engineering": 3
-        },
-        "tokens": {
-          "input": 42981,
-          "output": 1358,
-          "cache_read": 0
-        },
-        "human_touches": 0,
-        "note": ""
-      },
-      "status": "ok"
+        "note": "--from 이전"
+      }
     },
     {
       "key": "attach",
@@ -79,14 +53,15 @@
         "--areas-file",
         "group5_areas.json"
       ],
-      "started_at": "2026-10-11T02:52:48+00:00",
-      "seconds": 10.5,
-      "ended_at": "2026-10-11T02:52:58+00:00",
+      "started_at": "2026-10-11T03:23:35+00:00",
+      "seconds": 10.2,
+      "ended_at": "2026-10-11T03:23:45+00:00",
       "returncode": 0,
       "report": {
         "counts": {
           "input": 10,
           "assigned": 8,
+          "no_role": 3,
           "unassigned": 2
         },
         "tokens": {
@@ -95,7 +70,7 @@
           "cache_read": 0
         },
         "human_touches": 0,
-        "note": "게시본에 없는 역할이라 영향받은 조합에서 뺌: ['frontend']"
+        "note": ""
       },
       "status": "ok"
     },
@@ -114,9 +89,9 @@
         "--areas-file",
         "group5_areas.json"
       ],
-      "started_at": "2026-10-11T02:52:58+00:00",
+      "started_at": "2026-10-11T03:23:45+00:00",
       "seconds": 0.0,
-      "ended_at": "2026-10-11T02:52:58+00:00",
+      "ended_at": "2026-10-11T03:23:45+00:00",
       "returncode": 0,
       "report": {
         "counts": {
@@ -139,33 +114,25 @@
       "owner": "C",
       "command": [
         "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
-        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
-        "--loop-dir",
-        "data/research/refresh_loop/kt-cloud-1011",
-        "--collect-run",
-        "final-1010"
+        "-c",
+        "import os,json;json.dump({'counts':{'reused':2},'tokens':{'input':0,'output':0,'cache_read':0,'cache_write':0},'human_touches':0,'note':'첫 실행 결과 재사용(step_report.run1 · 126,329 토큰) — ④ 규칙 수정으로 빠지는 kt-cloud-03 근거 3건을 인용한 제안이 0건이라 다시 부르지 않음'},open(os.environ['REFRESH_STEP_REPORT'],'w'),ensure_ascii=False)"
       ],
-      "started_at": "2026-10-11T02:52:58+00:00",
-      "seconds": 164.9,
-      "ended_at": "2026-10-11T02:55:43+00:00",
+      "started_at": "2026-10-11T03:23:45+00:00",
+      "seconds": 0.0,
+      "ended_at": "2026-10-11T03:23:46+00:00",
       "returncode": 0,
       "report": {
         "counts": {
-          "affected": 2,
-          "combos": 2,
-          "generated": 2,
-          "new": 9,
-          "deepen": 11,
-          "new_article_evidence": 5
+          "reused": 2
         },
         "tokens": {
-          "input": 93581,
-          "output": 24636,
-          "cache_read": 4056,
-          "cache_write": 4056
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0
         },
         "human_touches": 0,
-        "note": "claude-sonnet-5-5 · 2/2조합 생성"
+        "note": "첫 실행 결과 재사용(step_report.run1 · 126,329 토큰) — ④ 규칙 수정으로 빠지는 kt-cloud-03 근거 3건을 인용한 제안이 0건이라 다시 부르지 않음"
       },
       "status": "ok"
     },
@@ -182,15 +149,15 @@
         "--collect-run",
         "final-1010"
       ],
-      "started_at": "2026-10-11T02:55:43+00:00",
+      "started_at": "2026-10-11T03:23:46+00:00",
       "seconds": 0.1,
-      "ended_at": "2026-10-11T02:55:43+00:00",
+      "ended_at": "2026-10-11T03:23:46+00:00",
       "returncode": 0,
       "report": {
         "counts": {
           "affected": 2,
           "published": 2,
-          "new_article_evidence": 11,
+          "new_article_evidence": 5,
           "removed_evidence": 2
         },
         "human_touches": 0,
@@ -211,22 +178,22 @@
         "--only",
         "kt cloud"
       ],
-      "started_at": "2026-10-11T02:55:43+00:00",
+      "started_at": "2026-10-11T03:23:46+00:00",
       "seconds": 0.0,
-      "ended_at": "2026-10-11T02:55:43+00:00",
+      "ended_at": "2026-10-11T03:23:46+00:00",
       "returncode": 0,
       "report": {
         "counts": {
           "run_id": "final-1010",
           "companies": 1,
           "records": 189,
-          "baseline": 1050,
-          "settled": 5,
+          "baseline": 0,
+          "settled": 0,
           "retry": 0,
           "skipped": 0,
-          "already_seen": 8,
+          "already_seen": 13,
           "other_company": 176,
-          "seen_before": 0,
+          "seen_before": 1055,
           "seen_after": 1055,
           "retry_after": 0,
           "last_runs": {

@@ -1,18 +1,1 @@
-{
-  "counts": {
-    "affected": 2,
-    "combos": 2,
-    "generated": 2,
-    "new": 9,
-    "deepen": 11,
-    "new_article_evidence": 5
-  },
-  "tokens": {
-    "input": 93581,
-    "output": 24636,
-    "cache_read": 4056,
-    "cache_write": 4056
-  },
-  "human_touches": 0,
-  "note": "claude-sonnet-5-5 · 2/2조합 생성"
-}
+{"counts": {"reused": 2}, "tokens": {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}, "human_touches": 0, "note": "첫 실행 결과 재사용(step_report.run1 · 126,329 토큰) — ④ 규칙 수정으로 빠지는 kt-cloud-03 근거 3건을 인용한 제안이 0건이라 다시 부르지 않음"}

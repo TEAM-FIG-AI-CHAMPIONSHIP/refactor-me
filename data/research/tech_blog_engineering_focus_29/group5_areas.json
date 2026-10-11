@@ -2297,11 +2297,7 @@
             "title": "[분석] 보이지 않는 생명줄, 데이터센터 접지(Grounding) 설비",
             "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-data-center-grounding-maintenance",
             "similarity": 0.8788,
-            "roles": [
-              "backend",
-              "data-ai",
-              "frontend"
-            ],
+            "roles": [],
             "engineering_focus": "데이터센터의 누전·서지 위험으로부터 장비와 인명을 보호하기 위해 메쉬 접지와 캐드웰딩 공법으로 접지망을 설계·시공하고, 주기적 저항 측정과 보강으로 노후화에 대응하는 방식.",
             "title_only_roles": []
           },
@@ -2310,11 +2306,7 @@
             "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
             "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out",
             "similarity": 0.8941,
-            "roles": [
-              "backend",
-              "data-ai",
-              "frontend"
-            ],
+            "roles": [],
             "engineering_focus": "대규모 AI 학습을 효율적으로 지원하기 위해 NVLink 기반 서버 내부 GPU 연결, InfiniBand·고속 Ethernet 기반 서버 간 외부 네트워크, 전력·냉각·스토리지를 유기적으로 설계하여 GPU 클러스터의 연결 구조와 운영 완성도를 결정하는 방식.",
             "title_only_roles": []
           },
@@ -2323,11 +2315,7 @@
             "title": "[인사이트] 발전소에서 서버 랙까지, AI 시대 데이터센터 전력의 대장정",
             "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-ai-datacenter-power-grid",
             "similarity": 0.9278,
-            "roles": [
-              "backend",
-              "data-ai",
-              "frontend"
-            ],
+            "roles": [],
             "engineering_focus": "AI 데이터센터의 대규모 전력 수요를 충당하기 위해 발전·송배전 계통의 병목을 파악하고, 입지 분산·현장 발전·ESS·800VDC 아키텍처·액체냉각으로 전력 효율을 최적화하는 방식.",
             "title_only_roles": []
           }

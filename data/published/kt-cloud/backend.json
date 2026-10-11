@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-10-11T02:55:43Z",
+  "generatedAt": "2026-10-11T03:23:46Z",
   "window": {
     "from": "2025-10-11",
     "to": "2026-10-11"
@@ -73,19 +73,6 @@
         "ev-5cf5c7f0cde0eaa6",
         "ev-8eef0e22f92b4af6",
         "ev-b10c52163dbd4517"
-      ]
-    },
-    {
-      "id": "dom-kt-cloud-03",
-      "label": "데이터센터 전력·냉각 인프라",
-      "counts": {
-        "blog": 3,
-        "job": 0
-      },
-      "evidenceIds": [
-        "ev-6992621e055f69b9",
-        "ev-f64aed630bd1f67c",
-        "ev-5c34ef5fe2b10eb4"
       ]
     },
     {
@@ -631,27 +618,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-platform-engineering-developer-portal"
-    },
-    {
-      "id": "ev-6992621e055f69b9",
-      "title": "[분석] 보이지 않는 생명줄, 데이터센터 접지(Grounding) 설비",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-data-center-grounding-maintenance"
-    },
-    {
-      "id": "ev-f64aed630bd1f67c",
-      "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out"
-    },
-    {
-      "id": "ev-5c34ef5fe2b10eb4",
-      "title": "[인사이트] 발전소에서 서버 랙까지, AI 시대 데이터센터 전력의 대장정",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-ai-datacenter-power-grid"
     },
     {
       "id": "ev-b8ba4e766f711aef",
