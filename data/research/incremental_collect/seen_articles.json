@@ -4,6 +4,10 @@
       "run_id": "final-1010",
       "as_of": "2026-10-10T14:17:40+00:00"
     },
+    "NHN Cloud": {
+      "run_id": "final-1010",
+      "as_of": "2026-10-10T14:17:40+00:00"
+    },
     "kt cloud": {
       "run_id": "final-1010",
       "as_of": "2026-10-10T14:17:40+00:00"
@@ -745,6 +749,11 @@
     },
     "35f305b7696b03a5": {
       "company": "우아한형제들 / 배달의민족",
+      "run_id": "final-1010",
+      "extraction": "ok"
+    },
+    "360cbe3f846f7fef": {
+      "company": "NHN Cloud",
       "run_id": "final-1010",
       "extraction": "ok"
     },
@@ -2888,6 +2897,11 @@
     "de0450701b3dd2e1": {
       "run_id": "baseline"
     },
+    "de298bc4e6d63c43": {
+      "company": "NHN Cloud",
+      "run_id": "final-1010",
+      "extraction": "ok"
+    },
     "de3f394feeafa984": {
       "run_id": "baseline"
     },
@@ -3082,6 +3096,11 @@
     },
     "f023345120d427e0": {
       "run_id": "baseline"
+    },
+    "f04ef5f76722e2ca": {
+      "company": "NHN Cloud",
+      "run_id": "final-1010",
+      "extraction": "ok"
     },
     "f07f5203bdc48040": {
       "run_id": "baseline"

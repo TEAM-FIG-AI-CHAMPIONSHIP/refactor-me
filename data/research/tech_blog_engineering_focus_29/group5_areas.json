@@ -688,7 +688,7 @@
   },
   {
     "company": "NHN Cloud",
-    "article_count": 7,
+    "article_count": 8,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.135,
@@ -980,6 +980,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "f04ef5f76722e2ca",
+            "title": "나는 하네스 깎는 노인이 되었다 시리즈 1: 은총알은 없다",
+            "url": "https://meetup.nhncloud.com/posts/423",
+            "similarity": 0.8635,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "LLM의 성능을 높이기 위해 프롬프트 엔지니어링에 필요한 컨텍스트를 체계적으로 구조화하고, 실수 사례를 기록해 오류가 재발하지 않도록 하며, AI 제안과 인간의 최종 검증을 분리한 운영 방식.",
+            "title_only_roles": []
           }
         ],
         "roles": [
