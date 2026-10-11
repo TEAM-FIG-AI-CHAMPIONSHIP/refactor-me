@@ -6,9 +6,9 @@
     - 남김: 인용한 글이 영역에 남은 제안은 그대로(id 도 같다). 일부만 남으면 인용만 줄인다
     - 뺌: 인용한 글이 모두 빠진 제안(⑦ 12개월). 9월 변환기가 근거 0개 제안을 지우는 것과 같다
     - 더함: 새 글 몫 최대 2개 + 뺀 자리만큼. 새로 쓸 자리가 있는 영역만 싣는다
-    - 바꿈: 페이지가 상한(6)에 차 있으면 새 글 제안은 같은 영역 · 같은 종류의 기존 카드보다
-      나을 때만 그 카드와 바꾼다(replaces · replaceReason). 상한은 화면이 2열이라 읽기 위해 둔
-      수라, 자리만을 이유로 맞는 카드를 빼지 않는다. 낫지 않으면 내지 않고 새 글은 근거로만 붙는다
+    - 바꾸지 않는다: 페이지가 9월 상한(6)에 차 있어도 기존 카드를 빼고 새 카드를 넣지 않는다 —
+      맞는 카드를 자리 때문에 빼면 데이터가 갱신마다 흔들린다. 대신 상한을 넘어 더하고(종류별
+      REFRESH_MAX_SUGGESTIONS 까지), 화면이 기본 4장만 보여 주고 나머지를 접는다(웹 이슈)
     - 인용 보태기(citeMore): 새 글이 같은 영역의 남긴 카드를 뒷받침하면 카드 글은 그대로 두고 근거에
       새 글을 더한다(카드 하나에 하나). quote 는 9월과 같은 대조를 거치고, 못 넘으면 그 항목만 버린다.
       꽉 찬 페이지에서 새 글이 칩 숫자에만 들어가고 카드에서는 안 보이던 것(c-incr-1011)을 메운다
@@ -82,8 +82,6 @@ from export_prompts import (  # noqa: E402
 )
 from import_manual_focus_responses import NO_CONTENT_MARKERS  # noqa: E402
 from import_responses import (  # noqa: E402
-    MAX_DEEPEN_SUGGESTIONS,
-    MAX_NEW_SUGGESTIONS,
     MIN_DEEPEN_SUGGESTIONS,
     MIN_NEW_SUGGESTIONS,
     GeneratorOutput,
@@ -100,6 +98,10 @@ MAX_OUTPUT_TOKENS = 16_000
 DEFAULT_BUDGET_TOKENS = 200_000
 # 갱신(incremental)에서 새 글 몫으로 더하는 제안 수 — 새 글 1 ~ 2건이 페이지를 통째로 바꾸지 않게
 MAX_ADDED_FOR_NEW = 2
+# 갱신에서 한 종류(신규 · 심화)의 카드 수 안전 상한. 9월 상한 6 은 화면이 2열이라 읽기 위해 둔 수인데,
+# 화면이 기본 4장만 보이고 나머지를 접으면 데이터는 그보다 많아도 된다. 갱신마다 최대 2장씩 늘고
+# 근거가 12개월을 넘으면 빠지니 크게 쌓이지 않는다 — 이 수는 그것이 깨졌을 때 멈추는 자리다
+REFRESH_MAX_SUGGESTIONS = 10
 RUNS_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
 WORK_DIR = PROJECT_ROOT / "data" / "work" / "refresh_loop"
 PUBLISHED_INDEX = PROJECT_ROOT / "data" / "published" / "index.json"
@@ -287,8 +289,8 @@ def plan_refresh(before: dict, payload: dict) -> dict:
     add_slots = min(MAX_ADDED_FOR_NEW, new_count)
     replace = {kind: len(removed[kind]) for kind in ("new", "deepen")}
     caps = {
-        "new": MAX_NEW_SUGGESTIONS - len(kept["new"]),
-        "deepen": MAX_DEEPEN_SUGGESTIONS - len(kept["deepen"]),
+        "new": REFRESH_MAX_SUGGESTIONS - len(kept["new"]),
+        "deepen": REFRESH_MAX_SUGGESTIONS - len(kept["deepen"]),
     }
     touched = set(new_by_area) | {s["domainId"].removeprefix("dom-") for k in removed for s in removed[k]}
     return {
@@ -322,9 +324,7 @@ def _suggestion_line(kind: str, s: dict, titles: dict[str, str] | None = None) -
 def refresh_text(plan: dict) -> str:
     """갱신 지시 — DATA 앞에 둔다. SYSTEM 의 개수(신규 2~6 · 심화 3~6)는 페이지 전체 기준이라 여기서 바꾼다.
 
-    페이지가 상한(6)에 차 있으면 새 글 제안은 **같은 영역 · 같은 종류의 기존 카드보다 나을 때만**
-    그 카드와 바꾼다(replaces). 상한은 화면이 2열이라 읽기 위해 둔 것이고(analysis_validation),
-    자리만을 이유로 맞는 카드를 빼지 않으려는 것이다. 낫지 않으면 내지 않고, 새 글은 근거 목록에만 붙는다.
+    기존 카드는 바꾸지 않는다. 페이지가 6장에 차 있어도 새 주제면 더한다 — 화면은 기본 4장만 보인다.
     """
     touched = set(plan["touched"])
     new_articles = [f"- {aid}: {ids}" for aid, ids in sorted(plan["new_by_area"].items())]
@@ -341,18 +341,15 @@ def refresh_text(plan: dict) -> str:
         "EXISTING 을 다시 쓰지 말고 **더할 제안만** 위 형식으로 내세요. "
         "개수는 SYSTEM 의 '2~6개 · 3~6개' 가 아니라 아래를 따르세요.",
         "",
-        f"페이지에 남은 자리: 신규 {room['new']}개 · 심화 {room['deepen']}개 (한 페이지 상한은 각 6개 — 화면이 2열이라 읽기 위해 둔 수입니다).",
+        "EXISTING 은 바꾸거나 빼지 않습니다. 페이지에 카드가 6장 넘게 있어도 됩니다 — 화면은 주제가 겹치지 않게 "
+        f"기본 4장만 보이고 나머지는 접습니다. 종류마다 신규 {room['new']}개 · 심화 {room['deepen']}개까지 더할 수 있습니다.",
         "",
     ]
     if plan["add_slots"]:
         lines += [
             f"1. 새 글을 근거로 한 제안: 최대 {plan['add_slots']}개 (신규 · 심화 어느 쪽이든). "
-            "evidence 에 NEW_ARTICLES 의 글을 하나 이상 넣으세요. 새 글이 EXISTING 과 같은 이야기라면 내지 마세요.",
-            "   그 종류에 남은 자리가 없으면, **같은 domainId · 같은 종류의 EXISTING 카드보다 분명히 나을 때만** "
-            '그 제안에 "replaces": "<EXISTING id>", "replaceReason": "<왜 더 나은지 한 문장>" 을 붙여 한 장을 바꾸세요. '
-            "낫다는 것은 같은 결과물을 더 구체적으로 다루거나, 기존 카드가 영역 라벨에서 벗어나거나 규칙을 덜 지키는 경우입니다. "
-            "자리가 없다는 것만으로는 바꾸지 마세요 — 낫지 않으면 내지 마세요. 새 글은 근거 목록에 그대로 붙습니다.",
-            "   남은 자리가 있으면 replaces 를 쓰지 마세요.",
+            "evidence 에 NEW_ARTICLES 의 글을 하나 이상 넣으세요. 새 글이 EXISTING 과 같은 이야기라면 새 카드 대신 "
+            "아래 3(인용 보태기)을 쓰세요.",
         ]
     if plan["replace"]["new"] or plan["replace"]["deepen"]:
         lines += [
@@ -365,7 +362,7 @@ def refresh_text(plan: dict) -> str:
             "3. 인용 보태기: 새 글이 같은 domainId 의 EXISTING 카드를 **그대로 뒷받침**하면, 카드는 고치지 말고 "
             'JSON 최상위에 "citeMore": [{"id": "<EXISTING id>", "article_id": "<NEW_ARTICLES 의 글>", '
             '"quote": "<그 글의 engineering_focus 에 실제로 있는 구절>"}] 로 근거만 보태세요. '
-            "카드 하나에 새 글 하나까지입니다. 새 카드를 더하거나 바꾸는 것보다 이쪽이 맞으면 이쪽을 고르세요. "
+            "카드 하나에 새 글 하나까지입니다. 새 카드를 더하는 것보다 이쪽이 맞으면 이쪽을 고르세요. "
             "뒷받침하지 않는 카드에 억지로 붙이지 마세요.",
         ]
     lines += [
@@ -375,7 +372,7 @@ def refresh_text(plan: dict) -> str:
         "NEW_ARTICLES (영역 id: 새 글 article_id)",
         *(new_articles or ["- 없음"]),
         "",
-        "EXISTING (그대로 남는 제안 — 바꿀 수 있는 영역의 카드는 body · 근거도 싣습니다)",
+        "EXISTING (그대로 남는 제안 — 새 글이 붙은 영역의 카드는 body · 근거도 싣습니다)",
         *(existing or ["- 없음"]),
         "",
         "REMOVED (빠진 제안)",
@@ -385,49 +382,18 @@ def refresh_text(plan: dict) -> str:
     return "\n".join(lines)
 
 
-def take_swaps(raw: dict) -> dict[str, list[dict | None]]:
-    """응답에서 replaces · replaceReason 을 꺼낸다(GeneratorOutput 은 모르는 필드를 버린다). 순서는 제안 순서."""
-    swaps: dict[str, list[dict | None]] = {}
-    for kind in ("new", "deepen"):
-        swaps[kind] = [
-            {"replaces": d["replaces"], "reason": (d.get("replaceReason") or "").strip()} if d.get("replaces") else None
-            for d in ((raw.get("suggestions") or {}).get(kind) or [])
-        ]
-    return swaps
-
-
-def check_additions(result: GeneratorOutput, plan: dict, swaps: dict) -> str | None:
-    """더한 제안이 갱신 지시를 지켰는지 — 자리 · 새 글 인용 · 바꾸기 조건."""
+def check_additions(result: GeneratorOutput, plan: dict) -> str | None:
+    """더한 제안이 갱신 지시를 지켰는지 — 자리 · 새 글 인용."""
     new_articles = new_ids_in(plan)
-    kept_by_id = {s["id"]: (k, s) for k in ("new", "deepen") for s in plan["kept"][k]}
-    targets: set[str] = set()
     cites_new = plain = 0
     for kind, drafts in (("new", result.suggestions.new), ("deepen", result.suggestions.deepen)):
-        added = swapped = 0
-        for draft, swap in zip(drafts, swaps[kind]):
-            citing = bool({e.article_id for e in draft.evidence} & new_articles)
-            cites_new += citing
-            plain += not citing
-            if not swap:
-                added += 1
-                continue
-            target = kept_by_id.get(swap["replaces"])
-            if not target:
-                return f"replaces 가 EXISTING 에 없는 id: {swap['replaces']}"
-            if target[0] != kind or target[1]["domainId"].removeprefix("dom-") != draft.domainId:
-                return f"replaces {swap['replaces']} — 같은 종류 · 같은 영역 카드만 바꿀 수 있음"
-            if not citing:
-                return f"replaces {swap['replaces']} — 새 글을 인용한 제안만 기존 카드를 바꿀 수 있음"
-            if not swap["reason"]:
-                return f"replaces {swap['replaces']} — replaceReason 이 비어 있음"
-            if swap["replaces"] in targets:
-                return f"replaces {swap['replaces']} — 같은 카드를 두 번 바꿈"
-            if plan["caps"][kind] > 0:
-                return f"{kind} 자리가 {plan['caps'][kind]}개 남았는데 replaces 를 씀"
-            targets.add(swap["replaces"])
-            swapped += 1
-        if added > plan["caps"][kind]:
-            return f"{kind} 더한 제안 {added}개 — 남은 자리 {plan['caps'][kind]}개"
+        if len(drafts) > plan["caps"][kind]:
+            return f"{kind} 더한 제안 {len(drafts)}개 — 남은 자리 {plan['caps'][kind]}개"
+        for draft in drafts:
+            if {e.article_id for e in draft.evidence} & new_articles:
+                cites_new += 1
+            else:
+                plain += 1
     allowed = plan["add_slots"] + plan["replace"]["new"] + plan["replace"]["deepen"]
     if cites_new + plain > allowed:
         return f"더한 제안 {cites_new + plain}개 — 자리 {allowed}개"
@@ -469,29 +435,6 @@ def apply_cite_more(plan: dict, raw: dict, payload: dict) -> tuple[list[dict], l
             {"id": card["id"], "card": card.get("title") or f"{card['from']} → {card['to']}", "article_id": aid}
         )
     return added, warnings
-
-
-def apply_swaps(plan: dict, output: dict, swaps: dict) -> list[dict]:
-    """바꾼 카드를 남길 목록에서 빼고, 무엇을 왜 바꿨는지 돌려준다."""
-    replaced = []
-    for kind in ("new", "deepen"):
-        for draft, swap in zip(output["suggestions"][kind], swaps[kind]):
-            if not swap:
-                continue
-            old = next(s for s in plan["kept"][kind] if s["id"] == swap["replaces"])
-            replaced.append(
-                {
-                    "kind": kind,
-                    "replaced_id": old["id"],
-                    "replaced": old["title"] if kind == "new" else f"{old['from']} → {old['to']}",
-                    "by": draft["title"] if kind == "new" else f"{draft['from']} → {draft['to']}",
-                    "reason": swap["reason"],
-                }
-            )
-    gone = {r["replaced_id"] for r in replaced}
-    plan["kept"] = {k: [s for s in v if s["id"] not in gone] for k, v in plan["kept"].items()}
-    return replaced
-
 
 
 def new_ids_in(plan: dict) -> set[str]:
@@ -579,7 +522,7 @@ def main() -> int:
     counts = {
         "affected": len(targets), "combos": len(packs), "generated": 0, "new": 0, "deepen": 0,
         "new_article_evidence": 0, "summary_only": 0, "held": 0,
-        "kept": 0, "trimmed": 0, "removed": 0, "replaced": 0, "cited_more": 0, "no_call": 0,
+        "kept": 0, "trimmed": 0, "removed": 0, "cited_more": 0, "no_call": 0,
     }
     # 건너뛴 조합도 적는다 — ⑥ 이 "보류" 와 가르려고 읽는다(빈 조합은 12개월 지난 근거가 게시본에 남는다)
     per_combo = [{"combo": f"{slug}/{job}", "skipped": "no_area_evidence"} for slug, job in sorted(missing)]
@@ -636,7 +579,6 @@ def main() -> int:
 
         result, reason, warnings = None, None, []
         current, refused, last_refused, attempt = payload, None, False, 0
-        swaps: dict = {"new": [], "deepen": []}
         while attempt < 2:
             attempt += 1
             spent = usage["input"] + usage["output"] + usage["cache_read"] + usage["cache_write"]
@@ -677,12 +619,11 @@ def main() -> int:
             except json.JSONDecodeError as e:
                 reason = f"JSON 파싱 실패: {e}"
             else:
-                swaps = take_swaps(raw)
                 result, reason, warnings = check_response(raw, pack, current)
                 if result and plan:
                     # 개수 하한은 더한 것만이 아니라 남긴 것과 합쳐 본다
                     warnings = [w for w in warnings if "하한" not in w]
-                    reason = check_additions(result, plan, swaps)
+                    reason = check_additions(result, plan)
                     if reason:
                         result = None
             if result:
@@ -703,22 +644,16 @@ def main() -> int:
 
         output = to_output(result)
         if plan:
-            replaced = apply_swaps(plan, output, swaps)
             cited_more, cite_warnings = apply_cite_more(plan, raw, current)
             warnings += cite_warnings
             output["kept"] = plan["kept"]
             output["refresh"] = {
                 **refresh_record(plan, output, new_ids_in(plan)),
-                "replaced": replaced,
                 "cited_more": cited_more,
             }
             counts["cited_more"] += len(cited_more)
             for c in cited_more:
                 print(f"[{label}] 인용 보탬 {c['card']} ← {c['article_id']}")
-            counts["replaced"] += len(replaced)
-            counts["kept"] -= len(replaced)
-            for r in replaced:
-                print(f"[{label}] 바꿈({r['kind']}) {r['replaced']} → {r['by']} — {r['reason']}")
             warnings += merged_count_warnings(plan, output)
         save_json(work_dir / "c_an_outputs" / pack["company_slug"] / f"{pack['job_slug']}.json", output)
         cited = {e["article_id"] for kind in ("new", "deepen") for s in output["suggestions"][kind] for e in s["evidence"]}

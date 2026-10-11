@@ -46,6 +46,7 @@ FIXTURES_INDEX_PATH = PROJECT_ROOT / "data" / "fixtures" / "index.json"
 PUBLISHED_ROOT = PROJECT_ROOT / "data" / "published"
 RUNS_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
 WORK_DIR = PROJECT_ROOT / "data" / "work" / "refresh_loop"
+REFRESH_MAX_SUGGESTIONS = 10  # regenerate_proposals.py 와 같은 값
 
 
 def load_json(path: Path):
@@ -75,7 +76,15 @@ def merge_kept(result: dict, kept: dict, experience_catalog: dict) -> dict:
         analysis["suggestions"][kind] = kept[kind] + [s for s in analysis["suggestions"][kind] if s["id"] not in kept_ids]
     errors: list[str] = []
     try:
-        validate_analysis(analysis, experience_catalog, min_new_suggestions=0, min_deepen_suggestions=0)
+        validate_analysis(
+            analysis,
+            experience_catalog,
+            min_new_suggestions=0,
+            min_deepen_suggestions=0,
+            # 갱신은 9월 상한 6 을 넘어 더한다 — 화면이 기본 4장만 보이고 나머지를 접는다(⑤ REFRESH_MAX_SUGGESTIONS)
+            max_new_suggestions=REFRESH_MAX_SUGGESTIONS,
+            max_deepen_suggestions=REFRESH_MAX_SUGGESTIONS,
+        )
     except AnalysisValidationError as exc:
         errors = [line.removeprefix("- ") for line in str(exc).split("\n") if line.startswith("- ")] or [str(exc)]
     gate = None if errors else check_gate(analysis)
