@@ -88,32 +88,35 @@ function StepList({
   const count = countPickedIn(picks, id, steps);
 
   return (
-    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-2">
+    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-3">
       {/* 줄바꿈을 허락합니다 — 좁은 화면에서 개수가 아래 줄로 내려가도 가로로
-          넘치지 않게 합니다. 세는 이름은 고딕, 수는 고정폭입니다(`/me` 단계
-          머리와 같은 규칙). */}
+          넘치지 않게 합니다. 수는 고정폭입니다(`/me` 단계 머리와 같은 규칙). */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <p id={labelId} className="text-caption text-ink-soft">
           해볼 것 고르기
         </p>
-        {/* `aria-atomic` 이 없으면 바뀐 숫자 노드 하나("2")만 읽혀서 무엇의
+        {/* 화면에는 수만 둡니다. 옆 라벨이 무엇을 세는지 말하고 있어서
+            "골랐어요" 를 붙이면 글만 늘어납니다. 스크린리더는 라벨과 떨어져
+            수만 듣게 되므로 "골랐어요" 를 숨겨 둔 채 함께 읽힙니다.
+
+            `aria-atomic` 이 없으면 바뀐 숫자 노드 하나("2")만 읽혀서 무엇의
             수인지 들리지 않습니다. 0일 때도 `ink-soft` 입니다 — `ink-muted` 는
-            라이트에서 3.99:1 이라 13px 글자 기준(4.5:1)에 못 미칩니다. */}
+            라이트에서 3.99:1 이라 기준(4.5:1)에 못 미칩니다. */}
         <p
           aria-live="polite"
           aria-atomic="true"
           className={cn(
-            "flex items-baseline gap-1 text-caption",
+            "font-mono text-meta tabular-nums",
             count > 0 ? "text-ink" : "text-ink-soft",
           )}
         >
-          <span className="font-mono text-meta tabular-nums">
-            {count}/{steps.length}
-          </span>
-          골랐어요
+          {count}/{steps.length}
+          <span className="sr-only"> 골랐어요</span>
         </p>
       </div>
-      <ul className="flex flex-col gap-2.5">
+      {/* 줄 사이를 넉넉히 둡니다. 한 줄이 두 줄로 접히는 일이 많아서, 간격이
+          줄높이보다 작으면 어디서 다음 항목이 시작하는지 흐려집니다. */}
+      <ul className="flex flex-col gap-4">
         {steps.map((step, index) => {
           const inputId = `${prefix}-${index}`;
           const checked = isPicked(picks, id, step);
