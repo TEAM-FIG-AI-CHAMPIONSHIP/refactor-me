@@ -37,7 +37,7 @@
   {
     "key": "publish",
     "step": "⑥",
-    "name": "게시 · 로컬 PR",
+    "name": "게시 파일 만들기",
     "owner": "C",
     "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py", "--loop-dir", "{loop_dir}", "--collect-run", "{collect_run}"]
   },
@@ -46,6 +46,6 @@
     "step": "⑧",
     "name": "본 글 장부 갱신",
     "owner": "A",
-    "command": ["{python}", "pipeline/experiments/incremental_collect/scripts/update_seen.py", "--run", "{collect_run}"]
+    "command": ["{python}", "pipeline/experiments/incremental_collect/scripts/update_seen.py", "--run", "{collect_run}", "--only", "{company}"]
   }
 ]

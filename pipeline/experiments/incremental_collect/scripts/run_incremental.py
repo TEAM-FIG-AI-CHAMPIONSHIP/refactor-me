@@ -554,7 +554,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--since",
-        help=f"기존 회사의 새 글 기준일 (기본: 장부의 마지막 수집일 - 7일, 장부가 없으면 {DEFAULT_SINCE})",
+        help=f"기존 회사의 새 글 기준일 (기본: 장부의 그 회사 마지막 수집일 - 7일, 장부에 없으면 {DEFAULT_SINCE})",
     )
     parser.add_argument("--only", action="append", help="이 회사만 (여러 번 지정 가능)")
     parser.add_argument("--no-content", action="store_true", help="본문 추출을 건너뛴다 (목록만 빠르게)")
@@ -564,11 +564,6 @@ def main() -> None:
 
     as_of = datetime.now(timezone.utc)
     ledger = load_json(SEEN_FILE) if SEEN_FILE.exists() else empty_ledger()
-    if args.since:
-        since_text, since_source = args.since, "argument"
-    else:
-        since_text, since_source = default_since(ledger, DEFAULT_SINCE)
-    since = datetime.fromisoformat(since_text).replace(tzinfo=timezone.utc)
     run_id = args.run_id or as_of.strftime("%Y%m%d-%H%M")
     sources = load_json(COMPANIES_FILE)
     if args.only:
@@ -576,7 +571,7 @@ def main() -> None:
     seen_ids, baseline_names, baseline_sites = load_baseline()
     seen_ids |= ledger_seen_ids(ledger)
     retry = retry_ids(ledger)
-    print(f"기준일 {since_text} ({since_source}) · 이미 본 글 {len(seen_ids)}건 · 다시 시도 {len(retry)}건", flush=True)
+    print(f"이미 본 글 {len(seen_ids)}건 · 다시 시도 {len(retry)}건", flush=True)
     date_cache = load_json(DATE_CACHE) if DATE_CACHE.exists() else {}
     widget_references = load_widget_references(exclude_run=run_id)
 
@@ -586,6 +581,12 @@ def main() -> None:
     records, reports = [], []
     for source in sources:
         new_company = source["name"] not in baseline_names and site_key(source["url"]) not in baseline_sites
+        # 기준일은 회사마다 따로 — 장부의 마지막 수집 시각이 회사별이다(seen_ledger)
+        if args.since:
+            since_text, since_source = args.since, "argument"
+        else:
+            since_text, since_source = default_since(ledger, source["name"], DEFAULT_SINCE)
+        since = datetime.fromisoformat(since_text).replace(tzinfo=timezone.utc)
         company_since = as_of - relativedelta(months=NEW_COMPANY_MONTHS) if new_company else since
         try:
             found, report = collect_company(
@@ -595,6 +596,7 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001 — 한 회사 실패가 전체를 멈추면 안 된다
             found, report = [], {"company": source["name"], "blog_url": source["url"], "error": str(exc)[:200]}
         report["new_company"] = new_company
+        report["since_source"] = since_source
         c = report.get("counts", {})
         print(
             f"{source['name']:24} {report.get('strategy', 'error'):12} 새 글 {c.get('new', 0):3} · "
@@ -606,11 +608,17 @@ def main() -> None:
         save_json(DATE_CACHE, date_cache)
     browser.close()
 
+    company_sinces = {r["since"] for r in reports if r.get("since") and not r.get("new_company")}
+    sources_used = {r["since_source"] for r in reports if not r.get("new_company")}
     meta = {
         "run_id": run_id,
         "as_of": as_of.isoformat(timespec="seconds"),
-        "since": since_text,
-        "since_source": since_source,
+        "since": (
+            next(iter(company_sinces)) if len(company_sinces) == 1
+            else f"회사별 {min(company_sinces)} ~ {max(company_sinces)}" if company_sinces
+            else args.since or DEFAULT_SINCE
+        ),
+        "since_source": next(iter(sources_used)) if len(sources_used) == 1 else "mixed",
         "no_content": args.no_content,
         "companies": len(sources),
     }
