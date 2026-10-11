@@ -120,11 +120,16 @@ export function countPicked(all: Picks): number {
 }
 
 /**
- * 카드 하나에서 고른 줄 수.
+ * 카드 하나에서 고른 줄 수. 카드 머리의 `2/6` 에 씁니다.
  *
- * 바구니가 아니라 **카드의 지금 `steps`** 를 기준으로 셉니다. 바구니에는
- * 데이터가 바뀌기 전에 담은 줄이 남아 있을 수 있어서, 바구니 쪽을 세면
- * "4/3 골랐어요" 처럼 전체보다 많아집니다.
+ * 바구니가 아니라 **카드의 지금 `steps`** 를 기준으로 셉니다. 분모가 그
+ * `steps` 라서, 분자도 같은 목록에서 세야 분수가 1을 넘지 않습니다.
+ *
+ * 이것이 맞추는 것은 **카드의 분수뿐**입니다. 탭을 연 채로 `steps` 가
+ * 바뀌어 예전 줄이 바구니에 남으면(바구니는 새로고침하면 비므로 그때뿐입니다)
+ * 아래 합계(`countPicked`)와 내보내기(`toMarkdown`)는 그 줄까지 셉니다 — 그
+ * 경우 카드 수를 더한 값과 합계가 다릅니다. 드문 경우라 거기까지 맞추지는
+ * 않았습니다.
  */
 export function countPickedIn(all: Picks, id: string, steps: string[]): number {
   return steps.filter((step) => isPicked(all, id, step)).length;
