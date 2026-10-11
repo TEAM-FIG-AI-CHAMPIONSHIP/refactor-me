@@ -1,0 +1,93 @@
+[
+  {
+    "combo": "kt-cloud/backend",
+    "written": true,
+    "reasons": [],
+    "evidence_before": 41,
+    "evidence_after": 45,
+    "new_article_evidence": [
+      "2ec6c0842ae8e333",
+      "445e775646c40e1d",
+      "b10c52163dbd4517",
+      "fa1ffc48712d78ca"
+    ],
+    "removed_evidence": [],
+    "suggestions_before": 12,
+    "suggestions_after": 12,
+    "suggestions_unchanged": 12,
+    "cards_citing_new": 0,
+    "mode": "incremental"
+  },
+  {
+    "combo": "kt-cloud/data-ai",
+    "written": true,
+    "reasons": [],
+    "evidence_before": 14,
+    "evidence_after": 15,
+    "new_article_evidence": [
+      "0c6e2de5625145aa",
+      "9c2a1a4d7c868c2b",
+      "cedde8f75ea4421b"
+    ],
+    "removed_evidence": [
+      "1fbe75cda20535b9",
+      "ecbed11408abfd8b"
+    ],
+    "suggestions_before": 9,
+    "suggestions_after": 10,
+    "suggestions_unchanged": 8,
+    "cards_citing_new": 2,
+    "mode": "incremental"
+  },
+  {
+    "combo": "line-plus/backend",
+    "written": true,
+    "reasons": [],
+    "evidence_before": 20,
+    "evidence_after": 22,
+    "new_article_evidence": [
+      "6094d55f616e9303",
+      "ff03b999c30df661"
+    ],
+    "removed_evidence": [],
+    "suggestions_before": 12,
+    "suggestions_after": 12,
+    "suggestions_unchanged": 12,
+    "cards_citing_new": 0,
+    "mode": "incremental"
+  },
+  {
+    "combo": "line-plus/data-ai",
+    "written": true,
+    "reasons": [],
+    "evidence_before": 34,
+    "evidence_after": 36,
+    "new_article_evidence": [
+      "6094d55f616e9303",
+      "ff03b999c30df661"
+    ],
+    "removed_evidence": [],
+    "suggestions_before": 11,
+    "suggestions_after": 12,
+    "suggestions_unchanged": 11,
+    "cards_citing_new": 1,
+    "mode": "incremental"
+  },
+  {
+    "combo": "line-plus/mobile",
+    "written": true,
+    "reasons": [],
+    "evidence_before": 3,
+    "evidence_after": 5,
+    "new_article_evidence": [
+      "6094d55f616e9303",
+      "ff03b999c30df661"
+    ],
+    "removed_evidence": [],
+    "suggestions_before": 6,
+    "suggestions_after": 8,
+    "suggestions_unchanged": 6,
+    "cards_citing_new": 2,
+    "mode": "incremental"
+  }
+]
