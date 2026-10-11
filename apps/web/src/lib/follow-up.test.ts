@@ -1,0 +1,89 @@
+import { describe, expect, it } from "vitest";
+import { pickFollowUpQuestions, suggestionItemIdsOf } from "./follow-up";
+import type { Analysis } from "@/types/data";
+
+const pick = (
+  suggestionItemIds: string[][],
+  chosen: string[],
+  askableItemIds: string[],
+  alreadyAskedIds: string[] = [],
+) =>
+  pickFollowUpQuestions({
+    suggestionItemIds,
+    chosen,
+    askableItemIds,
+    alreadyAskedIds,
+  });
+
+describe("후속 질문 고르기", () => {
+  it("far 가 절반 미만이면 묻지 않는다", () => {
+    // a 를 골라 [a] 는 fit, [a,b] 는 step, [c,d] 만 far → 1/3
+    expect(pick([["a"], ["a", "b"], ["c", "d"]], ["a"], ["a", "b", "c", "d"])).toEqual([]);
+  });
+
+  it("카드가 0장이면 묻지 않는다", () => {
+    expect(pick([], ["a"], ["a", "b"])).toEqual([]);
+  });
+
+  it("카드를 가장 많이 옮기는 항목부터 묻는다", () => {
+    // c 는 두 장(far→step), a 는 한 장
+    const cards = [["a", "b"], ["c", "d"], ["c", "e"]];
+    expect(pick(cards, [], ["a", "b", "c", "d", "e"])[0]).toBe("c");
+  });
+
+  it("옮기는 수가 같으면 카탈로그 순서를 따른다", () => {
+    const cards = [["a", "b"], ["c", "d"]];
+    expect(pick(cards, [], ["c", "a", "b", "d"])[0]).toBe("c");
+  });
+
+  it("앞 질문을 해 봤다고 가정하고 다음 질문을 고른다", () => {
+    // 처음엔 c·d 가 둘씩 옮긴다. c 를 가정하면 d 는 같은 두 장을 step→fit 으로 옮긴다.
+    // a 는 한 장뿐이라 d 다음이다.
+    const cards = [["a", "b"], ["c", "d"], ["c", "d"]];
+    expect(pick(cards, [], ["a", "b", "c", "d"])).toEqual(["c", "d", "a"]);
+  });
+
+  it("최대 3개까지만 묻는다", () => {
+    const cards = [["a", "b"], ["c", "d"], ["e", "f"], ["g", "h"]];
+    expect(pick(cards, [], ["a", "b", "c", "d", "e", "f", "g", "h"])).toHaveLength(3);
+  });
+
+  it("카드를 못 옮기는 항목은 묻지 않는다", () => {
+    // [b,c,d] 는 하나를 더해도 여전히 far. a 하나만 옮긴다.
+    const cards = [["a"], ["a"], ["b", "c", "d"], ["b", "c", "d"]];
+    expect(pick(cards, [], ["a", "b", "c", "d"])).toEqual(["a"]);
+  });
+
+  it("이미 고른 항목과 이미 물어본 항목은 다시 묻지 않는다", () => {
+    // a 를 골라도 [d,e] · [f,g] 가 far 라 절반 이상이 남는다
+    const cards = [["a", "b"], ["a", "c"], ["d", "e"], ["f", "g"]];
+    const all = ["a", "b", "c", "d", "e", "f", "g"];
+    // a 는 이미 골랐고 b 는 저장소 확인 칸에서 물어봤다
+    const ids = pick(cards, ["a"], all, ["b"]);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids).not.toContain("a");
+    expect(ids).not.toContain("b");
+  });
+
+  it("이 직무에서 못 고르는 항목은 카드에 적혀 있어도 묻지 않는다", () => {
+    // gone 은 카탈로그에 없거나 다른 직무 항목이다
+    const cards = [["gone", "a"], ["gone", "b"], ["c", "d"]];
+    expect(pick(cards, [], ["a", "b", "c", "d"])).not.toContain("gone");
+  });
+});
+
+describe("카드별 전제 항목 모으기", () => {
+  it("new 는 coversItemIds, deepen 은 fromItemIds 를 여러 분석에 걸쳐 모은다", () => {
+    const analysis = (news: string[][], deepens: string[][]) =>
+      ({
+        suggestions: {
+          new: news.map((coversItemIds) => ({ coversItemIds })),
+          deepen: deepens.map((fromItemIds) => ({ fromItemIds })),
+        },
+      }) as unknown as Analysis;
+
+    expect(
+      suggestionItemIdsOf([analysis([["a"]], [["b", "c"]]), analysis([["d"]], [])]),
+    ).toEqual([["a"], ["b", "c"], ["d"]]);
+  });
+});
