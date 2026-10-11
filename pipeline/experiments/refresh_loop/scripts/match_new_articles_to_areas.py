@@ -30,6 +30,13 @@ roles = (영역 roles - dropped_roles) ∩ 그 영역 기존 근거가 받은 �
 몇 건으로 그 영역이 화면에 되살아난다. 재라벨이 그 영역에 준 직무만 물려주면, 직무를 못
 받은 새 글은 영역 파일에는 남되 어느 조합에도 들어가지 않는다(no_role).
 
+1 · 2위 차(margin)가 MARGIN_THRESHOLD 보다 작아도, 두 영역이 물려줄 직무가 같으면 1위에
+붙인다(assigned_same_roles, #274 A). 차이 기준은 9월에 영역을 처음 만들 때 애매한 글을
+거르려던 것이라, 이미 있는 영역에 붙일 때 그대로 쓰면 두 영역에 다 잘 맞는 글이 빠진다 —
+kt cloud MCP · 보일러플레이트 글(유사도 0.88)이 그랬다. 두 영역이 같은 화면으로 이어지면
+어느 쪽에 붙든 사용자가 보는 것이 같다. 직무가 갈리면 지금처럼 붙이지 않는다 — 배민
+React.lazy(프론트 글)는 1위가 AI·LLM 영역(data-ai)이라 붙이면 틀린 화면에 나온다.
+
 steps.json(run_refresh_loop.py)의 ④ 칸이 부르는 명령이다.
 
 사용법(직접 돌릴 때):
@@ -156,7 +163,13 @@ def main() -> None:
     }
 
     valid_roles = published_roles(args.company)
+    def inherited_roles(area: dict) -> list[str]:
+        area_roles = set(area.get("roles") or [])
+        dropped = set(area.get("dropped_roles") or [])
+        return sorted((area_roles - dropped) & relabeled_roles[area["id"]])
+
     assigned_count = 0
+    same_roles_count = 0
     no_role_count = 0
     unassigned = []
     skipped_unpublished_roles: set[str] = set()
@@ -174,6 +187,15 @@ def main() -> None:
         best_sim, second_sim = float(sims[best_i]), float(sims[second_i])
         margin = best_sim - second_sim
         assigned = best_sim >= ASSIGN_THRESHOLD and margin >= MARGIN_THRESHOLD
+        same_roles = (
+            not assigned
+            and best_sim >= ASSIGN_THRESHOLD
+            and bool(inherited_roles(areas[best_i]))
+            and inherited_roles(areas[best_i]) == inherited_roles(areas[second_i])
+        )
+        if same_roles:
+            assigned = True
+            same_roles_count += 1
 
         if not assigned:
             unassigned.append(article["article_id"])
@@ -181,9 +203,7 @@ def main() -> None:
             continue
 
         area = areas[best_i]
-        area_roles = set(area.get("roles") or [])
-        dropped = set(area.get("dropped_roles") or [])
-        roles = sorted((area_roles - dropped) & relabeled_roles[area["id"]])
+        roles = inherited_roles(area)
         if not roles:
             no_role_count += 1
 
@@ -199,7 +219,8 @@ def main() -> None:
         area.setdefault("evidence", []).append(evidence_item)
         assigned_count += 1
         print(
-            f"  ✓ {area['area_name']} (유사도 {best_sim:.4f}, margin {margin:.4f}) "
+            f"  ✓ {area['area_name']} (유사도 {best_sim:.4f}, margin {margin:.4f}"
+            f"{' · 1 · 2위 직무 같음' if same_roles else ''}) "
             f"직무 {roles or '없음 — 재라벨이 이 영역에 직무를 주지 않음'}: {article['title']}"
         )
 
@@ -238,6 +259,7 @@ def main() -> None:
                 "counts": {
                     "input": len(new_articles),
                     "assigned": assigned_count,
+                    "assigned_same_roles": same_roles_count,
                     "no_role": no_role_count,
                     "unassigned": len(unassigned),
                 },
@@ -249,7 +271,8 @@ def main() -> None:
 
     print()
     print(
-        f"배정됨 {assigned_count}(그중 직무 없음 {no_role_count} — 어느 조합에도 안 들어감) · "
+        f"배정됨 {assigned_count}(그중 1 · 2위 직무 같아 붙임 {same_roles_count} · "
+        f"직무 없음 {no_role_count} — 어느 조합에도 안 들어감) · "
         f"미배정 {len(unassigned)} (어느 영역에도 안 붙음, 개수만 기록)"
     )
     if skipped_unpublished_roles:
