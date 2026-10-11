@@ -4,6 +4,7 @@ import type { ExperienceCatalog } from "@/types/data";
 import {
   describeExperience,
   reverseMatch,
+  roleItemIds,
   type ReverseCandidate,
 } from "@/lib/personalize";
 import { useExperience } from "@/lib/experience-store";
@@ -75,7 +76,12 @@ export function ReverseResult({
   }
 
   const done = describeExperience(input, catalog, role);
-  const matches = reverseMatch(candidates, input, itemLabels);
+  const matches = reverseMatch(
+    candidates,
+    input,
+    itemLabels,
+    roleItemIds(catalog, role),
+  );
 
   return (
     <div className="flex flex-col gap-11">

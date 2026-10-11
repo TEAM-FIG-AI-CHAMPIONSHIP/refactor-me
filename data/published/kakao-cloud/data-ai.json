@@ -17,8 +17,7 @@
       "id": "dom-kakao-cloud-01",
       "label": "피지컬 AI 센서·영상 스트림 데이터 수집 파이프라인",
       "counts": {
-        "blog": 1,
-        "job": 0
+        "blog": 1
       },
       "evidenceIds": [
         "ev-f9a7d43badf338ad"
@@ -28,8 +27,7 @@
       "id": "dom-kakao-cloud-02",
       "label": "GPU 기반 AI 모델 서빙·데이터 처리 최적화",
       "counts": {
-        "blog": 3,
-        "job": 0
+        "blog": 3
       },
       "evidenceIds": [
         "ev-24bc67191715dc03",
@@ -41,8 +39,7 @@
       "id": "dom-kakao-cloud-03",
       "label": "대규모 GPU 분산학습 클러스터 네트워크 최적화",
       "counts": {
-        "blog": 2,
-        "job": 0
+        "blog": 2
       },
       "evidenceIds": [
         "ev-b8f414b5da3e01ed",

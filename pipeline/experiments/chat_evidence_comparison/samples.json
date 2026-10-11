@@ -1,0 +1,16 @@
+{
+  "issue": 248,
+  "note": "채팅(LLM + 웹 검색) 근거 정확도 비교 표본. #240 에서 합의. upstage/data-ai 는 비한국어 원문이라 요약↔원문 측정이 안 돼 lg-ai-research/data-ai 로 교체했다.",
+  "samples": [
+    {"company": "kakao", "job": "backend", "tier": "대형"},
+    {"company": "baemin", "job": "frontend", "tier": "대형"},
+    {"company": "daangn", "job": "mobile", "tier": "대형"},
+    {"company": "channel", "job": "data-ai", "tier": "중견"},
+    {"company": "myrealtrip", "job": "frontend", "tier": "중견"},
+    {"company": "lg-ai-research", "job": "data-ai", "tier": "AI 전문"},
+    {"company": "buzzvil", "job": "backend", "tier": "소형·비IT"},
+    {"company": "gs-retail", "job": "data-ai", "tier": "소형·비IT"},
+    {"company": "inflab", "job": "frontend", "tier": "추가"},
+    {"company": "nds", "job": "backend", "tier": "추가"}
+  ]
+}

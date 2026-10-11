@@ -30,20 +30,17 @@
       "id": "dom-gs-retail-02",
       "label": "임베딩 검색과 선호 신호를 결합한 추천 서빙",
       "counts": {
-        "blog": 1,
-        "job": 1
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-3cb9f49e8245015e",
-        "ev-job-7a794df1d5905492"
+        "ev-3cb9f49e8245015e"
       ]
     },
     {
       "id": "dom-gs-retail-03",
       "label": "협업 채널 연동과 OIDC/OBO 인증 어댑터 게이트웨이",
       "counts": {
-        "blog": 1,
-        "job": 0
+        "blog": 1
       },
       "evidenceIds": [
         "ev-f60c745f7e035f87"
@@ -280,14 +277,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://gsretail.tistory.com/94"
-    },
-    {
-      "id": "ev-job-7a794df1d5905492",
-      "title": "[GS리테일] AX본부 검색추천파트 데이터사이언티스트 경력사원 채용",
-      "publishedAt": "2026-09-07",
-      "source": "job",
-      "url": "https://gsretail.recruiter.co.kr/career/job",
-      "collectedAt": "2026-09-13"
     }
   ]
 }

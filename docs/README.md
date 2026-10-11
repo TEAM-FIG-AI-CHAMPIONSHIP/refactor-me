@@ -25,6 +25,7 @@
 - [`repository-evidence.md`](./repository-evidence.md) — 파일을 고르는 **선별기** 버전 이력
 - [`repository-analysis/prompt-versions.md`](./repository-analysis/prompt-versions.md) — **프롬프트** 버전 이력
 - [`repository-analysis/runs/`](./repository-analysis/runs/) — 한 번 돌릴 때마다의 **실행 기록**
+- [`repository-analysis/demo-recording.md`](./repository-analysis/demo-recording.md) — 시연 저장소 **영상 촬영 순서**
 
 경험 카탈로그를 어떤 근거로 다시 짤지는
 [`experience-catalog-draft.md`](./experience-catalog-draft.md) 에 정리했습니다.
