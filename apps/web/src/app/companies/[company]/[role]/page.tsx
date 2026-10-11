@@ -18,7 +18,7 @@ import { DomainChips } from "@/components/result/DomainChips";
 import { CareersLink } from "@/components/result/CareersLink";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
-import { AppHeader } from "@/components/ui/AppHeader";
+import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
@@ -142,13 +142,7 @@ function CollectingResult({
 }) {
   return (
     <>
-      <AppHeader
-        right={
-          <span className="text-body-sm text-ink-soft">
-            {companyName} · {jobName}
-          </span>
-        }
-      />
+      <CompanyStepHeader current={2} />
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
@@ -244,13 +238,7 @@ export default async function CompanyResultPage({ params }: Props) {
 
   return (
     <>
-      <AppHeader
-        right={
-          <span className="text-body-sm text-ink-soft">
-            {analysis.company.name} · {analysis.job.name}
-          </span>
-        }
-      />
+      <CompanyStepHeader current={2} />
 
       <main className="grow py-12 lg:py-14">
         {/* 세로 리듬은 /match 세 화면과 같습니다 — 제목 블록 안은 gap-3,

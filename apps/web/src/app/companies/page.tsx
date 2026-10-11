@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getCompanyIndex, getRoleCatalog } from "@/lib/data";
 import { roleFilterOptions } from "@/lib/company-filter";
 import { CompanyList } from "@/components/company/CompanyList";
-import { AppHeader } from "@/components/ui/AppHeader";
+import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { PageWidth } from "@/components/ui/PageWidth";
 
@@ -17,7 +17,7 @@ export default function CompaniesPage() {
 
   return (
     <>
-      <AppHeader />
+      <CompanyStepHeader current={1} />
 
       {/* 세로 리듬은 /match 세 화면과 같습니다 — 제목 블록 안은 gap-3,
           제목과 내용 사이는 gap-11. 전에는 이 화면만 header 의 pb 로 간격을
