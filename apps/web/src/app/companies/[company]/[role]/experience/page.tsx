@@ -8,7 +8,7 @@ import {
 } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { PageWidth } from "@/components/ui/PageWidth";
-import { AppHeader } from "@/components/ui/AppHeader";
+import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ExperienceForm } from "@/components/experience/ExperienceForm";
 
@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * 회사 쪽에는 GitHub 단계가 없어서, 역매칭 흐름의 `StepHeader`(3단계)와
  * "이전 → GitHub" 를 그대로 쓰면 안 거친 단계를 가리키게 됩니다. 그래서
- * 머리는 회사 화면과 같은 모양으로 두고, 오갈 곳은 URL 에서 바로 만듭니다 —
- * 세션에 복귀 주소를 적어 둘 이유가 없습니다.
+ * 머리는 회사 흐름 전용 `CompanyStepHeader`(#307)를 쓰고, 오갈 곳은 URL 에서
+ * 바로 만듭니다 — 세션에 복귀 주소를 적어 둘 이유가 없습니다.
  */
 export default async function CompanyExperiencePage({ params }: Props) {
   const { company, role } = await params;
@@ -52,13 +52,7 @@ export default async function CompanyExperiencePage({ params }: Props) {
 
   return (
     <>
-      <AppHeader
-        right={
-          <span className="text-body-sm text-ink-soft">
-            {analysis.company.name} · {analysis.job.name}
-          </span>
-        }
-      />
+      <CompanyStepHeader current={3} />
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">

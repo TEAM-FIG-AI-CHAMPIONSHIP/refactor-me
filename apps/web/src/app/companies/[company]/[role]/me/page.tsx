@@ -11,7 +11,7 @@ import {
 import { roleItemIds } from "@/lib/personalize";
 import { routes } from "@/lib/routes";
 import { PageWidth } from "@/components/ui/PageWidth";
-import { AppHeader } from "@/components/ui/AppHeader";
+import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
@@ -94,13 +94,7 @@ export default async function CompanyResultForMePage({
 
   return (
     <>
-      <AppHeader
-        right={
-          <span className="text-body-sm text-ink-soft">
-            {analysis.company.name} · {analysis.job.name}
-          </span>
-        }
-      />
+      <CompanyStepHeader current="done" />
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
