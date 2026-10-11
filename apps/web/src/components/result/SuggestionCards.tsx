@@ -7,7 +7,12 @@ import { CheckMark } from "@/components/ui/CheckMark";
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { cn } from "@/lib/cn";
-import { isPicked, togglePick, usePicks } from "@/lib/suggestion-picks";
+import {
+  countPickedIn,
+  isPicked,
+  togglePick,
+  usePicks,
+} from "@/lib/suggestion-picks";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
@@ -61,6 +66,10 @@ function FromTo({ from, to }: { from: string; to: string }) {
  * 체크는 담아 두는 것이지 완료 표시가 아닙니다. 그래서 고른 줄에 취소선을
  * 긋지 않습니다 — 취소선은 "끝냈다" 는 뜻이라, 이제 막 하기로 한 일에
  * 그으면 반대로 읽힙니다.
+ *
+ * 목록 위에 머리 줄을 둡니다. 체크박스만 늘어서 있으면 읽는 목록인지 고르는
+ * 목록인지가 눌러 봐야 드러났습니다(#253). 왼쪽은 무엇을 고르는지, 오른쪽은
+ * 이 카드에서 몇 개를 골랐는지입니다. 수는 체크하는 즉시 바뀝니다.
  */
 function StepList({
   scope,
@@ -75,45 +84,71 @@ function StepList({
 }) {
   const picks = usePicks(scope);
   const prefix = useId();
+  const labelId = `${prefix}-label`;
+  const count = countPickedIn(picks, id, steps);
 
   return (
-    <ul className="flex flex-col gap-2.5">
-      {steps.map((step, index) => {
-        const inputId = `${prefix}-${index}`;
-        const checked = isPicked(picks, id, step);
-        return (
-          <li key={step} className="flex items-start gap-2.5">
-            <input
-              id={inputId}
-              type="checkbox"
-              checked={checked}
-              onChange={(event) =>
-                togglePick(scope, id, title, step, event.target.checked)
-              }
-              className="sr-only"
-            />
-            {/* 체크 표시는 `CheckMark` 한 곳에서 정합니다. 경험 입력의
-                카탈로그 카드·확인 칸과 같은 모양이어야 합니다 — 한 사람이 세
-                화면을 지나가는데 고르는 방식이 다르게 보이면 안 됩니다.
-                `group` 은 hover 가 눌리는 영역에서만 켜지도록 label 에 답니다. */}
-            <label
-              htmlFor={inputId}
-              /* 글자도 함께 반응합니다. 네모 테두리만 `border-ink-muted →
-                 border-accent` 로 바뀌면 1px 선 하나라 움직인 티가 나지
-                 않습니다.
+    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-2">
+      {/* 줄바꿈을 허락합니다 — 좁은 화면에서 개수가 아래 줄로 내려가도 가로로
+          넘치지 않게 합니다. 세는 이름은 고딕, 수는 고정폭입니다(`/me` 단계
+          머리와 같은 규칙). */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+        <p id={labelId} className="text-caption text-ink-soft">
+          이번에 해볼 것을 골라 담으세요
+        </p>
+        <p
+          aria-live="polite"
+          className={cn(
+            "flex items-baseline gap-1 text-caption",
+            count > 0 ? "text-ink" : "text-ink-muted",
+          )}
+        >
+          <span className="font-mono text-meta tabular-nums">
+            {count}/{steps.length}
+          </span>
+          골랐어요
+        </p>
+      </div>
+      <ul className="flex flex-col gap-2.5">
+        {steps.map((step, index) => {
+          const inputId = `${prefix}-${index}`;
+          const checked = isPicked(picks, id, step);
+          return (
+            <li key={step} className="flex items-start gap-2.5">
+              {/* `peer` 를 답니다. 입력이 `sr-only` 라 전역 `:focus-visible`
+                  윤곽선이 잘린 1px 상자에 그려져 보이지 않습니다 — Tab 으로
+                  왔을 때는 옆 label 에 윤곽선을 대신 그립니다. */}
+              <input
+                id={inputId}
+                type="checkbox"
+                checked={checked}
+                onChange={(event) =>
+                  togglePick(scope, id, title, step, event.target.checked)
+                }
+                className="peer sr-only"
+              />
+              {/* 체크 표시는 `CheckMark` 한 곳에서 정합니다. 경험 입력의
+                  카탈로그 카드·확인 칸과 같은 모양이어야 합니다 — 한 사람이 세
+                  화면을 지나가는데 고르는 방식이 다르게 보이면 안 됩니다.
+                  `group` 은 hover 가 눌리는 영역에서만 켜지도록 label 에 답니다. */}
+              <label
+                htmlFor={inputId}
+                /* 글자도 함께 반응합니다. 네모 테두리만 바뀌면 움직인 티가 덜
+                   납니다.
 
-                 먹색입니다 — 이 제품의 약속은 옮겨 가는 것(링크·새 탭)만
-                 강조색이고, 제자리에서 켜고 끄는 것은 먹색입니다. 체크는
-                 옮겨 가지 않습니다. */
-              className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-ink"
-            >
-              <CheckMark checked={checked} placement="inline" />
-              <span className={cn(checked && "text-ink")}>{step}</span>
-            </label>
-          </li>
-        );
-      })}
-    </ul>
+                   먹색입니다 — 이 제품의 약속은 옮겨 가는 것(링크·새 탭)만
+                   강조색이고, 제자리에서 켜고 끄는 것은 먹색입니다. 체크는
+                   옮겨 가지 않습니다. */
+                className="group flex cursor-pointer items-start gap-2.5 rounded-[2px] text-body-sm text-ink-soft transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:text-ink"
+              >
+                <CheckMark checked={checked} placement="inline" />
+                <span className={cn(checked && "text-ink")}>{step}</span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
