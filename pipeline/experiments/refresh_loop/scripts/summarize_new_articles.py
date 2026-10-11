@@ -222,12 +222,18 @@ def main() -> None:
         help="결과를 쓸 data/research/refresh_loop/<loop_id> (기본: REFRESH_LOOP_DIR)",
     )
     parser.add_argument(
-        "--budget-tokens", type=int, default=100_000, help="누적 추정 입력 토큰이 이 값을 넘으면 멈춤"
+        "--budget-tokens",
+        type=int,
+        default=100_000,
+        help="누적 추정 입력 토큰이 이 값을 넘으면 멈춤 (REFRESH_TOKEN_BUDGET_LEFT가 있으면 그 값을 우선 씀)",
     )
     args = parser.parse_args()
 
     if not args.collect_run or not args.loop_dir:
         raise SystemExit("--collect-run · --loop-dir 가 필요합니다 (또는 REFRESH_COLLECT_RUN · REFRESH_LOOP_DIR).")
+
+    budget_left_env = os.getenv("REFRESH_TOKEN_BUDGET_LEFT")
+    budget_tokens = int(budget_left_env) if budget_left_env else args.budget_tokens
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise SystemExit("ANTHROPIC_API_KEY가 설정돼 있지 않습니다.")
 
@@ -246,8 +252,8 @@ def main() -> None:
     for start in range(0, len(targets), BATCH_SIZE):
         batch = targets[start : start + BATCH_SIZE]
         batch_tokens = sum(estimate_tokens(a["content"]) for a in batch)
-        if budget_used + batch_tokens > args.budget_tokens:
-            print(f"예산 한도({args.budget_tokens:,} 토큰 추정) 초과 — 남은 {len(targets) - start}건은 건너뜀")
+        if budget_used + batch_tokens > budget_tokens:
+            print(f"예산 한도({budget_tokens:,} 토큰 추정) 초과 — 남은 {len(targets) - start}건은 건너뜀")
             stopped_for_budget = True
             break
         budget_used += batch_tokens
@@ -309,6 +315,12 @@ def main() -> None:
     print(f"처리 {len(results)}/{len(targets)}건 — 기술 글 {eng_count} · 비기술 {not_eng_count}")
     print(f"실제 토큰 — 입력 {usage_totals['input_tokens']:,} · 출력 {usage_totals['output_tokens']:,}")
     print(f"결과: {out_path}")
+
+    if stopped_for_budget:
+        # 예산 한도로 일부만 처리됐는데 종료 코드가 0 이면 ④가 나머지를
+        # 처리된 것처럼 이어서 돈다 — 멈춘 것으로 보이게 0 이 아닌 코드로
+        # 끝낸다(meteorqz6 리뷰, #274).
+        sys.exit(3)
 
 
 if __name__ == "__main__":
