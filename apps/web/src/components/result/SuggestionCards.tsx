@@ -113,7 +113,7 @@ function EvidenceList({
             href={e.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-start gap-1.5 text-body-sm"
+            className="inline-flex items-start gap-1.5 text-body-sm text-ink-soft hover:text-ink"
           >
             {e.title}
             <ExternalIcon
@@ -137,6 +137,11 @@ function EvidenceList({
  * 카드 안 보조 글(이 라벨, 근거 링크, 접기 줄)은 `text-body-sm` 입니다.
  * `text-caption`(13)은 칩 · 메타용이라, 카드에서 읽어야 하는 글에 쓰면 너무
  * 작아 보이지 않았습니다.
+ *
+ * 근거 링크는 강조색이 아니라 `ink-soft` 입니다. 카드마다 링크가 한두 줄씩
+ * 늘 펼쳐져 있어서, 파랗게 두면 화면에서 파랑이 제목보다 먼저 보였습니다.
+ * 눌러서 나가는 줄이라는 것은 새 탭 아이콘과 hover 의 밑줄 · 진한 색이
+ * 말합니다.
  */
 function ProjectEvidence({
   ids,
