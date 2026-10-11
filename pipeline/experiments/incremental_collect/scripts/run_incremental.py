@@ -28,6 +28,7 @@ import argparse
 import glob
 import hashlib
 import json
+import os
 import signal
 import sys
 import time
@@ -538,6 +539,17 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def step_counts(reports: list[dict]) -> dict:
+    """회사별 리포트의 건수를 합친다 — 판정(새 글 · 확인 필요 · 이미 본 글 · 오래됨)과 검증 결과."""
+    totals: dict[str, int] = {}
+    for r in reports:
+        for key, value in r.get("counts", {}).items():
+            totals[key] = totals.get(key, 0) + value
+        for key in ("pass", "fail", "unknown"):
+            totals[f"validation_{key}"] = totals.get(f"validation_{key}", 0) + r.get("validation", {}).get(key, 0)
+    return totals
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
@@ -608,6 +620,8 @@ def main() -> None:
     RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
     (RESEARCH_DIR / f"{run_id}.md").write_text(summary, encoding="utf-8")
     save_json(RESEARCH_DIR / f"{run_id}.json", {**meta, "companies": reports})  # 원문 없음
+    if report_path := os.environ.get("REFRESH_STEP_REPORT"):  # 갱신 루프(#274)가 단계 기록으로 모은다
+        save_json(Path(report_path), {"counts": step_counts(reports)})
     print()
     print(summary)
 
