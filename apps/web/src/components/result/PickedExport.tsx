@@ -144,11 +144,12 @@ export function PickedExport({
   return (
     <TerminalWindow
       title="refactor.me — export"
-      bodyClassName="flex flex-col gap-3 bg-paper p-4 sm:p-5"
+      bodyClassName="flex flex-col gap-3 bg-paper p-4 sm:p-6"
     >
-      {/* 창 몸통은 위의 제안 창(`SuggestionWindow`)처럼 바탕색입니다.
-          말풍선 본문은 흰 면(`surface`)이라, 제안 창의 흰 카드처럼 바탕 위에
-          떠 보입니다 — GitHub 댓글도 회색 바탕 위 흰 본문입니다. 오른쪽 여백(`pr-6`)은 왼쪽보다 넓게 둡니다 — 긴 할 일
+      {/* 창 몸통은 위의 제안 창(`SuggestionWindow`)과 바탕색 · 안쪽 여백이
+          같습니다. 말풍선 본문은 흰 면(`surface`)이라, 제안 창의 흰 카드처럼
+          바탕 위에 떠 보입니다 — GitHub 댓글도 회색 바탕 위 흰 본문입니다.
+          말풍선 안 오른쪽 여백(`pr-6`)은 왼쪽보다 넓게 둡니다 — 긴 할 일
           줄이 테두리에 붙어 꺾이면 답답하게 읽힙니다. */}
       {/* 무엇이 되는지 먼저, 읽히는 크기로 말하고 같은 줄 오른쪽에 내보내기
           단추를 둡니다 — GitHub 이슈 화면의 `New issue` 와 그 옆 복사 단추처럼,
