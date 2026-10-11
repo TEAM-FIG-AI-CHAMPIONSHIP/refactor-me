@@ -4,9 +4,10 @@ import type { Picks } from "./suggestion-picks";
 /**
  * 결과 화면의 결과물 내보내기 (#300).
  *
- * 범위는 **둘 다**입니다 — 아무것도 고르지 않았으면 이 페이지 전체를, 한 줄이라도
- * 골랐으면 고른 것만 내보냅니다. 체크하지 않은 사람도 결과를 바로 들고 갈 수
- * 있어야 하고, 고른 사람에게 고르지 않은 것까지 얹어 주면 고른 의미가 없습니다.
+ * **고른 것만** 내보냅니다. 처음에는 아무것도 고르지 않으면 페이지 전체를
+ * 내보내기로 합의했지만(#300), 화면을 다듬으며 뺐습니다 — 고르지 않은 화면은
+ * 예전처럼 안내 문구만 둡니다. 체크가 곧 "이번에 할 것 고르기" 라, 고르지 않은
+ * 것까지 얹어 주면 고른 의미가 없습니다.
  *
  * 내보낸 글은 **두 무리로 나눕니다**. 화면이 두 무리로 나뉘어 있는데 글이 한
  * 묶음이면, 붙여 넣은 뒤 어느 카드가 어느 쪽이었는지 다시 알 길이 없습니다.
@@ -41,8 +42,7 @@ export type ExportItem = {
 export type ExportGroup = { title: string; items: ExportItem[] };
 
 export type ExportSelection = {
-  scope: "all" | "picked";
-  /** 내보내는 할 일 줄 수. */
+  /** 내보내는 할 일 줄 수. 0 이면 고른 것이 없습니다. */
   count: number;
   groups: ExportGroup[];
 };
@@ -83,10 +83,6 @@ export function selectExport({
   picks: Picks;
   evidence: Record<string, Evidence>;
 }): ExportSelection {
-  const anyPicked = groups.some(({ cards }) =>
-    cards.some((card) => pickedSteps(card, picks).length > 0),
-  );
-
   const selected = groups
     .map(({ title, cards }) => ({
       title,
@@ -94,7 +90,7 @@ export function selectExport({
         .map((card) => ({
           title: card.title,
           ...(card.from ? { from: card.from } : {}),
-          steps: anyPicked ? pickedSteps(card, picks) : card.steps,
+          steps: pickedSteps(card, picks),
           links: linksOf(card.evidenceIds, evidence),
         }))
         .filter((item) => item.steps.length > 0),
@@ -103,7 +99,6 @@ export function selectExport({
     .filter((group) => group.items.length > 0);
 
   return {
-    scope: anyPicked ? "picked" : "all",
     count: selected.reduce(
       (sum, group) =>
         sum + group.items.reduce((n, item) => n + item.steps.length, 0),

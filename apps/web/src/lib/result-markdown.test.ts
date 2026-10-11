@@ -58,22 +58,20 @@ const groups = [
 ];
 
 describe("무엇을 내보낼지 고른다", () => {
-  it("아무것도 안 골랐으면 페이지 전체를 내보낸다", () => {
+  it("아무것도 안 골랐으면 내보낼 것이 없다", () => {
     const result = selectExport({ groups, picks: {}, evidence });
 
-    expect(result.scope).toBe("all");
-    expect(result.count).toBe(5);
-    expect(result.groups.map((g) => g.items.length)).toEqual([2, 1]);
+    expect(result.count).toBe(0);
+    expect(result.groups).toEqual([]);
   });
 
-  it("하나라도 골랐으면 고른 카드의 고른 줄만 내보낸다", () => {
+  it("고른 카드의 고른 줄만 내보낸다", () => {
     const result = selectExport({
       groups,
       picks: { d1: { title: "배정 엔진 확장", steps: ["부하 시험하기"] } },
       evidence,
     });
 
-    expect(result.scope).toBe("picked");
     expect(result.count).toBe(1);
     expect(result.groups).toEqual([
       {
@@ -110,8 +108,7 @@ describe("무엇을 내보낼지 고른다", () => {
       evidence,
     });
 
-    expect(result.scope).toBe("all");
-    expect(result.count).toBe(5);
+    expect(result.count).toBe(0);
   });
 
   it("근거 링크는 블로그 글만 싣고, 없는 근거 id 는 건너뛴다", () => {
@@ -122,7 +119,7 @@ describe("무엇을 내보낼지 고른다", () => {
           cards: [{ id: "x", title: "카드", steps: ["줄"], evidenceIds: ["job1", "missing", "ev1"] }],
         },
       ],
-      picks: {},
+      picks: { x: { title: "카드", steps: ["줄"] } },
       evidence,
     });
 
@@ -144,7 +141,11 @@ describe("무엇을 내보낼지 고른다", () => {
 
 describe("마크다운으로 만든다", () => {
   it("무리별 절 → 카드 → 체크리스트 → 근거 글 순서다", () => {
-    const { groups: selected } = selectExport({ groups, picks: {}, evidence });
+    /* 카드의 줄을 모두 고른 경우입니다. */
+    const pickAll = Object.fromEntries(
+      [...NEW, ...DEEPEN].map((c) => [c.id, { title: c.title, steps: c.steps }]),
+    );
+    const { groups: selected } = selectExport({ groups, picks: pickAll, evidence });
     const md = toResultMarkdown({
       heading: "GS리테일 · 백엔드 — 다음에 만들 것",
       sourceUrl: "https://refactor.me/companies/gs-retail/backend",

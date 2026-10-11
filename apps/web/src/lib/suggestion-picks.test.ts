@@ -85,7 +85,6 @@ describe("담기 바구니는 회사×직무로 나뉜다", () => {
       picks: picksFor(NEXTREE),
       evidence: {},
     });
-    expect(result.scope).toBe("picked");
     expect(result.groups[0].items[0].steps).toEqual(["단계 분기 설계하기"]);
   });
 
@@ -115,7 +114,7 @@ describe("담기 바구니는 회사×직무로 나뉜다", () => {
       picks: picksFor(NEXTREE),
       evidence: {},
     });
-    expect(result.scope).toBe("all");
+    expect(result.count).toBe(0);
   });
 
   it("다른 조합에 갔다 돌아와도 먼저 담은 것이 남아 있다", () => {
