@@ -307,15 +307,20 @@ export function RepositoryForm({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
-            {repositories.length < MAX_REPOSITORIES && (
-              <Button
-                variant="secondary"
-                onClick={() => setDraft([...repositories, ""])}
-              >
-                <PlusIcon size={14} strokeWidth={1.7} />
-                저장소 추가
-              </Button>
-            )}
+            {/* 다 차도 버튼을 숨기지 않고 끕니다. 숨기면 몇 개까지 되는지,
+                왜 더 못 넣는지 알 길이 없습니다. */}
+            <Button
+              variant="secondary"
+              onClick={() => setDraft([...repositories, ""])}
+              disabled={repositories.length >= MAX_REPOSITORIES}
+              aria-label={`저장소 추가 (${MAX_REPOSITORIES}개까지, 지금 ${repositories.length}개)`}
+            >
+              <PlusIcon size={14} strokeWidth={1.7} />
+              저장소 추가
+              <span className="font-mono text-caption text-ink-muted">
+                {repositories.length}/{MAX_REPOSITORIES}
+              </span>
+            </Button>
             <Button
               variant="secondary"
               onClick={runAnalysis}
