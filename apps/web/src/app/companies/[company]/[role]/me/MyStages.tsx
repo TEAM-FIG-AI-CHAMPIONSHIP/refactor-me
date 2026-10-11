@@ -35,9 +35,9 @@ import type { Stage } from "@/lib/personalize";
  * 안 해본 것이 몇 개인가**(`stageForSuggestion()`). 곧 지금 착수하면 새로
  * 배워야 하는 양이고, 그게 그대로 만들 순서입니다.
  *
- *   FIT   새로 배울 것 0개    → 지금 만들기
- *   STEP  새로 배울 것 1개    → 다음에 만들기
- *   FAR   새로 배울 것 2개 이상 → 나중에 만들기
+ *   FIT   새로 배울 것 0개    → 지금 바로 시작
+ *   STEP  새로 배울 것 1개    → 다음 목표
+ *   FAR   새로 배울 것 2개 이상 → 도전해보기
  *
  * 그래서 **역량을 앞에 세웁니다.** 전에는 역량이 카드 맨 아래 각주("한 걸음
  * — …")로 붙어 원인과 결과가 뒤집혀 있었습니다. 묶는 일은
@@ -70,9 +70,9 @@ import type { Stage } from "@/lib/personalize";
  * ──────────────────────────────────────────────────────────────────────
  */
 const STAGE_TITLE: Record<Stage, string> = {
-  fit: "지금 만들기",
-  step: "다음에 만들기",
-  far: "나중에 만들기",
+  fit: "지금 바로 시작",
+  step: "다음 목표",
+  far: "도전해보기",
 };
 
 /**
@@ -89,7 +89,7 @@ const STAGE_TITLE: Record<Stage, string> = {
  * 세 줄은 **한 마디씩, 완전히 같은 꼴**입니다. 길이가 제각각이면 셋을
  * 나란히 놓고 견줄 수가 없고, 절마다 다른 것을 말하는 것처럼 보입니다.
  * 처음에는 "…라 바로 이어서 할 수 있어요", "…해서 순서를 뒤로 뒀어요" 처럼
- * 뒷말을 붙여 봤는데, 그건 제목(`지금 / 다음에 / 나중에 만들기`)이 이미
+ * 뒷말을 붙여 봤는데, 그건 제목(`지금 바로 시작 / 다음 목표 / 도전해보기`)이 이미
  * 하는 말이라 같은 줄에 두 번 놓였습니다. 설명이 맡을 몫은 **근거 하나**
  * 입니다.
  */
@@ -189,20 +189,24 @@ function PickToggle({
  */
 function SuggestionRow({
   item,
-  evidence,
+  links,
   picked,
   onToggle,
   issue,
+  continuingExperience,
 }: {
   item: Item;
-  evidence: Record<string, Evidence>;
+  links: Evidence[];
   picked: boolean;
   onToggle: () => void;
   issue: React.ReactNode;
+  /** FIT 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
+  continuingExperience?: string;
 }) {
-  const links = item.evidenceIds
-    .map((id) => evidence[id])
-    .filter((e): e is Evidence => !!e);
+  let blogCount = 0;
+  for (const link of links) {
+    if (link.source === "blog") blogCount += 1;
+  }
 
   return (
     <article
@@ -218,6 +222,11 @@ function SuggestionRow({
           <p className="text-caption text-ink-muted">{item.from}</p>
         )}
         <h3 className="text-h3 font-semibold text-pretty">{item.title}</h3>
+        {continuingExperience && (
+          <p className="text-body-sm break-keep text-ink-soft">
+            이어지는 내 경험: {continuingExperience}
+          </p>
+        )}
       </div>
 
       {/* 둘 다 왼쪽에서 시작합니다. 카드 안의 다른 줄이 모두 왼쪽 정렬이라
@@ -236,9 +245,22 @@ function SuggestionRow({
           아무 열린 group 이나** 잡습니다 — 묶음이 펼쳐져 있으면 접혀 있는
           이 줄의 화살표까지 같이 돌아갔습니다. */}
       <details className="group/steps border-t border-line pt-3">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-mono text-meta text-ink-muted transition-colors hover:text-ink">
-          해볼 것 {item.steps.length}가지
-          {links.length > 0 && ` · 근거 ${links.length}건`}
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-caption text-ink-muted transition-colors hover:text-ink">
+          해볼 것
+          <span className="font-mono text-meta tabular-nums">
+            {item.steps.length}
+          </span>
+          가지
+          {blogCount > 0 && (
+            <>
+              <span aria-hidden="true">·</span>
+              이 회사 블로그 글
+              <span className="font-mono text-meta tabular-nums">
+                {blogCount}
+              </span>
+              편
+            </>
+          )}
           <ChevronDownIcon
             size={13}
             className="transition-transform group-open/steps:rotate-180"
@@ -330,7 +352,7 @@ function CapabilityGroup({
         <span className="text-body-sm text-ink-soft">{lead}</span>
         <span className="ml-auto flex items-center gap-3">
           <span className="flex items-baseline gap-1.5 text-caption text-ink-muted">
-            과제
+            프로젝트
             <span className="font-mono text-meta tabular-nums">{count}개</span>
           </span>
           <ChevronDownIcon
@@ -398,7 +420,7 @@ export function MyStages({
       <div className="flex max-w-3xl flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="만든 것을 알려주면 이 회사에서 만들어 볼 과제를 만들 순서대로 나눠 드려요."
+          description="만든 것을 알려주면 이 회사에서 만들어 볼 프로젝트를 만들 순서대로 나눠 드려요."
         />
         <ButtonLink href={experienceHref} className="self-start">
           경험 고르러 가기
@@ -433,17 +455,14 @@ export function MyStages({
      모르는 값이라 여기서 읽습니다. */
   const repos = input.repos ?? [];
 
-  const issueFor = (item: Item) => (
+  const issueFor = (item: Item, links: Evidence[]) => (
     <IssueButton
       repos={repos}
       draft={{
         title: item.title,
         from: item.from,
         steps: item.steps,
-        evidence: item.evidenceIds
-          .map((id) => evidence[id])
-          .filter((e): e is Evidence => !!e)
-          .map((e) => ({ title: e.title, url: e.url })),
+        evidence: links.map((e) => ({ title: e.title, url: e.url })),
         source: {
           companyName: analysis.company.name,
           jobName: analysis.job.name,
@@ -453,17 +472,26 @@ export function MyStages({
     />
   );
 
-  const renderRows = (list: Item[]) =>
-    list.map((item) => (
-      <SuggestionRow
-        key={item.id}
-        item={item}
-        evidence={evidence}
-        picked={picks.has(item.id)}
-        onToggle={() => picks.toggle(item.id)}
-        issue={issueFor(item)}
-      />
-    ));
+  const renderRows = (list: Item[], showContinuing = false) =>
+    list.map((item) => {
+      const links = item.evidenceIds
+        .map((id) => evidence[id])
+        .filter((e): e is Evidence => !!e);
+      const names = showContinuing
+        ? item.itemIds.map((id) => label(id)).join(" · ")
+        : "";
+      return (
+        <SuggestionRow
+          key={item.id}
+          item={item}
+          links={links}
+          picked={picks.has(item.id)}
+          onToggle={() => picks.toggle(item.id)}
+          issue={issueFor(item, links)}
+          continuingExperience={names || undefined}
+        />
+      );
+    });
 
   const groupAction = (group: ByCapability<Item>) => {
     const ids = group.suggestions.map((s) => s.id);
@@ -490,15 +518,15 @@ export function MyStages({
           실리므로 이 줄은 저절로 없어집니다. */}
       {picks.stale && (
         <p className="text-body-sm break-keep text-ink-soft">
-          과제가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
+          프로젝트가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
         </p>
       )}
 
       {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
-        <SectionHead stage="fit" count={fit.length} noun="과제" unit="개" />
+        <SectionHead stage="fit" count={fit.length} noun="프로젝트" unit="개" />
         {fit.length > 0 ? (
-          <div className="flex flex-col gap-3">{renderRows(fit)}</div>
+          <div className="flex flex-col gap-3">{renderRows(fit, true)}</div>
         ) : (
           /* 비었을 때 큰 박스를 세우지 않습니다. 경험 5개 기준 77.9% 가 이
              상태라, 화면에서 가장 위·가장 강조된 자리가 늘 빈 상자가 됩니다.
@@ -597,7 +625,7 @@ export function MyStages({
             {orphans.length > 0 && (
               <details className="group/rest">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
-                  어느 경험에도 묶이지 않은 과제 {orphans.length}개
+                  어느 경험에도 묶이지 않은 프로젝트 {orphans.length}개
                   <ChevronDownIcon
                     size={13}
                     className="transition-transform group-open/rest:rotate-180"

@@ -27,8 +27,7 @@
       "id": "dom-com2us-02",
       "label": "서버 인프라·네트워킹·DB 고가용성 엔지니어링",
       "counts": {
-        "blog": 9,
-        "job": 1
+        "blog": 9
       },
       "evidenceIds": [
         "ev-b4a93d7c6d88747f",
@@ -39,8 +38,7 @@
         "ev-482d5334b647fa0f",
         "ev-06b74089b194441c",
         "ev-a70cc7ccdbca6460",
-        "ev-679ba343145c495d",
-        "ev-job-2f1b2be48652e521"
+        "ev-679ba343145c495d"
       ]
     }
   ],
@@ -334,14 +332,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://on.com2us.com/tech/php-zend-memory-manager-deep-dive/"
-    },
-    {
-      "id": "ev-job-2f1b2be48652e521",
-      "title": "(플랫폼) 인프라전략 기획 담당자 (3년 이상)",
-      "publishedAt": "2026-06-29",
-      "source": "job",
-      "url": "https://com2us.recruiter.co.kr/career/career",
-      "collectedAt": "2026-09-13"
     }
   ]
 }
