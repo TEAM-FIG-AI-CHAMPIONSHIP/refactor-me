@@ -178,6 +178,35 @@ export function stageForSuggestion(
 }
 
 /**
+ * `/me` 가 프로젝트를 어느 칸에 놓을지.
+ *
+ * `stageForSuggestion()` 은 직무 밖 항목까지 세어 회사를 나눕니다. 이 화면의
+ * 카드는 직무 안에서 고를 수 있는 이름만 적으므로, 칸도 그 집합으로
+ * 나눕니다. 안 그러면 "경험을 여러 개 얻을 수 있어요" 아래에 이름이 하나도
+ * 없거나 하나만 붙습니다.
+ *
+ * `unnamed` 는 아직 시작은 못 하는데 적을 이름이 없는 프로젝트입니다.
+ * 요구 경험이 비었거나, 모자란 것이 전부 직무 밖일 때입니다. 도전해보기
+ * 맨 아래에 따로 둡니다.
+ */
+export function mePlacement(
+  itemIds: string[],
+  input: ExperienceInput | null,
+  /** 이 직무에서 고를 수 있는 항목만(`roleItemIds()`). */
+  candidateItemIds: string[],
+): { bucket: Stage | "unnamed"; gainedIds: string[] } {
+  const { stage, missing } = stageForSuggestion(itemIds, input);
+  const missingSet = new Set(missing);
+  const gainedIds = input
+    ? candidateItemIds.filter((id) => missingSet.has(id))
+    : [];
+  if (stage === "fit") return { bucket: "fit", gainedIds };
+  if (gainedIds.length === 0) return { bucket: "unnamed", gainedIds };
+  if (gainedIds.length === 1) return { bucket: "step", gainedIds };
+  return { bucket: "far", gainedIds };
+}
+
+/**
  * 역량 하나와, 그 역량이 이 회사에서 열어 주는 제안들.
  *
  * ─────────────────────────────────────────────────────────────────────────

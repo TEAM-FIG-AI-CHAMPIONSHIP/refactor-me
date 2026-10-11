@@ -3,10 +3,8 @@
 import { useEffect, useState } from "react";
 import type { Analysis, Evidence, ExperienceItem } from "@/types/data";
 import {
-  groupByMissing,
-  stageForSuggestion,
-  ungrouped,
-  type ByCapability,
+  mePlacement,
+  type Stage,
 } from "@/lib/personalize";
 import { saveExperience, useExperience } from "@/lib/experience-store";
 import {
@@ -23,7 +21,7 @@ import {
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
 import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
-import { ButtonLink, Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { cardStyle } from "@/components/ui/Card";
 import { CheckMark } from "@/components/ui/CheckMark";
 import { Empty } from "@/components/ui/state/Empty";
@@ -31,7 +29,6 @@ import { ArrowRightIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { RoadmapExport } from "./RoadmapExport";
 import { IssueButton } from "@/components/result/IssueButton";
-import type { Stage } from "@/lib/personalize";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
@@ -44,20 +41,17 @@ import type { Stage } from "@/lib/personalize";
  * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
  * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
  *
- * 세 절을 가르는 것은 하나뿐입니다 — 과제가 요구하는 경험 가운데 **아직
- * 안 해본 것이 몇 개인가**(`stageForSuggestion()`). 곧 지금 착수하면 새로
- * 배워야 하는 양이고, 그게 그대로 만들 순서입니다.
+ * 세 절을 가르는 것은 카드에 적을 수 있는 경험, 곧 이 직무에서 아직 안 해본
+ * 것이 몇 개인가입니다(`mePlacement()`).
  *
- *   FIT   새로 배울 것 0개    → 지금 바로 시작
- *   STEP  새로 배울 것 1개    → 다음 목표
- *   FAR   새로 배울 것 2개 이상 → 도전해보기
+ *   FIT     얻을 경험 0개, 요구를 다 갖춤 → 지금 바로 시작
+ *   STEP    얻을 경험 1개               → 다음 목표
+ *   FAR     얻을 경험 2개 이상           → 도전해보기
+ *   unnamed 아직 못 하는데 적을 이름이 없음 → 도전해보기 맨 아래
  *
- * 그래서 **역량을 앞에 세웁니다.** 전에는 역량이 카드 맨 아래 각주("한 걸음
- * — …")로 붙어 원인과 결과가 뒤집혀 있었습니다. 묶는 일은
- * `groupByMissing()` 이 합니다.
- *
- * `fit` 은 그대로 제안 카드입니다 — 여기서는 모자란 역량이 없어서 묶을
- * 이름이 없고, 바로 할 수 있는 것이라 카드가 가장 커야 합니다.
+ * `다음 목표`와 `도전해보기`는 프로젝트를 앞에 둡니다. 카드에는 그 프로젝트를
+ * 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에 세워 "이걸 배워야
+ * 프로젝트를 할 수 있다"고 읽히지 않게 합니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
 /**
@@ -89,27 +83,13 @@ const STAGE_TITLE: Record<Stage, string> = {
 };
 
 /**
- * 설명은 세 절이 **같은 짜임**을 씁니다 — 지금 착수하면 **새로 배워야 하는
- * 경험이 몇 개인가**. 제목이 순서를 말하고, 설명이 그 순서의 근거를 댑니다.
- *
- * 전에는 "이 회사가 쓰는 것과 고른 경험이 모두 겹쳐요" 였습니다. 두 가지가
- * 틀렸습니다. 하나는 `이 회사가 쓰는 것` 이 한 화면에서 두 대상을 가리킨
- * 것입니다 — 제목 위 부제에서는 **과제 수**를, 여기서는 **과제가 요구하는
- * 경험**을 뜻했습니다. 다른 하나는 `겹치다` 가 무엇과 무엇이 겹치는지 끝내
- * 말하지 않는다는 것입니다. 지금은 셋 다 세는 대상이 하나입니다 — 새로 배울
- * 경험(#221).
- *
- * 세 줄은 **한 마디씩, 완전히 같은 꼴**입니다. 길이가 제각각이면 셋을
- * 나란히 놓고 견줄 수가 없고, 절마다 다른 것을 말하는 것처럼 보입니다.
- * 처음에는 "…라 바로 이어서 할 수 있어요", "…해서 순서를 뒤로 뒀어요" 처럼
- * 뒷말을 붙여 봤는데, 그건 제목(`지금 바로 시작 / 다음 목표 / 도전해보기`)이 이미
- * 하는 말이라 같은 줄에 두 번 놓였습니다. 설명이 맡을 몫은 **근거 하나**
- * 입니다.
+ * 칸 제목 옆의 한 줄. 아래에는 프로젝트가 놓이고, 그 카드에 얻을 경험이
+ * 붙습니다(#282).
  */
 const STAGE_NOTE: Record<Stage, string> = {
-  fit: "새로 배울 경험이 없어요",
-  step: "새로 배울 경험이 하나뿐이에요",
-  far: "새로 배울 경험이 두 가지 이상이에요",
+  fit: "고른 경험으로 아래 프로젝트를 바로 시작할 수 있어요",
+  step: "아래 프로젝트를 하면 경험을 하나 얻을 수 있어요",
+  far: "아래 프로젝트를 하면 여러 경험을 얻을 수 있어요",
 };
 
 type Item = {
@@ -128,16 +108,19 @@ function SectionHead({
   count,
   noun,
   unit,
+  showNote = false,
 }: {
   stage: Stage;
   count: number;
   /**
-   * 무엇을 센 수인지. `fit` 은 과제를, 나머지는 경험을 셉니다 — 단위가 다른
-   * 세 숫자가 이름 없이 같은 자리에 놓이면 서로 비교되는 것처럼 보입니다.
-   * 리뷰에서 실제로 "3개가 뭐지" 가 나왔습니다(#221).
+   * 무엇을 센 수인지. 세 칸 모두 프로젝트 수입니다. 이름 없이 숫자만 놓이면
+   * 서로 비교되는 것처럼 보입니다. 리뷰에서 실제로 "3개가 뭐지" 가
+   * 나왔습니다(#221).
    */
   noun: string;
   unit: string;
+  /** 아래 목록이 이 문장과 맞을 때만. 빈 칸의 `아직 없어요`와는 같이 두지 않습니다. */
+  showNote?: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
@@ -145,16 +128,20 @@ function SectionHead({
       {/* 옆의 제목이 이미 무엇인지 말하므로 배지는 코드만 답니다. 색을 못 보는
           경우를 위해 코드는 남깁니다. */}
       <StageBadge stage={stage} label={null} />
-      <span className="text-caption text-ink-muted">{STAGE_NOTE[stage]}</span>
-      {/* 세는 이름은 고딕, 수는 고정폭입니다. 고정폭 한글은 자간이 벌어져
-          (`docs/design-system.md` 타이포) 두 글자만 적어도 흩어져 보입니다. */}
-      <span className="ml-auto flex items-baseline gap-1.5 text-caption text-ink-muted">
-        {noun}
-        <span className="font-mono text-meta tabular-nums">
-          {count}
-          {unit}
+      {showNote && (
+        <span className="text-caption text-ink-muted">{STAGE_NOTE[stage]}</span>
+      )}
+      {/* 0이면 숫자 줄을 두지 않습니다. `프로젝트 0개`는 바로 아래 `아직 없어요`와
+          같은 말을 두 번 합니다. 세는 이름은 고딕, 수는 고정폭입니다. */}
+      {count > 0 && (
+        <span className="ml-auto flex items-baseline gap-1.5 text-caption text-ink-muted">
+          {noun}
+          <span className="font-mono text-meta tabular-nums">
+            {count}
+            {unit}
+          </span>
         </span>
-      </span>
+      )}
     </div>
   );
 }
@@ -219,6 +206,7 @@ function SuggestionRow({
   onToggle,
   issue,
   continuingExperience,
+  gainedExperience,
 }: {
   item: Item;
   links: Evidence[];
@@ -227,6 +215,8 @@ function SuggestionRow({
   issue: React.ReactNode;
   /** FIT 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
   continuingExperience?: string;
+  /** STEP·FAR 카드. 이 프로젝트를 하면 얻을 수 있는 경험 이름. */
+  gainedExperience?: string;
 }) {
   let blogCount = 0;
   for (const link of links) {
@@ -250,6 +240,11 @@ function SuggestionRow({
         {continuingExperience && (
           <p className="text-body-sm break-keep text-ink-soft">
             이어지는 내 경험: {continuingExperience}
+          </p>
+        )}
+        {gainedExperience && (
+          <p className="text-body-sm break-keep text-ink-soft">
+            이 프로젝트로 얻을 수 있는 경험: {gainedExperience}
           </p>
         )}
       </div>
@@ -320,77 +315,6 @@ function SuggestionRow({
         )}
       </details>
     </article>
-  );
-}
-
-/**
- * 경험 하나와 그것이 여는 제안들.
- *
- * 머리가 경험이고 몸이 제안입니다. 이 순서가 이 화면의 요점입니다 — "이걸
- * 하면 → 이게 열린다". 전에는 제안이 머리였고 경험이 각주였습니다.
- */
-function CapabilityGroup({
-  label,
-  count,
-  lead,
-  defaultOpen,
-  children,
-  action,
-}: {
-  label: string;
-  count: number;
-  /**
-   * 경험 이름 옆에 붙는 말. 칸마다 다릅니다 — `step` 은 배우면서 만들면
-   * 되고, `far` 는 배워도 아직 한 걸음이 더 남습니다. 수는 여기 적지
-   * 않습니다. 오른쪽에 `과제 3개` 가 이미 있어서 한 줄에 같은 수가 두 번
-   * 놓입니다.
-   */
-  lead: string;
-  defaultOpen: boolean;
-  children: React.ReactNode;
-  action?: React.ReactNode;
-}) {
-  return (
-    <details
-      open={defaultOpen}
-      className={cardStyle("static", {
-        className: "group/cap flex flex-col overflow-hidden",
-      })}
-    >
-      {/* 카드 전체가 아니라 이 줄만 눌립니다. 그래서 카드는 `static` 이고
-          (`cardStyle` 위), 누를 수 있다는 표시는 **눌리는 영역 안에서만**
-          냅니다 — `docs/design-system.md` 가 `CandidateConfirm` 에 정해 둔
-          방식이고, `CheckMark` 가 `group-hover:border-accent` 로 같은 일을
-          합니다. 카드에 `action` 을 주면 아래 카드 본문처럼 안 눌리는
-          자리에서도 "누르면 열린다" 고 말하게 됩니다.
-
-반응하는 것은 **글자와 화살표**입니다. 바탕도 함께 움직여 볼까 했는데
-          이 줄은 `sunken` 위에 있어서 `accent-tint` 로 가도 라이트 테마에서
-          RGB 차가 16뿐이라 눈에 안 띕니다(`ghost` 버튼이 먹히는 것은 투명에서
-          출발해 차가 39이기 때문입니다). 글자는 `ink → accent` 로 252라
-          이쪽이 실제 신호입니다. 안 보이는 규칙은 두지 않습니다.
-
-          `group/head` 로 이름을 붙입니다. 이 안에 `group` 을 쓰는 것이 또
-          있어서(카드 안 `해볼 것` 펼치기) 이름 없이 두면 서로 걸립니다. */}
-      <summary className="group/head flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 bg-sunken px-5 py-3.5 transition-colors group-open/cap:border-b group-open/cap:border-line sm:px-6">
-        <span className="text-h3 font-semibold text-ink">{label}</span>
-        <span className="text-body-sm text-ink-soft">{lead}</span>
-        <span className="ml-auto flex items-center gap-3">
-          <span className="flex items-baseline gap-1.5 text-caption text-ink-muted">
-            프로젝트
-            <span className="font-mono text-meta tabular-nums">{count}개</span>
-          </span>
-          <ChevronDownIcon
-            size={14}
-            className="text-ink-muted transition-[transform,color] group-open/cap:rotate-180 group-hover/head:text-ink"
-          />
-        </span>
-      </summary>
-      <div className="flex flex-col gap-3 p-4 sm:p-5">
-        {action}
-        {children}
-      </div>
-    </details>
   );
 }
 
@@ -500,23 +424,19 @@ export function MyStages({
   const evidence = Object.fromEntries(
     analysis.evidence.map((item) => [item.id, item]),
   );
-  const byId = new Map(items.map((item) => [item.id, item]));
   const label = (id: string) => itemLabels[id] ?? id;
 
-  const fit = items.filter(
-    (item) => stageForSuggestion(item.itemIds, input).stage === "fit",
-  );
-  const step = groupByMissing(items, input, candidateItemIds, "step");
-  const far = groupByMissing(items, input, candidateItemIds, "far");
-  const orphans = ungrouped(items, input, candidateItemIds);
-
-  /* `far` 는 꼬리가 깁니다 — 올리브영 백엔드에 경험 5개면 묶음 16개가 나오고
-     그중 13개가 제안 1~2개짜리입니다. 많이 쓰이는 것 셋만 펴고 나머지는
-     접습니다. "경험을 더 쌓아야 한다" 는 말은 **무엇부터** 가 있어야
-     쓸모가 있습니다. */
-  const FAR_LEAD = 3;
-  const farHead = far.slice(0, FAR_LEAD);
-  const farTail = far.slice(FAR_LEAD);
+  /* 칸과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
+     개수로 나누므로, 칸 설명과 카드 줄이 같은 수를 말합니다. */
+  const placed = items.map((item) => ({
+    item,
+    ...mePlacement(item.itemIds, input, candidateItemIds),
+  }));
+  const fit = placed.filter((row) => row.bucket === "fit");
+  const stepItems = placed.filter((row) => row.bucket === "step");
+  const farItems = placed.filter((row) => row.bucket === "far");
+  const unnamed = placed.filter((row) => row.bucket === "unnamed");
+  const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
 
   /* 저장소는 경험 입력에 들어 있습니다(역매칭 흐름을 거쳐 왔다면). 서버는
      모르는 값이라 여기서 읽습니다. */
@@ -539,14 +459,19 @@ export function MyStages({
     />
   );
 
-  const renderRows = (list: Item[], showContinuing = false) =>
-    list.map((item) => {
+  const renderRows = (
+    list: typeof placed,
+    kind: "continuing" | "gained" | "plain" = "plain",
+  ) =>
+    list.map(({ item, gainedIds }) => {
       const links = item.evidenceIds
         .map((id) => evidence[id])
         .filter((e): e is Evidence => !!e);
-      const names = showContinuing
-        ? item.itemIds.map((id) => label(id)).join(" · ")
-        : "";
+      const continuing =
+        kind === "continuing"
+          ? item.itemIds.map((id) => label(id)).join(" · ")
+          : "";
+      const gained = kind === "gained" ? gainedLabel(gainedIds) : "";
       return (
         <SuggestionRow
           key={item.id}
@@ -555,28 +480,11 @@ export function MyStages({
           picked={picks.has(item.id)}
           onToggle={() => picks.toggle(item.id)}
           issue={issueFor(item, links)}
-          continuingExperience={names || undefined}
+          continuingExperience={continuing || undefined}
+          gainedExperience={gained || undefined}
         />
       );
     });
-
-  const groupAction = (group: ByCapability<Item>) => {
-    const ids = group.suggestions.map((s) => s.id);
-    const allPicked = ids.every((id) => picks.has(id));
-    if (ids.length < 2) return null;
-    return (
-      /* `ghost` 는 마우스를 올리기 전까지 누를 수 있는 것으로 보이지
-         않았습니다. 테두리가 있는 형태로 바꿉니다 — 테두리는 조작할 수 있다는
-         약속이고, 여기는 실제로 누르는 자리입니다. */
-      <Button
-        variant="secondary"
-        onClick={() => (allPicked ? picks.remove(ids) : picks.add(ids))}
-        className="self-start px-3 py-1.5 text-body-sm"
-      >
-        {allPicked ? `${ids.length}개 모두 빼기` : `${ids.length}개 모두 담기`}
-      </Button>
-    );
-  };
 
   const answer = (id: string, value: FollowUpAnswer) => {
     if (!followUp) return;
@@ -615,9 +523,15 @@ export function MyStages({
 
       {/* ── 지금 바로 시작할 수 있는 제안 ── */}
       <section className="flex flex-col gap-3.5">
-        <SectionHead stage="fit" count={fit.length} noun="프로젝트" unit="개" />
+        <SectionHead
+          stage="fit"
+          count={fit.length}
+          noun="프로젝트"
+          unit="개"
+          showNote={fit.length > 0}
+        />
         {fit.length > 0 ? (
-          <div className="flex flex-col gap-3">{renderRows(fit, true)}</div>
+          <div className="flex flex-col gap-3">{renderRows(fit, "continuing")}</div>
         ) : (
           /* 비었을 때 큰 박스를 세우지 않습니다. 경험 5개 기준 77.9% 가 이
              상태라, 화면에서 가장 위·가장 강조된 자리가 늘 빈 상자가 됩니다.
@@ -626,98 +540,50 @@ export function MyStages({
         )}
       </section>
 
-      {/* ── 경험 한 가지만 더하면 되는 제안 ── */}
+      {/* ── 하면 경험을 하나 얻는 프로젝트 ── */}
       <section className="flex flex-col gap-3.5">
         <SectionHead
           stage="step"
-          count={step.length}
-          noun="경험"
-          unit="가지"
+          count={stepItems.length}
+          noun="프로젝트"
+          unit="개"
+          showNote={stepItems.length > 0}
         />
-        {step.length > 0 ? (
+        {stepItems.length > 0 ? (
           <div className="flex flex-col gap-3">
-            {step.map((group) => (
-              <CapabilityGroup
-                key={group.itemId}
-                label={label(group.itemId)}
-                lead="이걸 배우면서 만들면 돼요"
-                count={group.suggestions.length}
-                defaultOpen
-                action={groupAction(group)}
-              >
-                {renderRows(group.suggestions)}
-              </CapabilityGroup>
-            ))}
+            {renderRows(stepItems, "gained")}
           </div>
         ) : (
           <EmptyStage />
         )}
       </section>
 
-      {/* ── 경험이 더 쌓여야 닿는 제안 ── */}
+      {/* ── 하면 경험을 여러 개 얻는 프로젝트 ── */}
       <section className="flex flex-col gap-3.5">
         <SectionHead
           stage="far"
-          count={far.length}
-          noun="경험"
-          unit="가지"
+          count={farItems.length + unnamed.length}
+          noun="프로젝트"
+          unit="개"
+          showNote={farItems.length > 0}
         />
-        {far.length > 0 || orphans.length > 0 ? (
+        {farItems.length > 0 || unnamed.length > 0 ? (
           <div className="flex flex-col gap-3">
-            {farHead.map((group) => (
-              <CapabilityGroup
-                key={group.itemId}
-                label={label(group.itemId)}
-                lead="이걸 배우면 한 걸음씩 가까워져요"
-                count={group.suggestions.length}
-                defaultOpen={false}
-                action={groupAction(group)}
-              >
-                {renderRows(group.suggestions)}
-              </CapabilityGroup>
-            ))}
-
-            {/* 꼬리는 한 겹 더 접습니다. 제안 1~2개짜리 묶음이 열 개 넘게
-                늘어서면 "무엇부터" 가 사라집니다. */}
-            {farTail.length > 0 && (
-              <details className="group/more">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
-                  나머지 경험 {farTail.length}가지 더 보기
-                  <ChevronDownIcon
-                    size={13}
-                    className="transition-transform group-open/more:rotate-180"
-                  />
-                </summary>
-                <div className="mt-3 flex flex-col gap-3">
-                  {farTail.map((group) => (
-                    <CapabilityGroup
-                      key={group.itemId}
-                      label={label(group.itemId)}
-                      lead="이걸 배우면 한 걸음씩 가까워져요"
-                      count={group.suggestions.length}
-                      defaultOpen={false}
-                      action={groupAction(group)}
-                    >
-                      {renderRows(group.suggestions)}
-                    </CapabilityGroup>
-                  ))}
-                </div>
-              </details>
-            )}
-
-            {/* 요구 경험이 안 적힌 제안. 묶을 이름이 없을 뿐 존재하는
-                제안이라 지우지 않습니다. */}
-            {orphans.length > 0 && (
+            {renderRows(farItems, "gained")}
+            {/* 요구 경험이 안 적혔거나 전부 직무 밖인 프로젝트. 이름을 붙일
+                수 없을 뿐 존재하는 프로젝트라 지우지 않습니다. 위 문장은
+                이름이 있는 카드에만 해당합니다. */}
+            {unnamed.length > 0 && (
               <details className="group/rest">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
-                  어느 경험에도 묶이지 않은 프로젝트 {orphans.length}개
+                  어느 경험에도 묶이지 않은 프로젝트 {unnamed.length}개
                   <ChevronDownIcon
                     size={13}
                     className="transition-transform group-open/rest:rotate-180"
                   />
                 </summary>
                 <div className="mt-3 flex flex-col gap-3">
-                  {renderRows(orphans)}
+                  {renderRows(unnamed)}
                 </div>
               </details>
             )}
@@ -732,20 +598,15 @@ export function MyStages({
         stageTitles={STAGE_TITLE}
         stageOrder={STAGE_ORDER}
         picked={[...picks.picked]
-          .map((id) => byId.get(id))
-          .filter((item): item is Item => !!item)
-          .map((item) => ({
-            id: item.id,
-            title: item.title,
-            from: item.from,
-            steps: item.steps,
-            stage: stageForSuggestion(item.itemIds, input).stage,
-            /* `step` 묶음 이름을 칸 제목에 덧붙입니다 — 화면에 보이는 것과
-               같은 말이라야 붙여 넣은 글을 나중에 화면과 맞춰 볼 수 있습니다. */
-            note:
-              stageForSuggestion(item.itemIds, input).missing.length === 1
-                ? label(stageForSuggestion(item.itemIds, input).missing[0])
-                : undefined,
+          .map((id) => placed.find((row) => row.item.id === id))
+          .filter((row): row is (typeof placed)[number] => !!row)
+          .map((row) => ({
+            id: row.item.id,
+            title: row.item.title,
+            from: row.item.from,
+            steps: row.item.steps,
+            stage: row.bucket === "unnamed" ? "far" : row.bucket,
+            gained: gainedLabel(row.gainedIds) || undefined,
           }))}
         onClear={picks.clear}
       />

@@ -26,8 +26,8 @@ export type PickedItem = {
   from?: string;
   steps: string[];
   stage: Stage;
-  /** `step` 이면 더해야 할 경험 이름. 절 제목에 덧붙습니다. */
-  note?: string;
+  /** 이 프로젝트를 하면 얻을 경험. 칸 제목이 아니라 항목 아래에 적습니다. */
+  gained?: string;
 };
 
 export function RoadmapExport({
@@ -49,13 +49,14 @@ export function RoadmapExport({
 
   const sections: RoadmapSection[] = stageOrder.map((stage) => {
     const items = picked.filter((item) => item.stage === stage);
-    /* 같은 칸 안에서 "한 걸음" 이 여럿이면 제목에 하나만 적을 수 없습니다.
-       전부 같을 때만 덧붙입니다. */
-    const notes = new Set(items.map((item) => item.note).filter(Boolean));
     return {
       title: stageTitles[stage],
-      note: notes.size === 1 ? [...notes][0] : undefined,
-      items: items.map(({ title, from, steps }) => ({ title, from, steps })),
+      items: items.map(({ title, from, steps, gained }) => ({
+        title,
+        from,
+        steps,
+        gained,
+      })),
     };
   });
 

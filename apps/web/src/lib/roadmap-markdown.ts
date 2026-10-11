@@ -16,6 +16,12 @@ export type RoadmapItem = {
   title: string;
   /** 심화 제안의 출발점. 신규에는 없습니다. */
   from?: string;
+  /**
+   * 이 프로젝트를 하면 얻을 경험. 칸 제목이 아니라 이 항목 아래에 둡니다.
+   * 칸에 프로젝트가 둘 이상이면 얻는 경험이 서로 달라, 절 제목에 하나만
+   * 적으면 담은 개수에 따라 모양이 바뀝니다.
+   */
+  gained?: string;
   steps: string[];
 };
 
@@ -45,6 +51,7 @@ export function toRoadmapMarkdown(
         [
           `#### ${item.title}`,
           ...(item.from ? [`> ${item.from}`] : []),
+          ...(item.gained ? [`> 얻을 경험: ${item.gained}`] : []),
           ...item.steps.map((step) => `- [ ] ${step}`),
         ].join("\n"),
       );

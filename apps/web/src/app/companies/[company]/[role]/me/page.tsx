@@ -117,13 +117,13 @@ export default async function CompanyResultForMePage({
                 있습니다) `MyStages` 안의 `SectionHead` 가 칸마다 맡고, 여기는
                 이 화면이 무엇인지만 적습니다.
 
-                #180 의 "세 칸 위 분포 막대" 는 일부러 안 만들었습니다. 재설계로
-                칸마다 세는 단위가 갈렸습니다 — `fit` 은 제안을, `step`·`far` 는
-                경험을 셉니다(`SectionHead` 의 `unit`). 단위가 다른 셋을 한
-                막대에 그리면 길이가 비교되는 것처럼 보여서 거짓 그림이
-                됩니다. 개수는 칸마다 숫자로 적습니다. */}
+                #180 의 "세 칸 위 분포 막대" 는 일부러 안 만들었습니다. 세 칸이
+                세는 것은 모두 프로젝트인데, 고른 경험에 따라 어느 칸이 비는지가
+                달라 한 막대의 길이로 견주면 거짓 그림이 됩니다. 개수는 칸마다
+                숫자로 적습니다. */}
             <p className="text-body text-pretty text-ink-soft">
-              이 회사에서 만들어 볼 프로젝트 {total}개를 순서대로 놨어요
+              {analysis.company.name} {analysis.job.name} 직무에 맞는 프로젝트를{" "}
+              {total}개 제안할게요. 고른 경험에 따라 순서대로 놨어요
             </p>
           </div>
 
@@ -148,7 +148,7 @@ export default async function CompanyResultForMePage({
               dataVersion={analysis.generatedAt.replace(/\D/g, "").slice(0, 14)}
               itemLabels={itemLabels}
               experienceHref={routes.companyExperience(company, role)}
-              /* 묶음 이름으로 쓸 수 있는 범위입니다. 이 직무에서 고를 수 있는
+              /* 카드에 적을 수 있는 경험의 범위입니다. 이 직무에서 고를 수 있는
                  항목만 넘깁니다 — 다른 직무 항목을 권하면 경험 입력 화면에서
                  찾을 수조차 없는 것을 가리킵니다. */
               candidateItemIds={roleItemIds(catalog, role)}
