@@ -228,13 +228,6 @@ export default async function CompanyResultPage({ params }: Props) {
   const domainLabels = Object.fromEntries(
     analysis.domains.map((domain) => [domain.id, domain.label]),
   );
-  /* 이슈 본문 맨 아래에 적을 출처. 이슈만 보고도 어디서 온 제안인지 알 수
-     있어야 합니다. */
-  const source = {
-    companyName: analysis.company.name,
-    jobName: analysis.job.name,
-    url: routes.companyResult(company, role),
-  };
 
   return (
     <>
@@ -293,8 +286,6 @@ export default async function CompanyResultPage({ params }: Props) {
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
                 domainLabels={domainLabels}
-                catalogVersion={catalog.version}
-                source={source}
               />
             </section>
           )}
@@ -310,7 +301,6 @@ export default async function CompanyResultPage({ params }: Props) {
                 evidence={evidence}
                 domainLabels={domainLabels}
                 catalogVersion={catalog.version}
-                source={source}
               />
             </section>
           )}

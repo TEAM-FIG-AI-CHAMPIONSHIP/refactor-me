@@ -79,9 +79,7 @@ export function PickedExport({
         <p className="text-body-sm break-keep text-ink-soft">
           해볼 것을 체크하면{" "}
           <span className="text-ink">README·이슈에 그대로 붙일 체크리스트</span>
-          가 돼요. 카드마다 있는{" "}
-          <span className="text-ink">GitHub 이슈로 만들기</span> 로 하나씩 바로
-          넘길 수도 있어요.
+          가 돼요.
         </p>
       ) : (
         <>

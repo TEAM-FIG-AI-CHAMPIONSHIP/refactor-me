@@ -28,7 +28,6 @@ import { Empty } from "@/components/ui/state/Empty";
 import { ArrowRightIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { RoadmapExport } from "./RoadmapExport";
-import { IssueButton } from "@/components/result/IssueButton";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
@@ -204,7 +203,6 @@ function SuggestionRow({
   links,
   picked,
   onToggle,
-  issue,
   continuingExperience,
   gainedExperience,
 }: {
@@ -212,7 +210,6 @@ function SuggestionRow({
   links: Evidence[];
   picked: boolean;
   onToggle: () => void;
-  issue: React.ReactNode;
   /** FIT 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
   continuingExperience?: string;
   /** STEP·FAR 카드. 이 프로젝트를 하면 얻을 수 있는 경험 이름. */
@@ -260,7 +257,6 @@ function SuggestionRow({
              읽어야 합니다. 결과 화면 체크박스도 체크해도 글이 그대로입니다. */
           label="로드맵에 담기"
         />
-        {issue}
       </div>
 
       {/* `group/steps` 로 이름을 붙입니다. 이름 없이 `group` 만 쓰면
@@ -330,7 +326,6 @@ export function MyStages({
   itemLabels,
   experienceHref,
   candidateItemIds,
-  resultHref,
   roleItems,
   selfHref,
 }: {
@@ -343,8 +338,6 @@ export function MyStages({
   experienceHref: string;
   /** 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). 묶음 이름의 범위입니다. */
   candidateItemIds: string[];
-  /** 이슈 본문에 적을 출처. */
-  resultHref: string;
   /** 이 직무에서 고를 수 있는 항목, 카탈로그 순서. 후속 질문 문구와 범위입니다. */
   roleItems: ExperienceItem[];
   /** 이 화면의 주소. 후속 질문을 이 탭에서 이미 보여 줬는지 적는 열쇠입니다. */
@@ -441,27 +434,6 @@ export function MyStages({
   const unnamed = placed.filter((row) => row.bucket === "unnamed");
   const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
 
-  /* 저장소는 경험 입력에 들어 있습니다(역매칭 흐름을 거쳐 왔다면). 서버는
-     모르는 값이라 여기서 읽습니다. */
-  const repos = input.repos ?? [];
-
-  const issueFor = (item: Item, links: Evidence[]) => (
-    <IssueButton
-      repos={repos}
-      draft={{
-        title: item.title,
-        from: item.from,
-        steps: item.steps,
-        evidence: links.map((e) => ({ title: e.title, url: e.url })),
-        source: {
-          companyName: analysis.company.name,
-          jobName: analysis.job.name,
-          url: resultHref,
-        },
-      }}
-    />
-  );
-
   const renderRows = (
     list: typeof placed,
     kind: "continuing" | "gained" | "plain" = "plain",
@@ -482,7 +454,6 @@ export function MyStages({
           links={links}
           picked={picks.has(item.id)}
           onToggle={() => picks.toggle(item.id)}
-          issue={issueFor(item, links)}
           continuingExperience={continuing || undefined}
           gainedExperience={gained || undefined}
         />

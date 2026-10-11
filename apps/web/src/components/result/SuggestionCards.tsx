@@ -19,7 +19,6 @@ import { foldView } from "@/lib/suggestion-fold";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
-import { IssueButton } from "@/components/result/IssueButton";
 
 /**
  * 카드 맨 윗줄.
@@ -184,8 +183,7 @@ function EvidenceLinks({
   const blogCount = items.filter((item) => item.source === "blog").length;
 
   return (
-    /* 바닥에 붙이는 일은 `CardFooter` 가 합니다 — 근거 줄만 내려가면 그 위
-       이슈 줄이 `steps` 뒤에 그대로 남아 카드마다 높이가 어긋납니다.
+    /* 바닥에 붙이는 일은 `CardFooter` 가 합니다.
        한글 문장은 고딕, 수만 고정폭입니다. 제안 근거에는 채용 공고가
        붙지 않아 `/me` 와 같은 말로 셉니다. */
     <details className="group/ev border-t border-line pt-3">
@@ -222,74 +220,15 @@ function EvidenceLinks({
 }
 
 /**
- * 카드 하나를 GitHub 이슈로 넘기는 줄.
- *
- * md 는 붙여 넣을 곳을 사용자가 정해야 해서 행동 직전에서 멈춥니다. 여기
- * 하나를 두면 "체크 → 복사 → 그래서 어디에?" 가 한 번에 끝납니다. 담기
- * 바구니를 건드리지 않으므로 체크 상태와 무관하게 언제나 누를 수 있습니다.
- */
-export type Source = { companyName: string; jobName: string; url?: string };
-
-/**
- * 카드 바닥. 이슈 줄과 근거 줄이 여기 함께 앉습니다.
+ * 카드 바닥. 근거 줄이 여기 앉습니다.
  *
  * 카드가 격자에 들어가면 같은 줄끼리 높이를 맞춥니다. 그런데 `steps` 개수가
- * 카드마다 달라서, 이슈 줄을 목록 바로 뒤에 두면 옆 카드와 높이가 어긋나
+ * 카드마다 달라서, 근거 줄을 목록 바로 뒤에 두면 옆 카드와 높이가 어긋나
  * 들뜬 것처럼 보였습니다. `mt-auto` 로 바닥에 붙여 두면 같은 줄의 카드들이
  * 같은 높이에서 같은 줄을 보여 줍니다.
- *
- * 줄은 왼쪽에서 시작합니다. 카드 안의 다른 줄(제목·해볼 것·근거)이 모두
- * 왼쪽에서 시작하는데 이것만 오른쪽에 붙으면 혼자 떨어져 보입니다.
  */
-function CardFooter({
-  issue,
-  evidence,
-}: {
-  issue: React.ReactNode;
-  evidence: React.ReactNode;
-}) {
-  return (
-    <div className="mt-auto flex flex-col gap-3">
-      {issue}
-      {evidence}
-    </div>
-  );
-}
-
-function CardIssue({
-  title,
-  from,
-  steps,
-  evidenceIds,
-  evidence,
-  source,
-  catalogVersion,
-}: {
-  title: string;
-  from?: string;
-  steps: string[];
-  evidenceIds: string[];
-  evidence: Record<string, Evidence>;
-  source: Source;
-  /** 저장소는 경험 입력에 들어 있고, 카탈로그 버전이 맞아야 살아 있습니다. */
-  catalogVersion: number;
-}) {
-  const repos = useExperience(catalogVersion)?.repos ?? [];
-  return (
-    <IssueButton
-      repos={repos}
-      draft={{
-        title,
-        from,
-        steps,
-        evidence: evidenceIds
-          .map((id) => evidence[id])
-          .filter((e): e is Evidence => !!e)
-          .map((e) => ({ title: e.title, url: e.url })),
-        source,
-      }}
-    />
-  );
+function CardFooter({ evidence }: { evidence: React.ReactNode }) {
+  return <div className="mt-auto flex flex-col gap-3">{evidence}</div>;
 }
 
 /** 카드 바깥틀. 두 무리가 같은 골격을 씁니다. */
@@ -411,15 +350,11 @@ export function NewSuggestions({
   suggestions,
   evidence,
   domainLabels,
-  catalogVersion,
-  source,
 }: {
   scope: Scope;
   suggestions: Analysis["suggestions"]["new"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
-  catalogVersion: number;
-  source: Source;
 }) {
   const picks = usePicks(scope);
 
@@ -436,16 +371,6 @@ export function NewSuggestions({
           <h3 className="text-h3 font-semibold text-pretty">{s.title}</h3>
           <StepList scope={scope} id={s.id} title={s.title} steps={s.steps} />
           <CardFooter
-            issue={
-              <CardIssue
-                title={s.title}
-                steps={s.steps}
-                evidenceIds={s.evidenceIds}
-                evidence={evidence}
-                source={source}
-                catalogVersion={catalogVersion}
-              />
-            }
             evidence={<EvidenceLinks ids={s.evidenceIds} evidence={evidence} />}
           />
         </SuggestionCard>
@@ -466,14 +391,12 @@ export function DeepenSuggestions({
   evidence,
   domainLabels,
   catalogVersion,
-  source,
 }: {
   scope: Scope;
   suggestions: Analysis["suggestions"]["deepen"];
   evidence: Record<string, Evidence>;
   domainLabels: Record<string, string>;
   catalogVersion: number;
-  source: Source;
 }) {
   const picks = usePicks(scope);
   const input = useExperience(catalogVersion);
@@ -499,17 +422,6 @@ export function DeepenSuggestions({
           <FromTo from={s.from} to={s.to} />
           <StepList scope={scope} id={s.id} title={s.to} steps={s.steps} />
           <CardFooter
-            issue={
-              <CardIssue
-                title={s.to}
-                from={s.from}
-                steps={s.steps}
-                evidenceIds={s.evidenceIds}
-                evidence={evidence}
-                source={source}
-                catalogVersion={catalogVersion}
-              />
-            }
             evidence={<EvidenceLinks ids={s.evidenceIds} evidence={evidence} />}
           />
         </SuggestionCard>
