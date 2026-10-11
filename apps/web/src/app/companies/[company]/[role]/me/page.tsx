@@ -11,7 +11,7 @@ import {
 import { roleItemIds } from "@/lib/personalize";
 import { routes } from "@/lib/routes";
 import { PageWidth } from "@/components/ui/PageWidth";
-import { AppHeader } from "@/components/ui/AppHeader";
+import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
@@ -94,13 +94,7 @@ export default async function CompanyResultForMePage({
 
   return (
     <>
-      <AppHeader
-        right={
-          <span className="text-body-sm text-ink-soft">
-            {analysis.company.name} · {analysis.job.name}
-          </span>
-        }
-      />
+      <CompanyStepHeader current="done" />
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
@@ -152,7 +146,6 @@ export default async function CompanyResultForMePage({
                  항목만 넘깁니다 — 다른 직무 항목을 권하면 경험 입력 화면에서
                  찾을 수조차 없는 것을 가리킵니다. */
               candidateItemIds={roleItemIds(catalog, role)}
-              resultHref={routes.companyResult(company, role)}
               roleItems={roleItems}
               selfHref={routes.companyResultForMe(company, role)}
             />

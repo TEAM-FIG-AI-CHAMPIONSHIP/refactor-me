@@ -53,8 +53,8 @@ const DEEPEN: ExportCard[] = [
 ];
 
 const groups = [
-  { title: "직접 풀어 볼 문제", cards: NEW },
-  { title: "따라 해 볼 사례", cards: DEEPEN },
+  { title: "새 프로젝트 아이디어", cards: NEW },
+  { title: "내 프로젝트 업그레이드", cards: DEEPEN },
 ];
 
 describe("무엇을 내보낼지 고른다", () => {
@@ -75,7 +75,7 @@ describe("무엇을 내보낼지 고른다", () => {
     expect(result.count).toBe(1);
     expect(result.groups).toEqual([
       {
-        title: "따라 해 볼 사례",
+        title: "내 프로젝트 업그레이드",
         items: [
           {
             title: "배정 엔진 확장",
@@ -135,7 +135,7 @@ describe("무엇을 내보낼지 고른다", () => {
       evidence,
     });
 
-    expect(result.groups.map((g) => g.title)).toEqual(["직접 풀어 볼 문제"]);
+    expect(result.groups.map((g) => g.title)).toEqual(["새 프로젝트 아이디어"]);
   });
 });
 
@@ -158,7 +158,7 @@ describe("마크다운으로 만든다", () => {
         "",
         "> refactor.me 에서 만든 목록이에요 · https://refactor.me/companies/gs-retail/backend",
         "",
-        "### 직접 풀어 볼 문제",
+        "### 새 프로젝트 아이디어",
         "",
         "#### 재고 파이프라인",
         "- [ ] 이벤트 설계하기",
@@ -170,7 +170,7 @@ describe("마크다운으로 만든다", () => {
         "#### 알림 서버",
         "- [ ] 큐 붙이기",
         "",
-        "### 따라 해 볼 사례",
+        "### 내 프로젝트 업그레이드",
         "",
         "#### 배정 엔진 확장",
         "> 출발점: 주문 관리 API 를 만들었다면",

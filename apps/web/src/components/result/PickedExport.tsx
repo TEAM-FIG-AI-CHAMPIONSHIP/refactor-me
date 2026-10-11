@@ -30,8 +30,8 @@ import type { Scope } from "@/lib/picks-scope";
  * 있습니다. 카드마다 있던 `GitHub 이슈로 만들기`(#299)도 이것으로 대신합니다 —
  * 카드를 하나씩 넘기는 대신 여러 장을 한 번에 원하는 곳으로 가져갑니다.
  *
- * 고른 것만 내보냅니다(`selectExport`). 고르지 않은 화면은 예전처럼 안내
- * 문구만 둡니다.
+ * 담은 프로젝트만 내보냅니다(`selectExport`). 담기 전에는 말풍선 안에 안내만
+ * 둡니다.
  *
  * 복사와 파일 내려받기를 함께 둡니다. 붙여 넣을 곳이 대부분 웹 편집기라 복사가
  * 앞이고, 저장소에 파일로 두려는 사람에게는 내려받기가 한 단계 짧습니다.
@@ -132,6 +132,12 @@ export function PickedExport({
   }
 
   const picked = selection.count > 0;
+  /* 담는 단위는 카드(프로젝트) 하나라(#298), 사람에게는 줄 수가 아니라
+     프로젝트 수로 말합니다. */
+  const projects = selection.groups.reduce(
+    (sum, group) => sum + group.items.length,
+    0,
+  );
 
   const copyLabel = copied ? "복사했어요" : "복사하기";
 
@@ -153,8 +159,8 @@ export function PickedExport({
       {picked && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="min-w-0 flex-1 basis-64 text-body-sm break-keep text-ink-soft">
-            고른 <span className="text-ink">{selection.count}개</span>가
-            담겼어요. README·이슈·노션에 그대로 붙여 넣으세요.
+            담은 프로젝트 <span className="text-ink">{projects}개</span>를
+            정리했어요. README·이슈·노션에 그대로 붙여 넣으세요.
           </p>
           <div className="ml-auto flex items-center gap-2">
             <Button variant="primary" shape="compact" onClick={download}>
@@ -189,8 +195,8 @@ export function PickedExport({
           누가 쓴 댓글인지를 나타내는 자리로 읽히지 않습니다.
 
           말풍선은 고르기 전에도 둡니다. 본문에는 GitHub 의 "Nothing to
-          preview" 처럼 흐린 안내를 적습니다 — 체크하면 여기에 쌓인다는 것이
-          고르기 전부터 보여야 고를지 말지를 정할 수 있고, 첫 체크 때 상자가
+          preview" 처럼 흐린 안내를 적습니다 — 담으면 여기에 쌓인다는 것이
+          담기 전부터 보여야 담을지 말지를 정할 수 있고, 처음 담을 때 상자가
           통째로 나타나 아래 내용이 밀리지 않습니다.
 
           단추가 말풍선 밖에 있어 스크롤 막대와 겹치지 않습니다. 좁은
@@ -240,7 +246,7 @@ export function PickedExport({
             </pre>
           ) : (
             <p className="px-3.5 py-6 text-body-sm break-keep text-ink-muted">
-              해볼 것을 체크하면 여기에{" "}
+              카드의 별을 눌러 담으면 여기에{" "}
               <span className="text-ink-soft">
                 README·이슈에 그대로 붙일 체크리스트
               </span>

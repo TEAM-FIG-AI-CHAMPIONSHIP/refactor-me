@@ -19,14 +19,14 @@ import { CareersLink } from "@/components/result/CareersLink";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
 import { SUGGESTION_GROUPS } from "@/lib/suggestion-groups";
-import { AppHeader } from "@/components/ui/AppHeader";
+import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { Empty } from "@/components/ui/state/Empty";
-import { ExperiencePanel } from "./ExperiencePanel";
 import { ResultStepNav } from "./ResultStepNav";
+import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
 type Props = { params: Promise<{ company: string; role: string }> };
@@ -45,22 +45,83 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * 제안 무리의 제목.
+ * 제안 무리 하나를 담는 창(#298).
  *
- * 카드 제목보다 큰 글자를 씁니다. 라벨이 그 아래 내용보다 작으면 카드만 눈에
- * 들어와 두 무리가 왜 나뉘어 있는지 보이지 않습니다.
+ * 두 무리는 같은 모양의 카드가 이어져 있어, 제목 한 줄로는 서로 다른 말을
+ * 한다는 것이 보이지 않았습니다. 무리마다 창 하나로 감싸 한눈에 갈리게 합니다.
+ * 창은 입력과 출력이 오가는 곳에만 두는데, 두 무리는 분석 명령의 **출력**이라
+ * 그 규칙 안입니다 — 창 제목도 그 명령입니다.
+ *
+ * 무리 이름은 창 안의 큰 제목입니다(#297). 카드 제목(`text-h2`)보다 커야
+ * 무리가 카드보다 먼저 읽힙니다. 창 몸통은 바탕색이라 흰 카드가 그 위에
+ * 뜹니다 — 창도 흰색이면 카드 테두리만 남아 창과 카드가 한 면으로 붙습니다.
  */
-function GroupTitle({
-  children,
+function SuggestionWindow({
+  command,
+  title,
   caption,
+  children,
 }: {
-  children: string;
+  command: string;
+  title: string;
   caption: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-      <h2 className="text-h2 font-semibold text-ink">{children}</h2>
-      <span className="text-caption text-ink-muted">{caption}</span>
+    <TerminalWindow title={command} bodyClassName="bg-paper p-4 sm:p-6">
+      {/* 창 몸통의 기본 글꼴은 고정폭이라 고딕으로 되돌립니다. */}
+      <section className="flex flex-col gap-5 font-sans">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-h1 font-semibold text-ink">{title}</h2>
+          <p className="text-body text-ink-soft">{caption}</p>
+        </div>
+        {children}
+      </section>
+    </TerminalWindow>
+  );
+}
+
+/**
+ * 회사·직무 제목과, 그 옆에 붙는 채용 페이지 링크.
+ *
+ * 링크는 전에 영역 칩 줄 아래에 있었습니다. 칩이 `공고 N건` 을 말하던 때는
+ * 그 숫자를 읽은 자리에서 바로 이어졌지만, 건수를 뺀 뒤로(#237) 칩 아래에
+ * 둘 까닭이 없어졌습니다. 링크는 직무·영역과 무관하게 **회사** 채용 목록
+ * 전체로 가니, 회사 이름이 적힌 제목 옆이 그 말에 맞는 자리입니다(#294).
+ *
+ * 한 줄에 두고 `flex-wrap` 으로 엽니다. 넓은 화면에서는 제목 옆에 서고, 좁은
+ * 화면에서 자리가 모자라면 제목 아래로 내려갑니다 — 가로로 넘치지 않습니다.
+ * `items-baseline` 이라 글자 크기가 크게 달라도 제목 첫 줄의 글자선에 맞춰
+ * 앉습니다.
+ *
+ * 주소가 없는 회사에서는 `CareersLink` 가 스스로 아무것도 그리지 않으므로
+ * 제목만 남습니다. 결과가 있는 화면과 `CollectingResult` 가 이 컴포넌트를
+ * 함께 써서 두 갈래의 링크 자리가 어긋나지 않습니다.
+ */
+function ResultTitle({
+  company,
+  role,
+  companyName,
+  jobName,
+  careersUrl,
+}: {
+  company: string;
+  role: string;
+  companyName: string;
+  jobName: string;
+  careersUrl?: string;
+}) {
+  return (
+    <div className="flex max-w-3xl flex-col gap-3">
+      <CommandLine>
+        analyze {company}/{role}
+      </CommandLine>
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <h1 className="min-w-0 text-display font-semibold text-balance">
+          {companyName} {jobName}
+        </h1>
+        <CareersLink href={careersUrl} companyName={companyName} />
+      </div>
     </div>
   );
 }
@@ -69,15 +130,21 @@ function GroupTitle({
  * 화면 순서는 이렇습니다.
  *
  *  1. 이 조직이 반복해서 다루는 일   — 제목 바로 아래 배지
- *  2. 새로 시작할 것
- *  3. 이미 만든 것을 발전시킬 것
- *  4. 내 경험                        — 유도 카드와 요약이 같은 자리를 씁니다
+ *  2. 새 프로젝트 아이디어          — 창 하나(`SuggestionWindow`)
+ *  3. 내 프로젝트 업그레이드        — 창 하나
  *
- * 영역 배지가 위에 있는 이유는 제안 카드마다 그 영역 이름이 태그로 붙기
- * 때문입니다. 배지가 아래에 있으면 태그에 쓰인 말을 화면 끝에 가서야 배웁니다.
+ * 영역 배지는 이 화면에서 한 번, 제목 바로 아래에만 둡니다. 전에는 제안
+ * 카드마다 그 영역 이름이 태그로 붙었는데, 카드 맨 윗줄이 제목보다 먼저 눈에
+ * 들어와 카드가 한 겹 더 무거워졌습니다. 카드에서는 뺐습니다.
  *
  * 두 제안 무리를 한 절로 묶지 않습니다. 바깥 제목을 하나 더 두면 무리 제목이
- * 가운데 눌려 카드 제목보다 작아집니다.
+ * 가운데 눌려 카드 제목보다 작아집니다. 무리마다 창이 따로인 것도 같은
+ * 까닭입니다 — 두 창이 각자 자기 무리의 틀입니다.
+ *
+ * 경험 입력 유도·요약(`ExperiencePanel`)은 이 화면에서 뺐습니다(#295). 경험은
+ * 여전히 심화 무리 정렬(`groundedFirst`)에 쓰이지만, 넣는 자리는 역매칭
+ * 흐름(`/match`)과 `/me` 뿐입니다 — 맨 아래 단계 이동 줄의 `내 경험으로
+ * 회사 찾기` 가 그 입구입니다.
  */
 /** 선언은 됐지만 아직 근거가 모이지 않은 조합. 404 가 아닙니다. */
 function CollectingResult({
@@ -95,24 +162,26 @@ function CollectingResult({
 }) {
   return (
     <>
-      <AppHeader
-        right={
-          <span className="text-body-sm text-ink-soft">
-            {companyName} · {jobName}
-          </span>
-        }
-      />
+      <CompanyStepHeader current={2} />
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
-          <div className="flex max-w-3xl flex-col gap-3">
-            <CommandLine>
-              analyze {company}/{role}
-            </CommandLine>
-            <h1 className="text-display font-semibold text-balance">
-              {companyName} {jobName}
-            </h1>
-          </div>
+          {/* 보여줄 결과가 없는 화면입니다. 전에는 나갈 곳이 back 버튼뿐이라
+              "없다" 로 끝났습니다. 우리가 아직 못 모았을 뿐 회사는 지금도
+              뽑고 있으니, 그 쪽은 열어 둡니다 — 결과가 있는 화면보다 오히려
+              여기서 더 쓸모 있습니다. 링크 자리는 결과가 있는 화면과 같은
+              제목 옆입니다(`ResultTitle`).
+
+              지금 게시 인덱스에는 이 화면을 그리는 조합이 0개라(모든 조합에
+              내용이 있습니다) 눈으로 확인할 수 없습니다. 인덱스에 선언만 된
+              조합이 생기면 그때 보입니다. */}
+          <ResultTitle
+            company={company}
+            role={role}
+            companyName={companyName}
+            jobName={jobName}
+            careersUrl={careersUrl}
+          />
 
           <div className="max-w-3xl">
             <Empty
@@ -120,16 +189,6 @@ function CollectingResult({
               description="이 회사·직무는 목록에 올라와 있지만 아직 결과가 없어요. 근거가 모인 조합만 보여드려요."
             />
           </div>
-
-          {/* 보여줄 결과가 없는 화면입니다. 전에는 나갈 곳이 back 버튼뿐이라
-              "없다" 로 끝났습니다. 우리가 아직 못 모았을 뿐 회사는 지금도
-              뽑고 있으니, 그 쪽은 열어 둡니다 — 결과가 있는 화면보다 오히려
-              여기서 더 쓸모 있습니다.
-
-              지금 게시 인덱스에는 이 화면을 그리는 조합이 0개라(모든 조합에
-              내용이 있습니다) 눈으로 확인할 수 없습니다. 인덱스에 선언만 된
-              조합이 생기면 그때 보입니다. */}
-          <CareersLink href={careersUrl} companyName={companyName} />
 
           <StepNav
             back={
@@ -186,147 +245,85 @@ export default async function CompanyResultPage({ params }: Props) {
   const evidence = Object.fromEntries(
     analysis.evidence.map((item) => [item.id, item]),
   );
-  const domainLabels = Object.fromEntries(
-    analysis.domains.map((domain) => [domain.id, domain.label]),
-  );
-  /* 이슈 본문 맨 아래에 적을 출처. 이슈만 보고도 어디서 온 제안인지 알 수
-     있어야 합니다. */
-  const source = {
-    companyName: analysis.company.name,
-    jobName: analysis.job.name,
-    url: routes.companyResult(company, role),
-  };
 
   return (
     <>
-      <AppHeader
-        right={
-          <span className="text-body-sm text-ink-soft">
-            {analysis.company.name} · {analysis.job.name}
-          </span>
-        }
-      />
+      <CompanyStepHeader current={2} />
 
       <main className="grow py-12 lg:py-14">
         {/* 세로 리듬은 /match 세 화면과 같습니다 — 제목 블록 안은 gap-3,
             블록과 블록 사이는 gap-11. 전에는 제목·영역·내 경험이 gap-4 로
             붙어 있어 셋이 한 덩어리로 보였습니다. */}
         <PageWidth className="flex flex-col gap-11">
-          <div className="flex max-w-3xl flex-col gap-3">
-            <CommandLine>
-              analyze {company}/{role}
-            </CommandLine>
-            <h1 className="text-display font-semibold text-balance">
-              {analysis.company.name} {analysis.job.name}
-            </h1>
+          <div className="flex flex-col gap-3">
+            <ResultTitle
+              company={company}
+              role={role}
+              companyName={analysis.company.name}
+              jobName={analysis.job.name}
+              careersUrl={entry?.careersUrl}
+            />
+
+            {/* 영역 칩을 제목 바로 아래에 둡니다(#293).
+                전에는 칩 위에 "{직무}로 접근할 수 있는 주제" 라는 제목과
+                "아래 제안은 모두 여기서 나왔어요" 라는 설명이 따로 있었는데,
+                제목 블록과 칩 사이에 가로줄(GroupTitle 의 border-b)까지 있어
+                둘이 멀어 보였습니다. 설명을 인포 아이콘 호버로 옮겨 봤지만,
+                회의에서 설명 자체를 없애기로 했습니다 — 칩 이름이 스스로 뭘
+                말하는지 읽히면 되고, 그걸 뒷받침하는 문장을 또 하나 얹을
+                필요가 없다는 판단입니다.
+
+                `ResultTitle` 은 스스로 `max-w-3xl` 을 두르므로, 칩은 그
+                다음 형제로 둬서 `PageWidth` 전체 너비를 그대로 씁니다 —
+                가두면 가로로 넓은 화면에서도 칩이 꺾여 나왔습니다(#293
+                뱃지 정렬 후속).
+
+                이 자리에서 공고는 **아무것도 그리지 않습니다** — 제목
+                목록도, 칩의 `공고 N건` 도. 한 번 그려 봤다가
+                뺐습니다(#233 → #237) — Area×공고 매칭이 이름 토큰
+                겹침이라 그 영역과 상관없는 공고가 그대로 보였습니다
+                (토스 백엔드 영역에 걸린 9건에 백엔드 공고가 하나도
+                없었습니다). 건수도 같은 매칭에서 나온 값이라 같이
+                뺐습니다. 매칭을 고치면(#236) 그때 다시 켭니다. 채용
+                페이지 링크(`CareersLink`)는 공고 매칭과 무관하게 맞는
+                말이라 그대로 두지만, 자리는 회사 제목 옆으로
+                옮겼습니다(#294, `ResultTitle`). */}
+            {analysis.domains.length > 0 && (
+              <DomainChips domains={analysis.domains} />
+            )}
           </div>
 
-          {/* 영역에 제목을 답니다.
-              전에는 제목 아래에 칩 넉 장만 떠 있었는데, 제안 카드에도 같은
-              모양의 영역 태그가 붙어 있어 같은 것을 두 번 보여 주는 것처럼
-              읽혔습니다. 실제로는 역할이 다릅니다 — 위는 이 직무로 볼 수 있는
-              영역 전부와 근거 건수(범례), 카드의 것은 그 제안이 어느 영역에서
-              나왔는지(꼬리표)입니다. 위쪽에 이름을 달아 주면 그 차이가
-              보이고, 아래 세 절과 머리 모양도 같아집니다.
-
-              제목에 직무 이름을 넣습니다. 전에는 "이 팀이 글로 여러 번 다룬
-              주제" 였는데 둘 다 사실이 아니었습니다 — 영역 라벨은 회사 단위로
-              한 번 쓰여 같은 회사의 네 직무가 같은 칩을 봤고(그러니 "이 팀"이
-              가리킬 팀이 없습니다), 근거가 한 건뿐인 영역도 "여러 번"이라고
-              소개했습니다.
-
-              라벨을 직무별로 다시 쓴 지금도 "이 팀"은 못 씁니다. 같은 글을
-              어느 관점에서 읽었는지가 달라졌을 뿐, 그 글을 쓴 사람이 이 직무의
-              팀이라는 근거는 어디에도 없습니다. 데이터가 뒷받침하는 말은
-              "이 회사 글에서 이 직무로 손댈 수 있는 주제"까지입니다.
-
-              조사는 `로`로 고정합니다. `role-catalog.json` 의 직무 넷이 모두
-              받침이 없거나 ㄹ받침으로 끝나서(백엔드·프론트엔드·모바일·AI)
-              `으로`가 되는 경우가 없습니다. 받침으로 끝나는 직무가 생기면
-              여기서 갈라 줘야 합니다. */}
-          {analysis.domains.length > 0 && (
-            <section className="flex flex-col gap-3.5">
-              <GroupTitle caption="아래 제안은 모두 여기서 나왔어요">
-                {`${analysis.job.name}로 접근할 수 있는 주제`}
-              </GroupTitle>
-              <DomainChips domains={analysis.domains} />
-              {/* 이 절에서 공고는 **아무것도 그리지 않습니다** — 제목 목록도,
-                  칩의 `공고 N건` 도.
-
-                  한 번 그려 봤다가 뺐습니다(#233 → #237). 제목을 펼치니 Area×
-                  공고 매칭이 이름 토큰 겹침이라 그 영역과 상관없는 공고가 그대로
-                  보였습니다 — 토스 백엔드 영역에 걸린 9건이 `관리`·`대규모
-                  채용`·`인프라(IT·콜)` 같은 흔한 말 때문에 걸린 것이라 백엔드
-                  공고가 하나도 없었습니다.
-
-                  건수도 같은 매칭에서 나온 값이라 같이 뺐습니다. 오히려 제목을
-                  볼 수 없게 되면서 **그 숫자가 틀렸는지 확인할 방법까지
-                  없어졌습니다.** 매칭을 고치면(#236) 그때 둘 다 다시 켭니다.
-
-                  그래도 이 자리에 채용 페이지 링크는 남깁니다. 그 링크는 공고
-                  매칭이 아니라 사람이 직접 열어 확인한 회사 주소에서 오고(#216),
-                  "이 회사가 이런 일을 한다" 다음에 "그래서 지금 뭘 뽑나" 로
-                  이어지는 자리는 숫자가 빠져도 그대로이기 때문입니다. */}
-              {/* 이 회사가 지금 뽑고 있는 것을 보러 나가는 문.
-
-                  링크는 직무·영역과 무관하게 회사 채용 목록 전체로 갑니다.
-                  우리가 가진 건 회사 단위 주소 하나뿐이고, 직무로 걸러진
-                  주소를 만들어 내면 그건 추측입니다.
-
-                  주소가 없는 회사에서는 `CareersLink` 가 스스로 아무것도
-                  그리지 않습니다. 이 절은 `domains` 가 있을 때만 그려지는데,
-                  게시본에 `domains` 가 빈 쪽은 0개라 그 때문에 가려지는
-                  회사는 없습니다. 내용이 아예 없는 조합은 여기 닿기 전에
-                  `CollectingResult` 로 갈라지고, 그쪽에도 같은 링크를 답니다. */}
-              <CareersLink
-                href={entry?.careersUrl}
-                companyName={analysis.company.name}
-              />
-            </section>
-          )}
-
-          <ExperiencePanel
-            catalog={catalog}
-            role={role}
-            experienceHref={routes.companyExperience(company, role)}
-          />
-
           {analysis.suggestions.new.length > 0 && (
-            <section className="flex flex-col gap-4">
-              <GroupTitle caption={SUGGESTION_GROUPS.new.caption}>
-                {SUGGESTION_GROUPS.new.title}
-              </GroupTitle>
+            <SuggestionWindow
+              command="refactor suggest --new"
+              title={SUGGESTION_GROUPS.new.title}
+              caption={SUGGESTION_GROUPS.new.caption}
+            >
               <NewSuggestions
                 scope={picksScope}
                 suggestions={analysis.suggestions.new}
                 evidence={evidence}
-                domainLabels={domainLabels}
-                catalogVersion={catalog.version}
-                source={source}
               />
-            </section>
+            </SuggestionWindow>
           )}
 
           {analysis.suggestions.deepen.length > 0 && (
-            <section className="flex flex-col gap-4">
-              <GroupTitle caption={SUGGESTION_GROUPS.deepen.caption}>
-                {SUGGESTION_GROUPS.deepen.title}
-              </GroupTitle>
+            <SuggestionWindow
+              command="refactor suggest --deepen"
+              title={SUGGESTION_GROUPS.deepen.title}
+              caption={SUGGESTION_GROUPS.deepen.caption}
+            >
               <DeepenSuggestions
                 scope={picksScope}
                 suggestions={analysis.suggestions.deepen}
                 evidence={evidence}
-                domainLabels={domainLabels}
                 catalogVersion={catalog.version}
-                source={source}
               />
-            </section>
+            </SuggestionWindow>
           )}
 
-          {/* 결과물은 여기서 밖으로 나갑니다 — 고른 것이 있으면 고른 것만,
-              없으면 이 페이지 전체(#300). 세션을 끝내는 행동이라 맨 아래에
-              혼자 둡니다 — 결과를 다시 계산하는 경험 입력과 같은 자리에
-              놓으면 둘 다 흐려집니다. */}
+          {/* 고른 제안은 여기서 밖으로 나갑니다(#300). 세션을 끝내는 행동이라
+              맨 아래에 혼자 둡니다. */}
           <PickedExport
             scope={picksScope}
             heading={`${analysis.company.name} · ${analysis.job.name} — 다음에 만들 것`}
@@ -337,11 +334,10 @@ export default async function CompanyResultPage({ params }: Props) {
             catalogVersion={catalog.version}
           />
 
-          {/* 카드를 다 읽고 내려온 자리입니다. 전에는 `회사 선택` 하나뿐이라
-              다음에 할 수 있는 일이 되돌아가기뿐이었습니다. 경험을 넣었으면
-              `내 경험 기준으로 다시 보기` 가 오른쪽에 붙습니다 — 경험 유무를
-              봐야 해서 클라이언트에서 그립니다. */}
-          <ResultStepNav catalog={catalog} role={role} company={company} />
+          {/* 카드를 다 읽고 내려온 자리입니다. 경험 입력 흐름을 이 화면에서
+              뺀 뒤(#295), 오른쪽은 `내 경험으로 회사 찾기`(역매칭 입구)로
+              고정됩니다. */}
+          <ResultStepNav />
         </PageWidth>
       </main>
 

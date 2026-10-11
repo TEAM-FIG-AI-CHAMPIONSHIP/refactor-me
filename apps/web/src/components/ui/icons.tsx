@@ -42,6 +42,13 @@ export const ArrowRightIcon = (p: IconProps) => (
   </Icon>
 );
 
+/** 담기 표시(별). 담은 상태는 쓰는 쪽에서 `fill="currentColor"` 로 채웁니다. */
+export const StarIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M10 2.6l2.3 4.7 5.2.75-3.75 3.65.9 5.15L10 14.4l-4.65 2.45.9-5.15L2.5 8.05l5.2-.75z" />
+  </Icon>
+);
+
 /** 터미널 창 표시. 프롬프트 꺾쇠와 입력 줄. */
 export const TerminalIcon = (p: IconProps) => (
   <Icon {...p}>
