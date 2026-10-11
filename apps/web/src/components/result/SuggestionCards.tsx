@@ -3,158 +3,20 @@
 import { useId, useState } from "react";
 import type { Analysis, Evidence } from "@/types/data";
 import { ChevronDownIcon, ExternalIcon, StarIcon } from "@/components/ui/icons";
-import { CheckMark } from "@/components/ui/CheckMark";
 import { cardStyle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import {
-  countPickedIn,
-  isPicked,
-  pickCard,
-  togglePick,
-  usePicks,
-  type Picks,
-} from "@/lib/suggestion-picks";
+import { pickCard, usePicks, type Picks } from "@/lib/suggestion-picks";
 import { foldView } from "@/lib/suggestion-fold";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
 
 /**
- * 이미 만든 것 → 갈 곳.
+ * 카드 머리 — 누르면 카드 하나가 통째로 담깁니다. 두 무리가 같습니다.
  *
- * 기호도 라벨도 쓰지 않습니다. 출발점 문장이 "…만들었다면" 으로 끝나 스스로
- * 조건이라고 말하고 있어서, 앞에 라벨을 붙이면 같은 말을 두 번 합니다.
- * 화살표도 마찬가지로 제목 첫 글자를 밀어낼 뿐 새로 말해 주는 것이 없습니다.
- *
- * 관계는 명도와 크기로 말합니다 — 조건은 작고 흐리게, 갈 곳은 크고 진하게.
- * 갈 곳은 새 프로젝트 카드의 제목과 같은 크기(`text-h2`)입니다(#298).
- */
-function FromTo({ from, to }: { from: string; to: string }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <p className="text-caption text-ink-muted">{from}</p>
-      <h3 className="text-h2 font-semibold text-pretty">{to}</h3>
-    </div>
-  );
-}
-
-/**
- * 해볼 것 목록.
- *
- * 체크는 담아 두는 것이지 완료 표시가 아닙니다. 그래서 고른 줄에 취소선을
- * 긋지 않습니다 — 취소선은 "끝냈다" 는 뜻이라, 이제 막 하기로 한 일에
- * 그으면 반대로 읽힙니다.
- *
- * 목록 위에 머리 줄을 둡니다. 체크박스만 늘어서 있으면 읽는 목록인지 고르는
- * 목록인지가 눌러 봐야 드러났습니다(#253). 왼쪽은 무엇을 고르는지, 오른쪽은
- * 이 카드에서 몇 개를 골랐는지입니다. 수는 체크하는 즉시 바뀝니다.
- */
-function StepList({
-  scope,
-  id,
-  title,
-  steps,
-}: {
-  scope: Scope;
-  id: string;
-  title: string;
-  steps: string[];
-}) {
-  const picks = usePicks(scope);
-  const prefix = useId();
-  const labelId = `${prefix}-label`;
-  const count = countPickedIn(picks, id, steps);
-
-  return (
-    /* 제목과의 거리(카드 `gap-3.5` + `mt-2.5` = 24px)를 라벨과 목록 사이(12px)의
-       두 배로 둡니다. 둘이 비슷하면 라벨이 제목에 붙은 설명인지 목록의 머리인지
-       갈리지 않습니다. */
-    <div
-      role="group"
-      aria-labelledby={labelId}
-      className="mt-2.5 flex flex-col gap-3"
-    >
-      {/* 줄바꿈을 허락합니다 — 좁은 화면에서 개수가 아래 줄로 내려가도 가로로
-          넘치지 않게 합니다. 수는 고정폭입니다(`/me` 단계 머리와 같은 규칙). */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <p id={labelId} className="text-caption text-ink-soft">
-          해볼 것 고르기
-        </p>
-        {/* 화면에는 수만 둡니다. 옆 라벨이 무엇을 세는지 말하고 있어서
-            "골랐어요" 를 붙이면 글만 늘어납니다. 스크린리더는 라벨과 떨어져
-            수만 듣게 되므로 "골랐어요" 를 숨겨 둔 채 함께 읽힙니다.
-
-            `aria-atomic` 이 없으면 바뀐 숫자 노드 하나("2")만 읽혀서 무엇의
-            수인지 들리지 않습니다. 0일 때도 `ink-soft` 입니다 — `ink-muted` 는
-            라이트에서 3.99:1 이라 기준(4.5:1)에 못 미칩니다. */}
-        <p
-          aria-live="polite"
-          aria-atomic="true"
-          className={cn(
-            "font-mono text-meta tabular-nums",
-            count > 0 ? "text-ink" : "text-ink-soft",
-          )}
-        >
-          {count}/{steps.length}
-          <span className="sr-only"> 골랐어요</span>
-        </p>
-      </div>
-      {/* 할 일은 카드 제목과 위계가 갈리게 둡니다(#298). 비슷한 무게면 체크
-          줄이 제목과 같은 층으로 읽혀 카드가 무엇을 하자는 건지 묻힙니다.
-          그래서 제목을 키우고(`text-h2`) 줄 사이를 좁혀 목록을 한 덩어리로
-          묶습니다. 글자 크기 · 색은 그대로입니다 — 13px 로 줄이면 체크 네모가
-          첫 줄 가운데(`CheckMark` 의 14px 기준)에서 어긋나고, `ink-muted` 는
-          글자 대비 기준(4.5:1)에 못 미칩니다. 간격은 한 줄이 두 줄로 접혀도
-          다음 항목이 어디서 시작하는지 갈리는 만큼은 남깁니다. */}
-      <ul className="flex flex-col gap-2.5">
-        {steps.map((step, index) => {
-          const inputId = `${prefix}-${index}`;
-          const checked = isPicked(picks, id, step);
-          return (
-            <li key={step} className="flex items-start gap-2.5">
-              {/* `peer` 를 답니다. 입력이 `sr-only` 라 전역 `:focus-visible`
-                  윤곽선이 잘린 1px 상자에 그려져 보이지 않습니다 — Tab 으로
-                  왔을 때는 옆 label 에 윤곽선을 대신 그립니다. */}
-              <input
-                id={inputId}
-                type="checkbox"
-                checked={checked}
-                onChange={(event) =>
-                  togglePick(scope, id, title, step, event.target.checked)
-                }
-                className="peer sr-only"
-              />
-              {/* 체크 표시는 `CheckMark` 한 곳에서 정합니다. 경험 입력의
-                  카탈로그 카드·확인 칸과 같은 모양이어야 합니다 — 한 사람이 세
-                  화면을 지나가는데 고르는 방식이 다르게 보이면 안 됩니다.
-                  `group` 은 hover 가 눌리는 영역에서만 켜지도록 label 에 답니다. */}
-              <label
-                htmlFor={inputId}
-                /* 글자도 함께 반응합니다. 네모 테두리만 바뀌면 움직인 티가 덜
-                   납니다.
-
-                   먹색입니다 — 이 제품의 약속은 옮겨 가는 것(링크·새 탭)만
-                   강조색이고, 제자리에서 켜고 끄는 것은 먹색입니다. 체크는
-                   옮겨 가지 않습니다. */
-                className="group flex cursor-pointer items-start gap-2.5 rounded-[2px] text-body-sm text-ink-soft transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:text-ink"
-              >
-                <CheckMark checked={checked} placement="inline" />
-                <span className={cn(checked && "text-ink")}>{step}</span>
-              </label>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
-/**
- * 카드 머리 — 누르면 카드 하나가 통째로 담깁니다(새 프로젝트 아이디어).
- *
- * 새 프로젝트는 구현 목표 일부만 골라 하는 것이 아니라 한 프로젝트로 해 보는
- * 것이라, 체크를 카드에 하나만 둡니다. 담으면 목표 전부가 내보내기에 들어갑니다
+ * 제안은 구현 목표 일부만 골라 하는 것이 아니라 한 프로젝트로 해 보는 것이라,
+ * 체크를 카드에 하나만 둡니다. 담으면 목표 전부가 내보내기에 들어갑니다
  * (`pickCard`). 목표는 그 아래 `StepsToggle` 안에서 읽기만 합니다.
  *
  * 표시는 체크 네모가 아니라 **별**입니다. 네모는 할 일 줄을 고르던 표시라,
@@ -164,7 +26,7 @@ function StepList({
  *
  * 마우스로는 카드 어디를 눌러도 담깁니다(`SuggestionCard` 의 `onSelect`). 이
  * label 은 키보드 · 스크린리더를 위한 것입니다 — Tab 이 숨긴 체크박스에 닿고,
- * 이름은 영역과 제목으로 읽힙니다. 카드 전체를 label 로 감싸지 않는 것은 그
+ * 이름은 머리 글(제목, 업그레이드는 출발점과 제목)로 읽힙니다. 카드 전체를 label 로 감싸지 않는 것은 그
  * 안의 접기 줄 · 근거 링크까지 label 이 되어 버리기 때문입니다. 별은 카드
  * 오른쪽 위라, 머리에 `pr-10` 으로 자리를 비워 둡니다 — 경험 입력의 체크박스
  * 카드와 같은 자리입니다.
@@ -188,7 +50,7 @@ function CardPick({
   return (
     <>
       {/* `peer` 를 답니다. 입력이 `sr-only` 라 Tab 으로 왔을 때 윤곽선을 옆
-          label 에 대신 그립니다(`StepList` 와 같은 방식). */}
+          label 에 대신 그립니다. */}
       <input
         id={inputId}
         type="checkbox"
@@ -220,8 +82,7 @@ function CardPick({
  * 구현 목표 목록 — 체크 없이 읽기만 합니다. 카드 체크(`CardPick`)의 하위입니다.
  *
  * 체크가 줄마다 있으면 카드 제목과 같은 위계로 읽혔습니다. 줄 머리는 점 하나로
- * 두고, 글자 크기·색은 체크가 있던 목록과 같습니다(`ink-soft` — `ink-muted` 는
- * 글자 대비 기준 4.5:1 미달).
+ * 둡니다. 색은 `ink-soft` 입니다 — `ink-muted` 는 글자 대비 기준 4.5:1 미달.
  */
 function StepOutline({ steps }: { steps: string[] }) {
   return (
@@ -230,39 +91,6 @@ function StepOutline({ steps }: { steps: string[] }) {
         <li key={step}>{step}</li>
       ))}
     </ul>
-  );
-}
-
-/* 서버에서 넘어오는 값은 평범한 객체여야 합니다. 이 파일이 클라이언트
-   컴포넌트라 Map 이나 함수는 경계를 넘지 못합니다. */
-function EvidenceLinks({
-  ids,
-  evidence,
-}: {
-  ids: string[];
-  evidence: Record<string, Evidence>;
-}) {
-  const items = evidenceOf(ids, evidence);
-  if (items.length === 0) return null;
-
-  const blogCount = items.filter((item) => item.source === "blog").length;
-
-  return (
-    /* 바닥에 붙이는 일은 `CardFooter` 가 합니다.
-       한글 문장은 고딕, 수만 고정폭입니다. 제안 근거에는 채용 공고가
-       붙지 않아 `/me` 와 같은 말로 셉니다. */
-    <details className="group/ev border-t border-line pt-3">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-caption text-ink-muted transition-colors hover:text-ink">
-        이 회사 블로그 글
-        <span className="font-mono text-meta tabular-nums">{blogCount}</span>
-        편
-        <ChevronDownIcon
-          size={13}
-          className="transition-transform group-open/ev:rotate-180"
-        />
-      </summary>
-      <EvidenceList items={items} className="mt-2" />
-    </details>
   );
 }
 
@@ -285,13 +113,13 @@ function EvidenceList({
             href={e.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-start gap-1.5 text-caption"
+            className="inline-flex items-start gap-1.5 text-body-sm"
           >
             {e.title}
             <ExternalIcon
-              size={12}
+              size={13}
               strokeWidth={1.5}
-              className="mt-1 shrink-0"
+              className="mt-1.5 shrink-0"
             />
           </a>
         </li>
@@ -301,10 +129,14 @@ function EvidenceList({
 }
 
 /**
- * 새 프로젝트 카드의 근거 글 — 접지 않고 늘 보입니다.
+ * 카드의 근거 글 — 접지 않고 늘 보입니다.
  *
  * 카드를 훑을 때 "정말 이 회사 이야기인가" 를 바로 확인할 수 있어야 제안을
  * 믿고 고릅니다. 근거는 한두 편이라 늘 보여도 카드가 무거워지지 않습니다.
+ *
+ * 카드 안 보조 글(이 라벨, 근거 링크, 접기 줄)은 `text-body-sm` 입니다.
+ * `text-caption`(13)은 칩 · 메타용이라, 카드에서 읽어야 하는 글에 쓰면 너무
+ * 작아 보이지 않았습니다.
  */
 function ProjectEvidence({
   ids,
@@ -317,14 +149,14 @@ function ProjectEvidence({
   if (items.length === 0) return null;
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="text-caption text-ink-soft">이 회사 블로그 글</p>
+      <p className="text-body-sm text-ink-soft">이 회사 블로그 글</p>
       <EvidenceList items={items} />
     </div>
   );
 }
 
 /**
- * 새 프로젝트 카드의 구현 목표 — 이것만 접습니다.
+ * 카드의 구현 목표 — 이것만 접습니다.
  *
  * 목표는 6줄 안팎이라 늘 펼쳐 두면 카드 네 장이 글로 가득 찹니다. 접힌 줄에
  * 목표 수를 둬서, 펼치지 않아도 프로젝트의 크기가 보입니다. 별로 담으면 목표
@@ -353,16 +185,16 @@ function StepsToggle({
       className="group/pd mt-auto border-t border-line pt-3"
     >
       {/* 수는 고정폭이고 바로 뒤에 세는 말을 붙입니다(`6개`). */}
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-caption text-ink-soft transition-colors hover:text-ink">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-soft transition-colors hover:text-ink">
         <span>
           구현 목표{" "}
-          <span className="font-mono text-meta tabular-nums">
+          <span className="font-mono text-caption tabular-nums">
             {steps.length}
           </span>
           개
         </span>
         <ChevronDownIcon
-          size={13}
+          size={14}
           className="transition-transform group-open/pd:rotate-180"
         />
       </summary>
@@ -373,64 +205,90 @@ function StepsToggle({
   );
 }
 
-/**
- * 카드 바닥. 근거 줄이 여기 앉습니다.
- *
- * 카드가 격자에 들어가면 같은 줄끼리 높이를 맞춥니다. 그런데 `steps` 개수가
- * 카드마다 달라서, 근거 줄을 목록 바로 뒤에 두면 옆 카드와 높이가 어긋나
- * 들뜬 것처럼 보였습니다. `mt-auto` 로 바닥에 붙여 두면 같은 줄의 카드들이
- * 같은 높이에서 같은 줄을 보여 줍니다.
- */
-function CardFooter({ evidence }: { evidence: React.ReactNode }) {
-  return <div className="mt-auto flex flex-col gap-3">{evidence}</div>;
-}
-
 /** 카드 바깥틀. 두 무리가 같은 골격을 씁니다. */
 function SuggestionCard({
-  picked,
-  selected = false,
+  selected,
   onSelect,
   children,
 }: {
-  picked: boolean;
-  /** 카드를 통째로 담았을 때 — 새 프로젝트 아이디어. 고른 카드 모양 그대로입니다. */
-  selected?: boolean;
+  /** 카드를 담았을 때 — 고른 카드 모양(`cardStyle` 의 `selected`) 그대로입니다. */
+  selected: boolean;
   /**
-   * 카드 어디를 눌러도 담기/빼기 — 새 프로젝트 아이디어. 주면 고르는 카드
-   * (`action`)라 hover 에 테두리가 반응합니다.
+   * 카드 어디를 눌러도 담기/빼기. 고르는 카드(`action`)라 hover 에 테두리가
+   * 반응합니다.
    *
    * 카드 안에서 따로 눌리는 것(접기 줄, 근거 링크, 담기 label)은 건너뜁니다 —
    * 근거를 펼치려다 담기가 뒤집히면 안 되고, label 은 스스로 체크를 뒤집어서
    * 여기서 한 번 더 뒤집으면 제자리입니다. 글자를 끌어 고른 뒤 손을 뗄 때도
    * 건너뜁니다 — 할 일 한 줄을 복사하려다 담기가 바뀌면 안 됩니다.
    */
-  onSelect?: () => void;
+  onSelect: () => void;
   children: React.ReactNode;
 }) {
   return (
     <article
-      onClick={
-        onSelect &&
-        ((event) => {
-          const target = event.target as Element;
-          if (target.closest("a, summary, label, input")) return;
-          if (window.getSelection()?.toString()) return;
-          onSelect();
-        })
-      }
-      className={cardStyle(onSelect ? "action" : "static", {
+      onClick={(event) => {
+        const target = event.target as Element;
+        if (target.closest("a, summary, label, input")) return;
+        if (window.getSelection()?.toString()) return;
+        onSelect();
+      }}
+      className={cardStyle("action", {
         selected,
-        className: cn(
-          "relative flex h-full flex-col gap-3.5 p-5 transition-colors sm:p-6",
-          onSelect && "group cursor-pointer",
-          /* 하나라도 담기면 테두리만 바꿉니다. 바탕까지 칠하면 카드가 여러 장
-             담겼을 때 화면 절반이 물들어 무엇이 제목인지 흐려집니다. */
-          picked && !selected && "border-accent",
-        ),
+        className:
+          "group relative flex h-full cursor-pointer flex-col gap-3.5 p-5 transition-colors sm:p-6",
       })}
     >
       {children}
     </article>
+  );
+}
+
+/**
+ * 제안 카드 한 장 — 두 무리가 같은 모양입니다(#298).
+ *
+ * 머리(`children`) → 근거 글(늘 보임) → 구현 목표(접힘) 순서입니다. 무리마다
+ * 다른 것은 머리뿐입니다 — 새 프로젝트는 제목, 업그레이드는 출발점과 제목.
+ * 내보내기 제목은 `title` 입니다.
+ */
+function ProjectCard({
+  scope,
+  id,
+  title,
+  steps,
+  evidenceIds,
+  evidence,
+  picked,
+  onExpandChange,
+  children,
+}: {
+  scope: Scope;
+  id: string;
+  title: string;
+  steps: string[];
+  evidenceIds: string[];
+  evidence: Record<string, Evidence>;
+  picked: boolean;
+  onExpandChange: (expanded: boolean) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <SuggestionCard
+      selected={picked}
+      onSelect={() => pickCard(scope, id, title, steps, !picked)}
+    >
+      <CardPick
+        scope={scope}
+        id={id}
+        title={title}
+        steps={steps}
+        picked={picked}
+      >
+        {children}
+      </CardPick>
+      <ProjectEvidence ids={evidenceIds} evidence={evidence} />
+      <StepsToggle steps={steps} onExpandChange={onExpandChange} />
+    </SuggestionCard>
   );
 }
 
@@ -567,23 +425,18 @@ export function NewSuggestions({
       items={suggestions}
       picks={picks}
       renderCard={(s, onExpandChange) => (
-        <SuggestionCard
+        <ProjectCard
+          scope={scope}
+          id={s.id}
+          title={s.title}
+          steps={s.steps}
+          evidenceIds={s.evidenceIds}
+          evidence={evidence}
           picked={!!picks[s.id]}
-          selected={!!picks[s.id]}
-          onSelect={() => pickCard(scope, s.id, s.title, s.steps, !picks[s.id])}
+          onExpandChange={onExpandChange}
         >
-          <CardPick
-            scope={scope}
-            id={s.id}
-            title={s.title}
-            steps={s.steps}
-            picked={!!picks[s.id]}
-          >
-            <h3 className="text-h2 font-semibold text-pretty">{s.title}</h3>
-          </CardPick>
-          <ProjectEvidence ids={s.evidenceIds} evidence={evidence} />
-          <StepsToggle steps={s.steps} onExpandChange={onExpandChange} />
-        </SuggestionCard>
+          <h3 className="text-h2 font-semibold text-pretty">{s.title}</h3>
+        </ProjectCard>
       )}
     />
   );
@@ -621,14 +474,29 @@ export function DeepenSuggestions({
       items={ordered}
       picks={picks}
       first={grounded}
-      renderCard={(s) => (
-        <SuggestionCard picked={!!picks[s.id]}>
-          <FromTo from={s.from} to={s.to} />
-          <StepList scope={scope} id={s.id} title={s.to} steps={s.steps} />
-          <CardFooter
-            evidence={<EvidenceLinks ids={s.evidenceIds} evidence={evidence} />}
-          />
-        </SuggestionCard>
+      renderCard={(s, onExpandChange) => (
+        <ProjectCard
+          scope={scope}
+          id={s.id}
+          title={s.to}
+          steps={s.steps}
+          evidenceIds={s.evidenceIds}
+          evidence={evidence}
+          picked={!!picks[s.id]}
+          onExpandChange={onExpandChange}
+        >
+          {/* 출발점이 이 카드에서 가장 큰 줄입니다. 이 무리가 "내 프로젝트에
+              더한다" 는 것을 말하는 줄이라, 작게 두면 카드가 새 프로젝트
+              카드와 똑같이 읽혔습니다. 색은 `ink-soft` 입니다 — 강조색은
+              누르는 것에만 쓰여서 링크로 읽혔습니다. 갈 곳은 한 단계 작은
+              `text-h3` 로 둬서 출발점 아래에 딸린 줄로 읽히게 합니다. */}
+          <div className="flex flex-col gap-1">
+            <p className="text-h2 font-semibold text-pretty text-ink-soft">
+              {s.from}
+            </p>
+            <h3 className="text-h3 font-semibold text-pretty">{s.to}</h3>
+          </div>
+        </ProjectCard>
       )}
     />
   );
