@@ -1,7 +1,7 @@
 [
   {
     "company": "CJ올리브영",
-    "article_count": 44,
+    "article_count": 45,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.135,
@@ -68,6 +68,15 @@
             "similarity": 0.8743,
             "roles": [],
             "engineering_focus": "개편된 인시던트 레벨과 대응 절차를 구성원에게 일관되게 전달하기 위해 여러 생성형 영상 도구를 비교하고 PPT·AI STUDIOS·Vrew를 조합한 교육 영상 제작 프로세스를 구축했다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "45e35b590d6226be",
+            "title": "측정할 수 없으면 개선할 수 없다 - AI Pick 추천 카드를 위한 sLLM 정렬 학습기",
+            "url": "https://oliveyoung.tech/2026-09-18/oy_sllm_alignment/",
+            "similarity": 0.8678,
+            "roles": [],
+            "engineering_focus": "sLLM 기반 AI Pick 카드 생성에서 형식 검증기와 NLL 지표를 통해 자동 평가 체계를 구축하고, DPO와 GRPO를 이용한 정렬 학습으로 형식·자연스러움·문맥적합을 동시에 만족하는 출력 달성",
             "title_only_roles": []
           }
         ],
@@ -452,23 +461,25 @@
             ]
           },
           {
-            "article_id": "406b459df2131062",
-            "title": "\"이 버튼 왜 안 눌려요?\" 물류 현장의 목소리로 PDA 시스템 완성하기",
-            "url": "https://oliveyoung.tech/2025-09-24/wms-pda-web-app/",
-            "similarity": 0.8703,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "저사양 PDA 물류 단말에서 웹 스캐너 입력·포커스·물리 키패드와 작은 화면 UX 문제를 해결하기 위해 키보드형 스캔 이벤트 처리, PWA standalone 모드와 현장 테스트 기반 입력 흐름을 적용했다.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "843a07e45c0bb114",
             "title": "메시징 시스템 QA, 정합성을 지켜낸 올리브영의 이야기",
             "url": "https://oliveyoung.tech/2025-09-24/API-testing-v1/",
             "similarity": 0.8866,
             "roles": [],
             "engineering_focus": "실시간 메시징 전환 후 여러 테이블·서비스 간 데이터 불일치를 자동 검증하기 위해 Postman API 비교 스크립트를 TeamCity·스케줄러에서 주기 실행하고 Datadog으로 결과와 이상 징후를 모니터링하는 정합성 QA 체계를 구축했다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "cc29a6b64d25e37e",
+            "title": "때로는 오버엔지니어링이 필요합니다",
+            "url": "https://oliveyoung.tech/2026-09-23/overengineering-message-system/",
+            "similarity": 0.8846,
+            "roles": [
+              "backend",
+              "frontend",
+              "mobile"
+            ],
+            "engineering_focus": "레거시 SMS/LMS 발송 데몬을 CDC, Kafka, 전용 워커로 구성하여 격리하고, 점진적 전환 과정에서 유실 방지를 위해 트랜잭션 처리와 모니터링을 갖춘 중간 아키텍처 도입",
             "title_only_roles": []
           }
         ],
