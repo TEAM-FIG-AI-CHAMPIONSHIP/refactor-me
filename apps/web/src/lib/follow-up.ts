@@ -6,8 +6,11 @@ import { stageForSuggestion, type Stage } from "@/lib/personalize";
  *
  * ─────────────────────────────────────────────────────────────────────────
  * "모자라다" 는 고른 개수가 아니라 **결과**로 봅니다. `/me` 의 카드 중
- * `far`("도전해보기")가 절반 이상이면 모자란 것입니다 — 결과 화면이 거의
- * 도전해보기로만 채워지는 상태가 이 이슈가 풀려는 문제라서입니다.
+ * `far`("도전해보기")가 절반 이상이고 **`fit`("지금 바로 시작")이 하나도
+ * 없으면** 모자란 것입니다 — 결과 화면이 도전해보기로만 채워지는 상태가 이
+ * 이슈가 풀려는 문제라서입니다. 지금 바로 시작할 프로젝트가 하나라도 있으면
+ * 사용자는 이미 할 일을 받은 것이라 묻지 않습니다(리뷰에서 경험 8개를 골라도
+ * 69% 에서 질문이 떠서 더한 조건입니다).
  *
  * 무엇을 물을지도 결과로 정합니다. "해 봤다" 고 답하면 카드를 가장 많이 앞
  * 칸으로 옮기는 항목부터, 하나 고를 때마다 그 항목을 고른 것으로 가정하고
@@ -77,6 +80,7 @@ export function pickFollowUpQuestions({
   if (cards.length === 0) return [];
 
   const now = asInput(chosen);
+  if (cards.some((ids) => rank(ids, now) === RANK.fit)) return [];
   const far = cards.filter((ids) => rank(ids, now) === RANK.far).length;
   if (far / cards.length < FAR_SHARE) return [];
 
