@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getExperienceCatalog, listReverseCandidates, listRoles } from "@/lib/data";
+import { getExperienceCatalog, listRoles } from "@/lib/data";
 import { ExperienceForm } from "@/components/experience/ExperienceForm";
 import { StepHeader } from "@/components/ui/StepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
@@ -33,16 +33,7 @@ export default async function MatchExperiencePage({ params }: Props) {
             </p>
           </div>
 
-          <ExperienceForm
-            catalog={catalog}
-            role={role}
-            /* 역매칭 결과는 회사 하나를 한 칸에 놓으므로 회사가 한 단위입니다.
-               결과 화면과 같은 재료(`listReverseCandidates`)를 써서 둘이
-               어긋나지 않게 합니다. */
-            resultUnits={listReverseCandidates(role).map(
-              (candidate) => candidate.suggestionItemIds,
-            )}
-          />
+          <ExperienceForm catalog={catalog} role={role} />
         </PageWidth>
       </main>
     </>

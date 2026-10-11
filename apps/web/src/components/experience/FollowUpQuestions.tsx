@@ -8,7 +8,7 @@ import type { FollowUpAnswer } from "@/lib/follow-up";
 /**
  * 경험이 모자랄 때 한 번 더 묻는 칸(#256).
  *
- * 경험 입력의 "다음" 뒤와 `/me` 맨 위, 두 곳에서 씁니다. 무엇을 물을지는
+ * `/me` 맨 위에 놓입니다. 무엇을 물을지는
  * `pickFollowUpQuestions()`, 답을 어떻게 반영할지는 `applyAnswer()` 가
  * 정합니다. 여기는 그리기만 합니다.
  *

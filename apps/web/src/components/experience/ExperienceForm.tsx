@@ -15,13 +15,6 @@ import { routes } from "@/lib/routes";
 import { StepNav } from "@/components/ui/StepNav";
 import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import { ArrowLeftIcon } from "@/components/ui/icons";
-import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
-import {
-  applyAnswer,
-  pickFollowUpQuestions,
-  type FollowUpAnswer,
-} from "@/lib/follow-up";
-import { markFollowUpShown } from "@/lib/follow-up-shown";
 
 type Draft = { itemIds: string[] };
 
@@ -62,7 +55,6 @@ export function ExperienceForm({
   backLabel,
   doneHref,
   doneLabel,
-  resultUnits,
 }: {
   catalog: ExperienceCatalog;
   /** 직무별 항목을 걸러내고 입력 흐름을 이어가는 데 씁니다. */
@@ -83,26 +75,12 @@ export function ExperienceForm({
    * 쓰면 눌러서 가는 곳과 다른 말을 하게 됩니다.
    */
   doneLabel?: string;
-  /**
-   * 결과 화면에 한 칸씩 놓이는 단위와 그 안 카드들의 전제 항목. 회사 흐름은
-   * 카드 한 장(`cardUnits()`), 역매칭은 회사 하나가 한 단위입니다. 경험이
-   * 모자란지, 무엇을 더 물을지 정하는 데만 씁니다(#256).
-   */
-  resultUnits: string[][][];
 }) {
   const router = useRouter();
   const stored = useExperience(catalog.version);
   const flow = useMatchFlow(role);
   const candidates = useMatchCandidates(role, catalog.version);
   const [draft, setDraft] = useState<Draft | null>(null);
-  /* 질문은 한 번만 정합니다. 답할 때마다 다시 고르면 보고 있던 질문이
-     바뀝니다. "이전" 으로 돌아가도 지우지 않아서, 다시 "다음" 을 누르면
-     또 묻지 않고 바로 넘어갑니다. */
-  const [followUp, setFollowUp] = useState<{
-    ids: string[];
-    answers: Record<string, FollowUpAnswer>;
-  } | null>(null);
-  const [asking, setAsking] = useState(false);
 
   const groups = catalog.groups.filter(
     (g) => !g.appliesTo || g.appliesTo.includes(role),
@@ -155,34 +133,6 @@ export function ExperienceForm({
 
   const submit = () => {
     if (!canSubmit) return;
-    if (followUp === null) {
-      const ids = pickFollowUpQuestions({
-        units: resultUnits,
-        chosen: itemIds,
-        askableItemIds: [...allowedItemIds],
-        alreadyAskedIds: askable.map((c) => c.experienceId),
-      });
-      if (ids.length > 0) {
-        /* 결과 화면(`/me`)이 같은 질문을 또 내밀지 않게 적어 둡니다.
-           역매칭은 `/me` 를 거치지 않아 적을 곳이 없습니다. */
-        if (doneHref) markFollowUpShown(doneHref);
-        setFollowUp({ ids, answers: {} });
-        setAsking(true);
-        window.scrollTo({ top: 0 });
-        return;
-      }
-    }
-    leave();
-  };
-
-  const answer = (id: string, value: FollowUpAnswer) => {
-    if (!followUp) return;
-    const next = applyAnswer({ answers: followUp.answers, itemIds }, id, value);
-    setFollowUp({ ...followUp, answers: next.answers });
-    if (next.itemIds !== itemIds) persist({ ...current, itemIds: next.itemIds });
-  };
-
-  const leave = () => {
     /* 받은 주소가 있으면 세션 흐름을 건드리지 않습니다. 회사 흐름은 GitHub
        단계를 안 거쳐 담아 둔 저장소가 없고, 흐름을 끝내 버리면 다른 갈래가
        진행 중이었을 때 그것까지 지웁니다. */
@@ -199,39 +149,6 @@ export function ExperienceForm({
   const goBack = () => {
     router.push(backHref ?? routes.matchRepository(role));
   };
-
-  if (asking && followUp) {
-    const itemById = new Map(
-      groups.flatMap((g) => g.items).map((item) => [item.id, item]),
-    );
-    return (
-      <div className="flex flex-col gap-11">
-        <FollowUpQuestions
-          items={followUp.ids.flatMap((id) => itemById.get(id) ?? [])}
-          answers={followUp.answers}
-          onAnswer={answer}
-        />
-        <StepNav
-          back={
-            <Button variant="secondary" onClick={() => setAsking(false)}>
-              <ArrowLeftIcon size={14} strokeWidth={1.7} />
-              경험 고르기
-            </Button>
-          }
-          next={
-            <>
-              <Button variant="ghost" onClick={leave}>
-                건너뛰기
-              </Button>
-              <Button variant="primary" onClick={leave}>
-                {doneLabel ?? "맞는 회사 찾기"}
-              </Button>
-            </>
-          }
-        />
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col gap-11">

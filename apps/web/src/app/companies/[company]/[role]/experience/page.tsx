@@ -11,7 +11,6 @@ import { PageWidth } from "@/components/ui/PageWidth";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ExperienceForm } from "@/components/experience/ExperienceForm";
-import { cardUnits } from "@/lib/follow-up";
 
 type Props = { params: Promise<{ company: string; role: string }> };
 
@@ -81,7 +80,6 @@ export default async function CompanyExperiencePage({ params }: Props) {
             backLabel="회사 결과"
             doneHref={routes.companyResultForMe(company, role)}
             doneLabel="내 경험 기준으로 보기"
-            resultUnits={cardUnits(analysis)}
           />
         </PageWidth>
       </main>
