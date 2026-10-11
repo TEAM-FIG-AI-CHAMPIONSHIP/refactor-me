@@ -225,12 +225,19 @@ export default async function CompanyResultPage({ params }: Props) {
                 제목 블록과 칩 사이에 가로줄(GroupTitle 의 border-b)까지 있어
                 둘이 멀어 보였습니다. 설명은 늘 보여야 할 만큼 중요하지
                 않지만 지워서는 안 되는 말이라, 칩 옆 `InfoHint` 로 옮기고
-                누르거나 올려야 보이게 합니다. */}
+                누르거나 올려야 보이게 합니다.
+
+                아이콘을 바깥 flex 로 얹지 않고 `DomainChips` 의 `after` 로
+                같은 목록 안에 넣습니다 — 영역이 많아 칩이 줄바꿈되면 바깥
+                flex 는 줄바꿈된 덩어리 전체를 기준으로 가운데 정렬해
+                아이콘이 엉뚱한 높이에 떴습니다. */}
             {analysis.domains.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                <DomainChips domains={analysis.domains} />
-                <InfoHint description="이 회사 블로그 글에서 이 직무로 다룰 수 있는 주제예요. 아래 제안은 모두 여기서 나왔어요." />
-              </div>
+              <DomainChips
+                domains={analysis.domains}
+                after={
+                  <InfoHint description="이 회사 블로그 글에서 이 직무로 다룰 수 있는 주제예요. 아래 제안은 모두 여기서 나왔어요." />
+                }
+              />
             )}
           </div>
 
