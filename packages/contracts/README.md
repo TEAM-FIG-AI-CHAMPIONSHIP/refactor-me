@@ -38,8 +38,9 @@ LLM에는 `published` 경험만 전달합니다. 회사 수 집계와 매칭에�
 
 ## 계약 사이의 불변 조건
 
-JSON Schema만으로 다른 파일의 ID 존재 여부까지 검증할 수 없으므로 게시
-파이프라인은 다음 조건을 추가로 검사해야 합니다.
+JSON Schema만으로 다른 파일의 ID 존재 여부까지 검증할 수 없으므로
+`pipeline/src/career_compass_pipeline/contracts.py`의
+`validate_contract_links()`가 다음 조건을 추가로 검사합니다.
 
 1. 경험의 `roleIds`는 직무 카탈로그에 존재합니다.
 2. 경험의 `trackIds`는 `roleIds` 중 하나에 속합니다.
@@ -48,8 +49,7 @@ JSON Schema만으로 다른 파일의 ID 존재 여부까지 검증할 수 없�
 5. 한 프로젝트에서 진입 경험과 연결 경험은 겹치지 않습니다.
 6. 게시된 프로젝트에는 하나 이상의 진입·연결 경험과 하나 이상의 근거가 있습니다.
 
-이 교차 계약 검증은 회사 조사 산출물이 정해질 때 파이프라인의 정식 검증 단계에
-추가합니다.
+검증 동작과 실패 조건은 `pipeline/tests/test_contracts.py`에서 확인합니다.
 
 ## 화면이 읽는 형식과 아직 다릅니다
 
@@ -61,7 +61,6 @@ JSON Schema만으로 다른 파일의 ID 존재 여부까지 검증할 수 없�
 | 화면 (`apps/web/src/types/data.ts`) | 계약 (`company-project.schema.json`) |
 |---|---|
 | `suggestions.new[]` / `.deepen[]` | 제안 하나가 문서 하나 |
-| `steps[]` (할 일 여러 줄) | `body` (문단 하나, 600자) |
 | `coversItemIds` / `fromItemIds` | `entryExperienceIds` / `bridgeExperienceIds` |
 | `domainId` | `trackIds` |
 | 경험 id — `data/experience.json` (`write-tests` 등) | `examples/` 의 다른 어휘 (`rest-api-design` 등) |
