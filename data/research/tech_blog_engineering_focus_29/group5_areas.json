@@ -1109,7 +1109,7 @@
   },
   {
     "company": "kt cloud",
-    "article_count": 117,
+    "article_count": 119,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.125,
@@ -1377,6 +1377,17 @@
               "backend"
             ],
             "engineering_focus": "다수의 이기종 모니터링 소스를 통합관제 시스템으로 수렴할 때 수집·식별·소비 경계를 명확히 하고 read model과 공통 약속으로 신규 데이터 소스 유입에 대한 영향도를 제한하는 아키텍처 설계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "445e775646c40e1d",
+            "title": "[활용사례] DevOps 엔지니어가 주목하는 MCP 생태계와 kt cloud PLATFORM 적용기",
+            "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-devops-mcp-integration",
+            "similarity": 0.8823,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "MCP(Model Context Protocol) 표준을 통해 AI가 Kubernetes·GitHub·ArgoCD·Slack 등 DevOps 도구에 타입 안전하게 직접 접근하여 실시간 인프라 상태를 분석하고 배포 실패 원인을 자동 종합하는 방식.",
             "title_only_roles": []
           }
         ],
@@ -1905,6 +1916,17 @@
               "backend"
             ],
             "engineering_focus": "개발자의 인프라 복잡성 인지 부담을 줄이기 위해 ArgoCD, Kyverno, Harbor, Vault 등을 통합한 Platform Portal에서 서비스 카탈로그와 골든 패스를 제공하고, GitOps 엔진과 정책 엔진으로 보안·표준을 자동 내장하는 방식.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "2ec6c0842ae8e333",
+            "title": "[구현사례] 신규 프로젝트를 복제 한 번으로 시작하기: 보일러플레이트 템플릿 표준화",
+            "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-boilerplate-ai-coding-standards",
+            "similarity": 0.886,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "신규 프로젝트마다 반복되는 기반 구현 비용을 보일러플레이트 템플릿, AI 코딩 지침, AI Skill로 표준화하고 Kotlin 스택에서 인증·권한·로깅·배포·보안 검증을 자동화하는 플랫폼 엔지니어링 체계",
             "title_only_roles": []
           }
         ],
