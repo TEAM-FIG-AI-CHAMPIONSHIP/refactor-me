@@ -53,6 +53,8 @@
 |---|---|---|
 | `data/research/refresh_loop/<loop_id>/step_report.json` · `.md` | 단계별 결과 · 시간 · 토큰 · 건수 · 사람 손, 멈춘 곳 | 커밋 |
 | `data/research/refresh_loop/<loop_id>/steps/NN-<key>.json` | 단계 스크립트가 남긴 원본 | 커밋 |
+| `data/work/refresh_loop/<loop_id>/c_an_outputs/<회사>/<직무>.json` | ⑤ 가 다시 만든 제안 (⑥ 의 입력) | 제외 |
+| `data/work/refresh_loop/<loop_id>/responses/` · `regenerate_summary.json` · `publish_summary.json` | ⑤ 모델 응답 원문 · ⑤ ⑥ 조합별 결과 | 제외 |
 
 `step_report.json` 은 단계가 끝날 때마다 다시 쓴다 — 중간에 끊겨도 어디까지 왔는지 남는다.
 
@@ -60,4 +62,7 @@
 
 - 명령이 없거나(`not_ready`) 종료 코드가 0 이 아니면(`failed`) 멈추고, 뒤 단계는 `not_run` 으로 남긴다
 - 뒤 단계는 앞 단계 결과가 입력이고, ⑧ 장부는 **루프가 끝까지 돈 뒤에만** 써야 한다. 중간에 멈추면 다음 수집이 같은 글을 다시 새 글로 받아 이어 갈 수 있다
+- ⑤ `regenerate_proposals.py` 는 근거 요약에 "기술 내용 없음" 표시가 있으면 2, 토큰 한도를 넘으면 3, 응답이 두 번 모두 검증을 못 넘으면 4 로 끝난다. 한도는 `REFRESH_TOKEN_BUDGET_LEFT` 가 있으면 그 값, 없으면 20만(전체 30만 − ③ 한도 10만)이다
+- ⑥ `publish_refreshed.py` 는 게시 기준을 넘은 조합이 하나도 없으면 1 로 끝난다(화면이 그대로라 이어진 것이 아니다). 커밋 · push · PR 은 하지 않는다 — ⑧ 장부까지 끝난 뒤 한 번에 한다
+- 확인(2026-10-11, C): kt cloud 데이터·AI 를 실제 API 로 다시 만들어(약 60초 · 입력 7,909 + 캐시 쓰기 4,056 · 출력 8,715 토큰) 검증을 넘고, 임시 게시 폴더에 게시까지 됐다(분석 기간 오늘 기준 12개월 · `index.json` 근거 수 다시 셈)
 - 확인(2026-10-11): ③ ~ ⑥ 을 가짜 명령으로 채운 시험 파일(`--steps`)로 ①② 건너뜀 → ⑧(`--dry-run`)까지 끝까지 이어지고, 단계별 토큰 · 건수가 표에 모인다. 빈 칸 · 실패에서 멈추는 것도 확인
