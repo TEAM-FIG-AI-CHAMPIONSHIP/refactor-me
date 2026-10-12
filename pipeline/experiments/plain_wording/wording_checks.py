@@ -1,9 +1,9 @@
 """제안 문구 쉬운 말 기준(`docs/suggestion-wording.md`)의 자동 검사.
 
 다시 쓰기 결과를 원문과 견줘 **오류**(반드시 고쳐야 함)와 **경고**(사람이
-볼 것)로 나눕니다. 다시 쓰는 것은 제목 칸(`title` · `from` · `to`)과 `body`
-뿐이고, 구현 목표(`steps`)는 원문 그대로입니다(끝 마침표만 뗌). 글자 수는 보지
-않습니다 — 길이를 맞추느라 말이 가벼워졌습니다.
+볼 것)로 나눕니다. 다시 쓰는 것은 제목 칸(`title` · `from` · `to`)뿐이고,
+구현 목표(`steps`)와 `body` 는 원문 그대로입니다(구현 목표는 끝 마침표만 뗌). 글자
+수는 보지 않습니다 — 길이를 맞추느라 말이 가벼워졌습니다.
 
 **내용 검사는 영문 낱말과 숫자만 봅니다.** 한국어로만 적힌 동작이나 말(`서비스
 쿼리`, `배치성`)이 빠지거나 새로 생겨도 오류가 나지 않습니다. "오류 0" 은 한국어
@@ -24,7 +24,6 @@ from typing import Any
 # 고치는 필드는 이것뿐이고, 카드의 나머지 필드는 전부 그대로여야 합니다. 고정 필드를
 # 목록으로 적지 않습니다 — 나중에 카드에 필드가 생겨도 검사가 그대로 잡습니다.
 WORDING_FIELDS = ("title", "from", "to", "body", "steps")
-DISPLAY_FIELDS = ("title", "from", "to", "steps")
 
 HEADING_FIELDS = ("title", "from", "to")
 
@@ -51,14 +50,6 @@ NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 # 수 있는 것은 설정 키 · 컬럼 이름 같은 snake_case 입니다.
 IDENTIFIER_RE = re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
-PAREN_RE = re.compile(r"\([^()]*\)")
-# `가중치 전달 설정(ForwardConfig)` 의 괄호 바로 앞 낱말(`설정`)과 괄호 안 이름.
-GLOSS_RE = re.compile(r"([가-힣]+)\(([^()]+)\)")
-# 괄호 뒤 조사. 괄호 앞 낱말의 받침에 맞춥니다 — `값(ETag)을`, `설정(ForwardConfig)이`.
-PAREN_JOSA_RE = re.compile(
-    r"([가-힣])\([^()]*\)(으로|로|을|를|이|가|은|는|과|와)(?=$|[^가-힣])"
-)
-JOSA_PAIRS = {"을": "를", "이": "가", "은": "는", "과": "와", "으로": "로"}
 
 
 # ── 낱말 뽑기 ─────────────────────────────────────────────────────────────────
@@ -73,21 +64,6 @@ def tokens(text: str) -> set[str]:
 
 def _identifiers(text: str) -> list[str]:
     return IDENTIFIER_RE.findall(text)
-
-
-def _paren_josa(text: str) -> list[str]:
-    """괄호 뒤 조사가 괄호 앞 낱말의 받침과 어긋난 곳. ``["값(ETag)를 → 을"]``"""
-    wrong = []
-    for m in PAREN_JOSA_RE.finditer(text):
-        coda = (ord(m.group(1)) - 0xAC00) % 28  # 0 은 받침 없음, 8 은 ㄹ
-        josa = m.group(2)
-        with_coda = next(k for k, v in JOSA_PAIRS.items() if josa in (k, v))
-        # `으로` 만 ㄹ 받침 뒤에서도 `로` 입니다(`파일로`).
-        no_coda = coda == 0 or (with_coda == "으로" and coda == 8)
-        want = JOSA_PAIRS[with_coda] if no_coda else with_coda
-        if josa != want:
-            wrong.append(f"{m.group(0)} → {want}")
-    return wrong
 
 
 def _plain_replacements(text: str) -> list[str]:
@@ -149,6 +125,10 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
     # 구현 목표는 원문 그대로 — 요구사항에 가까운 문장이라 줄이면 흐려집니다.
     if (after.get("steps") or []) != _plain_steps(before):
         errors.append("구현 목표를 고침 (원문 그대로 두고 끝 마침표만 뗍니다)")
+    # body 는 화면에 나오지 않고, 다시 쓰면 제목 칸에서 겪은 문제(가벼운 말,
+    # 쌓이는 이름)가 그대로 생겨 원문으로 둡니다.
+    if (after.get("body") or "") != (before.get("body") or ""):
+        errors.append("body 를 고침 (원문 그대로 둡니다)")
 
     # 제목 칸에서 덜어 낸 것 — 구현 목표에 그대로 있어야 덜어 낼 수 있습니다.
     # 구현 목표에 없고 body 에만 남으면 화면에서 사라지므로 사람이 봅니다(흐름이면
@@ -179,9 +159,7 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
             warnings.append(f"{field} 끝맺음 (~{ENDINGS[field]}): …{value[-8:]}")
     if ids := _identifiers(heads):
         warnings.append(f"제목 칸의 코드 식별자: {sorted(set(ids))}")
-    if wrong := _paren_josa(heads + " " + (after.get("body") or "")):
-        warnings.append(f"괄호 뒤 조사: {wrong}")
-    if found := _plain_replacements(heads + " " + (after.get("body") or "")):
+    if found := _plain_replacements(heads):
         warnings.append(f"낯선 말: {found}")
 
     return {"errors": errors, "warnings": warnings, "moved": moved}
@@ -205,36 +183,7 @@ def check_analysis(before: dict[str, Any], after: dict[str, Any]) -> dict[str, A
             continue
         for sb, sa in zip(b, a):
             report["cards"][sb["id"]] = check_card(sb, sa)
-    report["warnings"] = _glossary_conflicts(after)
     return report
-
-
-def glossary(analysis: dict[str, Any]) -> dict[str, set[str]]:
-    """조합 안에서 괄호 안 이름 → 그 앞에 붙은 낱말들.
-
-    괄호 앞 말 전체가 아니라 **바로 앞 낱말**만 봅니다. 어디까지가 옮긴 말인지
-    코드로는 못 가르지만, `기능 단위(Feature)` 와 `기능 묶음(Feature)` 처럼 갈린
-    것은 마지막 낱말에서 드러납니다.
-    """
-    found: dict[str, set[str]] = {}
-    for kind in ("new", "deepen"):
-        for card in (analysis.get("suggestions") or {}).get(kind) or []:
-            for m in GLOSS_RE.finditer(card_text(card)):
-                found.setdefault(m.group(2), set()).add(m.group(1))
-    return found
-
-
-def _glossary_conflicts(analysis: dict[str, Any]) -> list[str]:
-    """같은 원래 이름을 조합 안에서 다른 말로 옮긴 곳(문서 원칙 1).
-
-    카드 한 장을 읽는 사람에게 `타깃 등록 상태(…)` 와 `준비 상태 확인(…)` 은 다른
-    것으로 읽힙니다. 여럿이 나눠 쓰면 `body` 와 `steps` 사이에서 잘 갈립니다.
-    """
-    return [
-        f"같은 이름에 다른 말: ({name}) ← {sorted(words)}"
-        for name, words in sorted(glossary(analysis).items())
-        if len(words) > 1
-    ]
 
 
 def has_errors(report: dict[str, Any]) -> bool:
