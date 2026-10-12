@@ -16,7 +16,7 @@ import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
-import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowLeftIcon } from "@/components/ui/icons";
 import { MyStages } from "./MyStages";
 
 type Props = { params: Promise<{ company: string; role: string }> };
@@ -118,9 +118,11 @@ export default async function CompanyResultForMePage({ params }: Props) {
                 세는 것은 모두 프로젝트인데, 고른 경험에 따라 어느 칸이 비는지가
                 달라 한 막대의 길이로 견주면 거짓 그림이 됩니다. 개수는 칸마다
                 숫자로 적습니다. */}
+            {/* 회사와 직무는 바로 위 제목이 이미 말합니다. 여기서 다시 적으면
+                한 화면에서 같은 이름을 두 번 읽게 됩니다. */}
             <p className="text-body text-pretty text-ink-soft">
-              {analysis.company.name} {analysis.job.name} 직무에 맞는 프로젝트를{" "}
-              {total}개 제안할게요. 고른 경험에 따라 순서대로 놨어요
+              이 직무에 맞는 프로젝트를 {total}개 제안할게요. 고른 경험에 따라
+              순서대로 놨어요
             </p>
           </div>
 
@@ -155,20 +157,15 @@ export default async function CompanyResultForMePage({ params }: Props) {
             />
           </Suspense>
 
+          {/* `전체 제안 보기` 는 두지 않습니다. 이 화면이 보여 주는 것이 이미
+              그 회사×직무의 제안 전부이고, 고른 경험에 따라 순서만 다르게 놓은
+              것입니다. 나가는 길을 하나 더 두면 "여기 말고 전체가 따로 있다" 는
+              뜻으로 읽힙니다. */}
           <StepNav
             back={
               <ButtonLink variant="secondary" href={routes.matchResult(role)}>
                 <ArrowLeftIcon size={14} strokeWidth={1.7} />
                 다른 회사 보기
-              </ButtonLink>
-            }
-            next={
-              <ButtonLink
-                variant="secondary"
-                href={routes.companyResult(company, role)}
-              >
-                전체 제안 보기
-                <ArrowRightIcon size={16} />
               </ButtonLink>
             }
           />

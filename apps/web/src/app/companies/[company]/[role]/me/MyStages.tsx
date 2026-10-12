@@ -21,7 +21,6 @@ import {
 } from "@/lib/follow-up-shown";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
-import { StageBadge, STAGE_ORDER } from "@/components/ui/StageBadge";
 import { ButtonLink } from "@/components/ui/Button";
 import { cardStyle } from "@/components/ui/Card";
 import { CheckMark } from "@/components/ui/CheckMark";
@@ -55,41 +54,61 @@ import { RoadmapExport } from "./RoadmapExport";
  * ─────────────────────────────────────────────────────────────────────────
  */
 /**
- * 절 제목은 **명사구**입니다(`docs/design-system.md` 말투). 묻는 화면만
- * 질문형이고, 단계·결과 화면의 제목은 "여기가 어디인지" 알려 주는 이름표라
- * 짧게 스캔돼야 합니다. 따뜻함은 제목이 아니라 바로 아래 설명 한 줄이 맡습니다.
+ * 화면에서는 **설명 한 줄만** 씁니다(`GROUP_NOTE`). 이름표를 읽고 다시 그
+ * 뜻을 읽던 것을 뜻 하나로 줄입니다. `FIT`·`STEP`·`FAR` 배지도 같이 걷습니다
+ * — 세 글자를 읽어도 뜻을 모르고, 아는 사람에게는 옆 문장과 같은 말이었습니다.
  *
- * ── 자격이 아니라 순서입니다 ──────────────────────────────────────────
+ * ── 왜 셋이 아니라 둘인가 ──────────────────────────────────────────────
  *
- * 전 이름은 "지금 바로 만들 수 있는 것 / 한 가지만 채우면 만들 수 있는 것 /
- * 경험을 더 쌓아야 만들 수 있는 것" 이었습니다. 셋 다 **할 수 있다·없다**로
- * 말해서 자격 심사처럼 읽혔습니다. 그런데 여기서 권하는 것은 *만들어 볼
- * 과제*이고, 그 과제를 만들면 경험은 어차피 채워집니다 — "경험이 비었다" 는
- * 결격 사유가 아니라 **한 번에 새로 배워야 하는 양**입니다.
+ * 세 칸은 **모자란 전제가 0개 / 1개 / 2개 이상**으로 갈렸습니다. 그런데 하나
+ * 얻는 것과 여러 개 얻는 것을 가르는 데에 뜻이 없습니다 — 프로젝트를 해서
+ * 경험을 얻는 것이 이 화면이 권하는 일이라, 여러 개 얻는 쪽이 벌점이 아닙니다.
  *
- * 그래서 셋을 순서로 부릅니다. 세 칸을 가르는 수(모자란 경험 0 / 1 / 2 이상,
- * `stageForSuggestion()`)가 그대로 "무엇부터 만들까" 의 답이라 이름과 판정이
- * 같은 말을 하게 됩니다. 실제로 STEP 하나를 만들면 그 경험이 채워져 FAR 이
- * STEP·FIT 으로 내려오므로, 세 칸은 분류가 아니라 움직이는 순서입니다(#221).
+ * 0개짜리를 혼자 칸으로 두는 것도 못 씁니다. 79조합을 경험 수를 바꿔 가며
+ * 돌려 보면 그 칸은 경험 1·3·5·8개에서 각각 95% · 86% · 78% · 60% 확률로
+ * **빕니다.** 화면에서 가장 위·가장 강조된 자리가 늘 빈 칸이 됩니다.
  *
- * "것" 을 셋 다 달고 있던 것도 함께 덜어냅니다 — 제목·설명·카드가 한 화면에서
- * "것" 을 여남은 번 되풀이하고 있었습니다.
+ * 갈래(`new`/`deepen`)로 자르는 것도 재 봤는데, 전제가 적은 `deepen` 쪽이
+ * 먼저 채워져서 **지금 바로 시작할 수 있는 카드의 88~100%가 아래 묶음으로**
+ * 내려갔습니다. 가장 먼저 보여야 할 것이 가장 아래로 갑니다.
+ *
+ * 그래서 **0~1개 / 2개 이상**으로 자릅니다. 가르는 선이 "경험을 몇 개 얻나"가
+ * 아니라 "가진 것에서 이어지나, 새 영역으로 가나"가 되고, 위 묶음이 비는
+ * 경우는 경험 1·3·5·8개에서 33% · 21% · 13% · 5.6% 로 내려갑니다.
+ *
+ * 오늘 바로 시작할 수 있다는 것(모자란 전제 0개)은 칸이 아니라 **카드 표시**로
+ * 남깁니다 — 위 묶음 안에서 먼저 놓고 `바로 시작할 수 있어요` 를 답니다.
  * ──────────────────────────────────────────────────────────────────────
  */
-const STAGE_TITLE: Record<Stage, string> = {
-  fit: "지금 바로 시작",
-  step: "다음 목표",
-  far: "도전해보기",
+type MeGroup = "near" | "wide";
+
+const GROUP_ORDER: MeGroup[] = ["near", "wide"];
+
+/** 모자란 전제 수로 묶음을 정합니다. 0~1 은 `near`, 2 이상은 `wide` 입니다. */
+function groupOf(bucket: Stage | "unnamed"): MeGroup {
+  return bucket === "fit" || bucket === "step" ? "near" : "wide";
+}
+
+/**
+ * 묶음의 **제목 자리**에 놓이는 한 줄. 아래에는 프로젝트가 놓이고, 그 카드에
+ * 얻을 경험이 붙습니다(#282).
+ */
+const GROUP_NOTE: Record<MeGroup, string> = {
+  near: "지금 경험에서 바로 이어지는 프로젝트예요",
+  wide: "새로운 영역으로 넓히는 프로젝트예요",
 };
 
 /**
- * 칸 제목 옆의 한 줄. 아래에는 프로젝트가 놓이고, 그 카드에 얻을 경험이
- * 붙습니다(#282).
+ * 묶음이 비었을 때의 같은 자리.
+ *
+ * 두 묶음은 비어도 남깁니다(#278) — 하나가 통째로 빠지면 고른 경험에 따라
+ * 화면 구조가 달라 보입니다. 그런데 제목 자리를 설명이 맡게 되면서, 빈 묶음에
+ * `GROUP_NOTE` 를 그대로 두면 **아래에 없는 프로젝트를 가리키는 말**이
+ * 됩니다. 그래서 빈 묶음만 문장을 바꿔 답니다.
  */
-const STAGE_NOTE: Record<Stage, string> = {
-  fit: "고른 경험으로 아래 프로젝트를 바로 시작할 수 있어요",
-  step: "아래 프로젝트를 하면 경험을 하나 얻을 수 있어요",
-  far: "아래 프로젝트를 하면 여러 경험을 얻을 수 있어요",
+const GROUP_NOTE_EMPTY: Record<MeGroup, string> = {
+  near: "지금 경험에서 바로 이어지는 프로젝트는 아직 없어요",
+  wide: "새로운 영역으로 넓히는 프로젝트는 아직 없어요",
 };
 
 type Item = {
@@ -104,13 +123,12 @@ type Item = {
 /* ── 조각들 ──────────────────────────────────────────────────────────── */
 
 function SectionHead({
-  stage,
+  group,
   count,
   noun,
   unit,
-  showNote = false,
 }: {
-  stage: Stage;
+  group: MeGroup;
   count: number;
   /**
    * 무엇을 센 수인지. 세 칸 모두 프로젝트 수입니다. 이름 없이 숫자만 놓이면
@@ -119,20 +137,18 @@ function SectionHead({
    */
   noun: string;
   unit: string;
-  /** 아래 목록이 이 문장과 맞을 때만. 빈 칸의 `아직 없어요`와는 같이 두지 않습니다. */
-  showNote?: boolean;
 }) {
   return (
     <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-      <h2 className="text-h2 font-semibold text-ink">{STAGE_TITLE[stage]}</h2>
-      {/* 옆의 제목이 이미 무엇인지 말하므로 배지는 코드만 답니다. 색을 못 보는
-          경우를 위해 코드는 남깁니다. */}
-      <StageBadge stage={stage} label={null} />
-      {showNote && (
-        <span className="text-caption text-ink-muted">{STAGE_NOTE[stage]}</span>
-      )}
-      {/* 0이면 숫자 줄을 두지 않습니다. `프로젝트 0개`는 바로 아래 `아직 없어요`와
-          같은 말을 두 번 합니다. 세는 이름은 고딕, 수는 고정폭입니다. */}
+      {/* 제목 자리를 설명이 맡습니다. 이름표 하나를 읽고 다시 그 뜻을 읽던
+          것을, 뜻 하나로 줄입니다. 문장이라 `text-h2` 는 너무 큽니다 — 묶음을
+          가르는 무게는 아래 테두리와 `font-semibold` 가 냅니다. */}
+      <h2 className="text-h3 font-semibold break-keep text-ink">
+        {count > 0 ? GROUP_NOTE[group] : GROUP_NOTE_EMPTY[group]}
+      </h2>
+      {/* 0이면 숫자를 두지 않습니다. 제목이 이미 `아직 없어요`라고 말하는데
+          `프로젝트 0개`까지 두면 같은 말이 두 번입니다. 세는 이름은 고딕,
+          수는 고정폭입니다. */}
       {count > 0 && (
         <span className="ml-auto flex items-baseline gap-1.5 text-caption text-ink-muted">
           {noun}
@@ -144,18 +160,6 @@ function SectionHead({
       )}
     </div>
   );
-}
-
-/**
- * 칸에 프로젝트가 없을 때의 한 줄.
- *
- * 세 칸은 비어도 제목을 남깁니다(#278). FIT만 자리를 지키고 STEP·FAR는
- * 통째로 빠지면, 고른 경험에 따라 단계가 한두 개로 줄어 보입니다.
- * 마침표는 찍지 않습니다. 절 안의 짧은 상태 표시라, 위 설명과 아래 묶음
- * 머리말이 마침표 없이 이어집니다.
- */
-function EmptyStage() {
-  return <p className="text-body-sm text-ink-muted">아직 없어요</p>;
 }
 
 /** 담기 표시. 카드 전체가 아니라 이 줄만 누르게 둡니다 — 카드 안에 펼치기와 링크가 있습니다. */
@@ -204,6 +208,7 @@ function SuggestionRow({
   links,
   picked,
   onToggle,
+  ready = false,
   continuingExperience,
   gainedExperience,
 }: {
@@ -211,9 +216,14 @@ function SuggestionRow({
   links: Evidence[];
   picked: boolean;
   onToggle: () => void;
-  /** FIT 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
+  /**
+   * 모자란 전제가 하나도 없는 카드. 묶음 이름으로는 더 말할 수 없어서(위
+   * `GROUP_NOTE` 주석) 카드가 직접 답니다.
+   */
+  ready?: boolean;
+  /** 전제를 다 갖춘 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
   continuingExperience?: string;
-  /** STEP·FAR 카드. 이 프로젝트를 하면 얻을 수 있는 경험 이름. */
+  /** 전제가 모자란 카드. 이 프로젝트를 하면 얻을 수 있는 경험 이름. */
   gainedExperience?: string;
 }) {
   let blogCount = 0;
@@ -233,6 +243,18 @@ function SuggestionRow({
       <div className="flex flex-col gap-1">
         {item.from && (
           <p className="text-caption text-ink-muted">{item.from}</p>
+        )}
+        {/* 제목 **위**입니다. 아래에 두면 `이어지는 내 경험` 줄과 섞여서 둘 다
+            카드의 부연처럼 읽힙니다. 이 줄만 지금 할지 말지를 정하는 값이라
+            제목과 함께 눈에 들어와야 합니다. */}
+        {ready && (
+          <p className="flex items-center gap-1.5 text-caption text-accent">
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
+            />
+            지금 바로 시작할 수 있어요
+          </p>
         )}
         <h3 className="text-h3 font-semibold text-pretty">{item.title}</h3>
         {continuingExperience && (
@@ -443,31 +465,37 @@ export function MyStages({
   );
   const label = (id: string) => itemLabels[id] ?? id;
 
-  /* 칸과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
-     개수로 나누므로, 칸 설명과 카드 줄이 같은 수를 말합니다. */
+  /* 묶음과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
+     개수로 나누므로, 묶음 설명과 카드 줄이 같은 수를 말합니다. */
   const placed = items.map((item) => ({
     item,
     ...mePlacement(item.itemIds, input, candidateItemIds),
   }));
-  const fit = placed.filter((row) => row.bucket === "fit");
-  const stepItems = placed.filter((row) => row.bucket === "step");
-  const farItems = placed.filter((row) => row.bucket === "far");
-  const unnamed = placed.filter((row) => row.bucket === "unnamed");
   const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
 
-  const renderRows = (
-    list: typeof placed,
-    kind: "continuing" | "gained" | "plain" = "plain",
-  ) =>
-    list.map(({ item, gainedIds }) => {
+  /* 묶음 안에서 **전제를 다 갖춘 것이 먼저**입니다. 오늘 시작할 수 있는 카드가
+     묶음 머리말 바로 아래에 옵니다. 나머지는 원래 순서를 지킵니다 — 같은 수만큼
+     모자란 것끼리 다시 줄 세울 기준이 없습니다. */
+  const inGroup = (group: MeGroup) =>
+    placed
+      .filter((row) => groupOf(row.bucket) === group)
+      .sort(
+        (a, b) => Number(b.bucket === "fit") - Number(a.bucket === "fit"),
+      );
+  const grouped: Record<MeGroup, typeof placed> = {
+    near: inGroup("near"),
+    wide: inGroup("wide"),
+  };
+
+  const renderRows = (list: typeof placed) =>
+    list.map(({ item, bucket, gainedIds }) => {
       const links = item.evidenceIds
         .map((id) => evidence[id])
         .filter((e): e is Evidence => !!e);
-      const continuing =
-        kind === "continuing"
-          ? item.itemIds.map((id) => label(id)).join(" · ")
-          : "";
-      const gained = kind === "gained" ? gainedLabel(gainedIds) : "";
+      /* 전제를 다 갖춘 카드는 얻을 것이 없으니 **가진 것**을 적고, 나머지는
+         모자란 전제를 **얻을 것**으로 적습니다. 묶음이 아니라 카드마다
+         정합니다 — 이제 한 묶음 안에 둘이 섞여 있습니다. */
+      const ready = bucket === "fit";
       return (
         <SuggestionRow
           key={item.id}
@@ -475,8 +503,13 @@ export function MyStages({
           links={links}
           picked={picks.has(item.id)}
           onToggle={() => picks.toggle(item.id)}
-          continuingExperience={continuing || undefined}
-          gainedExperience={gained || undefined}
+          ready={ready}
+          continuingExperience={
+            ready ? item.itemIds.map((id) => label(id)).join(" · ") : undefined
+          }
+          gainedExperience={
+            ready ? undefined : gainedLabel(gainedIds) || undefined
+          }
         />
       );
     });
@@ -516,82 +549,30 @@ export function MyStages({
         </p>
       )}
 
-      {/* ── 지금 바로 시작할 수 있는 제안 ── */}
-      <section className="flex flex-col gap-3.5">
-        <SectionHead
-          stage="fit"
-          count={fit.length}
-          noun="프로젝트"
-          unit="개"
-          showNote={fit.length > 0}
-        />
-        {fit.length > 0 ? (
-          <div className="flex flex-col gap-3">{renderRows(fit, "continuing")}</div>
-        ) : (
-          /* 비었을 때 큰 박스를 세우지 않습니다. 경험 5개 기준 77.9% 가 이
-             상태라, 화면에서 가장 위·가장 강조된 자리가 늘 빈 상자가 됩니다.
-             한 줄로 줄이고 아래 칸이 화면을 이끌게 둡니다. */
-          <EmptyStage />
-        )}
-      </section>
-
-      {/* ── 하면 경험을 하나 얻는 프로젝트 ── */}
-      <section className="flex flex-col gap-3.5">
-        <SectionHead
-          stage="step"
-          count={stepItems.length}
-          noun="프로젝트"
-          unit="개"
-          showNote={stepItems.length > 0}
-        />
-        {stepItems.length > 0 ? (
-          <div className="flex flex-col gap-3">
-            {renderRows(stepItems, "gained")}
-          </div>
-        ) : (
-          <EmptyStage />
-        )}
-      </section>
-
-      {/* ── 하면 경험을 여러 개 얻는 프로젝트 ── */}
-      <section className="flex flex-col gap-3.5">
-        <SectionHead
-          stage="far"
-          count={farItems.length + unnamed.length}
-          noun="프로젝트"
-          unit="개"
-          showNote={farItems.length > 0}
-        />
-        {farItems.length > 0 || unnamed.length > 0 ? (
-          <div className="flex flex-col gap-3">
-            {renderRows(farItems, "gained")}
-            {/* 요구 경험이 안 적혔거나 전부 직무 밖인 프로젝트. 이름을 붙일
-                수 없을 뿐 존재하는 프로젝트라 지우지 않습니다. 위 문장은
-                이름이 있는 카드에만 해당합니다. */}
-            {unnamed.length > 0 && (
-              <details className="group/rest">
-                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-body-sm text-ink-muted transition-colors hover:text-ink">
-                  어느 경험에도 묶이지 않은 프로젝트 {unnamed.length}개
-                  <ChevronDownIcon
-                    size={13}
-                    className="transition-transform group-open/rest:rotate-180"
-                  />
-                </summary>
-                <div className="mt-3 flex flex-col gap-3">
-                  {renderRows(unnamed)}
-                </div>
-              </details>
-            )}
-          </div>
-        ) : (
-          <EmptyStage />
-        )}
-      </section>
+      {/* 비었을 때 큰 박스를 세우지 않습니다. 머리말 한 줄만 남기고 아래 묶음이
+          화면을 이끌게 둡니다. */}
+      {GROUP_ORDER.map((group) => (
+        <section key={group} className="flex flex-col gap-3.5">
+          <SectionHead
+            group={group}
+            count={grouped[group].length}
+            noun="프로젝트"
+            unit="개"
+          />
+          {grouped[group].length > 0 && (
+            <div className="flex flex-col gap-3">
+              {renderRows(grouped[group])}
+            </div>
+          )}
+        </section>
+      ))}
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
-        stageTitles={STAGE_TITLE}
-        stageOrder={STAGE_ORDER}
+        /* 화면에 쓴 문장 그대로 내보냅니다. 붙여 넣은 글을 나중에 화면과 맞춰
+           볼 사람이 있어서, 여기만 짧은 이름을 따로 두지 않습니다. */
+        groupTitles={GROUP_NOTE}
+        groupOrder={GROUP_ORDER}
         picked={[...picks.picked]
           .map((id) => placed.find((row) => row.item.id === id))
           .filter((row): row is (typeof placed)[number] => !!row)
@@ -600,8 +581,11 @@ export function MyStages({
             title: row.item.title,
             from: row.item.from,
             steps: row.item.steps,
-            stage: row.bucket === "unnamed" ? "far" : row.bucket,
-            gained: gainedLabel(row.gainedIds) || undefined,
+            group: groupOf(row.bucket),
+            gained:
+              row.bucket === "fit"
+                ? undefined
+                : gainedLabel(row.gainedIds) || undefined,
           }))}
         onClear={picks.clear}
       />
