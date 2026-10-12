@@ -9,8 +9,16 @@
 변환 쪽은 고쳤지만 **이미 게시된 파일은 안 바뀝니다.** ``run_publish.py`` 로
 다시 만들면 ``data/work/c_an_outputs`` (gitignore) 가 필요하고 제안 문장까지
 달라집니다. 이 스크립트는 ``data/published`` 를 읽어 ``id`` 만 다시 매기고
-나머지는 그대로 둡니다. 같은 내용에서 같은 id 가 나오므로 여러 번 돌려도
-결과가 같습니다.
+나머지는 그대로 둡니다.
+
+**이미 해시 모양인 id 는 건드리지 않습니다(#252).** 게시본 문구를 쉬운 말로
+다시 쓰면서 id 를 일부러 그대로 두었습니다 — 같은 프로젝트의 문구만 바뀐
+것이라, 공유된 ``/me`` 링크(``?picked=…&v=…``)와 담아 둔 항목이 그대로
+이어져야 합니다. 그래서 그 카드의 id 는 이제 **지금 문구의 해시가 아닙니다.**
+전처럼 해시가 안 맞는 id 를 모두 다시 매기면 다시 쓴 카드 전부의 id 와
+``generatedAt`` 이 바뀌어 담아 둔 것이 모두 끊깁니다. 이 스크립트는 옛
+``sg-{제목 슬러그}`` 모양만 바꾸고, 해시 모양인데 문구와 안 맞는 것은 세어
+알리기만 합니다.
 
 ``generatedAt`` 도 같이 올립니다. 화면은 담아 둔 주소가 어느 판에서 나왔는지를
 ``?v={generatedAt}`` 로 확인하는데(``roadmap-picks.ts``), id 를 바꾸면서 판을
@@ -25,6 +33,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -39,33 +48,47 @@ from career_compass_pipeline.analysis_converter import (  # noqa: E402
 
 PUBLISHED_ROOT = REPO_ROOT / "data" / "published"
 
+# 변환기가 매기는 모양(``sg-{내용 해시 16자}``). 이 모양이면 이미 옮겨 온 id 입니다.
+HASH_ID_RE = re.compile(r"^sg-[0-9a-f]{16}$")
 
-def rewrite_suggestion_ids(analysis: dict) -> int:
-    """제안 id 를 내용 기반으로 다시 매기고, 바뀐 개수를 돌려줍니다."""
+
+def rewrite_suggestion_ids(analysis: dict) -> tuple[int, int]:
+    """옛 모양의 제안 id 를 내용 기반으로 다시 매깁니다.
+
+    ``(바꾼 개수, 해시 모양이라 두었지만 문구와 안 맞는 개수)`` 를 돌려줍니다.
+    """
     suggestions = analysis.get("suggestions") or {}
-    changed = 0
+    changed = kept = 0
+
+    def apply(item: dict, fresh: str) -> None:
+        nonlocal changed, kept
+        current = item.get("id") or ""
+        if current == fresh:
+            return
+        if HASH_ID_RE.match(current):
+            kept += 1  # 문구만 다시 쓴 카드(#252) — 담아 둔 것이 끊기지 않게 둡니다
+            return
+        item["id"] = fresh
+        changed += 1
 
     for item in suggestions.get("new") or []:
-        fresh = new_suggestion_id(item.get("title", ""), item.get("steps") or [])
-        if item.get("id") != fresh:
-            item["id"] = fresh
-            changed += 1
+        apply(item, new_suggestion_id(item.get("title", ""), item.get("steps") or []))
 
     for item in suggestions.get("deepen") or []:
-        fresh = deepen_suggestion_id(
-            item.get("from", ""), item.get("to", ""), item.get("steps") or []
+        apply(
+            item,
+            deepen_suggestion_id(
+                item.get("from", ""), item.get("to", ""), item.get("steps") or []
+            ),
         )
-        if item.get("id") != fresh:
-            item["id"] = fresh
-            changed += 1
 
-    return changed
+    return changed, kept
 
 
 def main() -> int:
     index = json.loads((PUBLISHED_ROOT / "index.json").read_text(encoding="utf-8"))
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    files = files_changed = ids_changed = 0
+    files = files_changed = ids_changed = ids_kept = 0
     collisions: list[str] = []
 
     for company in index.get("companies", []):
@@ -74,9 +97,10 @@ def main() -> int:
             if not path.exists():
                 continue
             analysis = json.loads(path.read_text(encoding="utf-8"))
-            changed = rewrite_suggestion_ids(analysis)
+            changed, kept = rewrite_suggestion_ids(analysis)
             files += 1
             ids_changed += changed
+            ids_kept += kept
 
             # 조합 안 유일성은 계약입니다. 내용이 완전히 같은 제안이 둘이면
             # 여기서 걸립니다 — 지금 게시본에는 0건입니다.
@@ -101,6 +125,8 @@ def main() -> int:
         # 멱등성을 확인하려고 두 번 돌린 사람에게 "또 올렸나?" 로 읽힙니다.
         # 실제로 안 쓴 값이면 찍지 않습니다.
         print("바뀐 것이 없어 generatedAt 도 그대로입니다")
+    if ids_kept:
+        print(f"문구만 다시 쓴 제안 {ids_kept}개는 id 를 그대로 두었습니다(#252)")
     if collisions:
         print("⚠ 내용이 같아 id 가 겹친 조합:", ", ".join(collisions))
         return 1
