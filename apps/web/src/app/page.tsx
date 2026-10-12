@@ -72,7 +72,7 @@ export default function Home() {
                   href={routes.match}
                   command="cat ./my-experience"
                   title="내 경험으로 회사 찾기"
-                  body="만든 것을 먼저 알려주면 맞는 회사를 찾아드려요."
+                  body="경험을 먼저 알려주면 맞는 회사를 찾아드려요."
                   action="경험부터 시작하기"
                 />
               </div>

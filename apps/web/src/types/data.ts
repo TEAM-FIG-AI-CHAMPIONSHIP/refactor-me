@@ -241,7 +241,6 @@ export type ExperienceCatalog = {
 export type ExperienceGroup = {
   id: string;
   title: string;
-  caption?: string;
   /** 이 그룹을 보여줄 직무 슬러그. 없으면 모든 직무에 보입니다. */
   appliesTo?: string[];
   items: ExperienceItem[];

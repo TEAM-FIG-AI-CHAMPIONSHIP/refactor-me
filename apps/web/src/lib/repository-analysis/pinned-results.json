@@ -7,14 +7,14 @@
       "versions": {
         "analysisVersion": 1,
         "promptVersion": 5,
-        "catalogVersion": 4,
+        "catalogVersion": 5,
         "selectionVersion": 14
       },
       "source": {
         "runId": "baseline-1",
         "model": "claude-haiku-4-5-20251001",
         "reviewedBy": "DaeunSon",
-        "note": "#264 — 시연 커밋 f0b8998 코드 대조, 8/8 맞음"
+        "note": "#264 — 시연 커밋 f0b8998 코드 대조, 8/8 맞음. #314 — 카탈로그 4→5 는 그룹 제목만 바뀌어(항목 id·라벨·설명 그대로) 다시 재지 않고 catalogVersion 만 옮김"
       },
       "candidates": [
         {

@@ -19,19 +19,6 @@ import { rememberRepositoryAsked } from "@/lib/follow-up-shown";
 type Draft = { itemIds: string[] };
 
 /**
- * 캡션이 저장소 스캔을 전제하는 그룹.
- *
- * 이 그룹 캡션만 "저장소만 봐서는 알 수 없어 직접 골라 주세요" 라고 말합니다.
- * 저장소를 넣지 않고 온 사람에게는 준 적도 없는 것을 근거로 말하게 되어
- * 감춥니다. 회사 갈래에는 GitHub 단계가 아예 없어 늘 감춰집니다.
- *
- * 그룹 id 를 코드에 적은 이유 — 지금 카탈로그에서 저장소를 전제하는 캡션이
- * 이 하나뿐이고, `data/experience.json` 에 "언제 보일지" 를 담을 자리가
- * 없습니다. 같은 성격의 캡션이 하나 더 생기면 데이터로 옮기는 편이 낫습니다.
- */
-const REPOSITORY_SCOPED_CAPTION_GROUP = "operations";
-
-/**
  * S5 경험 입력. 역매칭 흐름(직무 고르기 → GitHub 저장소 → 경험 → 맞는
  * 회사)의 세 번째 단계입니다.
  *
@@ -72,11 +59,6 @@ export function ExperienceForm({
   );
   const askableIdSet = new Set(askable.map((c) => c.experienceId));
 
-  /* 저장소를 실제로 준 적이 있는지. 세션(역매칭 흐름)이든 저장된 입력이든
-     한 곳에라도 있으면 준 것으로 봅니다. */
-  const hasRepository =
-    (flow?.repositories?.length ?? 0) > 0 || (stored?.repos?.length ?? 0) > 0;
-
   /* 미리 체크되는 것은 없습니다. 전에는 저장소 키워드로 고른 항목을 켜 두었는데,
      §6 이 기각한 방식이고 §5.1 의 "모든 후보는 사용자의 확인을 거친다" 와도
      어긋났습니다. 확인은 앞 단계인 GitHub 화면의 확인 칸(`CandidateConfirm`)이
@@ -86,7 +68,7 @@ export function ExperienceForm({
 
   /* 이 직무 목록에 보이는 것만 셉니다. 다른 직무로 했던 입력이 남아 있으면
      `itemIds` 에는 여기 없는 항목이 섞일 수 있는데, 그것까지 세면 화면에는
-     하나도 안 켜져 있는데 "2개 골랐어요" 가 되고 버튼도 켜집니다. */
+     하나도 안 켜져 있는데 버튼이 켜집니다. */
   const pickedCount = itemIds.filter((id) => allowedItemIds.has(id)).length;
 
   // 경험을 하나 이상 고르면 넘어갑니다. 예전에는 "프로젝트 종류" 그룹과
@@ -140,12 +122,6 @@ export function ExperienceForm({
             <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
               {group.title}
             </h2>
-            {group.caption &&
-            (group.id !== REPOSITORY_SCOPED_CAPTION_GROUP || hasRepository) ? (
-              <p className="font-mono text-caption text-ink-muted">
-                {group.caption}
-              </p>
-            ) : null}
             {/* 왼쪽 강조선의 범례입니다(#218). 카드마다 뜻을 적으면 카드가
                 무거워지고, 글자 없는 선만으로는 뜻을 모릅니다. 선이 실제로
                 붙은 그룹에서만 한 번 알려 줍니다. */}
@@ -176,14 +152,6 @@ export function ExperienceForm({
           </div>
         </section>
       ))}
-
-      {/* 아래 버튼이 왜 꺼졌는지 말하는 줄입니다. 골라도 지우지 않고 개수로
-          바꿉니다 — 지우면 줄이 빠지면서 버튼이 튀어 오르고, 다 끄면 다시
-          나타나 경고가 깜빡이는 것처럼 보였습니다. "하나 이상" 이라는 규칙은
-          고르기 전에 알아야 해서 페이지 머리에 적습니다. */}
-      <p className="text-[0.8125rem] leading-[1.7] text-ink-soft">
-        {pickedCount > 0 ? `${pickedCount}개 골랐어요` : "아직 고른 게 없어요"}
-      </p>
 
       <StepNav
         back={

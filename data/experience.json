@@ -1,10 +1,265 @@
 {
-  "version": 4,
+  "version": 5,
   "groups": [
     {
+      "id": "backend",
+      "title": "서버·백엔드 영역에서 해본 것",
+      "appliesTo": [
+        "backend"
+      ],
+      "items": [
+        {
+          "id": "http-contract",
+          "label": "API 계약 설계",
+          "description": "HTTP 엔드포인트의 요청·응답·상태 코드 규약을 설계하고 일관되게 적용해 봤다"
+        },
+        {
+          "id": "domain-layer",
+          "label": "도메인 계층 분리",
+          "description": "핵심 도메인 규칙을 전달·저장 계층과 분리해 구현해 봤다"
+        },
+        {
+          "id": "data-model",
+          "label": "데이터 관계 설계",
+          "description": "엔티티 간 관계와 제약조건을 고려해 데이터 모델을 설계해 봤다"
+        },
+        {
+          "id": "schema-change",
+          "label": "DB 스키마 마이그레이션",
+          "description": "기존 데이터를 유지하면서 스키마를 변경하고 마이그레이션해 봤다"
+        },
+        {
+          "id": "concurrency-guard",
+          "label": "동시성 제어",
+          "description": "여러 요청이 같은 자원을 동시에 바꿀 때 중복 처리·경합을 막아 봤다"
+        },
+        {
+          "id": "async-queue",
+          "label": "비동기 작업 분리",
+          "description": "오래 걸리거나 독립적인 작업을 메시지 큐·작업 큐로 분리해 처리해 봤다"
+        },
+        {
+          "id": "state-flow",
+          "label": "상태 전이 설계",
+          "description": "주문·작업처럼 상태가 단계별로 바뀌는 흐름과 허용 가능한 전이를 설계해 봤다"
+        },
+        {
+          "id": "job-recovery",
+          "label": "실패 작업 복구",
+          "description": "실패한 비동기·배치 작업을 재시도하거나 이어서 처리할 수 있게 복구 장치를 만들어 봤다"
+        },
+        {
+          "id": "transaction-boundary",
+          "label": "트랜잭션과 롤백",
+          "description": "여러 데이터 변경을 하나의 트랜잭션으로 묶고 실패 시 일관되게 롤백되게 해 봤다"
+        },
+        {
+          "id": "realtime-channel",
+          "label": "실시간 통신",
+          "description": "WebSocket·SSE 등으로 서버와 클라이언트가 실시간으로 데이터를 주고받게 구현해 봤다"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "웹 프론트엔드 영역에서 해본 것",
+      "appliesTo": [
+        "frontend"
+      ],
+      "items": [
+        {
+          "id": "component-split",
+          "label": "재사용 컴포넌트 설계",
+          "description": "반복되는 UI와 동작을 재사용 가능한 컴포넌트 단위로 설계해 봤다"
+        },
+        {
+          "id": "api-client-layer",
+          "label": "서버 통신 계층",
+          "description": "API 호출·인증·오류 변환 같은 서버 통신 로직을 화면 코드와 분리해 관리해 봤다"
+        },
+        {
+          "id": "form-submit",
+          "label": "복잡한 폼 상태와 검증",
+          "description": "여러 입력값의 검증·오류·제출·서버 응답 상태를 일관되게 관리해 봤다"
+        },
+        {
+          "id": "server-state-sync",
+          "label": "서버 상태 캐시·동기화",
+          "description": "서버에서 받은 데이터를 캐시하고 갱신·무효화·재요청 흐름을 관리해 봤다"
+        },
+        {
+          "id": "shared-state",
+          "label": "공유 상태 설계",
+          "description": "여러 화면·컴포넌트가 함께 사용하는 상태의 범위와 변경 흐름을 설계해 봤다"
+        },
+        {
+          "id": "navigation-rule",
+          "label": "라우팅·접근 흐름 설계",
+          "description": "중첩 경로·리다이렉트·접근 제한 등 화면 이동 규칙을 설계해 봤다"
+        },
+        {
+          "id": "visual-tokens",
+          "label": "디자인 시스템 구성",
+          "description": "공통 컴포넌트와 색·타이포그래피·간격 규칙을 재사용 가능한 시스템으로 묶어 봤다"
+        },
+        {
+          "id": "render-performance",
+          "label": "렌더링 성능 최적화",
+          "description": "불필요한 렌더링·큰 번들·느린 화면을 측정하고 원인을 찾아 개선해 봤다"
+        },
+        {
+          "id": "live-view",
+          "label": "실시간 데이터 화면",
+          "description": "Polling·WebSocket·SSE 등으로 바뀌는 데이터를 화면에 안정적으로 반영해 봤다"
+        }
+      ]
+    },
+    {
+      "id": "data-ai",
+      "title": "데이터·AI 영역에서 해본 것",
+      "appliesTo": [
+        "data-ai"
+      ],
+      "items": [
+        {
+          "id": "ingest-load",
+          "label": "데이터 수집·적재",
+          "description": "외부 소스에서 데이터를 수집하고 저장소에 반복 가능하게 적재해 봤다"
+        },
+        {
+          "id": "pipeline-flow",
+          "label": "데이터 파이프라인 구성",
+          "description": "수집·변환·적재처럼 여러 단계를 순서와 의존관계에 맞게 실행하도록 구성해 봤다"
+        },
+        {
+          "id": "analytics-model",
+          "label": "분석용 데이터 모델링",
+          "description": "집계와 분석이 쉬워지도록 테이블·스키마 구조를 목적에 맞게 설계해 봤다"
+        },
+        {
+          "id": "incremental-load",
+          "label": "증분 적재",
+          "description": "전체를 다시 처리하지 않고 새로 생기거나 바뀐 데이터만 찾아 반영해 봤다"
+        },
+        {
+          "id": "data-validation",
+          "label": "데이터 품질 검증",
+          "description": "누락·범위·중복·스키마 오류를 자동으로 탐지하는 검증 장치를 만들어 봤다"
+        },
+        {
+          "id": "metric-definition",
+          "label": "지표·집계 로직 설계",
+          "description": "비즈니스 질문을 측정 가능한 지표로 정의하고 집계 기준을 일관되게 구현해 봤다"
+        },
+        {
+          "id": "feature-transform",
+          "label": "데이터 변환·피처 구성",
+          "description": "원본 데이터를 분석·학습에 적합한 형태로 변환하고 필요한 특징을 만들어 봤다"
+        },
+        {
+          "id": "train-compare",
+          "label": "모델 학습·평가",
+          "description": "모델을 학습시키고 정해진 평가 지표로 기준 모델과 성능을 비교해 봤다"
+        },
+        {
+          "id": "model-architecture",
+          "label": "모델 구조 설계",
+          "description": "문제에 맞게 모델의 계층·모듈·연결 구조를 직접 정의하거나 수정해 봤다"
+        },
+        {
+          "id": "predict-serve",
+          "label": "추론 파이프라인 구현",
+          "description": "학습한 모델을 불러와 입력을 전처리하고 예측 결과를 안정적으로 내놓게 해 봤다"
+        },
+        {
+          "id": "experiment-compare",
+          "label": "실험 추적·재현",
+          "description": "실험 조건·파라미터·데이터·결과를 기록해 같은 실험을 다시 재현하고 비교해 봤다"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "모바일 영역에서 해본 것",
+      "appliesTo": [
+        "mobile"
+      ],
+      "items": [
+        {
+          "id": "mvvm-structure",
+          "label": "화면·상태·로직 분리",
+          "description": "화면 표현과 상태·비즈니스 로직을 분리해 변경하기 쉬운 구조로 앱을 구성해 봤다"
+        },
+        {
+          "id": "device-capability",
+          "label": "기기 기능 연동",
+          "description": "카메라·위치·마이크·센서 같은 네이티브 기기 기능을 앱 흐름에 직접 연결해 봤다"
+        },
+        {
+          "id": "runtime-permission",
+          "label": "런타임 권한 흐름",
+          "description": "권한 요청·거절·재요청·설정 이동까지 포함한 사용자 권한 흐름을 구현해 봤다"
+        },
+        {
+          "id": "push-notification",
+          "label": "푸시 알림 처리",
+          "description": "푸시 토큰 등록과 수신·탭·앱 상태별 처리 흐름까지 구현해 봤다"
+        },
+        {
+          "id": "local-offline-data",
+          "label": "로컬 데이터·오프라인 처리",
+          "description": "네트워크가 없거나 불안정해도 동작하도록 로컬 저장·캐시·동기화 흐름을 구현해 봤다"
+        },
+        {
+          "id": "app-store-release",
+          "label": "스토어 배포",
+          "description": "서명·빌드 설정·심사 제출까지 거쳐 앱을 실제 스토어 배포 과정에 올려 봤다"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "언어 모델로 해본 것",
+      "appliesTo": [
+        "backend",
+        "data-ai"
+      ],
+      "items": [
+        {
+          "id": "llm-in-service",
+          "label": "LLM 서비스 통합",
+          "description": "언어 모델 호출을 실제 서비스 기능의 입력·출력·실패 흐름에 통합해 봤다"
+        },
+        {
+          "id": "context-assembly",
+          "label": "프롬프트·맥락 구성",
+          "description": "사용자 입력·대화 기록·외부 정보를 조합해 모델에 넣을 맥락을 설계해 봤다"
+        },
+        {
+          "id": "retrieval-grounding",
+          "label": "검색 기반 근거 연결",
+          "description": "문서를 검색하고 관련 근거를 모델 입력에 연결하는 RAG 구조를 만들어 봤다"
+        },
+        {
+          "id": "tool-calling",
+          "label": "도구 호출 연결",
+          "description": "모델이 호출할 함수·API의 입력 규격을 정의하고 실행 결과를 다시 모델 흐름에 연결해 봤다"
+        },
+        {
+          "id": "agent-loop",
+          "label": "에이전트 실행 흐름",
+          "description": "모델이 판단→도구 사용→결과 확인을 여러 단계 반복하는 실행 흐름을 만들어 봤다"
+        },
+        {
+          "id": "output-guard",
+          "label": "LLM 출력 검증·제어",
+          "description": "모델 출력의 형식·근거·금지 조건을 검증하고 실패 시 제한·재시도하도록 만들어 봤다"
+        }
+      ]
+    },
+    {
       "id": "foundation",
-      "title": "어느 직무든 해볼 수 있는 것",
-      "caption": "어느 직무를 골라도 보이는 항목이에요",
+      "title": "직무와 상관없이 해본 것",
       "items": [
         {
           "id": "write-tests",
@@ -69,270 +324,8 @@
       ]
     },
     {
-      "id": "backend",
-      "title": "서버·백엔드 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
-      "appliesTo": [
-        "backend"
-      ],
-      "items": [
-        {
-          "id": "http-contract",
-          "label": "API 계약 설계",
-          "description": "HTTP 엔드포인트의 요청·응답·상태 코드 규약을 설계하고 일관되게 적용해 봤다"
-        },
-        {
-          "id": "domain-layer",
-          "label": "도메인 계층 분리",
-          "description": "핵심 도메인 규칙을 전달·저장 계층과 분리해 구현해 봤다"
-        },
-        {
-          "id": "data-model",
-          "label": "데이터 관계 설계",
-          "description": "엔티티 간 관계와 제약조건을 고려해 데이터 모델을 설계해 봤다"
-        },
-        {
-          "id": "schema-change",
-          "label": "DB 스키마 마이그레이션",
-          "description": "기존 데이터를 유지하면서 스키마를 변경하고 마이그레이션해 봤다"
-        },
-        {
-          "id": "concurrency-guard",
-          "label": "동시성 제어",
-          "description": "여러 요청이 같은 자원을 동시에 바꿀 때 중복 처리·경합을 막아 봤다"
-        },
-        {
-          "id": "async-queue",
-          "label": "비동기 작업 분리",
-          "description": "오래 걸리거나 독립적인 작업을 메시지 큐·작업 큐로 분리해 처리해 봤다"
-        },
-        {
-          "id": "state-flow",
-          "label": "상태 전이 설계",
-          "description": "주문·작업처럼 상태가 단계별로 바뀌는 흐름과 허용 가능한 전이를 설계해 봤다"
-        },
-        {
-          "id": "job-recovery",
-          "label": "실패 작업 복구",
-          "description": "실패한 비동기·배치 작업을 재시도하거나 이어서 처리할 수 있게 복구 장치를 만들어 봤다"
-        },
-        {
-          "id": "transaction-boundary",
-          "label": "트랜잭션과 롤백",
-          "description": "여러 데이터 변경을 하나의 트랜잭션으로 묶고 실패 시 일관되게 롤백되게 해 봤다"
-        },
-        {
-          "id": "realtime-channel",
-          "label": "실시간 통신",
-          "description": "WebSocket·SSE 등으로 서버와 클라이언트가 실시간으로 데이터를 주고받게 구현해 봤다"
-        }
-      ]
-    },
-    {
-      "id": "frontend",
-      "title": "웹 프론트엔드 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
-      "appliesTo": [
-        "frontend"
-      ],
-      "items": [
-        {
-          "id": "component-split",
-          "label": "재사용 컴포넌트 설계",
-          "description": "반복되는 UI와 동작을 재사용 가능한 컴포넌트 단위로 설계해 봤다"
-        },
-        {
-          "id": "api-client-layer",
-          "label": "서버 통신 계층",
-          "description": "API 호출·인증·오류 변환 같은 서버 통신 로직을 화면 코드와 분리해 관리해 봤다"
-        },
-        {
-          "id": "form-submit",
-          "label": "복잡한 폼 상태와 검증",
-          "description": "여러 입력값의 검증·오류·제출·서버 응답 상태를 일관되게 관리해 봤다"
-        },
-        {
-          "id": "server-state-sync",
-          "label": "서버 상태 캐시·동기화",
-          "description": "서버에서 받은 데이터를 캐시하고 갱신·무효화·재요청 흐름을 관리해 봤다"
-        },
-        {
-          "id": "shared-state",
-          "label": "공유 상태 설계",
-          "description": "여러 화면·컴포넌트가 함께 사용하는 상태의 범위와 변경 흐름을 설계해 봤다"
-        },
-        {
-          "id": "navigation-rule",
-          "label": "라우팅·접근 흐름 설계",
-          "description": "중첩 경로·리다이렉트·접근 제한 등 화면 이동 규칙을 설계해 봤다"
-        },
-        {
-          "id": "visual-tokens",
-          "label": "디자인 시스템 구성",
-          "description": "공통 컴포넌트와 색·타이포그래피·간격 규칙을 재사용 가능한 시스템으로 묶어 봤다"
-        },
-        {
-          "id": "render-performance",
-          "label": "렌더링 성능 최적화",
-          "description": "불필요한 렌더링·큰 번들·느린 화면을 측정하고 원인을 찾아 개선해 봤다"
-        },
-        {
-          "id": "live-view",
-          "label": "실시간 데이터 화면",
-          "description": "Polling·WebSocket·SSE 등으로 바뀌는 데이터를 화면에 안정적으로 반영해 봤다"
-        }
-      ]
-    },
-    {
-      "id": "data-ai",
-      "title": "데이터·AI 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
-      "appliesTo": [
-        "data-ai"
-      ],
-      "items": [
-        {
-          "id": "ingest-load",
-          "label": "데이터 수집·적재",
-          "description": "외부 소스에서 데이터를 수집하고 저장소에 반복 가능하게 적재해 봤다"
-        },
-        {
-          "id": "pipeline-flow",
-          "label": "데이터 파이프라인 구성",
-          "description": "수집·변환·적재처럼 여러 단계를 순서와 의존관계에 맞게 실행하도록 구성해 봤다"
-        },
-        {
-          "id": "analytics-model",
-          "label": "분석용 데이터 모델링",
-          "description": "집계와 분석이 쉬워지도록 테이블·스키마 구조를 목적에 맞게 설계해 봤다"
-        },
-        {
-          "id": "incremental-load",
-          "label": "증분 적재",
-          "description": "전체를 다시 처리하지 않고 새로 생기거나 바뀐 데이터만 찾아 반영해 봤다"
-        },
-        {
-          "id": "data-validation",
-          "label": "데이터 품질 검증",
-          "description": "누락·범위·중복·스키마 오류를 자동으로 탐지하는 검증 장치를 만들어 봤다"
-        },
-        {
-          "id": "metric-definition",
-          "label": "지표·집계 로직 설계",
-          "description": "비즈니스 질문을 측정 가능한 지표로 정의하고 집계 기준을 일관되게 구현해 봤다"
-        },
-        {
-          "id": "feature-transform",
-          "label": "데이터 변환·피처 구성",
-          "description": "원본 데이터를 분석·학습에 적합한 형태로 변환하고 필요한 특징을 만들어 봤다"
-        },
-        {
-          "id": "train-compare",
-          "label": "모델 학습·평가",
-          "description": "모델을 학습시키고 정해진 평가 지표로 기준 모델과 성능을 비교해 봤다"
-        },
-        {
-          "id": "model-architecture",
-          "label": "모델 구조 설계",
-          "description": "문제에 맞게 모델의 계층·모듈·연결 구조를 직접 정의하거나 수정해 봤다"
-        },
-        {
-          "id": "predict-serve",
-          "label": "추론 파이프라인 구현",
-          "description": "학습한 모델을 불러와 입력을 전처리하고 예측 결과를 안정적으로 내놓게 해 봤다"
-        },
-        {
-          "id": "experiment-compare",
-          "label": "실험 추적·재현",
-          "description": "실험 조건·파라미터·데이터·결과를 기록해 같은 실험을 다시 재현하고 비교해 봤다"
-        }
-      ]
-    },
-    {
-      "id": "ai",
-      "title": "언어 모델로 해본 것",
-      "caption": "서버·백엔드와 데이터·AI 에 함께 보여요",
-      "appliesTo": [
-        "backend",
-        "data-ai"
-      ],
-      "items": [
-        {
-          "id": "llm-in-service",
-          "label": "LLM 서비스 통합",
-          "description": "언어 모델 호출을 실제 서비스 기능의 입력·출력·실패 흐름에 통합해 봤다"
-        },
-        {
-          "id": "context-assembly",
-          "label": "프롬프트·맥락 구성",
-          "description": "사용자 입력·대화 기록·외부 정보를 조합해 모델에 넣을 맥락을 설계해 봤다"
-        },
-        {
-          "id": "retrieval-grounding",
-          "label": "검색 기반 근거 연결",
-          "description": "문서를 검색하고 관련 근거를 모델 입력에 연결하는 RAG 구조를 만들어 봤다"
-        },
-        {
-          "id": "tool-calling",
-          "label": "도구 호출 연결",
-          "description": "모델이 호출할 함수·API의 입력 규격을 정의하고 실행 결과를 다시 모델 흐름에 연결해 봤다"
-        },
-        {
-          "id": "agent-loop",
-          "label": "에이전트 실행 흐름",
-          "description": "모델이 판단→도구 사용→결과 확인을 여러 단계 반복하는 실행 흐름을 만들어 봤다"
-        },
-        {
-          "id": "output-guard",
-          "label": "LLM 출력 검증·제어",
-          "description": "모델 출력의 형식·근거·금지 조건을 검증하고 실패 시 제한·재시도하도록 만들어 봤다"
-        }
-      ]
-    },
-    {
-      "id": "mobile",
-      "title": "모바일 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
-      "appliesTo": [
-        "mobile"
-      ],
-      "items": [
-        {
-          "id": "mvvm-structure",
-          "label": "화면·상태·로직 분리",
-          "description": "화면 표현과 상태·비즈니스 로직을 분리해 변경하기 쉬운 구조로 앱을 구성해 봤다"
-        },
-        {
-          "id": "device-capability",
-          "label": "기기 기능 연동",
-          "description": "카메라·위치·마이크·센서 같은 네이티브 기기 기능을 앱 흐름에 직접 연결해 봤다"
-        },
-        {
-          "id": "runtime-permission",
-          "label": "런타임 권한 흐름",
-          "description": "권한 요청·거절·재요청·설정 이동까지 포함한 사용자 권한 흐름을 구현해 봤다"
-        },
-        {
-          "id": "push-notification",
-          "label": "푸시 알림 처리",
-          "description": "푸시 토큰 등록과 수신·탭·앱 상태별 처리 흐름까지 구현해 봤다"
-        },
-        {
-          "id": "local-offline-data",
-          "label": "로컬 데이터·오프라인 처리",
-          "description": "네트워크가 없거나 불안정해도 동작하도록 로컬 저장·캐시·동기화 흐름을 구현해 봤다"
-        },
-        {
-          "id": "app-store-release",
-          "label": "스토어 배포",
-          "description": "서명·빌드 설정·심사 제출까지 거쳐 앱을 실제 스토어 배포 과정에 올려 봤다"
-        }
-      ]
-    },
-    {
       "id": "operations",
-      "title": "운영하면서 해본 것",
-      "caption": "저장소만 봐서는 알 수 없어 직접 골라 주세요",
+      "title": "운영·인프라 영역에서 해본 것",
       "items": [
         {
           "id": "perf-tuning",
