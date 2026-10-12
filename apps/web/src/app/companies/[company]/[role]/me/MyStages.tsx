@@ -31,6 +31,7 @@ import {
   ProjectCard,
 } from "@/components/result/SuggestionCards";
 import { SuggestionWindow } from "@/components/result/SuggestionWindow";
+import { unfoldedOrder } from "@/lib/suggestion-fold";
 import { RoadmapExport } from "./RoadmapExport";
 
 /**
@@ -484,10 +485,11 @@ export function MyStages({
         groupTitles={GROUP_NOTE}
         groupOrder={GROUP_ORDER}
         /* 고른 순서가 아니라 화면 순서입니다. 묶음은 `near` 다음 `wide` 이고,
-           묶음 안은 `grouped` 가 이미 맞춰 둔 순서(바로 시작이 앞, 이름 없는
-           카드가 뒤)입니다. */
+           묶음 안은 다 펼친 화면과 같습니다 — 펼친 4장 다음에 접혀 있던 카드
+           (`unfoldedOrder`, 창과 같은 `first`). `grouped` 순서를 그대로 쓰면
+           같은 영역이라 접힌 카드가 글에서만 앞으로 올라옵니다(#325 리뷰). */
         picked={GROUP_ORDER.flatMap((group) =>
-          grouped[group]
+          unfoldedOrder(grouped[group], { first: firstOf[group] })
             .filter((row) => picks.has(row.id))
             .map((row) => ({
               id: row.id,
