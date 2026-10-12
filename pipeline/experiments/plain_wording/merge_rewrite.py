@@ -19,8 +19,12 @@
   pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run all \\
       --only toss/frontend kurly/backend -v
 
-``run_backfill_suggestion_ids.py`` 는 돌리지 않습니다 — `id` 를 바뀐 문구의
-해시로 다시 매겨 담아 둔 항목이 복원되지 않습니다(#252).
+``run_backfill_suggestion_ids.py`` 는 돌리지 않습니다 — 다시 쓴 카드의 `id` 는
+바뀐 문구의 해시가 아닙니다(#252). 그 스크립트는 해시 모양 `id` 를 건드리지 않게
+막아 두었습니다.
+
+"오류 0" 은 영문 낱말 · 숫자만 본 결과입니다. 한국어 내용은 README 의 "사람이
+확인할 것" 대로 따로 봅니다.
 """
 
 from __future__ import annotations
