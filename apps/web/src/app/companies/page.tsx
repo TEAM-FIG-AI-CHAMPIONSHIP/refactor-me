@@ -30,8 +30,8 @@ export default function CompaniesPage() {
               어떤 회사가 궁금하세요?
             </h1>
             <p className="text-body text-pretty text-ink-soft sm:text-base sm:leading-[1.8] lg:whitespace-nowrap">
-              회사와 직무를 고르면 그 회사가 다루는 문제와 그 문제로 해 볼 수
-              있는 프로젝트를 볼 수 있어요
+              선택한 회사의 직무가 다루는 문제와 그 문제를 경험해 볼 수 있는
+              프로젝트를 추천할게요
             </p>
           </header>
 
