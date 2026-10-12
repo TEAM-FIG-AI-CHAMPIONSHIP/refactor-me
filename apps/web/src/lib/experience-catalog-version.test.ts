@@ -96,7 +96,7 @@ const HASHES: Record<number, string> = {
   4: "f24e233dcad74604d77c951421daa4cbe9e02f3bb2e632f32c8c361e97c4d7a8",
   /* 그룹 제목을 "○○ 영역에서 해본 것" · "직무와 상관없이 해본 것" 으로
      바꿨습니다(#314). id · 라벨 · 설명은 그대로입니다. */
-  5: "10cc192d8d1049b954b72187100ac19059ccccc7fdb8670a9c120dc6a28e3436",
+  5: "37a3cedf5ecf1a31a2fffeee001a82e8f2e8af073aed2e9b6febe5e545aedabf",
 };
 
 describe("경험 카탈로그 버전", () => {
