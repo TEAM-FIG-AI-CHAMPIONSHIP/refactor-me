@@ -11,6 +11,7 @@ import {
 import { SUGGESTION_GROUPS } from "@/lib/suggestion-groups";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
+import { unfoldedOrder } from "@/lib/suggestion-fold";
 import { routes } from "@/lib/routes";
 import type { Scope } from "@/lib/picks-scope";
 import { ExportWindow } from "./ExportWindow";
@@ -52,21 +53,25 @@ export function PickedExport({
   const input = useExperience(catalogVersion);
   const origin = useOrigin();
 
-  /* 심화 무리는 화면(`DeepenSuggestions`)처럼 경험과 맞는 카드부터 둡니다.
-     글의 순서가 화면과 같아야 붙여 넣은 뒤에도 맞춰 볼 수 있습니다. */
-  const deepen = groundedFirst(
-    suggestions.deepen,
-    groundedSuggestionIds(
-      suggestions.deepen.map((s) => ({ id: s.id, itemIds: s.fromItemIds })),
-      input,
-    ),
+  /* 글의 순서가 화면과 같아야 붙여 넣은 뒤에도 맞춰 볼 수 있습니다. 두
+     무리 모두 다 펼친 화면의 순서 — 펼친 4장 다음에 접혀 있던 카드
+     (`unfoldedOrder`) — 를 씁니다. 넘겨받은 순서를 그대로 쓰면 같은 영역이라
+     접힌 카드가 글에서만 앞으로 올라옵니다. 심화 무리는 화면
+     (`DeepenSuggestions`)처럼 경험과 맞는 카드부터 두고, 그 카드부터 펼칩니다. */
+  const grounded = groundedSuggestionIds(
+    suggestions.deepen.map((s) => ({ id: s.id, itemIds: s.fromItemIds })),
+    input,
   );
+  const newCards = unfoldedOrder(suggestions.new);
+  const deepen = unfoldedOrder(groundedFirst(suggestions.deepen, grounded), {
+    first: grounded,
+  });
 
   const selection = selectExport({
     groups: [
       {
         title: SUGGESTION_GROUPS.new.title,
-        cards: suggestions.new.map((s) => ({
+        cards: newCards.map((s) => ({
           id: s.id,
           title: s.title,
           steps: s.steps,
