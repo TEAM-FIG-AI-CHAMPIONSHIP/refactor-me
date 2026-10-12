@@ -152,7 +152,7 @@
       {
         "id": "sg-38c0668af092533c",
         "from": "Spring Data Redis의 CrudRepository로 데이터를 저장해 봤다면",
-        "to": "저장 한 번에 나가는 명령 수를 세고, RedisTemplate 단일 SET/GET 전환 전후 처리량 비교하기",
+        "to": "저장 한 번에 나가는 명령 수를 세고, RedisTemplate 단일 SET/GET 전환 전후 처리량을 비교하기",
         "body": "CrudRepository는 편하지만 저장 한 번에 HMSET과 보조 인덱스용 SADD 같은 명령을 여러 개 보내기 때문에, 피크 타임에는 명령 개수가 그대로 Redis CPU 부담으로 돌아옵니다. 추상화 뒤에서 실제로 어떤 명령이 나가는지 MONITOR로 보고, 같은 데이터를 RedisTemplate 단일 SET/GET으로 저장했을 때와 벤치마크로 비교하면 편의와 비용을 얼마에 맞바꾸는지 보입니다.",
         "steps": [
           "Redis 저장용 어노테이션(@RedisHash)을 붙인 엔티티를 한 건 저장한 뒤 MONITOR 명령으로 실제 나간 명령(HMSET·SADD) 목록을 잡아낸다",

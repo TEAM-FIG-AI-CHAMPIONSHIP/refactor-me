@@ -42,7 +42,7 @@
     "new": [
       {
         "id": "sg-323e00ac75258cfd",
-        "title": "mutex를 잡은 채 sleep·네트워크를 부르는 Go 코드 찾는 린터 만들기",
+        "title": "mutex를 잡은 채 sleep·네트워크를 부르는 Go 코드를 찾는 린터 만들기",
         "body": "버즈빌 Feature Flag API는 flush 중 mutex를 잡은 채 Jitter sleep과 S3 업로드를 실행해, p99 응답 시간이 3초 이상으로 치솟았습니다. 락을 잡은 구간 안에서 느린 작업을 하는 이 패턴(락 스코프 안의 slow I/O)을, 사람이 리뷰로 잡는 대신 정적 분석으로 잡는 도구를 만들어 보세요. 분석기는 go/analysis로 Lock()과 Unlock() 사이 구간을 추적하고, 그 안의 time.Sleep, select의 time.After, net/http 호출을 경고로 잡습니다. defer Unlock이 걸린 함수와 명시적 Unlock이 걸린 함수를 모두 다뤄야 오탐이 줄어듭니다. 가짜 Go 코드 샘플만 있으면 노트북에서 시작할 수 있습니다.",
         "steps": [
           "go/analysis로 Lock()과 Unlock() 사이 구간을 따라가는 분석기 뼈대를 만든다",
@@ -106,7 +106,7 @@
       {
         "id": "sg-492e7518ab816502",
         "from": "외부 API를 호출하는 내보내기 함수를 동기 방식으로 만들어 봤다면",
-        "to": "내보내기 인터페이스를 감싸 이벤트를 채널로 넘기고 바로 돌아오는 래퍼로 mutex 잡는 시간 재기",
+        "to": "내보내기 인터페이스를 감싸 이벤트를 채널로 넘기고 바로 돌아오는 래퍼로 mutex를 잡는 시간을 재기",
         "body": "버즈빌은 go-feature-flag를 포크하지 않고, Exporter를 구현한 래퍼로 최대 응답 시간(max latency)을 25초에서 200ms 안팎으로 줄였습니다. 래퍼는 Exporter 인터페이스를 감싼 AsyncExporter로, 이벤트를 버퍼가 있는 채널로 넘기고 바로 돌아오며, 채널이 가득 차면 select-default로 배치를 버립니다. 구현은 events 슬라이스를 복사해 채널로 넘기고 바로 nil을 돌려주는 Export에서 시작합니다. 동기 flush와 래퍼를 쓴 뒤의 락 점유 시간(mutex hold time)을 직접 재 보고, AddEvent 호출의 대기 시간을 비교해 보세요.",
         "steps": [
           "이벤트 슬라이스(events)를 복사해 채널로 넘기고 바로 nil을 돌려주는 내보내기 함수(Export)를 짠다",
@@ -163,7 +163,7 @@
       {
         "id": "sg-d5fc02d021631570",
         "from": "DynamoDB에 조회 API를 붙여 목록을 읽어 봤다면",
-        "to": "필터 쿼리에서 빠지는 Limit을 스캔 상한으로 고쳐 읽기 용량 비교하기",
+        "to": "필터 쿼리에서 빠지는 Limit을 스캔 상한으로 고쳐 읽기 용량을 비교하기",
         "body": "버즈빌은 guregu/dynamo에서 Filter와 Limit을 같이 쓰면 Limit이 API로 전달되지 않아, 파티션 전체(최대 1MB)를 읽는다는 점을 찾아 RCU를 87~97% 줄였습니다. 로컬 DynamoDB(dynamodb-local)에서 같은 상황을 만들어 볼 수 있습니다. 필터가 걸린 Query의 소비량을 ConsumedCapacity로 확인한 뒤, SearchLimit과 Eventually Consistent Read로 바꿔 RCU를 비교해 보세요.",
         "steps": [
           "로컬 DynamoDB(dynamodb-local)에 파티션당 약 300개 아이템을 넣은 테이블을 만든다",
@@ -182,7 +182,7 @@
       {
         "id": "sg-d86dd8a3524bc172",
         "from": "GitHub Actions로 테스트를 자동 실행하는 CI를 만들어 봤다면",
-        "to": "캐시 경로를 워크스페이스 아래로 옮기고 설치된 패키지까지 캐싱해 테스트 시간 줄이기",
+        "to": "캐시 경로를 워크스페이스 아래로 옮기고 설치된 패키지까지 캐싱해 테스트 시간을 줄이기",
         "body": "버즈빌 Python 2.7 서버의 CI는 컨테이너 안 경로와 호스트 캐시가 나뉘어 있어 캐시가 적중하지 않았습니다. 캐시를 워크스페이스 공유 경로로 옮겨 13분을 3분까지 줄였습니다. 컨테이너 job에서 $GITHUB_WORKSPACE 아래로 APT·pip 캐시 경로를 옮기고, 설치된 site-packages 자체를 캐싱해 보세요. 먼저 기본 pip 캐시 경로에 actions/cache를 걸면 적중하지 않는 것부터 확인하고, 다운로드 캐시와 설치 결과 캐시의 차이를 직접 재 봅니다.",
         "steps": [
           "python 컨테이너에서 pytest를 돌리는 GitHub Actions 워크플로우를 만든다",
