@@ -42,9 +42,9 @@ export default function Home() {
                 드러나고, 흔한 마케팅 문장과도 목소리가 달라집니다. */}
               <div className="flex flex-col gap-1 font-mono text-body-sm text-comment">
                 <p>
-                  # bridge the gap between your projects and real-world problems
+                  # find your next project in the problems companies work on
                 </p>
-                <p># 기업이 반복해 푸는 문제에서 내 다음 프로젝트를 찾습니다</p>
+                <p># 회사가 다루는 문제에서 내 다음 프로젝트를 찾습니다.</p>
               </div>
             </div>
 
@@ -64,15 +64,15 @@ export default function Home() {
                 <EntryCard
                   href={routes.companies}
                   command="cd ./companies"
-                  title="관심 회사 선택"
-                  body="고른 회사가 실제로 하는 일과 다음에 만들 것을 볼 수 있어요."
+                  title="관심 회사가 있다면"
+                  body="선택한 회사가 다루는 문제를 기반으로 프로젝트 아이디어를 얻을 수 있어요."
                   action="회사부터 선택하기"
                 />
                 <EntryCard
                   href={routes.match}
                   command="cat ./my-experience"
-                  title="내 경험으로 회사 찾기"
-                  body="경험을 먼저 알려주면 맞는 회사를 찾아드려요."
+                  title="나에게 맞는 회사를 찾고 있다면"
+                  body="내 경험과 잘 맞는 회사와 프로젝트 아이디어를 얻을 수 있어요."
                   action="경험부터 시작하기"
                 />
               </div>
