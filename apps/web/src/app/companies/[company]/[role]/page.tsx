@@ -335,8 +335,8 @@ export default async function CompanyResultPage({ params }: Props) {
           />
 
           {/* 카드를 다 읽고 내려온 자리입니다. 경험 입력 흐름을 이 화면에서
-              뺀 뒤(#295), 오른쪽은 `내 경험으로 회사 찾기`(역매칭 입구)로
-              고정됩니다. */}
+              뺀 뒤(#295), 오른쪽은 `내 경험을 기준으로 추천받기`(역매칭
+              입구)로 고정됩니다. */}
           <ResultStepNav />
         </PageWidth>
       </main>
