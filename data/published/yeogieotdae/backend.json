@@ -195,7 +195,7 @@
         "id": "sg-b3820280968f4b43",
         "from": "Kubernetes에 앱을 올리고 롤링 업데이트로 새 버전을 배포해 봤다면",
         "to": "카나리 배포로 넘기는 순간 나는 503을 재현하고, Argo Rollouts로 트래픽 가중치만 바꿔 없애기",
-        "body": "ALB를 쓰는 클러스터에서는 Service selector를 바꾸는 순간 타깃 등록 상태(ALB Readiness Gate)와 트래픽 전환 시점이 어긋나, Blue/Green이나 기본 Canary로 Promote 하는 순간 짧은 503 구간이 생깁니다. selector를 건드리지 않고 두 서비스 사이 가중치만 바꾸는(swap) 방식, 곧 Argo Rollouts의 Canary PingPong 전략으로 바꾸면 이 구간이 사라집니다. 다만 Ingress backend 설정을 use-annotation으로 바꿔 ForwardConfig가 적용되어야 가중치가 실제로 반영됩니다.",
+        "body": "ALB를 쓰는 클러스터에서는 Service selector를 바꾸는 순간 ALB의 준비 상태 확인(Readiness Gate)과 트래픽 전환 시점이 어긋나, Blue/Green이나 기본 Canary로 Promote 하는 순간 짧은 503 구간이 생깁니다. selector를 건드리지 않고 두 서비스 사이 가중치만 바꾸는(swap) 방식, 곧 Argo Rollouts의 Canary PingPong 전략으로 바꾸면 이 구간이 사라집니다. 다만 Ingress backend 설정을 use-annotation으로 바꿔 ForwardConfig가 적용되어야 가중치가 실제로 반영됩니다.",
         "steps": [
           "블루/그린이나 기본 카나리 배포로 새 버전을 승격(Promote)하는 동안 부하를 걸어 503이 나는 구간을 잡아낸다",
           "대상 그룹(Target Group)의 준비 상태 확인(Readiness Gate) 변화와 503이 난 시각을 한 타임라인에 맞춰 본다",

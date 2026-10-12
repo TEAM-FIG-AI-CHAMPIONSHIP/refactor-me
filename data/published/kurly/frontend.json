@@ -133,7 +133,7 @@
         "id": "sg-8298f2bdb8646119",
         "from": "Webpack 빌드가 느려 loader나 청크 나누기 설정을 손봐 봤다면",
         "to": "배럴 파일이 만든 순환 참조를 끊고, Vite 6·Node.js 22로 옮겨 빌드 시간·번들 크기 변화를 재기",
-        "body": "loader나 splitChunks 같은 설정을 손보는 것으로는 번들이 커지는 구조적 원인이 잘 안 잡힙니다. 컬리는 Webpack 4 CMS를 Vite 6·Node.js 22로 옮겨 빌드 시간을 48%, 번들 크기를 81% 줄였습니다. 그 과정에서 배럴 파일(여러 모듈을 모아 다시 내보내는 파일)이 만든 순환 참조가 ModuleConcatenationPlugin의 모듈 합치기 최적화(Scope Hoisting)를 막고 있었습니다. stats.json으로 이 최적화를 포기한(bailout) 모듈을 먼저 눈으로 확인한 뒤 옮겨 보세요. 그러면 줄어든 수치가 번들러 덕인지 코드 정리 덕인지 나눠서 말할 수 있습니다.",
+        "body": "loader나 splitChunks 같은 설정을 손보는 것으로는 번들이 커지는 구조적 원인이 잘 안 잡힙니다. 컬리는 Webpack 4 CMS를 Vite 6·Node.js 22로 옮겨 빌드 시간을 48%, 번들 크기를 81% 줄였습니다. 그 과정에서 배럴 파일(여러 모듈을 모아 다시 내보내는 파일)이 만든 순환 참조가 ModuleConcatenationPlugin의 모듈 합치기(Scope Hoisting)를 막고 있었습니다. stats.json으로 이 최적화를 포기한(bailout) 모듈을 먼저 눈으로 확인한 뒤 옮겨 보세요. 그러면 줄어든 수치가 번들러 덕인지 코드 정리 덕인지 나눠서 말할 수 있습니다.",
         "steps": [
           "절대경로 배럴 import로 순환 참조를 만들고, 빌드 통계(stats.json)에서 모듈 합치기(Scope Hoisting)가 풀린 모듈을 찾는다",
           "순환 참조를 상대경로 import로 끊고, Webpack 번들 크기와 메모리 사용량 변화를 기록한다",
