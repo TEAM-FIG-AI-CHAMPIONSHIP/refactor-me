@@ -110,14 +110,14 @@ describe("matchExit — 1단계와 나가기 버튼", () => {
   it("역매칭 결과로 돌아가는 흐름이면 직무 선택으로 나간다", () => {
     expect(matchExit(flow(routes.matchResult("frontend")))).toEqual({
       href: routes.match,
-      label: "직무 고르기",
+      label: "직무 선택",
     });
   });
 
   it("흐름이 없으면 직무 선택으로 나간다", () => {
     expect(matchExit(null)).toEqual({
       href: routes.match,
-      label: "직무 고르기",
+      label: "직무 선택",
     });
   });
 });

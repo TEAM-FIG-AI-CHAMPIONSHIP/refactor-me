@@ -30,7 +30,7 @@ export default async function MatchResultPage({ params }: Props) {
 
   return (
     <>
-      <StepHeader current="done" role={role} />
+      <StepHeader current={3} role={role} />
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">

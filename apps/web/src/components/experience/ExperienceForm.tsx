@@ -19,8 +19,8 @@ import { rememberRepositoryAsked } from "@/lib/follow-up-shown";
 type Draft = { itemIds: string[] };
 
 /**
- * S5 경험 입력. 역매칭 흐름(직무 고르기 → GitHub 저장소 → 경험 → 맞는
- * 회사)의 세 번째 단계입니다.
+ * S5 경험 입력. 역매칭 흐름(직무 선택 → 경험 입력 → 결과)의 두 번째 단계로,
+ * GitHub 저장소 화면 다음에 옵니다.
  *
  * 경험 항목을 하나 이상 고르면 다음으로 넘어갑니다.
  * 각 칸에서 몇 개를 더 고를지는 강제하지 않습니다.

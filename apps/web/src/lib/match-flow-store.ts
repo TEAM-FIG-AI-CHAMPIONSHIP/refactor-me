@@ -504,5 +504,5 @@ export function matchExit(flow: MatchFlow | null): {
   if (flow?.returnTo.startsWith("/companies/")) {
     return { href: flow.returnTo, label: "회사 화면" };
   }
-  return { href: routes.match, label: "직무 고르기" };
+  return { href: routes.match, label: "직무 선택" };
 }
