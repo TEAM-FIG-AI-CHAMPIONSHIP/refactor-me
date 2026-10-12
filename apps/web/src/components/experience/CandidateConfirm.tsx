@@ -9,6 +9,7 @@ import {
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { evidenceBadge } from "@/lib/repository-analysis/evidence-badge";
+import { plainStatement } from "@/lib/repository-analysis/statement";
 import { CheckMark } from "@/components/ui/CheckMark";
 import { GithubMark } from "@/components/ui/GithubMark";
 import { parseGithubUrl } from "@/lib/repo-keywords";
@@ -205,7 +206,9 @@ function CandidateCard({
         {/* 모델이 주장한 내용. 질문만 있으면 무엇을 묻는지 알 수 없고, 주장만
             있으면 단정이 됩니다. 둘을 같이 둡니다. */}
         <span className="text-body-sm break-keep text-pretty text-ink-soft">
-          {statement}
+          {/* 모델이 쓴 문장이라 `~했습니다.` 와 `~했다` 가 섞여 나옵니다.
+              한 말투로 맞춰 보여 줍니다(`plainStatement`). */}
+          {plainStatement(statement)}
         </span>
       </div>
 
