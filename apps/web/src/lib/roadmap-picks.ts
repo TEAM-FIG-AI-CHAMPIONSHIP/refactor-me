@@ -92,6 +92,26 @@ export function readPicked(
   return { picked: new Set(raw.split(",").filter(Boolean)), stale };
 }
 
+/**
+ * 담은 것을 실은 이 화면의 주소. 로드맵 글 머리의 출처 줄이 씁니다 — 붙여 넣은
+ * 글이나 내려받은 파일에서 이 주소를 열면 담은 상태 그대로 돌아옵니다. 전에
+ * `링크 복사` 단추가 하던 일입니다(#325 리뷰).
+ *
+ * 읽는 쪽(`readPicked`)과 같은 이름 · 같은 꼴로 만들고, 판(`v`)도 늘 같이
+ * 싣습니다 — 재생성 뒤에 열면 화면이 왜 비었는지 말해 줍니다.
+ */
+export function pickedHref(
+  pathname: string,
+  ids: readonly string[],
+  version: string,
+): string {
+  if (ids.length === 0) return pathname;
+  const search = new URLSearchParams();
+  search.set(PARAM, ids.join(","));
+  search.set(VERSION_PARAM, version);
+  return `${pathname}?${search.toString()}`;
+}
+
 export function useRoadmapPicks(
   /** 지금 화면이 그리고 있는 데이터의 판(`analysis.generatedAt`). */
   version: string,

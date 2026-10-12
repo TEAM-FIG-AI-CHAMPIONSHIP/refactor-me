@@ -1,6 +1,5 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import type { Analysis, Evidence } from "@/types/data";
 import { usePicks } from "@/lib/suggestion-picks";
 import {
@@ -12,6 +11,7 @@ import { SUGGESTION_GROUPS } from "@/lib/suggestion-groups";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
 import { unfoldedOrder } from "@/lib/suggestion-fold";
+import { useOrigin } from "@/lib/use-origin";
 import { routes } from "@/lib/routes";
 import type { Scope } from "@/lib/picks-scope";
 import { ExportWindow } from "./ExportWindow";
@@ -132,16 +132,5 @@ export function PickedExport({
         </>
       }
     />
-  );
-}
-
-const noSubscribe = () => () => {};
-
-/** 브라우저에서만 아는 주소 앞부분. 서버 렌더에서는 빈 문자열입니다. */
-function useOrigin(): string {
-  return useSyncExternalStore(
-    noSubscribe,
-    () => window.location.origin,
-    () => "",
   );
 }

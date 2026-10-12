@@ -1,6 +1,7 @@
 "use client";
 
 import { ExportWindow } from "@/components/result/ExportWindow";
+import { useOrigin } from "@/lib/use-origin";
 import {
   toRoadmapMarkdown,
   type RoadmapSection,
@@ -19,6 +20,10 @@ import {
  * 화면에만 `비우기` · `링크 복사` 가 더 있었는데 원본에 맞춰 뺐습니다. 담은
  * 것은 여전히 주소에 실려 있어, 주소창의 주소를 그대로 들고 가면 남습니다
  * (`roadmap-picks.ts`).
+ *
+ * 그 주소는 글 머리 출처 줄에도 답니다. 원본 결과 화면의 글이 화면 주소를 다는
+ * 자리입니다. 붙여 넣은 글이나 내려받은 파일에서 열면 담은 상태 그대로
+ * 돌아옵니다 — `링크 복사` 가 하던 일을 단추 없이 합니다(#325 리뷰).
  */
 export type PickedItem<G extends string> = {
   id: string;
@@ -37,6 +42,7 @@ export type PickedItem<G extends string> = {
 export function RoadmapExport<G extends string>({
   heading,
   fileName,
+  sourceHref,
   groupTitles,
   groupOrder,
   picked,
@@ -44,6 +50,11 @@ export function RoadmapExport<G extends string>({
   heading: string;
   /** 내려받을 파일 이름(`roadmapFileName`). */
   fileName: string;
+  /**
+   * 담은 것을 실은 이 화면의 주소(`pickedHref`). 앞부분(`https://…`)은
+   * 브라우저에서 붙입니다.
+   */
+  sourceHref: string;
   /** 화면에 쓰인 묶음 머리말 그대로. 글과 화면의 말이 갈리면 안 됩니다. */
   groupTitles: Record<G, string>;
   groupOrder: readonly G[];
@@ -63,7 +74,12 @@ export function RoadmapExport<G extends string>({
     };
   });
 
-  const markdown = toRoadmapMarkdown(heading, sections);
+  const origin = useOrigin();
+  const markdown = toRoadmapMarkdown(
+    heading,
+    sections,
+    origin ? origin + sourceHref : undefined,
+  );
 
   return (
     <ExportWindow

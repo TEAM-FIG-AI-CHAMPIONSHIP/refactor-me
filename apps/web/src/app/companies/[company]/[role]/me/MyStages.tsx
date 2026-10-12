@@ -20,7 +20,7 @@ import {
   wasFollowUpShown,
 } from "@/lib/follow-up-shown";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
-import { useRoadmapPicks } from "@/lib/roadmap-picks";
+import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
 import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
@@ -209,7 +209,10 @@ export function MyStages({
   candidateItemIds: string[];
   /** 이 직무에서 고를 수 있는 항목, 카탈로그 순서. 후속 질문 문구와 범위입니다. */
   roleItems: ExperienceItem[];
-  /** 이 화면의 주소. 후속 질문을 이 탭에서 이미 보여 줬는지 적는 열쇠입니다. */
+  /**
+   * 이 화면의 주소. 후속 질문을 이 탭에서 이미 보여 줬는지 적는 열쇠이고,
+   * 로드맵 출처 줄에 다는 주소(`pickedHref`)의 앞부분입니다.
+   */
   selfHref: string;
 }) {
   const input = useExperience(catalogVersion);
@@ -419,6 +422,29 @@ export function MyStages({
   };
   const roleItemById = new Map(roleItems.map((item) => [item.id, item]));
 
+  /* 로드맵에 실을 것. 고른 순서가 아니라 화면 순서입니다. 묶음은 `near` 다음
+     `wide` 이고, 묶음 안은 다 펼친 화면과 같습니다 — 펼친 4장 다음에 접혀 있던
+     카드(`unfoldedOrder`, 창과 같은 `first`). `grouped` 순서를 그대로 쓰면 같은
+     영역이라 접힌 카드가 글에서만 앞으로 올라옵니다(#325 리뷰).
+
+     주소에 담긴 id 중 이 화면에 없는 것은 여기서 빠집니다. 출처 줄의 주소도
+     이 목록으로 다시 만들어, 글에 적힌 것과 주소가 여는 것이 같습니다. */
+  const roadmapItems = GROUP_ORDER.flatMap((group) =>
+    unfoldedOrder(grouped[group], { first: firstOf[group] })
+      .filter((row) => picks.has(row.id))
+      .map((row) => ({
+        id: row.id,
+        title: row.title,
+        from: row.from,
+        steps: row.steps,
+        group,
+        ready: isReady(row) ? READY_NOTE : undefined,
+        gained: isReady(row)
+          ? undefined
+          : gainedLabel(row.gainedIds) || undefined,
+      })),
+  );
+
   return (
     <div className="flex flex-col gap-11">
       {/* 묶음보다 위에 둡니다. 답하면 아래 카드의 표시나 묶음이 바뀌어야
@@ -480,29 +506,16 @@ export function MyStages({
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
         fileName={roadmapFileName(analysis.company.slug, role)}
+        sourceHref={pickedHref(
+          selfHref,
+          roadmapItems.map((item) => item.id),
+          dataVersion,
+        )}
         /* 화면에 쓴 문장 그대로 내보냅니다. 붙여 넣은 글을 나중에 화면과 맞춰
            볼 사람이 있어서, 여기만 짧은 이름을 따로 두지 않습니다. */
         groupTitles={GROUP_NOTE}
         groupOrder={GROUP_ORDER}
-        /* 고른 순서가 아니라 화면 순서입니다. 묶음은 `near` 다음 `wide` 이고,
-           묶음 안은 다 펼친 화면과 같습니다 — 펼친 4장 다음에 접혀 있던 카드
-           (`unfoldedOrder`, 창과 같은 `first`). `grouped` 순서를 그대로 쓰면
-           같은 영역이라 접힌 카드가 글에서만 앞으로 올라옵니다(#325 리뷰). */
-        picked={GROUP_ORDER.flatMap((group) =>
-          unfoldedOrder(grouped[group], { first: firstOf[group] })
-            .filter((row) => picks.has(row.id))
-            .map((row) => ({
-              id: row.id,
-              title: row.title,
-              from: row.from,
-              steps: row.steps,
-              group,
-              ready: isReady(row) ? READY_NOTE : undefined,
-              gained: isReady(row)
-                ? undefined
-                : gainedLabel(row.gainedIds) || undefined,
-            })),
-        )}
+        picked={roadmapItems}
       />
     </div>
   );
