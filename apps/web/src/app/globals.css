@@ -244,6 +244,18 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+
+    /* 한글은 낱말 단위로 꺾습니다. 기본값이면 글자 사이 어디서나 꺾여
+       `호|출한다` 처럼 낱말이 갈리고 끝 한 글자만 다음 줄에 남습니다.
+       띄어쓰기 없이 긴 영문 이름(주소, 식별자)만 넘칠 때 꺾습니다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* 마지막 줄에 낱말 하나만 남지 않게 줄 나눔을 다시 잡습니다. 제목에서
+     `text-balance` 를 쓴 곳은 그 유틸리티가 이깁니다. */
+  :is(p, li, dt, dd, h1, h2, h3, h4, blockquote, figcaption) {
+    text-wrap: pretty;
   }
 
   a {
