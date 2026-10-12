@@ -111,12 +111,15 @@ def main() -> None:
 
         cards = report["cards"].values()
         errors = report["errors"] + [e for c in cards for e in c["errors"]]
-        warnings = sum(len(c["warnings"]) for c in cards)
+        warnings = len(report["warnings"]) + sum(len(c["warnings"]) for c in cards)
         moved = sum(len(c["moved"]) for c in cards)
         mark = "✗" if has_errors(report) else "✓"
         print(f"{mark} {company}/{role}: 오류 {len(errors)} · 경고 {warnings} · body 로 옮김 {moved}")
         for e in report["errors"]:
             print(f"    ! {e}")
+        if args.verbose:
+            for w in report["warnings"]:
+                print(f"    · {w}")
         for card_id, r in report["cards"].items():
             for e in r["errors"]:
                 print(f"    ! {card_id}: {e}")

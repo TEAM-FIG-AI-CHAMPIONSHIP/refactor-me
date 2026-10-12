@@ -50,6 +50,8 @@ NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 IDENTIFIER_RE = re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 PAREN_RE = re.compile(r"\([^()]*\)")
+# `가중치 전달 설정(ForwardConfig)` 의 괄호 바로 앞 낱말(`설정`)과 괄호 안 이름.
+GLOSS_RE = re.compile(r"([가-힣]+)\(([^()]+)\)")
 # 괄호 뒤 조사. 괄호 앞 낱말의 받침에 맞춥니다 — `값(ETag)을`, `설정(ForwardConfig)이`.
 PAREN_JOSA_RE = re.compile(
     r"([가-힣])\([^()]*\)(으로|로|을|를|이|가|은|는|과|와)(?=$|[^가-힣])"
@@ -189,7 +191,7 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
 
 def check_analysis(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
     """조합 하나. 카드 순서와 id 가 같아야 하고, 카드 밖은 하나도 바뀌면 안 됩니다."""
-    report: dict[str, Any] = {"errors": [], "cards": {}}
+    report: dict[str, Any] = {"errors": [], "warnings": [], "cards": {}}
     for key in sorted(set(before) | set(after)):
         if key != "suggestions" and before.get(key) != after.get(key):
             report["errors"].append(f"카드 밖 필드가 바뀜: {key}")
@@ -205,7 +207,36 @@ def check_analysis(before: dict[str, Any], after: dict[str, Any]) -> dict[str, A
             continue
         for sb, sa in zip(b, a):
             report["cards"][sb["id"]] = check_card(sb, sa)
+    report["warnings"] = _glossary_conflicts(after)
     return report
+
+
+def glossary(analysis: dict[str, Any]) -> dict[str, set[str]]:
+    """조합 안에서 괄호 안 이름 → 그 앞에 붙은 낱말들.
+
+    괄호 앞 말 전체가 아니라 **바로 앞 낱말**만 봅니다. 어디까지가 옮긴 말인지
+    코드로는 못 가르지만, `기능 단위(Feature)` 와 `기능 묶음(Feature)` 처럼 갈린
+    것은 마지막 낱말에서 드러납니다.
+    """
+    found: dict[str, set[str]] = {}
+    for kind in ("new", "deepen"):
+        for card in (analysis.get("suggestions") or {}).get(kind) or []:
+            for m in GLOSS_RE.finditer(card_text(card)):
+                found.setdefault(m.group(2), set()).add(m.group(1))
+    return found
+
+
+def _glossary_conflicts(analysis: dict[str, Any]) -> list[str]:
+    """같은 원래 이름을 조합 안에서 다른 말로 옮긴 곳(문서 원칙 1).
+
+    카드 한 장을 읽는 사람에게 `타깃 등록 상태(…)` 와 `준비 상태 확인(…)` 은 다른
+    것으로 읽힙니다. 여럿이 나눠 쓰면 `body` 와 `steps` 사이에서 잘 갈립니다.
+    """
+    return [
+        f"같은 이름에 다른 말: ({name}) ← {sorted(words)}"
+        for name, words in sorted(glossary(analysis).items())
+        if len(words) > 1
+    ]
 
 
 def has_errors(report: dict[str, Any]) -> bool:
