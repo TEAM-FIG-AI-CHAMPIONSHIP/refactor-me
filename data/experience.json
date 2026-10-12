@@ -4,7 +4,6 @@
     {
       "id": "foundation",
       "title": "어느 직무든 해볼 수 있는 것",
-      "caption": "모든 직무에 해당되는 항목이에요",
       "items": [
         {
           "id": "write-tests",
@@ -71,7 +70,6 @@
     {
       "id": "backend",
       "title": "서버·백엔드 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
       "appliesTo": [
         "backend"
       ],
@@ -131,7 +129,6 @@
     {
       "id": "frontend",
       "title": "웹 프론트엔드 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
       "appliesTo": [
         "frontend"
       ],
@@ -186,7 +183,6 @@
     {
       "id": "data-ai",
       "title": "데이터·AI 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
       "appliesTo": [
         "data-ai"
       ],
@@ -251,7 +247,6 @@
     {
       "id": "ai",
       "title": "언어 모델로 해본 것",
-      "caption": "서버·백엔드와 데이터·AI 에 해당되는 항목이에요",
       "appliesTo": [
         "backend",
         "data-ai"
@@ -292,7 +287,6 @@
     {
       "id": "mobile",
       "title": "모바일 쪽으로 해본 것",
-      "caption": "고른 직무에 따라 달라지는 항목이에요",
       "appliesTo": [
         "mobile"
       ],
@@ -332,7 +326,6 @@
     {
       "id": "operations",
       "title": "운영하면서 해본 것",
-      "caption": "저장소만 봐서는 알 수 없어 직접 골라 주세요",
       "items": [
         {
           "id": "perf-tuning",
