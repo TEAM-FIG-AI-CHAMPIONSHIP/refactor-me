@@ -475,6 +475,11 @@ function foldCompany(
  * 경우입니다. 이때 억지로 나누면 **전 회사가 far 로 몰려**, 나눠 준 것처럼
  * 보이지만 실은 아무것도 나누지 못한 화면이 됩니다. 화면은 그 전에 경험을
  * 받는 안내를 먼저 보여 줍니다(`ReverseResult.tsx`).
+ *
+ * 칸 안의 순서는 받은 순서 그대로입니다 — `listReverseCandidates()` 가 게시본
+ * 회사 목록(`data/published/index.json`) 순서로 보냅니다. 전에는 카드 한 줄의
+ * 숫자(`지금 만들 프로젝트 2개`)가 순서처럼 보이기도 했는데, 그 숫자로 줄을
+ * 세운 적은 없습니다(#312 리뷰).
  */
 export function reverseMatch(
   candidates: ReverseCandidate[],

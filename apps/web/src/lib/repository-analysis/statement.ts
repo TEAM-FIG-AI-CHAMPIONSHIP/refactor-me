@@ -20,9 +20,7 @@
 
 const HANGUL_BASE = 0xac00;
 const JONG_COUNT = 28;
-/** 받침 번호 — ㄴ · ㅂ · ㅆ */
-const JONG_N = 4;
-const JONG_B = 17;
+/** 받침 ㅆ 의 번호 */
 const JONG_SS = 20;
 
 function jongOf(syllable: string): number | null {
@@ -31,32 +29,46 @@ function jongOf(syllable: string): number | null {
   return code % JONG_COUNT;
 }
 
-function withJong(syllable: string, jong: number): string {
-  const code = syllable.charCodeAt(0) - HANGUL_BASE;
-  return String.fromCharCode(HANGUL_BASE + code - (code % JONG_COUNT) + jong);
-}
-
+/**
+ * 끝말 바꾸기는 **글자만 보고 확실한 것**만 합니다(#312 리뷰).
+ *
+ * 처음에는 받침 ㅂ 인 글자 + `니다` 를 모두 `ㄴ다` 로 바꿨는데, 동사와
+ * 형용사 · 서술격 조사를 글자로는 가릴 수 없어 `경험입니다 → 경험인다`,
+ * `빠릅니다 → 빠른다`, `아닙니다 → 아닌다` 같은 틀린 문장이 나왔습니다.
+ * 그래서 아래 다섯만 바꾸고, 나머지 `~ㅂ니다` 는 끝 마침표만 뗍니다.
+ *
+ *   습니다    → 다      했습니다 · 있습니다 (판정 문장 대부분)
+ *   입니다    → 이다    경험입니다
+ *   아닙니다  → 아니다
+ *   합니다    → 한다    자동화합니다
+ *   됩니다    → 된다    배포됩니다
+ *   했어요 등 ㅆ + 어요 → ㅆ다
+ *
+ * 알려진 한계 — `필요합니다` 처럼 `하다` 형용사는 `합니다` 와 글자가 같아
+ * `필요한다` 가 됩니다. 판정 문장은 거의 과거형(`~했습니다`)이라 드뭅니다.
+ * 근본 해결은 프롬프트에서 끝맺음을 정하는 것이고, 데모 뒤에 할 일입니다.
+ */
 export function plainStatement(statement: string): string {
-  let text = statement
+  const text = statement
     .trim()
     .replace(/[.。]+$/, "")
     .trimEnd();
 
-  /* 했습니다 · 있습니다 → 했다 · 있다 */
-  if (text.endsWith("습니다")) return text.slice(0, -3) + "다";
-
-  /* 합니다 · 됩니다 → 한다 · 된다 (ㅂ 받침 → ㄴ 받침) */
-  if (text.endsWith("니다") && text.length >= 3) {
-    const before = text.at(-3)!;
-    if (jongOf(before) === JONG_B) {
-      return text.slice(0, -3) + withJong(before, JONG_N) + "다";
-    }
+  const endings: [string, string][] = [
+    ["습니다", "다"],
+    ["아닙니다", "아니다"],
+    ["입니다", "이다"],
+    ["합니다", "한다"],
+    ["됩니다", "된다"],
+  ];
+  for (const [from, to] of endings) {
+    if (text.endsWith(from)) return text.slice(0, -from.length) + to;
   }
 
-  /* 했어요 → 했다 */
+  /* 했어요 · 있었어요 → 했다 · 있었다 */
   if (text.endsWith("어요") && text.length >= 3) {
     const before = text.at(-3)!;
-    if (jongOf(before) === JONG_SS) text = text.slice(0, -2) + "다";
+    if (jongOf(before) === JONG_SS) return text.slice(0, -2) + "다";
   }
 
   return text;

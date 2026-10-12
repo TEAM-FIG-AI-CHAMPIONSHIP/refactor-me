@@ -64,7 +64,9 @@ export function ExperienceSummary({
       <div className="flex items-center justify-between gap-3 border-b border-line-strong pb-2.5">
         <h2 className="text-h2 font-semibold">내 경험</h2>
 
-        <div className="-mr-2 flex shrink-0 items-center gap-1">
+        {/* 두 버튼 사이를 8px 띄웁니다. 4px 였을 때는 휴대폰에서 연필을 누르려다
+            휴지통을 누르기 쉬웠습니다(#312 리뷰). */}
+        <div className="-mr-2 flex shrink-0 items-center gap-2">
           <ButtonLink
             variant="ghost"
             shape="iconSmall"
@@ -77,7 +79,14 @@ export function ExperienceSummary({
           <Button
             variant="ghost"
             shape="iconSmall"
-            onClick={clearExperience}
+            onClick={() => {
+              /* 지우면 고른 경험과 넣은 저장소를 다시 입력해야 해서 한 번
+                 묻습니다. 되돌리기는 두지 않았습니다 — 기본 확인 창이 가장
+                 단순하고, 지울 일이 드뭅니다. */
+              if (window.confirm("고른 경험과 넣은 저장소를 지울까요?")) {
+                clearExperience();
+              }
+            }}
             aria-label="경험 지우기"
             title="지우기"
           >
