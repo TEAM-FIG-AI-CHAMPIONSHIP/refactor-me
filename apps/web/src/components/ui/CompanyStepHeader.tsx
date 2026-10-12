@@ -8,7 +8,7 @@ import { StepCounter } from "./StepCounter";
  * 역매칭의 `StepHeader` 와 모양(`StepCounter`)은 같지만 단계 자체는
  * 다릅니다 — 회사 쪽에는 GitHub 단계가 없습니다(ADR-002):
  *
- *   역매칭    직무 고르기 → GitHub 저장소 → 경험 → 맞는 회사
+ *   역매칭    직무 선택 → 경험 입력(GitHub 저장소 · 경험) → 결과
  *   회사 선택  관심 회사 선택 → 제안 → 경험 → 개인화
  *
  * 전에는 이 뒤에 경험 입력(`/experience`)과 개인화(`/me`)가 이어졌는데,
