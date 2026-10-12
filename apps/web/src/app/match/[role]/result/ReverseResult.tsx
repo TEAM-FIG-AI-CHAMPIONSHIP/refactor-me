@@ -50,8 +50,8 @@ export function ReverseResult({
           <div className="flex flex-col gap-1.5">
             <p className="text-h3 font-semibold">해본 것을 먼저 알려주세요</p>
             <p className="max-w-2xl text-body-sm text-ink-soft">
-              {roleName} 직무를 여는 회사 {companyCount}곳과 대조하려면 만든
-              것이 필요해요. 고른 값은 이 브라우저에만 남아요.
+              {roleName} 직무를 여는 회사 {companyCount}곳과 대조하려면 경험해
+              본 것이 필요해요. 고른 값은 이 브라우저에만 남아요.
             </p>
           </div>
           <ButtonLink variant="primary" href={experienceHref}>
