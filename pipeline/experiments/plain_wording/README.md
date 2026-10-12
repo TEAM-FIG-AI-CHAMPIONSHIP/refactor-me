@@ -40,7 +40,8 @@
   숫자가 생김, 화면 칸(`title` · `from` · `to` · `steps`)의 영문 낱말 · 숫자가 화면
   칸에도 `body` 에도 없음, 원문 `body` 의 영문 낱말 · 숫자가 `body` 에서 사라짐
 - **경고** — 길이 목표를 넘음, 끝맺음(`title` · `to` `~기`, `from` `~봤다면`, `steps`
-  `~다`)이 다름, 괄호 뒤 조사가 괄호 앞 말과 안 맞음, `steps` 줄 수가 바뀜, 괄호 밖 화면
+  `~다`)이 다름, 괄호 뒤 조사가 괄호 앞 말과 안 맞음, 같은 괄호 이름을 조합 안에서 다른
+  말로 옮김(괄호 바로 앞 낱말로 견줌), `steps` 줄 수가 바뀜, 괄호 밖 화면
   칸의 `snake_case`, 문서의 "낯선 말" 이 남음, 끝 마침표
 - **body 로 옮김** — 화면 칸에서 빠지고 `body` 에만 남은 낱말. 기준상 코드 식별자 ·
   기능 이름이어야 하므로 사람이 훑어봅니다
@@ -57,6 +58,17 @@
 - 원문 `to` 와 `steps` 의 동작이 화면 칸 어딘가에 다 있는지
 - 여러 개를 묶은 말(`배치·대시보드·서비스`)이 `여러 종류` 처럼 뭉뚱그려지지 않았는지
 - 길이를 맞추느라 조사가 빠지지 않았는지(`정도 재기` → `정도를 재기`)
+
+이미 다시 쓴 조합에서 고른 말을 이어 쓰려면, 다시 쓰기 전에 지금까지의 짝(`원래
+이름 → 괄호 바로 앞 낱말`)을 뽑아 참고합니다. 손으로 관리하는 용어집은 두지 않습니다
+— 다시 쓴 게시본이 곧 용어집입니다.
+
+```sh
+python3 -c 'import json,sys,pathlib; sys.path.insert(0,"pipeline/experiments/plain_wording"); from wording_checks import glossary
+for p in sorted(pathlib.Path("data/published").glob("*/*.json")):
+    if p.name == "index.json": continue
+    for name, words in sorted(glossary(json.loads(p.read_text())).items()): print(name, "←", ", ".join(sorted(words)), f"({p.parent.name}/{p.stem})")'
+```
 
 ## 지킬 것
 
