@@ -79,6 +79,22 @@ export function splitFolded<T extends Card>(
 }
 
 /**
+ * 다 펼쳤을 때 화면에 놓이는 순서 — 고른 4장 다음에 접혀 있던 카드.
+ *
+ * 내보내기가 씁니다. 글의 순서가 화면과 같아야 붙여 넣은 뒤에도 맞춰 볼 수
+ * 있는데, 4장은 영역을 번갈아 고르므로 넘겨받은 순서와 다를 수 있습니다 —
+ * 앞에 있던 카드가 같은 영역이라 접히고, 뒤에 있던 카드가 펼쳐집니다. 접힌
+ * 카드를 담았을 때 글에서만 앞으로 올라오면 화면과 어긋납니다.
+ */
+export function unfoldedOrder<T extends Card>(
+  items: T[],
+  { first }: { first?: ReadonlySet<string> } = {},
+): T[] {
+  const { shown, folded } = splitFolded(items, { first });
+  return [...shown, ...folded];
+}
+
+/**
  * 화면에 그릴 카드와 토글 — `FoldedGrid` 가 그대로 씁니다.
  *
  * **펼친 순서는 체크와 상관없이** 정합니다. 체크한 카드를 남기는 `keep` 을

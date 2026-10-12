@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { foldView, splitFolded } from "./suggestion-fold";
+import { foldView, splitFolded, unfoldedOrder } from "./suggestion-fold";
 
 const card = (id: string, domainId: string) => ({ id, domainId });
 const ids = (items: { id: string }[]) => items.map((item) => item.id);
@@ -146,5 +146,34 @@ describe("foldView", () => {
     expect(ids(open.visible).slice(0, closed.visible.length)).toEqual(
       ids(closed.visible),
     );
+  });
+});
+
+describe("unfoldedOrder", () => {
+  /* 내보내기가 화면과 같은 순서를 쓰는지 봅니다(#325 리뷰). c 는 a · b 와
+     같은 영역이라 처음 4장에 들지 못하고, 펼치면 맨 뒤에 붙습니다. */
+  it("다 펼친 화면처럼 고른 4장 다음에 접혀 있던 카드를 둔다", () => {
+    const items = [
+      card("a", "d1"),
+      card("b", "d1"),
+      card("c", "d1"),
+      card("d", "d2"),
+      card("e", "d3"),
+    ];
+    expect(ids(unfoldedOrder(items, { first: new Set(["a"]) }))).toEqual([
+      "a",
+      "b",
+      "d",
+      "e",
+      "c",
+    ]);
+    expect(ids(unfoldedOrder(items))).toEqual(
+      ids(foldView(items, { open: true, keep: new Set() }).visible),
+    );
+  });
+
+  it("4장 이하는 넘겨받은 순서 그대로다", () => {
+    const items = [card("a", "d1"), card("b", "d1"), card("c", "d2")];
+    expect(ids(unfoldedOrder(items))).toEqual(["a", "b", "c"]);
   });
 });

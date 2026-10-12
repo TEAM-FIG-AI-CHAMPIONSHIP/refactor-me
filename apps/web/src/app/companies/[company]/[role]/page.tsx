@@ -15,18 +15,17 @@ import {
   DeepenSuggestions,
 } from "@/components/result/SuggestionCards";
 import { DomainChips } from "@/components/result/DomainChips";
-import { CareersLink } from "@/components/result/CareersLink";
+import { ResultTitle } from "@/components/result/ResultTitle";
+import { SuggestionWindow } from "@/components/result/SuggestionWindow";
 import { PickedExport } from "@/components/result/PickedExport";
 import { scopeOf } from "@/lib/picks-scope";
 import { SUGGESTION_GROUPS } from "@/lib/suggestion-groups";
 import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
-import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { Empty } from "@/components/ui/state/Empty";
 import { ResultStepNav } from "./ResultStepNav";
-import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 
 type Props = { params: Promise<{ company: string; role: string }> };
@@ -42,88 +41,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const analysis = getAnalysis(company, role);
   if (!analysis) return { title: "결과" };
   return { title: `${analysis.company.name} · ${analysis.job.name}` };
-}
-
-/**
- * 제안 무리 하나를 담는 창(#298).
- *
- * 두 무리는 같은 모양의 카드가 이어져 있어, 제목 한 줄로는 서로 다른 말을
- * 한다는 것이 보이지 않았습니다. 무리마다 창 하나로 감싸 한눈에 갈리게 합니다.
- * 창은 입력과 출력이 오가는 곳에만 두는데, 두 무리는 분석 명령의 **출력**이라
- * 그 규칙 안입니다 — 창 제목도 그 명령입니다.
- *
- * 무리 이름은 창 안의 큰 제목입니다(#297). 카드 제목(`text-h2`)보다 커야
- * 무리가 카드보다 먼저 읽힙니다. 창 몸통은 바탕색이라 흰 카드가 그 위에
- * 뜹니다 — 창도 흰색이면 카드 테두리만 남아 창과 카드가 한 면으로 붙습니다.
- */
-function SuggestionWindow({
-  command,
-  title,
-  caption,
-  children,
-}: {
-  command: string;
-  title: string;
-  caption: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <TerminalWindow title={command} bodyClassName="bg-paper p-4 sm:p-6">
-      {/* 창 몸통의 기본 글꼴은 고정폭이라 고딕으로 되돌립니다. */}
-      <section className="flex flex-col gap-5 font-sans">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-h1 font-semibold text-ink">{title}</h2>
-          <p className="text-body text-ink-soft">{caption}</p>
-        </div>
-        {children}
-      </section>
-    </TerminalWindow>
-  );
-}
-
-/**
- * 회사·직무 제목과, 그 옆에 붙는 채용 페이지 링크.
- *
- * 링크는 전에 영역 칩 줄 아래에 있었습니다. 칩이 `공고 N건` 을 말하던 때는
- * 그 숫자를 읽은 자리에서 바로 이어졌지만, 건수를 뺀 뒤로(#237) 칩 아래에
- * 둘 까닭이 없어졌습니다. 링크는 직무·영역과 무관하게 **회사** 채용 목록
- * 전체로 가니, 회사 이름이 적힌 제목 옆이 그 말에 맞는 자리입니다(#294).
- *
- * 한 줄에 두고 `flex-wrap` 으로 엽니다. 넓은 화면에서는 제목 옆에 서고, 좁은
- * 화면에서 자리가 모자라면 제목 아래로 내려갑니다 — 가로로 넘치지 않습니다.
- * `items-baseline` 이라 글자 크기가 크게 달라도 제목 첫 줄의 글자선에 맞춰
- * 앉습니다.
- *
- * 주소가 없는 회사에서는 `CareersLink` 가 스스로 아무것도 그리지 않으므로
- * 제목만 남습니다. 결과가 있는 화면과 `CollectingResult` 가 이 컴포넌트를
- * 함께 써서 두 갈래의 링크 자리가 어긋나지 않습니다.
- */
-function ResultTitle({
-  company,
-  role,
-  companyName,
-  jobName,
-  careersUrl,
-}: {
-  company: string;
-  role: string;
-  companyName: string;
-  jobName: string;
-  careersUrl?: string;
-}) {
-  return (
-    <div className="flex max-w-3xl flex-col gap-3">
-      <CommandLine>
-        analyze {company}/{role}
-      </CommandLine>
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        <h1 className="min-w-0 text-display font-semibold text-balance">
-          {companyName} {jobName}
-        </h1>
-        <CareersLink href={careersUrl} companyName={companyName} />
-      </div>
-    </div>
-  );
 }
 
 /**
@@ -335,8 +252,8 @@ export default async function CompanyResultPage({ params }: Props) {
           />
 
           {/* 카드를 다 읽고 내려온 자리입니다. 경험 입력 흐름을 이 화면에서
-              뺀 뒤(#295), 오른쪽은 `내 경험으로 회사 찾기`(역매칭 입구)로
-              고정됩니다. */}
+              뺀 뒤(#295), 오른쪽은 `내 경험을 기준으로 추천받기`(역매칭
+              입구)로 고정됩니다. */}
           <ResultStepNav />
         </PageWidth>
       </main>
