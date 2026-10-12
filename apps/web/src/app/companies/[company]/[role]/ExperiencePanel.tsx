@@ -60,7 +60,7 @@ export function ExperiencePanel({
         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className="font-mono text-caption text-accent">$ cat</span>
           <span className="text-body-sm">
-            만든 것을 알려주면 이미 한 것과 다음 단계로 나눠 드려요
+            경험을 알려주면 이미 한 것과 다음 단계로 나눠 드려요
           </span>
         </span>
         <ArrowRightIcon size={16} className="shrink-0 text-accent" />

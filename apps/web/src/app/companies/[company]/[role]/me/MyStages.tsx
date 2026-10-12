@@ -407,7 +407,7 @@ export function MyStages({
       <div className="flex max-w-3xl flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="만든 것을 알려주면 이 회사에서 만들어 볼 프로젝트를 만들 순서대로 나눠 드려요."
+          description="경험을 알려주면 이 회사에서 만들어 볼 프로젝트를 만들 순서대로 나눠 드려요."
         />
         <ButtonLink href={experienceHref} className="self-start">
           경험 고르러 가기

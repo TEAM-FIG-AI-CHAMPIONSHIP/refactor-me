@@ -61,7 +61,7 @@ export default async function CompanyExperiencePage({ params }: Props) {
           <div className="flex max-w-3xl flex-col gap-3">
             <CommandLine>cat ./my-experience</CommandLine>
             <h1 className="text-display font-semibold text-balance">
-              무엇을 만들어 봤나요?
+              무엇을 경험해 봤나요?
             </h1>
             <p className="text-body text-pretty text-ink-soft">
               해본 것을 하나 이상 고르면 {analysis.company.name}{" "}
