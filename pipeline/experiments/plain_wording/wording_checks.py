@@ -1,8 +1,9 @@
 """제안 문구 쉬운 말 기준(`docs/suggestion-wording.md`)의 자동 검사.
 
 다시 쓰기 결과를 원문과 견줘 **오류**(반드시 고쳐야 함)와 **경고**(사람이
-볼 것)로 나눕니다. 길이는 목표라 경고, 내용이 빠지거나 새로 생기는 것은
-오류입니다(문서의 "다시 쓸 때만 지키는 것").
+볼 것)로 나눕니다. 다시 쓰는 것은 제목 칸(`title` · `from` · `to`)과 `body`
+뿐이고, 구현 목표(`steps`)는 원문 그대로입니다(끝 마침표만 뗌). 글자 수는 보지
+않습니다 — 길이를 맞추느라 말이 가벼워졌습니다.
 
 **내용 검사는 영문 낱말과 숫자만 봅니다.** 한국어로만 적힌 동작이나 말(`서비스
 쿼리`, `배치성`)이 빠지거나 새로 생겨도 오류가 나지 않습니다. "오류 0" 은 한국어
@@ -20,15 +21,16 @@ from typing import Any
 
 # ── 기준 ──────────────────────────────────────────────────────────────────────
 
-LIMITS = {"title": 40, "from": 40, "to": 60, "step": 60}
-
 # 고치는 필드는 이것뿐이고, 카드의 나머지 필드는 전부 그대로여야 합니다. 고정 필드를
 # 목록으로 적지 않습니다 — 나중에 카드에 필드가 생겨도 검사가 그대로 잡습니다.
 WORDING_FIELDS = ("title", "from", "to", "body", "steps")
 DISPLAY_FIELDS = ("title", "from", "to", "steps")
 
-# 칸마다 끝맺음(문서의 "칸마다"). 어긋나면 경고입니다.
-ENDINGS = {"title": "기", "from": "봤다면", "to": "기", "step": "다"}
+HEADING_FIELDS = ("title", "from", "to")
+
+# 칸마다 끝맺음(문서의 "칸마다"). 어긋나면 경고입니다. 구현 목표는 원문 그대로라
+# 보지 않습니다.
+ENDINGS = {"title": "기", "from": "봤다면", "to": "기"}
 
 # 흔한 약어 — 원문에 없었어도 새로 쓰면 오류가 아니라 경고입니다(`userId` → `사용자 ID`).
 ALLOWED_ABBREVIATIONS = {
@@ -102,6 +104,15 @@ def display_text(card: dict[str, Any]) -> str:
     )
 
 
+def _heading_text(card: dict[str, Any]) -> str:
+    return " ".join(card.get(field) or "" for field in HEADING_FIELDS)
+
+
+def _plain_steps(card: dict[str, Any]) -> list[str]:
+    """원문 구현 목표에서 끝 마침표만 뗀 것. 화면 칸에는 마침표를 찍지 않습니다."""
+    return [step.removesuffix(".") for step in card.get("steps") or []]
+
+
 def card_text(card: dict[str, Any]) -> str:
     return display_text(card) + " " + (card.get("body") or "")
 
@@ -135,55 +146,42 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
     if new_abbrev:
         warnings.append(f"새로 쓴 약어: {sorted(new_abbrev)}")
 
-    # 빠진 것 — 화면 칸의 것은 화면 칸에, 아니면 body 에라도. body 의 것은 body 에.
-    before_display = tokens(display_text(before))
-    after_display = tokens(display_text(after))
+    # 구현 목표는 원문 그대로 — 요구사항에 가까운 문장이라 줄이면 흐려집니다.
+    if (after.get("steps") or []) != _plain_steps(before):
+        errors.append("구현 목표를 고침 (원문 그대로 두고 끝 마침표만 뗍니다)")
+
+    # 제목 칸에서 덜어 낸 것 — 구현 목표에 그대로 있어야 덜어 낼 수 있습니다.
+    # 구현 목표에 없고 body 에만 남으면 화면에서 사라지므로 사람이 봅니다(흐름이면
+    # 남깁니다). 어디에도 없으면 오류입니다.
+    before_heads = tokens(_heading_text(before))
+    after_heads = tokens(_heading_text(after))
+    after_steps = tokens(" ".join(after.get("steps") or []))
     after_body = tokens(after.get("body") or "")
-    for t in sorted(before_display - after_display):
-        if t in after_body:
+    for t in sorted(before_heads - after_heads):
+        if t in after_steps:
             moved.append(t)
+        elif t in after_body:
+            warnings.append(f"구현 목표에 없는 것을 제목 칸에서 덜어 냄: {t}")
         else:
             errors.append(f"화면 칸에서 사라짐: {t}")
     lost_body = tokens(before.get("body") or "") - after_body
     if lost_body:
         errors.append(f"body 에서 사라짐: {sorted(lost_body)}")
 
-    # 길이 (경고)
-    for field in ("title", "from", "to"):
-        value = after.get(field)
-        if value and len(value) > LIMITS[field]:
-            warnings.append(f"{field} {len(value)}자 > {LIMITS[field]}")
-    for step in after.get("steps") or []:
-        if len(step) > LIMITS["step"]:
-            warnings.append(f"step {len(step)}자 > {LIMITS['step']}: {step[:20]}…")
-    for field in ("title", "from", "to"):
-        if (after.get(field) or "").endswith("."):
+    heads = _heading_text(after)
+    for field in HEADING_FIELDS:
+        value = after.get(field) or ""
+        if value.endswith("."):
             warnings.append(f"{field} 끝 마침표")
-        if "(" in (after.get(field) or ""):
-            warnings.append(f"{field} 괄호 (원래 이름은 steps 에서 붙입니다)")
-    if any(step.endswith(".") for step in after.get("steps") or []):
-        warnings.append("steps 끝 마침표")
-    for field in ("title", "from", "to"):
-        value = after.get(field)
+        if "(" in value:
+            warnings.append(f"{field} 괄호 (제목 칸은 괄호 없이 씁니다)")
         if value and not value.endswith(ENDINGS[field]):
             warnings.append(f"{field} 끝맺음 (~{ENDINGS[field]}): …{value[-8:]}")
-    for step in after.get("steps") or []:
-        if not step.endswith(ENDINGS["step"]):
-            warnings.append(f"step 끝맺음 (~{ENDINGS['step']}): …{step[-12:]}")
-    if len(after.get("steps") or []) != len(before.get("steps") or []):
-        warnings.append(
-            f"steps 줄 수 {len(before.get('steps') or [])} → {len(after.get('steps') or [])}"
-        )
-
-    # 낱말 (경고)
-    shown = display_text(after)
-    # 괄호 안은 원래 이름을 남기라고 한 자리라(문서 원칙 1) 빼고 봅니다.
-    if ids := _identifiers(PAREN_RE.sub("", shown)):
-        warnings.append(f"화면 칸의 코드 식별자: {sorted(set(ids))}")
-    if wrong := _paren_josa(shown):
+    if ids := _identifiers(heads):
+        warnings.append(f"제목 칸의 코드 식별자: {sorted(set(ids))}")
+    if wrong := _paren_josa(heads + " " + (after.get("body") or "")):
         warnings.append(f"괄호 뒤 조사: {wrong}")
-    full = card_text(after)
-    if found := _plain_replacements(full):
+    if found := _plain_replacements(heads + " " + (after.get("body") or "")):
         warnings.append(f"낯선 말: {found}")
 
     return {"errors": errors, "warnings": warnings, "moved": moved}

@@ -114,7 +114,7 @@ def main() -> None:
         warnings = len(report["warnings"]) + sum(len(c["warnings"]) for c in cards)
         moved = sum(len(c["moved"]) for c in cards)
         mark = "✗" if has_errors(report) else "✓"
-        print(f"{mark} {company}/{role}: 오류 {len(errors)} · 경고 {warnings} · body 로 옮김 {moved}")
+        print(f"{mark} {company}/{role}: 오류 {len(errors)} · 경고 {warnings} · 구현 목표에 맡김 {moved}")
         for e in report["errors"]:
             print(f"    ! {e}")
         if args.verbose:
@@ -127,7 +127,7 @@ def main() -> None:
                 for w in r["warnings"]:
                     print(f"    · {card_id}: {w}")
                 if r["moved"]:
-                    print(f"    → {card_id}: body 로 옮김 {r['moved']}")
+                    print(f"    → {card_id}: 구현 목표에 맡김 {r['moved']}")
 
         if has_errors(report):
             failed += 1
