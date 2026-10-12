@@ -56,8 +56,8 @@ export default async function MatchResultPage({ params }: Props) {
               경험과 맞는 회사
             </h1>
             <p className="text-body text-ink-soft">
-              회사 기술블로그가 자주 다룬 일을 프로젝트로 만들었어요. 해 본
-              경험이 이어지는 프로젝트가 있는 회사부터 놨어요
+              회사 기술 블로그에서 다룬 일이 내가 해 본 것과 얼마나 맞는지
+              확인해 봐요
             </p>
           </div>
 
