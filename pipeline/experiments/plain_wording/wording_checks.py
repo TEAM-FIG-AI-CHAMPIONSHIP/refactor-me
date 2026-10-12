@@ -135,6 +135,8 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
     for field in ("title", "from", "to"):
         if (after.get(field) or "").endswith("."):
             warnings.append(f"{field} 끝 마침표")
+        if "(" in (after.get(field) or ""):
+            warnings.append(f"{field} 괄호 (원래 이름은 steps 에서 붙입니다)")
     if any(step.endswith(".") for step in after.get("steps") or []):
         warnings.append("steps 끝 마침표")
     if len(after.get("steps") or []) != len(before.get("steps") or []):
