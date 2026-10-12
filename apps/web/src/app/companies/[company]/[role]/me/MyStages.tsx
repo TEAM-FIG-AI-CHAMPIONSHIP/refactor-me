@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Analysis, Evidence, ExperienceItem } from "@/types/data";
+import type { Analysis, ExperienceItem } from "@/types/data";
 import {
   mePlacement,
   type Stage,
@@ -22,11 +22,14 @@ import {
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
 import { ButtonLink } from "@/components/ui/Button";
-import { cardStyle } from "@/components/ui/Card";
-import { CheckMark } from "@/components/ui/CheckMark";
 import { Empty } from "@/components/ui/state/Empty";
-import { ArrowRightIcon, ChevronDownIcon } from "@/components/ui/icons";
-import { cn } from "@/lib/cn";
+import { ArrowRightIcon } from "@/components/ui/icons";
+import {
+  CardHead,
+  FoldedGrid,
+  ProjectCard,
+} from "@/components/result/SuggestionCards";
+import { SuggestionWindow } from "@/components/result/SuggestionWindow";
 import { RoadmapExport } from "./RoadmapExport";
 
 /**
@@ -50,6 +53,19 @@ import { RoadmapExport } from "./RoadmapExport";
  * 그 프로젝트를 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에 세워
  * "이걸 배워야 프로젝트를 할 수 있다"고 읽히지 않게 합니다.
  * ─────────────────────────────────────────────────────────────────────────
+ *
+ * ── 모양은 원본 결과 화면과 같습니다 ────────────────────────────────────
+ *
+ * 묶음마다 창(`SuggestionWindow`) 하나, 그 안에 원본과 같은 카드
+ * (`ProjectCard`)를 2열로 놓고 4장 뒤는 접습니다(`FoldedGrid`). 담기도 원본처럼
+ * 별 · 카드 전체이고, 근거 링크는 늘 보이고 구현 목표만 접힙니다.
+ *
+ * 전에는 이 화면만 1열 목록에 `로드맵에 담기` 체크 줄, `해볼 것 N가지 · 이 회사
+ * 블로그 글 N편` 접힌 줄을 따로 그렸습니다. 같은 회사×직무의 같은 제안인데
+ * 화면을 옮기면 카드 모양과 담는 법이 바뀌어, 다른 것을 보고 있는 것처럼
+ * 읽혔습니다. 이 화면에만 있는 것 — 묶는 기준, 카드의 경험 줄, 주소에 싣는
+ * 담기, 경험 순서의 로드맵 — 은 그대로 둡니다.
+ * ──────────────────────────────────────────────────────────────────────
  */
 /**
  * 화면에서는 **설명 한 줄만** 씁니다(`GROUP_NOTE`). 이름표를 읽고 다시 그
@@ -110,12 +126,22 @@ function isReady(row: { bucket: Stage | "unnamed" }): boolean {
 }
 
 /**
- * 묶음의 **제목 자리**에 놓이는 한 줄. 아래에는 프로젝트가 놓이고, 그 카드에
- * 얻을 경험이 붙습니다(#282).
+ * 묶음의 **제목 자리**에 놓이는 한 줄. 창 안의 큰 제목입니다 — 원본 결과
+ * 화면의 무리 이름 자리입니다. 아래에는 프로젝트가 놓이고, 그 카드에 얻을
+ * 경험이 붙습니다(#282).
  */
 const GROUP_NOTE: Record<MeGroup, string> = {
   near: "지금 경험에서 바로 이어지는 프로젝트예요",
   wide: "새로운 영역으로 넓히는 프로젝트예요",
+};
+
+/**
+ * 창 제목줄의 명령. 원본 결과 화면이 무리마다 `refactor suggest --new` ·
+ * `--deepen` 을 쓰듯, 묶음 이름(`near` · `wide`)을 옵션으로 씁니다.
+ */
+const GROUP_COMMAND: Record<MeGroup, string> = {
+  near: "refactor suggest --near",
+  wide: "refactor suggest --wide",
 };
 
 /** 전제를 다 갖춘 카드에만. 내보내기 글도 이 문장을 그대로 씁니다. */
@@ -127,7 +153,8 @@ const READY_NOTE = "지금 바로 시작할 수 있어요";
  * 두 묶음은 비어도 남깁니다(#278) — 하나가 통째로 빠지면 고른 경험에 따라
  * 화면 구조가 달라 보입니다. 그런데 제목 자리를 설명이 맡게 되면서, 빈 묶음에
  * `GROUP_NOTE` 를 그대로 두면 **아래에 없는 프로젝트를 가리키는 말**이
- * 됩니다. 그래서 빈 묶음만 문장을 바꿔 답니다.
+ * 됩니다. 그래서 빈 묶음만 문장을 바꿔 답니다. 빈 창에는 이 한 줄만 남고
+ * 프로젝트 수와 카드 자리는 없습니다.
  */
 const GROUP_NOTE_EMPTY: Record<MeGroup, string> = {
   near: "지금 경험에서 바로 이어지는 프로젝트는 아직 없어요",
@@ -136,6 +163,8 @@ const GROUP_NOTE_EMPTY: Record<MeGroup, string> = {
 
 type Item = {
   id: string;
+  /** 접을 때 4장을 영역이 겹치지 않게 고르는 데 씁니다(`FoldedGrid`). */
+  domainId: string;
   title: string;
   from?: string;
   steps: string[];
@@ -143,225 +172,8 @@ type Item = {
   itemIds: string[];
 };
 
-/* ── 조각들 ──────────────────────────────────────────────────────────── */
-
-function SectionHead({
-  group,
-  count,
-  noun,
-  unit,
-}: {
-  group: MeGroup;
-  count: number;
-  /**
-   * 무엇을 센 수인지. 두 묶음 모두 프로젝트 수입니다. 이름 없이 숫자만 놓이면
-   * 서로 비교되는 것처럼 보입니다. 리뷰에서 실제로 "3개가 뭐지" 가
-   * 나왔습니다(#221).
-   */
-  noun: string;
-  unit: string;
-}) {
-  return (
-    <div className="flex flex-wrap items-baseline gap-3 border-b border-line-strong pb-2.5">
-      {/* 제목 자리를 설명이 맡습니다. 이름표 하나를 읽고 다시 그 뜻을 읽던
-          것을, 뜻 하나로 줄입니다. 문장이라 `text-h2` 는 너무 큽니다 — 묶음을
-          가르는 무게는 아래 테두리와 `font-semibold` 가 냅니다. */}
-      <h2 className="text-h3 font-semibold break-keep text-ink">
-        {count > 0 ? GROUP_NOTE[group] : GROUP_NOTE_EMPTY[group]}
-      </h2>
-      {/* 0이면 숫자를 두지 않습니다. 제목이 이미 `아직 없어요`라고 말하는데
-          `프로젝트 0개`까지 두면 같은 말이 두 번입니다. 세는 이름은 고딕,
-          수는 고정폭입니다. */}
-      {count > 0 && (
-        <span className="ml-auto flex items-baseline gap-1.5 text-caption text-ink-muted">
-          {noun}
-          <span className="font-mono text-meta tabular-nums">
-            {count}
-            {unit}
-          </span>
-        </span>
-      )}
-    </div>
-  );
-}
-
-/** 담기 표시. 카드 전체가 아니라 이 줄만 누르게 둡니다 — 카드 안에 펼치기와 링크가 있습니다. */
-function PickToggle({
-  picked,
-  onToggle,
-  label,
-}: {
-  picked: boolean;
-  onToggle: () => void;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-pressed={picked}
-      /* `items-start` + `gap-2.5` 는 `StepList` 와 같은 값입니다. `CheckMark`
-         의 inline 이 `mt-[3.5px]` 로 글줄 중앙에 맞춰져 있어서, 줄을
-         `items-center` 로 두면 그 여백이 그대로 아래로 밀립니다 — 그래서
-         옆에 선 것과 가운데가 어긋나 보였습니다.
-
-         hover 는 **먹색**입니다. 이 화면의 약속은 하나입니다 — 옮겨 가는
-         것(링크·새 탭)만 강조색이고, 제자리에서 켜고 끄는 것은 먹색입니다.
-         담기는 옮겨 가지 않습니다. 글자만으로는 움직임이 작아 보이지만
-         `CheckMark` 의 네모 테두리가 `group-hover:border-accent` 로 함께
-         반응합니다. */
-      className="group flex cursor-pointer items-start gap-2.5 text-body-sm text-ink-soft transition-colors hover:text-ink"
-    >
-      <CheckMark checked={picked} placement="inline" />
-      <span className={cn(picked && "text-ink")}>{label}</span>
-    </button>
-  );
-}
-
-/**
- * 제안 하나.
- *
- * `steps` 는 접어 둡니다. 담기는 **제안 단위**이고, `steps` 는 무엇을 하게
- * 되는지 확인하고 싶을 때만 펼칩니다. 결과 화면도 이제 같은 방식입니다 — 전에는
- * 거기서 줄마다 체크박스를 깔았지만(조합당 평균 42.7개), 카드를 통째로 담고
- * 구현 목표는 접도록 바꿨습니다(#298).
- */
-function SuggestionRow({
-  item,
-  links,
-  picked,
-  onToggle,
-  ready = false,
-  continuingExperience,
-  gainedExperience,
-}: {
-  item: Item;
-  links: Evidence[];
-  picked: boolean;
-  onToggle: () => void;
-  /**
-   * 모자란 전제가 하나도 없는 카드. 묶음 이름으로는 더 말할 수 없어서(위
-   * `GROUP_NOTE` 주석) 카드가 직접 답니다.
-   */
-  ready?: boolean;
-  /** 전제를 다 갖춘 카드에만. 이 프로젝트와 이어지는, 이미 해 본 경험 이름. */
-  continuingExperience?: string;
-  /** 전제가 모자란 카드. 이 프로젝트를 하면 얻을 수 있는 경험 이름. */
-  gainedExperience?: string;
-}) {
-  let blogCount = 0;
-  for (const link of links) {
-    if (link.source === "blog") blogCount += 1;
-  }
-
-  return (
-    <article
-      className={cardStyle("static", {
-        className: cn(
-          "flex flex-col gap-3 p-4 sm:p-5",
-          picked && "border-accent",
-        ),
-      })}
-    >
-      <div className="flex flex-col gap-1">
-        {item.from && (
-          <p className="text-caption text-ink-muted">{item.from}</p>
-        )}
-        {/* 제목 **위**입니다. 아래에 두면 `이어지는 내 경험` 줄과 섞여서 둘 다
-            카드의 부연처럼 읽힙니다. 이 줄만 지금 할지 말지를 정하는 값이라
-            제목과 함께 눈에 들어와야 합니다. */}
-        {ready && (
-          <p className="flex items-center gap-1.5 text-caption text-accent">
-            <span
-              aria-hidden="true"
-              className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
-            />
-            {READY_NOTE}
-          </p>
-        )}
-        <h3 className="text-h3 font-semibold text-pretty">{item.title}</h3>
-        {continuingExperience && (
-          <p className="text-body-sm break-keep text-ink-soft">
-            이어지는 내 경험: {continuingExperience}
-          </p>
-        )}
-        {gainedExperience && (
-          <p className="text-body-sm break-keep text-ink-soft">
-            이 프로젝트로 얻을 수 있는 경험: {gainedExperience}
-          </p>
-        )}
-      </div>
-
-      {/* 둘 다 왼쪽에서 시작합니다. 카드 안의 다른 줄이 모두 왼쪽 정렬이라
-          이 줄만 벌려 두면 혼자 떨어져 보입니다. */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <PickToggle
-          picked={picked}
-          onToggle={onToggle}
-          /* 담은 뒤에도 문구는 그대로입니다. 상태는 네모 · 카드 테두리 ·
-             글자 진하기가 이미 말하고 있어서, 글까지 바꾸면 바뀐 글을 다시
-             읽어야 합니다. 결과 화면 체크박스도 체크해도 글이 그대로입니다. */
-          label="로드맵에 담기"
-        />
-      </div>
-
-      {/* `group/steps` 로 이름을 붙입니다. 이름 없이 `group` 만 쓰면
-          `group-open:` 이 `:where(.group):is([open]) *` 로 풀려 **조상 중
-          아무 열린 group 이나** 잡습니다 — 묶음이 펼쳐져 있으면 접혀 있는
-          이 줄의 화살표까지 같이 돌아갔습니다. */}
-      <details className="group/steps border-t border-line pt-3">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-caption text-ink-muted transition-colors hover:text-ink">
-          해볼 것
-          <span className="font-mono text-meta tabular-nums">
-            {item.steps.length}
-          </span>
-          가지
-          {blogCount > 0 && (
-            <>
-              <span aria-hidden="true">·</span>
-              이 회사 블로그 글
-              <span className="font-mono text-meta tabular-nums">
-                {blogCount}
-              </span>
-              편
-            </>
-          )}
-          <ChevronDownIcon
-            size={13}
-            className="transition-transform group-open/steps:rotate-180"
-          />
-        </summary>
-        {/* 펼쳐도 줄마다 체크박스를 깔지 않습니다 — 담기는 제안 단위입니다. */}
-        <ul className="mt-2.5 flex flex-col gap-1.5">
-          {item.steps.map((step) => (
-            <li
-              key={step}
-              className="text-body-sm break-keep text-ink-soft before:mr-2 before:text-ink-muted before:content-['·']"
-            >
-              {step}
-            </li>
-          ))}
-        </ul>
-        {links.length > 0 && (
-          <ul className="mt-3 flex flex-col gap-1.5 border-t border-line pt-2.5">
-            {links.map((e) => (
-              <li key={e.id}>
-                <a
-                  href={e.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-caption"
-                >
-                  {e.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </details>
-    </article>
-  );
-}
+/** 카드 하나와 그 카드를 어느 묶음에, 어떤 경험 줄로 놓을지. */
+type Row = Item & ReturnType<typeof mePlacement>;
 
 /* ── 화면 ────────────────────────────────────────────────────────────── */
 
@@ -441,6 +253,7 @@ export function MyStages({
   const items: Item[] = [
     ...analysis.suggestions.new.map((s) => ({
       id: s.id,
+      domainId: s.domainId,
       title: s.title,
       steps: s.steps,
       evidenceIds: s.evidenceIds,
@@ -448,6 +261,7 @@ export function MyStages({
     })),
     ...analysis.suggestions.deepen.map((s) => ({
       id: s.id,
+      domainId: s.domainId,
       title: s.to,
       from: s.from,
       steps: s.steps,
@@ -492,8 +306,8 @@ export function MyStages({
 
   /* 묶음과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
      개수로 나누므로, 묶음 설명과 카드 줄이 같은 수를 말합니다. */
-  const placed = items.map((item) => ({
-    item,
+  const placed: Row[] = items.map((item) => ({
+    ...item,
     ...mePlacement(item.itemIds, input, candidateItemIds),
   }));
   const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
@@ -510,42 +324,83 @@ export function MyStages({
      아니지만, 생겼을 때 섞이지는 않게 합니다.
 
      나머지는 원래 순서를 지킵니다 — 같은 수만큼 모자란 것끼리 다시 줄 세울
-     기준이 없습니다. */
-  const rank = (row: (typeof placed)[number]) =>
+     기준이 없습니다.
+
+     접을 때도 이 순서를 지킵니다. 원본 결과 화면처럼 4장만 펼치는데, 4장은
+     영역을 번갈아 고르므로(`FoldedGrid`) 그대로 두면 바로 시작할 수 있는
+     카드가 같은 영역이라는 이유로 접힐 수 있습니다. 그래서 위 묶음은 바로
+     시작할 수 있는 카드를, 아래 묶음은 이름 붙은 카드를 먼저 고르게
+     넘깁니다(`first`). */
+  const rank = (row: Row) =>
     isReady(row) ? 0 : row.bucket === "unnamed" ? 2 : 1;
-  const grouped: Record<MeGroup, typeof placed> = { near: [], wide: [] };
+  const grouped: Record<MeGroup, Row[]> = { near: [], wide: [] };
   for (const row of placed) grouped[groupOf(row.bucket)].push(row);
   for (const group of GROUP_ORDER) {
     grouped[group].sort((a, b) => rank(a) - rank(b));
   }
+  const firstOf: Record<MeGroup, ReadonlySet<string>> = {
+    near: new Set(grouped.near.filter(isReady).map((row) => row.id)),
+    wide: new Set(
+      grouped.wide
+        .filter((row) => row.bucket !== "unnamed")
+        .map((row) => row.id),
+    ),
+  };
 
-  const renderRows = (list: typeof placed) =>
-    list.map((row) => {
-      const { item, gainedIds } = row;
-      const links = item.evidenceIds
-        .map((id) => evidence[id])
-        .filter((e): e is Evidence => !!e);
-      /* 전제를 다 갖춘 카드는 얻을 것이 없으니 **가진 것**을 적고, 나머지는
-         모자란 전제를 **얻을 것**으로 적습니다. 묶음이 아니라 카드마다
-         정합니다 — 이제 한 묶음 안에 둘이 섞여 있습니다. */
-      const ready = isReady(row);
-      return (
-        <SuggestionRow
-          key={item.id}
-          item={item}
-          links={links}
-          picked={picks.has(item.id)}
-          onToggle={() => picks.toggle(item.id)}
-          ready={ready}
-          continuingExperience={
-            ready ? item.itemIds.map((id) => label(id)).join(" · ") : undefined
-          }
-          gainedExperience={
-            ready ? undefined : gainedLabel(gainedIds) || undefined
-          }
-        />
-      );
-    });
+  /* 원본 결과 화면과 같은 카드에, 머리만 이 화면의 말을 더합니다.
+
+     전제를 다 갖춘 카드는 제목 **위**에 `지금 바로 시작할 수 있어요` 를
+     답니다. 이 줄만 지금 할지 말지를 정하는 값이라 제목과 함께 눈에 들어와야
+     합니다. 업그레이드 카드에서는 `#` 출발점 줄보다도 위입니다 — 출발점과
+     제목은 "주석 → 아래 줄" 로 붙어 읽혀야 해서 그 사이에 끼우지 않습니다.
+
+     제목 **아래**에는 경험 줄을 답니다. 전제를 다 갖춘 카드는 얻을 것이
+     없으니 **가진 것**을 적고, 나머지는 모자란 전제를 **얻을 것**으로
+     적습니다. 묶음이 아니라 카드마다 정합니다 — 한 묶음 안에 둘이 섞여
+     있습니다. 글자 크기는 카드 안 다른 보조 글(근거 링크, 접힌 줄)과 같은
+     `text-body-sm` 입니다. */
+  const renderCard = (
+    row: Row,
+    onExpandChange: (expanded: boolean) => void,
+  ) => {
+    const ready = isReady(row);
+    const experience = ready
+      ? `이어지는 내 경험: ${row.itemIds.map(label).join(" · ")}`
+      : `이 프로젝트로 얻을 수 있는 경험: ${gainedLabel(row.gainedIds)}`;
+    const hasExperience = ready
+      ? row.itemIds.length > 0
+      : row.gainedIds.length > 0;
+    return (
+      <ProjectCard
+        steps={row.steps}
+        evidenceIds={row.evidenceIds}
+        evidence={evidence}
+        picked={picks.has(row.id)}
+        onPick={(next) =>
+          next ? picks.add([row.id]) : picks.remove([row.id])
+        }
+        onExpandChange={onExpandChange}
+      >
+        <div className="flex flex-col gap-2">
+          {ready && (
+            <p className="flex items-center gap-1.5 text-body-sm text-accent">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
+              />
+              {READY_NOTE}
+            </p>
+          )}
+          <CardHead from={row.from} title={row.title} />
+          {hasExperience && (
+            <p className="text-body-sm break-keep text-ink-soft">
+              {experience}
+            </p>
+          )}
+        </div>
+      </ProjectCard>
+    );
+  };
 
   const answer = (id: string, value: FollowUpAnswer) => {
     if (!followUp) return;
@@ -583,23 +438,41 @@ export function MyStages({
         </p>
       )}
 
-      {/* 비었을 때 큰 박스를 세우지 않습니다. 머리말 한 줄만 남기고 아래 묶음이
-          화면을 이끌게 둡니다. */}
-      {GROUP_ORDER.map((group) => (
-        <section key={group} className="flex flex-col gap-3.5">
-          <SectionHead
-            group={group}
-            count={grouped[group].length}
-            noun="프로젝트"
-            unit="개"
-          />
-          {grouped[group].length > 0 && (
-            <div className="flex flex-col gap-3">
-              {renderRows(grouped[group])}
-            </div>
-          )}
-        </section>
-      ))}
+      {/* 원본 결과 화면의 두 무리 창과 같은 자리 · 같은 모양입니다. 설명
+          자리에는 프로젝트 수를 둡니다 — 두 묶음 모두 프로젝트를 세므로
+          무엇을 센 수인지 붙입니다(#221). 묶음이 비면 수 없이 `아직 없어요`
+          한 줄만 남깁니다 — 제목이 이미 없다고 말하는데 `프로젝트 0개`까지
+          두면 같은 말이 두 번입니다. 세는 이름은 고딕, 수는 고정폭입니다. */}
+      {GROUP_ORDER.map((group) => {
+        const rows = grouped[group];
+        return (
+          <SuggestionWindow
+            key={group}
+            command={GROUP_COMMAND[group]}
+            title={
+              rows.length > 0 ? GROUP_NOTE[group] : GROUP_NOTE_EMPTY[group]
+            }
+            caption={
+              rows.length > 0 ? (
+                <>
+                  프로젝트{" "}
+                  <span className="font-mono tabular-nums">{rows.length}</span>
+                  개
+                </>
+              ) : undefined
+            }
+          >
+            {rows.length > 0 && (
+              <FoldedGrid
+                items={rows}
+                isPicked={picks.has}
+                first={firstOf[group]}
+                renderCard={renderCard}
+              />
+            )}
+          </SuggestionWindow>
+        );
+      })}
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
@@ -612,12 +485,12 @@ export function MyStages({
            카드가 뒤)입니다. */
         picked={GROUP_ORDER.flatMap((group) =>
           grouped[group]
-            .filter((row) => picks.has(row.item.id))
+            .filter((row) => picks.has(row.id))
             .map((row) => ({
-              id: row.item.id,
-              title: row.item.title,
-              from: row.item.from,
-              steps: row.item.steps,
+              id: row.id,
+              title: row.title,
+              from: row.from,
+              steps: row.steps,
               group,
               ready: isReady(row) ? READY_NOTE : undefined,
               gained: isReady(row)

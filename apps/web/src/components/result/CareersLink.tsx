@@ -29,9 +29,9 @@ import { ExternalIcon } from "@/components/ui/icons";
  *
  * `globals.css` 의 `a` 규칙(강조색, hover 시 진한 강조색 + 밑줄)을 그대로
  * 받습니다. 이 저장소의 약속이 **옮겨 가는 것(링크·새 탭)만 강조색이고,
- * 제자리에서 켜고 끄는 것은 먹색**이기 때문입니다 — `SuggestionCards.tsx`
- * 와 `MyStages.tsx` 에 같은 말이 적혀 있고, 옆의 근거 링크들도 색 클래스
- * 없이 `text-caption` 만 씁니다. 이 줄은 정말로 옮겨 갑니다.
+ * 제자리에서 켜고 끄는 것은 먹색**이기 때문입니다 — `docs/design-system.md`
+ * 의 "hover 색은 형태가 있느냐로" 에 적혀 있습니다. 이 줄은 정말로 옮겨
+ * 갑니다.
  *
  * 처음에는 `text-ink-soft` 로 조용히 두려 했는데 두 가지가 어긋났습니다.
  * 규칙과 반대인 것이 하나. 그리고 Tailwind v4 는 `utilities` 레이어를

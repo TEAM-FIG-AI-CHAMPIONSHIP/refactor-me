@@ -30,7 +30,8 @@ import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
  * 오른쪽 위라, 머리에 `pr-10` 으로 자리를 비워 둡니다 — 경험 입력의 체크박스
  * 카드와 같은 자리입니다.
  *
- * 담은 것을 어디에 두는지는 부르는 쪽이 정합니다(`onPick`).
+ * 담은 것을 어디에 두는지는 부르는 쪽이 정합니다(`onPick`). 결과 화면은
+ * 메모리의 바구니(`pickCard`)에, `/me` 는 주소(`?picked=`)에 둡니다.
  */
 function CardPick({
   picked,
@@ -246,7 +247,7 @@ function SuggestionCard({
  *
  * 머리(`children`) → 근거 글(늘 보임) → 구현 목표(접힘) 순서입니다. 무리마다
  * 다른 것은 머리뿐입니다 — 새 프로젝트는 제목, 업그레이드는 출발점과 제목
- * (`CardHead`).
+ * (`CardHead`). `/me` 도 이 카드를 쓰고, 머리에 경험 줄을 더합니다.
  */
 export function ProjectCard({
   steps,
@@ -340,7 +341,10 @@ export function FoldedGrid<T extends { id: string; domainId: string }>({
   items: T[];
   /** 담은 카드인지. 담은 카드는 접어도 보입니다. */
   isPicked: (id: string) => boolean;
-  /** 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드 */
+  /**
+   * 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드, `/me` 묶음의 바로 시작할
+   * 수 있는 카드
+   */
   first?: ReadonlySet<string>;
   renderCard: (
     item: T,

@@ -12,6 +12,10 @@ import { TerminalWindow } from "@/components/ui/TerminalWindow";
  * 무리 이름은 창 안의 큰 제목입니다(#297). 카드 제목(`text-h2`)보다 커야
  * 무리가 카드보다 먼저 읽힙니다. 창 몸통은 바탕색이라 흰 카드가 그 위에
  * 뜹니다 — 창도 흰색이면 카드 테두리만 남아 창과 카드가 한 면으로 붙습니다.
+ *
+ * `/me` 의 두 묶음도 같은 창을 씁니다. 그쪽은 묶음 이름 대신 설명 한 줄이
+ * 제목 자리에 오고, 설명 자리에는 프로젝트 수가 옵니다. 묶음이 비면 설명
+ * 자리와 카드 없이 제목만 남습니다(`caption` 생략).
  */
 export function SuggestionWindow({
   command,
@@ -21,8 +25,8 @@ export function SuggestionWindow({
 }: {
   command: string;
   title: string;
-  caption: string;
-  children: ReactNode;
+  caption?: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <TerminalWindow title={command} bodyClassName="bg-paper p-4 sm:p-6">
@@ -30,7 +34,7 @@ export function SuggestionWindow({
       <section className="flex flex-col gap-5 font-sans">
         <div className="flex flex-col gap-1">
           <h2 className="text-h1 font-semibold text-ink">{title}</h2>
-          <p className="text-body text-ink-soft">{caption}</p>
+          {caption && <p className="text-body text-ink-soft">{caption}</p>}
         </div>
         {children}
       </section>
