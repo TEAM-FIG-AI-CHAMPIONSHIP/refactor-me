@@ -9,27 +9,32 @@ import {
 } from "@/lib/roadmap-markdown";
 
 /**
- * 담은 제안을 **내 순서가 담긴 로드맵**으로 내보냅니다.
+ * 담은 제안을 **화면과 같은 순서의 로드맵**으로 내보냅니다.
  *
  * 원본 결과 화면의 내보내기는 담은 순서대로 늘어놓은 평평한 체크리스트입니다.
- * 여기는 같은 제안을 내 경험 기준으로 나눠 두고 있으니 그 구분을 글에 싣습니다
- * — 원본이 만들 수 없는 것이고, 그래서 `/me` 를 한 번 더 들를 이유가 됩니다.
+ * 여기는 화면의 두 묶음과 같은 순서로 나누고, 바로 시작할 수 있는 카드에는
+ * 화면과 같은 말을 붙입니다. 원본이 만들 수 없는 것이고, 그래서 `/me` 를
+ * 한 번 더 들를 이유가 됩니다.
  *
  * 무엇을 위한 글인지 먼저 적습니다. 전에는 원본 화면이 "붙여 넣으면
  * 체크리스트가 됩니다" 를 가장 작은 글씨로 달아 두어서, 복사하고 나서도
  * 그래서 어디에 쓰라는 것인지 보이지 않았습니다.
  */
-export type PickedItem = {
+export type PickedItem<G extends string> = {
   id: string;
   title: string;
   from?: string;
   steps: string[];
-  group: string;
+  group: G;
+  /**
+   * 화면 카드의 `지금 바로 시작할 수 있어요` 와 같은 말. 없는 카드는 뺍니다.
+   */
+  ready?: string;
   /** 이 프로젝트를 하면 얻을 경험. 묶음 제목이 아니라 항목 아래에 적습니다. */
   gained?: string;
 };
 
-export function RoadmapExport({
+export function RoadmapExport<G extends string>({
   heading,
   groupTitles,
   groupOrder,
@@ -38,9 +43,9 @@ export function RoadmapExport({
 }: {
   heading: string;
   /** 화면에 쓰인 묶음 머리말 그대로. 글과 화면의 말이 갈리면 안 됩니다. */
-  groupTitles: Record<string, string>;
-  groupOrder: string[];
-  picked: PickedItem[];
+  groupTitles: Record<G, string>;
+  groupOrder: readonly G[];
+  picked: PickedItem<G>[];
   onClear: () => void;
 }) {
   const [copied, setCopied] = useState(false);
@@ -50,10 +55,11 @@ export function RoadmapExport({
     const items = picked.filter((item) => item.group === group);
     return {
       title: groupTitles[group],
-      items: items.map(({ title, from, steps, gained }) => ({
+      items: items.map(({ title, from, steps, ready, gained }) => ({
         title,
         from,
         steps,
+        ready,
         gained,
       })),
     };

@@ -48,6 +48,30 @@ describe("로드맵 마크다운", () => {
     expect(toRoadmapMarkdown("제목", [])).toBe("## 제목");
   });
 
+  it("바로 시작할 수 있는 카드는 화면과 같은 말을 제목 아래에 둔다", () => {
+    const md = toRoadmapMarkdown("제목", [
+      {
+        title: "지금 경험에서 바로 이어지는 프로젝트예요",
+        items: [
+          {
+            title: "설정 빌더",
+            from: "환경별 설정을 나눠 봤다면",
+            ready: "지금 바로 시작할 수 있어요",
+            steps: ["값을 파일로 뺀다"],
+          },
+        ],
+      },
+    ]);
+    expect(md).toContain(
+      [
+        "#### 설정 빌더",
+        "> 환경별 설정을 나눠 봤다면",
+        "> 지금 바로 시작할 수 있어요",
+        "- [ ] 값을 파일로 뺀다",
+      ].join("\n"),
+    );
+  });
+
   it("얻을 경험은 칸 제목이 아니라 프로젝트 아래에 둔다", () => {
     const md = toRoadmapMarkdown("제목", [
       {

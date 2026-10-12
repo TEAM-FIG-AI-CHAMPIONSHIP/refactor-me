@@ -40,17 +40,15 @@ import { RoadmapExport } from "./RoadmapExport";
  * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
  * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
  *
- * 세 절을 가르는 것은 카드에 적을 수 있는 경험, 곧 이 직무에서 아직 안 해본
- * 것이 몇 개인가입니다(`mePlacement()`).
+ * 가르는 것은 카드에 적을 수 있는 경험, 곧 이 직무에서 아직 안 해본 것이
+ * 몇 개인가입니다(`mePlacement()`). 이름표는 없고 묶음은 둘입니다.
  *
- *   FIT     얻을 경험 0개, 요구를 다 갖춤 → 지금 바로 시작
- *   STEP    얻을 경험 1개               → 다음 목표
- *   FAR     얻을 경험 2개 이상           → 도전해보기
- *   unnamed 아직 못 하는데 적을 이름이 없음 → 도전해보기 맨 아래
+ *   near     얻을 경험 0~1개 → 지금 경험에서 바로 이어지는 프로젝트
+ *   wide     얻을 경험 2개 이상, 이름을 적을 수 없는 카드 → 새 영역
  *
- * `다음 목표`와 `도전해보기`는 프로젝트를 앞에 둡니다. 카드에는 그 프로젝트를
- * 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에 세워 "이걸 배워야
- * 프로젝트를 할 수 있다"고 읽히지 않게 합니다.
+ * 얻을 경험이 0개인 카드만 `지금 바로 시작할 수 있어요` 를 답니다. 카드에는
+ * 그 프로젝트를 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에 세워
+ * "이걸 배워야 프로젝트를 할 수 있다"고 읽히지 않게 합니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
 /**
@@ -84,9 +82,31 @@ type MeGroup = "near" | "wide";
 
 const GROUP_ORDER: MeGroup[] = ["near", "wide"];
 
-/** 모자란 전제 수로 묶음을 정합니다. 0~1 은 `near`, 2 이상은 `wide` 입니다. */
+/**
+ * 묶음은 **카드에 이름을 적을 수 있는 얻을 경험 수**로 정합니다(`mePlacement()`).
+ *
+ *   fit      0 개 — 전제를 다 갖춤   → near
+ *   step     1 개                   → near
+ *   far      2 개 이상               → wide
+ *   unnamed  적을 이름이 없음         → wide, 묶음 맨 뒤
+ *
+ * `unnamed` 는 모자란 전제가 **전부 직무 밖**이거나 요구 경험이 비어 있을
+ * 때입니다. 모자란 개수로만 보면 하나여서 `near` 로 갈 수도 있지만, 그 하나를
+ * 이 직무 화면에서는 이름으로 적을 수 없습니다 — "바로 이어진다" 고 말해 놓고
+ * 무엇이 이어지는지는 못 적습니다. 그래서 `wide` 로 보냅니다.
+ */
 function groupOf(bucket: Stage | "unnamed"): MeGroup {
   return bucket === "fit" || bucket === "step" ? "near" : "wide";
+}
+
+/**
+ * 오늘 바로 시작할 수 있는 카드. 모자란 전제가 하나도 없습니다.
+ *
+ * 정렬 · 카드 그리기 · 내보내기 세 곳이 같은 판정을 씁니다. 기준이 바뀌면
+ * 셋이 같이 바뀌어야 해서 한 곳에 둡니다.
+ */
+function isReady(row: { bucket: Stage | "unnamed" }): boolean {
+  return row.bucket === "fit";
 }
 
 /**
@@ -97,6 +117,9 @@ const GROUP_NOTE: Record<MeGroup, string> = {
   near: "지금 경험에서 바로 이어지는 프로젝트예요",
   wide: "새로운 영역으로 넓히는 프로젝트예요",
 };
+
+/** 전제를 다 갖춘 카드에만. 내보내기 글도 이 문장을 그대로 씁니다. */
+const READY_NOTE = "지금 바로 시작할 수 있어요";
 
 /**
  * 묶음이 비었을 때의 같은 자리.
@@ -131,7 +154,7 @@ function SectionHead({
   group: MeGroup;
   count: number;
   /**
-   * 무엇을 센 수인지. 세 칸 모두 프로젝트 수입니다. 이름 없이 숫자만 놓이면
+   * 무엇을 센 수인지. 두 묶음 모두 프로젝트 수입니다. 이름 없이 숫자만 놓이면
    * 서로 비교되는 것처럼 보입니다. 리뷰에서 실제로 "3개가 뭐지" 가
    * 나왔습니다(#221).
    */
@@ -253,7 +276,7 @@ function SuggestionRow({
               aria-hidden="true"
               className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
             />
-            지금 바로 시작할 수 있어요
+            {READY_NOTE}
           </p>
         )}
         <h3 className="text-h3 font-semibold text-pretty">{item.title}</h3>
@@ -378,11 +401,13 @@ export function MyStages({
   const picks = useRoadmapPicks(dataVersion);
 
   /* ── 후속 질문(#256) ──────────────────────────────────────────────────
-     경험이 모자라 결과가 `far` 로 쏠려 있으면 여기서 묻습니다. 묻는 곳을 이
-     화면 하나로 둔 이유 — 두 흐름(회사 흐름의 경험 입력 뒤, 역매칭의 회사
-     카드 뒤)이 모두 이 화면을 지나고, 답하면 바로 아래 칸이 바뀌는 것이
-     보여서 "왜 묻는지" 를 따로 설명하지 않아도 됩니다. 경험 입력 화면은
-     묻지 않고 그대로 넘어갑니다.
+     바로 시작할 카드가 없고 아래 묶음이 절반 이상이면 여기서 묻습니다.
+     조건은 `follow-up.ts` 가 `fit`·`far` 로 셉니다. 화면은 칸이 아니라 두
+     묶음이라, 전제가 하나였던 카드는 "해 봤어요" 로 같은 위 묶음 안에서
+     `지금 바로 시작할 수 있어요` 만 붙습니다. 전제가 둘 이상이던 카드는
+     하나가 줄면 아래 묶음에서 위로 올라옵니다. 묻는 곳을 이 화면 하나로 둔
+     이유는 두 흐름(회사 흐름의 경험 입력 뒤, 역매칭의 회사 카드 뒤)이 모두
+     여기를 지나기 때문입니다. 경험 입력 화면은 묻지 않고 그대로 넘어갑니다.
 
      질문은 경험을 처음 읽었을 때 한 번만 정합니다. 답할 때마다 다시 고르면
      보고 있던 질문이 바뀝니다. 이 탭에서 이미 보여 줬으면 묻지 않습니다
@@ -473,29 +498,37 @@ export function MyStages({
   }));
   const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
 
-  /* 묶음 안에서 **전제를 다 갖춘 것이 먼저**입니다. 오늘 시작할 수 있는 카드가
-     묶음 머리말 바로 아래에 옵니다. 나머지는 원래 순서를 지킵니다 — 같은 수만큼
-     모자란 것끼리 다시 줄 세울 기준이 없습니다. */
-  const inGroup = (group: MeGroup) =>
-    placed
-      .filter((row) => groupOf(row.bucket) === group)
-      .sort(
-        (a, b) => Number(b.bucket === "fit") - Number(a.bucket === "fit"),
-      );
-  const grouped: Record<MeGroup, typeof placed> = {
-    near: inGroup("near"),
-    wide: inGroup("wide"),
-  };
+  /* 묶음 안의 순서. 두 가지만 봅니다.
+
+     **전제를 다 갖춘 것이 맨 앞**입니다. 오늘 시작할 수 있는 카드가 묶음
+     머리말 바로 아래에 옵니다.
+
+     **이름 없는 것(`unnamed`)이 맨 뒤**입니다. 이 카드들은 적을 이름이 없어
+     `얻을 수 있는 경험` 줄이 비는데, 이름 붙은 카드 사이에 끼면 그 줄만 빠진
+     깨진 카드로 보입니다. 전에 접힌 `<details>` 로 맨 아래 두던 것을 정렬로
+     옮깁니다 — 게시본 624장에 해당하는 제안이 0장이라 접는 장치까지 둘 일은
+     아니지만, 생겼을 때 섞이지는 않게 합니다.
+
+     나머지는 원래 순서를 지킵니다 — 같은 수만큼 모자란 것끼리 다시 줄 세울
+     기준이 없습니다. */
+  const rank = (row: (typeof placed)[number]) =>
+    isReady(row) ? 0 : row.bucket === "unnamed" ? 2 : 1;
+  const grouped: Record<MeGroup, typeof placed> = { near: [], wide: [] };
+  for (const row of placed) grouped[groupOf(row.bucket)].push(row);
+  for (const group of GROUP_ORDER) {
+    grouped[group].sort((a, b) => rank(a) - rank(b));
+  }
 
   const renderRows = (list: typeof placed) =>
-    list.map(({ item, bucket, gainedIds }) => {
+    list.map((row) => {
+      const { item, gainedIds } = row;
       const links = item.evidenceIds
         .map((id) => evidence[id])
         .filter((e): e is Evidence => !!e);
       /* 전제를 다 갖춘 카드는 얻을 것이 없으니 **가진 것**을 적고, 나머지는
          모자란 전제를 **얻을 것**으로 적습니다. 묶음이 아니라 카드마다
          정합니다 — 이제 한 묶음 안에 둘이 섞여 있습니다. */
-      const ready = bucket === "fit";
+      const ready = isReady(row);
       return (
         <SuggestionRow
           key={item.id}
@@ -530,8 +563,9 @@ export function MyStages({
 
   return (
     <div className="flex flex-col gap-11">
-      {/* 칸들보다 위에 둡니다. 답하면 바로 아래 칸이 바뀌는 것이 보여야
-          "답하면 결과에 바로 반영돼요" 가 말이 됩니다. */}
+      {/* 묶음보다 위에 둡니다. 답하면 아래 카드의 표시나 묶음이 바뀌어야
+          "답하면 결과에 바로 반영돼요" 가 말이 됩니다. 전제 하나만 지워지면
+          같은 위 묶음 안에서 문구만 바뀝니다. */}
       {followUp && asking && (
         <FollowUpQuestions
           items={followUp.ids.flatMap((id) => roleItemById.get(id) ?? [])}
@@ -573,20 +607,24 @@ export function MyStages({
            볼 사람이 있어서, 여기만 짧은 이름을 따로 두지 않습니다. */
         groupTitles={GROUP_NOTE}
         groupOrder={GROUP_ORDER}
-        picked={[...picks.picked]
-          .map((id) => placed.find((row) => row.item.id === id))
-          .filter((row): row is (typeof placed)[number] => !!row)
-          .map((row) => ({
-            id: row.item.id,
-            title: row.item.title,
-            from: row.item.from,
-            steps: row.item.steps,
-            group: groupOf(row.bucket),
-            gained:
-              row.bucket === "fit"
+        /* 고른 순서가 아니라 화면 순서입니다. 묶음은 `near` 다음 `wide` 이고,
+           묶음 안은 `grouped` 가 이미 맞춰 둔 순서(바로 시작이 앞, 이름 없는
+           카드가 뒤)입니다. */
+        picked={GROUP_ORDER.flatMap((group) =>
+          grouped[group]
+            .filter((row) => picks.has(row.item.id))
+            .map((row) => ({
+              id: row.item.id,
+              title: row.item.title,
+              from: row.item.from,
+              steps: row.item.steps,
+              group,
+              ready: isReady(row) ? READY_NOTE : undefined,
+              gained: isReady(row)
                 ? undefined
                 : gainedLabel(row.gainedIds) || undefined,
-          }))}
+            })),
+        )}
         onClear={picks.clear}
       />
     </div>
