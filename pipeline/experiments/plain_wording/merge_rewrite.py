@@ -16,6 +16,8 @@
 사용법:
   pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run sample-1
   pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run sample-1 --apply
+  pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run all \\
+      --only toss/frontend kurly/backend -v
 
 ``run_backfill_suggestion_ids.py`` 는 돌리지 않습니다 — `id` 를 바뀐 문구의
 해시로 다시 매겨 담아 둔 항목이 복원되지 않습니다(#252).
@@ -62,10 +64,16 @@ def main() -> None:
     parser.add_argument("--run", required=True)
     parser.add_argument("--apply", action="store_true", help="오류 없는 조합을 게시본에 씁니다")
     parser.add_argument("-v", "--verbose", action="store_true", help="경고를 카드별로 보입니다")
+    parser.add_argument(
+        "--only", nargs="+", metavar="회사/직무", help="이 조합만 봅니다(여럿이 나눠 쓸 때)"
+    )
     args = parser.parse_args()
 
     run_dir = WORK / args.run
     files = sorted(run_dir.glob("*.wording.json"))
+    if args.only:
+        wanted = {combo.replace("/", "__") for combo in args.only}
+        files = [f for f in files if f.name.removesuffix(".wording.json") in wanted]
     if not files:
         raise SystemExit(f"{run_dir.relative_to(ROOT)} 에 *.wording.json 이 없습니다")
 
