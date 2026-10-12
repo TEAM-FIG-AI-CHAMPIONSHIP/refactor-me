@@ -19,8 +19,14 @@ import type { ExperienceInput, ExperienceCatalog } from "@/types/data";
 /** 판단 없이 표시만 하면 되는 부분. 사용자가 고른 것을 그대로 보여줍니다. */
 export type AlreadyDone = {
   label: string;
-  /** 어디서 온 값인지 — 체크 항목인지 저장소인지 */
+  /** 어디서 온 값인지 — 체크 항목이면 그룹 이름, 저장소면 `GitHub 저장소` */
   origin: string;
+  /**
+   * 고른 경험인지, 넣은 저장소인지. 회사를 나누는 데는 경험만 쓰이고
+   * 저장소는 어디서 찾았는지를 되읽어 줄 뿐이라, `내 경험` 이 둘을 따로
+   * 그립니다.
+   */
+  kind: "item" | "repository";
 };
 
 /** 3단계는 `components/ui/StageBadge.tsx` 가 배지로 그립니다. */
@@ -116,12 +122,12 @@ export function describeExperience(
   for (const group of visibleGroups(catalog, role)) {
     for (const item of group.items) {
       if (chosen.has(item.id))
-        out.push({ label: item.label, origin: group.title });
+        out.push({ label: item.label, origin: group.title, kind: "item" });
     }
   }
 
   for (const repo of input.repos ?? []) {
-    out.push({ label: repo, origin: "GitHub 저장소" });
+    out.push({ label: repo, origin: "GitHub 저장소", kind: "repository" });
   }
   return out;
 }

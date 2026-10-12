@@ -85,11 +85,7 @@ export function ReverseResult({
 
   return (
     <div className="flex flex-col gap-11">
-      <ExperienceSummary
-        done={done}
-        editHref={experienceHref}
-        caption="이 경험으로 아래 회사를 나눠요"
-      />
+      <ExperienceSummary done={done} editHref={experienceHref} />
 
       <ReverseStages matches={matches} />
 
