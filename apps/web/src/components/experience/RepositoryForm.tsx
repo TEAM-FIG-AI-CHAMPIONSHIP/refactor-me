@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/state/AnalysisTerminal";
 import { RepoField } from "@/components/ui/RepoField";
 import { ArrowLeftIcon, PlusIcon } from "@/components/ui/icons";
-import { cn } from "@/lib/cn";
 import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
 import type { ExperienceCatalog } from "@/types/data";
 import { saveExperience, useExperience } from "@/lib/experience-store";
@@ -298,6 +297,24 @@ export function RepositoryForm({
           title={`refactor.me — ${role}/repository — bash`}
           bodyClassName="flex flex-col gap-4 p-5 font-sans sm:p-6"
         >
+          {/* 몇 개까지 넣을 수 있는지는 입력을 시작하기 전에 알아야 해서 맨
+              위에 셸 주석으로 둡니다 — 첫 화면 태그라인 · 업그레이드 카드와
+              같은 표현입니다. `#` 만 고정폭이고 한글은 본문 글꼴입니다.
+              전에는 `저장소 추가` 버튼 안에 `2/3` 을 넣었는데 버튼이 무거워
+              보였고, 다 차서 꺼지면 이유가 꺼진 버튼 안 흐린 숫자뿐이었습니다. */}
+          <p className="flex gap-3 text-body-sm text-comment">
+            <span aria-hidden="true" className="shrink-0 font-mono">
+              #
+            </span>
+            <span>
+              공개 저장소는 {MAX_REPOSITORIES}개까지 넣을 수 있어요 ·{" "}
+              <span aria-hidden="true" className="font-mono">
+                {repositories.length}/{MAX_REPOSITORIES}
+              </span>
+              <span className="sr-only">지금 {repositories.length}개</span>
+            </span>
+          </p>
+
           <div className="flex flex-col gap-3">
             {repositories.map((repository, index) => {
               const trimmed = repository.trim();
@@ -358,27 +375,15 @@ export function RepositoryForm({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
-            {/* 다 차도 버튼을 숨기지 않고 끕니다. 숨기면 몇 개까지 되는지,
-                왜 더 못 넣는지 알 길이 없습니다. */}
+            {/* 다 차도 버튼을 숨기지 않고 끕니다. 숨기면 더 넣을 수 없다는 것을
+                알 길이 없습니다. 몇 개까지인지는 맨 위 주석 줄이 말합니다. */}
             <Button
               variant="secondary"
               onClick={() => setDraft([...repositories, ""])}
               disabled={repositories.length >= MAX_REPOSITORIES}
-              aria-label={`저장소 추가 (${MAX_REPOSITORIES}개까지, 지금 ${repositories.length}개)`}
             >
               <PlusIcon size={14} strokeWidth={1.7} />
               저장소 추가
-              {/* 글자 대비 4.5:1 을 맞추려 `ink-soft` 입니다(#309 리뷰). 꺼졌을
-                  때는 색을 따로 주지 않고 버튼의 꺼진 색을 따릅니다 — 숫자만
-                  진하면 꺼진 버튼에서 숫자가 라벨보다 도드라집니다. */}
-              <span
-                className={cn(
-                  "font-mono text-caption",
-                  repositories.length < MAX_REPOSITORIES && "text-ink-soft",
-                )}
-              >
-                {repositories.length}/{MAX_REPOSITORIES}
-              </span>
             </Button>
             <Button
               variant="secondary"
