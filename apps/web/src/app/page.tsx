@@ -44,7 +44,7 @@ export default function Home() {
                 <p>
                   # find your next project in the problems companies work on
                 </p>
-                <p># 회사가 다루는 문제에서 내 다음 프로젝트를 찾습니다.</p>
+                <p># 회사가 다루는 문제에서 내 다음 프로젝트를 찾습니다</p>
               </div>
             </div>
 
