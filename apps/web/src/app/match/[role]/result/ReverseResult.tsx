@@ -4,7 +4,6 @@ import type { ExperienceCatalog } from "@/types/data";
 import {
   describeExperience,
   reverseMatch,
-  roleItemIds,
   type ReverseCandidate,
 } from "@/lib/personalize";
 import { useExperience } from "@/lib/experience-store";
@@ -22,7 +21,6 @@ export function ReverseResult({
   roleName,
   companyCount,
   candidates,
-  itemLabels,
 }: {
   catalog: ExperienceCatalog;
   role: string;
@@ -33,8 +31,6 @@ export function ReverseResult({
    * 분석을 통째로 받으면 이 화면이 읽지 않는 부분까지 번들에 실립니다.
    */
   candidates: ReverseCandidate[];
-  /** 경험 항목 id → 사람이 읽는 이름. 화면에 id 를 내보이지 않기 위해 받습니다. */
-  itemLabels: Record<string, string>;
 }) {
   const input = useExperience(catalog.version);
   const experienceHref = routes.matchRepository(role);
@@ -76,12 +72,7 @@ export function ReverseResult({
   }
 
   const done = describeExperience(input, catalog, role);
-  const matches = reverseMatch(
-    candidates,
-    input,
-    itemLabels,
-    roleItemIds(catalog, role),
-  );
+  const matches = reverseMatch(candidates, input);
 
   return (
     <div className="flex flex-col gap-11">

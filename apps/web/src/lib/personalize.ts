@@ -67,21 +67,14 @@ export type ReverseMatch = {
   jobSlug: string;
   stage: Stage;
   /**
-   * 왜 이 칸인지 한 줄.
+   * 이 회사가 무엇을 하는 곳인지 한 줄 — 기술 블로그 글이 가장 많이 모인
+   * 영역 이름입니다. 칸과 상관없이 같은 종류의 말입니다. 영역이 없으면 빈
+   * 문자열이고, 화면은 그 줄을 그리지 않습니다.
    *
-   * **문장이 아니라 요약입니다** — `지금 만들 프로젝트 2개`, `부하 테스트를 새로
-   * 다뤄 볼 프로젝트 1개`. 회사 선택 화면의 목록 카드가 같은 자리에 `3개 직무` 를
-   * 적는 것과 같은 형식입니다.
-   *
-   * 처음에는 문장이었습니다("LLM 서비스 통합 하나만 배우면 과제 1개를 시작할
-   * 수 있어요"). 그런데 칸 하나에 카드가 스물셋까지 깔리고, 그 문장의 뼈대는
-   * 칸 머리의 설명("하나만 배우면 시작할 수 있는 과제가 있어요")과 **같은
-   * 말**이라 카드마다 같은 문장이 되풀이됐습니다. 카드마다 다른 것은 경험
-   * 이름과 수 둘뿐이라 그 둘만 남깁니다.
-   *
-   * `far` 만 문장을 지킵니다 — 세는 것이 아니라 이 회사가 무엇을 하는
-   * 곳인지를 말하는 자리라 뼈대를 걷어내면 라벨만 남아 무슨 말인지 없어집니다
-   * (#221).
+   * 전에는 칸마다 "왜 이 칸인지" 를 요약했습니다(`지금 만들 프로젝트 2개`,
+   * `부하 테스트를 새로 다뤄 볼 프로젝트 1개`, `… 쪽을 자주 다뤄요`, #221).
+   * 칸 배지와 같은 말을 되풀이했고 세 칸의 문장 결이 달라, 모든 카드를
+   * 회사 소개 한 줄로 맞췄습니다.
    */
   body: string;
 };
@@ -404,77 +397,7 @@ export type ReverseCandidate = {
 };
 
 /**
- * `step` 칸 문장에 쓸 "배울 경험 하나" 와, **그 하나에 걸린 과제 수**.
- *
- * 모자란 것을 전부 늘어놓지 않습니다. `step` 인 제안은 저마다 하나씩
- * 모자란데, 그걸 다 적으면 할 일 목록이 되어 "하나만 배우면" 이라는 말과
- * 어긋납니다. 걸린 제안이 가장 많은 항목 하나만 고릅니다. 동점이면 카탈로그
- * 순서에서 앞선 것을 씁니다. 순서를 받았으면 그 목록에 없는 id 는
- * 세지 않습니다. `/me` 의 `groupByMissing()` 이 직무 밖 항목으로
- * 묶음을 만들지 않으므로, 카드가 그 묶음에 없는 이름을 적지 않습니다.
- * 순서를 안 주면 먼저 센 쪽을 쓰고, 직무 밖도 셉니다.
- *
- * ── 이름과 개수가 **같은 항목에서** 나와야 합니다 ─────────────────────
- *
- * 전에는 이 함수가 이름만 돌려주고, 카드 문장의 개수는 `step` 제안 **전체
- * 수**를 썼습니다. 둘을 한 문장으로 합치면("부하 테스트 하나만 배우면 과제
- * 3개") 거짓이 됩니다 — 그 3개 중 일부는 다른 경험이 모자란 것이라
- * 부하 테스트를 배워도 열리지 않습니다. 그래서 이름과 함께 **그 이름에 걸린
- * 수만** 돌려줍니다(#221).
- * ──────────────────────────────────────────────────────────────────────
- */
-function topMissing(
-  steps: { missing: string[] }[],
-  itemLabels: Record<string, string>,
-  catalogOrder: string[] = [],
-): { label: string; count: number } | undefined {
-  const allowed =
-    catalogOrder.length > 0 ? new Set(catalogOrder) : undefined;
-  const counts = new Map<string, number>();
-  for (const { missing } of steps) {
-    const id = missing[0];
-    if (!id || (allowed && !allowed.has(id))) continue;
-    counts.set(id, (counts.get(id) ?? 0) + 1);
-  }
-
-  const order = new Map(catalogOrder.map((id, index) => [id, index]));
-  let bestId: string | undefined;
-  let best = 0;
-  let bestOrder = Number.POSITIVE_INFINITY;
-  for (const [id, n] of counts) {
-    const position = order.get(id);
-    const rank = position ?? Number.POSITIVE_INFINITY;
-    const earlier =
-      n === best && position !== undefined && rank < bestOrder;
-    if (n > best || earlier) {
-      best = n;
-      bestId = id;
-      bestOrder = rank;
-    }
-  }
-  if (bestId === undefined) return undefined;
-  /* 이름을 못 찾으면 id 를 그대로 둡니다. 화면이 비는 것보다는 낫고,
-     비어 있으면 카탈로그가 어긋났다는 것을 우리가 바로 알아챕니다. */
-  return { label: itemLabels[bestId] ?? bestId, count: best };
-}
-
-/**
- * 목적격 조사. 괄호 안을 뺀 뒤 마지막 한글을 봅니다.
- * `부하 테스트(k6)` 는 `를`, 한글로 끝나지 않으면 `을(를)`.
- */
-function objectParticle(word: string): "을" | "를" | "을(를)" {
-  const bare = word.replace(/\([^)]*\)/g, "");
-  let last: number | undefined;
-  for (const char of bare) {
-    const code = char.charCodeAt(0);
-    if (code >= 0xac00 && code <= 0xd7a3) last = code;
-  }
-  if (last === undefined) return "을(를)";
-  return (last - 0xac00) % 28 === 0 ? "를" : "을";
-}
-
-/**
- * 회사 하나를 어느 칸에 넣을지 정하고, 왜 거기인지를 한 줄로 적습니다.
+ * 회사 하나를 어느 칸에 넣을지 정하고, 그 회사가 무엇을 하는지 한 줄을 붙입니다.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * 접는 규칙 — "가장 가까운 제안 하나" (#165 결정 1 의 A안)
@@ -497,55 +420,29 @@ function objectParticle(word: string): "을" | "를" | "을(를)" {
 function foldCompany(
   candidate: ReverseCandidate,
   input: ExperienceInput,
-  itemLabels: Record<string, string>,
-  catalogOrder: string[],
 ): ReverseMatch {
   const { company, jobSlug, domains, suggestionItemIds } = candidate;
-  const stages = suggestionItemIds.map((itemIds) =>
-    stageForSuggestion(itemIds, input),
+  const stages = suggestionItemIds.map(
+    (itemIds) => stageForSuggestion(itemIds, input).stage,
   );
+  const stage: Stage = stages.includes("fit")
+    ? "fit"
+    : stages.includes("step")
+      ? "step"
+      : "far";
 
-  const fitCount = stages.filter(({ stage }) => stage === "fit").length;
-  if (fitCount > 0) {
-    return {
-      company,
-      jobSlug,
-      stage: "fit",
-      body: `지금 만들 프로젝트 ${fitCount}개`,
-    };
-  }
+  /* 카드 한 줄은 칸과 상관없이 **이 회사가 무엇을 하는 곳인지** 입니다 —
+     기술 블로그 글이 가장 많이 모인 영역 이름(서버가 근거 글 수로 정렬해
+     보냅니다). 전에는 칸마다 다른 문장("지금 만들 프로젝트 2개", "부하
+     테스트를 새로 다뤄 볼 프로젝트 1개", "… 쪽을 자주 다뤄요")이었는데,
+     칸 배지가 이미 얼마나 맞는지를 말해 같은 말을 되풀이했고 세 칸의
+     문장 결이 달라 견주기 어려웠습니다. 회사별 자세한 이유는 카드를 누른
+     회사 화면이 프로젝트마다 보여 줍니다.
 
-  const stepStages = stages.filter(({ stage }) => stage === "step");
-  if (stepStages.length > 0) {
-    const top = topMissing(stepStages, itemLabels, catalogOrder);
-    return {
-      company,
-      jobSlug,
-      stage: "step",
-      /* 이름과 개수가 같은 항목에서 나옵니다(`topMissing`). `step` 인 제안은
-         모자란 것이 반드시 하나라 `top` 은 늘 있지만, 카탈로그가 어긋나
-         비는 경우를 위해 이름 없는 형태를 남겨 둡니다. */
-      body: top
-        ? `${top.label}${objectParticle(top.label)} 새로 다뤄 볼 프로젝트 ${top.count}개`
-        : `새로 다뤄 볼 프로젝트 ${stepStages.length}개`,
-    };
-  }
-
-  /* far 에는 "무엇이 모자란지" 를 적지 않습니다. 모자란 것이 여럿이라
-     늘어놓으면 할 일 목록이 되고, 이 칸의 뜻은 "못 간다" 가 아니라 "지금은
-     순서가 아니다" 입니다. 대신 이 조직이 무엇을 하는 곳인지를 적습니다.
-
-     "쪽을" 로 받는 것은 조사 때문입니다. 영역 라벨은 받침이 있을 수도 없을
-     수도 있어서 "…이에요/예요" 를 쓰면 둘 중 하나가 틀립니다. */
-  const topDomain = domains[0]?.label;
-  return {
-    company,
-    jobSlug,
-    stage: "far",
-    body: topDomain
-      ? `${topDomain} 쪽을 자주 다뤄요`
-      : "처음 다뤄 볼 경험이 여럿인 프로젝트예요",
-  };
+     "자주 다뤄요" 는 붙이지 않습니다. 영역 하나당 근거 글이 1~2편인 회사가
+     많아서(게시본 28% 가 1편) 사실이 아니게 됩니다. 영역이 없으면 지어내지
+     않고 비워 둡니다. */
+  return { company, jobSlug, stage, body: domains[0]?.label ?? "" };
 }
 
 /**
@@ -582,15 +479,7 @@ function foldCompany(
 export function reverseMatch(
   candidates: ReverseCandidate[],
   input: ExperienceInput | null,
-  itemLabels: Record<string, string> = {},
-  /**
-   * 경험 목록 순서. 다음 목표에서 걸린 수가 같으면 이 순서에서 앞선
-   * 경험을 고릅니다. `/me` 묶음(`groupByMissing`)과 같게 맞추기 위함입니다.
-   */
-  catalogOrder: string[] = [],
 ): ReverseMatch[] | null {
   if (!input || input.itemIds.length === 0) return null;
-  return candidates.map((candidate) =>
-    foldCompany(candidate, input, itemLabels, catalogOrder),
-  );
+  return candidates.map((candidate) => foldCompany(candidate, input));
 }
