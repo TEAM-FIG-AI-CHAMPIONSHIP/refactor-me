@@ -28,33 +28,24 @@ FROZEN_FIELDS = (
     "juniorDemand",
 )
 
-# 그대로 써도 되는 약어 — 새로 생겨도 오류가 아니고, `title` · `to` 영문 수에서 뺍니다.
+# 흔한 약어 — 원문에 없었어도 새로 쓰면 오류가 아니라 경고입니다(`userId` → `사용자 ID`).
 ALLOWED_ABBREVIATIONS = {
     "API", "DB", "SQL", "AI", "LLM", "JSON", "CSV", "PDF", "HTML", "CSS", "URL",
     "HTTP", "HTTPS", "UI", "CPU", "GPU", "ID", "CI", "PR", "SDK", "CLI", "README",
     "E2E", "REST", "SELECT", "INSERT", "UPDATE", "DELETE",
 }
 
-# 소문자로 시작하지만 제품 이름인 것 — 식별자 검사에서 뺍니다.
-LOWER_CAMEL_PRODUCTS = {
-    "iOS", "iPadOS", "macOS", "watchOS", "tvOS", "visionOS", "iPhone", "iPad",
-    "gRPC", "eBPF", "jQuery", "pnpm", "npm", "k6", "k8s", "vLLM", "dbt",
-}
-
-# 풀어 쓰는 말 — 남아 있으면 경고.
+# 낯선 말(문서의 "낯선 말") — 남아 있으면 경고. 목록에 없는 말은 원칙 1로 판단합니다.
 PLAIN_REPLACEMENTS = (
-    "적재", "이관", "인입", "멱등", "경합", "워크로드", "스루풋", "레이턴시",
-    "폴백", "백오프", "스로틀링", "하네스", "오버레이", "어노테이션", "프로비저닝",
-    "체감",
+    "멱등", "하네스", "워크로드", "레이턴시", "스루풋", "적재", "이관", "인입", "체감",
 )
 
 NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9.+#/_-]*[A-Za-z0-9+#]|[A-Za-z]")
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
-IDENTIFIER_RE = re.compile(
-    r"\b(?:[a-z][a-z0-9]*_[a-z0-9_]+"  # snake_case
-    r"|[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*"  # lowerCamelCase
-    r"|[A-Z]{2,}(?:[·/][A-Z]{2,}){2,})\b"  # AU·NU·PU 같은 대문자 열거
-)
+# 화면 칸에서 경고하는 식별자는 snake_case 뿐입니다. `useEffect` 처럼 그 직무
+# 개발자가 아는 이름은 그대로 두는 것이 원칙이라(문서 원칙 1), 모양만 보고 가를
+# 수 있는 것은 설정 키 · 컬럼 이름 같은 snake_case 입니다.
+IDENTIFIER_RE = re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -69,7 +60,14 @@ def tokens(text: str) -> set[str]:
 
 
 def _identifiers(text: str) -> list[str]:
-    return [m for m in IDENTIFIER_RE.findall(text) if m not in LOWER_CAMEL_PRODUCTS]
+    return IDENTIFIER_RE.findall(text)
+
+
+def _plain_replacements(text: str) -> list[str]:
+    # `파이프라인입니다` 의 `인입` 처럼 낱말 가운데 걸린 것은 세지 않습니다.
+    return [
+        w for w in PLAIN_REPLACEMENTS if re.search(rf"(?<![가-힣]){w}", text)
+    ]
 
 
 def display_text(card: dict[str, Any]) -> str:
@@ -148,14 +146,9 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
     shown = display_text(after)
     if ids := _identifiers(shown):
         warnings.append(f"화면 칸의 코드 식별자: {sorted(set(ids))}")
-    for field in ("title", "to"):
-        value = after.get(field) or ""
-        english = [t for t in NAME_RE.findall(value) if t.upper() not in ALLOWED_ABBREVIATIONS]
-        if len(english) > 2:
-            warnings.append(f"{field} 영문 낱말 {len(english)}개: {english}")
     full = card_text(after)
-    if found := [w for w in PLAIN_REPLACEMENTS if w in full]:
-        warnings.append(f"풀어 쓰는 말: {found}")
+    if found := _plain_replacements(full):
+        warnings.append(f"낯선 말: {found}")
 
     return {"errors": errors, "warnings": warnings, "moved": moved}
 
