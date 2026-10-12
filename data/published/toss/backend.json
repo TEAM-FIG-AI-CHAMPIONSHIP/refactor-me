@@ -256,7 +256,7 @@
         "id": "sg-5a2a395f90a6f368",
         "from": "Docker로 데이터베이스를 띄워 쿼리 실행 계획과 응답 시간을 비교해 봤다면",
         "to": "StarRocks에 배치·대시보드·서비스 쿼리를 함께 태우고, user·db 기반 Resource Group 격리를 각각 적용해 간섭 정도를 측정하기",
-        "body": "운영에서는 쿼리 한 건의 속도보다, 여러 종류 쿼리가 섞여 서로 느려지는 게 더 문제입니다. StarRocks에 대량 집계와 대시보드 조회를 함께 돌려, 서로 느려지는 구간을 먼저 기록해 보세요. 그다음 user 조건과 db 조건으로 나누는 분류 규칙(classifier)을 각각 걸어 Resource Group 격리 결과를 비교합니다. cpu_weight와 exclusive_cpu_cores를 바꿔 가며 우선순위가 응답 시간에 반영되는 지점을 찾고 big query 제한 값도 조정해 보면, 그룹을 어떤 기준으로 나눌지 판단할 근거가 생깁니다.",
+        "body": "운영에서는 쿼리 한 건의 속도보다, 여러 종류 쿼리가 섞여 서로 느려지는 게 더 문제입니다. StarRocks에 대량 집계와 대시보드 조회를 함께 돌려, 서로 느려지는 구간을 먼저 기록해 보세요. 그다음 user 조건과 db 조건으로 나누는 분류 규칙(classifier)으로 Resource Group 격리를 각각 걸어 결과를 비교합니다. cpu_weight와 exclusive_cpu_cores를 바꿔 가며 우선순위가 응답 시간에 반영되는 지점을 찾고 big query 제한 값도 조정해 보면, 그룹을 어떤 기준으로 나눌지 판단할 근거가 생깁니다.",
         "steps": [
           "StarRocks 클러스터를 띄우고 배치성 대량 집계와 대시보드 조회를 동시에 실행해 서로 느려지는 구간을 기록한다",
           "user 조건으로 매칭하는 classifier와 db 조건으로 매칭하는 classifier를 각각 구성해 결과를 비교한다",
