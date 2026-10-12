@@ -493,7 +493,14 @@ export function finishMatchFlow(role: string): {
  * ──────────────────────────────────────────────────────────────────────
  */
 export function useMatchExit(role: string): { href: string; label: string } {
-  const flow = useMatchFlow(role);
+  return matchExit(useMatchFlow(role));
+}
+
+/** `useMatchExit` 의 판단만. 훅 없이 시험할 수 있게 떼어 둡니다. */
+export function matchExit(flow: MatchFlow | null): {
+  href: string;
+  label: string;
+} {
   if (flow?.returnTo.startsWith("/companies/")) {
     return { href: flow.returnTo, label: "회사 화면" };
   }

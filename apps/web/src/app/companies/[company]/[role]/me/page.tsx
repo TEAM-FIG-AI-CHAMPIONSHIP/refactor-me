@@ -135,6 +135,7 @@ export default async function CompanyResultForMePage({ params }: Props) {
           <Suspense fallback={<div className="min-h-64" />}>
             <MyStages
               analysis={analysis}
+              role={role}
               catalogVersion={catalog.version}
               /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 재생성 뒤에
                  옛 주소를 열면 담아 둔 것이 왜 비는지 화면이 말해 줍니다 —

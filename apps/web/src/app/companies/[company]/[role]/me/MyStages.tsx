@@ -322,6 +322,7 @@ function SuggestionRow({
 
 export function MyStages({
   analysis,
+  role,
   catalogVersion,
   dataVersion,
   itemLabels,
@@ -331,6 +332,13 @@ export function MyStages({
   selfHref,
 }: {
   analysis: Analysis;
+  /**
+   * 화면 주소의 직무. `experienceHref` 를 만든 값과 같아야 합니다 — 돌아갈
+   * 곳을 적는 흐름(`beginMatchFlow`)의 직무가 거기서 읽는 직무(`useMatchFlow`)와
+   * 다르면, 검사에서 걸러져 아무 말 없이 역매칭 결과로 돌아갑니다(#312 리뷰).
+   * 분석 파일의 `job.slug` 대신 이 값을 씁니다.
+   */
+  role: string;
   catalogVersion: number;
   /** 데이터 판. 주소에 담긴 선택이 이 판에서 나온 것일 때만 읽습니다. */
   dataVersion: string;
@@ -418,7 +426,7 @@ export function MyStages({
              회사를 다시 찾아야 했습니다(#312 리뷰). */
           onClick={() =>
             beginMatchFlow(
-              analysis.job.slug,
+              role,
               window.location.pathname + window.location.search,
             )
           }
