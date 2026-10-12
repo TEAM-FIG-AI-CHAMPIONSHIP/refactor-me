@@ -21,9 +21,9 @@ const SPINNER_FRAMES = ["-", "\\", "|", "/"];
 const SPIN_MS = 120;
 
 const DEFAULT_LABEL: Record<Status, string> = {
-  running: "분석하는 중이에요.",
-  done: "분석이 끝났어요.",
-  failed: "분석에 실패했어요.",
+  running: "분석하는 중이에요",
+  done: "분석이 끝났어요",
+  failed: "분석에 실패했어요",
 };
 
 /** 깜빡이는 블록 커서. 동작 줄이기 설정에서는 켜진 채로 멈춥니다. */
@@ -58,6 +58,30 @@ function formatElapsed(seconds: number) {
   return `${minutes}m ${rest}s`;
 }
 
+/**
+ * 지난 시간. `since` 부터 1초마다 다시 셉니다.
+ *
+ * 따로 떼어 두는 것은 1초마다 이 칸만 다시 그리게 하려는 것입니다. 터미널이
+ * 시간을 들고 있으면 매초 터미널 전체가 다시 그려집니다(`Spinner` 와 같은
+ * 이유).
+ */
+function Elapsed({ since }: { since: number }) {
+  const [seconds, setSeconds] = useState(() =>
+    Math.floor((Date.now() - since) / 1000),
+  );
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setSeconds(Math.floor((Date.now() - since) / 1000)),
+      1000,
+    );
+    return () => clearInterval(timer);
+  }, [since]);
+
+  /* 부모가 `failed` 로 경고색이 되어도 시간은 회색으로 둡니다. */
+  return <span className="text-ink-soft"> {formatElapsed(seconds)}</span>;
+}
+
 function Command({ text, caret }: { text: string; caret?: boolean }) {
   return (
     <div className="flex items-start gap-2">
@@ -72,13 +96,14 @@ function Output({
   text,
   failed,
   spinning,
-  elapsed,
+  since,
 }: {
   text: string;
   failed?: boolean;
   /** 이 줄의 일이 아직 끝나지 않았다는 표시. `>` 자리에서 돕니다. */
   spinning?: boolean;
-  elapsed?: number;
+  /** 주면 줄 끝에 이때부터 지난 시간을 붙입니다. */
+  since?: number;
 }) {
   return (
     <div className="flex items-start gap-2 pl-4">
@@ -89,9 +114,7 @@ function Output({
           오른쪽 끝으로 밀려 문장과 떨어집니다. */}
       <span className={failed ? "text-warn" : "text-ink-soft"}>
         {text}
-        {elapsed != null && (
-          <span className="text-ink-soft"> {formatElapsed(elapsed)}</span>
-        )}
+        {since != null && <Elapsed since={since} />}
       </span>
     </div>
   );
@@ -136,9 +159,10 @@ export function AnalysisTerminal({
      명령이 한 번 더 비칩니다. */
   const [typed, setTyped] = useState({ step: 0, text: "" });
   const [reduced, setReduced] = useState(false);
-  /* 이 터미널이 뜬 때부터 셉니다. 마지막 줄에 와서야 0 부터 세면 앞의
-     몇 초가 빠져, 실제로 기다린 시간보다 짧게 보입니다. */
-  const [elapsed, setElapsed] = useState(0);
+  /* 지난 시간은 이 터미널이 뜬 때부터 셉니다. 마지막 줄에 와서야 0 부터
+     세면 앞의 몇 초가 빠져, 실제로 기다린 시간보다 짧게 보입니다. 시각만
+     여기서 정하고, 세는 일은 `Elapsed` 가 합니다. */
+  const [startedAt] = useState(() => Date.now());
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -146,15 +170,6 @@ export function AnalysisTerminal({
     sync();
     query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    const start = Date.now();
-    const timer = setInterval(
-      () => setElapsed(Math.floor((Date.now() - start) / 1000)),
-      1000,
-    );
-    return () => clearInterval(timer);
   }, []);
 
   const command = steps[stepIndex]?.command;
@@ -200,7 +215,7 @@ export function AnalysisTerminal({
                 <Output
                   text={step.output}
                   spinning={last && !reduced}
-                  elapsed={last ? elapsed : undefined}
+                  since={last ? startedAt : undefined}
                 />
               </div>
             );

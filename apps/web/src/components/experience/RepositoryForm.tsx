@@ -143,13 +143,29 @@ export function RepositoryForm({
   };
 
   /**
-   * 세션에 분석을 담습니다. 분석할 때와 다음 단계로 넘어갈 때 둘 다 여기를
-   * 지납니다.
+   * 카드가 사라진 경험의 체크를 풉니다. 왜 이때만 하는지는
+   * `releaseDroppedPicks` 에 적었습니다.
    *
-   * 담으면서 카드가 사라진 경험의 체크도 같이 풉니다. 왜 이때만 하는지는
-   * `releaseDroppedPicks` 에 적었습니다. "화면에 보였던 분석" 은 세션에 남은
-   * 것과 이번 화면에서 받은 것(`statuses`)을 합친 것입니다 — 칸을 지운 뒤
-   * 다시 분석하면 세션에서는 이미 빠져 있습니다.
+   * "화면에 보였던 분석" 은 세션에 남은 것과 이번 화면에서 받은 것
+   * (`statuses`)을 합친 것입니다 — 칸을 지운 뒤 다시 분석하면 세션에서는
+   * 이미 빠져 있습니다.
+   */
+  const releasePicks = (kept: RepositoryAnalysis[], repos: string[]) => {
+    const shown = [
+      ...Object.values(carried.analyses),
+      ...Object.values(statuses).flatMap((status) =>
+        status.kind === "done" ? [status.analysis] : [],
+      ),
+    ];
+    const next = releaseDroppedPicks(itemIds, shown, kept);
+    if (next.length === itemIds.length) return;
+    saveExperience({ catalogVersion, itemIds: next, repos });
+    setPicked(next);
+  };
+
+  /**
+   * 세션에 분석을 담습니다. 분석할 때와 다음 단계로 넘어갈 때 둘 다 여기를
+   * 지나고, 담으면서 카드가 사라진 경험의 체크도 같이 풉니다.
    */
   const persistRepositories = (
     urls: string[],
@@ -161,18 +177,15 @@ export function RepositoryForm({
       carried,
     );
     saveMatchRepositories(role, urls, keywords, analyses);
-
-    const shown = [
-      ...Object.values(carried.analyses),
-      ...Object.values(statuses).flatMap((status) =>
-        status.kind === "done" ? [status.analysis] : [],
-      ),
-    ];
-    const next = releaseDroppedPicks(itemIds, shown, Object.values(analyses));
-    if (next.length === itemIds.length) return;
-    saveExperience({ catalogVersion, itemIds: next, repos: urls });
-    setPicked(next);
+    releasePicks(Object.values(analyses), urls);
   };
+
+  /* 주석 줄의 `N/3` 은 내용이 있는 칸만 셉니다. 빈 칸까지 세면 아무것도 안
+     넣었는데 `1/3` 이 됩니다(#309 리뷰). `저장소 추가` 를 끄는 조건은 칸이
+     더 생기지 않게 하는 것이라 그대로 칸 수를 봅니다. */
+  const filled = repositories.filter(
+    (repository) => repository.trim() !== "",
+  ).length;
 
   const nothingToAnalyze = repositories.every(
     (repository) => parseGithubUrl(repository.trim()) === null,
@@ -198,14 +211,25 @@ export function RepositoryForm({
    * 칸이 하나만 남았을 때는 칸 자체를 없애지 않고 내용만 비웁니다. 칸이 모두
    * 사라지면 "저장소 추가" 를 먼저 눌러야 입력을 시작할 수 있어, 아무것도 없는
    * 화면에서 무엇을 해야 하는지 한 단계가 더 생깁니다.
+   *
+   * 지운 칸에서만 나온 경험의 체크도 여기서 바로 풉니다(#309 리뷰). 분석이나
+   * `경험 입력` 때만 풀면, 칸을 지우고 `이전` 으로 나갈 때 체크가 남습니다.
+   * 주소를 한 글자씩 고칠 때와 달리 ✕ 는 한 번에 끝나는 동작이라 여기서
+   * 풀어도 고치다 만 주소 때문에 체크가 풀리는 일이 없습니다.
    */
   const removeField = (index: number) => {
-    setDraft(
+    const next =
       repositories.length === 1
         ? [""]
-        : repositories.filter((_, currentIndex) => currentIndex !== index),
-    );
+        : repositories.filter((_, currentIndex) => currentIndex !== index);
+    setDraft(next);
     setAnalyzed(false);
+
+    const kept = next.flatMap((repository) => {
+      const status = statusOf(repository.trim());
+      return status?.kind === "done" ? [status.analysis] : [];
+    });
+    releasePicks(kept, flow?.repositories ?? experience?.repos ?? []);
   };
 
   /**
@@ -290,7 +314,7 @@ export function RepositoryForm({
           title={`refactor.me — ${role}/repository — bash`}
           /* 저장소마다 나란히 부르고, 하나가 서버에서 길면 60초까지 갑니다
              (`route.ts` 의 `maxDuration`). */
-          label="저장소를 살펴보는 중이에요. 길면 1분쯤 걸려요."
+          label="저장소를 살펴보는 중이에요. 길면 1분쯤 걸려요"
         />
       ) : (
         <TerminalWindow
@@ -309,9 +333,9 @@ export function RepositoryForm({
             <span>
               공개 저장소는 {MAX_REPOSITORIES}개까지 넣을 수 있어요 ·{" "}
               <span aria-hidden="true" className="font-mono">
-                {repositories.length}/{MAX_REPOSITORIES}
+                {filled}/{MAX_REPOSITORIES}
               </span>
-              <span className="sr-only">지금 {repositories.length}개</span>
+              <span className="sr-only">지금 {filled}개</span>
             </span>
           </p>
 
@@ -364,8 +388,8 @@ export function RepositoryForm({
                     {status?.kind === "done" && (
                       <span className="text-caption text-ink-soft">
                         {found
-                          ? "경험 후보를 찾았어요."
-                          : "이 저장소에서는 경험 후보를 찾지 못했어요."}
+                          ? "경험 후보를 찾았어요"
+                          : "이 저장소에서는 경험 후보를 찾지 못했어요"}
                       </span>
                     )}
                   </div>
