@@ -42,14 +42,14 @@
     "new": [
       {
         "id": "sg-323e00ac75258cfd",
-        "title": "mutex를 잡은 채 sleep·네트워크를 부르는 Go 코드를 찾는 린터 만들기",
+        "title": "mutex를 잡은 채 sleep·네트워크 호출하는 Go 코드를 찾는 린터 만들기",
         "body": "버즈빌 Feature Flag API는 flush 중 mutex를 잡은 채 Jitter sleep과 S3 업로드를 실행해, p99 응답 시간이 3초 이상으로 치솟았습니다. 락을 잡은 구간 안에서 느린 작업을 하는 이 패턴(락 스코프 안의 slow I/O)을, 사람이 리뷰로 잡는 대신 정적 분석으로 잡는 도구를 만들어 보세요. 분석기는 go/analysis로 Lock()과 Unlock() 사이 구간을 추적하고, 그 안의 time.Sleep, select의 time.After, net/http 호출을 경고로 잡습니다. defer Unlock이 걸린 함수와 명시적 Unlock이 걸린 함수를 모두 다뤄야 오탐이 줄어듭니다. 가짜 Go 코드 샘플만 있으면 노트북에서 시작할 수 있습니다.",
         "steps": [
-          "go/analysis로 Lock()과 Unlock() 사이 구간을 따라가는 분석기 뼈대를 만든다",
-          "락 구간 안의 time.Sleep, 타이머 대기(time.After), net/http 호출을 경고로 잡는 규칙을 더한다",
-          "락을 잡은 채 무작위 지연(Jitter)을 거는 코드와 S3 업로드를 일부러 넣은 예제로 탐지를 확인한다",
-          "defer로 푸는 함수와 Unlock을 직접 부르는 함수를 모두 다루도록, 잘못 잡은 사례를 정리한다",
-          "락을 조회·실행·갱신 세 구간으로 나누는 수정 예시를 경고 메시지에 함께 보여 준다"
+          "go/analysis 로 Lock() 과 Unlock() 사이 구간을 추적하는 분석기 뼈대를 만든다",
+          "락 구간 안의 time.Sleep, select 의 time.After, net/http 호출을 경고로 잡는 규칙을 추가한다",
+          "락을 잡은 채 sleep 하는 Jitter 코드와 S3 업로드 코드를 일부러 넣은 예제 패키지로 분석기가 탐지하는지 확인한다",
+          "defer Unlock 이 걸린 함수와 명시적 Unlock 이 걸린 함수를 모두 다루도록 오탐 사례를 정리한다",
+          "조회 - 실행 - 갱신 세 구간으로 락을 나누는 수정 예시를 경고 메시지에 함께 출력한다"
         ],
         "domainId": "dom-buzzvil-02",
         "coversItemIds": [
@@ -62,14 +62,14 @@
       },
       {
         "id": "sg-d08c858182a2f025",
-        "title": "두 서비스의 DB를 변경 복제로 맞춘 뒤 주기 집계로 랭킹 만들기",
+        "title": "두 서비스의 DB를 CDC로 맞춘 뒤 주기 집계로 랭킹 만들기",
         "body": "버즈베네핏 모임통장 미션 챌린지에서는 광고 참여 서버가, 랭킹 서버 DB에만 있는 모임통장 정보를 알아야 했습니다. 팀은 이 정보를 Kafka 기반 CDC(DB 변경을 다른 곳에 복제하는 방식)로 복제하고, 참여 이벤트는 S3에 쌓아 Argo Workflow로 주기 집계했습니다. 복제는 Kafka Connect의 JDBC Source Connector와 Sink Connector로 잇습니다. 서비스 두 개와 DB 두 개를 로컬에 띄워 같은 문제를 직접 풀어 보세요.",
         "steps": [
-          "docker compose로 서비스별 MySQL 두 개를 띄우고, 랭킹 서비스 DB에만 모임 테이블을 둔다",
-          "Kafka Connect의 원본·대상 연결기(JDBC Source·Sink Connector)로 모임 테이블 변경을 다른 DB에 복제한다",
-          "참여 이벤트를 Kafka 토픽에 보내고, 파일 저장소에 쌓는 대상 연결기를 붙인다",
-          "쌓인 이벤트를 주기 배치로 읽어 모임별 랭킹을 집계하고, DB 테이블에 저장하는 예약 작업을 만든다",
-          "실시간으로 집계하는 컨슈머 방식과 주기 집계 방식의 유지보수 비용과 지연 시간을 표로 비교한다"
+          "docker compose 로 서비스별 MySQL 두 개를 띄우고 랭킹 서비스 DB에만 모임 테이블을 둔다",
+          "Kafka Connect 의 JDBC Source Connector 와 Sink Connector 로 모임 테이블 변경이 다른 DB에 복제되게 한다",
+          "참여 이벤트를 Kafka 토픽에 발행하고 파일 저장소에 적재하는 Sink 를 붙인다",
+          "적재된 이벤트를 주기 배치로 읽어 모임별 랭킹을 집계해 DB 테이블에 저장하는 스케줄 작업을 만든다",
+          "실시간 집계 컨슈머 방식과 주기 집계 방식의 유지보수 비용과 지연 시간을 표로 비교한다"
         ],
         "domainId": "dom-buzzvil-02",
         "coversItemIds": [
@@ -83,14 +83,14 @@
       },
       {
         "id": "sg-43240b9dae87524b",
-        "title": "없는 키를 읽을 때 Redis에 쌓이는 추적 항목을 찾는 스크립트 만들기",
+        "title": "존재하지 않는 키를 읽을 때 쌓이는 Redis tracking 항목 탐지 스크립트 만들기",
         "body": "할당시스템 MemoryDB는 w:KR- 처럼 한 번도 존재한 적 없는 유령 키를 클라이언트 캐싱으로 읽었습니다. 그 결과 tracking 항목 수(tracking_total_items)가 5,700만 개까지 쌓였고, 이 항목은 TTL 만료로도 회수되지 않았습니다. 로컬 Redis 하나로 같은 누적을 재현하고, 미리 알려 주는 감시 스크립트를 만들어 보세요. 재현은 CLIENT TRACKING을 켜고, INFO의 tracking_total_items 값을 주기적으로 모으는 것으로 합니다.",
         "steps": [
-          "로컬 Redis에서 클라이언트 추적(CLIENT TRACKING)을 켜고, 없는 키를 반복해 읽는 재현 스크립트를 만든다",
-          "상태 정보(INFO)에서 추적 항목 수(tracking_total_items)를 주기적으로 모아 증가 추세를 기록한다",
-          "있는 키만 읽을 때와 유령 키를 읽을 때 추적 항목 수가 늘어나는 폭을 비교해 정리한다",
+          "로컬 Redis 에서 CLIENT TRACKING 을 켜고 존재하지 않는 키 이름을 반복해서 읽는 재현 스크립트를 만든다",
+          "INFO 의 tracking_total_items 를 주기적으로 수집해 증가 추세를 기록한다",
+          "존재하는 키만 읽을 때와 유령 키를 읽을 때의 tracking_total_items 증가폭을 비교해 정리한다",
           "유령 키에 값을 한 번 써서 강제로 무효화하면 항목이 회수되는 것을 확인한다",
-          "추적 항목 수가 기준치 이상 늘면 경고를 띄우는 감시 로직을 더한다"
+          "tracking_total_items 가 기준치 이상 늘면 경고를 출력하는 감시 로직을 추가한다"
         ],
         "domainId": "dom-buzzvil-03",
         "coversItemIds": [
@@ -105,14 +105,14 @@
     "deepen": [
       {
         "id": "sg-492e7518ab816502",
-        "from": "외부 API를 호출하는 내보내기 함수를 동기 방식으로 만들어 봤다면",
-        "to": "내보내기 인터페이스를 감싸 이벤트를 채널로 넘기고 바로 돌아오는 래퍼로 mutex를 잡는 시간을 재기",
+        "from": "외부 API 호출을 하는 내보내기 함수를 동기 방식으로 만들어 봤다면",
+        "to": "Exporter 인터페이스를 감싸 이벤트를 버퍼드 채널로 넘기고 즉시 리턴하는 AsyncExporter 래퍼를 만들고, mutex hold time을 측정하기",
         "body": "버즈빌은 go-feature-flag를 포크하지 않고, Exporter를 구현한 래퍼로 최대 응답 시간(max latency)을 25초에서 200ms 안팎으로 줄였습니다. 래퍼는 Exporter 인터페이스를 감싼 AsyncExporter로, 이벤트를 버퍼가 있는 채널로 넘기고 바로 돌아오며, 채널이 가득 차면 select-default로 배치를 버립니다. 구현은 events 슬라이스를 복사해 채널로 넘기고 바로 nil을 돌려주는 Export에서 시작합니다. 동기 flush와 래퍼를 쓴 뒤의 락 점유 시간(mutex hold time)을 직접 재 보고, AddEvent 호출의 대기 시간을 비교해 보세요.",
         "steps": [
-          "이벤트 슬라이스(events)를 복사해 채널로 넘기고 바로 nil을 돌려주는 내보내기 함수(Export)를 짠다",
-          "별도 goroutine이 채널에서 배치를 꺼내 느린 업로드 함수를 부르게 한다",
-          "채널이 가득 차면 기다리지 않는 분기(select-default)로 경고 로그를 남기고 배치를 버리게 한다",
-          "동기 방식과 비동기 래퍼 방식에서 이벤트 추가 호출(AddEvent)의 p99 대기 시간을 벤치마크로 비교한다"
+          "events 슬라이스를 복사해 채널로 전달하고 바로 nil 을 반환하는 Export 구현을 작성한다",
+          "별도 goroutine 이 채널에서 배치를 꺼내 느린 업로드 함수를 호출하게 한다",
+          "채널이 가득 찼을 때 select-default 로 경고 로그를 남기고 배치를 버리는 경로를 추가한다",
+          "동기 방식과 비동기 래퍼 방식에서 AddEvent 호출의 p99 대기 시간을 벤치마크로 비교한다"
         ],
         "domainId": "dom-buzzvil-02",
         "fromItemIds": [
@@ -125,13 +125,13 @@
       {
         "id": "sg-d92970c3e6113476",
         "from": "환경 변수나 설정 파일로 기능을 켜고 끄는 분기를 넣어 봤다면",
-        "to": "플래그 평가와 등록 인터페이스를 나눠 메모리·Redis 구현을 바꿔 끼우고, 특정 고객사에만 기능 켜기",
+        "to": "플래그를 평가하는 Client 인터페이스와 등록하는 Manager 인터페이스를 분리하고, 특정 고객사에만 켜는 Test in Production을 구현하기",
         "body": "버즈베네핏은 플래그를 평가하는 Client 인터페이스와 등록하는 Manager 인터페이스를 나눠, 구현체를 따로 바꿀 수 있게 했습니다. Client는 flag key와 고객사 id를 받아 boolean을 돌려주고, Manager는 flag와 대상 고객사 목록을 저장합니다. 메모리 구현과 Redis 구현을 실제로 바꿔 끼우며, 운영 환경에서 특정 고객사에만 기능을 켜 보는 Test in Production까지 만들어 그 효과를 확인해 보세요.",
         "steps": [
-          "플래그 키와 고객사 ID를 받아 boolean을 돌려주는 평가 인터페이스(Client)를 정의한다",
-          "플래그와 대상 고객사 목록을 저장하는 등록 인터페이스(Manager)를 따로 정의한다",
-          "등록 인터페이스의 메모리 구현과 Redis 구현을, 평가 쪽 코드는 그대로 둔 채 바꿔 끼워 본다",
-          "특정 고객사 ID에만 새 기능이 열리는지 확인하는 테스트를 쓴다"
+          "flag key 와 고객사 id 를 받아 boolean 을 돌려주는 Client 인터페이스를 정의한다",
+          "flag 와 대상 고객사 목록을 저장하는 Manager 인터페이스를 따로 정의한다",
+          "Manager 의 메모리 구현과 Redis 구현을 만들고 Client 코드를 바꾸지 않은 채 교체되는지 확인한다",
+          "특정 고객사 id 에만 신규 기능이 열리는지 검증하는 테스트를 작성한다"
         ],
         "domainId": "dom-buzzvil-02",
         "fromItemIds": [
@@ -144,13 +144,13 @@
       {
         "id": "sg-ab98ab2753ddec93",
         "from": "Go API 서버를 만들고 응답 시간만 재 봤다면",
-        "to": "pprof로 CPU 그래프를 떠서 리플렉션 역직렬화를 찾아 타입별 switch로 바꾸기",
+        "to": "pprof로 flame graph를 떠서 reflection 기반 역직렬화의 CPU 비중을 찾고, 타입별 switch로 바꿔 요청당 CPU를 비교하기",
         "body": "버즈빌은 flame graph에서 guregu/dynamo 아래 AWS SDK v1의 JSON unmarshal과 reflect.StructTag.Lookup이 CPU의 절반을 쓰는 것을 찾아, 요청당 CPU를 59% 줄였습니다. 병목이 네트워크 I/O가 아니라 역직렬화라는 것을 프로파일로 확인하는 과정이 핵심입니다. pprof 또는 Pyroscope로 flame graph를 떠서 reflection 기반 역직렬화(struct에 값을 넣는 부분)의 cumulative CPU를 찾고, 타입별 switch로 바꾼 뒤 요청당 CPU와 allocation 수를 비교해 보세요. CPU profile에서는 reflect.StructTag.Lookup과 unmarshal의 누적 비중을 봅니다.",
         "steps": [
-          "로컬 DynamoDB 응답과 같은 모양의 JSON을 리플렉션으로 struct에 넣는 핸들러를 만들고 부하를 건다",
-          "pprof CPU 프로파일에서 태그 조회(reflect.StructTag.Lookup)와 unmarshal의 누적 비중을 기록한다",
-          "같은 응답을 타입별 switch로 직접 변환하는 핸들러로 바꾼다",
-          "두 핸들러의 요청당 CPU 시간과 메모리 할당 수를 벤치마크로 비교해 표로 정리한다"
+          "로컬 DynamoDB 응답과 같은 모양의 JSON 을 reflection 으로 struct 에 넣는 핸들러를 만들고 부하를 건다",
+          "pprof CPU profile 을 떠서 reflect.StructTag.Lookup 과 unmarshal 이 차지하는 cumulative 비중을 기록한다",
+          "같은 응답을 타입별 switch 로 직접 변환하는 핸들러로 바꾼다",
+          "두 핸들러의 요청당 CPU 시간과 allocation 수를 벤치마크로 비교해 표로 정리한다"
         ],
         "domainId": "dom-buzzvil-03",
         "fromItemIds": [
@@ -163,13 +163,13 @@
       {
         "id": "sg-d5fc02d021631570",
         "from": "DynamoDB에 조회 API를 붙여 목록을 읽어 봤다면",
-        "to": "필터 쿼리에서 빠지는 Limit을 스캔 상한으로 고쳐 읽기 용량을 비교하기",
+        "to": "필터가 걸린 Query에서 Limit이 API로 전달되지 않는 상황을 확인하고, SearchLimit으로 바꿔 소비 용량을 비교하기",
         "body": "버즈빌은 guregu/dynamo에서 Filter와 Limit을 같이 쓰면 Limit이 API로 전달되지 않아, 파티션 전체(최대 1MB)를 읽는다는 점을 찾아 RCU를 87~97% 줄였습니다. 로컬 DynamoDB(dynamodb-local)에서 같은 상황을 만들어 볼 수 있습니다. 필터가 걸린 Query의 소비량을 ConsumedCapacity로 확인한 뒤, SearchLimit과 Eventually Consistent Read로 바꿔 RCU를 비교해 보세요.",
         "steps": [
-          "로컬 DynamoDB(dynamodb-local)에 파티션당 약 300개 아이템을 넣은 테이블을 만든다",
-          "필터만 걸고 Limit을 준 쿼리의 소비 용량(ConsumedCapacity)을 기록한다",
-          "같은 쿼리를 스캔 상한(SearchLimit)으로 바꿔 스캔 개수와 읽기 용량(RCU)을 비교한다",
-          "강한 일관성 읽기(Consistent Read)를 켜고 끌 때 소비 용량이 두 배 차이 나는 것을 확인한다"
+          "dynamodb-local 에 파티션당 약 300개 아이템을 넣은 테이블을 만든다",
+          "Filter 만 걸고 Limit 을 준 쿼리의 ConsumedCapacity 를 기록한다",
+          "같은 쿼리를 SearchLimit 으로 바꿔 스캔 개수와 소비 용량을 비교한다",
+          "Consistent Read 여부에 따라 소비 용량이 두 배 차이 나는 것을 확인한다"
         ],
         "domainId": "dom-buzzvil-03",
         "fromItemIds": [
@@ -182,14 +182,14 @@
       {
         "id": "sg-d86dd8a3524bc172",
         "from": "GitHub Actions로 테스트를 자동 실행하는 CI를 만들어 봤다면",
-        "to": "캐시 경로를 워크스페이스 아래로 옮기고 설치된 패키지까지 캐싱해 테스트 시간을 줄이기",
+        "to": "컨테이너 job에서 $GITHUB_WORKSPACE 하위로 APT·pip 캐시 경로를 옮기고, 설치된 site-packages 자체를 캐싱해 테스트 시간을 줄이기",
         "body": "버즈빌 Python 2.7 서버의 CI는 컨테이너 안 경로와 호스트 캐시가 나뉘어 있어 캐시가 적중하지 않았습니다. 캐시를 워크스페이스 공유 경로로 옮겨 13분을 3분까지 줄였습니다. 컨테이너 job에서 $GITHUB_WORKSPACE 아래로 APT·pip 캐시 경로를 옮기고, 설치된 site-packages 자체를 캐싱해 보세요. 먼저 기본 pip 캐시 경로에 actions/cache를 걸면 적중하지 않는 것부터 확인하고, 다운로드 캐시와 설치 결과 캐시의 차이를 직접 재 봅니다.",
         "steps": [
-          "python 컨테이너에서 pytest를 돌리는 GitHub Actions 워크플로우를 만든다",
-          "기본 pip 캐시 경로에 actions/cache를 걸었을 때 적중하지 않는 것을 로그로 확인한다",
-          "pip 캐시 경로를 워크스페이스($GITHUB_WORKSPACE) 아래로 옮겨 적중하는지 확인한다",
-          "다운로드 캐시와 설치된 패키지(site-packages) 캐시의 단계별 소요 시간을 비교한다",
-          "MySQL 서비스 컨테이너의 데이터 폴더를 메모리 디스크(tmpfs)에 올려 테스트 시간 변화를 기록한다"
+          "python 컨테이너에서 pytest 를 돌리는 GitHub Actions 워크플로우를 만든다",
+          "기본 pip 캐시 경로로 actions/cache 를 걸었을 때 캐시가 적중하지 않는 것을 로그로 확인한다",
+          "pip 캐시 경로를 $GITHUB_WORKSPACE 하위로 바꿔 적중하는지 확인한다",
+          "다운로드 캐시와 설치된 site-packages 캐시의 단계별 소요 시간을 비교한다",
+          "MySQL 서비스 컨테이너 데이터 디렉토리를 tmpfs 로 마운트해 테스트 시간 변화를 기록한다"
         ],
         "domainId": "dom-buzzvil-03",
         "fromItemIds": [
