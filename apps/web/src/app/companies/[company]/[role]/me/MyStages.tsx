@@ -7,6 +7,7 @@ import {
   type Stage,
 } from "@/lib/personalize";
 import { saveExperience, useExperience } from "@/lib/experience-store";
+import { beginMatchFlow } from "@/lib/match-flow-store";
 import {
   applyAnswer,
   cardsOf,
@@ -409,7 +410,19 @@ export function MyStages({
           title="아직 고른 경험이 없어요"
           description="만든 것을 알려주면 이 회사에서 만들어 볼 프로젝트를 만들 순서대로 나눠 드려요."
         />
-        <ButtonLink href={experienceHref} className="self-start">
+        <ButtonLink
+          href={experienceHref}
+          className="self-start"
+          /* 경험을 다 넣으면 이 화면(담은 프로젝트 `?picked=` 포함)으로
+             돌아오게 적어 둡니다. 적지 않으면 역매칭 결과 목록으로 가서 보던
+             회사를 다시 찾아야 했습니다(#312 리뷰). */
+          onClick={() =>
+            beginMatchFlow(
+              analysis.job.slug,
+              window.location.pathname + window.location.search,
+            )
+          }
+        >
           경험 고르러 가기
           <ArrowRightIcon size={16} />
         </ButtonLink>
