@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   carriedFromFlow,
   carryRepositoryAnalyses,
+  releaseDroppedPicks,
   repositoriesToAnalyze,
   type MatchFlow,
 } from "@/lib/match-flow-store";
@@ -260,5 +261,60 @@ describe("repositoriesToAnalyze", () => {
       "c",
       "b",
     ]);
+  });
+});
+
+describe("releaseDroppedPicks", () => {
+  /* 저장소 화면에서 고른 뒤 그 저장소를 지우면, 카드는 사라지는데 체크만
+     남았습니다(#309 리뷰). 화면 없이 그 경우를 재현합니다. */
+  function found(url: string, ids: string[]): RepositoryAnalysis {
+    return {
+      ...analysis(url, []),
+      candidates: ids.map((experienceId) => ({
+        experienceId,
+        statement: "",
+        confirmationQuestion: "",
+        evidenceLevel: "strong_signal" as const,
+        evidence: [],
+      })),
+    };
+  }
+
+  const app = found("app", ["write-tests", "error-contract"]);
+  const server = found("server", ["write-tests", "container-env"]);
+
+  it("지운 저장소에서만 나온 경험의 체크를 푼다", () => {
+    expect(
+      releaseDroppedPicks(["container-env"], [app, server], [app]),
+    ).toEqual([]);
+  });
+
+  it("남은 저장소에서도 나온 경험은 그대로 둔다", () => {
+    expect(releaseDroppedPicks(["write-tests"], [app, server], [app])).toEqual([
+      "write-tests",
+    ]);
+  });
+
+  it("저장소 후보가 아니었던 경험(목록에서 직접 고른 것)은 그대로 둔다", () => {
+    expect(releaseDroppedPicks(["api-contract"], [app, server], [app])).toEqual(
+      ["api-contract"],
+    );
+  });
+
+  it("다시 살펴봐서 카드가 없어진 경험도 푼다", () => {
+    const rerun = found("app", ["write-tests"]);
+    expect(
+      releaseDroppedPicks(["error-contract", "write-tests"], [app], [rerun]),
+    ).toEqual(["write-tests"]);
+  });
+
+  it("고른 순서를 바꾸지 않는다", () => {
+    expect(
+      releaseDroppedPicks(
+        ["api-contract", "container-env", "write-tests"],
+        [app, server],
+        [app],
+      ),
+    ).toEqual(["api-contract", "write-tests"]);
   });
 });

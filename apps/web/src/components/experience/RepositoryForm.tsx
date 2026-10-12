@@ -9,14 +9,16 @@ import {
   AnalysisTerminal,
   type TerminalStep,
 } from "@/components/ui/state/AnalysisTerminal";
-import { Chip } from "@/components/ui/Chip";
 import { RepoField } from "@/components/ui/RepoField";
 import { ArrowLeftIcon, PlusIcon } from "@/components/ui/icons";
-import { useExperience } from "@/lib/experience-store";
+import { CandidateConfirm } from "@/components/experience/CandidateConfirm";
+import type { ExperienceCatalog } from "@/types/data";
+import { saveExperience, useExperience } from "@/lib/experience-store";
 import {
   carriedFromFlow,
   repositoriesToAnalyze,
   carryRepositoryAnalyses,
+  releaseDroppedPicks,
   saveMatchRepositories,
   useMatchExit,
   useMatchFlow,
@@ -27,6 +29,8 @@ import {
   type RepositoryAnalysis,
   type SettledAnalysis,
 } from "@/lib/repository-analysis/browser";
+import { mergeRepositoryCandidates } from "@/lib/repository-analysis/merge";
+import { roleItemIds } from "@/lib/personalize";
 import { parseGithubUrl } from "@/lib/repo-keywords";
 import { routes } from "@/lib/routes";
 
@@ -68,11 +72,12 @@ type FieldStatus = { kind: "loading" } | SettledAnalysis;
 
 export function RepositoryForm({
   role,
-  catalogVersion,
+  catalog,
 }: {
   role: string;
-  catalogVersion: number;
+  catalog: ExperienceCatalog;
 }) {
+  const catalogVersion = catalog.version;
   const router = useRouter();
   const flow = useMatchFlow(role);
   const exit = useMatchExit(role);
@@ -81,6 +86,9 @@ export function RepositoryForm({
   const [statuses, setStatuses] = useState<Record<string, FieldStatus>>({});
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzed, setAnalyzed] = useState(false);
+  /* 고른 경험. 저장이 막힌 브라우저에서도 이 화면은 화면 상태로 돌게
+     `ExperienceForm` 의 `draft` 와 같은 식으로 둡니다. */
+  const [picked, setPicked] = useState<string[] | null>(null);
 
   const repositories =
     draft ??
@@ -93,6 +101,91 @@ export function RepositoryForm({
   /* 화면과 저장이 같은 값을 봅니다(#199). 옛 판정과 그 키워드를 거르는
      일은 `carriedFromFlow` 한 곳에서 합니다. */
   const carried = carriedFromFlow(flow, catalogVersion);
+
+  /* 칸 하나의 상태. 이번에 누른 결과가 먼저고, 이 세션에서 아직 안
+     눌렀으면 뒤로 갔다 온 것일 수 있어 세션에 남은 분석을 씁니다(§13.1). */
+  const statusOf = (url: string): FieldStatus | undefined => {
+    const saved = carried.analyses[url];
+    return (
+      statuses[url] ?? (saved ? { kind: "done", analysis: saved } : undefined)
+    );
+  };
+
+  /* 찾은 경험은 저장소마다 따로 늘어놓지 않고 경험 하나로 접습니다. 저장소
+     셋에서 같은 경험이 나오면 같은 질문을 세 번 하게 됩니다(결정 로그 4).
+     이 직무에서 고를 수 없는 항목은 묻지 않습니다 — 다음 화면 목록에 없어
+     골라도 이어지지 않습니다. */
+  const selectable = new Set(roleItemIds(catalog, role));
+  const candidates = mergeRepositoryCandidates(
+    repositories.flatMap((repository) => {
+      const url = repository.trim();
+      const status = url ? statusOf(url) : undefined;
+      return status?.kind === "done"
+        ? [{ repositoryUrl: url, candidates: status.analysis.candidates }]
+        : [];
+    }),
+  ).filter((candidate) => selectable.has(candidate.experienceId));
+
+  const itemIds = picked ?? experience?.itemIds ?? [];
+
+  /* 고르는 즉시 경험 입력에 담습니다. 다음 화면 목록에서 켜진 채로 보이고,
+     거기서 끄면 여기서도 꺼집니다 — 같은 `itemIds` 를 봅니다. */
+  const toggleCandidate = (id: string) => {
+    const next = itemIds.includes(id)
+      ? itemIds.filter((current) => current !== id)
+      : [...itemIds, id];
+    saveExperience({
+      catalogVersion,
+      itemIds: next,
+      repos: flow?.repositories ?? experience?.repos ?? [],
+    });
+    setPicked(next);
+  };
+
+  /**
+   * 카드가 사라진 경험의 체크를 풉니다. 왜 이때만 하는지는
+   * `releaseDroppedPicks` 에 적었습니다.
+   *
+   * "화면에 보였던 분석" 은 세션에 남은 것과 이번 화면에서 받은 것
+   * (`statuses`)을 합친 것입니다 — 칸을 지운 뒤 다시 분석하면 세션에서는
+   * 이미 빠져 있습니다.
+   */
+  const releasePicks = (kept: RepositoryAnalysis[], repos: string[]) => {
+    const shown = [
+      ...Object.values(carried.analyses),
+      ...Object.values(statuses).flatMap((status) =>
+        status.kind === "done" ? [status.analysis] : [],
+      ),
+    ];
+    const next = releaseDroppedPicks(itemIds, shown, kept);
+    if (next.length === itemIds.length) return;
+    saveExperience({ catalogVersion, itemIds: next, repos });
+    setPicked(next);
+  };
+
+  /**
+   * 세션에 분석을 담습니다. 분석할 때와 다음 단계로 넘어갈 때 둘 다 여기를
+   * 지나고, 담으면서 카드가 사라진 경험의 체크도 같이 풉니다.
+   */
+  const persistRepositories = (
+    urls: string[],
+    fresh: Record<string, RepositoryAnalysis>,
+  ) => {
+    const { keywords, analyses } = carryRepositoryAnalyses(
+      urls,
+      fresh,
+      carried,
+    );
+    saveMatchRepositories(role, urls, keywords, analyses);
+    releasePicks(Object.values(analyses), urls);
+  };
+
+  /* 주석 줄의 `N/3` 은 내용이 있는 칸만 셉니다. 빈 칸까지 세면 아무것도 안
+     넣었는데 `1/3` 이 됩니다(#309 리뷰). `저장소 추가` 를 끄는 조건은 칸이
+     더 생기지 않게 하는 것이라 그대로 칸 수를 봅니다. */
+  const filled = repositories.filter(
+    (repository) => repository.trim() !== "",
+  ).length;
 
   const nothingToAnalyze = repositories.every(
     (repository) => parseGithubUrl(repository.trim()) === null,
@@ -118,14 +211,25 @@ export function RepositoryForm({
    * 칸이 하나만 남았을 때는 칸 자체를 없애지 않고 내용만 비웁니다. 칸이 모두
    * 사라지면 "저장소 추가" 를 먼저 눌러야 입력을 시작할 수 있어, 아무것도 없는
    * 화면에서 무엇을 해야 하는지 한 단계가 더 생깁니다.
+   *
+   * 지운 칸에서만 나온 경험의 체크도 여기서 바로 풉니다(#309 리뷰). 분석이나
+   * `경험 입력` 때만 풀면, 칸을 지우고 `이전` 으로 나갈 때 체크가 남습니다.
+   * 주소를 한 글자씩 고칠 때와 달리 ✕ 는 한 번에 끝나는 동작이라 여기서
+   * 풀어도 고치다 만 주소 때문에 체크가 풀리는 일이 없습니다.
    */
   const removeField = (index: number) => {
-    setDraft(
+    const next =
       repositories.length === 1
         ? [""]
-        : repositories.filter((_, currentIndex) => currentIndex !== index),
-    );
+        : repositories.filter((_, currentIndex) => currentIndex !== index);
+    setDraft(next);
     setAnalyzed(false);
+
+    const kept = next.flatMap((repository) => {
+      const status = statusOf(repository.trim());
+      return status?.kind === "done" ? [status.analysis] : [];
+    });
+    releasePicks(kept, flow?.repositories ?? experience?.repos ?? []);
   };
 
   /**
@@ -143,12 +247,7 @@ export function RepositoryForm({
     for (const [url, status] of Object.entries(statuses)) {
       if (status.kind === "done") fresh[url] = status.analysis;
     }
-    const { keywords, analyses } = carryRepositoryAnalyses(
-      valid,
-      fresh,
-      carried,
-    );
-    saveMatchRepositories(role, valid, keywords, analyses);
+    persistRepositories(valid, fresh);
     router.push(routes.matchExperience(role));
   };
 
@@ -200,12 +299,7 @@ export function RepositoryForm({
          부른 저장소가 세션 목록에서 빠져, 새로고침하면 입력칸에서 사라집니다 —
          `#199` 와 같은 자리입니다. 건너뛴 주소는 세션에 있던 것을 그대로 들고
          가면 되고, 그 일은 `goNext` 와 같은 함수가 합니다. */
-      const { keywords, analyses } = carryRepositoryAnalyses(
-        urls,
-        fresh,
-        carried,
-      );
-      saveMatchRepositories(role, urls, keywords, analyses);
+      persistRepositories(urls, fresh);
       setAnalyzed(true);
     } finally {
       setAnalyzing(false);
@@ -218,37 +312,46 @@ export function RepositoryForm({
         <AnalysisTerminal
           steps={SCAN_STEPS}
           title={`refactor.me — ${role}/repository — bash`}
-          label="저장소를 살펴보는 중이에요."
+          /* 저장소마다 나란히 부르고, 하나가 서버에서 길면 60초까지 갑니다
+             (`route.ts` 의 `maxDuration`). */
+          label="저장소를 살펴보는 중이에요. 길면 1분쯤 걸려요"
         />
       ) : (
         <TerminalWindow
           title={`refactor.me — ${role}/repository — bash`}
           bodyClassName="flex flex-col gap-4 p-5 font-sans sm:p-6"
         >
+          {/* 몇 개까지 넣을 수 있는지는 입력을 시작하기 전에 알아야 해서 맨
+              위에 셸 주석으로 둡니다 — 첫 화면 태그라인 · 업그레이드 카드와
+              같은 표현입니다. `#` 만 고정폭이고 한글은 본문 글꼴입니다.
+              전에는 `저장소 추가` 버튼 안에 `2/3` 을 넣었는데 버튼이 무거워
+              보였고, 다 차서 꺼지면 이유가 꺼진 버튼 안 흐린 숫자뿐이었습니다. */}
+          <p className="flex gap-3 text-body-sm text-comment">
+            <span aria-hidden="true" className="shrink-0 font-mono">
+              #
+            </span>
+            <span>
+              공개 저장소는 {MAX_REPOSITORIES}개까지 넣을 수 있어요 ·{" "}
+              <span aria-hidden="true" className="font-mono">
+                {filled}/{MAX_REPOSITORIES}
+              </span>
+              <span className="sr-only">지금 {filled}개</span>
+            </span>
+          </p>
+
           <div className="flex flex-col gap-3">
             {repositories.map((repository, index) => {
               const trimmed = repository.trim();
-              const fallbackKeywords = trimmed
-                ? carried.repositoryKeywords[trimmed]
-                : undefined;
-              const savedAnalysis = trimmed
-                ? carried.analyses[trimmed]
-                : undefined;
-              /* 이 세션에서 아직 안 눌렀어도 뒤로 갔다 온 것일 수 있습니다.
-                 그때는 세션에 남은 분석을 씁니다(§13.1). 분석 없이 키워드만
-                 남은 옛 세션이면 키워드만 보여 줍니다. */
-              const status: FieldStatus | undefined = trimmed
-                ? (statuses[trimmed] ??
-                  (savedAnalysis
-                    ? { kind: "done", analysis: savedAnalysis }
-                    : undefined))
-                : undefined;
-              const keywords =
-                status?.kind === "done"
-                  ? status.analysis.keywords
-                  : (fallbackKeywords ?? []);
-              const candidateCount =
-                status?.kind === "done" ? status.analysis.candidates.length : 0;
+              const status = trimmed ? statusOf(trimmed) : undefined;
+              /* 이 직무에서 물을 수 있는 후보가 있는지만 봅니다. 개수는 적지
+                 않습니다 — 아래 카드 칸은 저장소끼리 겹치는 것을 합치고 직무로
+                 거른 수라, 칸마다 적은 수와 한 화면에서 어긋나 보였습니다
+                 (#309 리뷰). */
+              const found =
+                status?.kind === "done" &&
+                status.analysis.candidates.some((candidate) =>
+                  selectable.has(candidate.experienceId),
+                );
               const formatError =
                 trimmed !== "" && !parseGithubUrl(trimmed)
                   ? "GitHub 저장소 주소를 적어 주세요."
@@ -282,20 +385,11 @@ export function RepositoryForm({
                         저장소를 살펴보는 중이에요…
                       </span>
                     )}
-                    {keywords.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
-                        {keywords.map((keyword) => (
-                          <Chip key={keyword} tone="accent">
-                            {keyword}
-                          </Chip>
-                        ))}
-                      </div>
-                    )}
                     {status?.kind === "done" && (
                       <span className="text-caption text-ink-soft">
-                        {candidateCount > 0
-                          ? `경험 후보 ${candidateCount}개를 찾았어요.`
-                          : "이 저장소에서는 경험 후보를 찾지 못했어요."}
+                        {found
+                          ? "경험 후보를 찾았어요"
+                          : "이 저장소에서는 경험 후보를 찾지 못했어요"}
                       </span>
                     )}
                   </div>
@@ -305,15 +399,16 @@ export function RepositoryForm({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
-            {repositories.length < MAX_REPOSITORIES && (
-              <Button
-                variant="secondary"
-                onClick={() => setDraft([...repositories, ""])}
-              >
-                <PlusIcon size={14} strokeWidth={1.7} />
-                저장소 추가
-              </Button>
-            )}
+            {/* 다 차도 버튼을 숨기지 않고 끕니다. 숨기면 더 넣을 수 없다는 것을
+                알 길이 없습니다. 몇 개까지인지는 맨 위 주석 줄이 말합니다. */}
+            <Button
+              variant="secondary"
+              onClick={() => setDraft([...repositories, ""])}
+              disabled={repositories.length >= MAX_REPOSITORIES}
+            >
+              <PlusIcon size={14} strokeWidth={1.7} />
+              저장소 추가
+            </Button>
             <Button
               variant="secondary"
               onClick={runAnalysis}
@@ -328,13 +423,23 @@ export function RepositoryForm({
                   ? "다시 살펴보기"
                   : "저장소 분석하기"}
             </Button>
-            {analyzed && !analyzing && (
+            {analyzed && !analyzing && candidates.length > 0 && (
               <span className="text-caption text-ink-soft">
-                찾은 경험은 다음 단계에서 하나씩 확인해요
+                찾은 경험은 아래에서 골라 주세요
               </span>
             )}
           </div>
         </TerminalWindow>
+      )}
+
+      {/* 분석하는 동안에는 감춥니다. 다시 살펴보면 목록이 바뀌는데, 그사이
+          옛 카드를 누를 수 있게 두면 무엇을 고른 것인지 흐려집니다. */}
+      {!analyzing && (
+        <CandidateConfirm
+          candidates={candidates}
+          checkedIds={new Set(itemIds)}
+          onToggle={toggleCandidate}
+        />
       )}
 
       <StepNav

@@ -29,12 +29,12 @@ export default async function MatchRepositoryPage({ params }: Props) {
               GitHub 저장소 (선택)
             </h1>
             <p className="text-body text-ink-soft">
-              공개 저장소에서 기술 키워드를 찾아 보여드려요. 참고용이라 다음
-              단계에서 직접 고른 것이 우선해요
+              공개 저장소의 코드를 읽고 직접 해 본 경험을 찾아 드려요. 저장소가
+              없으면 건너뛰어도 괜찮아요
             </p>
           </div>
 
-          <RepositoryForm role={role} catalogVersion={catalog.version} />
+          <RepositoryForm role={role} catalog={catalog} />
         </PageWidth>
       </main>
     </>

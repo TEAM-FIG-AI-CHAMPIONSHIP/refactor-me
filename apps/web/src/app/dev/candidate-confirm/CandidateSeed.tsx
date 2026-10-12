@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { saveMatchRepositories } from "@/lib/match-flow-store";
+import { routes } from "@/lib/routes";
 import { currentAnalysisVersions } from "@/lib/repository-analysis/versions";
 import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
 import type {
@@ -12,6 +13,9 @@ import type {
 
 const ROLE = "data-ai";
 const REPO = "https://github.com/example/repo";
+/* 저장소가 둘이면 카드에 저장소 이름이 붙습니다. 그 모양까지 보려고 둘을
+   심고, 한 경험(`write-tests`)은 양쪽에서 나오게 합니다. */
+const SECOND_REPO = "https://github.com/example/server";
 
 function candidate(
   experienceId: string,
@@ -90,25 +94,56 @@ const CANDIDATES: ExperienceCandidate[] = [
   ),
 ];
 
+/** 같은 후보를 다른 저장소에서 나온 것으로 옮깁니다. */
+function onRepository(
+  found: ExperienceCandidate,
+  repositoryUrl: string,
+): ExperienceCandidate {
+  return {
+    ...found,
+    evidence: found.evidence.map((evidence) => ({
+      ...evidence,
+      repositoryUrl,
+      path: evidence.path.replace("src/example", "server/example"),
+    })),
+  };
+}
+
 /**
- * 진짜 경험 입력 화면(`/match/data-ai/experience`)을 API 키 없이 보기 위해
- * 세션에 분석 결과를 심고 그 화면으로 보냅니다. 화면은 하나도 따로 만들지
- * 않으므로, 여기서 보이는 것이 곧 실제 화면입니다.
+ * 진짜 GitHub 저장소 화면(`/match/data-ai/repository`)을 API 키 없이 보기
+ * 위해 세션에 분석 결과를 심고 그 화면으로 보냅니다. 확인 칸이 그 화면에서
+ * 분석 결과로 나옵니다. 화면은 하나도 따로 만들지 않으므로, 여기서 보이는
+ * 것이 곧 실제 화면입니다.
  */
 export function CandidateSeed({ catalogVersion }: { catalogVersion: number }) {
   const router = useRouter();
 
   useEffect(() => {
-    const analysis: RepositoryAnalysis = {
-      url: REPO,
+    const analysis = (
+      url: string,
+      candidates: ExperienceCandidate[],
+    ): RepositoryAnalysis => ({
+      url,
       commitSha: "0000000",
       roleId: ROLE,
       keywords: [],
       versions: currentAnalysisVersions(catalogVersion),
-      candidates: CANDIDATES,
-    };
-    saveMatchRepositories(ROLE, [REPO], { [REPO]: [] }, { [REPO]: analysis });
-    router.replace(`/match/${ROLE}/experience`);
+      candidates,
+    });
+    const split = CANDIDATES.findIndex((c) => c.experienceId === "write-tests");
+    saveMatchRepositories(
+      ROLE,
+      [REPO, SECOND_REPO],
+      { [REPO]: [], [SECOND_REPO]: [] },
+      {
+        [REPO]: analysis(REPO, CANDIDATES.slice(0, split + 1)),
+        [SECOND_REPO]: analysis(
+          SECOND_REPO,
+          CANDIDATES.slice(split).map((c) => onRepository(c, SECOND_REPO)),
+        ),
+      },
+    );
+    router.replace(routes.matchRepository(ROLE));
   }, [catalogVersion, router]);
 
   return <p className="p-8 text-body text-ink-soft">예시 후보를 심는 중…</p>;
