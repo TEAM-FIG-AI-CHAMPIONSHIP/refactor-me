@@ -14,15 +14,10 @@ import { StepNav } from "@/components/ui/StepNav";
  * 박스와 같은 곳)로 바뀌었습니다. 경험 저장 여부와 무관하게 늘 보입니다 —
  * 전에는 경험을 넣은 사람에게만 보여서 클라이언트에서 판단해야 했지만,
  * 지금은 고정된 링크라 서버에서 그립니다.
- *
- * `align="between"` 은 그대로 둡니다 — 카드를 다 읽고 내려온 사람에게
- * `내 경험으로 회사 찾기` 는 이 화면이 권하는 다음 걸음이고, `회사 선택` 은
- * 처음으로 돌아가는 길이라 둘의 무게가 다릅니다(`StepNav` 주석).
  */
 export function ResultStepNav() {
   return (
     <StepNav
-      align="between"
       back={
         <ButtonLink variant="secondary" href={routes.companies}>
           <ArrowLeftIcon size={14} strokeWidth={1.7} />
