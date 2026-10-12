@@ -132,7 +132,7 @@
       {
         "id": "sg-8298f2bdb8646119",
         "from": "Webpack으로 만든 프로젝트에서 빌드가 느려 loader나 splitChunks 설정을 손봐 봤다면",
-        "to": "배럴 파일 절대경로 import가 만든 순환 참조로 Scope Hoisting bailout을 확인해 상대경로로 끊고, 같은 소스를 Vite 6·Node.js 22로 옮겨 빌드 시간과 번들 크기 변화를 재기",
+        "to": "배럴 파일 절대경로 import가 만든 순환 참조를 상대경로로 끊고, 같은 소스를 Vite 6·Node.js 22로 옮겨 빌드 시간과 번들 크기 변화를 재기",
         "body": "설정을 손보는 것으로는 번들이 커지는 구조적 원인이 잘 안 잡힙니다. 컬리는 Webpack 4 CMS를 Vite 6·Node.js 22로 옮겨 빌드 시간 48%, 번들 크기 81%를 줄였는데, 그 과정에서 배럴 파일이 만든 순환 참조가 ModuleConcatenationPlugin의 최적화를 막고 있었습니다. stats.json으로 bailout을 먼저 눈으로 확인한 뒤 전환하면, 개선치가 번들러 덕인지 코드 정리 덕인지 구분해 말할 수 있게 됩니다.",
         "steps": [
           "배럴 파일 절대경로 import로 순환 참조를 만든 뒤 stats.json에서 ModuleConcatenationPlugin이 bailout한 모듈 목록을 확인한다",

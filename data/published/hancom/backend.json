@@ -110,7 +110,7 @@
       {
         "id": "sg-8c115c7bbfd0d562",
         "from": "첨부 문서에서 텍스트만 뽑아 저장하는 기능을 외부 라이브러리에 맡겨 만들어 봤다면",
-        "to": "HWP의 OLE 본문 스트림을 zlib로 직접 해제하고, 문단 텍스트 레코드를 순회해 표 컨트롤 안 텍스트까지 꺼내기",
+        "to": "HWP의 본문 스트림을 zlib로 직접 해제하고, 문단 텍스트 레코드를 순회해 표 컨트롤 안 텍스트까지 꺼내기",
         "body": "라이브러리가 대신 해 주던 일을 걷어내면 HWP 본문은 압축된 바이너리 레코드 더미입니다. BodyText/Section 스트림을 zlib로 풀고 레코드 헤더의 tag_id·level·size를 분해해야 HWPTAG_PARA_HEADER와 HWPTAG_PARA_TEXT가 구분되고, 제어문자를 분류해야 본문과 컨트롤이 갈립니다. 한컴 글이 다음 편으로 넘긴 표·그림 컨트롤까지 스스로 내려가 보면 Document–Section–Para–Control 계층이 왜 그렇게 나뉘는지 몸으로 알게 됩니다.",
         "steps": [
           "olefile로 HWP의 BodyText/Section0 스트림을 읽어 zlib로 해제한 바이트를 파일로 덤프하기",
@@ -132,7 +132,7 @@
       {
         "id": "sg-e03b1ab77f575a78",
         "from": "외부에서 받은 XML·JSON 응답을 내 도메인 객체로 변환해 봤다면",
-        "to": "HWPX의 section.xml에서 p/run/t 계층을 파싱하고, header.xml의 서식을 ID로 이어 붙여 표·그림 컨트롤까지 복원하기",
+        "to": "HWPX의 section.xml을 파싱하고, header.xml의 서식을 ID로 이어 붙여 표·그림 컨트롤까지 복원하기",
         "body": "HWPX는 XML이라 접근은 쉽지만, 텍스트가 문단(p)-런(run)-글자(t) 3단으로 쪼개져 있고 서식은 본문이 아니라 header.xml refList에 있습니다. 응답 하나를 객체로 바꾸던 감각으로는 부족하고, 참조 ID를 따라가 문단 모양·글자 모양을 붙여 줘야 원본과 같은 문서가 됩니다. 예제가 t만 다루고 넘어간 자리에서 tbl과 pic을 컨트롤 객체로 받아 보면 파서의 범위가 어디까지 넓어져야 하는지 보입니다.",
         "steps": [
           "HWPX 파일의 zip 구조를 열어 version.xml·header.xml·section0.xml이 각각 무엇을 담는지 정리하기",

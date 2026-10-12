@@ -157,7 +157,7 @@
       {
         "id": "sg-303bfa7d074c9c0d",
         "from": "kind 클러스터에 CronJob과 DaemonSet을 올려 파드마다 클러스터 IP를 하나씩 받는 것을 확인해 봤다면",
-        "to": "Job 파드에 hostNetwork와 ClusterFirstWithHostNet을 자동으로 넣는 admission webhook을 만들고, DaemonSet 적용 전후 파드 IP 소비량과 Job 파드 시작 시간을 비교하기",
+        "to": "Job 파드에 hostNetwork를 자동으로 넣는 admission webhook을 만들고, DaemonSet 적용 전후 파드 IP 소비량과 Job 파드 시작 시간을 비교하기",
         "body": "당근은 DaemonSet에 hostNetwork를 켜 2,000개 넘는 IP를 아꼈고, Job 파드에는 어드미션 컨트롤러로 자동 주입해 IP 할당 지연을 없앴습니다. 대신 리스닝 포트를 여는 잡은 포트 충돌이 나서 예외 처리가 필요했습니다. 이 트레이드오프를 멀티 노드 kind 클러스터에서 재현해 보세요.",
         "steps": [
           "멀티 노드 kind 클러스터에서 DaemonSet에 hostNetwork를 켜기 전과 후의 파드 IP 소비량을 각각 세어 비교한다",
@@ -196,7 +196,7 @@
       {
         "id": "sg-c4572277e2394c79",
         "from": "Controller-Service-Repository 계층형 구조로 송금 API와 사용자 테이블을 만들어 봤다면",
-        "to": "domain·usecase·adapter 모듈로 나누고, Strangler Fig 방식으로 유스케이스를 하나씩 옮기며 Feature Toggle로 옛 경로와 새 경로를 오가기",
+        "to": "domain·usecase·adapter 모듈로 나누고, 유스케이스를 하나씩 옮기며 플래그로 옛 경로와 새 경로를 오가기",
         "body": "당근페이 Money 프로젝트는 Service 계층 사이의 순환 참조와 Spring 기술의 코드베이스 침투 때문에 헥사고날 구조로 옮겼습니다. domain은 어떤 모듈에도 의존하지 않고, usecase는 domain만 참조하며, adapter가 구현을 담당합니다. 한 번에 갈아엎지 않고 유스케이스 단위로 점진 전환한 방식을 송금 CRUD 앱에서 재현해 보세요.",
         "steps": [
           "송금 서비스 두 개가 서로를 호출하게 만들어 순환 참조와 테스트 작성이 어려워지는 지점을 기록한다",

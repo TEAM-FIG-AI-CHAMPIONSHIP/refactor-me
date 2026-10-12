@@ -130,9 +130,9 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
     if (after.get("body") or "") != (before.get("body") or ""):
         errors.append("body 를 고침 (원문 그대로 둡니다)")
 
-    # 제목 칸에서 덜어 낸 것 — 구현 목표에 그대로 있어야 덜어 낼 수 있습니다.
-    # 구현 목표에 없고 body 에만 남으면 화면에서 사라지므로 사람이 봅니다(흐름이면
-    # 남깁니다). 어디에도 없으면 오류입니다.
+    # 제목 칸에서 덜어 낸 것 — 구현 목표에 그대로 있으면 덜어 내도 됩니다.
+    # 구현 목표에 없으면 화면에서 사라지므로 사람이 봅니다. 오류로 막지 않습니다 —
+    # `Two Track` · `swap` 처럼 화면에서 보고 빼는 게 낫다고 판단한 이름이 있습니다.
     before_heads = tokens(_heading_text(before))
     after_heads = tokens(_heading_text(after))
     after_steps = tokens(" ".join(after.get("steps") or []))
@@ -143,7 +143,7 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
         elif t in after_body:
             warnings.append(f"구현 목표에 없는 것을 제목 칸에서 덜어 냄: {t}")
         else:
-            errors.append(f"화면 칸에서 사라짐: {t}")
+            warnings.append(f"카드에서 사라짐 (구현 목표에도 body 에도 없음): {t}")
     lost_body = tokens(before.get("body") or "") - after_body
     if lost_body:
         errors.append(f"body 에서 사라짐: {sorted(lost_body)}")

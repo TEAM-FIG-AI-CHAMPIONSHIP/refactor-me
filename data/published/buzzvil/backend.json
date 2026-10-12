@@ -144,7 +144,7 @@
       {
         "id": "sg-ab98ab2753ddec93",
         "from": "Go API 서버를 만들고 응답 시간만 재 봤다면",
-        "to": "pprof 또는 Pyroscope로 flame graph를 떠서 reflection 기반 역직렬화의 CPU 비중을 찾고, 타입별 switch로 바꿔 요청당 CPU를 비교하기",
+        "to": "pprof로 flame graph를 떠서 reflection 기반 역직렬화의 CPU 비중을 찾고, 타입별 switch로 바꿔 요청당 CPU를 비교하기",
         "body": "버즈빌은 flame graph 에서 guregu/dynamo 하위 AWS SDK v1 의 JSON unmarshal 과 reflect.StructTag.Lookup 이 CPU 절반을 쓰는 것을 찾아 요청당 CPU 를 59% 줄였습니다. 네트워크 I/O 가 아니라 역직렬화가 병목이라는 것을 프로파일로 확인하는 과정이 핵심입니다.",
         "steps": [
           "로컬 DynamoDB 응답과 같은 모양의 JSON 을 reflection 으로 struct 에 넣는 핸들러를 만들고 부하를 건다",
@@ -163,7 +163,7 @@
       {
         "id": "sg-d5fc02d021631570",
         "from": "DynamoDB에 조회 API를 붙여 목록을 읽어 봤다면",
-        "to": "필터가 걸린 Query에서 Limit이 API로 전달되지 않는 상황을 확인하고, SearchLimit과 Eventually Consistent Read로 바꿔 RCU를 비교하기",
+        "to": "필터가 걸린 Query에서 Limit이 API로 전달되지 않는 상황을 확인하고, SearchLimit으로 바꿔 소비 용량을 비교하기",
         "body": "버즈빌은 guregu/dynamo 에서 Filter 와 Limit 을 같이 쓰면 Limit 이 전달되지 않아 파티션 전체(최대 1MB)를 읽는다는 점을 찾아 RCU 를 87~97% 줄였습니다. 로컬 DynamoDB 에서 같은 상황을 만들어 볼 수 있습니다.",
         "steps": [
           "dynamodb-local 에 파티션당 약 300개 아이템을 넣은 테이블을 만든다",
