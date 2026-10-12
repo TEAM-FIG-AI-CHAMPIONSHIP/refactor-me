@@ -133,7 +133,11 @@ function EvidenceList({
  * 카드를 훑을 때 "정말 이 회사 이야기인가" 를 바로 확인할 수 있어야 제안을
  * 믿고 고릅니다. 근거는 한두 편이라 늘 보여도 카드가 무거워지지 않습니다.
  *
- * 카드 안 보조 글(이 라벨, 근거 링크, 접기 줄)은 `text-body-sm` 입니다.
+ * 링크 위에 붙던 `이 회사 블로그 글` 제목은 뺐습니다. 이 화면의 카드는 모두
+ * 한 회사의 블로그 글에서 나왔고, 줄마다 `[영역] 글 제목 ↗` 꼴이라 무엇인지
+ * 링크만으로 읽힙니다.
+ *
+ * 카드 안 보조 글(근거 링크, 접기 줄)은 `text-body-sm` 입니다.
  * `text-caption`(13)은 칩 · 메타용이라, 카드에서 읽어야 하는 글에 쓰면 너무
  * 작아 보이지 않았습니다.
  *
@@ -151,12 +155,7 @@ function ProjectEvidence({
 }) {
   const items = evidenceOf(ids, evidence);
   if (items.length === 0) return null;
-  return (
-    <div className="flex flex-col gap-1.5">
-      <p className="text-body-sm text-ink-soft">이 회사 블로그 글</p>
-      <EvidenceList items={items} />
-    </div>
-  );
+  return <EvidenceList items={items} />;
 }
 
 /**
