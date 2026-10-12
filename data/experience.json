@@ -1,9 +1,9 @@
 {
-  "version": 4,
+  "version": 5,
   "groups": [
     {
       "id": "backend",
-      "title": "서버·백엔드 쪽으로 해본 것",
+      "title": "서버·백엔드 영역에서 해본 것",
       "appliesTo": [
         "backend"
       ],
@@ -62,7 +62,7 @@
     },
     {
       "id": "frontend",
-      "title": "웹 프론트엔드 쪽으로 해본 것",
+      "title": "웹 프론트엔드 영역에서 해본 것",
       "appliesTo": [
         "frontend"
       ],
@@ -116,7 +116,7 @@
     },
     {
       "id": "data-ai",
-      "title": "데이터·AI 쪽으로 해본 것",
+      "title": "데이터·AI 영역에서 해본 것",
       "appliesTo": [
         "data-ai"
       ],
@@ -180,7 +180,7 @@
     },
     {
       "id": "mobile",
-      "title": "모바일 쪽으로 해본 것",
+      "title": "모바일 영역에서 해본 것",
       "appliesTo": [
         "mobile"
       ],
@@ -259,7 +259,7 @@
     },
     {
       "id": "foundation",
-      "title": "어느 직무든 해볼 수 있는 것",
+      "title": "직무와 상관없이 해본 것",
       "items": [
         {
           "id": "write-tests",
@@ -325,7 +325,7 @@
     },
     {
       "id": "operations",
-      "title": "운영하면서 해본 것",
+      "title": "운영 영역에서 해본 것",
       "items": [
         {
           "id": "perf-tuning",
