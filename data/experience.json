@@ -2,72 +2,6 @@
   "version": 4,
   "groups": [
     {
-      "id": "foundation",
-      "title": "어느 직무든 해볼 수 있는 것",
-      "items": [
-        {
-          "id": "write-tests",
-          "label": "자동화 테스트 작성",
-          "description": "핵심 동작을 검증하는 단위·통합 테스트를 직접 작성하고 변경 시 다시 실행해 봤다"
-        },
-        {
-          "id": "external-idp-auth",
-          "label": "외부 인증 연동",
-          "description": "OAuth·OIDC 같은 외부 인증 제공자를 붙여 로그인 흐름을 직접 구성해 봤다"
-        },
-        {
-          "id": "auth-access",
-          "label": "인증과 권한 분리",
-          "description": "로그인 여부와 역할·권한에 따라 접근 범위를 나눠 구현해 봤다"
-        },
-        {
-          "id": "error-contract",
-          "label": "공통 오류 처리",
-          "description": "예외를 일관된 형식으로 처리하고 호출자가 실패 원인을 구분할 수 있게 만들어 봤다"
-        },
-        {
-          "id": "third-party-api",
-          "label": "외부 API 통합",
-          "description": "외부 API를 호출하고 인증·실패·응답 변환까지 내 서비스 흐름에 통합해 봤다"
-        },
-        {
-          "id": "layer-boundary",
-          "label": "의존성 경계 설계",
-          "description": "외부 기술이나 구현체를 바꿔도 핵심 로직 영향이 적도록 의존성 경계를 나눠 봤다"
-        },
-        {
-          "id": "environment-config",
-          "label": "환경별 설정 분리",
-          "description": "개발·테스트·운영 환경의 설정과 비밀값을 코드와 분리해 관리해 봤다"
-        },
-        {
-          "id": "deploy-pipeline",
-          "label": "배포 자동화",
-          "description": "빌드·테스트·배포 단계를 CI/CD 파이프라인으로 자동화해 봤다"
-        },
-        {
-          "id": "container-env",
-          "label": "실행 환경 재현",
-          "description": "컨테이너 등으로 개발·실행 환경을 다른 사람도 같은 조건에서 재현할 수 있게 만들어 봤다"
-        },
-        {
-          "id": "scheduled-job",
-          "label": "스케줄 작업",
-          "description": "정해진 주기나 시각에 자동 실행되는 작업을 만들고 실패 상황까지 다뤄 봤다"
-        },
-        {
-          "id": "rule-engine",
-          "label": "복잡한 규칙 구현",
-          "description": "여러 조건과 우선순위가 얽힌 도메인 규칙을 코드 구조로 옮겨 구현해 봤다"
-        },
-        {
-          "id": "quality-automation",
-          "label": "코드 품질 자동화",
-          "description": "린트·포맷·정적 분석 같은 품질 검사를 자동으로 실행되게 구성해 봤다"
-        }
-      ]
-    },
-    {
       "id": "backend",
       "title": "서버·백엔드 쪽으로 해본 것",
       "appliesTo": [
@@ -245,6 +179,45 @@
       ]
     },
     {
+      "id": "mobile",
+      "title": "모바일 쪽으로 해본 것",
+      "appliesTo": [
+        "mobile"
+      ],
+      "items": [
+        {
+          "id": "mvvm-structure",
+          "label": "화면·상태·로직 분리",
+          "description": "화면 표현과 상태·비즈니스 로직을 분리해 변경하기 쉬운 구조로 앱을 구성해 봤다"
+        },
+        {
+          "id": "device-capability",
+          "label": "기기 기능 연동",
+          "description": "카메라·위치·마이크·센서 같은 네이티브 기기 기능을 앱 흐름에 직접 연결해 봤다"
+        },
+        {
+          "id": "runtime-permission",
+          "label": "런타임 권한 흐름",
+          "description": "권한 요청·거절·재요청·설정 이동까지 포함한 사용자 권한 흐름을 구현해 봤다"
+        },
+        {
+          "id": "push-notification",
+          "label": "푸시 알림 처리",
+          "description": "푸시 토큰 등록과 수신·탭·앱 상태별 처리 흐름까지 구현해 봤다"
+        },
+        {
+          "id": "local-offline-data",
+          "label": "로컬 데이터·오프라인 처리",
+          "description": "네트워크가 없거나 불안정해도 동작하도록 로컬 저장·캐시·동기화 흐름을 구현해 봤다"
+        },
+        {
+          "id": "app-store-release",
+          "label": "스토어 배포",
+          "description": "서명·빌드 설정·심사 제출까지 거쳐 앱을 실제 스토어 배포 과정에 올려 봤다"
+        }
+      ]
+    },
+    {
       "id": "ai",
       "title": "언어 모델로 해본 것",
       "appliesTo": [
@@ -285,41 +258,68 @@
       ]
     },
     {
-      "id": "mobile",
-      "title": "모바일 쪽으로 해본 것",
-      "appliesTo": [
-        "mobile"
-      ],
+      "id": "foundation",
+      "title": "어느 직무든 해볼 수 있는 것",
       "items": [
         {
-          "id": "mvvm-structure",
-          "label": "화면·상태·로직 분리",
-          "description": "화면 표현과 상태·비즈니스 로직을 분리해 변경하기 쉬운 구조로 앱을 구성해 봤다"
+          "id": "write-tests",
+          "label": "자동화 테스트 작성",
+          "description": "핵심 동작을 검증하는 단위·통합 테스트를 직접 작성하고 변경 시 다시 실행해 봤다"
         },
         {
-          "id": "device-capability",
-          "label": "기기 기능 연동",
-          "description": "카메라·위치·마이크·센서 같은 네이티브 기기 기능을 앱 흐름에 직접 연결해 봤다"
+          "id": "external-idp-auth",
+          "label": "외부 인증 연동",
+          "description": "OAuth·OIDC 같은 외부 인증 제공자를 붙여 로그인 흐름을 직접 구성해 봤다"
         },
         {
-          "id": "runtime-permission",
-          "label": "런타임 권한 흐름",
-          "description": "권한 요청·거절·재요청·설정 이동까지 포함한 사용자 권한 흐름을 구현해 봤다"
+          "id": "auth-access",
+          "label": "인증과 권한 분리",
+          "description": "로그인 여부와 역할·권한에 따라 접근 범위를 나눠 구현해 봤다"
         },
         {
-          "id": "push-notification",
-          "label": "푸시 알림 처리",
-          "description": "푸시 토큰 등록과 수신·탭·앱 상태별 처리 흐름까지 구현해 봤다"
+          "id": "error-contract",
+          "label": "공통 오류 처리",
+          "description": "예외를 일관된 형식으로 처리하고 호출자가 실패 원인을 구분할 수 있게 만들어 봤다"
         },
         {
-          "id": "local-offline-data",
-          "label": "로컬 데이터·오프라인 처리",
-          "description": "네트워크가 없거나 불안정해도 동작하도록 로컬 저장·캐시·동기화 흐름을 구현해 봤다"
+          "id": "third-party-api",
+          "label": "외부 API 통합",
+          "description": "외부 API를 호출하고 인증·실패·응답 변환까지 내 서비스 흐름에 통합해 봤다"
         },
         {
-          "id": "app-store-release",
-          "label": "스토어 배포",
-          "description": "서명·빌드 설정·심사 제출까지 거쳐 앱을 실제 스토어 배포 과정에 올려 봤다"
+          "id": "layer-boundary",
+          "label": "의존성 경계 설계",
+          "description": "외부 기술이나 구현체를 바꿔도 핵심 로직 영향이 적도록 의존성 경계를 나눠 봤다"
+        },
+        {
+          "id": "environment-config",
+          "label": "환경별 설정 분리",
+          "description": "개발·테스트·운영 환경의 설정과 비밀값을 코드와 분리해 관리해 봤다"
+        },
+        {
+          "id": "deploy-pipeline",
+          "label": "배포 자동화",
+          "description": "빌드·테스트·배포 단계를 CI/CD 파이프라인으로 자동화해 봤다"
+        },
+        {
+          "id": "container-env",
+          "label": "실행 환경 재현",
+          "description": "컨테이너 등으로 개발·실행 환경을 다른 사람도 같은 조건에서 재현할 수 있게 만들어 봤다"
+        },
+        {
+          "id": "scheduled-job",
+          "label": "스케줄 작업",
+          "description": "정해진 주기나 시각에 자동 실행되는 작업을 만들고 실패 상황까지 다뤄 봤다"
+        },
+        {
+          "id": "rule-engine",
+          "label": "복잡한 규칙 구현",
+          "description": "여러 조건과 우선순위가 얽힌 도메인 규칙을 코드 구조로 옮겨 구현해 봤다"
+        },
+        {
+          "id": "quality-automation",
+          "label": "코드 품질 자동화",
+          "description": "린트·포맷·정적 분석 같은 품질 검사를 자동으로 실행되게 구성해 봤다"
         }
       ]
     },
