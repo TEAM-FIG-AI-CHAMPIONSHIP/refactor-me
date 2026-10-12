@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Analysis, ExperienceItem } from "@/types/data";
+import type {
+  Analysis,
+  ExperienceCatalog,
+  ExperienceItem,
+} from "@/types/data";
 import {
+  describeExperience,
   mePlacement,
   type Stage,
 } from "@/lib/personalize";
@@ -20,6 +25,7 @@ import {
   wasFollowUpShown,
 } from "@/lib/follow-up-shown";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
+import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
 import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
 import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
@@ -68,6 +74,14 @@ import { RoadmapExport } from "./RoadmapExport";
  * 화면을 옮기면 카드 모양과 담는 법이 바뀌어, 다른 것을 보고 있는 것처럼
  * 읽혔습니다. 이 화면에만 있는 것 — 묶는 기준, 카드의 경험 줄, 주소에 싣는
  * 담기, 경험 순서의 로드맵 — 은 그대로 둡니다.
+ * ──────────────────────────────────────────────────────────────────────
+ *
+ * ── 개인화가 됐다는 것을 보이게 ────────────────────────────────────────
+ *
+ * 모양을 원본과 맞추고 나니 두 화면이 거의 같아 보여, 이 화면이 내 경험으로
+ * 다시 나눈 것이라는 점이 카드 속 작은 글씨에만 남았습니다. 그래서 맨 위에
+ * `내 경험` 요약을 둡니다 — 무엇을 기준으로 나눴는지. 역매칭 결과 화면과 같은
+ * 부품(`ExperienceSummary`)이라, 바로 앞 화면에서 본 것이 이어집니다.
  * ──────────────────────────────────────────────────────────────────────
  */
 /**
@@ -183,7 +197,7 @@ type Row = Item & ReturnType<typeof mePlacement>;
 export function MyStages({
   analysis,
   role,
-  catalogVersion,
+  catalog,
   dataVersion,
   itemLabels,
   experienceHref,
@@ -199,7 +213,8 @@ export function MyStages({
    * 분석 파일의 `job.slug` 대신 이 값을 씁니다.
    */
   role: string;
-  catalogVersion: number;
+  /** 경험 목록. 저장된 경험의 판(`version`)과, 내 경험 요약의 이름을 읽습니다. */
+  catalog: ExperienceCatalog;
   /** 데이터 판. 주소에 담긴 선택이 이 판에서 나온 것일 때만 읽습니다. */
   dataVersion: string;
   /** 경험 항목 id → 사람이 읽는 이름. 화면에 id 를 내보이지 않기 위해 받습니다. */
@@ -215,7 +230,7 @@ export function MyStages({
    */
   selfHref: string;
 }) {
-  const input = useExperience(catalogVersion);
+  const input = useExperience(catalog.version);
   const picks = useRoadmapPicks(dataVersion);
 
   /* ── 후속 질문(#256) ──────────────────────────────────────────────────
@@ -309,6 +324,8 @@ export function MyStages({
     analysis.evidence.map((item) => [item.id, item]),
   );
   const label = (id: string) => itemLabels[id] ?? id;
+  /* 맨 위 `내 경험` 요약. 역매칭 결과 화면과 같은 값 · 같은 모양입니다. */
+  const done = describeExperience(input, catalog, role);
 
   /* 묶음과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
      개수로 나누므로, 묶음 설명과 카드 줄이 같은 수를 말합니다. */
@@ -447,6 +464,21 @@ export function MyStages({
 
   return (
     <div className="flex flex-col gap-11">
+      {/* 무엇을 기준으로 나눴는지 먼저 보여 줍니다. 바로 앞 화면(역매칭 결과)의
+          `내 경험` 과 같은 부품이라, 거기서 본 것이 여기서도 이어집니다.
+          고치러 가면 이 화면으로 돌아오게 적어 둡니다(빈 화면의
+          `경험 고르러 가기` 와 같습니다). */}
+      <ExperienceSummary
+        done={done}
+        editHref={experienceHref}
+        onEdit={() =>
+          beginMatchFlow(
+            role,
+            window.location.pathname + window.location.search,
+          )
+        }
+      />
+
       {/* 묶음보다 위에 둡니다. 답하면 아래 카드의 표시나 묶음이 바뀌어야
           "답하면 결과에 바로 반영돼요" 가 말이 됩니다. 전제 하나만 지워지면
           같은 위 묶음 안에서 문구만 바뀝니다. */}

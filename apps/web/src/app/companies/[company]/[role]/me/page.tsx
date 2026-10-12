@@ -154,7 +154,9 @@ export default async function CompanyResultForMePage({ params }: Props) {
             <MyStages
               analysis={analysis}
               role={role}
-              catalogVersion={catalog.version}
+              /* 내 경험 요약(`describeExperience`)이 이 직무에서 보이는 경험
+                 묶음과 이름을 읽습니다. 역매칭 결과 화면도 같은 것을 받습니다. */
+              catalog={catalog}
               /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 재생성 뒤에
                  옛 주소를 열면 담아 둔 것이 왜 비는지 화면이 말해 줍니다 —
                  `roadmap-picks.ts` 에 적었습니다.
