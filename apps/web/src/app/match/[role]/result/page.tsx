@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import {
   getExperienceCatalog,
   listRoles,
-  listJobs,
   listReverseCandidates,
   dataSource,
 } from "@/lib/data";
@@ -21,12 +20,6 @@ export default async function MatchResultPage({ params }: Props) {
   const { role } = await params;
   const job = listRoles().find((candidate) => candidate.slug === role);
   if (!job) notFound();
-
-  /* 직무 존재 여부는 listRoles(구조), 화면에 보여줄 회사 수는 listJobs(내용)
-     에서 옵니다. 이 직무에 아직 매칭 가능한 회사가 없으면 0입니다 — 그 경우
-     에도 화면 자체는 열려야 합니다. */
-  const companyCount =
-    listJobs().find((candidate) => candidate.slug === role)?.companyCount ?? 0;
 
   const catalog = getExperienceCatalog();
 
@@ -56,7 +49,6 @@ export default async function MatchResultPage({ params }: Props) {
             catalog={catalog}
             role={job.slug}
             roleName={job.name}
-            companyCount={companyCount}
             candidates={candidates}
           />
         </PageWidth>
