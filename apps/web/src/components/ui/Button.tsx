@@ -42,11 +42,15 @@ const BASE = [
  *           화면의 가장 중요한 버튼이 아니라 패널 안 동작에만 씁니다.
  *           모서리는 GitHub 처럼 6px 로 조금 더 둥급니다 — 작은 버튼에 3px 를
  *           주면 각진 네모로 보여 누를 것처럼 읽히지 않습니다
+ *  iconSmall  테두리 · 바탕 없이 아이콘만 떠 있는 36px 정사각형. `ghost` 와
+ *           같이 쓰고, 마우스를 올리면 연한 바탕이 깔려 버튼인 것이
+ *           드러납니다. `compact` 처럼 44px 보다 작으니 보조 동작에만 씁니다
  */
 const SHAPES = {
   text: "min-h-11 rounded-btn px-5 py-3 font-medium",
   icon: "size-11 shrink-0 rounded-btn p-0 font-medium",
   compact: "min-h-9 rounded-md px-4 py-2 font-semibold",
+  iconSmall: "size-9 shrink-0 rounded-md p-0 font-medium",
 } as const;
 
 export function Button({
@@ -69,17 +73,19 @@ export function Button({
 /** 눌러서 다른 화면으로 가는 것. 생김새는 Button 과 같습니다. */
 export function ButtonLink({
   variant = "secondary",
+  shape = "text",
   className,
   href,
   ...props
 }: AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: Variant;
+  shape?: keyof typeof SHAPES;
   href: string;
 }) {
   return (
     <Link
       href={href}
-      className={cn(BASE, SHAPES.text, VARIANTS[variant], className)}
+      className={cn(BASE, SHAPES[shape], VARIANTS[variant], className)}
       {...props}
     />
   );

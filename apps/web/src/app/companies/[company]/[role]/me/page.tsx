@@ -11,7 +11,7 @@ import {
 import { roleItemIds } from "@/lib/personalize";
 import { routes } from "@/lib/routes";
 import { PageWidth } from "@/components/ui/PageWidth";
-import { CompanyStepHeader } from "@/components/ui/CompanyStepHeader";
+import { StepHeader } from "@/components/ui/StepHeader";
 import { CommandLine } from "@/components/ui/CommandLine";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
@@ -19,10 +19,7 @@ import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 import { MyStages } from "./MyStages";
 
-type Props = {
-  params: Promise<{ company: string; role: string }>;
-  searchParams: Promise<{ from?: string | string[] }>;
-};
+type Props = { params: Promise<{ company: string; role: string }> };
 
 export const dynamicParams = false;
 
@@ -57,16 +54,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * 경험이 없을 때 입력 화면으로 바로 보내지 않습니다. 링크를 받고 처음 온
  * 사람이 이 화면이 무엇인지 보고 나서 정할 수 있어야 합니다.
+ *
+ * ── 역매칭 흐름의 한 화면입니다 ─────────────────────────────────────────
+ *
+ * 주소는 `/companies` 아래지만 들어오는 길은 역매칭 결과의 회사 카드
+ * 하나뿐입니다. 회사 흐름(관심 회사 선택 → 제안)에서 경험 입력으로 가는 길이
+ * #295 에서 빠지면서 회사 쪽 입구가 사라졌습니다. 그래서 머리는 역매칭
+ * 단계(`StepHeader`)이고, 경험을 고치러 가는 곳도 역매칭의 GitHub 저장소
+ * 화면입니다.
+ *
+ * 전에는 결과 카드가 `?from=match` 를 붙이고 이 화면이 그것으로 "이전" 을
+ * 갈랐습니다. 가를 길이 하나뿐이라 뺐습니다 — 예전 링크로 와도 표시를
+ * 읽지 않을 뿐 그대로 열립니다. 주소 자체는 옮기지 않았습니다. 담은
+ * 프로젝트를 싣는 `?picked=` 공유 링크와 내보낸 문서가 이 주소를 씁니다.
  */
-export default async function CompanyResultForMePage({
-  params,
-  searchParams,
-}: Props) {
+export default async function CompanyResultForMePage({ params }: Props) {
   const { company, role } = await params;
-  const { from } = await searchParams;
-  /* 결과 카드만 `?from=match` 를 붙입니다. 회사 페이지·경험 입력에서 온
-     사람은 역매칭을 거친 적이 없어서, 뒤로가 그쪽으로 가면 안 됩니다. */
-  const fromMatch = from === "match";
   const analysis = getAnalysis(company, role);
   if (!analysis) notFound();
 
@@ -94,7 +97,7 @@ export default async function CompanyResultForMePage({
 
   return (
     <>
-      <CompanyStepHeader current="done" />
+      <StepHeader current="done" role={role} />
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
@@ -132,6 +135,7 @@ export default async function CompanyResultForMePage({
           <Suspense fallback={<div className="min-h-64" />}>
             <MyStages
               analysis={analysis}
+              role={role}
               catalogVersion={catalog.version}
               /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 재생성 뒤에
                  옛 주소를 열면 담아 둔 것이 왜 비는지 화면이 말해 줍니다 —
@@ -141,7 +145,7 @@ export default async function CompanyResultForMePage({
                  데이터가 같은 판이 되어, id 는 바뀌었는데 가드가 안 걸립니다. */
               dataVersion={analysis.generatedAt.replace(/\D/g, "").slice(0, 14)}
               itemLabels={itemLabels}
-              experienceHref={routes.companyExperience(company, role)}
+              experienceHref={routes.matchRepository(role)}
               /* 카드에 적을 수 있는 경험의 범위입니다. 이 직무에서 고를 수 있는
                  항목만 넘깁니다 — 다른 직무 항목을 권하면 경험 입력 화면에서
                  찾을 수조차 없는 것을 가리킵니다. */
@@ -153,34 +157,19 @@ export default async function CompanyResultForMePage({
 
           <StepNav
             back={
-              fromMatch ? (
-                <ButtonLink
-                  variant="secondary"
-                  href={routes.matchResult(role)}
-                >
-                  <ArrowLeftIcon size={14} strokeWidth={1.7} />
-                  다른 회사 보기
-                </ButtonLink>
-              ) : (
-                <ButtonLink
-                  variant="secondary"
-                  href={routes.companyResult(company, role)}
-                >
-                  <ArrowLeftIcon size={14} strokeWidth={1.7} />
-                  전체 제안 보기
-                </ButtonLink>
-              )
+              <ButtonLink variant="secondary" href={routes.matchResult(role)}>
+                <ArrowLeftIcon size={14} strokeWidth={1.7} />
+                다른 회사 보기
+              </ButtonLink>
             }
             next={
-              fromMatch ? (
-                <ButtonLink
-                  variant="secondary"
-                  href={routes.companyResult(company, role)}
-                >
-                  전체 제안 보기
-                  <ArrowRightIcon size={16} />
-                </ButtonLink>
-              ) : undefined
+              <ButtonLink
+                variant="secondary"
+                href={routes.companyResult(company, role)}
+              >
+                전체 제안 보기
+                <ArrowRightIcon size={16} />
+              </ButtonLink>
             }
           />
         </PageWidth>

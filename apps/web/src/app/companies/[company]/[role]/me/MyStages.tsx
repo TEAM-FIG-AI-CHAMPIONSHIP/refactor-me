@@ -7,6 +7,7 @@ import {
   type Stage,
 } from "@/lib/personalize";
 import { saveExperience, useExperience } from "@/lib/experience-store";
+import { beginMatchFlow } from "@/lib/match-flow-store";
 import {
   applyAnswer,
   cardsOf,
@@ -321,6 +322,7 @@ function SuggestionRow({
 
 export function MyStages({
   analysis,
+  role,
   catalogVersion,
   dataVersion,
   itemLabels,
@@ -330,6 +332,13 @@ export function MyStages({
   selfHref,
 }: {
   analysis: Analysis;
+  /**
+   * 화면 주소의 직무. `experienceHref` 를 만든 값과 같아야 합니다 — 돌아갈
+   * 곳을 적는 흐름(`beginMatchFlow`)의 직무가 거기서 읽는 직무(`useMatchFlow`)와
+   * 다르면, 검사에서 걸러져 아무 말 없이 역매칭 결과로 돌아갑니다(#312 리뷰).
+   * 분석 파일의 `job.slug` 대신 이 값을 씁니다.
+   */
+  role: string;
   catalogVersion: number;
   /** 데이터 판. 주소에 담긴 선택이 이 판에서 나온 것일 때만 읽습니다. */
   dataVersion: string;
@@ -409,7 +418,19 @@ export function MyStages({
           title="아직 고른 경험이 없어요"
           description="만든 것을 알려주면 이 회사에서 만들어 볼 프로젝트를 만들 순서대로 나눠 드려요."
         />
-        <ButtonLink href={experienceHref} className="self-start">
+        <ButtonLink
+          href={experienceHref}
+          className="self-start"
+          /* 경험을 다 넣으면 이 화면(담은 프로젝트 `?picked=` 포함)으로
+             돌아오게 적어 둡니다. 적지 않으면 역매칭 결과 목록으로 가서 보던
+             회사를 다시 찾아야 했습니다(#312 리뷰). */
+          onClick={() =>
+            beginMatchFlow(
+              role,
+              window.location.pathname + window.location.search,
+            )
+          }
+        >
           경험 고르러 가기
           <ArrowRightIcon size={16} />
         </ButtonLink>

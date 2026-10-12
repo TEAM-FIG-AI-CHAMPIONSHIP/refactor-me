@@ -12,16 +12,12 @@ export const routes = {
   match: "/match",
   companyResult: (company: string, role: string) =>
     `/companies/${segment(company)}/${segment(role)}`,
-  /** 같은 조합을 고른 경험 기준으로 다시 본 화면. */
+  /**
+   * 같은 조합을 고른 경험 기준으로 다시 본 화면. 역매칭 결과의 회사 카드가
+   * 여기로 옵니다 — 주소는 `/companies` 아래지만 역매칭 흐름의 한 화면입니다.
+   */
   companyResultForMe: (company: string, role: string) =>
     `/companies/${segment(company)}/${segment(role)}/me`,
-  /**
-   * 회사 흐름의 경험 입력. 역매칭 흐름의 `/match/{직무}/experience` 와 같은
-   * 폼을 쓰지만 주소를 나눕니다 — 회사 쪽은 GitHub 단계가 없어서 그 흐름의
-   * 단계 표시와 "이전" 이 맞지 않습니다.
-   */
-  companyExperience: (company: string, role: string) =>
-    `/companies/${segment(company)}/${segment(role)}/experience`,
   matchRepository: (role: string) => `/match/${segment(role)}/repository`,
   matchExperience: (role: string) => `/match/${segment(role)}/experience`,
   matchResult: (role: string) => `/match/${segment(role)}/result`,

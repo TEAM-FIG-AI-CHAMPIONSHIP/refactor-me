@@ -181,6 +181,32 @@ export function useMatchFlow(role: string): MatchFlow | null {
   return flow?.role === role ? flow : null;
 }
 
+/**
+ * 다른 화면에서 이 흐름으로 들어올 때, 경험을 다 넣고 돌아갈 곳을 적습니다.
+ *
+ * 지금 쓰는 곳은 `/companies/{회사}/{직무}/me` 의 "경험 고르러 가기" 하나입니다
+ * (#312 리뷰). 공유 링크로 처음 온 사람이 경험을 넣고 나면 받은 링크의 회사로
+ * 돌아와야 합니다. 돌아갈 곳을 적지 않으면 `finishMatchFlow()` 가 역매칭 결과
+ * 목록으로 보내서, 보던 회사를 다시 찾아 들어가야 했습니다.
+ *
+ * `returnTo` 에는 주소의 `?picked=` 까지 싣습니다 — 담은 프로젝트가 주소에만
+ * 있어서(`roadmap-picks.ts`) 빼면 돌아와도 담은 것이 비어 있습니다.
+ *
+ * 같은 직무로 진행 중이던 흐름이 있으면 넣어 둔 저장소와 분석은 그대로 두고
+ * 돌아갈 곳만 바꿉니다.
+ */
+export function beginMatchFlow(role: string, returnTo: string): void {
+  const current = getSnapshot();
+  const same = current?.role === role;
+  write({
+    role,
+    returnTo: safeReturnTo(returnTo, role),
+    repositories: same ? current.repositories : [],
+    repositoryKeywords: same ? current.repositoryKeywords : {},
+    analyses: same ? current.analyses : {},
+  });
+}
+
 export function saveMatchRepositories(
   role: string,
   repositories: string[],
@@ -445,33 +471,38 @@ export function finishMatchFlow(role: string): {
 }
 
 /**
- * 이 흐름에서 나갈 곳.
+ * 이 흐름에서 나갈 곳. 단계 표시의 1단계와 화면 안의 나가기 버튼이 **같은
+ * 곳을 가리킨다**는 약속을 한곳에서 지킵니다.
  *
- * 전에는 회사 결과에서 시작했으면 그 회사 결과로 돌아갔습니다. #163 이 회사
- * 갈래에 전용 경험 화면(`/companies/{회사}/{직무}/experience`)을 만들면서
- * 회사 흐름이 `/match` 로 건너올 일이 없어졌고, `returnTo` 에 회사 주소를
- * 넣던 `beginMatchFlow()` 도 함께 쓸모가 없어져 지웠습니다. 그래서 지금
- * 나갈 곳은 늘 직무 선택입니다.
+ * 회사 화면(`/companies/{회사}/{직무}/me`)에서 들어왔으면(`beginMatchFlow`)
+ * 그 화면이 1단계이자 돌아갈 곳이고, 아니면 직무 선택입니다. 경험을 다 넣은
+ * 뒤의 이동(`finishMatchFlow().returnTo`)도 같은 값을 따라서, 나가기 버튼과
+ * 완료 뒤 이동이 어긋나지 않습니다.
  *
- * 값이 하나뿐이어도 훅으로 남깁니다 — 단계 표시의 1단계와 화면 안의 나가기
- * 버튼이 **같은 곳을 가리킨다**는 약속을 한곳에서 지키기 위해서입니다. 회사
- * 갈래가 다시 이 흐름으로 들어오게 되면 여기만 고치면 됩니다.
+ * 역사 — #163 이 회사 갈래에 전용 경험 화면을 만들면서 회사 쪽에서 `/match`
+ * 로 건너올 일이 없어져 이 분기와 `beginMatchFlow()` 를 지웠습니다. 그 전용
+ * 화면을 #312 에서 지우고 `/me` 의 "경험 고르러 가기" 가 다시 이 흐름으로
+ * 들어오게 되어 되살렸습니다.
  *
- * ── 한 가지 남는 경우 ──────────────────────────────────────────────────
+ * ── 남는 경우 ──────────────────────────────────────────────────────────
  *
- * 정확히는 "도달 불가" 가 아니라 "새로 만들어지지 않을 뿐" 입니다. 세션을
- * 되읽는 경로가 살아 있고 `safeReturnTo` 는 `/` 로 시작하기만 하면 통과시켜서,
- * `#164` 이전에 `returnTo: "/companies/…"` 가 적힌 **탭이 아직 열려 있다면**
- * 그 값이 그대로 남아 있습니다.
- *
- * 그런 탭에서는 나가기 버튼이 `직무 고르기` 로 바뀌는 반면 경험 저장 뒤
- * 이동은 `finishMatchFlow().returnTo` 를 따라 회사 결과로 갑니다
- * (`ExperienceForm` 의 `router.push`). 둘이 어긋나지만 각각은 멀쩡한
- * 목적지이고, `sessionStorage` 라 탭을 닫으면 사라집니다. 이 때문에 로직을
- * 더 넣지 않기로 했습니다 — 있지도 않은 경로를 위해 분기를 만드는 쪽이
- * 나중에 더 헷갈립니다.
+ * `/me` 에서 들어왔다가 중간에 그만두고, 같은 탭에서 같은 직무로 처음부터
+ * 다시 시작하면 돌아갈 곳이 그 회사 화면으로 남아 있습니다. 나가기 버튼과
+ * 1단계가 "회사 화면" 으로 보여 어디로 가는지는 드러나고, 경험을 다 넣으면
+ * 흐름이 지워지며, `sessionStorage` 라 탭을 닫아도 사라집니다.
  * ──────────────────────────────────────────────────────────────────────
  */
-export function useMatchExit(_role: string): { href: string; label: string } {
+export function useMatchExit(role: string): { href: string; label: string } {
+  return matchExit(useMatchFlow(role));
+}
+
+/** `useMatchExit` 의 판단만. 훅 없이 시험할 수 있게 떼어 둡니다. */
+export function matchExit(flow: MatchFlow | null): {
+  href: string;
+  label: string;
+} {
+  if (flow?.returnTo.startsWith("/companies/")) {
+    return { href: flow.returnTo, label: "회사 화면" };
+  }
   return { href: routes.match, label: "직무 고르기" };
 }
