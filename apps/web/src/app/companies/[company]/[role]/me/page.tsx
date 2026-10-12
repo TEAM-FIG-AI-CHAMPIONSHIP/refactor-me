@@ -72,10 +72,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * ── 모양은 원본 결과 화면(`/companies/{회사}/{직무}`)과 같습니다 ──────────
  *
- * 제목 · 채용 페이지 링크 · 영역 칩, 묶음마다 창 하나, 같은 카드입니다. 같은
- * 회사×직무의 같은 제안을 경험 기준으로 다시 놓은 화면이라, 모양이 달라지면
- * 다른 것을 보고 있는 것처럼 읽힙니다. 다른 것은 명령 끝의 `--me`, 제목 아래
- * 한 줄, 묶는 기준, 카드의 경험 줄뿐입니다.
+ * 제목 · 채용 페이지 링크 · 영역 칩, 묶음마다 창 하나, 같은 카드와 같은
+ * 내보내기 창입니다. 같은 회사×직무의 같은 제안을 경험 기준으로 다시 놓은
+ * 화면이라, 모양이 달라지면 다른 것을 보고 있는 것처럼 읽힙니다. 다른 것은
+ * 명령 끝의 `--me`, 제목 아래 한 줄, 묶는 기준, 카드의 경험 줄뿐입니다.
  */
 export default async function CompanyResultForMePage({ params }: Props) {
   const { company, role } = await params;

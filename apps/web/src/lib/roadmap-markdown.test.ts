@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toRoadmapMarkdown } from "./roadmap-markdown";
+import { roadmapFileName, toRoadmapMarkdown } from "./roadmap-markdown";
 
 describe("로드맵 마크다운", () => {
   it("칸으로 묶고, 칸 이름 뒤에 한 걸음 역량을 덧붙인다", () => {
@@ -97,6 +97,14 @@ describe("로드맵 마크다운", () => {
     );
     expect(md).toContain(
       "#### 재처리\n> 얻을 경험: 모니터링·관측성 구성\n- [ ] 아침 리포트를 만든다",
+    );
+  });
+});
+
+describe("로드맵 파일 이름", () => {
+  it("결과 화면 내보내기와 같은 꼴에 _roadmap 을 붙인다", () => {
+    expect(roadmapFileName("oliveyoung", "frontend")).toBe(
+      "refactor-me_oliveyoung_frontend_roadmap.md",
     );
   });
 });

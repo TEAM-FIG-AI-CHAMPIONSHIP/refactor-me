@@ -21,6 +21,7 @@ import {
 } from "@/lib/follow-up-shown";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { useRoadmapPicks } from "@/lib/roadmap-picks";
+import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -58,7 +59,8 @@ import { RoadmapExport } from "./RoadmapExport";
  *
  * 묶음마다 창(`SuggestionWindow`) 하나, 그 안에 원본과 같은 카드
  * (`ProjectCard`)를 2열로 놓고 4장 뒤는 접습니다(`FoldedGrid`). 담기도 원본처럼
- * 별 · 카드 전체이고, 근거 링크는 늘 보이고 구현 목표만 접힙니다.
+ * 별 · 카드 전체이고, 근거 링크는 늘 보이고 구현 목표만 접힙니다. 내보내기
+ * 창도 원본과 같습니다(`ExportWindow`).
  *
  * 전에는 이 화면만 1열 목록에 `로드맵에 담기` 체크 줄, `해볼 것 N가지 · 이 회사
  * 블로그 글 N편` 접힌 줄을 따로 그렸습니다. 같은 회사×직무의 같은 제안인데
@@ -476,6 +478,7 @@ export function MyStages({
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
+        fileName={roadmapFileName(analysis.company.slug, role)}
         /* 화면에 쓴 문장 그대로 내보냅니다. 붙여 넣은 글을 나중에 화면과 맞춰
            볼 사람이 있어서, 여기만 짧은 이름을 따로 두지 않습니다. */
         groupTitles={GROUP_NOTE}
@@ -498,7 +501,6 @@ export function MyStages({
                 : gainedLabel(row.gainedIds) || undefined,
             })),
         )}
-        onClear={picks.clear}
       />
     </div>
   );
