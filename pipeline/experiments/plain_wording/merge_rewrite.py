@@ -1,0 +1,108 @@
+"""다시 쓴 문구를 게시본 위에 덮고 검사합니다(#252). API 를 부르지 않습니다.
+
+다시 쓰기 자체는 Claude Code 세션에서 사람이 지켜보며 합니다. 이 스크립트는
+그 결과(문구 필드만 담은 파일)를 받아
+
+1. 게시본 카드 위에 **문구 필드만** 덮고 — `id` · `generatedAt` ·
+   `evidenceIds` · 경험 항목은 원문 그대로 옮겨 담습니다
+2. `wording_checks.py` 로 오류 · 경고를 내고
+3. ``--apply`` 를 주면 오류가 없는 조합만 ``data/published`` 에 씁니다.
+
+입력: ``data/work/plain_wording/{run}/{회사}__{직무}.wording.json``
+
+    {"new": [{"id", "title", "body", "steps"}],
+     "deepen": [{"id", "from", "to", "body", "steps"}]}
+
+사용법:
+  pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run sample-1
+  pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run sample-1 --apply
+
+``run_backfill_suggestion_ids.py`` 는 돌리지 않습니다 — `id` 를 바뀐 문구의
+해시로 다시 매겨 담아 둔 항목이 복원되지 않습니다(#252).
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wording_checks import check_analysis, has_errors  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+PUBLISHED = ROOT / "data" / "published"
+WORK = ROOT / "data" / "work" / "plain_wording"
+
+FIELDS = {"new": ("title", "body", "steps"), "deepen": ("from", "to", "body", "steps")}
+
+
+def merge(before: dict, wording: dict) -> dict:
+    after = copy.deepcopy(before)
+    for kind, fields in FIELDS.items():
+        by_id = {c["id"]: c for c in wording.get(kind, [])}
+        for s in after["suggestions"][kind]:
+            c = by_id.pop(s["id"], None)
+            if c is not None:
+                for f in fields:
+                    s[f] = c[f]
+        if by_id:  # 게시본에 없는 id — 순서 비교에서 오류가 나게 붙입니다
+            after["suggestions"][kind] += [{"id": i} for i in by_id]
+    return after
+
+
+def dump(data: dict) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--apply", action="store_true", help="오류 없는 조합을 게시본에 씁니다")
+    parser.add_argument("-v", "--verbose", action="store_true", help="경고를 카드별로 보입니다")
+    args = parser.parse_args()
+
+    run_dir = WORK / args.run
+    files = sorted(run_dir.glob("*.wording.json"))
+    if not files:
+        raise SystemExit(f"{run_dir.relative_to(ROOT)} 에 *.wording.json 이 없습니다")
+
+    failed = 0
+    for path in files:
+        company, role = path.name.removesuffix(".wording.json").split("__")
+        target = PUBLISHED / company / f"{role}.json"
+        before = json.loads(target.read_text(encoding="utf-8"))
+        after = merge(before, json.loads(path.read_text(encoding="utf-8")))
+        report = check_analysis(before, after)
+        (run_dir / f"{company}__{role}.report.json").write_text(dump(report), encoding="utf-8")
+
+        cards = report["cards"].values()
+        errors = report["errors"] + [e for c in cards for e in c["errors"]]
+        warnings = sum(len(c["warnings"]) for c in cards)
+        moved = sum(len(c["moved"]) for c in cards)
+        mark = "✗" if has_errors(report) else "✓"
+        print(f"{mark} {company}/{role}: 오류 {len(errors)} · 경고 {warnings} · body 로 옮김 {moved}")
+        for e in report["errors"]:
+            print(f"    ! {e}")
+        for card_id, r in report["cards"].items():
+            for e in r["errors"]:
+                print(f"    ! {card_id}: {e}")
+            if args.verbose:
+                for w in r["warnings"]:
+                    print(f"    · {card_id}: {w}")
+                if r["moved"]:
+                    print(f"    → {card_id}: body 로 옮김 {r['moved']}")
+
+        if has_errors(report):
+            failed += 1
+        elif args.apply:
+            target.write_text(dump(after), encoding="utf-8")
+
+    if args.apply:
+        print(f"게시본에 씀: {len(files) - failed}개 · 오류로 건너뜀: {failed}개")
+
+
+if __name__ == "__main__":
+    main()
