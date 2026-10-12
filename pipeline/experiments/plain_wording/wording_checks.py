@@ -4,6 +4,11 @@
 볼 것)로 나눕니다. 길이는 목표라 경고, 내용이 빠지거나 새로 생기는 것은
 오류입니다(문서의 "다시 쓸 때만 지키는 것").
 
+**내용 검사는 영문 낱말과 숫자만 봅니다.** 한국어로만 적힌 동작이나 말(`서비스
+쿼리`, `배치성`)이 빠지거나 새로 생겨도 오류가 나지 않습니다. "오류 0" 은 한국어
+내용에 대해서는 아무것도 보장하지 않으므로, 원문과 견주는 사람 확인을 따로 합니다
+(README "사람이 확인할 것").
+
 같은 검사를 나중에 생성 검증에도 겁니다(#252 할 일 3). 그때 정식 모듈로
 옮깁니다.
 """
@@ -17,16 +22,13 @@ from typing import Any
 
 LIMITS = {"title": 40, "from": 40, "to": 60, "step": 60}
 
+# 고치는 필드는 이것뿐이고, 카드의 나머지 필드는 전부 그대로여야 합니다. 고정 필드를
+# 목록으로 적지 않습니다 — 나중에 카드에 필드가 생겨도 검사가 그대로 잡습니다.
 WORDING_FIELDS = ("title", "from", "to", "body", "steps")
 DISPLAY_FIELDS = ("title", "from", "to", "steps")
-FROZEN_FIELDS = (
-    "id",
-    "domainId",
-    "evidenceIds",
-    "coversItemIds",
-    "fromItemIds",
-    "juniorDemand",
-)
+
+# 칸마다 끝맺음(문서의 "칸마다"). 어긋나면 경고입니다.
+ENDINGS = {"title": "기", "from": "봤다면", "to": "기", "step": "다"}
 
 # 흔한 약어 — 원문에 없었어도 새로 쓰면 오류가 아니라 경고입니다(`userId` → `사용자 ID`).
 ALLOWED_ABBREVIATIONS = {
@@ -47,6 +49,12 @@ NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 # 수 있는 것은 설정 키 · 컬럼 이름 같은 snake_case 입니다.
 IDENTIFIER_RE = re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+PAREN_RE = re.compile(r"\([^()]*\)")
+# 괄호 뒤 조사. 괄호 앞 낱말의 받침에 맞춥니다 — `값(ETag)을`, `설정(ForwardConfig)이`.
+PAREN_JOSA_RE = re.compile(
+    r"([가-힣])\([^()]*\)(으로|로|을|를|이|가|은|는|과|와)(?=$|[^가-힣])"
+)
+JOSA_PAIRS = {"을": "를", "이": "가", "은": "는", "과": "와", "으로": "로"}
 
 
 # ── 낱말 뽑기 ─────────────────────────────────────────────────────────────────
@@ -61,6 +69,21 @@ def tokens(text: str) -> set[str]:
 
 def _identifiers(text: str) -> list[str]:
     return IDENTIFIER_RE.findall(text)
+
+
+def _paren_josa(text: str) -> list[str]:
+    """괄호 뒤 조사가 괄호 앞 낱말의 받침과 어긋난 곳. ``["값(ETag)를 → 을"]``"""
+    wrong = []
+    for m in PAREN_JOSA_RE.finditer(text):
+        coda = (ord(m.group(1)) - 0xAC00) % 28  # 0 은 받침 없음, 8 은 ㄹ
+        josa = m.group(2)
+        with_coda = next(k for k, v in JOSA_PAIRS.items() if josa in (k, v))
+        # `으로` 만 ㄹ 받침 뒤에서도 `로` 입니다(`파일로`).
+        no_coda = coda == 0 or (with_coda == "으로" and coda == 8)
+        want = JOSA_PAIRS[with_coda] if no_coda else with_coda
+        if josa != want:
+            wrong.append(f"{m.group(0)} → {want}")
+    return wrong
 
 
 def _plain_replacements(text: str) -> list[str]:
@@ -90,12 +113,11 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
     warnings: list[str] = []
     moved: list[str] = []
 
-    for field in FROZEN_FIELDS:
-        if before.get(field) != after.get(field):
+    for field in sorted(set(before) ^ set(after)):
+        errors.append(f"필드가 생기거나 사라짐: {field}")
+    for field in sorted(set(before) & set(after) - set(WORDING_FIELDS)):
+        if before[field] != after[field]:
             errors.append(f"고치지 않는 필드가 바뀜: {field}")
-    for field in WORDING_FIELDS:
-        if (field in before) != (field in after):
-            errors.append(f"필드가 생기거나 사라짐: {field}")
     for i, step in enumerate(after.get("steps") or []):
         if not step.strip():
             errors.append(f"빈 steps 줄: {i}")
@@ -139,6 +161,13 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
             warnings.append(f"{field} 괄호 (원래 이름은 steps 에서 붙입니다)")
     if any(step.endswith(".") for step in after.get("steps") or []):
         warnings.append("steps 끝 마침표")
+    for field in ("title", "from", "to"):
+        value = after.get(field)
+        if value and not value.endswith(ENDINGS[field]):
+            warnings.append(f"{field} 끝맺음 (~{ENDINGS[field]}): …{value[-8:]}")
+    for step in after.get("steps") or []:
+        if not step.endswith(ENDINGS["step"]):
+            warnings.append(f"step 끝맺음 (~{ENDINGS['step']}): …{step[-12:]}")
     if len(after.get("steps") or []) != len(before.get("steps") or []):
         warnings.append(
             f"steps 줄 수 {len(before.get('steps') or [])} → {len(after.get('steps') or [])}"
@@ -146,8 +175,11 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
 
     # 낱말 (경고)
     shown = display_text(after)
-    if ids := _identifiers(shown):
+    # 괄호 안은 원래 이름을 남기라고 한 자리라(문서 원칙 1) 빼고 봅니다.
+    if ids := _identifiers(PAREN_RE.sub("", shown)):
         warnings.append(f"화면 칸의 코드 식별자: {sorted(set(ids))}")
+    if wrong := _paren_josa(shown):
+        warnings.append(f"괄호 뒤 조사: {wrong}")
     full = card_text(after)
     if found := _plain_replacements(full):
         warnings.append(f"낯선 말: {found}")
@@ -158,12 +190,16 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
 def check_analysis(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
     """조합 하나. 카드 순서와 id 가 같아야 하고, 카드 밖은 하나도 바뀌면 안 됩니다."""
     report: dict[str, Any] = {"errors": [], "cards": {}}
-    for key in before:
-        if key != "suggestions" and before[key] != after.get(key):
+    for key in sorted(set(before) | set(after)):
+        if key != "suggestions" and before.get(key) != after.get(key):
             report["errors"].append(f"카드 밖 필드가 바뀜: {key}")
+    before_s, after_s = before["suggestions"], after.get("suggestions") or {}
+    for key in sorted(set(before_s) | set(after_s)):
+        if key not in ("new", "deepen") and before_s.get(key) != after_s.get(key):
+            report["errors"].append(f"카드 밖 필드가 바뀜: suggestions.{key}")
     for kind in ("new", "deepen"):
         b = before["suggestions"][kind]
-        a = after["suggestions"][kind]
+        a = after_s.get(kind) or []
         if [s["id"] for s in b] != [s["id"] for s in a]:
             report["errors"].append(f"{kind} 카드 id · 순서가 다름")
             continue

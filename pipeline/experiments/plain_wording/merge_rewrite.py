@@ -41,18 +41,30 @@ WORK = ROOT / "data" / "work" / "plain_wording"
 FIELDS = {"new": ("title", "body", "steps"), "deepen": ("from", "to", "body", "steps")}
 
 
-def merge(before: dict, wording: dict) -> dict:
+def merge(before: dict, wording: dict) -> tuple[dict, list[str]]:
+    """문구 필드만 덮은 게시본과, 다시 쓰기 파일이 빠뜨린 것.
+
+    카드나 필드를 빠뜨리면 그 자리는 원문이 남아 전후가 같아지므로 검사가 아무
+    것도 내지 않습니다. 그래서 여기서 따로 셉니다 — 여럿이 나눠 쓸 때 빠뜨리기
+    쉽습니다.
+    """
     after = copy.deepcopy(before)
+    missing: list[str] = []
     for kind, fields in FIELDS.items():
         by_id = {c["id"]: c for c in wording.get(kind, [])}
         for s in after["suggestions"][kind]:
             c = by_id.pop(s["id"], None)
-            if c is not None:
-                for f in fields:
+            if c is None:
+                missing.append(f"{kind} 카드를 다시 쓰지 않음: {s['id']}")
+                continue
+            for f in fields:
+                if f in c:
                     s[f] = c[f]
+                else:
+                    missing.append(f"{kind} 카드에 필드가 없음: {s['id']}.{f}")
         if by_id:  # 게시본에 없는 id — 순서 비교에서 오류가 나게 붙입니다
             after["suggestions"][kind] += [{"id": i} for i in by_id]
-    return after
+    return after, missing
 
 
 def dump(data: dict) -> str:
@@ -73,6 +85,12 @@ def main() -> None:
     files = sorted(run_dir.glob("*.wording.json"))
     if args.only:
         wanted = {combo.replace("/", "__") for combo in args.only}
+        names = {f.name.removesuffix(".wording.json") for f in files}
+        # 하나라도 못 찾으면 멈춥니다. 오타 난 조합을 건너뛰고 나머지만 쓰면 다
+        # 처리된 줄 압니다.
+        if unknown := sorted(wanted - names):
+            shown = ", ".join(name.replace("__", "/") for name in unknown)
+            raise SystemExit(f"{run_dir.relative_to(ROOT)} 에 이 조합의 파일이 없습니다: {shown}")
         files = [f for f in files if f.name.removesuffix(".wording.json") in wanted]
     if not files:
         raise SystemExit(f"{run_dir.relative_to(ROOT)} 에 *.wording.json 이 없습니다")
@@ -82,8 +100,9 @@ def main() -> None:
         company, role = path.name.removesuffix(".wording.json").split("__")
         target = PUBLISHED / company / f"{role}.json"
         before = json.loads(target.read_text(encoding="utf-8"))
-        after = merge(before, json.loads(path.read_text(encoding="utf-8")))
+        after, missing = merge(before, json.loads(path.read_text(encoding="utf-8")))
         report = check_analysis(before, after)
+        report["errors"] += missing
         (run_dir / f"{company}__{role}.report.json").write_text(dump(report), encoding="utf-8")
 
         cards = report["cards"].values()
@@ -110,6 +129,9 @@ def main() -> None:
 
     if args.apply:
         print(f"게시본에 씀: {len(files) - failed}개 · 오류로 건너뜀: {failed}개")
+    # 나눠 돌리거나 셸 반복문으로 돌릴 때 실패를 알 수 있게 합니다.
+    if failed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
