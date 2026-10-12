@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { TerminalWindow } from "@/components/ui/TerminalWindow";
+import { ExportWindow } from "@/components/result/ExportWindow";
+import { useOrigin } from "@/lib/use-origin";
 import {
   toRoadmapMarkdown,
   type RoadmapSection,
@@ -11,14 +10,20 @@ import {
 /**
  * 담은 제안을 **화면과 같은 순서의 로드맵**으로 내보냅니다.
  *
- * 원본 결과 화면의 내보내기는 담은 순서대로 늘어놓은 평평한 체크리스트입니다.
+ * 원본 결과 화면의 내보내기는 화면의 두 무리를 그대로 옮긴 체크리스트입니다.
  * 여기는 화면의 두 묶음과 같은 순서로 나누고, 바로 시작할 수 있는 카드에는
  * 화면과 같은 말을 붙입니다. 원본이 만들 수 없는 것이고, 그래서 `/me` 를
  * 한 번 더 들를 이유가 됩니다.
  *
- * 무엇을 위한 글인지 먼저 적습니다. 전에는 원본 화면이 "붙여 넣으면
- * 체크리스트가 됩니다" 를 가장 작은 글씨로 달아 두어서, 복사하고 나서도
- * 그래서 어디에 쓰라는 것인지 보이지 않았습니다.
+ * 창은 원본 결과 화면과 같은 `ExportWindow` 입니다 — 미리보기 말풍선,
+ * `md 내려받기`, 복사 아이콘. 단추도 원본과 같은 둘뿐입니다 — 전에는 이
+ * 화면에만 `비우기` · `링크 복사` 가 더 있었는데 원본에 맞춰 뺐습니다. 담은
+ * 것은 여전히 주소에 실려 있어, 주소창의 주소를 그대로 들고 가면 남습니다
+ * (`roadmap-picks.ts`).
+ *
+ * 그 주소는 글 머리 출처 줄에도 답니다. 원본 결과 화면의 글이 화면 주소를 다는
+ * 자리입니다. 붙여 넣은 글이나 내려받은 파일에서 열면 담은 상태 그대로
+ * 돌아옵니다 — `링크 복사` 가 하던 일을 단추 없이 합니다(#325 리뷰).
  */
 export type PickedItem<G extends string> = {
   id: string;
@@ -36,21 +41,25 @@ export type PickedItem<G extends string> = {
 
 export function RoadmapExport<G extends string>({
   heading,
+  fileName,
+  sourceHref,
   groupTitles,
   groupOrder,
   picked,
-  onClear,
 }: {
   heading: string;
+  /** 내려받을 파일 이름(`roadmapFileName`). */
+  fileName: string;
+  /**
+   * 담은 것을 실은 이 화면의 주소(`pickedHref`). 앞부분(`https://…`)은
+   * 브라우저에서 붙입니다.
+   */
+  sourceHref: string;
   /** 화면에 쓰인 묶음 머리말 그대로. 글과 화면의 말이 갈리면 안 됩니다. */
   groupTitles: Record<G, string>;
   groupOrder: readonly G[];
   picked: PickedItem<G>[];
-  onClear: () => void;
 }) {
-  const [copied, setCopied] = useState(false);
-  const [linked, setLinked] = useState(false);
-
   const sections: RoadmapSection[] = groupOrder.map((group) => {
     const items = picked.filter((item) => item.group === group);
     return {
@@ -65,73 +74,41 @@ export function RoadmapExport<G extends string>({
     };
   });
 
-  const markdown = toRoadmapMarkdown(heading, sections);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(markdown);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* 클립보드를 막아 둔 환경에서는 아래 글을 직접 선택해 복사합니다. */
-    }
-  }
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setLinked(true);
-      window.setTimeout(() => setLinked(false), 1600);
-    } catch {
-      /* 주소창의 주소가 곧 같은 값입니다. */
-    }
-  }
+  const origin = useOrigin();
+  const markdown = toRoadmapMarkdown(
+    heading,
+    sections,
+    origin ? origin + sourceHref : undefined,
+  );
 
   return (
-    <TerminalWindow
+    <ExportWindow
       title="refactor.me — roadmap"
-      bodyClassName="flex flex-col gap-3 p-4 sm:p-5"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-body-sm text-ink">
-          <span className="text-accent">$ </span>refactor roadmap --md
-        </p>
-        {picked.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="ghost" onClick={onClear} className="px-3 py-2">
-              비우기
-            </Button>
-            {/* 주소가 곧 저장소입니다. 로그인이 없어 브라우저를 옮기면
-                사라지던 것이, 링크를 들고 가면 그대로 남습니다. */}
-            <Button variant="ghost" onClick={copyLink} className="px-3 py-2">
-              {linked ? "링크 복사했어요" : "링크 복사"}
-            </Button>
-            <Button variant="primary" onClick={copy} className="px-4 py-2">
-              {copied ? "복사했어요" : "복사하기"}
-            </Button>
-          </div>
-        )}
-      </div>
-
-      {picked.length === 0 ? (
-        /* 무엇이 되는지 먼저 말합니다. 고르기 전에 결과물을 알아야 고를지
-           말지를 정할 수 있습니다. */
-        <p className="text-body-sm break-keep text-ink-soft">
-          담은 것을 <span className="text-ink">지금 바로 만들 수 있는 것부터
-          </span> 순서대로 정리해 드려요. README나 이슈에 붙여 두고 하나씩
-          지워 나가세요.
-        </p>
-      ) : (
+      markdown={markdown}
+      fileName={fileName}
+      picked={picked.length > 0}
+      summary={
         <>
-          <p className="text-body-sm break-keep text-ink-soft">
-            <span className="text-ink">{picked.length}개</span>를 내 경험
-            순서로 정리했어요. README나 이슈에 그대로 붙여 넣으세요.
-          </p>
-          <pre className="max-h-64 overflow-auto rounded-card border border-line bg-sunken p-3.5 text-caption whitespace-pre-wrap text-ink-soft">
-            {markdown}
-          </pre>
+          담은 프로젝트 <span className="text-ink">{picked.length}개</span>를
+          내 경험 순서로 정리했어요. README·이슈에 그대로 붙여 넣으세요.
         </>
-      )}
-    </TerminalWindow>
+      }
+      /* 무엇이 되는지 먼저 말합니다. 고르기 전에 결과물을 알아야 고를지
+         말지를 정할 수 있습니다.
+
+         순서는 화면의 두 묶음 그대로라, 위 묶음 설명과 같은 말로 적습니다.
+         전에는 "지금 바로 만들 수 있는 것부터" 였는데 세 칸(지금 바로 시작 /
+         다음 목표 / 도전해보기) 때의 말입니다. 위 묶음에는 경험이 하나 더
+         필요한 카드도 들어 있어, 맨 앞이 늘 바로 만들 수 있는 것은 아닙니다. */
+      emptyHint={
+        <>
+          카드의 별을 눌러 담으면 여기에{" "}
+          <span className="text-ink-soft">
+            지금 경험에서 바로 이어지는 것부터 순서대로
+          </span>{" "}
+          정리한 로드맵이 쌓여요.
+        </>
+      }
+    />
   );
 }

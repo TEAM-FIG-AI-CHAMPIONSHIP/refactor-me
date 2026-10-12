@@ -68,11 +68,12 @@ export type RoadmapPicks = {
    */
   stale: boolean;
   has: (id: string) => boolean;
-  toggle: (id: string) => void;
-  /** 칸 하나를 통째로 담습니다. 이미 담긴 것은 그대로 둡니다. */
+  /**
+   * 담기 · 빼기. 카드의 별이 바뀐 뒤의 상태로 부르므로(`onPick`) 뒤집지 않고
+   * 담거나 뺍니다 — 이미 담긴 것을 또 담아도, 없는 것을 빼도 그대로입니다.
+   */
   add: (ids: string[]) => void;
   remove: (ids: string[]) => void;
-  clear: () => void;
 };
 
 /**
@@ -90,6 +91,26 @@ export function readPicked(
   const stale = raw !== "" && urlVersion !== version;
   if (stale) return { picked: EMPTY, stale };
   return { picked: new Set(raw.split(",").filter(Boolean)), stale };
+}
+
+/**
+ * 담은 것을 실은 이 화면의 주소. 로드맵 글 머리의 출처 줄이 씁니다 — 붙여 넣은
+ * 글이나 내려받은 파일에서 이 주소를 열면 담은 상태 그대로 돌아옵니다. 전에
+ * `링크 복사` 단추가 하던 일입니다(#325 리뷰).
+ *
+ * 읽는 쪽(`readPicked`)과 같은 이름 · 같은 꼴로 만들고, 판(`v`)도 늘 같이
+ * 싣습니다 — 재생성 뒤에 열면 화면이 왜 비었는지 말해 줍니다.
+ */
+export function pickedHref(
+  pathname: string,
+  ids: readonly string[],
+  version: string,
+): string {
+  if (ids.length === 0) return pathname;
+  const search = new URLSearchParams();
+  search.set(PARAM, ids.join(","));
+  search.set(VERSION_PARAM, version);
+  return `${pathname}?${search.toString()}`;
 }
 
 export function useRoadmapPicks(
@@ -114,8 +135,8 @@ export function useRoadmapPicks(
   /* ── 연속으로 눌러도 앞 클릭이 묻히지 않게 ──────────────────────────────
      `router.replace` 는 트랜지션이라 주소가 바로 바뀌지 않습니다. 주소만 읽어
      새 집합을 만들면, 반영 전에 두 번째 클릭이 들어왔을 때 첫 클릭이 통째로
-     사라집니다. 이 화면은 카드 한 장씩 담는 버튼과 묶음을 통째로 담는 버튼이
-     나란히 있어 연달아 누르는 것이 기본 동선입니다.
+     사라집니다. 이 화면은 카드 여러 장의 별을 연달아 누르는 것이 기본
+     동선입니다.
 
      `useOptimistic` 으로 반영 지연만 메웁니다. **주소가 유일한 진실**이라는
      구조는 그대로입니다 — 트랜지션이 끝나면 주소에서 읽은 값으로 돌아갑니다. */
@@ -149,16 +170,6 @@ export function useRoadmapPicks(
     [params, pathname, router, setPicked, version],
   );
 
-  const toggle = useCallback(
-    (id: string) => {
-      const next = new Set(picked);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      write(next);
-    },
-    [picked, write],
-  );
-
   const add = useCallback(
     (ids: string[]) => {
       const next = new Set(picked);
@@ -177,15 +188,11 @@ export function useRoadmapPicks(
     [picked, write],
   );
 
-  const clear = useCallback(() => write(new Set()), [write]);
-
   return {
     picked,
     stale,
     has: (id: string) => picked.has(id),
-    toggle,
     add,
     remove,
-    clear,
   };
 }

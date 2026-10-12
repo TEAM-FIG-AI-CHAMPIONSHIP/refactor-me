@@ -13,7 +13,7 @@ import { ExternalIcon } from "@/components/ui/icons";
  * 사람이 30곳을 직접 열어 확인한 회사 주소라(#216) 공고 매칭과 무관하게 맞고,
  * 그래서 숫자가 빠져도 남습니다. 다만 칩 아래에 둘 까닭은 없어져서, 링크가
  * 가리키는 **회사** 의 이름이 적힌 제목 옆으로 옮겼습니다(#294 — 자리는
- * `page.tsx` 의 `ResultTitle`).
+ * `ResultTitle.tsx`).
  *
  * 공고 하나로 바로 보내지 않고 목록으로 보냅니다. 화면은 빌드 시점에 굽는데
  * 공고는 그 뒤에도 닫히므로, 개별 주소를 박아 두면 언제부터 죽었는지 모르는
@@ -29,9 +29,9 @@ import { ExternalIcon } from "@/components/ui/icons";
  *
  * `globals.css` 의 `a` 규칙(강조색, hover 시 진한 강조색 + 밑줄)을 그대로
  * 받습니다. 이 저장소의 약속이 **옮겨 가는 것(링크·새 탭)만 강조색이고,
- * 제자리에서 켜고 끄는 것은 먹색**이기 때문입니다 — `SuggestionCards.tsx`
- * 와 `MyStages.tsx` 에 같은 말이 적혀 있고, 옆의 근거 링크들도 색 클래스
- * 없이 `text-caption` 만 씁니다. 이 줄은 정말로 옮겨 갑니다.
+ * 제자리에서 켜고 끄는 것은 먹색**이기 때문입니다 — `docs/design-system.md`
+ * 의 "hover 색은 형태가 있느냐로" 에 적혀 있습니다. 이 줄은 정말로 옮겨
+ * 갑니다.
  *
  * 처음에는 `text-ink-soft` 로 조용히 두려 했는데 두 가지가 어긋났습니다.
  * 규칙과 반대인 것이 하나. 그리고 Tailwind v4 는 `utilities` 레이어를

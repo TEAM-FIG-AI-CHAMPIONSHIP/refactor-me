@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toRoadmapMarkdown } from "./roadmap-markdown";
+import { roadmapFileName, toRoadmapMarkdown } from "./roadmap-markdown";
 
 describe("로드맵 마크다운", () => {
   it("칸으로 묶고, 칸 이름 뒤에 한 걸음 역량을 덧붙인다", () => {
@@ -98,5 +98,39 @@ describe("로드맵 마크다운", () => {
     expect(md).toContain(
       "#### 재처리\n> 얻을 경험: 모니터링·관측성 구성\n- [ ] 아침 리포트를 만든다",
     );
+  });
+});
+
+describe("로드맵 파일 이름", () => {
+  it("결과 화면 내보내기와 같은 꼴에 _roadmap 을 붙인다", () => {
+    expect(roadmapFileName("oliveyoung", "frontend")).toBe(
+      "refactor-me_oliveyoung_frontend_roadmap.md",
+    );
+  });
+});
+
+describe("로드맵 출처 줄", () => {
+  const sections = [
+    {
+      title: "지금 경험에서 바로 이어지는 프로젝트예요",
+      items: [{ title: "결제 원장 떼어내기", steps: ["원장 테이블을 설계한다"] }],
+    },
+  ];
+
+  /* 회사 결과 화면 내보내기의 출처 줄과 같은 자리 · 같은 꼴입니다. 주소에는
+     담은 것이 실려 있어, 붙여 넣은 글에서 열면 담은 상태로 돌아옵니다. */
+  it("담은 것을 실은 주소를 제목 바로 아래에 단다", () => {
+    const url =
+      "https://refactor.me/companies/toss/backend/me?picked=sg-a&v=20260920084523";
+    const md = toRoadmapMarkdown("토스 · 서버·백엔드", sections, url);
+    expect(md.split("\n\n").slice(0, 2)).toEqual([
+      "## 토스 · 서버·백엔드",
+      `> refactor.me 에서 만든 로드맵이에요 · ${url}`,
+    ]);
+  });
+
+  it("주소를 모르면(서버에서 그릴 때) 출처 줄을 넣지 않는다", () => {
+    const md = toRoadmapMarkdown("토스 · 서버·백엔드", sections);
+    expect(md).not.toContain("refactor.me 에서 만든");
   });
 });

@@ -46,6 +46,12 @@ export type RoadmapSection = {
 export function toRoadmapMarkdown(
   heading: string,
   sections: RoadmapSection[],
+  /**
+   * 담은 것을 실은 `/me` 주소(`pickedHref`). 제목 바로 아래 출처 줄에 답니다 —
+   * 원본 결과 화면 내보내기(`result-markdown.ts`)의 출처 줄과 같은 꼴입니다.
+   * 서버에서 그릴 때는 주소 앞부분을 몰라 비웁니다.
+   */
+  sourceUrl?: string,
 ): string {
   const blocks = sections
     .filter((section) => section.items.length > 0)
@@ -65,5 +71,20 @@ export function toRoadmapMarkdown(
       return [title, ...items].join("\n\n");
     });
 
-  return [`## ${heading}`, ...blocks].join("\n\n").trim();
+  return [
+    `## ${heading}`,
+    ...(sourceUrl ? [`> refactor.me 에서 만든 로드맵이에요 · ${sourceUrl}`] : []),
+    ...blocks,
+  ]
+    .join("\n\n")
+    .trim();
+}
+
+/**
+ * 내려받을 파일 이름. 결과 화면 내보내기(`exportFileName`)와 같은 꼴에 `_roadmap`
+ * 을 붙입니다 — 같은 회사×직무에서 두 화면의 글을 받아도 서로 덮어쓰지 않고,
+ * 이름만 보고 어느 화면에서 받은 글인지 알 수 있습니다.
+ */
+export function roadmapFileName(company: string, role: string): string {
+  return `refactor-me_${company}_${role}_roadmap.md`;
 }

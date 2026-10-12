@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getAnalysis,
+  getCompany,
   getExperienceCatalog,
   hasContent,
   listCombinations,
@@ -12,7 +13,8 @@ import { roleItemIds } from "@/lib/personalize";
 import { routes } from "@/lib/routes";
 import { PageWidth } from "@/components/ui/PageWidth";
 import { StepHeader } from "@/components/ui/StepHeader";
-import { CommandLine } from "@/components/ui/CommandLine";
+import { ResultTitle } from "@/components/result/ResultTitle";
+import { DomainChips } from "@/components/result/DomainChips";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
@@ -67,6 +69,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * 갈랐습니다. 가를 길이 하나뿐이라 뺐습니다 — 예전 링크로 와도 표시를
  * 읽지 않을 뿐 그대로 열립니다. 주소 자체는 옮기지 않았습니다. 담은
  * 프로젝트를 싣는 `?picked=` 공유 링크와 내보낸 문서가 이 주소를 씁니다.
+ *
+ * ── 모양은 원본 결과 화면(`/companies/{회사}/{직무}`)과 같습니다 ──────────
+ *
+ * 제목 · 채용 페이지 링크 · 영역 칩, 묶음마다 창 하나, 같은 카드와 같은
+ * 내보내기 창입니다. 같은 회사×직무의 같은 제안을 경험 기준으로 다시 놓은
+ * 화면이라, 모양이 달라지면 다른 것을 보고 있는 것처럼 읽힙니다. 다른 것은
+ * 명령 끝의 `--me`, 제목 아래 한 줄, 묶는 기준, 카드의 경험 줄뿐입니다.
  */
 export default async function CompanyResultForMePage({ params }: Props) {
   const { company, role } = await params;
@@ -77,6 +86,9 @@ export default async function CompanyResultForMePage({ params }: Props) {
      모으는 중" 을 이미 그리므로 그쪽으로 넘깁니다. */
   if (!hasContent(analysis)) notFound();
 
+  /* 채용 목록 주소는 분석 파일에 없어 인덱스에서 가져옵니다(원본 결과 화면과
+     같습니다). */
+  const entry = getCompany(company);
   const catalog = getExperienceCatalog();
   /* 화면에는 항목 이름을 씁니다. id(`write-tests`)를 그대로 내보이면 무엇을
      더 해야 하는지 읽을 수 없습니다. Map 은 서버 경계를 못 넘어 평범한
@@ -101,29 +113,33 @@ export default async function CompanyResultForMePage({ params }: Props) {
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
-          <div className="flex max-w-3xl flex-col gap-3">
-            <CommandLine>
-              analyze {company}/{role} --me
-            </CommandLine>
-            <h1 className="text-display font-semibold text-balance">
-              {analysis.company.name} {analysis.job.name}
-            </h1>
-            {/* 무내용 문장을 두지 않습니다. 전에는 "고른 경험을 기준으로
-                다시 봤어요" 였는데, 화면이 방금 무슨 일을 했는지는 한 글자도
-                없었습니다. 숫자는 클라이언트만 알 수 있어(경험이 브라우저에만
-                있습니다) `MyStages` 안의 `SectionHead` 가 묶음마다 맡고, 여기는
-                이 화면이 무엇인지만 적습니다.
+          {/* 원본 결과 화면과 같은 제목 블록입니다 — 제목 옆 채용 페이지
+              링크, 바로 아래 영역 칩. 제목 블록 안은 gap-3 입니다.
 
-                #180 의 "세 칸 위 분포 막대" 는 일부러 안 만들었습니다. 두 묶음이
-                세는 것은 모두 프로젝트인데, 고른 경험에 따라 어느 묶음이 비는지가
-                달라 한 막대의 길이로 견주면 거짓 그림이 됩니다. 개수는 묶음마다
-                숫자로 적습니다. */}
-            {/* 회사와 직무는 바로 위 제목이 이미 말합니다. 여기서 다시 적으면
-                한 화면에서 같은 이름을 두 번 읽게 됩니다. */}
-            <p className="text-body text-pretty text-ink-soft">
-              이 직무에 맞는 프로젝트를 {total}개 제안할게요. 고른 경험에 따라
-              순서대로 놨어요
-            </p>
+              제목 아래 한 줄은 무내용 문장을 두지 않습니다. 전에는 "고른
+              경험을 기준으로 다시 봤어요" 였는데, 화면이 방금 무슨 일을
+              했는지는 한 글자도 없었습니다. 묶음마다의 수는 클라이언트만 알
+              수 있어(경험이 브라우저에만 있습니다) `MyStages` 의 창이 맡고,
+              여기는 이 화면이 무엇인지만 적습니다. 회사와 직무는 바로 위
+              제목이 이미 말하므로 다시 적지 않습니다.
+
+              #180 의 "세 칸 위 분포 막대" 는 일부러 안 만들었습니다. 두
+              묶음이 세는 것은 모두 프로젝트인데, 고른 경험에 따라 어느 묶음이
+              비는지가 달라 한 막대의 길이로 견주면 거짓 그림이 됩니다.
+              개수는 묶음마다 숫자로 적습니다. */}
+          <div className="flex flex-col gap-3">
+            <ResultTitle
+              company={company}
+              role={role}
+              companyName={analysis.company.name}
+              jobName={analysis.job.name}
+              careersUrl={entry?.careersUrl}
+              flag="--me"
+              description={`이 직무에 맞는 프로젝트를 ${total}개 제안할게요. 고른 경험에 따라 순서대로 놨어요`}
+            />
+            {analysis.domains.length > 0 && (
+              <DomainChips domains={analysis.domains} />
+            )}
           </div>
 
           {/* `MyStages` 가 담은 것을 주소(`?picked=`)에 싣습니다. 정적으로
@@ -138,7 +154,9 @@ export default async function CompanyResultForMePage({ params }: Props) {
             <MyStages
               analysis={analysis}
               role={role}
-              catalogVersion={catalog.version}
+              /* 내 경험 요약(`describeExperience`)이 이 직무에서 보이는 경험
+                 묶음과 이름을 읽습니다. 역매칭 결과 화면도 같은 것을 받습니다. */
+              catalog={catalog}
               /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 재생성 뒤에
                  옛 주소를 열면 담아 둔 것이 왜 비는지 화면이 말해 줍니다 —
                  `roadmap-picks.ts` 에 적었습니다.

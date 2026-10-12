@@ -30,6 +30,9 @@ import { parseGithubUrl, shortRepositoryNames } from "@/lib/repo-keywords";
  * 회사 결과 화면이 이미 쓰던 말입니다.
  * ─────────────────────────────────────────────────────────────────────────
  *
+ * 역매칭 결과와 `/me` 가 같이 씁니다. 둘 다 이 경험을 기준으로 나눈 화면이라,
+ * 무엇을 기준으로 했는지를 같은 자리 · 같은 모양으로 먼저 보여 줍니다.
+ *
  * 고치기와 지우기를 둘 다 `ButtonLink`/`Button` 으로 둡니다. 전에는 한쪽이
  * 맨 링크라 누를 수 있는 넓이가 서로 달랐습니다.
  *
@@ -43,9 +46,15 @@ import { parseGithubUrl, shortRepositoryNames } from "@/lib/repo-keywords";
 export function ExperienceSummary({
   done,
   editHref,
+  onEdit,
 }: {
   done: AlreadyDone[];
   editHref: string;
+  /**
+   * 고치러 가기 직전에 부릅니다. `/me` 는 여기서 돌아올 곳(`beginMatchFlow`)을
+   * 적어, 경험을 고친 뒤 보던 회사 화면으로 돌아오게 합니다.
+   */
+  onEdit?: () => void;
 }) {
   /* 고른 경험과 넣은 저장소를 따로 그립니다. 전에는 저장소 주소도 같은
      강조색 칩으로 경험 칩 뒤에 붙어 있었는데, 저장소는 고른 것이 아니고
@@ -71,6 +80,7 @@ export function ExperienceSummary({
             variant="ghost"
             shape="iconSmall"
             href={editHref}
+            onClick={onEdit}
             aria-label="경험 고치기"
             title="고치기"
           >

@@ -5,7 +5,7 @@ import type { Analysis, Evidence } from "@/types/data";
 import { ChevronDownIcon, ExternalIcon, StarIcon } from "@/components/ui/icons";
 import { cardStyle } from "@/components/ui/Card";
 import { cn } from "@/lib/cn";
-import { pickCard, usePicks, type Picks } from "@/lib/suggestion-picks";
+import { pickCard, usePicks } from "@/lib/suggestion-picks";
 import { foldView } from "@/lib/suggestion-fold";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
@@ -29,20 +29,17 @@ import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
  * 안의 접기 줄 · 근거 링크까지 label 이 되어 버리기 때문입니다. 별은 카드
  * 오른쪽 위라, 머리에 `pr-10` 으로 자리를 비워 둡니다 — 경험 입력의 체크박스
  * 카드와 같은 자리입니다.
+ *
+ * 담은 것을 어디에 두는지는 부르는 쪽이 정합니다(`onPick`). 결과 화면은
+ * 메모리의 바구니(`pickCard`)에, `/me` 는 주소(`?picked=`)에 둡니다.
  */
 function CardPick({
-  scope,
-  id,
-  title,
-  steps,
   picked,
+  onPick,
   children,
 }: {
-  scope: Scope;
-  id: string;
-  title: string;
-  steps: string[];
   picked: boolean;
+  onPick: (next: boolean) => void;
   children: React.ReactNode;
 }) {
   const inputId = useId();
@@ -54,9 +51,7 @@ function CardPick({
         id={inputId}
         type="checkbox"
         checked={picked}
-        onChange={(event) =>
-          pickCard(scope, id, title, steps, event.target.checked)
-        }
+        onChange={(event) => onPick(event.target.checked)}
         className="peer sr-only"
       />
       <label
@@ -251,47 +246,64 @@ function SuggestionCard({
  * 제안 카드 한 장 — 두 무리가 같은 모양입니다(#298).
  *
  * 머리(`children`) → 근거 글(늘 보임) → 구현 목표(접힘) 순서입니다. 무리마다
- * 다른 것은 머리뿐입니다 — 새 프로젝트는 제목, 업그레이드는 출발점과 제목.
- * 내보내기 제목은 `title` 입니다.
+ * 다른 것은 머리뿐입니다 — 새 프로젝트는 제목, 업그레이드는 출발점과 제목
+ * (`CardHead`). `/me` 도 이 카드를 쓰고, 머리에 경험 줄을 더합니다.
  */
-function ProjectCard({
-  scope,
-  id,
-  title,
+export function ProjectCard({
   steps,
   evidenceIds,
   evidence,
   picked,
+  onPick,
   onExpandChange,
   children,
 }: {
-  scope: Scope;
-  id: string;
-  title: string;
   steps: string[];
   evidenceIds: string[];
   evidence: Record<string, Evidence>;
   picked: boolean;
+  /** 담기/빼기. `next` 는 바뀐 뒤의 상태입니다. */
+  onPick: (next: boolean) => void;
   onExpandChange: (expanded: boolean) => void;
   children: React.ReactNode;
 }) {
   return (
-    <SuggestionCard
-      selected={picked}
-      onSelect={() => pickCard(scope, id, title, steps, !picked)}
-    >
-      <CardPick
-        scope={scope}
-        id={id}
-        title={title}
-        steps={steps}
-        picked={picked}
-      >
+    <SuggestionCard selected={picked} onSelect={() => onPick(!picked)}>
+      <CardPick picked={picked} onPick={onPick}>
         {children}
       </CardPick>
       <ProjectEvidence ids={evidenceIds} evidence={evidence} />
       <StepsToggle steps={steps} onExpandChange={onExpandChange} />
     </SuggestionCard>
+  );
+}
+
+/**
+ * 카드 머리 — 새 프로젝트는 제목 한 줄, 업그레이드는 출발점과 제목입니다.
+ *
+ * 출발점은 셸의 `#` 주석 줄입니다. 창이 `refactor suggest --deepen` 이라,
+ * 코드에서 주석이 "아래 줄의 맥락" 이듯 출발점이 아래 업그레이드의 맥락으로
+ * 읽힙니다. 크기 · 색 · 라벨로만 나누면 두 문장이 서로 다른 제목처럼
+ * 겨뤘습니다.
+ *
+ * 색은 셸 주석 줄 색(`comment`)입니다. `#` 만 고정폭이고 문장은 고딕입니다 —
+ * 고정폭 한글은 자간이 벌어집니다. 줄이 넘어가도 `#` 아래로 들어가지 않게
+ * 기호를 따로 세웁니다.
+ */
+export function CardHead({ from, title }: { from?: string; title: string }) {
+  if (!from) {
+    return <h3 className="text-h2 font-semibold text-pretty">{title}</h3>;
+  }
+  return (
+    <div className="flex flex-col gap-1.5">
+      <p className="flex gap-2 text-body text-pretty text-comment">
+        <span aria-hidden="true" className="shrink-0 font-mono">
+          #
+        </span>
+        <span>{from}</span>
+      </p>
+      <h3 className="text-h2 font-semibold text-pretty">{title}</h3>
+    </div>
   );
 }
 
@@ -320,15 +332,19 @@ function ProjectCard({
  * 그 옆 카드는 맞추지 않고 제 높이로 둡니다 — 맞추면 옆 카드가 같이 길어져
  * 속이 빈 칸이 됩니다. 2열은 넓은 화면에서만이라 그때만 적용합니다.
  */
-function FoldedGrid<T extends { id: string; domainId: string }>({
+export function FoldedGrid<T extends { id: string; domainId: string }>({
   items,
-  picks,
+  isPicked,
   first,
   renderCard,
 }: {
   items: T[];
-  picks: Picks;
-  /** 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드 */
+  /** 담은 카드인지. 담은 카드는 접어도 보입니다. */
+  isPicked: (id: string) => boolean;
+  /**
+   * 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드, `/me` 묶음의 바로 시작할
+   * 수 있는 카드
+   */
   first?: ReadonlySet<string>;
   renderCard: (
     item: T,
@@ -349,7 +365,7 @@ function FoldedGrid<T extends { id: string; domainId: string }>({
       return updated;
     });
   const pickedIds = items
-    .filter((item) => picks[item.id])
+    .filter((item) => isPicked(item.id))
     .map((item) => item.id);
   const [keep, setKeep] = useState<ReadonlySet<string>>(() => new Set());
   if (pickedIds.some((id) => !keep.has(id))) {
@@ -423,19 +439,17 @@ export function NewSuggestions({
   return (
     <FoldedGrid
       items={suggestions}
-      picks={picks}
+      isPicked={(id) => !!picks[id]}
       renderCard={(s, onExpandChange) => (
         <ProjectCard
-          scope={scope}
-          id={s.id}
-          title={s.title}
           steps={s.steps}
           evidenceIds={s.evidenceIds}
           evidence={evidence}
           picked={!!picks[s.id]}
+          onPick={(next) => pickCard(scope, s.id, s.title, s.steps, next)}
           onExpandChange={onExpandChange}
         >
-          <h3 className="text-h2 font-semibold text-pretty">{s.title}</h3>
+          <CardHead title={s.title} />
         </ProjectCard>
       )}
     />
@@ -472,36 +486,18 @@ export function DeepenSuggestions({
   return (
     <FoldedGrid
       items={ordered}
-      picks={picks}
+      isPicked={(id) => !!picks[id]}
       first={grounded}
       renderCard={(s, onExpandChange) => (
         <ProjectCard
-          scope={scope}
-          id={s.id}
-          title={s.to}
           steps={s.steps}
           evidenceIds={s.evidenceIds}
           evidence={evidence}
           picked={!!picks[s.id]}
+          onPick={(next) => pickCard(scope, s.id, s.to, s.steps, next)}
           onExpandChange={onExpandChange}
         >
-          {/* 출발점은 셸의 `#` 주석 줄입니다. 창이 `refactor suggest
-              --deepen` 이라, 코드에서 주석이 "아래 줄의 맥락" 이듯 출발점이
-              아래 업그레이드의 맥락으로 읽힙니다. 크기 · 색 · 라벨로만
-              나누면 두 문장이 서로 다른 제목처럼 겨뤘습니다.
-
-              색은 셸 주석 줄 색(`comment`)입니다. `#` 만 고정폭이고 문장은
-              고딕입니다 — 고정폭 한글은 자간이 벌어집니다. 줄이 넘어가도
-              `#` 아래로 들어가지 않게 기호를 따로 세웁니다. */}
-          <div className="flex flex-col gap-1.5">
-            <p className="flex gap-2 text-body text-pretty text-comment">
-              <span aria-hidden="true" className="shrink-0 font-mono">
-                #
-              </span>
-              <span>{s.from}</span>
-            </p>
-            <h3 className="text-h2 font-semibold text-pretty">{s.to}</h3>
-          </div>
+          <CardHead from={s.from} title={s.to} />
         </ProjectCard>
       )}
     />
