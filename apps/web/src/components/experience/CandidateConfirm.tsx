@@ -9,9 +9,10 @@ import {
 import { cardStyle } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { evidenceBadge } from "@/lib/repository-analysis/evidence-badge";
+import { plainStatement } from "@/lib/repository-analysis/statement";
 import { CheckMark } from "@/components/ui/CheckMark";
 import { GithubMark } from "@/components/ui/GithubMark";
-import { parseGithubUrl } from "@/lib/repo-keywords";
+import { shortRepositoryNames } from "@/lib/repo-keywords";
 
 /**
  * 카드에 적을 저장소 이름. 저장소가 둘 이상일 때만 만듭니다.
@@ -21,8 +22,8 @@ import { parseGithubUrl } from "@/lib/repo-keywords";
  * 파일을 짚는데, 어느 저장소의 파일인지 모르면 답하기 어렵습니다. 하나뿐이면
  * 뻔해서 적지 않습니다.
  *
- * 주소 전체는 길어서 저장소 이름만 적습니다. 다른 사람의 같은 이름 저장소가
- * 같이 들어왔을 때만 그 둘을 `owner/이름` 으로 적어 가릅니다.
+ * 이름을 줄이는 규칙은 `shortRepositoryNames` 에 있습니다 — 결과 화면의
+ * `내 경험` 도 같은 규칙을 씁니다.
  *
  * 주소는 입력칸이 아니라 **근거의** `repositoryUrl` 에서 셉니다. 입력칸
  * 주소는 사람이 친 그대로라 대소문자나 끝의 `/` 가 달라, 근거와 짝지어지지
@@ -36,24 +37,7 @@ function repositoryNames(
       candidates.flatMap((c) => c.evidence.map((e) => e.repositoryUrl)),
     ),
   ];
-  if (urls.length < 2) return null;
-
-  const parsed = urls.map((url) => ({ url, parts: parseGithubUrl(url) }));
-  const sameName = new Map<string, number>();
-  for (const { parts } of parsed) {
-    if (parts) sameName.set(parts.repo, (sameName.get(parts.repo) ?? 0) + 1);
-  }
-
-  return new Map(
-    parsed.map(({ url, parts }) => [
-      url,
-      !parts
-        ? url
-        : (sameName.get(parts.repo) ?? 0) > 1
-          ? `${parts.owner}/${parts.repo}`
-          : parts.repo,
-    ]),
-  );
+  return urls.length < 2 ? null : shortRepositoryNames(urls);
 }
 
 /**
@@ -205,7 +189,9 @@ function CandidateCard({
         {/* 모델이 주장한 내용. 질문만 있으면 무엇을 묻는지 알 수 없고, 주장만
             있으면 단정이 됩니다. 둘을 같이 둡니다. */}
         <span className="text-body-sm break-keep text-pretty text-ink-soft">
-          {statement}
+          {/* 모델이 쓴 문장이라 `~했습니다.` 와 `~했다` 가 섞여 나옵니다.
+              한 말투로 맞춰 보여 줍니다(`plainStatement`). */}
+          {plainStatement(statement)}
         </span>
       </div>
 

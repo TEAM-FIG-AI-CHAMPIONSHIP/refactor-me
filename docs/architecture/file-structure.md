@@ -13,8 +13,7 @@
 | `/` | 두 탐색 방법을 고르는 랜딩 | 없음 |
 | `/companies` | 관심 회사와 직무 선택 | 없음 |
 | `/companies/[company]/[role]` | 회사 기본 결과 | 회사, 직무 |
-| `/companies/[company]/[role]/experience` | 회사 갈래의 경험 입력 | 회사, 직무 |
-| `/companies/[company]/[role]/me` | 내 경험 기준으로 다시 본 결과 | 회사, 직무 |
+| `/companies/[company]/[role]/me` | 내 경험 기준으로 다시 본 결과 (역매칭 결과 카드에서 들어옴) | 회사, 직무 |
 | `/match` | 경험 기반 탐색의 직무 선택 | 없음 |
 | `/match/[role]/repository` | GitHub 저장소 선택 | 직무 |
 | `/match/[role]/experience` | 경험 입력 | 직무 |
@@ -44,12 +43,18 @@
    └─ /match/[role]/repository
       └─ /match/[role]/experience
          └─ /match/[role]/result
+            └─ /companies/[company]/[role]/me
 ```
 
 1. 직무를 고르면 그 직무가 이후 모든 단계의 경로에 유지됩니다.
 2. 저장소는 선택 사항이며 최대 3개까지 입력합니다.
 3. 경험을 저장하면 역매칭 결과로 이동합니다.
 4. 결과 URL에는 저장소와 경험값이 포함되지 않습니다.
+5. 결과의 회사 카드를 누르면 그 회사를 내 경험 기준으로 다시 본 화면(`…/me`)으로
+   갑니다. 주소는 `/companies` 아래지만 역매칭 흐름의 한 화면이라, 머리는 역매칭
+   단계이고 경험을 고치러 가는 곳도 `/match/[role]/repository` 입니다. 그리로
+   갈 때 지금 주소를 돌아갈 곳으로 적어 두어(`beginMatchFlow`), 경험을 다 넣으면
+   그 회사 화면으로 돌아옵니다.
 
 ### B. 관심 회사부터 보기
 
@@ -57,14 +62,12 @@
 /
 └─ /companies
    └─ /companies/[company]/[role]
-      └─ /companies/[company]/[role]/experience
-         └─ /companies/[company]/[role]/me
 ```
 
-회사 결과에서 경험을 넣으면 회사 갈래 전용 입력 화면으로 갑니다. 폼
-(`ExperienceForm`)은 역매칭 흐름과 같지만, 회사 갈래에는 GitHub 저장소 단계가
-없어 주소를 따로 둡니다. 이전·다음 주소는 URL의 회사·직무에서 바로 만들고 세션에
-복귀 주소를 적지 않습니다.
+회사 갈래는 회사 결과에서 끝납니다. 전에는 결과에서 경험을 넣는 회사 갈래 전용
+입력 화면(`/companies/[company]/[role]/experience`)과 그 뒤의 `…/me` 가 있었는데,
+결과 화면에서 경험 입력으로 가는 길이 #295 에서 빠지면서 입력 화면을 지웠습니다.
+예전 주소는 `next.config.ts` 가 `/match/[role]/repository` 로 넘깁니다.
 
 개인화 결과는 기본 결과와 다른 주소(`…/me`)입니다. 경험은 브라우저에만 있어
 같은 주소에서 모드를 바꾸면 서버가 구운 화면이 하이드레이션 순간 통째로 바뀝니다.
@@ -82,9 +85,7 @@ apps/web/src/
 │   │   ├── page.tsx                        /companies
 │   │   └── [company]/[role]/
 │   │       ├── page.tsx                    회사 기본 결과
-│   │       ├── ExperiencePanel.tsx          넣은 경험 요약과 입력 유도 카드
-│   │       ├── experience/page.tsx         회사 갈래 경험 입력
-│   │       └── me/page.tsx                 경험 기준 개인화 결과
+│   │       └── me/page.tsx                 경험 기준 개인화 결과 (역매칭 결과 카드에서)
 │   ├── match/
 │   │   ├── page.tsx                        /match
 │   │   └── [role]/

@@ -95,3 +95,29 @@ export function parseGithubUrl(
     return null;
   return { owner, repo };
 }
+
+/**
+ * 화면에 적을 짧은 저장소 이름. 주소 → 이름.
+ *
+ * 주소 전체는 길어서 저장소 이름만 적습니다. 다른 사람의 같은 이름 저장소가
+ * 같이 있을 때만 그 둘을 `owner/이름` 으로 적어 가릅니다. 주소로 읽히지
+ * 않는 값(옛 `owner/repo` 입력 등)은 그대로 둡니다.
+ */
+export function shortRepositoryNames(urls: string[]): Map<string, string> {
+  const parsed = urls.map((url) => ({ url, parts: parseGithubUrl(url) }));
+  const sameName = new Map<string, number>();
+  for (const { parts } of parsed) {
+    if (parts) sameName.set(parts.repo, (sameName.get(parts.repo) ?? 0) + 1);
+  }
+
+  return new Map(
+    parsed.map(({ url, parts }) => [
+      url,
+      !parts
+        ? url
+        : (sameName.get(parts.repo) ?? 0) > 1
+          ? `${parts.owner}/${parts.repo}`
+          : parts.repo,
+    ]),
+  );
+}

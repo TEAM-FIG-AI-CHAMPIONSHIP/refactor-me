@@ -21,43 +21,19 @@ import { routes } from "@/lib/routes";
  * 비었는지 알려 주는 숫자입니다.
  * ─────────────────────────────────────────────────────────────────────────
  *
- * 글자 단계는 셋이고 서로 다른 일을 합니다. 같은 회색으로 여럿을 적으면
- * 화면이 "글이 많다" 로만 읽혀서, 무엇을 먼저 볼지가 사라집니다.
+ * 카드 글자는 두 단계입니다.
  *
  *   회사 이름   text-h3 · ink        카드에서 가장 진한 것
- *   요약        text-body-sm · ink-soft   `지금 만들 프로젝트 1개`
- *   단계 설명   text-caption · ink-muted   배지가 주인공이라 한 단계 낮춥니다
+ *   회사 소개   text-body-sm · ink-soft   기술 블로그가 가장 많이 다룬 영역
  *
- * 전에는 STEP 카드에만 "한 걸음 — 화면·상태·로직 분리" 가 바탕을 판 띠로 한
- * 줄 더 붙어 글자 단계가 넷이었습니다. 그 띠를 없앴습니다 — 위의 줄이 개수만
- * 적고("제안 3개가 열려요") 무엇을 배우면 되는지는 띠에 있어서, 원인과 결과가
- * 두 줄로 갈라져 있었습니다. 지금은 한 줄이 둘 다 말합니다.
- *
- * 그 한 줄은 **문장이 아니라 요약**입니다. 칸 하나에 카드가 스물셋까지
- * 깔리는데, 문장으로 적으면 뼈대("…하나만 배우면 과제 N개를 시작할 수
- * 있어요")가 칸 머리의 설명과 같은 말이라 카드마다 되풀이됐습니다. 회사
- * 목록 카드가 같은 자리에 `3개 직무` 를 적는 것과 같은 형식으로 맞춥니다
- * (`foldCompany()` 의 `body`, #221).
+ * 전에는 칸 머리에 칸 정의("해 본 경험이 그대로 이어지는 프로젝트")가 있고,
+ * 카드 한 줄이 칸마다 다른 요약(`지금 만들 프로젝트 2개` · `부하 테스트를 새로
+ * 다뤄 볼 프로젝트 1개` · `… 쪽을 자주 다뤄요`)이었습니다. 칸 배지(잘 맞아요
+ * 등)가 이미 얼마나 맞는지를 말해 같은 말이 되풀이됐고, 오른쪽 `N곳` 은
+ * 회사를 세는데 설명은 프로젝트를 말해 엇갈렸습니다. 그래서 칸 정의를 빼고,
+ * 카드 한 줄은 모든 칸에서 "이 회사가 무엇을 하는 곳인지" 로 맞췄습니다
+ * (`foldCompany()` 의 `body`).
  */
-
-/**
- * 배지는 `/me` 와 같은 순서 이름입니다. 기본 이름(`잘 맞아요`)은 쓰지 않습니다.
- */
-const STAGE_BADGE: Record<Stage, string> = {
-  fit: "지금 바로 시작",
-  step: "다음 목표",
-  far: "도전해보기",
-};
-
-/**
- * 칸의 정의입니다. "있어요" 를 붙이지 않습니다. 칸이 비어도 이 줄은
- * 그대로라, 아래에 있는 빈 문장과 "있다/없다" 가 맞붙지 않게 합니다.
- */
-const STAGE_NOTE: Record<Stage, string> = {
-  fit: "해 본 경험이 그대로 이어지는 프로젝트",
-  step: "처음 다뤄 볼 경험이 하나뿐인 프로젝트",
-  far: "처음 다뤄 볼 경험이 여럿인 프로젝트",
-};
 
 /**
  * 칸이 비었을 때의 문장. 세 칸이 서로 다릅니다.
@@ -66,9 +42,11 @@ const STAGE_NOTE: Record<Stage, string> = {
  * 사실 좋은 소식입니다. 칸마다 빈 것의 뜻이 달라서 문장도 달라야 합니다.
  */
 const STAGE_EMPTY: Record<Stage, string> = {
-  fit: "지금 시작할 수 있는 회사가 아직 없어요. 아래 두 칸을 보세요.",
-  step: "하나만 배우면 되는 회사가 없어요.",
-  far: "지금 순서를 미뤄 둘 회사가 없어요.",
+  /* 칸 이름(배지의 기본 이름)의 말을 그대로 받습니다. 끝 마침표는 찍지
+     않습니다(디자인 시스템). */
+  fit: "잘 맞는 회사는 아직 없어요. 아래 칸부터 보세요",
+  step: "한 걸음 필요한 회사는 없어요",
+  far: "거리가 있는 회사는 없어요. 모두 위 칸에 있어요",
 };
 
 /**
@@ -109,7 +87,11 @@ export function ReverseCompanyCard({ match }: { match: ReverseMatch }) {
               </span>
             )}
           </div>
-          <p className="text-body-sm break-keep text-ink-soft">{body}</p>
+          {/* 이 회사가 무엇을 하는 곳인지 — 기술 블로그 글이 가장 많이 모인
+              영역 이름입니다. 없으면 줄을 그리지 않습니다. */}
+          {body && (
+            <p className="text-body-sm break-keep text-ink-soft">{body}</p>
+          )}
         </div>
       </div>
     </>
@@ -132,7 +114,7 @@ export function ReverseCompanyCard({ match }: { match: ReverseMatch }) {
     <li className="flex">
       {company.status === "published" ? (
         <CardLink
-          href={`${routes.companyResultForMe(company.slug, jobSlug)}?from=match`}
+          href={routes.companyResultForMe(company.slug, jobSlug)}
           className={shape}
         >
           {inside}
@@ -153,10 +135,17 @@ export function ReverseStages({ matches }: { matches: ReverseMatch[] | null }) {
         return (
           <section key={stage} className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <StageBadge stage={stage} label={STAGE_BADGE[stage]} />
-              <span className="text-caption text-ink-muted">
-                {STAGE_NOTE[stage]}
-              </span>
+              {/* `/me` 와 다른 이름입니다. 이 화면은 회사를 늘어놓고 머리가
+                  "얼마나 맞는지 확인해 봐요" 라고 묻는데, 그 물음에 답하는
+                  말이 배지의 기본 이름(잘 맞아요 / 한 걸음 필요해요 / 지금은
+                  거리가 있어요)입니다. `/me` 는 한 회사 안의 프로젝트를
+                  늘어놓아 순서 이름(지금 바로 시작 …)을 씁니다
+                  (`docs/design-system.md` 세 칸 표). */}
+              <StageBadge stage={stage} />
+              {/* 칸 이름 옆 설명 줄은 두지 않습니다. 전에는 "해 본 경험이 그대로
+                  이어지는 프로젝트" 같은 정의가 있었는데, 오른쪽 숫자는 회사를
+                  세는데 설명은 프로젝트를 말해 엇갈렸습니다. 회사가 왜 그
+                  칸에 있는지는 회사 카드 아래 한 줄이 말합니다. */}
               {inStage && (
                 <span className="ml-auto font-mono text-meta tabular-nums text-ink-muted">
                   {inStage.length}곳

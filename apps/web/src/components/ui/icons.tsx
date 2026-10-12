@@ -131,6 +131,24 @@ export const PlusIcon = (p: IconProps) => (
   </Icon>
 );
 
+/** 고치기 — 연필 */
+export const PencilIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M13.5 3.5l3 3L7 16H4v-3z" />
+    <path d="M11.5 5.5l3 3" />
+  </Icon>
+);
+
+/** 지우기 — 휴지통 */
+export const TrashIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3.5 5.5h13" />
+    <path d="M8 5.5V4h4v1.5" />
+    <path d="M5.5 5.5l.8 10.2a1 1 0 0 0 1 .9h5.4a1 1 0 0 0 1-.9l.8-10.2" />
+    <path d="M8.5 8.5v5M11.5 8.5v5" />
+  </Icon>
+);
+
 /** 심화 제안 — 층을 하나 더 쌓는다는 뜻 */
 
 export const ExternalIcon = (p: IconProps) => (

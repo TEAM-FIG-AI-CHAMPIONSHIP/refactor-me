@@ -35,15 +35,6 @@ export default async function MatchResultPage({ params }: Props) {
      `listReverseCandidates()` 주석에 있습니다. */
   const candidates = listReverseCandidates(role);
 
-  /* 화면에는 항목 이름을 씁니다. id(`write-tests`)를 그대로 내보이면 무엇을
-     더 해야 하는지 읽을 수 없습니다. Map 은 서버 경계를 못 넘어 평범한
-     객체로 만듭니다. */
-  const itemLabels = Object.fromEntries(
-    catalog.groups.flatMap((group) =>
-      group.items.map((item) => [item.id, item.label]),
-    ),
-  );
-
   return (
     <>
       <StepHeader current="done" role={role} />
@@ -56,8 +47,8 @@ export default async function MatchResultPage({ params }: Props) {
               경험과 맞는 회사
             </h1>
             <p className="text-body text-ink-soft">
-              회사 기술블로그가 자주 다룬 일을 프로젝트로 만들었어요. 해 본
-              경험이 이어지는 프로젝트가 있는 회사부터 놨어요
+              회사 기술 블로그에서 다룬 일이 내가 해 본 것과 얼마나 맞는지
+              확인해 봐요
             </p>
           </div>
 
@@ -67,7 +58,6 @@ export default async function MatchResultPage({ params }: Props) {
             roleName={job.name}
             companyCount={companyCount}
             candidates={candidates}
-            itemLabels={itemLabels}
           />
         </PageWidth>
       </main>

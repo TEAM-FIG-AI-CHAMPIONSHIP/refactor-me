@@ -32,49 +32,25 @@ type Draft = { itemIds: string[] };
 const REPOSITORY_SCOPED_CAPTION_GROUP = "operations";
 
 /**
- * S5 경험 입력. 회사를 고른 흐름과 역매칭 흐름이 같은 폼을 씁니다.
+ * S5 경험 입력. 역매칭 흐름(직무 고르기 → GitHub 저장소 → 경험 → 맞는
+ * 회사)의 세 번째 단계입니다.
  *
  * 경험 항목을 하나 이상 고르면 다음으로 넘어갑니다.
  * 각 칸에서 몇 개를 더 고를지는 강제하지 않습니다.
  * 입력값은 이 브라우저에만 남기고 서버로 보내지 않습니다.
  *
- * ── 두 흐름이 다른 점 ────────────────────────────────────────────────
- *
- *   역매칭    직무 고르기 → GitHub 저장소 → 경험 → 맞는 회사
- *   회사 선택  회사·직무 → 결과 → 경험 → 개인화
- *
- * 회사 쪽에는 GitHub 단계가 없습니다. 그래서 `backHref`/`doneHref` 를 받으면
- * 세션에 든 흐름(`match-flow-store`)을 아예 보지 않고 받은 주소로만 오갑니다 —
- * 회사와 직무는 URL 에 이미 있어서 어디로 돌아갈지 세션에 적어 둘 이유가
- * 없고, "이전" 이 안 거친 GitHub 단계를 가리키는 일도 없어집니다.
+ * 전에는 회사 흐름(회사·직무 → 결과 → 경험 → 개인화)도 이 폼을 썼고, 그때는
+ * `backHref` · `doneHref` 로 오갈 곳을 따로 받았습니다. 회사 결과에서 경험
+ * 입력으로 가는 길이 #295 에서 빠져 그 갈래의 화면(`/companies/…/experience`)을
+ * 지우면서 이 갈림도 걷었습니다.
  */
 export function ExperienceForm({
   catalog,
   role,
-  backHref,
-  backLabel,
-  doneHref,
-  doneLabel,
 }: {
   catalog: ExperienceCatalog;
   /** 직무별 항목을 걸러내고 입력 흐름을 이어가는 데 씁니다. */
   role: string;
-  /** "이전" 이 갈 곳. 없으면 역매칭 흐름의 GitHub 단계입니다. */
-  backHref?: string;
-  /**
-   * "이전" 버튼에 적을 말. `backHref` 와 짝으로 줍니다 — 가는 곳만 바꾸고
-   * 글자를 그대로 두면 `GitHub 저장소` 라고 쓰인 버튼이 회사 결과로 가는
-   * 상태가 됩니다.
-   */
-  backLabel?: string;
-  /** 저장 뒤 갈 곳. 없으면 세션에 적힌 복귀 주소입니다. */
-  doneHref?: string;
-  /**
-   * "다음" 버튼에 적을 말. `doneHref` 와 짝으로 줍니다 — 기본값
-   * `맞는 회사 찾기` 는 역매칭 흐름의 도착지 이름이라, 회사 흐름에서 그대로
-   * 쓰면 눌러서 가는 곳과 다른 말을 하게 됩니다.
-   */
-  doneLabel?: string;
 }) {
   const router = useRouter();
   const stored = useExperience(catalog.version);
@@ -142,21 +118,18 @@ export function ExperienceForm({
     /* `/me` 의 후속 질문이 확인 칸에서 이미 물어본 것을 다시 묻지 않게
        남깁니다. 아래 `finishMatchFlow()` 가 세션의 후보를 지웁니다. */
     rememberRepositoryAsked(askable.map((c) => c.experienceId));
-    /* 받은 주소가 있으면 세션 흐름을 건드리지 않습니다. 회사 흐름은 GitHub
-       단계를 안 거쳐 담아 둔 저장소가 없고, 흐름을 끝내 버리면 다른 갈래가
-       진행 중이었을 때 그것까지 지웁니다. */
-    const finished = doneHref ? null : finishMatchFlow(role);
+    const finished = finishMatchFlow(role);
     saveExperience({
       catalogVersion: catalog.version,
       itemIds,
-      repos: finished?.active ? finished.repositories : (stored?.repos ?? []),
+      repos: finished.active ? finished.repositories : (stored?.repos ?? []),
     });
     setDraft(null);
-    router.push(doneHref ?? finished!.returnTo);
+    router.push(finished.returnTo);
   };
 
   const goBack = () => {
-    router.push(backHref ?? routes.matchRepository(role));
+    router.push(routes.matchRepository(role));
   };
 
   return (
@@ -216,12 +189,12 @@ export function ExperienceForm({
         back={
           <Button variant="secondary" onClick={goBack}>
             <ArrowLeftIcon size={14} strokeWidth={1.7} />
-            {backLabel ?? "GitHub 저장소"}
+            GitHub 저장소
           </Button>
         }
         next={
           <Button variant="primary" onClick={submit} disabled={!canSubmit}>
-            {doneLabel ?? "맞는 회사 찾기"}
+            맞는 회사 찾기
           </Button>
         }
       />

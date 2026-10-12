@@ -24,7 +24,7 @@ const TONES: Record<Tone, string> = {
      위에서도 한 단계 떠 보입니다. 흰색·검은색을 쓰면 놓인 면에 묻힙니다. */
   neutral: "bg-chip text-ink",
   /* 사용자가 고른 것. 경험 입력에서 직접 체크한 항목을 되읽어 줄 때 씁니다
-     (ExperiencePanel, ReverseResult 의 "이미 한 것").
+     (`내 경험` 요약 — ExperienceSummary).
 
      디자인 시스템이 강조색을 "누를 수 있거나 지금 켜져 있는 것" 에 쓰기로
      정해 뒀는데, 고른 경험이 바로 그 "켜져 있는 것" 입니다. 회사가 다루는
