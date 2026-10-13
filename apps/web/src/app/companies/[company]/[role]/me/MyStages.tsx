@@ -249,6 +249,11 @@ export function MyStages({
      잇고, 새로 얻는 것만 diff 의 더한 줄처럼 `+` 와 초록 바탕으로 세웁니다.
      다 해 본 카드는 한 줄로 끝납니다.
 
+     "이 프로젝트에 필요한 경험" 머리말 아래 두 줄로 가릅니다 — `내 경험`
+     (고른 경험과 겹치는 것)과 `+ 새로 얻을 경험`(나머지). 전에는 머리말
+     "필요한 경험" 하나 옆에 해 본 것을 잇고 그 아래 `+` 줄을 세웠는데, 옆과
+     아래가 다른 뜻인데도 머리말 하나에 같이 걸려 읽혔습니다.
+
      전에는 경험마다 한 줄씩 테두리 상자 안에 늘어놓고 끝에 `해 봤어요` ·
      `새로 얻어요` 를 달았습니다. 카드 안에 상자가 또 생기고, 다 해 본 카드는
      같은 말이 세 번 반복됐습니다. */
@@ -268,22 +273,17 @@ export function MyStages({
         <CardHead title={row.title} />
         {row.doneIds.length + row.gainedIds.length > 0 && (
           <div className="flex flex-col gap-1 text-caption">
-            <p className="text-ink-soft">
-              <span className="mr-2 text-ink-muted">필요한 경험</span>
-              {row.doneIds.map(label).join(" · ")}
-            </p>
-            {row.gainedIds.map((id) => (
-              <p
-                key={id}
-                className="flex gap-2 rounded-card bg-stage-fit-tint px-2 py-0.5 text-ink"
-              >
-                <span aria-hidden="true" className="font-mono text-stage-fit">
-                  +
-                </span>
-                <span className="sr-only">새로 얻는 경험:</span>
-                {label(id)}
-              </p>
-            ))}
+            <p className="text-ink-muted">이 프로젝트에 필요한 경험</p>
+            {row.doneIds.length > 0 && (
+              <NeedLine label="내 경험">
+                {row.doneIds.map(label).join(" · ")}
+              </NeedLine>
+            )}
+            {row.gainedIds.length > 0 && (
+              <NeedLine sign="+" label="새로 얻을 경험">
+                {row.gainedIds.map(label).join(" · ")}
+              </NeedLine>
+            )}
           </div>
         )}
       </div>
@@ -425,5 +425,38 @@ export function MyStages({
         picked={roadmapItems}
       />
     </div>
+  );
+}
+
+/**
+ * 카드 안 "필요한 경험" 의 한 줄 — 기호 · 이름표 · 경험 이름. 이름표 칸 너비를
+ * 맞춰 두 줄의 경험 이름이 같은 세로선에서 시작합니다. `+` 줄만 맨 위 diff 의
+ * 더한 줄처럼 초록 바탕입니다.
+ */
+function NeedLine({
+  sign,
+  label,
+  children,
+}: {
+  sign?: "+";
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <p
+      className={cn(
+        "flex gap-2 rounded-card px-2 py-0.5",
+        sign && "bg-stage-fit-tint",
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="w-2 shrink-0 font-mono text-stage-fit"
+      >
+        {sign}
+      </span>
+      <span className="w-[5.5rem] shrink-0 text-ink-muted">{label}</span>
+      <span className="min-w-0 text-ink">{children}</span>
+    </p>
   );
 }
