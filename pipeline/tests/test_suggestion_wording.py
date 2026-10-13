@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from career_compass_pipeline.suggestion_wording import (
+    analysis_wording_problems,
     strip_trailing_period,
     wording_problems,
 )
@@ -74,13 +75,11 @@ def test_strip_trailing_period() -> None:
 
 def test_published_cards_have_no_wording_errors() -> None:
     """게시본은 #252 에서 다시 썼으므로 오류가 하나도 없어야 합니다."""
+    # `merge_rewrite --apply` 의 게시 기준과 같은 함수를 봅니다 — 막는 자리 둘이 어긋나지 않게.
     found = []
     for path in sorted((ROOT / "data" / "published").glob("*/*.json")):
         analysis = json.loads(path.read_text(encoding="utf-8"))
-        for kind in ("new", "deepen"):
-            for card in analysis["suggestions"][kind]:
-                errors, _ = wording_problems(kind, card)
-                found += [f"{path.parent.name}/{path.stem} {card['id']}: {e}" for e in errors]
+        found += [f"{path.parent.name}/{path.stem} {m}" for m in analysis_wording_problems(analysis)]
     assert found == []
 
 
@@ -92,7 +91,10 @@ def test_snake_case_with_attached_particle_is_caught() -> None:
     assert any("slave_net_timeout" in w for w in warnings)
 
 
-@pytest.mark.parametrize("title", ["로그 수집기", "SQL 생성기", "문서 요약기", "형태소 분석기"])
+@pytest.mark.parametrize(
+    "title",
+    ["로그 수집기", "SQL 생성기", "문서 요약기", "형태소 분석기", "상품 추천기", "문서 검색기", "데이터 동기"],
+)
 def test_tool_noun_ending_in_gi_is_an_error(title: str) -> None:
     errors, _ = wording_problems("new", {"title": title})
     assert any("명사로 끝남" in e for e in errors), errors
@@ -108,3 +110,11 @@ def test_trailing_space_and_repeated_periods() -> None:
     errors, _ = wording_problems("new", {"title": "MCP 서버 만들기 "})
     assert errors == []
     assert strip_trailing_period("비교하기.. ") == "비교하기"
+
+
+def test_deepen_label_is_position_only() -> None:
+    """심화는 칸이 둘이라 위치만 둡니다 — from 오류에 to 문장이 붙어 보이지 않게."""
+    found = analysis_wording_problems(
+        {"suggestions": {"new": [], "deepen": [{"from": "만들었다", "to": "비교하기"}]}}
+    )
+    assert found == ["deepen[0]: from 끝맺음이 ~봤다면 가 아님: …만들었다"]

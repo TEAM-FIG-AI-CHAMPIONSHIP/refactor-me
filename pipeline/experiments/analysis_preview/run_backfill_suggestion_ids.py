@@ -56,6 +56,10 @@ def rewrite_suggestion_ids(analysis: dict) -> tuple[int, int]:
     """옛 모양의 제안 id 를 내용 기반으로 다시 매깁니다.
 
     ``(바꾼 개수, 해시 모양이라 두었지만 문구와 안 맞는 개수)`` 를 돌려줍니다.
+
+    두 번째 수는 "다시 쓴 카드 수" 가 아닙니다. 해시가 안 맞는 까닭은 둘입니다 —
+    #252 로 제목 칸을 다시 쓴 카드, 그리고 변환기가 id 를 생성기 원문(끝 마침표
+    포함)으로 매긴 뒤 화면 칸에서 마침표를 떼어 실은 새 카드.
     """
     suggestions = analysis.get("suggestions") or {}
     changed = kept = 0
@@ -66,7 +70,7 @@ def rewrite_suggestion_ids(analysis: dict) -> tuple[int, int]:
         if current == fresh:
             return
         if HASH_ID_RE.match(current):
-            kept += 1  # 문구만 다시 쓴 카드(#252) — 담아 둔 것이 끊기지 않게 둡니다
+            kept += 1  # 다시 쓴 카드(#252) 또는 마침표를 뗀 새 카드 — 담아 둔 것이 끊기지 않게 둡니다
             return
         item["id"] = fresh
         changed += 1
@@ -126,7 +130,10 @@ def main() -> int:
         # 실제로 안 쓴 값이면 찍지 않습니다.
         print("바뀐 것이 없어 generatedAt 도 그대로입니다")
     if ids_kept:
-        print(f"문구만 다시 쓴 제안 {ids_kept}개는 id 를 그대로 두었습니다(#252)")
+        print(
+            f"해시 모양이지만 지금 문구와 안 맞는 id {ids_kept}개는 그대로 두었습니다"
+            "(#252 다시 쓰기 · 변환기가 끝 마침표를 뗀 카드)"
+        )
     if collisions:
         print("⚠ 내용이 같아 id 가 겹친 조합:", ", ".join(collisions))
         return 1

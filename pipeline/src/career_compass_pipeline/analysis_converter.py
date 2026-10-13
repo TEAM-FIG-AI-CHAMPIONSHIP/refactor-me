@@ -22,7 +22,8 @@
 5. ``experience_linker.link_suggestions`` — 카탈로그에 없는 경험 id 제거.
    제안은 버리지 않습니다. 아래 "경험 연결" 참고
 6. ``validate_analysis`` — **참조 무결성만** 확인 (아래 "하한 불일치" 참고). 문구
-   형식(#252)은 게시를 막지 않고 ``wording_problems`` 로 알리기만 합니다
+   형식(#252)은 무결성 검증에 섞지 않고 ``suggestion_wording`` 이 따로 봅니다 — 게시를
+   막지 않고 ``wording_problems`` 로 알리기만 합니다
 7. ``check_gate`` — 게시 여부는 이 단계만 결정
 8. 통과분만 반환 (파일 쓰기는 호출부 CLI의 몫)
 
@@ -179,7 +180,9 @@ def new_suggestion_id(title: str, steps: Sequence[str]) -> str:
     **게시본의 id 가 지금 문구의 해시라는 보장은 없습니다.** #252 에서 게시본 624장의
     제목 칸을 다시 쓰면서 id 는 그대로 두었습니다 — 담아 둔 주소(``?picked=``)와
     ``/me`` 가 id 로 카드를 찾기 때문입니다. 그래서 다시 쓴 카드의 id 는 **다시 쓰기
-    전** 문구의 해시입니다. 이 함수는 새로 만드는 카드에만 쓰고, 게시본 id 를 이
+    전** 문구의 해시입니다. 새로 변환한 카드도 id 는 **생성기 원문(끝 마침표
+    포함)** 의 해시이고, 게시본에는 마침표를 뗀 문구가 실려 게시본 문구로 다시
+    해시하면 맞지 않습니다. 이 함수는 새로 만드는 카드에만 쓰고, 게시본 id 를 이
     함수로 다시 매기지 않습니다(``run_backfill_suggestion_ids.py`` 를 돌리지 않습니다).
     """
     return _content_id("new", [title, *steps])
@@ -390,7 +393,6 @@ def convert_to_analysis(
             experience_catalog,
             min_new_suggestions=0,
             min_deepen_suggestions=0,
-            check_wording=False,
         )
     except AnalysisValidationError as exc:
         message = str(exc)

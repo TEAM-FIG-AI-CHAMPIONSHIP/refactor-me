@@ -37,10 +37,11 @@ HEADING_FIELDS: dict[str, tuple[str, ...]] = {"new": ("title",), "deepen": ("fro
 
 # "기" 로 끝나지만 할 일이 아니라 결과물 명사인 것 — `로그 수집기`, `SQL 생성기`. 규칙 14 가
 # 막으려는 "명사로 끝내기" 의 전형입니다. 마지막 낱말만 봅니다. `주기` 는 `알려 주기` 같은
-# 동사와 겹쳐 넣지 않았습니다.
+# 동사와 겹쳐 넣지 않았습니다. `동기` 는 `데이터 동기` · `비동기` 처럼 늘 명사입니다.
 TOOL_NOUN_RE = re.compile(
     r"(수집|생성|분석|변환|요약|측정|채점|분류|추출|검출|탐지|감지|판별|예측|번역|교정|"
-    r"실행|해석|계산|압축|감시|검사|검증|평가|중계|수신|송신|인식|합성|정렬|병합|비동|동)기$"
+    r"실행|해석|계산|압축|감시|검사|검증|평가|중계|수신|송신|인식|합성|정렬|병합|추천|"
+    r"검색|식별|동)기$"
 )
 
 # 화면 칸에서 경고하는 식별자는 snake_case 뿐입니다. `useEffect` 처럼 그 직무
@@ -107,9 +108,16 @@ def wording_problems(kind: str, suggestion: Mapping[str, Any]) -> tuple[list[str
 
 
 def card_label(kind: str, index: int, suggestion: Mapping[str, Any]) -> str:
-    """알림에 붙일 카드 위치 — ``new[2] "…로그 수집기"``. 어느 카드를 고칠지 바로 보이게."""
-    heading = suggestion.get("title") if kind == "new" else suggestion.get("to")
-    text = heading if isinstance(heading, str) else ""
+    """알림에 붙일 카드 위치 — ``new[2] "…로그 수집기"`` · ``deepen[1]``.
+
+    신규는 칸이 제목 하나라 제목 앞부분을 붙입니다. 심화는 칸이 둘(from · to)이라
+    한쪽만 붙이면 다른 칸의 오류가 엉뚱한 문장에 붙어 보입니다. 메시지가 칸 이름과
+    그 칸의 끝부분을 이미 적으므로 위치만 둡니다.
+    """
+    if kind != "new":
+        return f"{kind}[{index}]"
+    title = suggestion.get("title")
+    text = title if isinstance(title, str) else ""
     head = text if len(text) <= 24 else "…" + text[-24:]
     return f'{kind}[{index}] "{head}"'
 

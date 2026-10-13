@@ -12,6 +12,9 @@ on:
       - "data/experience.json"
       - "data/fixtures/**"
       - "packages/contracts/**"
+      # 게시본 문구 검사(test_published_cards_have_no_wording_errors). 갱신 PR 은
+      # 게시본만 바꾸는 일이 많아, 이것이 없으면 막는 자리로 정한 검사가 돌지 않습니다(#252).
+      - "data/published/**"
   push:
     branches: [main]
     paths:
@@ -21,6 +24,7 @@ on:
       - "data/experience.json"
       - "data/fixtures/**"
       - "packages/contracts/**"
+      - "data/published/**"
 
 # `pip install` 이 의존성의 빌드 스크립트를 돌리는데, 쓰기 권한이 필요한
 # 단계는 없습니다(#234).

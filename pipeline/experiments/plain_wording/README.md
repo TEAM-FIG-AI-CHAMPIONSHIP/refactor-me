@@ -58,7 +58,12 @@
 3. 전체를 한 번 더 검사합니다 — `merge_rewrite.py --run {run} --only <갱신된 조합>`
 4. 보고의 "확인이 필요한 카드" 를 **원문 / 수정** 짝으로 사람에게 보이고 확인받습니다.
    제목은 `title`, 업그레이드는 `from → to` 로 칸을 나눠 보입니다
-5. `--apply` 로 게시본에 쓰고, 문구 밖 필드 변경이 없는지 · `validate_analysis` 를 다시 봅니다
+5. `--apply` 로 게시본에 쓰고 다시 봅니다. `--apply` 가 이미 게시 기준(`suggestion_wording`)의
+   오류를 막으므로, 따로 돌릴 것은 둘입니다
+   - 문구: `pipeline/.venv/bin/python -m pytest pipeline/tests/test_suggestion_wording.py`
+   - 무결성: `validate_analysis(analysis, catalog, min_new_suggestions=0, min_deepen_suggestions=0)`
+     — 변환기와 같은 인자입니다. 기본값으로 돌리면 이번 변경과 무관하게 심화 카드가 2장인
+     조합이 개수 하한(3장)에 걸립니다. 게시는 개수를 게이트(`check_gate`)로만 봅니다
 
 ## 검사 (`wording_checks.py`)
 

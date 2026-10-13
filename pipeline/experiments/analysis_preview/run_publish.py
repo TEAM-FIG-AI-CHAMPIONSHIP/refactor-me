@@ -9,6 +9,11 @@
 게시 대상이 아닌 조합은 건드리지 않습니다(``publish_result`` 참고) — 이미
 게시돼 있던 이전 결과가 있어도 그대로 둡니다.
 
+**옛 ``c_an_outputs`` 로 다시 돌리지 않습니다(#252).** 그 생성 결과는 게시본 문구를 쉬운
+말로 다시 쓰기 전 문구라, 다시 게시하면 id 는 같아도 다시 쓴 제목 칸이 되돌아갑니다. 갱신은
+#274 의 갱신 모드(남긴 카드는 게시본 그대로)로 하고, 새 카드는
+``plain_wording/README.md`` "새 카드를 다듬을 때" 로 다듬습니다.
+
 실행 (저장소 루트에서)::
 
     python pipeline/experiments/analysis_preview/run_publish.py

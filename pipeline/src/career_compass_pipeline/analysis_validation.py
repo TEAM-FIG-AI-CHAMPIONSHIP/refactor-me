@@ -25,7 +25,6 @@ from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from career_compass_pipeline.posting_evidence import EVIDENCE_ID_PREFIX as _JOB_EVIDENCE_PREFIX
-from career_compass_pipeline.suggestion_wording import analysis_wording_problems
 
 JsonObject = Mapping[str, Any]
 
@@ -391,7 +390,6 @@ def validate_analysis(
     min_deepen_suggestions: int = MIN_DEEPEN_SUGGESTIONS,
     max_new_suggestions: int = MAX_NEW_SUGGESTIONS,
     max_deepen_suggestions: int = MAX_DEEPEN_SUGGESTIONS,
-    check_wording: bool = True,
 ) -> None:
     """Analysis 하나가 게시해도 되는 상태인지 확인합니다.
 
@@ -403,9 +401,6 @@ def validate_analysis(
         min_deepen_suggestions: 심화 제안 개수 하한. 미달이면 거부합니다.
         max_new_suggestions: 신규 제안 개수 상한. 초과하면 거부합니다.
         max_deepen_suggestions: 심화 제안 개수 상한. 초과하면 거부합니다.
-        check_wording: 문구 형식(#252)도 볼지. 게시본을 따로 검증할 때는 켜고,
-            변환기(``analysis_converter``)는 끕니다 — 카드 한 장의 끝맺음 때문에 조합
-            전체를 게시하지 않으면 안 되므로, 변환기는 알리기만 합니다.
 
     검증 항목:
         - 필수 필드·타입: ``generatedAt``, ``company``, ``job``, ``window``,
@@ -421,8 +416,6 @@ def validate_analysis(
         - 제안 id는 ``suggestions.new``/``suggestions.deepen``을 합친 범위에서 유일
         - 개수 범위: 신규 ``min_new_suggestions`` ~ ``max_new_suggestions``,
           심화 ``min_deepen_suggestions`` ~ ``max_deepen_suggestions``
-        - 문구 형식(#252, ``check_wording`` 일 때): 제목 칸(``title`` · ``from`` · ``to``)의
-          끝맺음과 괄호, 제목 칸 · ``steps`` 끝 마침표 — ``suggestion_wording``
 
     Raises:
         AnalysisValidationError: 깨진 필드·참조를 전부 모아 한 번에 알려줍니다.
@@ -473,9 +466,6 @@ def validate_analysis(
         )
 
     _reject_duplicate_suggestion_ids(new_suggestions, deepen_suggestions, errors)
-
-    if check_wording:
-        errors += [f"wording: {message}" for message in analysis_wording_problems(analysis)]
 
     if len(new_suggestions) < min_new_suggestions:
         errors.append(
