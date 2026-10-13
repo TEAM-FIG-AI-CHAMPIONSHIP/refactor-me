@@ -17,8 +17,6 @@ import {
 } from "@/lib/follow-up-shown";
 import { meDiff, type Placed } from "@/lib/me-diff";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
-import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
-import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -29,9 +27,7 @@ import {
   FoldedGrid,
   ProjectCard,
 } from "@/components/result/SuggestionCards";
-import { unfoldedOrder } from "@/lib/suggestion-fold";
 import { ExperienceDiff } from "./ExperienceDiff";
-import { RoadmapExport } from "./RoadmapExport";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
@@ -83,7 +79,7 @@ type Item = {
 
 type Row = Placed<Item>;
 
-/** 화면의 한 묶음. 로드맵 글도 같은 묶음 · 같은 이름으로 나눕니다. */
+/** 화면의 한 묶음. */
 type Group = {
   key: "ready" | "grow";
   title: string;
@@ -99,7 +95,6 @@ export function MyStages({
   analysis,
   role,
   catalog,
-  dataVersion,
   itemLabels,
   experienceHref,
   candidateItemIds,
@@ -116,8 +111,6 @@ export function MyStages({
   role: string;
   /** 경험 목록. 저장된 경험의 판(`version`)을 읽습니다. */
   catalog: ExperienceCatalog;
-  /** 데이터 판. 주소에 담긴 선택이 이 판에서 나온 것일 때만 읽습니다. */
-  dataVersion: string;
   /** 경험 항목 id → 사람이 읽는 이름. 화면에 id 를 내보이지 않기 위해 받습니다. */
   itemLabels: Record<string, string>;
   experienceHref: string;
@@ -125,14 +118,10 @@ export function MyStages({
   candidateItemIds: string[];
   /** 이 직무에서 고를 수 있는 항목, 카탈로그 순서. 후속 질문 문구와 범위입니다. */
   roleItems: ExperienceItem[];
-  /**
-   * 이 화면의 주소. 후속 질문을 이 탭에서 이미 보여 줬는지 적는 열쇠이고,
-   * 로드맵 출처 줄에 다는 주소(`pickedHref`)의 앞부분입니다.
-   */
+  /** 이 화면의 주소. 후속 질문을 이 탭에서 이미 보여 줬는지 적는 열쇠입니다. */
   selfHref: string;
 }) {
   const input = useExperience(catalog.version);
-  const picks = useRoadmapPicks(dataVersion);
 
   /* ── 후속 질문(#256) ──────────────────────────────────────────────────
      바로 시작할 카드가 없고 둘 이상 모자란 카드가 절반 이상이면 여기서
@@ -184,8 +173,7 @@ export function MyStages({
         <ButtonLink
           href={experienceHref}
           className="self-start"
-          /* 경험을 다 넣으면 이 화면(담은 프로젝트 `?picked=` 포함)으로
-             돌아오게 적어 둡니다(#312 리뷰). */
+          /* 경험을 다 넣으면 이 화면으로 돌아오게 적어 둡니다(#312 리뷰). */
           onClick={editExperience}
         >
           경험 고르러 가기
@@ -264,8 +252,6 @@ export function MyStages({
       steps={row.steps}
       evidenceIds={row.evidenceIds}
       evidence={evidence}
-      picked={picks.has(row.id)}
-      onPick={(next) => (next ? picks.add([row.id]) : picks.remove([row.id]))}
       onExpandChange={onExpandChange}
     >
       <div className="flex flex-col gap-3">
@@ -309,24 +295,6 @@ export function MyStages({
       rows.filter((row) => row.gainedIds.length <= 1).map((row) => row.id),
     );
 
-  /* 로드맵에 실을 것. 화면 순서 그대로이고, 묶음 안은 다 펼친 화면과 같은
-     순서(`unfoldedOrder`)라 접힌 카드가 글에서만 앞으로 오지 않습니다(#325
-     리뷰). */
-  const roadmapItems = groups.flatMap((group) =>
-    unfoldedOrder(group.rows, { first: firstOf(group.rows) })
-      .filter((row) => picks.has(row.id))
-      .map((row) => ({
-        id: row.id,
-        title: row.title,
-        steps: row.steps,
-        group: group.key,
-        gained:
-          row.gainedIds.length > 0
-            ? row.gainedIds.map(label).join(" · ")
-            : undefined,
-      })),
-  );
-
   return (
     <div className="flex flex-col gap-12">
       <ExperienceDiff
@@ -348,17 +316,8 @@ export function MyStages({
         />
       )}
 
-      {/* 담아 둔 주소를 열었는데 그새 제안이 새로 만들어졌을 때. 말없이 비워
-          두면 담은 것이 사라진 것으로 보입니다. */}
-      {picks.stale && (
-        <p className="text-body-sm break-keep text-ink-soft">
-          프로젝트가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
-        </p>
-      )}
-
-      {/* 두 묶음을 창 하나에 담습니다. 맨 위 diff · 이 창 · 맨 아래 로드맵이
-          명령 셋(`diff` → `suggest` → `roadmap`)으로 이어져 화면이 한 흐름으로
-          읽힙니다. 회사 결과 화면은 무리마다 창이 하나라, 창 하나에 두 묶음을
+      {/* 두 묶음을 창 하나에 담습니다. 맨 위 diff 와 이 창이 명령 둘(`diff` →
+          `suggest`)로 이어져 화면이 한 흐름으로 읽힙니다. 회사 결과 화면은 무리마다 창이 하나라, 창 하나에 두 묶음을
           담는 이 화면과 갈립니다. */}
       <TerminalWindow
         title="refactor suggest --me"
@@ -393,7 +352,6 @@ export function MyStages({
               {group.rows.length > 0 && (
                 <FoldedGrid
                   items={group.rows}
-                  isPicked={picks.has}
                   first={firstOf(group.rows)}
                   renderCard={renderCard}
                 />
@@ -402,25 +360,6 @@ export function MyStages({
           ))}
         </div>
       </TerminalWindow>
-
-      <RoadmapExport
-        heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
-        fileName={roadmapFileName(analysis.company.slug, role)}
-        sourceHref={pickedHref(
-          selfHref,
-          roadmapItems.map((item) => item.id),
-          dataVersion,
-        )}
-        /* 화면의 묶음 제목 그대로 내보냅니다. 붙여 넣은 글을 나중에 화면과
-           맞춰 볼 사람이 있어서, 여기만 짧은 이름을 따로 두지 않습니다. */
-        groupTitles={
-          Object.fromEntries(
-            groups.map((group) => [group.key, group.title]),
-          ) as Record<Group["key"], string>
-        }
-        groupOrder={groups.map((group) => group.key)}
-        picked={roadmapItems}
-      />
     </div>
   );
 }
