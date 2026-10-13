@@ -550,7 +550,10 @@ export function MyStages({
 
       {/* 연결 지도(#255)로 가는 입구. 아래 프로젝트가 어떤 회사 문제에서
           나왔고 내 경험과 어디서 만나는지를 보여 주는 화면이라, 프로젝트 창
-          바로 위에 둡니다. 눌러서 다른 화면으로 가는 카드(`action`)입니다. */}
+          바로 위에 둡니다. 눌러서 다른 화면으로 가는 카드(`action`)입니다.
+
+          임시 자리입니다. #328 이 이 화면을 답 두 칸 · 경험별 탭으로 바꾸면
+          그쪽 `프로젝트` 제목 옆 링크로 옮기고 이 카드는 지웁니다. */}
       <CardLink
         href={routes.companyResultForMeMap(analysis.company.slug, role)}
         className="group flex items-center justify-between gap-4 px-5 py-4 sm:px-6"
