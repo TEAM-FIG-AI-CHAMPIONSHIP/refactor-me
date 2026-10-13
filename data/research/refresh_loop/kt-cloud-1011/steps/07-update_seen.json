@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "run_id": "final-1010",
+    "companies": 1,
+    "records": 189,
+    "baseline": 0,
+    "settled": 0,
+    "retry": 0,
+    "skipped": 0,
+    "already_seen": 13,
+    "other_company": 176,
+    "seen_before": 1055,
+    "seen_after": 1055,
+    "retry_after": 0,
+    "last_runs": {
+      "kt cloud": {
+        "run_id": "final-1010",
+        "as_of": "2026-10-10T14:17:40+00:00"
+      }
+    },
+    "dry_run": false
+  }
+}

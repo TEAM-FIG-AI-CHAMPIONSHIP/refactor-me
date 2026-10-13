@@ -1,0 +1,72 @@
+[
+  {
+    "article_id": "d22ad3a516c15ce4",
+    "company": "CJ올리브영",
+    "title": "Java 디컴파일러로 운영 서버와 형상관리 소스의 불일치를 해소하다",
+    "url": "https://oliveyoung.tech/2026-09-30/decompiler_ai/",
+    "published_at": "2026-09-30T12:00:00+00:00",
+    "content_hash": "ab3fbffd925a6b92a2086b1b8f7106b048bd09552216e9f72ebc08b7b6e66bfc",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Java 디컴파일러와 AI를 이용하여 운영 서버의 .class 파일과 형상관리 소스 간의 불일치를 식별하고 검증하는 4단계 파이프라인 구축 및 CI/CD 개선을 통한 형상-운영 동기화 확보"
+  },
+  {
+    "article_id": "2a97237b63a62547",
+    "company": "CJ올리브영",
+    "title": "고객의 취소할 권리를 보장하다",
+    "url": "https://oliveyoung.tech/2026-09-23/order-cancellation-shipping-ready/",
+    "published_at": "2026-09-23T20:00:00+00:00",
+    "content_hash": "bd998457427c191343120e7e25d4463007303e2a8a051cd56a2c17b7699b9077",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "고객의 즉시 취소 확정을 보장하기 위해 분산 락, 이벤트 파이프라인, SQS 격리를 활용하여 배송 준비 중 취소 마감 시점을 실물 출고 직전까지 연장하면서 동시성 구간에서의 취소-배차 경합 문제 해결"
+  },
+  {
+    "article_id": "cc29a6b64d25e37e",
+    "company": "CJ올리브영",
+    "title": "때로는 오버엔지니어링이 필요합니다",
+    "url": "https://oliveyoung.tech/2026-09-23/overengineering-message-system/",
+    "published_at": "2026-09-23T18:00:00+00:00",
+    "content_hash": "7ab8b81c12c097239ae22480f30c027a7976f20e57fd9fb38b18ded3898332ba",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "레거시 SMS/LMS 발송 데몬을 CDC, Kafka, 전용 워커로 구성하여 격리하고, 점진적 전환 과정에서 유실 방지를 위해 트랜잭션 처리와 모니터링을 갖춘 중간 아키텍처 도입"
+  },
+  {
+    "article_id": "45e35b590d6226be",
+    "company": "CJ올리브영",
+    "title": "측정할 수 없으면 개선할 수 없다 - AI Pick 추천 카드를 위한 sLLM 정렬 학습기",
+    "url": "https://oliveyoung.tech/2026-09-18/oy_sllm_alignment/",
+    "published_at": "2026-09-18T15:00:00+00:00",
+    "content_hash": "2f9f555d808494d6d9451dedf1f6cea6f3d108c34dc9093b62fb079de1bc1523",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "sLLM 기반 AI Pick 카드 생성에서 형식 검증기와 NLL 지표를 통해 자동 평가 체계를 구축하고, DPO와 GRPO를 이용한 정렬 학습으로 형식·자연스러움·문맥적합을 동시에 만족하는 출력 달성"
+  },
+  {
+    "article_id": "0bd856e61b7f673b",
+    "company": "CJ올리브영",
+    "title": "리드타임 3일, 글로벌 매장 개발자가 출장지에서 일하는 법",
+    "url": "https://oliveyoung.tech/2026-09-14/global-store-new-way-of-working/",
+    "published_at": "2026-09-14T10:00:00+00:00",
+    "content_hash": "a559435f1f1e546ea91bf2c24c7e3e12b682592689bed863a3c83f6979efb8fd",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "글로벌 매장의 재고 관리를 위해 현장과 협력하여 PoC 단계로 Cycle Counting 기능을 3일 내 구현하고, 최소한의 핵심 기능만으로 PDA 기반 자동 조사 미션 할당 및 실재고 카운팅 시스템 운영"
+  }
+]

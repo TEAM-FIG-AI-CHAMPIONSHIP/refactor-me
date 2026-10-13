@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "input": 10,
+    "assigned": 8,
+    "unassigned": 2
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0
+  },
+  "human_touches": 0,
+  "note": "게시본에 없는 역할이라 영향받은 조합에서 뺌: ['frontend']"
+}

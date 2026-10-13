@@ -1,0 +1,220 @@
+{
+  "loop_id": "kt-cloud-1011-r2",
+  "company": "kt cloud",
+  "collect_run": "final-1010",
+  "started_at": "2026-10-11T04:57:35+00:00",
+  "finished_at": "2026-10-11T04:59:21+00:00",
+  "status": "completed",
+  "token_budget": 300000,
+  "tokens_used": 64522,
+  "ship": true,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 13,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 13,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 final-1010 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/kt-cloud-1011-r2",
+        "--company",
+        "kt cloud",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-10-11T04:57:35+00:00",
+      "seconds": 9.9,
+      "ended_at": "2026-10-11T04:57:45+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 10,
+          "assigned": 2,
+          "assigned_same_roles": 2,
+          "no_role": 0,
+          "unassigned": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/kt-cloud-1011-r2",
+        "--company",
+        "kt cloud",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-10-11T04:57:45+00:00",
+      "seconds": 0.0,
+      "ended_at": "2026-10-11T04:57:45+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/kt-cloud-1011-r2",
+        "--collect-run",
+        "final-1010"
+      ],
+      "started_at": "2026-10-11T04:57:45+00:00",
+      "seconds": 95.8,
+      "ended_at": "2026-10-11T04:59:20+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "combos": 1,
+          "generated": 1,
+          "new": 4,
+          "deepen": 6,
+          "new_article_evidence": 4
+        },
+        "tokens": {
+          "input": 46260,
+          "output": 14206,
+          "cache_read": 0,
+          "cache_write": 4056
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 1/1조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/kt-cloud-1011-r2",
+        "--collect-run",
+        "final-1010"
+      ],
+      "started_at": "2026-10-11T04:59:20+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-10-11T04:59:21+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "published": 1,
+          "new_article_evidence": 4,
+          "removed_evidence": 0
+        },
+        "human_touches": 0,
+        "note": "kt-cloud/backend 게시"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "command": [
+        "/Users/meteorqz6/02_Work/01_Projects/dev-career-compass/pipeline/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "final-1010",
+        "--only",
+        "kt cloud"
+      ],
+      "started_at": "2026-10-11T04:59:21+00:00",
+      "seconds": 0.0,
+      "ended_at": "2026-10-11T04:59:21+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "final-1010",
+          "companies": 1,
+          "records": 189,
+          "baseline": 0,
+          "settled": 0,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 13,
+          "other_company": 176,
+          "seen_before": 1068,
+          "seen_after": 1068,
+          "retry_after": 0,
+          "last_runs": {
+            "kt cloud": {
+              "run_id": "final-1010",
+              "as_of": "2026-10-10T14:17:40+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}

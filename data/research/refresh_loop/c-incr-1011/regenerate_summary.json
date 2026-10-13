@@ -1,0 +1,93 @@
+{
+  "model": "claude-sonnet-5-5",
+  "usage": {
+    "input": 186259,
+    "output": 12357,
+    "cache_read": 16224,
+    "cache_write": 4056
+  },
+  "combos": [
+    {
+      "combo": "kt-cloud/backend",
+      "summary_only": false,
+      "new": 0,
+      "deepen": 0,
+      "cited_new_articles": [],
+      "warnings": [],
+      "kept": 12,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 0,
+      "added_deepen": 0,
+      "added_citing_new": 0,
+      "replaced": []
+    },
+    {
+      "combo": "kt-cloud/data-ai",
+      "summary_only": false,
+      "new": 2,
+      "deepen": 1,
+      "cited_new_articles": [
+        "9c2a1a4d7c868c2b",
+        "cedde8f75ea4421b"
+      ],
+      "warnings": [],
+      "kept": 8,
+      "trimmed": 0,
+      "removed": 1,
+      "added_new": 2,
+      "added_deepen": 1,
+      "added_citing_new": 2,
+      "replaced": []
+    },
+    {
+      "combo": "line-plus/backend",
+      "summary_only": false,
+      "new": 0,
+      "deepen": 0,
+      "cited_new_articles": [],
+      "warnings": [],
+      "kept": 12,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 0,
+      "added_deepen": 0,
+      "added_citing_new": 0,
+      "replaced": []
+    },
+    {
+      "combo": "line-plus/mobile",
+      "summary_only": false,
+      "new": 1,
+      "deepen": 0,
+      "cited_new_articles": [
+        "ff03b999c30df661"
+      ],
+      "warnings": [],
+      "kept": 6,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 1,
+      "added_deepen": 0,
+      "added_citing_new": 1,
+      "replaced": []
+    },
+    {
+      "combo": "line-plus/data-ai",
+      "summary_only": false,
+      "new": 1,
+      "deepen": 0,
+      "cited_new_articles": [
+        "6094d55f616e9303"
+      ],
+      "warnings": [],
+      "kept": 11,
+      "trimmed": 0,
+      "removed": 0,
+      "added_new": 1,
+      "added_deepen": 0,
+      "added_citing_new": 1,
+      "replaced": []
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "companies": {
+    "CJ올리브영": {
+      "0bd856e61b7f673b": {
+        "title": "리드타임 3일, 글로벌 매장 개발자가 출장지에서 일하는 법",
+        "url": "https://oliveyoung.tech/2026-09-14/global-store-new-way-of-working/",
+        "published_at": "2026-09-14T10:00:00+00:00",
+        "engineering_focus": "글로벌 매장의 재고 관리를 위해 현장과 협력하여 PoC 단계로 Cycle Counting 기능을 3일 내 구현하고, 최소한의 핵심 기능만으로 PDA 기반 자동 조사 미션 할당 및 실재고 카운팅 시스템 운영",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "oliveyoung-02",
+            "area_name": "백엔드 아키텍처·대규모 트랜잭션 처리",
+            "similarity": 0.8568
+          },
+          {
+            "area_id": "oliveyoung-01",
+            "area_name": "조직문화·협업 프로세스",
+            "similarity": 0.8564
+          }
+        ],
+        "loop_id": "oliveyoung-1011"
+      },
+      "2a97237b63a62547": {
+        "title": "고객의 취소할 권리를 보장하다",
+        "url": "https://oliveyoung.tech/2026-09-23/order-cancellation-shipping-ready/",
+        "published_at": "2026-09-23T20:00:00+00:00",
+        "engineering_focus": "고객의 즉시 취소 확정을 보장하기 위해 분산 락, 이벤트 파이프라인, SQS 격리를 활용하여 배송 준비 중 취소 마감 시점을 실물 출고 직전까지 연장하면서 동시성 구간에서의 취소-배차 경합 문제 해결",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "oliveyoung-02",
+            "area_name": "백엔드 아키텍처·대규모 트랜잭션 처리",
+            "similarity": 0.8545
+          },
+          {
+            "area_id": "oliveyoung-03",
+            "area_name": "사내 행사·워크숍(비-엔지니어링)",
+            "similarity": 0.8468
+          }
+        ],
+        "loop_id": "oliveyoung-1011"
+      },
+      "d22ad3a516c15ce4": {
+        "title": "Java 디컴파일러로 운영 서버와 형상관리 소스의 불일치를 해소하다",
+        "url": "https://oliveyoung.tech/2026-09-30/decompiler_ai/",
+        "published_at": "2026-09-30T12:00:00+00:00",
+        "engineering_focus": "Java 디컴파일러와 AI를 이용하여 운영 서버의 .class 파일과 형상관리 소스 간의 불일치를 식별하고 검증하는 4단계 파이프라인 구축 및 CI/CD 개선을 통한 형상-운영 동기화 확보",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "oliveyoung-01",
+            "area_name": "조직문화·협업 프로세스",
+            "similarity": 0.8569
+          },
+          {
+            "area_id": "oliveyoung-02",
+            "area_name": "백엔드 아키텍처·대규모 트랜잭션 처리",
+            "similarity": 0.8532
+          }
+        ],
+        "loop_id": "oliveyoung-1011"
+      }
+    },
+    "NHN Cloud": {
+      "360cbe3f846f7fef": {
+        "title": "AI 학습부터 GPU 운영까지 한 곳에서, GPU Live",
+        "url": "https://meetup.nhncloud.com/posts/424",
+        "published_at": "2026-10-08T00:36:39+00:00",
+        "engineering_focus": "GPU 클러스터 운영 시 자원 할당, 학습 실행, 멀티테넌트 격리, 접근 통제를 하나의 콘솔에서 통합 관리하기 위해 동적 할당, 워크로드 자동화, 계층별 RBAC, 감사 로그를 구현한 올인원 플랫폼.",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "nhn-cloud-03",
+            "area_name": "클라우드 인프라 및 쿠버네티스 운영",
+            "similarity": 0.8629
+          },
+          {
+            "area_id": "nhn-cloud-02",
+            "area_name": "데이터 분석 및 AI 활용",
+            "similarity": 0.8609
+          }
+        ],
+        "loop_id": "nhn-cloud-1011-r4"
+      },
+      "de298bc4e6d63c43": {
+        "title": "AI 번역의 시대1: 세태(世態)",
+        "url": "https://meetup.nhncloud.com/posts/422",
+        "published_at": "2026-09-14T01:40:45+00:00",
+        "engineering_focus": "LLM 기반 AI 번역이 Decoder-Only 트랜스포머 구조와 인과적 셀프 어텐션을 활용해 NMT 대비 더 긴 문맥을 처리하고 프롬프트로 즉시 지시를 반영하지만 속도와 일관성 측면에서 트레이드오프가 있는 원리.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nhn-cloud-02",
+            "area_name": "데이터 분석 및 AI 활용",
+            "similarity": 0.8517
+          },
+          {
+            "area_id": "nhn-cloud-05",
+            "area_name": "시스템 성능 및 네트워크 튜닝",
+            "similarity": 0.8314
+          }
+        ],
+        "loop_id": "nhn-cloud-1011-r4"
+      }
+    },
+    "우아한형제들 / 배달의민족": {
+      "4c867040c4234347": {
+        "title": "플랫폼 행성에 떨어진 서비스 개발자",
+        "url": "https://techblog.woowahan.com/27821/",
+        "published_at": "2026-10-06T05:00:35+00:00",
+        "engineering_focus": "전시 어드민의 필터 UI와 로그 데이터를 기반으로 사용자 작업 효율을 분석하고 개선하며, AI를 활용한 자동화 테스트와 회귀 테스트로 운영 안정성을 확보하는 플랫폼 개발 접근",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "baemin-04",
+            "area_name": "데이터·추천·실험 기반 프로덕트 개선",
+            "similarity": 0.8972
+          },
+          {
+            "area_id": "baemin-01",
+            "area_name": "AI·LLM 서비스 개발 및 플랫폼화",
+            "similarity": 0.8945
+          }
+        ],
+        "loop_id": "baemin-1011"
+      },
+      "ae63f46374316e06": {
+        "title": "집 나간 네트워크는 돌아왔는데 React.lazy는 왜 안 돌아올까",
+        "url": "https://techblog.woowahan.com/27330/",
+        "published_at": "2026-09-15T04:50:15+00:00",
+        "engineering_focus": "React.lazy의 모듈 맵이 HTTP 실패를 캐시하는 HTML 스펙 동작으로 인한 재시도 불가 문제를 파악하고, 정적 import로 복구한 후 Rollup manualChunks로 번들 최적화하며 향후 스펙 개정 대응을 준비",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "baemin-01",
+            "area_name": "AI·LLM 서비스 개발 및 플랫폼화",
+            "similarity": 0.8757
+          },
+          {
+            "area_id": "baemin-05",
+            "area_name": "백엔드 인프라·시스템 안정성",
+            "similarity": 0.8738
+          }
+        ],
+        "loop_id": "baemin-1011"
+      }
+    }
+  }
+}

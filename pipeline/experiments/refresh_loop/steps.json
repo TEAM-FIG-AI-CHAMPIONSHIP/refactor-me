@@ -1,0 +1,51 @@
+[
+  {
+    "key": "collect",
+    "step": "①②",
+    "name": "새 글 수집 · 검증",
+    "owner": "A",
+    "command": ["{python}", "pipeline/experiments/incremental_collect/scripts/run_incremental.py", "--only", "{company}", "--run-id", "{collect_run}"]
+  },
+  {
+    "key": "summarize",
+    "step": "③",
+    "name": "새 글 요약 · 기술 글 판정",
+    "owner": "B",
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py", "--collect-run", "{collect_run}", "--company", "{company}", "--loop-dir", "{loop_dir}"]
+  },
+  {
+    "key": "attach",
+    "step": "④",
+    "name": "기존 영역에 붙이기",
+    "owner": "B",
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py", "--loop-dir", "{loop_dir}", "--company", "{company}", "--areas-file", "{areas_file}"]
+  },
+  {
+    "key": "drop_stale",
+    "step": "⑦",
+    "name": "12개월 지난 근거 빼기",
+    "owner": "B",
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py", "--loop-dir", "{loop_dir}", "--company", "{company}", "--areas-file", "{areas_file}"]
+  },
+  {
+    "key": "regenerate",
+    "step": "⑤",
+    "name": "영향받은 조합 제안 재생성",
+    "owner": "C",
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py", "--loop-dir", "{loop_dir}", "--collect-run", "{collect_run}"]
+  },
+  {
+    "key": "publish",
+    "step": "⑥",
+    "name": "게시 파일 만들기",
+    "owner": "C",
+    "command": ["{python}", "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py", "--loop-dir", "{loop_dir}", "--collect-run", "{collect_run}"]
+  },
+  {
+    "key": "update_seen",
+    "step": "⑧",
+    "name": "본 글 장부 갱신",
+    "owner": "A",
+    "command": ["{python}", "pipeline/experiments/incremental_collect/scripts/update_seen.py", "--run", "{collect_run}", "--only", "{company}"]
+  }
+]

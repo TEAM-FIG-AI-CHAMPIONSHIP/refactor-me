@@ -1,0 +1,88 @@
+[
+  {
+    "article_id": "4c867040c4234347",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "플랫폼 행성에 떨어진 서비스 개발자",
+    "url": "https://techblog.woowahan.com/27821/",
+    "published_at": "2026-10-06T05:00:35+00:00",
+    "content_hash": "ba6dd338d093002c57878454d7fcd55bbfc182951f6de31bfaeea938e55375f9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "전시 어드민의 필터 UI와 로그 데이터를 기반으로 사용자 작업 효율을 분석하고 개선하며, AI를 활용한 자동화 테스트와 회귀 테스트로 운영 안정성을 확보하는 플랫폼 개발 접근"
+  },
+  {
+    "article_id": "fe68b13e121324bc",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "사장님 입점신청 자동승인 주기를 10분에서 10초로",
+    "url": "https://techblog.woowahan.com/27678/",
+    "published_at": "2026-09-23T06:40:18+00:00",
+    "content_hash": "c4816511e673b17912414e9b5b19bff8ed7df643f124cf822fe4d893e8cc6b53",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "DB 스케줄러의 10분 주기 2단계 수집-처리 구조를 10초 폴링 방식으로 개선하고, Redis 락과 DB 상태 기록으로 분산 환경의 동시성 제어를 구현해 자동승인 지연을 최소화"
+  },
+  {
+    "article_id": "3cfd97a9c3020c3a",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "우아한형제들의 기술 콘퍼런스, WOOWACON 2026이 열립니다!",
+    "url": "https://techblog.woowahan.com/27782/",
+    "published_at": "2026-09-23T01:00:34+00:00",
+    "content_hash": "096c9e9731573e5ab98ca0dfc2533c8c473e528be303d25a42b04d4b8058b157",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "c6652cd093e157e0",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "배달의민족 전자계약서 화면 개편기: AI에게 맡긴 것과 사람이 챙긴 것",
+    "url": "https://techblog.woowahan.com/27604/",
+    "published_at": "2026-09-18T06:10:50+00:00",
+    "content_hash": "f02231a54c04d0bfd0b3d401b9c9947653407245475fa7dc3ef92c4943bf3680",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Claude 코드와 스토리북을 활용해 전자계약서 폼의 뷰·폼·스토어 구조를 재구성하고, AI가 생성한 코드를 디자인시스템 검증과 반복 비교로 검수하면서 인터페이스 명세 작성과 코드 리뷰로 사람의 감시 역할을 유지"
+  },
+  {
+    "article_id": "ae63f46374316e06",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "집 나간 네트워크는 돌아왔는데 React.lazy는 왜 안 돌아올까",
+    "url": "https://techblog.woowahan.com/27330/",
+    "published_at": "2026-09-15T04:50:15+00:00",
+    "content_hash": "1b71fa8f9161f97137b3400c45814a3591dc3da81b56c37319d82a8bd81f00f5",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "React.lazy의 모듈 맵이 HTTP 실패를 캐시하는 HTML 스펙 동작으로 인한 재시도 불가 문제를 파악하고, 정적 import로 복구한 후 Rollup manualChunks로 번들 최적화하며 향후 스펙 개정 대응을 준비"
+  },
+  {
+    "article_id": "35f305b7696b03a5",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "AI 전환, 우리가 도운 건 돕는 사람이었습니다",
+    "url": "https://techblog.woowahan.com/27640/",
+    "published_at": "2026-09-14T07:15:55+00:00",
+    "content_hash": "c17ab4b417d210f41f396585ca21ba843dd9cb41045c74633b0e81253dcc08ce",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  }
+]

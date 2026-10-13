@@ -11,8 +11,10 @@
     ⑤ 새 글만 본문 추출
     ⑥ data/work 에 레코드, data/research 에 요약
 
-"이미 본 글" 은 Git 에 있는 영역 근거(group*_areas.json, 1,044건)다. article_id 가
-census 수집기와 같은 방식(URL sha256 앞 16자)이라 ID 로 바로 대조된다.
+"이미 본 글" 은 Git 에 있는 영역 근거(group*_areas.json, 1,044건)와 본 글 장부
+(seen_articles.json, #274 ⑧)를 합친 것이다. article_id 가 census 수집기와 같은 방식
+(URL sha256 앞 16자)이라 ID 로 바로 대조된다. 장부는 이 스크립트가 쓰지 않고, 갱신 루프
+끝에서 update_seen.py 가 쓴다 — 개발용 실행이 장부를 건드리지 않게.
 기준선에 글이 하나도 없는 회사(새로 추가한 회사)는 최근 12개월 전부를 새 글로 본다.
 
 날짜를 모르는 글은 버리지 않고 "확인 필요" 로 남긴다(#78). sitemap 의 lastmod 는
@@ -26,6 +28,7 @@ import argparse
 import glob
 import hashlib
 import json
+import os
 import signal
 import sys
 import time
@@ -47,6 +50,8 @@ WORK_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
 RESEARCH_DIR = PROJECT_ROOT / "data" / "research" / "incremental_collect" / "runs"
 # HTML 에서 확인한 게시일. sitemap lastmod 가 매번 바뀌는 곳(삼성반도체)도 다음 실행부터 다시 열지 않는다.
 DATE_CACHE = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "date_cache.json"
+# 본 글 장부(#274 ⑧). 원문이 없어 커밋한다 — 다른 컴퓨터 · Actions 에서도 같은 장부를 읽는다.
+SEEN_FILE = PROJECT_ROOT / "data" / "research" / "incremental_collect" / "seen_articles.json"
 
 # 수집 · 날짜 · sitemap 규칙은 census 수집기 것을 그대로 쓴다. 여기서 다시 만들면
 # 같은 블로그를 두 규칙으로 읽게 된다.
@@ -59,6 +64,12 @@ from url_filters import looks_like_article  # noqa: E402
 from career_compass_pipeline.collected_article_validation import validate_collected_article  # noqa: E402
 from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402  (collect_round2 가 경로를 잡는다)
 from career_compass_pipeline.near_duplicates import find_near_duplicates  # noqa: E402
+from career_compass_pipeline.seen_ledger import (  # noqa: E402
+    default_since,
+    empty_ledger,
+    retry_ids,
+    seen_ids as ledger_seen_ids,
+)
 
 # 브라우저 재시도는 본문 캐시 수집기(fetch_article_content.py)와 같은 함수를 쓴다.
 sys.path.insert(0, str(FOCUS_SCRIPTS))
@@ -336,6 +347,7 @@ def collect_company(
     source: dict,
     seen_ids: set[str],
     since: datetime,
+    retry: set[str],
     date_cache: dict,
     browser: LazyBrowser,
     widget_references: list[str],
@@ -392,7 +404,8 @@ def collect_company(
                 published, date_source = html_date, f"html:{html_source}"
                 date_cache[url] = {"published_at": html_date.isoformat(), "source": html_source, "title": html_title}
             title = title or html_title
-        if published and published < since:
+        # 지난번에 본문을 못 받은 글은 기준일이 당겨져도 다시 시도한다(seen_ledger)
+        if published and published < since and aid not in retry:
             counts["older"] += 1
             continue
         status = "new" if published else "needs_review"
@@ -526,9 +539,23 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def step_counts(reports: list[dict]) -> dict:
+    """회사별 리포트의 건수를 합친다 — 판정(새 글 · 확인 필요 · 이미 본 글 · 오래됨)과 검증 결과."""
+    totals: dict[str, int] = {}
+    for r in reports:
+        for key, value in r.get("counts", {}).items():
+            totals[key] = totals.get(key, 0) + value
+        for key in ("pass", "fail", "unknown"):
+            totals[f"validation_{key}"] = totals.get(f"validation_{key}", 0) + r.get("validation", {}).get(key, 0)
+    return totals
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--since", default=DEFAULT_SINCE, help=f"기존 회사의 새 글 기준일 (기본 {DEFAULT_SINCE})")
+    parser.add_argument(
+        "--since",
+        help=f"기존 회사의 새 글 기준일 (기본: 장부의 그 회사 마지막 수집일 - 7일, 장부에 없으면 {DEFAULT_SINCE})",
+    )
     parser.add_argument("--only", action="append", help="이 회사만 (여러 번 지정 가능)")
     parser.add_argument("--no-content", action="store_true", help="본문 추출을 건너뛴다 (목록만 빠르게)")
     parser.add_argument("--no-browser", action="store_true", help="requests 로 실패한 본문을 브라우저로 다시 받지 않는다")
@@ -536,12 +563,15 @@ def main() -> None:
     args = parser.parse_args()
 
     as_of = datetime.now(timezone.utc)
-    since = datetime.fromisoformat(args.since).replace(tzinfo=timezone.utc)
+    ledger = load_json(SEEN_FILE) if SEEN_FILE.exists() else empty_ledger()
     run_id = args.run_id or as_of.strftime("%Y%m%d-%H%M")
     sources = load_json(COMPANIES_FILE)
     if args.only:
         sources = [s for s in sources if s["name"] in args.only]
     seen_ids, baseline_names, baseline_sites = load_baseline()
+    seen_ids |= ledger_seen_ids(ledger)
+    retry = retry_ids(ledger)
+    print(f"이미 본 글 {len(seen_ids)}건 · 다시 시도 {len(retry)}건", flush=True)
     date_cache = load_json(DATE_CACHE) if DATE_CACHE.exists() else {}
     widget_references = load_widget_references(exclude_run=run_id)
 
@@ -551,15 +581,22 @@ def main() -> None:
     records, reports = [], []
     for source in sources:
         new_company = source["name"] not in baseline_names and site_key(source["url"]) not in baseline_sites
+        # 기준일은 회사마다 따로 — 장부의 마지막 수집 시각이 회사별이다(seen_ledger)
+        if args.since:
+            since_text, since_source = args.since, "argument"
+        else:
+            since_text, since_source = default_since(ledger, source["name"], DEFAULT_SINCE)
+        since = datetime.fromisoformat(since_text).replace(tzinfo=timezone.utc)
         company_since = as_of - relativedelta(months=NEW_COMPANY_MONTHS) if new_company else since
         try:
             found, report = collect_company(
-                session, source, seen_ids, company_since, date_cache, browser,
+                session, source, seen_ids, company_since, retry, date_cache, browser,
                 widget_references.get(source["name"], []), as_of, args,
             )
         except Exception as exc:  # noqa: BLE001 — 한 회사 실패가 전체를 멈추면 안 된다
             found, report = [], {"company": source["name"], "blog_url": source["url"], "error": str(exc)[:200]}
         report["new_company"] = new_company
+        report["since_source"] = since_source
         c = report.get("counts", {})
         print(
             f"{source['name']:24} {report.get('strategy', 'error'):12} 새 글 {c.get('new', 0):3} · "
@@ -571,10 +608,17 @@ def main() -> None:
         save_json(DATE_CACHE, date_cache)
     browser.close()
 
+    company_sinces = {r["since"] for r in reports if r.get("since") and not r.get("new_company")}
+    sources_used = {r["since_source"] for r in reports if not r.get("new_company")}
     meta = {
         "run_id": run_id,
         "as_of": as_of.isoformat(timespec="seconds"),
-        "since": args.since,
+        "since": (
+            next(iter(company_sinces)) if len(company_sinces) == 1
+            else f"회사별 {min(company_sinces)} ~ {max(company_sinces)}" if company_sinces
+            else args.since or DEFAULT_SINCE
+        ),
+        "since_source": next(iter(sources_used)) if len(sources_used) == 1 else "mixed",
         "no_content": args.no_content,
         "companies": len(sources),
     }
@@ -584,6 +628,8 @@ def main() -> None:
     RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
     (RESEARCH_DIR / f"{run_id}.md").write_text(summary, encoding="utf-8")
     save_json(RESEARCH_DIR / f"{run_id}.json", {**meta, "companies": reports})  # 원문 없음
+    if report_path := os.environ.get("REFRESH_STEP_REPORT"):  # 갱신 루프(#274)가 단계 기록으로 모은다
+        save_json(Path(report_path), {"counts": step_counts(reports)})
     print()
     print(summary)
 
