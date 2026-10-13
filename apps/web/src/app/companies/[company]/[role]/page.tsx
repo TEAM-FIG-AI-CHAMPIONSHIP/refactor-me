@@ -100,12 +100,10 @@ function CollectingResult({
             careersUrl={careersUrl}
           />
 
-          <div className="max-w-3xl">
-            <Empty
-              title="아직 근거를 모으는 중이에요"
-              description="이 회사·직무는 목록에 올라와 있지만 아직 결과가 없어요. 근거가 모인 조합만 보여드려요."
-            />
-          </div>
+          <Empty
+            title="아직 근거를 모으는 중이에요"
+            description="이 회사·직무는 목록에 올라와 있지만 아직 결과가 없어요. 근거가 모인 조합만 보여드려요."
+          />
 
           <StepNav
             back={
@@ -190,10 +188,11 @@ export default async function CompanyResultPage({ params }: Props) {
                 말하는지 읽히면 되고, 그걸 뒷받침하는 문장을 또 하나 얹을
                 필요가 없다는 판단입니다.
 
-                `ResultTitle` 은 스스로 `max-w-3xl` 을 두르므로, 칩은 그
-                다음 형제로 둬서 `PageWidth` 전체 너비를 그대로 씁니다 —
-                가두면 가로로 넓은 화면에서도 칩이 꺾여 나왔습니다(#293
-                뱃지 정렬 후속).
+                칩은 `ResultTitle` 다음 형제로 둬서 `PageWidth` 전체 너비를
+                그대로 씁니다 — 전에는 `ResultTitle` 이 `max-w-3xl` 을 둘러,
+                그 안에 가두면 가로로 넓은 화면에서도 칩이 꺾여
+                나왔습니다(#293 뱃지 정렬 후속). 지금은 글에도 폭 상한을 두지
+                않습니다(`PageWidth`).
 
                 이 자리에서 공고는 **아무것도 그리지 않습니다** — 제목
                 목록도, 칩의 `공고 N건` 도. 한 번 그려 봤다가

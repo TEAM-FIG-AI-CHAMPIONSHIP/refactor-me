@@ -48,7 +48,7 @@ export function ReverseResult({
         >
           <div className="flex flex-col gap-1.5">
             <p className="text-h3 font-semibold">경험을 먼저 입력해주세요</p>
-            <p className="max-w-2xl text-body-sm text-ink-soft">
+            <p className="text-body-sm text-ink-soft">
               경험을 입력하면 {roleName} 직무가 있는 회사 중 나와 맞는 곳을
               제안해 드려요.
             </p>

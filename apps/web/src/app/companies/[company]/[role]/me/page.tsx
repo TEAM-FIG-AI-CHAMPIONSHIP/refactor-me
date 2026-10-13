@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -67,15 +66,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * 전에는 결과 카드가 `?from=match` 를 붙이고 이 화면이 그것으로 "이전" 을
  * 갈랐습니다. 가를 길이 하나뿐이라 뺐습니다 — 예전 링크로 와도 표시를
- * 읽지 않을 뿐 그대로 열립니다. 주소 자체는 옮기지 않았습니다. 담은
- * 프로젝트를 싣는 `?picked=` 공유 링크와 내보낸 문서가 이 주소를 씁니다.
+ * 읽지 않을 뿐 그대로 열립니다. 주소 자체는 옮기지 않았습니다.
  *
- * ── 모양은 원본 결과 화면(`/companies/{회사}/{직무}`)과 같습니다 ──────────
+ * ── 원본 결과 화면(`/companies/{회사}/{직무}`)과 같은 것 · 다른 것 ─────
  *
- * 제목 · 채용 페이지 링크 · 영역 칩, 묶음마다 창 하나, 같은 카드와 같은
- * 내보내기 창입니다. 같은 회사×직무의 같은 제안을 경험 기준으로 다시 놓은
- * 화면이라, 모양이 달라지면 다른 것을 보고 있는 것처럼 읽힙니다. 다른 것은
- * 명령 끝의 `--me`, 제목 아래 한 줄, 묶는 기준, 카드의 경험 줄뿐입니다.
+ * 제목 · 채용 페이지 링크 · 영역 칩, 같은 카드입니다. 같은 회사×직무의 같은
+ * 제안이라 부품까지 달라지면 다른 것을 보는 것처럼 읽힙니다. 카드의 별(담기)과
+ * 맨 아래 로드맵 내보내기는 이 화면에서 뺐습니다 — 그 자리에 다른 것이
+ * 들어갈 예정입니다.
+ *
+ * 다른 것은 화면의 흐름입니다. 맨 위에 내 경험과 이 회사를 맞댄 diff 창이
+ * 있고, 그 아래 프로젝트가 "이미 해 본 경험으로 할 것 / 새 경험을 얻을 것" 으로
+ * 나뉩니다.
+ * (`MyStages`).
  */
 export default async function CompanyResultForMePage({ params }: Props) {
   const { company, role } = await params;
@@ -93,10 +96,10 @@ export default async function CompanyResultForMePage({ params }: Props) {
   /* 화면에는 항목 이름을 씁니다. id(`write-tests`)를 그대로 내보이면 무엇을
      더 해야 하는지 읽을 수 없습니다. Map 은 서버 경계를 못 넘어 평범한
      객체로 만듭니다. */
-  const total =
-    analysis.suggestions.new.length + analysis.suggestions.deepen.length;
   const itemById = new Map(
-    catalog.groups.flatMap((group) => group.items).map((item) => [item.id, item]),
+    catalog.groups
+      .flatMap((group) => group.items)
+      .map((item) => [item.id, item]),
   );
   const roleItems = roleItemIds(catalog, role).flatMap(
     (id) => itemById.get(id) ?? [],
@@ -116,7 +119,11 @@ export default async function CompanyResultForMePage({ params }: Props) {
           {/* 원본 결과 화면과 같은 제목 블록입니다 — 제목 옆 채용 페이지
               링크, 바로 아래 영역 칩. 제목 블록 안은 gap-3 입니다.
 
-              제목 아래 한 줄은 무내용 문장을 두지 않습니다. 전에는 "고른
+              이 화면이 무엇인지 적는 한 줄은 영역 칩 아래에 둡니다. 칩이 제목
+              바로 아래에 붙어야 원본 결과 화면과 같은 제목 블록이 되고, 한
+              줄은 그 아래에서 다음 diff 창으로 이어집니다.
+
+              이 한 줄은 무내용 문장을 두지 않습니다. 전에는 "고른
               경험을 기준으로 다시 봤어요" 였는데, 화면이 방금 무슨 일을
               했는지는 한 글자도 없었습니다. 묶음마다의 수는 클라이언트만 알
               수 있어(경험이 브라우저에만 있습니다) `MyStages` 의 창이 맡고,
@@ -135,45 +142,30 @@ export default async function CompanyResultForMePage({ params }: Props) {
               jobName={analysis.job.name}
               careersUrl={entry?.careersUrl}
               flag="--me"
-              description={`이 직무에 맞는 프로젝트를 ${total}개 제안할게요. 고른 경험에 따라 순서대로 놨어요`}
             />
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />
             )}
+            <p className="text-body text-pretty text-ink-soft">
+              이 회사 기술 블로그에서 다룬 주제를 내 경험과 비교해 프로젝트를
+              추천했어요
+            </p>
           </div>
 
-          {/* `MyStages` 가 담은 것을 주소(`?picked=`)에 싣습니다. 정적으로
-              구운 경로에서 `useSearchParams()` 를 쓰면 가장 가까운 `Suspense`
-              경계까지가 클라이언트에서 그려지므로 여기서 경계를 답니다. 위
-              제목 블록은 그대로 서버가 구워 보냅니다.
-
-              fallback 은 경험이 없을 때의 화면과 같은 높이를 노려 둡니다 —
-              어차피 경험이 브라우저에만 있어 서버가 그릴 수 있는 내용이
-              없습니다. */}
-          <Suspense fallback={<div className="min-h-64" />}>
-            <MyStages
-              analysis={analysis}
-              role={role}
-              /* 내 경험 요약(`describeExperience`)이 이 직무에서 보이는 경험
-                 묶음과 이름을 읽습니다. 역매칭 결과 화면도 같은 것을 받습니다. */
-              catalog={catalog}
-              /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 재생성 뒤에
-                 옛 주소를 열면 담아 둔 것이 왜 비는지 화면이 말해 줍니다 —
-                 `roadmap-picks.ts` 에 적었습니다.
-
-                 **초까지** 싣습니다. 분까지만 쓰면 같은 분 안에 두 번 만든
-                 데이터가 같은 판이 되어, id 는 바뀌었는데 가드가 안 걸립니다. */
-              dataVersion={analysis.generatedAt.replace(/\D/g, "").slice(0, 14)}
-              itemLabels={itemLabels}
-              experienceHref={routes.matchRepository(role)}
-              /* 카드에 적을 수 있는 경험의 범위입니다. 이 직무에서 고를 수 있는
+          <MyStages
+            analysis={analysis}
+            role={role}
+            /* 저장된 경험의 판(`version`)을 읽습니다. */
+            catalog={catalog}
+            itemLabels={itemLabels}
+            experienceHref={routes.matchRepository(role)}
+            /* 카드에 적을 수 있는 경험의 범위입니다. 이 직무에서 고를 수 있는
                  항목만 넘깁니다 — 다른 직무 항목을 권하면 경험 입력 화면에서
                  찾을 수조차 없는 것을 가리킵니다. */
-              candidateItemIds={roleItemIds(catalog, role)}
-              roleItems={roleItems}
-              selfHref={routes.companyResultForMe(company, role)}
-            />
-          </Suspense>
+            candidateItemIds={roleItemIds(catalog, role)}
+            roleItems={roleItems}
+            selfHref={routes.companyResultForMe(company, role)}
+          />
 
           {/* `전체 제안 보기` 는 두지 않습니다. 이 화면이 보여 주는 것이 이미
               그 회사×직무의 제안 전부이고, 고른 경험에 따라 순서만 다르게 놓은
