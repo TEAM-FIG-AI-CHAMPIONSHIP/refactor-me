@@ -28,6 +28,11 @@ import {
   ProjectCard,
 } from "@/components/result/SuggestionCards";
 import { ExperienceDiff } from "./ExperienceDiff";
+import {
+  RecommendationRoadmap,
+  type RoadmapStepView,
+} from "./RecommendationRoadmap";
+import { connectionMap, roadmapSteps } from "@/lib/connection-map";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
@@ -208,6 +213,38 @@ export function MyStages({
   );
   const label = (id: string) => itemLabels[id] ?? id;
   const diff = meDiff(items, input, candidateItemIds);
+  /* 맨 아래 `추천 로드맵` 이 읽는 그래프. */
+  const mapPreview = connectionMap({
+    projects: items,
+    evidence: analysis.evidence,
+    chosen: input.itemIds,
+    candidateItemIds,
+  });
+  /* 이 회사 프로젝트에 자주 나오는 경험부터 쌓는 순서(`roadmapSteps`).
+     화면에는 id 대신 이름 · 제목을 넘깁니다. */
+  const roadmap = roadmapSteps(mapPreview);
+  const roadmapView: RoadmapStepView[] = roadmap.map((step) => ({
+    key: step.id,
+    experience: label(step.id),
+    description: roleItems.find((item) => item.id === step.id)
+      ?.description,
+    /* 이 경험이 나오는 이 회사 프로젝트 전부 — 단계에 적는 "N개에 나와요" 와
+       같은 수입니다. 순서는 `/me` 카드처럼 새로 얻을 경험이 적은 것부터.
+       프로젝트마다 그 프로젝트가 인용한 근거 글을 함께 넘깁니다. */
+    projects: mapPreview.projects
+      .filter((p) =>
+        mapPreview.itemProject.some(
+          (e) => e.from === step.id && e.to === p.id,
+        ),
+      )
+      .map((p) => ({
+        id: p.id,
+        title: p.title,
+        evidence: (items.find((i) => i.id === p.id)?.evidenceIds ?? []).flatMap(
+          (id) => evidence[id] ?? [],
+        ),
+      })),
+  }));
 
   /* 묶음은 둘이고, 가르는 선은 "필요한 경험 중 안 해 본 게 있나" 하나입니다.
      위 묶음은 비어도 남깁니다 — 경험에 따라 화면 구조가 달라 보이지 않게,
@@ -359,6 +396,11 @@ export function MyStages({
           ))}
         </div>
       </TerminalWindow>
+
+      {/* 위 프로젝트를 어떤 순서로 하면 이 회사에 가까워지는지(#255).
+          프로젝트를 다 본 뒤의 다음 걸음이라 창 아래에 둡니다. 빈 경험이
+          없으면(다 해 봤으면) 그릴 로드맵이 없습니다. */}
+      {roadmapView.length > 0 && <RecommendationRoadmap steps={roadmapView} />}
     </div>
   );
 }

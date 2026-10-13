@@ -376,3 +376,14 @@
     transform: translateY(-0.4px);
   }
 }
+
+/* `/me` 의 `추천 로드맵` 길 그림의 선이 왼쪽에서 오른쪽으로 그어집니다.
+   `pathLength=1` 기준으로 씁니다. */
+@keyframes map-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
