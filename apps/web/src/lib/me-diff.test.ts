@@ -12,7 +12,7 @@ const catalog = ["a", "b", "c", "d", "e", "f"];
 
 const card = (id: string, ...itemIds: string[]) => ({
   id,
-  domainId: "d1",
+  domainId: id === "far" ? "d2" : "d1",
   itemIds,
 });
 
@@ -30,17 +30,17 @@ describe("/me diff", () => {
   it("고른 경험을 이 회사 프로젝트에 쓰이는 것과 안 나오는 것으로 나눈다", () => {
     expect(diff.chosenCount).toBe(3);
     expect(diff.used).toEqual([
-      { itemId: "a", count: 2 },
-      { itemId: "b", count: 1 },
+      { itemId: "a", count: 2, domainIds: ["d1"] },
+      { itemId: "b", count: 1, domainIds: ["d1"] },
     ]);
     expect(diff.unused).toEqual(["f"]);
   });
 
   it("안 해 본 경험은 많이 나오는 순서다", () => {
     expect(diff.wanted).toEqual([
-      { itemId: "c", count: 3 },
-      { itemId: "d", count: 1 },
-      { itemId: "e", count: 1 },
+      { itemId: "c", count: 3, domainIds: ["d1", "d2"] },
+      { itemId: "d", count: 1, domainIds: ["d1"] },
+      { itemId: "e", count: 1, domainIds: ["d2"] },
     ]);
   });
 

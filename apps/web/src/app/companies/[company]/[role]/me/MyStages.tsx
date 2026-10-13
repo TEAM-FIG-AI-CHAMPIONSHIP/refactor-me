@@ -217,6 +217,9 @@ export function MyStages({
   );
   const label = (id: string) => itemLabels[id] ?? id;
   const diff = meDiff(items, input, candidateItemIds);
+  const domainLabels = new Map(
+    analysis.domains.map((domain) => [domain.id, domain.label]),
+  );
 
   /* 묶음은 둘이고, 가르는 선은 "필요한 경험 중 안 해 본 게 있나" 하나입니다.
      위 묶음은 비어도 남깁니다 — 경험에 따라 화면 구조가 달라 보이지 않게,
@@ -322,11 +325,11 @@ export function MyStages({
     <div className="flex flex-col gap-12">
       <ExperienceDiff
         chosenCount={diff.chosenCount}
-        projectCount={items.length}
         used={diff.used}
         unused={diff.unused}
         wanted={diff.wanted}
         label={label}
+        domainLabel={(id) => domainLabels.get(id) ?? id}
         editHref={experienceHref}
         onEdit={editExperience}
       />
@@ -357,11 +360,11 @@ export function MyStages({
           <div className="flex max-w-3xl flex-col gap-1.5">
             <h2
               id={`me-${group.key}`}
-              className="flex items-baseline gap-2.5 text-h1 font-semibold text-balance"
+              className="text-h1 font-semibold text-balance"
             >
               {group.title}
               {group.rows.length > 0 && (
-                <span className="font-mono text-body font-normal text-ink-muted tabular-nums">
+                <span className="ml-2.5 font-mono text-body font-normal text-ink-muted tabular-nums">
                   {group.rows.length}
                 </span>
               )}

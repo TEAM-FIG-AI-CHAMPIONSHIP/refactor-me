@@ -46,6 +46,11 @@ export type Counted = {
   itemId: string;
   /** 이 경험이 들어간 이 회사 프로젝트 수. */
   count: number;
+  /**
+   * 이 경험이 들어간 프로젝트의 영역(`domainId`), 많이 나오는 순. "내 경험이
+   * 이 회사의 어떤 일과 맞닿나" 를 적는 데 씁니다.
+   */
+  domainIds: string[];
 };
 
 export type Placed<T extends DiffCard> = T & {
@@ -87,22 +92,35 @@ export function meDiff<T extends DiffCard>(
   /* 경험마다 몇 장에 나오는지. 한 카드에 같은 항목이 두 번 적혀도 한 번만
      셉니다. */
   const counts = new Map<string, number>();
+  const domains = new Map<string, Map<string, number>>();
   for (const card of cards) {
     for (const id of new Set(card.itemIds)) {
-      if (visible.has(id)) counts.set(id, (counts.get(id) ?? 0) + 1);
+      if (!visible.has(id)) continue;
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+      const byDomain = domains.get(id) ?? new Map<string, number>();
+      byDomain.set(card.domainId, (byDomain.get(card.domainId) ?? 0) + 1);
+      domains.set(id, byDomain);
     }
   }
   const byCount = (a: Counted, b: Counted) =>
     b.count - a.count || byOrder(a.itemId, b.itemId);
+  const counted = ([itemId, count]: [string, number]): Counted => ({
+    itemId,
+    count,
+    /* 같은 수면 처음 나온 영역이 먼저입니다(Map 은 넣은 순서를 지킵니다). */
+    domainIds: [...(domains.get(itemId) ?? [])]
+      .sort((a, b) => b[1] - a[1])
+      .map(([domainId]) => domainId),
+  });
 
   const used = [...counts]
     .filter(([id]) => chosen.has(id))
-    .map(([itemId, count]) => ({ itemId, count }))
+    .map(counted)
     .sort(byCount);
   const unused = [...chosen].filter((id) => !counts.has(id)).sort(byOrder);
   const wanted = [...counts]
     .filter(([id]) => !chosen.has(id))
-    .map(([itemId, count]) => ({ itemId, count }))
+    .map(counted)
     .sort(byCount);
   /* 새로 얻는 경험이 적은 것부터 — 하나만 더하면 되는 프로젝트가 맨 앞입니다.
      같으면 원래 순서입니다. 얻을 경험을 이 직무 이름으로 적을 수 없는

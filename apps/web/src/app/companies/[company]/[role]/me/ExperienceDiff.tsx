@@ -8,57 +8,74 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { PencilIcon, TrashIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
+/** 무리마다 처음에 펼쳐 둘 줄 수. 경험을 많이 골라도 창 높이가 거의 같습니다. */
+const SHOWN = { used: 4, wanted: 3 } as const;
+/** 안 나오는 내 경험은 한 줄에 이만큼만 이름을 적습니다. */
+const UNUSED_NAMES = 3;
+
 /**
  * 내 경험과 이 회사 프로젝트에 필요한 경험을 맞댄 diff — `/me` 의 맨 위.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * 경험 하나가 diff 한 줄입니다. 줄의 기호와 바탕이 뜻이고, 줄 끝에 그 뜻을
- * 말로 한 번 더 적습니다. 기호를 몰라도 줄 끝만 읽으면 됩니다.
+ * 경험 하나가 diff 한 줄이고, 무리마다 `@@` 머리줄이 그 무리가 무엇인지 말로
+ * 적습니다. 줄 오른쪽은 **그 경험이 이 회사의 어떤 일과 맞닿는지** — 그
+ * 경험이 들어간 프로젝트의 영역(제목 아래 영역 칩과 같은 이름)입니다.
  *
- *      API 계약 설계         프로젝트 2개에 쓰여요      ← 바뀌지 않은 줄
- *   −  인증과 권한 분리       이 회사 프로젝트엔 안 나와요
- *   +  성능 병목 개선         안 해 봤어요 · 프로젝트 3개에 필요해요
+ *   @@ 이 회사 프로젝트에 쓰이는 내 경험 6개 @@
+ *      API 계약 설계      → 사내 API 연동 자동화 MCP 서버 외 1 · 프로젝트 2
+ *   @@ 아직 안 해 봤는데 이 회사 프로젝트에 필요한 경험 13개 @@
+ *   +  성능 병목 개선     → 대규모 서버·배치 인프라 운영 체계화 · 프로젝트 3
+ *   −  인증과 권한 분리   이 회사 프로젝트엔 안 나와요
  *
- * 칩을 늘어놓지 않습니다. 줄 안에 칩을 넣었더니 diff 가 아니라 칩 목록으로
- * 읽혔습니다. 크게 쓴 요약 문장도 두지 않습니다 — 첫 화면이 이 창으로 꽉
- * 찼습니다. 대신 한 번만 나오는 안 해 본 경험은 GitHub 의 접힌 줄처럼 한 줄로
- * 접습니다.
+ * 무게는 순서로 둡니다. "내 경험이 이 회사의 무엇과 맞닿나" 가 가장 중요해서
+ * 맨 위, 다음에 뭘 하면 되나(+)가 그다음, 안 나오는 내 경험(−)은 맨 아래 한
+ * 줄입니다.
+ *
+ * 무리마다 처음 몇 줄만 펼치고(`SHOWN`) 나머지는 GitHub 의 접힌 줄처럼 한
+ * 줄로 접습니다. 경험을 많이 골라도 창이 길어지지 않습니다.
  * ─────────────────────────────────────────────────────────────────────────
  *
- * 카드 안의 "이 프로젝트에 필요한 경험" 도 같은 줄(`DiffLine`)을 씁니다. 위에서
- * 본 줄이 카드에서 같은 모양 · 같은 말로 다시 나옵니다.
+ * 카드 안의 "이 프로젝트에 필요한 경험" 도 같은 줄(`DiffLine`)을 씁니다.
  *
  * 초록 · 빨강은 새 토큰을 만들지 않고 디자인 시스템의 `stage-fit` · `warn` 을
  * 씁니다.
  */
 export function ExperienceDiff({
   chosenCount,
-  projectCount,
   used,
   unused,
   wanted,
   label,
+  domainLabel,
   editHref,
   onEdit,
 }: {
   chosenCount: number;
-  /** 이 회사 프로젝트 수. */
-  projectCount: number;
   used: Counted[];
   unused: string[];
   wanted: Counted[];
   label: (id: string) => string;
+  domainLabel: (id: string) => string;
   editHref: string;
   onEdit: () => void;
 }) {
-  const [open, setOpen] = useState(false);
-  /* 두 번 이상 나오는 안 해 본 경험은 펼쳐 두고, 한 번씩 나오는 것은 접습니다.
-     두 번 이상이 하나도 없으면 많이 나오는 순으로 셋을 펼칩니다 — + 줄이 다
-     접히면 "다음에 뭘 하면 되나" 가 첫 화면에서 안 보입니다. */
-  const repeated = wanted.filter((entry) => entry.count >= 2);
-  const base = repeated.length > 0 ? repeated : wanted.slice(0, 3);
-  const shown = open ? wanted : base;
-  const folded = wanted.length - base.length;
+  const match = ({ domainIds, count }: Counted) => {
+    const [first, ...rest] = domainIds;
+    return (
+      <>
+        {first && (
+          <>
+            <span aria-hidden="true">→ </span>
+            {domainLabel(first)}
+            {rest.length > 0 && ` 외 ${rest.length}`}
+            {" · "}
+          </>
+        )}
+        프로젝트 <span className="font-mono tabular-nums">{count}</span>
+      </>
+    );
+  };
+  const unusedNames = unused.slice(0, UNUSED_NAMES).map(label).join(" · ");
 
   return (
     <TerminalWindow
@@ -68,8 +85,9 @@ export function ExperienceDiff({
       <div className="flex items-center justify-between gap-3 border-b border-line bg-sunken py-2 pr-3 pl-4">
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-body-sm">
           <span className="font-semibold">
-            내 경험 <span aria-hidden="true">→</span> 이 회사 프로젝트에 필요한
-            경험
+            내 경험{" "}
+            <span className="font-mono tabular-nums">{chosenCount}</span>개{" "}
+            <span aria-hidden="true">→</span> 이 회사 프로젝트에 필요한 경험
           </span>
           <span className="font-mono text-caption tabular-nums">
             <span className="text-stage-fit">+{wanted.length}</span>{" "}
@@ -79,53 +97,137 @@ export function ExperienceDiff({
         <ExperienceActions editHref={editHref} onEdit={onEdit} />
       </div>
 
-      <ul className="py-1">
-        <li className="px-4 py-1.5 text-caption text-ink-muted">
-          {/* 기호만 고정폭입니다. 고정폭 한글은 자간이 벌어집니다. */}
-          <span className="font-mono">@@</span> 고른 경험{" "}
-          <span className="font-mono tabular-nums">{chosenCount}</span>개 · 이
-          회사 프로젝트{" "}
-          <span className="font-mono tabular-nums">{projectCount}</span>개{" "}
-          <span className="font-mono">@@</span>
-        </li>
-        {used.map(({ itemId, count }) => (
-          <DiffLine key={itemId} note={`프로젝트 ${count}개에 쓰여요`}>
-            {label(itemId)}
-          </DiffLine>
-        ))}
-        {unused.map((itemId) => (
-          <DiffLine key={itemId} sign="−" note="이 회사 프로젝트엔 안 나와요">
-            {label(itemId)}
-          </DiffLine>
-        ))}
-        {shown.map(({ itemId, count }) => (
-          <DiffLine
-            key={itemId}
-            sign="+"
-            note={`안 해 봤어요 · 프로젝트 ${count}개에 필요해요`}
-          >
-            {label(itemId)}
-          </DiffLine>
-        ))}
-        {folded > 0 && (
-          <li>
-            <button
-              type="button"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-              className="flex min-h-9 w-full cursor-pointer items-center gap-2 bg-accent-tint px-4 text-left text-caption text-accent hover:text-accent-ink"
-            >
-              <span aria-hidden="true" className="font-mono">
-                {open ? "⌃" : "⋯"}
-              </span>
-              {open
-                ? "접기"
-                : `프로젝트 하나에만 필요한 안 해 본 경험 ${folded}개 더 보기`}
-            </button>
-          </li>
+      <ul className="pb-1">
+        {used.length > 0 ? (
+          <Hunk
+            title={`이 회사 프로젝트에 쓰이는 내 경험 ${used.length}개`}
+            rows={used}
+            shown={SHOWN.used}
+            render={(entry) => (
+              <MatchLine key={entry.itemId} match={match(entry)}>
+                {label(entry.itemId)}
+              </MatchLine>
+            )}
+          />
+        ) : (
+          <HunkHead>
+            고른 경험 중 이 회사 프로젝트에 쓰이는 건 아직 없어요
+          </HunkHead>
+        )}
+        {wanted.length > 0 && (
+          <Hunk
+            title={`아직 안 해 봤는데 이 회사 프로젝트에 필요한 경험 ${wanted.length}개`}
+            rows={wanted}
+            shown={SHOWN.wanted}
+            render={(entry) => (
+              <MatchLine key={entry.itemId} sign="+" match={match(entry)}>
+                {label(entry.itemId)}
+              </MatchLine>
+            )}
+          />
+        )}
+        {unused.length > 0 && (
+          <MatchLine sign="−" match="이 회사 프로젝트엔 안 나와요">
+            {unusedNames}
+            {unused.length > UNUSED_NAMES &&
+              ` 외 ${unused.length - UNUSED_NAMES}개`}
+          </MatchLine>
         )}
       </ul>
     </TerminalWindow>
+  );
+}
+
+/** 한 무리 — `@@` 머리줄, 처음 몇 줄, 나머지를 접은 한 줄. */
+function Hunk({
+  title,
+  rows,
+  shown,
+  render,
+}: {
+  title: string;
+  rows: Counted[];
+  shown: number;
+  render: (entry: Counted) => React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const folded = rows.length - shown;
+  return (
+    <>
+      <HunkHead>{title}</HunkHead>
+      {(open ? rows : rows.slice(0, shown)).map(render)}
+      {folded > 0 && (
+        <li>
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="flex min-h-8 w-full cursor-pointer items-center gap-2 px-4 text-left text-caption text-accent hover:bg-accent-tint"
+          >
+            <span aria-hidden="true" className="w-4 font-mono">
+              {open ? "⌃" : "⋯"}
+            </span>
+            {open ? "접기" : `${folded}개 더 보기`}
+          </button>
+        </li>
+      )}
+    </>
+  );
+}
+
+/** 무리 머리줄. 기호만 고정폭입니다 — 고정폭 한글은 자간이 벌어집니다. */
+function HunkHead({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="mt-1 border-y border-line bg-accent-tint px-4 py-1 text-caption text-ink-soft first:mt-0 first:border-t-0">
+      <span className="font-mono text-ink-muted">@@</span> {children}{" "}
+      <span className="font-mono text-ink-muted">@@</span>
+    </li>
+  );
+}
+
+/**
+ * 맨 위 diff 의 경험 한 줄. 왼쪽이 내 쪽 이름, 오른쪽이 이 회사 쪽 — 그
+ * 경험이 맞닿는 영역. 좁은 화면에서는 오른쪽이 이름 아래로 내려갑니다.
+ */
+function MatchLine({
+  sign,
+  match,
+  children,
+}: {
+  sign?: "+" | "−";
+  match: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <li
+      className={cn(
+        "grid grid-cols-[1.75rem_minmax(0,1fr)] text-body-sm",
+        sign === "+" && "bg-stage-fit-tint",
+        sign === "−" && "bg-warn-tint",
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "py-1.5 text-center font-mono",
+          sign === "+" && "text-stage-fit",
+          sign === "−" && "text-warn",
+        )}
+      >
+        {sign}
+      </span>
+      <span className="flex flex-col gap-x-4 py-1.5 pr-4 sm:flex-row sm:items-baseline">
+        <span
+          className={cn(
+            "shrink-0 sm:w-52",
+            sign === "−" ? "text-ink-soft" : "text-ink",
+          )}
+        >
+          {children}
+        </span>
+        <span className="min-w-0 text-caption text-ink-muted">{match}</span>
+      </span>
+    </li>
   );
 }
 
