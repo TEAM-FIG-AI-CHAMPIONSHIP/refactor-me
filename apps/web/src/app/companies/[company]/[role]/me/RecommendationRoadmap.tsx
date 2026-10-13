@@ -18,8 +18,10 @@ import { cn } from "@/lib/cn";
  *
  * 그래서 단계마다 앞에서 얻은 경험을 가진 것으로 치고 다음 프로젝트를
  * 고릅니다(`roadmapSteps`). 단계마다 `바로 할 수 있는 프로젝트` 수가 쌓이는
- * 것이 이 칸의 요점이라, 맨 위에 `0 → 4` 를 크게 두고 단계마다 막대가
- * 차오릅니다.
+ * 것이 이 칸의 요점입니다. 설명 문장이 다 마쳤을 때의 수(`11개 중 6개`)를
+ * 말하고, 오른쪽 위에는 **지금** 수(`0 / 11개`)를 둬 출발점과 목적지를
+ * 나눕니다 — 둘 다 마친 뒤의 수면 같은 말을 두 번 합니다. 그 사이를 단계
+ * 막대가 채웁니다.
  *
  * 단계를 고르면 아래에 그 단계의 길 — 회사 문제 → 필요한 경험 → 프로젝트 —
  * 이 그어집니다. 이 프로젝트가 왜 나왔는지(회사가 실제로 겪은 문제)가
@@ -54,6 +56,26 @@ export type RoadmapStepView = {
 
 type Point = { x: number; y: number };
 type Line = { key: string; d: string; a: Point; b: Point; gained: boolean };
+
+/**
+ * 로드맵 설명 한 줄. 무엇이 얼마나 달라지는지를 수로 말합니다.
+ *
+ * 처음에는 "더 많이 바로 시작할 수 있어요" 처럼 부사만 겹쳐 읽히지 않았고,
+ * 수를 끼워 넣은 한 틀("프로젝트 2개를 하면, 4개 중 4개를…")은 사람이 쓴
+ * 말로 들리지 않았습니다. 그래서 하나 · 여럿, 일부 · 전부를 갈라 말합니다.
+ * 끝 마침표는 `/me` 의 다른 설명 문장처럼 두지 않습니다.
+ */
+function roadmapPitch(count: number, after: number, total: number): string {
+  const ask =
+    count === 1
+      ? "프로젝트 하나만 해 보세요."
+      : `프로젝트 ${count}개만 차례로 해 보세요.`;
+  const gain =
+    after >= total
+      ? `이 회사 프로젝트 ${total}개를 모두 할 수 있게 돼요`
+      : `이 회사 프로젝트 ${total}개 중 ${after}개는 할 수 있게 돼요`;
+  return `${ask} ${gain}`;
+}
 
 const circled = (n: number) => String.fromCodePoint(0x2460 + n - 1);
 
@@ -156,29 +178,23 @@ export function RecommendationRoadmap({
         aria-labelledby="me-roadmap"
         className="flex flex-col gap-6"
       >
-        {/* 이 칸의 요점을 먼저 — 로드맵을 따라가면 바로 할 수 있는 프로젝트가
-            몇 개에서 몇 개가 되는지. */}
+        {/* 이 칸의 요점을 먼저 — 설명 문장이 목적지, 오른쪽 수가 출발점. */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-1">
             <h2 id="me-roadmap" className="text-h1 font-semibold text-balance">
               추천 로드맵
             </h2>
             <p className="text-body text-pretty text-ink-soft">
-              이 순서대로 하면 이 회사 프로젝트를 더 많이 바로 시작할 수 있어요
+              {roadmapPitch(steps.length, last.readyAfter, total)}
             </p>
           </div>
           <p className="flex shrink-0 flex-col gap-0.5 sm:items-end">
             <span className="text-caption text-ink-soft">
-              바로 할 수 있는 프로젝트
+              지금 할 수 있는 프로젝트
             </span>
             <span className="flex items-baseline gap-2 font-mono tabular-nums">
-              <span className="text-h2 text-ink-muted">{readyNow}</span>
-              <span aria-hidden="true" className="text-ink-muted">
-                →
-              </span>
-              <span className="sr-only">에서</span>
-              <span className="text-display leading-none font-semibold text-accent">
-                {last.readyAfter}
+              <span className="text-display leading-none font-semibold text-ink">
+                {readyNow}
               </span>
               <span className="font-sans text-body-sm text-ink-soft">
                 / {total}개
@@ -188,21 +204,8 @@ export function RecommendationRoadmap({
         </div>
 
         <ol className="flex flex-col gap-1.5">
-          <li className="flex items-center gap-3 px-3 py-2">
-            <span className="w-6 shrink-0 text-center font-mono text-caption text-ink-muted">
-              지금
-            </span>
-            <span className="min-w-0 grow text-body-sm text-ink-soft">
-              고른 경험 그대로
-            </span>
-            <Progress
-              value={readyNow}
-              total={total}
-              share={share(readyNow)}
-              seen={seen}
-              delay={0}
-            />
-          </li>
+          {/* "지금" 줄은 두지 않습니다 — 지금 수는 위 오른쪽에 있고, ① 의 늘어난
+              수(`+2`)도 그 수에서 셉니다. */}
           {steps.map((s, index) => {
             const on = index === picked;
             const delta =
@@ -246,7 +249,7 @@ export function RecommendationRoadmap({
                     total={total}
                     share={share(s.readyAfter)}
                     seen={seen}
-                    delay={(index + 1) * BAR_STAGGER_MS}
+                    delay={index * BAR_STAGGER_MS}
                     delta={delta}
                   />
                 </button>
