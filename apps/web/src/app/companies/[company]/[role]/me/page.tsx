@@ -147,8 +147,8 @@ export default async function CompanyResultForMePage({ params }: Props) {
               <DomainChips domains={analysis.domains} />
             )}
             <p className="text-body text-pretty text-ink-soft">
-              이 회사 기술 블로그에서 나온 프로젝트를 내 경험과 비교해 나에게
-              맞는 프로젝트를 제안했어요
+              이 회사 기술 블로그에서 다룬 주제를 내 경험과 비교해 프로젝트를
+              추천했어요
             </p>
           </div>
 
