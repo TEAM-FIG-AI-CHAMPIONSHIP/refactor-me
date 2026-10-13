@@ -96,8 +96,6 @@ export default async function CompanyResultForMePage({ params }: Props) {
   /* 화면에는 항목 이름을 씁니다. id(`write-tests`)를 그대로 내보이면 무엇을
      더 해야 하는지 읽을 수 없습니다. Map 은 서버 경계를 못 넘어 평범한
      객체로 만듭니다. */
-  const total =
-    analysis.suggestions.new.length + analysis.suggestions.deepen.length;
   const itemById = new Map(
     catalog.groups
       .flatMap((group) => group.items)
@@ -148,10 +146,9 @@ export default async function CompanyResultForMePage({ params }: Props) {
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />
             )}
-            <p className="max-w-3xl text-body text-pretty text-ink-soft">
-              이 회사 기술 블로그에서 나온 프로젝트 {total}개를 내 경험과
-              비교해, 해 본 경험을 살리는 프로젝트와 새 경험을 얻는 프로젝트로
-              나눴어요
+            <p className="text-body text-pretty text-ink-soft">
+              이 회사 기술 블로그에서 나온 프로젝트를 내 경험과 비교해 나에게
+              맞는 프로젝트를 제안했어요
             </p>
           </div>
 

@@ -378,7 +378,7 @@ export function MyStages({
                 index > 0 && "border-t border-line-strong pt-8",
               )}
             >
-              <div className="flex max-w-3xl flex-col gap-1">
+              <div className="flex flex-col gap-1">
                 <h2
                   id={`me-${group.key}`}
                   className="text-h1 font-semibold text-balance"
