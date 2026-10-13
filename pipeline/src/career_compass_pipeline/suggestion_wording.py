@@ -11,7 +11,8 @@
 - **경고** — 제목 칸의 snake_case 이름, ``to`` 의 쉼표 덩어리가 셋 이상
 
 "구현 목표에 있는 수단만 덜어 내기" · "남기는 말을 바꿔 말하지 않기" 는 한국어
-판단이라 여기서 보지 않습니다. 그 기준은 생성 프롬프트(``export_prompts.py``)가 맡습니다.
+판단이라 여기서 보지 않습니다. 갱신 PR 을 만들 때 Claude Code 세션의 다시 쓰기
+(``plain_wording/README.md``)가 맡습니다.
 """
 
 from __future__ import annotations

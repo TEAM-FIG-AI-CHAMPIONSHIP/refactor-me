@@ -14,6 +14,8 @@
      "deepen": [{"id", "from", "to", "body", "steps"}]}
 
 사용법:
+  pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run refresh-1020 \\
+      --init --only kt-cloud/backend line-plus/data-ai    # 게시본에서 다시 쓸 틀을 만듭니다
   pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run sample-1
   pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run sample-1 --apply
   pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run all \\
@@ -75,10 +77,43 @@ def dump(data: dict) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
+def skeleton(published: dict) -> dict:
+    """다시 쓸 틀 — 게시본의 문구 필드를 그대로 옮기고, steps 끝 마침표만 뗍니다.
+
+    다시 쓰는 사람은 title · from · to 만 고칩니다. 이미 기준에 맞는 카드(앞서 다시 쓴
+    카드)는 그대로 두면 전후가 같아 검사가 아무것도 내지 않습니다.
+    """
+    out: dict = {}
+    for kind, fields in FIELDS.items():
+        out[kind] = [
+            {"id": s["id"], **{f: s[f] for f in fields if f != "steps"},
+             "steps": [step.removesuffix(".") for step in s["steps"]]}
+            for s in published["suggestions"][kind]
+        ]
+    return out
+
+
+def init(run_dir: Path, combos: list[str]) -> None:
+    """``--only`` 조합의 틀을 씁니다. 이미 있는 파일은 덮어쓰지 않습니다."""
+    run_dir.mkdir(parents=True, exist_ok=True)
+    for combo in combos:
+        company, role = combo.split("/")
+        path = run_dir / f"{company}__{role}.wording.json"
+        if path.exists():
+            print(f"  있음(그대로 둠): {path.relative_to(ROOT)}")
+            continue
+        published = json.loads((PUBLISHED / company / f"{role}.json").read_text(encoding="utf-8"))
+        path.write_text(dump(skeleton(published)), encoding="utf-8")
+        print(f"  틀을 씀: {path.relative_to(ROOT)}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True)
     parser.add_argument("--apply", action="store_true", help="오류 없는 조합을 게시본에 씁니다")
+    parser.add_argument(
+        "--init", action="store_true", help="--only 조합의 다시 쓸 틀을 게시본에서 만듭니다"
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="경고를 카드별로 보입니다")
     parser.add_argument(
         "--only", nargs="+", metavar="회사/직무", help="이 조합만 봅니다(여럿이 나눠 쓸 때)"
@@ -86,6 +121,11 @@ def main() -> None:
     args = parser.parse_args()
 
     run_dir = WORK / args.run
+    if args.init:
+        if not args.only:
+            raise SystemExit("--init 은 --only 로 조합을 적어야 합니다")
+        init(run_dir, args.only)
+        return
     files = sorted(run_dir.glob("*.wording.json"))
     if args.only:
         wanted = {combo.replace("/", "__") for combo in args.only}
