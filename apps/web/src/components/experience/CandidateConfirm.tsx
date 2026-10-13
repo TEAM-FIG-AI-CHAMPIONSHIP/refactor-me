@@ -7,11 +7,14 @@ import {
   primaryEvidence,
 } from "@/lib/repository-analysis/evidence-link";
 import { cardStyle } from "@/components/ui/Card";
-import { Chip } from "@/components/ui/Chip";
-import { evidenceBadge } from "@/lib/repository-analysis/evidence-badge";
+import {
+  EVIDENCE_GROUP_ORDER,
+  evidenceGroup,
+} from "@/lib/repository-analysis/evidence-badge";
 import { plainStatement } from "@/lib/repository-analysis/statement";
 import { CheckMark } from "@/components/ui/CheckMark";
 import { GithubMark } from "@/components/ui/GithubMark";
+import { ExternalIcon } from "@/components/ui/icons";
 import { shortRepositoryNames } from "@/lib/repo-keywords";
 
 /**
@@ -81,27 +84,59 @@ export function CandidateConfirm({
   const names = repositoryNames(candidates);
 
   return (
-    <section className="flex flex-col gap-3.5">
+    <section className="flex flex-col gap-7">
       <div className="flex flex-wrap items-baseline gap-2.5 border-b border-line-strong pb-2.5">
         <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
           저장소에서 찾은 것
         </h2>
-        <p className="font-mono text-caption text-ink-muted">
-          맞는 것만 골라 주세요 · {confirmed}/{candidates.length}
+        {/* 개수는 두 묶음을 합친 전체입니다. 묶음마다 따로 세면 "몇 개를 더
+            골라야 하는지" 를 두 번 더해야 하는데, 다음 화면으로 넘어가는
+            조건은 전체 하나입니다. */}
+        {/* 한글은 본문 글꼴입니다. 줄 전체를 고정폭으로 두면 한글 자간이
+            벌어져서, 바로 위 `# 공개 저장소는 3개까지 넣을 수 있어요 · 1/3`
+            (`RepositoryForm`)과 같은 줄인데 글자 사이가 달라 보입니다.
+            고정폭은 수에만 겁니다 — 고른 개수가 늘어도 줄 길이가 안 흔들립니다. */}
+        <p className="text-body-sm text-ink-muted">
+          맞는 것만 골라 주세요 ·{" "}
+          <span className="font-mono tabular-nums">
+            {confirmed}/{candidates.length}
+          </span>
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        {candidates.map((candidate) => (
-          <CandidateCard
-            key={candidate.experienceId}
-            candidate={candidate}
-            names={names}
-            checked={checkedIds.has(candidate.experienceId)}
-            onToggle={() => onToggle(candidate.experienceId)}
-          />
-        ))}
-      </div>
+      {/* 근거 등급마다 한 묶음입니다(#330). 전에는 카드마다 같은 배지를 달아
+          여덟 장이 같은 말을 여덟 번 했습니다. 묶음 머리말이 한 번 말하면
+          카드에는 질문과 설명만 남습니다.
+
+          한쪽이 비면 그 묶음은 통째로 빼 둡니다 — 여기는 묶음이 "자리를
+          지켜야 하는" 칸이 아니라 **있는 것만 담는 서랍**이라, 빈 머리말을
+          남기면 찾은 것이 없다는 말을 두 번 하게 됩니다. */}
+      {EVIDENCE_GROUP_ORDER.flatMap((level) => {
+        const inGroup = candidates.filter((c) => c.evidenceLevel === level);
+        if (inGroup.length === 0) return [];
+        const group = evidenceGroup(level);
+        return [
+          <div key={level} className="flex flex-col gap-3.5">
+            <div className="flex flex-col gap-1">
+              <h3 className="text-body font-semibold">{group.label}</h3>
+              <p className="text-body-sm break-keep text-ink-soft">
+                {group.description}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              {inGroup.map((candidate) => (
+                <CandidateCard
+                  key={candidate.experienceId}
+                  candidate={candidate}
+                  names={names}
+                  checked={checkedIds.has(candidate.experienceId)}
+                  onToggle={() => onToggle(candidate.experienceId)}
+                />
+              ))}
+            </div>
+          </div>,
+        ];
+      })}
     </section>
   );
 }
@@ -118,9 +153,7 @@ function CandidateCard({
   checked: boolean;
   onToggle: () => void;
 }) {
-  const { statement, confirmationQuestion, evidence, evidenceLevel } =
-    candidate;
-  const badge = evidenceBadge(evidenceLevel);
+  const { statement, confirmationQuestion, evidence } = candidate;
 
   /* 링크는 저장소마다 하나입니다. 저장소가 하나면 그 하나가 `근거 보기` 이고,
      여럿이면 저장소 이름이 곧 그 저장소의 근거로 가는 링크입니다. 순서는
@@ -166,22 +199,8 @@ function CandidateCard({
             그래서 모양을 여기서 정하지 않고 `CheckMark` 를 같이 씁니다. */}
         <CheckMark checked={checked} />
 
-        {/* 배지는 제목 옆이 아니라 **첫 줄에 따로** 둡니다. 옆에 두면 질문이
-            길어 줄이 바뀔 때 카드마다 자리가 달라져 훑어 읽을 수 없었습니다
-            (#218). 두 배지 모두 글자를 굵게 하고 테두리를 둬서 읽히게 하고,
-            실선(`found`)과 점선(`uncertain`)으로 갈립니다. 파랑은 누를 수
-            있는 것의 색이라 쓰지 않고, 색이 아니라 테두리 모양과 글자로도 갈립니다. */}
-        <Chip
-          className={
-            badge.kind === "uncertain"
-              ? "self-start border border-dashed border-line-strong bg-transparent font-semibold"
-              : "self-start border border-line-strong font-semibold"
-          }
-        >
-          {badge.mark && <span aria-hidden="true">{badge.mark}</span>}
-          {badge.label}
-        </Chip>
-
+        {/* 근거 등급 배지는 묶음 머리말로 옮겼습니다(#330). 카드에는 물어볼
+            질문과 모델이 주장한 내용만 남습니다. */}
         <span className="text-h3 font-semibold text-pretty">
           {confirmationQuestion}
         </span>
@@ -229,12 +248,27 @@ function CandidateCard({
               >
                 {link.name ? (
                   <>
+                    {/* 저장소가 여럿이면 마크가 **어느 저장소인지**를 짝지어
+                        줍니다. 위 입력칸과 같은 마크라 눈으로 이어집니다.
+                        바깥 링크 아이콘을 더하면 작은 그림이 둘이 됩니다. */}
                     <GithubMark size={12} />
                     <span className="sr-only">근거 보기: </span>
                     <span className="font-mono break-all">{link.name}</span>
                   </>
                 ) : (
-                  "근거 보기"
+                  <>
+                    {/* 저장소가 하나면 이름이 없어 글자만 남습니다. 그러면 이
+                        줄이 새 탭에서 GitHub 를 연다는 것이 안 보입니다 —
+                        결과 화면의 블로그 글 링크와 같은 아이콘을 답니다
+                        (`SuggestionCards`, #330). 글자가 네 글자라 아이콘을
+                        왼쪽에 둬야 줄 머리가 맞습니다. */}
+                    <ExternalIcon
+                      size={13}
+                      strokeWidth={1.5}
+                      className="shrink-0"
+                    />
+                    근거 보기
+                  </>
                 )}
               </a>
             </Fragment>
