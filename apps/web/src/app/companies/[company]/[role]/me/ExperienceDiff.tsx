@@ -173,8 +173,9 @@ function Hunk<T>({
     <>
       <HunkHead>{title}</HunkHead>
       {(open ? rows : rows.slice(0, shown)).map(render)}
+      {/* 접은 줄도 경험 줄처럼 위에 옅은 선을 긋습니다. */}
       {folded > 0 && (
-        <li>
+        <li className="border-t border-line">
           <button
             type="button"
             aria-expanded={open}
@@ -205,7 +206,8 @@ function HunkHead({ children }: { children: React.ReactNode }) {
 /**
  * 맨 위 diff 의 경험 한 줄 — 기호와 경험 이름. 줄과 줄 사이에 옅은 선을
  * 긋습니다(`[&+&]` — 바로 앞도 경험 줄일 때만). 머리줄 바로 아래 첫 줄은
- * 머리줄 선이 이미 있어 겹치지 않습니다.
+ * 머리줄 선이 이미 있어 겹치지 않습니다. 넓은 화면(좌우 split)에서는 무리의
+ * 마지막 줄 아래에도 긋습니다 — 옆 무리의 "더 보기" 위 선과 높이가 맞습니다.
  */
 function MatchLine({
   sign,
@@ -218,7 +220,7 @@ function MatchLine({
     <li
       className={cn(
         COLUMNS,
-        "text-body-sm [&+&]:border-t [&+&]:border-line",
+        "text-body-sm [&+&]:border-t [&+&]:border-line lg:last:border-b lg:last:border-line",
         sign && "bg-diff-add",
       )}
     >
