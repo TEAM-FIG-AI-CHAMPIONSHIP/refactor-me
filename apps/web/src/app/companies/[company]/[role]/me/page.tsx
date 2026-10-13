@@ -76,8 +76,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * 회사×직무의 같은 제안이라 부품까지 달라지면 다른 것을 보는 것처럼 읽힙니다.
  *
  * 다른 것은 화면의 흐름입니다. 맨 위에 내 경험과 이 회사를 맞댄 diff 창이
- * 있고, 그 아래가 "통하는 경험 보여 주기 → 모자란 경험 채우기" 로 이어집니다
- * (`MyStages`). 제목 아래 한 줄이 그 흐름을 미리 말합니다.
+ * 있고, 그 아래 프로젝트가 얻을 수 있는 경험별로 묶입니다.
+ * (`MyStages`).
  */
 export default async function CompanyResultForMePage({ params }: Props) {
   const { company, role } = await params;
@@ -139,7 +139,7 @@ export default async function CompanyResultForMePage({ params }: Props) {
               jobName={analysis.job.name}
               careersUrl={entry?.careersUrl}
               flag="--me"
-              description={`고른 경험을 이 회사 프로젝트 ${total}개와 맞대 봤어요. 통하는 경험은 어떻게 보여 줄지, 모자란 경험은 어떤 프로젝트로 채울지 알려 드려요`}
+              description={`고른 경험을 이 회사 프로젝트 ${total}개와 맞대 봤어요`}
             />
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />

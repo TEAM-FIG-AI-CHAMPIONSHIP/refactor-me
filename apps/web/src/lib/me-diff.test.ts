@@ -10,107 +10,85 @@ const input = (...itemIds: string[]): ExperienceInput => ({
 /** 이 직무 경험 입력에 나오는 순서. */
 const catalog = ["a", "b", "c", "d", "e", "f"];
 
-const card = (id: string, domainId: string, ...itemIds: string[]) => ({
+const card = (id: string, ...itemIds: string[]) => ({
   id,
-  domainId,
+  domainId: "d1",
   itemIds,
 });
 
+const ids = (rows: { id: string }[]) => rows.map((row) => row.id);
+
 describe("/me diff", () => {
   const cards = [
-    card("ready", "d1", "a"),
-    card("one", "d1", "a", "c"),
-    card("two", "d2", "b", "c", "d"),
-    card("far", "d2", "c", "e"),
+    card("ready", "a"),
+    card("one", "a", "c"),
+    card("two", "b", "c", "d"),
+    card("far", "c", "e"),
+    card("lone", "e", "d"),
   ];
-  const diff = meDiff(cards, input("a", "b", "f"), catalog, ["d1", "d2"]);
+  const diff = meDiff(cards, input("a", "b", "f"), catalog, 2);
 
-  it("양쪽에 있는 경험은 통하는 경험이고, 많이 쓰인 순서다", () => {
-    expect(diff.shared).toEqual([
+  it("고른 경험을 이 회사 프로젝트에 쓰이는 것과 안 나오는 것으로 나눈다", () => {
+    expect(diff.chosenCount).toBe(3);
+    expect(diff.used).toEqual([
       { itemId: "a", count: 2 },
       { itemId: "b", count: 1 },
     ]);
+    expect(diff.unused).toEqual(["f"]);
   });
 
-  it("내 쪽에만 있는 경험은 이 회사에 안 나오는 경험이다", () => {
-    expect(diff.mineOnly).toEqual(["f"]);
-  });
-
-  it("회사 쪽에만 있는 경험은 많이 나오는 순서이고, 하나만 채우면 열리는 수를 센다", () => {
-    expect(diff.wanted).toEqual([
-      { itemId: "c", count: 3, unlocks: 1 },
-      { itemId: "d", count: 1, unlocks: 0 },
-      { itemId: "e", count: 1, unlocks: 0 },
+  it("안 해 본 경험은 많이 나오는 것부터 위 몇 개만 올리고 나머지는 수로 센다", () => {
+    expect(diff.often).toEqual([
+      { itemId: "c", count: 3 },
+      { itemId: "d", count: 2 },
     ]);
+    expect(diff.moreWanted).toBe(1);
   });
 
-  it("다 갖춘 카드는 채우기가 아니라 보여 주기 쪽에 둔다", () => {
-    expect(diff.ready.map((row) => row.id)).toEqual(["ready"]);
+  it("필요한 경험을 다 해 본 프로젝트는 바로 시작 묶음이다", () => {
+    expect(ids(diff.ready)).toEqual(["ready"]);
   });
 
-  it("채울 카드는 얻을 경험 중 가장 많이 나오는 것 하나에만 두고, 하나만 채우면 되는 카드가 먼저다", () => {
-    expect(
-      diff.fill.map((group) => ({
-        itemId: group.itemId,
-        ids: group.cards.map((row) => row.id),
-        unlocks: group.unlocks,
-      })),
-    ).toEqual([{ itemId: "c", ids: ["one", "two", "far"], unlocks: 1 }]);
-  });
-
-  it("카드 한 장뿐인 경험은 묶음을 세우지 않고 맨 뒤 하나로 모은다", () => {
-    const spread = meDiff(
+  it("얻는 경험마다 묶고, 두 경험을 얻는 프로젝트는 두 묶음에 다 나온다", () => {
+    expect(diff.gains.map((group) => [group.itemId, ids(group.cards)])).toEqual(
       [
-        card("p", "d1", "a", "c"),
-        card("q", "d1", "a", "c"),
-        card("r", "d1", "d"),
+        ["c", ["one", "two", "far"]],
+        ["d", ["two", "lone"]],
       ],
+    );
+  });
+
+  it("칩의 수와 묶음의 카드 수가 같다", () => {
+    for (const group of diff.gains) {
+      const chip = diff.often.find((o) => o.itemId === group.itemId);
+      expect(group.cards).toHaveLength(chip?.count ?? -1);
+    }
+  });
+
+  it("두 번 이상 나오는 경험만 올리고, 그런 게 없을 때만 한 번 나오는 것을 올린다", () => {
+    const spread = meDiff(
+      [card("p", "a", "c"), card("q", "a", "c"), card("r", "d")],
       input("a"),
       catalog,
     );
-    expect(
-      spread.fill.map((group) => [
-        group.itemId,
-        group.cards.map((row) => row.id),
-      ]),
-    ).toEqual([
-      ["c", ["p", "q"]],
-      [null, ["r"]],
-    ]);
+    expect(spread.often).toEqual([{ itemId: "c", count: 2 }]);
+    expect(ids(spread.rest)).toEqual(["r"]);
+
+    const once = meDiff([card("p", "c"), card("q", "d")], input("a"), catalog);
+    expect(once.often.map((o) => o.itemId)).toEqual(["c", "d"]);
   });
 
-  it("보여 주기는 내 경험이 닿은 영역마다, 닿은 카드가 많은 영역부터", () => {
-    expect(diff.show).toEqual([
-      {
-        domainId: "d1",
-        mine: [{ itemId: "a", count: 2 }],
-        total: 2,
-        touched: 2,
-      },
-      {
-        domainId: "d2",
-        mine: [{ itemId: "b", count: 1 }],
-        total: 2,
-        touched: 1,
-      },
-    ]);
+  it("위 묶음 어디에도 안 든 프로젝트는 그 밖의 프로젝트다", () => {
+    const narrow = meDiff(cards, input("a", "b", "f"), catalog, 1);
+    expect(ids(narrow.rest)).toEqual(["lone"]);
   });
 
-  it("직무 밖 경험은 diff 에 넣지 않는다", () => {
-    const outside = meDiff(
-      [card("x", "d1", "a", "zz")],
-      input("a", "yy"),
-      catalog,
-    );
-    expect(outside.mineOnly).toEqual([]);
-    expect(outside.wanted).toEqual([]);
-    /* 모자란 것이 직무 밖뿐이면 이름 없는 묶음으로 갑니다. */
-    expect(outside.fill.map((group) => group.itemId)).toEqual([null]);
-  });
-
-  it("통하는 경험이 없으면 보여 주기 영역도 없다", () => {
-    const none = meDiff(cards, input("f"), catalog);
-    expect(none.shared).toEqual([]);
-    expect(none.show).toEqual([]);
+  it("직무 밖 경험은 세지 않는다", () => {
+    const outside = meDiff([card("x", "a", "zz")], input("a", "yy"), catalog);
+    expect(outside.chosenCount).toBe(1);
+    expect(outside.unused).toEqual([]);
+    expect(outside.often).toEqual([]);
+    /* 모자란 것이 직무 밖뿐이면 그 밖의 프로젝트로 갑니다. */
+    expect(ids(outside.rest)).toEqual(["x"]);
   });
 });

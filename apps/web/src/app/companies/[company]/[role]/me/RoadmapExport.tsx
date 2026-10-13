@@ -93,14 +93,11 @@ export function RoadmapExport<G extends string>({
       /* 무엇이 되는지 먼저 말합니다. 고르기 전에 결과물을 알아야 고를지
          말지를 정할 수 있습니다.
 
-         순서는 화면 그대로입니다 — 보여 주기 절의 바로 시작할 수 있는
-         프로젝트, 그다음 채울 경험 묶음 순서. */
+         순서는 화면 그대로입니다 — 바로 시작, 얻는 경험 묶음, 다른 경험. */
       emptyHint={
         <>
           카드의 별을 눌러 담으면 여기에{" "}
-          <span className="text-ink-soft">
-            바로 시작할 수 있는 것, 채울 경험 순서대로
-          </span>{" "}
+          <span className="text-ink-soft">화면과 같은 경험 묶음으로 나눠</span>{" "}
           정리한 로드맵이 쌓여요.
         </>
       }
