@@ -220,8 +220,8 @@ export function MyStages({
     chosen: input.itemIds,
     candidateItemIds,
   });
-  /* 이 순서대로 하면 바로 할 수 있는 프로젝트가 몇 개나 늘어나는지
-     (`roadmapSteps`). 화면에는 id 대신 이름 · 제목을 넘깁니다. */
+  /* 이 회사 프로젝트에 자주 나오는 경험부터 쌓는 순서(`roadmapSteps`).
+     화면에는 id 대신 이름 · 제목을 넘깁니다. */
   const roadmap = roadmapSteps(mapPreview);
   const roadmapView: RoadmapStepView[] = roadmap.steps.flatMap((step) => {
     const problem = mapPreview.problems.find((p) => p.id === step.problemId);
@@ -232,9 +232,13 @@ export function MyStages({
         key: step.projectId,
         project: project.title,
         problem,
-        have: step.haveIds.map(label),
+        have: step.have.map((h) => ({ label: label(h.id), step: h.step })),
         gained: step.gainedIds.map(label),
         readyAfter: step.readyAfter,
+        demand: {
+          label: label(step.demand.id),
+          projects: step.demand.projects,
+        },
       },
     ];
   });
@@ -394,11 +398,7 @@ export function MyStages({
           프로젝트를 다 본 뒤의 다음 걸음이라 창 아래에 둡니다. 빈 경험이
           없으면(다 해 봤으면) 그릴 로드맵이 없습니다. */}
       {roadmapView.length > 0 && (
-        <RecommendationRoadmap
-          readyNow={roadmap.readyNow}
-          total={roadmap.total}
-          steps={roadmapView}
-        />
+        <RecommendationRoadmap total={roadmap.total} steps={roadmapView} />
       )}
     </div>
   );

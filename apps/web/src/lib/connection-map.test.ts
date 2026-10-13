@@ -69,66 +69,39 @@ describe("연결 지도", () => {
   });
 
   describe("추천 로드맵", () => {
-    it("하고 나면 바로 할 수 있는 프로젝트가 가장 많아지는 프로젝트를 고른다", () => {
-      /* async 만 가진 사람. p1 을 하면 p1 하나지만, p2 를 하면 lock · retry 를
-         얻어 p1 까지 둘이 됩니다. */
-      const roadmap = roadmapSteps(map);
+    /* async 만 가진 사람. lock 은 p1 · p2 둘에 나와 이 회사가 가장 자주 쓰는
+       경험이고, p1 은 lock 하나만 새로 배우면 됩니다. */
+    const roadmap = roadmapSteps(map);
+
+    it("가장 자주 나오는 경험을, 새로 배울 게 가장 적은 프로젝트로 채운다", () => {
       expect(roadmap.steps[0]).toEqual({
-        projectId: "p2",
+        projectId: "p1",
         problemId: "ev-a",
-        haveIds: [],
-        gainedIds: ["lock", "retry"],
-        readyAfter: 2,
+        have: [{ id: "async" }],
+        gainedIds: ["lock"],
+        readyAfter: 1,
+        demand: { id: "lock", projects: 2 },
       });
     });
 
-    it("지금 바로 할 수 있는 수와 전체 수를 함께 준다", () => {
-      const roadmap = roadmapSteps(map);
+    it("앞 단계에서 얻은 경험은 어느 단계에서 얻었는지 적는다", () => {
+      expect(roadmap.steps[1]).toMatchObject({
+        projectId: "p2",
+        have: [{ id: "lock", step: 1 }],
+        gainedIds: ["retry"],
+        readyAfter: 2,
+        demand: { id: "retry", projects: 1 },
+      });
+    });
+
+    it("지금 할 수 있는 수와 전체 수를 함께 준다", () => {
       expect(roadmap.readyNow).toBe(0);
       expect(roadmap.total).toBe(2);
     });
 
-    it("새로 얻을 경험이 있는 프로젝트가 더 없으면 멈춘다", () => {
-      expect(roadmapSteps(map).steps).toHaveLength(1);
-    });
-
-    /* x 는 A · B 둘에 들어가 가장 많이 필요하지만, A 를 해도 바로 할 수 있는
-       건 A 하나입니다. C 를 하면 w 를 얻어 C · D 둘이 됩니다. F 는 q 하나만
-       얻으면 됩니다. */
-    const ev = [
-      { id: "e", title: "글", url: "https://e", source: "blog" as const },
-    ];
-    const wide = connectionMap({
-      projects: [
-        { id: "A", title: "A", evidenceIds: ["e"], itemIds: ["x", "y"] },
-        { id: "B", title: "B", evidenceIds: ["e"], itemIds: ["x", "z"] },
-        { id: "C", title: "C", evidenceIds: ["e"], itemIds: ["w"] },
-        { id: "D", title: "D", evidenceIds: ["e"], itemIds: ["w"] },
-        { id: "F", title: "F", evidenceIds: ["e"], itemIds: ["q"] },
-      ],
-      evidence: ev,
-      chosen: [],
-      candidateItemIds: ["x", "y", "z", "w", "q"],
-    });
-    const steps = roadmapSteps(wide).steps;
-
-    it("가장 많이 필요한 경험보다, 바로 할 수 있는 수가 가장 많이 느는 프로젝트를 고른다", () => {
-      expect(steps[0]).toMatchObject({ projectId: "C", readyAfter: 2 });
-    });
-
-    it("늘어나는 수가 같으면 새로 얻을 경험이 적은 프로젝트를 고른다", () => {
-      /* 둘째 단계에서 A(x · y)와 F(q)는 둘 다 하나씩 더 엽니다. */
-      expect(steps[1]).toMatchObject({
-        projectId: "F",
-        gainedIds: ["q"],
-        readyAfter: 3,
-      });
-      expect(steps[2]).toMatchObject({ projectId: "A", readyAfter: 4 });
-    });
-
-    it("단계 수를 넘기지 않는다", () => {
-      expect(steps).toHaveLength(3);
-      expect(roadmapSteps(wide, 1).steps).toHaveLength(1);
+    it("새로 얻을 경험이 있는 프로젝트가 더 없으면 멈추고, 단계 수를 넘기지 않는다", () => {
+      expect(roadmap.steps).toHaveLength(2);
+      expect(roadmapSteps(map, 1).steps).toHaveLength(1);
     });
   });
 });
