@@ -59,12 +59,25 @@ def test_warnings_do_not_block() -> None:
     assert any("덩어리 3개" in w for w in warnings)
 
 
-def test_number_list_commas_are_not_chunks() -> None:
-    _, warnings = wording_problems(
-        "deepen",
-        {"from": "만들어 봤다면", "to": "임계값을 0.5, 0.7, 0.85로 바꿔 가며, 정확도를 비교하기"},
-    )
+@pytest.mark.parametrize(
+    "to",
+    [
+        "임계값을 0.5, 0.7, 0.85로 바꿔 가며, 정확도를 비교하기",
+        # 한컴/데이터·AI — 영문 이름 나열을 덩어리 셋으로 세던 오탐(#334)
+        "이미지 질의는 VLM, 짧은 분류는 SLM, 긴 추론은 대형 LLM으로 갈라 보내는 계층 만들기",
+    ],
+)
+def test_number_and_latin_list_commas_are_not_chunks(to: str) -> None:
+    _, warnings = wording_problems("deepen", {"from": "만들어 봤다면", "to": to})
     assert warnings == []
+
+
+def test_connective_ending_commas_are_chunks() -> None:
+    """`…적용해,` 같은 -아/-어 어미도 덩어리 경계입니다 — 연결 어미 몇 개만 세면 놓칩니다."""
+    _, warnings = wording_problems(
+        "deepen", {"from": "만들어 봤다면", "to": "A에 B를 적용해, C를 나눠, D를 비교하기"}
+    )
+    assert any("덩어리 3개" in w for w in warnings)
 
 
 def test_strip_trailing_period() -> None:
@@ -79,7 +92,9 @@ def test_published_cards_have_no_wording_errors() -> None:
     found = []
     for path in sorted((ROOT / "data" / "published").glob("*/*.json")):
         analysis = json.loads(path.read_text(encoding="utf-8"))
-        found += [f"{path.parent.name}/{path.stem} {m}" for m in analysis_wording_problems(analysis)]
+        found += [
+            f"{path.parent.name}/{path.stem} {m}" for m in analysis_wording_problems(analysis)
+        ]
     assert found == []
 
 
@@ -93,7 +108,15 @@ def test_snake_case_with_attached_particle_is_caught() -> None:
 
 @pytest.mark.parametrize(
     "title",
-    ["로그 수집기", "SQL 생성기", "문서 요약기", "형태소 분석기", "상품 추천기", "문서 검색기", "데이터 동기"],
+    [
+        "로그 수집기",
+        "SQL 생성기",
+        "문서 요약기",
+        "형태소 분석기",
+        "상품 추천기",
+        "문서 검색기",
+        "데이터 동기",
+    ],
 )
 def test_tool_noun_ending_in_gi_is_an_error(title: str) -> None:
     errors, _ = wording_problems("new", {"title": title})

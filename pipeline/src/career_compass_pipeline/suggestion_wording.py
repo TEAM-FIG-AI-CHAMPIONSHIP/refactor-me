@@ -53,9 +53,10 @@ TOOL_NOUN_RE = re.compile(
 # `slave_net_timeout을` 에서 끝 `\b` 가 서지 않아 못 잡습니다. 영숫자 · 밑줄만 경계로 봅니다.
 IDENTIFIER_RE = re.compile(r"(?<![A-Za-z0-9_])[a-z][a-z0-9]*_[a-z0-9_]*[a-z0-9](?![A-Za-z0-9_])")
 
-# 덩어리를 가르는 쉼표. 숫자 나열(`0.5, 0.7, 0.85`)의 쉼표는 세지 않습니다. 이름
+# 덩어리를 가르는 쉼표. 덩어리는 늘 한글 어미(`…만들고,` · `…적용해,`)로 끝나므로, 앞이
+# 영문 · 숫자인 쉼표는 나열(`0.5, 0.7, 0.85` · `VLM, SLM`)로 보고 세지 않습니다. 한글 이름
 # 나열(`A와 B, C를`)은 모양으로 못 가려 함께 세므로 오류가 아니라 경고입니다.
-CHUNK_COMMA_RE = re.compile(r"(?<!\d), ")
+CHUNK_COMMA_RE = re.compile(r"(?<![A-Za-z0-9]), ")
 MAX_TO_CHUNKS = 2
 
 _TRAILING_RE = re.compile(r"[\s.]+$")
@@ -86,7 +87,9 @@ def wording_problems(kind: str, suggestion: Mapping[str, Any]) -> tuple[list[str
         elif not value.endswith(ending):
             errors.append(f"{field} 끝맺음이 ~{ending} 가 아님: …{value[-12:]}")
         elif ending == "기" and TOOL_NOUN_RE.search(last_word):
-            errors.append(f"{field} 가 명사로 끝남(… 만들기 를 붙입니다): …{value[-12:]}")
+            errors.append(
+                f"{field} 가 명사로 끝남(`… 만들기` · `…하기` 처럼 할 일로 끝냅니다): …{value[-12:]}"
+            )
         if "(" in value or ")" in value:
             errors.append(f"{field} 괄호 (제목 칸은 괄호 없이 씁니다)")
         if ids := IDENTIFIER_RE.findall(value):

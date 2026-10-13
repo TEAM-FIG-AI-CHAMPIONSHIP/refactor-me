@@ -109,7 +109,7 @@
       {
         "id": "sg-213ea039dde8e286",
         "from": "브라우저 콘솔 로그와 fetch 요청을 수집해 화면에 목록으로 보여주는 간단한 로깅 기능을 만들어 봤다면",
-        "to": "fetch 요청과 응답을 가로채 CDP 이벤트 형식으로 변환해 웹소켓 서버에 기록방 ID별로 저장하고, 독립 실행한 개발자 도구가 그 기록을 재생하도록 만들기",
+        "to": "fetch 요청과 응답을 가로채 CDP 이벤트 형식으로 변환해 웹소켓 서버에 기록방 ID별로 저장하고, 직접 빌드한 개발자 도구가 그 기록을 재생하도록 만들기",
         "body": "수집한 로그를 자체 UI로 보여주는 데서 한 걸음 나아가, 오픈소스 devtools-frontend의 UI를 그대로 재사용해 Network 패널에 당시 요청을 되살리는 방향입니다. Protocol Monitor로 Network.requestWillBeSent, Network.responseReceived, Network.getResponseBody 같은 Method와 Event가 오가는 순서를 먼저 관찰하면 어떤 메시지를 저장하고 어떤 요청에 응답해야 하는지 분명해집니다.",
         "steps": [
           "about:blank에서 Protocol Monitor를 켜고 fetch 한 번에 Network.requestWillBeSent와 Network.responseReceived 등이 오가는 순서를 기록한다",
