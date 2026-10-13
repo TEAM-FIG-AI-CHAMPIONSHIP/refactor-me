@@ -168,7 +168,7 @@ export function MyStages({
       <div className="flex flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
-          description="경험을 알려주면 이 회사 프로젝트와 맞대서, 이미 해 본 경험으로 할 수 있는 것과 새 경험을 얻는 것으로 나눠 드려요."
+          description="경험을 알려 주면 이 회사 기술 블로그에서 다룬 주제와 비교해, 이미 해 본 경험으로 할 수 있는 프로젝트와 새 경험을 얻는 프로젝트로 나눠 드려요."
         />
         <ButtonLink
           href={experienceHref}
@@ -216,16 +216,16 @@ export function MyStages({
     {
       key: "ready",
       title: "이미 해 본 경험으로 할 수 있는 프로젝트",
-      description: "경험해 본 것으로 이 회사가 겪은 문제를 풀어 볼 수 있어요.",
-      empty: "필요한 경험을 모두 해 본 프로젝트는 아직 없어요.",
+      description: "경험해 본 것으로 이 회사가 겪은 문제를 풀어 볼 수 있어요",
+      empty: "필요한 경험을 모두 해 본 프로젝트는 아직 없어요",
       rows: diff.ready,
     },
     {
       key: "grow",
       title: "새 경험을 얻는 프로젝트",
       description:
-        "회사가 관심있는 문제 중 경험해보지 못한 것이 있어요. 새로운 프로젝트로 도전해봐요.",
-      empty: "이 회사 프로젝트에 필요한 경험을 모두 해 봤어요.",
+        "회사가 관심 있는 문제 중 경험해 보지 못한 것이 있어요. 새로운 프로젝트로 도전해 봐요",
+      empty: "프로젝트에 필요한 경험을 모두 해 봤어요",
       rows: diff.grow,
     },
   ];
