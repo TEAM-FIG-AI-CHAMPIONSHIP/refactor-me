@@ -36,7 +36,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const ME = "/companies/toss/frontend/me?picked=abc&v=20261012";
+const ME = "/match/frontend/result/toss?picked=abc&v=20261012";
 const REPO = "https://github.com/a/b";
 
 describe("beginMatchFlow → finishMatchFlow", () => {
@@ -105,6 +105,16 @@ describe("matchExit — 1단계와 나가기 버튼", () => {
 
   it("회사 화면에서 들어왔으면 그 화면으로 나간다", () => {
     expect(matchExit(flow(ME))).toEqual({ href: ME, label: "회사 화면" });
+  });
+
+  /* 회사 화면은 역매칭 결과 아래(`…/result/{회사}`)라 결과 목록과 앞자리가
+     같습니다. 앞자리로 가르면 둘이 섞입니다. */
+  it("주소를 옮기기 전에 적힌 예전 회사 화면 주소도 회사 화면으로 나간다", () => {
+    const legacy = "/companies/toss/frontend/me?picked=abc";
+    expect(matchExit(flow(legacy))).toEqual({
+      href: legacy,
+      label: "회사 화면",
+    });
   });
 
   it("역매칭 결과로 돌아가는 흐름이면 직무 선택으로 나간다", () => {

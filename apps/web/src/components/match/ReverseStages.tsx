@@ -114,7 +114,7 @@ export function ReverseCompanyCard({ match }: { match: ReverseMatch }) {
     <li className="flex">
       {company.status === "published" ? (
         <CardLink
-          href={routes.companyResultForMe(company.slug, jobSlug)}
+          href={routes.matchCompany(jobSlug, company.slug)}
           className={shape}
         >
           {inside}

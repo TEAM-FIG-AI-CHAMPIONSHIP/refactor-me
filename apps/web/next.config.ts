@@ -18,6 +18,16 @@ const nextConfig: NextConfig = {
         destination: "/match/:role/repository",
         permanent: false,
       },
+      /* 역매칭 결과의 회사 화면은 원래 `/companies/{회사}/{직무}/me` 였습니다.
+         들어오는 길이 역매칭 결과의 회사 카드뿐이라 그 결과 아래로 옮겼고,
+         담은 프로젝트를 실은 공유 링크(`?picked=`)와 내보낸 문서에 예전
+         주소가 남아 있어 넘깁니다. 쿼리는 그대로 따라갑니다. 직무 이름에 대한
+         가정은 위와 같습니다. */
+      {
+        source: "/companies/:company/:role/me",
+        destination: "/match/:role/result/:company",
+        permanent: false,
+      },
     ];
   },
 };

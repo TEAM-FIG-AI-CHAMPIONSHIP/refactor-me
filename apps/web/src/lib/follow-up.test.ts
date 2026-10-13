@@ -145,10 +145,10 @@ describe("질문을 이미 보여 줬는지", () => {
 
   it("보여 준 결과 주소만 기억한다", () => {
     vi.stubGlobal("sessionStorage", storage);
-    expect(wasFollowUpShown("/companies/a/b/me")).toBe(false);
-    markFollowUpShown("/companies/a/b/me");
-    expect(wasFollowUpShown("/companies/a/b/me")).toBe(true);
-    expect(wasFollowUpShown("/companies/c/d/me")).toBe(false);
+    expect(wasFollowUpShown("/match/b/result/a")).toBe(false);
+    markFollowUpShown("/match/b/result/a");
+    expect(wasFollowUpShown("/match/b/result/a")).toBe(true);
+    expect(wasFollowUpShown("/match/d/result/c")).toBe(false);
   });
 
   it("저장소 확인 칸에 올렸던 항목은 마지막 제출 것으로 기억한다", () => {
@@ -161,8 +161,8 @@ describe("질문을 이미 보여 줬는지", () => {
   });
 
   it("저장소를 못 쓰면 보여 준 적도, 물어본 것도 없는 것으로 본다", () => {
-    expect(wasFollowUpShown("/companies/a/b/me")).toBe(false);
-    expect(() => markFollowUpShown("/companies/a/b/me")).not.toThrow();
+    expect(wasFollowUpShown("/match/b/result/a")).toBe(false);
+    expect(() => markFollowUpShown("/match/b/result/a")).not.toThrow();
     expect(repositoryAskedIds()).toEqual([]);
     expect(() => rememberRepositoryAsked(["a"])).not.toThrow();
   });
