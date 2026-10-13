@@ -386,3 +386,14 @@
     transform: scaleX(1);
   }
 }
+
+/* 연결 지도의 선이 왼쪽에서 오른쪽으로 그어집니다. 가림막 선에 걸어
+   `pathLength=1` 기준으로 씁니다. */
+@keyframes map-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

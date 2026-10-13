@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { connectionMap, focusPath } from "./connection-map";
+import { connectionMap, featuredPath, focusPath } from "./connection-map";
 
 const evidence = [
   { id: "ev-a", title: "배치 부하", url: "https://a", source: "blog" as const },
@@ -92,5 +92,39 @@ describe("연결 지도", () => {
     expect(path.nodes.has("project:p1")).toBe(false);
     expect(path.nodes.has("problem:ev-a")).toBe(false);
     expect(path.edges.has("ev-b>retry")).toBe(true);
+  });
+
+  it("대표 길은 해 본 경험이 닿고 가장 많이 필요한 빈 경험을 채우는 프로젝트다", () => {
+    expect(featuredPath(map)).toEqual({
+      problemId: "ev-a",
+      haveIds: ["async"],
+      missingIds: ["lock"],
+      projectId: "p1",
+    });
+  });
+
+  it("해 본 경험이 닿는 프로젝트가 없으면 빈 경험을 채우는 짧은 길을 고른다", () => {
+    const none = connectionMap({
+      projects,
+      evidence,
+      chosen: [],
+      candidateItemIds: catalog,
+    });
+    expect(featuredPath(none)).toMatchObject({
+      projectId: "p1",
+      haveIds: [],
+      /* 지도 가운데 열 순서 — 빈 경험은 많이 필요한 것부터입니다. */
+      missingIds: ["lock", "async"],
+    });
+  });
+
+  it("경험이 이어지는 프로젝트가 없으면 길을 세우지 않는다", () => {
+    const empty = connectionMap({
+      projects: [{ id: "p", title: "t", evidenceIds: ["ev-a"], itemIds: [] }],
+      evidence,
+      chosen: [],
+      candidateItemIds: catalog,
+    });
+    expect(featuredPath(empty)).toBeNull();
   });
 });

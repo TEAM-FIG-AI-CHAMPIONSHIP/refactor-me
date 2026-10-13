@@ -208,3 +208,74 @@ export function focusPath(
   }
   return { nodes, edges };
 }
+
+/**
+ * 지도를 열면 먼저 그려 보이는 **대표 길** 하나 — 문제 하나 → 그 프로젝트의
+ * 경험 → 프로젝트 하나.
+ *
+ * 지도 전체를 한꺼번에 깔면 선이 수십 개라 눈이 따라갈 곳이 없습니다. 그래서
+ * 이 사람에게 가장 말이 되는 길 하나를 먼저 긋고, 나머지는 그 뒤에 깝니다.
+ *
+ * 고르는 순서는
+ *   1 해 본 경험이 하나라도 들어가는 프로젝트 — "내 경험이 닿는 곳" 이 있어야
+ *     이야기가 섭니다
+ *   2 가장 많이 필요한 빈 경험(`items` 의 첫 빈 경험)을 채우는 프로젝트 —
+ *     `/me` 의 `다음에 해 볼 경험` 1순위와 같습니다
+ *   3 새로 얻을 경험이 적은 프로젝트 — 길이 짧아야 한눈에 읽힙니다
+ * 이고, 같으면 지도 순서입니다. 문제는 그 프로젝트가 처음 인용한 글입니다.
+ *
+ * 경험이 하나도 안 이어지는 프로젝트뿐이면 길이 서지 않아 `null` 입니다.
+ */
+export function featuredPath(map: ConnectionMap): {
+  problemId: string;
+  haveIds: string[];
+  missingIds: string[];
+  projectId: string;
+} | null {
+  const have = new Set(map.items.filter((i) => i.have).map((i) => i.id));
+  const topMissing = map.items.find((i) => !i.have)?.id;
+  const itemsOf = (projectId: string) =>
+    map.itemProject.filter((e) => e.to === projectId).map((e) => e.from);
+
+  const ranked = map.projects
+    .map((project, index) => {
+      const items = itemsOf(project.id);
+      return {
+        project,
+        index,
+        items,
+        touches: items.some((id) => have.has(id)),
+        fillsTop: topMissing !== undefined && items.includes(topMissing),
+      };
+    })
+    .filter((row) => row.items.length > 0)
+    .sort(
+      (a, b) =>
+        Number(b.touches) - Number(a.touches) ||
+        Number(b.fillsTop) - Number(a.fillsTop) ||
+        a.project.gainedIds.length - b.project.gainedIds.length ||
+        a.index - b.index,
+    );
+  const best = ranked[0];
+  if (!best) return null;
+
+  /* 그 프로젝트를 거쳐 이 경험들로 이어지는 문제 가운데, 지도에서 먼저 나온 것. */
+  const problemId = map.problems.find((p) =>
+    map.problemItem.some(
+      (e) => e.from === p.id && e.via.includes(best.project.id),
+    ),
+  )?.id;
+  if (!problemId) return null;
+
+  /* 경험 순서는 지도의 가운데 열 순서와 같게 둡니다 — 선이 위에서부터 그어집니다. */
+  const order = map.items.map((i) => i.id);
+  const sorted = [...best.items].sort(
+    (a, b) => order.indexOf(a) - order.indexOf(b),
+  );
+  return {
+    problemId,
+    haveIds: sorted.filter((id) => have.has(id)),
+    missingIds: sorted.filter((id) => !have.has(id)),
+    projectId: best.project.id,
+  };
+}
