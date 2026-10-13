@@ -19,10 +19,13 @@ import { cn } from "@/lib/cn";
  */
 export function HoverHint({
   description,
+  align = "start",
   className,
   children,
 }: {
   description: string;
+  /** 설명 칸을 트리거의 왼쪽(start)에 맞출지 오른쪽(end)에 맞출지. 화면 오른쪽 끝에 놓인 트리거는 `end`. */
+  align?: "start" | "end";
   className?: string;
   children: ReactNode;
 }) {
@@ -39,6 +42,9 @@ export function HoverHint({
         tabIndex={0}
         className="inline-flex cursor-help rounded-pill"
         aria-describedby={tooltipId}
+        /* 카드처럼 눌러서 담는 `label` 안에 놓이면, 설명을 보려고 누른 것이
+           담기까지 뒤집습니다. 여기서 누른 것은 설명을 여는 데만 씁니다. */
+        onClick={(event) => event.preventDefault()}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setFocused(true)}
@@ -61,7 +67,8 @@ export function HoverHint({
         id={tooltipId}
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute top-full left-0 z-10 mt-2 w-[clamp(14rem,70vw,22rem)] rounded-card border border-line-strong bg-surface px-3 py-2 text-caption text-ink-soft transition-opacity",
+          "pointer-events-none absolute top-full z-10 mt-2 w-max max-w-[clamp(14rem,70vw,22rem)] rounded-card border border-line-strong bg-surface px-3 py-2 text-caption text-ink-soft transition-opacity",
+          align === "end" ? "right-0" : "left-0",
           open ? "opacity-100" : "opacity-0",
         )}
       >

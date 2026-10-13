@@ -39,6 +39,7 @@ import {
 import { SuggestionWindow } from "@/components/result/SuggestionWindow";
 import { unfoldedOrder } from "@/lib/suggestion-fold";
 import { RoadmapExport } from "./RoadmapExport";
+import { ExperienceMarks } from "./ExperienceMarks";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
@@ -84,9 +85,9 @@ import { RoadmapExport } from "./RoadmapExport";
  *
  *   맨 위   `내 경험` 요약 — 무엇을 기준으로 나눴는지. 역매칭 결과 화면과 같은
  *           부품(`ExperienceSummary`)이라, 바로 앞 화면에서 본 것이 이어집니다
- *   카드    `해 본 경험` · `얻을 경험` 두 줄 — 이 프로젝트가 내 경험과 어떻게
- *           이어지는지. 기호(✓ · +) 칩이 아니라 이름을 붙인 줄이라 범례
- *           없이 읽힙니다
+ *   카드    해 본 경험은 진한 칩, 얻을 경험은 흐린 칩 — 이 프로젝트가 내
+ *           경험과 어떻게 이어지는지. 뜻은 칩에 올리면 뜹니다
+ *           (`ExperienceMarks`)
  * ──────────────────────────────────────────────────────────────────────
  */
 /**
@@ -377,20 +378,10 @@ export function MyStages({
     ),
   };
 
-  /* 원본 결과 화면과 같은 카드에, 제목 **아래** 경험 줄만 더합니다.
-
-     이 프로젝트가 요구하는 경험 가운데 해 본 것은 `해 본 경험`, 이 직무에서
-     아직 안 해 봐서 이 프로젝트로 얻을 것은 `얻을 경험` 줄입니다. 카드마다
-     둘 다 보입니다.
-
-     전에는 ✓ · + 칩과 그 뜻을 적은 범례를 따로 뒀는데, 기호만으로는 뜻이
-     안 읽히고 범례는 카드와 멀어서 찾지 못했습니다. 이름을 줄 머리에 붙여
-     범례를 없앱니다.
-
-     전제를 다 갖춘 카드의 `지금 바로 시작할 수 있어요` 도 같은 목록의 한
-     줄로 둡니다. 전에는 제목 위에 점을 단 강조 줄이라, 한 카드에 강조 줄 ·
-     주석 줄 · 제목 · 칩 두 종류가 모두 다른 모양이었습니다. 강조색은 이 줄
-     하나에만 씁니다. */
+  /* 원본 결과 화면과 같은 카드에, 이 프로젝트가 내 경험과 어떻게 이어지는지만
+     더합니다 — 해 본 경험은 진한 칩, 얻을 경험은 흐린 칩, 바로 시작할 수 있는
+     카드는 별 옆 ⚡ 배지입니다. 글 대신 모양으로 전하는 까닭은
+     `ExperienceMarks` 에 적었습니다. */
   const renderCard = (
     row: Row,
     onExpandChange: (expanded: boolean) => void,
@@ -410,28 +401,11 @@ export function MyStages({
       >
         <div className="flex flex-col gap-2">
           <CardHead from={row.from} title={row.title} />
-          {(doneIds.length > 0 || row.gainedIds.length > 0 || ready) && (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1 text-body-sm break-keep">
-              {doneIds.length > 0 && (
-                <>
-                  <dt className="text-ink-soft">해 본 경험</dt>
-                  <dd className="text-ink">{labels(doneIds)}</dd>
-                </>
-              )}
-              {row.gainedIds.length > 0 && (
-                <>
-                  <dt className="text-ink-soft">얻을 경험</dt>
-                  <dd className="text-ink">{labels(row.gainedIds)}</dd>
-                </>
-              )}
-              {ready && (
-                <>
-                  <dt className="sr-only">시작</dt>
-                  <dd className="col-span-2 text-accent">{READY_NOTE}</dd>
-                </>
-              )}
-            </dl>
-          )}
+          <ExperienceMarks
+            ready={ready}
+            done={doneIds.map(label)}
+            gained={row.gainedIds.map(label)}
+          />
         </div>
       </ProjectCard>
     );
@@ -482,7 +456,7 @@ export function MyStages({
           `경험 고르러 가기` 와 같습니다).
 
           `내 경험` 요약 아래에 두던 칩 범례(✓ · +)는 없앴습니다 — 카드의
-          경험 줄이 이름을 달고 있습니다. */}
+          칩과 배지는 올리면 뜻이 뜹니다. */}
       <ExperienceSummary
         done={done}
         editHref={experienceHref}
