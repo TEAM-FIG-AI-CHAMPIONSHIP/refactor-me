@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Analysis } from "@/types/data";
 import { Chip } from "@/components/ui/Chip";
 
@@ -26,8 +27,20 @@ import { Chip } from "@/components/ui/Chip";
  *
  * 데이터에서도 뺐습니다(#281) — 채용 공고는 분석 출처가 아니라는 팀 결정으로
  * 게시본에 `counts.job` 과 `ev-job-` 근거가 없습니다.
+ *
+ * `after` 는 이 줄 끝에 붙는 `InfoHint` 같은 요소입니다. 원본 결과 화면은
+ * 설명을 달지 않고, `/me` 만 칩이 무엇인지 여는 인포 아이콘을 답니다. 바깥에
+ * 별도 flex 로 얹지 않고 **같은 `<ul>` 의 마지막 항목**으로 넣습니다 — 칩이
+ * 줄바꿈되면 바깥 flex 는 줄바꿈된 덩어리 전체 높이를 기준으로 가운데 정렬해
+ * 아이콘이 엉뚱한 높이에 뜹니다(#293).
  */
-export function DomainChips({ domains }: { domains: Analysis["domains"] }) {
+export function DomainChips({
+  domains,
+  after,
+}: {
+  domains: Analysis["domains"];
+  after?: ReactNode;
+}) {
   return (
     <ul className="flex flex-wrap items-center gap-2">
       {domains.map((domain) => (
@@ -35,6 +48,7 @@ export function DomainChips({ domains }: { domains: Analysis["domains"] }) {
           <Chip>{domain.label}</Chip>
         </li>
       ))}
+      {after && <li className="flex items-center">{after}</li>}
     </ul>
   );
 }

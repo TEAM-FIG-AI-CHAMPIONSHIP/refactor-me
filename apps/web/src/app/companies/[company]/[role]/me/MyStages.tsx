@@ -30,8 +30,7 @@ import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
 import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
-import { Chip } from "@/components/ui/Chip";
-import { ArrowRightIcon, CheckIcon, PlusIcon } from "@/components/ui/icons";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import {
   CardHead,
   FoldedGrid,
@@ -85,9 +84,9 @@ import { RoadmapExport } from "./RoadmapExport";
  *
  *   맨 위   `내 경험` 요약 — 무엇을 기준으로 나눴는지. 역매칭 결과 화면과 같은
  *           부품(`ExperienceSummary`)이라, 바로 앞 화면에서 본 것이 이어집니다
- *   카드    해 본 경험 ✓ · 얻을 경험 + 칩 — 이 프로젝트가 내 경험과 어떻게
- *           이어지는지. ✓ 칩은 요약의 칩과 같은 모양이라 위아래가 같은 것을
- *           가리킨다는 게 보입니다
+ *   카드    `해 본 경험` · `얻을 경험` 두 줄 — 이 프로젝트가 내 경험과 어떻게
+ *           이어지는지. 기호(✓ · +) 칩이 아니라 이름을 붙인 줄이라 범례
+ *           없이 읽힙니다
  * ──────────────────────────────────────────────────────────────────────
  */
 /**
@@ -341,7 +340,7 @@ export function MyStages({
     ...item,
     ...mePlacement(item.itemIds, input, candidateItemIds),
   }));
-  const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
+  const labels = (ids: string[]) => ids.map(label).join(" · ");
 
   /* 묶음 안의 순서. 두 가지만 봅니다.
 
@@ -378,22 +377,20 @@ export function MyStages({
     ),
   };
 
-  /* 원본 결과 화면과 같은 카드에, 머리만 이 화면의 말을 더합니다.
+  /* 원본 결과 화면과 같은 카드에, 제목 **아래** 경험 줄만 더합니다.
 
-     전제를 다 갖춘 카드는 제목 **위**에 `지금 바로 시작할 수 있어요` 를
-     답니다. 이 줄만 지금 할지 말지를 정하는 값이라 제목과 함께 눈에 들어와야
-     합니다. 업그레이드 카드에서는 `#` 출발점 줄보다도 위입니다 — 출발점과
-     제목은 "주석 → 아래 줄" 로 붙어 읽혀야 해서 그 사이에 끼우지 않습니다.
+     이 프로젝트가 요구하는 경험 가운데 해 본 것은 `해 본 경험`, 이 직무에서
+     아직 안 해 봐서 이 프로젝트로 얻을 것은 `얻을 경험` 줄입니다. 카드마다
+     둘 다 보입니다.
 
-     제목 **아래**에는 경험 칩을 답니다. 이 프로젝트가 요구하는 경험 가운데
-     **해 본 것은 ✓**, 이 직무에서 아직 안 해 봐서 **이 프로젝트로 얻을 것은
-     +** 입니다. 전에는 글 한 줄로, 전제를 다 갖춘 카드는 가진 것만, 나머지는
-     얻을 것만 적어서 경험이 하나 모자란 카드는 이미 이어지는 경험이 안
-     보였습니다. 이제 카드마다 둘 다 보입니다.
+     전에는 ✓ · + 칩과 그 뜻을 적은 범례를 따로 뒀는데, 기호만으로는 뜻이
+     안 읽히고 범례는 카드와 멀어서 찾지 못했습니다. 이름을 줄 머리에 붙여
+     범례를 없앱니다.
 
-     ✓ 칩은 맨 위 `내 경험` 요약의 칩과 같은 모양(`selected`)입니다 — 위에서
-     고른 것이 카드 어디에 닿았는지가 모양으로 이어집니다. + 칩은 이름표
-     (`neutral`)입니다. 아직 내 것이 아니라 강조색을 쓰지 않습니다. */
+     전제를 다 갖춘 카드의 `지금 바로 시작할 수 있어요` 도 같은 목록의 한
+     줄로 둡니다. 전에는 제목 위에 점을 단 강조 줄이라, 한 카드에 강조 줄 ·
+     주석 줄 · 제목 · 칩 두 종류가 모두 다른 모양이었습니다. 강조색은 이 줄
+     하나에만 씁니다. */
   const renderCard = (
     row: Row,
     onExpandChange: (expanded: boolean) => void,
@@ -412,37 +409,28 @@ export function MyStages({
         onExpandChange={onExpandChange}
       >
         <div className="flex flex-col gap-2">
-          {ready && (
-            <p className="flex items-center gap-1.5 text-body-sm text-accent">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
-              />
-              {READY_NOTE}
-            </p>
-          )}
           <CardHead from={row.from} title={row.title} />
-          {doneIds.length + row.gainedIds.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5 pt-1">
-              {doneIds.map((id) => (
-                <li key={`done-${id}`}>
-                  <Chip tone="selected" className="gap-1 font-normal">
-                    <CheckIcon size={12} className="text-accent" />
-                    <span className="sr-only">해 본 경험:</span>
-                    {label(id)}
-                  </Chip>
-                </li>
-              ))}
-              {row.gainedIds.map((id) => (
-                <li key={`gain-${id}`}>
-                  <Chip className="gap-1 font-normal">
-                    <PlusIcon size={12} className="text-ink-soft" />
-                    <span className="sr-only">얻을 수 있는 경험:</span>
-                    {label(id)}
-                  </Chip>
-                </li>
-              ))}
-            </ul>
+          {(doneIds.length > 0 || row.gainedIds.length > 0 || ready) && (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1 text-body-sm break-keep">
+              {doneIds.length > 0 && (
+                <>
+                  <dt className="text-ink-soft">해 본 경험</dt>
+                  <dd className="text-ink">{labels(doneIds)}</dd>
+                </>
+              )}
+              {row.gainedIds.length > 0 && (
+                <>
+                  <dt className="text-ink-soft">얻을 경험</dt>
+                  <dd className="text-ink">{labels(row.gainedIds)}</dd>
+                </>
+              )}
+              {ready && (
+                <>
+                  <dt className="sr-only">시작</dt>
+                  <dd className="col-span-2 text-accent">{READY_NOTE}</dd>
+                </>
+              )}
+            </dl>
           )}
         </div>
       </ProjectCard>
@@ -482,7 +470,7 @@ export function MyStages({
         ready: isReady(row) ? READY_NOTE : undefined,
         gained: isReady(row)
           ? undefined
-          : gainedLabel(row.gainedIds) || undefined,
+          : labels(row.gainedIds) || undefined,
       })),
   );
 
@@ -493,38 +481,18 @@ export function MyStages({
           고치러 가면 이 화면으로 돌아오게 적어 둡니다(빈 화면의
           `경험 고르러 가기` 와 같습니다).
 
-          칩 읽는 법은 카드마다 적지 않고 여기 한 번만 둡니다 — 카드마다 적으면
-          카드가 무거워지고, 기호만으로는 뜻을 모릅니다(경험 입력 화면의 강조선
-          범례와 같은 방식, #218). */}
-      <div className="flex flex-col gap-3.5">
-        <ExperienceSummary
-          done={done}
-          editHref={experienceHref}
-          onEdit={() =>
-            beginMatchFlow(
-              role,
-              window.location.pathname + window.location.search,
-            )
-          }
-        />
-        {/* 기호와 뒤 조사를 한 덩어리로 묶습니다. 따로 두면 좁은 화면에서
-            `+` 만 윗줄 끝에 남고 `는 …` 이 아랫줄로 내려갑니다. */}
-        <p className="text-body-sm break-keep text-ink-soft">
-          카드의{" "}
-          <span className="whitespace-nowrap">
-            <CheckIcon
-              size={13}
-              className="inline-block align-[-0.125em] text-accent"
-            />
-            는
-          </span>{" "}
-          해 본 경험,{" "}
-          <span className="whitespace-nowrap">
-            <PlusIcon size={13} className="inline-block align-[-0.125em]" />는
-          </span>{" "}
-          그 프로젝트로 얻을 수 있는 경험이에요
-        </p>
-      </div>
+          `내 경험` 요약 아래에 두던 칩 범례(✓ · +)는 없앴습니다 — 카드의
+          경험 줄이 이름을 달고 있습니다. */}
+      <ExperienceSummary
+        done={done}
+        editHref={experienceHref}
+        onEdit={() =>
+          beginMatchFlow(
+            role,
+            window.location.pathname + window.location.search,
+          )
+        }
+      />
 
       {/* 묶음보다 위에 둡니다. 답하면 아래 카드의 표시나 묶음이 바뀌어야
           "답하면 결과에 바로 반영돼요" 가 말이 됩니다. 전제 하나만 지워지면
