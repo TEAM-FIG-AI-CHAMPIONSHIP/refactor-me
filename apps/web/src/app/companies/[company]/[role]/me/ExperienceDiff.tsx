@@ -16,23 +16,30 @@ const COLUMNS =
   "grid grid-cols-[1.75rem_minmax(0,1fr)] sm:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1.6fr)_5.5rem]";
 
 /**
- * 내 경험과 이 회사 프로젝트에 필요한 경험을 맞댄 diff — `/me` 의 맨 위.
+ * 내 경험과 제안된 프로젝트에 필요한 경험을 맞댄 diff — `/me` 의 맨 위.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * 경험 하나가 diff 한 줄이고, 줄은 세 칸입니다 — **경험 · 이 회사에서 쓰이는
- * 영역 · 프로젝트 수.** 칸 이름은 맨 위 머리줄에 한 번만 적습니다. 영역은 그
+ * 경험 하나가 diff 한 줄이고, 줄은 세 칸입니다 — **경험 · 쓰이는 영역 ·
+ * 프로젝트 수.** 칸 이름은 맨 위 머리줄에 한 번만 적습니다. 영역은 그
  * 경험이 들어간 프로젝트의 영역이고, 제목 아래 영역 칩과 같은 이름입니다.
  *
- *   @@ 이 회사 프로젝트에 쓰이는 내 경험 6개 @@
+ *   @@ 제안된 프로젝트에서 쓰이는 내 경험 6개 @@
  *      API 계약 설계     레거시 결제 시스템 재설계와 원장 현대화 외 1곳    2개
- *   @@ 아직 안 해 봤는데 이 회사 프로젝트에 필요한 경험 13개 @@
+ *   @@ 제안된 프로젝트에서 새로 얻을 수 있는 경험 13개 @@
  *   +  성능 병목 개선    대규모 서버·배치 인프라 운영 체계화 외 1곳        3개
- *   @@ 이 회사 프로젝트엔 안 나오는 내 경험 4개 @@
+ *   @@ 제안된 프로젝트 밖에서 쌓은 내 경험 4개 @@
  *   −  도메인 계층 분리
  *
  * 전에는 영역과 수를 `→ 영역 · 프로젝트 2` 로 이름 옆에 작게 붙였는데, 넓은
  * 화면에서 모든 글이 왼쪽에 몰리고 작은 글씨가 읽히지 않았습니다. 칸으로
  * 나눠 넓이를 쓰고 글자 크기를 이름과 맞춥니다.
+ *
+ * 무리 이름은 "이 회사 프로젝트" 대신 "제안된 프로젝트" 를 씁니다. 회사가
+ * 실제로 하는 프로젝트로 읽히면 "필요한 경험" 이 채용 조건처럼 들렸습니다.
+ * 이 diff 가 맞대는 건 아래 카드, 곧 이 서비스가 제안한 프로젝트입니다. 같은
+ * 까닭에 `+` 는 "안 해 본 경험" 이 아니라 "얻을 수 있는 경험" 으로, `−` 는
+ * "안 나오는 경험" 이 아니라 "제안 밖에서 쌓은 경험" 으로 적습니다 — 모자람이
+ * 아니라 할 수 있는 것과 이미 가진 것으로 읽히게 합니다.
  *
  * 무게는 순서로 둡니다. "내 경험이 이 회사의 무엇과 맞닿나" 가 가장 중요해서
  * 맨 위, 다음에 뭘 하면 되나(+)가 그다음, 안 나오는 내 경험(−)이 맨 아래입니다.
@@ -97,7 +104,7 @@ export function ExperienceDiff({
           <span className="font-semibold">
             내 경험{" "}
             <span className="font-mono tabular-nums">{chosenCount}</span>개{" "}
-            <span aria-hidden="true">→</span> 이 회사 프로젝트에 필요한 경험
+            <span aria-hidden="true">→</span> 제안된 프로젝트
           </span>
           <span className="font-mono text-caption tabular-nums">
             <span className="text-stage-fit">+{wanted.length}</span>{" "}
@@ -117,26 +124,24 @@ export function ExperienceDiff({
       >
         <span />
         <span>경험</span>
-        <span>이 회사에서 쓰이는 영역</span>
+        <span>쓰이는 영역</span>
         <span className="pr-4 text-right">프로젝트</span>
       </div>
 
       <ul className="pb-1">
         {used.length > 0 ? (
           <Hunk
-            title={`이 회사 프로젝트에 쓰이는 내 경험 ${used.length}개`}
+            title={`제안된 프로젝트에서 쓰이는 내 경험 ${used.length}개`}
             rows={used}
             shown={SHOWN.used}
             render={(entry) => countedRow(entry)}
           />
         ) : (
-          <HunkHead>
-            고른 경험 중 이 회사 프로젝트에 쓰이는 건 아직 없어요
-          </HunkHead>
+          <HunkHead>제안된 프로젝트에서 쓰이는 내 경험은 아직 없어요</HunkHead>
         )}
         {wanted.length > 0 && (
           <Hunk
-            title={`아직 안 해 봤는데 이 회사 프로젝트에 필요한 경험 ${wanted.length}개`}
+            title={`제안된 프로젝트에서 새로 얻을 수 있는 경험 ${wanted.length}개`}
             rows={wanted}
             shown={SHOWN.wanted}
             render={(entry) => countedRow(entry, "+")}
@@ -144,7 +149,7 @@ export function ExperienceDiff({
         )}
         {unused.length > 0 && (
           <Hunk
-            title={`이 회사 프로젝트엔 안 나오는 내 경험 ${unused.length}개`}
+            title={`제안된 프로젝트 밖에서 쌓은 내 경험 ${unused.length}개`}
             rows={unused}
             shown={SHOWN.unused}
             render={(itemId) => (
@@ -207,7 +212,7 @@ function HunkHead({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * 맨 위 diff 의 경험 한 줄 — 경험 · 이 회사에서 쓰이는 영역 · 프로젝트 수.
+ * 맨 위 diff 의 경험 한 줄 — 경험 · 쓰이는 영역 · 프로젝트 수.
  * 좁은 화면에서는 영역과 수가 경험 이름 아래 한 줄로 내려갑니다.
  */
 function MatchLine({
