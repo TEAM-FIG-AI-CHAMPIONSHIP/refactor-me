@@ -27,13 +27,12 @@ describe("/me diff", () => {
   ];
   const diff = meDiff(cards, input("a", "b", "f"), catalog);
 
-  it("고른 경험을 이 회사 프로젝트에 쓰이는 것과 안 나오는 것으로 나눈다", () => {
-    expect(diff.chosenCount).toBe(3);
+  it("고른 경험을 입력 순서로 두고, 프로젝트에 쓰이는 것을 센다", () => {
+    expect(diff.chosen).toEqual(["a", "b", "f"]);
     expect(diff.used).toEqual([
       { itemId: "a", count: 2, domainIds: ["d1"] },
       { itemId: "b", count: 1, domainIds: ["d1"] },
     ]);
-    expect(diff.unused).toEqual(["f"]);
   });
 
   it("안 해 본 경험은 많이 나오는 순서다", () => {
@@ -55,8 +54,7 @@ describe("/me diff", () => {
       input("a", "yy"),
       catalog,
     );
-    expect(outside.chosenCount).toBe(1);
-    expect(outside.unused).toEqual([]);
+    expect(outside.chosen).toEqual(["a"]);
     expect(ids(outside.grow)).toEqual(["y", "x"]);
   });
 });

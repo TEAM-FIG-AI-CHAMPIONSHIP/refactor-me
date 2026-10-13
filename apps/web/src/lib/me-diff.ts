@@ -9,11 +9,15 @@ import type { ExperienceInput } from "@/types/data";
  *
  *   "이 회사 기준으로 나는 지금 어디쯤이고, 다음에 뭘 하면 되나?"
  *
- * 위는 내 경험과 제안된 프로젝트에 필요한 경험을 diff 처럼 맞댄 줄들입니다.
+ * 위는 내가 고른 경험(`chosen`)과, 그것을 프로젝트에 필요한 경험과 diff 처럼
+ * 맞댄 줄들입니다.
  *
- *   used       양쪽에 다 있음   — 제안된 프로젝트에서 쓰이는 내 경험
- *   unused     내 쪽에만 있음   — 제안된 프로젝트 밖에서 쌓은 내 경험
- *   wanted     제안 쪽에만 있음 — 새로 얻을 수 있는 경험, 많이 나오는 순
+ *   used       양쪽에 다 있음   — 프로젝트에서 쓰이는 내 경험
+ *   wanted     프로젝트에만 있음 — 새로 얻을 수 있는 경험, 많이 나오는 순
+ *
+ * 내 쪽에만 있는 경험(프로젝트에 안 나오는 것)은 따로 세지 않습니다. 전에는
+ * `−` 줄로 길게 늘어놨는데, 맞지 않는 경험을 diff 에서 길게 보여 주는 게
+ * 어색하다는 의견이 있어 `chosen` 칩 줄에 섞어 둡니다.
  *
  * 아래는 프로젝트를 두 묶음으로 나눕니다. 가르는 선은 하나, **필요한 경험 중
  * 안 해 본 게 있나** 입니다.
@@ -62,10 +66,9 @@ export type Placed<T extends DiffCard> = T & {
 };
 
 export type MeDiff<T extends DiffCard> = {
-  /** 고른 경험 중 이 직무에서 보이는 것의 수. */
-  chosenCount: number;
+  /** 고른 경험 중 이 직무에서 보이는 것, 경험 입력 화면 순서. */
+  chosen: string[];
   used: Counted[];
-  unused: string[];
   wanted: Counted[];
   ready: Placed<T>[];
   grow: Placed<T>[];
@@ -117,7 +120,6 @@ export function meDiff<T extends DiffCard>(
     .filter(([id]) => chosen.has(id))
     .map(counted)
     .sort(byCount);
-  const unused = [...chosen].filter((id) => !counts.has(id)).sort(byOrder);
   const wanted = [...counts]
     .filter(([id]) => !chosen.has(id))
     .map(counted)
@@ -133,9 +135,8 @@ export function meDiff<T extends DiffCard>(
     .sort((a, b) => gains(a) - gains(b));
 
   return {
-    chosenCount: chosen.size,
+    chosen: [...chosen].sort(byOrder),
     used,
-    unused,
     wanted,
     ready: placed.filter((card) => card.bucket === "fit"),
     grow,

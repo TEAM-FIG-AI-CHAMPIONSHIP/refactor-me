@@ -40,8 +40,9 @@ import { RoadmapExport } from "./RoadmapExport";
  * 이 화면이 답하는 질문은 하나입니다 — **"이 회사 기준으로 나는 지금
  * 어디쯤이고, 다음에 뭘 하면 되나?"** 위아래 두 덩어리가 그 순서대로 답합니다.
  *
- *   위     내 경험 ↔ 제안된 프로젝트에 필요한 경험 diff(`ExperienceDiff`).
- *          경험 하나가 한 줄 — 쓰이는 것 · 안 나오는 것(−) · 안 해 본 것(+)
+ *   위     고른 경험 칩과, 그것을 프로젝트에 필요한 경험과 맞댄
+ *          diff(`ExperienceDiff`). 경험 하나가 한 줄 — 쓰이는 것 · 새로 얻을
+ *          수 있는 것(+)
  *   아래   프로젝트 두 묶음. 가르는 선은 "필요한 경험 중 안 해 본 게 있나"
  *          하나입니다.
  *            이미 해 본 경험으로 할 수 있는 프로젝트 — 새로 배우기보다, 해 본
@@ -332,10 +333,9 @@ export function MyStages({
   return (
     <div className="flex flex-col gap-12">
       <ExperienceDiff
-        chosenCount={diff.chosenCount}
+        chosen={diff.chosen}
         projectCount={diff.ready.length + diff.grow.length}
         used={diff.used}
-        unused={diff.unused}
         wanted={diff.wanted}
         label={label}
         domainLabel={(id) => domainLabels.get(id) ?? id}
