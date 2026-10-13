@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type {
-  Analysis,
-  ExperienceCatalog,
-  ExperienceItem,
-} from "@/types/data";
+import type { Analysis, ExperienceCatalog, ExperienceItem } from "@/types/data";
 import {
   describeExperience,
   experienceAtCompany,
@@ -25,14 +21,18 @@ import {
   wasFollowUpShown,
 } from "@/lib/follow-up-shown";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
-import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
 import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
 import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { objectParticle } from "@/lib/hangul";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
-import { Chip } from "@/components/ui/Chip";
-import { ArrowRightIcon, CheckIcon, PlusIcon } from "@/components/ui/icons";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  PencilIcon,
+  PlusIcon,
+} from "@/components/ui/icons";
+import { cn } from "@/lib/cn";
 import {
   CardHead,
   FoldedGrid,
@@ -136,8 +136,8 @@ import { RoadmapExport } from "./RoadmapExport";
 const READY_TITLE = "지금 바로 시작할 수 있어요";
 const OTHER_TITLE = "그 밖의 프로젝트";
 
-/** 위 + 칩이 내려갈 칸의 `id`. 경험 id 는 영문 소문자와 `-` 라 그대로 씁니다. */
-const gainAnchor = (id: string) => `me-gain-${id}`;
+/** 위 `다음에 해 볼 경험` 줄을 누르면 내려갈 프로젝트 창의 `id`. */
+const PROJECTS_ID = "me-projects";
 
 /**
  * 창 제목줄의 명령. 원본 결과 화면이 무리마다 `refactor suggest --new` ·
@@ -235,6 +235,9 @@ export function MyStages({
       answers: {},
     });
   }
+  /* 아래 창에서 연 탭. 고르기 전에는 `다음에 해 볼 경험` 1순위 탭입니다
+     (`activeKey`). 답에 따라 탭이 사라지면 다시 기본으로 돌아갑니다. */
+  const [tab, setTab] = useState<string | null>(null);
   const asking = (followUp?.ids.length ?? 0) > 0;
   useEffect(() => {
     if (asking) markFollowUpShown(selfHref);
@@ -293,10 +296,10 @@ export function MyStages({
     analysis.evidence.map((item) => [item.id, item]),
   );
   const label = (id: string) => itemLabels[id] ?? id;
-  /* 카드마다 해 본 경험을 가려내는 데 씁니다(✓ 칩). */
-  const chosen = new Set(input.itemIds);
-  /* 맨 위 `내 경험` 요약. 역매칭 결과 화면과 같은 값 · 같은 모양입니다. */
+  /* 맨 위 `내 경험` 한 줄. 역매칭 결과 화면의 요약과 같은 값입니다. */
   const done = describeExperience(input, catalog, role);
+  const mine = done.filter((entry) => entry.kind === "item");
+  const repositoryCount = done.length - mine.length;
   /* 그 바로 아래 두 줄 — 고른 경험 중 이 회사에서 쓰이는 것, 아직 안 해 본
      경험 중 이 회사 프로젝트에 많이 들어가는 것. */
   const atCompany = experienceAtCompany(
@@ -328,13 +331,12 @@ export function MyStages({
       a.gainedIds.length - b.gainedIds.length,
   );
 
-  /* 칸. 위 + 칩의 경험 하나마다 칸 하나이고, 그 앞뒤에 바로 시작 · 그 밖을
-     둡니다. 경험 칸의 카드 수는 위 칩의 `프로젝트 N개` 와 같습니다 — 둘 다
-     "그 경험이 + 칩에 있는 카드" 를 셉니다. */
+  /* 칸. 위 `다음에 해 볼 경험` 하나마다 칸 하나이고, 그 앞뒤에 바로 시작 · 그
+     밖을 둡니다. 경험 칸의 카드 수는 위 줄의 `프로젝트 N개` 와 같습니다 — 둘 다
+     "그 경험을 얻는 카드" 를 셉니다. 화면은 이 칸을 탭으로 하나씩 보여 주고
+     (`tabs`), 내보내는 로드맵은 이 칸 차례대로 적습니다. */
   const gainSections = atCompany.often.map(({ id }) => ({
     key: `gain-${id}`,
-    anchor: gainAnchor(id),
-    gain: true,
     title: `${label(id)}${objectParticle(label(id))} 얻는 프로젝트`,
     rows: rows.filter((row) => row.gainedIds.includes(id)),
   }));
@@ -344,20 +346,60 @@ export function MyStages({
   const sections = [
     {
       key: "ready",
-      anchor: undefined,
-      gain: false,
       title: READY_TITLE,
       rows: rows.filter((row) => row.bucket === "fit"),
     },
     ...gainSections,
     {
       key: "other",
-      anchor: undefined,
-      gain: false,
       title: OTHER_TITLE,
       rows: rows.filter((row) => row.bucket !== "fit" && !inGain.has(row.id)),
     },
   ].filter((section) => section.rows.length > 0);
+
+  /* 아래 창의 탭. 칸을 세로로 다 쌓으면 카드가 여러 칸에 겹쳐 나와 "왜 같은
+     카드가 또 있지" 로 읽히고 화면이 길어서, 한 번에 한 칸만 보여 줍니다.
+     `그 밖` 은 탭으로 두지 않고 `전체` 에서만 보입니다 — 할 일을 말하지 않는
+     묶음이라 탭 줄에 있으면 선택지만 늘어납니다.
+
+     처음 열리는 탭은 `다음에 해 볼 경험` 1순위입니다. 위에서 읽은 답을 아래에서
+     바로 확인할 수 있게요. 그런 경험이 없으면 바로 시작, 그것도 없으면 전체. */
+  const tabs = [
+    ...gainSections.map((section, index) => ({
+      key: section.key,
+      label: label(atCompany.often[index].id),
+      gain: true,
+      caption: `${section.title}예요`,
+      rows: section.rows,
+    })),
+    ...sections
+      .filter((section) => section.key === "ready")
+      .map((section) => ({
+        key: section.key,
+        label: "바로 시작",
+        gain: false,
+        caption: "지금 가진 경험만으로 시작할 수 있는 프로젝트예요",
+        rows: section.rows,
+      })),
+    {
+      key: "all",
+      label: "전체",
+      gain: false,
+      caption: "이 회사 기준으로 제안한 프로젝트 전부예요",
+      rows,
+    },
+  ];
+  const active = tabs.find((t) => t.key === tab) ?? tabs[0];
+  const pickExperience = (id: string) => {
+    setTab(`gain-${id}`);
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    document.getElementById(PROJECTS_ID)?.scrollIntoView({
+      block: "start",
+      behavior: reduce ? "auto" : "smooth",
+    });
+  };
 
   /* 접을 때도 칸 안 순서를 지킵니다. 원본 결과 화면처럼 칸마다 4장만 펼치는데,
      4장은 영역을 번갈아 고르므로(`FoldedGrid`) 한 번에 넘기면 경험이 하나
@@ -394,41 +436,37 @@ export function MyStages({
     row: Row,
     onExpandChange: (expanded: boolean) => void,
   ) => {
-    const doneIds = row.itemIds.filter((id) => chosen.has(id));
     return (
       <ProjectCard
         steps={row.steps}
         evidenceIds={row.evidenceIds}
         evidence={evidence}
         picked={picks.has(row.id)}
-        onPick={(next) =>
-          next ? picks.add([row.id]) : picks.remove([row.id])
-        }
+        onPick={(next) => (next ? picks.add([row.id]) : picks.remove([row.id]))}
         onExpandChange={onExpandChange}
       >
         <div className="flex flex-col gap-2">
           <CardHead from={row.from} title={row.title} />
-          {doneIds.length + row.gainedIds.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5 pt-1">
-              {doneIds.map((id) => (
-                <li key={`done-${id}`}>
-                  <Chip tone="selected" className="gap-1 font-normal">
-                    <CheckIcon size={12} className="text-accent" />
-                    <span className="sr-only">해 본 경험:</span>
-                    {label(id)}
-                  </Chip>
-                </li>
-              ))}
-              {row.gainedIds.map((id) => (
-                <li key={`gain-${id}`}>
-                  <Chip className="gap-1 font-normal">
-                    <PlusIcon size={12} className="text-ink-soft" />
-                    <span className="sr-only">얻을 수 있는 경험:</span>
-                    {label(id)}
-                  </Chip>
-                </li>
-              ))}
-            </ul>
+          {row.gainedIds.length > 0 ? (
+            <p className="flex gap-1.5 text-body-sm break-keep text-ink-soft">
+              <PlusIcon size={14} className="mt-[0.3em] shrink-0" />
+              <span>
+                얻는 경험{" "}
+                <span className="font-medium text-ink">
+                  {gainedLabel(row.gainedIds)}
+                </span>
+              </span>
+            </p>
+          ) : (
+            row.bucket === "fit" && (
+              <p className="flex gap-1.5 text-body-sm break-keep text-ink-soft">
+                <CheckIcon
+                  size={14}
+                  className="mt-[0.3em] shrink-0 text-accent"
+                />
+                지금 경험으로 바로 시작할 수 있어요
+              </p>
+            )
           )}
         </div>
       </ProjectCard>
@@ -479,54 +517,66 @@ export function MyStages({
 
   return (
     <div className="flex flex-col gap-11">
-      {/* 무엇을 기준으로 나눴는지 먼저 보여 줍니다. 바로 앞 화면(역매칭 결과)의
-          `내 경험` 과 같은 부품이라, 거기서 본 것이 여기서도 이어집니다.
-          고치러 가면 이 화면으로 돌아오게 적어 둡니다(빈 화면의
-          `경험 고르러 가기` 와 같습니다).
+      {/* 맨 위는 답 두 칸입니다. 무엇을 기준으로 봤는지(`내 경험`)는 그 위에
+          한 줄로 줄였습니다. 전에는 `내 경험` 칩 줄 바로 아래 같은 모양의 ✓ 칩
+          줄이 또 있어 둘이 무엇이 다른지 읽히지 않았고, 답보다 기준이 더 크게
+          보였습니다. 고른 경험 목록은 왼쪽 칸 `지금 통하는 경험` 이 보여 줍니다.
 
-          칩 읽는 법은 카드마다 적지 않고 여기 한 번만 둡니다 — 카드마다 적으면
-          카드가 무거워지고, 기호만으로는 뜻을 모릅니다(경험 입력 화면의 강조선
-          범례와 같은 방식, #218). */}
-      <div className="flex flex-col gap-3.5">
-        <ExperienceSummary
-          done={done}
-          editHref={experienceHref}
-          onEdit={() =>
-            beginMatchFlow(
-              role,
-              window.location.pathname + window.location.search,
-            )
-          }
-        />
-        {/* 위 칩 줄과 붙으면 고른 경험 목록의 일부로 읽혀서 조금 띄웁니다. */}
-        <div className="pt-3">
-          <ExperienceAtCompany
-            chosenCount={atCompany.chosenIds.length}
-            used={atCompany.usedIds.map(label)}
-            often={atCompany.often.map(({ id, count }) => ({
-              label: label(id),
-              count,
-              href: `#${gainAnchor(id)}`,
-            }))}
-          />
+          고치러 가면 이 화면으로 돌아오게 적어 둡니다(빈 화면의
+          `경험 고르러 가기` 와 같습니다). */}
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-ink-soft">
+          <span>
+            내 경험{" "}
+            <span className="font-mono tabular-nums">{mine.length}</span>개
+            {repositoryCount > 0 && (
+              <>
+                {" "}
+                · 저장소{" "}
+                <span className="font-mono tabular-nums">
+                  {repositoryCount}
+                </span>
+                개
+              </>
+            )}{" "}
+            기준
+          </span>
+          <ButtonLink
+            variant="ghost"
+            className="min-h-9 px-2"
+            href={experienceHref}
+            onClick={() =>
+              beginMatchFlow(
+                role,
+                window.location.pathname + window.location.search,
+              )
+            }
+          >
+            <PencilIcon size={14} />
+            고치기
+          </ButtonLink>
         </div>
-        {/* 기호와 뒤 조사를 한 덩어리로 묶습니다. 따로 두면 좁은 화면에서
-            `+` 만 윗줄 끝에 남고 `는 …` 이 아랫줄로 내려갑니다. */}
-        <p className="text-body-sm break-keep text-ink-soft">
-          카드의{" "}
-          <span className="whitespace-nowrap">
-            <CheckIcon
-              size={13}
-              className="inline-block align-[-0.125em] text-accent"
-            />
-            는
-          </span>{" "}
-          해 본 경험,{" "}
-          <span className="whitespace-nowrap">
-            <PlusIcon size={13} className="inline-block align-[-0.125em]" />는
-          </span>{" "}
-          그 프로젝트로 얻을 수 있는 경험이에요
-        </p>
+
+        <ExperienceAtCompany
+          chosen={[
+            ...atCompany.usedIds.map((id) => ({
+              label: label(id),
+              used: true,
+            })),
+            ...atCompany.chosenIds
+              .filter((id) => !atCompany.usedIds.includes(id))
+              .map((id) => ({ label: label(id), used: false })),
+          ]}
+          often={atCompany.often.map(({ id, count }) => ({
+            id,
+            label: label(id),
+            count,
+          }))}
+          activeId={
+            active.key.startsWith("gain-") ? active.key.slice(5) : undefined
+          }
+          onPick={pickExperience}
+        />
       </div>
 
       {/* 창보다 위에 둡니다. 답하면 아래 카드의 순서나 표시가 바뀌어야
@@ -548,64 +598,62 @@ export function MyStages({
         </p>
       )}
 
-      {/* 프로젝트 창 바로 위에, 위 요약의 "아직 안 해 본 경험" 줄과 아래 칸을
-          잇는 한 줄을 둡니다. 전에는 페이지 제목 아래 "이 직무에 맞는
-          프로젝트를 N개 제안할게요" 가 있어서 `내 경험` 요약을 사이에 두고
-          프로젝트와 멀리 떨어져 있었습니다.
-
-          전체 수는 적지 않습니다. 카드가 두 칸에 겹쳐 나올 수 있어 화면에서
-          세면 N장보다 많을 수 있고, 수는 칸마다 이미 붙어 있습니다.
-
-          창은 원본 결과 화면의 무리 창과 같은 모양이지만 창 제목은 두지
-          않습니다. 칸마다 이름과 수가 있어, 창 머리에서 한 번 더 말하면 같은
-          말이 두 번입니다. 그래서 칸 이름이 이 창의 제목(`h2`)입니다.
-
-          칸 이름은 뒤로 가는 선을 끝까지 그어, 카드 무리를 가르는 줄이라는 것이
-          보이게 합니다. 이름은 카드 제목(`text-h2`)보다 작게 두어 카드보다
-          앞서 튀지 않게 합니다. 경험 칸은 위 칩과 같은 + 를 앞에 둬, 위에서
-          누른 칩이 어느 칸으로 왔는지 보이게 합니다. */}
-      <div className="flex flex-col gap-3">
-        <p className="max-w-3xl text-body text-pretty text-ink-soft">
-          얻을 수 있는 경험별로 프로젝트를 묶었어요
-        </p>
+      {/* 프로젝트는 원본 결과 화면과 같은 창 하나에 탭으로 나눠 담습니다. 탭
+          줄이 무엇으로 나눴는지 말하므로 창 위의 설명 줄과 카드의 ✓ · + 범례는
+          두지 않습니다. 탭을 바꾸면 접기 상태를 처음으로 돌립니다(`key`). */}
+      <section
+        id={PROJECTS_ID}
+        aria-labelledby="me-projects-title"
+        className="flex scroll-mt-6 flex-col gap-4"
+      >
+        <h2 id="me-projects-title" className="text-h2 font-semibold text-ink">
+          프로젝트
+        </h2>
         <SuggestionWindow command={WINDOW_COMMAND}>
-          <div className="flex flex-col gap-8">
-            {sections.map((section) => (
-              <section
-                key={section.key}
-                id={section.anchor}
-                className="flex scroll-mt-6 flex-col gap-3"
-              >
-                <div className="flex items-center gap-3">
-                  <h2 className="min-w-0 text-body font-semibold text-pretty text-ink">
-                    {section.gain && (
-                      <PlusIcon
-                        size={14}
-                        className="mr-1.5 inline-block align-[-0.125em] text-ink-soft"
-                      />
+          <div className="flex flex-col gap-5">
+            <div
+              role="group"
+              aria-label="프로젝트 묶음"
+              className="flex flex-wrap gap-2"
+            >
+              {tabs.map((t) => {
+                const on = t.key === active.key;
+                return (
+                  <button
+                    key={t.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setTab(t.key)}
+                    className={cn(
+                      "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-btn border px-3 text-body-sm transition-colors",
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      on
+                        ? "border-accent bg-accent-tint font-medium text-ink"
+                        : "border-line-strong bg-surface text-ink-soft hover:border-accent hover:text-ink",
                     )}
-                    {section.title}{" "}
-                    <span className="font-normal whitespace-nowrap text-ink-soft">
-                      ·{" "}
-                      <span className="font-mono tabular-nums">
-                        {section.rows.length}
-                      </span>
-                      개
+                  >
+                    {t.gain && <PlusIcon size={12} />}
+                    {t.label}
+                    <span className="font-mono text-caption tabular-nums text-ink-soft">
+                      {t.rows.length}
                     </span>
-                  </h2>
-                  <span aria-hidden="true" className="h-px min-w-6 grow bg-line" />
-                </div>
-                <FoldedGrid
-                  items={section.rows}
-                  isPicked={picks.has}
-                  first={layersOf(section.rows)}
-                  renderCard={renderCard}
-                />
-              </section>
-            ))}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="-mt-1 text-body-sm break-keep text-ink-soft">
+              {active.caption}
+            </p>
+            <FoldedGrid
+              key={active.key}
+              items={active.rows}
+              isPicked={picks.has}
+              first={layersOf(active.rows)}
+              renderCard={renderCard}
+            />
           </div>
         </SuggestionWindow>
-      </div>
+      </section>
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
