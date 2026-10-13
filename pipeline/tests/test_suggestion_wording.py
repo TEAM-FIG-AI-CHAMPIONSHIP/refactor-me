@@ -1,0 +1,84 @@
+"""suggestion_wording — 제안 카드 문구 형식 검사(#252)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from career_compass_pipeline.suggestion_wording import (
+    strip_trailing_period,
+    wording_problems,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_rewritten_cards_pass() -> None:
+    errors, warnings = wording_problems(
+        "deepen",
+        {
+            "from": "Storybook으로 공통 컴포넌트 라이브러리를 만들어 봤다면",
+            "to": "합성 컴포넌트를 Figma Variant 대신 Slot 구조로 설계하고, Code Connect로 컴포넌트에 코드 스니펫을 매핑하기",
+            "steps": ["Slot 구조로 설계한다"],
+        },
+    )
+    assert errors == [] and warnings == []
+    errors, _ = wording_problems("new", {"title": "MCP 서버 만들기", "steps": []})
+    assert errors == []
+
+
+@pytest.mark.parametrize(
+    ("kind", "card", "expected"),
+    [
+        ("new", {"title": "문서 검색 MCP 서버"}, "title 끝맺음"),
+        ("deepen", {"from": "RAG 챗봇을 만들어 봤다", "to": "비교하기"}, "from 끝맺음"),
+        ("deepen", {"from": "만들어 봤다면", "to": "정확도를 비교한다"}, "to 끝맺음"),
+        ("deepen", {"from": "만들어 봤다면", "to": "정확도를 비교하기."}, "to 끝 마침표"),
+        ("new", {"title": "KoBART(gec_kr)로 교정하기"}, "title 괄호"),
+        ("new", {"title": "교정하기", "steps": ["모델을 불러온다."]}, "steps[0] 끝 마침표"),
+    ],
+)
+def test_errors(kind: str, card: dict, expected: str) -> None:
+    errors, _ = wording_problems(kind, card)
+    assert any(message.startswith(expected) for message in errors), errors
+
+
+def test_warnings_do_not_block() -> None:
+    errors, warnings = wording_problems(
+        "deepen",
+        {
+            "from": "게시글에 created_at 같은 날짜 컬럼을 두고 CRUD API를 만들어 봤다면",
+            "to": "A를 만들고, B를 붙이고, C를 비교하기",
+        },
+    )
+    assert errors == []
+    assert any("snake_case" in w for w in warnings)
+    assert any("덩어리 3개" in w for w in warnings)
+
+
+def test_number_list_commas_are_not_chunks() -> None:
+    _, warnings = wording_problems(
+        "deepen",
+        {"from": "만들어 봤다면", "to": "임계값을 0.5, 0.7, 0.85로 바꿔 가며, 정확도를 비교하기"},
+    )
+    assert warnings == []
+
+
+def test_strip_trailing_period() -> None:
+    assert strip_trailing_period("비교한다.") == "비교한다"
+    assert strip_trailing_period("비교한다. ") == "비교한다"
+    assert strip_trailing_period("Node.js 쓰기") == "Node.js 쓰기"
+
+
+def test_published_cards_have_no_wording_errors() -> None:
+    """게시본은 #252 에서 다시 썼으므로 오류가 하나도 없어야 합니다."""
+    found = []
+    for path in sorted((ROOT / "data" / "published").glob("*/*.json")):
+        analysis = json.loads(path.read_text(encoding="utf-8"))
+        for kind in ("new", "deepen"):
+            for card in analysis["suggestions"][kind]:
+                errors, _ = wording_problems(kind, card)
+                found += [f"{path.parent.name}/{path.stem} {card['id']}: {e}" for e in errors]
+    assert found == []

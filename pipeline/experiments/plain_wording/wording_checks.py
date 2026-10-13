@@ -10,8 +10,8 @@
 내용에 대해서는 아무것도 보장하지 않으므로, 원문과 견주는 사람 확인을 따로 합니다
 (README "사람이 확인할 것").
 
-같은 검사를 나중에 생성 검증에도 겁니다(#252 할 일 3). 그때 정식 모듈로
-옮깁니다.
+새 카드에는 견줄 원문이 없어, 생성 검증은 카드 한 장의 모양만 보는 별도 모듈
+(``career_compass_pipeline.suggestion_wording``)을 씁니다.
 """
 
 from __future__ import annotations

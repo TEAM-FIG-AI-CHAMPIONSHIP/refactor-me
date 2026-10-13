@@ -60,7 +60,7 @@ def _experience_catalog() -> dict:
 def _evidence(suffix: str = "1") -> dict:
     return {
         "id": f"ev-{suffix}",
-        "title": f"제목 {suffix}",
+        "title": f"제목 {suffix} 만들기",
         "publishedAt": "2026-01-01",
         "source": "blog",
         "url": f"https://example.com/{suffix}",
@@ -85,7 +85,7 @@ def _new_suggestion(
 ) -> dict:
     return {
         "id": suggestion_id,
-        "title": "제목",
+        "title": "제목 만들기",
         "body": "설명",
         "steps": ["해볼 것"],
         "domainId": domain_id,
@@ -103,8 +103,8 @@ def _deepen_suggestion(
 ) -> dict:
     return {
         "id": suggestion_id,
-        "from": "REST API를 만들었다면",
-        "to": "다음 단계",
+        "from": "REST API를 만들어 봤다면",
+        "to": "다음 단계 해 보기",
         "body": "설명",
         "steps": ["해볼 것"],
         "domainId": domain_id,
@@ -550,3 +550,20 @@ def test_chip_job_count_without_job_evidence_is_not_checked() -> None:
     analysis["domains"][0]["counts"]["job"] = 7
 
     validate_analysis(analysis, _experience_catalog())
+
+
+# ── 문구 형식(#252) ───────────────────────────────────────────────────────────
+
+
+def test_heading_ending_rejected() -> None:
+    analysis = _valid_analysis()
+    analysis["suggestions"]["deepen"][0]["to"] = "정확도를 비교한다"
+    with pytest.raises(AnalysisValidationError, match="wording: to 끝맺음"):
+        validate_analysis(analysis, _experience_catalog())
+
+
+def test_step_trailing_period_rejected() -> None:
+    analysis = _valid_analysis()
+    analysis["suggestions"]["new"][0]["steps"] = ["모델을 불러온다."]
+    with pytest.raises(AnalysisValidationError, match=r"wording: steps\[0\] 끝 마침표"):
+        validate_analysis(analysis, _experience_catalog())

@@ -88,7 +88,7 @@ def _synthetic_generator_output() -> dict:
                 },
                 {
                     # quote가 원문(engineering_focus)과 무관 → 근거 검증에서 삭제 → 드롭
-                    "title": "결제 재시도 로직 실험",
+                    "title": "결제 재시도 로직 실험하기",
                     "body": "본문2",
                     "steps": ["step1"],
                     "domainId": "test-01",
@@ -98,7 +98,7 @@ def _synthetic_generator_output() -> dict:
                 {
                     # coversItemIds가 빈 배열 → 드롭되지 않고 그대로 통과한다
                     # (이슈 #140: 화면이 빈 배열을 "아직 빈 곳" 으로 그린다)
-                    "title": "모니터링 대시보드 구축 실습",
+                    "title": "모니터링 대시보드 구축하기",
                     "body": "본문3",
                     "steps": ["step1"],
                     "domainId": "test-02",
@@ -167,9 +167,9 @@ class TestQuoteValidationDropsProposal:
             min_blog_evidence=0,
         )
         titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
-        assert "결제 재시도 로직 실험" not in titles
+        assert "결제 재시도 로직 실험하기" not in titles
         dropped_titles = [p["title"] for p in result["dropped_proposals_quote"]]
-        assert "결제 재시도 로직 실험" in dropped_titles
+        assert "결제 재시도 로직 실험하기" in dropped_titles
 
 
 class TestExperienceLinkingKeepsEmptySuggestions:
@@ -190,9 +190,9 @@ class TestExperienceLinkingKeepsEmptySuggestions:
             min_blog_evidence=0,
         )
         titles = [s["title"] for s in result["analysis"]["suggestions"]["new"]]
-        assert "모니터링 대시보드 구축 실습" in titles
+        assert "모니터링 대시보드 구축하기" in titles
         assert [s["title"] for s in result["empty_new_experience"]] == [
-            "모니터링 대시보드 구축 실습"
+            "모니터링 대시보드 구축하기"
         ]
 
 
@@ -213,12 +213,12 @@ class TestExperienceLinkingStripsInvalidIds:
         kept = [
             s
             for s in result["analysis"]["suggestions"]["new"]
-            if s["title"] == "모니터링 대시보드 구축 실습"
+            if s["title"] == "모니터링 대시보드 구축하기"
         ]
         assert len(kept) == 1
         assert kept[0]["coversItemIds"] == []
         empty_titles = [s["title"] for s in result["empty_new_experience"]]
-        assert "모니터링 대시보드 구축 실습" in empty_titles
+        assert "모니터링 대시보드 구축하기" in empty_titles
 
 
 class TestGateDecidesPublish:
@@ -475,3 +475,23 @@ class TestIdenticalSuggestionsDoNotSinkTheCombination:
             **_CONVERT_KWARGS,
         )
         assert result["publish"] == baseline["publish"]
+
+
+def test_trailing_periods_are_stripped_before_id(experience_catalog):
+    """화면 칸에는 마침표를 찍지 않습니다(#252). id 는 뗀 문구로 매깁니다."""
+    output = _synthetic_generator_output()
+    card = output["suggestions"]["new"][0]
+    card["title"] += "."
+    card["steps"] = ["재고 이벤트를 큐에 넣는다."]
+    result = convert_to_analysis(
+        output,
+        _synthetic_areas(),
+        experience_catalog,
+        generated_at="2026-09-16T00:00:00Z",
+        window_from="2025-09-16",
+        window_to="2026-09-16",
+    )
+    mapped = result["analysis"]["suggestions"]["new"][0]
+    assert mapped["title"] == "재고 이벤트 파이프라인 만들어보기"
+    assert mapped["steps"] == ["재고 이벤트를 큐에 넣는다"]
+    assert mapped["id"] == new_suggestion_id(mapped["title"], mapped["steps"])

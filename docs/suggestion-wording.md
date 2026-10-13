@@ -1,8 +1,8 @@
 # 제안 문구 쉬운 말 기준
 
-결과 화면 카드의 문구를 쓰는 기준입니다. 게시본을 다시 쓸 때(#252) 씁니다. 생성
-프롬프트(`export_prompts.py`)와 검증이 새 카드를 만들고 거를 때도 같은 기준을 쓸
-예정입니다(#252 할 일 3 — 아직 반영 전).
+결과 화면 카드의 문구를 쓰는 기준입니다. 게시본을 다시 쓸 때(#252) 썼고, 새 카드를
+만들 때도 같은 기준을 씁니다 — 생성 프롬프트(`export_prompts.py` 규칙 14~17)와 검증
+(아래 "새 카드 검사").
 
 ## 읽는 사람
 
@@ -145,9 +145,25 @@ Anywhere`)과 취업 준비자가 써 봤을 말(`Kafka`, `useEffect`, `CronJob`
 - `run_backfill_suggestion_ids.py` 를 돌리지 않습니다. 다시 쓴 뒤의 `id` 는 문구의
   해시가 아닙니다. 누가 돌려도 해시 모양 `id` 는 건드리지 않게 막아 두었습니다
 
-## 자동 검사
+## 새 카드 검사
 
-`pipeline/experiments/plain_wording/wording_checks.py` — 코드로만 검사합니다(API 없음).
+`pipeline/src/career_compass_pipeline/suggestion_wording.py` — 견줄 원문이 없는 새 카드를
+한 장씩 봅니다. 생성 응답을 가져올 때(`import_responses.py`)와 게시 직전
+(`validate_analysis`)에 겁니다.
+
+- **오류** — 제목 칸 끝맺음(`title` · `to` `~기`, `from` `~봤다면`), 제목 칸 괄호, 제목 칸 ·
+  `steps` 끝 마침표. 끝 마침표는 변환기(`analysis_converter`)가 떼므로 생성 응답에서는
+  거부하지 않습니다
+- **경고** — 제목 칸의 snake_case 이름, `to` 의 쉼표 덩어리 셋 이상. 이름 나열(`A와 B,
+  C를`)도 덩어리로 세어 오류가 아닙니다
+
+"구현 목표에 있는 수단만 덜어 내기" 와 "바꿔 말하지 않기" 는 코드로 못 보아 프롬프트가
+맡습니다.
+
+## 다시 쓰기 검사
+
+`pipeline/experiments/plain_wording/wording_checks.py` — 다시 쓴 카드를 원문과 견줍니다.
+코드로만 검사합니다(API 없음).
 
 - **오류** — 구현 목표나 `body` 를 고침, 고치지 않는 필드가 바뀜, 카드나 필드를 빠뜨림, 원문에
   없던 영문 낱말 · 숫자가 생김

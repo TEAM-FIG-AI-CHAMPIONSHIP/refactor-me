@@ -25,6 +25,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from career_compass_pipeline.posting_evidence import EVIDENCE_ID_PREFIX as _JOB_EVIDENCE_PREFIX
+from career_compass_pipeline.suggestion_wording import wording_problems
 
 JsonObject = Mapping[str, Any]
 
@@ -330,6 +331,7 @@ def _validate_new_suggestion(
         errors=errors,
     )
     _string(suggestion.get("title"), f"{label} ({suggestion_id}).title", errors)
+    _check_wording("new", label, suggestion_id, suggestion, errors)
 
 
 def _validate_deepen_suggestion(
@@ -352,6 +354,20 @@ def _validate_deepen_suggestion(
     )
     _string(suggestion.get("from"), f"{label} ({suggestion_id}).from", errors)
     _string(suggestion.get("to"), f"{label} ({suggestion_id}).to", errors)
+    _check_wording("deepen", label, suggestion_id, suggestion, errors)
+
+
+def _check_wording(
+    kind: str, label: str, suggestion_id: str, suggestion: JsonObject, errors: list[str]
+) -> None:
+    """제목 칸 끝맺음 · 괄호, 끝 마침표(#252, ``suggestion_wording``).
+
+    경고(snake_case 이름 · 쉼표 덩어리)는 게시를 막지 않아 여기서 보지 않습니다.
+    생성 검증(``import_responses``)이 경고로 남깁니다.
+    """
+    wording_errors, _ = wording_problems(kind, suggestion)
+    for message in wording_errors:
+        errors.append(f"{label} ({suggestion_id}) wording: {message}")
 
 
 def _reject_duplicate_suggestion_ids(
@@ -416,6 +432,8 @@ def validate_analysis(
         - 제안 id는 ``suggestions.new``/``suggestions.deepen``을 합친 범위에서 유일
         - 개수 범위: 신규 ``min_new_suggestions`` ~ ``max_new_suggestions``,
           심화 ``min_deepen_suggestions`` ~ ``max_deepen_suggestions``
+        - 문구 형식(#252): 제목 칸(``title`` · ``from`` · ``to``)의 끝맺음과 괄호,
+          제목 칸 · ``steps`` 끝 마침표 — ``suggestion_wording.wording_problems``
 
     Raises:
         AnalysisValidationError: 깨진 필드·참조를 전부 모아 한 번에 알려줍니다.
