@@ -6,7 +6,7 @@ import { ChevronDownIcon, ExternalIcon, StarIcon } from "@/components/ui/icons";
 import { cardStyle } from "@/components/ui/Card";
 import { cn } from "@/lib/cn";
 import { pickCard, usePicks } from "@/lib/suggestion-picks";
-import { foldView } from "@/lib/suggestion-fold";
+import { foldView, type FoldFirst } from "@/lib/suggestion-fold";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
 import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
@@ -342,10 +342,10 @@ export function FoldedGrid<T extends { id: string; domainId: string }>({
   /** 담은 카드인지. 담은 카드는 접어도 보입니다. */
   isPicked: (id: string) => boolean;
   /**
-   * 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드, `/me` 묶음의 바로 시작할
-   * 수 있는 카드
+   * 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드, `/me` 의 얻을 경험 수별
+   * 층(적은 층부터)
    */
-  first?: ReadonlySet<string>;
+  first?: FoldFirst;
   renderCard: (
     item: T,
     onExpandChange: (expanded: boolean) => void,

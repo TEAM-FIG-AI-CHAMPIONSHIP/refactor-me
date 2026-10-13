@@ -17,12 +17,20 @@
  * 넘깁니다. 한 층으로 번갈아 고르면 맞는 카드가 접히고 안 맞는 카드가 펼쳐질
  * 수 있습니다 — 경험을 넣은 사람이 처음 보는 4장이라 그쪽이 먼저입니다.
  *
+ * `first` 는 여러 층으로도 줄 수 있습니다. 앞 층 안에서 먼저 번갈아 고르고,
+ * 남는 자리를 다음 층이, 그다음 층이 채웁니다. `/me` 는 얻을 경험 수마다 한
+ * 층을 넘깁니다 — 한 층으로 넘기면 영역을 번갈아 고르다 경험이 하나 모자란
+ * 카드를 접고 셋 모자란 카드를 펼칠 수 있습니다.
+ *
  * 고른 카드는 원래 순서대로 둡니다. 영역 순서로 다시 늘어놓으면 심화 묶음의
  * "성립하는 것 먼저" 순서가 깨집니다.
  */
 export const VISIBLE_BY_DEFAULT = 4;
 
 type Card = { id: string; domainId: string };
+
+/** 먼저 고를 카드. 한 층이거나, 앞 층부터 고르는 여러 층입니다. */
+export type FoldFirst = ReadonlySet<string> | readonly ReadonlySet<string>[];
 
 /** `pool` 에서 영역을 번갈아 `chosen` 이 `limit` 이 될 때까지 고릅니다. */
 function pickAlternating<T extends Card>(
@@ -54,15 +62,16 @@ export function splitFolded<T extends Card>(
     first,
     limit = VISIBLE_BY_DEFAULT,
   }: {
-    /** 먼저 고를 카드(두 층 고르기). 없으면 한 층입니다. */
-    first?: ReadonlySet<string>;
+    /** 먼저 고를 카드(층 나눠 고르기). 없으면 한 층입니다. */
+    first?: FoldFirst;
     limit?: number;
   } = {},
 ): { shown: T[]; folded: T[] } {
   const chosen = new Set<string>();
-  if (first && first.size > 0) {
+  const layers = first === undefined ? [] : "has" in first ? [first] : first;
+  for (const layer of layers) {
     pickAlternating(
-      items.filter((item) => first.has(item.id)),
+      items.filter((item) => layer.has(item.id) && !chosen.has(item.id)),
       chosen,
       limit,
     );
@@ -88,7 +97,7 @@ export function splitFolded<T extends Card>(
  */
 export function unfoldedOrder<T extends Card>(
   items: T[],
-  { first }: { first?: ReadonlySet<string> } = {},
+  { first }: { first?: FoldFirst } = {},
 ): T[] {
   const { shown, folded } = splitFolded(items, { first });
   return [...shown, ...folded];
@@ -111,7 +120,7 @@ export function foldView<T extends Card>(
     open,
     keep,
     first,
-  }: { open: boolean; keep: ReadonlySet<string>; first?: ReadonlySet<string> },
+  }: { open: boolean; keep: ReadonlySet<string>; first?: FoldFirst },
 ): { visible: T[]; hiddenCount: number; showToggle: boolean } {
   const { shown, folded } = splitFolded(items, { first });
   if (open) {

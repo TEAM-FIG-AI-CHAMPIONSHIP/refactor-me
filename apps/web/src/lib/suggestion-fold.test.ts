@@ -81,6 +81,36 @@ describe("splitFolded", () => {
     expect(ids(shown)).toEqual(["g1", "g2", "g3", "g4"]);
   });
 
+  it("first 를 여러 층으로 주면 앞 층부터 채운다", () => {
+    // /me: 얻을 경험 0개 r1, 1개 s1 s2 s3(모두 d1), 2개 f1 · f2(d2 · d3)
+    const items = [
+      card("r1", "d1"),
+      card("s1", "d1"),
+      card("s2", "d1"),
+      card("s3", "d1"),
+      card("f1", "d2"),
+      card("f2", "d3"),
+    ];
+    // 0개짜리만 한 층으로 넘기면, 남은 자리를 영역을 번갈아 고르다 1개짜리
+    // s2 · s3 을 접고 2개짜리 f1 · f2 를 펼친다
+    expect(ids(splitFolded(items, { first: new Set(["r1"]) }).shown)).toEqual([
+      "r1",
+      "s1",
+      "f1",
+      "f2",
+    ]);
+    // 층마다 넘기면 0개 → 1개 순서로 채워 2개짜리는 접힌다
+    const { shown, folded } = splitFolded(items, {
+      first: [
+        new Set(["r1"]),
+        new Set(["s1", "s2", "s3"]),
+        new Set(["f1", "f2"]),
+      ],
+    });
+    expect(ids(shown)).toEqual(["r1", "s1", "s2", "s3"]);
+    expect(ids(folded)).toEqual(["f1", "f2"]);
+  });
+
   it("id 가 겹쳐도 끝난다", () => {
     const items = [card("a", "d1"), card("a", "d1"), card("b", "d2")];
     expect(ids(splitFolded(items).shown)).toEqual(["a", "a", "b"]);
