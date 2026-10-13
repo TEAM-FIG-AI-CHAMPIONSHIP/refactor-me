@@ -121,7 +121,11 @@ export default async function CompanyResultForMePage({ params }: Props) {
           {/* 원본 결과 화면과 같은 제목 블록입니다 — 제목 옆 채용 페이지
               링크, 바로 아래 영역 칩. 제목 블록 안은 gap-3 입니다.
 
-              제목 아래 한 줄은 무내용 문장을 두지 않습니다. 전에는 "고른
+              이 화면이 무엇인지 적는 한 줄은 영역 칩 아래에 둡니다. 칩이 제목
+              바로 아래에 붙어야 원본 결과 화면과 같은 제목 블록이 되고, 한
+              줄은 그 아래에서 다음 diff 창으로 이어집니다.
+
+              이 한 줄은 무내용 문장을 두지 않습니다. 전에는 "고른
               경험을 기준으로 다시 봤어요" 였는데, 화면이 방금 무슨 일을
               했는지는 한 글자도 없었습니다. 묶음마다의 수는 클라이언트만 알
               수 있어(경험이 브라우저에만 있습니다) `MyStages` 의 창이 맡고,
@@ -140,11 +144,15 @@ export default async function CompanyResultForMePage({ params }: Props) {
               jobName={analysis.job.name}
               careersUrl={entry?.careersUrl}
               flag="--me"
-              description={`이 회사 기술 블로그에서 나온 프로젝트 ${total}개를 고른 경험과 맞대, 해 본 경험을 살리는 것과 새 경험을 얻는 것으로 나눴어요`}
             />
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />
             )}
+            <p className="max-w-3xl text-body text-pretty text-ink-soft">
+              이 회사 기술 블로그에서 나온 프로젝트 {total}개를 내 경험과
+              비교해, 해 본 경험을 살리는 프로젝트와 새 경험을 얻는 프로젝트로
+              나눴어요
+            </p>
           </div>
 
           {/* `MyStages` 가 담은 것을 주소(`?picked=`)에 싣습니다. 정적으로
