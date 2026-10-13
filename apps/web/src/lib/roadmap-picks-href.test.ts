@@ -7,7 +7,7 @@ import { pickedHref, readPicked } from "./roadmap-picks";
  * 봅니다.
  */
 const NOW = "20260920084523";
-const ME = "/companies/toss/backend/me";
+const ME = "/match/backend/result/toss";
 
 function reopen(href: string, version: string) {
   const url = new URL(href, "https://refactor.me");

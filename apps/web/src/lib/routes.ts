@@ -12,13 +12,14 @@ export const routes = {
   match: "/match",
   companyResult: (company: string, role: string) =>
     `/companies/${segment(company)}/${segment(role)}`,
-  /**
-   * 같은 조합을 고른 경험 기준으로 다시 본 화면. 역매칭 결과의 회사 카드가
-   * 여기로 옵니다 — 주소는 `/companies` 아래지만 역매칭 흐름의 한 화면입니다.
-   */
-  companyResultForMe: (company: string, role: string) =>
-    `/companies/${segment(company)}/${segment(role)}/me`,
   matchRepository: (role: string) => `/match/${segment(role)}/repository`,
   matchExperience: (role: string) => `/match/${segment(role)}/experience`,
   matchResult: (role: string) => `/match/${segment(role)}/result`,
+  /**
+   * 역매칭 결과에서 회사 카드를 누르면 오는 화면 — 같은 조합을 고른 경험
+   * 기준으로 다시 봅니다. 전에는 `/companies/{회사}/{직무}/me` 였고, 예전
+   * 주소는 `next.config.ts` 가 여기로 넘깁니다.
+   */
+  matchCompany: (role: string, company: string) =>
+    `/match/${segment(role)}/result/${segment(company)}`,
 } as const;

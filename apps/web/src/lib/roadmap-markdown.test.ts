@@ -121,7 +121,7 @@ describe("로드맵 출처 줄", () => {
      담은 것이 실려 있어, 붙여 넣은 글에서 열면 담은 상태로 돌아옵니다. */
   it("담은 것을 실은 주소를 제목 바로 아래에 단다", () => {
     const url =
-      "https://refactor.me/companies/toss/backend/me?picked=sg-a&v=20260920084523";
+      "https://refactor.me/match/backend/result/toss?picked=sg-a&v=20260920084523";
     const md = toRoadmapMarkdown("토스 · 서버·백엔드", sections, url);
     expect(md.split("\n\n").slice(0, 2)).toEqual([
       "## 토스 · 서버·백엔드",

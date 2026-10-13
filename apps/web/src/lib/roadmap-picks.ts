@@ -15,7 +15,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
  *
  * 주소에는 회사와 직무가 **이미 들어 있습니다.**
  *
- *   /companies/oliveyoung/backend/me?picked=sg-0,sg-redis
+ *   /match/backend/result/oliveyoung?picked=sg-0,sg-redis
  *
  * 전역 바구니를 회사×직무로 쪼개는 대신, 이 화면은 자기 선택을 주소에 두면
  * 스코프가 공짜로 생깁니다. 원본 화면의 바구니를 건드리지 않으므로 거기서

@@ -13,11 +13,11 @@
 | `/` | 두 탐색 방법을 고르는 랜딩 | 없음 |
 | `/companies` | 관심 회사와 직무 선택 | 없음 |
 | `/companies/[company]/[role]` | 회사 기본 결과 | 회사, 직무 |
-| `/companies/[company]/[role]/me` | 내 경험 기준으로 다시 본 결과 (역매칭 결과 카드에서 들어옴) | 회사, 직무 |
 | `/match` | 경험 기반 탐색의 직무 선택 | 없음 |
 | `/match/[role]/repository` | GitHub 저장소 선택 | 직무 |
 | `/match/[role]/experience` | 경험 입력 | 직무 |
 | `/match/[role]/result` | 경험 기반 회사 역매칭 결과 | 직무 |
+| `/match/[role]/result/[company]` | 그 회사를 내 경험 기준으로 다시 본 결과 (역매칭 결과 카드에서 들어옴) | 직무, 회사 |
 
 `/dev/*`는 개발 중 확인용 내부 페이지이며 사용자의 탐색 흐름에는 포함하지
 않습니다. `thumbnail`(제출용 썸네일 캡처)을 뺀 나머지는 프로덕션 빌드에서 404를
@@ -43,18 +43,20 @@
    └─ /match/[role]/repository
       └─ /match/[role]/experience
          └─ /match/[role]/result
-            └─ /companies/[company]/[role]/me
+            └─ /match/[role]/result/[company]
 ```
 
 1. 직무를 고르면 그 직무가 이후 모든 단계의 경로에 유지됩니다.
 2. 저장소는 선택 사항이며 최대 3개까지 입력합니다.
 3. 경험을 저장하면 역매칭 결과로 이동합니다.
 4. 결과 URL에는 저장소와 경험값이 포함되지 않습니다.
-5. 결과의 회사 카드를 누르면 그 회사를 내 경험 기준으로 다시 본 화면(`…/me`)으로
-   갑니다. 주소는 `/companies` 아래지만 역매칭 흐름의 한 화면이라, 머리는 역매칭
-   단계이고 경험을 고치러 가는 곳도 `/match/[role]/repository` 입니다. 그리로
-   갈 때 지금 주소를 돌아갈 곳으로 적어 두어(`beginMatchFlow`), 경험을 다 넣으면
-   그 회사 화면으로 돌아옵니다.
+5. 결과의 회사 카드를 누르면 그 회사를 내 경험 기준으로 다시 본 화면
+   (`/match/[role]/result/[company]`)으로 갑니다. 역매칭 흐름의 한 화면이라 주소도
+   결과 아래에 두고, 머리는 역매칭 단계이며 경험을 고치러 가는 곳도
+   `/match/[role]/repository` 입니다. 그리로 갈 때 지금 주소를 돌아갈 곳으로 적어
+   두어(`beginMatchFlow`), 경험을 다 넣으면 그 회사 화면으로 돌아옵니다.
+6. 이 화면은 전에 `/companies/[company]/[role]/me` 였습니다. 공유 링크와 내보낸
+   문서에 남은 예전 주소는 `next.config.ts` 가 새 주소로 넘깁니다.
 
 ### B. 관심 회사부터 보기
 
@@ -69,8 +71,9 @@
 결과 화면에서 경험 입력으로 가는 길이 #295 에서 빠지면서 입력 화면을 지웠습니다.
 예전 주소는 `next.config.ts` 가 `/match/[role]/repository` 로 넘깁니다.
 
-개인화 결과는 기본 결과와 다른 주소(`…/me`)입니다. 경험은 브라우저에만 있어
-같은 주소에서 모드를 바꾸면 서버가 구운 화면이 하이드레이션 순간 통째로 바뀝니다.
+개인화 결과는 기본 결과와 다른 주소(`/match/[role]/result/[company]`)입니다.
+경험은 브라우저에만 있어 같은 주소에서 모드를 바꾸면 서버가 구운 화면이
+하이드레이션 순간 통째로 바뀝니다.
 자세한 배경은 [ADR-002](./adr-002-company-personalization-routes.md)에 있습니다.
 
 ## Next.js 폴더 구조
@@ -83,9 +86,7 @@ apps/web/src/
 │   ├── page.tsx                            /
 │   ├── companies/
 │   │   ├── page.tsx                        /companies
-│   │   └── [company]/[role]/
-│   │       ├── page.tsx                    회사 기본 결과
-│   │       └── me/page.tsx                 경험 기준 개인화 결과 (역매칭 결과 카드에서)
+│   │   └── [company]/[role]/page.tsx       회사 기본 결과
 │   ├── match/
 │   │   ├── page.tsx                        /match
 │   │   └── [role]/
@@ -94,7 +95,8 @@ apps/web/src/
 │   │       ├── experience/page.tsx         경험 입력
 │   │       └── result/
 │   │           ├── page.tsx                역매칭 결과
-│   │           └── ReverseResult.tsx        브라우저 경험 기반 결과 영역
+│   │           ├── ReverseResult.tsx        브라우저 경험 기반 결과 영역
+│   │           └── [company]/page.tsx      경험 기준 개인화 결과 (역매칭 결과 카드에서)
 │   └── dev/                                개발 중 확인용 (프로덕션에서 대부분 404)
 ├── components/
 │   ├── company/CompanyList.tsx
@@ -132,7 +134,7 @@ apps/web/src/
 |---|---|
 | 핵심 흐름에서 쿼리 파라미터를 쓰지 않음 | 단계와 화면 맥락이 URL 경로만으로 읽히고, 새로고침·공유 시 의미가 흐려지지 않습니다 |
 | 회사 결과를 `/companies/[company]/[role]`에 둠 | 회사와 직무가 모두 URL에 드러나며 `match`, `ui`, `api` 같은 최상위 경로와 회사 슬러그가 충돌하지 않습니다 |
-| 회사 개인화 결과를 `…/me`로 나눔 | 경험은 브라우저에만 있어 같은 URL에서 모드를 바꾸면 하이드레이션 순간 화면이 통째로 바뀝니다. 나눠도 공유 링크에는 개인 경험이 포함되지 않습니다 |
+| 회사 개인화 결과를 기본 결과와 다른 주소(`/match/[role]/result/[company]`)로 나눔 | 경험은 브라우저에만 있어 같은 URL에서 모드를 바꾸면 하이드레이션 순간 화면이 통째로 바뀝니다. 나눠도 공유 링크에는 개인 경험이 포함되지 않습니다 |
 | 경험 입력 폼은 공유하고 주소는 갈래마다 둠 | 같은 입력 규칙과 저장 정책을 한 컴포넌트에서 유지하되, 회사 갈래에 없는 GitHub 단계를 가리키지 않습니다 |
 | 게시 데이터를 빌드 시점에 읽음 | `generateStaticParams`로 유효한 회사×직무와 직무 단계를 미리 만들 수 있고 결과가 즉시 열립니다 |
 | `routes.ts`에서 경로를 생성함 | 링크 문자열이 여러 컴포넌트에서 어긋나는 것을 막습니다 |

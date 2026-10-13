@@ -184,7 +184,7 @@ export function useMatchFlow(role: string): MatchFlow | null {
 /**
  * 다른 화면에서 이 흐름으로 들어올 때, 경험을 다 넣고 돌아갈 곳을 적습니다.
  *
- * 지금 쓰는 곳은 `/companies/{회사}/{직무}/me` 의 "경험 고르러 가기" 하나입니다
+ * 지금 쓰는 곳은 `/match/{직무}/result/{회사}` 의 "경험 고르러 가기" 하나입니다
  * (#312 리뷰). 공유 링크로 처음 온 사람이 경험을 넣고 나면 받은 링크의 회사로
  * 돌아와야 합니다. 돌아갈 곳을 적지 않으면 `finishMatchFlow()` 가 역매칭 결과
  * 목록으로 보내서, 보던 회사를 다시 찾아 들어가야 했습니다.
@@ -474,7 +474,7 @@ export function finishMatchFlow(role: string): {
  * 이 흐름에서 나갈 곳. 단계 표시의 1단계와 화면 안의 나가기 버튼이 **같은
  * 곳을 가리킨다**는 약속을 한곳에서 지킵니다.
  *
- * 회사 화면(`/companies/{회사}/{직무}/me`)에서 들어왔으면(`beginMatchFlow`)
+ * 회사 화면(`/match/{직무}/result/{회사}`)에서 들어왔으면(`beginMatchFlow`)
  * 그 화면이 1단계이자 돌아갈 곳이고, 아니면 직무 선택입니다. 경험을 다 넣은
  * 뒤의 이동(`finishMatchFlow().returnTo`)도 같은 값을 따라서, 나가기 버튼과
  * 완료 뒤 이동이 어긋나지 않습니다.
@@ -501,7 +501,16 @@ export function matchExit(flow: MatchFlow | null): {
   href: string;
   label: string;
 } {
-  if (flow?.returnTo.startsWith("/companies/")) {
+  /* 회사 화면은 역매칭 결과 아래(`/match/{직무}/result/{회사}`)라 목록과
+     앞자리가 같습니다. 목록 뒤에 `/` 가 이어지는지로 가릅니다 — "목록이
+     아니면 회사 화면" 으로 가르면 쿼리가 붙은 목록 같은 값이 회사 화면으로
+     잘못 갈립니다(#336 리뷰). `/companies/` 는 주소를 옮기기 전에 탭에 적힌
+     예전 회사 화면(`…/me`)입니다. */
+  if (
+    flow &&
+    (flow.returnTo.startsWith(`${routes.matchResult(flow.role)}/`) ||
+      flow.returnTo.startsWith("/companies/"))
+  ) {
     return { href: flow.returnTo, label: "회사 화면" };
   }
   return { href: routes.match, label: "직무 선택" };

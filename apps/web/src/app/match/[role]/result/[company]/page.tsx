@@ -20,12 +20,20 @@ import { DataSourceNote } from "@/components/ui/DataSourceNote";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 import { MyStages } from "./MyStages";
 
-type Props = { params: Promise<{ company: string; role: string }> };
+type Props = { params: Promise<{ role: string; company: string }> };
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return listCombinations().map(({ company, job }) => ({ company, role: job }));
+/* 직무는 위의 `match/[role]/layout.tsx` 가 만들고, 여기서는 그 직무를 뽑는
+   회사만 더합니다. */
+export function generateStaticParams({
+  params: { role },
+}: {
+  params: { role: string };
+}) {
+  return listCombinations()
+    .filter(({ job }) => job === role)
+    .map(({ company }) => ({ company }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -58,15 +66,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * ── 역매칭 흐름의 한 화면입니다 ─────────────────────────────────────────
  *
- * 주소는 `/companies` 아래지만 들어오는 길은 역매칭 결과의 회사 카드
- * 하나뿐입니다. 회사 흐름(관심 회사 선택 → 제안)에서 경험 입력으로 가는 길이
- * #295 에서 빠지면서 회사 쪽 입구가 사라졌습니다. 그래서 머리는 역매칭
+ * 들어오는 길은 역매칭 결과(`/match/{직무}/result`)의 회사 카드 하나뿐입니다.
+ * 회사 흐름(관심 회사 선택 → 제안)에서 경험 입력으로 가는 길이 #295 에서
+ * 빠지면서 회사 쪽 입구가 사라졌습니다. 그래서 머리는 역매칭
  * 단계(`StepHeader`)이고, 경험을 고치러 가는 곳도 역매칭의 GitHub 저장소
  * 화면입니다.
  *
+ * 주소도 그 결과 아래(`/match/{직무}/result/{회사}`)에 둡니다. 전에는
+ * `/companies/{회사}/{직무}/me` 여서 주소만 보면 회사 선택 흐름의 화면으로
+ * 읽혔습니다. 담은 프로젝트를 실은 `?picked=` 공유 링크와 내보낸 문서에 예전
+ * 주소가 남아 있어, `next.config.ts` 가 예전 주소를 여기로 넘깁니다. 코드
+ * 주석은 이 화면을 예전 이름 그대로 `/me` 라고 부릅니다.
+ *
  * 전에는 결과 카드가 `?from=match` 를 붙이고 이 화면이 그것으로 "이전" 을
  * 갈랐습니다. 가를 길이 하나뿐이라 뺐습니다 — 예전 링크로 와도 표시를
- * 읽지 않을 뿐 그대로 열립니다. 주소 자체는 옮기지 않았습니다.
+ * 읽지 않을 뿐 그대로 열립니다.
  *
  * ── 원본 결과 화면(`/companies/{회사}/{직무}`)과 같은 것 · 다른 것 ─────
  *
@@ -80,7 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * 나뉩니다.
  * (`MyStages`).
  */
-export default async function CompanyResultForMePage({ params }: Props) {
+export default async function MatchCompanyPage({ params }: Props) {
   const { company, role } = await params;
   const analysis = getAnalysis(company, role);
   if (!analysis) notFound();
@@ -164,7 +178,7 @@ export default async function CompanyResultForMePage({ params }: Props) {
                  찾을 수조차 없는 것을 가리킵니다. */
             candidateItemIds={roleItemIds(catalog, role)}
             roleItems={roleItems}
-            selfHref={routes.companyResultForMe(company, role)}
+            selfHref={routes.matchCompany(role, company)}
           />
 
           {/* `전체 제안 보기` 는 두지 않습니다. 이 화면이 보여 주는 것이 이미
