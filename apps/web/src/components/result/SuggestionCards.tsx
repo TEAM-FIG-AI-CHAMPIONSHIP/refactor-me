@@ -31,7 +31,7 @@ import { groundedFirst, groundedSuggestionIds } from "@/lib/personalize";
  * 카드와 같은 자리입니다.
  *
  * 담은 것을 어디에 두는지는 부르는 쪽이 정합니다(`onPick`). 결과 화면은
- * 메모리의 바구니(`pickCard`)에, `/me` 는 주소(`?picked=`)에 둡니다.
+ * 메모리의 바구니(`pickCard`)에 둡니다. `/me` 는 담기를 쓰지 않습니다.
  */
 function CardPick({
   picked,
@@ -220,9 +220,22 @@ function SuggestionCard({
    * 여기서 한 번 더 뒤집으면 제자리입니다. 글자를 끌어 고른 뒤 손을 뗄 때도
    * 건너뜁니다 — 할 일 한 줄을 복사하려다 담기가 바뀌면 안 됩니다.
    */
-  onSelect: () => void;
+  onSelect?: () => void;
   children: React.ReactNode;
 }) {
+  /* 담기가 없으면 읽기만 하는 카드(`static`)입니다 — 누를 것이 없는데 hover
+     에 테두리가 반응하면 눌러 보다가 아무 일도 일어나지 않습니다. */
+  if (!onSelect) {
+    return (
+      <article
+        className={cardStyle("static", {
+          className: "relative flex h-full flex-col gap-3.5 p-5 sm:p-6",
+        })}
+      >
+        {children}
+      </article>
+    );
+  }
   return (
     <article
       onClick={(event) => {
@@ -247,7 +260,8 @@ function SuggestionCard({
  *
  * 머리(`children`) → 근거 글(늘 보임) → 구현 목표(접힘) 순서입니다. 무리마다
  * 다른 것은 머리뿐입니다 — 새 프로젝트는 제목, 업그레이드는 출발점과 제목
- * (`CardHead`). `/me` 도 이 카드를 쓰고, 머리에 경험 줄을 더합니다.
+ * (`CardHead`). `/me` 도 이 카드를 쓰고, 머리에 경험 줄을 더합니다. `/me`
+ * 는 담기(`picked` · `onPick`)를 넘기지 않아 별이 없는 읽기 카드입니다.
  */
 export function ProjectCard({
   steps,
@@ -261,17 +275,24 @@ export function ProjectCard({
   steps: string[];
   evidenceIds: string[];
   evidence: Record<string, Evidence>;
-  picked: boolean;
-  /** 담기/빼기. `next` 는 바뀐 뒤의 상태입니다. */
-  onPick: (next: boolean) => void;
+  picked?: boolean;
+  /** 담기/빼기. `next` 는 바뀐 뒤의 상태입니다. 없으면 별도 담기도 없습니다. */
+  onPick?: (next: boolean) => void;
   onExpandChange: (expanded: boolean) => void;
   children: React.ReactNode;
 }) {
   return (
-    <SuggestionCard selected={picked} onSelect={() => onPick(!picked)}>
-      <CardPick picked={picked} onPick={onPick}>
-        {children}
-      </CardPick>
+    <SuggestionCard
+      selected={!!picked}
+      onSelect={onPick && (() => onPick(!picked))}
+    >
+      {onPick ? (
+        <CardPick picked={!!picked} onPick={onPick}>
+          {children}
+        </CardPick>
+      ) : (
+        <div className="flex flex-col gap-3.5">{children}</div>
+      )}
       <ProjectEvidence ids={evidenceIds} evidence={evidence} />
       <StepsToggle steps={steps} onExpandChange={onExpandChange} />
     </SuggestionCard>
@@ -334,13 +355,13 @@ export function CardHead({ from, title }: { from?: string; title: string }) {
  */
 export function FoldedGrid<T extends { id: string; domainId: string }>({
   items,
-  isPicked,
+  isPicked = () => false,
   first,
   renderCard,
 }: {
   items: T[];
-  /** 담은 카드인지. 담은 카드는 접어도 보입니다. */
-  isPicked: (id: string) => boolean;
+  /** 담은 카드인지. 담은 카드는 접어도 보입니다. 담기가 없는 화면은 넘기지 않습니다. */
+  isPicked?: (id: string) => boolean;
   /**
    * 먼저 고를 카드 — 심화 묶음의 경험과 맞는 카드, `/me` 묶음의 바로 시작할
    * 수 있는 카드

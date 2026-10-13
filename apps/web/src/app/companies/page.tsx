@@ -24,7 +24,7 @@ export default function CompaniesPage() {
           만들어서 흐름을 오갈 때 내용이 시작되는 높이가 달라졌습니다. */}
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
-          <header className="flex max-w-3xl flex-col gap-3">
+          <header className="flex flex-col gap-3">
             <CommandLine>ls ./companies</CommandLine>
             <h1 className="text-display font-semibold text-balance">
               어떤 회사가 궁금하세요?
