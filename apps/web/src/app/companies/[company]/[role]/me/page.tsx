@@ -140,7 +140,7 @@ export default async function CompanyResultForMePage({ params }: Props) {
               jobName={analysis.job.name}
               careersUrl={entry?.careersUrl}
               flag="--me"
-              description={`고른 경험을 제안된 프로젝트 ${total}개와 맞대 봤어요`}
+              description={`이 회사 기술 블로그에서 나온 프로젝트 ${total}개를 고른 경험과 맞대, 해 본 경험을 살리는 것과 새 경험을 얻는 것으로 나눴어요`}
             />
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />

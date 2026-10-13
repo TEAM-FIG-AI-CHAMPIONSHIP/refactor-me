@@ -333,6 +333,7 @@ export function MyStages({
     <div className="flex flex-col gap-12">
       <ExperienceDiff
         chosenCount={diff.chosenCount}
+        projectCount={diff.ready.length + diff.grow.length}
         used={diff.used}
         unused={diff.unused}
         wanted={diff.wanted}
