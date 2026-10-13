@@ -70,12 +70,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * 읽지 않을 뿐 그대로 열립니다. 주소 자체는 옮기지 않았습니다. 담은
  * 프로젝트를 싣는 `?picked=` 공유 링크와 내보낸 문서가 이 주소를 씁니다.
  *
- * ── 모양은 원본 결과 화면(`/companies/{회사}/{직무}`)과 같습니다 ──────────
+ * ── 원본 결과 화면(`/companies/{회사}/{직무}`)과 같은 것 · 다른 것 ─────
  *
- * 제목 · 채용 페이지 링크 · 영역 칩, 묶음마다 창 하나, 같은 카드와 같은
- * 내보내기 창입니다. 같은 회사×직무의 같은 제안을 경험 기준으로 다시 놓은
- * 화면이라, 모양이 달라지면 다른 것을 보고 있는 것처럼 읽힙니다. 다른 것은
- * 명령 끝의 `--me`, 제목 아래 한 줄, 묶는 기준, 카드의 경험 줄뿐입니다.
+ * 제목 · 채용 페이지 링크 · 영역 칩, 같은 카드와 같은 내보내기 창입니다. 같은
+ * 회사×직무의 같은 제안이라 부품까지 달라지면 다른 것을 보는 것처럼 읽힙니다.
+ *
+ * 다른 것은 화면의 흐름입니다. 맨 위에 내 경험과 이 회사를 맞댄 diff 창이
+ * 있고, 그 아래가 "통하는 경험 보여 주기 → 모자란 경험 채우기" 로 이어집니다
+ * (`MyStages`). 제목 아래 한 줄이 그 흐름을 미리 말합니다.
  */
 export default async function CompanyResultForMePage({ params }: Props) {
   const { company, role } = await params;
@@ -96,7 +98,9 @@ export default async function CompanyResultForMePage({ params }: Props) {
   const total =
     analysis.suggestions.new.length + analysis.suggestions.deepen.length;
   const itemById = new Map(
-    catalog.groups.flatMap((group) => group.items).map((item) => [item.id, item]),
+    catalog.groups
+      .flatMap((group) => group.items)
+      .map((item) => [item.id, item]),
   );
   const roleItems = roleItemIds(catalog, role).flatMap(
     (id) => itemById.get(id) ?? [],
@@ -135,7 +139,7 @@ export default async function CompanyResultForMePage({ params }: Props) {
               jobName={analysis.job.name}
               careersUrl={entry?.careersUrl}
               flag="--me"
-              description={`이 직무에 맞는 프로젝트를 ${total}개 제안할게요. 고른 경험에 따라 순서대로 놨어요`}
+              description={`고른 경험을 이 회사 프로젝트 ${total}개와 맞대 봤어요. 통하는 경험은 어떻게 보여 줄지, 모자란 경험은 어떤 프로젝트로 채울지 알려 드려요`}
             />
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />
@@ -154,8 +158,7 @@ export default async function CompanyResultForMePage({ params }: Props) {
             <MyStages
               analysis={analysis}
               role={role}
-              /* 내 경험 요약(`describeExperience`)이 이 직무에서 보이는 경험
-                 묶음과 이름을 읽습니다. 역매칭 결과 화면도 같은 것을 받습니다. */
+              /* 저장된 경험의 판(`version`)을 읽습니다. */
               catalog={catalog}
               /* 담은 것을 주소에서 되읽을 때 쓰는 데이터 판입니다. 재생성 뒤에
                  옛 주소를 열면 담아 둔 것이 왜 비는지 화면이 말해 줍니다 —

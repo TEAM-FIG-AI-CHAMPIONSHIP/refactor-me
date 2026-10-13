@@ -3,14 +3,10 @@
 import { useEffect, useState } from "react";
 import type {
   Analysis,
+  Evidence,
   ExperienceCatalog,
   ExperienceItem,
 } from "@/types/data";
-import {
-  describeExperience,
-  mePlacement,
-  type Stage,
-} from "@/lib/personalize";
 import { saveExperience, useExperience } from "@/lib/experience-store";
 import { beginMatchFlow } from "@/lib/match-flow-store";
 import {
@@ -24,169 +20,77 @@ import {
   repositoryAskedIds,
   wasFollowUpShown,
 } from "@/lib/follow-up-shown";
+import { meDiff, type Placed, type ShowDomain } from "@/lib/me-diff";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
-import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
 import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
 import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
-import { Chip } from "@/components/ui/Chip";
-import { ArrowRightIcon, CheckIcon, PlusIcon } from "@/components/ui/icons";
+import { cardStyle } from "@/components/ui/Card";
+import { ArrowRightIcon, CopyIcon, ExternalIcon } from "@/components/ui/icons";
 import {
   CardHead,
   FoldedGrid,
   ProjectCard,
 } from "@/components/result/SuggestionCards";
-import { SuggestionWindow } from "@/components/result/SuggestionWindow";
 import { unfoldedOrder } from "@/lib/suggestion-fold";
+import { ExperienceDiff } from "./ExperienceDiff";
 import { RoadmapExport } from "./RoadmapExport";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * 분류가 아니라 **할 말**을 그립니다.
+ * 이 화면이 답하는 질문은 하나입니다 — **"이 회사 기준으로 나는 지금
+ * 어디쯤이고, 다음에 뭘 하면 되나?"** 세 절이 그 순서대로 답합니다.
  *
- * 전에는 제안을 세 칸에 나눠 놓기만 했습니다. 칸 이름이 "이미 한 것"·"아직
- * 빈 곳" 처럼 상태를 말할 뿐이라, 카드를 다 읽고도 무엇을 하라는 것인지
- * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
- * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
+ *   ① 지금 어디쯤      내 경험 ↔ 이 회사 프로젝트에 나오는 경험 diff
+ *                      (`ExperienceDiff`). 통하는 것 · 안 나오는 것 · 채울 것
+ *   ② 통하는 경험      보여 주기. 그 경험이 닿는 이 회사의 문제와 회사가 쓴 글,
+ *                      자소서 틀. 내 경험만으로 시작할 수 있는 프로젝트는 여기
+ *   ③ 채울 경험        채우기. 이 회사에 많이 나오는 경험부터, 그 경험을 얻는
+ *                      프로젝트
  *
- * 가르는 것은 카드에 적을 수 있는 경험, 곧 이 직무에서 아직 안 해본 것이
- * 몇 개인가입니다(`mePlacement()`). 이름표는 없고 묶음은 둘입니다.
- *
- *   near     얻을 경험 0~1개 → 지금 경험에서 바로 이어지는 프로젝트
- *   wide     얻을 경험 2개 이상, 이름을 적을 수 없는 카드 → 새 영역
- *
- * 얻을 경험이 0개인 카드만 `지금 바로 시작할 수 있어요` 를 답니다. 카드에는
- * 그 프로젝트를 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에 세워
- * "이걸 배워야 프로젝트를 할 수 있다"고 읽히지 않게 합니다.
+ * 전에는 프로젝트를 "바로 이어지는 것 / 새 영역" 둘로 나눴습니다. 다 갖춘
+ * 카드와 하나 모자란 카드가 같은 묶음이라 가르는 기준이 하나로 읽히지 않았고,
+ * 다 갖춘 카드에도 "만들어 보세요" 라고만 해서 이미 해 본 경험을 왜 또
+ * 만드는지가 설명되지 않았습니다. 이제 가르는 선은 "모자란 경험이 있나"
+ * 하나입니다 — 없으면 ②에서 보여 주기, 있으면 ③에서 채우기.
  * ─────────────────────────────────────────────────────────────────────────
  *
- * ── 모양은 원본 결과 화면과 같습니다 ────────────────────────────────────
+ * ── 회사 결과 화면과 같은 것 · 다른 것 ─────────────────────────────────
  *
- * 묶음마다 창(`SuggestionWindow`) 하나, 그 안에 원본과 같은 카드
- * (`ProjectCard`)를 2열로 놓고 4장 뒤는 접습니다(`FoldedGrid`). 담기도 원본처럼
- * 별 · 카드 전체이고, 근거 링크는 늘 보이고 구현 목표만 접힙니다. 내보내기
- * 창도 원본과 같습니다(`ExportWindow`).
+ * 머리(명령 줄 · 제목 · 영역 칩), 프로젝트 카드(`ProjectCard`), 접기
+ * (`FoldedGrid`), 내보내기 창은 회사 결과 화면과 같습니다. 같은 회사×직무의
+ * 같은 제안이라 카드 모양까지 바뀌면 다른 것을 보는 것처럼 읽힙니다.
  *
- * 전에는 이 화면만 1열 목록에 `로드맵에 담기` 체크 줄, `해볼 것 N가지 · 이 회사
- * 블로그 글 N편` 접힌 줄을 따로 그렸습니다. 같은 회사×직무의 같은 제안인데
- * 화면을 옮기면 카드 모양과 담는 법이 바뀌어, 다른 것을 보고 있는 것처럼
- * 읽혔습니다. 이 화면에만 있는 것 — 묶는 기준, 카드의 경험 줄, 주소에 싣는
- * 담기, 경험 순서의 로드맵 — 은 그대로 둡니다.
- * ──────────────────────────────────────────────────────────────────────
+ * 다른 것은 둘입니다. 맨 위 diff 창이 이 화면에만 있고, 묶음이 창이 아니라
+ * 절 제목으로 나뉩니다. 회사 화면은 무리마다 창 하나라, 이 화면까지 창을
+ * 늘어놓으면 두 화면이 같아 보였습니다. 창은 diff 와 내보내기 둘뿐입니다.
  *
- * ── 개인화가 됐다는 것을 보이게 ────────────────────────────────────────
- *
- * 모양을 원본과 맞추고 나니 두 화면이 거의 같아 보여, 이 화면이 내 경험으로
- * 다시 나눈 것이라는 점이 카드 속 작은 글씨에만 남았습니다. 그래서 둘을
- * 더합니다.
- *
- *   맨 위   `내 경험` 요약 — 무엇을 기준으로 나눴는지. 역매칭 결과 화면과 같은
- *           부품(`ExperienceSummary`)이라, 바로 앞 화면에서 본 것이 이어집니다
- *   카드    해 본 경험 ✓ · 얻을 경험 + 칩 — 이 프로젝트가 내 경험과 어떻게
- *           이어지는지. ✓ 칩은 요약의 칩과 같은 모양이라 위아래가 같은 것을
- *           가리킨다는 게 보입니다
+ * 카드에서는 출발점 줄(`# …해 봤다면`)을 쓰지 않습니다. 경험을 넣지 않은
+ * 사람을 위한 가정이라, 경험을 넣은 사람에게는 사실과 다를 수 있습니다(RAG 를
+ * 안 해 본 사람에게 "RAG 챗봇을 만들어 봤다면"). 그 자리를 실제로 이어지는 내
+ * 경험(✓)이 맡습니다.
  * ──────────────────────────────────────────────────────────────────────
  */
-/**
- * 화면에서는 **설명 한 줄만** 씁니다(`GROUP_NOTE`). 이름표를 읽고 다시 그
- * 뜻을 읽던 것을 뜻 하나로 줄입니다. `FIT`·`STEP`·`FAR` 배지도 같이 걷습니다
- * — 세 글자를 읽어도 뜻을 모르고, 아는 사람에게는 옆 문장과 같은 말이었습니다.
- *
- * ── 왜 셋이 아니라 둘인가 ──────────────────────────────────────────────
- *
- * 세 칸은 **모자란 전제가 0개 / 1개 / 2개 이상**으로 갈렸습니다. 그런데 하나
- * 얻는 것과 여러 개 얻는 것을 가르는 데에 뜻이 없습니다 — 프로젝트를 해서
- * 경험을 얻는 것이 이 화면이 권하는 일이라, 여러 개 얻는 쪽이 벌점이 아닙니다.
- *
- * 0개짜리를 혼자 칸으로 두는 것도 못 씁니다. 79조합을 경험 수를 바꿔 가며
- * 돌려 보면 그 칸은 경험 1·3·5·8개에서 각각 95% · 86% · 78% · 60% 확률로
- * **빕니다.** 화면에서 가장 위·가장 강조된 자리가 늘 빈 칸이 됩니다.
- *
- * 갈래(`new`/`deepen`)로 자르는 것도 재 봤는데, 전제가 적은 `deepen` 쪽이
- * 먼저 채워져서 **지금 바로 시작할 수 있는 카드의 88~100%가 아래 묶음으로**
- * 내려갔습니다. 가장 먼저 보여야 할 것이 가장 아래로 갑니다.
- *
- * 그래서 **0~1개 / 2개 이상**으로 자릅니다. 가르는 선이 "경험을 몇 개 얻나"가
- * 아니라 "가진 것에서 이어지나, 새 영역으로 가나"가 되고, 위 묶음이 비는
- * 경우는 경험 1·3·5·8개에서 33% · 21% · 13% · 5.6% 로 내려갑니다.
- *
- * 오늘 바로 시작할 수 있다는 것(모자란 전제 0개)은 칸이 아니라 **카드 표시**로
- * 남깁니다 — 위 묶음 안에서 먼저 놓고 `바로 시작할 수 있어요` 를 답니다.
- * ──────────────────────────────────────────────────────────────────────
- */
-type MeGroup = "near" | "wide";
 
-const GROUP_ORDER: MeGroup[] = ["near", "wide"];
+/** 로드맵의 두 묶음. 화면의 ② · ③ 순서입니다. */
+type RoadmapGroup = "ready" | "fill";
 
-/**
- * 묶음은 **카드에 이름을 적을 수 있는 얻을 경험 수**로 정합니다(`mePlacement()`).
- *
- *   fit      0 개 — 전제를 다 갖춤   → near
- *   step     1 개                   → near
- *   far      2 개 이상               → wide
- *   unnamed  적을 이름이 없음         → wide, 묶음 맨 뒤
- *
- * `unnamed` 는 모자란 전제가 **전부 직무 밖**이거나 요구 경험이 비어 있을
- * 때입니다. 모자란 개수로만 보면 하나여서 `near` 로 갈 수도 있지만, 그 하나를
- * 이 직무 화면에서는 이름으로 적을 수 없습니다 — "바로 이어진다" 고 말해 놓고
- * 무엇이 이어지는지는 못 적습니다. 그래서 `wide` 로 보냅니다.
- */
-function groupOf(bucket: Stage | "unnamed"): MeGroup {
-  return bucket === "fit" || bucket === "step" ? "near" : "wide";
-}
+const ROADMAP_ORDER: RoadmapGroup[] = ["ready", "fill"];
 
-/**
- * 오늘 바로 시작할 수 있는 카드. 모자란 전제가 하나도 없습니다.
- *
- * 정렬 · 카드 그리기 · 내보내기 세 곳이 같은 판정을 씁니다. 기준이 바뀌면
- * 셋이 같이 바뀌어야 해서 한 곳에 둡니다.
- */
-function isReady(row: { bucket: Stage | "unnamed" }): boolean {
-  return row.bucket === "fit";
-}
-
-/**
- * 묶음의 **제목 자리**에 놓이는 한 줄. 창 안의 큰 제목입니다 — 원본 결과
- * 화면의 무리 이름 자리입니다. 아래에는 프로젝트가 놓이고, 그 카드에 얻을
- * 경험이 붙습니다(#282).
- */
-const GROUP_NOTE: Record<MeGroup, string> = {
-  near: "지금 경험에서 바로 이어지는 프로젝트예요",
-  wide: "새로운 영역으로 넓히는 프로젝트예요",
+/** 로드맵 글의 묶음 머리말. 화면의 소제목과 같은 말입니다. */
+const ROADMAP_TITLES: Record<RoadmapGroup, string> = {
+  ready: "내 경험만으로 시작할 수 있는 프로젝트",
+  fill: "모자란 경험을 채우는 프로젝트",
 };
 
-/**
- * 창 제목줄의 명령. 원본 결과 화면이 무리마다 `refactor suggest --new` ·
- * `--deepen` 을 쓰듯, 묶음 이름(`near` · `wide`)을 옵션으로 씁니다.
- */
-const GROUP_COMMAND: Record<MeGroup, string> = {
-  near: "refactor suggest --near",
-  wide: "refactor suggest --wide",
-};
-
-/** 전제를 다 갖춘 카드에만. 내보내기 글도 이 문장을 그대로 씁니다. */
+/** 내 경험만으로 시작할 수 있는 카드에 붙는 말. 내보내기 글도 그대로 씁니다. */
 const READY_NOTE = "지금 바로 시작할 수 있어요";
-
-/**
- * 묶음이 비었을 때의 같은 자리.
- *
- * 두 묶음은 비어도 남깁니다(#278) — 하나가 통째로 빠지면 고른 경험에 따라
- * 화면 구조가 달라 보입니다. 그런데 제목 자리를 설명이 맡게 되면서, 빈 묶음에
- * `GROUP_NOTE` 를 그대로 두면 **아래에 없는 프로젝트를 가리키는 말**이
- * 됩니다. 그래서 빈 묶음만 문장을 바꿔 답니다. 빈 창에는 이 한 줄만 남고
- * 프로젝트 수와 카드 자리는 없습니다.
- */
-const GROUP_NOTE_EMPTY: Record<MeGroup, string> = {
-  near: "지금 경험에서 바로 이어지는 프로젝트는 아직 없어요",
-  wide: "새로운 영역으로 넓히는 프로젝트는 아직 없어요",
-};
 
 type Item = {
   id: string;
-  /** 접을 때 4장을 영역이 겹치지 않게 고르는 데 씁니다(`FoldedGrid`). */
   domainId: string;
   title: string;
   from?: string;
@@ -195,8 +99,7 @@ type Item = {
   itemIds: string[];
 };
 
-/** 카드 하나와 그 카드를 어느 묶음에, 어떤 경험 줄로 놓을지. */
-type Row = Item & ReturnType<typeof mePlacement>;
+type Row = Placed<Item>;
 
 /* ── 화면 ────────────────────────────────────────────────────────────── */
 
@@ -219,14 +122,14 @@ export function MyStages({
    * 분석 파일의 `job.slug` 대신 이 값을 씁니다.
    */
   role: string;
-  /** 경험 목록. 저장된 경험의 판(`version`)과, 내 경험 요약의 이름을 읽습니다. */
+  /** 경험 목록. 저장된 경험의 판(`version`)을 읽습니다. */
   catalog: ExperienceCatalog;
   /** 데이터 판. 주소에 담긴 선택이 이 판에서 나온 것일 때만 읽습니다. */
   dataVersion: string;
   /** 경험 항목 id → 사람이 읽는 이름. 화면에 id 를 내보이지 않기 위해 받습니다. */
   itemLabels: Record<string, string>;
   experienceHref: string;
-  /** 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). 묶음 이름의 범위입니다. */
+  /** 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). diff 의 범위입니다. */
   candidateItemIds: string[];
   /** 이 직무에서 고를 수 있는 항목, 카탈로그 순서. 후속 질문 문구와 범위입니다. */
   roleItems: ExperienceItem[];
@@ -240,13 +143,10 @@ export function MyStages({
   const picks = useRoadmapPicks(dataVersion);
 
   /* ── 후속 질문(#256) ──────────────────────────────────────────────────
-     바로 시작할 카드가 없고 아래 묶음이 절반 이상이면 여기서 묻습니다.
-     조건은 `follow-up.ts` 가 `fit`·`far` 로 셉니다. 화면은 칸이 아니라 두
-     묶음이라, 전제가 하나였던 카드는 "해 봤어요" 로 같은 위 묶음 안에서
-     `지금 바로 시작할 수 있어요` 만 붙습니다. 전제가 둘 이상이던 카드는
-     하나가 줄면 아래 묶음에서 위로 올라옵니다. 묻는 곳을 이 화면 하나로 둔
-     이유는 두 흐름(회사 흐름의 경험 입력 뒤, 역매칭의 회사 카드 뒤)이 모두
-     여기를 지나기 때문입니다. 경험 입력 화면은 묻지 않고 그대로 넘어갑니다.
+     바로 시작할 카드가 없고 둘 이상 모자란 카드가 절반 이상이면 여기서
+     묻습니다(조건은 `follow-up.ts`). 답하면 diff 와 아래 묶음이 바로 바뀝니다.
+     묻는 곳을 이 화면 하나로 둔 이유는 두 흐름(회사 흐름의 경험 입력 뒤,
+     역매칭의 회사 카드 뒤)이 모두 여기를 지나기 때문입니다.
 
      질문은 경험을 처음 읽었을 때 한 번만 정합니다. 답할 때마다 다시 고르면
      보고 있던 질문이 바뀝니다. 이 탭에서 이미 보여 줬으면 묻지 않습니다
@@ -277,6 +177,32 @@ export function MyStages({
     if (asking) markFollowUpShown(selfHref);
   }, [asking, selfHref]);
 
+  const editExperience = () =>
+    beginMatchFlow(role, window.location.pathname + window.location.search);
+
+  /* 경험이 없으면 맞댈 것이 없습니다. 입력 화면으로 바로 보내지 않고 이
+     화면이 무엇인지 먼저 보여 줍니다 — 링크를 받고 처음 온 사람이 있습니다. */
+  if (!input || input.itemIds.length === 0) {
+    return (
+      <div className="flex max-w-3xl flex-col gap-4">
+        <Empty
+          title="아직 고른 경험이 없어요"
+          description="경험을 알려주면 이 회사 프로젝트와 맞대서, 통하는 경험과 채울 경험을 나눠 드려요."
+        />
+        <ButtonLink
+          href={experienceHref}
+          className="self-start"
+          /* 경험을 다 넣으면 이 화면(담은 프로젝트 `?picked=` 포함)으로
+             돌아오게 적어 둡니다(#312 리뷰). */
+          onClick={editExperience}
+        >
+          경험 고르러 가기
+          <ArrowRightIcon size={16} />
+        </ButtonLink>
+      </div>
+    );
+  }
+
   const items: Item[] = [
     ...analysis.suggestions.new.map((s) => ({
       id: s.id,
@@ -297,151 +223,68 @@ export function MyStages({
     })),
   ];
 
-  /* 경험이 없으면 나눌 기준이 없습니다. 입력 화면으로 바로 보내지 않고 이
-     화면이 무엇인지 먼저 보여 줍니다 — 링크를 받고 처음 온 사람이 있습니다. */
-  if (!input || input.itemIds.length === 0) {
-    return (
-      <div className="flex max-w-3xl flex-col gap-4">
-        <Empty
-          title="아직 고른 경험이 없어요"
-          description="경험을 알려주면 이 회사에서 만들어 볼 프로젝트를 만들 순서대로 나눠 드려요."
-        />
-        <ButtonLink
-          href={experienceHref}
-          className="self-start"
-          /* 경험을 다 넣으면 이 화면(담은 프로젝트 `?picked=` 포함)으로
-             돌아오게 적어 둡니다. 적지 않으면 역매칭 결과 목록으로 가서 보던
-             회사를 다시 찾아야 했습니다(#312 리뷰). */
-          onClick={() =>
-            beginMatchFlow(
-              role,
-              window.location.pathname + window.location.search,
-            )
-          }
-        >
-          경험 고르러 가기
-          <ArrowRightIcon size={16} />
-        </ButtonLink>
-      </div>
-    );
-  }
-
   const evidence = Object.fromEntries(
     analysis.evidence.map((item) => [item.id, item]),
   );
   const label = (id: string) => itemLabels[id] ?? id;
-  /* 카드마다 해 본 경험을 가려내는 데 씁니다(✓ 칩). */
-  const chosen = new Set(input.itemIds);
-  /* 맨 위 `내 경험` 요약. 역매칭 결과 화면과 같은 값 · 같은 모양입니다. */
-  const done = describeExperience(input, catalog, role);
+  const companyName = analysis.company.name;
 
-  /* 묶음과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
-     개수로 나누므로, 묶음 설명과 카드 줄이 같은 수를 말합니다. */
-  const placed: Row[] = items.map((item) => ({
-    ...item,
-    ...mePlacement(item.itemIds, input, candidateItemIds),
-  }));
-  const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
-
-  /* 묶음 안의 순서. 두 가지만 봅니다.
-
-     **전제를 다 갖춘 것이 맨 앞**입니다. 오늘 시작할 수 있는 카드가 묶음
-     머리말 바로 아래에 옵니다.
-
-     **이름 없는 것(`unnamed`)이 맨 뒤**입니다. 이 카드들은 적을 이름이 없어
-     `얻을 수 있는 경험` 줄이 비는데, 이름 붙은 카드 사이에 끼면 그 줄만 빠진
-     깨진 카드로 보입니다. 전에 접힌 `<details>` 로 맨 아래 두던 것을 정렬로
-     옮깁니다 — 게시본 624장에 해당하는 제안이 0장이라 접는 장치까지 둘 일은
-     아니지만, 생겼을 때 섞이지는 않게 합니다.
-
-     나머지는 원래 순서를 지킵니다 — 같은 수만큼 모자란 것끼리 다시 줄 세울
-     기준이 없습니다.
-
-     접을 때도 이 순서를 지킵니다. 원본 결과 화면처럼 4장만 펼치는데, 4장은
-     영역을 번갈아 고르므로(`FoldedGrid`) 그대로 두면 바로 시작할 수 있는
-     카드가 같은 영역이라는 이유로 접힐 수 있습니다. 그래서 위 묶음은 바로
-     시작할 수 있는 카드를, 아래 묶음은 이름 붙은 카드를 먼저 고르게
-     넘깁니다(`first`). */
-  const rank = (row: Row) =>
-    isReady(row) ? 0 : row.bucket === "unnamed" ? 2 : 1;
-  const grouped: Record<MeGroup, Row[]> = { near: [], wide: [] };
-  for (const row of placed) grouped[groupOf(row.bucket)].push(row);
-  for (const group of GROUP_ORDER) {
-    grouped[group].sort((a, b) => rank(a) - rank(b));
+  const diff = meDiff(
+    items,
+    input,
+    candidateItemIds,
+    analysis.domains.map((domain) => domain.id),
+  );
+  const fillAnchor = (itemId: string | null) => `fill-${itemId ?? "other"}`;
+  /* diff 의 채울 경험 줄이 내려갈 묶음. 묶음 제목이 된 경험은 그 묶음으로,
+     카드 한 장뿐이라 "그 밖의 채울 경험" 에 모인 경험은 그쪽으로 갑니다. */
+  const fillTarget = new Map<string, string | null>();
+  for (const group of diff.fill) {
+    if (group.itemId) fillTarget.set(group.itemId, group.itemId);
   }
-  const firstOf: Record<MeGroup, ReadonlySet<string>> = {
-    near: new Set(grouped.near.filter(isReady).map((row) => row.id)),
-    wide: new Set(
-      grouped.wide
-        .filter((row) => row.bucket !== "unnamed")
-        .map((row) => row.id),
-    ),
-  };
+  for (const group of diff.fill) {
+    if (group.itemId !== null) continue;
+    for (const card of group.cards) {
+      for (const id of card.gainedIds) {
+        if (!fillTarget.has(id)) fillTarget.set(id, null);
+      }
+    }
+  }
 
-  /* 원본 결과 화면과 같은 카드에, 머리만 이 화면의 말을 더합니다.
+  /* 카드 아래 경험 줄. 바탕색 없이 기호만 diff 와 같은 것을 씁니다.
 
-     전제를 다 갖춘 카드는 제목 **위**에 `지금 바로 시작할 수 있어요` 를
-     답니다. 이 줄만 지금 할지 말지를 정하는 값이라 제목과 함께 눈에 들어와야
-     합니다. 업그레이드 카드에서는 `#` 출발점 줄보다도 위입니다 — 출발점과
-     제목은 "주석 → 아래 줄" 로 붙어 읽혀야 해서 그 사이에 끼우지 않습니다.
-
-     제목 **아래**에는 경험 칩을 답니다. 이 프로젝트가 요구하는 경험 가운데
-     **해 본 것은 ✓**, 이 직무에서 아직 안 해 봐서 **이 프로젝트로 얻을 것은
-     +** 입니다. 전에는 글 한 줄로, 전제를 다 갖춘 카드는 가진 것만, 나머지는
-     얻을 것만 적어서 경험이 하나 모자란 카드는 이미 이어지는 경험이 안
-     보였습니다. 이제 카드마다 둘 다 보입니다.
-
-     ✓ 칩은 맨 위 `내 경험` 요약의 칩과 같은 모양(`selected`)입니다 — 위에서
-     고른 것이 카드 어디에 닿았는지가 모양으로 이어집니다. + 칩은 이름표
-     (`neutral`)입니다. 아직 내 것이 아니라 강조색을 쓰지 않습니다. */
+     채우기 카드는 묶음 제목이 이미 채울 경험이라 그 이름을 카드마다 다시
+     적지 않습니다. 같이 채워지는 나머지만 적습니다. */
   const renderCard = (
+    groupItemId: string | null,
     row: Row,
     onExpandChange: (expanded: boolean) => void,
   ) => {
-    const ready = isReady(row);
-    const doneIds = row.itemIds.filter((id) => chosen.has(id));
+    const alsoGained = row.gainedIds.filter((id) => id !== groupItemId);
     return (
       <ProjectCard
         steps={row.steps}
         evidenceIds={row.evidenceIds}
         evidence={evidence}
         picked={picks.has(row.id)}
-        onPick={(next) =>
-          next ? picks.add([row.id]) : picks.remove([row.id])
-        }
+        onPick={(next) => (next ? picks.add([row.id]) : picks.remove([row.id]))}
         onExpandChange={onExpandChange}
       >
-        <div className="flex flex-col gap-2">
-          {ready && (
-            <p className="flex items-center gap-1.5 text-body-sm text-accent">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
-              />
-              {READY_NOTE}
-            </p>
-          )}
-          <CardHead from={row.from} title={row.title} />
-          {doneIds.length + row.gainedIds.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5 pt-1">
-              {doneIds.map((id) => (
-                <li key={`done-${id}`}>
-                  <Chip tone="selected" className="gap-1 font-normal">
-                    <CheckIcon size={12} className="text-accent" />
-                    <span className="sr-only">해 본 경험:</span>
-                    {label(id)}
-                  </Chip>
-                </li>
-              ))}
-              {row.gainedIds.map((id) => (
-                <li key={`gain-${id}`}>
-                  <Chip className="gap-1 font-normal">
-                    <PlusIcon size={12} className="text-ink-soft" />
-                    <span className="sr-only">얻을 수 있는 경험:</span>
-                    {label(id)}
-                  </Chip>
-                </li>
-              ))}
+        <div className="flex flex-col gap-2.5">
+          <CardHead title={row.title} />
+          {(row.doneIds.length > 0 || alsoGained.length > 0) && (
+            <ul className="flex flex-col gap-0.5 text-caption text-ink-soft">
+              {row.doneIds.length > 0 && (
+                <ExperienceLine sign="✓">
+                  {row.doneIds.map(label).join(" · ")}
+                </ExperienceLine>
+              )}
+              {alsoGained.length > 0 && (
+                <ExperienceLine sign="+">
+                  {alsoGained.map(label).join(" · ")}
+                  {groupItemId ? "도 같이 채워요" : " 채워요"}
+                </ExperienceLine>
+              )}
             </ul>
           )}
         </div>
@@ -463,72 +306,58 @@ export function MyStages({
   };
   const roleItemById = new Map(roleItems.map((item) => [item.id, item]));
 
-  /* 로드맵에 실을 것. 고른 순서가 아니라 화면 순서입니다. 묶음은 `near` 다음
-     `wide` 이고, 묶음 안은 다 펼친 화면과 같습니다 — 펼친 4장 다음에 접혀 있던
-     카드(`unfoldedOrder`, 창과 같은 `first`). `grouped` 순서를 그대로 쓰면 같은
-     영역이라 접힌 카드가 글에서만 앞으로 올라옵니다(#325 리뷰).
+  /* 로드맵에 실을 것. 화면 순서 그대로입니다 — ② 의 바로 시작할 수 있는
+     프로젝트, 그다음 ③ 의 묶음 순서. 묶음 안은 다 펼친 화면과 같은 순서
+     (`unfoldedOrder`, 창과 같은 `first`)라 접힌 카드가 글에서만 앞으로 오지
+     않습니다(#325 리뷰). */
+  const stepIds = (rows: Row[]) =>
+    new Set(rows.filter((row) => row.bucket === "step").map((row) => row.id));
+  const roadmapItems = [
+    ...unfoldedOrder(diff.ready).map((row) => ({
+      row,
+      group: "ready" as const,
+    })),
+    ...diff.fill.flatMap((group) =>
+      unfoldedOrder(group.cards, { first: stepIds(group.cards) }).map(
+        (row) => ({ row, group: "fill" as const }),
+      ),
+    ),
+  ]
+    .filter(({ row }) => picks.has(row.id))
+    .map(({ row, group }) => ({
+      id: row.id,
+      title: row.title,
+      steps: row.steps,
+      group,
+      ready: group === "ready" ? READY_NOTE : undefined,
+      gained:
+        group === "fill" && row.gainedIds.length > 0
+          ? row.gainedIds.map(label).join(" · ")
+          : undefined,
+    }));
 
-     주소에 담긴 id 중 이 화면에 없는 것은 여기서 빠집니다. 출처 줄의 주소도
-     이 목록으로 다시 만들어, 글에 적힌 것과 주소가 여는 것이 같습니다. */
-  const roadmapItems = GROUP_ORDER.flatMap((group) =>
-    unfoldedOrder(grouped[group], { first: firstOf[group] })
-      .filter((row) => picks.has(row.id))
-      .map((row) => ({
-        id: row.id,
-        title: row.title,
-        from: row.from,
-        steps: row.steps,
-        group,
-        ready: isReady(row) ? READY_NOTE : undefined,
-        gained: isReady(row)
-          ? undefined
-          : gainedLabel(row.gainedIds) || undefined,
-      })),
+  const domainById = new Map(
+    analysis.domains.map((domain) => [domain.id, domain]),
   );
 
   return (
-    <div className="flex flex-col gap-11">
-      {/* 무엇을 기준으로 나눴는지 먼저 보여 줍니다. 바로 앞 화면(역매칭 결과)의
-          `내 경험` 과 같은 부품이라, 거기서 본 것이 여기서도 이어집니다.
-          고치러 가면 이 화면으로 돌아오게 적어 둡니다(빈 화면의
-          `경험 고르러 가기` 와 같습니다).
+    <div className="flex flex-col gap-14">
+      {/* ① 지금 어디쯤 */}
+      <ExperienceDiff
+        shared={diff.shared}
+        mineOnly={diff.mineOnly}
+        wanted={diff.wanted}
+        label={label}
+        fillHref={(itemId) =>
+          fillTarget.has(itemId)
+            ? `#${fillAnchor(fillTarget.get(itemId) ?? null)}`
+            : undefined
+        }
+        editHref={experienceHref}
+        onEdit={editExperience}
+      />
 
-          칩 읽는 법은 카드마다 적지 않고 여기 한 번만 둡니다 — 카드마다 적으면
-          카드가 무거워지고, 기호만으로는 뜻을 모릅니다(경험 입력 화면의 강조선
-          범례와 같은 방식, #218). */}
-      <div className="flex flex-col gap-3.5">
-        <ExperienceSummary
-          done={done}
-          editHref={experienceHref}
-          onEdit={() =>
-            beginMatchFlow(
-              role,
-              window.location.pathname + window.location.search,
-            )
-          }
-        />
-        {/* 기호와 뒤 조사를 한 덩어리로 묶습니다. 따로 두면 좁은 화면에서
-            `+` 만 윗줄 끝에 남고 `는 …` 이 아랫줄로 내려갑니다. */}
-        <p className="text-body-sm break-keep text-ink-soft">
-          카드의{" "}
-          <span className="whitespace-nowrap">
-            <CheckIcon
-              size={13}
-              className="inline-block align-[-0.125em] text-accent"
-            />
-            는
-          </span>{" "}
-          해 본 경험,{" "}
-          <span className="whitespace-nowrap">
-            <PlusIcon size={13} className="inline-block align-[-0.125em]" />는
-          </span>{" "}
-          그 프로젝트로 얻을 수 있는 경험이에요
-        </p>
-      </div>
-
-      {/* 묶음보다 위에 둡니다. 답하면 아래 카드의 표시나 묶음이 바뀌어야
-          "답하면 결과에 바로 반영돼요" 가 말이 됩니다. 전제 하나만 지워지면
-          같은 위 묶음 안에서 문구만 바뀝니다. */}
+      {/* 답하면 위 diff 와 아래 묶음이 바로 바뀝니다. 그래서 둘 사이에 둡니다. */}
       {followUp && asking && (
         <FollowUpQuestions
           items={followUp.ids.flatMap((id) => roleItemById.get(id) ?? [])}
@@ -538,52 +367,137 @@ export function MyStages({
       )}
 
       {/* 담아 둔 주소를 열었는데 그새 제안이 새로 만들어졌을 때. 말없이 비워
-          두면 담은 것이 사라진 것으로 보입니다. 담기 시작하면 주소에 지금 판이
-          실리므로 이 줄은 저절로 없어집니다. */}
+          두면 담은 것이 사라진 것으로 보입니다. */}
       {picks.stale && (
         <p className="text-body-sm break-keep text-ink-soft">
           프로젝트가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
         </p>
       )}
 
-      {/* 원본 결과 화면의 두 무리 창과 같은 자리 · 같은 모양입니다. 설명
-          자리에는 프로젝트 수를 둡니다 — 두 묶음 모두 프로젝트를 세므로
-          무엇을 센 수인지 붙입니다(#221). 묶음이 비면 수 없이 `아직 없어요`
-          한 줄만 남깁니다 — 제목이 이미 없다고 말하는데 `프로젝트 0개`까지
-          두면 같은 말이 두 번입니다. 세는 이름은 고딕, 수는 고정폭입니다. */}
-      {GROUP_ORDER.map((group) => {
-        const rows = grouped[group];
-        return (
-          <SuggestionWindow
-            key={group}
-            command={GROUP_COMMAND[group]}
-            title={
-              rows.length > 0 ? GROUP_NOTE[group] : GROUP_NOTE_EMPTY[group]
-            }
-            caption={
-              rows.length > 0 ? (
-                <>
-                  프로젝트{" "}
-                  <span className="font-mono tabular-nums">{rows.length}</span>
-                  개
-                </>
-              ) : undefined
-            }
-          >
-            {rows.length > 0 && (
-              <FoldedGrid
-                items={rows}
-                isPicked={picks.has}
-                first={firstOf[group]}
-                renderCard={renderCard}
+      {/* ② 통하는 경험 — 통하는 경험이 하나도 없으면 절을 통째로 뺍니다.
+          diff 가 이미 "아직 없어요" 를 말합니다. */}
+      {diff.show.length > 0 && (
+        <section aria-labelledby="me-show" className="flex flex-col gap-6">
+          <SectionHead
+            id="me-show"
+            title="통하는 경험은 이렇게 보여 주세요"
+            description="새로 만들지 않아도 돼요. 해 본 경험이 닿는 이 회사의 문제와 회사가 그 문제를 쓴 글이에요. 자소서와 면접에서 이 문제의 말로 내 경험을 이어 보세요."
+          />
+          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            {diff.show.map((show) => {
+              const domain = domainById.get(show.domainId);
+              if (!domain) return null;
+              return (
+                <li key={show.domainId}>
+                  <DomainCard
+                    companyName={companyName}
+                    domainLabel={domain.label}
+                    show={show}
+                    posts={domain.evidenceIds.flatMap(
+                      (id) => evidence[id] ?? [],
+                    )}
+                    label={label}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+
+          {diff.ready.length > 0 && (
+            <div className="flex flex-col gap-4 pt-2">
+              <SubHead
+                title="처음부터 만들어 보고 싶다면"
+                description={`내 경험만으로 시작할 수 있는 프로젝트 ${diff.ready.length}개예요. 해 본 것을 ${companyName}의 문제에 맞춰 다시 보여 줄 때 쓰세요.`}
               />
-            )}
-          </SuggestionWindow>
-        );
-      })}
+              <FoldedGrid
+                items={diff.ready}
+                isPicked={picks.has}
+                renderCard={(row, onExpandChange) =>
+                  renderCard(null, row, onExpandChange)
+                }
+              />
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* ③ 채울 경험 */}
+      {diff.fill.length > 0 && (
+        <section aria-labelledby="me-fill" className="flex flex-col gap-8">
+          <SectionHead
+            id="me-fill"
+            title="모자란 경험은 프로젝트로 채워요"
+            description="이 회사 프로젝트에 많이 나오는 경험부터 묶었어요. 하나만 채우면 되는 프로젝트가 묶음 맨 앞에 와요."
+          />
+          {diff.fill.map((group) => {
+            const wanted = diff.wanted.find((w) => w.itemId === group.itemId);
+            return (
+              <section
+                key={group.itemId ?? "other"}
+                id={fillAnchor(group.itemId)}
+                aria-label={
+                  group.itemId
+                    ? `${label(group.itemId)} 채우기`
+                    : "그 밖의 채울 경험"
+                }
+                className="flex scroll-mt-6 flex-col gap-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line-strong pb-2.5">
+                  <h3 className="flex items-baseline gap-2 text-h2 font-semibold">
+                    {group.itemId ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="font-mono text-stage-fit"
+                        >
+                          +
+                        </span>
+                        {label(group.itemId)}
+                      </>
+                    ) : (
+                      "그 밖의 채울 경험"
+                    )}
+                  </h3>
+                  <p className="text-caption text-ink-muted">
+                    {wanted ? (
+                      <>
+                        이 회사 프로젝트{" "}
+                        <span className="font-mono tabular-nums">
+                          {wanted.count}
+                        </span>
+                        개에 나와요
+                      </>
+                    ) : (
+                      "이 회사 프로젝트에 한 번씩 나오는 경험이에요"
+                    )}
+                    {group.unlocks > 0 && (
+                      <>
+                        {" · "}
+                        {group.itemId ? "이것만 채우면 " : "하나만 채우면 "}
+                        <span className="font-mono text-ink tabular-nums">
+                          {group.unlocks}
+                        </span>
+                        개 바로 시작
+                      </>
+                    )}
+                  </p>
+                </div>
+                <FoldedGrid
+                  items={group.cards}
+                  isPicked={picks.has}
+                  first={stepIds(group.cards)}
+                  renderCard={(row, onExpandChange) =>
+                    renderCard(group.itemId, row, onExpandChange)
+                  }
+                />
+              </section>
+            );
+          })}
+        </section>
+      )}
 
       <RoadmapExport
-        heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
+        heading={`${companyName} · ${analysis.job.name} — 내 경험 기준 로드맵`}
         fileName={roadmapFileName(analysis.company.slug, role)}
         sourceHref={pickedHref(
           selfHref,
@@ -592,10 +506,218 @@ export function MyStages({
         )}
         /* 화면에 쓴 문장 그대로 내보냅니다. 붙여 넣은 글을 나중에 화면과 맞춰
            볼 사람이 있어서, 여기만 짧은 이름을 따로 두지 않습니다. */
-        groupTitles={GROUP_NOTE}
-        groupOrder={GROUP_ORDER}
+        groupTitles={ROADMAP_TITLES}
+        groupOrder={ROADMAP_ORDER}
         picked={roadmapItems}
       />
     </div>
+  );
+}
+
+/* ── 부품 ────────────────────────────────────────────────────────────── */
+
+/** ② · ③ 의 절 제목. 회사 화면의 창 제목과 같은 크기라 카드보다 먼저 읽힙니다. */
+function SectionHead({
+  id,
+  title,
+  description,
+}: {
+  id: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="flex max-w-3xl flex-col gap-1.5">
+      <h2 id={id} className="text-h1 font-semibold text-balance">
+        {title}
+      </h2>
+      <p className="text-body text-pretty text-ink-soft">{description}</p>
+    </div>
+  );
+}
+
+function SubHead({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="flex max-w-3xl flex-col gap-1">
+      <h3 className="text-h2 font-semibold">{title}</h3>
+      <p className="text-body-sm text-pretty text-ink-soft">{description}</p>
+    </div>
+  );
+}
+
+/** 카드 아래 경험 한 줄. 기호는 diff 와 같고 바탕색은 쓰지 않습니다. */
+function ExperienceLine({
+  sign,
+  children,
+}: {
+  sign: "✓" | "+";
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="flex gap-2">
+      <span
+        aria-hidden="true"
+        className={
+          sign === "+"
+            ? "w-3 shrink-0 font-mono text-stage-fit"
+            : "w-3 shrink-0 font-mono text-ink-muted"
+        }
+      >
+        {sign}
+      </span>
+      <span className="sr-only">
+        {sign === "+" ? "같이 얻을 경험:" : "이어지는 내 경험:"}
+      </span>
+      <span className="min-w-0">{children}</span>
+    </li>
+  );
+}
+
+/** 회사 글은 이만큼만 이름을 적고 나머지는 수로 줄입니다. */
+const POSTS_SHOWN = 2;
+
+/**
+ * 보여 주기 카드 하나 — 이 회사가 풀고 있는 문제(영역)와, 거기 닿는 내 경험.
+ *
+ * 모두 게시본에 있는 값입니다. 영역 이름, 그 영역의 근거 글, 영역 카드에 적힌
+ * 경험 항목. 자소서 틀은 이 값으로 앞을 채우고 내 이야기가 들어갈 자리는
+ * 비웁니다 — 그 빈칸까지 채우려면 생성이 필요해서 이번에는 두지 않습니다.
+ */
+function DomainCard({
+  companyName,
+  domainLabel,
+  show,
+  posts,
+  label,
+}: {
+  companyName: string;
+  domainLabel: string;
+  show: ShowDomain;
+  posts: Evidence[];
+  label: (id: string) => string;
+}) {
+  const mineNames = show.mine.map((entry) => label(entry.itemId));
+  const lead = posts[0];
+  /* 회사 이름 뒤에는 조사를 붙이지 않습니다. 영문 이름(`NHN Cloud`)은 끝
+     글자로 받침을 가릴 수 없습니다. */
+  const template = [
+    lead
+      ? `${companyName}의 「${lead.title}」 글에서 ${domainLabel} 이야기를 읽었습니다.`
+      : `${companyName}에서 ${domainLabel} 일을 하고 있다는 것을 알게 됐습니다.`,
+    `저는 ${mineNames.slice(0, 2).join(", ")} 경험으로 (     )을 해 봤고, 이 경험을 이 문제에 (     ) 이어 보고 싶습니다.`,
+  ].join(" ");
+
+  return (
+    <article
+      className={cardStyle("static", {
+        className: "flex h-full flex-col gap-4 p-5",
+      })}
+    >
+      <div className="flex flex-col gap-1">
+        <p className="text-caption text-ink-muted">이 회사가 풀고 있는 문제</p>
+        <h3 className="text-h2 font-semibold text-pretty">{domainLabel}</h3>
+        <p className="text-body-sm text-ink-soft">
+          이 문제의 프로젝트{" "}
+          <span className="font-mono tabular-nums">{show.total}</span>개 중{" "}
+          <span className="font-mono tabular-nums">{show.touched}</span>개에 내
+          경험이 들어가요
+        </p>
+      </div>
+
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-body-sm">
+        <dt className="text-ink-muted">닿는 경험</dt>
+        <dd className="flex flex-col gap-0.5">
+          {show.mine.map(({ itemId, count }) => (
+            <span key={itemId} className="flex gap-2">
+              <span
+                aria-hidden="true"
+                className="w-3 shrink-0 font-mono text-ink-muted"
+              >
+                ✓
+              </span>
+              <span className="min-w-0">
+                {label(itemId)}{" "}
+                <span className="font-mono text-caption text-ink-muted tabular-nums">
+                  {count}
+                </span>
+              </span>
+            </span>
+          ))}
+        </dd>
+        {posts.length > 0 && (
+          <>
+            <dt className="text-ink-muted">회사 글</dt>
+            <dd className="flex flex-col gap-1">
+              {posts.slice(0, POSTS_SHOWN).map((post) => (
+                <a
+                  key={post.id}
+                  href={post.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex gap-1.5 text-ink hover:text-accent"
+                >
+                  <span className="min-w-0 underline decoration-line-strong underline-offset-4 group-hover:decoration-accent">
+                    {post.title}
+                  </span>
+                  <ExternalIcon
+                    size={13}
+                    className="mt-1.5 shrink-0 text-ink-muted"
+                  />
+                </a>
+              ))}
+              {posts.length > POSTS_SHOWN && (
+                <span className="text-caption text-ink-muted">
+                  외 {posts.length - POSTS_SHOWN}편
+                </span>
+              )}
+            </dd>
+          </>
+        )}
+      </dl>
+
+      <details className="group mt-auto border-t border-line pt-3">
+        <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1.5 text-body-sm text-accent [&::-webkit-details-marker]:hidden">
+          <span
+            aria-hidden="true"
+            className="font-mono text-caption group-open:rotate-90"
+          >
+            ›
+          </span>
+          자소서 틀 보기
+        </summary>
+        <div className="mt-2 flex flex-col gap-3 rounded-card bg-sunken p-4">
+          <p className="text-body-sm text-pretty">{template}</p>
+          <CopyButton text={template} />
+        </div>
+      </details>
+    </article>
+  );
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        navigator.clipboard
+          ?.writeText(text)
+          .then(() => {
+            setDone(true);
+            setTimeout(() => setDone(false), 1600);
+          })
+          .catch(() => {});
+      }}
+      className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 self-start text-caption text-ink-soft hover:text-ink"
+    >
+      <CopyIcon size={14} />
+      {done ? "복사했어요" : "복사"}
+    </button>
   );
 }

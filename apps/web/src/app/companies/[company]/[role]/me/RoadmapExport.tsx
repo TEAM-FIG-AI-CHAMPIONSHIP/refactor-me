@@ -2,10 +2,7 @@
 
 import { ExportWindow } from "@/components/result/ExportWindow";
 import { useOrigin } from "@/lib/use-origin";
-import {
-  toRoadmapMarkdown,
-  type RoadmapSection,
-} from "@/lib/roadmap-markdown";
+import { toRoadmapMarkdown, type RoadmapSection } from "@/lib/roadmap-markdown";
 
 /**
  * 담은 제안을 **화면과 같은 순서의 로드맵**으로 내보냅니다.
@@ -89,22 +86,20 @@ export function RoadmapExport<G extends string>({
       picked={picked.length > 0}
       summary={
         <>
-          담은 프로젝트 <span className="text-ink">{picked.length}개</span>를
-          내 경험 순서로 정리했어요. README·이슈에 그대로 붙여 넣으세요.
+          담은 프로젝트 <span className="text-ink">{picked.length}개</span>를 내
+          경험 순서로 정리했어요. README·이슈에 그대로 붙여 넣으세요.
         </>
       }
       /* 무엇이 되는지 먼저 말합니다. 고르기 전에 결과물을 알아야 고를지
          말지를 정할 수 있습니다.
 
-         순서는 화면의 두 묶음 그대로라, 위 묶음 설명과 같은 말로 적습니다.
-         전에는 "지금 바로 만들 수 있는 것부터" 였는데 세 칸(지금 바로 시작 /
-         다음 목표 / 도전해보기) 때의 말입니다. 위 묶음에는 경험이 하나 더
-         필요한 카드도 들어 있어, 맨 앞이 늘 바로 만들 수 있는 것은 아닙니다. */
+         순서는 화면 그대로입니다 — 보여 주기 절의 바로 시작할 수 있는
+         프로젝트, 그다음 채울 경험 묶음 순서. */
       emptyHint={
         <>
           카드의 별을 눌러 담으면 여기에{" "}
           <span className="text-ink-soft">
-            지금 경험에서 바로 이어지는 것부터 순서대로
+            바로 시작할 수 있는 것, 채울 경험 순서대로
           </span>{" "}
           정리한 로드맵이 쌓여요.
         </>
