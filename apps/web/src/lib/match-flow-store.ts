@@ -501,11 +501,16 @@ export function matchExit(flow: MatchFlow | null): {
   href: string;
   label: string;
 } {
-  /* 돌아갈 곳이 역매칭 결과 목록이 아니면 회사 화면에서 들어온
-     것입니다(`beginMatchFlow`). 회사 화면도 `/match/{직무}/result/…` 라 주소
-     앞자리로는 가를 수 없습니다. 주소를 옮기기 전에 탭에 적힌 예전
-     주소(`/companies/…/me`)도 여기서 회사 화면으로 남습니다. */
-  if (flow && flow.returnTo !== routes.matchResult(flow.role)) {
+  /* 회사 화면은 역매칭 결과 아래(`/match/{직무}/result/{회사}`)라 목록과
+     앞자리가 같습니다. 목록 뒤에 `/` 가 이어지는지로 가릅니다 — "목록이
+     아니면 회사 화면" 으로 가르면 쿼리가 붙은 목록 같은 값이 회사 화면으로
+     잘못 갈립니다(#336 리뷰). `/companies/` 는 주소를 옮기기 전에 탭에 적힌
+     예전 회사 화면(`…/me`)입니다. */
+  if (
+    flow &&
+    (flow.returnTo.startsWith(`${routes.matchResult(flow.role)}/`) ||
+      flow.returnTo.startsWith("/companies/"))
+  ) {
     return { href: flow.returnTo, label: "회사 화면" };
   }
   return { href: routes.match, label: "직무 선택" };

@@ -108,7 +108,14 @@ describe("matchExit — 1단계와 나가기 버튼", () => {
   });
 
   /* 회사 화면은 역매칭 결과 아래(`…/result/{회사}`)라 결과 목록과 앞자리가
-     같습니다. 앞자리로 가르면 둘이 섞입니다. */
+     같습니다. 목록 뒤에 `/` 가 이어지는 것만 회사 화면입니다(#336 리뷰). */
+  it("쿼리가 붙은 결과 목록은 회사 화면으로 보지 않는다", () => {
+    expect(matchExit(flow(`${routes.matchResult("frontend")}?from=x`))).toEqual({
+      href: routes.match,
+      label: "직무 선택",
+    });
+  });
+
   it("주소를 옮기기 전에 적힌 예전 회사 화면 주소도 회사 화면으로 나간다", () => {
     const legacy = "/companies/toss/frontend/me?picked=abc";
     expect(matchExit(flow(legacy))).toEqual({
