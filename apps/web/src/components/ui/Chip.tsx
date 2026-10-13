@@ -17,7 +17,13 @@ import { cn } from "@/lib/cn";
  * 조작할 수 있다는 약속이라 이름표에 붙이면 거짓말이 되고, 흐린 테두리는
  * 바탕과 같은 색 위에서 그냥 사라집니다.
  */
-type Tone = "neutral" | "selected" | "accent";
+/**
+ * 두 톤뿐입니다. 전에는 `accent`(강조 표시)가 하나 더 있었는데, 그것을 쓰던
+ * 자리가 모두 없어졌습니다 — 저장소 키워드 칩은 `#218` 이, 후보 카드의 근거
+ * 배지는 `#330` 이 걷었습니다. 쓰는 곳 없이 남겨 두면 다음 사람이 "강조는
+ * 이걸 쓰면 되겠다" 고 집어 가는데, 그러면 강조색이 이름표로 번집니다.
+ */
+type Tone = "neutral" | "selected";
 
 const TONES: Record<Tone, string> = {
   /* 이름표. 바탕은 칩 전용 한 톤입니다 — 창 위에서도 바탕 위에서도 파인 칸
@@ -31,8 +37,6 @@ const TONES: Record<Tone, string> = {
      영역이나 세부 트랙은 읽기만 하는 이름표라 neutral 로 남습니다 — 거기까지
      파랗게 칠하면 강조가 화면 전체로 번져 아무것도 강조가 아니게 됩니다. */
   selected: "border border-accent bg-accent-tint text-ink",
-  /* 강조 표시 — 저장소에서 찾은 키워드, 신입 공고 요구 등. */
-  accent: "border border-accent-line bg-accent-tint text-accent",
 };
 
 export function Chip({
@@ -53,20 +57,6 @@ export function Chip({
         className,
       )}
     >
-      {children}
-    </span>
-  );
-}
-
-/**
- * 칩 안의 숫자. 자릿수가 늘어도 칩 높이가 흔들리지 않게 고정폭을 씁니다.
- *
- * 이름보다 한 단계 조용하되 읽히는 선까지만 낮춥니다 — 칩 바탕 위에서
- * `ink-muted` 는 대비가 3:1 언저리라 작은 글자로는 읽기 어렵습니다.
- */
-export function ChipCount({ children }: { children: ReactNode }) {
-  return (
-    <span className="font-mono text-meta tracking-normal text-ink-soft tabular-nums">
       {children}
     </span>
   );
