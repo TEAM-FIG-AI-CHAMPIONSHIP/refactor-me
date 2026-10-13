@@ -175,7 +175,7 @@ function Hunk<T>({
       {(open ? rows : rows.slice(0, shown)).map(render)}
       {/* 접은 줄도 경험 줄처럼 위에 옅은 선을 긋습니다. */}
       {folded > 0 && (
-        <li className="border-t border-line">
+        <li className="border-t border-diff-line">
           <button
             type="button"
             aria-expanded={open}
@@ -220,7 +220,7 @@ function MatchLine({
     <li
       className={cn(
         COLUMNS,
-        "text-body-sm [&+&]:border-t [&+&]:border-line lg:last:border-b lg:last:border-line",
+        "text-body-sm [&+&]:border-t [&+&]:border-diff-line lg:last:border-b lg:last:border-diff-line",
         sign && "bg-diff-add",
       )}
     >
