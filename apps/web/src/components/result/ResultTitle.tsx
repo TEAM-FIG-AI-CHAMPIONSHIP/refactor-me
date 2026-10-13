@@ -39,7 +39,7 @@ export function ResultTitle({
   flag?: string;
 }) {
   return (
-    <div className="flex max-w-3xl flex-col gap-3">
+    <div className="flex flex-col gap-3">
       <CommandLine>
         analyze {company}/{role}
         {flag && ` ${flag}`}

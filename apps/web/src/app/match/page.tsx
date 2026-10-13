@@ -50,7 +50,7 @@ export default function MatchPage() {
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
-          <div className="flex max-w-3xl flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <CommandLine>jobs --list</CommandLine>
             <h1 className="text-display font-semibold text-pretty">
               어떤 직무를 찾고 있나요?
@@ -61,12 +61,10 @@ export default function MatchPage() {
           </div>
 
           {jobs.length === 0 ? (
-            <div className="max-w-3xl">
-              <Empty
-                title="아직 고를 직무가 없어요"
-                description="근거가 모이면 여기에 나타나요."
-              />
-            </div>
+            <Empty
+              title="아직 고를 직무가 없어요"
+              description="근거가 모이면 여기에 나타나요."
+            />
           ) : (
             /* 회사 선택(`/companies`)의 회사 카드와 같은 모양입니다. 고르는
                화면이 둘인데 서로 다르게 생기면, 한쪽에서 익힌 "이건 누르는

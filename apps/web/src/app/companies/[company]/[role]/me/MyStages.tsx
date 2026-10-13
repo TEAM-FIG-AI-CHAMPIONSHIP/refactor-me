@@ -175,7 +175,7 @@ export function MyStages({
      화면이 무엇인지 먼저 보여 줍니다 — 링크를 받고 처음 온 사람이 있습니다. */
   if (!input || input.itemIds.length === 0) {
     return (
-      <div className="flex max-w-3xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <Empty
           title="아직 고른 경험이 없어요"
           description="경험을 알려주면 이 회사 프로젝트와 맞대서, 이미 해 본 경험으로 할 수 있는 것과 새 경험을 얻는 것으로 나눠 드려요."

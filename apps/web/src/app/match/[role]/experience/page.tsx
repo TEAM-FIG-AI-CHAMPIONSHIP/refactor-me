@@ -23,7 +23,7 @@ export default async function MatchExperiencePage({ params }: Props) {
 
       <main className="grow py-12 lg:py-14">
         <PageWidth className="flex flex-col gap-11">
-          <div className="flex max-w-3xl flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <CommandLine>experience --edit --role {role}</CommandLine>
             <h1 className="text-display font-semibold text-pretty">
               경험 입력
