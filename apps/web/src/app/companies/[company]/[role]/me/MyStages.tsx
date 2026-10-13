@@ -223,25 +223,28 @@ export function MyStages({
   /* 이 회사 프로젝트에 자주 나오는 경험부터 쌓는 순서(`roadmapSteps`).
      화면에는 id 대신 이름 · 제목을 넘깁니다. */
   const roadmap = roadmapSteps(mapPreview);
-  const roadmapView: RoadmapStepView[] = roadmap.steps.flatMap((step) => {
-    const problem = mapPreview.problems.find((p) => p.id === step.problemId);
-    const project = mapPreview.projects.find((p) => p.id === step.projectId);
-    if (!problem || !project) return [];
-    return [
-      {
-        key: step.projectId,
-        project: project.title,
-        problem,
-        have: step.have.map((h) => ({ label: label(h.id), step: h.step })),
-        gained: step.gainedIds.map(label),
-        readyAfter: step.readyAfter,
-        demand: {
-          label: label(step.demand.id),
-          projects: step.demand.projects,
-        },
-      },
-    ];
-  });
+  const roadmapView: RoadmapStepView[] = roadmap.steps.map((step) => ({
+    key: step.demand.id,
+    experience: label(step.demand.id),
+    description: roleItems.find((item) => item.id === step.demand.id)
+      ?.description,
+    /* 이 경험이 나오는 이 회사 프로젝트 전부 — 단계에 적는 "N개에 나와요" 와
+       같은 수입니다. 순서는 `/me` 카드처럼 새로 얻을 경험이 적은 것부터.
+       프로젝트마다 그 프로젝트가 인용한 근거 글을 함께 넘깁니다. */
+    projects: mapPreview.projects
+      .filter((p) =>
+        mapPreview.itemProject.some(
+          (e) => e.from === step.demand.id && e.to === p.id,
+        ),
+      )
+      .map((p) => ({
+        id: p.id,
+        title: p.title,
+        evidence: (items.find((i) => i.id === p.id)?.evidenceIds ?? []).flatMap(
+          (id) => evidence[id] ?? [],
+        ),
+      })),
+  }));
 
   /* 묶음은 둘이고, 가르는 선은 "필요한 경험 중 안 해 본 게 있나" 하나입니다.
      위 묶음은 비어도 남깁니다 — 경험에 따라 화면 구조가 달라 보이지 않게,
@@ -397,9 +400,7 @@ export function MyStages({
       {/* 위 프로젝트를 어떤 순서로 하면 이 회사에 가까워지는지(#255).
           프로젝트를 다 본 뒤의 다음 걸음이라 창 아래에 둡니다. 빈 경험이
           없으면(다 해 봤으면) 그릴 로드맵이 없습니다. */}
-      {roadmapView.length > 0 && (
-        <RecommendationRoadmap total={roadmap.total} steps={roadmapView} />
-      )}
+      {roadmapView.length > 0 && <RecommendationRoadmap steps={roadmapView} />}
     </div>
   );
 }
