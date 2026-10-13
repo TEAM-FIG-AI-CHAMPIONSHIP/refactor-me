@@ -424,7 +424,7 @@ export function RepositoryForm({
                   : "저장소 분석하기"}
             </Button>
             {analyzed && !analyzing && candidates.length > 0 && (
-              <span className="text-caption text-ink-soft">
+              <span className="text-body-sm text-ink-soft">
                 찾은 경험은 아래에서 골라 주세요
               </span>
             )}

@@ -92,8 +92,15 @@ export function CandidateConfirm({
         {/* 개수는 두 묶음을 합친 전체입니다. 묶음마다 따로 세면 "몇 개를 더
             골라야 하는지" 를 두 번 더해야 하는데, 다음 화면으로 넘어가는
             조건은 전체 하나입니다. */}
-        <p className="font-mono text-caption text-ink-muted">
-          맞는 것만 골라 주세요 · {confirmed}/{candidates.length}
+        {/* 한글은 본문 글꼴입니다. 줄 전체를 고정폭으로 두면 한글 자간이
+            벌어져서, 바로 위 `# 공개 저장소는 3개까지 넣을 수 있어요 · 1/3`
+            (`RepositoryForm`)과 같은 줄인데 글자 사이가 달라 보입니다.
+            고정폭은 수에만 겁니다 — 고른 개수가 늘어도 줄 길이가 안 흔들립니다. */}
+        <p className="text-body-sm text-ink-muted">
+          맞는 것만 골라 주세요 ·{" "}
+          <span className="font-mono tabular-nums">
+            {confirmed}/{candidates.length}
+          </span>
         </p>
       </div>
 
