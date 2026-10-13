@@ -153,14 +153,23 @@ Anywhere`)과 취업 준비자가 써 봤을 말(`Kafka`, `useEffect`, `CronJob`
 ## 새 카드 검사
 
 `pipeline/src/career_compass_pipeline/suggestion_wording.py` — 견줄 원문이 없는 새 카드를
-한 장씩 봅니다. 생성 응답을 가져올 때(`import_responses.py`)와 게시 직전
-(`validate_analysis`)에 겁니다.
+한 장씩 봅니다.
 
-- **오류** — 제목 칸 끝맺음(`title` · `to` `~기`, `from` `~봤다면`), 제목 칸 괄호, 제목 칸 ·
-  `steps` 끝 마침표. 끝 마침표는 변환기(`analysis_converter`)가 떼므로 생성 응답에서는
-  거부하지 않습니다
+- **오류** — 제목 칸 끝맺음(`title` · `to` `~기`, `from` `~봤다면`), `~기` 로 끝나는 결과물
+  명사(`…로그 수집기` · `…SQL 생성기`), 제목 칸 괄호, 제목 칸 · `steps` 끝 마침표
 - **경고** — 제목 칸의 snake_case 이름, `to` 의 쉼표 덩어리 셋 이상. 이름 나열(`A와 B,
   C를`)도 덩어리로 세어 오류가 아닙니다
+
+**오류가 있어도 생성이나 게시를 막지 않습니다.** 카드 한 장의 끝맺음 때문에 생성 응답 전체나
+조합 전체의 게시를 버리면 잃는 것이 더 큽니다.
+
+- 생성 응답을 가져올 때(`import_responses.py`) · 미리보기와 게시본을 만들 때(`analysis_converter`
+  → `run_preview.py`) — 어느 카드의 무엇이 틀렸는지(`new[2] "…로그 수집기": …`) 알리기만 합니다.
+  끝 마침표는 변환기가 뗍니다. id 는 생성기 출력 그대로 매겨, 같은 생성 결과를 다시 변환해도
+  id 가 같습니다
+- **막는 자리는 둘** — 다시 쓴 문구를 게시본에 쓸 때(`merge_rewrite.py --apply`)와 게시본
+  테스트(`test_published_cards_have_no_wording_errors`). 그래서 갱신 PR 은 세션 다시 쓰기를
+  거쳐야 CI 를 통과합니다
 
 "구현 목표에 있는 수단만 덜어 내기" 와 "바꿔 말하지 않기" 는 코드로 못 보아, 갱신 PR 때 세션
 다시 쓰기와 사람 확인이 맡습니다.

@@ -40,6 +40,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wording_checks import check_analysis, has_errors  # noqa: E402
 
+from career_compass_pipeline.suggestion_wording import (
+    analysis_wording_problems,
+    strip_trailing_period,
+)
+
 ROOT = Path(__file__).resolve().parents[3]
 PUBLISHED = ROOT / "data" / "published"
 WORK = ROOT / "data" / "work" / "plain_wording"
@@ -87,7 +92,7 @@ def skeleton(published: dict) -> dict:
     for kind, fields in FIELDS.items():
         out[kind] = [
             {"id": s["id"], **{f: s[f] for f in fields if f != "steps"},
-             "steps": [step.removesuffix(".") for step in s["steps"]]}
+             "steps": [strip_trailing_period(step) for step in s["steps"]]}
             for s in published["suggestions"][kind]
         ]
     return out
@@ -147,6 +152,10 @@ def main() -> None:
         after, missing = merge(before, json.loads(path.read_text(encoding="utf-8")))
         report = check_analysis(before, after)
         report["errors"] += missing
+        # 게시 검사(``suggestion_wording``)가 오류로 보는 것은 여기서도 오류입니다. 다시 쓰기
+        # 검사에서는 끝맺음이 경고라, 이것이 없으면 `…비교한다` 가 게시본에 써지고 게시본
+        # 테스트가 그 뒤에 깨집니다(#334 리뷰).
+        report["errors"] += [f"게시 기준: {m}" for m in analysis_wording_problems(after)]
         (run_dir / f"{company}__{role}.report.json").write_text(dump(report), encoding="utf-8")
 
         cards = report["cards"].values()

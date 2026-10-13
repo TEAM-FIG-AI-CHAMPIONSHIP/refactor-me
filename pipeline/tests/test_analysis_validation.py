@@ -558,12 +558,19 @@ def test_chip_job_count_without_job_evidence_is_not_checked() -> None:
 def test_heading_ending_rejected() -> None:
     analysis = _valid_analysis()
     analysis["suggestions"]["deepen"][0]["to"] = "정확도를 비교한다"
-    with pytest.raises(AnalysisValidationError, match="wording: to 끝맺음"):
+    with pytest.raises(AnalysisValidationError, match=r"wording: deepen\[0\] .*: to 끝맺음"):
         validate_analysis(analysis, _experience_catalog())
 
 
 def test_step_trailing_period_rejected() -> None:
     analysis = _valid_analysis()
     analysis["suggestions"]["new"][0]["steps"] = ["모델을 불러온다."]
-    with pytest.raises(AnalysisValidationError, match=r"wording: steps\[0\] 끝 마침표"):
+    with pytest.raises(AnalysisValidationError, match=r"wording: new\[0\] .*: steps\[0\] 끝 마침표"):
         validate_analysis(analysis, _experience_catalog())
+
+
+def test_wording_check_can_be_turned_off() -> None:
+    """변환기는 문구 형식을 끄고 무결성만 봅니다(#252)."""
+    analysis = _valid_analysis()
+    analysis["suggestions"]["deepen"][0]["to"] = "정확도를 비교한다"
+    validate_analysis(analysis, _experience_catalog(), check_wording=False)

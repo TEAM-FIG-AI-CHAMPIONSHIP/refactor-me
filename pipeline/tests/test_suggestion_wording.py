@@ -82,3 +82,29 @@ def test_published_cards_have_no_wording_errors() -> None:
                 errors, _ = wording_problems(kind, card)
                 found += [f"{path.parent.name}/{path.stem} {card['id']}: {e}" for e in errors]
     assert found == []
+
+
+def test_snake_case_with_attached_particle_is_caught() -> None:
+    """파이썬 `\\b` 는 한글도 낱말 글자로 봐서 `slave_net_timeout을` 을 못 잡았습니다(#334)."""
+    _, warnings = wording_problems(
+        "deepen", {"from": "만들어 봤다면", "to": "slave_net_timeout을 바꿔 가며 측정하기"}
+    )
+    assert any("slave_net_timeout" in w for w in warnings)
+
+
+@pytest.mark.parametrize("title", ["로그 수집기", "SQL 생성기", "문서 요약기", "형태소 분석기"])
+def test_tool_noun_ending_in_gi_is_an_error(title: str) -> None:
+    errors, _ = wording_problems("new", {"title": title})
+    assert any("명사로 끝남" in e for e in errors), errors
+
+
+@pytest.mark.parametrize("title", ["로그 수집기 만들기", "지연 시간 측정하기", "알려 주기", "재기"])
+def test_verb_endings_pass(title: str) -> None:
+    errors, _ = wording_problems("new", {"title": title})
+    assert errors == []
+
+
+def test_trailing_space_and_repeated_periods() -> None:
+    errors, _ = wording_problems("new", {"title": "MCP 서버 만들기 "})
+    assert errors == []
+    assert strip_trailing_period("비교하기.. ") == "비교하기"

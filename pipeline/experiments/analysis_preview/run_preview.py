@@ -148,6 +148,8 @@ def main() -> int:
                     "new_count": new_count,
                     "blog_evidence_count": blog_count,
                     "dropped_quotes": len(result["dropped_evidence_quote"]),
+                    # 게시를 막지 않는 문구 형식 문제(#252). 갱신 PR 의 세션 다시 쓰기에서 고칩니다
+                    "wording_problems": result["wording_problems"],
                 }
             )
 
@@ -179,6 +181,11 @@ def main() -> int:
     print()
     print(f"전체 {len(rows)}건 중 생성 결과 없음 {no_generation}건, "
           f"게시 {published}건, 제외 {excluded}건")
+    wording = [r for r in rows if r.get("wording_problems")]
+    if wording:
+        print(f"문구 형식 문제 {sum(len(r['wording_problems']) for r in wording)}건 · "
+              f"{len(wording)}조합 — 게시는 막지 않습니다. "
+              "plain_wording/README.md \"새 카드를 다듬을 때\" 로 고칩니다")
     print(f"미리보기 Analysis → {args.preview_dir}")
     print(f"요약 → {SUMMARY_PATH}")
 
