@@ -29,6 +29,8 @@ import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
 import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
 import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
+import { CardLink } from "@/components/ui/Card";
+import { routes } from "@/lib/routes";
 import { Empty } from "@/components/ui/state/Empty";
 import { Chip } from "@/components/ui/Chip";
 import { ArrowRightIcon, CheckIcon, PlusIcon } from "@/components/ui/icons";
@@ -545,6 +547,28 @@ export function MyStages({
           프로젝트가 새로 만들어져서 담아 둔 것을 다시 골라 주세요.
         </p>
       )}
+
+      {/* 연결 지도(#255)로 가는 입구. 아래 프로젝트가 어떤 회사 문제에서
+          나왔고 내 경험과 어디서 만나는지를 보여 주는 화면이라, 프로젝트 창
+          바로 위에 둡니다. 눌러서 다른 화면으로 가는 카드(`action`)입니다. */}
+      <CardLink
+        href={routes.companyResultForMeMap(analysis.company.slug, role)}
+        className="group flex items-center justify-between gap-4 px-5 py-4 sm:px-6"
+      >
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="text-body font-semibold text-pretty">
+            회사 문제에서 내 다음 프로젝트까지, 연결 지도로 보기
+          </span>
+          <span className="text-body-sm break-keep text-pretty text-ink-soft">
+            이 프로젝트들이 어떤 회사 문제에서 나왔고, 내 경험과 어디서
+            만나는지 한눈에 볼 수 있어요
+          </span>
+        </span>
+        <ArrowRightIcon
+          size={18}
+          className="shrink-0 text-ink-soft transition-colors group-hover:text-accent"
+        />
+      </CardLink>
 
       {/* 원본 결과 화면의 두 무리 창과 같은 자리 · 같은 모양입니다. 설명
           자리에는 프로젝트 수를 둡니다 — 두 묶음 모두 프로젝트를 세므로
