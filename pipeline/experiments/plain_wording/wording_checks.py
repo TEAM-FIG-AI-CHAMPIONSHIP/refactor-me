@@ -38,13 +38,11 @@ ALLOWED_ABBREVIATIONS = {
     "E2E", "REST", "SELECT", "INSERT", "UPDATE", "DELETE",
 }
 
-# 낯선 말(문서의 "낯선 말") — 남아 있으면 경고. 목록에 없는 말은 원칙 1로 판단합니다.
-PLAIN_REPLACEMENTS = (
-    "멱등", "하네스", "워크로드", "레이턴시", "스루풋", "적재", "이관", "인입", "체감",
-)
-
 NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9.+#/_-]*[A-Za-z0-9+#]|[A-Za-z]")
-NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
+# 숫자는 뒤 한 글자(단위)까지 묶습니다. `오후 2시` 의 `2` 가 구현 목표 `2~3장` 의
+# `2` 와 겹쳐 "구현 목표에 맡김" 으로 넘어가지 않게 합니다. 조사까지 묶으면
+# `2시에` · `2시` 가 갈려 오탐이 나서 한 글자만 봅니다.
+NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*[가-힣%]?")
 # 화면 칸에서 경고하는 식별자는 snake_case 뿐입니다. `useEffect` 처럼 그 직무
 # 개발자가 아는 이름은 그대로 두는 것이 원칙이라(문서 원칙 1), 모양만 보고 가를
 # 수 있는 것은 설정 키 · 컬럼 이름 같은 snake_case 입니다.
@@ -64,13 +62,6 @@ def tokens(text: str) -> set[str]:
 
 def _identifiers(text: str) -> list[str]:
     return IDENTIFIER_RE.findall(text)
-
-
-def _plain_replacements(text: str) -> list[str]:
-    # `파이프라인입니다` 의 `인입` 처럼 낱말 가운데 걸린 것은 세지 않습니다.
-    return [
-        w for w in PLAIN_REPLACEMENTS if re.search(rf"(?<![가-힣]){w}", text)
-    ]
 
 
 def display_text(card: dict[str, Any]) -> str:
@@ -159,8 +150,6 @@ def check_card(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[
             warnings.append(f"{field} 끝맺음 (~{ENDINGS[field]}): …{value[-8:]}")
     if ids := _identifiers(heads):
         warnings.append(f"제목 칸의 코드 식별자: {sorted(set(ids))}")
-    if found := _plain_replacements(heads):
-        warnings.append(f"낯선 말: {found}")
 
     return {"errors": errors, "warnings": warnings, "moved": moved}
 
