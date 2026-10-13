@@ -447,7 +447,7 @@ function NeedLine({
     <p
       className={cn(
         "flex gap-2 rounded-card px-2 py-0.5",
-        sign && "bg-stage-fit-tint",
+        sign && "bg-diff-add",
       )}
     >
       <span

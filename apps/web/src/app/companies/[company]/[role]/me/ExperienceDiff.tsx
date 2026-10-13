@@ -52,8 +52,9 @@ const COLUMNS =
  *
  * 카드 안의 "필요한 경험" 에서 새로 얻는 경험도 같은 `+` 줄 모양입니다.
  *
- * 초록 · 빨강은 새 토큰을 만들지 않고 디자인 시스템의 `stage-fit` · `warn` 을
- * 씁니다.
+ * 기호 색은 디자인 시스템의 `stage-fit` · `warn` 이고, 줄 바탕은 `diff-add` ·
+ * `diff-del` · `diff-hunk` 입니다. `*-tint` 는 테두리와 짝짓는 이름표 바탕이라
+ * 다크에서 창보다 어두워, 테두리 없이 줄을 칠하면 패인 구멍처럼 보였습니다.
  */
 export function ExperienceDiff({
   chosenCount,
@@ -196,7 +197,7 @@ function Hunk<T>({
             type="button"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="grid min-h-8 w-full cursor-pointer grid-cols-[1.75rem_minmax(0,1fr)] items-center text-left text-caption text-accent hover:bg-accent-tint"
+            className="grid min-h-8 w-full cursor-pointer grid-cols-[1.75rem_minmax(0,1fr)] items-center text-left text-caption text-accent hover:bg-diff-hunk"
           >
             <span aria-hidden="true" className="text-center font-mono">
               {open ? "⌃" : "⋯"}
@@ -212,7 +213,7 @@ function Hunk<T>({
 /** 무리 머리줄. 기호만 고정폭입니다 — 고정폭 한글은 자간이 벌어집니다. */
 function HunkHead({ children }: { children: React.ReactNode }) {
   return (
-    <li className="border-y border-line bg-accent-tint px-4 py-1 text-caption text-ink-soft first:border-t-0">
+    <li className="border-y border-line bg-diff-hunk px-4 py-1 text-caption text-ink-soft first:border-t-0">
       <span className="font-mono text-ink-muted">@@</span> {children}{" "}
       <span className="font-mono text-ink-muted">@@</span>
     </li>
@@ -239,8 +240,8 @@ function MatchLine({
       className={cn(
         COLUMNS,
         "items-baseline text-body-sm",
-        sign === "+" && "bg-stage-fit-tint",
-        sign === "−" && "bg-warn-tint",
+        sign === "+" && "bg-diff-add",
+        sign === "−" && "bg-diff-del",
       )}
     >
       <span
