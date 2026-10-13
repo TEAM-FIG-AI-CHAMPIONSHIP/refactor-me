@@ -19,8 +19,8 @@ import { HoverHint } from "@/components/ui/HoverHint";
  * 있습니다. 화면 읽기 프로그램에는 칩마다 뜻을 앞에 붙여 읽힙니다.
  */
 const READY = "지금 바로 시작할 수 있어요";
-const DONE_HINT = "해 본 경험";
-const GAIN_HINT = "이 프로젝트로 얻을 수 있는 경험";
+const DONE_HINT = "내 경험";
+const GAIN_HINT = "얻어갈 경험";
 
 export function ExperienceMarks({
   ready,
