@@ -202,7 +202,11 @@ function HunkHead({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** 맨 위 diff 의 경험 한 줄 — 기호와 경험 이름. */
+/**
+ * 맨 위 diff 의 경험 한 줄 — 기호와 경험 이름. 줄과 줄 사이에 옅은 선을
+ * 긋습니다(`[&+&]` — 바로 앞도 경험 줄일 때만). 머리줄 바로 아래 첫 줄은
+ * 머리줄 선이 이미 있어 겹치지 않습니다.
+ */
 function MatchLine({
   sign,
   children,
@@ -211,7 +215,13 @@ function MatchLine({
   children: React.ReactNode;
 }) {
   return (
-    <li className={cn(COLUMNS, "text-body-sm", sign && "bg-diff-add")}>
+    <li
+      className={cn(
+        COLUMNS,
+        "text-body-sm [&+&]:border-t [&+&]:border-line",
+        sign && "bg-diff-add",
+      )}
+    >
       <span
         aria-hidden="true"
         className="py-2 text-center font-mono text-stage-fit"
