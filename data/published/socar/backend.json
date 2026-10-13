@@ -73,8 +73,8 @@
     "deepen": [
       {
         "id": "sg-97e15622876922a6",
-        "from": "테이블에 컬럼을 추가하는 마이그레이션 스크립트를 짜 본 경험",
-        "to": "운영 중인 zones 같은 테이블에서 컬럼을 지우기 전에 코드 참조를 먼저 걷어내고, SELECT * 쿼리가 남지 않았는지 확인한 뒤 ALTER TABLE로 삭제하는 3단계를 재현한다",
+        "from": "테이블에 컬럼을 추가하는 마이그레이션 스크립트를 짜 봤다면",
+        "to": "운영 중인 테이블에서 컬럼을 지우기 전에 코드 참조를 먼저 걷어내고, SELECT * 쿼리가 남지 않았는지 확인한 뒤 ALTER TABLE로 삭제하는 3단계를 재현하기",
         "body": "쏘카는 컬럼 삭제를 코드 참조 제거 후 배포, 안전 확인, DROP COLUMN 순으로 진행했고 이원화 기간마다 현재 상태·목표 상태·롤백 방법을 문서로 남겼습니다. MySQL 8.0 Online DDL에서 읽기·쓰기가 가능한지도 직접 확인해 볼 수 있습니다.",
         "steps": [
           "MySQL 8.0에 zones 테이블과 legacy_flag 컬럼을 만들고, 그 컬럼을 읽는 쿼리를 가진 예제 앱을 띄운다",
@@ -93,8 +93,8 @@
       },
       {
         "id": "sg-9f86dce54ca1f7a6",
-        "from": "Node.js 앱을 Dockerfile로 컨테이너에 담아 실행해 본 경험",
-        "to": "node dist/main을 PID 1로 직접 실행할 때와 dumb-init을 ENTRYPOINT로 둘 때 SIGTERM이 앱까지 전달되는지 비교하고, 자식 프로세스 정리까지 확인한다",
+        "from": "Node.js 앱을 Dockerfile로 컨테이너에 담아 실행해 봤다면",
+        "to": "node dist/main을 PID 1로 직접 실행할 때와 dumb-init을 ENTRYPOINT로 둘 때 SIGTERM이 앱까지 전달되는지 비교하고, 자식 프로세스 정리까지 확인하기",
         "body": "쏘카 모두의주차장 배치 컨슈머는 종료 시그널이 제대로 전달되지 않아 SIGKILL로 강제 종료되던 문제를 dumb-init으로 풀었습니다. 시그널 핸들러가 없으면 PID 1이 시그널을 무시한다는 리눅스 커널 동작을 컨테이너 안에서 직접 확인해 보세요.",
         "steps": [
           "SIGTERM 핸들러가 없는 Node.js 앱을 dumb-init 없이 컨테이너 PID 1로 실행하고 docker stop 시 종료 시간을 잰다",

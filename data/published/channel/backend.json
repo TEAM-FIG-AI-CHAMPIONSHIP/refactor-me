@@ -236,7 +236,7 @@
       {
         "id": "sg-11c596269ae6f1a8",
         "from": "Prometheus와 Grafana로 서비스 지표 대시보드를 만들어 봤다면",
-        "to": "Kafka 기반 ingest-storage로 Mimir를 띄우고 ingester ordinal과 partition이 1:1로 묶이는 제약 확인하기",
+        "to": "Kafka 기반 ingest-storage로 Mimir를 띄우고, ingester ordinal과 partition이 1:1로 묶이는 제약 확인하기",
         "body": "Mimir의 ingest-storage는 일반적인 Kafka consumer group과 달리 ingester pod의 ordinal이 partition 번호에 고정됩니다. 그래서 replica를 줄이거나 StatefulSet 이름을 바꾸는 평범한 운영 동작이 수집 자체를 멈추게 만들 수 있고, min_partition_owners_count와 zone 구성이 그 경계를 결정합니다. 대시보드만 만들어 본 단계에서 한 칸 더 들어가려면 이 제약을 직접 건드려 보는 것이 빠릅니다.",
         "steps": [
           "Mimir를 Kafka 기반 ingest-storage 구성으로 띄우고 remote_write로 지표를 흘려 넣는다",
@@ -257,7 +257,7 @@
       {
         "id": "sg-32da547cbcc723f4",
         "from": "테이블 스키마를 바꾸며 마이그레이션 스크립트를 돌려 봤다면",
-        "to": "Export와 ETL 변환·Import로 새 테이블을 만들고 Dual Write와 임시 병합 테이블로 읽기 전환까지 끝내기",
+        "to": "Export와 ETL 변환·Import로 새 테이블을 만들고, Dual Write와 임시 병합 테이블로 읽기 전환까지 끝내기",
         "body": "16억 건 규모에서는 레코드를 한 줄씩 읽어 옮기는 방식이 시간과 비용 모두에서 무너집니다. 채널톡은 테이블을 Export로 스토리지에 내리고 Glue ETL로 변환한 뒤 Import로 새 테이블을 만들고, 그 사이 변경분은 Dual Write와 TmpUserBadge 병합으로 메웠습니다. 작은 데이터로 같은 파이프라인을 짜 보면 빈 값 처리 때문에 Import가 통째로 실패하는 함정과 버전 기반 병합의 필요성을 직접 겪게 됩니다.",
         "steps": [
           "원본 테이블을 Export로 스토리지에 내리고 옮길 필드만 남기는 ETL 변환 스크립트를 작성한다",
@@ -279,7 +279,7 @@
       {
         "id": "sg-4eaacf8b04f1039f",
         "from": "NoSQL 테이블에 보조 인덱스를 걸어 조회 기능을 만들어 봤다면",
-        "to": "한 파티션 키에 쓰기를 몰아 GSI 백프레셔로 메인 테이블 쓰기까지 거부되는 지점을 재현하고 필드를 분리해 측정하기",
+        "to": "한 파티션 키에 쓰기를 몰아 GSI 백프레셔로 메인 테이블 쓰기까지 거부되는 지점을 재현하고, 필드를 분리해 측정하기",
         "body": "채널톡의 User 테이블 쓰로틀링은 읽기 부하가 아니라, 스파이크성으로 갱신되는 Badge 쓰기와 GSI 백프레셔가 겹쳐서 생겼습니다. GSI가 밀리면 메인 테이블 쓰기까지 거부되기 때문에, 자주 바뀌는 필드를 GSI 없는 별도 테이블로 떼는 결정이 나왔습니다. 작은 테이블에 한 채널로 쓰기를 몰아 보면 이 전파 경로와 분리 효과를 지표로 확인할 수 있습니다.",
         "steps": [
           "채널 id를 파티션 키로 쓰는 보조 인덱스를 만들고 한 채널에 쓰기를 집중시키는 부하 스크립트를 돌린다",
