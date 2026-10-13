@@ -18,6 +18,9 @@ export const routes = {
    */
   companyResultForMe: (company: string, role: string) =>
     `/companies/${segment(company)}/${segment(role)}/me`,
+  /** 같은 조합의 연결 지도 — 회사 문제 → 내 경험 → 프로젝트. `/me` 에서 들어옵니다. */
+  companyResultForMeMap: (company: string, role: string) =>
+    `/companies/${segment(company)}/${segment(role)}/me/map`,
   matchRepository: (role: string) => `/match/${segment(role)}/repository`,
   matchExperience: (role: string) => `/match/${segment(role)}/experience`,
   matchResult: (role: string) => `/match/${segment(role)}/result`,
