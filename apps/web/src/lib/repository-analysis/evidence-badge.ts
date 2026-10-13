@@ -1,7 +1,7 @@
 import type { EvidenceLevel } from "./types";
 
 /**
- * 후보 카드의 근거 배지에 적을 말과 모양(#218).
+ * 후보 카드를 나눠 담는 두 묶음의 머리말(#218 · #330).
  *
  * ─────────────────────────────────────────────────────────────────────────
  * 화면 밖으로 뺀 이유는 두 가지입니다. 하나는 문구를 한곳에 모아야 카드와
@@ -11,27 +11,57 @@ import type { EvidenceLevel } from "./types";
  * **"했다" 로 읽히는 말을 쓰지 않습니다.** 코드에서 찾은 것이지 사용자가
  * 했다고 확인한 것이 아닙니다 — 그건 체크해야 경험으로 세는 설계 §5.1 의
  * 몫입니다. 그래서 "확인됨" 이 아니라 "찾았어요" 입니다.
+ *
+ * ── 배지에서 묶음 머리말로 옮겼습니다(#330) ──────────────────────────────
+ *
+ * 전에는 카드마다 같은 배지가 붙었습니다. 그런데 이 말이 하는 일은 "이 카드가
+ * 어느 쪽인가" 하나뿐이라, 카드 여덟 장이 같은 말을 여덟 번 되풀이하고
+ * 있었습니다. 묶음을 나누고 머리말이 한 번 말하면 카드에는 질문과 설명만
+ * 남습니다.
+ *
+ * 따라오는 것이 또 있습니다 — 배지를 "없앨지, 무슨 색으로 할지" 를 정하지
+ * 않아도 됩니다. 테두리 없는 이름표로 두면 묻히고, 파랑으로 칠하면 고른
+ * 카드의 체크·테두리와 섞여서 둘 다 못 쓸 안이었습니다(#296).
+ *
+ * `description` 은 묶음마다 **무엇을 해 달라는 것인지**를 적습니다. 두 묶음이
+ * 요구하는 일이 다릅니다 — 위는 맞는지 확인하는 것이고, 아래는 코드에 없는
+ * 것을 사람이 판단하는 것입니다.
  * ─────────────────────────────────────────────────────────────────────────
  */
-export type EvidenceBadge = {
+export type EvidenceGroup = {
+  /** 묶음 제목. */
   label: string;
+  /** 무엇을 해 달라는 묶음인지 한 줄. */
+  description: string;
   /**
-   * `found` 는 흔한 쪽이라 조용한 이름표, `uncertain` 은 예외라 점선 테두리로
-   * 눈에 띄게 합니다. 파랑은 "누를 수 있거나 켜져 있는 것" 이라 쓰지 않습니다.
+   * `found` 는 흔한 쪽, `uncertain` 은 예외입니다. 묶음을 놓는 **순서**가
+   * 이것으로 정해집니다(`EVIDENCE_GROUP_ORDER`).
    */
   kind: "found" | "uncertain";
-  /** 글자 앞에 붙는 기호. 없으면 글자만 적습니다. 스크린리더는 읽지 않습니다. */
-  mark?: string;
 };
 
-const BADGES: Record<EvidenceLevel, EvidenceBadge> = {
-  strong_signal: { label: "코드에서 찾았어요", kind: "found", mark: "✓" },
+const GROUPS: Record<EvidenceLevel, EvidenceGroup> = {
+  strong_signal: {
+    label: "코드에서 찾았어요",
+    description: "저장소 코드에 근거가 있어요. 맞는지만 확인해 주세요",
+    kind: "found",
+  },
   needs_confirmation: {
     label: "직접 판단해 주세요",
+    description: "코드만으로는 확실하지 않아요. 직접 하신 일이면 골라 주세요",
     kind: "uncertain",
   },
 };
 
-export function evidenceBadge(level: EvidenceLevel): EvidenceBadge {
-  return BADGES[level];
+/**
+ * 묶음을 놓는 순서. 근거가 확실한 쪽이 먼저입니다 — 확인만 하면 되는 것을
+ * 먼저 지나야, 판단이 필요한 것에 쓸 주의가 남습니다.
+ */
+export const EVIDENCE_GROUP_ORDER: EvidenceLevel[] = [
+  "strong_signal",
+  "needs_confirmation",
+];
+
+export function evidenceGroup(level: EvidenceLevel): EvidenceGroup {
+  return GROUPS[level];
 }
