@@ -259,7 +259,7 @@ export function MyStages({
         {row.doneIds.length + row.gainedIds.length > 0 && (
           <div className="flex flex-col gap-1 text-caption">
             {row.doneIds.length > 0 && (
-              <NeedLine label="내 경험">
+              <NeedLine label="내 경험" flush={row.gainedIds.length === 0}>
                 {row.doneIds.map(label).join(" · ")}
               </NeedLine>
             )}
@@ -371,27 +371,39 @@ export function MyStages({
  */
 function NeedLine({
   sign,
+  flush,
   label,
   children,
 }: {
   sign?: "+";
+  /**
+   * 아래 `+` 줄이 없을 때(다 해 본 카드). 맞출 줄이 없으니 기호 칸 · 안쪽
+   * 여백 · 이름표 칸 너비를 빼고 카드 제목과 같은 세로선에서 시작합니다 —
+   * 비워 두면 혼자 들여 쓴 것처럼 보였습니다.
+   */
+  flush?: boolean;
   label: string;
   children: React.ReactNode;
 }) {
   return (
     <p
       className={cn(
-        "flex gap-2 rounded-card px-2 py-0.5",
+        "flex gap-2 rounded-card py-0.5",
+        !flush && "px-2",
         sign && "bg-diff-add",
       )}
     >
-      <span
-        aria-hidden="true"
-        className="w-2 shrink-0 font-mono text-stage-fit"
-      >
-        {sign}
+      {!flush && (
+        <span
+          aria-hidden="true"
+          className="w-2 shrink-0 font-mono text-stage-fit"
+        >
+          {sign}
+        </span>
+      )}
+      <span className={cn("shrink-0 text-ink-muted", !flush && "w-[5.5rem]")}>
+        {label}
       </span>
-      <span className="w-[5.5rem] shrink-0 text-ink-muted">{label}</span>
       <span className="min-w-0 text-ink">{children}</span>
     </p>
   );
