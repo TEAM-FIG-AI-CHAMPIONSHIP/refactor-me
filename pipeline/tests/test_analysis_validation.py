@@ -550,3 +550,4 @@ def test_chip_job_count_without_job_evidence_is_not_checked() -> None:
     analysis["domains"][0]["counts"]["job"] = 7
 
     validate_analysis(analysis, _experience_catalog())
+

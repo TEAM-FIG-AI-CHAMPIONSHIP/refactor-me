@@ -6,12 +6,16 @@
 
 ## 어떻게 돌리나
 
-다시 쓰기는 **API 를 부르지 않고** Claude Code 세션에서 합니다. 한 번만 하는 일이고,
-사람이 결과를 보며 고쳐야 해서입니다. 앞으로 새로 생기는 카드는 다시 쓰지 않고
-생성 프롬프트에 같은 기준을 넣어 처음부터 맞춥니다(#252 할 일 3).
+다시 쓰기는 **API 를 부르지 않고** Claude Code 세션에서 합니다. 사람이 결과를 보며
+고쳐야 해서입니다. 새로 생기는 카드도 같은 방식으로 다듬습니다(아래 "새 카드를 다듬을 때").
 
 1. 조합마다 문구 필드만 담은 파일을 씁니다 —
-   `data/work/plain_wording/{run}/{회사}__{직무}.wording.json`
+   `data/work/plain_wording/{run}/{회사}__{직무}.wording.json`. 틀은 게시본에서 만듭니다:
+
+   ```sh
+   pipeline/.venv/bin/python pipeline/experiments/plain_wording/merge_rewrite.py --run {run} \
+       --init --only kt-cloud/backend line-plus/data-ai
+   ```
 
    ```json
    {"new": [{"id": "…", "title": "…", "body": "…", "steps": ["…"]}],
@@ -35,6 +39,31 @@
    ```sh
    python3 pipeline/experiments/plain_wording/merge_rewrite.py --run sample-1 --apply
    ```
+
+## 새 카드를 다듬을 때 (갱신 PR)
+
+갱신 루프(#274)가 새 카드를 더하면, **PR 을 만들기 전에** Claude Code 세션에서 위 다시 쓰기를
+돌립니다. #252 에서 624장을 다시 쓴 방식 그대로입니다.
+
+**왜 API 가 아니라 세션인가.** 생성 프롬프트(`export_prompts.py`)에는 끝맺음 · 괄호 · 마침표
+같은 모양 규칙만 있고, 생성 응답을 가져올 때와 게시본을 만들 때는 그 모양이 틀린 카드를
+알리기만 합니다. 막는 것은 `--apply` 와 게시본 테스트(CI)입니다. "steps 에 있는 수단만 덜어 내기" 는 판단이라, API 로 생성 단계에 넣거나(토스/백엔드)
+다시 쓰기를 한 번 더 부르면(#276 kt cloud/백엔드 두 번) 호출마다 덜어 내는 곳이 달라졌고 실험의
+핵심 조건까지 덜어 냈습니다. 갱신 한 번에 새 카드는 조합당 2장 안팎이라 세션으로 충분합니다.
+
+1. 갱신된 조합의 틀을 만듭니다 — `--init --only <갱신된 조합>`. 앞서 다시 쓴 카드는 이미
+   기준에 맞아 그대로 두면 됩니다
+2. 서브에이전트에게 [`BRIEF.md`](BRIEF.md) 경로 · 실행 이름 · 맡은 조합을 주고 다시 쓰게 합니다
+   (한 서브에이전트에 8조합 안팎)
+3. 전체를 한 번 더 검사합니다 — `merge_rewrite.py --run {run} --only <갱신된 조합>`
+4. 보고의 "확인이 필요한 카드" 를 **원문 / 수정** 짝으로 사람에게 보이고 확인받습니다.
+   제목은 `title`, 업그레이드는 `from → to` 로 칸을 나눠 보입니다
+5. `--apply` 로 게시본에 쓰고 다시 봅니다. `--apply` 가 이미 게시 기준(`suggestion_wording`)의
+   오류를 막으므로, 따로 돌릴 것은 둘입니다
+   - 문구: `pipeline/.venv/bin/python -m pytest pipeline/tests/test_suggestion_wording.py`
+   - 무결성: `validate_analysis(analysis, catalog, min_new_suggestions=0, min_deepen_suggestions=0)`
+     — 변환기와 같은 인자입니다. 기본값으로 돌리면 이번 변경과 무관하게 심화 카드가 2장인
+     조합이 개수 하한(3장)에 걸립니다. 게시는 개수를 게이트(`check_gate`)로만 봅니다
 
 ## 검사 (`wording_checks.py`)
 

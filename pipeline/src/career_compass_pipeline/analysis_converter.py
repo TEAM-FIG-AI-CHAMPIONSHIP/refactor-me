@@ -16,10 +16,14 @@
 1. ``build_domains`` / ``build_evidence_catalog`` — role 기준 집계
 2. 제안의 quote를 ``proposal_validator``로 검증 — 근거 0개가 된 제안 삭제
 3. 필드 매핑 — ``domainId``에 ``dom-`` 접두사, evidence에 ``ev-`` 접두사
-4. 제안에 **내용 기반** ``id`` 부여 (``sg-{내용 해시 16자}``)
+4. 제안에 **내용 기반** ``id`` 부여 (``sg-{내용 해시 16자}``). 해시는 생성기 출력
+   문구 그대로로 매기고, 화면에 싣는 제목 칸 · ``steps`` 에서만 끝 마침표를 뗍니다(#252).
+   같은 생성 결과를 다시 변환해도 id 가 예전과 같아야 담아 둔 주소가 이어집니다
 5. ``experience_linker.link_suggestions`` — 카탈로그에 없는 경험 id 제거.
    제안은 버리지 않습니다. 아래 "경험 연결" 참고
-6. ``validate_analysis`` — **참조 무결성만** 확인 (아래 "하한 불일치" 참고)
+6. ``validate_analysis`` — **참조 무결성만** 확인 (아래 "하한 불일치" 참고). 문구
+   형식(#252)은 무결성 검증에 섞지 않고 ``suggestion_wording`` 이 따로 봅니다 — 게시를
+   막지 않고 ``wording_problems`` 로 알리기만 합니다
 7. ``check_gate`` — 게시 여부는 이 단계만 결정
 8. 통과분만 반환 (파일 쓰기는 호출부 CLI의 몫)
 
@@ -83,6 +87,10 @@ from career_compass_pipeline.evidence import build_evidence_catalog
 from career_compass_pipeline.experience_linker import link_suggestions
 from career_compass_pipeline.proposal_validator import validate_proposals
 from career_compass_pipeline.publishing_gate import GateResult, check_gate
+from career_compass_pipeline.suggestion_wording import (
+    analysis_wording_problems,
+    strip_trailing_period,
+)
 
 JsonObject = dict[str, Any]
 
@@ -107,6 +115,11 @@ class ConversionResult(TypedDict):
 
     validation_errors: list[str]
     """``validate_analysis`` 참조 무결성 오류 목록. 비어 있으면 통과."""
+
+    wording_problems: list[str]
+    """문구 형식 오류(#252) — 카드 위치와 함께. 게시를 막지 않습니다. 카드 한 장의
+    끝맺음 때문에 조합 전체를 게시하지 않으면 안 되고, 고치는 자리는 갱신 PR 의 세션
+    다시 쓰기입니다(``suggestion_wording`` 모듈 docstring)."""
 
     gate: GateResult | None
     """게이트 판단 결과. ``validation_errors``가 있으면 게이트를 돌리지
@@ -162,12 +175,21 @@ def _content_id(kind: str, parts: Sequence[str]) -> str:
 
 
 def new_suggestion_id(title: str, steps: Sequence[str]) -> str:
-    """``suggestions.new[]`` 의 id."""
+    """``suggestions.new[]`` 의 id.
+
+    **게시본의 id 가 지금 문구의 해시라는 보장은 없습니다.** #252 에서 게시본 624장의
+    제목 칸을 다시 쓰면서 id 는 그대로 두었습니다 — 담아 둔 주소(``?picked=``)와
+    ``/me`` 가 id 로 카드를 찾기 때문입니다. 그래서 다시 쓴 카드의 id 는 **다시 쓰기
+    전** 문구의 해시입니다. 새로 변환한 카드도 id 는 **생성기 원문(끝 마침표
+    포함)** 의 해시이고, 게시본에는 마침표를 뗀 문구가 실려 게시본 문구로 다시
+    해시하면 맞지 않습니다. 이 함수는 새로 만드는 카드에만 쓰고, 게시본 id 를 이
+    함수로 다시 매기지 않습니다(``run_backfill_suggestion_ids.py`` 를 돌리지 않습니다).
+    """
     return _content_id("new", [title, *steps])
 
 
 def deepen_suggestion_id(from_text: str, to_text: str, steps: Sequence[str]) -> str:
-    """``suggestions.deepen[]`` 의 id."""
+    """``suggestions.deepen[]`` 의 id. 게시본 id 와의 관계는 ``new_suggestion_id`` 와 같습니다."""
     return _content_id("deepen", [from_text, to_text, *steps])
 
 
@@ -202,10 +224,12 @@ def _evidence_ids(raw: JsonObject) -> list[str]:
 
 def _map_new_suggestion(raw: JsonObject) -> JsonObject:
     """검증을 통과한 생성기 NewSuggestionDraft를 화면 ``NewSuggestion``으로 매핑."""
-    title = raw.get("title", "")
-    steps: list[str] = raw.get("steps") or []
+    raw_title = raw.get("title", "")
+    raw_steps: list[str] = raw.get("steps") or []
+    title = strip_trailing_period(raw_title)
+    steps = [strip_trailing_period(step) for step in raw_steps]
     return {
-        "id": new_suggestion_id(title, steps),
+        "id": new_suggestion_id(raw_title, raw_steps),
         "title": title,
         "body": raw.get("body", ""),
         "steps": steps,
@@ -217,11 +241,14 @@ def _map_new_suggestion(raw: JsonObject) -> JsonObject:
 
 def _map_deepen_suggestion(raw: JsonObject) -> JsonObject:
     """검증을 통과한 생성기 DeepenSuggestionDraft를 화면 ``DeepenSuggestion``으로 매핑."""
-    from_text = raw.get("from", "")
-    to_text = raw.get("to", "")
-    steps: list[str] = raw.get("steps") or []
+    raw_from = raw.get("from", "")
+    raw_to = raw.get("to", "")
+    raw_steps: list[str] = raw.get("steps") or []
+    from_text = strip_trailing_period(raw_from)
+    to_text = strip_trailing_period(raw_to)
+    steps = [strip_trailing_period(step) for step in raw_steps]
     return {
-        "id": deepen_suggestion_id(from_text, to_text, steps),
+        "id": deepen_suggestion_id(raw_from, raw_to, raw_steps),
         "from": from_text,
         "to": to_text,
         "body": raw.get("body", ""),
@@ -391,6 +418,7 @@ def convert_to_analysis(
         analysis=analysis,
         publish=publish,
         validation_errors=validation_errors,
+        wording_problems=analysis_wording_problems(analysis),
         gate=gate_result,
         dropped_proposals_quote=quote_report["dropped_proposals"],
         dropped_evidence_quote=quote_report["dropped_evidence"],

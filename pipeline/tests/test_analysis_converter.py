@@ -475,3 +475,46 @@ class TestIdenticalSuggestionsDoNotSinkTheCombination:
             **_CONVERT_KWARGS,
         )
         assert result["publish"] == baseline["publish"]
+
+
+def test_trailing_periods_are_stripped_but_id_keeps_generator_text(experience_catalog):
+    """화면 칸에는 마침표를 찍지 않습니다(#252). id 는 생성기 출력 그대로 매겨서, 같은
+    생성 결과를 다시 변환해도 예전 id 가 나옵니다 — 담아 둔 주소가 끊기지 않습니다."""
+    output = _synthetic_generator_output()
+    card = output["suggestions"]["new"][0]
+    card["title"] += "."
+    card["steps"] = ["재고 이벤트를 큐에 넣는다."]
+    result = convert_to_analysis(
+        output,
+        _synthetic_areas(),
+        experience_catalog,
+        generated_at="2026-09-16T00:00:00Z",
+        window_from="2025-09-16",
+        window_to="2026-09-16",
+    )
+    mapped = result["analysis"]["suggestions"]["new"][0]
+    assert mapped["title"] == "재고 이벤트 파이프라인 만들어보기"
+    assert mapped["steps"] == ["재고 이벤트를 큐에 넣는다"]
+    assert mapped["id"] == new_suggestion_id(card["title"], card["steps"])
+    # 마침표는 뗀 뒤라 이 카드에는 문구 오류가 없습니다
+    assert not any(p.startswith("new[0]") for p in result["wording_problems"])
+
+
+def test_wording_problems_do_not_block_publish(experience_catalog):
+    """끝맺음이 틀린 카드가 있어도 조합은 게시됩니다. 어느 카드인지는 알립니다."""
+    output = _synthetic_generator_output()
+    output["suggestions"]["new"][0]["title"] = "재고 이벤트 파이프라인"
+    result = convert_to_analysis(
+        output,
+        _synthetic_areas(),
+        experience_catalog,
+        generated_at="2026-09-16T00:00:00Z",
+        window_from="2025-09-16",
+        window_to="2026-09-16",
+    )
+    assert result["validation_errors"] == []
+    assert result["publish"] is True
+    assert (
+        'new[0] "재고 이벤트 파이프라인": title 끝맺음이 ~기 가 아님: …재고 이벤트 파이프라인'
+        in result["wording_problems"]
+    )

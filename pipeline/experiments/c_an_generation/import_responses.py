@@ -39,6 +39,12 @@ MANIFEST_FILE = MANUAL_DIR / "prompt_manifest.json"
 RESPONSES_DIR = MANUAL_DIR / "responses"
 OUTPUTS_DIR = REPO_ROOT / "data" / "work" / "c_an_outputs"
 
+from career_compass_pipeline.suggestion_wording import (
+    card_label,
+    strip_trailing_period,
+    wording_problems,
+)
+
 
 class SuggestionEvidence(BaseModel):
     article_id: str
@@ -204,6 +210,25 @@ def _experience_problems(
     return None, ([f"경험 항목이 빈 제안 {empty}개"] if empty else [])
 
 
+def _wording_problems(suggestions: "Suggestions") -> list[str]:
+    """제목 칸 끝맺음 · 괄호 등 문구 형식(#252, ``docs/suggestion-wording.md``)을 알립니다.
+
+    **응답을 거부하지 않습니다.** 카드 한 장의 끝맺음 때문에 비싼 생성 응답 전체를 버리면
+    잃는 것이 더 큽니다. 고치는 자리는 갱신 PR 의 세션 다시 쓰기이고, 그래서 어느 카드가
+    무엇이 틀렸는지(``new[2] "…로그 수집기": …``)를 알립니다. 끝 마침표는 변환기가 떼므로
+    뗀 뒤에 봅니다.
+    """
+    found: list[str] = []
+    cards = [("new", i, {"title": d.title}) for i, d in enumerate(suggestions.new)] + [
+        ("deepen", i, {"from": d.from_, "to": d.to}) for i, d in enumerate(suggestions.deepen)
+    ]
+    for kind, index, card in cards:
+        card = {field: strip_trailing_period(value) for field, value in card.items()}
+        errors, warnings = wording_problems(kind, card)
+        found += [f"{card_label(kind, index, card)}: {m}" for m in errors + warnings]
+    return found
+
+
 def main() -> None:
     if not MANIFEST_FILE.exists():
         print("manifest 파일이 없습니다. export_prompts.py를 먼저 실행하세요.")
@@ -214,6 +239,7 @@ def main() -> None:
     imported = 0
     skipped: list[tuple[str, str]] = []
     warned: list[tuple[str, list[str]]] = []
+    wording_warned: list[tuple[str, list[str]]] = []
 
     for row in manifest_rows:
         label = f"{row['company_name']} / {row['job_name']}"
@@ -271,7 +297,10 @@ def main() -> None:
             skipped.append((label, reason))
             continue
 
+        wording_warnings = _wording_problems(result.suggestions)
         row_warnings = count_warnings + exp_warnings
+        if wording_warnings:
+            wording_warned.append((label, wording_warnings))
         if row_warnings:
             warned.append((label, row_warnings))
 
@@ -334,6 +363,17 @@ def main() -> None:
             "    규칙 4 대로 적게 낸 결과일 수 있습니다. 재생성하지 말고 "
             "게시 여부만 팀에서 판단하세요."
         )
+
+    if wording_warned:
+        print()
+        print(
+            f"문구 형식 ({len(wording_warned)}건) — 가져오기는 했습니다. "
+            "갱신 PR 의 세션 다시 쓰기에서 고칩니다(plain_wording/README.md):"
+        )
+        for label, reasons in wording_warned:
+            print(f"  - {label}")
+            for reason in reasons:
+                print(f"      {reason}")
 
     print()
     print(

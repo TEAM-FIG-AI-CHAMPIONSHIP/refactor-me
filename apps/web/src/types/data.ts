@@ -191,7 +191,7 @@ export type NewSuggestion = {
   juniorDemand?: boolean;
 };
 
-/** 이미 만든 것을 발전시킬 것 — A를 만들었다면 → B. */
+/** 이미 만든 것을 발전시킬 것 — A를 만들어 봤다면 → B하기. */
 export type DeepenSuggestion = {
   id: string;
   from: string;
@@ -203,7 +203,7 @@ export type DeepenSuggestion = {
   /**
    * 이 제안이 전제하는 경험 항목.
    *
-   * `from` 이 "…만들었다면" 이므로, 그 경험이 없는 사람에게는 제안 자체가
+   * `from` 이 "…만들어 봤다면" 이므로, 그 경험이 없는 사람에게는 제안 자체가
    * 성립하지 않습니다. 그래서 이쪽은 순서를 바꿉니다 — 전제가 있는 제안이
    * 먼저입니다.
    */

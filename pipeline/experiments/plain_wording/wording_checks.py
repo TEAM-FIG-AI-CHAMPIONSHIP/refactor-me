@@ -10,14 +10,27 @@
 내용에 대해서는 아무것도 보장하지 않으므로, 원문과 견주는 사람 확인을 따로 합니다
 (README "사람이 확인할 것").
 
-같은 검사를 나중에 생성 검증에도 겁니다(#252 할 일 3). 그때 정식 모듈로
-옮깁니다.
+새 카드에는 견줄 원문이 없어, 생성 검증은 카드 한 장의 모양만 보는 별도 모듈
+(``career_compass_pipeline.suggestion_wording``)을 씁니다.
 """
 
 from __future__ import annotations
 
 import re
+import sys
+from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+# 끝맺음 · snake_case 기준은 생성 · 게시 검사와 한 곳에 둡니다 — 두 벌이면 한쪽만 고쳐져
+# 다시 쓰기 검사와 게시 검사가 어긋납니다(#334 리뷰).
+from career_compass_pipeline.suggestion_wording import (
+    HEADING_ENDINGS as ENDINGS,
+)
+from career_compass_pipeline.suggestion_wording import (
+    IDENTIFIER_RE,
+    strip_trailing_period,
+)
 
 # ── 기준 ──────────────────────────────────────────────────────────────────────
 
@@ -27,9 +40,8 @@ WORDING_FIELDS = ("title", "from", "to", "body", "steps")
 
 HEADING_FIELDS = ("title", "from", "to")
 
-# 칸마다 끝맺음(문서의 "칸마다"). 어긋나면 경고입니다. 구현 목표는 원문 그대로라
-# 보지 않습니다.
-ENDINGS = {"title": "기", "from": "봤다면", "to": "기"}
+# 칸마다 끝맺음(``ENDINGS``)은 여기서는 경고입니다. 게시본에 쓰기 전에는
+# ``merge_rewrite`` 가 ``suggestion_wording`` 의 오류로 다시 봅니다.
 
 # 흔한 약어 — 원문에 없었어도 새로 쓰면 오류가 아니라 경고입니다(`userId` → `사용자 ID`).
 ALLOWED_ABBREVIATIONS = {
@@ -48,10 +60,6 @@ NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9.+#/_-]*[A-Za-z0-9+#]|[A-Za-z]")
 # 단위라(`10만 행`) 빼지 않습니다. `도` 는 지금 게시본에 숫자 뒤 0건이라 조사로
 # 뺐는데, `30도` 같은 단위가 들어오면 여기서 다시 봐야 합니다.
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*(?:(?![에을를이가은는와과으로의도])[가-힣%])?")
-# 화면 칸에서 경고하는 식별자는 snake_case 뿐입니다. `useEffect` 처럼 그 직무
-# 개발자가 아는 이름은 그대로 두는 것이 원칙이라(문서 원칙 1), 모양만 보고 가를
-# 수 있는 것은 설정 키 · 컬럼 이름 같은 snake_case 입니다.
-IDENTIFIER_RE = re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -82,7 +90,7 @@ def _heading_text(card: dict[str, Any]) -> str:
 
 def _plain_steps(card: dict[str, Any]) -> list[str]:
     """원문 구현 목표에서 끝 마침표만 뗀 것. 화면 칸에는 마침표를 찍지 않습니다."""
-    return [step.removesuffix(".") for step in card.get("steps") or []]
+    return [strip_trailing_period(step) for step in card.get("steps") or []]
 
 
 def card_text(card: dict[str, Any]) -> str:

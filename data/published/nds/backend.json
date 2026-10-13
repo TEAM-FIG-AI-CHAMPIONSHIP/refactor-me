@@ -61,11 +61,11 @@
         "title": "Bedrock 호출 로그에서 LLMjacking 급증을 잡아내기",
         "body": "탈취된 credential로 Bedrock을 대량 호출하면 비용이 월말 청구서에서야 드러납니다. 실제 계정 없이 가짜 CloudTrail·Model Invocation 로그를 생성해 평소 baseline 대비 modelId별 token 급증을 잡아내고, 임계 초과 시 IAM 제한 정책을 만들어 내는 탐지 파이프라인을 직접 짜 봅니다.",
         "steps": [
-          "평소 트래픽과 공격 트래픽이 섞인 가짜 InvokeModel·Converse 이벤트 로그를 role·modelId·input/output token 필드로 생성한다.",
-          "modelId별 시간대별 token 사용량의 baseline을 계산하고 급증 구간을 탐지하는 규칙을 구현한다.",
-          "bedrock:CallWithBearerToken 이벤트가 나타난 role을 골라 의심 credential 목록으로 뽑는다.",
-          "임계치를 넘으면 해당 role에 deny 정책을 붙이는 IAM JSON을 자동 생성해 출력한다.",
-          "탐지 시각과 차단 정책 생성 시각을 기록해 사고 확산 시간을 리포트로 남긴다."
+          "평소 트래픽과 공격 트래픽이 섞인 가짜 InvokeModel·Converse 이벤트 로그를 role·modelId·input/output token 필드로 생성한다",
+          "modelId별 시간대별 token 사용량의 baseline을 계산하고 급증 구간을 탐지하는 규칙을 구현한다",
+          "bedrock:CallWithBearerToken 이벤트가 나타난 role을 골라 의심 credential 목록으로 뽑는다",
+          "임계치를 넘으면 해당 role에 deny 정책을 붙이는 IAM JSON을 자동 생성해 출력한다",
+          "탐지 시각과 차단 정책 생성 시각을 기록해 사고 확산 시간을 리포트로 남긴다"
         ],
         "domainId": "dom-nds-01",
         "coversItemIds": [
@@ -82,11 +82,11 @@
         "title": "파드와 볼륨의 AZ 충돌을 배포 전에 예측하기",
         "body": "EBS는 단일 AZ 리소스라 멀티 AZ 클러스터에서 파드가 다른 AZ 노드로 스케줄되면 attach가 실패합니다. 쿠버네티스 매니페스트만 읽어 이 충돌을 미리 알려 주는 검사기를 만듭니다. 노트북에서 YAML 파일만으로 시작할 수 있습니다.",
         "steps": [
-          "StatefulSet, PVC, PV의 nodeAffinity, StorageClass 매니페스트를 파싱해 볼륨이 묶인 zone을 추출한다.",
-          "파드의 nodeAffinity와 topology.kubernetes.io/zone 라벨을 비교해 볼륨 zone과 어긋나는 스케줄 가능성을 찾아낸다.",
-          "volumeBindingMode가 Immediate일 때와 WaitForFirstConsumer일 때의 위험도를 다르게 판정한다.",
-          "충돌이 있으면 Node Affinity로 zone을 고정하는 수정안과 EFS로 전환하는 수정안을 함께 제시한다.",
-          "kind 클러스터에 zone 라벨을 붙인 노드 3개를 만들어 예측이 실제 Pending 상태와 맞는지 대조한다."
+          "StatefulSet, PVC, PV의 nodeAffinity, StorageClass 매니페스트를 파싱해 볼륨이 묶인 zone을 추출한다",
+          "파드의 nodeAffinity와 topology.kubernetes.io/zone 라벨을 비교해 볼륨 zone과 어긋나는 스케줄 가능성을 찾아낸다",
+          "volumeBindingMode가 Immediate일 때와 WaitForFirstConsumer일 때의 위험도를 다르게 판정한다",
+          "충돌이 있으면 Node Affinity로 zone을 고정하는 수정안과 EFS로 전환하는 수정안을 함께 제시한다",
+          "kind 클러스터에 zone 라벨을 붙인 노드 3개를 만들어 예측이 실제 Pending 상태와 맞는지 대조한다"
         ],
         "domainId": "dom-nds-01",
         "coversItemIds": [
@@ -102,11 +102,11 @@
         "title": "겹치는 S3 Lifecycle 규칙 중 적용될 규칙 판정하기",
         "body": "여러 Lifecycle 규칙이 한 객체에 겹치면 규칙 순서가 아니라 필터의 구체성과 비용 절감 효과가 적용 규칙을 정합니다. 이 판정 로직을 코드로 옮기고 테스트로 못박습니다. 규칙 JSON과 가짜 객체 목록만 있으면 됩니다.",
         "steps": [
-          "규칙(대상 상태, 기간, prefix, 태그 필터)과 객체(경로, 태그, 현재 버전·이전 버전·삭제 마커 상태)를 입력받는 데이터 구조를 정의한다.",
-          "필터가 더 구체적인 규칙을 먼저 고르고, prefix와 태그가 모두 맞아 겹치면 만료가 빠른 규칙을 고르는 판정 함수를 구현한다.",
-          "동일한 상태와 동일한 필터를 가진 규칙 쌍은 등록 단계에서 거부하도록 검증을 넣는다.",
-          "규칙 순서를 뒤섞어도 결과가 변하지 않는다는 속성 테스트를 작성한다.",
-          "logs/, data/, 전체 prefix 규칙이 섞인 예시로 객체별 적용 규칙과 이유를 출력한다."
+          "규칙(대상 상태, 기간, prefix, 태그 필터)과 객체(경로, 태그, 현재 버전·이전 버전·삭제 마커 상태)를 입력받는 데이터 구조를 정의한다",
+          "필터가 더 구체적인 규칙을 먼저 고르고, prefix와 태그가 모두 맞아 겹치면 만료가 빠른 규칙을 고르는 판정 함수를 구현한다",
+          "동일한 상태와 동일한 필터를 가진 규칙 쌍은 등록 단계에서 거부하도록 검증을 넣는다",
+          "규칙 순서를 뒤섞어도 결과가 변하지 않는다는 속성 테스트를 작성한다",
+          "logs/, data/, 전체 prefix 규칙이 섞인 예시로 객체별 적용 규칙과 이유를 출력한다"
         ],
         "domainId": "dom-nds-03",
         "coversItemIds": [
@@ -122,11 +122,11 @@
         "title": "교차계정 S3 복제 권한 누락을 정책 JSON에서 찾아내기",
         "body": "교차계정 복제는 IAM Role 신뢰관계, Role 권한, 대상 버킷 정책, Manifest 버킷 정책이 모두 맞물려야 하고 하나만 빠져도 실패합니다. 네 문서를 입력받아 빠진 Action과 Principal을 짚어 주는 검증기를 만듭니다.",
         "steps": [
-          "Trust Policy, Role Permissions, 대상 버킷 정책, Manifest 버킷 정책 JSON을 읽어 Principal, Action, Resource를 추출한다.",
-          "s3:ReplicateObject, s3:ReplicateTags, s3:ObjectOwnerOverrideToBucketOwner 같은 필수 Action이 어느 문서에 빠졌는지 찾아낸다.",
-          "Trust Policy에 s3.amazonaws.com과 batchoperations.s3.amazonaws.com이 모두 있는지 확인한다.",
-          "소스·대상·Manifest 버킷의 Versioning 상태 입력값이 Disabled면 복제 불가 오류로 보고한다.",
-          "정상 세트에서 정책 하나씩을 지워 가며 검증기가 각 누락을 정확히 짚는지 테스트로 확인한다."
+          "Trust Policy, Role Permissions, 대상 버킷 정책, Manifest 버킷 정책 JSON을 읽어 Principal, Action, Resource를 추출한다",
+          "s3:ReplicateObject, s3:ReplicateTags, s3:ObjectOwnerOverrideToBucketOwner 같은 필수 Action이 어느 문서에 빠졌는지 찾아낸다",
+          "Trust Policy에 s3.amazonaws.com과 batchoperations.s3.amazonaws.com이 모두 있는지 확인한다",
+          "소스·대상·Manifest 버킷의 Versioning 상태 입력값이 Disabled면 복제 불가 오류로 보고한다",
+          "정상 세트에서 정책 하나씩을 지워 가며 검증기가 각 누락을 정확히 짚는지 테스트로 확인한다"
         ],
         "domainId": "dom-nds-03",
         "coversItemIds": [
@@ -142,11 +142,11 @@
         "title": "DX Gateway·TGW 토폴로지에서 리전당 TGW 1개 위반 검출하기",
         "body": "DX Gateway는 문서상 TGW 3개와 연결되지만 리전당 1개만 라우팅이 활성화됩니다. 계정·리전·TGW·VPC Attachment를 정의한 토폴로지 파일을 읽어 이 제약 위반을 찾고, 단일 TGW에 VPC Attachment로 모으는 구조로 고쳐 주는 검증기를 만듭니다.",
         "steps": [
-          "계정, 리전, TGW, DXGW association, VPC Attachment, VLAN별 환경(PROD, EVENT)을 담는 토폴로지 YAML 형식을 정한다.",
-          "같은 리전에서 하나의 DXGW에 TGW가 둘 이상 association된 경우를 위반으로 검출한다.",
-          "위반 시 나머지 계정을 활성 TGW에 VPC Attachment로 붙이는 수정 토폴로지를 생성한다.",
-          "온프레미스 CIDR과 VPC CIDR이 겹치는 prefix 충돌도 함께 경고한다.",
-          "수정 전후 토폴로지에서 온프레미스가 도달 가능한 VPC 목록을 계산해 비교 출력한다."
+          "계정, 리전, TGW, DXGW association, VPC Attachment, VLAN별 환경(PROD, EVENT)을 담는 토폴로지 YAML 형식을 정한다",
+          "같은 리전에서 하나의 DXGW에 TGW가 둘 이상 association된 경우를 위반으로 검출한다",
+          "위반 시 나머지 계정을 활성 TGW에 VPC Attachment로 붙이는 수정 토폴로지를 생성한다",
+          "온프레미스 CIDR과 VPC CIDR이 겹치는 prefix 충돌도 함께 경고한다",
+          "수정 전후 토폴로지에서 온프레미스가 도달 가능한 VPC 목록을 계산해 비교 출력한다"
         ],
         "domainId": "dom-nds-02",
         "coversItemIds": [
@@ -162,13 +162,13 @@
       {
         "id": "sg-9813a8f500d83f9e",
         "from": "컨테이너로 개발 환경을 다른 사람도 재현할 수 있게 만들어 봤다면",
-        "to": "외부로 나가는 경로가 없는 격리 네트워크에서만 분석 컨테이너를 띄우고, 원본 데이터는 읽기 전용으로 마운트하며, 반출 파일은 민감정보 검사를 통과한 것만 내보내는 구조를 만든다.",
+        "to": "외부로 나가는 경로가 없는 격리 네트워크에서만 분석 컨테이너를 띄우고, 반출 파일은 민감정보 검사를 통과한 것만 내보내는 구조를 만들기",
         "body": "NDS는 Internet Gateway 자체를 붙이지 않아 규칙 실수로 인터넷이 열릴 여지를 없앴고, 데이터는 복제 없이 읽기 전용으로 붙였습니다. 로컬에서는 internal 옵션의 Docker 네트워크와 읽기 전용 볼륨으로 같은 원리를 확인할 수 있습니다.",
         "steps": [
-          "외부 라우트가 없는 internal Docker 네트워크에서 분석 컨테이너를 실행하고 외부 접속이 실패하는지 확인한다.",
-          "원본 데이터 디렉터리를 읽기 전용 볼륨으로 여러 컨테이너에 동시에 붙여 복사본 없이 쓰이는지 확인한다.",
-          "반출 폴더에 올라온 파일에서 주민번호·전화번호 패턴을 검사하고 통과한 파일만 승인 폴더로 옮긴다.",
-          "반입과 반출 이벤트를 시각·사용자와 함께 추가 전용 로그 파일에 기록한다."
+          "외부 라우트가 없는 internal Docker 네트워크에서 분석 컨테이너를 실행하고 외부 접속이 실패하는지 확인한다",
+          "원본 데이터 디렉터리를 읽기 전용 볼륨으로 여러 컨테이너에 동시에 붙여 복사본 없이 쓰이는지 확인한다",
+          "반출 폴더에 올라온 파일에서 주민번호·전화번호 패턴을 검사하고 통과한 파일만 승인 폴더로 옮긴다",
+          "반입과 반출 이벤트를 시각·사용자와 함께 추가 전용 로그 파일에 기록한다"
         ],
         "domainId": "dom-nds-01",
         "fromItemIds": [
@@ -181,13 +181,13 @@
       {
         "id": "sg-fb4cf797a9ad5e36",
         "from": "로컬 쿠버네티스에 서비스를 배포해 운영해 봤다면",
-        "to": "기존 클러스터는 그대로 두고 새 노드 풀을 추가한 뒤 cordon과 drain으로 PodDisruptionBudget을 지키며 파드를 옮기고, 새 클러스터를 만드는 편이 나은 조건은 언제인지 표로 정리한다.",
+        "to": "기존 클러스터는 그대로 두고 새 노드 풀을 추가한 뒤 PodDisruptionBudget을 지키며 파드를 옮기고, 새 클러스터를 만드는 편이 나은 조건은 언제인지 표로 정리하기",
         "body": "NDS는 Amazon Linux 지원 종료에 NodeGroup 교체로 대응해 RBAC, IRSA, Addon, DNS 엔드포인트를 그대로 유지했습니다. kind나 minikube로 노드를 교체하는 절차를 재현하면 서비스 중단 없이 이전되는 원리를 확인할 수 있습니다.",
         "steps": [
-          "kind에 워커 노드 2개를 만들고 replicas 3개 Deployment와 PodDisruptionBudget을 배포한다.",
-          "새 워커 노드를 추가한 뒤 기존 노드에 cordon과 drain을 실행하며 요청이 끊기지 않는지 지속 호출로 확인한다.",
-          "drain 중 PodDisruptionBudget 때문에 대기하는 상황을 만들어 이벤트 메시지를 확인한다.",
-          "VPC 재설계나 격리 요건처럼 새 클러스터가 더 맞는 경우를 노드그룹 교체와 비교해 표로 정리한다."
+          "kind에 워커 노드 2개를 만들고 replicas 3개 Deployment와 PodDisruptionBudget을 배포한다",
+          "새 워커 노드를 추가한 뒤 기존 노드에 cordon과 drain을 실행하며 요청이 끊기지 않는지 지속 호출로 확인한다",
+          "drain 중 PodDisruptionBudget 때문에 대기하는 상황을 만들어 이벤트 메시지를 확인한다",
+          "VPC 재설계나 격리 요건처럼 새 클러스터가 더 맞는 경우를 노드그룹 교체와 비교해 표로 정리한다"
         ],
         "domainId": "dom-nds-01",
         "fromItemIds": [
@@ -200,13 +200,13 @@
       {
         "id": "sg-eb680debe6eeb126",
         "from": "cron으로 DB 덤프를 주기적으로 떠 봤다면",
-        "to": "RPO와 RTO 목표를 먼저 정하고 그에 맞춰 백업 주기와 보존 기간을 정한 뒤, 백업을 실제로 복원해 걸린 시간을 재는 정기 복원 검증을 붙인다.",
+        "to": "RPO와 RTO 목표를 먼저 정하고 그에 맞춰 백업 주기와 보존 기간을 정한 뒤, 백업을 실제로 복원해 걸린 시간을 재는 정기 복원 검증을 붙이기",
         "body": "NDS 글은 백업 주기와 보존 정책이 RPO·RTO에서 나오고, 정기 검증 없이 오래된 백업은 복구되지 않을 수 있다고 강조합니다. 로컬 PostgreSQL 덤프로 이 지표를 실제 수치로 확인할 수 있습니다.",
         "steps": [
-          "RPO 1시간, RTO 10분처럼 목표값을 문서로 정하고 백업 주기를 그 값에서 계산한다.",
-          "태그 또는 이름 규칙으로 백업 대상 DB를 자동 선택하고 최근 24시간은 시간별, 그 이전은 일별로 보존하는 정책을 구현한다.",
-          "백업 완료 때마다 임시 DB로 복원해 행 수 검증을 통과하는지 확인한다.",
-          "복원에 걸린 시간이 RTO를 넘으면 실패로 기록하는 리포트를 만든다."
+          "RPO 1시간, RTO 10분처럼 목표값을 문서로 정하고 백업 주기를 그 값에서 계산한다",
+          "태그 또는 이름 규칙으로 백업 대상 DB를 자동 선택하고 최근 24시간은 시간별, 그 이전은 일별로 보존하는 정책을 구현한다",
+          "백업 완료 때마다 임시 DB로 복원해 행 수 검증을 통과하는지 확인한다",
+          "복원에 걸린 시간이 RTO를 넘으면 실패로 기록하는 리포트를 만든다"
         ],
         "domainId": "dom-nds-01",
         "fromItemIds": [
@@ -219,13 +219,13 @@
       {
         "id": "sg-f178bb8f2ef3ac11",
         "from": "삭제 API를 반복 호출해 대량의 객체를 지워 봤다면",
-        "to": "현재 버전 만료·이전 버전 영구 삭제·불완전 멀티파트 삭제 규칙과 삭제 마커 정리 규칙을 나눠 걸어, 수만 개 객체가 쌓인 버킷을 세션 유지 없이 비운다.",
+        "to": "현재 버전 만료·이전 버전 영구 삭제·불완전 멀티파트 삭제 규칙과 삭제 마커 정리 규칙을 나눠 걸어, 수만 개 객체가 쌓인 버킷을 세션 유지 없이 비우기",
         "body": "NDS 글은 Empty Bucket이나 CLI 반복 삭제가 세션이 끊기면 처음부터 다시 해야 해서, Lifecycle 규칙 두 개로 버킷을 자동으로 비우도록 권합니다. MinIO나 LocalStack 같은 로컬 S3 호환 저장소로 구성해 볼 수 있습니다.",
         "steps": [
-          "버저닝을 켠 로컬 S3 호환 버킷에 객체 수만 개와 이전 버전, 삭제 마커를 만든다.",
-          "반복 삭제 스크립트를 중간에 끊으면 어디까지 지워졌는지 확인해 이어서 지우기의 어려움을 겪어 본다.",
-          "현재 버전과 이전 버전 만료, 불완전 멀티파트 업로드 삭제를 담은 규칙 하나와 만료된 삭제 마커 정리 규칙 하나를 나눠 작성한다.",
-          "두 규칙이 하나로 합쳐지지 않는 이유를 실제 설정 오류나 문서로 확인해 정리한다."
+          "버저닝을 켠 로컬 S3 호환 버킷에 객체 수만 개와 이전 버전, 삭제 마커를 만든다",
+          "반복 삭제 스크립트를 중간에 끊으면 어디까지 지워졌는지 확인해 이어서 지우기의 어려움을 겪어 본다",
+          "현재 버전과 이전 버전 만료, 불완전 멀티파트 업로드 삭제를 담은 규칙 하나와 만료된 삭제 마커 정리 규칙 하나를 나눠 작성한다",
+          "두 규칙이 하나로 합쳐지지 않는 이유를 실제 설정 오류나 문서로 확인해 정리한다"
         ],
         "domainId": "dom-nds-03",
         "fromItemIds": [
@@ -238,13 +238,13 @@
       {
         "id": "sg-e39f208e884c9d37",
         "from": "파일 복사 스크립트를 반복문으로 돌려 객체를 옮겨 봤다면",
-        "to": "객체 목록 매니페스트를 입력으로 병렬 복제 작업을 실행하고 실패 객체를 리포트로 남기며, Job 요청 요금과 객체당 요금으로 총비용을 계산한다.",
+        "to": "객체 목록 매니페스트를 입력으로 병렬 복제 작업을 실행하고, Job 요청 요금과 객체당 요금으로 총비용을 계산하기",
         "body": "NDS는 수천에서 수백만 개 객체를 교차계정·리전으로 옮길 때 CLI 대신 S3 Batch Operations를 권하며 요금 구조를 예시로 계산했습니다. 같은 방식을 로컬 디렉터리 복제 작업에 적용해 병렬 처리·추적·비용 계산을 구현할 수 있습니다.",
         "steps": [
-          "복제할 객체 목록을 CSV 매니페스트로 만들고 목록을 읽어 병렬 워커로 복사하는 작업 실행기를 만든다.",
-          "실패한 객체를 사유와 함께 완료 리포트 파일에 기록한다.",
-          "Job 1건당 0.25달러, 객체 1000개당 0.01달러 요금 모델로 10,000개 복제 비용을 계산하는 함수를 작성한다.",
-          "객체 수가 몇 개를 넘으면 단순 복사보다 작업 방식이 유리한지 손익 기준을 표로 정리한다."
+          "복제할 객체 목록을 CSV 매니페스트로 만들고 목록을 읽어 병렬 워커로 복사하는 작업 실행기를 만든다",
+          "실패한 객체를 사유와 함께 완료 리포트 파일에 기록한다",
+          "Job 1건당 0.25달러, 객체 1000개당 0.01달러 요금 모델로 10,000개 복제 비용을 계산하는 함수를 작성한다",
+          "객체 수가 몇 개를 넘으면 단순 복사보다 작업 방식이 유리한지 손익 기준을 표로 정리한다"
         ],
         "domainId": "dom-nds-03",
         "fromItemIds": [
