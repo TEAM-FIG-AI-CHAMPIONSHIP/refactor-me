@@ -8,8 +8,8 @@ import type {
 } from "@/types/data";
 import {
   describeExperience,
+  experienceAtCompany,
   mePlacement,
-  type Stage,
 } from "@/lib/personalize";
 import { saveExperience, useExperience } from "@/lib/experience-store";
 import { beginMatchFlow } from "@/lib/match-flow-store";
@@ -28,6 +28,7 @@ import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { ExperienceSummary } from "@/components/experience/ExperienceSummary";
 import { pickedHref, useRoadmapPicks } from "@/lib/roadmap-picks";
 import { roadmapFileName } from "@/lib/roadmap-markdown";
+import { objectParticle } from "@/lib/hangul";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
 import { Chip } from "@/components/ui/Chip";
@@ -39,6 +40,7 @@ import {
 } from "@/components/result/SuggestionCards";
 import { SuggestionWindow } from "@/components/result/SuggestionWindow";
 import { unfoldedOrder } from "@/lib/suggestion-fold";
+import { ExperienceAtCompany } from "./ExperienceAtCompany";
 import { RoadmapExport } from "./RoadmapExport";
 
 /**
@@ -52,20 +54,17 @@ import { RoadmapExport } from "./RoadmapExport";
  * 보이지 않았습니다. 특히 `far` 는 제목만 있는 카드가 경험 5개 기준 평균
  * 5.3장 쌓여 화면의 68% 를 차지했습니다 — 가장 덜 급한 칸이 가장 컸습니다.
  *
- * 가르는 것은 카드에 적을 수 있는 경험, 곧 이 직무에서 아직 안 해본 것이
- * 몇 개인가입니다(`mePlacement()`). 이름표는 없고 묶음은 둘입니다.
+ * 맨 위 두 줄이 이 회사 기준으로 내가 어디쯤인지(쓰이는 경험), 다음에 무엇을
+ * 하면 되는지(많이 들어가는 안 해 본 경험)를 말하고(`experienceAtCompany()`),
+ * 아래 창은 **그 경험별로** 프로젝트를 모읍니다.
  *
- *   near     얻을 경험 0~1개 → 지금 경험에서 바로 이어지는 프로젝트
- *   wide     얻을 경험 2개 이상, 이름을 적을 수 없는 카드 → 새 영역
- *
- * 얻을 경험이 0개인 카드만 `지금 바로 시작할 수 있어요` 를 답니다. 카드에는
- * 그 프로젝트를 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에 세워
- * "이걸 배워야 프로젝트를 할 수 있다"고 읽히지 않게 합니다.
+ * 카드에는 그 프로젝트를 하면 얻을 수 있는 경험 이름을 붙입니다. 경험을 앞에
+ * 세워 "이걸 배워야 프로젝트를 할 수 있다"고 읽히지 않게 합니다.
  * ─────────────────────────────────────────────────────────────────────────
  *
  * ── 모양은 원본 결과 화면과 같습니다 ────────────────────────────────────
  *
- * 묶음마다 창(`SuggestionWindow`) 하나, 그 안에 원본과 같은 카드
+ * 창(`SuggestionWindow`) 하나, 그 안의 칸마다 원본과 같은 카드
  * (`ProjectCard`)를 2열로 놓고 4장 뒤는 접습니다(`FoldedGrid`). 담기도 원본처럼
  * 별 · 카드 전체이고, 근거 링크는 늘 보이고 구현 목표만 접힙니다. 내보내기
  * 창도 원본과 같습니다(`ExportWindow`).
@@ -91,98 +90,60 @@ import { RoadmapExport } from "./RoadmapExport";
  * ──────────────────────────────────────────────────────────────────────
  */
 /**
- * 화면에서는 **설명 한 줄만** 씁니다(`GROUP_NOTE`). 이름표를 읽고 다시 그
- * 뜻을 읽던 것을 뜻 하나로 줄입니다. `FIT`·`STEP`·`FAR` 배지도 같이 걷습니다
- * — 세 글자를 읽어도 뜻을 모르고, 아는 사람에게는 옆 문장과 같은 말이었습니다.
+ * ── 왜 경험별 칸인가(#327) ──────────────────────────────────────────────
  *
- * ── 왜 셋이 아니라 둘인가 ──────────────────────────────────────────────
+ * 세 칸(얻을 경험 0 / 1 / 2개 이상)에서 두 묶음(0~1 / 2개 이상)으로 줄였다가
+ * (#321), 얻을 경험 **수**로 나누는 것을 걷었습니다.
  *
- * 세 칸은 **모자란 전제가 0개 / 1개 / 2개 이상**으로 갈렸습니다. 그런데 하나
- * 얻는 것과 여러 개 얻는 것을 가르는 데에 뜻이 없습니다 — 프로젝트를 해서
- * 경험을 얻는 것이 이 화면이 권하는 일이라, 여러 개 얻는 쪽이 벌점이 아닙니다.
+ *   0~1 / 2+     위 묶음에 바로 시작할 카드와 경험이 하나 모자란 카드가 섞여,
+ *                둘 다에 맞는 제목이 없습니다. `지금 경험에서 바로 이어지는`
+ *                아래 카드는 경험 5개 기준 평균 2.6장 중 2.3장이 하나 모자란
+ *                카드였습니다
+ *   0 / 나머지   제목은 정직해지지만 위 묶음이 경험 3·5·8개에서 87% · 77% ·
+ *                61% 확률로 빕니다
+ *   수로 구분 줄  0 / 1 / 2개 이상으로 줄을 그어도 "거의 다 멀다" 만 말했습니다.
+ *                경험 5개 기준 63% 의 경우 `여러 개` 줄이 절반을 넘었습니다
  *
- * 0개짜리를 혼자 칸으로 두는 것도 못 씁니다. 79조합을 경험 수를 바꿔 가며
- * 돌려 보면 그 칸은 경험 1·3·5·8개에서 각각 95% · 86% · 78% · 60% 확률로
- * **빕니다.** 화면에서 가장 위·가장 강조된 자리가 늘 빈 칸이 됩니다.
+ * 맨 위에 이 회사에서 많이 들어가는 안 해 본 경험을 두고 나니, 아래가 수로
+ * 나뉘어 있으면 한 화면에 나누는 기준이 둘이었습니다. 그래서 아래도 **그
+ * 경험 이름**으로 나눕니다 — 위 + 칩의 경험 하나마다 칸 하나입니다.
  *
- * 갈래(`new`/`deepen`)로 자르는 것도 재 봤는데, 전제가 적은 `deepen` 쪽이
- * 먼저 채워져서 **지금 바로 시작할 수 있는 카드의 88~100%가 아래 묶음으로**
- * 내려갔습니다. 가장 먼저 보여야 할 것이 가장 아래로 갑니다.
+ *   지금 바로 시작할 수 있어요    얻을 경험 0개
+ *   {경험}을 얻는 프로젝트 × 최대 3  그 경험이 + 칩에 있는 카드
+ *   그 밖의 프로젝트              어느 칸에도 안 든 카드
  *
- * 그래서 **0~1개 / 2개 이상**으로 자릅니다. 가르는 선이 "경험을 몇 개 얻나"가
- * 아니라 "가진 것에서 이어지나, 새 영역으로 가나"가 되고, 위 묶음이 비는
- * 경우는 경험 1·3·5·8개에서 33% · 21% · 13% · 5.6% 로 내려갑니다.
+ * 카드에 위 경험이 둘 들어 있으면 **두 칸에 다 나옵니다.** 한 번만 두면 위
+ * 칩의 `프로젝트 2개` 아래 칸에 한 장만 보일 수 있습니다 — 다른 한 장이 앞
+ * 칸에 먼저 들어가서입니다. 담기는 카드 id 로 하므로 어느 칸에서 별을 눌러도
+ * 같이 켜지고, 내보내는 글에는 처음 나온 칸에만 적습니다.
  *
- * 오늘 바로 시작할 수 있다는 것(모자란 전제 0개)은 칸이 아니라 **카드 표시**로
- * 남깁니다 — 위 묶음 안에서 먼저 놓고 `바로 시작할 수 있어요` 를 답니다.
+ * 비는 칸은 그리지 않습니다. 칸이 창이 아니라 줄이라, 없어도 화면 구조가
+ * 무너지지 않습니다.
+ *
+ * "앞 칸을 하면 다음 칸이 열린다" 는 단계로는 만들지 않았습니다. 바로 시작할
+ * 카드는 이미 가진 경험만 써서 해도 새 경험이 생기지 않습니다. 하나 모자란
+ * 카드부터 실제로 열리는 순서를 따라가 보면 경험 5개 기준 2.5 → 1.1 → 0.4장
+ * 으로 끝나고 3.8장이 어느 단계에도 들지 않았습니다.
  * ──────────────────────────────────────────────────────────────────────
  */
-type MeGroup = "near" | "wide";
-
-const GROUP_ORDER: MeGroup[] = ["near", "wide"];
 
 /**
- * 묶음은 **카드에 이름을 적을 수 있는 얻을 경험 수**로 정합니다(`mePlacement()`).
+ * 칸 이름. 내보내는 로드맵의 절 제목도 이 말을 그대로 씁니다. 경험 칸은
+ * `{경험}을 얻는 프로젝트` 로 그때그때 만듭니다.
  *
- *   fit      0 개 — 전제를 다 갖춤   → near
- *   step     1 개                   → near
- *   far      2 개 이상               → wide
- *   unnamed  적을 이름이 없음         → wide, 묶음 맨 뒤
- *
- * `unnamed` 는 모자란 전제가 **전부 직무 밖**이거나 요구 경험이 비어 있을
- * 때입니다. 모자란 개수로만 보면 하나여서 `near` 로 갈 수도 있지만, 그 하나를
- * 이 직무 화면에서는 이름으로 적을 수 없습니다 — "바로 이어진다" 고 말해 놓고
- * 무엇이 이어지는지는 못 적습니다. 그래서 `wide` 로 보냅니다.
+ * 가제입니다 — 문구는 #327 에서 다시 정합니다.
  */
-function groupOf(bucket: Stage | "unnamed"): MeGroup {
-  return bucket === "fit" || bucket === "step" ? "near" : "wide";
-}
+const READY_TITLE = "지금 바로 시작할 수 있어요";
+const OTHER_TITLE = "그 밖의 프로젝트";
 
-/**
- * 오늘 바로 시작할 수 있는 카드. 모자란 전제가 하나도 없습니다.
- *
- * 정렬 · 카드 그리기 · 내보내기 세 곳이 같은 판정을 씁니다. 기준이 바뀌면
- * 셋이 같이 바뀌어야 해서 한 곳에 둡니다.
- */
-function isReady(row: { bucket: Stage | "unnamed" }): boolean {
-  return row.bucket === "fit";
-}
-
-/**
- * 묶음의 **제목 자리**에 놓이는 한 줄. 창 안의 큰 제목입니다 — 원본 결과
- * 화면의 무리 이름 자리입니다. 아래에는 프로젝트가 놓이고, 그 카드에 얻을
- * 경험이 붙습니다(#282).
- */
-const GROUP_NOTE: Record<MeGroup, string> = {
-  near: "지금 경험에서 바로 이어지는 프로젝트예요",
-  wide: "새로운 영역으로 넓히는 프로젝트예요",
-};
+/** 위 + 칩이 내려갈 칸의 `id`. 경험 id 는 영문 소문자와 `-` 라 그대로 씁니다. */
+const gainAnchor = (id: string) => `me-gain-${id}`;
 
 /**
  * 창 제목줄의 명령. 원본 결과 화면이 무리마다 `refactor suggest --new` ·
- * `--deepen` 을 쓰듯, 묶음 이름(`near` · `wide`)을 옵션으로 씁니다.
+ * `--deepen` 을 쓰듯, 이 화면의 주소(`/me`)를 옵션으로 씁니다.
  */
-const GROUP_COMMAND: Record<MeGroup, string> = {
-  near: "refactor suggest --near",
-  wide: "refactor suggest --wide",
-};
-
-/** 전제를 다 갖춘 카드에만. 내보내기 글도 이 문장을 그대로 씁니다. */
-const READY_NOTE = "지금 바로 시작할 수 있어요";
-
-/**
- * 묶음이 비었을 때의 같은 자리.
- *
- * 두 묶음은 비어도 남깁니다(#278) — 하나가 통째로 빠지면 고른 경험에 따라
- * 화면 구조가 달라 보입니다. 그런데 제목 자리를 설명이 맡게 되면서, 빈 묶음에
- * `GROUP_NOTE` 를 그대로 두면 **아래에 없는 프로젝트를 가리키는 말**이
- * 됩니다. 그래서 빈 묶음만 문장을 바꿔 답니다. 빈 창에는 이 한 줄만 남고
- * 프로젝트 수와 카드 자리는 없습니다.
- */
-const GROUP_NOTE_EMPTY: Record<MeGroup, string> = {
-  near: "지금 경험에서 바로 이어지는 프로젝트는 아직 없어요",
-  wide: "새로운 영역으로 넓히는 프로젝트는 아직 없어요",
-};
+const WINDOW_COMMAND = "refactor suggest --me";
 
 type Item = {
   id: string;
@@ -195,7 +156,7 @@ type Item = {
   itemIds: string[];
 };
 
-/** 카드 하나와 그 카드를 어느 묶음에, 어떤 경험 줄로 놓을지. */
+/** 카드 하나와 그 카드를 몇 번째에, 어떤 경험 줄로 놓을지. */
 type Row = Item & ReturnType<typeof mePlacement>;
 
 /* ── 화면 ────────────────────────────────────────────────────────────── */
@@ -226,7 +187,10 @@ export function MyStages({
   /** 경험 항목 id → 사람이 읽는 이름. 화면에 id 를 내보이지 않기 위해 받습니다. */
   itemLabels: Record<string, string>;
   experienceHref: string;
-  /** 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). 묶음 이름의 범위입니다. */
+  /**
+   * 이 직무에서 고를 수 있는 항목 id(`roleItemIds()`). 카드에 적을 경험
+   * 이름의 범위입니다.
+   */
   candidateItemIds: string[];
   /** 이 직무에서 고를 수 있는 항목, 카탈로그 순서. 후속 질문 문구와 범위입니다. */
   roleItems: ExperienceItem[];
@@ -240,11 +204,10 @@ export function MyStages({
   const picks = useRoadmapPicks(dataVersion);
 
   /* ── 후속 질문(#256) ──────────────────────────────────────────────────
-     바로 시작할 카드가 없고 아래 묶음이 절반 이상이면 여기서 묻습니다.
-     조건은 `follow-up.ts` 가 `fit`·`far` 로 셉니다. 화면은 칸이 아니라 두
-     묶음이라, 전제가 하나였던 카드는 "해 봤어요" 로 같은 위 묶음 안에서
-     `지금 바로 시작할 수 있어요` 만 붙습니다. 전제가 둘 이상이던 카드는
-     하나가 줄면 아래 묶음에서 위로 올라옵니다. 묻는 곳을 이 화면 하나로 둔
+     바로 시작할 카드가 없고 경험을 둘 이상 얻는 카드가 절반 이상이면 여기서
+     묻습니다. 조건은 `follow-up.ts` 가 `fit`·`far` 로 셉니다. "해 봤어요" 로
+     답한 경험은 위 두 줄과 아래 칸에서 함께 빠지고, 모자란 것이 하나도 안
+     남은 카드는 맨 앞 `바로 시작` 칸으로 올라갑니다. 묻는 곳을 이 화면 하나로 둔
      이유는 두 흐름(회사 흐름의 경험 입력 뒤, 역매칭의 회사 카드 뒤)이 모두
      여기를 지나기 때문입니다. 경험 입력 화면은 묻지 않고 그대로 넘어갑니다.
 
@@ -334,56 +297,89 @@ export function MyStages({
   const chosen = new Set(input.itemIds);
   /* 맨 위 `내 경험` 요약. 역매칭 결과 화면과 같은 값 · 같은 모양입니다. */
   const done = describeExperience(input, catalog, role);
+  /* 그 바로 아래 두 줄 — 고른 경험 중 이 회사에서 쓰이는 것, 아직 안 해 본
+     경험 중 이 회사 프로젝트에 많이 들어가는 것. */
+  const atCompany = experienceAtCompany(
+    items.map((item) => item.itemIds),
+    input,
+    candidateItemIds,
+  );
 
-  /* 묶음과 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
-     개수로 나누므로, 묶음 설명과 카드 줄이 같은 수를 말합니다. */
+  /* 순서와 카드에 적을 이름을 한 번에 정합니다. 직무 안에서 보이는 경험
+     개수로 줄 세우므로, 순서와 카드의 + 칩이 같은 수를 말합니다. */
   const placed: Row[] = items.map((item) => ({
     ...item,
     ...mePlacement(item.itemIds, input, candidateItemIds),
   }));
   const gainedLabel = (ids: string[]) => ids.map(label).join(" · ");
 
-  /* 묶음 안의 순서. 두 가지만 봅니다.
+  /* 칸 안의 순서. **얻을 경험이 적은 것부터**입니다 — 같은 경험을 얻는 카드
+     중에서도 그것 하나만 더하면 되는 카드가 먼저입니다. 같은 수끼리는 원래
+     순서를 지킵니다 — 다시 줄 세울 기준이 없습니다.
 
-     **전제를 다 갖춘 것이 맨 앞**입니다. 오늘 시작할 수 있는 카드가 묶음
-     머리말 바로 아래에 옵니다.
+     **이름 없는 것(`unnamed`)은 맨 뒤**입니다. 모자란 전제가 전부 직무 밖이거나
+     요구 경험이 비어 있어 + 칩을 적을 수 없는 카드라 늘 `그 밖` 칸에 듭니다.
+     얻을 경험 0개로 세면 그 칸 맨 앞에 오는데, 이름 붙은 카드 사이에 끼면 칩
+     줄만 빠진 깨진 카드로 보입니다. 게시본 624장에 해당하는 제안이 0장이라
+     생겼을 때 섞이지 않게만 합니다. */
+  const rows = [...placed].sort(
+    (a, b) =>
+      Number(a.bucket === "unnamed") - Number(b.bucket === "unnamed") ||
+      a.gainedIds.length - b.gainedIds.length,
+  );
 
-     **이름 없는 것(`unnamed`)이 맨 뒤**입니다. 이 카드들은 적을 이름이 없어
-     `얻을 수 있는 경험` 줄이 비는데, 이름 붙은 카드 사이에 끼면 그 줄만 빠진
-     깨진 카드로 보입니다. 전에 접힌 `<details>` 로 맨 아래 두던 것을 정렬로
-     옮깁니다 — 게시본 624장에 해당하는 제안이 0장이라 접는 장치까지 둘 일은
-     아니지만, 생겼을 때 섞이지는 않게 합니다.
+  /* 칸. 위 + 칩의 경험 하나마다 칸 하나이고, 그 앞뒤에 바로 시작 · 그 밖을
+     둡니다. 경험 칸의 카드 수는 위 칩의 `프로젝트 N개` 와 같습니다 — 둘 다
+     "그 경험이 + 칩에 있는 카드" 를 셉니다. */
+  const gainSections = atCompany.often.map(({ id }) => ({
+    key: `gain-${id}`,
+    anchor: gainAnchor(id),
+    gain: true,
+    title: `${label(id)}${objectParticle(label(id))} 얻는 프로젝트`,
+    rows: rows.filter((row) => row.gainedIds.includes(id)),
+  }));
+  const inGain = new Set(
+    gainSections.flatMap((section) => section.rows.map((row) => row.id)),
+  );
+  const sections = [
+    {
+      key: "ready",
+      anchor: undefined,
+      gain: false,
+      title: READY_TITLE,
+      rows: rows.filter((row) => row.bucket === "fit"),
+    },
+    ...gainSections,
+    {
+      key: "other",
+      anchor: undefined,
+      gain: false,
+      title: OTHER_TITLE,
+      rows: rows.filter((row) => row.bucket !== "fit" && !inGain.has(row.id)),
+    },
+  ].filter((section) => section.rows.length > 0);
 
-     나머지는 원래 순서를 지킵니다 — 같은 수만큼 모자란 것끼리 다시 줄 세울
-     기준이 없습니다.
-
-     접을 때도 이 순서를 지킵니다. 원본 결과 화면처럼 4장만 펼치는데, 4장은
-     영역을 번갈아 고르므로(`FoldedGrid`) 그대로 두면 바로 시작할 수 있는
-     카드가 같은 영역이라는 이유로 접힐 수 있습니다. 그래서 위 묶음은 바로
-     시작할 수 있는 카드를, 아래 묶음은 이름 붙은 카드를 먼저 고르게
-     넘깁니다(`first`). */
-  const rank = (row: Row) =>
-    isReady(row) ? 0 : row.bucket === "unnamed" ? 2 : 1;
-  const grouped: Record<MeGroup, Row[]> = { near: [], wide: [] };
-  for (const row of placed) grouped[groupOf(row.bucket)].push(row);
-  for (const group of GROUP_ORDER) {
-    grouped[group].sort((a, b) => rank(a) - rank(b));
-  }
-  const firstOf: Record<MeGroup, ReadonlySet<string>> = {
-    near: new Set(grouped.near.filter(isReady).map((row) => row.id)),
-    wide: new Set(
-      grouped.wide
-        .filter((row) => row.bucket !== "unnamed")
-        .map((row) => row.id),
-    ),
+  /* 접을 때도 칸 안 순서를 지킵니다. 원본 결과 화면처럼 칸마다 4장만 펼치는데,
+     4장은 영역을 번갈아 고르므로(`FoldedGrid`) 한 번에 넘기면 경험이 하나
+     모자란 카드가 같은 영역이라는 이유로 접히고 셋 모자란 카드가 펼쳐질 수
+     있습니다. 그래서 얻을 경험 수마다 한 층으로 나눠, 적은 층부터 고르게
+     넘깁니다(`first`). 이름 없는 카드는 어느 층에도 넣지 않아 맨 마지막에
+     고릅니다. 비어 있는 수는 `filter` 가 건너뜁니다. */
+  const layersOf = (list: Row[]) => {
+    const layers: Set<string>[] = [];
+    for (const row of list) {
+      if (row.bucket === "unnamed") continue;
+      (layers[row.gainedIds.length] ??= new Set()).add(row.id);
+    }
+    return layers.filter(Boolean);
   };
 
   /* 원본 결과 화면과 같은 카드에, 머리만 이 화면의 말을 더합니다.
 
-     전제를 다 갖춘 카드는 제목 **위**에 `지금 바로 시작할 수 있어요` 를
-     답니다. 이 줄만 지금 할지 말지를 정하는 값이라 제목과 함께 눈에 들어와야
-     합니다. 업그레이드 카드에서는 `#` 출발점 줄보다도 위입니다 — 출발점과
-     제목은 "주석 → 아래 줄" 로 붙어 읽혀야 해서 그 사이에 끼우지 않습니다.
+     전에는 전제를 다 갖춘 카드 제목 위에 `지금 바로 시작할 수 있어요` 를
+     강조색으로 달았습니다. 담은 카드의 별과 같은 색이라 담은 카드처럼 보였고,
+     그 카드만 제목이 한 줄 내려가 옆 카드와 어긋났습니다. 이제 맨 앞 구분
+     줄이 같은 말을 하므로 카드에서는 뺍니다.
 
      제목 **아래**에는 경험 칩을 답니다. 이 프로젝트가 요구하는 경험 가운데
      **해 본 것은 ✓**, 이 직무에서 아직 안 해 봐서 **이 프로젝트로 얻을 것은
@@ -398,7 +394,6 @@ export function MyStages({
     row: Row,
     onExpandChange: (expanded: boolean) => void,
   ) => {
-    const ready = isReady(row);
     const doneIds = row.itemIds.filter((id) => chosen.has(id));
     return (
       <ProjectCard
@@ -412,15 +407,6 @@ export function MyStages({
         onExpandChange={onExpandChange}
       >
         <div className="flex flex-col gap-2">
-          {ready && (
-            <p className="flex items-center gap-1.5 text-body-sm text-accent">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
-              />
-              {READY_NOTE}
-            </p>
-          )}
           <CardHead from={row.from} title={row.title} />
           {doneIds.length + row.gainedIds.length > 0 && (
             <ul className="flex flex-wrap gap-1.5 pt-1">
@@ -463,27 +449,32 @@ export function MyStages({
   };
   const roleItemById = new Map(roleItems.map((item) => [item.id, item]));
 
-  /* 로드맵에 실을 것. 고른 순서가 아니라 화면 순서입니다. 묶음은 `near` 다음
-     `wide` 이고, 묶음 안은 다 펼친 화면과 같습니다 — 펼친 4장 다음에 접혀 있던
-     카드(`unfoldedOrder`, 창과 같은 `first`). `grouped` 순서를 그대로 쓰면 같은
+  /* 로드맵에 실을 것. 고른 순서가 아니라 화면 순서입니다. 칸 차례대로, 칸
+     안은 다 펼친 화면과 같습니다 — 펼친 4장 다음에 접혀 있던 카드
+     (`unfoldedOrder`, 칸과 같은 `first`). 칸의 `rows` 순서를 그대로 쓰면 같은
      영역이라 접힌 카드가 글에서만 앞으로 올라옵니다(#325 리뷰).
+
+     두 칸에 나오는 카드는 **처음 나온 칸에만** 적습니다. 화면에서는 위 칩과
+     칸의 수를 맞추려고 겹쳐 두지만, 할 일 목록에 같은 프로젝트가 두 번 있으면
+     두 번 해야 하는 것처럼 읽힙니다.
 
      주소에 담긴 id 중 이 화면에 없는 것은 여기서 빠집니다. 출처 줄의 주소도
      이 목록으로 다시 만들어, 글에 적힌 것과 주소가 여는 것이 같습니다. */
-  const roadmapItems = GROUP_ORDER.flatMap((group) =>
-    unfoldedOrder(grouped[group], { first: firstOf[group] })
-      .filter((row) => picks.has(row.id))
-      .map((row) => ({
-        id: row.id,
-        title: row.title,
-        from: row.from,
-        steps: row.steps,
-        group,
-        ready: isReady(row) ? READY_NOTE : undefined,
-        gained: isReady(row)
-          ? undefined
-          : gainedLabel(row.gainedIds) || undefined,
-      })),
+  const written = new Set<string>();
+  const roadmapItems = sections.flatMap((section) =>
+    unfoldedOrder(section.rows, { first: layersOf(section.rows) })
+      .filter((row) => picks.has(row.id) && !written.has(row.id))
+      .map((row) => {
+        written.add(row.id);
+        return {
+          id: row.id,
+          title: row.title,
+          from: row.from,
+          steps: row.steps,
+          group: section.key,
+          gained: gainedLabel(row.gainedIds) || undefined,
+        };
+      }),
   );
 
   return (
@@ -507,6 +498,18 @@ export function MyStages({
             )
           }
         />
+        {/* 위 칩 줄과 붙으면 고른 경험 목록의 일부로 읽혀서 조금 띄웁니다. */}
+        <div className="pt-3">
+          <ExperienceAtCompany
+            chosenCount={atCompany.chosenIds.length}
+            used={atCompany.usedIds.map(label)}
+            often={atCompany.often.map(({ id, count }) => ({
+              label: label(id),
+              count,
+              href: `#${gainAnchor(id)}`,
+            }))}
+          />
+        </div>
         {/* 기호와 뒤 조사를 한 덩어리로 묶습니다. 따로 두면 좁은 화면에서
             `+` 만 윗줄 끝에 남고 `는 …` 이 아랫줄로 내려갑니다. */}
         <p className="text-body-sm break-keep text-ink-soft">
@@ -526,9 +529,8 @@ export function MyStages({
         </p>
       </div>
 
-      {/* 묶음보다 위에 둡니다. 답하면 아래 카드의 표시나 묶음이 바뀌어야
-          "답하면 결과에 바로 반영돼요" 가 말이 됩니다. 전제 하나만 지워지면
-          같은 위 묶음 안에서 문구만 바뀝니다. */}
+      {/* 창보다 위에 둡니다. 답하면 아래 카드의 순서나 표시가 바뀌어야
+          "답하면 결과에 바로 반영돼요" 가 말이 됩니다. */}
       {followUp && asking && (
         <FollowUpQuestions
           items={followUp.ids.flatMap((id) => roleItemById.get(id) ?? [])}
@@ -546,41 +548,64 @@ export function MyStages({
         </p>
       )}
 
-      {/* 원본 결과 화면의 두 무리 창과 같은 자리 · 같은 모양입니다. 설명
-          자리에는 프로젝트 수를 둡니다 — 두 묶음 모두 프로젝트를 세므로
-          무엇을 센 수인지 붙입니다(#221). 묶음이 비면 수 없이 `아직 없어요`
-          한 줄만 남깁니다 — 제목이 이미 없다고 말하는데 `프로젝트 0개`까지
-          두면 같은 말이 두 번입니다. 세는 이름은 고딕, 수는 고정폭입니다. */}
-      {GROUP_ORDER.map((group) => {
-        const rows = grouped[group];
-        return (
-          <SuggestionWindow
-            key={group}
-            command={GROUP_COMMAND[group]}
-            title={
-              rows.length > 0 ? GROUP_NOTE[group] : GROUP_NOTE_EMPTY[group]
-            }
-            caption={
-              rows.length > 0 ? (
-                <>
-                  프로젝트{" "}
-                  <span className="font-mono tabular-nums">{rows.length}</span>
-                  개
-                </>
-              ) : undefined
-            }
-          >
-            {rows.length > 0 && (
-              <FoldedGrid
-                items={rows}
-                isPicked={picks.has}
-                first={firstOf[group]}
-                renderCard={renderCard}
-              />
-            )}
-          </SuggestionWindow>
-        );
-      })}
+      {/* 프로젝트 창 바로 위에, 위 요약의 "아직 안 해 본 경험" 줄과 아래 칸을
+          잇는 한 줄을 둡니다. 전에는 페이지 제목 아래 "이 직무에 맞는
+          프로젝트를 N개 제안할게요" 가 있어서 `내 경험` 요약을 사이에 두고
+          프로젝트와 멀리 떨어져 있었습니다.
+
+          전체 수는 적지 않습니다. 카드가 두 칸에 겹쳐 나올 수 있어 화면에서
+          세면 N장보다 많을 수 있고, 수는 칸마다 이미 붙어 있습니다.
+
+          창은 원본 결과 화면의 무리 창과 같은 모양이지만 창 제목은 두지
+          않습니다. 칸마다 이름과 수가 있어, 창 머리에서 한 번 더 말하면 같은
+          말이 두 번입니다. 그래서 칸 이름이 이 창의 제목(`h2`)입니다.
+
+          칸 이름은 뒤로 가는 선을 끝까지 그어, 카드 무리를 가르는 줄이라는 것이
+          보이게 합니다. 이름은 카드 제목(`text-h2`)보다 작게 두어 카드보다
+          앞서 튀지 않게 합니다. 경험 칸은 위 칩과 같은 + 를 앞에 둬, 위에서
+          누른 칩이 어느 칸으로 왔는지 보이게 합니다. */}
+      <div className="flex flex-col gap-3">
+        <p className="max-w-3xl text-body text-pretty text-ink-soft">
+          얻을 수 있는 경험별로 프로젝트를 묶었어요
+        </p>
+        <SuggestionWindow command={WINDOW_COMMAND}>
+          <div className="flex flex-col gap-8">
+            {sections.map((section) => (
+              <section
+                key={section.key}
+                id={section.anchor}
+                className="flex scroll-mt-6 flex-col gap-3"
+              >
+                <div className="flex items-center gap-3">
+                  <h2 className="min-w-0 text-body font-semibold text-pretty text-ink">
+                    {section.gain && (
+                      <PlusIcon
+                        size={14}
+                        className="mr-1.5 inline-block align-[-0.125em] text-ink-soft"
+                      />
+                    )}
+                    {section.title}{" "}
+                    <span className="font-normal whitespace-nowrap text-ink-soft">
+                      ·{" "}
+                      <span className="font-mono tabular-nums">
+                        {section.rows.length}
+                      </span>
+                      개
+                    </span>
+                  </h2>
+                  <span aria-hidden="true" className="h-px min-w-6 grow bg-line" />
+                </div>
+                <FoldedGrid
+                  items={section.rows}
+                  isPicked={picks.has}
+                  first={layersOf(section.rows)}
+                  renderCard={renderCard}
+                />
+              </section>
+            ))}
+          </div>
+        </SuggestionWindow>
+      </div>
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}
@@ -592,8 +617,10 @@ export function MyStages({
         )}
         /* 화면에 쓴 문장 그대로 내보냅니다. 붙여 넣은 글을 나중에 화면과 맞춰
            볼 사람이 있어서, 여기만 짧은 이름을 따로 두지 않습니다. */
-        groupTitles={GROUP_NOTE}
-        groupOrder={GROUP_ORDER}
+        groupTitles={Object.fromEntries(
+          sections.map((section) => [section.key, section.title]),
+        )}
+        groupOrder={sections.map((section) => section.key)}
         picked={roadmapItems}
       />
     </div>

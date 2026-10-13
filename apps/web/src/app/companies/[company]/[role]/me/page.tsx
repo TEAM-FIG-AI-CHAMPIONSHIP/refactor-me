@@ -93,8 +93,6 @@ export default async function CompanyResultForMePage({ params }: Props) {
   /* 화면에는 항목 이름을 씁니다. id(`write-tests`)를 그대로 내보이면 무엇을
      더 해야 하는지 읽을 수 없습니다. Map 은 서버 경계를 못 넘어 평범한
      객체로 만듭니다. */
-  const total =
-    analysis.suggestions.new.length + analysis.suggestions.deepen.length;
   const itemById = new Map(
     catalog.groups.flatMap((group) => group.items).map((item) => [item.id, item]),
   );
@@ -116,17 +114,12 @@ export default async function CompanyResultForMePage({ params }: Props) {
           {/* 원본 결과 화면과 같은 제목 블록입니다 — 제목 옆 채용 페이지
               링크, 바로 아래 영역 칩. 제목 블록 안은 gap-3 입니다.
 
-              제목 아래 한 줄은 무내용 문장을 두지 않습니다. 전에는 "고른
-              경험을 기준으로 다시 봤어요" 였는데, 화면이 방금 무슨 일을
-              했는지는 한 글자도 없었습니다. 묶음마다의 수는 클라이언트만 알
-              수 있어(경험이 브라우저에만 있습니다) `MyStages` 의 창이 맡고,
-              여기는 이 화면이 무엇인지만 적습니다. 회사와 직무는 바로 위
-              제목이 이미 말하므로 다시 적지 않습니다.
-
-              #180 의 "세 칸 위 분포 막대" 는 일부러 안 만들었습니다. 두
-              묶음이 세는 것은 모두 프로젝트인데, 고른 경험에 따라 어느 묶음이
-              비는지가 달라 한 막대의 길이로 견주면 거짓 그림이 됩니다.
-              개수는 묶음마다 숫자로 적습니다. */}
+              제목 아래 설명 줄은 두지 않습니다. 전에는 "이 직무에 맞는
+              프로젝트를 N개 제안할게요. 고른 경험에 따라 순서대로 놨어요" 가
+              여기 있었는데, 그 사이에 `내 경험` 요약이 끼어 프로젝트와 멀리
+              떨어져 있었습니다. 프로젝트 수는 `MyStages` 가 프로젝트 창 바로
+              위에 적습니다. "고른 경험에 따라 순서대로" 는 뺐습니다 — 아래 창은
+              이제 순서가 아니라 맨 위 요약의 경험별 칸으로 나뉩니다(#327). */}
           <div className="flex flex-col gap-3">
             <ResultTitle
               company={company}
@@ -135,7 +128,6 @@ export default async function CompanyResultForMePage({ params }: Props) {
               jobName={analysis.job.name}
               careersUrl={entry?.careersUrl}
               flag="--me"
-              description={`이 직무에 맞는 프로젝트를 ${total}개 제안할게요. 고른 경험에 따라 순서대로 놨어요`}
             />
             {analysis.domains.length > 0 && (
               <DomainChips domains={analysis.domains} />
