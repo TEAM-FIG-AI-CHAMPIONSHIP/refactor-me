@@ -279,3 +279,43 @@ export function featuredPath(map: ConnectionMap): {
     projectId: best.project.id,
   };
 }
+
+/**
+ * 그릴 때의 순서 — 선이 덜 엉키도록 문제와 프로젝트를 다시 세웁니다.
+ *
+ * 문제를 처음 인용된 순서, 프로젝트를 얻을 경험 수 순서로 두면 선이 가운데
+ * 열을 위아래로 가로질러 지도가 실타래처럼 보였습니다. 그래서 각 문제 · 프로젝트를
+ * **이어진 경험들의 평균 자리**(barycenter)로 줄 세웁니다. 이어진 경험이
+ * 위쪽이면 위로, 아래쪽이면 아래로 갑니다.
+ *
+ * 가운데 경험 열은 그대로 둡니다 — "해 본 것 → 많이 필요한 것" 순서가 뜻을
+ * 갖고 있어서입니다. 평균이 같으면 원래 순서를 지키고, 이어진 경험이 없는
+ * 노드는 맨 뒤입니다.
+ */
+export function untangle(map: ConnectionMap): ConnectionMap {
+  const at = new Map(map.items.map((item, index) => [item.id, index]));
+  const center = (ids: string[]) => {
+    const spots = ids.flatMap((id) => at.get(id) ?? []);
+    return spots.length > 0
+      ? spots.reduce((sum, n) => sum + n, 0) / spots.length
+      : Number.POSITIVE_INFINITY;
+  };
+  const byCenter = <T extends { id: string }>(
+    nodes: T[],
+    itemsOf: (id: string) => string[],
+  ) =>
+    nodes
+      .map((node, index) => ({ node, index, c: center(itemsOf(node.id)) }))
+      .sort((a, b) => a.c - b.c || a.index - b.index)
+      .map(({ node }) => node);
+
+  return {
+    ...map,
+    problems: byCenter(map.problems, (id) =>
+      map.problemItem.filter((e) => e.from === id).map((e) => e.to),
+    ),
+    projects: byCenter(map.projects, (id) =>
+      map.itemProject.filter((e) => e.to === id).map((e) => e.from),
+    ),
+  };
+}

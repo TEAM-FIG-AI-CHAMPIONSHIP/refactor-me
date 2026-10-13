@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { connectionMap, featuredPath, focusPath } from "./connection-map";
+import {
+  connectionMap,
+  featuredPath,
+  focusPath,
+  untangle,
+} from "./connection-map";
 
 const evidence = [
   { id: "ev-a", title: "배치 부하", url: "https://a", source: "blog" as const },
@@ -126,5 +131,29 @@ describe("연결 지도", () => {
       candidateItemIds: catalog,
     });
     expect(featuredPath(empty)).toBeNull();
+  });
+
+  it("그릴 때는 이어진 경험의 평균 자리로 문제와 프로젝트를 세운다", () => {
+    /* 경험 순서: async(0) lock(1) retry(2).
+       ev-a → async · lock · retry (평균 1), ev-b → lock · retry (평균 1.5)
+       p1 → async · lock (0.5), p2 → lock · retry (1.5) */
+    const drawn = untangle(map);
+    expect(drawn.problems.map((p) => p.id)).toEqual(["ev-a", "ev-b"]);
+    expect(drawn.projects.map((p) => p.id)).toEqual(["p1", "p2"]);
+
+    const flipped = untangle({
+      ...map,
+      problems: [...map.problems].reverse(),
+      projects: [...map.projects].reverse(),
+    });
+    expect(flipped.problems.map((p) => p.id)).toEqual(["ev-a", "ev-b"]);
+    expect(flipped.projects.map((p) => p.id)).toEqual(["p1", "p2"]);
+  });
+
+  it("다시 세워도 경험 열과 선은 그대로다", () => {
+    const drawn = untangle(map);
+    expect(drawn.items).toBe(map.items);
+    expect(drawn.problemItem).toBe(map.problemItem);
+    expect(drawn.itemProject).toBe(map.itemProject);
   });
 });

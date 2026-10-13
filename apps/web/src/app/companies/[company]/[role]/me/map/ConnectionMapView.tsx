@@ -10,12 +10,18 @@ import {
   type MapFocus,
   type MapInputEvidence,
   type MapInputProject,
+  untangle,
 } from "@/lib/connection-map";
 import { cn } from "@/lib/cn";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
-import { ArrowRightIcon, CheckIcon, ExternalIcon, PlusIcon } from "@/components/ui/icons";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ExternalIcon,
+  PlusIcon,
+} from "@/components/ui/icons";
 
 /**
  * 연결 지도 본체.
@@ -72,7 +78,8 @@ type Story = {
 const STEPS = [
   {
     title: "회사가 겪은 문제",
-    body: (s: Story) => `‘${s.problem}’ — ${s.company}의 ${s.source}에 나온 실제 문제예요.`,
+    body: (s: Story) =>
+      `‘${s.problem}’ — ${s.company}의 ${s.source}에 나온 실제 문제예요.`,
   },
   {
     title: "내 경험이 닿는 곳",
@@ -90,15 +97,20 @@ const STEPS = [
   },
   {
     title: "빈칸을 채우는 프로젝트",
-    body: (s: Story) => `‘${s.project}’ — 이 프로젝트로 그 빈칸을 채울 수 있어요.`,
+    body: (s: Story) =>
+      `‘${s.project}’ — 이 프로젝트로 그 빈칸을 채울 수 있어요.`,
   },
   {
     title: "전체 지도",
     body: (s: Story) =>
-      s.more > 0 ? `이런 길이 ${s.more}개 더 있어요. 노드를 눌러 따라가 보세요.` : "노드를 눌러 길을 따라가 보세요.",
+      s.more > 0
+        ? `이런 길이 ${s.more}개 더 있어요. 노드를 눌러 따라가 보세요.`
+        : "노드를 눌러 길을 따라가 보세요.",
   },
 ] as const;
 const LAST = STEPS.length;
+
+type Point = { x: number; y: number };
 
 type Line = {
   key: string;
@@ -108,6 +120,11 @@ type Line = {
   have: boolean;
   /** 경험 → 프로젝트 선인지. 길을 그을 때 문제 → 경험 선 다음에 긋습니다. */
   toProject: boolean;
+  /** 양 끝 노드와 닿는 자리. 연결점(`Port`)을 찍는 데 씁니다. */
+  fromNode: string;
+  toNode: string;
+  a: Point;
+  b: Point;
 };
 
 export function ConnectionMapView({
@@ -138,12 +155,15 @@ export function ConnectionMapView({
   const boardRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef(new Map<string, HTMLElement>());
 
-  const map = connectionMap({
-    projects,
-    evidence,
-    chosen: input?.itemIds ?? [],
-    candidateItemIds,
-  });
+  /* 그릴 때는 선이 덜 엉키는 순서로 세웁니다(`untangle`). */
+  const map = untangle(
+    connectionMap({
+      projects,
+      evidence,
+      chosen: input?.itemIds ?? [],
+      candidateItemIds,
+    }),
+  );
   const featured = featuredPath(map);
   const label = (id: string) => itemLabels[id] ?? id;
   const haveItems = map.items.filter((item) => item.have);
@@ -175,19 +195,27 @@ export function ConnectionMapView({
         const b = at(toKey, "left");
         if (!a || !b) return null;
         const dx = (b.x - a.x) / 2;
-        return `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`;
+        return {
+          a,
+          b,
+          d: `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`,
+        };
       };
       const next: Line[] = [];
       for (const pair of edgeKey.split(",")) {
         if (!pair) continue;
         const [from, to] = pair.split(">");
         const fromProblem = nodeRefs.current.has(`problem:${from}`);
-        const d = fromProblem ? curve(`problem:${from}`, `item:${to}`) : curve(`item:${from}`, `project:${to}`);
-        if (!d) continue;
+        const fromNode = fromProblem ? `problem:${from}` : `item:${from}`;
+        const toNode = fromProblem ? `item:${to}` : `project:${to}`;
+        const shape = curve(fromNode, toNode);
+        if (!shape) continue;
         const itemId = fromProblem ? to : from;
         next.push({
           key: pair,
-          d,
+          ...shape,
+          fromNode,
+          toNode,
           dashed: !have.has(itemId),
           have: have.has(itemId),
           toProject: !fromProblem,
@@ -205,7 +233,9 @@ export function ConnectionMapView({
   const hasStory = featured !== null;
   useEffect(() => {
     if (!ready || step >= LAST) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const timer = window.setTimeout(
       () => setStep(reduce || !hasStory ? LAST : step + 1),
       reduce ? 0 : step === 0 ? 400 : STEP_MS,
@@ -229,7 +259,9 @@ export function ConnectionMapView({
     if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.top >= 120 && rect.bottom <= window.innerHeight - 40) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     el.scrollIntoView({
       block: "center",
       behavior: reduce ? "auto" : "smooth",
@@ -246,7 +278,12 @@ export function ConnectionMapView({
         <ButtonLink
           href={experienceHref}
           className="self-start"
-          onClick={() => beginMatchFlow(role, window.location.pathname + window.location.search)}
+          onClick={() =>
+            beginMatchFlow(
+              role,
+              window.location.pathname + window.location.search,
+            )
+          }
         >
           경험 고르러 가기
           <ArrowRightIcon size={16} />
@@ -263,7 +300,10 @@ export function ConnectionMapView({
   const litEdges = new Set<string>();
   if (featured && step >= 1) {
     litNodes.add(`problem:${featured.problemId}`);
-    const items = [...(step >= 2 ? featured.haveIds : []), ...(step >= 3 ? featured.missingIds : [])];
+    const items = [
+      ...(step >= 2 ? featured.haveIds : []),
+      ...(step >= 3 ? featured.missingIds : []),
+    ];
     for (const id of items) {
       litNodes.add(`item:${id}`);
       litEdges.add(`${featured.problemId}>${id}`);
@@ -280,8 +320,20 @@ export function ConnectionMapView({
   /* 노드를 바꿔 고를 때마다 선을 처음부터 다시 긋도록 열쇠에 섞습니다. */
   const drawGen = focus ? `${focus.kind}:${focus.id}` : "story";
 
+  /* 연결점 — 노드 · 방향마다 하나. */
+  const portByKey = new Map<string, { key: string; node: string; at: Point }>();
+  for (const line of lines) {
+    const out = `${line.fromNode}>`;
+    const into = `>${line.toNode}`;
+    portByKey.set(out, { key: out, node: line.fromNode, at: line.a });
+    portByKey.set(into, { key: into, node: line.toNode, at: line.b });
+  }
+  const ports = [...portByKey.values()];
+
   /** 노드 하나의 지금 모습. */
-  const nodeState = (key: string): "hidden" | "ghost" | "lit" | "on" | "dim" => {
+  const nodeState = (
+    key: string,
+  ): "hidden" | "ghost" | "lit" | "on" | "dim" => {
     if (step === 0) return "hidden";
     if (!exploring) return litNodes.has(key) ? "lit" : "ghost";
     if (path) return path.nodes.has(key) ? "lit" : "dim";
@@ -289,7 +341,9 @@ export function ConnectionMapView({
   };
   /* 선이 닿은 뒤에 밝아지게 늦춥니다. 문제는 첫 노드라 기다릴 선이 없습니다. */
   const arrive = (key: string, kind: MapFocus["kind"]) =>
-    !exploring && kind !== "problem" && litNodes.has(key) ? { transitionDelay: `${ARRIVE_MS}ms` } : undefined;
+    !exploring && kind !== "problem" && litNodes.has(key)
+      ? { transitionDelay: `${ARRIVE_MS}ms` }
+      : undefined;
   const nodeWrap = (state: ReturnType<typeof nodeState>) =>
     cn(
       "transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none",
@@ -304,13 +358,19 @@ export function ConnectionMapView({
   };
   const select = (next: MapFocus) => {
     if (!exploring) return;
-    setFocus(focus && focus.kind === next.kind && focus.id === next.id ? null : next);
+    setFocus(
+      focus && focus.kind === next.kind && focus.id === next.id ? null : next,
+    );
   };
-  const isFocused = (kind: MapFocus["kind"], id: string) => focus?.kind === kind && focus.id === id;
+  const isFocused = (kind: MapFocus["kind"], id: string) =>
+    focus?.kind === kind && focus.id === id;
 
   const story: Story = {
     company: companyName,
-    source: map.problems.find((p) => p.id === featured?.problemId)?.source === "job" ? "채용 공고" : "기술 블로그",
+    source:
+      map.problems.find((p) => p.id === featured?.problemId)?.source === "job"
+        ? "채용 공고"
+        : "기술 블로그",
     problem: map.problems.find((p) => p.id === featured?.problemId)?.title,
     have: featured?.haveIds.map(label) ?? [],
     missing: featured?.missingIds.map(label) ?? [],
@@ -338,35 +398,43 @@ export function ConnectionMapView({
           setStep(0);
         }}
         onSkip={() => setStep(LAST)}
-        focusNote={path && focus ? describeFocus(map, focus, path, label) : undefined}
+        focusNote={
+          path && focus ? describeFocus(map, focus, path, label) : undefined
+        }
         onClearFocus={() => setFocus(null)}
       />
 
-      <TerminalWindow title="refactor map --me" bodyClassName="bg-paper p-4 font-sans sm:p-6">
+      <TerminalWindow
+        title="refactor map --me"
+        bodyClassName="bg-paper p-4 font-sans sm:p-6"
+      >
         <div ref={boardRef} className="relative">
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
           >
             {/* 바닥 층. 전체 지도에서만 옅게 깝니다. 긋는 층에 오른 선은
-                여기서 빼 두 번 겹치지 않게 합니다. */}
+                여기서 빼 두 번 겹치지 않게 합니다.
+
+                바닥 선은 모두 가는 실선입니다. 점선은 밝힌 길의 빈 경험에만
+                씁니다 — 바닥까지 점선이면 지도 전체가 지글거려 정작 밝힌
+                점선이 묻혔습니다. */}
             {lines.map((line) => (
               <path
                 key={line.key}
                 d={line.d}
                 fill="none"
-                strokeWidth={1.25}
-                strokeDasharray={line.dashed ? "4 4" : undefined}
+                strokeWidth={1}
                 className={cn(
                   "transition-opacity duration-700 motion-reduce:transition-none",
                   line.have ? "stroke-accent" : "stroke-ink-muted",
                   !exploring || drawnEdges.has(line.key)
                     ? "opacity-0"
                     : path
-                      ? "opacity-[0.07]"
+                      ? "opacity-[0.06]"
                       : line.have
-                        ? "opacity-50"
-                        : "opacity-30",
+                        ? "opacity-45"
+                        : "opacity-25",
                 )}
               />
             ))}
@@ -384,20 +452,59 @@ export function ConnectionMapView({
                   delay={path && line.toProject ? DRAW_MS * 0.6 : 0}
                 />
               ))}
+
+            {/* 연결점. 선이 카드 가장자리에 그냥 닿으면 어디로 이어지는지
+                흐릿해서, 닿는 자리에 점을 찍습니다. 한 노드의 선은 모두 같은
+                자리에서 나가므로 노드 · 방향마다 하나입니다. 밝힌 노드의 점은
+                채웁니다. */}
+            {ports.map((port) => {
+              const state = nodeState(port.node);
+              return (
+                <circle
+                  key={port.key}
+                  cx={port.at.x}
+                  cy={port.at.y}
+                  r={state === "lit" ? 3.5 : 2.5}
+                  strokeWidth={1.25}
+                  style={arrive(
+                    port.node,
+                    port.node.split(":")[0] as MapFocus["kind"],
+                  )}
+                  className={cn(
+                    "transition-[opacity,r] duration-500 motion-reduce:transition-none",
+                    state === "lit"
+                      ? "fill-accent stroke-accent"
+                      : "fill-paper stroke-ink-muted",
+                    state === "hidden" && "opacity-0",
+                    (state === "ghost" || state === "dim") && "opacity-30",
+                  )}
+                />
+              );
+            })}
           </svg>
 
           <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)_minmax(0,1fr)] lg:gap-x-20">
-            <Column title="회사가 겪은 문제" count={map.problems.length}>
+            <Column
+              index={1}
+              title="회사가 겪은 문제"
+              count={map.problems.length}
+            >
               {map.problems.map((problem) => {
                 const key = `problem:${problem.id}`;
                 const state = nodeState(key);
                 return (
-                  <li key={key} ref={ref(key)} className={cn("relative", nodeWrap(state))}>
+                  <li
+                    key={key}
+                    ref={ref(key)}
+                    className={cn("relative", nodeWrap(state))}
+                  >
                     <button
                       type="button"
                       aria-pressed={isFocused("problem", problem.id)}
                       disabled={!exploring}
-                      onClick={() => select({ kind: "problem", id: problem.id })}
+                      onClick={() =>
+                        select({ kind: "problem", id: problem.id })
+                      }
                       title={problem.title}
                       className={cn(
                         nodeBase,
@@ -410,9 +517,13 @@ export function ConnectionMapView({
                       )}
                     >
                       <span className="font-mono text-meta text-ink-muted">
-                        {problem.source === "blog" ? "기술 블로그" : "채용 공고"}
+                        {problem.source === "blog"
+                          ? "기술 블로그"
+                          : "채용 공고"}
                       </span>
-                      <span className="line-clamp-2 text-body-sm font-medium break-keep text-ink">{problem.title}</span>
+                      <span className="line-clamp-2 text-body-sm font-medium break-keep text-ink">
+                        {problem.title}
+                      </span>
                     </button>
                     <a
                       href={problem.url}
@@ -428,12 +539,17 @@ export function ConnectionMapView({
               })}
             </Column>
 
-            <Column title="필요한 경험" count={map.items.length}>
+            <Column index={2} title="필요한 경험" count={map.items.length}>
               {map.items.map((item) => {
                 const key = `item:${item.id}`;
                 const state = nodeState(key);
                 return (
-                  <li key={key} ref={ref(key)} style={arrive(key, "item")} className={nodeWrap(state)}>
+                  <li
+                    key={key}
+                    ref={ref(key)}
+                    style={arrive(key, "item")}
+                    className={nodeWrap(state)}
+                  >
                     <button
                       type="button"
                       aria-pressed={isFocused("item", item.id)}
@@ -443,9 +559,14 @@ export function ConnectionMapView({
                       className={cn(
                         nodeBase,
                         "flex items-center gap-2 px-3 py-2",
-                        item.have ? "border-accent" : "border-dashed border-ink-muted",
+                        item.have
+                          ? "border-accent"
+                          : "border-dashed border-ink-muted",
                         state === "lit" && !focus && "ring-4 ring-accent/15",
-                        state === "lit" && !item.have && !focus && "border-accent",
+                        state === "lit" &&
+                          !item.have &&
+                          !focus &&
+                          "border-accent",
                         isFocused("item", item.id)
                           ? "bg-accent-tint"
                           : item.have
@@ -456,7 +577,10 @@ export function ConnectionMapView({
                       {item.have ? (
                         <CheckIcon size={14} className="shrink-0 text-accent" />
                       ) : (
-                        <PlusIcon size={14} className="shrink-0 text-ink-soft" />
+                        <PlusIcon
+                          size={14}
+                          className="shrink-0 text-ink-soft"
+                        />
                       )}
                       <span
                         className={cn(
@@ -465,7 +589,11 @@ export function ConnectionMapView({
                         )}
                       >
                         {label(item.id)}
-                        <span className="sr-only">{item.have ? " — 해 본 경험" : " — 아직 비어 있는 경험"}</span>
+                        <span className="sr-only">
+                          {item.have
+                            ? " — 해 본 경험"
+                            : " — 아직 비어 있는 경험"}
+                        </span>
                       </span>
                       <span
                         className="shrink-0 font-mono text-caption tabular-nums text-ink-muted"
@@ -479,17 +607,24 @@ export function ConnectionMapView({
               })}
             </Column>
 
-            <Column title="다음 프로젝트" count={map.projects.length}>
+            <Column index={3} title="다음 프로젝트" count={map.projects.length}>
               {map.projects.map((project) => {
                 const key = `project:${project.id}`;
                 const state = nodeState(key);
                 return (
-                  <li key={key} ref={ref(key)} style={arrive(key, "project")} className={nodeWrap(state)}>
+                  <li
+                    key={key}
+                    ref={ref(key)}
+                    style={arrive(key, "project")}
+                    className={nodeWrap(state)}
+                  >
                     <button
                       type="button"
                       aria-pressed={isFocused("project", project.id)}
                       disabled={!exploring}
-                      onClick={() => select({ kind: "project", id: project.id })}
+                      onClick={() =>
+                        select({ kind: "project", id: project.id })
+                      }
                       title={project.title}
                       style={arrive(key, "project")}
                       className={cn(
@@ -508,7 +643,10 @@ export function ConnectionMapView({
                       <span className="text-caption text-ink-soft">
                         {project.gainedIds.length > 0 ? (
                           <>
-                            <PlusIcon size={11} className="mr-1 inline-block align-[-0.1em]" />
+                            <PlusIcon
+                              size={11}
+                              className="mr-1 inline-block align-[-0.1em]"
+                            />
                             {project.gainedIds.map(label).join(" · ")}
                           </>
                         ) : (
@@ -537,11 +675,26 @@ export function ConnectionMapView({
  *
  * 모션 줄이기면 애니메이션이 없고 가림막은 처음부터 다 그어진 상태입니다.
  */
-function DrawnLine({ id, line, delay }: { id: string; line: Line; delay: number }) {
+function DrawnLine({
+  id,
+  line,
+  delay,
+}: {
+  id: string;
+  line: Line;
+  delay: number;
+}) {
   const maskId = `map-draw-${id.replace(/[^a-zA-Z0-9-]/g, "_")}`;
   return (
     <g>
-      <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+      <mask
+        id={maskId}
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+      >
         <path
           d={line.d}
           fill="none"
@@ -568,12 +721,31 @@ function DrawnLine({ id, line, delay }: { id: string; line: Line; delay: number 
   );
 }
 
-function Column({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
+/**
+ * 지도의 한 열. 머리는 번호 · 이름 · 수이고, 아래 구분선이 열의 시작을 긋습니다.
+ * 번호는 왼쪽에서 오른쪽으로 읽는 순서 — 문제 → 경험 → 프로젝트 — 를 말합니다.
+ */
+function Column({
+  index,
+  title,
+  count,
+  children,
+}: {
+  index: number;
+  title: string;
+  count: number;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="flex items-baseline gap-2 text-body-sm font-medium text-ink-soft">
-        {title}
-        <span className="font-mono text-caption tabular-nums text-ink-muted">{count}</span>
+    <section className="flex flex-col gap-4">
+      <h2 className="flex items-baseline gap-2 border-b border-line-strong pb-2.5">
+        <span className="font-mono text-meta text-accent tabular-nums">
+          {String(index).padStart(2, "0")}
+        </span>
+        <span className="text-body-sm font-semibold text-ink">{title}</span>
+        <span className="ml-auto font-mono text-caption text-ink-muted tabular-nums">
+          {count}
+        </span>
       </h2>
       {/* 세 열의 높이가 달라 가운데로 모읍니다. 위로 붙이면 짧은 열에서 나가는
           선이 모두 위로 몰려 기울어집니다. */}
@@ -613,9 +785,18 @@ function StoryBar({
         {STEPS.map((s, index) => {
           const n = index + 1;
           return (
-            <li key={s.title} aria-current={n === step ? "step" : undefined} className="flex min-w-0 flex-col gap-1.5">
-              <span aria-hidden="true" className="relative h-1 overflow-hidden rounded-full bg-line">
-                {(n < step || (n === step && last)) && <span className="absolute inset-0 bg-accent" />}
+            <li
+              key={s.title}
+              aria-current={n === step ? "step" : undefined}
+              className="flex min-w-0 flex-col gap-1.5"
+            >
+              <span
+                aria-hidden="true"
+                className="relative h-1 overflow-hidden rounded-full bg-line"
+              >
+                {(n < step || (n === step && last)) && (
+                  <span className="absolute inset-0 bg-accent" />
+                )}
                 {n === step && !last && (
                   <span
                     key={step}
@@ -640,7 +821,10 @@ function StoryBar({
 
       <div className="flex min-h-10 items-center justify-between gap-3">
         {/* 단계가 바뀔 때 스크린리더가 새 문장을 읽게 합니다. */}
-        <p aria-live="polite" className="min-w-0 text-body break-keep text-pretty text-ink">
+        <p
+          aria-live="polite"
+          className="min-w-0 text-body break-keep text-pretty text-ink"
+        >
           {step === 0 ? null : (
             <>
               <span className="mr-2 font-mono text-caption text-accent sm:hidden">
@@ -652,11 +836,19 @@ function StoryBar({
         </p>
         <div className="flex shrink-0 items-center gap-2">
           {focusNote ? (
-            <Button variant="secondary" className="min-h-10 px-4" onClick={onClearFocus}>
+            <Button
+              variant="secondary"
+              className="min-h-10 px-4"
+              onClick={onClearFocus}
+            >
               전체 보기
             </Button>
           ) : last ? (
-            <Button variant="ghost" className="min-h-10 px-3" onClick={onReplay}>
+            <Button
+              variant="ghost"
+              className="min-h-10 px-3"
+              onClick={onReplay}
+            >
               다시 보기
             </Button>
           ) : (
@@ -678,11 +870,15 @@ function describeFocus(
   label: (id: string) => string,
 ): string {
   const ids = (kind: string) =>
-    [...path.nodes].filter((key) => key.startsWith(`${kind}:`)).map((key) => key.slice(kind.length + 1));
+    [...path.nodes]
+      .filter((key) => key.startsWith(`${kind}:`))
+      .map((key) => key.slice(kind.length + 1));
   const problems = ids("problem").length;
   const projects = ids("project").length;
   const items = ids("item");
-  const have = items.filter((id) => map.items.some((item) => item.id === id && item.have)).length;
+  const have = items.filter((id) =>
+    map.items.some((item) => item.id === id && item.have),
+  ).length;
 
   if (focus.kind === "problem") {
     const title = map.problems.find((p) => p.id === focus.id)?.title ?? "";
