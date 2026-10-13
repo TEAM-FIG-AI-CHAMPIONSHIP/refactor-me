@@ -207,6 +207,54 @@ export function mePlacement(
 }
 
 /**
+ * `/me` 맨 위 요약 — 이 회사 기준으로 내가 어디쯤이고, 다음에 무엇을 하면 되나.
+ *
+ * 카드만으로는 이 둘이 안 보였습니다. 고른 경험 가운데 이 회사 프로젝트에
+ * 한 번이라도 쓰이는 것은 무작위로 고르면 평균 32% 라, 5개를 넣어도 카드에
+ * ✓ 로 보이는 것은 한두 개입니다. 나머지는 어디에도 안 나와 "넣은 게 반영이
+ * 안 됐나" 로 읽힙니다. 그리고 아직 안 해 본 경험은 카드마다 + 칩으로 흩어져
+ * 있어, 어느 것이 이 회사에서 자주 나오는지는 카드를 다 세어야 알았습니다.
+ *
+ *   usedIds   고른 경험 중 이 회사 프로젝트가 요구하는 것
+ *   often     아직 안 해 본 경험 중 이 회사 프로젝트에 많이 들어가는 것.
+ *             카드의 + 칩과 같은 범위(이 직무에서 고를 수 있는 것)만 셉니다
+ *
+ * 순서는 둘 다 경험 목록 순서이고, `often` 은 많이 들어가는 것부터입니다 —
+ * 같은 수끼리는 경험 목록 순서라 같은 입력이면 늘 같습니다.
+ */
+export function experienceAtCompany(
+  /** 프로젝트마다 요구하는 경험 id. */
+  projects: string[][],
+  input: ExperienceInput,
+  /** 이 직무에서 고를 수 있는 항목만(`roleItemIds()`). */
+  candidateItemIds: string[],
+  limit = 3,
+): {
+  chosenIds: string[];
+  usedIds: string[];
+  often: { id: string; count: number }[];
+} {
+  const chosen = new Set(input.itemIds);
+  const required = new Set(projects.flat());
+  const chosenIds = candidateItemIds.filter((id) => chosen.has(id));
+  const usedIds = chosenIds.filter((id) => required.has(id));
+
+  const count = new Map<string, number>();
+  for (const ids of projects) {
+    for (const id of new Set(ids)) {
+      if (!chosen.has(id)) count.set(id, (count.get(id) ?? 0) + 1);
+    }
+  }
+  const often = candidateItemIds
+    .filter((id) => count.has(id))
+    .map((id) => ({ id, count: count.get(id) ?? 0 }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+
+  return { chosenIds, usedIds, often };
+}
+
+/**
  * 역량 하나와, 그 역량이 이 회사에서 열어 주는 제안들.
  *
  * ─────────────────────────────────────────────────────────────────────────
