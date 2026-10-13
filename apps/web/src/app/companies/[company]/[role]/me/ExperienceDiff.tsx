@@ -180,9 +180,9 @@ function Hunk<T>({
             type="button"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="grid min-h-8 w-full cursor-pointer grid-cols-[1.75rem_minmax(0,1fr)] items-center text-left text-caption text-accent hover:bg-diff-hunk"
+            className="flex min-h-8 w-full cursor-pointer items-center gap-1.5 pr-4 pl-7 text-left text-caption text-accent hover:bg-diff-hunk"
           >
-            <span aria-hidden="true" className="text-center font-mono">
+            <span aria-hidden="true" className="font-mono">
               {open ? "⌃" : "⋯"}
             </span>
             {open ? "접기" : `${folded}개 더 보기`}
@@ -197,9 +197,11 @@ function Hunk<T>({
  * 무리 머리줄. 기호만 고정폭입니다 — 고정폭 한글은 자간이 벌어집니다.
  *
  * 글자는 경험 이름과 같은 세로선(기호 칸 `1.75rem` 뒤)에서 시작합니다.
- * `+` · `⋯` 같은 기호만 그 왼쪽 칸에 걸칩니다 — GitHub diff 처럼. 전에는
+ * diff 기호 `+` 만 그 왼쪽 칸에 걸칩니다 — GitHub diff 처럼. 전에는
  * 머리줄만 `px-4` 에서 시작해 이름 · 머리줄 · 접은 줄이 세 군데서 시작했습니다.
- * 창 맨 위 머리줄과 고른 경험 칩 줄도 같은 세로선(`pl-7`)에 맞춥니다.
+ * 창 맨 위 머리줄과 고른 경험 칩 줄, 접은 줄(`⋯ N개 더 보기`)도 같은 세로선
+ * (`pl-7`)에서 시작합니다. 왼쪽 칸에 걸치는 건 diff 기호 `+` 하나뿐입니다 —
+ * `⋯` 까지 걸치면 `+` 가 없는 무리에서 혼자 튀어나와 보였습니다.
  */
 function HunkHead({ children }: { children: React.ReactNode }) {
   return (
