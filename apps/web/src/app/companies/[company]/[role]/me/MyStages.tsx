@@ -220,9 +220,6 @@ export function MyStages({
   );
   const label = (id: string) => itemLabels[id] ?? id;
   const diff = meDiff(items, input, candidateItemIds);
-  const domainLabels = new Map(
-    analysis.domains.map((domain) => [domain.id, domain.label]),
-  );
 
   /* 묶음은 둘이고, 가르는 선은 "필요한 경험 중 안 해 본 게 있나" 하나입니다.
      위 묶음은 비어도 남깁니다 — 경험에 따라 화면 구조가 달라 보이지 않게,
@@ -338,7 +335,6 @@ export function MyStages({
         used={diff.used}
         wanted={diff.wanted}
         label={label}
-        domainLabel={(id) => domainLabels.get(id) ?? id}
         editHref={experienceHref}
         onEdit={editExperience}
       />

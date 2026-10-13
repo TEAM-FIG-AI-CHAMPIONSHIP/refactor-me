@@ -10,11 +10,7 @@ const input = (...itemIds: string[]): ExperienceInput => ({
 /** 이 직무 경험 입력에 나오는 순서. */
 const catalog = ["a", "b", "c", "d", "e", "f"];
 
-const card = (id: string, ...itemIds: string[]) => ({
-  id,
-  domainId: id === "far" ? "d2" : "d1",
-  itemIds,
-});
+const card = (id: string, ...itemIds: string[]) => ({ id, itemIds });
 
 const ids = (rows: { id: string }[]) => rows.map((row) => row.id);
 
@@ -30,16 +26,16 @@ describe("/me diff", () => {
   it("고른 경험을 입력 순서로 두고, 프로젝트에 쓰이는 것을 센다", () => {
     expect(diff.chosen).toEqual(["a", "b", "f"]);
     expect(diff.used).toEqual([
-      { itemId: "a", count: 2, domainIds: ["d1"] },
-      { itemId: "b", count: 1, domainIds: ["d1"] },
+      { itemId: "a", count: 2 },
+      { itemId: "b", count: 1 },
     ]);
   });
 
   it("안 해 본 경험은 많이 나오는 순서다", () => {
     expect(diff.wanted).toEqual([
-      { itemId: "c", count: 3, domainIds: ["d1", "d2"] },
-      { itemId: "d", count: 1, domainIds: ["d1"] },
-      { itemId: "e", count: 1, domainIds: ["d2"] },
+      { itemId: "c", count: 3 },
+      { itemId: "d", count: 1 },
+      { itemId: "e", count: 1 },
     ]);
   });
 

@@ -12,23 +12,29 @@ import { cn } from "@/lib/cn";
 /** 무리마다 처음에 펼쳐 둘 줄 수. 경험을 많이 골라도 창 높이가 거의 같습니다. */
 const SHOWN = { used: 2, wanted: 2 } as const;
 
-/** 줄의 세 칸. 머리줄과 경험 줄이 같은 칸을 씁니다. */
-const COLUMNS =
-  "grid grid-cols-[1.75rem_minmax(0,1fr)] sm:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1.6fr)_5.5rem]";
+/** 줄의 칸. 머리줄과 경험 줄이 같은 칸을 씁니다. */
+const COLUMNS = "grid grid-cols-[1.75rem_minmax(0,1fr)]";
 
 /**
  * 내 경험과 이 회사 기술 블로그에서 나온 프로젝트를 맞댄 diff — `/me` 의 맨 위.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * 머리줄 바로 아래에 내가 고른 경험을 칩으로 한 번 다 보여 줍니다(경험 입력
- * 화면 순서). 그 아래 diff 에서 경험 하나가 한 줄이고, 줄은 세 칸입니다 — **경험 · 쓰이는 영역 ·
- * 프로젝트 수.** 칸 이름은 맨 위 머리줄에 한 번만 적습니다. 영역은 그
- * 경험이 들어간 프로젝트의 영역이고, 제목 아래 영역 칩과 같은 이름입니다.
+ * 화면 순서). 그 아래 diff 에서 경험 하나가 한 줄이고, 줄에는 경험 이름만
+ * 둡니다. 많이 나오는 경험이 위에 옵니다.
  *
- *   @@ 프로젝트에서 쓰이는 내 경험 6개 @@
- *      API 계약 설계     레거시 결제 시스템 재설계와 원장 현대화 외 1곳    2개
- *   @@ 프로젝트에서 새로 얻을 수 있는 경험 13개 @@
- *   +  성능 병목 개선    대규모 서버·배치 인프라 운영 체계화 외 1곳        3개
+ *   @@ 프로젝트에서 쓰이는 내 경험 6개 @@  │ @@ 프로젝트에서 새로 얻을 수 있는 경험 13개 @@
+ *      API 계약 설계                       │ +  성능 병목 개선
+ *
+ * 넓은 화면에서는 두 무리를 GitHub 의 split diff 처럼 좌우로 나란히 둡니다.
+ * 한 줄로 길게 두면 이름과 오른쪽 끝 정보가 양 끝으로 갈라져 한눈에 읽히지
+ * 않았고, 창 높이도 줄어듭니다.
+ *
+ * 줄마다 붙이는 정보는 몇 번 바꿔 봤습니다. 영역 이름은 영역이 한두 개뿐인
+ * 회사가 많아 모든 줄에 같은 이름이 되풀이됐고(영역은 제목 아래 칩이 이미
+ * 말합니다), 나오는 프로젝트 수(수 · 막대)는 경험의 63% 가 프로젝트 하나에만
+ * 나와 거의 모든 줄이 "1" 이었습니다. 순서가 이미 그 차이를 말하므로 이름만
+ * 남깁니다.
  *
  * 프로젝트에 안 나오는 내 경험은 diff 줄로 두지 않습니다. 전에는 `−` 무리
  * ("프로젝트 밖에서 쌓은 내 경험")로 늘어놨는데, 맞지 않는 경험을 diff 에서
@@ -66,7 +72,6 @@ export function ExperienceDiff({
   used,
   wanted,
   label,
-  domainLabel,
   editHref,
   onEdit,
 }: {
@@ -77,32 +82,14 @@ export function ExperienceDiff({
   used: Counted[];
   wanted: Counted[];
   label: (id: string) => string;
-  domainLabel: (id: string) => string;
   editHref: string;
   onEdit: () => void;
 }) {
-  const countedRow = (entry: Counted, sign?: "+") => {
-    const [first, ...rest] = entry.domainIds;
-    return (
-      <MatchLine
-        key={entry.itemId}
-        sign={sign}
-        area={
-          first && (
-            <>
-              {domainLabel(first)}
-              {rest.length > 0 && (
-                <span className="text-ink-muted"> 외 {rest.length}곳</span>
-              )}
-            </>
-          )
-        }
-        count={entry.count}
-      >
-        {label(entry.itemId)}
-      </MatchLine>
-    );
-  };
+  const countedRow = (entry: Counted, sign?: "+") => (
+    <MatchLine key={entry.itemId} sign={sign}>
+      {label(entry.itemId)}
+    </MatchLine>
+  );
 
   return (
     <TerminalWindow
@@ -140,40 +127,30 @@ export function ExperienceDiff({
         </ul>
       )}
 
-      {/* 칸 이름. 넓은 화면에서만 칸이 나란히 서서 그때만 둡니다. */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          COLUMNS,
-          "hidden border-b border-line py-1.5 text-caption text-ink-muted sm:grid",
-        )}
-      >
-        <span />
-        <span>경험</span>
-        <span>쓰이는 영역</span>
-        <span className="pr-4 text-right">프로젝트</span>
-      </div>
-
-      <ul className="pb-1">
-        {used.length > 0 ? (
-          <Hunk
-            title={`프로젝트에서 쓰이는 내 경험 ${used.length}개`}
-            rows={used}
-            shown={SHOWN.used}
-            render={(entry) => countedRow(entry)}
-          />
-        ) : (
-          <HunkHead>프로젝트에서 쓰이는 내 경험은 아직 없어요</HunkHead>
-        )}
+      <div className={cn("grid", wanted.length > 0 && "lg:grid-cols-2")}>
+        <ul className="pb-1">
+          {used.length > 0 ? (
+            <Hunk
+              title={`프로젝트에서 쓰이는 내 경험 ${used.length}개`}
+              rows={used}
+              shown={SHOWN.used}
+              render={(entry) => countedRow(entry)}
+            />
+          ) : (
+            <HunkHead>프로젝트에서 쓰이는 내 경험은 아직 없어요</HunkHead>
+          )}
+        </ul>
         {wanted.length > 0 && (
-          <Hunk
-            title={`프로젝트에서 새로 얻을 수 있는 경험 ${wanted.length}개`}
-            rows={wanted}
-            shown={SHOWN.wanted}
-            render={(entry) => countedRow(entry, "+")}
-          />
+          <ul className="border-t border-line pb-1 lg:border-t-0 lg:border-l">
+            <Hunk
+              title={`프로젝트에서 새로 얻을 수 있는 경험 ${wanted.length}개`}
+              rows={wanted}
+              shown={SHOWN.wanted}
+              render={(entry) => countedRow(entry, "+")}
+            />
+          </ul>
         )}
-      </ul>
+      </div>
     </TerminalWindow>
   );
 }
@@ -225,29 +202,16 @@ function HunkHead({ children }: { children: React.ReactNode }) {
   );
 }
 
-/**
- * 맨 위 diff 의 경험 한 줄 — 경험 · 쓰이는 영역 · 프로젝트 수.
- * 좁은 화면에서는 영역과 수가 경험 이름 아래 한 줄로 내려갑니다.
- */
+/** 맨 위 diff 의 경험 한 줄 — 기호와 경험 이름. */
 function MatchLine({
   sign,
-  area,
-  count,
   children,
 }: {
   sign?: "+";
-  area?: React.ReactNode;
-  count?: number;
   children: React.ReactNode;
 }) {
   return (
-    <li
-      className={cn(
-        COLUMNS,
-        "items-baseline text-body-sm",
-        sign && "bg-diff-add",
-      )}
-    >
+    <li className={cn(COLUMNS, "text-body-sm", sign && "bg-diff-add")}>
       <span
         aria-hidden="true"
         className="py-2 text-center font-mono text-stage-fit"
@@ -255,23 +219,6 @@ function MatchLine({
         {sign}
       </span>
       <span className="py-2 pr-4 font-medium text-ink">{children}</span>
-      {/* 좁은 화면: 이름 아래에 영역 · 수를 한 문장처럼 잇습니다. 따로 세우면
-          긴 영역 이름이 두 줄로 쪼개지며 수와 어긋났습니다. */}
-      <span className="col-start-2 -mt-1.5 pr-4 pb-2 text-ink-soft sm:col-start-auto sm:mt-0 sm:py-2">
-        {area}
-        {count !== undefined && (
-          <span className="text-ink-muted sm:hidden">
-            {area ? " · " : ""}프로젝트 {count}개
-          </span>
-        )}
-      </span>
-      <span className="hidden py-2 pr-4 text-right text-ink-soft sm:block">
-        {count !== undefined && (
-          <>
-            <span className="font-mono tabular-nums">{count}</span>개
-          </>
-        )}
-      </span>
     </li>
   );
 }
