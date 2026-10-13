@@ -223,10 +223,10 @@ export function MyStages({
   /* 이 회사 프로젝트에 자주 나오는 경험부터 쌓는 순서(`roadmapSteps`).
      화면에는 id 대신 이름 · 제목을 넘깁니다. */
   const roadmap = roadmapSteps(mapPreview);
-  const roadmapView: RoadmapStepView[] = roadmap.steps.map((step) => ({
-    key: step.demand.id,
-    experience: label(step.demand.id),
-    description: roleItems.find((item) => item.id === step.demand.id)
+  const roadmapView: RoadmapStepView[] = roadmap.map((step) => ({
+    key: step.id,
+    experience: label(step.id),
+    description: roleItems.find((item) => item.id === step.id)
       ?.description,
     /* 이 경험이 나오는 이 회사 프로젝트 전부 — 단계에 적는 "N개에 나와요" 와
        같은 수입니다. 순서는 `/me` 카드처럼 새로 얻을 경험이 적은 것부터.
@@ -234,7 +234,7 @@ export function MyStages({
     projects: mapPreview.projects
       .filter((p) =>
         mapPreview.itemProject.some(
-          (e) => e.from === step.demand.id && e.to === p.id,
+          (e) => e.from === step.id && e.to === p.id,
         ),
       )
       .map((p) => ({

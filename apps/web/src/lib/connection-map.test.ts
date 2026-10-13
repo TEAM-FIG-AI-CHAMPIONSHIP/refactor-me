@@ -69,39 +69,31 @@ describe("연결 지도", () => {
   });
 
   describe("추천 로드맵", () => {
-    /* async 만 가진 사람. lock 은 p1 · p2 둘에 나와 이 회사가 가장 자주 쓰는
-       경험이고, p1 은 lock 하나만 새로 배우면 됩니다. */
-    const roadmap = roadmapSteps(map);
+    it("아직 없는 경험을 이 회사 프로젝트에 많이 나오는 것부터 둔다", () => {
+      expect(roadmapSteps(map)).toEqual([
+        { id: "lock", projects: 2 },
+        { id: "retry", projects: 1 },
+      ]);
+    });
 
-    it("가장 자주 나오는 경험을, 새로 배울 게 가장 적은 프로젝트로 채운다", () => {
-      expect(roadmap.steps[0]).toEqual({
-        projectId: "p1",
-        problemId: "ev-a",
-        have: [{ id: "async" }],
-        gainedIds: ["lock"],
-        readyAfter: 1,
-        demand: { id: "lock", projects: 2 },
+    it("앞 단계 경험과 한 프로젝트에 함께 나온 경험도 빼지 않는다", () => {
+      /* 빈 경험이면 p2 하나에 lock · retry 가 같이 들어 있습니다. 프로젝트를
+         골라 경험을 함께 얻은 것으로 치면 retry 가 빠졌습니다. */
+      const empty = connectionMap({
+        projects,
+        evidence,
+        chosen: [],
+        candidateItemIds: catalog,
       });
+      expect(roadmapSteps(empty).map((s) => s.id)).toEqual([
+        "lock",
+        "async",
+        "retry",
+      ]);
     });
 
-    it("앞 단계에서 얻은 경험은 어느 단계에서 얻었는지 적는다", () => {
-      expect(roadmap.steps[1]).toMatchObject({
-        projectId: "p2",
-        have: [{ id: "lock", step: 1 }],
-        gainedIds: ["retry"],
-        readyAfter: 2,
-        demand: { id: "retry", projects: 1 },
-      });
-    });
-
-    it("지금 할 수 있는 수와 전체 수를 함께 준다", () => {
-      expect(roadmap.readyNow).toBe(0);
-      expect(roadmap.total).toBe(2);
-    });
-
-    it("새로 얻을 경험이 있는 프로젝트가 더 없으면 멈추고, 단계 수를 넘기지 않는다", () => {
-      expect(roadmap.steps).toHaveLength(2);
-      expect(roadmapSteps(map, 1).steps).toHaveLength(1);
+    it("단계 수를 넘기지 않는다", () => {
+      expect(roadmapSteps(map, 1)).toHaveLength(1);
     });
   });
 });

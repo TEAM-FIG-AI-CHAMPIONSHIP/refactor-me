@@ -50,13 +50,16 @@ type Point = { x: number; y: number };
 type Line = { key: string; d: string; a: Point; b: Point; out: boolean };
 
 export function RecommendationRoadmap({ steps }: { steps: RoadmapStepView[] }) {
-  const [picked, setPicked] = useState(0);
+  /* 고른 단계는 번호가 아니라 경험 id 로 듭니다. 같은 화면에서 경험이 바뀌면
+     단계가 다시 계산돼, 번호로 들면 다른 경험을 가리키거나 목록에서 아무것도
+     강조되지 않았습니다. */
+  const [pickedKey, setPickedKey] = useState<string | null>(null);
   const [seen, setSeen] = useState(false);
   const [lines, setLines] = useState<Line[]>([]);
   const rootRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
 
-  const step = steps[picked] ?? steps[0];
+  const step = steps.find((s) => s.key === pickedKey) ?? steps[0];
 
   /* 화면에 처음 들어올 때 선을 긋습니다. 맨 아래 칸이라, 들어오자마자 그으면
      내려왔을 때는 이미 다 그어져 있습니다. */
@@ -146,7 +149,7 @@ export function RecommendationRoadmap({ steps }: { steps: RoadmapStepView[] }) {
             읽혔습니다. 좁은 화면은 번호 옆 한 칸에 쌓습니다. */}
         <ol className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[1.75rem_max-content_minmax(0,1fr)_max-content]">
           {steps.map((s, index) => {
-            const on = index === picked;
+            const on = s.key === step.key;
             return (
               <li
                 key={s.key}
@@ -168,7 +171,7 @@ export function RecommendationRoadmap({ steps }: { steps: RoadmapStepView[] }) {
                 <button
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setPicked(index)}
+                  onClick={() => setPickedKey(s.key)}
                   className={cn(
                     /* 넓은 화면의 칸 간격은 목록 격자와 같아야 합니다(`gap-x-3`).
                        다르면 물려받은 칸 안에서 글이 그만큼 밀립니다. */
