@@ -76,7 +76,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * 회사×직무의 같은 제안이라 부품까지 달라지면 다른 것을 보는 것처럼 읽힙니다.
  *
  * 다른 것은 화면의 흐름입니다. 맨 위에 내 경험과 이 회사를 맞댄 diff 창이
- * 있고, 그 아래 프로젝트가 얻을 수 있는 경험별로 묶입니다.
+ * 있고, 그 아래 프로젝트가 "이미 해 본 경험으로 할 것 / 새 경험을 얻을 것" 으로
+ * 나뉩니다.
  * (`MyStages`).
  */
 export default async function CompanyResultForMePage({ params }: Props) {
