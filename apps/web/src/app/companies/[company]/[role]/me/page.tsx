@@ -15,7 +15,6 @@ import { PageWidth } from "@/components/ui/PageWidth";
 import { StepHeader } from "@/components/ui/StepHeader";
 import { ResultTitle } from "@/components/result/ResultTitle";
 import { DomainChips } from "@/components/result/DomainChips";
-import { InfoHint } from "@/components/ui/InfoHint";
 import { ButtonLink } from "@/components/ui/Button";
 import { StepNav } from "@/components/ui/StepNav";
 import { DataSourceNote } from "@/components/ui/DataSourceNote";
@@ -140,13 +139,11 @@ export default async function CompanyResultForMePage({ params }: Props) {
             />
             {/* 원본 결과 화면은 영역 칩에 설명을 달지 않지만(#293), 이 화면은
                 바로 앞이 역매칭 결과라 처음 보는 칩이 무엇인지 모른다는
-                피드백이 있어 인포 호버를 답니다. */}
+                피드백이 있어 칩에 올리면 설명이 뜨게 합니다. */}
             {analysis.domains.length > 0 && (
               <DomainChips
                 domains={analysis.domains}
-                after={
-                  <InfoHint description="이 회사 기술 블로그 글에서 이 직무로 자주 다루는 주제예요. 아래 프로젝트는 모두 여기서 나왔어요." />
-                }
+                hint="이 회사 기술 블로그 글에서 이 직무로 자주 다루는 주제예요. 아래 프로젝트는 모두 여기서 나왔어요."
               />
             )}
           </div>

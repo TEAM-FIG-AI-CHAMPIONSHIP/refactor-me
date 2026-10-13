@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
 import type { Analysis } from "@/types/data";
 import { Chip } from "@/components/ui/Chip";
+import { HoverHint } from "@/components/ui/HoverHint";
 
 /**
  * 이 조직이 반복해서 다루는 영역.
@@ -28,27 +28,31 @@ import { Chip } from "@/components/ui/Chip";
  * 데이터에서도 뺐습니다(#281) — 채용 공고는 분석 출처가 아니라는 팀 결정으로
  * 게시본에 `counts.job` 과 `ev-job-` 근거가 없습니다.
  *
- * `after` 는 이 줄 끝에 붙는 `InfoHint` 같은 요소입니다. 원본 결과 화면은
- * 설명을 달지 않고, `/me` 만 칩이 무엇인지 여는 인포 아이콘을 답니다. 바깥에
- * 별도 flex 로 얹지 않고 **같은 `<ul>` 의 마지막 항목**으로 넣습니다 — 칩이
- * 줄바꿈되면 바깥 flex 는 줄바꿈된 덩어리 전체 높이를 기준으로 가운데 정렬해
- * 아이콘이 엉뚱한 높이에 뜹니다(#293).
+ * `hint` 를 주면 칩에 올렸을 때 그 설명이 뜹니다(`HoverHint`). 원본 결과
+ * 화면은 주지 않고 `/me` 만 줍니다. 영역마다 따로 적힌 설명이 없어 모든 칩이
+ * 같은 문장을 띄웁니다 — 칩이 무엇인지에 대한 말이라 어느 칩에서 물어도 답이
+ * 같습니다.
  */
 export function DomainChips({
   domains,
-  after,
+  hint,
 }: {
   domains: Analysis["domains"];
-  after?: ReactNode;
+  hint?: string;
 }) {
   return (
     <ul className="flex flex-wrap items-center gap-2">
       {domains.map((domain) => (
         <li key={domain.id}>
-          <Chip>{domain.label}</Chip>
+          {hint ? (
+            <HoverHint description={hint}>
+              <Chip>{domain.label}</Chip>
+            </HoverHint>
+          ) : (
+            <Chip>{domain.label}</Chip>
+          )}
         </li>
       ))}
-      {after && <li className="flex items-center">{after}</li>}
     </ul>
   );
 }
