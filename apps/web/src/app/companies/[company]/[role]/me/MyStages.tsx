@@ -22,13 +22,15 @@ import { roadmapFileName } from "@/lib/roadmap-markdown";
 import { ButtonLink } from "@/components/ui/Button";
 import { Empty } from "@/components/ui/state/Empty";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { TerminalWindow } from "@/components/ui/TerminalWindow";
+import { cn } from "@/lib/cn";
 import {
   CardHead,
   FoldedGrid,
   ProjectCard,
 } from "@/components/result/SuggestionCards";
 import { unfoldedOrder } from "@/lib/suggestion-fold";
-import { DiffLine, ExperienceDiff } from "./ExperienceDiff";
+import { ExperienceDiff } from "./ExperienceDiff";
 import { RoadmapExport } from "./RoadmapExport";
 
 /**
@@ -57,14 +59,14 @@ import { RoadmapExport } from "./RoadmapExport";
  * (`FoldedGrid`), 내보내기 창은 회사 결과 화면과 같습니다. 같은 회사×직무의
  * 같은 제안이라 카드 모양까지 바뀌면 다른 것을 보는 것처럼 읽힙니다.
  *
- * 다른 것은 둘입니다. 맨 위 diff 창이 이 화면에만 있고, 묶음이 창이 아니라
- * 소제목으로 나뉩니다. 회사 화면은 무리마다 창 하나라, 이 화면까지 창을
- * 늘어놓으면 두 화면이 같아 보였습니다.
+ * 다른 것은 둘입니다. 맨 위 diff 창이 이 화면에만 있고, 두 묶음이 창 하나
+ * (`refactor suggest --me`)에 같이 담깁니다. 회사 화면은 무리마다 창이
+ * 하나입니다.
  *
  * 카드에서는 출발점 줄(`# …해 봤다면`)을 쓰지 않습니다. 경험을 넣지 않은
  * 사람을 위한 가정이라, 경험을 넣은 사람에게는 사실과 다를 수 있습니다(RAG 를
  * 안 해 본 사람에게 "RAG 챗봇을 만들어 봤다면"). 그 자리를 "이 프로젝트에
- * 필요한 경험" — 위 diff 와 같은 줄 — 이 맡습니다.
+ * 필요한 경험" 이 맡습니다. 새로 얻는 경험은 위 diff 처럼 `+` 줄입니다.
  * ──────────────────────────────────────────────────────────────────────
  */
 
@@ -243,8 +245,13 @@ export function MyStages({
     },
   ];
 
-  /* 카드 안 "이 프로젝트에 필요한 경험". 맨 위 diff 와 같은 줄(`DiffLine`)이라
-     위에서 본 경험이 카드에서 같은 모양 · 같은 말로 다시 나옵니다. */
+  /* 카드 안 "필요한 경험". 해 본 것은 diff 의 바뀌지 않은 줄처럼 한 줄로
+     잇고, 새로 얻는 것만 diff 의 더한 줄처럼 `+` 와 초록 바탕으로 세웁니다.
+     다 해 본 카드는 한 줄로 끝납니다.
+
+     전에는 경험마다 한 줄씩 테두리 상자 안에 늘어놓고 끝에 `해 봤어요` ·
+     `새로 얻어요` 를 달았습니다. 카드 안에 상자가 또 생기고, 다 해 본 카드는
+     같은 말이 세 번 반복됐습니다. */
   const renderCard = (
     row: Row,
     onExpandChange: (expanded: boolean) => void,
@@ -260,22 +267,23 @@ export function MyStages({
       <div className="flex flex-col gap-3">
         <CardHead title={row.title} />
         {row.doneIds.length + row.gainedIds.length > 0 && (
-          <div className="flex flex-col gap-1">
-            <p className="text-caption text-ink-muted">
-              이 프로젝트에 필요한 경험
+          <div className="flex flex-col gap-1 text-caption">
+            <p className="text-ink-soft">
+              <span className="mr-2 text-ink-muted">필요한 경험</span>
+              {row.doneIds.map(label).join(" · ")}
             </p>
-            <ul className="overflow-hidden rounded-card border border-line">
-              {row.doneIds.map((id) => (
-                <DiffLine key={id} compact note="해 봤어요">
-                  {label(id)}
-                </DiffLine>
-              ))}
-              {row.gainedIds.map((id) => (
-                <DiffLine key={id} compact sign="+" note="새로 얻어요">
-                  {label(id)}
-                </DiffLine>
-              ))}
-            </ul>
+            {row.gainedIds.map((id) => (
+              <p
+                key={id}
+                className="flex gap-2 rounded-card bg-stage-fit-tint px-2 py-0.5 text-ink"
+              >
+                <span aria-hidden="true" className="font-mono text-stage-fit">
+                  +
+                </span>
+                <span className="sr-only">새로 얻는 경험:</span>
+                {label(id)}
+              </p>
+            ))}
           </div>
         )}
       </div>
@@ -351,38 +359,52 @@ export function MyStages({
         </p>
       )}
 
-      {groups.map((group) => (
-        <section
-          key={group.key}
-          aria-labelledby={`me-${group.key}`}
-          className="flex flex-col gap-5"
-        >
-          <div className="flex max-w-3xl flex-col gap-1.5">
-            <h2
-              id={`me-${group.key}`}
-              className="text-h1 font-semibold text-balance"
-            >
-              {group.title}
-              {group.rows.length > 0 && (
-                <span className="ml-2.5 font-mono text-body font-normal text-ink-muted tabular-nums">
-                  {group.rows.length}
-                </span>
+      {/* 두 묶음을 창 하나에 담습니다. 맨 위 diff · 이 창 · 맨 아래 로드맵이
+          명령 셋(`diff` → `suggest` → `roadmap`)으로 이어져 화면이 한 흐름으로
+          읽힙니다. 회사 결과 화면은 무리마다 창이 하나라, 창 하나에 두 묶음을
+          담는 이 화면과 갈립니다. */}
+      <TerminalWindow
+        title="refactor suggest --me"
+        bodyClassName="bg-paper p-4 font-sans sm:p-6"
+      >
+        <div className="flex flex-col gap-10">
+          {groups.map((group, index) => (
+            <section
+              key={group.key}
+              aria-labelledby={`me-${group.key}`}
+              className={cn(
+                "flex flex-col gap-5",
+                index > 0 && "border-t border-line-strong pt-8",
               )}
-            </h2>
-            <p className="text-body text-pretty text-ink-soft">
-              {group.rows.length > 0 ? group.description : group.empty}
-            </p>
-          </div>
-          {group.rows.length > 0 && (
-            <FoldedGrid
-              items={group.rows}
-              isPicked={picks.has}
-              first={firstOf(group.rows)}
-              renderCard={renderCard}
-            />
-          )}
-        </section>
-      ))}
+            >
+              <div className="flex max-w-3xl flex-col gap-1">
+                <h2
+                  id={`me-${group.key}`}
+                  className="text-h1 font-semibold text-balance"
+                >
+                  {group.title}
+                  {group.rows.length > 0 && (
+                    <span className="ml-2.5 font-mono text-body font-normal text-ink-muted tabular-nums">
+                      {group.rows.length}
+                    </span>
+                  )}
+                </h2>
+                <p className="text-body text-pretty text-ink-soft">
+                  {group.rows.length > 0 ? group.description : group.empty}
+                </p>
+              </div>
+              {group.rows.length > 0 && (
+                <FoldedGrid
+                  items={group.rows}
+                  isPicked={picks.has}
+                  first={firstOf(group.rows)}
+                  renderCard={renderCard}
+                />
+              )}
+            </section>
+          ))}
+        </div>
+      </TerminalWindow>
 
       <RoadmapExport
         heading={`${analysis.company.name} · ${analysis.job.name} — 내 경험 기준 로드맵`}

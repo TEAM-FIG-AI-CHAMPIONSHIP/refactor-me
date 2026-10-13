@@ -40,7 +40,7 @@ const COLUMNS =
  * 접어, 경험을 많이 골라도 창이 길어지지 않습니다.
  * ─────────────────────────────────────────────────────────────────────────
  *
- * 카드 안의 "이 프로젝트에 필요한 경험" 도 같은 줄(`DiffLine`)을 씁니다.
+ * 카드 안의 "필요한 경험" 에서 새로 얻는 경험도 같은 `+` 줄 모양입니다.
  *
  * 초록 · 빨강은 새 토큰을 만들지 않고 디자인 시스템의 `stage-fit` · `warn` 을
  * 씁니다.
@@ -264,59 +264,6 @@ function MatchLine({
             <span className="font-mono tabular-nums">{count}</span>개
           </>
         )}
-      </span>
-    </li>
-  );
-}
-
-/**
- * diff 한 줄. 기호 칸과 바탕이 뜻이고, 끝의 `note` 가 그 뜻을 말로 적습니다.
- *
- * 맨 위 diff 와 카드 안 "이 프로젝트에 필요한 경험" 이 같이 씁니다.
- */
-export function DiffLine({
-  sign,
-  note,
-  compact,
-  children,
-}: {
-  /** 없으면 바뀌지 않은 줄 — 양쪽에 다 있는 경험. */
-  sign?: "+" | "−";
-  note: string;
-  /** 카드 안처럼 좁은 자리. 글자가 한 단계 작습니다. */
-  compact?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <li
-      className={cn(
-        "grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline",
-        compact ? "text-caption" : "text-body-sm",
-        sign === "+" && "bg-stage-fit-tint",
-        sign === "−" && "bg-warn-tint",
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "self-stretch text-center font-mono",
-          compact ? "py-1" : "py-1.5",
-          sign === "+" && "text-stage-fit",
-          sign === "−" && "text-warn",
-        )}
-      >
-        {sign}
-      </span>
-      <span
-        className={cn(
-          "flex flex-wrap items-baseline justify-between gap-x-4 pr-4",
-          compact ? "py-1" : "py-1.5",
-        )}
-      >
-        <span className={sign === "−" ? "text-ink-soft" : "text-ink"}>
-          {children}
-        </span>
-        <span className="text-caption text-ink-muted">{note}</span>
       </span>
     </li>
   );
