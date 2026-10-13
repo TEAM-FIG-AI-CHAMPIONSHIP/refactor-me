@@ -193,10 +193,16 @@ function Hunk<T>({
   );
 }
 
-/** 무리 머리줄. 기호만 고정폭입니다 — 고정폭 한글은 자간이 벌어집니다. */
+/**
+ * 무리 머리줄. 기호만 고정폭입니다 — 고정폭 한글은 자간이 벌어집니다.
+ *
+ * 글자는 경험 이름과 같은 세로선(기호 칸 `1.75rem` 뒤)에서 시작합니다.
+ * `+` · `⋯` 같은 기호만 그 왼쪽 칸에 걸칩니다 — GitHub diff 처럼. 전에는
+ * 머리줄만 `px-4` 에서 시작해 이름 · 머리줄 · 접은 줄이 세 군데서 시작했습니다.
+ */
 function HunkHead({ children }: { children: React.ReactNode }) {
   return (
-    <li className="border-y border-line bg-diff-hunk px-4 py-1 text-caption text-ink-soft first:border-t-0">
+    <li className="border-y border-line bg-diff-hunk py-1 pr-4 pl-7 text-caption text-ink-soft first:border-t-0">
       <span className="font-mono text-ink-muted">@@</span> {children}{" "}
       <span className="font-mono text-ink-muted">@@</span>
     </li>
