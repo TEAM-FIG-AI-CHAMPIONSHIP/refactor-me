@@ -18,7 +18,6 @@ import {
 import { meDiff, type Placed } from "@/lib/me-diff";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { ButtonLink } from "@/components/ui/Button";
-import { routes } from "@/lib/routes";
 import { Empty } from "@/components/ui/state/Empty";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
@@ -29,8 +28,11 @@ import {
   ProjectCard,
 } from "@/components/result/SuggestionCards";
 import { ExperienceDiff } from "./ExperienceDiff";
-import { MapEntryCard } from "./MapEntryCard";
-import { connectionMap } from "@/lib/connection-map";
+import {
+  RecommendationRoadmap,
+  type RoadmapStepView,
+} from "./RecommendationRoadmap";
+import { connectionMap, roadmapSteps } from "@/lib/connection-map";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
@@ -211,12 +213,30 @@ export function MyStages({
   );
   const label = (id: string) => itemLabels[id] ?? id;
   const diff = meDiff(items, input, candidateItemIds);
-  /* 맨 아래 연결 지도 입구에 적을 수. 지도 화면과 같은 함수로 셉니다. */
+  /* 맨 아래 `추천 로드맵` 이 읽는 그래프. */
   const mapPreview = connectionMap({
     projects: items,
     evidence: analysis.evidence,
     chosen: input.itemIds,
     candidateItemIds,
+  });
+  /* 이 순서대로 하면 바로 할 수 있는 프로젝트가 몇 개나 늘어나는지
+     (`roadmapSteps`). 화면에는 id 대신 이름 · 제목을 넘깁니다. */
+  const roadmap = roadmapSteps(mapPreview);
+  const roadmapView: RoadmapStepView[] = roadmap.steps.flatMap((step) => {
+    const problem = mapPreview.problems.find((p) => p.id === step.problemId);
+    const project = mapPreview.projects.find((p) => p.id === step.projectId);
+    if (!problem || !project) return [];
+    return [
+      {
+        key: step.projectId,
+        project: project.title,
+        problem,
+        have: step.haveIds.map(label),
+        gained: step.gainedIds.map(label),
+        readyAfter: step.readyAfter,
+      },
+    ];
   });
 
   /* 묶음은 둘이고, 가르는 선은 "필요한 경험 중 안 해 본 게 있나" 하나입니다.
@@ -370,17 +390,16 @@ export function MyStages({
         </div>
       </TerminalWindow>
 
-      {/* 연결 지도(#255)로 가는 입구. 위 프로젝트가 어떤 회사 문제에서 나왔고
-          내 경험과 어디서 만나는지를 보여 주는 화면이라, 프로젝트를 다 본 뒤의
-          다음 걸음으로 창 바로 아래에 둡니다. 카드 안의 수는 지도에서 펼쳐질
-          세 열과 같습니다(`connectionMap`). */}
-      <MapEntryCard
-        href={routes.companyResultForMeMap(analysis.company.slug, role)}
-        problems={mapPreview.problems.length}
-        have={mapPreview.items.filter((item) => item.have).length}
-        missing={mapPreview.items.filter((item) => !item.have).length}
-        projects={mapPreview.projects.length}
-      />
+      {/* 위 프로젝트를 어떤 순서로 하면 이 회사에 가까워지는지(#255).
+          프로젝트를 다 본 뒤의 다음 걸음이라 창 아래에 둡니다. 빈 경험이
+          없으면(다 해 봤으면) 그릴 로드맵이 없습니다. */}
+      {roadmapView.length > 0 && (
+        <RecommendationRoadmap
+          readyNow={roadmap.readyNow}
+          total={roadmap.total}
+          steps={roadmapView}
+        />
+      )}
     </div>
   );
 }

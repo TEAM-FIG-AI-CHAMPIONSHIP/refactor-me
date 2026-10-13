@@ -377,18 +377,8 @@
   }
 }
 
-/* 연결 지도 단계 막대가 한 단계 머무는 동안 차오릅니다(`STEP_MS`). */
-@keyframes map-step-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* 연결 지도의 선이 왼쪽에서 오른쪽으로 그어집니다. 가림막 선에 걸어
-   `pathLength=1` 기준으로 씁니다. */
+/* `/me` 의 `추천 로드맵` 선이 왼쪽에서 오른쪽으로 그어집니다. 가림막
+   선에 걸어 `pathLength=1` 기준으로 씁니다. */
 @keyframes map-draw {
   from {
     stroke-dashoffset: 1;

@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  connectionMap,
-  featuredPath,
-  focusPath,
-  untangle,
-} from "./connection-map";
+import { connectionMap, roadmapSteps } from "./connection-map";
 
 const evidence = [
   { id: "ev-a", title: "배치 부하", url: "https://a", source: "blog" as const },
@@ -73,87 +68,67 @@ describe("연결 지도", () => {
     expect(edge?.via).toEqual(["p1", "p2"]);
   });
 
-  it("프로젝트를 고르면 그 프로젝트를 거친 선만 켠다", () => {
-    const path = focusPath(map, { kind: "project", id: "p1" });
-    expect([...path.nodes].sort()).toEqual(
-      ["item:async", "item:lock", "problem:ev-a", "project:p1"].sort(),
-    );
-    expect(path.edges.has("ev-b>lock")).toBe(false);
-    expect(path.edges.has("ev-a>async")).toBe(true);
-  });
-
-  it("경험을 고르면 그 경험으로 들어오고 나가는 선만 켠다", () => {
-    const path = focusPath(map, { kind: "item", id: "retry" });
-    expect(path.nodes.has("project:p2")).toBe(true);
-    expect(path.nodes.has("item:lock")).toBe(false);
-    expect([...path.edges].sort()).toEqual(
-      ["ev-a>retry", "ev-b>retry", "retry>p2"].sort(),
-    );
-  });
-
-  it("문제를 고르면 그 글을 인용한 프로젝트와 그 경험을 켠다", () => {
-    const path = focusPath(map, { kind: "problem", id: "ev-b" });
-    expect(path.nodes.has("project:p2")).toBe(true);
-    expect(path.nodes.has("project:p1")).toBe(false);
-    expect(path.nodes.has("problem:ev-a")).toBe(false);
-    expect(path.edges.has("ev-b>retry")).toBe(true);
-  });
-
-  it("대표 길은 해 본 경험이 닿고 가장 많이 필요한 빈 경험을 채우는 프로젝트다", () => {
-    expect(featuredPath(map)).toEqual({
-      problemId: "ev-a",
-      haveIds: ["async"],
-      missingIds: ["lock"],
-      projectId: "p1",
+  describe("추천 로드맵", () => {
+    it("하고 나면 바로 할 수 있는 프로젝트가 가장 많아지는 프로젝트를 고른다", () => {
+      /* async 만 가진 사람. p1 을 하면 p1 하나지만, p2 를 하면 lock · retry 를
+         얻어 p1 까지 둘이 됩니다. */
+      const roadmap = roadmapSteps(map);
+      expect(roadmap.steps[0]).toEqual({
+        projectId: "p2",
+        problemId: "ev-a",
+        haveIds: [],
+        gainedIds: ["lock", "retry"],
+        readyAfter: 2,
+      });
     });
-  });
 
-  it("해 본 경험이 닿는 프로젝트가 없으면 빈 경험을 채우는 짧은 길을 고른다", () => {
-    const none = connectionMap({
-      projects,
-      evidence,
+    it("지금 바로 할 수 있는 수와 전체 수를 함께 준다", () => {
+      const roadmap = roadmapSteps(map);
+      expect(roadmap.readyNow).toBe(0);
+      expect(roadmap.total).toBe(2);
+    });
+
+    it("새로 얻을 경험이 있는 프로젝트가 더 없으면 멈춘다", () => {
+      expect(roadmapSteps(map).steps).toHaveLength(1);
+    });
+
+    /* x 는 A · B 둘에 들어가 가장 많이 필요하지만, A 를 해도 바로 할 수 있는
+       건 A 하나입니다. C 를 하면 w 를 얻어 C · D 둘이 됩니다. F 는 q 하나만
+       얻으면 됩니다. */
+    const ev = [
+      { id: "e", title: "글", url: "https://e", source: "blog" as const },
+    ];
+    const wide = connectionMap({
+      projects: [
+        { id: "A", title: "A", evidenceIds: ["e"], itemIds: ["x", "y"] },
+        { id: "B", title: "B", evidenceIds: ["e"], itemIds: ["x", "z"] },
+        { id: "C", title: "C", evidenceIds: ["e"], itemIds: ["w"] },
+        { id: "D", title: "D", evidenceIds: ["e"], itemIds: ["w"] },
+        { id: "F", title: "F", evidenceIds: ["e"], itemIds: ["q"] },
+      ],
+      evidence: ev,
       chosen: [],
-      candidateItemIds: catalog,
+      candidateItemIds: ["x", "y", "z", "w", "q"],
     });
-    expect(featuredPath(none)).toMatchObject({
-      projectId: "p1",
-      haveIds: [],
-      /* 지도 가운데 열 순서 — 빈 경험은 많이 필요한 것부터입니다. */
-      missingIds: ["lock", "async"],
+    const steps = roadmapSteps(wide).steps;
+
+    it("가장 많이 필요한 경험보다, 바로 할 수 있는 수가 가장 많이 느는 프로젝트를 고른다", () => {
+      expect(steps[0]).toMatchObject({ projectId: "C", readyAfter: 2 });
     });
-  });
 
-  it("경험이 이어지는 프로젝트가 없으면 길을 세우지 않는다", () => {
-    const empty = connectionMap({
-      projects: [{ id: "p", title: "t", evidenceIds: ["ev-a"], itemIds: [] }],
-      evidence,
-      chosen: [],
-      candidateItemIds: catalog,
+    it("늘어나는 수가 같으면 새로 얻을 경험이 적은 프로젝트를 고른다", () => {
+      /* 둘째 단계에서 A(x · y)와 F(q)는 둘 다 하나씩 더 엽니다. */
+      expect(steps[1]).toMatchObject({
+        projectId: "F",
+        gainedIds: ["q"],
+        readyAfter: 3,
+      });
+      expect(steps[2]).toMatchObject({ projectId: "A", readyAfter: 4 });
     });
-    expect(featuredPath(empty)).toBeNull();
-  });
 
-  it("그릴 때는 이어진 경험의 평균 자리로 문제와 프로젝트를 세운다", () => {
-    /* 경험 순서: async(0) lock(1) retry(2).
-       ev-a → async · lock · retry (평균 1), ev-b → lock · retry (평균 1.5)
-       p1 → async · lock (0.5), p2 → lock · retry (1.5) */
-    const drawn = untangle(map);
-    expect(drawn.problems.map((p) => p.id)).toEqual(["ev-a", "ev-b"]);
-    expect(drawn.projects.map((p) => p.id)).toEqual(["p1", "p2"]);
-
-    const flipped = untangle({
-      ...map,
-      problems: [...map.problems].reverse(),
-      projects: [...map.projects].reverse(),
+    it("단계 수를 넘기지 않는다", () => {
+      expect(steps).toHaveLength(3);
+      expect(roadmapSteps(wide, 1).steps).toHaveLength(1);
     });
-    expect(flipped.problems.map((p) => p.id)).toEqual(["ev-a", "ev-b"]);
-    expect(flipped.projects.map((p) => p.id)).toEqual(["p1", "p2"]);
-  });
-
-  it("다시 세워도 경험 열과 선은 그대로다", () => {
-    const drawn = untangle(map);
-    expect(drawn.items).toBe(map.items);
-    expect(drawn.problemItem).toBe(map.problemItem);
-    expect(drawn.itemProject).toBe(map.itemProject);
   });
 });

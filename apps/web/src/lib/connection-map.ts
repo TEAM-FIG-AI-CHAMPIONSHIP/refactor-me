@@ -1,6 +1,6 @@
 /**
- * 연결 지도(`/me/map`)의 그래프 — 회사가 겪은 문제(근거 글) → 그 문제와 닿는
- * 경험 → 다음에 만들 프로젝트.
+ * `/me` 의 `추천 로드맵` 이 읽는 그래프 — 회사가 겪은 문제(근거 글) →
+ * 그 문제와 닿는 경험 → 다음에 만들 프로젝트.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * 문제 → 경험 선은 데이터에 바로 있지 않습니다
@@ -8,8 +8,7 @@
  * 분석 파일에는 프로젝트마다 근거 글(`evidenceIds`)과 요구 경험(`coversItemIds`
  * · `fromItemIds`)만 있습니다. 그래서 "이 근거 글을 인용한 프로젝트가 이 경험을
  * 요구한다" 를 거쳐 선을 만듭니다. 선마다 어느 프로젝트를 거쳤는지(`via`)를
- * 들고 있어, 프로젝트 하나를 골랐을 때 **그 프로젝트를 거친 선만** 켤 수
- * 있습니다 — 양 끝이 켜졌다고 다 켜면 다른 프로젝트가 만든 선까지 켜집니다.
+ * 들고 있어, 길 하나를 고를 때 **그 프로젝트를 거친 문제**만 고릅니다.
  * ─────────────────────────────────────────────────────────────────────────
  *
  * 경험은 이 직무에서 고를 수 있는 것(`candidateItemIds`)만 둡니다. `/me` 의
@@ -154,168 +153,136 @@ export function connectionMap({
   };
 }
 
-export type MapFocus =
-  | { kind: "problem"; id: string }
-  | { kind: "item"; id: string }
-  | { kind: "project"; id: string };
-
-/**
- * 노드 하나를 골랐을 때 켤 길. 노드 키는 `${kind}:${id}`, 선 키는
- * `${from}>${to}` 입니다.
- *
- *   문제    그 글을 인용한 프로젝트, 그 프로젝트들의 경험
- *   경험    그 경험을 요구하는 프로젝트, 그 프로젝트들이 인용한 글
- *   프로젝트 그 프로젝트의 글과 경험
- *
- * 선은 켜진 프로젝트를 거친 것만 켭니다(`via`). 경험을 골랐을 때 문제 → 경험
- * 선은 그 경험으로 들어오는 것만입니다 — 켜진 프로젝트의 다른 경험까지 켜면
- * 고른 경험이 묻힙니다.
- */
-export function focusPath(
-  map: ConnectionMap,
-  focus: MapFocus,
-): { nodes: Set<string>; edges: Set<string> } {
-  const projects = new Set<string>();
-  if (focus.kind === "project") projects.add(focus.id);
-  if (focus.kind === "item") {
-    for (const edge of map.itemProject) {
-      if (edge.from === focus.id) projects.add(edge.to);
-    }
-  }
-  if (focus.kind === "problem") {
-    for (const edge of map.problemItem) {
-      if (edge.from === focus.id) edge.via.forEach((id) => projects.add(id));
-    }
-  }
-
-  const nodes = new Set<string>([`${focus.kind}:${focus.id}`]);
-  const edges = new Set<string>();
-  for (const id of projects) nodes.add(`project:${id}`);
-
-  for (const edge of map.itemProject) {
-    if (!projects.has(edge.to)) continue;
-    if (focus.kind === "item" && edge.from !== focus.id) continue;
-    nodes.add(`item:${edge.from}`);
-    edges.add(`${edge.from}>${edge.to}`);
-  }
-  for (const edge of map.problemItem) {
-    if (!edge.via.some((id) => projects.has(id))) continue;
-    if (focus.kind === "problem" && edge.from !== focus.id) continue;
-    if (focus.kind === "item" && edge.to !== focus.id) continue;
-    if (!nodes.has(`item:${edge.to}`)) continue;
-    nodes.add(`problem:${edge.from}`);
-    edges.add(`${edge.from}>${edge.to}`);
-  }
-  return { nodes, edges };
-}
-
-/**
- * 지도를 열면 먼저 그려 보이는 **대표 길** 하나 — 문제 하나 → 그 프로젝트의
- * 경험 → 프로젝트 하나.
- *
- * 지도 전체를 한꺼번에 깔면 선이 수십 개라 눈이 따라갈 곳이 없습니다. 그래서
- * 이 사람에게 가장 말이 되는 길 하나를 먼저 긋고, 나머지는 그 뒤에 깝니다.
- *
- * 고르는 순서는
- *   1 해 본 경험이 하나라도 들어가는 프로젝트 — "내 경험이 닿는 곳" 이 있어야
- *     이야기가 섭니다
- *   2 가장 많이 필요한 빈 경험(`items` 의 첫 빈 경험)을 채우는 프로젝트 —
- *     `/me` 의 `다음에 해 볼 경험` 1순위와 같습니다
- *   3 새로 얻을 경험이 적은 프로젝트 — 길이 짧아야 한눈에 읽힙니다
- * 이고, 같으면 지도 순서입니다. 문제는 그 프로젝트가 처음 인용한 글입니다.
- *
- * 경험이 하나도 안 이어지는 프로젝트뿐이면 길이 서지 않아 `null` 입니다.
- */
-export function featuredPath(map: ConnectionMap): {
-  problemId: string;
-  haveIds: string[];
-  missingIds: string[];
+/** 추천 로드맵의 한 단계. */
+export type RoadmapStep = {
   projectId: string;
-} | null {
-  const have = new Set(map.items.filter((i) => i.have).map((i) => i.id));
-  const topMissing = map.items.find((i) => !i.have)?.id;
-  const itemsOf = (projectId: string) =>
-    map.itemProject.filter((e) => e.to === projectId).map((e) => e.from);
-
-  const ranked = map.projects
-    .map((project, index) => {
-      const items = itemsOf(project.id);
-      return {
-        project,
-        index,
-        items,
-        touches: items.some((id) => have.has(id)),
-        fillsTop: topMissing !== undefined && items.includes(topMissing),
-      };
-    })
-    .filter((row) => row.items.length > 0)
-    .sort(
-      (a, b) =>
-        Number(b.touches) - Number(a.touches) ||
-        Number(b.fillsTop) - Number(a.fillsTop) ||
-        a.project.gainedIds.length - b.project.gainedIds.length ||
-        a.index - b.index,
-    );
-  const best = ranked[0];
-  if (!best) return null;
-
-  /* 그 프로젝트를 거쳐 이 경험들로 이어지는 문제 가운데, 지도에서 먼저 나온 것. */
-  const problemId = map.problems.find((p) =>
-    map.problemItem.some(
-      (e) => e.from === p.id && e.via.includes(best.project.id),
-    ),
-  )?.id;
-  if (!problemId) return null;
-
-  /* 경험 순서는 지도의 가운데 열 순서와 같게 둡니다 — 선이 위에서부터 그어집니다. */
-  const order = map.items.map((i) => i.id);
-  const sorted = [...best.items].sort(
-    (a, b) => order.indexOf(a) - order.indexOf(b),
-  );
-  return {
-    problemId,
-    haveIds: sorted.filter((id) => have.has(id)),
-    missingIds: sorted.filter((id) => !have.has(id)),
-    projectId: best.project.id,
-  };
-}
+  /** 이 프로젝트가 나온 회사 문제(근거 글). */
+  problemId: string;
+  /** 이 프로젝트에 필요한 경험 가운데 이미 해 본 것. */
+  haveIds: string[];
+  /** 이 단계에서 새로 얻는 경험. */
+  gainedIds: string[];
+  /** 이 단계를 마치면 바로 할 수 있게 되는 프로젝트 수(앞 단계 포함 누적). */
+  readyAfter: number;
+};
 
 /**
- * 그릴 때의 순서 — 선이 덜 엉키도록 문제와 프로젝트를 다시 세웁니다.
+ * 추천 로드맵 — 이 순서대로 하면 이 회사 프로젝트를 몇 개나 바로 할 수 있게
+ * 되는지.
  *
- * 문제를 처음 인용된 순서, 프로젝트를 얻을 경험 수 순서로 두면 선이 가운데
- * 열을 위아래로 가로질러 지도가 실타래처럼 보였습니다. 그래서 각 문제 · 프로젝트를
- * **이어진 경험들의 평균 자리**(barycenter)로 줄 세웁니다. 이어진 경험이
- * 위쪽이면 위로, 아래쪽이면 아래로 갑니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ * 왜 순서인가
  *
- * 가운데 경험 열은 그대로 둡니다 — "해 본 것 → 많이 필요한 것" 순서가 뜻을
- * 갖고 있어서입니다. 평균이 같으면 원래 순서를 지키고, 이어진 경험이 없는
- * 노드는 맨 뒤입니다.
+ * 빈 경험마다 길을 하나씩 보여 줄 때는 서로 바꿔 보는 선택지일 뿐, 따라가면
+ * 무엇이 달라지는지를 말하지 않았습니다. 단계마다 앞에서 얻은 경험을 가진
+ * 것으로 치고 다음 프로젝트를 고르면, 뒤로 갈수록 더할 경험이 줄고 **바로 할
+ * 수 있는 프로젝트가 쌓입니다**. 그 수가 로드맵을 따라갈 이유입니다.
+ * ─────────────────────────────────────────────────────────────────────────
+ *
+ * ── 경험이 아니라 프로젝트로 고릅니다(#333 리뷰) ──────────────────────
+ *
+ * 처음에는 "가장 많이 필요한 빈 경험" 을 먼저 정하고 그 경험을 채우는
+ * 프로젝트를 골랐습니다. 단계마다 **바로 할 수 있게 되는 프로젝트가 가장
+ * 많이 늘어나는 프로젝트**를 곧장 고르는 쪽이 더 멀리 갑니다 — backend 28곳 ·
+ * 경험 8가지 기준으로 3단계 뒤 늘어난 수가 평균 4.0 → 5.2장, 전체 대비
+ * 61% → 75% 였고, 지금 0장인 10곳은 3단계 뒤 4.1 → 5.8장이었습니다.
+ *
+ * 단계마다
+ *   1 아직 고르지 않았고 새로 얻을 경험이 있는 프로젝트 가운데, 하고 나면
+ *     바로 할 수 있는 프로젝트 수가 가장 많아지는 것
+ *   2 같으면 새로 얻을 경험이 적은 것 — 한 단계가 짧아야 시작합니다
+ *   3 그래도 같으면 가진 경험이 닿는 것, 그다음 지도 순서
+ *   4 문제는 그 프로젝트를 거친 선이 있는 글 가운데 처음 나온 것
+ * 입니다. 새로 얻을 경험이 있는 프로젝트가 더 없거나 `limit` 에 닿으면
+ * 멈춥니다.
+ *
+ * 이렇게 고르면 뒤 단계 프로젝트에 앞 단계에서 얻은 경험이 들어가는 일은
+ * 없습니다. 그런 프로젝트가 있었다면 앞 단계에서 이미 더 많이 열어 줬을 것이라
+ * 먼저 골랐을 것입니다. 그래서 단계의 "이미 해 본 경험" 은 늘 처음부터 가진
+ * 것입니다.
+ *
+ * "바로 할 수 있다" 는 필요한 경험(이 직무에서 고를 수 있는 것)을 모두 가진
+ * 프로젝트입니다 — `/me` 의 `이미 해 본 경험으로 할 수 있는 프로젝트` 와 같은
+ * 기준입니다.
  */
-export function untangle(map: ConnectionMap): ConnectionMap {
-  const at = new Map(map.items.map((item, index) => [item.id, index]));
-  const center = (ids: string[]) => {
-    const spots = ids.flatMap((id) => at.get(id) ?? []);
-    return spots.length > 0
-      ? spots.reduce((sum, n) => sum + n, 0) / spots.length
-      : Number.POSITIVE_INFINITY;
-  };
-  const byCenter = <T extends { id: string }>(
-    nodes: T[],
-    itemsOf: (id: string) => string[],
-  ) =>
-    nodes
-      .map((node, index) => ({ node, index, c: center(itemsOf(node.id)) }))
-      .sort((a, b) => a.c - b.c || a.index - b.index)
-      .map(({ node }) => node);
+export function roadmapSteps(
+  map: ConnectionMap,
+  limit = 3,
+): { readyNow: number; total: number; steps: RoadmapStep[] } {
+  const itemsOf = new Map(
+    map.projects.map((p) => [
+      p.id,
+      map.itemProject.filter((e) => e.to === p.id).map((e) => e.from),
+    ]),
+  );
+  const order = new Map(map.items.map((item, index) => [item.id, index]));
+  const byOrder = (a: string, b: string) =>
+    (order.get(a) ?? 0) - (order.get(b) ?? 0);
 
-  return {
-    ...map,
-    problems: byCenter(map.problems, (id) =>
-      map.problemItem.filter((e) => e.from === id).map((e) => e.to),
-    ),
-    projects: byCenter(map.projects, (id) =>
-      map.itemProject.filter((e) => e.to === id).map((e) => e.from),
-    ),
-  };
+  const owned = new Set(map.items.filter((i) => i.have).map((i) => i.id));
+  const readyCount = () =>
+    map.projects.filter((p) => {
+      const items = itemsOf.get(p.id) ?? [];
+      return items.length > 0 && items.every((id) => owned.has(id));
+    }).length;
+
+  const readyNow = readyCount();
+  const used = new Set<string>();
+  const steps: RoadmapStep[] = [];
+
+  while (steps.length < limit) {
+    /* 이 프로젝트를 하고 나면 바로 할 수 있는 프로젝트가 몇 개가 되는지. */
+    const readyIf = (gained: string[]) =>
+      map.projects.filter((p) => {
+        const items = itemsOf.get(p.id) ?? [];
+        return (
+          items.length > 0 &&
+          items.every((id) => owned.has(id) || gained.includes(id))
+        );
+      }).length;
+
+    const best = map.projects
+      .map((project, index) => {
+        const items = itemsOf.get(project.id) ?? [];
+        const gained = items.filter((id) => !owned.has(id));
+        return {
+          project,
+          index,
+          items,
+          gained,
+          after: readyIf(gained),
+          touches: items.some((id) => owned.has(id)),
+        };
+      })
+      .filter((row) => !used.has(row.project.id) && row.gained.length > 0)
+      .sort(
+        (a, b) =>
+          b.after - a.after ||
+          a.gained.length - b.gained.length ||
+          Number(b.touches) - Number(a.touches) ||
+          a.index - b.index,
+      )[0];
+    if (!best) break;
+
+    const problemId = map.problems.find((p) =>
+      map.problemItem.some(
+        (e) => e.from === p.id && e.via.includes(best.project.id),
+      ),
+    )?.id;
+    used.add(best.project.id);
+    if (!problemId) continue;
+
+    const haveIds = best.items.filter((id) => owned.has(id)).sort(byOrder);
+    const gainedIds = [...best.gained].sort(byOrder);
+    for (const id of gainedIds) owned.add(id);
+    steps.push({
+      projectId: best.project.id,
+      problemId,
+      haveIds,
+      gainedIds,
+      readyAfter: readyCount(),
+    });
+  }
+
+  return { readyNow, total: map.projects.length, steps };
 }
