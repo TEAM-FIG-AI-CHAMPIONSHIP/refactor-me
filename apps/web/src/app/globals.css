@@ -376,3 +376,13 @@
     transform: translateY(-0.4px);
   }
 }
+
+/* 연결 지도 단계 막대가 한 단계 머무는 동안 차오릅니다(`STEP_MS`). */
+@keyframes map-step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -18,7 +18,6 @@ import {
 import { meDiff, type Placed } from "@/lib/me-diff";
 import { FollowUpQuestions } from "@/components/experience/FollowUpQuestions";
 import { ButtonLink } from "@/components/ui/Button";
-import { CardLink } from "@/components/ui/Card";
 import { routes } from "@/lib/routes";
 import { Empty } from "@/components/ui/state/Empty";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -30,6 +29,8 @@ import {
   ProjectCard,
 } from "@/components/result/SuggestionCards";
 import { ExperienceDiff } from "./ExperienceDiff";
+import { MapEntryCard } from "./MapEntryCard";
+import { connectionMap } from "@/lib/connection-map";
 
 /**
  * 고른 경험을 기준으로 이 회사의 제안을 다시 본 화면.
@@ -210,6 +211,13 @@ export function MyStages({
   );
   const label = (id: string) => itemLabels[id] ?? id;
   const diff = meDiff(items, input, candidateItemIds);
+  /* 맨 아래 연결 지도 입구에 적을 수. 지도 화면과 같은 함수로 셉니다. */
+  const mapPreview = connectionMap({
+    projects: items,
+    evidence: analysis.evidence,
+    chosen: input.itemIds,
+    candidateItemIds,
+  });
 
   /* 묶음은 둘이고, 가르는 선은 "필요한 경험 중 안 해 본 게 있나" 하나입니다.
      위 묶음은 비어도 남깁니다 — 경험에 따라 화면 구조가 달라 보이지 않게,
@@ -364,26 +372,15 @@ export function MyStages({
 
       {/* 연결 지도(#255)로 가는 입구. 위 프로젝트가 어떤 회사 문제에서 나왔고
           내 경험과 어디서 만나는지를 보여 주는 화면이라, 프로젝트를 다 본 뒤의
-          다음 걸음으로 창 바로 아래에 둡니다. 눌러서 다른 화면으로 가는
-          카드(`action`)입니다. */}
-      <CardLink
+          다음 걸음으로 창 바로 아래에 둡니다. 카드 안의 수는 지도에서 펼쳐질
+          세 열과 같습니다(`connectionMap`). */}
+      <MapEntryCard
         href={routes.companyResultForMeMap(analysis.company.slug, role)}
-        className="group flex items-center justify-between gap-4 px-5 py-4 sm:px-6"
-      >
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-body font-semibold text-pretty">
-            회사 문제에서 내 다음 프로젝트까지, 연결 지도로 보기
-          </span>
-          <span className="text-body-sm break-keep text-pretty text-ink-soft">
-            이 프로젝트들이 어떤 회사 문제에서 나왔고, 내 경험과 어디서
-            만나는지 한눈에 볼 수 있어요
-          </span>
-        </span>
-        <ArrowRightIcon
-          size={18}
-          className="shrink-0 text-ink-soft transition-colors group-hover:text-accent"
-        />
-      </CardLink>
+        problems={mapPreview.problems.length}
+        have={mapPreview.items.filter((item) => item.have).length}
+        missing={mapPreview.items.filter((item) => !item.have).length}
+        projects={mapPreview.projects.length}
+      />
     </div>
   );
 }

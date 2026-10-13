@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useExperience } from "@/lib/experience-store";
 import { beginMatchFlow } from "@/lib/match-flow-store";
 import {
@@ -30,6 +30,11 @@ import {
  *   2 내 경험이 닿는 곳     + 가진 경험, 문제와 잇는 실선
  *   3 아직 비어 있는 경험   + 안 해 본 경험, 점선
  *   4 빈칸을 채우는 프로젝트 + 프로젝트
+ *
+ * 단계는 저절로 넘어갑니다(`STEP_MS`). 버튼을 눌러 넘기게 하면 처음 온 사람은
+ * 무엇을 눌러야 하는지부터 찾고, 시연에서는 말하는 사람의 손이 묶입니다. 단계
+ * 안에서도 노드가 위에서부터 조금씩 늦게 나타나(`enter`) 무엇이 새로 나왔는지
+ * 눈이 따라갑니다. 모션 줄이기를 켠 사람에게는 처음부터 다 펼쳐 보여 줍니다.
  *
  * 아직 안 연 노드도 자리는 차지합니다(투명). 열 때마다 자리가 바뀌면 선이
  * 튀고, 이미 본 노드가 움직여 무엇이 새로 나왔는지 놓칩니다.
@@ -66,6 +71,12 @@ const STEPS = [
   },
 ] as const;
 
+/** 한 단계에 머무는 시간. 문장 한 줄을 읽고 새로 나온 노드를 훑을 만큼입니다. */
+const STEP_MS = 2600;
+/** 노드 사이 시차와 그 상한. 상한이 없으면 노드가 많은 열은 단계가 끝나도록 다 안 나옵니다. */
+const STAGGER_MS = 60;
+const STAGGER_MAX_MS = 700;
+
 type Counts = {
   company: string;
   /** 문제가 나온 곳. 있는 출처만 적습니다. */
@@ -98,7 +109,9 @@ export function ConnectionMapView({
   experienceHref: string;
 }) {
   const input = useExperience(catalogVersion);
-  const [step, setStep] = useState(1);
+  /* 0 은 아무것도 안 연 상태입니다. 첫 단계도 나타나는 모습을 보이려고 0 에서
+     시작합니다. */
+  const [step, setStep] = useState(0);
   const [focus, setFocus] = useState<MapFocus | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -180,6 +193,19 @@ export function ConnectionMapView({
     return () => observer.disconnect();
   }, [edgeKey, haveKey, ready]);
 
+  /* 단계를 저절로 넘깁니다. 마지막 단계에서 멈추고 탐색으로 넘어갑니다. */
+  useEffect(() => {
+    if (!ready || step >= STEPS.length) return;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const timer = window.setTimeout(
+      () => setStep(reduce ? STEPS.length : step + 1),
+      reduce ? 0 : step === 0 ? 300 : STEP_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [ready, step]);
+
   if (!input || input.itemIds.length === 0) {
     return (
       <div className="flex max-w-3xl flex-col gap-4">
@@ -221,6 +247,21 @@ export function ConnectionMapView({
     return line.have ? step >= 2 : step >= 3;
   };
 
+  /* 나타날 때의 시차. 노드를 고른 동안에는 흐려지고 진해지는 것이 바로
+     보여야 해서 시차를 두지 않습니다. */
+  const enter = (index: number) =>
+    path
+      ? undefined
+      : {
+          transitionDelay: `${Math.min(index * STAGGER_MS, STAGGER_MAX_MS)}ms`,
+        };
+  const haveIndex = new Map(haveItems.map((item, index) => [item.id, index]));
+  const missingIndex = new Map(
+    map.items
+      .filter((item) => !item.have)
+      .map((item, index) => [item.id, index]),
+  );
+
   const ref = (key: string) => (el: HTMLElement | null) => {
     if (el) nodeRefs.current.set(key, el);
     else nodeRefs.current.delete(key);
@@ -248,10 +289,9 @@ export function ConnectionMapView({
       <StoryBar
         step={step}
         counts={counts}
-        onNext={() => setStep(Math.min(step + 1, STEPS.length))}
-        onRestart={() => {
+        onReplay={() => {
           setFocus(null);
-          setStep(1);
+          setStep(0);
         }}
         onSkip={() => setStep(STEPS.length)}
         focusNote={
@@ -280,6 +320,8 @@ export function ConnectionMapView({
                   fill="none"
                   strokeWidth={lit ? 2 : 1.25}
                   strokeDasharray={line.dashed ? "4 4" : undefined}
+                  /* 선은 양 끝 노드가 나온 뒤에 이어집니다. */
+                  style={path ? undefined : { transitionDelay: "450ms" }}
                   className={cn(
                     "transition-opacity duration-500 motion-reduce:transition-none",
                     lit || (line.have && !path)
@@ -302,15 +344,16 @@ export function ConnectionMapView({
 
           <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)_minmax(0,1fr)] lg:gap-x-20">
             <Column title="회사가 겪은 문제" count={map.problems.length}>
-              {map.problems.map((problem) => {
+              {map.problems.map((problem, problemIndex) => {
                 const key = `problem:${problem.id}`;
                 return (
                   <li
                     key={key}
                     ref={ref(key)}
+                    style={enter(problemIndex)}
                     className={cn(
-                      "relative transition-opacity duration-300 motion-reduce:transition-none",
-                      !shown.problem() && "invisible opacity-0",
+                      "relative transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none",
+                      !shown.problem() && "invisible translate-y-1.5 opacity-0",
                       dim(key) && "opacity-30",
                     )}
                   >
@@ -359,9 +402,13 @@ export function ConnectionMapView({
                   <li
                     key={key}
                     ref={ref(key)}
+                    style={enter(
+                      (item.have ? haveIndex : missingIndex).get(item.id) ?? 0,
+                    )}
                     className={cn(
-                      "transition-opacity duration-500 motion-reduce:transition-none",
-                      !shown.item(item.have) && "invisible opacity-0",
+                      "transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none",
+                      !shown.item(item.have) &&
+                        "invisible translate-y-1.5 opacity-0",
                       dim(key) && "opacity-30",
                     )}
                   >
@@ -417,15 +464,16 @@ export function ConnectionMapView({
             </Column>
 
             <Column title="다음 프로젝트" count={map.projects.length}>
-              {map.projects.map((project) => {
+              {map.projects.map((project, projectIndex) => {
                 const key = `project:${project.id}`;
                 return (
                   <li
                     key={key}
                     ref={ref(key)}
+                    style={enter(projectIndex)}
                     className={cn(
-                      "transition-opacity duration-500 motion-reduce:transition-none",
-                      !shown.project() && "invisible opacity-0",
+                      "transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none",
+                      !shown.project() && "invisible translate-y-1.5 opacity-0",
                       dim(key) && "opacity-30",
                     )}
                   >
@@ -496,63 +544,85 @@ function Column({
   );
 }
 
+/**
+ * 단계 표시와 지금 단계의 문장.
+ *
+ * 단계마다 막대가 하나씩 있고, 지금 단계 막대는 머무는 동안 차오릅니다 —
+ * 저절로 넘어간다는 것과 언제 넘어가는지가 함께 보입니다. 재생 중에는
+ * `바로 보기`, 끝나면 `다시 보기` 만 둡니다.
+ */
 function StoryBar({
   step,
   counts,
-  onNext,
-  onRestart,
+  onReplay,
   onSkip,
   focusNote,
   onClearFocus,
 }: {
   step: number;
   counts: Counts;
-  onNext: () => void;
-  onRestart: () => void;
+  onReplay: () => void;
   onSkip: () => void;
   focusNote?: string;
   onClearFocus: () => void;
 }) {
-  const current = STEPS[step - 1];
+  const current = STEPS[Math.max(step, 1) - 1];
   const last = step === STEPS.length;
   return (
     <div className="flex flex-col gap-4">
-      <ol className="flex flex-wrap gap-x-5 gap-y-1">
-        {STEPS.map((s, index) => (
-          <li
-            key={s.title}
-            aria-current={index + 1 === step ? "step" : undefined}
-            className={cn(
-              "flex items-center gap-1.5 text-body-sm",
-              index + 1 <= step ? "text-ink" : "text-ink-muted",
-              index + 1 === step && "font-semibold",
-            )}
-          >
-            <span
-              className={cn(
-                "inline-flex size-5 items-center justify-center rounded-full font-mono text-meta",
-                index + 1 <= step
-                  ? "bg-accent text-accent-on"
-                  : "border border-line-strong",
-              )}
+      <ol className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+        {STEPS.map((s, index) => {
+          const n = index + 1;
+          return (
+            <li
+              key={s.title}
+              aria-current={n === step ? "step" : undefined}
+              className="flex flex-col gap-2"
             >
-              {index + 1}
-            </span>
-            {s.title}
-          </li>
-        ))}
+              <span
+                aria-hidden="true"
+                className="relative h-1 overflow-hidden rounded-full bg-line"
+              >
+                {(n < step || (n === step && last)) && (
+                  <span className="absolute inset-0 bg-accent" />
+                )}
+                {n === step && !last && (
+                  <span
+                    key={step}
+                    className="absolute inset-0 origin-left bg-accent motion-safe:animate-[map-step-fill_linear_forwards]"
+                    style={{ animationDuration: `${STEP_MS}ms` }}
+                  />
+                )}
+              </span>
+              <span
+                className={cn(
+                  "text-body-sm transition-colors duration-300",
+                  n <= step ? "text-ink" : "text-ink-muted",
+                  n === step && "font-semibold",
+                )}
+              >
+                <span className="mr-1.5 font-mono text-meta tabular-nums">
+                  {n}
+                </span>
+                {s.title}
+              </span>
+            </li>
+          );
+        })}
       </ol>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-h-10 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {/* 단계가 바뀔 때 스크린리더가 새 문장을 읽게 합니다. */}
         <p
           aria-live="polite"
           className="max-w-2xl text-body break-keep text-pretty text-ink"
         >
-          {focusNote ??
-            (last
-              ? `${current.body(counts)} 노드를 눌러 길을 따라가 보세요.`
-              : current.body(counts))}
+          {step === 0
+            ? null
+            : (focusNote ??
+              (last
+                ? `${current.body(counts)} 노드를 눌러 길을 따라가 보세요.`
+                : current.body(counts)))}
         </p>
         <div className="flex shrink-0 items-center gap-2">
           {focusNote ? (
@@ -565,30 +635,16 @@ function StoryBar({
             </Button>
           ) : last ? (
             <Button
-              variant="secondary"
-              className="min-h-10 px-4"
-              onClick={onRestart}
+              variant="ghost"
+              className="min-h-10 px-3"
+              onClick={onReplay}
             >
-              처음부터
+              다시 보기
             </Button>
           ) : (
-            <>
-              <Button
-                variant="ghost"
-                className="min-h-10 px-3"
-                onClick={onSkip}
-              >
-                건너뛰기
-              </Button>
-              <Button
-                variant="primary"
-                className="min-h-10 px-4"
-                onClick={onNext}
-              >
-                다음
-                <ArrowRightIcon size={14} />
-              </Button>
-            </>
+            <Button variant="ghost" className="min-h-10 px-3" onClick={onSkip}>
+              바로 보기
+            </Button>
           )}
         </div>
       </div>
