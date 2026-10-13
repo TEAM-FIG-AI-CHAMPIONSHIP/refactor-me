@@ -96,7 +96,7 @@ export function ExperienceDiff({
       title="refactor diff --me"
       bodyClassName="bg-surface p-0! font-sans"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-line bg-sunken py-2 pr-3 pl-4">
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-sunken py-2 pr-3 pl-7">
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-body-sm">
           <span className="font-semibold">
             내 경험{" "}
@@ -115,7 +115,7 @@ export function ExperienceDiff({
       {chosen.length > 0 && (
         <ul
           aria-label="내가 고른 경험"
-          className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3"
+          className="flex flex-wrap gap-1.5 border-b border-line py-3 pr-4 pl-7"
         >
           {chosen.map((id) => (
             <li key={id}>
@@ -199,6 +199,7 @@ function Hunk<T>({
  * 글자는 경험 이름과 같은 세로선(기호 칸 `1.75rem` 뒤)에서 시작합니다.
  * `+` · `⋯` 같은 기호만 그 왼쪽 칸에 걸칩니다 — GitHub diff 처럼. 전에는
  * 머리줄만 `px-4` 에서 시작해 이름 · 머리줄 · 접은 줄이 세 군데서 시작했습니다.
+ * 창 맨 위 머리줄과 고른 경험 칩 줄도 같은 세로선(`pl-7`)에 맞춥니다.
  */
 function HunkHead({ children }: { children: React.ReactNode }) {
   return (
