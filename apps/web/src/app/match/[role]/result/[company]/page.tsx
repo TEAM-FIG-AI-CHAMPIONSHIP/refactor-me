@@ -86,12 +86,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  *
  * 제목 · 채용 페이지 링크 · 영역 칩, 같은 카드입니다. 같은 회사×직무의 같은
  * 제안이라 부품까지 달라지면 다른 것을 보는 것처럼 읽힙니다. 카드의 별(담기)과
- * 맨 아래 로드맵 내보내기는 이 화면에서 뺐습니다 — 그 자리에 다른 것이
- * 들어갈 예정입니다.
+ * 맨 아래 md 내보내기는 이 화면에서 뺐습니다 — 그 자리에는 추천 로드맵이
+ * 들어갔습니다(#255).
  *
  * 다른 것은 화면의 흐름입니다. 맨 위에 내 경험과 이 회사를 맞댄 diff 창이
  * 있고, 그 아래 프로젝트가 "이미 해 본 경험으로 할 것 / 새 경험을 얻을 것" 으로
- * 나뉩니다.
+ * 나뉘며, 맨 아래 추천 로드맵이 무엇부터 쌓을지 보여 줍니다
  * (`MyStages`).
  */
 export default async function MatchCompanyPage({ params }: Props) {
