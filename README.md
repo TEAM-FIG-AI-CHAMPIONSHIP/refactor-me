@@ -71,26 +71,22 @@ GitHub 저장소를 넣으면 코드에서 **이미 만들어 본 것**을 찾�
 
 ## 데이터를 어떻게 만들고 지키나
 
-- **새 글만 모은다** — 명령 한 줄로 33개 회사 블로그를 돌며 기준일 이후 글 가운데
-  기존 영역 근거와 ID 가 겹치지 않는 글을 새 글로 모읍니다. RSS 를 먼저 보고, 없으면
-  sitemap, 본문이 막히면 브라우저로 다시 받습니다. 새 회사는 설정 파일에 한 줄을
-  더하면 최근 12개월을 모읍니다 —
-  [`pipeline/experiments/incremental_collect`](pipeline/experiments/incremental_collect/README.md)
-- **어디서 돌릴 수 있는지 재 봤다** — GitHub Actions 러너에서도 33곳 중 26곳이 그대로
-  수집됩니다. 지금은 로컬에서 돌리고 결과를 PR 로 승인합니다 —
-  [`access_probe.md`](data/research/incremental_collect/access_probe.md)
-- **요약이 원문에 근거하는지 잰다** — 글마다 만든 한 문장 요약이 원문과 얼마나
-  겹치는지 음절 단위로 잽니다. 기준치는 감으로 정하지 않고, 자기 글(평균 약 0.73)과
-  같은 회사 다른 글(평균 약 0.34)의 분포가 갈리는 지점으로 정했습니다 —
+**모으기**
+
+- **새 글만 모은다** — 이미 근거로 쓴 글은 건너뜁니다. 새 회사는 설정 한 줄이면
+  최근 12개월 글을 모읍니다 —
+  [`incremental_collect`](pipeline/experiments/incremental_collect/README.md)
+- **로컬에서 돌리고 PR 로 승인한다** — GitHub Actions 에서도 33곳 중 26곳이
+  수집됩니다 — [`access_probe.md`](data/research/incremental_collect/access_probe.md)
+
+**지키기**
+
+- **요약은 원문과 대조한다** — 기준치는 자기 글과 다른 글의 겹침 분포가 갈리는
+  지점으로 정했습니다 —
   [`grounding_threshold_calibration.md`](data/research/tech_blog_engineering_focus_29/grounding_threshold_calibration.md)
-- **확인하지 못한 것은 탈락으로 세지 않는다** — 판정은 통과 · 실패 · 모름 셋입니다.
-  본문 대신 사이드바를 받은 글, 날짜를 모르는 글, 한국어가 아닌 원문은 "모름" 으로
-  따로 세고, 죽은 링크(404) · 12개월이 지난 글 · 원문 대신 요약체로 채워진 본문은
-  "실패" 입니다 —
+- **확인 못 한 글은 "모름" 으로 따로 센다** — 판정은 통과 · 실패 · 모름 셋입니다 —
   [`collected_article_validation.py`](pipeline/src/career_compass_pipeline/collected_article_validation.py)
-- **제안 문구도 검사한다** — 새로 만드는 제안도 같은 쉬운 말 기준(제목 끝맺음,
-  괄호 · 코드 이름 대신 뜻)을 프롬프트에 걸고, 게시 직전과 CI 의 게시본 테스트에서
-  같은 함수로 다시 확인합니다 —
+- **제안 문구도 검사한다** — 쉬운 말 기준을 게시 직전과 CI 에서 확인합니다 —
   [`suggestion_wording.py`](pipeline/src/career_compass_pipeline/suggestion_wording.py)
 
 ## Repository structure
