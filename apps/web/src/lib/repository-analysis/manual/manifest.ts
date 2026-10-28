@@ -28,7 +28,8 @@ export type ManualPromptEntry = {
   slug: string;
   roleId: string;
   why: string;
-  repository: { url: string; commitSha: string };
+  /** `treeSha` 는 고정 결과의 키입니다(`pinned.ts`). 그 전에 뽑은 실행에는 없습니다. */
+  repository: { url: string; commitSha: string; treeSha?: string };
   versions: AnalysisVersions;
   /** 붙여넣을 프롬프트. `manual_prompts/` 기준 상대 경로입니다. */
   promptFile: string;

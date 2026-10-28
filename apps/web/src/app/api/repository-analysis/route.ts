@@ -11,7 +11,7 @@ import {
   buildRequest,
 } from "@/lib/repository-analysis/client";
 import { reviewCandidates } from "@/lib/repository-analysis/candidates";
-import { readCache, writeCache } from "@/lib/repository-analysis/cache";
+import { atCommit, readCache, writeCache } from "@/lib/repository-analysis/cache";
 import { readPinned } from "@/lib/repository-analysis/pinned";
 import { clientKey, takeSlot } from "@/lib/repository-analysis/rate-limit";
 import {
@@ -213,14 +213,14 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   /* ── 3. 캐시 ─────────────────────────────────────────────────────── */
-  const cacheInput = { repositoryUrl: repository.url, commitSha: repository.commitSha, roleId, versions };
+  const cacheInput = { repositoryUrl: repository.url, treeSha: bundle.repository.treeSha, roleId, versions };
   const cached = readCache(cacheInput) ?? readPinned(cacheInput);
   if (cached) {
     return Response.json({
       ok: true,
       analysisVersion: ANALYSIS_VERSION,
       repository: { ...repository, keywords: Object.keys(bundle.languages) },
-      candidates: cached,
+      candidates: atCommit(cached, repository.commitSha),
       versions,
       /* 부르지 않았으므로 태운 것이 없습니다. 0 이 아니라 null 입니다. */
       usage: null,

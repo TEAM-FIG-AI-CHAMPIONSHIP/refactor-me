@@ -95,6 +95,7 @@ export async function exportManualPrompts(
       const repository = {
         url: bundle.repository.url,
         commitSha: bundle.repository.commitSha,
+        treeSha: bundle.repository.treeSha,
       };
       const versions: AnalysisVersions = {
         analysisVersion: ANALYSIS_VERSION,

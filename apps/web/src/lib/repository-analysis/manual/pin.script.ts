@@ -35,6 +35,10 @@ it("측정 응답 하나를 검증해 고정 결과로 넣는다", () => {
   const manifest = loadManifest(runDir);
   const entry = manifest.entries.find((candidate) => candidate.key === key);
   if (!entry) throw new Error(`${runId} 에 ${key} 가 없습니다.`);
+  const treeSha = entry.repository.treeSha;
+  if (!treeSha) {
+    throw new Error(`${runId} 은 트리 sha 를 남기기 전 실행입니다. 다시 뽑고 재서 넣으세요.`);
+  }
 
   const catalog = getExperienceCatalog();
   const current = {
@@ -66,6 +70,7 @@ it("측정 응답 하나를 검증해 고정 결과로 넣는다", () => {
   const pinned: PinnedResult = {
     repositoryUrl: entry.repository.url,
     commitSha: entry.repository.commitSha,
+    treeSha,
     roleId: entry.roleId,
     versions: current,
     source: { runId, model, reviewedBy, note: process.env.NOTE ?? "" },

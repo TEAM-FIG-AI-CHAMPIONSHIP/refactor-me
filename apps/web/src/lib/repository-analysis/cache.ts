@@ -4,8 +4,14 @@ import { ANALYSIS_VERSION_FIELDS } from "./versions";
 /**
  * 같은 저장소를 두 번 태우지 않기 위한 결과 캐시입니다.
  *
- * §11.5: 커밋 sha 와 네 버전이 같으면 결과가 반드시 같습니다. 선별기가 순수
- * 함수이고 sha 가 내용을 고정하기 때문입니다. 그래서 그 조합이 곧 키입니다.
+ * §11.5: 내용과 네 버전이 같으면 결과가 반드시 같습니다. 선별기가 순수
+ * 함수이기 때문입니다. 그래서 그 조합이 곧 키입니다.
+ *
+ * 내용은 **커밋이 아니라 트리 sha** 로 잡습니다. 커밋 sha 는 파일이 하나도
+ * 안 바뀐 머지 커밋에도 새로 생깁니다 — 시연 저장소에 `Merge branch 'main'
+ * into develop` 하나가 쌓이자 고정 결과가 맞지 않게 되어, 시연 저장소마저
+ * 모델을 부르다 크레딧이 없어 실패했습니다. 트리 sha 는 파일 내용이 같으면
+ * 같습니다.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * **프로세스 메모리에만 둡니다. 서버가 새로 뜨면 비어 있습니다.**
@@ -23,7 +29,7 @@ import { ANALYSIS_VERSION_FIELDS } from "./versions";
 
 export type CacheKeyInput = {
   repositoryUrl: string;
-  commitSha: string;
+  treeSha: string;
   roleId: string;
   versions: AnalysisVersions;
 };
@@ -47,7 +53,7 @@ export function cacheKey(input: CacheKeyInput): string {
      그래서 세션 후보가 `catalogVersion` 하나만 보고 있었습니다. */
   return [
     input.repositoryUrl,
-    input.commitSha,
+    input.treeSha,
     input.roleId,
     ...ANALYSIS_VERSION_FIELDS.map((field) => input.versions[field]),
   ].join("|");
@@ -78,6 +84,24 @@ export function writeCache(
     if (!oldest.done) store.delete(oldest.value);
   }
   store.set(cacheKey(input), { candidates, storedAt: Date.now() });
+}
+
+/**
+ * 저장해 둔 후보의 근거를 지금 커밋으로 옮겨 답니다.
+ *
+ * 키가 트리라서, 맞은 결과가 **다른 커밋**에서 나온 것일 수 있습니다. 내용이
+ * 같으니 경로와 줄 번호는 그대로 맞지만, 근거의 `commitSha` 는 옛 커밋을
+ * 가리킵니다. 응답의 `repository.commitSha` 와 어긋나면 근거 링크와 합치기
+ * (`merge.ts` 의 `evidenceKey`) 가 같은 근거를 다른 것으로 봅니다.
+ */
+export function atCommit(
+  candidates: ExperienceCandidate[],
+  commitSha: string,
+): ExperienceCandidate[] {
+  return candidates.map((candidate) => ({
+    ...candidate,
+    evidence: candidate.evidence.map((evidence) => ({ ...evidence, commitSha })),
+  }));
 }
 
 /** 테스트에서 씁니다. */
