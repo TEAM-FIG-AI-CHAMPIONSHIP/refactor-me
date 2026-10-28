@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { getExperienceCatalog } from "@/lib/data";
 import { selectableExperienceIds } from "@/lib/experience-prompt";
-import { pinnedResults, readPinned } from "./pinned";
+import { pinnedResults, readPinned, type PinnedResult } from "./pinned";
 
 const [first] = pinnedResults();
 
 describe("고정 결과", () => {
-  it("저장소 · 커밋 · 직무 · 버전이 모두 같을 때만 돌려준다", () => {
+  it("저장소 · 트리 · 직무 · 버전이 모두 같을 때만 돌려준다", () => {
     expect(readPinned(first)).toEqual(first.candidates);
 
-    expect(readPinned({ ...first, commitSha: "0".repeat(40) })).toBeNull();
+    expect(readPinned({ ...first, treeSha: "0".repeat(40) })).toBeNull();
     expect(readPinned({ ...first, roleId: "frontend" })).toBeNull();
     expect(
       readPinned({
@@ -17,6 +17,13 @@ describe("고정 결과", () => {
         versions: { ...first.versions, promptVersion: first.versions.promptVersion + 1 },
       }),
     ).toBeNull();
+  });
+
+  it("커밋이 달라도 트리가 같으면 돌려준다", () => {
+    /* 시연 저장소에 파일이 그대로인 머지 커밋(9cc3e8e)이 쌓이자 커밋 키로는
+       맞지 않아 모델을 다시 불렀습니다. */
+    const otherCommit: PinnedResult = { ...first, commitSha: "0".repeat(40) };
+    expect(readPinned(otherCommit)).toEqual(first.candidates);
   });
 
   it("넣어 둔 후보가 라우트 검증을 통과한 모양 그대로다", () => {

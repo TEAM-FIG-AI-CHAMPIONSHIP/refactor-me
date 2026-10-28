@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { cacheKey, readCache, writeCache, clearCache } from "./cache";
+import { atCommit, cacheKey, readCache, writeCache, clearCache } from "./cache";
 import type { ExperienceCandidate, AnalysisVersions } from "./types";
 import { ANALYSIS_VERSION_FIELDS } from "./versions";
 
@@ -12,7 +12,7 @@ const VERSIONS: AnalysisVersions = {
 
 const KEY = {
   repositoryUrl: "https://github.com/u/r",
-  commitSha: "abc123",
+  treeSha: "abc123",
   roleId: "backend",
   versions: VERSIONS,
 };
@@ -46,8 +46,10 @@ describe("cacheKey", () => {
     });
   }
 
-  it("커밋 sha 가 바뀌면 키가 달라진다", () => {
-    expect(cacheKey({ ...KEY, commitSha: "def456" })).not.toBe(cacheKey(KEY));
+  it("트리 sha 가 바뀌면 키가 달라진다", () => {
+    /* 커밋이 아니라 트리입니다. 파일이 그대로인 머지 커밋은 키를 바꾸지 않아야
+       시연 저장소의 고정 결과가 살아남습니다(`cache.ts`). */
+    expect(cacheKey({ ...KEY, treeSha: "def456" })).not.toBe(cacheKey(KEY));
   });
 
   it("직무가 바뀌면 키가 달라진다", () => {
@@ -84,5 +86,31 @@ describe("readCache / writeCache", () => {
     writeCache(KEY, CANDIDATES);
     writeCache(KEY, []);
     expect(readCache(KEY)).toEqual([]);
+  });
+});
+
+describe("atCommit", () => {
+  it("근거의 커밋만 지금 것으로 바꾸고 나머지는 그대로 둔다", () => {
+    const stored: ExperienceCandidate[] = [
+      {
+        ...CANDIDATES[0],
+        evidence: [
+          {
+            repositoryUrl: "https://github.com/u/r",
+            commitSha: "old",
+            path: "src/Queue.java",
+            startLine: 3,
+            endLine: 9,
+            summary: "큐에 넣는다",
+          },
+        ],
+      },
+    ];
+
+    const moved = atCommit(stored, "new");
+
+    expect(moved[0].evidence[0]).toEqual({ ...stored[0].evidence[0], commitSha: "new" });
+    /* 캐시에 든 값을 고치면 다음 요청이 엉뚱한 커밋을 받습니다. */
+    expect(stored[0].evidence[0].commitSha).toBe("old");
   });
 });
