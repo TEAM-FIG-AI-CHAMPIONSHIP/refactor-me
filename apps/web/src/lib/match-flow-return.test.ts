@@ -36,11 +36,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+/* 쿼리는 예전에 공유한 링크의 것입니다. 화면은 읽지 않지만 온 주소 그대로
+   돌아와야 합니다. */
 const ME = "/match/frontend/result/toss?picked=abc&v=20261012";
 const REPO = "https://github.com/a/b";
 
 describe("beginMatchFlow → finishMatchFlow", () => {
-  it("회사 화면에서 들어오면 경험을 다 넣고 그 주소로 돌아간다 — ?picked= 까지", () => {
+  it("회사 화면에서 들어오면 경험을 다 넣고 그 주소로 돌아간다 — 쿼리까지", () => {
     beginMatchFlow("frontend", ME);
     expect(finishMatchFlow("frontend").returnTo).toBe(ME);
   });
