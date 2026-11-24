@@ -479,7 +479,7 @@ class TestIdenticalSuggestionsDoNotSinkTheCombination:
 
 def test_trailing_periods_are_stripped_but_id_keeps_generator_text(experience_catalog):
     """화면 칸에는 마침표를 찍지 않습니다(#252). id 는 생성기 출력 그대로 매겨서, 같은
-    생성 결과를 다시 변환해도 예전 id 가 나옵니다 — 담아 둔 주소가 끊기지 않습니다."""
+    생성 결과를 다시 변환해도 예전 id 가 나옵니다 — 같은 프로젝트로 이어집니다."""
     output = _synthetic_generator_output()
     card = output["suggestions"]["new"][0]
     card["title"] += "."
