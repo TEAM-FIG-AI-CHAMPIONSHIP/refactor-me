@@ -21,20 +21,23 @@ import type { CompanyIndex } from "@/types/data";
  * 2026-09-20 에 30곳을 브라우저로 전부 열어 **"공고 목록이 보이는가"** 로
  * 봤습니다. 8곳이 목록이 아니어서 고쳤고 22곳은 그대로 맞았습니다.
  *
- * **(1) 크롤러가 연 주소 (22곳).** 값은
+ * **(1) 크롤러가 연 주소 (21곳).** 값은
  * `data/work/job_postings/processed/{회사}.json` 의 `source_url` 인데,
  * **그 디렉터리는 `.gitignore` 라 저장소에 없습니다.** 그래서 아래
  * `크롤러 소스에 있는 주소다` 가 대신 확인합니다 — 크롤러 소스
  * (`pipeline/experiments/job_postings_crawler`)는 저장소에 있고, 26개가
  * 모두 거기 문자열로 박혀 있습니다.
  *
- * **(2) 사람이 브라우저로 열어 고친 주소 (8곳, `HUMAN_VERIFIED`).** 크롤러가
+ * **(2) 사람이 브라우저로 열어 고친 주소 (9곳, `HUMAN_VERIFIED`).** 크롤러가
  * 연 주소가 공고 목록 페이지가 아니었던 곳들입니다. 크롤러는 "공고 데이터를
  * 얻을 수 있는 페이지" 를 저장하지 "사람이 목록을 보는 페이지" 를 저장하지
  * 않습니다 — 그리팅은 SSR 페이로드가 잡히는 아무 탭이나 쓰고, 나인하이어는
- * `companyId` 를 긁으려고 연 회사 홈을 씁니다. 이 여덟은 크롤러 소스에
+ * `companyId` 를 긁으려고 연 회사 홈을 씁니다. 이 아홉은 크롤러 소스에
  * 없으니 (1)의 확인을 면제하는 대신, 주소를 여기 못 박아 둡니다. 인덱스를
  * 말없이 고치면 걸립니다.
+ *
+ * 2026-11-24 에 컴투스가 (1)에서 (2)로 옮겨 왔습니다(#344). 채용 사이트를
+ * 옮기면서 크롤러 소스에 적힌 예전 도메인이 없어졌습니다.
  *
  * **그리팅 탭 이름에는 규칙이 없습니다.** 목록이 `/ko/home` 인 곳
  * (마이리얼트립·버즈빌), `/ko/guide` 인 곳(한컴·안랩), `/ko/recruiting`
@@ -85,7 +88,7 @@ const WITHOUT_CAREERS_URL = ["nextree", "afinit", "baemin"];
 
 /**
  * 크롤러가 준 주소가 목록 페이지가 아니어서 **사람이 브라우저로 열어 고친**
- * 주소. 2026-09-20 확인.
+ * 주소. 2026-09-20 확인(컴투스는 2026-11-24).
  *
  * 여기 있는 값은 크롤러 소스에 없으므로 출처 확인을 면제받습니다. 대신 이
  * 표가 주소를 못 박습니다 — 다시 확인하지 않고 인덱스만 고치면 테스트가
@@ -127,6 +130,11 @@ const HUMAN_VERIFIED: Record<string, { url: string; was: string }> = {
   megazone: {
     url: "https://career.megazone.com/job_posting",
     was: "https://career.megazone.com",
+  },
+  /* 채용 사이트를 옮겨 예전 도메인이 없어졌습니다(#344). */
+  com2us: {
+    url: "https://career.com2us.com/ko/apply",
+    was: "https://com2us.recruiter.co.kr/career/career",
   },
 };
 
