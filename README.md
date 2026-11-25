@@ -128,6 +128,12 @@ GitHub 저장소를 넣으면 코드에서 **이미 만들어 본 것**을 찾�
 - `ANTHROPIC_API_KEY` — 없으면 분석이 통째로 실패합니다. `dryRun`으로 확인할 수
   있습니다: 응답의 `tokenCountError`가 `no_key`면 키가 안 붙은 것이고, `billing`이면
   키는 있고 잔액이 없는 것입니다. 둘은 다른 문제라 화면에서도 갈라 말합니다.
+  `invalid_key`는 키가 거절된 것(만료 · 폐기)이고, `model_not_found`는 모델 이름이
+  없는 것입니다. 하루 한 번 `.github/workflows/analysis-health.yml`이 이 `dryRun`을
+  돌려, 고장이면 Discord로 알립니다.
+- `DISCORD_ALERT_WEBHOOK_URL` — 저장소 분석이 우리 쪽 사정으로 실패하면 이 주소로
+  알립니다. 없으면 알림만 꺼집니다. 워크플로 실패 알림은 같은 이름의 GitHub
+  시크릿을 씁니다. 무엇을 누가 보는지는 #349에 있습니다.
 - `GITHUB_TOKEN` — 없어도 동작하지만 GitHub API를 익명으로 부릅니다. 익명은 IP당
   시간 60회이고 서버리스 IP는 공유라, 분석이 `github_rate_limited`로 막힐 수 있습니다.
 

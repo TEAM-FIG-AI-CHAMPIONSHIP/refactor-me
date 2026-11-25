@@ -73,3 +73,9 @@ jobs:
 
       - name: Deploy
         run: vercel deploy --prebuilt --archive=tgz ${{ steps.vercel-env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Notify Discord on failure
+        if: failure() && github.event_name != 'pull_request'
+        uses: ./.github/actions/notify-failure
+        with:
+          webhook-url: ${{ secrets.DISCORD_ALERT_WEBHOOK_URL }}

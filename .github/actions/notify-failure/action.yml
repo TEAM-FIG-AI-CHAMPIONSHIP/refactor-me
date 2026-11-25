@@ -1,0 +1,57 @@
+name: Notify failure
+description: 워크플로가 실패하면 팀 Discord 채널로 알립니다 (#349).
+
+# 워크플로 네 곳이 같은 일을 하므로 한 곳에 둡니다. 문구나 주소 다루는 법을
+# 바꿀 때 네 파일을 따로 고치다 하나를 빠뜨리지 않게 하려는 것입니다.
+#
+# 쓰는 쪽에서 `if: failure() && github.event_name != 'pull_request'` 를 겁니다.
+# PR 에서 검사가 깨지는 것은 작업 중에 늘 있는 일이고, 올린 사람이 PR 화면에서
+# 바로 봅니다. 알릴 것은 main 과 예약 실행이 깨진 경우입니다.
+
+inputs:
+  webhook-url:
+    description: Discord 웹훅 주소. 비어 있으면 아무것도 하지 않습니다.
+    required: false
+    default: ""
+  message:
+    description: 기본 문구 대신 보낼 한 줄. 비우면 워크플로 이름으로 만듭니다.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        # 주소와 문구를 스크립트에 직접 끼워 넣지 않고 환경변수로 넘깁니다.
+        # 끼워 넣으면 값에 섞인 글자가 셸 명령으로 실행될 수 있습니다.
+        WEBHOOK_URL: ${{ inputs.webhook-url }}
+        MESSAGE: ${{ inputs.message }}
+        WORKFLOW: ${{ github.workflow }}
+        BRANCH: ${{ github.ref_name }}
+        EVENT: ${{ github.event_name }}
+        ACTOR: ${{ github.actor }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        # 시크릿이 없는 저장소(포크 등)에서는 조용히 넘어갑니다.
+        if [ -z "$WEBHOOK_URL" ]; then
+          echo "DISCORD_ALERT_WEBHOOK_URL 이 없어 알림을 건너뜁니다."
+          exit 0
+        fi
+
+        if [ -z "$MESSAGE" ]; then
+          MESSAGE="**워크플로 실패 — \`$WORKFLOW\`**"
+        fi
+
+        # jq 로 JSON 을 만듭니다. 문구에 따옴표나 줄바꿈이 있어도 깨지지 않습니다.
+        payload=$(jq -n \
+          --arg message "$MESSAGE" \
+          --arg detail "브랜치 \`$BRANCH\` · 계기 \`$EVENT\` · 실행한 사람 \`$ACTOR\`" \
+          --arg url "$RUN_URL" \
+          '{content: ($message + "\n" + $detail + "\n" + $url), allowed_mentions: {parse: []}}')
+
+        # 알림이 실패해도 이 단계는 통과시킵니다. 원래 실패가 이미 워크플로를
+        # 빨갛게 만들었고, 알림 실패가 그 위에 다른 오류를 덮으면 안 됩니다.
+        code=$(curl -sS -o /dev/null -w '%{http_code}' -m 10 \
+          -H 'content-type: application/json' -d "$payload" "$WEBHOOK_URL" || echo "000")
+        echo "Discord 응답: $code"

@@ -80,7 +80,16 @@ curl -s localhost:3000/api/repository-analysis \
 Token counting uses `count_tokens`, which is not billed. When it cannot run, the
 reply carries `inputTokens: null` together with a `tokenCountError` saying why —
 a missing key and an empty credit balance are different problems and must not
-look alike.
+look alike. The values are `no_key`, `billing`, `invalid_key` (the key was
+rejected — expired or revoked), `model_not_found`, and `unavailable`.
+
+When an analysis fails for a reason on our side (key rejected, credit exhausted,
+token budget exceeded, timeout, unusable model output, GitHub rate limit), the
+route posts to the team Discord channel if `DISCORD_ALERT_WEBHOOK_URL` is set,
+and records the failure in Sentry with the reason as a tag. Failures the user can
+fix (bad URL, private repository) are not alerted. The message carries the
+reason, role and time — never the repository URL. The same reason is posted at
+most once per 10 minutes per server instance (`failure-alert.ts`).
 
 Results are cached in process memory only, keyed by commit SHA plus the four
 versions. An analysis result is a judgement about what someone built, so storing

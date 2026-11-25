@@ -11,6 +11,7 @@ import {
   buildRequest,
 } from "@/lib/repository-analysis/client";
 import { reviewCandidates } from "@/lib/repository-analysis/candidates";
+import { notifyAnalysisFailure } from "@/lib/repository-analysis/failure-alert";
 import { atCommit, readCache, writeCache } from "@/lib/repository-analysis/cache";
 import { readPinned } from "@/lib/repository-analysis/pinned";
 import { clientKey, takeSlot } from "@/lib/repository-analysis/rate-limit";
@@ -174,6 +175,9 @@ export async function POST(request: Request): Promise<Response> {
   } catch (error) {
     if (error instanceof GithubRepositoryError) {
       const reason = githubFailureReason(error);
+      /* 알림을 기다립니다. 서버리스 함수는 응답을 보내면 멈춰서, 기다리지
+         않으면 알림이 나가기 전에 잘립니다. 알릴 이유가 아니면 바로 돌아옵니다. */
+      await notifyAnalysisFailure(reason, { roleId });
       return fail(reason, statusFor(reason));
     }
     return fail("not_found_or_private", 404);
@@ -230,7 +234,10 @@ export async function POST(request: Request): Promise<Response> {
 
   /* ── 4. 판정 ─────────────────────────────────────────────────────── */
   const call = await callAnalysis(callInput);
-  if (!call.ok) return fail(call.reason, statusFor(call.reason), call.usage);
+  if (!call.ok) {
+    await notifyAnalysisFailure(call.reason, { roleId, cause: call.cause });
+    return fail(call.reason, statusFor(call.reason), call.usage);
+  }
 
   /* ── 5. 검증 ─────────────────────────────────────────────────────── */
   const review = reviewCandidates(call.raw, {
@@ -244,6 +251,7 @@ export async function POST(request: Request): Promise<Response> {
      "이 저장소에서는 찾지 못했어요" 와 "다시 해 보세요" 를 갈라 말해야
      해서, 모델이 뭔가 주긴 했는데 전부 버려진 경우를 따로 냅니다. */
   if (review.candidates.length === 0 && candidateCount(call.raw) > 0) {
+    await notifyAnalysisFailure("invalid_llm_response", { roleId });
     return fail("invalid_llm_response", 502, call.usage);
   }
 
