@@ -22,6 +22,35 @@ Moved to [`docs/repository-evidence.md`](../../docs/repository-evidence.md) —
 the dev preview, the selection rules, and the selection benchmark
 (`npm run bench:evidence`) are documented there.
 
+## Error tracking (Sentry)
+
+Why Sentry, and what was compared: issue #349.
+
+Everything is optional. Without a DSN nothing is sent and the app runs as usual;
+without the auth token the build skips source map upload, so errors still arrive
+but point at minified code.
+
+```bash
+NEXT_PUBLIC_SENTRY_DSN=        # where errors are sent (ends up in the browser bundle)
+SENTRY_AUTH_TOKEN=             # secret — build-time source map upload only
+SENTRY_ORG=
+SENTRY_PROJECT=
+```
+
+Only error capture is on — no tracing, no session replay. Errors caught and turned
+into a failure response never reach Next's error hook, so send those yourself with
+`reportHandledServerError(error, reason)` from `src/lib/error-tracking/report.ts`.
+
+`/dev/error-lab` throws six kinds of errors on purpose (click handler, unhandled
+rejection, render, Server Component, route handler, handled failure) to check that
+each one reaches Sentry. It only exists when the server runs with `ERROR_LAB=1`,
+and it is meant for production builds — dev mode does not minify, so it cannot
+show whether source maps work.
+
+```bash
+npm run build && ERROR_LAB=1 npm run start
+```
+
 ## Repository analysis (`POST /api/repository-analysis`)
 
 Design contract: §12 of
