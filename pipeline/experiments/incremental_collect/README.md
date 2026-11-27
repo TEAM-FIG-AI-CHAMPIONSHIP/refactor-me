@@ -49,7 +49,7 @@ RSS 후보 주소 규칙은 census 수집기(`tech_blog_company_role_census/scri
 - **블로그 주소가 리다이렉트되면** 최종 주소로 바꿔 수집한다(래블업 `/category/engineering` → `/engineering`). sitemap 글을 "이 블로그 아래인가" 로 거를 때 원래 주소를 쓰면 전부 걸러지기 때문이다. RSS 도 sitemap 도 못 찾으면 요약 비고에 "URL 확인" 을 남긴다.
 - **기준일**: 기존 회사는 `--since`(기본 2026-09-12, 첫 수집 #30 의 하루 전). 기준선에 글이 없는 회사(새로 추가한 회사)는 최근 12개월.
 - **날짜를 모르는 글**은 글 HTML 에서 게시일을 다시 읽는다(`repair_dates.resolve_real_date` — JSON-LD → og → time → `__NEXT_DATA__`). 거기도 없으면 버리지 않고 `needs_review`. sitemap `lastmod` 는 믿지 않는다(#58 · #62).
-- **본문**은 requests 로 먼저 받고, 비어 있거나 403 이면 브라우저(Playwright)로 한 번 더 받는다. 함수는 `fetch_article_content.py` 의 `fetch_via_playwright` 를 그대로 쓴다. playwright 가 없으면 재시도 없이 넘어간다(`--no-browser` 로 끌 수 있다).
+- **본문**은 requests 로 먼저 받는다. 300자가 안 되면 페이지 안의 Next.js 데이터(`self.__next_f`)에 든 본문 HTML 을 먼저 본다(네이버 D2, #357). 그래도 비어 있거나 403 이면 브라우저(Playwright)로 한 번 더 받는다. 함수는 `fetch_article_content.py` 의 `fetch_via_playwright` 를 그대로 쓴다. playwright 가 없으면 재시도 없이 넘어간다(`--no-browser` 로 끌 수 있다).
 - **본문이 아닌 것**: 300자를 넘겨도 사이드바 위젯을 뽑은 경우가 있다(#245, 컴투스 "관련글"). 같은 회사 글 두 편의 본문 단어 집합이 60% 이상 겹치면 `not_article` 로 바꾼다. 위젯끼리는 0.80 이상, 서로 다른 글은 0.21 이하였다. 판정은 `career_compass_pipeline.near_duplicates` 가 하고(B 도 같은 함수를 쓴다), **이전 실행에서 위젯으로 판정된 본문과도 대조**해 한 번만 나온 위젯도 잡는다.
 - **검증**: 레코드마다 B 의 `validate_collected_article` 결과를 `validation` 에 붙인다(`pass` · `fail` · `unknown` + `reasons`). 이 단계 레코드에는 요약(engineering_focus)이 없어 요약 ↔ 원문 대조는 들어가지 않는다 — 추출 상태 · 비한국어 · 요약체 · 12개월 · 404 만 본다.
 - HTML 에서 확인한 게시일은 `data/work/incremental_collect/date_cache.json` 에 남겨 다음 실행부터 다시 열지 않는다.
@@ -90,4 +90,5 @@ B 의 검증은 ⑥ 에서 이 레코드를 받아 `validation` 을 덧붙인다
 - `requests` 의 timeout 은 "응답이 멈춘 시간" 이라 서버가 본문을 조금씩 흘려보내면 오래 붙잡힐 수 있다(2026-10-10 GS리테일 한 요청 585초). 블로그 주소 확인은 본문을 받지 않고, 글 본문 · 게시일을 받는 요청은 전체 30초(`TOTAL_TIMEOUT`)에서 자른다. 브라우저 재시도는 Playwright 의 페이지 제한(30초)을 따른다.
 - **위젯 판정은 이전 실행을 기준으로 삼는다.** 한 번 `not_article` 로 잘못 판정된 진짜 글(예: 도입부가 많이 겹치는 연재물)은 그 본문이 다음 실행부터 기준이 돼, 같은 연재의 다른 편도 혼자 걸릴 수 있다. 되돌리려면 그 실행의 `data/work/incremental_collect/runs/<run_id>/` 를 지운다. `data/work` 는 사람마다 다르니 같은 입력에도 기준이 다를 수 있다(#249 리뷰).
 - **IP 에 따라 일시적으로 막는 블로그가 있다.** 우아한형제들은 Cloudflare 가 요청하는 IP 의 평판에 따라 홈 · RSS 까지 403 을 준다 — 같은 시각 다른 컴퓨터에서는 200 이었고, 브라우저 요청도 403 이었다(#39, 2026-10-10). 글 목록을 하나도 못 받은 회사는 홈의 응답 코드를 한 번 더 보고, 403 · 429 면 요약 비고에 "블로그가 요청을 막음" 으로 따로 적는다(`blocked_status`). 그때는 잠시 뒤 `--only "<회사>"` 로 그 회사만 다시 돌리고, 짧은 시간에 다른 크롤링을 몰아 돌리지 않는다.
+- **요청 방식으로 막는 블로그도 있다.** 2026-11-27 에는 우아한형제들이 같은 컴퓨터에서 requests 에는 홈 · RSS · 글 모두 403, 브라우저에는 200 을 줬다. 그래서 RSS 를 못 받았고 홈이 403 · 429 면 RSS 를 브라우저로 한 번 더 받는다(`BrowserGetter`, #357). 요약 비고에 "RSS 를 브라우저로 받음" 으로 적힌다. 브라우저를 끄면(`--no-browser` · `--no-content`) 이 재시도도 하지 않는다.
 - 404 · 410(`gone`)은 브라우저로 다시 받지 않는다. 다만 없는 주소에도 **200** 과 404 화면을 주는 블로그(인프랩 등)는 상태 코드로 못 잡는다 — C 의 비교(#251)가 쓴 "없는 주소 화면과 대조" 를 공유 함수로 옮길 후보다.
