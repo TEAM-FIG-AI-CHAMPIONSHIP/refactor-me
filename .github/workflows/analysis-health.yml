@@ -1,0 +1,82 @@
+name: Analysis health
+
+# 저장소 분석이 프로덕션에서 살아 있는지 하루 한 번 봅니다 (#339 · #349).
+#
+# 2026-11-12 에 Anthropic 키가 만료됐는데 11-24 에 손으로 돌려 보고서야
+# 알았습니다. 분석은 누가 눌러야 실패가 드러나서, 아무도 안 누르는 동안은
+# 고장 난 채로 조용합니다. 그래서 우리가 먼저 눌러 봅니다.
+#
+# `dryRun` 은 모델을 부르지 않습니다. GitHub 수집과 토큰 세기(count_tokens,
+# 과금 없음)까지만 해서 비용이 들지 않습니다.
+on:
+  schedule:
+    # 매일 00:00 UTC = 한국 시각 오전 9시. 예약 실행은 몇 분씩 늦게 돌 수 있습니다.
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # 저장소 안의 알림 액션(.github/actions/notify-failure)을 쓰려면 받아야 합니다.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Dry run against production
+        id: check
+        env:
+          ENDPOINT: https://refactor-me-web.vercel.app/api/repository-analysis
+          # 작고 공개돼 있고 없어질 일이 적은 저장소. 내용은 상관없고 수집이
+          # 되는지만 봅니다.
+          REPOSITORY: https://github.com/vercel/swr
+        run: |
+          body=$(jq -n --arg url "$REPOSITORY" '{url: $url, roleId: "backend", dryRun: true}')
+          status=$(curl -sS -o response.json -w '%{http_code}' -m 90 \
+            -H 'content-type: application/json' -d "$body" "$ENDPOINT" || echo "000")
+
+          echo "HTTP $status"
+          # 응답에는 저장소 주소와 글자 수만 있습니다. 비밀값은 없습니다.
+          cat response.json 2>/dev/null || true
+          echo
+
+          ok=$(jq -r '.ok // false' response.json 2>/dev/null || echo false)
+          tokens=$(jq -r '.inputTokens // empty' response.json 2>/dev/null || true)
+          token_error=$(jq -r '.tokenCountError // empty' response.json 2>/dev/null || true)
+          reason=$(jq -r '.reason // empty' response.json 2>/dev/null || true)
+
+          if [ "$status" = "200" ] && [ "$ok" = "true" ] && [ -n "$tokens" ]; then
+            echo "정상: 입력 $tokens 토큰"
+            exit 0
+          fi
+
+          # 무엇이 고장인지 한 줄로 만듭니다. 알림을 받은 사람이 로그를 열지
+          # 않고도 할 일을 알 수 있어야 합니다.
+          case "$token_error" in
+            invalid_key)     why="Anthropic 키가 거절됐습니다(만료 · 폐기). 새 키를 Vercel 에 넣고 다시 배포합니다." ;;
+            no_key)          why="ANTHROPIC_API_KEY 가 프로덕션에 없습니다." ;;
+            billing)         why="Anthropic 계정 잔액이 없습니다." ;;
+            model_not_found) why="모델 이름이 없습니다(지원 종료 또는 ANTHROPIC_MODEL 오타)." ;;
+            unavailable)     why="Anthropic 호출이 실패했습니다. 잠깐일 수 있으니 다시 돌려 봅니다." ;;
+            *)
+              case "$reason" in
+                github_rate_limited) why="GitHub 한도에 걸렸습니다. 프로덕션에 GITHUB_TOKEN 이 있는지 봅니다." ;;
+                "")                  why="응답이 이상합니다(HTTP $status). 사이트가 떠 있는지 봅니다." ;;
+                *)                   why="분석이 \`$reason\` 로 실패했습니다(HTTP $status)." ;;
+              esac ;;
+          esac
+
+          echo "why=$why" >> "$GITHUB_OUTPUT"
+          echo "::error::$why"
+          exit 1
+
+      - name: Notify Discord on failure
+        if: failure()
+        uses: ./.github/actions/notify-failure
+        with:
+          webhook-url: ${{ secrets.DISCORD_ALERT_WEBHOOK_URL }}
+          message: "**저장소 분석 점검 실패** — ${{ steps.check.outputs.why || '점검 단계가 끝나기 전에 실패했습니다.' }}"

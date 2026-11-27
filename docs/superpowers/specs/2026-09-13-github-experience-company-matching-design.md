@@ -402,6 +402,7 @@ POST /api/repository-analysis
 | `invalid_url` | 주소가 GitHub 저장소 형식이 아니다 | 주소 확인 |
 | `not_found_or_private` | 저장소가 없거나 비공개다 | 건너뛰기 |
 | `github_rate_limited` | GitHub 호출 한도에 걸렸다 | 잠시 뒤 다시 |
+| `github_auth_failed` | GitHub 이 우리 `GITHUB_TOKEN` 을 거절했다(401). 기다려도 풀리지 않는다(#339) | 직접 고르기 |
 | `analysis_rate_limited` | **우리가** 건 호출 한도에 걸렸다(#213) | 직접 고르기 |
 | `analysis_timeout` | GitHub 수집이나 모델 호출이 제 시계를 넘겼다. 일시적이다 | 다시 시도 |
 | `analysis_budget_exceeded` | 저장소가 커서 입력 예산을 넘는다 | 다른 저장소 · 직접 고르기 |

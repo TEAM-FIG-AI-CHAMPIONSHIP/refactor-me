@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
+import { clearAlertHistory } from "@/lib/repository-analysis/failure-alert";
 import {
   clearRateLimit,
   takeSlot,
@@ -31,6 +32,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 function post(body: unknown, ip: string): Promise<Response> {
@@ -100,6 +102,40 @@ describe("POST /api/repository-analysis — 한도", () => {
 
     expect(response.status).toBe(404);
     expect(remainingSlots("3.3.3.3")).toBe(MAX_REQUESTS_PER_WINDOW - 1);
+  });
+
+  it("GitHub 이 토큰을 거절하면 '없는 저장소' 가 아니라 토큰 문제로 답하고 알린다", async () => {
+    /* 401 이 404 `not_found_or_private` 로 나가면 사용자는 자기 저장소 탓으로
+       알고, 우리는 주소 실수와 섞여 토큰이 끊긴 줄 모릅니다(#339). */
+    vi.stubEnv("DISCORD_ALERT_WEBHOOK_URL", "https://discord.test/hook");
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "");
+    clearAlertHistory();
+    const fetchMock = vi.fn(async (input: string | URL | Request, _init?: RequestInit) =>
+      String(input).startsWith("https://discord.test/")
+        ? new Response(null, { status: 204 })
+        : Response.json({ message: "Bad credentials" }, { status: 401 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await post(
+      { url: "https://github.com/a/b", roleId: "backend" },
+      "3.3.3.4",
+    );
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toMatchObject({
+      ok: false,
+      reason: "github_auth_failed",
+    });
+    const alert = fetchMock.mock.calls.find(([input]) =>
+      String(input).startsWith("https://discord.test/"),
+    );
+    expect(alert).toBeDefined();
+    const content = JSON.parse(String((alert?.[1] as RequestInit).body)).content;
+    expect(content).toContain("github_auth_failed");
+    expect(content).toContain("GITHUB_TOKEN");
+    /* 저장소 주소는 알림에 싣지 않습니다. */
+    expect(content).not.toContain("github.com/a/b");
   });
 
   it("넘기면 429 와 Retry-After 를 준다", async () => {

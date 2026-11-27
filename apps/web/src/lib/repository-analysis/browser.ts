@@ -45,6 +45,10 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
     "비공개 저장소이거나 찾을 수 없어요 — 이 저장소는 건너뛸게요.",
   github_rate_limited:
     "지금은 GitHub 확인이 지연되고 있어요. 잠시 뒤 다시 시도해 주세요.",
+  /* 우리 토큰이 거절된 것이라 기다려도, 다른 저장소를 넣어도 풀리지 않습니다.
+     "찾을 수 없어요" 라고 하면 사용자가 자기 저장소 탓으로 압니다(#339). */
+  github_auth_failed:
+    "지금은 GitHub 저장소를 읽을 수 없어요 — 경험을 직접 골라 주세요.",
   /* 창이 한 시간이라 "잠시 뒤" 를 쓰지 않습니다 — 바로 아래
      `analysis_credit_exhausted` 와 같은 이유입니다. 얼마나 남았는지는 서버가
      `Retry-After` 로 알려 주고 `retryPhrase()` 가 그 값으로 덧붙입니다. */

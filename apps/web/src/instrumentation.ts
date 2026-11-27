@@ -10,6 +10,16 @@ export async function register() {
     ...SENTRY_OPTIONS,
     /* 서버에서 나가는 전송은 브라우저에서 안 보여서, 실험할 때만 로그로 봅니다. */
     debug: process.env.ERROR_LAB_DEBUG === "1",
+    /* 요청 본문과 쿠키는 싣지 않습니다. 저장소 분석 요청의 본문에는 사용자가
+       넣은 저장소 주소가 있습니다 — 오류를 찾는 데 필요 없고 남길 이유도
+       없습니다. SDK 기본값에 기대지 않고 여기서 지웁니다. */
+    beforeSend(event) {
+      if (event.request) {
+        delete event.request.data;
+        delete event.request.cookies;
+      }
+      return event;
+    },
   });
 }
 
