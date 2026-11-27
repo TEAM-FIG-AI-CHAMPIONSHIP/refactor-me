@@ -60,6 +60,7 @@ from career_compass_pipeline.collected_article_validation import validate_collec
 from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402  (collect_round2 가 경로를 잡는다)
 from career_compass_pipeline.near_duplicates import find_near_duplicates  # noqa: E402
 from career_compass_pipeline.next_flight import flight_html_documents  # noqa: E402  (#357 네이버 D2)
+from career_compass_pipeline.related_sections import extracted_from_related  # noqa: E402  (#357 컴투스)
 
 # 브라우저 재시도는 본문 캐시 수집기(fetch_article_content.py)와 같은 함수를 쓴다.
 sys.path.insert(0, str(FOCUS_SCRIPTS))
@@ -253,6 +254,16 @@ def extract_content(session: requests.Session, url: str) -> dict:
             candidate = (trafilatura.extract(documents[0], include_comments=False, favor_precision=True) or "").strip()
             if len(candidate) > len(content):
                 content, from_next_data = candidate, True
+    content_source = "next_data" if from_next_data else None
+    if content and "related" in response.text:
+        # #357: 컴투스는 글 아래 관련글 영역(<article class="related-posts">)이 본문으로 뽑혔다.
+        # 추출 결과가 그 영역의 글일 때만 영역을 지우고 다시 뽑는다. 늘 지우면 본문을 잘
+        # 뽑던 글도 결과가 바뀐다(컴투스 E2E 글의 용어 상자가 빠짐)
+        related_texts, without_related = split_related_sections(response.text)
+        if extracted_from_related(content, related_texts):
+            candidate = (trafilatura.extract(without_related, include_comments=False, favor_precision=True) or "").strip()
+            if len(candidate) >= MIN_CONTENT:
+                content, content_source = candidate, "without_related"
     if not content:
         return {"http_status": response.status_code, "extraction": "failed"}
     result = {
@@ -262,9 +273,21 @@ def extract_content(session: requests.Session, url: str) -> dict:
         "content_length": len(content),
         "content_hash": hashlib.sha256(content.encode("utf-8")).hexdigest(),
     }
-    if from_next_data:
-        result["content_source"] = "next_data"
+    if content_source:
+        result["content_source"] = content_source
     return result
+
+
+def split_related_sections(html: str) -> tuple[list[str], str]:
+    """관련글 영역(class · id 에 related 가 든 요소)의 글자와, 그 영역을 지운 HTML 을 돌려준다."""
+    from bs4 import BeautifulSoup  # census 의존성(requirements.txt)에 있다
+
+    soup = BeautifulSoup(html, "html.parser")
+    sections = soup.select('[class*="related"], [id*="related"]')
+    texts = [section.get_text(" ", strip=True) for section in sections]
+    for section in sections:
+        section.decompose()
+    return texts, str(soup)
 
 
 class _BrowserResponse:
@@ -472,7 +495,8 @@ def collect_company(
 
     # ⑤ 새 글만 본문 추출 — requests 가 실패하면 브라우저로 한 번 더
     extraction = {
-        "ok": 0, "short": 0, "blocked": 0, "gone": 0, "failed": 0, "not_article": 0, "by_browser": 0, "by_next_data": 0,
+        "ok": 0, "short": 0, "blocked": 0, "gone": 0, "failed": 0, "not_article": 0,
+        "by_browser": 0, "by_next_data": 0, "without_related": 0,
     }
     fetched_at = datetime.now(timezone.utc).isoformat()
     for record in records:
@@ -482,6 +506,8 @@ def collect_company(
         result["fetched_by"] = "requests"
         if result.get("content_source") == "next_data" and result["extraction"] == "ok":
             extraction["by_next_data"] += 1
+        if result.get("content_source") == "without_related" and result["extraction"] == "ok":
+            extraction["without_related"] += 1
         # 죽은 링크(gone)는 브라우저로 다시 열어도 살아나지 않는다. 다시 받으면 사이트의 404 화면이
         # 본문으로 들어가 ok 로 덮인다 — 카카오 · 버즈빌에서 재현(#249 리뷰)
         if result["extraction"] not in ("ok", "gone") and (pw := browser.get()) is not None:
@@ -574,6 +600,8 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
             note.append(f"브라우저로 {e['by_browser']}건 받음")
         if e.get("by_next_data"):
             note.append(f"Next.js 데이터에서 본문 {e['by_next_data']}건 받음")
+        if e.get("without_related"):
+            note.append(f"관련글 영역을 빼고 본문 {e['without_related']}건 다시 뽑음")
         if e.get("blocked"):
             note.append("본문 403")
         if e.get("gone"):
