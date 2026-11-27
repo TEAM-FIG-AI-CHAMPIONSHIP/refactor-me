@@ -15,6 +15,7 @@ import { routes } from "@/lib/routes";
 import { StepNav } from "@/components/ui/StepNav";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 import { rememberRepositoryAsked } from "@/lib/follow-up-shown";
+import { track } from "@/lib/analytics/track";
 
 type Draft = { itemIds: string[] };
 
@@ -101,10 +102,14 @@ export function ExperienceForm({
        남깁니다. 아래 `finishMatchFlow()` 가 세션의 후보를 지웁니다. */
     rememberRepositoryAsked(askable.map((c) => c.experienceId));
     const finished = finishMatchFlow(role);
-    saveExperience({
-      catalogVersion: catalog.version,
-      itemIds,
-      repos: finished.active ? finished.repositories : (stored?.repos ?? []),
+    const repos = finished.active
+      ? finished.repositories
+      : (stored?.repos ?? []);
+    saveExperience({ catalogVersion: catalog.version, itemIds, repos });
+    /* 몇 개인지만 보냅니다. 무엇을 골랐는지, 어떤 저장소인지는 보내지 않습니다. */
+    track("experience_submitted", {
+      item_count: itemIds.length,
+      repository_count: repos.length,
     });
     setDraft(null);
     router.push(finished.returnTo);

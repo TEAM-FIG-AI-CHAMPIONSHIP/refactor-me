@@ -30,6 +30,7 @@ import {
   type SettledAnalysis,
 } from "@/lib/repository-analysis/browser";
 import { mergeRepositoryCandidates } from "@/lib/repository-analysis/merge";
+import { track } from "@/lib/analytics/track";
 import { roleItemIds } from "@/lib/personalize";
 import { parseGithubUrl } from "@/lib/repo-keywords";
 import { routes } from "@/lib/routes";
@@ -281,9 +282,20 @@ export function RepositoryForm({
     });
 
     try {
-      const results = await settleAnalyses(toAnalyze, (url) =>
-        analyzeRepository(url, role),
-      );
+      const results = await settleAnalyses(toAnalyze, async (url) => {
+        const started = performance.now();
+        const outcome = await analyzeRepository(url, role);
+        /* 저장소 하나마다 한 번 보냅니다. 주소는 싣지 않고, 실패면 이유
+           코드만 싣습니다 — 성공률과 실패 이유별 건수를 여기서 셉니다. */
+        const duration_ms = Math.round(performance.now() - started);
+        track(
+          "repository_analysis_finished",
+          outcome.ok
+            ? { ok: true, duration_ms }
+            : { ok: false, reason: outcome.reason, duration_ms },
+        );
+        return outcome;
+      });
 
       const nextStatuses: Record<string, FieldStatus> = {
         ...statuses,

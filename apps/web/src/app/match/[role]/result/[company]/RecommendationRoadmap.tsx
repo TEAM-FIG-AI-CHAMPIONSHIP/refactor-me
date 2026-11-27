@@ -5,6 +5,7 @@ import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { ExternalIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import type { Evidence } from "@/types/data";
+import { track } from "@/lib/analytics/track";
 
 /**
  * `/me` 맨 아래 `추천 로드맵` — 이 회사가 가장 많이 다루는 경험부터 순서대로
@@ -278,6 +279,9 @@ export function RecommendationRoadmap({ steps }: { steps: RoadmapStepView[] }) {
                             href={e.url}
                             target="_blank"
                             rel="noreferrer"
+                            onClick={() =>
+                              track("evidence_clicked", { evidence_id: e.id })
+                            }
                             className="group block text-caption break-keep text-pretty text-ink-soft transition-colors hover:text-ink lg:flex lg:w-full lg:items-center lg:rounded-card lg:border lg:border-line-strong lg:bg-surface lg:px-3 lg:py-2 lg:text-body-sm lg:text-ink lg:hover:border-accent"
                           >
                             {/* 아이콘이 글 끝에 붙어 흐르도록 한 덩어리로

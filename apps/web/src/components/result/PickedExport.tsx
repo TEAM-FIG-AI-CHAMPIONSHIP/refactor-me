@@ -14,6 +14,7 @@ import { unfoldedOrder } from "@/lib/suggestion-fold";
 import { useOrigin } from "@/lib/use-origin";
 import { routes } from "@/lib/routes";
 import type { Scope } from "@/lib/picks-scope";
+import { track } from "@/lib/analytics/track";
 import { ExportWindow } from "./ExportWindow";
 
 /**
@@ -115,6 +116,9 @@ export function PickedExport({
       markdown={markdown}
       fileName={fileName}
       picked={selection.count > 0}
+      onExport={(method) =>
+        track("picks_exported", { method, card_count: projects })
+      }
       summary={
         <>
           담은 프로젝트 <span className="text-ink">{projects}개</span>를

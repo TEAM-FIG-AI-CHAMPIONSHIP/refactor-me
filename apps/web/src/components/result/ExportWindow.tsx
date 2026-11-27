@@ -24,6 +24,7 @@ export function ExportWindow({
   picked,
   summary,
   emptyHint,
+  onExport,
 }: {
   /** 창 제목. */
   title: string;
@@ -35,6 +36,8 @@ export function ExportWindow({
   summary: ReactNode;
   /** 담기 전 말풍선 본문. */
   emptyHint: ReactNode;
+  /** 복사하거나 내려받은 뒤에 부릅니다. 사용 기록을 남기는 자리입니다. */
+  onExport?: (method: "copy" | "download") => void;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -42,6 +45,7 @@ export function ExportWindow({
     try {
       await navigator.clipboard.writeText(markdown);
       setCopied(true);
+      onExport?.("copy");
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
       /* 클립보드를 막아 둔 환경에서는 아래 글을 직접 선택해 복사하거나
@@ -58,6 +62,7 @@ export function ExportWindow({
     link.download = fileName;
     link.click();
     URL.revokeObjectURL(url);
+    onExport?.("download");
   }
 
   const copyLabel = copied ? "복사했어요" : "복사하기";
