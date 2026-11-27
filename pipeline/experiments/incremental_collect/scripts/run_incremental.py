@@ -279,11 +279,20 @@ def extract_content(session: requests.Session, url: str) -> dict:
 
 
 def split_related_sections(html: str) -> tuple[list[str], str]:
-    """관련글 영역(class · id 에 related 가 든 요소)의 글자와, 그 영역을 지운 HTML 을 돌려준다."""
+    """관련글 영역(class · id 에 related 가 든 요소)의 글자와, 그 영역을 지운 HTML 을 돌려준다.
+
+    글 제목(<h1>)을 품은 요소는 관련글 영역으로 보지 않는다. 본문을 감싸는 틀의 class 에
+    related 가 들어 있으면(`post-with-related`) 틀 전체가 잡혀, 제대로 뽑힌 본문이 틀 밖의
+    구독 안내 같은 글로 바뀔 수 있다(#358 리뷰). 컴투스의 두 영역은 <h1> 을 품지 않는다.
+    """
     from bs4 import BeautifulSoup  # census 의존성(requirements.txt)에 있다
 
     soup = BeautifulSoup(html, "html.parser")
-    sections = soup.select('[class*="related"], [id*="related"]')
+    sections = [
+        section
+        for section in soup.select('[class*="related"], [id*="related"]')
+        if section.find("h1") is None
+    ]
     texts = [section.get_text(" ", strip=True) for section in sections]
     for section in sections:
         section.decompose()
