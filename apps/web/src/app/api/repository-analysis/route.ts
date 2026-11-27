@@ -88,6 +88,8 @@ function githubFailureReason(
       return "invalid_url";
     case "not_found_or_private":
       return "not_found_or_private";
+    case "unauthorized":
+      return "github_auth_failed";
     case "rate_limited":
       return "github_rate_limited";
     case "timeout":
@@ -105,6 +107,10 @@ function statusFor(reason: RepositoryAnalysisFailure): number {
       return 404;
     case "github_rate_limited":
       return 429;
+    /* 502 입니다. 404 로 두면 주소를 잘못 넣은 요청과 로그에서 섞입니다 —
+       저장소가 없는 것이 아니라 우리 토큰이 거절된 것입니다(#339). */
+    case "github_auth_failed":
+      return 502;
     case "analysis_rate_limited":
       return 429;
     case "analysis_credit_exhausted":

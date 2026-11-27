@@ -34,6 +34,10 @@ const GUIDE: Partial<Record<RepositoryAnalysisFailure, { meaning: string; todo: 
     meaning: "모델 응답을 쓸 수 없었습니다(잘렸거나, 형식이 틀렸거나, 전부 검증에서 탈락).",
     todo: "반복되면 프롬프트와 출력 상한을 봅니다. 이 호출은 과금됐습니다.",
   },
+  github_auth_failed: {
+    meaning: "GitHub 이 `GITHUB_TOKEN` 을 거절했습니다(만료 · 폐기 · 권한 변경).",
+    todo: "새 토큰(공개 저장소 읽기 전용)을 Vercel 에 넣고 다시 배포합니다. 그때까지 모든 분석이 실패합니다.",
+  },
   github_rate_limited: {
     meaning: "GitHub API 한도에 걸렸습니다.",
     todo: "프로덕션에 `GITHUB_TOKEN` 이 붙어 있는지 봅니다. 없으면 익명 한도(IP 당 시간 60회)입니다.",

@@ -23,6 +23,12 @@ const DEFAULT_TIMEOUT_MS = 8_000;
 export type GithubRepositoryFailure =
   | "invalid_url"
   | "not_found_or_private"
+  /**
+   * GitHub 이 **우리 토큰을** 거절했습니다(401). `GITHUB_TOKEN` 이 만료됐거나
+   * 지워졌거나 권한이 바뀐 것입니다. 토큰이 끊겨도 익명으로 넘어가지 않아서
+   * 어떤 저장소를 넣어도 이 실패가 납니다 — 저장소 탓이 아니라 우리 탓입니다.
+   */
+  | "unauthorized"
   | "rate_limited"
   | "timeout"
   | "unknown";
@@ -144,6 +150,9 @@ async function fetchGithub(
 function failureFromResponse(response: Response): GithubRepositoryError {
   if (response.status === 404) {
     return new GithubRepositoryError("not_found_or_private", "Repository was not found");
+  }
+  if (response.status === 401) {
+    return new GithubRepositoryError("unauthorized", "GitHub rejected the token");
   }
   if (response.status === 403 || response.status === 429) {
     return new GithubRepositoryError("rate_limited", "GitHub request was rate limited");

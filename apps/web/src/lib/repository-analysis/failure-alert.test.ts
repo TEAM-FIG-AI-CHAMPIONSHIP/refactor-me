@@ -37,6 +37,7 @@ describe("무엇을 알리는가", () => {
       "analysis_timeout",
       "invalid_llm_response",
       "github_rate_limited",
+      "github_auth_failed",
     ] as const) {
       expect(shouldAlert(reason), reason).toBe(true);
     }

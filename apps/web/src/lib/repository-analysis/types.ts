@@ -60,6 +60,15 @@ export type RepositoryAnalysisFailure =
   | "not_found_or_private"
   | "github_rate_limited"
   /**
+   * GitHub 이 우리 `GITHUB_TOKEN` 을 거절했습니다(401 — 만료 · 폐기 · 권한 변경).
+   *
+   * `not_found_or_private` 에서 갈라 나왔습니다(#339). 뭉쳐 두면 어떤 저장소를
+   * 넣어도 "찾을 수 없어요" 가 나가서 사용자는 자기 저장소 탓으로 알고, 우리는
+   * 주소를 잘못 넣은 404 와 섞여 토큰이 끊긴 줄 모릅니다. **기다려도 풀리지
+   * 않는 상태**라 화면은 직접 고르는 길을 권합니다.
+   */
+  | "github_auth_failed"
+  /**
    * **우리가** 막았습니다(#172). `github_rate_limited` 와 갈라 둡니다.
    *
    * 재사용하면 우리가 건 한도인데 GitHub 탓으로 안내가 나가고, 로그에서도
