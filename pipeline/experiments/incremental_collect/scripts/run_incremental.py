@@ -59,6 +59,8 @@ from url_filters import looks_like_article  # noqa: E402
 from career_compass_pipeline.collected_article_validation import validate_collected_article  # noqa: E402
 from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402  (collect_round2 가 경로를 잡는다)
 from career_compass_pipeline.near_duplicates import find_near_duplicates  # noqa: E402
+from career_compass_pipeline.next_flight import flight_html_documents  # noqa: E402  (#357 네이버 D2)
+from career_compass_pipeline.related_sections import extracted_from_related  # noqa: E402  (#357 컴투스)
 
 # 브라우저 재시도는 본문 캐시 수집기(fetch_article_content.py)와 같은 함수를 쓴다.
 sys.path.insert(0, str(FOCUS_SCRIPTS))
@@ -145,8 +147,9 @@ def blocked_status(session: requests.Session, url: str) -> int | None:
     """블로그 홈이 요청을 막으면(403 · 429) 그 코드를, 아니면 None 을 돌려준다.
 
     RSS 도 sitemap 도 못 찾았을 때 "주소가 틀렸다" 와 "사이트가 막았다" 를 가른다.
-    우아한형제들 블로그는 Cloudflare 가 요청하는 IP 에 따라 일시적으로 403 을 준다 —
-    같은 시각 다른 컴퓨터에서는 200 이었다(#39 와 같은 현상, 2026-10-10 C 의 사전 실행).
+    우아한형제들 블로그는 Cloudflare 가 403 을 준다. 2026-10-10 에는 같은 시각 다른
+    컴퓨터에서 200 이라 IP 에 따른 차단으로 봤다(#39 와 같은 현상). 2026-11-27 에는 같은
+    컴퓨터에서 requests 는 403, 브라우저는 200 이었다 — 요청 방식으로도 막는다(#357).
     """
     try:
         response = session.get(url, timeout=TIMEOUT, stream=True)
@@ -242,15 +245,93 @@ def extract_content(session: requests.Session, url: str) -> dict:
         return {"http_status": response.status_code, "extraction": state}
     fix_response_encoding(response)  # #146: charset 없는 사이트의 한글 깨짐
     content = (trafilatura.extract(response.text, include_comments=False, favor_precision=True) or "").strip()
+    from_next_data = False
+    if len(content) < MIN_CONTENT:
+        # #357: 네이버 D2 의 일부 글은 본문을 화면에 그리지 않고 Next.js 데이터에만 둔다.
+        # 브라우저로 열어도 화면에 본문이 없어서, 여기서 꺼내야 한다
+        documents = flight_html_documents(response.text)  # 긴 순서. 가장 긴 HTML 행만 본다
+        if documents:
+            candidate = (trafilatura.extract(documents[0], include_comments=False, favor_precision=True) or "").strip()
+            if len(candidate) > len(content):
+                content, from_next_data = candidate, True
+    content_source = "next_data" if from_next_data else None
+    if content and "related" in response.text:
+        # #357: 컴투스는 글 아래 관련글 영역(<article class="related-posts">)이 본문으로 뽑혔다.
+        # 추출 결과가 그 영역의 글일 때만 영역을 지우고 다시 뽑는다. 늘 지우면 본문을 잘
+        # 뽑던 글도 결과가 바뀐다(컴투스 E2E 글의 용어 상자가 빠짐)
+        related_texts, without_related = split_related_sections(response.text)
+        if extracted_from_related(content, related_texts):
+            candidate = (trafilatura.extract(without_related, include_comments=False, favor_precision=True) or "").strip()
+            if len(candidate) >= MIN_CONTENT:
+                content, content_source = candidate, "without_related"
     if not content:
         return {"http_status": response.status_code, "extraction": "failed"}
-    return {
+    result = {
         "http_status": response.status_code,
         "extraction": "ok" if len(content) >= MIN_CONTENT else "short",
         "content": content,
         "content_length": len(content),
         "content_hash": hashlib.sha256(content.encode("utf-8")).hexdigest(),
     }
+    if content_source:
+        result["content_source"] = content_source
+    return result
+
+
+def split_related_sections(html: str) -> tuple[list[str], str]:
+    """관련글 영역(class · id 에 related 가 든 요소)의 글자와, 그 영역을 지운 HTML 을 돌려준다.
+
+    글 제목(<h1>)을 품은 요소는 관련글 영역으로 보지 않는다. 본문을 감싸는 틀의 class 에
+    related 가 들어 있으면(`post-with-related`) 틀 전체가 잡혀, 제대로 뽑힌 본문이 틀 밖의
+    구독 안내 같은 글로 바뀔 수 있다(#358 리뷰). 컴투스의 두 영역은 <h1> 을 품지 않는다.
+    """
+    from bs4 import BeautifulSoup  # census 의존성(requirements.txt)에 있다
+
+    soup = BeautifulSoup(html, "html.parser")
+    sections = [
+        section
+        for section in soup.select('[class*="related"], [id*="related"]')
+        if section.find("h1") is None
+    ]
+    texts = [section.get_text(" ", strip=True) for section in sections]
+    for section in sections:
+        section.decompose()
+    return texts, str(soup)
+
+
+class _BrowserResponse:
+    """collect_rss 가 응답에서 쓰는 것(ok · status_code · content)만 갖춘다."""
+
+    def __init__(self, status: int, content: bytes) -> None:
+        self.status_code = status
+        self.ok = 200 <= status < 400
+        self.content = content
+
+
+class BrowserGetter:
+    """collect_rss 에 requests 세션 대신 넘겨 RSS 를 브라우저로 받는다(#357).
+
+    우아한형제들은 requests 에 403 을 주고 브라우저에는 200 을 준다. RSS 해석 규칙은
+    census 의 collect_rss 를 그대로 쓰려고, 세션의 get 모양만 흉내 낸다.
+    """
+
+    def __init__(self, browser) -> None:
+        self.browser = browser
+
+    def get(self, url: str, timeout=None, **_kwargs) -> _BrowserResponse:
+        context = self.browser.new_context(user_agent=HEADERS["User-Agent"], locale="ko-KR")
+        try:
+            response = context.new_page().goto(url, wait_until="load", timeout=TOTAL_TIMEOUT * 1000)
+            if response is None:
+                raise requests.RequestException(f"브라우저 응답 없음: {url}")
+            return _BrowserResponse(response.status, response.body())
+        except requests.RequestException:
+            raise
+        except Exception as exc:  # noqa: BLE001 — collect_rss 는 RequestException 만 건너뛴다
+            raise requests.RequestException(f"{type(exc).__name__}: {url}") from exc
+        finally:
+            context.close()
+            time.sleep(DELAY)
 
 
 class LazyBrowser:
@@ -352,6 +433,14 @@ def collect_company(
     # ② RSS
     found, rss = collect_rss(session, source, since)
     time.sleep(DELAY)
+    blocked = None
+    if not rss.get("rss_url"):
+        # 블로그가 requests 를 막으면(우아한형제들) RSS 를 브라우저로 한 번 더 받는다(#357)
+        blocked = blocked_status(session, source["url"])
+        if blocked and (pw := browser.get()) is not None:
+            found, rss = collect_rss(BrowserGetter(pw), source, since)
+            report["rss_by_browser"] = bool(rss.get("rss_url"))
+            report["blocked_status"] = blocked
     report["rss"] = {k: rss[k] for k in ("rss_url", "entry_count", "oldest")}
     oldest = parse_date(rss.get("oldest"))
     rss_reaches = bool(rss.get("rss_url") and oldest and oldest <= since)
@@ -367,7 +456,7 @@ def collect_company(
         report["sitemap_candidates"] = len(extra)
     report["strategy"] = "+".join(strategy) or "none"
     if report["strategy"] == "none":
-        report["blocked_status"] = blocked_status(session, source["url"])
+        report["blocked_status"] = blocked if blocked is not None else blocked_status(session, source["url"])
     report["rss_reaches_since"] = rss_reaches
 
     # ④ 나누기 — 날짜를 모르는 새 후보는 HTML 게시일로 한 번 확인한다
@@ -414,13 +503,20 @@ def collect_company(
     report["date_checks"] = date_checks
 
     # ⑤ 새 글만 본문 추출 — requests 가 실패하면 브라우저로 한 번 더
-    extraction = {"ok": 0, "short": 0, "blocked": 0, "gone": 0, "failed": 0, "not_article": 0, "by_browser": 0}
+    extraction = {
+        "ok": 0, "short": 0, "blocked": 0, "gone": 0, "failed": 0, "not_article": 0,
+        "by_browser": 0, "by_next_data": 0, "without_related": 0,
+    }
     fetched_at = datetime.now(timezone.utc).isoformat()
     for record in records:
         if record["status"] != "new" or args.no_content:
             continue
         result = extract_content(session, record["url"])
         result["fetched_by"] = "requests"
+        if result.get("content_source") == "next_data" and result["extraction"] == "ok":
+            extraction["by_next_data"] += 1
+        if result.get("content_source") == "without_related" and result["extraction"] == "ok":
+            extraction["without_related"] += 1
         # 죽은 링크(gone)는 브라우저로 다시 열어도 살아나지 않는다. 다시 받으면 사이트의 404 화면이
         # 본문으로 들어가 ok 로 덮인다 — 카카오 · 버즈빌에서 재현(#249 리뷰)
         if result["extraction"] not in ("ok", "gone") and (pw := browser.get()) is not None:
@@ -507,8 +603,14 @@ def render_summary(meta: dict, reports: list[dict]) -> str:
             note.append("RSS 가 기준일까지 못 닿음")
         if r.get("blog_url_resolved"):
             note.append(f"주소 리다이렉트 → {r['blog_url_resolved']}")
+        if r.get("rss_by_browser"):
+            note.append(f"RSS 를 브라우저로 받음(requests 는 {r.get('blocked_status') or '차단'})")
         if e.get("by_browser"):
             note.append(f"브라우저로 {e['by_browser']}건 받음")
+        if e.get("by_next_data"):
+            note.append(f"Next.js 데이터에서 본문 {e['by_next_data']}건 받음")
+        if e.get("without_related"):
+            note.append(f"관련글 영역을 빼고 본문 {e['without_related']}건 다시 뽑음")
         if e.get("blocked"):
             note.append("본문 403")
         if e.get("gone"):
