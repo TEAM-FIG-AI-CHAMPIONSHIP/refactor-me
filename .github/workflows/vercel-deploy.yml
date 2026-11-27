@@ -68,8 +68,13 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
+      # 빌드가 Vercel 이 아니라 여기서 돌아서 NEXT_PUBLIC_VERCEL_ENV 가 빕니다.
+      # 넣지 않으면 Sentry 환경 이름이 미리보기 · 프로덕션 모두 `local` 로 붙어,
+      # 실제 사용자 오류와 로컬 실험 오류가 한 목록에 섞입니다(#339 · #349).
       - name: Build
         run: vercel build ${{ steps.vercel-env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ steps.vercel-env.outputs.environment }}
 
       - name: Deploy
         run: vercel deploy --prebuilt --archive=tgz ${{ steps.vercel-env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }}

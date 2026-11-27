@@ -17,6 +17,10 @@ export function errorTrackingEnabled(): boolean {
 /**
  * 어디서 난 오류인지 가르는 이름. 프로덕션 · 미리보기 · 로컬을 섞어 두면
  * 실험하다 낸 오류와 실제 사용자 오류가 한 목록에 나옵니다.
+ *
+ * 배포 빌드는 GitHub Actions 에서 돌아 `NEXT_PUBLIC_VERCEL_ENV` 가 비어 있습니다.
+ * 그래서 `vercel-deploy.yml` 의 Build 단계가 `NEXT_PUBLIC_SENTRY_ENVIRONMENT` 에
+ * `production` · `preview` 를 넣습니다(#339).
  */
 export const SENTRY_ENVIRONMENT =
   process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ??
