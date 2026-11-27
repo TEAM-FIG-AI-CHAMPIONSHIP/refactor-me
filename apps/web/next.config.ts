@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -32,4 +33,26 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * Sentry 로 감싸는 이유는 소스맵입니다. 프로덕션 빌드는 함수 이름을 줄이고
+ * 줄을 합쳐서, 소스맵을 Sentry 에 올려 두지 않으면 오류 위치가 원본 코드로
+ * 돌아오지 않습니다.
+ *
+ * 올리는 데 쓰는 토큰은 비밀이라 환경변수로만 받고, 없으면 감싸지 않습니다 —
+ * 토큰이 없는 팀원의 빌드가 깨지면 안 됩니다. 그때는 오류는 수집되지만
+ * 위치가 줄어든 이름으로 보입니다.
+ */
+function withErrorTracking(config: NextConfig): NextConfig {
+  if (!process.env.SENTRY_AUTH_TOKEN) return config;
+
+  return withSentryConfig(config, {
+    org: process.env.SENTRY_ORG,
+    project: process.env.SENTRY_PROJECT,
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    widenClientFileUpload: true,
+    silent: !process.env.CI,
+    telemetry: false,
+  });
+}
+
+export default withErrorTracking(nextConfig);
