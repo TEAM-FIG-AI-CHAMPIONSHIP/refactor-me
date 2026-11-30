@@ -13,9 +13,13 @@
   다시 돌릴 때 같은 본문을 쓰게
 - 다시 받아도 본문이 아니면 제외 목록에 그대로 둔다
 
+예전에 원문을 받아 둔 사람은 캐시에 위젯 본문이 남아 있다. `--refresh-cache` 로 되찾은 글만
+다시 받아 캐시를 바꾼다. 남은 채로 `validate_published_evidence.py` 를 돌리면 멈춘다(#359 리뷰).
+
 사용법:
   python pipeline/experiments/tech_blog_engineering_focus_29/scripts/recheck_fetch_exclusions.py --dry-run
   python pipeline/experiments/tech_blog_engineering_focus_29/scripts/recheck_fetch_exclusions.py
+  python pipeline/experiments/tech_blog_engineering_focus_29/scripts/recheck_fetch_exclusions.py --refresh-cache
 """
 
 from __future__ import annotations
@@ -96,12 +100,21 @@ def judge(focus: str | None, content: str) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="결과만 보이고 파일은 쓰지 않는다")
+    parser.add_argument(
+        "--refresh-cache",
+        action="store_true",
+        help="되찾은 글을 다시 받아 내 원문 캐시만 바꾼다(예전에 원문을 받아 둔 사람용)",
+    )
     args = parser.parse_args()
 
     exclusions = load_json(EXCLUSIONS_FILE)
     grounding = load_json(GROUNDING_CHECK_FILE)
     session = requests.Session()
     session.headers.update(HEADERS)
+
+    if args.refresh_cache:
+        refresh_cache(session, exclusions)
+        return
 
     focus_cache: dict[str, dict[str, str]] = {}
     still_excluded, recovered, new_content = [], [], {}
@@ -155,12 +168,36 @@ def main() -> None:
     write_json(EXCLUSIONS_FILE, exclusions)
     write_json(GROUNDING_CHECK_FILE, grounding)
 
+    merge_into_cache(new_content)
+    print("완료:", EXCLUSIONS_FILE.relative_to(PROJECT_ROOT), GROUNDING_CHECK_FILE.relative_to(PROJECT_ROOT))
+
+
+def merge_into_cache(new_content: dict[str, dict[str, str]]) -> None:
+    """받은 본문을 회사별 원문 캐시(`data/work`, Git 제외)에 합친다."""
     for company, items in new_content.items():
         path = CONTENT_DIR / f"{safe_filename(company)}.json"
         merged = {it["article_id"]: it["content"] for it in load_json(path)} if path.exists() else {}
         merged.update(items)
         write_json(path, [{"article_id": aid, "content": text} for aid, text in merged.items()])
-    print("완료:", EXCLUSIONS_FILE.relative_to(PROJECT_ROOT), GROUNDING_CHECK_FILE.relative_to(PROJECT_ROOT))
+
+
+def refresh_cache(session: requests.Session, exclusions: dict) -> None:
+    """되찾은 글(`recovered`)을 다시 받아 내 원문 캐시만 바꾼다(#359 리뷰).
+
+    원문 캐시는 사람마다 따로라, 되찾은 글의 새 본문은 이 스크립트를 처음 돌린 컴퓨터에만
+    있다. 예전에 원문을 받아 둔 사람은 이것을 한 번 돌려야 캐시의 위젯 본문이 바뀐다.
+    판정 파일(`grounding_check.json`)과 제외 목록은 건드리지 않는다.
+    """
+    new_content: dict[str, dict[str, str]] = {}
+    for entry in exclusions.get("recovered", []):
+        content, source, error = fetch(session, entry["url"])
+        if error:
+            print(f"못 받음  {entry['company']} {entry['article_id']} {error}")
+            continue
+        new_content.setdefault(entry["company"], {})[entry["article_id"]] = content
+        print(f"받음    {entry['company']} {entry['article_id']} {len(content):6d}자 ({source or '보정 없음'})")
+    merge_into_cache(new_content)
+    print(f"\n캐시를 바꾼 글 {sum(len(v) for v in new_content.values())}건 → {CONTENT_DIR.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":
