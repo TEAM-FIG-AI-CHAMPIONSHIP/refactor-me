@@ -111,8 +111,55 @@ describe("callAnalysis — 막힌 이유", () => {
 
     const result = await callAnalysis(input);
 
-    expect(result).toEqual({ ok: false, reason: "llm_unavailable" });
+    expect(result).toEqual({
+      ok: false,
+      reason: "llm_unavailable",
+      cause: "key_missing",
+    });
     expect(mocks.countTokens).not.toHaveBeenCalled();
     expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("키가 거절되면 키 문제라고 남기고, 유료 호출은 하지 않는다", async () => {
+    /* 2026-11 에 프로덕션 키가 만료됐을 때의 모양입니다(#339). 만료된 키는
+       401 로 옵니다. 전에는 이것이 "저쪽이 잠깐 안 된다" 와 같은 값으로
+       나와서 원인을 찾으려면 키를 직접 불러 봐야 했습니다. */
+    mocks.countTokens.mockRejectedValue(apiError("invalid x-api-key", 401));
+
+    const result = await callAnalysis(input);
+
+    expect(result).toEqual({
+      ok: false,
+      reason: "llm_unavailable",
+      cause: "key_invalid",
+    });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("모델이 없으면 모델 문제라고 남긴다", async () => {
+    /* 모델이 지원 종료되면 404 로 옵니다. 키 문제와 고치는 법이 다릅니다. */
+    mocks.countTokens.mockRejectedValue(apiError("model: not found", 404));
+
+    const result = await callAnalysis(input);
+
+    expect(result).toEqual({
+      ok: false,
+      reason: "llm_unavailable",
+      cause: "model_not_found",
+    });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("세기는 됐는데 본 호출에서 키가 거절돼도 키 문제로 남긴다", async () => {
+    mocks.countTokens.mockResolvedValue({ input_tokens: 10 });
+    mocks.create.mockRejectedValue(apiError("invalid x-api-key", 401));
+
+    const result = await callAnalysis(input);
+
+    expect(result).toEqual({
+      ok: false,
+      reason: "llm_unavailable",
+      cause: "key_invalid",
+    });
   });
 });

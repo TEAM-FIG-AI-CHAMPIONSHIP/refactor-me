@@ -33,3 +33,9 @@ jobs:
           python pipeline/experiments/incremental_collect/scripts/probe_access.py --label actions --out probe-actions.json
           echo "=== PROBE JSON ==="
           cat probe-actions.json
+
+      - name: Notify Discord on failure
+        if: failure() && github.event_name != 'pull_request'
+        uses: ./.github/actions/notify-failure
+        with:
+          webhook-url: ${{ secrets.DISCORD_ALERT_WEBHOOK_URL }}

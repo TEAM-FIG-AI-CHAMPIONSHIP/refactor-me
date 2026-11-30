@@ -22,6 +22,35 @@ Moved to [`docs/repository-evidence.md`](../../docs/repository-evidence.md) —
 the dev preview, the selection rules, and the selection benchmark
 (`npm run bench:evidence`) are documented there.
 
+## Error tracking (Sentry)
+
+Why Sentry, and what was compared: issue #349.
+
+Everything is optional. Without a DSN nothing is sent and the app runs as usual;
+without the auth token the build skips source map upload, so errors still arrive
+but point at minified code.
+
+```bash
+NEXT_PUBLIC_SENTRY_DSN=        # where errors are sent (ends up in the browser bundle)
+SENTRY_AUTH_TOKEN=             # secret — build-time source map upload only
+SENTRY_ORG=
+SENTRY_PROJECT=
+```
+
+Only error capture is on — no tracing, no session replay. Errors caught and turned
+into a failure response never reach Next's error hook, so send those yourself with
+`reportHandledServerError(error, reason)` from `src/lib/error-tracking/report.ts`.
+
+`/dev/error-lab` throws six kinds of errors on purpose (click handler, unhandled
+rejection, render, Server Component, route handler, handled failure) to check that
+each one reaches Sentry. It only exists when the server runs with `ERROR_LAB=1`,
+and it is meant for production builds — dev mode does not minify, so it cannot
+show whether source maps work.
+
+```bash
+npm run build && ERROR_LAB=1 npm run start
+```
+
 ## Repository analysis (`POST /api/repository-analysis`)
 
 Design contract: §12 of
@@ -51,7 +80,16 @@ curl -s localhost:3000/api/repository-analysis \
 Token counting uses `count_tokens`, which is not billed. When it cannot run, the
 reply carries `inputTokens: null` together with a `tokenCountError` saying why —
 a missing key and an empty credit balance are different problems and must not
-look alike.
+look alike. The values are `no_key`, `billing`, `invalid_key` (the key was
+rejected — expired or revoked), `model_not_found`, and `unavailable`.
+
+When an analysis fails for a reason on our side (key rejected, credit exhausted,
+token budget exceeded, timeout, unusable model output, GitHub rate limit), the
+route posts to the team Discord channel if `DISCORD_ALERT_WEBHOOK_URL` is set,
+and records the failure in Sentry with the reason as a tag. Failures the user can
+fix (bad URL, private repository) are not alerted. The message carries the
+reason, role and time — never the repository URL. The same reason is posted at
+most once per 10 minutes per server instance (`failure-alert.ts`).
 
 Results are cached in process memory only, keyed by commit SHA plus the four
 versions. An analysis result is a judgement about what someone built, so storing

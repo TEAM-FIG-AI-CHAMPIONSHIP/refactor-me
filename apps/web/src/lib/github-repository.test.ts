@@ -99,6 +99,7 @@ describe("fetchPublicRepositorySnapshot", () => {
 
   it.each([
     [404, "not_found_or_private"],
+    [401, "unauthorized"],
     [403, "rate_limited"],
     [429, "rate_limited"],
     [500, "unknown"],

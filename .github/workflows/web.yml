@@ -66,3 +66,9 @@ jobs:
         run: npx tsc --noEmit
       - name: Test
         run: npm test
+
+      - name: Notify Discord on failure
+        if: failure() && github.event_name != 'pull_request'
+        uses: ./.github/actions/notify-failure
+        with:
+          webhook-url: ${{ secrets.DISCORD_ALERT_WEBHOOK_URL }}

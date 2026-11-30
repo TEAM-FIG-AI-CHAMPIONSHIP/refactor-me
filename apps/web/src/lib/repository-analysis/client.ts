@@ -74,9 +74,46 @@ const MAX_INPUT_TOKENS = 60_000;
 
 export type { AnalysisUsage };
 
+/**
+ * `llm_unavailable` 의 속사정. **화면이 아니라 운영하는 사람이 보는 값입니다.**
+ *
+ * 사용자에게는 셋 다 "지금은 할 수 없어요" 로 같습니다. 하지만 고치는 사람이
+ * 할 일은 전혀 다릅니다 — 키를 다시 발급할지, 모델 이름을 바꿀지, 기다릴지.
+ * 2026-11 에 프로덕션 키가 만료됐을 때 이 구분이 없어서, 12일 동안 아무도
+ * 몰랐고 원인을 찾는 데도 키를 직접 불러 봐야 했습니다(#339).
+ */
+export type AnalysisFailureCause =
+  | "key_missing"
+  | "key_invalid"
+  | "model_not_found"
+  | "upstream_error";
+
 export type AnalysisCallResult =
   | { ok: true; raw: unknown; usage: AnalysisUsage }
-  | { ok: false; reason: RepositoryAnalysisFailure; usage?: AnalysisUsage };
+  | {
+      ok: false;
+      reason: RepositoryAnalysisFailure;
+      usage?: AnalysisUsage;
+      cause?: AnalysisFailureCause;
+    };
+
+/**
+ * Anthropic 이 돌려준 상태 코드에서 원인을 고릅니다.
+ *
+ * 401 은 키가 틀렸거나 만료 · 폐기된 것이고, 403 은 키는 맞지만 그 일을 할
+ * 권한이 없는 것입니다. 둘 다 **키를 손봐야 풀려서** 한 이름으로 묶습니다.
+ * 404 는 모델 이름이 없는 것입니다 — 모델이 지원 종료되면 이쪽으로 옵니다.
+ */
+function causeFromStatus(status: number | undefined): AnalysisFailureCause {
+  if (status === 401 || status === 403) return "key_invalid";
+  if (status === 404) return "model_not_found";
+  return "upstream_error";
+}
+
+function statusOf(error: unknown): number | undefined {
+  const status = (error as { status?: unknown }).status;
+  return typeof status === "number" ? status : undefined;
+}
 
 export type AnalysisCallInput = {
   catalog: ExperienceCatalog;
@@ -122,7 +159,14 @@ export type TokenCount =
   | { ok: true; tokens: number }
   | {
       ok: false;
-      reason: "no_key" | "billing" | "unavailable";
+      reason:
+        | "no_key"
+        | "billing"
+        /* 키가 거절됐습니다(401 · 403). 만료 · 폐기 · 권한 없음. */
+        | "invalid_key"
+        /* 모델 이름이 없습니다(404). 지원 종료됐거나 `ANTHROPIC_MODEL` 이 틀렸습니다. */
+        | "model_not_found"
+        | "unavailable";
       detail?: string;
     };
 
@@ -161,6 +205,15 @@ export async function countInputTokens(
          문제인데 상태 코드만 보면 구분이 안 됩니다. 본문을 봐야 합니다. */
       if (detail.includes("credit balance")) {
         return { ok: false, reason: "billing", detail };
+      }
+      /* 전에는 여기서 전부 `unavailable` 이었습니다. 그러면 "키가 만료됐다" 와
+         "저쪽이 잠깐 안 된다" 가 `dryRun` 에서 똑같이 보입니다. */
+      const cause = causeFromStatus(statusOf(error));
+      if (cause === "key_invalid") {
+        return { ok: false, reason: "invalid_key", detail };
+      }
+      if (cause === "model_not_found") {
+        return { ok: false, reason: "model_not_found", detail };
       }
       return { ok: false, reason: "unavailable", detail };
     }
@@ -217,7 +270,7 @@ export async function callAnalysis(
   input: AnalysisCallInput,
 ): Promise<AnalysisCallResult> {
   const key = apiKey();
-  if (!key) return { ok: false, reason: "llm_unavailable" };
+  if (!key) return { ok: false, reason: "llm_unavailable", cause: "key_missing" };
 
   const { system, message } = buildRequest(input);
   const client = new Anthropic({
@@ -251,6 +304,14 @@ export async function callAnalysis(
      것과 우리 잔액이 마른 것은 사용자가 할 일이 다릅니다(#172). */
   if (!counted.ok && counted.reason === "billing") {
     return { ok: false, reason: "analysis_credit_exhausted" };
+  }
+  /* 키가 거절됐거나 모델이 없으면 본 호출도 같은 이유로 막힙니다. 잔액과
+     같은 판단입니다 — 한 번 더 불러 봐야 같은 답이 옵니다. */
+  if (!counted.ok && counted.reason === "invalid_key") {
+    return { ok: false, reason: "llm_unavailable", cause: "key_invalid" };
+  }
+  if (!counted.ok && counted.reason === "model_not_found") {
+    return { ok: false, reason: "llm_unavailable", cause: "model_not_found" };
   }
 
   let response;
@@ -292,9 +353,13 @@ export async function callAnalysis(
       ) {
         return { ok: false, reason: "analysis_timeout" };
       }
-      return { ok: false, reason: "llm_unavailable" };
+      return {
+        ok: false,
+        reason: "llm_unavailable",
+        cause: causeFromStatus(error.status),
+      };
     }
-    return { ok: false, reason: "llm_unavailable" };
+    return { ok: false, reason: "llm_unavailable", cause: "upstream_error" };
   }
 
   const usage: AnalysisUsage = {
