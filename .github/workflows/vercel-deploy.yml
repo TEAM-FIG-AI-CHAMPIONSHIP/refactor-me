@@ -24,13 +24,17 @@ concurrency:
   group: vercel-deploy-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# 쓰기 권한이 필요한 단계는 없습니다. 커밋 author 를 바꾸는 것은 러너 안에서만
-# 하고 push 하지 않으며, Vercel 쪽은 VERCEL_TOKEN 시크릿을 씁니다(#234).
+# 쓰기 권한이 필요한 단계는 없습니다. Vercel 쪽은 VERCEL_TOKEN 시크릿을
+# 씁니다(#234).
 permissions:
   contents: read
 
 jobs:
   deploy:
+    # 공개 저장소라 누구나 포크해서 PR 을 열 수 있습니다. 포크에서 온 PR 에는
+    # 시크릿이 넘어가지 않아 vercel pull 부터 실패하므로, 빨간불 대신 건너뜁니다.
+    # push 와 workflow_dispatch 는 그대로 돕니다(#361).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       # checkout 뒤로 원격 git 작업이 없어서 토큰을 러너에 남기지 않습니다.
@@ -38,15 +42,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
-      # Vercel Hobby 플랜은 조직(org) 소유 private 레포에서 팀 소유자 본인이 아닌
-      # 사람의 커밋은 자동 배포를 막는다. CI 러너의 로컬 커밋 author만 소유자 계정으로
-      # 덮어써서 이 체크를 통과시킨다 (원격 저장소 히스토리는 전혀 바뀌지 않음).
-      - name: Override commit author for Vercel auth check
-        run: |
-          git config user.name "${{ secrets.VERCEL_GIT_AUTHOR_NAME }}"
-          git config user.email "${{ secrets.VERCEL_GIT_AUTHOR_EMAIL }}"
-          git commit --amend --no-edit --author "${{ secrets.VERCEL_GIT_AUTHOR_NAME }} <${{ secrets.VERCEL_GIT_AUTHOR_EMAIL }}>"
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
