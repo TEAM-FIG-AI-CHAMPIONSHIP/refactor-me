@@ -1,9 +1,27 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
+import { posthogRewrites } from "./src/lib/analytics/hosts";
 
 const nextConfig: NextConfig = {
+  /* 사용 기록은 광고 차단기에 막히지 않게 우리 주소(`/relay`)를 거쳐 PostHog
+     로 갑니다(#353). 지역은 빌드할 때 `NEXT_PUBLIC_POSTHOG_HOST` 로 정합니다. */
+  async rewrites() {
+    return posthogRewrites(process.env.NEXT_PUBLIC_POSTHOG_HOST);
+  },
+  /* PostHog 의 받는 주소는 `/e/` 처럼 `/` 로 끝납니다. 켜 두지 않으면 Next.js
+     가 끝의 `/` 를 떼는 이동(308)을 먼저 돌려줘서 보낼 때마다 한 번씩 더
+     오갑니다(PostHog Next.js 우회 안내). */
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
+      /* 위 `skipTrailingSlashRedirect` 로 꺼진, 끝의 `/` 를 떼는 이동을
+         `/relay` 밖에서는 되살립니다. 없으면 `/companies/` 와 `/companies` 가
+         둘 다 같은 화면을 내서 한 화면에 주소가 둘이 됩니다. */
+      {
+        source: "/:path((?!relay/).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
       /* 회사 갈래의 경험 입력은 없어졌습니다. 회사 결과 화면에서 그리로 가는
          길이 #295 에서 빠졌고, 남은 입구는 `…/me` 하나라 역매칭 흐름의
          GitHub 저장소 화면으로 모읍니다. 예전 링크가 404 가 되지 않게

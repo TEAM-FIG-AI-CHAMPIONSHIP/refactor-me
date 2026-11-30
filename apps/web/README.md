@@ -114,8 +114,15 @@ after the page has rendered, so it does not add to first-load JS.
 
 ```bash
 NEXT_PUBLIC_POSTHOG_KEY=     # project key — public by design, it can only send events
-NEXT_PUBLIC_POSTHOG_HOST=    # optional, defaults to https://us.i.posthog.com
+NEXT_PUBLIC_POSTHOG_HOST=    # optional, set https://eu.i.posthog.com for an EU project (default: US)
 ```
+
+The browser never talks to `*.posthog.com` directly. It sends to `/relay` on
+our own domain, and `next.config.ts` rewrites that to PostHog
+(`src/lib/analytics/hosts.ts`), so ad blockers that block PostHog's domains do
+not drop events. The host value only picks the region for those rewrites. Do not
+rename the path to something like `/analytics` or `/posthog` — blockers match
+those too.
 
 Put the key in Vercel as a plain value, **not** a Secret. `NEXT_PUBLIC_*` values
 are baked in at build time and our build runs in GitHub Actions, where
@@ -135,7 +142,9 @@ Never put a repository URL, experience input, or GitHub user name in an event.
 
 End-to-end tests: PostHog drops events from automated browsers. Hide
 `navigator.webdriver` and `navigator.userAgentData` in the test browser (e.g. a
-Playwright init script) rather than turning the filter off in app code.
+Playwright init script), and in headless mode also set a normal Chrome user
+agent (the default one contains `HeadlessChrome`). Do this in the test, not by
+turning the filter off in app code.
 
 ## Reverse match result card preview
 

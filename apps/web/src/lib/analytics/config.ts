@@ -1,4 +1,5 @@
 import type { CaptureResult, PostHogConfig } from "posthog-js";
+import { POSTHOG_RELAY_PATH, posthogRegion } from "./hosts";
 import { pageContext } from "./page-context";
 
 /**
@@ -16,9 +17,7 @@ import { pageContext } from "./page-context";
 export const POSTHOG_KEY = (process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "").trim();
 
 /** 계정을 만든 지역(미국 · 유럽)에 따라 다릅니다. 기본은 미국입니다. */
-export const POSTHOG_HOST =
-  (process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "").trim() ||
-  "https://us.i.posthog.com";
+const POSTHOG_REGION = posthogRegion(process.env.NEXT_PUBLIC_POSTHOG_HOST);
 
 /**
  * 어디서 쌓인 기록인지 가르는 이름. 미리보기에서 눌러 본 것과 실제 사용자의
@@ -69,7 +68,10 @@ export function withPageContext(
  * 누른 요소의 글자가 딸려 가는데, 경험 입력 화면에서는 그것이 입력 내용입니다.
  */
 export const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
-  api_host: POSTHOG_HOST,
+  /* PostHog 주소로 바로 보내지 않고 우리 사이트를 거칩니다(`hosts.ts`).
+     `ui_host` 는 PostHog 화면으로 가는 링크에만 씁니다. */
+  api_host: POSTHOG_RELAY_PATH,
+  ui_host: POSTHOG_REGION.ui,
 
   /* Next.js 는 새로고침 없이 화면을 바꿉니다. `true` 면 처음 연 화면 하나만
      세고, `history_change` 여야 주소가 바뀔 때마다 셉니다. */
