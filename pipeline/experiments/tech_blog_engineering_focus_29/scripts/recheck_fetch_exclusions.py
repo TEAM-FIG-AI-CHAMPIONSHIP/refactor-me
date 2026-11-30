@@ -187,17 +187,28 @@ def refresh_cache(session: requests.Session, exclusions: dict) -> None:
     원문 캐시는 사람마다 따로라, 되찾은 글의 새 본문은 이 스크립트를 처음 돌린 컴퓨터에만
     있다. 예전에 원문을 받아 둔 사람은 이것을 한 번 돌려야 캐시의 위젯 본문이 바뀐다.
     판정 파일(`grounding_check.json`)과 제외 목록은 건드리지 않는다.
+
+    한 건이라도 못 받으면 오류로 끝낸다. 못 받은 글에는 위젯 본문이 남는데, 혼자 남은 위젯은
+    거의 같은 짝이 없어 `validate_published_evidence.py` 의 막는 장치가 잡지 못한다(#360 리뷰).
+    받은 글은 그대로 캐시에 합치므로, 다시 돌리면 못 받은 글만 새로 받으면 된다.
     """
     new_content: dict[str, dict[str, str]] = {}
+    failed: list[str] = []
     for entry in exclusions.get("recovered", []):
         content, source, error = fetch(session, entry["url"])
         if error:
+            failed.append(f"{entry['company']} {entry['article_id']} ({error})")
             print(f"못 받음  {entry['company']} {entry['article_id']} {error}")
             continue
         new_content.setdefault(entry["company"], {})[entry["article_id"]] = content
         print(f"받음    {entry['company']} {entry['article_id']} {len(content):6d}자 ({source or '보정 없음'})")
     merge_into_cache(new_content)
     print(f"\n캐시를 바꾼 글 {sum(len(v) for v in new_content.values())}건 → {CONTENT_DIR.relative_to(PROJECT_ROOT)}")
+    if failed:
+        raise SystemExit(
+            f"못 받은 글 {len(failed)}건: {', '.join(failed)}. 이 글들은 캐시에 예전 본문이 남아 있습니다 — "
+            "`--refresh-cache` 를 다시 돌려 주세요. 다 받기 전에는 원문 대조를 돌리지 마세요."
+        )
 
 
 if __name__ == "__main__":
