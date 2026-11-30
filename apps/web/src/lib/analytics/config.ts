@@ -23,9 +23,15 @@ export const POSTHOG_HOST =
 /**
  * 어디서 쌓인 기록인지 가르는 이름. 미리보기에서 눌러 본 것과 실제 사용자의
  * 기록이 섞이면 지표가 틀립니다. 오류 수집(Sentry)과 같은 규칙입니다.
+ *
+ * 배포 빌드는 GitHub Actions 에서 돌아 `NEXT_PUBLIC_VERCEL_ENV` 가 비어 있습니다.
+ * 그래서 `vercel-deploy.yml` 의 Build 단계가 `NEXT_PUBLIC_POSTHOG_ENVIRONMENT` 에
+ * `production` · `preview` 를 넣습니다(#353 리뷰).
  */
 export const ANALYTICS_ENVIRONMENT =
-  process.env.NEXT_PUBLIC_VERCEL_ENV ?? "local";
+  process.env.NEXT_PUBLIC_POSTHOG_ENVIRONMENT ??
+  process.env.NEXT_PUBLIC_VERCEL_ENV ??
+  "local";
 
 export function usageAnalyticsEnabled(): boolean {
   return POSTHOG_KEY !== "";
