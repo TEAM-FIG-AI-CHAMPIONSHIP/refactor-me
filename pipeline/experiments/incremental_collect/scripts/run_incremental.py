@@ -59,12 +59,10 @@ from url_filters import looks_like_article  # noqa: E402
 from career_compass_pipeline.collected_article_validation import validate_collected_article  # noqa: E402
 from career_compass_pipeline.http_encoding import fix_response_encoding  # noqa: E402  (collect_round2 가 경로를 잡는다)
 from career_compass_pipeline.near_duplicates import find_near_duplicates  # noqa: E402
-from career_compass_pipeline.next_flight import flight_html_documents  # noqa: E402  (#357 네이버 D2)
-from career_compass_pipeline.related_sections import extracted_from_related  # noqa: E402  (#357 컴투스)
 
 # 브라우저 재시도는 본문 캐시 수집기(fetch_article_content.py)와 같은 함수를 쓴다.
 sys.path.insert(0, str(FOCUS_SCRIPTS))
-from fetch_article_content import fetch_via_playwright  # noqa: E402
+from fetch_article_content import extract_article_text, fetch_via_playwright  # noqa: E402
 
 # 첫 수집(#30 census)이 9/13 이라 하루 앞으로 잡는다. 겹치는 글은 ID 로 걸러지므로
 # 넉넉하게 잡아도 "이미 본 글" 로 빠질 뿐이다.
@@ -244,26 +242,9 @@ def extract_content(session: requests.Session, url: str) -> dict:
             state = "failed"
         return {"http_status": response.status_code, "extraction": state}
     fix_response_encoding(response)  # #146: charset 없는 사이트의 한글 깨짐
-    content = (trafilatura.extract(response.text, include_comments=False, favor_precision=True) or "").strip()
-    from_next_data = False
-    if len(content) < MIN_CONTENT:
-        # #357: 네이버 D2 의 일부 글은 본문을 화면에 그리지 않고 Next.js 데이터에만 둔다.
-        # 브라우저로 열어도 화면에 본문이 없어서, 여기서 꺼내야 한다
-        documents = flight_html_documents(response.text)  # 긴 순서. 가장 긴 HTML 행만 본다
-        if documents:
-            candidate = (trafilatura.extract(documents[0], include_comments=False, favor_precision=True) or "").strip()
-            if len(candidate) > len(content):
-                content, from_next_data = candidate, True
-    content_source = "next_data" if from_next_data else None
-    if content and "related" in response.text:
-        # #357: 컴투스는 글 아래 관련글 영역(<article class="related-posts">)이 본문으로 뽑혔다.
-        # 추출 결과가 그 영역의 글일 때만 영역을 지우고 다시 뽑는다. 늘 지우면 본문을 잘
-        # 뽑던 글도 결과가 바뀐다(컴투스 E2E 글의 용어 상자가 빠짐)
-        related_texts, without_related = split_related_sections(response.text)
-        if extracted_from_related(content, related_texts):
-            candidate = (trafilatura.extract(without_related, include_comments=False, favor_precision=True) or "").strip()
-            if len(candidate) >= MIN_CONTENT:
-                content, content_source = candidate, "without_related"
+    # 추출 규칙(네이버 D2 Next.js 데이터 · 컴투스 관련글, #357)은 게시본 원문 수집기와 같은
+    # 함수를 쓴다(#359). 같은 블로그를 두 규칙으로 읽지 않게
+    content, content_source = extract_article_text(response.text)
     if not content:
         return {"http_status": response.status_code, "extraction": "failed"}
     result = {
@@ -276,27 +257,6 @@ def extract_content(session: requests.Session, url: str) -> dict:
     if content_source:
         result["content_source"] = content_source
     return result
-
-
-def split_related_sections(html: str) -> tuple[list[str], str]:
-    """관련글 영역(class · id 에 related 가 든 요소)의 글자와, 그 영역을 지운 HTML 을 돌려준다.
-
-    글 제목(<h1>)을 품은 요소는 관련글 영역으로 보지 않는다. 본문을 감싸는 틀의 class 에
-    related 가 들어 있으면(`post-with-related`) 틀 전체가 잡혀, 제대로 뽑힌 본문이 틀 밖의
-    구독 안내 같은 글로 바뀔 수 있다(#358 리뷰). 컴투스의 두 영역은 <h1> 을 품지 않는다.
-    """
-    from bs4 import BeautifulSoup  # census 의존성(requirements.txt)에 있다
-
-    soup = BeautifulSoup(html, "html.parser")
-    sections = [
-        section
-        for section in soup.select('[class*="related"], [id*="related"]')
-        if section.find("h1") is None
-    ]
-    texts = [section.get_text(" ", strip=True) for section in sections]
-    for section in sections:
-        section.decompose()
-    return texts, str(soup)
 
 
 class _BrowserResponse:
