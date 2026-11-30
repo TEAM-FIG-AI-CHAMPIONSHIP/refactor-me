@@ -31,6 +31,10 @@ permissions:
 
 jobs:
   deploy:
+    # 공개 저장소라 누구나 포크해서 PR 을 열 수 있습니다. 포크에서 온 PR 에는
+    # 시크릿이 넘어가지 않아 vercel pull 부터 실패하므로, 빨간불 대신 건너뜁니다.
+    # push 와 workflow_dispatch 는 그대로 돕니다(#361).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       # checkout 뒤로 원격 git 작업이 없어서 토큰을 러너에 남기지 않습니다.
