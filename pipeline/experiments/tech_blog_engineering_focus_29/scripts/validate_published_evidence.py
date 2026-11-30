@@ -32,6 +32,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR.parents[2] / "src"))
 
 from career_compass_pipeline.grounding import grounding_score, is_grounded
+from career_compass_pipeline.near_duplicates import find_near_duplicates
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 PUBLISHED_DIR = PROJECT_ROOT / "data" / "published"
@@ -91,6 +92,30 @@ def validate_combo(
     return details
 
 
+def stale_widget_contents(combo_paths: list[Path], bad_ids: set[str]) -> dict[str, list[str]]:
+    """회사별로, 게시본 근거 글끼리 본문이 거의 같은(위젯) article_id 를 모은다."""
+    cited: dict[str, set[str]] = {}
+    for combo_path in combo_paths:
+        published = load_json(combo_path)
+        ids = cited.setdefault(published["company"]["name"], set())
+        ids.update(ev["id"].removeprefix("ev-") for ev in published["evidence"] if ev.get("source") == "blog")
+
+    stale: dict[str, list[str]] = {}
+    for company, ids in sorted(cited.items()):
+        content_path = CONTENT_DIR / f"{safe_filename(company)}.json"
+        if not content_path.exists():
+            continue
+        contents = {
+            it["article_id"]: it["content"]
+            for it in load_json(content_path)
+            if it["article_id"] in ids and it["article_id"] not in bad_ids
+        }
+        flagged = find_near_duplicates(contents)
+        if flagged:
+            stale[company] = sorted(flagged)
+    return stale
+
+
 def classify_all() -> tuple[
     dict[str, tuple[str, str | None, float | None]],
     dict[str, list[str]],
@@ -124,6 +149,19 @@ def classify_all() -> tuple[
         raise SystemExit(
             f"원문({CONTENT_DIR.relative_to(PROJECT_ROOT)})이 없는 회사 {len(missing)}곳 — "
             f"먼저 원문을 받아 주세요: {missing[:5]}{' ...' if len(missing) > 5 else ''}"
+        )
+
+    # #359 리뷰(meteorqz6): 제외 목록에서 되찾은 글(`recovered`)은 더는 `no_original` 로
+    # 빠지지 않는다. 그런데 원문 캐시는 사람마다 따로라, 예전에 받은 캐시에는 위젯 본문이
+    # 남아 있을 수 있다. 그 캐시로 돌리면 위젯 글이 그대로 대조돼 fail 로 기록되고, 멈추지
+    # 않고 결과 파일을 덮어쓴다. 처음 18건을 찾은 기준처럼 같은 회사의 근거 글끼리 본문이
+    # 거의 같으면 위젯으로 보고 멈춘다.
+    stale = stale_widget_contents(combo_paths, bad_ids)
+    if stale:
+        listed = ", ".join(f"{company} {len(ids)}건" for company, ids in stale.items())
+        raise SystemExit(
+            f"원문 캐시에 위젯으로 보이는 본문이 있습니다({listed}). 예전 추출로 받은 캐시입니다 — "
+            "`recheck_fetch_exclusions.py --refresh-cache` 로 다시 받은 뒤 돌려 주세요."
         )
 
     all_details = []

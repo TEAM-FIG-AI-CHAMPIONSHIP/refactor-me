@@ -22,6 +22,7 @@ git에 커밋돼 있지만, 본문 전체는 원칙상 커밋하지 않는다
 
 import argparse
 import json
+import sys
 import time
 
 from pathlib import Path
@@ -31,6 +32,10 @@ import trafilatura
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
+
+sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "src"))
+from career_compass_pipeline.next_flight import flight_html_documents  # noqa: E402
+from career_compass_pipeline.related_sections import extracted_from_related  # noqa: E402
 
 RESEARCH_DIR = (
     PROJECT_ROOT
@@ -141,15 +146,77 @@ def fetch_via_requests(session, url):
     if "charset" not in (response.headers.get("Content-Type") or "").lower():
         response.encoding = response.apparent_encoding
 
-    content = trafilatura.extract(
-        response.text, include_comments=False, favor_precision=True
-    )
-    content = (content or "").strip()
+    content, _ = extract_article_text(response.text)
 
     if len(content) < MIN_LEN:
         return None, "본문 추출 실패 또는 너무 짧음"
 
     return content, None
+
+
+def _trafilatura_text(html):
+    return (
+        trafilatura.extract(html, include_comments=False, favor_precision=True) or ""
+    ).strip()
+
+
+def split_related_sections(html):
+    """관련글 영역(class · id 에 related 가 든 요소)의 글자와, 그 영역을 지운 HTML 을 돌려준다.
+
+    글 제목(<h1>)을 품은 요소는 관련글 영역으로 보지 않는다. 본문을 감싸는 틀의 class 에
+    related 가 들어 있으면(`post-with-related`) 틀 전체가 잡혀, 제대로 뽑힌 본문이 틀 밖의
+    구독 안내 같은 글로 바뀔 수 있다(#358 리뷰). 컴투스의 두 영역은 <h1> 을 품지 않는다.
+    """
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(html, "html.parser")
+    sections = [
+        section
+        for section in soup.select('[class*="related"], [id*="related"]')
+        if section.find("h1") is None
+    ]
+    texts = [section.get_text(" ", strip=True) for section in sections]
+
+    for section in sections:
+        section.decompose()
+
+    return texts, str(soup)
+
+
+def extract_article_text(html):
+    """HTML 에서 글 본문을 뽑는다. ``(본문, 보정 출처)`` 를 돌려준다.
+
+    trafilatura 로 뽑은 뒤 두 가지를 보정한다(#357). 새 글 수집(run_incremental.py)과
+    게시본 원문 수집(이 파일)이 같은 함수를 써서, 같은 블로그를 두 규칙으로 읽지 않는다(#359).
+
+    - ``next_data``: 300자가 안 되면 Next.js 페이지 데이터(`self.__next_f`)의 본문 HTML 을
+      다시 뽑는다. 네이버 D2 일부 글은 본문을 화면에 그리지 않고 여기에만 둔다
+    - ``without_related``: 뽑은 글이 관련글 영역의 글이면 그 영역을 빼고 다시 뽑는다.
+      컴투스는 글 아래 `<article class="related-posts">` 가 본문으로 뽑혔다. 늘 빼지 않는
+      것은 본문을 잘 뽑던 글도 결과가 바뀌어서다(컴투스 E2E 글의 용어 상자가 빠짐)
+    """
+    content = _trafilatura_text(html)
+    source = None
+
+    if len(content) < MIN_LEN:
+        documents = flight_html_documents(html)  # 긴 순서. 가장 긴 HTML 행만 본다
+
+        if documents:
+            candidate = _trafilatura_text(documents[0])
+
+            if len(candidate) > len(content):
+                content, source = candidate, "next_data"
+
+    if content and "related" in html:
+        related_texts, without_related = split_related_sections(html)
+
+        if extracted_from_related(content, related_texts):
+            candidate = _trafilatura_text(without_related)
+
+            if len(candidate) >= MIN_LEN:
+                content, source = candidate, "without_related"
+
+    return content, source
 
 
 def fetch_via_playwright(browser, url):

@@ -10,6 +10,8 @@ C가 #251 리뷰(DaeunSon·meteorqz6)에서 부탁한 숫자 — "우리 요약�
 
 기준치는 `#247`에서 동결한 `GROUNDING_THRESHOLD = 0.56`, `MIN_HANGUL_RATIO = 0.04`.
 
+> **11/30 갱신 (#359)** — 원문 확보 실패(`no_original`)로 빠졌던 14건(컴투스 13 · 네이버 D2 1)을 다시 받아 대조했다. 컴투스는 "관련글" 영역이, 네이버는 Next.js 페이지 데이터에만 있는 본문이 원인이었고 #357 에서 고친 본문 추출로 모두 받았다([`recheck_fetch_exclusions.py`](../../../pipeline/experiments/tech_blog_engineering_focus_29/scripts/recheck_fetch_exclusions.py)). 14건은 pass 13 · fail 1 이다. 지금 숫자는 **pass 691 · fail 26 · unknown 23(전부 `non_korean`)**, 대표 비율 **96.4%(691/717)**, 전체 740건 기준 93.4% 다. 예전에 원문을 받아 둔 사람은 캐시에 위젯 본문이 남아 있으니, 원문 대조를 다시 돌리기 전에 `recheck_fetch_exclusions.py --refresh-cache` 를 한 번 돌린다(남아 있으면 `validate_published_evidence.py` 가 멈춘다). 아래 본문은 10/10 기록이다.
+
 ## 결과
 
 79개 조합, 블로그 evidence 인용 788건(중복 포함). **45개 글이 2~3개
