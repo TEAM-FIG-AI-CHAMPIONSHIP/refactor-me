@@ -104,6 +104,48 @@ its tokens, and whether the experiences that come back are the right ones. Route
 and detour are one loop: read the results, change the prompt or the limits, run
 it again.
 
+## Usage analytics (PostHog)
+
+What we count and why: issue #339 (item 4). Why PostHog: issue #349.
+
+Optional, like error tracking. Without a key nothing is sent and the PostHog
+bundle is never downloaded. With a key, the bundle (~120 KB gzipped) is fetched
+after the page has rendered, so it does not add to first-load JS.
+
+```bash
+NEXT_PUBLIC_POSTHOG_KEY=     # project key — public by design, it can only send events
+NEXT_PUBLIC_POSTHOG_HOST=    # optional, set https://eu.i.posthog.com for an EU project (default: US)
+```
+
+The browser never talks to `*.posthog.com` directly. It sends to `/relay` on
+our own domain, and `next.config.ts` rewrites that to PostHog
+(`src/lib/analytics/hosts.ts`), so ad blockers that block PostHog's domains do
+not drop events. The host value only picks the region for those rewrites. Do not
+rename the path to something like `/analytics` or `/posthog` — blockers match
+those too.
+
+Put the key in Vercel as a plain value, **not** a Secret. `NEXT_PUBLIC_*` values
+are baked in at build time and our build runs in GitHub Actions, where
+`vercel pull` replaces Secret values with the literal `"[SENSITIVE]"` — the build
+succeeds and silently sends to a wrong key.
+
+Only page views and the events in `src/lib/analytics/events.ts` are sent.
+Autocapture, session replay, heatmaps, surveys and remote config are off
+(`src/lib/analytics/config.ts`). Screen, company and role are added to every
+event from the URL (`page-context.ts`), so call sites only pass counts and ids:
+
+```ts
+track("card_picked", { card_id, group: "new", picked: true });
+```
+
+Never put a repository URL, experience input, or GitHub user name in an event.
+
+End-to-end tests: PostHog drops events from automated browsers. Hide
+`navigator.webdriver` and `navigator.userAgentData` in the test browser (e.g. a
+Playwright init script), and in headless mode also set a normal Chrome user
+agent (the default one contains `HeadlessChrome`). Do this in the test, not by
+turning the filter off in app code.
+
 ## Reverse match result card preview
 
 `/match/{role}/result` leaves its three stages (fit/step/far) empty while

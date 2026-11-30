@@ -6,6 +6,7 @@ import { ChevronDownIcon, ExternalIcon, StarIcon } from "@/components/ui/icons";
 import { cardStyle } from "@/components/ui/Card";
 import { cn } from "@/lib/cn";
 import { pickCard, usePicks } from "@/lib/suggestion-picks";
+import { track } from "@/lib/analytics/track";
 import { foldView } from "@/lib/suggestion-fold";
 import type { Scope } from "@/lib/picks-scope";
 import { useExperience } from "@/lib/experience-store";
@@ -107,6 +108,7 @@ function EvidenceList({
             href={e.url}
             target="_blank"
             rel="noreferrer"
+            onClick={() => track("evidence_clicked", { evidence_id: e.id })}
             className="inline-flex items-start gap-1.5 text-body-sm text-ink-soft hover:text-ink"
           >
             {e.title}
@@ -467,7 +469,10 @@ export function NewSuggestions({
           evidenceIds={s.evidenceIds}
           evidence={evidence}
           picked={!!picks[s.id]}
-          onPick={(next) => pickCard(scope, s.id, s.title, s.steps, next)}
+          onPick={(next) => {
+            pickCard(scope, s.id, s.title, s.steps, next);
+            track("card_picked", { card_id: s.id, group: "new", picked: next });
+          }}
           onExpandChange={onExpandChange}
         >
           <CardHead title={s.title} />
@@ -515,7 +520,14 @@ export function DeepenSuggestions({
           evidenceIds={s.evidenceIds}
           evidence={evidence}
           picked={!!picks[s.id]}
-          onPick={(next) => pickCard(scope, s.id, s.to, s.steps, next)}
+          onPick={(next) => {
+            pickCard(scope, s.id, s.to, s.steps, next);
+            track("card_picked", {
+              card_id: s.id,
+              group: "deepen",
+              picked: next,
+            });
+          }}
           onExpandChange={onExpandChange}
         >
           <CardHead from={s.from} title={s.to} />

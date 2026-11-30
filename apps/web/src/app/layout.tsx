@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_KR, IBM_Plex_Mono } from "next/font/google";
+import { UsageAnalytics } from "@/components/analytics/UsageAnalytics";
 import "./globals.css";
 
 // subsets는 preload 대상만 고릅니다. next/font가 받아오는 Google CSS에는
@@ -62,7 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <UsageAnalytics />
+      </body>
     </html>
   );
 }
