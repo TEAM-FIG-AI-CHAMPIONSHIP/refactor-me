@@ -34,7 +34,6 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 
 import requests
-import trafilatura
 from dateutil.relativedelta import relativedelta
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
