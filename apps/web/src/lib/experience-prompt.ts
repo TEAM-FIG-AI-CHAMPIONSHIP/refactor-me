@@ -1,4 +1,8 @@
 import type { ExperienceCatalog, ExperienceItem } from "@/types/data";
+import {
+  EVIDENCE_RULES_BY_GROUP,
+  type EvidenceRulesByGroup,
+} from "@/lib/evidence-rules";
 
 /**
  * 경험 카탈로그를 프롬프트에 넣을 형태로 줄입니다.
@@ -63,6 +67,38 @@ export function renderExperienceCatalogForPrompt(
     })
     .filter(Boolean)
     .join("\n\n");
+}
+
+/**
+ * 고른 직무에서 모델이 고를 수 있는 항목의 읽는 규칙을 프롬프트에 넣을 형태로 줄입니다
+ * (#372).
+ *
+ * 경험 목록과 같은 기준으로 거릅니다. 그 직무에 보이지 않는 묶음이나
+ * `githubAnalysis: false` 항목의 규칙은 모델이 고를 수 없는 항목의 규칙이라 넣지
+ * 않습니다. 순서는 경험 목록과 같게 카탈로그 순서를 따릅니다.
+ *
+ * 규칙이 하나도 없으면 빈 문자열입니다. 이때 시스템 프롬프트는 규칙을 두기 전과 같습니다.
+ */
+export function renderEvidenceRulesForPrompt(
+  catalog: ExperienceCatalog,
+  roleId: string,
+  rulesByGroup: EvidenceRulesByGroup = EVIDENCE_RULES_BY_GROUP,
+): string {
+  const lines: string[] = [];
+  for (const group of catalog.groups) {
+    if (group.appliesTo && !group.appliesTo.includes(roleId)) continue;
+    const rules = Object.hasOwn(rulesByGroup, group.id)
+      ? rulesByGroup[group.id]
+      : [];
+    for (const item of group.items.filter(judgeableFromRepository)) {
+      const rule = rules.find((candidate) => candidate.experienceId === item.id);
+      if (!rule) continue;
+      lines.push(`- \`${item.id}\``, `  - 보여야 하는 것: ${rule.mustShow}`);
+      if (rule.notEnough.length > 0)
+        lines.push(`  - 이것만으로는 아님: ${rule.notEnough.join(", ")}`);
+    }
+  }
+  return lines.join("\n");
 }
 
 /** 이 직무에서 고를 수 있는 id 전부. 서버가 응답을 검증할 때 씁니다(§11.1). */

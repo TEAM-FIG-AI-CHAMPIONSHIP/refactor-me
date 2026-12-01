@@ -1,6 +1,13 @@
 import type { ExperienceCatalog } from "@/types/data";
 import type { PreparedEvidenceFile } from "@/lib/repository-evidence";
-import { renderExperienceCatalogForPrompt } from "@/lib/experience-prompt";
+import {
+  renderEvidenceRulesForPrompt,
+  renderExperienceCatalogForPrompt,
+} from "@/lib/experience-prompt";
+import {
+  EVIDENCE_RULES_BY_GROUP,
+  type EvidenceRulesByGroup,
+} from "@/lib/evidence-rules";
 
 /**
  * 설계 §11.3 프롬프트 구조를 만듭니다.
@@ -40,9 +47,29 @@ export function defuseFences(content: string): string {
     .join("FILE>​>​>");
 }
 
+/**
+ * 읽는 규칙 구역(#372). 경험 목록 바로 뒤에 둡니다.
+ *
+ * 규칙이 하나도 없으면 줄을 하나도 내지 않습니다. 빈 머리말만 남기면 규칙이 없는데도
+ * 시스템 블록이 바뀌어 `PROMPT_VERSION` 을 올려야 하고, 쌓아 둔 분석 결과가 버려집니다.
+ */
+function evidenceRulesSection(rendered: string): string[] {
+  if (rendered === "") return [];
+  return [
+    "",
+    "## 고르기 전에 확인할 것",
+    "",
+    "아래 경험은 `보여야 하는 것` 이 받은 파일에 보일 때만 고릅니다.",
+    "`이것만으로는 아님` 에 적힌 것만 보이면 고르지 않습니다.",
+    "",
+    rendered,
+  ];
+}
+
 export function buildSystemPrompt(
   catalog: ExperienceCatalog,
   roleId: string,
+  rulesByGroup: EvidenceRulesByGroup = EVIDENCE_RULES_BY_GROUP,
 ): string {
   return [
     "당신은 공개 GitHub 저장소를 읽고, 그 사람이 무엇을 만들어 봤는지",
@@ -59,6 +86,9 @@ export function buildSystemPrompt(
     "탭으로 구분된 `id`, `이름`, `설명` 입니다. 목록에 없는 id 는 만들지 않습니다.",
     "",
     renderExperienceCatalogForPrompt(catalog, roleId),
+    ...evidenceRulesSection(
+      renderEvidenceRulesForPrompt(catalog, roleId, rulesByGroup),
+    ),
     "",
     "## 무엇을 고르나",
     "",
