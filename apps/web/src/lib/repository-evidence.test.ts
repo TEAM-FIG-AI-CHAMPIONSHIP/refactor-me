@@ -446,6 +446,151 @@ describe("selectRepositoryEvidenceFiles", () => {
       rankEvidenceFile(treeFile("lib/router.ts"), "backend")!.score,
     );
   });
+
+  describe("role file slot (#340)", () => {
+    const ROUTER_RULES = [
+      { experience: "라우터", folders: ["routes"], fileNames: [] },
+    ];
+    const limits = { maxFiles: 8, maxFileBytes: 100_000 };
+    // 큰 서비스 파일 여덟 개가 여덟 칸을 다 가져가고, 작은 라우터는 밀려나는 저장소.
+    const services = Array.from({ length: 8 }, (_, index) =>
+      treeFile(`src/domain${index}/service.ts`, 20_000),
+    );
+    const files = [
+      ...services,
+      treeFile("src/routes/users.ts", 900),
+      treeFile("src/routes/orders.ts", 1_400),
+    ];
+    const paths = (rules: typeof ROUTER_RULES) =>
+      selectRepositoryEvidenceFiles(files, "backend", limits, rules).map(
+        (file) => file.path,
+      );
+
+    it("selects the same files as before when the list is empty", () => {
+      expect(paths([])).toEqual(
+        selectRepositoryEvidenceFiles(files, "backend", limits).map(
+          (file) => file.path,
+        ),
+      );
+      expect(paths([]).some((path) => path.startsWith("src/routes/"))).toBe(
+        false,
+      );
+    });
+
+    it("gives one slot to the best-scoring file on the list", () => {
+      const selected = paths(ROUTER_RULES);
+
+      expect(selected).toHaveLength(8);
+      expect(selected).toContain("src/routes/orders.ts");
+      expect(selected).not.toContain("src/routes/users.ts");
+      expect(
+        selected.filter((path) => path.endsWith("/service.ts")),
+      ).toHaveLength(7);
+    });
+
+    it("does not raise the score of a file on the list", () => {
+      const withRules = selectRepositoryEvidenceFiles(
+        files,
+        "backend",
+        limits,
+        ROUTER_RULES,
+      ).find((file) => file.path === "src/routes/orders.ts");
+
+      expect(withRules!.score).toBe(
+        rankEvidenceFile(treeFile("src/routes/orders.ts", 1_400), "backend")!
+          .score,
+      );
+    });
+
+    it("keeps the manifest and test slots", () => {
+      const selected = selectRepositoryEvidenceFiles(
+        [
+          ...files,
+          treeFile("package.json", 600),
+          treeFile("tests/checkout.test.ts", 600),
+        ],
+        "backend",
+        limits,
+        ROUTER_RULES,
+      );
+
+      expect(selected.map((file) => file.kind).sort()).toEqual([
+        "manifest",
+        "source",
+        "source",
+        "source",
+        "source",
+        "source",
+        "source",
+        "test",
+      ]);
+      expect(selected.map((file) => file.path)).toContain(
+        "src/routes/orders.ts",
+      );
+    });
+
+    it("takes the slot from source when the file's kind has no slot of its own", () => {
+      const selected = selectRepositoryEvidenceFiles(
+        [
+          ...services,
+          treeFile(".github/workflows/deploy.yml", 1_200),
+          treeFile("package.json", 600),
+          treeFile("tests/checkout.test.ts", 600),
+        ],
+        "backend",
+        limits,
+        [{ experience: "배포 설정", folders: ["workflows"], fileNames: [] }],
+      );
+
+      expect(selected.map((file) => file.kind).sort()).toEqual([
+        "delivery",
+        "manifest",
+        "source",
+        "source",
+        "source",
+        "source",
+        "source",
+        "test",
+      ]);
+    });
+
+    it("does not give the slot to a file in another role's sub-project", () => {
+      // `routes` 는 화면 쪽 라우터 폴더로도 흔한 이름입니다.
+      const monorepo = [
+        treeFile("frontend/package.json", 600),
+        treeFile("backend/build.gradle", 600),
+        treeFile("frontend/src/routes/PrivateRoute.tsx", 3_000),
+        ...Array.from({ length: 8 }, (_, index) =>
+          treeFile(`backend/src/domain${index}/Service.java`, 20_000),
+        ),
+      ];
+      const pathsFor = (roleId: string) =>
+        selectRepositoryEvidenceFiles(
+          monorepo,
+          roleId,
+          limits,
+          ROUTER_RULES,
+        ).map((file) => file.path);
+
+      expect(pathsFor("backend")).not.toContain(
+        "frontend/src/routes/PrivateRoute.tsx",
+      );
+      expect(pathsFor("frontend")).toContain(
+        "frontend/src/routes/PrivateRoute.tsx",
+      );
+    });
+
+    it("does not spend the slot on a file too small to be evidence", () => {
+      const selected = selectRepositoryEvidenceFiles(
+        [...services, treeFile("src/routes/index.ts", 40)],
+        "backend",
+        limits,
+        ROUTER_RULES,
+      ).map((file) => file.path);
+
+      expect(selected).not.toContain("src/routes/index.ts");
+    });
+  });
 });
 
 describe("maskPotentialSecrets", () => {
