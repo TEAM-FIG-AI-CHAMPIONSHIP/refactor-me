@@ -31,6 +31,13 @@ export type CacheKeyInput = {
   treeSha: string;
   roleId: string;
   versions: AnalysisVersions;
+  /**
+   * 사용자가 짠 파일만 골랐을 때의 GitHub 아이디 (#372). **실제로 걸렀을 때만**
+   * 넣습니다. 같은 저장소라도 사람마다 고른 파일이 달라서, 빼 두면 한 사람의 결과가
+   * 30분 동안 다른 사람에게 나갑니다. 가려내지 못해 거르지 않은 결과는 아이디 없이
+   * 고른 결과와 같으므로 넣지 않습니다.
+   */
+  githubLogin?: string;
 };
 
 type Entry = {
@@ -55,6 +62,10 @@ export function cacheKey(input: CacheKeyInput): string {
     input.treeSha,
     input.roleId,
     ...ANALYSIS_VERSION_FIELDS.map((field) => input.versions[field]),
+    /* 아이디가 없으면 키가 이 PR 전과 같습니다. 그래야 이미 저장된 결과와 시연용
+       고정 결과(`pinned.ts`, 거르지 않고 낸 결과)가 계속 맞습니다. GitHub 아이디는
+       대소문자를 가리지 않아 소문자로 맞춥니다. */
+    ...(input.githubLogin ? [`login:${input.githubLogin.toLowerCase()}`] : []),
   ].join("|");
 }
 

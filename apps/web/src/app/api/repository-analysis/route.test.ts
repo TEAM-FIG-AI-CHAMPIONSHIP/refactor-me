@@ -87,6 +87,42 @@ describe("POST /api/repository-analysis — 한도", () => {
     expect(remainingSlots("2.2.2.2")).toBe(MAX_REQUESTS_PER_WINDOW);
   });
 
+  it.each([
+    ["하이픈으로 시작", "-meteorqz6"],
+    ["공백이 든 값", "meteor qz6"],
+    ["40자", "a".repeat(40)],
+    ["문자열이 아닌 값", 123],
+  ])("GitHub 아이디 모양이 틀리면(%s) 400 이고 자리를 쓰지 않는다 (#372)", async (_label, githubLogin) => {
+    /* 틀린 아이디를 버리고 거르지 않은 채 분석하면, 사용자는 자기 파일만 본
+       결과라고 믿게 됩니다. 밖으로 나가기 전에 끝나므로 자리도 쓰지 않습니다. */
+    const response = await post(
+      { url: "https://github.com/a/b", roleId: "backend", githubLogin },
+      "1.1.2.1",
+    );
+
+    expect(response.status).toBe(400);
+    expect(remainingSlots("1.1.2.1")).toBe(MAX_REQUESTS_PER_WINDOW);
+  });
+
+  it.each([
+    ["@ 를 붙인 아이디", "@meteorqz6"],
+    ["빈 아이디", "  "],
+    ["null", null],
+  ])("%s 는 받아서 수집으로 넘어간다 (#372)", async (_label, githubLogin) => {
+    /* 수집에서 404 로 끝나면 아이디 검사는 통과한 것입니다. */
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json({}, { status: 404 })),
+    );
+
+    const response = await post(
+      { url: "https://github.com/a/b", roleId: "backend", githubLogin },
+      "1.1.2.2",
+    );
+
+    expect(response.status).toBe(404);
+  });
+
   it("수집까지 간 요청은 자리를 쓴다", async () => {
     /* GitHub 이 404 를 주면 라우트는 `not_found_or_private` 로 끝냅니다.
        모델은 못 불렀지만 **밖으로는 이미 나갔습니다.** 그래서 셉니다. */

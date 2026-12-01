@@ -61,6 +61,20 @@ describe("cacheKey", () => {
   it("같은 입력이면 키가 같다", () => {
     expect(cacheKey({ ...KEY })).toBe(cacheKey(KEY));
   });
+
+  it("아이디가 없으면 키가 #372 전과 같다", () => {
+    /* 이미 저장된 결과와 시연용 고정 결과(`pinned.ts`)가 이 모양의 키로 맞습니다. */
+    expect(cacheKey(KEY)).toBe("https://github.com/u/r|abc123|backend|1|1|3|11");
+  });
+
+  it("사용자가 짠 파일만 고른 결과는 사람마다 키가 다르다 (#372)", () => {
+    /* 빼 두면 한 사람이 자기 파일로 낸 결과가 30분 동안 다른 사람에게 나갑니다. */
+    const mine = cacheKey({ ...KEY, githubLogin: "meteorqz6" });
+    expect(mine).not.toBe(cacheKey(KEY));
+    expect(mine).not.toBe(cacheKey({ ...KEY, githubLogin: "DaeunSon" }));
+    /* GitHub 아이디는 대소문자를 가리지 않습니다. */
+    expect(mine).toBe(cacheKey({ ...KEY, githubLogin: "MeteorQZ6" }));
+  });
 });
 
 describe("readCache / writeCache", () => {

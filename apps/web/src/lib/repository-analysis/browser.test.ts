@@ -65,6 +65,7 @@ function mockBodilessResponse(status: number): void {
 
 const success: RepositoryAnalysisResponse = {
   ok: true,
+  authorship: { status: "not_requested" },
   analysisVersion: 1,
   repository: {
     url: "https://github.com/a/b",

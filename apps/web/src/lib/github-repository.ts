@@ -23,6 +23,37 @@ import {
 const GITHUB_API = "https://api.github.com";
 const DEFAULT_TIMEOUT_MS = 8_000;
 
+/**
+ * 사용자가 짠 파일을 가려낼 때 blame 으로 물어보는 상위 후보 수 (#372).
+ *
+ * 12/1 측정에서 20개와 40개를 재 봤습니다. 고를 8칸보다 넉넉해야 본인 파일이
+ * 적은 팀 저장소에서도 칸이 차는데, refactor-me 처럼 다섯 명이 짠 저장소는 40개
+ * 중 본인 파일이 5개뿐인 사람도 있었습니다.
+ */
+const AUTHORSHIP_CANDIDATE_FILES = 40;
+
+/**
+ * blame 요청 하나에 묻는 파일 수. 40개를 한 번에 물으면 4.1~5.6초가 걸려 요청
+ * 상한(`DEFAULT_TIMEOUT_MS`, 8초)에 가까웠고, 20개씩은 2.6~3.0초였습니다. 그래서
+ * 나눠서 동시에 부릅니다.
+ */
+const BLAME_BATCH_SIZE = 20;
+
+/** 줄의 이 비율 이상을 쓴 파일을 "사용자가 짠 파일" 로 봅니다. 측정에 쓴 시작값입니다. */
+const AUTHORED_LINE_SHARE = 0.5;
+
+/**
+ * GitHub 아이디 모양. 영문, 숫자, 하이픈으로 39자 이내이고 영문이나 숫자로
+ * 시작합니다. GitHub 의 지금 규칙(하이픈으로 끝나거나 두 번 잇따르지 않음)보다
+ * 느슨하게 둡니다. 옛 규칙으로 만든 아이디가 남아 있고, 아이디는 GitHub 으로
+ * 보내지 않고 blame 결과와 대조하는 데만 씁니다.
+ */
+const GITHUB_LOGIN = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
+
+export function isGithubLogin(value: string): boolean {
+  return GITHUB_LOGIN.test(value);
+}
+
 export type GithubRepositoryFailure =
   | "invalid_url"
   | "not_found_or_private"
@@ -81,7 +112,31 @@ export type RepositoryEvidenceBundle = {
    * (`files`)에는 넣지 않습니다. README 가 없거나 받지 못했으면 null 입니다 (#340).
    */
   description: (RepositoryDescription & { sourceUrl: string }) | null;
+  /** 사용자가 짠 파일만 골랐는지 (#372). */
+  authorship: AuthorshipFilter;
 };
+
+/**
+ * 사용자가 짠 파일만 고르기(#372)를 이번 수집에 어떻게 적용했는지.
+ *
+ * `unavailable` 과 "짠 파일이 0개" 를 섞지 않습니다. 0개는 `applied` 에
+ * `authoredFileCount: 0` 이고 아무것도 고르지 않습니다. 가려내지 못한 것은
+ * GitHub 쪽 사정이라, 짠 파일이 없다고 단정하지 않고 거르지 않은 채로 고릅니다.
+ */
+export type AuthorshipFilter =
+  /** 아이디를 받지 않았습니다. 지금처럼 거르지 않고 고릅니다. */
+  | { status: "not_requested" }
+  /** 상위 후보를 blame 으로 가려내, 사용자가 짠 파일 안에서만 골랐습니다. */
+  | {
+      status: "applied";
+      login: string;
+      /** blame 으로 물어본 상위 후보 수 */
+      checkedFileCount: number;
+      /** 그 가운데 사용자가 줄의 절반 이상을 쓴 파일 수 */
+      authoredFileCount: number;
+    }
+  /** blame 을 받지 못해 거르지 않고 골랐습니다. */
+  | { status: "unavailable"; login: string; reason: GithubRepositoryFailure };
 
 export type EvidenceDiagnosticReason = EvidenceExclusionReason | "selection_limit";
 
@@ -109,6 +164,11 @@ type GithubOptions = {
 type CollectOptions = GithubOptions & {
   selectionLimits?: EvidenceSelectionLimits;
   contentLimits?: EvidenceContentLimits;
+  /**
+   * 사용자의 GitHub 아이디 (#372). 넘기면 이 사람이 짠 파일 안에서만 고릅니다.
+   * 모양은 부르는 쪽이 `isGithubLogin` 으로 먼저 확인합니다.
+   */
+  githubLogin?: string;
 };
 
 type BlobOptions = GithubOptions & {
@@ -136,12 +196,16 @@ function githubHeaders(): HeadersInit {
 async function fetchGithub(
   path: string,
   { fetcher = fetch, timeoutMs = DEFAULT_TIMEOUT_MS }: GithubOptions = {},
+  init: { method: "POST"; body: string } | undefined = undefined,
 ): Promise<Response> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     return await fetcher(`${GITHUB_API}${path}`, {
-      headers: githubHeaders(),
+      ...init,
+      headers: init
+        ? { ...githubHeaders(), "Content-Type": "application/json" }
+        : githubHeaders(),
       signal: controller.signal,
       cache: "no-store",
     });
@@ -321,20 +385,167 @@ async function collectRepositoryDescription(
     : null;
 }
 
+type BlameRange = {
+  startingLine?: number;
+  endingLine?: number;
+  commit?: { author?: { user?: { login?: string } | null } | null } | null;
+};
+
+type BlameResponse = {
+  data?: {
+    repository?: {
+      object?: Record<string, { ranges?: BlameRange[] } | null> | null;
+    } | null;
+  } | null;
+};
+
+const BLAME_FIELDS = "ranges { startingLine endingLine commit { author { user { login } } } }";
+
+/**
+ * 파일마다 `login` 이 쓴 줄의 비율을 GraphQL blame 요청 한 번으로 받습니다.
+ *
+ * 경로는 질의 글자에 넣지 않고 변수로 넘깁니다. 파일 이름에 따옴표나 중괄호가
+ * 있어도 질의가 깨지지 않습니다. blame 을 받지 못한 파일은 비율 대신 null 입니다.
+ *
+ * squash 머지 커밋의 작성자는 PR 을 올린 사람이라 blame 을 그대로 씁니다(#372 측정
+ * 댓글). 작성자가 GitHub 계정과 연결되지 않은 줄은 누구의 줄로도 세지 않습니다.
+ */
+async function fetchAuthoredLineShares(
+  snapshot: GithubRepositorySnapshot,
+  paths: readonly string[],
+  login: string,
+  options: GithubOptions,
+): Promise<Map<string, number | null>> {
+  const variables: Record<string, string> = {
+    owner: snapshot.owner,
+    name: snapshot.repo,
+    oid: snapshot.commitSha,
+  };
+  const declarations = ["$owner: String!", "$name: String!", "$oid: GitObjectID!"];
+  const fields = paths.map((path, index) => {
+    variables[`p${index}`] = path;
+    declarations.push(`$p${index}: String!`);
+    return `f${index}: blame(path: $p${index}) { ${BLAME_FIELDS} }`;
+  });
+  const query = `query(${declarations.join(", ")}) { repository(owner: $owner, name: $name) { object(oid: $oid) { ... on Commit { ${fields.join(" ")} } } } }`;
+
+  const response = await fetchGithub("/graphql", options, {
+    method: "POST",
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!response.ok) throw failureFromResponse(response);
+  let json: BlameResponse;
+  try {
+    json = (await response.json()) as BlameResponse;
+  } catch {
+    throw new GithubRepositoryError("unknown", "GitHub returned invalid JSON");
+  }
+  const commit = json.data?.repository?.object;
+  if (!commit) throw new GithubRepositoryError("unknown", "GitHub blame returned no commit");
+
+  const wanted = login.toLowerCase();
+  return new Map(
+    paths.map((path, index): [string, number | null] => {
+      const ranges = commit[`f${index}`]?.ranges;
+      if (!ranges) return [path, null];
+      let total = 0;
+      let mine = 0;
+      for (const range of ranges) {
+        const lines = (range.endingLine ?? 0) - (range.startingLine ?? 0) + 1;
+        if (!Number.isFinite(lines) || lines <= 0) continue;
+        total += lines;
+        if (range.commit?.author?.user?.login?.toLowerCase() === wanted) mine += lines;
+      }
+      return [path, total > 0 ? mine / total : null];
+    }),
+  );
+}
+
+/**
+ * 사용자가 짠 파일 경로를 구합니다 (#372).
+ *
+ * 저장소 전체가 아니라 파일 고르기가 매긴 상위 후보만 blame 으로 묻습니다. 고를
+ * 8칸은 어차피 상위 후보에서 나오고, 전체를 물으면 큰 저장소에서 호출이 수십 번으로
+ * 늘어납니다. 상위 후보 밖의 파일은 사용자가 짰어도 고르지 않습니다.
+ *
+ * 받지 못한 파일은 사용자가 짠 파일로 치지 않습니다. 팀원 코드가 내 경험으로 나오는
+ * 쪽을 막는 장치라서, 모를 때는 빼는 쪽으로 틀립니다. 요청 자체가 실패하면 반대로
+ * 거르지 않습니다. 그때는 짠 파일이 없다고 단정할 근거가 없습니다.
+ */
+async function findAuthoredPaths(
+  snapshot: GithubRepositorySnapshot,
+  roleId: string,
+  limits: EvidenceSelectionLimits,
+  options: CollectOptions,
+): Promise<{ authorship: AuthorshipFilter; authoredPaths?: ReadonlySet<string> }> {
+  const login = options.githubLogin;
+  if (!login) return { authorship: { status: "not_requested" } };
+
+  const candidates = selectRepositoryEvidenceFiles(snapshot.files, roleId, {
+    ...limits,
+    maxFiles: Math.max(limits.maxFiles, AUTHORSHIP_CANDIDATE_FILES),
+  }).map((file) => file.path);
+  const batches: string[][] = [];
+  for (let start = 0; start < candidates.length; start += BLAME_BATCH_SIZE) {
+    batches.push(candidates.slice(start, start + BLAME_BATCH_SIZE));
+  }
+
+  let shares: Map<string, number | null>[];
+  try {
+    shares = await Promise.all(
+      batches.map((batch) => fetchAuthoredLineShares(snapshot, batch, login, options)),
+    );
+  } catch (error) {
+    const reason = error instanceof GithubRepositoryError ? error.reason : "unknown";
+    return { authorship: { status: "unavailable", login, reason } };
+  }
+
+  const authoredPaths = new Set(
+    shares.flatMap((byPath) =>
+      [...byPath]
+        .filter(([, share]) => share !== null && share >= AUTHORED_LINE_SHARE)
+        .map(([path]) => path),
+    ),
+  );
+  return {
+    authorship: {
+      status: "applied",
+      login,
+      checkedFileCount: candidates.length,
+      authoredFileCount: authoredPaths.size,
+    },
+    authoredPaths,
+  };
+}
+
 async function collectFromSnapshot(
   snapshot: GithubRepositorySnapshot,
   roleId: string,
   options: CollectOptions,
 ): Promise<RepositoryEvidenceBundle> {
   const selectionLimits = options.selectionLimits ?? DEFAULT_SELECTION_LIMITS;
-  const selected = selectRepositoryEvidenceFiles(snapshot.files, roleId, selectionLimits);
+  // README 는 사용자가 짠 파일인지와 상관없이 보내서, blame 을 기다리지 않고 먼저
+  // 받기 시작합니다. 이 함수는 실패해도 null 을 돌려주고 던지지 않습니다.
+  const descriptionPromise = collectRepositoryDescription(snapshot, selectionLimits, options);
+  const { authorship, authoredPaths } = await findAuthoredPaths(
+    snapshot,
+    roleId,
+    selectionLimits,
+    options,
+  );
+  const selected = selectRepositoryEvidenceFiles(
+    snapshot.files,
+    roleId,
+    selectionLimits,
+    authoredPaths ? { authoredPaths } : {},
+  );
   // 근거 파일과 함께 받습니다. 호출 하나가 늘지만 기다리는 시간은 늘지 않습니다.
   const [fetched, description] = await Promise.all([
     fetchRepositoryTextFiles(snapshot, selected, {
       ...options,
       maxBlobBytes: selectionLimits.maxFileBytes,
     }),
-    collectRepositoryDescription(snapshot, selectionLimits, options),
+    descriptionPromise,
   ]);
   const prepared = prepareEvidenceFiles(fetched, options.contentLimits ?? DEFAULT_CONTENT_LIMITS);
   const files = prepared.map((file) => ({
@@ -367,6 +578,7 @@ async function collectFromSnapshot(
     omittedFileCount: omittedFiles.length,
     omittedFiles,
     description,
+    authorship,
   };
 }
 
@@ -436,8 +648,10 @@ export async function previewRepositoryEvidence(
   const snapshot = await fetchPublicRepositorySnapshot(repositoryUrl, options);
   const evidence = await collectFromSnapshot(snapshot, roleId, options);
   const limits = options.selectionLimits ?? DEFAULT_SELECTION_LIMITS;
+  // 고른 파일은 받은 것과 못 받은 것으로 나뉘어 담겨 있습니다. 여기서 다시 고르면
+  // 사용자가 짠 파일만 고른 결과(#372)와 진단이 서로 다른 목록을 보게 됩니다.
   const selectedPaths = new Set(
-    selectRepositoryEvidenceFiles(snapshot.files, roleId, limits).map((file) => file.path),
+    [...evidence.files, ...evidence.omittedFiles].map((file) => file.path),
   );
 
   return {

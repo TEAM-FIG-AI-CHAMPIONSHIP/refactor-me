@@ -50,6 +50,61 @@ function githubFixture(files: MockFile[]) {
   });
 }
 
+/** 파일마다 [GitHub 아이디, 줄 수] 묶음. 아이디가 null 이면 계정과 연결되지 않은 줄입니다. */
+type LineAuthors = Array<[login: string | null, lines: number]>;
+
+/**
+ * `githubFixture` 에 GraphQL blame 응답을 더합니다. 요청마다 물어본 경로 목록을
+ * `blameBatches` 에 남겨, 몇 번에 나눠 물었는지 확인할 수 있게 합니다.
+ */
+function githubFixtureWithBlame(
+  files: MockFile[],
+  authorsByPath: Record<string, LineAuthors>,
+  blameResponse?: () => Response,
+) {
+  const base = githubFixture(files);
+  const blameBatches: string[][] = [];
+  const blameBodies: Array<{ query: string; variables: Record<string, string> }> = [];
+  const fetcher = vi.fn(
+    async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
+      if (!String(input).endsWith("/graphql")) return base(input);
+      const body = JSON.parse(String(init?.body)) as {
+        query: string;
+        variables: Record<string, string>;
+      };
+      blameBodies.push(body);
+      const paths = Object.keys(body.variables)
+        .filter((key) => /^p\d+$/.test(key))
+        .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
+        .map((key) => body.variables[key]);
+      blameBatches.push(paths);
+      if (blameResponse) return blameResponse();
+      const object = Object.fromEntries(
+        paths.map((path, index) => {
+          let line = 1;
+          const ranges = (authorsByPath[path] ?? []).map(([login, lines]) => {
+            const range = {
+              startingLine: line,
+              endingLine: line + lines - 1,
+              commit: { author: { user: login ? { login } : null } },
+            };
+            line += lines;
+            return range;
+          });
+          return [`f${index}`, authorsByPath[path] ? { ranges } : null];
+        }),
+      );
+      return Response.json({ data: { repository: { object } } });
+    },
+  );
+  return { fetcher, blameBatches, blameBodies };
+}
+
+function sourceFile(path: string): MockFile {
+  /* sha 는 주소에 그대로 들어가는 값이라 `/` 없이 만듭니다. */
+  return { path, sha: `sha-${path.replace(/[^a-z0-9]/gi, "-")}`, size: 20, type: "blob", content: "code" };
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
@@ -304,7 +359,177 @@ describe("collectRepositoryEvidence", () => {
   });
 });
 
+describe("collectRepositoryEvidence: 사용자가 짠 파일만 고르기 (#372)", () => {
+  const files: MockFile[] = [
+    {
+      path: "README.md",
+      sha: "readme-sha",
+      size: 20,
+      type: "blob",
+      content: "overview",
+    },
+    sourceFile("src/mine.ts"),
+    sourceFile("src/half.ts"),
+    sourceFile("src/theirs.ts"),
+    sourceFile("src/unlinked.ts"),
+  ];
+  const authors: Record<string, LineAuthors> = {
+    "src/mine.ts": [["me", 10]],
+    "src/half.ts": [["me", 5], ["teammate", 5]],
+    "src/theirs.ts": [["teammate", 9], ["me", 1]],
+    /* 작성자가 GitHub 계정과 연결되지 않은 줄은 누구의 줄로도 세지 않습니다. */
+    "src/unlinked.ts": [[null, 10]],
+  };
+  const selectedPaths = (evidence: { files: Array<{ path: string }> }) =>
+    evidence.files.map((file) => file.path).sort();
+
+  it("아이디가 없으면 blame 을 부르지 않고 지금처럼 고른다", async () => {
+    const { fetcher, blameBatches } = githubFixtureWithBlame(files, authors);
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher },
+    );
+
+    expect(blameBatches).toEqual([]);
+    expect(evidence.authorship).toEqual({ status: "not_requested" });
+    expect(selectedPaths(evidence)).toEqual([
+      "src/half.ts",
+      "src/mine.ts",
+      "src/theirs.ts",
+      "src/unlinked.ts",
+    ]);
+  });
+
+  it("아이디를 넘기면 줄의 절반 이상을 쓴 파일만 고르고, README 는 그대로 보낸다", async () => {
+    const { fetcher, blameBodies } = githubFixtureWithBlame(files, authors);
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      /* GitHub 아이디는 대소문자를 가리지 않습니다. */
+      { fetcher, githubLogin: "ME" },
+    );
+
+    expect(selectedPaths(evidence)).toEqual(["src/half.ts", "src/mine.ts"]);
+    expect(evidence.authorship).toEqual({
+      status: "applied",
+      login: "ME",
+      checkedFileCount: 4,
+      authoredFileCount: 2,
+    });
+    expect(evidence.description?.path).toBe("README.md");
+    /* 분석하는 커밋 그대로 묻고, 경로는 질의 글자가 아니라 변수로 넘깁니다. */
+    expect(blameBodies[0].variables).toMatchObject({
+      owner: "acme",
+      name: "demo",
+      oid: "commit-sha",
+    });
+    expect(blameBodies[0].query).not.toContain("src/mine.ts");
+  });
+
+  it("사용자가 짠 파일이 없으면 아무것도 고르지 않는다", async () => {
+    const { fetcher } = githubFixtureWithBlame(files, authors);
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher, githubLogin: "stranger" },
+    );
+
+    expect(evidence.files).toEqual([]);
+    expect(evidence.authorship).toMatchObject({ status: "applied", authoredFileCount: 0 });
+  });
+
+  it("blame 을 받지 못한 파일은 사용자가 짠 파일로 치지 않는다", async () => {
+    const { "src/half.ts": _missing, ...withoutHalf } = authors;
+    const { fetcher } = githubFixtureWithBlame(files, withoutHalf);
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher, githubLogin: "me" },
+    );
+
+    expect(selectedPaths(evidence)).toEqual(["src/mine.ts"]);
+  });
+
+  it.each([
+    [502, "unknown"],
+    [401, "unauthorized"],
+    [403, "rate_limited"],
+  ] as const)(
+    "blame 요청이 %i 로 실패하면 짠 파일이 없다고 보지 않고 거르지 않는다",
+    async (status, reason) => {
+      const { fetcher } = githubFixtureWithBlame(files, authors, () =>
+        Response.json({ message: "nope" }, { status }),
+      );
+
+      const evidence = await collectRepositoryEvidence(
+        "https://github.com/acme/demo",
+        "backend",
+        { fetcher, githubLogin: "me" },
+      );
+
+      expect(evidence.authorship).toEqual({ status: "unavailable", login: "me", reason });
+      expect(selectedPaths(evidence)).toHaveLength(4);
+    },
+  );
+
+  it("GraphQL 이 오류만 돌려주면 거르지 않는다", async () => {
+    const { fetcher } = githubFixtureWithBlame(files, authors, () =>
+      Response.json({ data: null, errors: [{ message: "Something went wrong" }] }),
+    );
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher, githubLogin: "me" },
+    );
+
+    expect(evidence.authorship).toMatchObject({ status: "unavailable", reason: "unknown" });
+    expect(selectedPaths(evidence)).toHaveLength(4);
+  });
+
+  it("상위 후보 40개까지만 20개씩 나눠 묻는다", async () => {
+    const many = Array.from({ length: 45 }, (_, index) => sourceFile(`src/m${index}/handler.ts`));
+    const { fetcher, blameBatches } = githubFixtureWithBlame(
+      many,
+      Object.fromEntries(many.map((file) => [file.path, [["me", 10]] as LineAuthors])),
+    );
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher, githubLogin: "me" },
+    );
+
+    expect(blameBatches.map((batch) => batch.length)).toEqual([20, 20]);
+    expect(evidence.authorship).toMatchObject({ checkedFileCount: 40, authoredFileCount: 40 });
+    expect(evidence.files).toHaveLength(8);
+  });
+});
+
 describe("previewRepositoryEvidence", () => {
+  it("진단도 사용자가 짠 파일만 고른 결과와 같은 목록을 본다 (#372)", async () => {
+    const { fetcher } = githubFixtureWithBlame(
+      [sourceFile("src/mine.ts"), sourceFile("src/theirs.ts")],
+      { "src/mine.ts": [["me", 10]], "src/theirs.ts": [["teammate", 10]] },
+    );
+
+    const preview = await previewRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher, githubLogin: "me" },
+    );
+
+    expect(preview.files.map((file) => file.path)).toEqual(["src/mine.ts"]);
+    expect(preview.diagnostics.exclusions).toEqual([
+      { reason: "selection_limit", count: 1, examplePaths: ["src/theirs.ts"] },
+    ]);
+  });
+
   it("summarizes exact exclusion reasons and files left out by the selection limit", async () => {
     const files: MockFile[] = [
       {

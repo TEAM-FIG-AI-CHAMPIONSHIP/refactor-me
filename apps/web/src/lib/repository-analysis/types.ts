@@ -1,3 +1,5 @@
+import type { AuthorshipFilter } from "@/lib/github-repository";
+
 /**
  * 설계 §11.1 출력 계약과 §12 응답을 그대로 옮긴 타입입니다.
  *
@@ -137,6 +139,11 @@ export type RepositoryAnalysisResponse =
       usage: AnalysisUsage | null;
       /** `usage` 가 `null` 인 이유를 말합니다. */
       cached: boolean;
+      /**
+       * 사용자가 짠 파일만 골랐는지 (#372). `unavailable` 이면 가려내지 못해
+       * 팀원이 짠 파일도 섞여 있을 수 있습니다. 화면이 그 사실을 알릴 자리입니다.
+       */
+      authorship: AuthorshipFilter;
     }
   | {
       ok: false;

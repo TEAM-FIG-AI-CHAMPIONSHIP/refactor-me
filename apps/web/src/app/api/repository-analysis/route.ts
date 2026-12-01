@@ -1,6 +1,7 @@
 import {
   collectRepositoryEvidence,
   GithubRepositoryError,
+  isGithubLogin,
 } from "@/lib/github-repository";
 import { getExperienceCatalog } from "@/lib/data";
 import { selectableExperienceIds } from "@/lib/experience-prompt";
@@ -134,7 +135,20 @@ function statusFor(reason: RepositoryAnalysisFailure): number {
   }
 }
 
-type Body = { url?: unknown; roleId?: unknown; dryRun?: unknown };
+type Body = { url?: unknown; roleId?: unknown; dryRun?: unknown; githubLogin?: unknown };
+
+/**
+ * 사용자의 GitHub 아이디 (#372). 없거나 비었으면 null 이고 지금처럼 거르지 않습니다.
+ * 모양이 틀렸으면 `"invalid"` 입니다. 틀린 아이디를 조용히 버리고 거르지 않은 채로
+ * 분석하면, 사용자는 자기 파일만 본 결과라고 믿게 됩니다.
+ */
+function readGithubLogin(value: unknown): string | null | "invalid" {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "string") return "invalid";
+  const login = value.trim().replace(/^@/, "");
+  if (login === "") return null;
+  return isGithubLogin(login) ? login : "invalid";
+}
 
 export async function POST(request: Request): Promise<Response> {
   let body: Body;
@@ -148,6 +162,10 @@ export async function POST(request: Request): Promise<Response> {
   if (typeof url !== "string" || url.trim() === "") return fail("invalid_url", 400);
   if (typeof roleId !== "string" || roleId.trim() === "")
     return fail("invalid_url", 400);
+  /* 직무가 비었을 때처럼 "요청이 잘못됐다" 로 답합니다. 아이디를 넣는 화면이 생길 때
+     (#372 의 화면 PR) 따로 안내할지 정합니다. */
+  const githubLogin = readGithubLogin(body.githubLogin);
+  if (githubLogin === "invalid") return fail("invalid_url", 400);
 
   const catalog = getExperienceCatalog();
   const selectableIds = selectableExperienceIds(catalog, roleId);
@@ -177,7 +195,7 @@ export async function POST(request: Request): Promise<Response> {
   /* ── 1. 수집 ─────────────────────────────────────────────────────── */
   let bundle;
   try {
-    bundle = await collectRepositoryEvidence(url, roleId);
+    bundle = await collectRepositoryEvidence(url, roleId, githubLogin ? { githubLogin } : {});
   } catch (error) {
     if (error instanceof GithubRepositoryError) {
       const reason = githubFailureReason(error);
@@ -225,11 +243,19 @@ export async function POST(request: Request): Promise<Response> {
       })(),
       evidenceChars: bundle.files.reduce((sum, f) => sum + f.content.length, 0),
       selectableIdCount: selectableIds.size,
+      authorship: bundle.authorship,
     });
   }
 
   /* ── 3. 캐시 ─────────────────────────────────────────────────────── */
-  const cacheInput = { repositoryUrl: repository.url, treeSha: bundle.repository.treeSha, roleId, versions };
+  const cacheInput = {
+    repositoryUrl: repository.url,
+    treeSha: bundle.repository.treeSha,
+    roleId,
+    versions,
+    /* 실제로 걸렀을 때만 사람마다 칸을 나눕니다(`cache.ts`). */
+    ...(bundle.authorship.status === "applied" ? { githubLogin: bundle.authorship.login } : {}),
+  };
   const cached = readCache(cacheInput) ?? readPinned(cacheInput);
   if (cached) {
     return Response.json({
@@ -241,6 +267,7 @@ export async function POST(request: Request): Promise<Response> {
       /* 부르지 않았으므로 태운 것이 없습니다. 0 이 아니라 null 입니다. */
       usage: null,
       cached: true,
+      authorship: bundle.authorship,
     } satisfies RepositoryAnalysisResponse);
   }
 
@@ -277,5 +304,6 @@ export async function POST(request: Request): Promise<Response> {
     versions,
     usage: call.usage,
     cached: false,
+    authorship: bundle.authorship,
   } satisfies RepositoryAnalysisResponse);
 }
