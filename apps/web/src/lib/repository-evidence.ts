@@ -753,6 +753,22 @@ export function rankEvidenceFile(
   return { ...file, kind, score };
 }
 
+/** `selectRepositoryEvidenceFiles` 의 선택 입력. 모두 안 넘겨도 됩니다. */
+export type EvidenceSelectionOptions = {
+  /** 직무 파일 목록. 안 넘기면 `roleId` 에 맞는 목록(`role-files/`)을 씁니다. */
+  roleFileRules?: readonly RoleFileRule[];
+  /**
+   * 사용자가 짠 파일의 경로 (#372). 넘기면 이 안에 있는 파일만 고릅니다.
+   *
+   * **안 넘긴 것과 빈 Set 은 다릅니다.** 안 넘기면 거르지 않고, 빈 Set 은 "짠 파일이
+   * 하나도 없다" 는 뜻이라 아무것도 고르지 않습니다. GitHub 아이디를 받지 않은
+   * 분석은 안 넘깁니다.
+   *
+   * 경로는 파일 트리의 `path` 와 글자 그대로 같아야 합니다.
+   */
+  authoredPaths?: ReadonlySet<string>;
+};
+
 /**
  * 분석에 보낼 파일을 고른다. 순서는 세 단계다.
  *
@@ -764,9 +780,11 @@ export function selectRepositoryEvidenceFiles(
   files: readonly RepositoryTreeFile[],
   roleId: string,
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
-  roleFileRules: readonly RoleFileRule[] = roleFileRulesFor(roleId),
+  options: EvidenceSelectionOptions = {},
 ): SelectedEvidenceFile[] {
   if (limits.maxFiles <= 0 || limits.maxFileBytes <= 0) return [];
+  const roleFileRules = options.roleFileRules ?? roleFileRulesFor(roleId);
+  const { authoredPaths } = options;
 
   const subProjects = detectSubProjects(files);
   const platformShells = detectPlatformShells(files);
@@ -780,6 +798,11 @@ export function selectRepositoryEvidenceFiles(
     // 들어와 근거로 인용됐습니다. `selectRepositoryDescriptionFile` 이 따로 골라
     // "저장소 설명" 으로 보냅니다 (#340).
     .filter((file) => file.kind !== "readme")
+    // 팀원이 짠 파일은 후보에서만 뺍니다. 파일 목록에서 미리 지우고 넘기면 팀원이
+    // 만든 `package.json` 도 같이 빠져, 위의 하위 프로젝트 찾기가 `frontend/`
+    // `backend/` 를 못 찾고 감점과 직무 칸 제외가 함께 꺼집니다. 그래서 하위
+    // 프로젝트와 플랫폼 껍데기는 전체 목록에서 찾고 여기서 거릅니다 (#372).
+    .filter((file) => !authoredPaths || authoredPaths.has(file.path))
     .sort(compareFiles);
 
   const selected: SelectedEvidenceFile[] = [];

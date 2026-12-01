@@ -465,7 +465,9 @@ describe("selectRepositoryEvidenceFiles", () => {
       treeFile("src/routes/orders.ts", 1_400),
     ];
     const paths = (rules: typeof ROUTER_RULES) =>
-      selectRepositoryEvidenceFiles(files, "backend", limits, rules).map(
+      selectRepositoryEvidenceFiles(files, "backend", limits, {
+        roleFileRules: rules,
+      }).map(
         (file) => file.path,
       );
 
@@ -496,7 +498,7 @@ describe("selectRepositoryEvidenceFiles", () => {
         files,
         "backend",
         limits,
-        ROUTER_RULES,
+        { roleFileRules: ROUTER_RULES },
       ).find((file) => file.path === "src/routes/orders.ts");
 
       expect(withRules!.score).toBe(
@@ -514,7 +516,7 @@ describe("selectRepositoryEvidenceFiles", () => {
         ],
         "backend",
         limits,
-        ROUTER_RULES,
+        { roleFileRules: ROUTER_RULES },
       );
 
       expect(selected.map((file) => file.kind).sort()).toEqual([
@@ -542,7 +544,11 @@ describe("selectRepositoryEvidenceFiles", () => {
         ],
         "backend",
         limits,
-        [{ experience: "배포 설정", folders: ["workflows"], fileNames: [] }],
+        {
+          roleFileRules: [
+            { experience: "배포 설정", folders: ["workflows"], fileNames: [] },
+          ],
+        },
       );
 
       expect(selected.map((file) => file.kind).sort()).toEqual([
@@ -572,7 +578,7 @@ describe("selectRepositoryEvidenceFiles", () => {
           monorepo,
           roleId,
           limits,
-          ROUTER_RULES,
+          { roleFileRules: ROUTER_RULES },
         ).map((file) => file.path);
 
       expect(pathsFor("backend")).not.toContain(
@@ -588,10 +594,117 @@ describe("selectRepositoryEvidenceFiles", () => {
         [...services, treeFile("src/routes/index.ts", 40)],
         "backend",
         limits,
-        ROUTER_RULES,
+        { roleFileRules: ROUTER_RULES },
       ).map((file) => file.path);
 
       expect(selected).not.toContain("src/routes/index.ts");
+    });
+  });
+
+  describe("authored paths (#372)", () => {
+    const limits = { maxFiles: 8, maxFileBytes: 100_000 };
+    const files = [
+      treeFile("package.json", 600),
+      treeFile("src/mine/orders.ts", 4_000),
+      treeFile("tests/mine/checkout.test.ts", 2_000),
+      treeFile("src/theirs/payments.ts", 20_000),
+      treeFile("src/theirs/users.ts", 18_000),
+    ];
+    const pathsWith = (authoredPaths?: ReadonlySet<string>) =>
+      selectRepositoryEvidenceFiles(files, "backend", limits, {
+        authoredPaths,
+      }).map((file) => file.path);
+
+    it("selects the same files as before when no paths are given", () => {
+      expect(pathsWith()).toEqual(
+        selectRepositoryEvidenceFiles(files, "backend", limits).map(
+          (file) => file.path,
+        ),
+      );
+      expect(pathsWith()).toContain("src/theirs/payments.ts");
+    });
+
+    it("selects only the files the user wrote, whatever their kind", () => {
+      const selected = pathsWith(
+        new Set(["src/mine/orders.ts", "tests/mine/checkout.test.ts"]),
+      );
+
+      expect([...selected].sort()).toEqual([
+        "src/mine/orders.ts",
+        "tests/mine/checkout.test.ts",
+      ]);
+    });
+
+    it("selects nothing when the user wrote no file", () => {
+      expect(pathsWith(new Set())).toEqual([]);
+    });
+
+    it("ignores authored paths that are not in the tree", () => {
+      expect(pathsWith(new Set(["src/gone.ts", "src/mine/orders.ts"]))).toEqual(
+        ["src/mine/orders.ts"],
+      );
+    });
+
+    it("still finds sub-projects from manifests a teammate wrote", () => {
+      // 팀원이 만든 package.json 은 사용자가 짠 파일이 아니지만, 하위 프로젝트를
+      // 찾는 데는 계속 쓰여야 합니다. 그래야 서버·백엔드 칸이 화면 라우터로 가지 않습니다.
+      const monorepo = [
+        treeFile("frontend/package.json", 600),
+        treeFile("backend/build.gradle", 600),
+        treeFile("frontend/src/routes/PrivateRoute.tsx", 3_000),
+        ...Array.from({ length: 9 }, (_, index) =>
+          treeFile(`backend/src/domain${index}/Service.java`, 20_000),
+        ),
+      ];
+      const authoredPaths = new Set(
+        monorepo
+          .map((file) => file.path)
+          .filter(
+            (path) =>
+              path !== "frontend/package.json" && path !== "backend/build.gradle",
+          ),
+      );
+
+      const selected = selectRepositoryEvidenceFiles(
+        monorepo,
+        "backend",
+        limits,
+        {
+          authoredPaths,
+          roleFileRules: [
+            { experience: "라우터", folders: ["routes"], fileNames: [] },
+          ],
+        },
+      ).map((file) => file.path);
+
+      expect(selected).toHaveLength(8);
+      expect(selected).not.toContain("frontend/src/routes/PrivateRoute.tsx");
+      expect(selected).not.toContain("backend/build.gradle");
+    });
+
+    it("gives the role file slot only to a file the user wrote", () => {
+      const routes = [
+        ...Array.from({ length: 8 }, (_, index) =>
+          treeFile(`src/domain${index}/service.ts`, 20_000),
+        ),
+        treeFile("src/routes/theirs.ts", 5_000),
+        treeFile("src/routes/mine.ts", 900),
+      ];
+      const authoredPaths = new Set(
+        routes
+          .map((file) => file.path)
+          .filter((path) => path !== "src/routes/theirs.ts"),
+      );
+
+      const selected = selectRepositoryEvidenceFiles(routes, "backend", limits, {
+        authoredPaths,
+        roleFileRules: [
+          { experience: "라우터", folders: ["routes"], fileNames: [] },
+        ],
+      }).map((file) => file.path);
+
+      expect(selected).toContain("src/routes/mine.ts");
+      expect(selected).not.toContain("src/routes/theirs.ts");
     });
   });
 });
