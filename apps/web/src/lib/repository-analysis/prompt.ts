@@ -1,5 +1,8 @@
 import type { ExperienceCatalog } from "@/types/data";
-import type { PreparedEvidenceFile } from "@/lib/repository-evidence";
+import type {
+  PreparedEvidenceFile,
+  RepositoryDescription,
+} from "@/lib/repository-evidence";
 import {
   renderEvidenceRulesForPrompt,
   renderExperienceCatalogForPrompt,
@@ -93,7 +96,9 @@ export function buildSystemPrompt(
     "## 무엇을 고르나",
     "",
     "- 실제 구현 코드나 테스트에서 행동이 드러날 때만 `strong_signal` 입니다.",
-    "- README 설명이나 의존성·설정만 있으면 `needs_confirmation` 입니다.",
+    "- 의존성·설정만 있으면 `needs_confirmation` 입니다.",
+    "- `kind=description` 은 저장소 설명(README 앞부분)입니다. 무엇을 만든 저장소인지",
+    "  이해하는 데만 쓰고, `evidence` 로 인용하지 않습니다. 설명에만 나오는 경험은 고르지 않습니다.",
     "- 개인의 역할, 협업 방식, 코드에 없는 효과는 단정하지 않습니다.",
     "- 맞는 id 가 없으면 억지로 고르지 않습니다. 빈 배열이 정답일 수 있습니다.",
     "- 후보 수를 채우려고 추론하지 않습니다.",
@@ -170,9 +175,25 @@ export function buildSystemPrompt(
   ].join("\n");
 }
 
+/**
+ * 저장소 설명 블록(#340). 근거 파일과 같은 울타리에 넣어 신뢰 경계를 그대로 받습니다 —
+ * README 도 저장소 주인이 쓴 신뢰할 수 없는 글입니다.
+ *
+ * 줄 번호를 붙이지 않습니다. 인용할 자리가 아니라는 것을 형태로도 알립니다.
+ */
+function descriptionBlock(description: RepositoryDescription): string {
+  return [
+    `${FENCE_OPEN} path=${description.path} kind=description` +
+      (description.truncated ? " form=앞부분만" : ""),
+    defuseFences(description.content),
+    FENCE_CLOSE,
+  ].join("\n");
+}
+
 export function buildEvidenceMessage(
   repository: { url: string; commitSha: string },
   files: readonly PreparedEvidenceFile[],
+  description: RepositoryDescription | null = null,
 ): string {
   const blocks = files.map((file) => {
     /* 개요로 줄인 파일은 이어진 한 토막이 아니라 앞부분 + 정의 줄 모음입니다.
@@ -209,6 +230,7 @@ export function buildEvidenceMessage(
     `저장소: ${repository.url}`,
     `커밋: ${repository.commitSha}`,
     "",
+    ...(description ? [descriptionBlock(description)] : []),
     ...blocks,
   ].join("\n");
 }

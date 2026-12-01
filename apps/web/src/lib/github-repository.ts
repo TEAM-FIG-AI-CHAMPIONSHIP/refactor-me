@@ -6,13 +6,16 @@ import {
   DEFAULT_SELECTION_LIMITS,
   evidenceExclusionReason,
   prepareEvidenceFiles,
+  prepareRepositoryDescription,
   rankEvidenceFile,
+  selectRepositoryDescriptionFile,
   selectRepositoryEvidenceFiles,
   type EvidenceExclusionReason,
   type EvidenceContentLimits,
   type EvidenceSelectionLimits,
   EVIDENCE_SELECTION_VERSION,
   type PreparedEvidenceFile,
+  type RepositoryDescription,
   type RepositoryTreeFile,
   type SelectedEvidenceFile,
 } from "@/lib/repository-evidence";
@@ -73,6 +76,11 @@ export type RepositoryEvidenceBundle = {
       sourceUrl: string;
     }
   >;
+  /**
+   * README 앞부분. 무엇을 만든 저장소인지 알려 주는 설명으로만 보내고, 근거 파일
+   * (`files`)에는 넣지 않습니다. README 가 없거나 받지 못했으면 null 입니다 (#340).
+   */
+  description: (RepositoryDescription & { sourceUrl: string }) | null;
 };
 
 export type EvidenceDiagnosticReason = EvidenceExclusionReason | "selection_limit";
@@ -287,6 +295,32 @@ function sourceUrl(snapshot: GithubRepositorySnapshot, file: PreparedEvidenceFil
   return file.lineCount > 1 ? `${base}#L1-L${file.lineCount}` : `${base}#L1`;
 }
 
+/**
+ * README 앞부분을 "저장소 설명" 으로 받습니다 (#340).
+ *
+ * 근거 파일 고르기와 따로 둡니다. 설명은 근거가 아니라서 근거 파일에 거는 조건
+ * (직무, 사용자가 짠 파일인지)을 받지 않습니다 — 팀원이 쓴 README 여도 무엇을 만든
+ * 저장소인지는 알려 줍니다. README 가 없거나 받지 못하면 null 이고, 분석은 근거
+ * 파일만으로 이어집니다.
+ */
+async function collectRepositoryDescription(
+  snapshot: GithubRepositorySnapshot,
+  selectionLimits: EvidenceSelectionLimits,
+  options: CollectOptions,
+): Promise<RepositoryEvidenceBundle["description"]> {
+  const file = selectRepositoryDescriptionFile(snapshot.files, selectionLimits);
+  if (!file) return null;
+  const [fetched] = await fetchRepositoryTextFiles(snapshot, [file], {
+    ...options,
+    maxBlobBytes: selectionLimits.maxFileBytes,
+  });
+  if (!fetched) return null;
+  const prepared = prepareRepositoryDescription(fetched.path, fetched.content);
+  return prepared
+    ? { ...prepared, sourceUrl: githubBlobUrl(snapshot, prepared.path) }
+    : null;
+}
+
 async function collectFromSnapshot(
   snapshot: GithubRepositorySnapshot,
   roleId: string,
@@ -294,10 +328,14 @@ async function collectFromSnapshot(
 ): Promise<RepositoryEvidenceBundle> {
   const selectionLimits = options.selectionLimits ?? DEFAULT_SELECTION_LIMITS;
   const selected = selectRepositoryEvidenceFiles(snapshot.files, roleId, selectionLimits);
-  const fetched = await fetchRepositoryTextFiles(snapshot, selected, {
-    ...options,
-    maxBlobBytes: selectionLimits.maxFileBytes,
-  });
+  // 근거 파일과 함께 받습니다. 호출 하나가 늘지만 기다리는 시간은 늘지 않습니다.
+  const [fetched, description] = await Promise.all([
+    fetchRepositoryTextFiles(snapshot, selected, {
+      ...options,
+      maxBlobBytes: selectionLimits.maxFileBytes,
+    }),
+    collectRepositoryDescription(snapshot, selectionLimits, options),
+  ]);
   const prepared = prepareEvidenceFiles(fetched, options.contentLimits ?? DEFAULT_CONTENT_LIMITS);
   const files = prepared.map((file) => ({
     ...file,
@@ -328,6 +366,7 @@ async function collectFromSnapshot(
     selectedFileCount: selected.length,
     omittedFileCount: omittedFiles.length,
     omittedFiles,
+    description,
   };
 }
 

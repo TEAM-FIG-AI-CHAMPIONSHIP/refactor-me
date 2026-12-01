@@ -1,6 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { ExperienceCatalog } from "@/types/data";
-import type { PreparedEvidenceFile } from "@/lib/repository-evidence";
+import type {
+  PreparedEvidenceFile,
+  RepositoryDescription,
+} from "@/lib/repository-evidence";
 import { buildSystemPrompt, buildEvidenceMessage } from "./prompt";
 import type { AnalysisUsage, RepositoryAnalysisFailure } from "./types";
 
@@ -120,6 +123,8 @@ export type AnalysisCallInput = {
   roleId: string;
   repository: { url: string; commitSha: string };
   files: PreparedEvidenceFile[];
+  /** README 앞부분. 근거 파일이 아니라 저장소 설명으로만 보냅니다 (#340). */
+  description?: RepositoryDescription | null;
 };
 
 /** 환경 변수는 서버에서만 읽습니다. `NEXT_PUBLIC_` 를 붙이면 브라우저로 나갑니다. */
@@ -144,7 +149,11 @@ export function buildRequest(input: AnalysisCallInput): {
 } {
   return {
     system: buildSystemPrompt(input.catalog, input.roleId),
-    message: buildEvidenceMessage(input.repository, input.files),
+    message: buildEvidenceMessage(
+      input.repository,
+      input.files,
+      input.description ?? null,
+    ),
   };
 }
 

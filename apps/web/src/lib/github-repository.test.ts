@@ -167,20 +167,18 @@ describe("collectRepositoryEvidence", () => {
       },
     );
 
-    expect(evidence.selectionVersion).toBe(14);
+    expect(evidence.selectionVersion).toBe(15);
     expect(evidence.repository.commitSha).toBe("commit-sha");
-    expect(evidence.selectedFileCount).toBe(2);
+    expect(evidence.selectedFileCount).toBe(1);
     expect(evidence.omittedFileCount).toBe(0);
-    // 선별 버전 2부터 구현 코드가 README 를 앞섭니다 — 설계 §11.2 는 README 만 인용한
-    // 근거를 needs_confirmation 으로 낮추므로, 강한 근거를 만들 수 있는 쪽이 먼저입니다.
-    expect(evidence.files.map((file) => file.path)).toEqual([
-      "src/server.ts",
-      "README.md",
-    ]);
-    expect(evidence.files[1]).toMatchObject({
-      startLine: 1,
-      endLine: 2,
-      sourceUrl: "https://github.com/acme/demo/blob/commit-sha/README.md#L1-L2",
+    // 선별 버전 15부터 README 는 근거 파일에 들지 않고 저장소 설명으로 따로 갑니다 (#340).
+    expect(evidence.files.map((file) => file.path)).toEqual(["src/server.ts"]);
+    expect(evidence.files[0]).toMatchObject({ startLine: 1, endLine: 2 });
+    expect(evidence.description).toEqual({
+      path: "README.md",
+      content: "Project overview\nSecond line",
+      truncated: false,
+      sourceUrl: "https://github.com/acme/demo/blob/commit-sha/README.md",
     });
     expect(evidence.files[0].sourceUrl).toBe(
       "https://github.com/acme/demo/blob/commit-sha/src/server.ts#L1-L2",
@@ -205,6 +203,13 @@ describe("collectRepositoryEvidence", () => {
         type: "blob",
         content: "code",
       },
+      {
+        path: "src/routes.ts",
+        sha: "routes-sha",
+        size: 20,
+        type: "blob",
+        content: "routes",
+      },
     ];
     const fetcher = githubFixture(files);
     fetcher.mockImplementation(async (input: string | URL | Request) => {
@@ -224,13 +229,50 @@ describe("collectRepositoryEvidence", () => {
 
     expect(evidence.selectedFileCount).toBe(2);
     expect(evidence.omittedFileCount).toBe(1);
-    expect(evidence.files.map((file) => file.path)).toEqual(["README.md"]);
+    expect(evidence.files.map((file) => file.path)).toEqual(["src/routes.ts"]);
+    expect(evidence.description?.path).toBe("README.md");
     expect(evidence.omittedFiles).toEqual([
       expect.objectContaining({
         path: "src/server.ts",
         sourceUrl: "https://github.com/acme/demo/blob/commit-sha/src/server.ts",
       }),
     ]);
+  });
+
+  it("keeps the evidence files when the README cannot be read", async () => {
+    const files: MockFile[] = [
+      {
+        path: "README.md",
+        sha: "missing",
+        size: 20,
+        type: "blob",
+        content: "overview",
+      },
+      {
+        path: "src/server.ts",
+        sha: "source-sha",
+        size: 20,
+        type: "blob",
+        content: "code",
+      },
+    ];
+    const fetcher = githubFixture(files);
+    fetcher.mockImplementation(async (input: string | URL | Request) => {
+      if (String(input).endsWith("/git/blobs/missing")) {
+        return Response.json({}, { status: 500 });
+      }
+      return githubFixture(files)(input);
+    });
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher },
+    );
+
+    expect(evidence.files.map((file) => file.path)).toEqual(["src/server.ts"]);
+    expect(evidence.omittedFileCount).toBe(0);
+    expect(evidence.description).toBeNull();
   });
 
   it("drops a blob whose decoded content exceeds the declared collection limit", async () => {

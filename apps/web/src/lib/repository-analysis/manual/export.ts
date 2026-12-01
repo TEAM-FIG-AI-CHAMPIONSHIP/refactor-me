@@ -111,6 +111,7 @@ export async function exportManualPrompts(
         roleId: sample.roleId,
         repository,
         files: bundle.files,
+        description: bundle.description,
       });
 
       const key = entryKey(sample);

@@ -7,6 +7,8 @@ import {
   maskPotentialSecrets,
   prepareEvidenceFiles,
   rankEvidenceFile,
+  prepareRepositoryDescription,
+  selectRepositoryDescriptionFile,
   selectRepositoryEvidenceFiles,
   type RepositoryTextFile,
   type RepositoryTreeFile,
@@ -182,9 +184,9 @@ describe("selectRepositoryEvidenceFiles", () => {
     expect(counts).toEqual({ source: 6, manifest: 1, test: 1 });
   });
 
-  it("구현 후보가 모자라면 README 와 배포 설정이 남은 자리를 채운다", () => {
-    // 예약석을 없앤 것이지 금지한 것이 아닙니다. 파일이 몇 개 없는 저장소에서는
-    // 여전히 들어와야 합니다 — 거기서는 README 가 프로젝트 설명의 대부분입니다.
+  it("구현 후보가 모자라면 배포 설정이 남은 자리를 채우고, README 는 채우지 않는다", () => {
+    // 배포 설정은 예약석을 없앤 것이지 금지한 것이 아닙니다. README 는 #340 부터 근거
+    // 파일 자리를 쓰지 않고 저장소 설명으로 따로 갑니다.
     const files = [
       treeFile("README.md"),
       treeFile("package.json"),
@@ -195,8 +197,9 @@ describe("selectRepositoryEvidenceFiles", () => {
 
     const selected = selectRepositoryEvidenceFiles(files, "backend");
 
-    expect(selected.map((file) => file.path)).toContain("README.md");
+    expect(selected.map((file) => file.path)).not.toContain("README.md");
     expect(selected.map((file) => file.path)).toContain("Dockerfile");
+    expect(selectRepositoryDescriptionFile(files)?.path).toBe("README.md");
   });
 
   it("예약 자리를 너무 작은 파일에 쓰지 않는다", () => {
@@ -590,6 +593,86 @@ describe("selectRepositoryEvidenceFiles", () => {
 
       expect(selected).not.toContain("src/routes/index.ts");
     });
+  });
+});
+
+describe("selectRepositoryDescriptionFile (#340)", () => {
+  it("맨 위에 가까운 README 를 고른다", () => {
+    const files = [
+      treeFile("packages/api/README.md", 4_000),
+      treeFile("docs/README.md", 9_000),
+      treeFile("README.md", 300),
+      treeFile("src/server.ts", 6_000),
+    ];
+
+    expect(selectRepositoryDescriptionFile(files)?.path).toBe("README.md");
+  });
+
+  it("맨 위에 없으면 가장 얕은 README 를, 깊이가 같으면 경로 순으로 고른다", () => {
+    const files = [
+      treeFile("web/README.md"),
+      treeFile("api/README.md"),
+      treeFile("api/docs/README.md"),
+    ];
+    const reversed = [...files].reverse();
+
+    expect(selectRepositoryDescriptionFile(files)?.path).toBe("api/README.md");
+    expect(selectRepositoryDescriptionFile(reversed)?.path).toBe(
+      "api/README.md",
+    );
+  });
+
+  it("README 가 없거나 너무 크면 고르지 않는다", () => {
+    expect(selectRepositoryDescriptionFile([treeFile("src/a.ts")])).toBeNull();
+    expect(
+      selectRepositoryDescriptionFile([treeFile("README.md", 5_000)], {
+        maxFiles: 8,
+        maxFileBytes: 1_000,
+      }),
+    ).toBeNull();
+  });
+
+  it("README 가 여러 개여도 근거 파일에는 하나도 들어가지 않는다", () => {
+    const selected = selectRepositoryEvidenceFiles(
+      [treeFile("README.md"), treeFile("docs/README.ko.md"), treeFile("a.ts")],
+      "backend",
+    );
+
+    expect(selected.map((file) => file.path)).toEqual(["a.ts"]);
+  });
+});
+
+describe("prepareRepositoryDescription (#340)", () => {
+  it("앞부분만 줄 경계에서 자르고 잘랐다고 알린다", () => {
+    const content = Array.from({ length: 50 }, (_, i) => `line ${i}`).join("\n");
+    const prepared = prepareRepositoryDescription("README.md", content, 100)!;
+
+    expect(prepared.truncated).toBe(true);
+    expect(prepared.content.length).toBeLessThanOrEqual(100);
+    expect(content.startsWith(prepared.content)).toBe(true);
+    expect(prepared.content.endsWith("\n")).toBe(false);
+  });
+
+  it("짧으면 그대로 보낸다", () => {
+    expect(prepareRepositoryDescription("README.md", "# Demo\r\nhello\n")).toEqual({
+      path: "README.md",
+      content: "# Demo\nhello",
+      truncated: false,
+    });
+  });
+
+  it("근거 파일과 같은 마스킹을 거친다", () => {
+    const prepared = prepareRepositoryDescription(
+      "README.md",
+      'token: ghp_abcdefghijklmnopqrstuvwxyz0123456789',
+    )!;
+
+    expect(prepared.content).toContain("[REDACTED_GITHUB_TOKEN]");
+    expect(prepared.content).not.toContain("ghp_abcdefghijklmnop");
+  });
+
+  it("보낼 내용이 없으면 null 이다", () => {
+    expect(prepareRepositoryDescription("README.md", "  \n ")).toBeNull();
   });
 });
 

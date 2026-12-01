@@ -1,4 +1,5 @@
 import {
+  selectRepositoryDescriptionFile,
   selectRepositoryEvidenceFiles,
   type EvidenceFileKind,
   type EvidenceSelectionLimits,
@@ -17,7 +18,8 @@ import {
  *
  *  - **재현율**: 사람이 "반드시 봐야 한다"고 적은 요구사항 중 몇 개가 8칸 안에
  *    들어왔는가. 놓친 요구사항은 Claude 가 아무리 좋아도 판단할 근거 자체가
- *    없다는 뜻입니다.
+ *    없다는 뜻입니다. 저장소 설명으로 따로 보내는 README 도 들어온 것으로 셉니다
+ *    (`measureSample` 주석).
  *  - **낭비율**: 고른 파일 중 어느 요구사항에도 해당하지 않는 비율. 이 파일들은
  *    그대로 입력 토큰 값으로 나갑니다(설계 §11.4 기준 저장소당 $0.02~0.07).
  *
@@ -139,8 +141,26 @@ export function measureSample(
   const selected = selectRepositoryEvidenceFiles(sample.files, roleId, limits);
   const selectedPaths = new Set(selected.map((file) => file.path));
 
+  /**
+   * 따로 보내는 README 도 "봤다" 로 셉니다 (#340).
+   *
+   * 재현율이 묻는 것은 "모델이 그 파일을 볼 수 있었나" 입니다. README 는 8칸에서
+   * 빠졌지만 저장소 설명으로 여전히 모델에게 갑니다. 8칸만 세면 README 를 정답으로
+   * 적은 표본(custom-object-detection, studysync-eda)이 보냈는데도 놓친 것으로
+   * 잡힙니다.
+   *
+   * **너그러운 쪽으로 셉니다.** 설명은 앞부분만 가고 근거로 인용되지도 않습니다.
+   * 그래도 정답표가 README 에 바라는 것은 "무엇을 한 프로젝트인지" 라서
+   * (`shows` 가 빈 배열) 앞부분으로 채워진다고 봅니다. 낭비율에는 넣지 않습니다 —
+   * 8칸을 쓰지 않기 때문입니다.
+   */
+  const descriptionPath =
+    selectRepositoryDescriptionFile(sample.files, limits)?.path ?? null;
+  const sentPaths = new Set(selectedPaths);
+  if (descriptionPath) sentPaths.add(descriptionPath);
+
   const missed = labels.requirements.filter(
-    (requirement) => !requirement.anyOf.some((path) => selectedPaths.has(path)),
+    (requirement) => !requirement.anyOf.some((path) => sentPaths.has(path)),
   );
   const met = labels.requirements.length - missed.length;
 

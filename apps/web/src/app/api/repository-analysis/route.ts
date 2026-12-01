@@ -198,7 +198,13 @@ export async function POST(request: Request): Promise<Response> {
     selectionVersion: bundle.selectionVersion,
   };
   const repository = { url: bundle.repository.url, commitSha: bundle.repository.commitSha };
-  const callInput = { catalog, roleId, repository, files: bundle.files };
+  const callInput = {
+    catalog,
+    roleId,
+    repository,
+    files: bundle.files,
+    description: bundle.description,
+  };
 
   /* ── 2. dryRun — 부르지 않고 무엇이 나갈지만 셉니다 ───────────────── */
   if (body.dryRun === true) {
