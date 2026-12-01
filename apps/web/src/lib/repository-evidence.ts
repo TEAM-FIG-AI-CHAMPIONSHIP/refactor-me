@@ -5,6 +5,12 @@
  * 없는 입력이므로 경로, 크기와 파일 종류를 허용 목록 중심으로 판단한다.
  */
 
+import {
+  matchesRoleFile,
+  roleFileRulesFor,
+  type RoleFileRule,
+} from "./role-files";
+
 export type RepositoryTreeFile = {
   path: string;
   type: string;
@@ -231,6 +237,9 @@ const KIND_BASE_SCORE: Record<EvidenceFileKind, number> = {
  * 22건. 더 세게 깎으면 형제가 아닌 좋은 파일까지 밀려나 재현율이 도로 떨어집니다.
  */
 const SIBLING_DECAY = 8;
+
+/** 고른 직무의 파일에 떼어 두는 자리 수. `role-files/` 의 목록에 맞는 파일이 씁니다. */
+const ROLE_FILE_SLOTS = 1;
 
 const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
   ["source", 6],
@@ -744,6 +753,7 @@ export function selectRepositoryEvidenceFiles(
   files: readonly RepositoryTreeFile[],
   roleId: string,
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
+  roleFileRules: readonly RoleFileRule[] = roleFileRulesFor(roleId),
 ): SelectedEvidenceFile[] {
   if (limits.maxFiles <= 0 || limits.maxFileBytes <= 0) return [];
 
@@ -793,15 +803,50 @@ export function selectRepositoryEvidenceFiles(
     }
   };
 
+  /** 예약 자리를 쓸 수 있는 파일인가 — 너무 작거나 도구가 만들어 준 파일은 못 씁니다. */
+  const canHoldQuota = (candidate: SelectedEvidenceFile) =>
+    (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
+    !isFrameworkBoilerplate(candidate);
+
+  /**
+   * 직무 파일 자리 (#340). 고른 직무의 목록에 맞는 파일 가운데 점수가 가장 높은 것
+   * 하나를 먼저 넣습니다.
+   *
+   * 이름이 맞는다고 점수를 올려 주지는 않습니다 — 선별 v6 에서 직무 신호를 걷어낸
+   * 이유가 그것이었습니다(경로 이름에 점수를 주자 곁다리 파일이 본체를 이김). 여기서
+   * 이름은 **이 한 칸의 후보** 를 정할 뿐이고, 후보 안의 순위와 나머지 일곱 칸은
+   * 지금과 같은 점수로 정합니다.
+   *
+   * 이 자리는 새로 생긴 칸이 아니라 종류별 자리에서 한 칸을 가져온 것입니다. 가져온
+   * 만큼 그 종류의 자리를 줄이지 않으면 소스 6 + 직무 1 로 일곱 칸이 먼저 차서,
+   * 맨 뒤의 테스트 자리가 밀려납니다. 종류별 자리가 없는 파일(배포 설정 등)이
+   * 들어오면 가장 넉넉한 소스 자리에서 뺍니다.
+   *
+   * 목록이 비어 있거나 맞는 파일이 없으면 아무것도 넣지 않아, 결과가 전과 같습니다.
+   */
+  fill(
+    ranked.filter(
+      (candidate) =>
+        canHoldQuota(candidate) &&
+        matchesRoleFile(candidate.path, roleFileRules),
+    ),
+    ROLE_FILE_SLOTS,
+  );
+  const roleFileKinds = selected.map((file) => file.kind);
+  const quotaLeft = (kind: EvidenceFileKind, quota: number) => {
+    const reserved = new Set(KIND_QUOTAS.map(([quotaKind]) => quotaKind));
+    const taken = roleFileKinds.filter((roleKind) =>
+      reserved.has(roleKind) ? roleKind === kind : kind === "source",
+    ).length;
+    return Math.max(0, quota - taken);
+  };
+
   for (const [kind, quota] of KIND_QUOTAS) {
     fill(
       ranked.filter(
-        (candidate) =>
-          candidate.kind === kind &&
-          (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
-          !isFrameworkBoilerplate(candidate),
+        (candidate) => candidate.kind === kind && canHoldQuota(candidate),
       ),
-      quota,
+      quotaLeft(kind, quota),
     );
   }
   for (const kind of FALLBACK_KIND_ORDER) {
