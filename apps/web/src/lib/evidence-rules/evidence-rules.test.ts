@@ -1,0 +1,142 @@
+import { describe, expect, it } from "vitest";
+import { getExperienceCatalog } from "@/lib/data";
+import { renderEvidenceRulesForPrompt } from "@/lib/experience-prompt";
+import { buildSystemPrompt } from "@/lib/repository-analysis/prompt";
+import type { ExperienceCatalog } from "@/types/data";
+import {
+  EVIDENCE_RULES_BY_GROUP,
+  type EvidenceRule,
+  type EvidenceRulesByGroup,
+} from "./index";
+
+const catalog = getExperienceCatalog();
+const ROLES = ["backend", "frontend", "mobile", "data-ai"];
+const NO_RULES: EvidenceRulesByGroup = {};
+
+function rule(experienceId: string, notEnough: string[] = []): EvidenceRule {
+  return { experienceId, mustShow: `${experienceId} 의 흔적`, notEnough };
+}
+
+/**
+ * 규칙 목록에서 고쳐야 할 곳을 모읍니다. 실제 목록이 비어 있는 동안에도 이 검사가
+ * 제대로 잡는지 아래에서 일부러 틀린 목록으로 확인합니다.
+ */
+function ruleProblems(
+  source: ExperienceCatalog,
+  rulesByGroup: EvidenceRulesByGroup,
+): string[] {
+  const problems: string[] = [];
+  for (const [groupId, rules] of Object.entries(rulesByGroup)) {
+    const group = source.groups.find((candidate) => candidate.id === groupId);
+    if (!group) {
+      problems.push(`${groupId}: 카탈로그에 없는 묶음`);
+      continue;
+    }
+    const judgeable = new Set(
+      group.items
+        .filter((item) => item.githubAnalysis !== false)
+        .map((item) => item.id),
+    );
+    const seen = new Set<string>();
+    for (const { experienceId, mustShow } of rules) {
+      if (!judgeable.has(experienceId))
+        problems.push(`${groupId}: ${experienceId} 는 이 묶음에서 모델이 고르는 항목이 아님`);
+      if (seen.has(experienceId))
+        problems.push(`${groupId}: ${experienceId} 규칙이 두 번 있음`);
+      if (mustShow.trim() === "")
+        problems.push(`${groupId}: ${experienceId} 의 mustShow 가 비어 있음`);
+      seen.add(experienceId);
+    }
+  }
+  return problems;
+}
+
+describe("읽는 규칙 목록", () => {
+  it("모델에게 보내는 항목이 있는 묶음마다 파일이 하나씩 있다", () => {
+    // 운영·인프라처럼 모든 항목이 `githubAnalysis: false` 인 묶음은 빠집니다.
+    const judgeableGroups = catalog.groups
+      .filter((group) =>
+        group.items.some((item) => item.githubAnalysis !== false),
+      )
+      .map((group) => group.id);
+    expect(Object.keys(EVIDENCE_RULES_BY_GROUP).sort()).toEqual(
+      judgeableGroups.sort(),
+    );
+  });
+
+  it("지금 적힌 규칙에 고칠 곳이 없다", () => {
+    expect(ruleProblems(catalog, EVIDENCE_RULES_BY_GROUP)).toEqual([]);
+  });
+
+  it("다른 묶음의 id, 없는 id, 모델에게 보내지 않는 id, 같은 id 두 번, 빈 mustShow 를 잡는다", () => {
+    const problems = ruleProblems(catalog, {
+      foundation: [
+        rule("http-contract"), // 서버·백엔드 묶음의 id
+        rule("no-such-id"),
+        rule("environment-config"),
+        rule("environment-config"),
+        { experienceId: "scheduled-job", mustShow: " ", notEnough: [] },
+      ],
+      operations: [rule("perf-tuning")], // githubAnalysis: false
+    });
+    expect(problems).toEqual([
+      "foundation: http-contract 는 이 묶음에서 모델이 고르는 항목이 아님",
+      "foundation: no-such-id 는 이 묶음에서 모델이 고르는 항목이 아님",
+      "foundation: environment-config 규칙이 두 번 있음",
+      "foundation: scheduled-job 의 mustShow 가 비어 있음",
+      "operations: perf-tuning 는 이 묶음에서 모델이 고르는 항목이 아님",
+    ]);
+  });
+});
+
+describe("읽는 규칙을 프롬프트에 넣기", () => {
+  it("규칙이 없으면 아무것도 넣지 않는다", () => {
+    for (const roleId of ROLES) {
+      expect(renderEvidenceRulesForPrompt(catalog, roleId, NO_RULES)).toBe("");
+      expect(buildSystemPrompt(catalog, roleId, NO_RULES)).not.toContain(
+        "고르기 전에 확인할 것",
+      );
+    }
+  });
+
+  it("직무와 상관없는 묶음의 규칙은 모든 직무에 들어간다", () => {
+    const rules = { foundation: [rule("environment-config")] };
+    for (const roleId of ROLES) {
+      expect(renderEvidenceRulesForPrompt(catalog, roleId, rules)).toContain(
+        "`environment-config`",
+      );
+    }
+  });
+
+  it("직무 묶음의 규칙은 그 직무에만 들어간다", () => {
+    const rules = { backend: [rule("http-contract")] };
+    expect(renderEvidenceRulesForPrompt(catalog, "backend", rules)).toContain(
+      "`http-contract`",
+    );
+    expect(renderEvidenceRulesForPrompt(catalog, "frontend", rules)).toBe("");
+  });
+
+  it("notEnough 가 비어 있으면 그 줄을 쓰지 않는다", () => {
+    const withNotEnough = renderEvidenceRulesForPrompt(catalog, "backend", {
+      foundation: [rule("environment-config", ["코드 안에 둔 상수", "학습 옵션"])],
+    });
+    expect(withNotEnough).toContain("이것만으로는 아님: 코드 안에 둔 상수, 학습 옵션");
+
+    const without = renderEvidenceRulesForPrompt(catalog, "backend", {
+      foundation: [rule("environment-config")],
+    });
+    expect(without).not.toContain("이것만으로는 아님");
+  });
+
+  it("규칙 구역은 경험 목록 뒤, 고르는 법 앞에 온다", () => {
+    const prompt = buildSystemPrompt(catalog, "backend", {
+      foundation: [rule("environment-config")],
+    });
+    const catalogAt = prompt.indexOf("## 고를 수 있는 경험");
+    const rulesAt = prompt.indexOf("## 고르기 전에 확인할 것");
+    const howAt = prompt.indexOf("## 무엇을 고르나");
+    expect(catalogAt).toBeGreaterThan(-1);
+    expect(rulesAt).toBeGreaterThan(catalogAt);
+    expect(howAt).toBeGreaterThan(rulesAt);
+  });
+});
