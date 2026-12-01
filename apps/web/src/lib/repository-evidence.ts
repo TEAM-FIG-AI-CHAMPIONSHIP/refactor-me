@@ -746,8 +746,11 @@ export function rankEvidenceFile(
 }
 
 /**
- * 소스 파일 세 자리를 먼저 확보한 뒤 README·설정·배포·테스트 파일을 균형 있게
- * 고른다. 어떤 종류가 부족하면 구현 근거가 풍부해지도록 소스부터 빈 자리를 채운다.
+ * 분석에 보낼 파일을 고른다. 순서는 세 단계다.
+ *
+ *  1. 고른 직무의 파일 한 칸(`ROLE_FILE_SLOTS`) — 목록에 맞는 파일이 있을 때만
+ *  2. 종류별로 떼어 둔 자리(`KIND_QUOTAS`) — 소스, 설정, 테스트
+ *  3. 남은 자리는 `FALLBACK_KIND_ORDER` 순서로, 소스부터 채운다
  */
 export function selectRepositoryEvidenceFiles(
   files: readonly RepositoryTreeFile[],
@@ -822,12 +825,18 @@ export function selectRepositoryEvidenceFiles(
    * 맨 뒤의 테스트 자리가 밀려납니다. 종류별 자리가 없는 파일(배포 설정 등)이
    * 들어오면 가장 넉넉한 소스 자리에서 뺍니다.
    *
+   * 다른 직무의 하위 프로젝트로 잡힌 파일은 후보에서 뺍니다. `routes` 는 화면 쪽
+   * 라우터 폴더로도 흔한 이름이라, 프론트엔드와 백엔드가 한 저장소에 있으면
+   * `frontend/src/routes/` 의 파일이 감점을 받고도 후보 안에서 1등이 되어 서버·백엔드
+   * 칸을 가져갔습니다(chongchong-backend 재현율 4/7 → 3/7, #371 리뷰).
+   *
    * 목록이 비어 있거나 맞는 파일이 없으면 아무것도 넣지 않아, 결과가 전과 같습니다.
    */
   fill(
     ranked.filter(
       (candidate) =>
         canHoldQuota(candidate) &&
+        subProjectPenalty(candidate.path, roleId, subProjects) === 0 &&
         matchesRoleFile(candidate.path, roleFileRules),
     ),
     ROLE_FILE_SLOTS,

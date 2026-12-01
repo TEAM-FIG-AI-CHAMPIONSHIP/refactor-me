@@ -529,6 +529,57 @@ describe("selectRepositoryEvidenceFiles", () => {
       );
     });
 
+    it("takes the slot from source when the file's kind has no slot of its own", () => {
+      const selected = selectRepositoryEvidenceFiles(
+        [
+          ...services,
+          treeFile(".github/workflows/deploy.yml", 1_200),
+          treeFile("package.json", 600),
+          treeFile("tests/checkout.test.ts", 600),
+        ],
+        "backend",
+        limits,
+        [{ experience: "배포 설정", folders: ["workflows"], fileNames: [] }],
+      );
+
+      expect(selected.map((file) => file.kind).sort()).toEqual([
+        "delivery",
+        "manifest",
+        "source",
+        "source",
+        "source",
+        "source",
+        "source",
+        "test",
+      ]);
+    });
+
+    it("does not give the slot to a file in another role's sub-project", () => {
+      // `routes` 는 화면 쪽 라우터 폴더로도 흔한 이름입니다.
+      const monorepo = [
+        treeFile("frontend/package.json", 600),
+        treeFile("backend/build.gradle", 600),
+        treeFile("frontend/src/routes/PrivateRoute.tsx", 3_000),
+        ...Array.from({ length: 8 }, (_, index) =>
+          treeFile(`backend/src/domain${index}/Service.java`, 20_000),
+        ),
+      ];
+      const pathsFor = (roleId: string) =>
+        selectRepositoryEvidenceFiles(
+          monorepo,
+          roleId,
+          limits,
+          ROUTER_RULES,
+        ).map((file) => file.path);
+
+      expect(pathsFor("backend")).not.toContain(
+        "frontend/src/routes/PrivateRoute.tsx",
+      );
+      expect(pathsFor("frontend")).toContain(
+        "frontend/src/routes/PrivateRoute.tsx",
+      );
+    });
+
     it("does not spend the slot on a file too small to be evidence", () => {
       const selected = selectRepositoryEvidenceFiles(
         [...services, treeFile("src/routes/index.ts", 40)],
