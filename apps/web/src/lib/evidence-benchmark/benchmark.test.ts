@@ -50,14 +50,41 @@ describe("measureSample", () => {
   });
 
   it("어느 요구사항에도 없는 파일을 낭비로 센다", () => {
-    const result = measureSample("x", tree(["README.md", "src/server.js"]), {
+    const result = measureSample("x", tree(["Dockerfile", "src/server.js"]), {
       requirements: [
         { anyOf: ["src/server.js"], why: "구현", shows: ["도메인 규칙을 계층으로 분리해 구현해 봤다"] },
       ],
     });
 
-    expect(result.wasted).toEqual(["README.md"]);
+    expect(result.wasted).toEqual(["Dockerfile"]);
     expect(result.wasteRate).toBeCloseTo(0.5);
+  });
+
+  it("따로 보내는 README 는 본 것으로 세고, 낭비로는 세지 않는다 (#340)", () => {
+    const result = measureSample("x", tree(["README.md", "src/server.js"]), {
+      requirements: [
+        { anyOf: ["README.md"], why: "무엇을 한 프로젝트인지 설명", shows: [] },
+        { anyOf: ["src/server.js"], why: "구현", shows: ["도메인 규칙을 계층으로 분리해 구현해 봤다"] },
+      ],
+    });
+
+    expect(result.recall).toBe(1);
+    expect(result.selectedCount).toBe(1);
+    expect(result.wasted).toEqual([]);
+  });
+
+  it("하위 폴더의 README 는 맨 위 README 가 있으면 본 것으로 세지 않는다", () => {
+    const result = measureSample(
+      "x",
+      tree(["README.md", "docs/README.md", "src/server.js"]),
+      {
+        requirements: [
+          { anyOf: ["docs/README.md"], why: "문서", shows: [] },
+        ],
+      },
+    );
+
+    expect(result.met).toBe(0);
   });
 
   it("놓친 요구사항을 이유와 함께 돌려준다", () => {

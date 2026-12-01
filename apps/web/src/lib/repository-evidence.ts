@@ -71,7 +71,15 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 14;
+export const EVIDENCE_SELECTION_VERSION = 15;
+
+/**
+ * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
+ *
+ * 근거 파일 예산(`DEFAULT_CONTENT_LIMITS`, 4만 자)과 따로 셉니다. README 는 무엇을
+ * 만든 저장소인지 알려 줄 뿐 근거가 되지 못하므로, 근거 파일의 몫을 덜어 주지 않습니다.
+ */
+export const REPOSITORY_DESCRIPTION_MAX_CHARACTERS = 3_000;
 
 const MANIFEST_NAMES = new Set([
   "package.json",
@@ -222,7 +230,8 @@ const KIND_BASE_SCORE: Record<EvidenceFileKind, number> = {
  *
  * README 와 배포 설정의 자리를 뺐다. 표본 36개에서 재현율이 59.8% → 66.3% 로 오르고
  * 낭비율이 55.0% → 50.1% 로 내려간다. 금지가 아니라 예약 해제다 — 구현 후보가 모자란
- * 작은 저장소에서는 FALLBACK_KIND_ORDER 를 타고 여전히 들어온다.
+ * 작은 저장소에서는 FALLBACK_KIND_ORDER 를 타고 여전히 들어온다. (README 는 #340
+ * 에서 근거 파일 자리를 아예 쓰지 않게 됐다 — `selectRepositoryDescriptionFile`.)
  *
  * 남은 둘은 빼 보고 남겼다. 매니페스트를 빼면 64.8%, 테스트를 빼면 62.2% 로 떨어진다.
  */
@@ -276,7 +285,6 @@ const FALLBACK_KIND_ORDER: readonly EvidenceFileKind[] = [
   "test",
   "delivery",
   "manifest",
-  "readme",
 ];
 
 function basename(path: string): string {
@@ -767,6 +775,11 @@ export function selectRepositoryEvidenceFiles(
       rankEvidenceFile(file, roleId, limits, subProjects, platformShells),
     )
     .filter((file): file is SelectedEvidenceFile => file !== null)
+    // README 는 근거 파일 자리를 쓰지 않습니다. 설계 §11.2 대로 README 만 인용한
+    // 후보는 강한 근거가 되지 못하는데, 구현 파일이 적은 저장소에서는 남는 칸에
+    // 들어와 근거로 인용됐습니다. `selectRepositoryDescriptionFile` 이 따로 골라
+    // "저장소 설명" 으로 보냅니다 (#340).
+    .filter((file) => file.kind !== "readme")
     .sort(compareFiles);
 
   const selected: SelectedEvidenceFile[] = [];
@@ -866,6 +879,56 @@ export function selectRepositoryEvidenceFiles(
   }
 
   return selected.sort(compareFiles);
+}
+
+/**
+ * "저장소 설명" 으로 보낼 README 하나를 고릅니다 (#340).
+ *
+ * 저장소 맨 위에 가까운 것을 고릅니다. 하위 폴더의 README 는 그 폴더만 설명하는
+ * 경우가 많아, 무엇을 만든 저장소인지 알려 주는 것은 맨 위 README 입니다. 깊이가
+ * 같으면 경로 순으로 골라 결과가 늘 같게 합니다.
+ *
+ * 근거 파일과 같은 기준(`evidenceExclusionReason`)으로 거릅니다 — 너무 크거나 빈
+ * 파일, 안전하지 않은 경로는 고르지 않습니다.
+ */
+export function selectRepositoryDescriptionFile(
+  files: readonly RepositoryTreeFile[],
+  limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
+): RepositoryTreeFile | null {
+  if (limits.maxFileBytes <= 0) return null;
+  const depthOf = (path: string) => path.split("/").length;
+  const readmes = files
+    .filter(
+      (file) => isReadme(file.path) && !evidenceExclusionReason(file, limits),
+    )
+    .sort(
+      (a, b) =>
+        depthOf(a.path) - depthOf(b.path) || a.path.localeCompare(b.path),
+    );
+  return readmes[0] ?? null;
+}
+
+export type RepositoryDescription = {
+  path: string;
+  content: string;
+  /** 상한에 걸려 앞부분만 남겼는지. */
+  truncated: boolean;
+};
+
+/**
+ * README 원문을 "저장소 설명" 으로 보낼 형태로 줄입니다. 근거 파일과 같은 마스킹을
+ * 거치고, 앞부분만 줄 경계에서 자릅니다. 보낼 내용이 없으면 null 입니다.
+ */
+export function prepareRepositoryDescription(
+  path: string,
+  content: string,
+  maxCharacters: number = REPOSITORY_DESCRIPTION_MAX_CHARACTERS,
+): RepositoryDescription | null {
+  if (maxCharacters <= 0) return null;
+  const cleaned = maskPotentialSecrets(content.replace(/\r\n?/g, "\n")).trim();
+  if (cleaned === "" || looksBinary(cleaned)) return null;
+  const cut = truncateAtLine(cleaned, maxCharacters);
+  return { path, content: cut.content, truncated: cut.truncated };
 }
 
 function looksBinary(content: string): boolean {
