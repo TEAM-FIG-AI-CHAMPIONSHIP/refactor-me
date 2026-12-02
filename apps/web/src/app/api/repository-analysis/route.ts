@@ -12,7 +12,10 @@ import {
   buildRequest,
 } from "@/lib/repository-analysis/client";
 import { reviewCandidates } from "@/lib/repository-analysis/candidates";
-import { notifyAnalysisFailure } from "@/lib/repository-analysis/failure-alert";
+import {
+  notifyAnalysisFailure,
+  reportAuthorshipTrouble,
+} from "@/lib/repository-analysis/failure-alert";
 import { atCommit, readCache, writeCache } from "@/lib/repository-analysis/cache";
 import { readPinned } from "@/lib/repository-analysis/pinned";
 import { clientKey, takeSlot } from "@/lib/repository-analysis/rate-limit";
@@ -207,6 +210,10 @@ export async function POST(request: Request): Promise<Response> {
     return fail("not_found_or_private", 404);
   }
 
+  /* 분석은 이어집니다. 위 알림처럼 서버리스 함수가 응답 뒤에 멈추므로 여기서
+     기다리고, 남길 것이 없으면 바로 돌아옵니다. */
+  await reportAuthorshipTrouble(bundle.authorship);
+
   if (bundle.files.length === 0) return fail("no_usable_evidence", 422);
 
   const versions: AnalysisVersions = {
@@ -294,7 +301,12 @@ export async function POST(request: Request): Promise<Response> {
     return fail("invalid_llm_response", 502, call.usage);
   }
 
-  writeCache(cacheInput, review.candidates);
+  /* blame 을 일부 받지 못한 결과는 저장하지 않습니다. GitHub 쪽 사정으로 몇 파일이
+     빠진 목록이라, 저장하면 그 사람이 30분 동안 다시 넣어도 같은 빠진 결과를
+     받습니다(#376 리뷰). */
+  const partial =
+    bundle.authorship.status === "applied" && bundle.authorship.unreadableFileCount > 0;
+  if (!partial) writeCache(cacheInput, review.candidates);
 
   return Response.json({
     ok: true,

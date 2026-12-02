@@ -134,9 +134,29 @@ export type AuthorshipFilter =
       checkedFileCount: number;
       /** 그 가운데 사용자가 줄의 절반 이상을 쓴 파일 수 */
       authoredFileCount: number;
+      /**
+       * blame 을 받지 못해 사용자가 짠 파일로 치지 않은 파일 수. 물어본 파일의
+       * 절반을 넘으면 `applied` 가 아니라 `unavailable` 이 됩니다.
+       */
+      unreadableFileCount: number;
+      /**
+       * 받은 줄 가운데 커밋 작성자가 GitHub 계정과 연결되지 않은 줄의 비율(0~1).
+       * 커밋 이메일을 계정에 등록하지 않은 사람은 자기 줄이 여기로 빠져서, 본인
+       * 저장소인데도 짠 파일이 0개로 나올 수 있습니다. 화면이 그때 커밋 이메일을
+       * 확인하라고 안내할 자리입니다.
+       */
+      unlinkedLineShare: number;
     }
   /** blame 을 받지 못해 거르지 않고 골랐습니다. */
-  | { status: "unavailable"; login: string; reason: GithubRepositoryFailure };
+  | {
+      status: "unavailable";
+      login: string;
+      /**
+       * 요청이 실패한 이유이거나, 요청은 됐지만 물어본 파일의 절반 넘게 blame 을
+       * 받지 못한 `blame_incomplete` 입니다.
+       */
+      reason: GithubRepositoryFailure | "blame_incomplete";
+    };
 
 export type EvidenceDiagnosticReason = EvidenceExclusionReason | "selection_limit";
 
@@ -401,21 +421,29 @@ type BlameResponse = {
 
 const BLAME_FIELDS = "ranges { startingLine endingLine commit { author { user { login } } } }";
 
+/** 파일 하나의 줄 수. `mine` 은 사용자가, `unlinked` 는 계정과 연결되지 않은 작성자가 쓴 줄입니다. */
+type BlameLineCount = { total: number; mine: number; unlinked: number };
+
 /**
- * 파일마다 `login` 이 쓴 줄의 비율을 GraphQL blame 요청 한 번으로 받습니다.
+ * 파일마다 `login` 이 쓴 줄 수를 GraphQL blame 요청 한 번으로 받습니다.
  *
  * 경로는 질의 글자에 넣지 않고 변수로 넘깁니다. 파일 이름에 따옴표나 중괄호가
- * 있어도 질의가 깨지지 않습니다. blame 을 받지 못한 파일은 비율 대신 null 입니다.
+ * 있어도 질의가 깨지지 않습니다.
+ *
+ * blame 을 받지 못한 파일은 null 입니다. GraphQL 은 일부 필드만 실패하면 그 필드를
+ * null 로 주고, 경로를 찾지 못하면 오류 없이 빈 `ranges` 를 줍니다. 물어본 경로는
+ * 모두 그 커밋에 있는 빈 파일이 아닌 파일이라, 둘 다 받지 못한 것으로 봅니다.
  *
  * squash 머지 커밋의 작성자는 PR 을 올린 사람이라 blame 을 그대로 씁니다(#372 측정
- * 댓글). 작성자가 GitHub 계정과 연결되지 않은 줄은 누구의 줄로도 세지 않습니다.
+ * 댓글). 작성자가 GitHub 계정과 연결되지 않은 줄은 누구의 줄로도 세지 않고
+ * `unlinked` 로 따로 셉니다.
  */
-async function fetchAuthoredLineShares(
+async function fetchBlameLineCounts(
   snapshot: GithubRepositorySnapshot,
   paths: readonly string[],
   login: string,
   options: GithubOptions,
-): Promise<Map<string, number | null>> {
+): Promise<Map<string, BlameLineCount | null>> {
   const variables: Record<string, string> = {
     owner: snapshot.owner,
     name: snapshot.repo,
@@ -445,18 +473,19 @@ async function fetchAuthoredLineShares(
 
   const wanted = login.toLowerCase();
   return new Map(
-    paths.map((path, index): [string, number | null] => {
+    paths.map((path, index): [string, BlameLineCount | null] => {
       const ranges = commit[`f${index}`]?.ranges;
       if (!ranges) return [path, null];
-      let total = 0;
-      let mine = 0;
+      const count: BlameLineCount = { total: 0, mine: 0, unlinked: 0 };
       for (const range of ranges) {
         const lines = (range.endingLine ?? 0) - (range.startingLine ?? 0) + 1;
         if (!Number.isFinite(lines) || lines <= 0) continue;
-        total += lines;
-        if (range.commit?.author?.user?.login?.toLowerCase() === wanted) mine += lines;
+        count.total += lines;
+        const author = range.commit?.author?.user?.login;
+        if (!author) count.unlinked += lines;
+        else if (author.toLowerCase() === wanted) count.mine += lines;
       }
-      return [path, total > 0 ? mine / total : null];
+      return [path, count.total > 0 ? count : null];
     }),
   );
 }
@@ -468,9 +497,10 @@ async function fetchAuthoredLineShares(
  * 8칸은 어차피 상위 후보에서 나오고, 전체를 물으면 큰 저장소에서 호출이 수십 번으로
  * 늘어납니다. 상위 후보 밖의 파일은 사용자가 짰어도 고르지 않습니다.
  *
- * 받지 못한 파일은 사용자가 짠 파일로 치지 않습니다. 팀원 코드가 내 경험으로 나오는
- * 쪽을 막는 장치라서, 모를 때는 빼는 쪽으로 틀립니다. 요청 자체가 실패하면 반대로
- * 거르지 않습니다. 그때는 짠 파일이 없다고 단정할 근거가 없습니다.
+ * 받지 못한 파일이 몇 개뿐이면 그 파일만 사용자가 짠 파일로 치지 않습니다. 팀원
+ * 코드가 내 경험으로 나오는 쪽을 막는 장치라서, 모를 때는 빼는 쪽으로 틀립니다.
+ * 요청 자체가 실패하거나 물어본 파일의 절반 넘게 받지 못하면 반대로 거르지
+ * 않습니다. 그때는 짠 파일이 없다고 단정할 근거가 없습니다(#376 리뷰).
  */
 async function findAuthoredPaths(
   snapshot: GithubRepositorySnapshot,
@@ -490,29 +520,39 @@ async function findAuthoredPaths(
     batches.push(candidates.slice(start, start + BLAME_BATCH_SIZE));
   }
 
-  let shares: Map<string, number | null>[];
+  let counts: Array<[string, BlameLineCount | null]>;
   try {
-    shares = await Promise.all(
-      batches.map((batch) => fetchAuthoredLineShares(snapshot, batch, login, options)),
+    const byBatch = await Promise.all(
+      batches.map((batch) => fetchBlameLineCounts(snapshot, batch, login, options)),
     );
+    counts = byBatch.flatMap((byPath) => [...byPath]);
   } catch (error) {
     const reason = error instanceof GithubRepositoryError ? error.reason : "unknown";
     return { authorship: { status: "unavailable", login, reason } };
   }
 
-  const authoredPaths = new Set(
-    shares.flatMap((byPath) =>
-      [...byPath]
-        .filter(([, share]) => share !== null && share >= AUTHORED_LINE_SHARE)
-        .map(([path]) => path),
-    ),
-  );
+  const unreadableFileCount = counts.filter(([, count]) => count === null).length;
+  if (unreadableFileCount * 2 > candidates.length) {
+    return { authorship: { status: "unavailable", login, reason: "blame_incomplete" } };
+  }
+
+  const authoredPaths = new Set<string>();
+  let totalLines = 0;
+  let unlinkedLines = 0;
+  for (const [path, count] of counts) {
+    if (!count) continue;
+    totalLines += count.total;
+    unlinkedLines += count.unlinked;
+    if (count.mine / count.total >= AUTHORED_LINE_SHARE) authoredPaths.add(path);
+  }
   return {
     authorship: {
       status: "applied",
       login,
       checkedFileCount: candidates.length,
       authoredFileCount: authoredPaths.size,
+      unreadableFileCount,
+      unlinkedLineShare: totalLines > 0 ? Math.round((unlinkedLines / totalLines) * 100) / 100 : 0,
     },
     authoredPaths,
   };

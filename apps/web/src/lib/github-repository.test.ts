@@ -418,6 +418,9 @@ describe("collectRepositoryEvidence: 사용자가 짠 파일만 고르기 (#372)
       login: "ME",
       checkedFileCount: 4,
       authoredFileCount: 2,
+      unreadableFileCount: 0,
+      /* 받은 40줄 가운데 `src/unlinked.ts` 의 10줄 */
+      unlinkedLineShare: 0.25,
     });
     expect(evidence.description?.path).toBe("README.md");
     /* 분석하는 커밋 그대로 묻고, 경로는 질의 글자가 아니라 변수로 넘깁니다. */
@@ -442,7 +445,29 @@ describe("collectRepositoryEvidence: 사용자가 짠 파일만 고르기 (#372)
     expect(evidence.authorship).toMatchObject({ status: "applied", authoredFileCount: 0 });
   });
 
-  it("blame 을 받지 못한 파일은 사용자가 짠 파일로 치지 않는다", async () => {
+  it("커밋 이메일이 계정과 연결되지 않아 짠 파일이 0개면, 연결되지 않은 줄 비율로 알린다 (#376 리뷰)", async () => {
+    /* 본인 저장소인데 커밋 이메일을 GitHub 계정에 등록하지 않은 사람입니다. 화면이
+       "커밋 이메일을 확인해 보세요" 를 고를 수 있게 비율을 싣습니다. */
+    const { fetcher } = githubFixtureWithBlame(
+      files,
+      Object.fromEntries(Object.keys(authors).map((path) => [path, [[null, 10]] as LineAuthors])),
+    );
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher, githubLogin: "me" },
+    );
+
+    expect(evidence.files).toEqual([]);
+    expect(evidence.authorship).toMatchObject({
+      status: "applied",
+      authoredFileCount: 0,
+      unlinkedLineShare: 1,
+    });
+  });
+
+  it("blame 을 받지 못한 파일이 절반 이하면 그 파일만 사용자가 짠 파일로 치지 않는다", async () => {
     const { "src/half.ts": _missing, ...withoutHalf } = authors;
     const { fetcher } = githubFixtureWithBlame(files, withoutHalf);
 
@@ -453,6 +478,51 @@ describe("collectRepositoryEvidence: 사용자가 짠 파일만 고르기 (#372)
     );
 
     expect(selectedPaths(evidence)).toEqual(["src/mine.ts"]);
+    expect(evidence.authorship).toMatchObject({ status: "applied", unreadableFileCount: 1 });
+  });
+
+  it("오류 없이 빈 결과로 온 파일도 받지 못한 것으로 센다 (#376 리뷰)", async () => {
+    /* GitHub 은 경로를 찾지 못하면 오류 대신 빈 `ranges` 를 줍니다. 물어본 파일은 모두
+       빈 파일이 아니라서, 빈 결과는 받지 못한 것입니다. */
+    const { fetcher } = githubFixtureWithBlame(files, { ...authors, "src/half.ts": [] });
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher, githubLogin: "me" },
+    );
+
+    expect(selectedPaths(evidence)).toEqual(["src/mine.ts"]);
+    expect(evidence.authorship).toMatchObject({ status: "applied", unreadableFileCount: 1 });
+  });
+
+  it("절반 넘게 받지 못하면 짠 파일이 없다고 보지 않고 거르지 않는다 (#376 리뷰)", async () => {
+    /* 4개 중 2개는 절반이라 그대로 거르고, 3개부터 거르지 않습니다. */
+    const two = githubFixtureWithBlame(files, {
+      "src/mine.ts": authors["src/mine.ts"],
+      "src/theirs.ts": authors["src/theirs.ts"],
+    });
+    const three = githubFixtureWithBlame(files, { "src/mine.ts": authors["src/mine.ts"] });
+
+    const halfMissing = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher: two.fetcher, githubLogin: "me" },
+    );
+    const mostMissing = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      { fetcher: three.fetcher, githubLogin: "me" },
+    );
+
+    expect(halfMissing.authorship).toMatchObject({ status: "applied", unreadableFileCount: 2 });
+    expect(selectedPaths(halfMissing)).toEqual(["src/mine.ts"]);
+    expect(mostMissing.authorship).toEqual({
+      status: "unavailable",
+      login: "me",
+      reason: "blame_incomplete",
+    });
+    expect(selectedPaths(mostMissing)).toHaveLength(4);
   });
 
   it.each([

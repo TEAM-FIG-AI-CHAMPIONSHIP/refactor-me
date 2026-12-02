@@ -15,7 +15,13 @@ import type { ExperienceCandidate } from "@/lib/repository-analysis/types";
 
 const collect = vi.hoisted(() => vi.fn());
 const callAnalysis = vi.hoisted(() => vi.fn());
+const reportError = vi.hoisted(() =>
+  vi.fn(async (_error: unknown, _reason: string): Promise<void> => undefined),
+);
 
+vi.mock("@/lib/error-tracking/report", () => ({
+  reportHandledServerError: reportError,
+}));
 vi.mock("@/lib/github-repository", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/github-repository")>()),
   collectRepositoryEvidence: collect,
@@ -76,11 +82,13 @@ function bundle(authorship: AuthorshipFilter): RepositoryEvidenceBundle {
   };
 }
 
-const applied = (login: string): AuthorshipFilter => ({
+const applied = (login: string, unreadableFileCount = 0): AuthorshipFilter => ({
   status: "applied",
   login,
   checkedFileCount: 2,
   authoredFileCount: 1,
+  unreadableFileCount,
+  unlinkedLineShare: 0,
 });
 
 let ipCount = 0;
@@ -99,6 +107,7 @@ beforeEach(() => {
   clearCache();
   clearRateLimit();
   collect.mockReset();
+  reportError.mockClear();
   callAnalysis.mockReset();
   callAnalysis.mockResolvedValue({
     ok: true,
@@ -163,5 +172,40 @@ describe("POST /api/repository-analysis: 사용자가 짠 파일만 고르기 (#
       authorship: { status: "unavailable", reason: "timeout" },
     });
     expect(callAnalysis).toHaveBeenCalledTimes(1);
+  });
+
+  it("blame 을 일부 받지 못한 결과는 저장하지 않는다 (#376 리뷰)", async () => {
+    /* 저장하면 같은 사람이 30분 동안 다시 넣어도 파일이 빠진 결과를 받습니다. */
+    collect.mockResolvedValue(bundle(applied("meteorqz6", 1)));
+
+    expect(await (await post("meteorqz6")).json()).toMatchObject({ cached: false });
+    expect(await (await post("meteorqz6")).json()).toMatchObject({ cached: false });
+    expect(callAnalysis).toHaveBeenCalledTimes(2);
+  });
+
+  it("가려내지 못했거나 일부만 가려냈으면 이유만 Sentry 에 남긴다 (#376 리뷰)", async () => {
+    collect.mockResolvedValue(
+      bundle({ status: "unavailable", login: "meteorqz6", reason: "unauthorized" }),
+    );
+    await post("meteorqz6");
+    collect.mockResolvedValue(bundle(applied("meteorqz6", 1)));
+    await post("meteorqz6");
+
+    expect(reportError.mock.calls.map((call) => call[1])).toEqual([
+      "authorship_unavailable:unauthorized",
+      "authorship_partial",
+    ]);
+    /* 누가 무엇을 분석했는지는 남기지 않습니다(`failure-alert.ts`). */
+    const messages = reportError.mock.calls.map((call) => String(call[0]));
+    expect(messages.join(" ")).not.toMatch(/meteorqz6|acme\/demo/);
+  });
+
+  it("문제없이 가려냈거나 아이디가 없으면 Sentry 에 남기지 않는다", async () => {
+    collect.mockResolvedValue(bundle(applied("meteorqz6")));
+    await post("meteorqz6");
+    collect.mockResolvedValue(bundle({ status: "not_requested" }));
+    await post();
+
+    expect(reportError).not.toHaveBeenCalled();
   });
 });

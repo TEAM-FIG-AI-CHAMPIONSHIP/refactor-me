@@ -81,9 +81,15 @@ Send `githubLogin` to analyze only the files that person wrote (#372). The route
 asks GitHub blame about the top 40 candidate files, in two GraphQL requests of 20
 files each, and keeps the files where that login wrote at least half of the
 lines. Without it nothing is filtered. The reply carries `authorship`:
-`not_requested`, `applied` (with how many files were checked and kept), or
-`unavailable` when blame could not be fetched. In that last case the files are not
-filtered, because a failed request is no proof that the person wrote nothing.
+`not_requested`, `applied`, or `unavailable` when blame could not be fetched (a
+failed request, or more than half of the files came back empty). In that last case
+the files are not filtered, because a failed request is no proof that the person
+wrote nothing. `applied` reports how many files were checked, kept and unreadable,
+and the share of lines whose commit author is not linked to any GitHub account; a
+high share with nothing kept usually means the person's commit email is not
+registered on their account. Results with unreadable files are not cached, and
+`unavailable` and partial runs are counted in Sentry without the repository URL or
+login.
 
 Token counting uses `count_tokens`, which is not billed. When it cannot run, the
 reply carries `inputTokens: null` together with a `tokenCountError` saying why —
