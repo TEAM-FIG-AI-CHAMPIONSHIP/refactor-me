@@ -77,6 +77,20 @@ curl -s localhost:3000/api/repository-analysis \
   -d '{"url":"https://github.com/owner/repo","roleId":"backend","dryRun":true}'
 ```
 
+Send `githubLogin` to analyze only the files that person wrote (#372). The route
+asks GitHub blame about the top 40 candidate files, in two GraphQL requests of 20
+files each, and keeps the files where that login wrote at least half of the
+lines. Without it nothing is filtered. The reply carries `authorship`:
+`not_requested`, `applied`, or `unavailable` when blame could not be fetched (a
+failed request, or more than half of the files came back empty). In that last case
+the files are not filtered, because a failed request is no proof that the person
+wrote nothing. `applied` reports how many files were checked, kept and unreadable,
+and the share of lines whose commit author is not linked to any GitHub account; a
+high share with nothing kept usually means the person's commit email is not
+registered on their account. Results with unreadable files are not cached, and
+`unavailable` and partial runs are counted in Sentry without the repository URL or
+login.
+
 Token counting uses `count_tokens`, which is not billed. When it cannot run, the
 reply carries `inputTokens: null` together with a `tokenCountError` saying why —
 a missing key and an empty credit balance are different problems and must not
@@ -91,8 +105,8 @@ fix (bad URL, private repository) are not alerted. The message carries the
 reason, role and time — never the repository URL. The same reason is posted at
 most once per 10 minutes per server instance (`failure-alert.ts`).
 
-Results are cached in process memory only, keyed by commit SHA plus the four
-versions. An analysis result is a judgement about what someone built, so storing
+Results are cached in process memory only, keyed by tree SHA, role and the four
+versions, plus the GitHub login when the files were filtered by it. An analysis result is a judgement about what someone built, so storing
 it anywhere longer-lived needs §13 and the consent scope settled first.
 
 **Whether any of this is actually any good is a separate question**, and answering

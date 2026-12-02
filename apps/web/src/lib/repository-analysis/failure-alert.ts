@@ -1,4 +1,5 @@
 import { sendDiscordAlert, type AlertResult } from "@/lib/alerts/discord";
+import type { AuthorshipFilter } from "@/lib/github-repository";
 import { reportHandledServerError } from "@/lib/error-tracking/report";
 import type { AnalysisFailureCause } from "./client";
 import type { RepositoryAnalysisFailure } from "./types";
@@ -135,4 +136,30 @@ export async function notifyAnalysisFailure(
     tracked,
   ]);
   return sent;
+}
+
+/**
+ * 사용자가 짠 파일을 가려내지 못했거나 일부만 가려냈으면 Sentry 에 남깁니다 (#372).
+ *
+ * 분석은 이어지므로 실패가 아니라서 Discord 로는 보내지 않습니다. 대신 건수를 세어,
+ * 아이디를 넣은 분석 가운데 몇이 거르지 못한 채 나갔는지 볼 수 있게 합니다. 늘
+ * `unauthorized` 로 쌓이면 배포 서버에 `GITHUB_TOKEN` 이 없거나 GraphQL 을 못 쓰는
+ * 토큰입니다. 저장소 주소와 아이디는 남기지 않습니다.
+ *
+ * 남길 것이 없으면 null 을 돌려줍니다. 테스트가 이름표를 직접 확인합니다.
+ */
+export async function reportAuthorshipTrouble(
+  authorship: AuthorshipFilter,
+): Promise<string | null> {
+  const label =
+    authorship.status === "unavailable"
+      ? `authorship_unavailable:${authorship.reason}`
+      : authorship.status === "applied" && authorship.unreadableFileCount > 0
+        ? "authorship_partial"
+        : null;
+  if (!label) return null;
+  await reportHandledServerError(new Error(`repository-analysis ${label}`), label).catch(
+    () => undefined,
+  );
+  return label;
 }
