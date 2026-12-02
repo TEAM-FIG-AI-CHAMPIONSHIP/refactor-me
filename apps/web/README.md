@@ -89,7 +89,13 @@ and the share of lines whose commit author is not linked to any GitHub account; 
 high share with nothing kept usually means the person's commit email is not
 registered on their account. Results with unreadable files are not cached, and
 `unavailable` and partial runs are counted in Sentry without the repository URL or
-login.
+login. A malformed login is answered with `invalid_github_login`. When the filter
+keeps nothing the route answers `unlinked_commit_email` if at least half of the
+lines have no linked account, and `no_authored_files` otherwise, instead of the
+generic `no_usable_evidence`. The repository screen asks for the login before it
+analyzes any repository (the API itself keeps it optional), sends one login for
+all repositories, keeps it in the session, and analyzes a repository again when
+the login changes.
 
 Token counting uses `count_tokens`, which is not billed. When it cannot run, the
 reply carries `inputTokens: null` together with a `tokenCountError` saying why —

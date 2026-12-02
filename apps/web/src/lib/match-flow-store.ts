@@ -7,8 +7,12 @@ import {
   type RepositoryCandidates,
   type MergedCandidate,
 } from "@/lib/repository-analysis/merge";
-import type { RepositoryAnalysis } from "@/lib/repository-analysis/browser";
+import {
+  readAuthorship,
+  type RepositoryAnalysis,
+} from "@/lib/repository-analysis/browser";
 import { isCurrentAnalysis } from "@/lib/repository-analysis/versions";
+import { sameGithubLogin } from "@/lib/github-login";
 
 export type MatchFlow = {
   role: string;
@@ -28,6 +32,14 @@ export type MatchFlow = {
    * sessionStorage 에 넣어도 부담이 없다.
    */
   analyses: Record<string, RepositoryAnalysis>;
+  /**
+   * 저장소 화면에 넣은 GitHub 아이디(#372). 넣지 않았으면 빈 문자열이다.
+   *
+   * 저장소마다가 아니라 흐름에 하나다. 저장소를 넣는 사람은 한 명이라 저장소마다
+   * 다른 아이디를 넣을 일이 없다. `analyses` 의 분석마다 그때 넣은 아이디가 따로
+   * 적혀 있어서, 둘이 다르면 그 분석은 다시 해야 하는 것으로 본다.
+   */
+  githubLogin: string;
 };
 
 const KEY = "refactor.me.match-flow.v1";
@@ -80,6 +92,10 @@ function safeAnalyses(value: unknown): Record<string, RepositoryAnalysis> {
       candidates: (row.candidates as RepositoryAnalysis["candidates"]).filter(
         hasEvidence,
       ),
+      /* 이 칸이 생기기 전에 담긴 분석에는 둘 다 없다. 아이디 없이 거르지 않고
+         낸 것이므로 그렇게 읽는다(#372). */
+      githubLogin: typeof row.githubLogin === "string" ? row.githubLogin : null,
+      authorship: readAuthorship(row.authorship),
     };
   }
   return out;
@@ -124,6 +140,7 @@ function getSnapshot(): MatchFlow | null {
         ? (JSON.parse(raw) as Partial<MatchFlow> & {
             repositoryKeywords?: unknown;
             analyses?: unknown;
+            githubLogin?: unknown;
           })
         : null;
       lastParsed =
@@ -140,6 +157,8 @@ function getSnapshot(): MatchFlow | null {
               ),
               repositoryKeywords: safeKeywords(value.repositoryKeywords),
               analyses: safeAnalyses(value.analyses),
+              githubLogin:
+                typeof value.githubLogin === "string" ? value.githubLogin : "",
             }
           : null;
     } catch {
@@ -205,6 +224,7 @@ export function beginMatchFlow(role: string, returnTo: string): void {
     repositories: same ? current.repositories : [],
     repositoryKeywords: same ? current.repositoryKeywords : {},
     analyses: same ? current.analyses : {},
+    githubLogin: same ? current.githubLogin : "",
   });
 }
 
@@ -213,15 +233,18 @@ export function saveMatchRepositories(
   repositories: string[],
   repositoryKeywords: Record<string, string[]>,
   analyses: Record<string, RepositoryAnalysis> = {},
+  /** 안 넘기면 같은 직무 흐름에 있던 아이디를 그대로 둡니다(#372). */
+  githubLogin?: string,
 ): void {
   const current = getSnapshot();
+  const same = current?.role === role;
   write({
     role,
-    returnTo:
-      current?.role === role ? current.returnTo : routes.matchResult(role),
+    returnTo: same ? current.returnTo : routes.matchResult(role),
     repositories,
     repositoryKeywords,
     analyses,
+    githubLogin: githubLogin ?? (same ? current.githubLogin : ""),
   });
 }
 
@@ -240,16 +263,26 @@ export function saveMatchRepositories(
  * "아직 안 살펴본" 상태로 보이는데 칩은 붙어 있습니다(#200 리뷰). 분석이
  * 아예 없던 주소의 키워드는 다른 이야기라 그대로 둡니다 — 분석 없이
  * 키워드만 남은 옛 세션입니다.
+ *
+ * **다른 GitHub 아이디로 낸 분석도 버립니다(#372).** 같은 저장소라도 아이디마다
+ * 고른 파일이 달라서, 아이디를 바꾼 사람에게 옛 아이디로 낸 후보를 보여 주면
+ * 안 됩니다. 버리면 그 저장소가 "아직 안 살펴본" 상태가 되어 다시 분석됩니다.
+ * `githubLogin` 은 화면 칸에 지금 적힌 아이디입니다. 안 넘기면 흐름에 저장된
+ * 아이디를 씁니다.
  */
 export function carriedFromFlow(
   flow: MatchFlow | null,
   catalogVersion: number,
+  githubLogin: string = flow?.githubLogin ?? "",
 ): Pick<MatchFlow, "analyses" | "repositoryKeywords"> {
   const analyses: Record<string, RepositoryAnalysis> = {};
   const dropped = new Set<string>();
 
   for (const [url, saved] of Object.entries(flow?.analyses ?? {})) {
-    if (isCurrentAnalysis(saved.versions, catalogVersion))
+    if (
+      isCurrentAnalysis(saved.versions, catalogVersion) &&
+      sameGithubLogin(saved.githubLogin, githubLogin)
+    )
       analyses[url] = saved;
     else dropped.add(url);
   }
@@ -430,6 +463,11 @@ export function useMatchCandidates(
  *
  * 그래서 서버 캐시 키와 **같은 목록**을 보는 `isCurrentAnalysis` 에 맡깁니다.
  * ─────────────────────────────────────────────────────────────────────────
+ *
+ * 흐름에 저장된 GitHub 아이디와 다른 아이디로 낸 분석도 버립니다(#372). 서버
+ * 캐시 키에 아이디가 들어가는 것과 같은 이유입니다. 저장소 화면이 담을 때
+ * 맞춰 두므로 보통은 어긋나지 않지만, 두 곳이 같은 기준을 들고 있어야 한쪽만
+ * 바뀌는 일이 없습니다(`carriedFromFlow`).
  */
 export function currentCandidates(
   flow: MatchFlow,
@@ -439,6 +477,7 @@ export function currentCandidates(
     const analysis = flow.analyses[url];
     if (!analysis) return [];
     if (!isCurrentAnalysis(analysis.versions, catalogVersion)) return [];
+    if (!sameGithubLogin(analysis.githubLogin, flow.githubLogin)) return [];
     return [{ repositoryUrl: url, candidates: analysis.candidates }];
   });
 }

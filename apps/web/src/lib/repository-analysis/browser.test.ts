@@ -119,7 +119,69 @@ describe("analyzeRepository", () => {
       keywords: ["TypeScript"],
       versions: success.ok ? success.versions : undefined,
       candidates: success.ok ? success.candidates : [],
+      githubLogin: null,
+      authorship: { status: "not_requested" },
     });
+  });
+
+  it("GitHub 아이디를 넣으면 다듬어서 싣고, 분석에 그 아이디와 거른 결과를 남긴다 (#372)", async () => {
+    const authorship = {
+      status: "applied",
+      login: "meteorqz6",
+      checkedFileCount: 40,
+      authoredFileCount: 5,
+      unreadableFileCount: 0,
+      unlinkedLineShare: 0,
+    } as const;
+    mockFetch({ ...success, authorship });
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend", " @meteorqz6 ");
+
+    const [, init] = vi.mocked(fetch).mock.calls[0];
+    expect(JSON.parse(String(init?.body))).toEqual({
+      url: "https://github.com/a/b",
+      roleId: "backend",
+      githubLogin: "meteorqz6",
+    });
+    expect(outcome.ok && outcome.analysis).toMatchObject({ githubLogin: "meteorqz6", authorship });
+  });
+
+  it("아이디 칸이 비었으면 아이디를 싣지 않는다", async () => {
+    mockFetch(success);
+
+    await analyzeRepository("https://github.com/a/b", "backend", "  ");
+
+    const [, init] = vi.mocked(fetch).mock.calls[0];
+    expect(JSON.parse(String(init?.body))).not.toHaveProperty("githubLogin");
+  });
+
+  it("응답에 거른 결과가 없거나 이상하면 거르지 않은 것으로 읽는다 (#372)", async () => {
+    /* 모를 때 "걸렀다" 로 읽으면 팀원 코드가 섞인 후보를 내 것만 본 결과로
+       보여 줍니다. */
+    mockFetch({ ...success, authorship: { status: "filtered-ish" } });
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend", "meteorqz6");
+
+    expect(outcome.ok && outcome.analysis.authorship).toEqual({ status: "not_requested" });
+  });
+
+  it.each([
+    ["invalid_github_login", "GitHub 아이디를 다시 확인해 주세요"],
+    ["no_authored_files", "아이디를 확인하거나"],
+    ["unlinked_commit_email", "커밋 이메일을 GitHub 계정에 등록한 뒤 다시 살펴보거나"],
+  ])("%s 는 아이디 칸을 어떻게 하면 되는지 말한다 (#372)", async (reason, phrase) => {
+    mockFetch({ ok: false, reason }, false, {}, reason === "invalid_github_login" ? 400 : 422);
+
+    const outcome = await analyzeRepository("https://github.com/a/b", "backend", "meteorqz6");
+
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.reason).toBe(reason);
+    expect(outcome.message).toContain(phrase);
+    /* 저장소 탓이 아니라서 건너뛴다고 하지 않습니다. 화면은 저장소를 넣으면
+       아이디가 있어야 분석하므로, 아이디를 비우라고도 하지 않습니다. */
+    expect(outcome.message).not.toContain("건너뛸게요");
+    expect(outcome.message).not.toContain("비우고");
   });
 
   it("실패 이유를 사람이 읽을 문구로 바꾼다", async () => {

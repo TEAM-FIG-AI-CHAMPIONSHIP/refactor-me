@@ -101,6 +101,8 @@ describe("POST /api/repository-analysis — 한도", () => {
     );
 
     expect(response.status).toBe(400);
+    /* 주소가 틀린 것과 갈라 답해야 화면이 아이디 칸을 고치라고 합니다. */
+    expect(await response.json()).toEqual({ ok: false, reason: "invalid_github_login" });
     expect(remainingSlots("1.1.2.1")).toBe(MAX_REQUESTS_PER_WINDOW);
   });
 

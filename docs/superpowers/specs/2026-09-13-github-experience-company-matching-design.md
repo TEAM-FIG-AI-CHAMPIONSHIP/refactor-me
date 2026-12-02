@@ -410,6 +410,9 @@ POST /api/repository-analysis
 | `llm_unavailable` | 모델을 부를 수 없다 | 잠시 뒤 다시 |
 | `invalid_llm_response` | 모델의 답을 읽지 못했다 | 다시 시도 |
 | `no_usable_evidence` | 저장소에서 볼 만한 코드를 찾지 못했다 | 직접 고르기 |
+| `invalid_github_login` | GitHub 아이디 모양이 틀렸다(#372). 저장소 주소가 틀린 것과 가른다 | 아이디 확인 |
+| `no_authored_files` | 넣은 아이디로 거르니 그 사람이 짠 파일이 없다(#372) | 아이디 확인, 내 저장소가 아니면 직접 고르기 |
+| `unlinked_commit_email` | 짠 파일이 없는데 받은 줄의 절반 이상이 GitHub 계정과 연결되지 않은 커밋이다(#376 리뷰) | 커밋 이메일 등록 뒤 다시, 직접 고르기 |
 
 브라우저가 상태 코드로 고르는 이유 — 응답 본문이 우리 JSON 이 아닐 때,
 즉 함수가 답하기 전에 플랫폼이 끼어든 응답이다. 라우트는 보내지 않는다:

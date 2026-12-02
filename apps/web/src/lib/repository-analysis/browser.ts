@@ -1,3 +1,5 @@
+import type { AuthorshipFilter } from "@/lib/github-repository";
+import { cleanGithubLogin } from "@/lib/github-login";
 import type {
   AnalysisVersions,
   ExperienceCandidate,
@@ -27,11 +29,32 @@ export type RepositoryAnalysis = {
   keywords: string[];
   versions: AnalysisVersions;
   candidates: ExperienceCandidate[];
+  /**
+   * 이 분석을 요청할 때 넣은 GitHub 아이디(#372). 넣지 않았으면 null 입니다.
+   *
+   * 세션에 남은 분석을 다시 쓸지 가르는 데 씁니다. 같은 저장소라도 아이디가
+   * 다르면 고른 파일이 달라서, 아이디를 바꾸면 다시 분석해야 합니다
+   * (`carriedFromFlow`). 이 칸이 생기기 전에 세션에 담긴 분석에는 없고, 없으면
+   * 아이디 없이 낸 것으로 봅니다.
+   */
+  githubLogin?: string | null;
+  /**
+   * 사용자가 짠 파일만 골랐는지(#372). 화면이 "가려내지 못했어요" 를 알릴 때
+   * 씁니다. 없으면 `not_requested` 로 봅니다.
+   */
+  authorship?: AuthorshipFilter;
 };
 
 export type AnalysisOutcome =
   | { ok: true; analysis: RepositoryAnalysis }
   | { ok: false; reason: RepositoryAnalysisFailure; message: string };
+
+/**
+ * 아이디 칸이 틀렸을 때의 문구(#372). 화면이 보내기 전에 막을 때와 서버가
+ * `invalid_github_login` 으로 답할 때 같은 말을 쓰도록 한곳에 둡니다.
+ */
+export const INVALID_GITHUB_LOGIN_MESSAGE =
+  "GitHub 아이디를 다시 확인해 주세요. 영문, 숫자, 하이픈으로 39자까지예요.";
 
 /**
  * 사용자가 읽을 문구.
@@ -77,6 +100,14 @@ const FAILURE_MESSAGES: Record<RepositoryAnalysisFailure, string> = {
   invalid_llm_response: "분석 결과를 읽지 못했어요. 다시 시도해 주세요.",
   no_usable_evidence:
     "이 저장소에서는 볼 만한 코드를 찾지 못했어요 — 경험을 직접 골라 주세요.",
+  /* 아래 셋은 GitHub 아이디를 넣었을 때만 나옵니다(#372). 저장소 탓이 아니라서
+     "건너뛸게요" 대신 아이디 칸을 어떻게 하면 되는지 적습니다. 화면은 저장소를
+     넣으면 아이디가 있어야 분석하므로 "아이디를 비우고 다시" 는 권하지 않습니다. */
+  invalid_github_login: INVALID_GITHUB_LOGIN_MESSAGE,
+  no_authored_files:
+    "이 저장소에서 넣은 아이디로 짠 파일을 찾지 못했어요. 아이디를 확인하거나, 내가 짠 저장소가 아니면 지우고 경험을 직접 골라 주세요.",
+  unlinked_commit_email:
+    "커밋이 GitHub 계정과 연결돼 있지 않아 짠 파일을 가려내지 못했어요. 커밋 이메일을 GitHub 계정에 등록한 뒤 다시 살펴보거나, 경험을 직접 골라 주세요.",
 };
 
 /**
@@ -177,7 +208,10 @@ function retryPhrase(seconds: string | null): string | undefined {
 export async function analyzeRepository(
   url: string,
   roleId: string,
+  /** 넣으면 이 사람이 짠 파일만 봅니다(#372). 비어 있으면 보내지 않습니다. */
+  githubLogin = "",
 ): Promise<AnalysisOutcome> {
+  const login = cleanGithubLogin(githubLogin);
   /* 보내기와 본문 읽기를 **따로** 감쌉니다.
 
      하나로 묶으면 네트워크 단절과 플랫폼이 끊은 것이 같은 `catch` 로 들어와,
@@ -188,7 +222,7 @@ export async function analyzeRepository(
     response = await fetch("/api/repository-analysis", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url, roleId }),
+      body: JSON.stringify(login ? { url, roleId, githubLogin: login } : { url, roleId }),
     });
   } catch {
     return failed("llm_unavailable");
@@ -253,8 +287,30 @@ export async function analyzeRepository(
       keywords: data.repository.keywords,
       versions: data.versions,
       candidates: data.candidates,
+      githubLogin: login || null,
+      authorship: readAuthorship(data.authorship),
     },
   };
+}
+
+const AUTHORSHIP_STATUSES = new Set(["not_requested", "applied", "unavailable"]);
+
+/**
+ * 응답의 `authorship` 을 읽습니다. 모양이 이상하면 `not_requested` 로 둡니다.
+ *
+ * 성공 응답은 우리 라우트만 보내지만, 이 칸이 생기기 전 판이 배포된 사이에 받은
+ * 응답에는 없습니다. 모르는 상태를 "걸렀다" 로 읽으면 팀원 코드가 섞인 결과를 내
+ * 것만 본 결과로 보여 주게 되므로, 모를 때는 거르지 않은 쪽으로 읽습니다.
+ */
+export function readAuthorship(value: unknown): AuthorshipFilter {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    AUTHORSHIP_STATUSES.has((value as { status?: unknown }).status as string)
+  ) {
+    return value as AuthorshipFilter;
+  }
+  return { status: "not_requested" };
 }
 
 /** 저장소 하나의 분석이 끝난 모양 — 화면 칸 하나가 그대로 그립니다. */

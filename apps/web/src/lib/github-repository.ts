@@ -42,18 +42,6 @@ const BLAME_BATCH_SIZE = 20;
 /** 줄의 이 비율 이상을 쓴 파일을 "사용자가 짠 파일" 로 봅니다. 측정에 쓴 시작값입니다. */
 const AUTHORED_LINE_SHARE = 0.5;
 
-/**
- * GitHub 아이디 모양. 영문, 숫자, 하이픈으로 39자 이내이고 영문이나 숫자로
- * 시작합니다. GitHub 의 지금 규칙(하이픈으로 끝나거나 두 번 잇따르지 않음)보다
- * 느슨하게 둡니다. 옛 규칙으로 만든 아이디가 남아 있고, 아이디는 GitHub 으로
- * 보내지 않고 blame 결과와 대조하는 데만 씁니다.
- */
-const GITHUB_LOGIN = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
-
-export function isGithubLogin(value: string): boolean {
-  return GITHUB_LOGIN.test(value);
-}
-
 export type GithubRepositoryFailure =
   | "invalid_url"
   | "not_found_or_private"
@@ -186,7 +174,7 @@ type CollectOptions = GithubOptions & {
   contentLimits?: EvidenceContentLimits;
   /**
    * 사용자의 GitHub 아이디 (#372). 넘기면 이 사람이 짠 파일 안에서만 고릅니다.
-   * 모양은 부르는 쪽이 `isGithubLogin` 으로 먼저 확인합니다.
+   * 모양은 부르는 쪽이 `isGithubLogin`(`github-login.ts`)으로 먼저 확인합니다.
    */
   githubLogin?: string;
 };
