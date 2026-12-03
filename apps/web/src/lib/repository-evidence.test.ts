@@ -154,6 +154,28 @@ describe("rankEvidenceFile", () => {
       "unsupported_file_type",
     );
   });
+
+  it("Dart 코드 생성기가 만든 파일은 근거에서 뺀다 (#340)", () => {
+    // Flutter 점검(trouble-painter)에서 8칸 중 5칸이 이것이었습니다.
+    for (const path of [
+      "lib/models/user.g.dart",
+      "lib/features/config/domain/entities/config.freezed.dart",
+      "lib/core/localization/generated/l10n.dart",
+      "lib/core/localization/generated/intl/messages_ko.dart",
+    ]) {
+      expect(evidenceExclusionReason(treeFile(path)), path).toBe(
+        "generated_or_binary",
+      );
+    }
+    // 이름이 g 로 끝나는 손 코드, 이름만 비슷한 폴더, 다른 언어의 generated 폴더는 남깁니다.
+    for (const path of [
+      "lib/screens/dialog.dart",
+      "lib/generated_widgets/badge.dart",
+      "src/generated/client.ts",
+    ]) {
+      expect(evidenceExclusionReason(treeFile(path)), path).toBeNull();
+    }
+  });
 });
 
 describe("selectRepositoryEvidenceFiles", () => {

@@ -337,7 +337,27 @@ function isGeneratedOrBinaryPath(path: string): boolean {
     name.endsWith(".map")
   )
     return true;
-  return name.endsWith(".generated.ts") || name.endsWith(".generated.js");
+  if (name.endsWith(".generated.ts") || name.endsWith(".generated.js"))
+    return true;
+  return isDartCodegen(name, segments);
+}
+
+/**
+ * Dart 코드 생성기가 만든 파일 (#340).
+ *
+ * `build_runner` 가 만드는 `*.g.dart` · `*.freezed.dart` 와, 번역 도구가 `generated/`
+ * 아래 만드는 `l10n.dart` · `intl/messages_ko.dart` 입니다. 첫 줄이
+ * `// GENERATED CODE - DO NOT MODIFY BY HAND` 라 사람이 고치지 않습니다. Flutter 점검
+ * (trouble-painter)에서 8칸 중 5칸을 이것이 가져갔고, 그 저장소의 `analysis_options.yaml`
+ * 도 같은 세 가지를 분석에서 뺍니다.
+ *
+ * `generated/` 폴더는 `.dart` 파일만 뺍니다. 다른 언어에서는 이 이름의 폴더를 점검에서
+ * 본 적이 없습니다.
+ */
+function isDartCodegen(name: string, segments: readonly string[]): boolean {
+  if (!name.endsWith(".dart")) return false;
+  if (name.endsWith(".g.dart") || name.endsWith(".freezed.dart")) return true;
+  return segments.slice(0, -1).includes("generated");
 }
 
 function isReadme(path: string): boolean {
