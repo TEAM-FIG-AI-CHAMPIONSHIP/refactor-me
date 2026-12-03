@@ -2128,9 +2128,10 @@
         },
         {
           "anyOf": [
-            "Projects/App/Sources/AppDelegate.swift"
+            "Projects/App/Sources/AppDelegate.swift",
+            "Projects/Data/Sources/Repository/NotificationClientImpl.swift"
           ],
-          "why": "푸시 수신 처리(APNs 토큰을 FCM 에 연결하고 알림 표시 · 탭을 처리)",
+          "why": "푸시 수신 처리(APNs 토큰을 FCM 에 연결하고 알림 표시 · 탭을 처리, 알림 권한 요청과 원격 알림 등록)",
           "shows": [
             "알림을 보내고 받는 것을 붙여 봤다"
           ]
@@ -2167,7 +2168,8 @@
         "Projects/Presentation/Sources/Calendar/Subviews/PagingTableView.swift",
         "Projects/Data/Sources/ClientImplements/FirebaseAnalyticsClientImpl.swift",
         "Projects/Presentation/Sources/FreeRecord/FreeRecordDateSelectionSheet.swift",
-        "Projects/Presentation/Sources/MyPage/NotificationSettings/NotificationSettingsFeature.swift"
+        "Projects/Presentation/Sources/MyPage/NotificationSettings/NotificationSettingsFeature.swift",
+        "Projects/Data/Sources/Repository/NotificationRepositoryImpl.swift"
       ]
     },
     "yapp27-app1-ios": {
