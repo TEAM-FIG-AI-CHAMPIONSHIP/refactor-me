@@ -178,16 +178,6 @@
       "requirements": [
         {
           "anyOf": [
-            "app/src/app/notifications.tsx",
-            "app/src/features/notices/ReminderSheet.tsx"
-          ],
-          "why": "알림 화면과 리마인더 — 푸시 알림을 붙인 근거",
-          "shows": [
-            "알림을 보내고 받는 것을 붙여 봤다"
-          ]
-        },
-        {
-          "anyOf": [
             "app/src/app/login.tsx",
             "app/src/app/account.tsx"
           ],
@@ -231,7 +221,9 @@
       "notes": "React Native(Expo) 앱. mobile 직무인데 파일이 전부 .tsx 라, 직무 신호가 확장자가 아니라 경로로 작동하는지 봅니다.",
       "alsoFine": [
         "app/src/app/notices/[id].tsx",
-        "backend/src/test/java/withoutc/chongchong/assignment/AssignmentApiTest.java"
+        "backend/src/test/java/withoutc/chongchong/assignment/AssignmentApiTest.java",
+        "app/src/app/notifications.tsx",
+        "app/src/features/notices/ReminderSheet.tsx"
       ]
     },
     "sokdak": {
