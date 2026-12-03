@@ -57,13 +57,14 @@ function analysis(
   };
 }
 
-function flow(analyses: RepositoryAnalysis[]): MatchFlow {
+function flow(analyses: RepositoryAnalysis[], githubLogin = ""): MatchFlow {
   return {
     role: "backend",
     returnTo: "/match/backend/result",
     repositories: analyses.map((a) => a.url),
     repositoryKeywords: {},
     analyses: Object.fromEntries(analyses.map((a) => [a.url, a])),
+    githubLogin,
   };
 }
 
@@ -106,6 +107,16 @@ describe("currentCandidates", () => {
     expect(
       currentCandidates(flow([withoutVersions]), CATALOG_VERSION),
     ).toEqual([]);
+  });
+
+  it("흐름에 저장된 아이디와 다른 아이디로 낸 판정은 버린다 (#372)", () => {
+    const mine = { ...analysis("mine"), githubLogin: "MeteorQZ6" };
+    const other = { ...analysis("other"), githubLogin: "DaeunSon" };
+    const unfiltered = { ...analysis("unfiltered"), githubLogin: null };
+
+    const kept = currentCandidates(flow([mine, other, unfiltered], "meteorqz6"), CATALOG_VERSION);
+
+    expect(kept.map((entry) => entry.repositoryUrl)).toEqual(["mine"]);
   });
 
   it("섞여 있으면 지금 것만 남는다", () => {

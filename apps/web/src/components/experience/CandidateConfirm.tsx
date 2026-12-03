@@ -70,11 +70,18 @@ export function CandidateConfirm({
   candidates,
   checkedIds,
   onToggle,
+  notice,
 }: {
   candidates: MergedCandidate[];
   /** 지금 경험으로 골라져 있는 id. 카탈로그에서 직접 고른 것도 들어옵니다. */
   checkedIds: Set<string>;
   onToggle: (experienceId: string) => void;
+  /**
+   * 카드를 고르기 전에 알아야 할 말 한 줄. 머리말 바로 아래에 둡니다.
+   * GitHub 아이디 없이 분석한 후보에 팀원 코드가 섞였을 수 있다고 알릴 때
+   * 씁니다(#379 리뷰).
+   */
+  notice?: string;
 }) {
   if (candidates.length === 0) return null;
 
@@ -85,23 +92,31 @@ export function CandidateConfirm({
 
   return (
     <section className="flex flex-col gap-7">
-      <div className="flex flex-wrap items-baseline gap-2.5 border-b border-line-strong pb-2.5">
-        <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
-          저장소에서 찾은 것
-        </h2>
-        {/* 개수는 두 묶음을 합친 전체입니다. 묶음마다 따로 세면 "몇 개를 더
-            골라야 하는지" 를 두 번 더해야 하는데, 다음 화면으로 넘어가는
-            조건은 전체 하나입니다. */}
-        {/* 한글은 본문 글꼴입니다. 줄 전체를 고정폭으로 두면 한글 자간이
-            벌어져서, 바로 위 `# 공개 저장소는 3개까지 넣을 수 있어요 · 1/3`
-            (`RepositoryForm`)과 같은 줄인데 글자 사이가 달라 보입니다.
-            고정폭은 수에만 겁니다 — 고른 개수가 늘어도 줄 길이가 안 흔들립니다. */}
-        <p className="text-body-sm text-ink-muted">
-          맞는 것만 골라 주세요 ·{" "}
-          <span className="font-mono tabular-nums">
-            {confirmed}/{candidates.length}
-          </span>
-        </p>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-baseline gap-2.5 border-b border-line-strong pb-2.5">
+          <h2 className="text-h3 font-semibold sm:text-[1.125rem]">
+            저장소에서 찾은 것
+          </h2>
+          {/* 개수는 두 묶음을 합친 전체입니다. 묶음마다 따로 세면 "몇 개를 더
+              골라야 하는지" 를 두 번 더해야 하는데, 다음 화면으로 넘어가는
+              조건은 전체 하나입니다. */}
+          {/* 한글은 본문 글꼴입니다. 줄 전체를 고정폭으로 두면 한글 자간이
+              벌어져서, 바로 위 `# 공개 저장소는 3개까지 넣을 수 있어요 · 1/3`
+              (`RepositoryForm`)과 같은 줄인데 글자 사이가 달라 보입니다.
+              고정폭은 수에만 겁니다 — 고른 개수가 늘어도 줄 길이가 안 흔들립니다. */}
+          <p className="text-body-sm text-ink-muted">
+            맞는 것만 골라 주세요 ·{" "}
+            <span className="font-mono tabular-nums">
+              {confirmed}/{candidates.length}
+            </span>
+          </p>
+        </div>
+        {/* 카드보다 먼저 읽혀야 해서 머리말에 붙여 둡니다. 묶음 사이 간격(`gap-7`)
+            아래에 두면 첫 묶음의 설명처럼 보입니다. 오류가 아니라 고를 때 감안할
+            말이라 경고 색 대신 본문 색입니다. */}
+        {notice && (
+          <p className="text-body-sm break-keep text-ink">{notice}</p>
+        )}
       </div>
 
       {/* 근거 등급마다 한 묶음입니다(#330). 전에는 카드마다 같은 배지를 달아

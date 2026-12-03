@@ -25,7 +25,15 @@ export type UsageEvents = {
 
   /** 저장소 하나의 분석 응답을 받았을 때. 저장소 분석 성공률을 셉니다. */
   repository_analysis_finished:
-    | { ok: true; duration_ms: number }
+    | {
+        ok: true;
+        duration_ms: number;
+        /**
+         * 사용자가 짠 파일만 골랐는지(#372). 아이디를 넣는 비율과, 넣었는데
+         * 가려내지 못한(`unavailable`) 비율을 셉니다. 아이디 자체는 보내지 않습니다.
+         */
+        authorship: "not_requested" | "applied" | "unavailable";
+      }
     | { ok: false; reason: RepositoryAnalysisFailure; duration_ms: number };
 
   /** 카드를 담거나 뺄 때. */
