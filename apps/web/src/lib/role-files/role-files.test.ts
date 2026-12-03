@@ -33,6 +33,68 @@ describe("matchesRoleFile", () => {
   });
 });
 
+/**
+ * 실제 목록이 맞아야 할 경로와 맞으면 안 되는 경로 (#382 리뷰).
+ *
+ * 안 맞아야 할 경로는 목록 주석의 "넣지 않은 낱말" 에 적은 사례입니다. 누가 그 낱말을
+ * 다시 넣으면 여기서 실패합니다. 맞아야 할 경로는 점검과 표본에서 직무 칸에 들어와야
+ * 했던 파일입니다.
+ */
+describe("FRONTEND_FILES", () => {
+  const rules = roleFileRulesFor("frontend");
+
+  it.each([
+    "src/lib/api/http/httpBase.ts",
+    "src/shared/api/http-client.ts",
+    "src/features/api/participantApi.ts",
+    "src/lib/stores/useAuthStore.ts",
+    "apps/web/src/lib/match-flow-store.ts",
+    "shared/api/queries/capsule.ts",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(true);
+  });
+
+  it.each([
+    ".specify/scripts/bash/update-agent-context.sh",
+    "src/engine/core/normalized-context.ts",
+    "src/app/create/CreatePageClient.tsx",
+    "src/pages/StorePage.tsx",
+    "src/features/session/restoreSession.ts",
+    "src/components/atoms/Button.tsx",
+    "src/layouts/AtomicLayout.tsx",
+    "src/hooks/useMediaQuery.ts",
+    "src/hooks/useQueryParams.ts",
+    "src/hooks/useMutationObserver.ts",
+    "src/types/apiTypes.ts",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
+describe("MOBILE_FILES", () => {
+  const rules = roleFileRulesFor("mobile");
+
+  it.each([
+    "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/BackgroundPermissionHandler.kt",
+    "background/src/main/java/com/dpm/sixpack/fcm/FcmService.kt",
+    "utils/registerForPushNotificationsAsync.ts",
+    "data/src/main/java/com/dpm/sixpack/data/repository/RunningSessionRepositoryImpl.kt",
+    "lib/features/film_roll/data/repository/film_roll_repository_impl.dart",
+    "src/api/client.ts",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(true);
+  });
+
+  it.each([
+    "lib/screens/notification_screen.dart",
+    "ios/Runner/AppDelegate.swift",
+    "lib/features/chat/messaging_screen.dart",
+    "app/src/main/java/com/example/settings/PushSettingsScreen.kt",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
 describe("roleFileRulesFor", () => {
   it("returns a list for every role and an empty one for unknown roles", () => {
     for (const roleId of ["backend", "frontend", "mobile", "data-ai"]) {
