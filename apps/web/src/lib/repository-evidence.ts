@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 15;
+export const EVIDENCE_SELECTION_VERSION = 16;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -274,7 +274,7 @@ const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
  * 도구가 만들어 준 파일도 같은 이유로 예약 자리를 쓰지 못합니다. **`isFrameworkBoilerplate`
  * 가 잡는 것 전부입니다** — `FRAMEWORK_BOILERPLATE`(`manage.py` `wsgi.py` `asgi.py`
  * `apps.py` `mockServiceWorker.js`), `ExampleUnitTest.kt` 꼴의 예제, 템플릿 크기의
- * `widget_test.dart`. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
+ * `widget_test.dart` 와 Expo 템플릿 파일, shadcn/ui 가 만든 부품. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
  * 저장소에서 `widget_test.dart` 가 유일한 테스트 후보라, 점수와 상관없이 테스트
  * 자리를 가져갔습니다(#258). 표본 43개는 이 해제 전후로 결과가 같습니다.
  */
@@ -337,7 +337,36 @@ function isGeneratedOrBinaryPath(path: string): boolean {
     name.endsWith(".map")
   )
     return true;
-  return name.endsWith(".generated.ts") || name.endsWith(".generated.js");
+  if (name.endsWith(".generated.ts") || name.endsWith(".generated.js"))
+    return true;
+  return isDartCodegen(name, segments);
+}
+
+/**
+ * Dart 코드 생성기가 만든 파일 (#340).
+ *
+ * `build_runner` 가 만드는 `*.g.dart` · `*.freezed.dart` 와, 번역 도구가 `generated/`
+ * 아래 만드는 `l10n.dart` · `intl/messages_ko.dart` 입니다. 첫 줄이
+ * `// GENERATED CODE - DO NOT MODIFY BY HAND` 라 사람이 고치지 않습니다. Flutter 점검
+ * (trouble-painter)에서 8칸 중 5칸을 이것이 가져갔고, 그 저장소의 `analysis_options.yaml`
+ * 도 같은 세 가지를 분석에서 뺍니다.
+ *
+ * 다른 생성기가 이름에 붙이는 표시도 같이 뺍니다(#388 리뷰). mockito 의 `.mocks.dart`,
+ * auto_route 의 `.gr.dart`, flutter_gen 의 `.gen.dart`, protobuf 의 `.pb.dart` ·
+ * `.pbenum.dart` · `.pbjson.dart` · `.pbgrpc.dart` · `.pbserver.dart` 입니다. 각 생성기
+ * 저장소의 README 와 코드에서 확인했습니다. injectable 의 `.config.dart` 는 넣지
+ * 않았습니다. `app.config.dart` 처럼 사람이 짠 설정 파일과 이름이 겹칠 수 있습니다.
+ *
+ * `generated/` 폴더는 `.dart` 파일만 뺍니다. 다른 언어에서는 이 이름의 폴더를 점검에서
+ * 본 적이 없습니다.
+ */
+const DART_CODEGEN_SUFFIX =
+  /\.(?:g|freezed|mocks|gr|gen|pb|pbenum|pbjson|pbgrpc|pbserver)\.dart$/;
+
+function isDartCodegen(name: string, segments: readonly string[]): boolean {
+  if (!name.endsWith(".dart")) return false;
+  if (DART_CODEGEN_SUFFIX.test(name)) return true;
+  return segments.slice(0, -1).includes("generated");
 }
 
 function isReadme(path: string): boolean {
@@ -562,9 +591,30 @@ const FRAMEWORK_BOILERPLATE = new Set([
  * 않은 저장소에서 약 1KB 라 예약 자리 최소 크기를 넘어 테스트 자리를 가져갔습니다
  * (#258). 그런데 템플릿을 지우지 않고 그 안에 진짜 테스트를 써 넣는 경우도 흔해서,
  * 이름만 보면 그 파일까지 밀어냅니다(#260 리뷰). 표본 넷의 템플릿은 1,033~1,099B 입니다.
+ *
+ * 나머지는 `create-expo-app` 기본 템플릿 파일입니다(#340). Expo 점검(Took-APP)에서
+ * 285B 짜리 `ThemedText-test.tsx` 가 `widget_test.dart` 와 같은 식으로 테스트 자리를
+ * 가져갔습니다. 기준은 Expo 저장소 템플릿(SDK 52 · 53 · 54 · 55 · 57)과 Took-APP 에서 잰
+ * 가장 큰 크기의 약 두 배입니다. SDK 54 부터 `themed-text.tsx` 처럼 하이픈 이름으로
+ * 바뀌어, 하이픈을 지운 이름으로 찾습니다.
+ *
+ * 템플릿에만 있는 이름만 넣었습니다. `Collapsible.tsx` `ExternalLink.tsx` `Colors.ts`
+ * `useColorScheme.ts` 도 템플릿에 있지만 사람이 직접 짠 파일에도 흔한 이름입니다.
  */
 const TEMPLATE_UNTIL_BYTES: Record<string, number> = {
   "widget_test.dart": 2_000,
+  "themedtext.tsx": 3_400,
+  "themedview.tsx": 1_000,
+  "haptictab.tsx": 1_200,
+  "hellowave.tsx": 1_900,
+  "parallaxscrollview.tsx": 4_500,
+  "iconsymbol.tsx": 2_900,
+  "iconsymbol.ios.tsx": 1_200,
+  "tabbarbackground.tsx": 400,
+  "tabbarbackground.ios.tsx": 1_400,
+  "themedtexttest.tsx": 600,
+  "usethemecolor.ts": 1_100,
+  "resetproject.js": 9_700,
 };
 
 /**
@@ -578,10 +628,123 @@ function isScaffoldExample(stem: string): boolean {
   return /^example[-_.]?(?:unit|instrumented)?(?:test|spec)?$/.test(stem);
 }
 
-function isFrameworkBoilerplate(file: RepositoryTreeFile): boolean {
+const NO_FOLDERS: ReadonlySet<string> = new Set();
+
+/**
+ * shadcn/ui 가 만들어 주는 부품 이름 (#340). `npx shadcn add` 는 `components.json` 의
+ * `ui` 자리에 이 이름 그대로(소문자 · 하이픈) 파일을 씁니다. 지금 레지스트리
+ * (`apps/v4/registry/new-york-v4/ui`)와 예전 레지스트리(`shadcn@2.1.0`)의 이름을
+ * 합쳤습니다(`toast` · `toaster` 는 예전에만 있음). `use-toast` 는 `shadcn-ui@0.8.0`
+ * 레지스트리까지 `ui/` 에 `.ts` 로 들어 있었습니다(#388 리뷰). `shadcn@2.1.0` 부터는
+ * `hooks/` 로 옮겨졌습니다.
+ */
+const SHADCN_UI_STEMS = new Set([
+  "accordion",
+  "alert",
+  "alert-dialog",
+  "aspect-ratio",
+  "attachment",
+  "avatar",
+  "badge",
+  "breadcrumb",
+  "bubble",
+  "button",
+  "button-group",
+  "calendar",
+  "card",
+  "carousel",
+  "chart",
+  "checkbox",
+  "collapsible",
+  "combobox",
+  "command",
+  "context-menu",
+  "dialog",
+  "direction",
+  "drawer",
+  "dropdown-menu",
+  "empty",
+  "field",
+  "form",
+  "hover-card",
+  "input",
+  "input-group",
+  "input-otp",
+  "item",
+  "kbd",
+  "label",
+  "marker",
+  "menubar",
+  "message",
+  "message-scroller",
+  "native-select",
+  "navigation-menu",
+  "pagination",
+  "popover",
+  "progress",
+  "radio-group",
+  "resizable",
+  "scroll-area",
+  "select",
+  "separator",
+  "sheet",
+  "sidebar",
+  "skeleton",
+  "slider",
+  "sonner",
+  "spinner",
+  "switch",
+  "table",
+  "tabs",
+  "textarea",
+  "toast",
+  "toaster",
+  "toggle",
+  "toggle-group",
+  "tooltip",
+  "use-toast",
+]);
+
+/** shadcn 부품 폴더로 보려면 한 폴더에 레지스트리 이름 파일이 이만큼 있어야 합니다. */
+const SHADCN_FOLDER_MIN_FILES = 3;
+
+/** 파일명이 shadcn 레지스트리 이름과 대소문자까지 같은가. 직접 짠 `Button.tsx` 는 아닙니다. */
+function isShadcnRegistryName(name: string): boolean {
+  const match = /^([a-z0-9-]+)\.(?:tsx|jsx|ts)$/.exec(name);
+  return match !== null && SHADCN_UI_STEMS.has(match[1]);
+}
+
+/**
+ * shadcn/ui 가 만든 부품인가 (#340).
+ *
+ * 웹 점검 meetlink-fe 에서 shadcn 이 만든 `components/ui/alert-dialog.tsx`(5.4KB)가
+ * 한 칸을 가져갔고, 모델은 이 파일을 한 번도 인용하지 않았습니다. `detectShadcnFolders`
+ * 가 찾은 부품 폴더 안에서 파일명이 레지스트리 이름과 같을 때만 봅니다. 같은 폴더의
+ * 직접 짠 `confirm-modal.tsx` · `icon-button.tsx`(dpm-team1-fe `shared/ui`)는 걸리지
+ * 않습니다.
+ *
+ * 사람이 고쳐 쓰기도 하는 파일이라 빼지 않고 감점만 합니다.
+ */
+function isShadcnComponent(
+  path: string,
+  shadcnFolders: ReadonlySet<string>,
+): boolean {
+  if (shadcnFolders.size === 0) return false;
+  const slash = path.lastIndexOf("/");
+  return (
+    shadcnFolders.has(path.slice(0, slash + 1)) &&
+    isShadcnRegistryName(path.slice(slash + 1))
+  );
+}
+
+function isFrameworkBoilerplate(
+  file: RepositoryTreeFile,
+  shadcnFolders: ReadonlySet<string> = NO_FOLDERS,
+): boolean {
   const name = basename(file.path.toLowerCase());
   if (FRAMEWORK_BOILERPLATE.has(name)) return true;
-  const templateUntil = TEMPLATE_UNTIL_BYTES[name];
+  if (isShadcnComponent(file.path, shadcnFolders)) return true;
+  const templateUntil = TEMPLATE_UNTIL_BYTES[name.replace(/-/g, "")];
   if (templateUntil !== undefined) return (file.size ?? 0) < templateUntil;
   return isScaffoldExample(fileStem(file.path));
 }
@@ -690,6 +853,48 @@ export function detectPlatformShells(
   return rootManifest && folders.size >= 2 ? folders : NO_SHELLS;
 }
 
+/**
+ * shadcn/ui 부품이 모인 폴더 (#340). 끝에 `/` 를 붙여 돌려줍니다.
+ *
+ * shadcn 설정 파일 `components.json` 이 있는 프로젝트 안에서, 레지스트리 이름과 같은
+ * 파일이 `SHADCN_FOLDER_MIN_FILES` 개 이상 모인 폴더입니다. refactor-me 의
+ * `components/ui/` 는 직접 짠 디자인 시스템이고 `components.json` 이 없어 걸리지 않습니다.
+ *
+ * 폴더 이름은 보지 않습니다(#388 리뷰). 부품 자리는 `components.json` 에서 바꿀 수 있어,
+ * 기본 `components/ui` 말고도 dpm-team1-fe 의 `shared/ui`, shadcn 모노레포 템플릿의
+ * `packages/ui/src/components` 가 있습니다. 대신 개수를 봅니다. 기능마다 `ui/` 를 두는
+ * 구조(FSD)에서 `features/login/ui/form.tsx` 같은 직접 짠 파일이 걸리지 않게 하려는
+ * 것입니다. dpm-team1-fe 의 기능 · 엔티티 · 위젯 `ui/` 32곳에는 레지스트리 이름 파일이
+ * 하나도 없었고, 그 저장소의 `shared/ui` 와 meetlink-fe 의 `components/ui` 에는 9개씩
+ * 있었습니다. 부품을 한두 개만 받아 쓴 저장소는 놓칩니다.
+ */
+export function detectShadcnFolders(
+  files: readonly RepositoryTreeFile[],
+): ReadonlySet<string> {
+  const roots = files
+    .filter(
+      (file) => file.type === "blob" && basename(file.path) === "components.json",
+    )
+    .map((file) => file.path.slice(0, file.path.length - "components.json".length));
+  if (roots.length === 0) return NO_FOLDERS;
+
+  const counts = new Map<string, number>();
+  for (const file of files) {
+    if (file.type !== "blob") continue;
+    const slash = file.path.lastIndexOf("/");
+    if (!isShadcnRegistryName(file.path.slice(slash + 1))) continue;
+    if (!roots.some((root) => file.path.startsWith(root))) continue;
+    const folder = file.path.slice(0, slash + 1);
+    counts.set(folder, (counts.get(folder) ?? 0) + 1);
+  }
+  const folders = new Set(
+    [...counts]
+      .filter(([, count]) => count >= SHADCN_FOLDER_MIN_FILES)
+      .map(([folder]) => folder),
+  );
+  return folders.size === 0 ? NO_FOLDERS : folders;
+}
+
 /** 제품 코드가 아닌 것이 사는 폴더. 경로 어디에 있든 봅니다. */
 const SIDE_FOLDERS = new Set([
   "example",
@@ -756,6 +961,7 @@ export function rankEvidenceFile(
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
   subProjects: readonly { directory: string; roleId: string }[] = [],
   platformShells: ReadonlySet<string> = NO_SHELLS,
+  shadcnFolders: ReadonlySet<string> = NO_FOLDERS,
 ): SelectedEvidenceFile | null {
   if (evidenceExclusionReason(file, limits)) return null;
 
@@ -772,7 +978,7 @@ export function rankEvidenceFile(
 
   if (looksLikeDataFile(file.path)) score -= 25;
   // 35 부터 평평합니다. 그 아래에서는 벌점을 줘도 같은 점수로 뭉친 무리를 못 넘습니다.
-  if (isFrameworkBoilerplate(file)) score -= 40;
+  if (isFrameworkBoilerplate(file, shadcnFolders)) score -= 40;
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
@@ -818,9 +1024,17 @@ export function selectRepositoryEvidenceFiles(
 
   const subProjects = detectSubProjects(files);
   const platformShells = detectPlatformShells(files);
+  const shadcnFolders = detectShadcnFolders(files);
   const ranked = files
     .map((file) =>
-      rankEvidenceFile(file, roleId, limits, subProjects, platformShells),
+      rankEvidenceFile(
+        file,
+        roleId,
+        limits,
+        subProjects,
+        platformShells,
+        shadcnFolders,
+      ),
     )
     .filter((file): file is SelectedEvidenceFile => file !== null)
     // README 는 근거 파일 자리를 쓰지 않습니다. 설계 §11.2 대로 README 만 인용한
@@ -831,7 +1045,8 @@ export function selectRepositoryEvidenceFiles(
     // 팀원이 짠 파일은 후보에서만 뺍니다. 파일 목록에서 미리 지우고 넘기면 팀원이
     // 만든 `package.json` 도 같이 빠져, 위의 하위 프로젝트 찾기가 `frontend/`
     // `backend/` 를 못 찾고 감점과 직무 칸 제외가 함께 꺼집니다. 그래서 하위
-    // 프로젝트와 플랫폼 껍데기는 전체 목록에서 찾고 여기서 거릅니다 (#372).
+    // 프로젝트, 플랫폼 껍데기, shadcn 설정(`components.json`)은 전체 목록에서 찾고
+    // 여기서 거릅니다 (#372).
     .filter((file) => !authoredPaths || authoredPaths.has(file.path))
     .sort(compareFiles);
 
@@ -875,7 +1090,7 @@ export function selectRepositoryEvidenceFiles(
   /** 예약 자리를 쓸 수 있는 파일인가 — 너무 작거나 도구가 만들어 준 파일은 못 씁니다. */
   const canHoldQuota = (candidate: SelectedEvidenceFile) =>
     (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
-    !isFrameworkBoilerplate(candidate);
+    !isFrameworkBoilerplate(candidate, shadcnFolders);
 
   /**
    * 직무 파일 자리 (#340). 고른 직무의 목록에 맞는 파일 가운데 점수가 가장 높은 것

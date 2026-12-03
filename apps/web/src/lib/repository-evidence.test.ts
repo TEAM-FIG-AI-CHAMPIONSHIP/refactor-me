@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   detectPlatformShells,
+  detectShadcnFolders,
   detectSubProjects,
   evidenceExclusionReason,
   outlineContent,
@@ -154,6 +155,60 @@ describe("rankEvidenceFile", () => {
       "unsupported_file_type",
     );
   });
+
+  it("Dart 코드 생성기가 만든 파일은 근거에서 뺀다 (#340)", () => {
+    // Flutter 점검(trouble-painter)에서 8칸 중 5칸이 이것이었습니다.
+    for (const path of [
+      "lib/models/user.g.dart",
+      "lib/features/config/domain/entities/config.freezed.dart",
+      "lib/core/localization/generated/l10n.dart",
+      "lib/core/localization/generated/intl/messages_ko.dart",
+      // 다른 생성기(#388 리뷰): mockito, auto_route, flutter_gen, protobuf
+      "test/services/api_service_test.mocks.dart",
+      "lib/router/app_router.gr.dart",
+      "lib/gen/assets.gen.dart",
+      "lib/proto/user.pb.dart",
+      "lib/proto/user.pbenum.dart",
+      "lib/proto/user.pbjson.dart",
+      "lib/proto/user.pbgrpc.dart",
+      "lib/proto/user.pbserver.dart",
+    ]) {
+      expect(evidenceExclusionReason(treeFile(path)), path).toBe(
+        "generated_or_binary",
+      );
+    }
+    // 이름이 g 로 끝나는 손 코드, 이름만 비슷한 폴더, 다른 언어의 generated 폴더,
+    // 사람이 짠 설정과 겹칠 수 있는 `.config.dart` 는 남깁니다.
+    for (const path of [
+      "lib/screens/dialog.dart",
+      "lib/generated_widgets/badge.dart",
+      "src/generated/client.ts",
+      "lib/app.config.dart",
+    ]) {
+      expect(evidenceExclusionReason(treeFile(path)), path).toBeNull();
+    }
+  });
+
+  it("Expo 템플릿 파일은 템플릿 크기일 때만 깎는다 (#340)", () => {
+    const score = (path: string, size: number) =>
+      rankEvidenceFile(treeFile(path, size), "mobile")!.score;
+
+    // SDK 52 · 53 의 이름과 SDK 54 부터의 하이픈 이름 모두 깎습니다.
+    expect(score("components/ThemedText.tsx", 1_283)).toBe(
+      score("components/ThemedTitle.tsx", 1_283) - 40,
+    );
+    expect(score("components/themed-text.tsx", 1_285)).toBe(
+      score("components/themed-title.tsx", 1_285) - 40,
+    );
+    // 사람이 키운 파일은 깎지 않습니다.
+    expect(score("components/ThemedText.tsx", 5_000)).toBe(
+      score("components/ThemedTitle.tsx", 5_000),
+    );
+    // 사람이 짠 파일에도 흔한 템플릿 이름은 넣지 않았습니다.
+    expect(score("components/Collapsible.tsx", 1_358)).toBe(
+      score("components/Expandable.tsx", 1_358),
+    );
+  });
 });
 
 describe("selectRepositoryEvidenceFiles", () => {
@@ -270,6 +325,25 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
 
     expect(paths).toContain("test/widget_test.dart");
+  });
+
+  it("Expo 가 만들어 준 템플릿 테스트는 구현에 자리를 내준다 (#340)", () => {
+    // create-expo-app 의 ThemedText-test.tsx(285B)가 예약 자리 최소 크기를 넘어
+    // 테스트를 따로 쓰지 않은 저장소에서 테스트 자리를 가져갔습니다(Took-APP).
+    const files = [
+      treeFile("package.json", 1_200),
+      treeFile("components/__tests__/ThemedText-test.tsx", 285),
+      ...Array.from({ length: 8 }, (_, index) =>
+        treeFile(`screens/feature${index}/Screen.tsx`, 5_000 + index),
+      ),
+    ];
+
+    const paths = selectRepositoryEvidenceFiles(files, "mobile").map(
+      (file) => file.path,
+    );
+
+    expect(paths).not.toContain("components/__tests__/ThemedText-test.tsx");
+    expect(paths.filter((path) => path.startsWith("screens/"))).toHaveLength(7);
   });
 
   it("Dart 매니페스트가 플랫폼 폴더의 매니페스트보다 먼저 온다", () => {
@@ -776,6 +850,118 @@ describe("selectRepositoryEvidenceFiles", () => {
       expect(selected).toContain("src/routes/mine.ts");
       expect(selected).not.toContain("src/routes/theirs.ts");
     });
+  });
+});
+
+describe("shadcn/ui 부품 (#340)", () => {
+  const registry = (folder: string, size = 2_000) =>
+    ["button", "card", "dialog"].map((name) =>
+      treeFile(`${folder}${name}.tsx`, size),
+    );
+
+  it("components.json 이 있는 프로젝트에서 레지스트리 이름 파일이 3개 이상 모인 폴더를 찾는다", () => {
+    expect(
+      detectShadcnFolders([
+        treeFile("components.json"),
+        ...registry("src/components/ui/"),
+        // 기능마다 ui/ 를 두는 구조(FSD)의 직접 짠 파일은 한 폴더에 한두 개입니다(#388 리뷰).
+        treeFile("src/features/login/ui/form.tsx"),
+        treeFile("src/entities/product/ui/card.tsx"),
+        treeFile("src/widgets/chat/ui/message.tsx"),
+        treeFile("src/widgets/chat/ui/item.tsx"),
+      ]),
+    ).toEqual(new Set(["src/components/ui/"]));
+
+    // shadcn 모노레포 템플릿은 부품을 packages/ui/src/components/ 에 둡니다(#388 리뷰).
+    // components.json 이 없는 다른 앱의 폴더는 보지 않습니다.
+    expect(
+      detectShadcnFolders([
+        treeFile("packages/ui/components.json"),
+        ...registry("packages/ui/src/components/"),
+        ...registry("apps/admin/src/components/ui/"),
+      ]),
+    ).toEqual(new Set(["packages/ui/src/components/"]));
+
+    // components.json 이 없거나(refactor-me), 부품이 둘뿐이면 찾지 않습니다.
+    expect(detectShadcnFolders(registry("src/components/ui/"))).toEqual(
+      new Set(),
+    );
+    expect(
+      detectShadcnFolders([
+        treeFile("components.json"),
+        ...registry("src/components/ui/").slice(0, 2),
+      ]),
+    ).toEqual(new Set());
+  });
+
+  it("찾은 폴더 안에서 레지스트리 이름과 같은 파일만 깎는다", () => {
+    const folders = new Set(["apps/web/src/shared/ui/"]);
+    const score = (path: string) =>
+      rankEvidenceFile(
+        treeFile(path, 5_400),
+        "frontend",
+        undefined,
+        [],
+        undefined,
+        folders,
+      )!.score;
+
+    expect(score("apps/web/src/shared/ui/dialog.tsx")).toBe(
+      score("apps/web/src/shared/ui/my-dialog.tsx") - 40,
+    );
+    // 같은 폴더의 직접 짠 대문자 이름, 찾은 폴더 밖의 같은 이름은 그대로입니다.
+    expect(score("apps/web/src/shared/ui/Button.tsx")).toBe(
+      score("apps/web/src/shared/ui/MyButton.tsx"),
+    );
+    expect(score("apps/web/src/features/login/ui/form.tsx")).toBe(
+      score("apps/web/src/features/login/ui/my-form.tsx"),
+    );
+  });
+
+  it("예전 레지스트리가 ui/ 에 둔 use-toast.ts 도 깎는다 (#388 리뷰)", () => {
+    const files = [
+      treeFile("components.json"),
+      treeFile("components/ui/toast.tsx", 4_800),
+      treeFile("components/ui/toaster.tsx", 800),
+      treeFile("components/ui/use-toast.ts", 3_900),
+    ];
+    const folders = detectShadcnFolders(files);
+    expect(folders).toEqual(new Set(["components/ui/"]));
+    const score = (path: string) =>
+      rankEvidenceFile(
+        treeFile(path, 3_900),
+        "frontend",
+        undefined,
+        [],
+        undefined,
+        folders,
+      )!.score;
+    expect(score("components/ui/use-toast.ts")).toBe(
+      score("components/ui/use-notice.ts") - 40,
+    );
+  });
+
+  it("shadcn 이 만든 큰 부품이 화면 파일의 자리를 가져가지 않는다", () => {
+    // meetlink-fe 에서 alert-dialog.tsx(5.4KB)가 한 칸을 가져갔고 인용은 0 이었습니다.
+    const dialog = "src/components/ui/alert-dialog.tsx";
+    const pick = (extra: RepositoryTreeFile[]) =>
+      selectRepositoryEvidenceFiles(
+        [
+          treeFile("package.json", 1_200),
+          ...Array.from({ length: 7 }, (_, index) =>
+            treeFile(`src/features/feature${index}/Screen.tsx`, 4_000 + index),
+          ),
+          treeFile(dialog, 5_400),
+          treeFile("src/components/ui/button.tsx", 600),
+          treeFile("src/components/ui/badge.tsx", 600),
+          ...extra,
+        ],
+        "frontend",
+      ).map((file) => file.path);
+
+    expect(pick([treeFile("components.json", 400)])).not.toContain(dialog);
+    // shadcn 설정이 없으면 직접 짠 부품으로 보고 그대로 둡니다(refactor-me).
+    expect(pick([])).toContain(dialog);
   });
 });
 
