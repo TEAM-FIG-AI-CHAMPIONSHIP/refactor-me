@@ -12,7 +12,10 @@ import type { RoleFileRule } from "./types";
  *
  * 넣지 않은 낱말
  *  - 파일명 `store` · `atom`: `StorePage.tsx`, `restoreSession.ts`, `AtomicLayout.tsx` 에
- *    걸립니다. `usestore` · `-store` · `_store` 로 좁혔습니다.
+ *    걸립니다. `usestore` · `-store` · `_store` 로 좁혔고, `store` 는 파일명이 그 낱말로
+ *    끝날 때만 맞는 `fileNameEndings` 에 적었습니다(#384). `useCartStore.ts` ·
+ *    `cartStore.ts` 가 `stores/` 폴더 밖에 있어도 걸립니다. `BookStore.tsx` 처럼 가게
+ *    화면에 `Store` 로 끝나는 이름을 붙인 파일은 여전히 걸립니다.
  *  - 폴더 `store` · `atoms`: 라우트 폴더(`pages/store/`)와 Atomic Design 부품
  *    (`components/atoms/Button.tsx`)에 걸립니다. 폴더는 `stores` 만 봅니다.
  *  - 파일명 `query` · `mutation` · `usequery` · `usemutation`: `useMediaQuery.ts`,
@@ -38,6 +41,7 @@ export const FRONTEND_FILES: readonly RoleFileRule[] = [
     experience: "공유 상태 설계",
     folders: ["stores", "context", "contexts"],
     fileNames: ["usestore", "-store", "_store"],
+    fileNameEndings: ["store"],
   },
   {
     experience: "서버 상태 캐시 · 동기화",
