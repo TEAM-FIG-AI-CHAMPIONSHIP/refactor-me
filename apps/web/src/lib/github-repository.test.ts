@@ -54,17 +54,34 @@ function githubFixture(files: MockFile[]) {
 type LineAuthors = Array<[login: string | null, lines: number]>;
 
 /**
+ * 통합 브랜치(`develop` 등) 흉내. 없으면 저장소에 통합 브랜치가 없는 것입니다.
+ * `authorsByPath` 는 그 브랜치에서 blame 했을 때의 작성자이고, `fails` 면 그 브랜치
+ * 쪽 요청이 실패합니다.
+ */
+type IntegrationFixture = {
+  name: string;
+  oid: string;
+  /** 그 브랜치에서 기본 브랜치로 합친 PR 수 */
+  merged: number;
+  authorsByPath: Record<string, LineAuthors>;
+  fails?: "lookup" | "blame";
+};
+
+/**
  * `githubFixture` 에 GraphQL blame 응답을 더합니다. 요청마다 물어본 경로 목록을
- * `blameBatches` 에 남겨, 몇 번에 나눠 물었는지 확인할 수 있게 합니다.
+ * `blameBatches` 에 남겨, 몇 번에 나눠 물었는지 확인할 수 있게 합니다. 통합 브랜치를
+ * 찾는 질의는 blame 이 아니라서 `blameBatches` 에 넣지 않고 `lookups` 로 셉니다.
  */
 function githubFixtureWithBlame(
   files: MockFile[],
   authorsByPath: Record<string, LineAuthors>,
   blameResponse?: () => Response,
+  integration?: IntegrationFixture,
 ) {
   const base = githubFixture(files);
   const blameBatches: string[][] = [];
   const blameBodies: Array<{ query: string; variables: Record<string, string> }> = [];
+  const lookups: Array<Record<string, string>> = [];
   const fetcher = vi.fn(
     async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
       if (!String(input).endsWith("/graphql")) return base(input);
@@ -72,17 +89,35 @@ function githubFixtureWithBlame(
         query: string;
         variables: Record<string, string>;
       };
-      blameBodies.push(body);
+      if (body.query.includes("pullRequests(")) {
+        lookups.push(body.variables);
+        if (blameResponse) return blameResponse();
+        if (integration?.fails === "lookup") return Response.json({}, { status: 502 });
+        /* 질의 글자에서 별칭마다 어느 브랜치를 묻는지 읽어, 흉내 낸 브랜치만 답합니다. */
+        const repository: Record<string, unknown> = {};
+        for (const [, alias, branch] of body.query.matchAll(/(b\d+): ref\(qualifiedName: "refs\/heads\/([^"]+)"\)/g)) {
+          const hit = integration?.name === branch;
+          repository[alias] = hit ? { target: { oid: integration.oid } } : null;
+          repository[`p${alias.slice(1)}`] = { totalCount: hit ? integration.merged : 0 };
+        }
+        return Response.json({ data: { repository } });
+      }
+      const onIntegration = integration !== undefined && body.variables.oid === integration.oid;
+      if (onIntegration && integration.fails === "blame") return Response.json({}, { status: 502 });
+      const byPath = onIntegration ? integration.authorsByPath : authorsByPath;
       const paths = Object.keys(body.variables)
         .filter((key) => /^p\d+$/.test(key))
         .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
         .map((key) => body.variables[key]);
-      blameBatches.push(paths);
+      if (!onIntegration) {
+        blameBodies.push(body);
+        blameBatches.push(paths);
+      }
       if (blameResponse) return blameResponse();
       const object = Object.fromEntries(
         paths.map((path, index) => {
           let line = 1;
-          const ranges = (authorsByPath[path] ?? []).map(([login, lines]) => {
+          const ranges = (byPath[path] ?? []).map(([login, lines]) => {
             const range = {
               startingLine: line,
               endingLine: line + lines - 1,
@@ -91,13 +126,13 @@ function githubFixtureWithBlame(
             line += lines;
             return range;
           });
-          return [`f${index}`, authorsByPath[path] ? { ranges } : null];
+          return [`f${index}`, byPath[path] ? { ranges } : null];
         }),
       );
       return Response.json({ data: { repository: { object } } });
     },
   );
-  return { fetcher, blameBatches, blameBodies };
+  return { fetcher, blameBatches, blameBodies, lookups };
 }
 
 function sourceFile(path: string): MockFile {
@@ -578,6 +613,90 @@ describe("collectRepositoryEvidence: 사용자가 짠 파일만 고르기 (#372)
     expect(blameBatches.map((batch) => batch.length)).toEqual([20, 20]);
     expect(evidence.authorship).toMatchObject({ checkedFileCount: 40, authoredFileCount: 40 });
     expect(evidence.files).toHaveLength(8);
+  });
+});
+
+/**
+ * `develop` 을 기본 브랜치로 squash 해서 합치는 저장소에서는 합친 사람이 그 안의 모든
+ * 줄의 작성자가 됩니다(예령님 점검, meetlink-fe). 통합 브랜치에서 다시 blame 해 원래
+ * 작성자를 찾는지 봅니다.
+ */
+describe("collectRepositoryEvidence: 통합 브랜치에서 다시 blame (#372)", () => {
+  const files: MockFile[] = [
+    sourceFile("src/mine.ts"),
+    sourceFile("src/theirs.ts"),
+    sourceFile("src/only-on-main.ts"),
+  ];
+  /* 기본 브랜치: `develop` 을 합친 팀원이 `src/mine.ts` 까지 가져갑니다. */
+  const onMain: Record<string, LineAuthors> = {
+    "src/mine.ts": [["merger", 10]],
+    "src/theirs.ts": [["merger", 10]],
+    "src/only-on-main.ts": [["me", 10]],
+  };
+  /* 통합 브랜치: 원래 작성자가 남아 있습니다. `src/only-on-main.ts` 는 없습니다. */
+  const develop = (overrides: Partial<IntegrationFixture> = {}): IntegrationFixture => ({
+    name: "develop",
+    oid: "develop-sha",
+    merged: 4,
+    authorsByPath: { "src/mine.ts": [["me", 10]], "src/theirs.ts": [["merger", 10]] },
+    ...overrides,
+  });
+  const collect = (integration?: IntegrationFixture, githubLogin = "me") => {
+    const fixture = githubFixtureWithBlame(files, onMain, undefined, integration);
+    return {
+      fixture,
+      evidence: collectRepositoryEvidence("https://github.com/acme/demo", "backend", {
+        fetcher: fixture.fetcher,
+        ...(githubLogin ? { githubLogin } : {}),
+      }),
+    };
+  };
+  const selectedPaths = (evidence: { files: Array<{ path: string }> }) =>
+    evidence.files.map((file) => file.path).sort();
+
+  it("기본 브랜치로 합쳐 온 develop 이 있으면 거기서 원래 작성자를 찾는다", async () => {
+    const { fixture, evidence } = collect(develop());
+
+    expect(selectedPaths(await evidence)).toEqual(["src/mine.ts", "src/only-on-main.ts"]);
+    expect((await evidence).authorship).toMatchObject({
+      status: "applied",
+      integrationBranch: "develop",
+      authoredFileCount: 2,
+    });
+    /* 기본 브랜치로 합친 PR 이 있는지를 기본 브랜치 이름으로 묻습니다. */
+    expect(fixture.lookups[0]).toMatchObject({ owner: "acme", name: "demo", base: "main" });
+  });
+
+  it("develop 이 있어도 기본 브랜치로 합친 PR 이 없으면 쓰지 않는다", async () => {
+    /* 이름만 같은 개인 브랜치나 버려진 브랜치일 수 있습니다. */
+    const { evidence } = collect(develop({ merged: 0 }));
+
+    expect(selectedPaths(await evidence)).toEqual(["src/only-on-main.ts"]);
+    expect((await evidence).authorship).not.toHaveProperty("integrationBranch");
+  });
+
+  it("dev 라는 이름도 통합 브랜치로 본다", async () => {
+    const { evidence } = collect(develop({ name: "dev" }));
+
+    expect((await evidence).authorship).toMatchObject({ integrationBranch: "dev" });
+  });
+
+  it.each(["lookup", "blame"] as const)(
+    "통합 브랜치 쪽 %s 이 실패하면 기본 브랜치 결과로 거른다",
+    async (fails) => {
+      const { evidence } = collect(develop({ fails }));
+
+      expect(selectedPaths(await evidence)).toEqual(["src/only-on-main.ts"]);
+      expect((await evidence).authorship).toMatchObject({ status: "applied" });
+      expect((await evidence).authorship).not.toHaveProperty("integrationBranch");
+    },
+  );
+
+  it("아이디가 없으면 통합 브랜치도 찾지 않는다", async () => {
+    const { fixture, evidence } = collect(develop(), "");
+
+    await evidence;
+    expect(fixture.lookups).toEqual([]);
   });
 });
 

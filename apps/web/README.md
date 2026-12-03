@@ -80,7 +80,11 @@ curl -s localhost:3000/api/repository-analysis \
 Send `githubLogin` to analyze only the files that person wrote (#372). The route
 asks GitHub blame about the top 40 candidate files, in two GraphQL requests of 20
 files each, and keeps the files where that login wrote at least half of the
-lines. Without it nothing is filtered. The reply carries `authorship`:
+lines. If the repository has an integration branch (`develop`, `dev` or
+`development`) that has been merged into the default branch through pull
+requests, the same files are blamed on that branch too and its result wins:
+squash-merging `develop` into the default branch makes whoever opened that pull
+request the author of every line in it. Without a login nothing is filtered. The reply carries `authorship`:
 `not_requested`, `applied`, or `unavailable` when blame could not be fetched (a
 failed request, or more than half of the files came back empty). In that last case
 the files are not filtered, because a failed request is no proof that the person
