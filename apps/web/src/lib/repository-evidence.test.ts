@@ -589,6 +589,76 @@ describe("selectRepositoryEvidenceFiles", () => {
       );
     });
 
+    it("does not give the slot to a file in a penalized location (#384)", () => {
+      // 감점을 받고도 크기 때문에 후보 안에서 1등이 되는 문서 폴더의 예제 코드.
+      const selected = selectRepositoryEvidenceFiles(
+        [
+          ...services,
+          treeFile("docs/routes/example.ts", 60_000),
+          treeFile(".specify/routes/update-agent-context.sh", 60_000),
+          treeFile("src/routes/users.ts", 900),
+        ],
+        "backend",
+        limits,
+        { roleFileRules: ROUTER_RULES },
+      ).map((file) => file.path);
+
+      expect(selected).toContain("src/routes/users.ts");
+      expect(selected).not.toContain("docs/routes/example.ts");
+      expect(selected).not.toContain(".specify/routes/update-agent-context.sh");
+    });
+
+    it("does not give the slot to a platform shell file (#384)", () => {
+      const selected = selectRepositoryEvidenceFiles(
+        [
+          treeFile("pubspec.yaml", 600),
+          ...Array.from({ length: 8 }, (_, index) =>
+            treeFile(`lib/feature${index}/screen.dart`, 20_000),
+          ),
+          treeFile("lib/push/push_handler.dart", 900),
+          treeFile("ios/Runner/AppDelegate.swift", 60_000),
+          treeFile("android/app/src/main/kotlin/MainActivity.kt", 600),
+        ],
+        "mobile",
+        limits,
+        {
+          roleFileRules: [
+            {
+              experience: "푸시 알림 처리",
+              folders: ["push"],
+              fileNames: ["appdelegate"],
+            },
+          ],
+        },
+      ).map((file) => file.path);
+
+      expect(selected).toContain("lib/push/push_handler.dart");
+      expect(selected).not.toContain("ios/Runner/AppDelegate.swift");
+    });
+
+    it("keeps Next.js server handlers out of the frontend slot only (#384)", () => {
+      const API_RULES = [
+        { experience: "서버 통신 계층", folders: ["api"], fileNames: [] },
+      ];
+      const nextApp = [
+        ...Array.from({ length: 8 }, (_, index) =>
+          treeFile(`src/features/feature${index}/Screen.tsx`, 20_000),
+        ),
+        treeFile("src/pages/api/auth.ts", 3_000),
+        treeFile("src/app/api/orders.ts", 3_000),
+        treeFile("src/lib/api/client.ts", 900),
+      ];
+      const pathsFor = (roleId: string) =>
+        selectRepositoryEvidenceFiles(nextApp, roleId, limits, {
+          roleFileRules: API_RULES,
+        }).map((file) => file.path);
+
+      expect(pathsFor("frontend")).toContain("src/lib/api/client.ts");
+      expect(pathsFor("frontend")).not.toContain("src/pages/api/auth.ts");
+      expect(pathsFor("frontend")).not.toContain("src/app/api/orders.ts");
+      expect(pathsFor("backend")).not.toContain("src/lib/api/client.ts");
+    });
+
     it("does not spend the slot on a file too small to be evidence", () => {
       const selected = selectRepositoryEvidenceFiles(
         [...services, treeFile("src/routes/index.ts", 40)],
