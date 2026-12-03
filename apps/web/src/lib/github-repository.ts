@@ -146,6 +146,12 @@ export type AuthorshipFilter =
        * 확인하라고 안내할 자리입니다.
        */
       unlinkedLineShare: number;
+      /**
+       * 기본 브랜치 대신 blame 결과를 쓴 통합 브랜치 이름(`develop` 등). 그런 브랜치가
+       * 없거나 쓰지 못했으면 없습니다. 선택 칸으로 둔 것은 이 칸이 생기기 전에 만든
+       * 값(화면 세션, 테스트)이 그대로 맞게 하려는 것입니다.
+       */
+      integrationBranch?: string;
     }
   /** blame 을 받지 못해 거르지 않고 골랐습니다. */
   | {
@@ -440,6 +446,8 @@ type BlameLineCount = { total: number; mine: number; unlinked: number };
  */
 async function fetchBlameLineCounts(
   snapshot: GithubRepositorySnapshot,
+  /** blame 할 커밋. 보통 분석하는 커밋이고, 통합 브랜치에서 다시 볼 때는 그 브랜치 끝 커밋입니다. */
+  oid: string,
   paths: readonly string[],
   login: string,
   options: GithubOptions,
@@ -447,7 +455,7 @@ async function fetchBlameLineCounts(
   const variables: Record<string, string> = {
     owner: snapshot.owner,
     name: snapshot.repo,
-    oid: snapshot.commitSha,
+    oid,
   };
   const declarations = ["$owner: String!", "$name: String!", "$oid: GitObjectID!"];
   const fields = paths.map((path, index) => {
@@ -491,6 +499,68 @@ async function fetchBlameLineCounts(
 }
 
 /**
+ * 통합 브랜치로 볼 이름. 팀 프로젝트에서 기능 브랜치를 먼저 모으고, 모은 것을 기본
+ * 브랜치로 합칠 때 쓰는 브랜치입니다.
+ */
+const INTEGRATION_BRANCHES = ["develop", "dev", "development"] as const;
+
+type IntegrationResponse = {
+  data?: {
+    repository?: Record<
+      string,
+      { target?: { oid?: string } | null; totalCount?: number } | null
+    > | null;
+  } | null;
+};
+
+/**
+ * 기본 브랜치로 통째로 합쳐 온 통합 브랜치를 찾습니다(#376 다음, 예령님 점검).
+ *
+ * `develop` 을 기본 브랜치로 squash 해서 합치는 저장소에서는, 그 PR 을 올린 사람이
+ * 안에 든 모든 줄의 작성자가 됩니다. 기본 브랜치 blame 으로는 나머지 팀원의 코드가
+ * 그 사람 것으로 잡힙니다(meetlink-fe 의 `src/lib/firebase.ts` 99줄이 `Develop (#38)`
+ * 로 잡힘). 통합 브랜치에는 기능 브랜치를 합친 커밋이 그대로 있어 원래 작성자가
+ * 남습니다.
+ *
+ * 브랜치가 있는 것만으로는 쓰지 않습니다. 그 브랜치에서 기본 브랜치로 PR 을 합친
+ * 적이 있어야 합니다. 이름만 같은 개인 브랜치나 버려진 브랜치를 잘못 믿지 않으려는
+ * 것입니다. 줄마다 어느 PR 에서 왔는지 물으면 이 경우를 더 정확히 가릴 수 있지만,
+ * 측정해 보니 blame 요청이 7~9.6초로 늘어 요청 하나의 상한(8초)을 넘었습니다.
+ * 이 질의는 비용 1점, 0.5~0.8초입니다.
+ */
+async function findIntegrationBranch(
+  snapshot: GithubRepositorySnapshot,
+  options: GithubOptions,
+): Promise<{ name: string; oid: string } | null> {
+  /* 브랜치 이름은 위 상수라 질의 글자에 바로 넣어도 됩니다. */
+  const fields = INTEGRATION_BRANCHES.flatMap((branch, index) => [
+    `b${index}: ref(qualifiedName: "refs/heads/${branch}") { target { oid } }`,
+    `p${index}: pullRequests(baseRefName: $base, headRefName: "${branch}", states: MERGED, first: 1) { totalCount }`,
+  ]);
+  const query = `query($owner: String!, $name: String!, $base: String!) { repository(owner: $owner, name: $name) { ${fields.join(" ")} } }`;
+  const response = await fetchGithub("/graphql", options, {
+    method: "POST",
+    body: JSON.stringify({
+      query,
+      variables: { owner: snapshot.owner, name: snapshot.repo, base: snapshot.defaultBranch },
+    }),
+  });
+  if (!response.ok) throw failureFromResponse(response);
+  const json = (await response.json()) as IntegrationResponse;
+  const repository = json.data?.repository;
+  if (!repository) return null;
+
+  for (const [index, name] of INTEGRATION_BRANCHES.entries()) {
+    if (name === snapshot.defaultBranch) continue;
+    const oid = repository[`b${index}`]?.target?.oid;
+    const merged = repository[`p${index}`]?.totalCount ?? 0;
+    /* 기본 브랜치와 같은 커밋이면 다시 볼 것이 없습니다. */
+    if (oid && merged > 0 && oid !== snapshot.commitSha) return { name, oid };
+  }
+  return null;
+}
+
+/**
  * 사용자가 짠 파일 경로를 구합니다 (#372).
  *
  * 저장소 전체가 아니라 파일 고르기가 매긴 상위 후보만 blame 으로 묻습니다. 고를
@@ -501,6 +571,11 @@ async function fetchBlameLineCounts(
  * 코드가 내 경험으로 나오는 쪽을 막는 장치라서, 모를 때는 빼는 쪽으로 틀립니다.
  * 요청 자체가 실패하거나 물어본 파일의 절반 넘게 받지 못하면 반대로 거르지
  * 않습니다. 그때는 짠 파일이 없다고 단정할 근거가 없습니다(#376 리뷰).
+ *
+ * 통합 브랜치(`findIntegrationBranch`)가 있으면 같은 파일을 그 브랜치에서도 blame 하고,
+ * 거기서 받은 파일은 그 결과를 씁니다. 기본 브랜치 blame 과 나란히 불러서 기다리는
+ * 시간은 거의 늘지 않습니다. 통합 브랜치 쪽이 실패하거나 그 브랜치에 없는 파일은
+ * 기본 브랜치 결과를 씁니다. 보완하는 장치라서 분석을 막지 않습니다.
  */
 async function findAuthoredPaths(
   snapshot: GithubRepositorySnapshot,
@@ -520,16 +595,34 @@ async function findAuthoredPaths(
     batches.push(candidates.slice(start, start + BLAME_BATCH_SIZE));
   }
 
-  let counts: Array<[string, BlameLineCount | null]>;
-  try {
-    const byBatch = await Promise.all(
-      batches.map((batch) => fetchBlameLineCounts(snapshot, batch, login, options)),
+  const blameAt = async (oid: string) =>
+    new Map(
+      (
+        await Promise.all(
+          batches.map((batch) => fetchBlameLineCounts(snapshot, oid, batch, login, options)),
+        )
+      ).flatMap((byPath) => [...byPath]),
     );
-    counts = byBatch.flatMap((byPath) => [...byPath]);
+
+  /* 통합 브랜치 쪽은 던지지 않습니다. 실패하면 null 이고 기본 브랜치 결과만 씁니다. */
+  const onIntegration = findIntegrationBranch(snapshot, options)
+    .then(async (branch) =>
+      branch ? { name: branch.name, counts: await blameAt(branch.oid) } : null,
+    )
+    .catch(() => null);
+
+  let onDefault: Map<string, BlameLineCount | null>;
+  try {
+    onDefault = await blameAt(snapshot.commitSha);
   } catch (error) {
     const reason = error instanceof GithubRepositoryError ? error.reason : "unknown";
     return { authorship: { status: "unavailable", login, reason } };
   }
+  const integration = await onIntegration;
+  const counts: Array<[string, BlameLineCount | null]> = candidates.map((path) => [
+    path,
+    integration?.counts.get(path) ?? onDefault.get(path) ?? null,
+  ]);
 
   const unreadableFileCount = counts.filter(([, count]) => count === null).length;
   if (unreadableFileCount * 2 > candidates.length) {
@@ -553,6 +646,7 @@ async function findAuthoredPaths(
       authoredFileCount: authoredPaths.size,
       unreadableFileCount,
       unlinkedLineShare: totalLines > 0 ? Math.round((unlinkedLines / totalLines) * 100) / 100 : 0,
+      ...(integration ? { integrationBranch: integration.name } : {}),
     },
     authoredPaths,
   };
