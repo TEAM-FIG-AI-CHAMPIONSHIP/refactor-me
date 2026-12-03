@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   detectPlatformShells,
+  detectShadcnRoots,
   detectSubProjects,
   evidenceExclusionReason,
   outlineContent,
@@ -838,6 +839,71 @@ describe("selectRepositoryEvidenceFiles", () => {
       expect(selected).toContain("src/routes/mine.ts");
       expect(selected).not.toContain("src/routes/theirs.ts");
     });
+  });
+});
+
+describe("shadcn/ui 부품 (#340)", () => {
+  it("components.json 이 있는 폴더를 뿌리로 찾는다", () => {
+    expect(
+      detectShadcnRoots([
+        treeFile("components.json"),
+        treeFile("apps/web/components.json"),
+        treeFile("src/app.ts"),
+      ]),
+    ).toEqual(["", "apps/web/"]);
+    expect(detectShadcnRoots([treeFile("src/app.ts")])).toEqual([]);
+  });
+
+  it("뿌리 아래 ui 폴더에서 레지스트리 이름과 같은 파일만 깎는다", () => {
+    const roots = ["apps/web/"];
+    const score = (path: string) =>
+      rankEvidenceFile(
+        treeFile(path, 5_400),
+        "frontend",
+        undefined,
+        [],
+        undefined,
+        roots,
+      )!.score;
+
+    // 기본 자리와, dpm-team1-fe 처럼 `shared/ui` 로 바꾼 자리 모두 깎습니다.
+    expect(score("apps/web/src/components/ui/alert-dialog.tsx")).toBe(
+      score("apps/web/src/components/ui/my-dialog.tsx") - 40,
+    );
+    expect(score("apps/web/src/shared/ui/dialog.tsx")).toBe(
+      score("apps/web/src/shared/ui/my-dialog.tsx") - 40,
+    );
+    // 직접 짠 대문자 이름, ui 밖의 같은 이름, 뿌리 밖의 프로젝트는 그대로입니다.
+    expect(score("apps/web/src/components/ui/Button.tsx")).toBe(
+      score("apps/web/src/components/ui/MyButton.tsx"),
+    );
+    expect(score("apps/web/src/components/alert-dialog.tsx")).toBe(
+      score("apps/web/src/components/my-dialog.tsx"),
+    );
+    expect(score("apps/admin/src/components/ui/card.tsx")).toBe(
+      score("apps/admin/src/components/ui/my-card.tsx"),
+    );
+  });
+
+  it("shadcn 이 만든 큰 부품이 화면 파일의 자리를 가져가지 않는다", () => {
+    // meetlink-fe 에서 alert-dialog.tsx(5.4KB)가 한 칸을 가져갔고 인용은 0 이었습니다.
+    const dialog = "src/components/ui/alert-dialog.tsx";
+    const pick = (extra: RepositoryTreeFile[]) =>
+      selectRepositoryEvidenceFiles(
+        [
+          treeFile("package.json", 1_200),
+          ...Array.from({ length: 7 }, (_, index) =>
+            treeFile(`src/features/feature${index}/Screen.tsx`, 4_000 + index),
+          ),
+          treeFile(dialog, 5_400),
+          ...extra,
+        ],
+        "frontend",
+      ).map((file) => file.path);
+
+    expect(pick([treeFile("components.json", 400)])).not.toContain(dialog);
+    // shadcn 설정이 없으면 직접 짠 부품으로 보고 그대로 둡니다(refactor-me).
+    expect(pick([])).toContain(dialog);
   });
 });
 

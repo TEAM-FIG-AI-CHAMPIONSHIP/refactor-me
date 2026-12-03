@@ -274,7 +274,7 @@ const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
  * 도구가 만들어 준 파일도 같은 이유로 예약 자리를 쓰지 못합니다. **`isFrameworkBoilerplate`
  * 가 잡는 것 전부입니다** — `FRAMEWORK_BOILERPLATE`(`manage.py` `wsgi.py` `asgi.py`
  * `apps.py` `mockServiceWorker.js`), `ExampleUnitTest.kt` 꼴의 예제, 템플릿 크기의
- * `widget_test.dart` 와 Expo 템플릿 파일. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
+ * `widget_test.dart` 와 Expo 템플릿 파일, shadcn/ui 가 만든 부품. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
  * 저장소에서 `widget_test.dart` 가 유일한 테스트 후보라, 점수와 상관없이 테스트
  * 자리를 가져갔습니다(#258). 표본 43개는 이 해제 전후로 결과가 같습니다.
  */
@@ -619,9 +619,115 @@ function isScaffoldExample(stem: string): boolean {
   return /^example[-_.]?(?:unit|instrumented)?(?:test|spec)?$/.test(stem);
 }
 
-function isFrameworkBoilerplate(file: RepositoryTreeFile): boolean {
+const NO_ROOTS: readonly string[] = [];
+
+/**
+ * shadcn/ui 가 만들어 주는 부품 이름 (#340). `npx shadcn add` 는 `components.json` 의
+ * `ui` 자리에 이 이름 그대로(소문자 · 하이픈) 파일을 씁니다. 지금 레지스트리
+ * (`apps/v4/registry/new-york-v4/ui`)와 예전 레지스트리(`shadcn@2.1.0`)의 이름을
+ * 합쳤습니다(`toast` · `toaster` 는 예전에만 있음).
+ */
+const SHADCN_UI_STEMS = new Set([
+  "accordion",
+  "alert",
+  "alert-dialog",
+  "aspect-ratio",
+  "attachment",
+  "avatar",
+  "badge",
+  "breadcrumb",
+  "bubble",
+  "button",
+  "button-group",
+  "calendar",
+  "card",
+  "carousel",
+  "chart",
+  "checkbox",
+  "collapsible",
+  "combobox",
+  "command",
+  "context-menu",
+  "dialog",
+  "direction",
+  "drawer",
+  "dropdown-menu",
+  "empty",
+  "field",
+  "form",
+  "hover-card",
+  "input",
+  "input-group",
+  "input-otp",
+  "item",
+  "kbd",
+  "label",
+  "marker",
+  "menubar",
+  "message",
+  "message-scroller",
+  "native-select",
+  "navigation-menu",
+  "pagination",
+  "popover",
+  "progress",
+  "radio-group",
+  "resizable",
+  "scroll-area",
+  "select",
+  "separator",
+  "sheet",
+  "sidebar",
+  "skeleton",
+  "slider",
+  "sonner",
+  "spinner",
+  "switch",
+  "table",
+  "tabs",
+  "textarea",
+  "toast",
+  "toaster",
+  "toggle",
+  "toggle-group",
+  "tooltip",
+]);
+
+/**
+ * shadcn/ui 가 만든 부품인가 (#340).
+ *
+ * 웹 점검 meetlink-fe 에서 shadcn 이 만든 `components/ui/alert-dialog.tsx`(5.4KB)가
+ * 한 칸을 가져갔고, 모델은 이 파일을 한 번도 인용하지 않았습니다. 폴더 이름만으로는
+ * 가르지 않습니다. refactor-me 의 `components/ui/` 는 직접 짠 디자인 시스템입니다.
+ * 그래서 세 가지가 모두 맞을 때만 봅니다.
+ *
+ *  - 그 프로젝트에 shadcn 설정 파일 `components.json` 이 있습니다(`shadcnRoots`).
+ *  - 바로 위 폴더가 `ui` 입니다. 기본 자리는 `components/ui` 지만, dpm-team1-fe 처럼
+ *    `shared/ui` 로 바꿔 둔 저장소도 있습니다.
+ *  - 파일명이 레지스트리 이름과 대소문자까지 같습니다. 직접 짠 `Button.tsx` 는
+ *    걸리지 않습니다.
+ *
+ * 사람이 고쳐 쓰기도 하는 파일이라 빼지 않고 감점만 합니다.
+ */
+function isShadcnComponent(
+  path: string,
+  shadcnRoots: readonly string[],
+): boolean {
+  if (shadcnRoots.length === 0) return false;
+  const segments = path.split("/");
+  if (segments.length < 2 || segments[segments.length - 2] !== "ui") return false;
+  const match = /^([a-z0-9-]+)\.(?:tsx|jsx)$/.exec(segments[segments.length - 1]);
+  if (!match || !SHADCN_UI_STEMS.has(match[1])) return false;
+  return shadcnRoots.some((root) => path.startsWith(root));
+}
+
+function isFrameworkBoilerplate(
+  file: RepositoryTreeFile,
+  shadcnRoots: readonly string[] = NO_ROOTS,
+): boolean {
   const name = basename(file.path.toLowerCase());
   if (FRAMEWORK_BOILERPLATE.has(name)) return true;
+  if (isShadcnComponent(file.path, shadcnRoots)) return true;
   const templateUntil = TEMPLATE_UNTIL_BYTES[name.replace(/-/g, "")];
   if (templateUntil !== undefined) return (file.size ?? 0) < templateUntil;
   return isScaffoldExample(fileStem(file.path));
@@ -731,6 +837,22 @@ export function detectPlatformShells(
   return rootManifest && folders.size >= 2 ? folders : NO_SHELLS;
 }
 
+/**
+ * shadcn/ui 를 쓰는 프로젝트의 뿌리 폴더 (#340). 그 폴더에 shadcn 설정 파일
+ * `components.json` 이 있습니다. 저장소 뿌리면 `""`, 하위 프로젝트면 `"apps/web/"` 처럼
+ * 끝에 `/` 를 붙입니다. 이 아래의 `ui/` 폴더만 `isShadcnComponent` 가 봅니다.
+ */
+export function detectShadcnRoots(
+  files: readonly RepositoryTreeFile[],
+): readonly string[] {
+  const roots = files
+    .filter(
+      (file) => file.type === "blob" && basename(file.path) === "components.json",
+    )
+    .map((file) => file.path.slice(0, file.path.length - "components.json".length));
+  return roots.length === 0 ? NO_ROOTS : roots;
+}
+
 /** 제품 코드가 아닌 것이 사는 폴더. 경로 어디에 있든 봅니다. */
 const SIDE_FOLDERS = new Set([
   "example",
@@ -797,6 +919,7 @@ export function rankEvidenceFile(
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
   subProjects: readonly { directory: string; roleId: string }[] = [],
   platformShells: ReadonlySet<string> = NO_SHELLS,
+  shadcnRoots: readonly string[] = NO_ROOTS,
 ): SelectedEvidenceFile | null {
   if (evidenceExclusionReason(file, limits)) return null;
 
@@ -813,7 +936,7 @@ export function rankEvidenceFile(
 
   if (looksLikeDataFile(file.path)) score -= 25;
   // 35 부터 평평합니다. 그 아래에서는 벌점을 줘도 같은 점수로 뭉친 무리를 못 넘습니다.
-  if (isFrameworkBoilerplate(file)) score -= 40;
+  if (isFrameworkBoilerplate(file, shadcnRoots)) score -= 40;
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
@@ -859,9 +982,17 @@ export function selectRepositoryEvidenceFiles(
 
   const subProjects = detectSubProjects(files);
   const platformShells = detectPlatformShells(files);
+  const shadcnRoots = detectShadcnRoots(files);
   const ranked = files
     .map((file) =>
-      rankEvidenceFile(file, roleId, limits, subProjects, platformShells),
+      rankEvidenceFile(
+        file,
+        roleId,
+        limits,
+        subProjects,
+        platformShells,
+        shadcnRoots,
+      ),
     )
     .filter((file): file is SelectedEvidenceFile => file !== null)
     // README 는 근거 파일 자리를 쓰지 않습니다. 설계 §11.2 대로 README 만 인용한
@@ -872,7 +1003,8 @@ export function selectRepositoryEvidenceFiles(
     // 팀원이 짠 파일은 후보에서만 뺍니다. 파일 목록에서 미리 지우고 넘기면 팀원이
     // 만든 `package.json` 도 같이 빠져, 위의 하위 프로젝트 찾기가 `frontend/`
     // `backend/` 를 못 찾고 감점과 직무 칸 제외가 함께 꺼집니다. 그래서 하위
-    // 프로젝트와 플랫폼 껍데기는 전체 목록에서 찾고 여기서 거릅니다 (#372).
+    // 프로젝트, 플랫폼 껍데기, shadcn 설정(`components.json`)은 전체 목록에서 찾고
+    // 여기서 거릅니다 (#372).
     .filter((file) => !authoredPaths || authoredPaths.has(file.path))
     .sort(compareFiles);
 
@@ -916,7 +1048,7 @@ export function selectRepositoryEvidenceFiles(
   /** 예약 자리를 쓸 수 있는 파일인가 — 너무 작거나 도구가 만들어 준 파일은 못 씁니다. */
   const canHoldQuota = (candidate: SelectedEvidenceFile) =>
     (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
-    !isFrameworkBoilerplate(candidate);
+    !isFrameworkBoilerplate(candidate, shadcnRoots);
 
   /**
    * 직무 파일 자리 (#340). 고른 직무의 목록에 맞는 파일 가운데 점수가 가장 높은 것
