@@ -918,6 +918,29 @@ describe("shadcn/ui 부품 (#340)", () => {
     );
   });
 
+  it("예전 레지스트리가 ui/ 에 둔 use-toast.ts 도 깎는다 (#388 리뷰)", () => {
+    const files = [
+      treeFile("components.json"),
+      treeFile("components/ui/toast.tsx", 4_800),
+      treeFile("components/ui/toaster.tsx", 800),
+      treeFile("components/ui/use-toast.ts", 3_900),
+    ];
+    const folders = detectShadcnFolders(files);
+    expect(folders).toEqual(new Set(["components/ui/"]));
+    const score = (path: string) =>
+      rankEvidenceFile(
+        treeFile(path, 3_900),
+        "frontend",
+        undefined,
+        [],
+        undefined,
+        folders,
+      )!.score;
+    expect(score("components/ui/use-toast.ts")).toBe(
+      score("components/ui/use-notice.ts") - 40,
+    );
+  });
+
   it("shadcn 이 만든 큰 부품이 화면 파일의 자리를 가져가지 않는다", () => {
     // meetlink-fe 에서 alert-dialog.tsx(5.4KB)가 한 칸을 가져갔고 인용은 0 이었습니다.
     const dialog = "src/components/ui/alert-dialog.tsx";

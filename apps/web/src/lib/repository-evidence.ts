@@ -634,7 +634,9 @@ const NO_FOLDERS: ReadonlySet<string> = new Set();
  * shadcn/ui 가 만들어 주는 부품 이름 (#340). `npx shadcn add` 는 `components.json` 의
  * `ui` 자리에 이 이름 그대로(소문자 · 하이픈) 파일을 씁니다. 지금 레지스트리
  * (`apps/v4/registry/new-york-v4/ui`)와 예전 레지스트리(`shadcn@2.1.0`)의 이름을
- * 합쳤습니다(`toast` · `toaster` 는 예전에만 있음).
+ * 합쳤습니다(`toast` · `toaster` 는 예전에만 있음). `use-toast` 는 `shadcn-ui@0.8.0`
+ * 레지스트리까지 `ui/` 에 `.ts` 로 들어 있었습니다(#388 리뷰). `shadcn@2.1.0` 부터는
+ * `hooks/` 로 옮겨졌습니다.
  */
 const SHADCN_UI_STEMS = new Set([
   "accordion",
@@ -700,6 +702,7 @@ const SHADCN_UI_STEMS = new Set([
   "toggle",
   "toggle-group",
   "tooltip",
+  "use-toast",
 ]);
 
 /** shadcn 부품 폴더로 보려면 한 폴더에 레지스트리 이름 파일이 이만큼 있어야 합니다. */
@@ -707,7 +710,7 @@ const SHADCN_FOLDER_MIN_FILES = 3;
 
 /** 파일명이 shadcn 레지스트리 이름과 대소문자까지 같은가. 직접 짠 `Button.tsx` 는 아닙니다. */
 function isShadcnRegistryName(name: string): boolean {
-  const match = /^([a-z0-9-]+)\.(?:tsx|jsx)$/.exec(name);
+  const match = /^([a-z0-9-]+)\.(?:tsx|jsx|ts)$/.exec(name);
   return match !== null && SHADCN_UI_STEMS.has(match[1]);
 }
 
