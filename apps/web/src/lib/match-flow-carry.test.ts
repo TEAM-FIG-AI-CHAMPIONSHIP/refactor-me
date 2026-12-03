@@ -156,6 +156,7 @@ const CURRENT = currentAnalysisVersions(4);
 function flow(
   analyses: RepositoryAnalysis[],
   keywords: Record<string, string[]>,
+  githubLogin = "",
 ): MatchFlow {
   return {
     role: "backend",
@@ -163,6 +164,7 @@ function flow(
     repositories: analyses.map((a) => a.url),
     repositoryKeywords: keywords,
     analyses: Object.fromEntries(analyses.map((a) => [a.url, a])),
+    githubLogin,
   };
 }
 
@@ -216,6 +218,71 @@ describe("carriedFromFlow", () => {
       analyses: {},
       repositoryKeywords: {},
     });
+  });
+});
+
+/**
+ * 같은 저장소라도 GitHub 아이디마다 고른 파일이 다릅니다(#372). 아이디를 바꾼
+ * 사람에게 옛 아이디로 낸 후보를 보여 주면, 서버 캐시 키에 아이디를 넣어 막은
+ * 문제가 브라우저 세션에서 되살아납니다.
+ */
+describe("carriedFromFlow: GitHub 아이디 (#372)", () => {
+  const byLogin = (url: string, githubLogin: string | null | undefined) => ({
+    ...withVersions(url, CURRENT),
+    ...(githubLogin === undefined ? {} : { githubLogin }),
+  });
+
+  it("지금 칸의 아이디와 같은 아이디로 낸 분석은 남긴다(대소문자 무시)", () => {
+    const carried = carriedFromFlow(
+      flow([byLogin("a", "meteorqz6")], { a: ["spring"] }, "meteorqz6"),
+      4,
+      "MeteorQZ6",
+    );
+
+    expect(Object.keys(carried.analyses)).toEqual(["a"]);
+  });
+
+  it("아이디를 바꾸면 옛 아이디로 낸 분석은 키워드까지 버린다", () => {
+    const carried = carriedFromFlow(
+      flow([byLogin("a", "meteorqz6")], { a: ["spring"] }, "meteorqz6"),
+      4,
+      "DaeunSon",
+    );
+
+    expect(carried.analyses).toEqual({});
+    expect(carried.repositoryKeywords).toEqual({});
+  });
+
+  it("아이디 없이 낸 분석은 아이디를 넣으면 버리고, 비우면 다시 쓴다", () => {
+    const withoutLogin = flow([byLogin("a", null)], {});
+
+    expect(carriedFromFlow(withoutLogin, 4, "meteorqz6").analyses).toEqual({});
+    expect(Object.keys(carriedFromFlow(withoutLogin, 4, "").analyses)).toEqual(["a"]);
+  });
+
+  it("이 칸이 생기기 전에 담긴 분석은 아이디 없이 낸 것으로 본다", () => {
+    const legacy = flow([byLogin("a", undefined)], {});
+
+    expect(Object.keys(carriedFromFlow(legacy, 4, "").analyses)).toEqual(["a"]);
+    expect(carriedFromFlow(legacy, 4, "meteorqz6").analyses).toEqual({});
+  });
+
+  it("아이디를 안 넘기면 흐름에 저장된 아이디를 쓴다", () => {
+    /* 저장소 화면이 체크를 풀 때 "고치기 전에 화면에 보였던 분석" 을 이렇게
+       꺼냅니다. */
+    const saved = flow([byLogin("a", "meteorqz6")], {}, "meteorqz6");
+
+    expect(Object.keys(carriedFromFlow(saved, 4).analyses)).toEqual(["a"]);
+  });
+
+  it("버려진 저장소는 다시 분석할 목록에 오른다", () => {
+    const carried = carriedFromFlow(
+      flow([byLogin("a", "meteorqz6")], {}, "meteorqz6"),
+      4,
+      "DaeunSon",
+    );
+
+    expect(repositoriesToAnalyze(["a"], carried, false)).toEqual(["a"]);
   });
 });
 

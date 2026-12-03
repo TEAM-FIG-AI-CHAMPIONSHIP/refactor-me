@@ -68,6 +68,21 @@ describe("읽는 규칙 목록", () => {
     expect(ruleProblems(catalog, EVIDENCE_RULES_BY_GROUP)).toEqual([]);
   });
 
+  it("직무와 상관없이 해본 것 12개에 모두 규칙이 있고, 모든 직무의 프롬프트에 실린다 (#372)", () => {
+    const foundation = catalog.groups.find((group) => group.id === "foundation");
+    const ids = (foundation?.items ?? []).map((item) => item.id);
+    expect(ids).toHaveLength(12);
+    expect(
+      EVIDENCE_RULES_BY_GROUP.foundation.map((r) => r.experienceId).sort(),
+    ).toEqual([...ids].sort());
+
+    for (const roleId of ROLES) {
+      const prompt = buildSystemPrompt(catalog, roleId);
+      expect(prompt).toContain("## 고르기 전에 확인할 것");
+      for (const id of ids) expect(prompt).toContain(`- \`${id}\``);
+    }
+  });
+
   it("다른 묶음의 id, 없는 id, 모델에게 보내지 않는 id, 같은 id 두 번, 빈 mustShow 를 잡는다", () => {
     const problems = ruleProblems(catalog, {
       foundation: [
@@ -126,6 +141,24 @@ describe("읽는 규칙을 프롬프트에 넣기", () => {
       foundation: [rule("environment-config")],
     });
     expect(without).not.toContain("이것만으로는 아님");
+  });
+
+  it("규칙에 맞지 않는 후보를 둘로 나눠 지시한다 (#340 C 의견)", () => {
+    const prompt = buildSystemPrompt(catalog, "backend", {
+      foundation: [rule("environment-config", ["코드 안에 둔 상수"])],
+    });
+    const section = prompt.slice(
+      prompt.indexOf("## 고르기 전에 확인할 것"),
+      prompt.indexOf("## 무엇을 고르나"),
+    );
+
+    /* `보여야 하는 것` 이 보이면 분명함으로 고릅니다. */
+    expect(section).toContain("`보여야 하는 것` 이 보일 때만 `strong_signal` 로 고릅니다");
+    /* 안 보여도 관련 코드가 보이면 버리지 않고 낮춰서 고릅니다. 근거 파일이
+       8개에 안 들어왔을 수 있습니다. */
+    expect(section).toContain("관련된 코드가 보이면 `needs_confirmation` 으로 고릅니다");
+    /* 잘못 읽은 것만 보이면 고르지 않습니다. */
+    expect(section).toContain("`이것만으로는 아님` 에 적힌 것만 보이면 관련 코드로 보지 않고 고르지 않습니다");
   });
 
   it("규칙 구역은 경험 목록 뒤, 고르는 법 앞에 온다", () => {

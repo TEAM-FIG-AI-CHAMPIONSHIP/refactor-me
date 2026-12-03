@@ -80,7 +80,11 @@ curl -s localhost:3000/api/repository-analysis \
 Send `githubLogin` to analyze only the files that person wrote (#372). The route
 asks GitHub blame about the top 40 candidate files, in two GraphQL requests of 20
 files each, and keeps the files where that login wrote at least half of the
-lines. Without it nothing is filtered. The reply carries `authorship`:
+lines. If the repository has an integration branch (`develop`, `dev` or
+`development`) that has been merged into the default branch through pull
+requests, the same files are blamed on that branch too and its result wins:
+squash-merging `develop` into the default branch makes whoever opened that pull
+request the author of every line in it. Without a login nothing is filtered. The reply carries `authorship`:
 `not_requested`, `applied`, or `unavailable` when blame could not be fetched (a
 failed request, or more than half of the files came back empty). In that last case
 the files are not filtered, because a failed request is no proof that the person
@@ -89,7 +93,14 @@ and the share of lines whose commit author is not linked to any GitHub account; 
 high share with nothing kept usually means the person's commit email is not
 registered on their account. Results with unreadable files are not cached, and
 `unavailable` and partial runs are counted in Sentry without the repository URL or
-login.
+login. A malformed login is answered with `invalid_github_login`. When the filter
+keeps nothing the route answers `unlinked_commit_email` if at least half of the
+lines have no linked account, and `no_authored_files` otherwise, instead of the
+generic `no_usable_evidence`. The repository screen offers the login as an
+optional field above the repositories, sends one login for all repositories, keeps
+it in the session, and analyzes a repository again when the login changes. Without
+a login the screen analyzes the whole repository and tells the user above the
+candidates that teammates' code may be mixed in.
 
 Token counting uses `count_tokens`, which is not billed. When it cannot run, the
 reply carries `inputTokens: null` together with a `tokenCountError` saying why —

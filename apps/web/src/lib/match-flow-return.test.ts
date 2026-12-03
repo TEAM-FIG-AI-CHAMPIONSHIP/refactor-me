@@ -103,6 +103,7 @@ describe("matchExit — 1단계와 나가기 버튼", () => {
     repositories: [],
     repositoryKeywords: {},
     analyses: {},
+    githubLogin: "",
   });
 
   it("회사 화면에서 들어왔으면 그 화면으로 나간다", () => {
@@ -137,6 +138,109 @@ describe("matchExit — 1단계와 나가기 버튼", () => {
     expect(matchExit(null)).toEqual({
       href: routes.match,
       label: "직무 선택",
+    });
+  });
+});
+
+/**
+ * GitHub 아이디는 흐름에 하나 담기고(#372), 세션을 읽을 때 옛 값은 "아이디 없이
+ * 낸 것" 으로 읽힙니다. 화면은 이 값으로 세션 분석을 다시 쓸지 가릅니다.
+ */
+describe("GitHub 아이디를 세션에 담고 읽기 (#372)", () => {
+  const KEY = "refactor.me.match-flow.v1";
+  const stored = () =>
+    JSON.parse(String(window.sessionStorage.getItem(KEY))) as { githubLogin?: unknown };
+  const analysis = {
+    url: "https://github.com/a/b",
+    commitSha: "sha",
+    roleId: "frontend",
+    keywords: [],
+    versions: { analysisVersion: 1, promptVersion: 6, catalogVersion: 5, selectionVersion: 15 },
+    candidates: [
+      {
+        experienceId: "http-contract",
+        statement: "s",
+        evidenceLevel: "strong_signal" as const,
+        evidence: [
+          {
+            repositoryUrl: "https://github.com/a/b",
+            commitSha: "sha",
+            path: "src/a.ts",
+            startLine: 1,
+            endLine: 2,
+            summary: "s",
+          },
+        ],
+        confirmationQuestion: "q",
+      },
+    ],
+  };
+
+  it("저장소를 담을 때 넘긴 아이디를 흐름에 남긴다", () => {
+    saveMatchRepositories("frontend", [], {}, {}, "meteorqz6");
+
+    expect(stored().githubLogin).toBe("meteorqz6");
+  });
+
+  it("아이디를 안 넘기고 담으면 같은 직무 흐름의 아이디를 그대로 둔다", () => {
+    saveMatchRepositories("frontend", [], {}, {}, "meteorqz6");
+    saveMatchRepositories("frontend", [], {});
+
+    expect(stored().githubLogin).toBe("meteorqz6");
+  });
+
+  it("다른 직무로 담으면 아이디를 물려받지 않는다", () => {
+    saveMatchRepositories("frontend", [], {}, {}, "meteorqz6");
+    saveMatchRepositories("backend", [], {});
+
+    expect(stored().githubLogin).toBe("");
+  });
+
+  it("같은 직무로 다시 들어와도 아이디를 그대로 둔다", () => {
+    saveMatchRepositories("frontend", [], {}, {}, "meteorqz6");
+    beginMatchFlow("frontend", "/match/frontend/result/toss");
+
+    expect(stored().githubLogin).toBe("meteorqz6");
+  });
+
+  it("이 칸이 생기기 전에 담긴 분석은 아이디 없이, 거르지 않고 낸 것으로 읽는다", () => {
+    window.sessionStorage.setItem(
+      KEY,
+      JSON.stringify({
+        role: "frontend",
+        returnTo: "/match/frontend/result",
+        repositories: [analysis.url],
+        repositoryKeywords: {},
+        analyses: { [analysis.url]: analysis },
+      }),
+    );
+
+    const { analyses } = finishMatchFlow("frontend");
+
+    expect(analyses[analysis.url]).toMatchObject({
+      githubLogin: null,
+      authorship: { status: "not_requested" },
+    });
+  });
+
+  it("아이디로 낸 분석은 그 아이디와 결과를 그대로 읽는다", () => {
+    const filtered = {
+      ...analysis,
+      githubLogin: "meteorqz6",
+      authorship: {
+        status: "applied",
+        login: "meteorqz6",
+        checkedFileCount: 40,
+        authoredFileCount: 5,
+        unreadableFileCount: 0,
+        unlinkedLineShare: 0,
+      } as const,
+    };
+    saveMatchRepositories("frontend", [analysis.url], {}, { [analysis.url]: filtered }, "meteorqz6");
+
+    expect(finishMatchFlow("frontend").analyses[analysis.url]).toMatchObject({
+      githubLogin: "meteorqz6",
+      authorship: { status: "applied", authoredFileCount: 5 },
     });
   });
 });

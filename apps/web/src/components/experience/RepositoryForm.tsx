@@ -25,10 +25,12 @@ import {
 } from "@/lib/match-flow-store";
 import {
   analyzeRepository,
+  INVALID_GITHUB_LOGIN_MESSAGE,
   settleAnalyses,
   type RepositoryAnalysis,
   type SettledAnalysis,
 } from "@/lib/repository-analysis/browser";
+import { cleanGithubLogin, isGithubLogin } from "@/lib/github-login";
 import { mergeRepositoryCandidates } from "@/lib/repository-analysis/merge";
 import { track } from "@/lib/analytics/track";
 import { roleItemIds } from "@/lib/personalize";
@@ -90,6 +92,12 @@ export function RepositoryForm({
   /* 고른 경험. 저장이 막힌 브라우저에서도 이 화면은 화면 상태로 돌게
      `ExperienceForm` 의 `draft` 와 같은 식으로 둡니다. */
   const [picked, setPicked] = useState<string[] | null>(null);
+  /* GitHub 아이디 칸(#372). 저장소 칸처럼 고치는 동안은 화면 상태에 두고,
+     분석하거나 다음 단계로 넘어갈 때 세션에 담습니다. */
+  const [loginDraft, setLoginDraft] = useState<string | null>(null);
+  const githubLogin = loginDraft ?? flow?.githubLogin ?? "";
+  const login = cleanGithubLogin(githubLogin);
+  const loginInvalid = login !== "" && !isGithubLogin(login);
 
   const repositories =
     draft ??
@@ -100,8 +108,9 @@ export function RepositoryForm({
         : [""]);
 
   /* 화면과 저장이 같은 값을 봅니다(#199). 옛 판정과 그 키워드를 거르는
-     일은 `carriedFromFlow` 한 곳에서 합니다. */
-  const carried = carriedFromFlow(flow, catalogVersion);
+     일은 `carriedFromFlow` 한 곳에서 합니다. 지금 칸에 적힌 아이디와 다른
+     아이디로 낸 분석도 여기서 빠져, 그 저장소는 다시 분석됩니다(#372). */
+  const carried = carriedFromFlow(flow, catalogVersion, login);
 
   /* 칸 하나의 상태. 이번에 누른 결과가 먼저고, 이 세션에서 아직 안
      눌렀으면 뒤로 갔다 온 것일 수 있어 세션에 남은 분석을 씁니다(§13.1). */
@@ -127,6 +136,23 @@ export function RepositoryForm({
     }),
   ).filter((candidate) => selectable.has(candidate.experienceId));
 
+  /* 아이디 없이 낸 분석에서 이 직무 후보가 나왔는지(#372). 그러면 카드 위에
+     팀원 코드가 섞였을 수 있다고 한 번 알립니다. 지금 칸의 아이디가 아니라
+     분석에 남은 `authorship` 을 봅니다. 세션에 남은 분석과 이번에 받은 결과가
+     같이 보이는데, 어느 쪽이든 실제로 걸렀는지는 분석이 알고 있습니다. */
+  const unfilteredCandidates = repositories.some((repository) => {
+    const url = repository.trim();
+    const status = url ? statusOf(url) : undefined;
+    return (
+      status?.kind === "done" &&
+      (status.analysis.authorship?.status ?? "not_requested") ===
+        "not_requested" &&
+      status.analysis.candidates.some((candidate) =>
+        selectable.has(candidate.experienceId),
+      )
+    );
+  });
+
   const itemIds = picked ?? experience?.itemIds ?? [];
 
   /* 고르는 즉시 경험 입력에 담습니다. 다음 화면 목록에서 켜진 채로 보이고,
@@ -150,10 +176,15 @@ export function RepositoryForm({
    * "화면에 보였던 분석" 은 세션에 남은 것과 이번 화면에서 받은 것
    * (`statuses`)을 합친 것입니다 — 칸을 지운 뒤 다시 분석하면 세션에서는
    * 이미 빠져 있습니다.
+   *
+   * 세션 쪽은 `carried` 가 아니라 **세션에 저장된 아이디** 기준으로 꺼냅니다
+   * (#372). 아이디 칸을 고치면 `carried` 에서는 옛 아이디 분석이 빠지는데, 그
+   * 카드는 고치기 전에 화면에 보였던 것이라 거기서 고른 체크도 같이 풀어야
+   * 합니다.
    */
   const releasePicks = (kept: RepositoryAnalysis[], repos: string[]) => {
     const shown = [
-      ...Object.values(carried.analyses),
+      ...Object.values(carriedFromFlow(flow, catalogVersion).analyses),
       ...Object.values(statuses).flatMap((status) =>
         status.kind === "done" ? [status.analysis] : [],
       ),
@@ -177,7 +208,7 @@ export function RepositoryForm({
       fresh,
       carried,
     );
-    saveMatchRepositories(role, urls, keywords, analyses);
+    saveMatchRepositories(role, urls, keywords, analyses, login);
     releasePicks(Object.values(analyses), urls);
   };
 
@@ -203,6 +234,22 @@ export function RepositoryForm({
         currentIndex === index ? next : current,
       ),
     );
+    setAnalyzed(false);
+  };
+
+  /**
+   * 아이디 칸을 고칩니다(#372).
+   *
+   * 이번 화면에서 받은 결과(`statuses`)를 비웁니다. 그 결과는 고치기 전
+   * 아이디로 낸 것이라, 남겨 두면 다른 사람 기준의 후보가 칸에 그대로 보입니다.
+   * 세션에 남은 분석은 `carried` 가 아이디로 거르므로, 원래 아이디로 되돌리면
+   * 다시 보입니다. 체크는 저장소 칸을 고칠 때처럼 여기서 풀지 않고, 분석하거나
+   * 넘어갈 때 풉니다. 한 글자씩 칠 때마다 풀면 고치다 만 아이디 때문에 체크가
+   * 풀립니다.
+   */
+  const updateLogin = (next: string) => {
+    setLoginDraft(next);
+    setStatuses({});
     setAnalyzed(false);
   };
 
@@ -284,14 +331,19 @@ export function RepositoryForm({
     try {
       const results = await settleAnalyses(toAnalyze, async (url) => {
         const started = performance.now();
-        const outcome = await analyzeRepository(url, role);
-        /* 저장소 하나마다 한 번 보냅니다. 주소는 싣지 않고, 실패면 이유
-           코드만 싣습니다 — 성공률과 실패 이유별 건수를 여기서 셉니다. */
+        const outcome = await analyzeRepository(url, role, login);
+        /* 저장소 하나마다 한 번 보냅니다. 주소와 아이디는 싣지 않고, 실패면
+           이유 코드만 싣습니다. 성공률과 실패 이유별 건수, 아이디를 넣어
+           거른 비율을 여기서 셉니다. */
         const duration_ms = Math.round(performance.now() - started);
         track(
           "repository_analysis_finished",
           outcome.ok
-            ? { ok: true, duration_ms }
+            ? {
+                ok: true,
+                duration_ms,
+                authorship: outcome.analysis.authorship?.status ?? "not_requested",
+              }
             : { ok: false, reason: outcome.reason, duration_ms },
         );
         return outcome;
@@ -333,8 +385,49 @@ export function RepositoryForm({
           title={`refactor.me — ${role}/repository — bash`}
           bodyClassName="flex flex-col gap-4 p-5 font-sans sm:p-6"
         >
-          {/* 몇 개까지 넣을 수 있는지는 입력을 시작하기 전에 알아야 해서 맨
-              위에 셸 주석으로 둡니다 — 첫 화면 태그라인 · 업그레이드 카드와
+          {/* GitHub 아이디(#372). 넣으면 저장소마다 그 사람이 짠 파일만 봅니다.
+              팀원이 짠 코드가 내 경험으로 나오지 않게 하려는 것이고, 무엇을 하는
+              칸인지 저장소를 넣기 전에 알아야 해서 맨 위에 둡니다. 저장소 칸과 같은
+              줄 모양으로 두고, 아이디는 사람 하나에 하나라 저장소마다 두지
+              않습니다.
+
+              비워도 분석합니다(#379 리뷰). 꼭 받으면 커밋 이메일을 계정에 등록하지
+              않은 사람과 남의 저장소를 보여 주는 시연에서 분석을 아예 할 수
+              없습니다. 대신 비운 채 낸 후보에는 카드 위에 팀원 코드가 섞였을 수
+              있다고 알립니다(`unfilteredCandidates`). */}
+          <div className="flex flex-col gap-2">
+            <p className="flex gap-3 text-body-sm text-comment">
+              <span aria-hidden="true" className="shrink-0 font-mono">
+                #
+              </span>
+              <span>
+                GitHub 아이디를 넣어 주세요. 저장소에서 내가 짠 파일만 살펴볼게요
+              </span>
+            </p>
+            <div className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-3.5 font-mono text-body-sm text-accent"
+              >
+                $
+              </span>
+              <div className="min-w-0 flex-1">
+                <RepoField
+                  value={githubLogin}
+                  onChange={updateLogin}
+                  onRemove={githubLogin !== "" ? () => updateLogin("") : undefined}
+                  removeLabel="GitHub 아이디 지우기"
+                  error={loginInvalid ? INVALID_GITHUB_LOGIN_MESSAGE : undefined}
+                  inputMode="text"
+                  placeholder="GitHub 아이디"
+                  aria-label="GitHub 아이디"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 몇 개까지 넣을 수 있는지는 입력을 시작하기 전에 알아야 해서 저장소
+              칸 위에 셸 주석으로 둡니다. 첫 화면 태그라인, 업그레이드 카드와
               같은 표현입니다. `#` 만 고정폭이고 한글은 본문 글꼴입니다.
               전에는 `저장소 추가` 버튼 안에 `2/3` 을 넣었는데 버튼이 무거워
               보였고, 다 차서 꺼지면 이유가 꺼진 버튼 안 흐린 숫자뿐이었습니다. */}
@@ -397,13 +490,31 @@ export function RepositoryForm({
                         저장소를 살펴보는 중이에요…
                       </span>
                     )}
-                    {status?.kind === "done" && (
-                      <span className="text-caption text-ink-soft">
-                        {found
-                          ? "경험 후보를 찾았어요"
-                          : "이 저장소에서는 경험 후보를 찾지 못했어요"}
-                      </span>
-                    )}
+                    {status?.kind === "done" &&
+                      (status.analysis.authorship?.status === "applied" ? (
+                        <span className="text-caption text-ink-soft">
+                          {found
+                            ? "내가 짠 파일에서 경험 후보를 찾았어요"
+                            : "내가 짠 파일에서는 경험 후보를 찾지 못했어요"}
+                        </span>
+                      ) : (
+                        <span className="text-caption text-ink-soft">
+                          {found
+                            ? "경험 후보를 찾았어요"
+                            : "이 저장소에서는 경험 후보를 찾지 못했어요"}
+                        </span>
+                      ))}
+                    {/* 아이디를 넣었는데 GitHub 쪽 사정으로 가려내지 못한 경우입니다.
+                        후보는 그대로 쓸 수 있어서 막지 않고, 팀원 코드가 섞였을 수
+                        있다는 것만 알립니다(#372). 오류 문구의 경고 색(`text-warn`)을
+                        쓰면 분석이 실패한 것처럼 읽혀서 본문 색으로 둡니다(#379
+                        리뷰). */}
+                    {status?.kind === "done" &&
+                      status.analysis.authorship?.status === "unavailable" && (
+                        <span className="text-caption text-ink">
+                          팀원이 짠 코드를 가려내지 못했어요. 후보에 섞여 있을 수 있어요
+                        </span>
+                      )}
                   </div>
                 </div>
               );
@@ -424,7 +535,9 @@ export function RepositoryForm({
             <Button
               variant="secondary"
               onClick={runAnalysis}
-              disabled={invalid || analyzing || nothingToAnalyze}
+              disabled={
+                invalid || loginInvalid || analyzing || nothingToAnalyze
+              }
             >
               <span aria-hidden="true" className="font-mono text-accent">
                 $
@@ -451,6 +564,11 @@ export function RepositoryForm({
           candidates={candidates}
           checkedIds={new Set(itemIds)}
           onToggle={toggleCandidate}
+          notice={
+            unfilteredCandidates
+              ? "팀 저장소면 팀원이 짠 코드가 섞여 있을 수 있어요. 아이디를 넣으면 내가 짠 파일만 봐요"
+              : undefined
+          }
         />
       )}
 
@@ -469,7 +587,7 @@ export function RepositoryForm({
           <Button
             variant="primary"
             onClick={goNext}
-            disabled={invalid || analyzing}
+            disabled={invalid || loginInvalid || analyzing}
           >
             경험 입력
           </Button>

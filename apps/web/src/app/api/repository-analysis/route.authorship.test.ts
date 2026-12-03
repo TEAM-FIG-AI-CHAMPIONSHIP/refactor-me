@@ -209,3 +209,45 @@ describe("POST /api/repository-analysis: 사용자가 짠 파일만 고르기 (#
     expect(reportError).not.toHaveBeenCalled();
   });
 });
+
+describe("POST /api/repository-analysis: 걸렀더니 고를 파일이 없을 때 (#372)", () => {
+  const nothingKept = (unlinkedLineShare: number): RepositoryEvidenceBundle => ({
+    ...bundle({
+      status: "applied",
+      login: "meteorqz6",
+      checkedFileCount: 40,
+      authoredFileCount: 0,
+      unreadableFileCount: 0,
+      unlinkedLineShare,
+    }),
+    files: [],
+    selectedFileCount: 0,
+  });
+
+  it("짠 파일이 없으면 저장소 탓이 아니라 아이디 쪽 이유로 답한다", async () => {
+    collect.mockResolvedValue(nothingKept(0.1));
+
+    const response = await post("meteorqz6");
+
+    expect(response.status).toBe(422);
+    expect(await response.json()).toEqual({ ok: false, reason: "no_authored_files" });
+    expect(callAnalysis).not.toHaveBeenCalled();
+  });
+
+  it("받은 줄의 절반 이상이 계정과 연결되지 않았으면 커밋 이메일 문제로 답한다 (#376 리뷰)", async () => {
+    collect.mockResolvedValue(nothingKept(0.5));
+
+    const response = await post("meteorqz6");
+
+    expect(response.status).toBe(422);
+    expect(await response.json()).toEqual({ ok: false, reason: "unlinked_commit_email" });
+  });
+
+  it("아이디 없이 고를 파일이 없으면 전처럼 볼 만한 코드가 없다고 답한다", async () => {
+    collect.mockResolvedValue({ ...bundle({ status: "not_requested" }), files: [] });
+
+    const response = await post();
+
+    expect(await response.json()).toEqual({ ok: false, reason: "no_usable_evidence" });
+  });
+});

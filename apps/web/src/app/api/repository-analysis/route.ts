@@ -1,8 +1,9 @@
 import {
   collectRepositoryEvidence,
   GithubRepositoryError,
-  isGithubLogin,
+  type AuthorshipFilter,
 } from "@/lib/github-repository";
+import { cleanGithubLogin, isGithubLogin } from "@/lib/github-login";
 import { getExperienceCatalog } from "@/lib/data";
 import { selectableExperienceIds } from "@/lib/experience-prompt";
 import {
@@ -132,10 +133,34 @@ function statusFor(reason: RepositoryAnalysisFailure): number {
     case "analysis_budget_exceeded":
       return 413;
     case "no_usable_evidence":
+    case "no_authored_files":
+    case "unlinked_commit_email":
       return 422;
+    case "invalid_github_login":
+      return 400;
     default:
       return 502;
   }
+}
+
+/** 받은 줄 가운데 계정과 연결되지 않은 줄이 이 비율 이상이면 커밋 이메일 문제로 봅니다. */
+const UNLINKED_EMAIL_SHARE = 0.5;
+
+/**
+ * 고른 파일이 없을 때의 이유 (#372).
+ *
+ * 아이디로 걸러서 0개가 됐으면 "볼 만한 코드가 없다" 가 아닙니다. 그렇게 답하면
+ * 사용자는 저장소 탓으로 알고, 아이디를 고치거나 비우면 되는 줄 모릅니다. 받은 줄의
+ * 절반 이상이 계정과 연결되지 않은 작성자 것이면 커밋 이메일을 계정에 등록하지 않은
+ * 것일 가능성이 커서 따로 답합니다(#376 리뷰).
+ */
+function emptySelectionReason(authorship: AuthorshipFilter): RepositoryAnalysisFailure {
+  if (authorship.status !== "applied" || authorship.authoredFileCount > 0) {
+    return "no_usable_evidence";
+  }
+  return authorship.unlinkedLineShare >= UNLINKED_EMAIL_SHARE
+    ? "unlinked_commit_email"
+    : "no_authored_files";
 }
 
 type Body = { url?: unknown; roleId?: unknown; dryRun?: unknown; githubLogin?: unknown };
@@ -148,7 +173,7 @@ type Body = { url?: unknown; roleId?: unknown; dryRun?: unknown; githubLogin?: u
 function readGithubLogin(value: unknown): string | null | "invalid" {
   if (value === undefined || value === null) return null;
   if (typeof value !== "string") return "invalid";
-  const login = value.trim().replace(/^@/, "");
+  const login = cleanGithubLogin(value);
   if (login === "") return null;
   return isGithubLogin(login) ? login : "invalid";
 }
@@ -165,10 +190,11 @@ export async function POST(request: Request): Promise<Response> {
   if (typeof url !== "string" || url.trim() === "") return fail("invalid_url", 400);
   if (typeof roleId !== "string" || roleId.trim() === "")
     return fail("invalid_url", 400);
-  /* 직무가 비었을 때처럼 "요청이 잘못됐다" 로 답합니다. 아이디를 넣는 화면이 생길 때
-     (#372 의 화면 PR) 따로 안내할지 정합니다. */
+  /* 화면이 보내기 전에 같은 규칙(`github-login.ts`)으로 막으므로, 여기 오는 것은
+     화면을 거치지 않은 요청입니다. 주소가 틀린 것과 갈라 답해야 화면이 어느 칸을
+     고치라고 할지 압니다. */
   const githubLogin = readGithubLogin(body.githubLogin);
-  if (githubLogin === "invalid") return fail("invalid_url", 400);
+  if (githubLogin === "invalid") return fail("invalid_github_login", 400);
 
   const catalog = getExperienceCatalog();
   const selectableIds = selectableExperienceIds(catalog, roleId);
@@ -214,7 +240,10 @@ export async function POST(request: Request): Promise<Response> {
      기다리고, 남길 것이 없으면 바로 돌아옵니다. */
   await reportAuthorshipTrouble(bundle.authorship);
 
-  if (bundle.files.length === 0) return fail("no_usable_evidence", 422);
+  if (bundle.files.length === 0) {
+    const reason = emptySelectionReason(bundle.authorship);
+    return fail(reason, statusFor(reason));
+  }
 
   const versions: AnalysisVersions = {
     analysisVersion: ANALYSIS_VERSION,

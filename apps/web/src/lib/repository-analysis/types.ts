@@ -112,7 +112,24 @@ export type RepositoryAnalysisFailure =
   | "analysis_credit_exhausted"
   | "llm_unavailable"
   | "invalid_llm_response"
-  | "no_usable_evidence";
+  | "no_usable_evidence"
+  /**
+   * GitHub 아이디 모양이 틀렸습니다(#372). `invalid_url` 과 갈라 둡니다. 뭉쳐
+   * 두면 화면이 저장소 주소를 고치라고 합니다.
+   */
+  | "invalid_github_login"
+  /**
+   * 넣은 아이디로 걸렀더니 사용자가 짠 파일이 하나도 없습니다(#372).
+   * `no_usable_evidence` 와 갈라 둡니다. 저장소 탓이 아니라 아이디가 다르거나
+   * 그 사람이 짜지 않은 저장소라서, 아이디를 고치거나 비우면 됩니다.
+   */
+  | "no_authored_files"
+  /**
+   * 짠 파일이 없는데 받은 줄 대부분의 커밋 작성자가 GitHub 계정과 연결되지
+   * 않았습니다(#376 리뷰). 커밋 이메일을 계정에 등록하지 않은 사람이 본인
+   * 저장소를 넣으면 이렇게 됩니다.
+   */
+  | "unlinked_commit_email";
 
 export type RepositoryAnalysisResponse =
   | {
@@ -174,7 +191,7 @@ export type AnalysisVersions = {
 };
 
 /** 프롬프트를 고치면 올립니다. 이전 결과와 섞이지 않게 하는 값입니다. */
-export const PROMPT_VERSION = 6;
+export const PROMPT_VERSION = 7;
 /**
  * 서버가 모델 응답을 거르고 등급을 정하는 규칙(`candidates.ts`)을 고치면 올립니다.
  * 같은 응답이어도 등급이 달라지므로, 옛 규칙으로 낸 결과가 캐시와 세션에 남지
