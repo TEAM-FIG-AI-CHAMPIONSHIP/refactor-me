@@ -587,35 +587,119 @@ describe("응답 검증", () => {
     expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
   });
 
-  it("개요 파일 인용은 얇다고 보지 않는다", () => {
-    /* 개요 파일은 `1 ~ 파일 전체 줄 수` 로 덮어쓰므로 줄 수가 크다. 모델이
-       `1-1` 이라고 적어도 마찬가지다 — 얇음 기준에 걸려서는 안 된다. */
-    const outlinedFiles = [file("src/big/view.ts", "source", 40, true)];
-    const { candidates, downgraded } = reviewCandidates(
-      {
-        candidates: [
-          {
-            ...good.candidates[0],
-            evidence: [
-              {
-                path: "src/big/view.ts",
-                startLine: 1,
-                endLine: 1,
-                summary: "개요",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        repositoryUrl: REPO.url,
-        commitSha: REPO.commitSha,
-        files: outlinedFiles,
-        selectableIds,
-      },
-    );
-    expect(candidates[0].evidenceLevel).toBe("strong_signal");
-    expect(downgraded).toEqual([]);
+  describe("개요 파일 인용 (#340)", () => {
+    /* 개요 파일은 줄 범위를 `1 ~ 개요 줄 수` 로 덮어쓴다. 예전에는 그 값을 세어
+       늘 5줄을 넘겼고, 개요만 인용한 `strong_signal` 이 그대로 남았다 —
+       refactor-me 데이터·AI 첫 점검에서 8개 모두 이렇게 "분명함" 이었다. */
+    const mixedFiles = [
+      file("src/big/view.ts", "source", 400, true),
+      file("src/big/other.ts", "test", 300, true),
+      file("src/order/service.ts", "source", 20),
+      file("package.json", "manifest", 40),
+    ];
+    const reviewMixed = (evidence: unknown[]) =>
+      reviewCandidates(
+        { candidates: [{ ...good.candidates[0], evidence }] },
+        {
+          repositoryUrl: REPO.url,
+          commitSha: REPO.commitSha,
+          files: mixedFiles,
+          selectableIds,
+        },
+      );
+    const outlined = {
+      path: "src/big/view.ts",
+      startLine: 1,
+      endLine: 1,
+      summary: "개요",
+    };
+
+    it("개요 파일만 인용한 strong_signal 은 낮춘다", () => {
+      const { candidates, downgraded, rejected } = reviewMixed([outlined]);
+      expect(rejected).toEqual([]);
+      expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+      expect(downgraded).toEqual(["http-contract"]);
+    });
+
+    it("덮어쓴 줄 범위가 아무리 길어도 낮춘다", () => {
+      /* 모델이 `1-400` 처럼 파일 전체를 적어도, 덮어쓴 값이라 줄 수로 치지 않는다. */
+      const { candidates } = reviewMixed([{ ...outlined, endLine: 400 }]);
+      expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    });
+
+    it("개요 파일 둘을 인용해도 낮춘다", () => {
+      const { candidates } = reviewMixed([
+        outlined,
+        { ...outlined, path: "src/big/other.ts" },
+      ]);
+      expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    });
+
+    it("개요 + manifest 를 인용해도 낮춘다", () => {
+      /* manifest 의 40줄이 개요 인용을 채워 주지 못한다. */
+      const { candidates } = reviewMixed([
+        outlined,
+        { path: "package.json", startLine: 1, endLine: 40, summary: "의존성" },
+      ]);
+      expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    });
+
+    it("줄 번호가 있는 구현을 충분히 함께 인용했으면 유지한다", () => {
+      const { candidates, downgraded } = reviewMixed([
+        outlined,
+        {
+          path: "src/order/service.ts",
+          startLine: 3,
+          endLine: 9,
+          summary: "구현",
+        },
+      ]);
+      expect(candidates[0].evidenceLevel).toBe("strong_signal");
+      expect(downgraded).toEqual([]);
+    });
+
+    it("함께 인용한 구현이 얇으면 개요가 채워 주지 못한다", () => {
+      /* 구현 4줄 + 개요. 개요의 덮어쓴 줄 수가 4줄을 5줄 이상으로 만들면 안 된다. */
+      const { candidates } = reviewMixed([
+        outlined,
+        {
+          path: "src/order/service.ts",
+          startLine: 3,
+          endLine: 6,
+          summary: "구현",
+        },
+      ]);
+      expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+    });
+
+    it("needs_confirmation 은 그대로 두고 강등 목록에 넣지 않는다", () => {
+      const { candidates, downgraded } = reviewCandidates(
+        {
+          candidates: [
+            {
+              ...good.candidates[0],
+              evidenceLevel: "needs_confirmation",
+              evidence: [outlined],
+            },
+          ],
+        },
+        {
+          repositoryUrl: REPO.url,
+          commitSha: REPO.commitSha,
+          files: mixedFiles,
+          selectableIds,
+        },
+      );
+      expect(candidates[0].evidenceLevel).toBe("needs_confirmation");
+      expect(downgraded).toEqual([]);
+    });
+
+    it("개요 인용도 근거로는 남는다 — 기각이 아니라 강등이다", () => {
+      const { candidates, rejected } = reviewMixed([outlined]);
+      expect(rejected).toEqual([]);
+      expect(candidates[0].evidence).toHaveLength(1);
+      expect(candidates[0].evidence[0].outlined).toBe(true);
+    });
   });
 
   it("얇으면서 구현도 아니면 한 번만 낮춘다", () => {
