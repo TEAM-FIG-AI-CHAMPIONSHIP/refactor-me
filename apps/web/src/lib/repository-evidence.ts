@@ -274,7 +274,7 @@ const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
  * 도구가 만들어 준 파일도 같은 이유로 예약 자리를 쓰지 못합니다. **`isFrameworkBoilerplate`
  * 가 잡는 것 전부입니다** — `FRAMEWORK_BOILERPLATE`(`manage.py` `wsgi.py` `asgi.py`
  * `apps.py` `mockServiceWorker.js`), `ExampleUnitTest.kt` 꼴의 예제, 템플릿 크기의
- * `widget_test.dart`. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
+ * `widget_test.dart` 와 Expo 템플릿 파일. 감점만으로는 모자랐습니다 — 테스트를 따로 쓰지 않은 Flutter
  * 저장소에서 `widget_test.dart` 가 유일한 테스트 후보라, 점수와 상관없이 테스트
  * 자리를 가져갔습니다(#258). 표본 43개는 이 해제 전후로 결과가 같습니다.
  */
@@ -582,9 +582,30 @@ const FRAMEWORK_BOILERPLATE = new Set([
  * 않은 저장소에서 약 1KB 라 예약 자리 최소 크기를 넘어 테스트 자리를 가져갔습니다
  * (#258). 그런데 템플릿을 지우지 않고 그 안에 진짜 테스트를 써 넣는 경우도 흔해서,
  * 이름만 보면 그 파일까지 밀어냅니다(#260 리뷰). 표본 넷의 템플릿은 1,033~1,099B 입니다.
+ *
+ * 나머지는 `create-expo-app` 기본 템플릿 파일입니다(#340). Expo 점검(Took-APP)에서
+ * 285B 짜리 `ThemedText-test.tsx` 가 `widget_test.dart` 와 같은 식으로 테스트 자리를
+ * 가져갔습니다. 기준은 Expo 저장소 템플릿(SDK 52 · 53 · 54 · 55 · 57)과 Took-APP 에서 잰
+ * 가장 큰 크기의 약 두 배입니다. SDK 54 부터 `themed-text.tsx` 처럼 하이픈 이름으로
+ * 바뀌어, 하이픈을 지운 이름으로 찾습니다.
+ *
+ * 템플릿에만 있는 이름만 넣었습니다. `Collapsible.tsx` `ExternalLink.tsx` `Colors.ts`
+ * `useColorScheme.ts` 도 템플릿에 있지만 사람이 직접 짠 파일에도 흔한 이름입니다.
  */
 const TEMPLATE_UNTIL_BYTES: Record<string, number> = {
   "widget_test.dart": 2_000,
+  "themedtext.tsx": 3_400,
+  "themedview.tsx": 1_000,
+  "haptictab.tsx": 1_200,
+  "hellowave.tsx": 1_900,
+  "parallaxscrollview.tsx": 4_500,
+  "iconsymbol.tsx": 2_900,
+  "iconsymbol.ios.tsx": 1_200,
+  "tabbarbackground.tsx": 400,
+  "tabbarbackground.ios.tsx": 1_400,
+  "themedtexttest.tsx": 600,
+  "usethemecolor.ts": 1_100,
+  "resetproject.js": 9_700,
 };
 
 /**
@@ -601,7 +622,7 @@ function isScaffoldExample(stem: string): boolean {
 function isFrameworkBoilerplate(file: RepositoryTreeFile): boolean {
   const name = basename(file.path.toLowerCase());
   if (FRAMEWORK_BOILERPLATE.has(name)) return true;
-  const templateUntil = TEMPLATE_UNTIL_BYTES[name];
+  const templateUntil = TEMPLATE_UNTIL_BYTES[name.replace(/-/g, "")];
   if (templateUntil !== undefined) return (file.size ?? 0) < templateUntil;
   return isScaffoldExample(fileStem(file.path));
 }

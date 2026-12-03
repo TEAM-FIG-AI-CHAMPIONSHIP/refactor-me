@@ -176,6 +176,27 @@ describe("rankEvidenceFile", () => {
       expect(evidenceExclusionReason(treeFile(path)), path).toBeNull();
     }
   });
+
+  it("Expo 템플릿 파일은 템플릿 크기일 때만 깎는다 (#340)", () => {
+    const score = (path: string, size: number) =>
+      rankEvidenceFile(treeFile(path, size), "mobile")!.score;
+
+    // SDK 52 · 53 의 이름과 SDK 54 부터의 하이픈 이름 모두 깎습니다.
+    expect(score("components/ThemedText.tsx", 1_283)).toBe(
+      score("components/ThemedTitle.tsx", 1_283) - 40,
+    );
+    expect(score("components/themed-text.tsx", 1_285)).toBe(
+      score("components/themed-title.tsx", 1_285) - 40,
+    );
+    // 사람이 키운 파일은 깎지 않습니다.
+    expect(score("components/ThemedText.tsx", 5_000)).toBe(
+      score("components/ThemedTitle.tsx", 5_000),
+    );
+    // 사람이 짠 파일에도 흔한 템플릿 이름은 넣지 않았습니다.
+    expect(score("components/Collapsible.tsx", 1_358)).toBe(
+      score("components/Expandable.tsx", 1_358),
+    );
+  });
 });
 
 describe("selectRepositoryEvidenceFiles", () => {
@@ -292,6 +313,25 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
 
     expect(paths).toContain("test/widget_test.dart");
+  });
+
+  it("Expo 가 만들어 준 템플릿 테스트는 구현에 자리를 내준다 (#340)", () => {
+    // create-expo-app 의 ThemedText-test.tsx(285B)가 예약 자리 최소 크기를 넘어
+    // 테스트를 따로 쓰지 않은 저장소에서 테스트 자리를 가져갔습니다(Took-APP).
+    const files = [
+      treeFile("package.json", 1_200),
+      treeFile("components/__tests__/ThemedText-test.tsx", 285),
+      ...Array.from({ length: 8 }, (_, index) =>
+        treeFile(`screens/feature${index}/Screen.tsx`, 5_000 + index),
+      ),
+    ];
+
+    const paths = selectRepositoryEvidenceFiles(files, "mobile").map(
+      (file) => file.path,
+    );
+
+    expect(paths).not.toContain("components/__tests__/ThemedText-test.tsx");
+    expect(paths.filter((path) => path.startsWith("screens/"))).toHaveLength(7);
   });
 
   it("Dart 매니페스트가 플랫폼 폴더의 매니페스트보다 먼저 온다", () => {
