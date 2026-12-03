@@ -8,7 +8,19 @@ import type { RoleFileRule } from "./types";
  * 세 저장소 모두 8칸이 큰 화면 컴포넌트로 차고, 통신 계층과 상태 저장소 파일이
  * 하나도 들어가지 않았습니다.
  *
+ * 파일명은 낱말이 들어 있기만 하면 맞으므로 짧은 낱말은 길게 좁혀 씁니다(#382 리뷰).
+ *
  * 넣지 않은 낱말
+ *  - 파일명 `store` · `atom`: `StorePage.tsx`, `restoreSession.ts`, `AtomicLayout.tsx` 에
+ *    걸립니다. `usestore` · `-store` · `_store` 로 좁혔습니다.
+ *  - 폴더 `store` · `atoms`: 라우트 폴더(`pages/store/`)와 Atomic Design 부품
+ *    (`components/atoms/Button.tsx`)에 걸립니다. 폴더는 `stores` 만 봅니다.
+ *  - 파일명 `query` · `mutation` · `usequery` · `usemutation`: `useMediaQuery.ts`,
+ *    `useQueryParams.ts`, `useMutationObserver.ts` 에 걸립니다.
+ *  - 파일명 `api`: 폴더 `api` 대신 넣어 보니 재현율은 같았지만, meetlink-fe 에서 타입 정의
+ *    `src/types/apiTypes.ts` 가 API 모듈 `features/api/participantApi.ts` 보다 커서 칸을
+ *    가져갔습니다. 폴더 `api` 를 그대로 둡니다. Next.js 의 `pages/api/*` 서버 핸들러도
+ *    바로 위 폴더가 `api` 라 걸릴 수 있습니다.
  *  - 파일명 `context`: 에이전트 도구 스크립트(`.specify/.../update-agent-context.sh`)와
  *    React 가 아닌 엔진 코드(`normalized-context.ts`)가 걸렸습니다. 폴더 이름으로만 봅니다.
  *  - 파일명 `client`: Next.js 의 `CreatePageClient.tsx` 같은 얇은 화면 껍데기가 걸립니다.
@@ -24,12 +36,12 @@ export const FRONTEND_FILES: readonly RoleFileRule[] = [
   },
   {
     experience: "공유 상태 설계",
-    folders: ["store", "stores", "atoms", "context", "contexts"],
-    fileNames: ["store", "atom"],
+    folders: ["stores", "context", "contexts"],
+    fileNames: ["usestore", "-store", "_store"],
   },
   {
     experience: "서버 상태 캐시 · 동기화",
     folders: ["queries", "mutations"],
-    fileNames: ["query", "queries", "mutation"],
+    fileNames: ["queries", "querykeys", "queryclient"],
   },
 ];
