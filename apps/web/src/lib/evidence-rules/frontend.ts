@@ -61,7 +61,7 @@ export const FRONTEND_RULES: readonly EvidenceRule[] = [
   {
     experienceId: "navigation-rule",
     mustShow:
-      "라우트를 정의하고 이동 규칙을 정한 코드(중첩 라우트와 Outlet, Next.js 의 중첩 layout · middleware.ts · redirect(), 로그인이나 조건에 따른 가드, 허용 경로 제한)",
+      "라우트를 정의하고 이동 규칙을 정한 코드(중첩 라우트와 Outlet, 리다이렉트(React Router 의 <Navigate>, Next.js 의 redirect()), Next.js 의 중첩 layout · middleware.ts, 로그인이나 조건에 따른 가드, 허용 경로 제한)",
     notEnough: [],
   },
   {
