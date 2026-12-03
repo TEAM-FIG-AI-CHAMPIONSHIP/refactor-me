@@ -163,16 +163,27 @@ describe("rankEvidenceFile", () => {
       "lib/features/config/domain/entities/config.freezed.dart",
       "lib/core/localization/generated/l10n.dart",
       "lib/core/localization/generated/intl/messages_ko.dart",
+      // 다른 생성기(#388 리뷰): mockito, auto_route, flutter_gen, protobuf
+      "test/services/api_service_test.mocks.dart",
+      "lib/router/app_router.gr.dart",
+      "lib/gen/assets.gen.dart",
+      "lib/proto/user.pb.dart",
+      "lib/proto/user.pbenum.dart",
+      "lib/proto/user.pbjson.dart",
+      "lib/proto/user.pbgrpc.dart",
+      "lib/proto/user.pbserver.dart",
     ]) {
       expect(evidenceExclusionReason(treeFile(path)), path).toBe(
         "generated_or_binary",
       );
     }
-    // 이름이 g 로 끝나는 손 코드, 이름만 비슷한 폴더, 다른 언어의 generated 폴더는 남깁니다.
+    // 이름이 g 로 끝나는 손 코드, 이름만 비슷한 폴더, 다른 언어의 generated 폴더,
+    // 사람이 짠 설정과 겹칠 수 있는 `.config.dart` 는 남깁니다.
     for (const path of [
       "lib/screens/dialog.dart",
       "lib/generated_widgets/badge.dart",
       "src/generated/client.ts",
+      "lib/app.config.dart",
     ]) {
       expect(evidenceExclusionReason(treeFile(path)), path).toBeNull();
     }

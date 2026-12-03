@@ -351,12 +351,21 @@ function isGeneratedOrBinaryPath(path: string): boolean {
  * (trouble-painter)에서 8칸 중 5칸을 이것이 가져갔고, 그 저장소의 `analysis_options.yaml`
  * 도 같은 세 가지를 분석에서 뺍니다.
  *
+ * 다른 생성기가 이름에 붙이는 표시도 같이 뺍니다(#388 리뷰). mockito 의 `.mocks.dart`,
+ * auto_route 의 `.gr.dart`, flutter_gen 의 `.gen.dart`, protobuf 의 `.pb.dart` ·
+ * `.pbenum.dart` · `.pbjson.dart` · `.pbgrpc.dart` · `.pbserver.dart` 입니다. 각 생성기
+ * 저장소의 README 와 코드에서 확인했습니다. injectable 의 `.config.dart` 는 넣지
+ * 않았습니다. `app.config.dart` 처럼 사람이 짠 설정 파일과 이름이 겹칠 수 있습니다.
+ *
  * `generated/` 폴더는 `.dart` 파일만 뺍니다. 다른 언어에서는 이 이름의 폴더를 점검에서
  * 본 적이 없습니다.
  */
+const DART_CODEGEN_SUFFIX =
+  /\.(?:g|freezed|mocks|gr|gen|pb|pbenum|pbjson|pbgrpc|pbserver)\.dart$/;
+
 function isDartCodegen(name: string, segments: readonly string[]): boolean {
   if (!name.endsWith(".dart")) return false;
-  if (name.endsWith(".g.dart") || name.endsWith(".freezed.dart")) return true;
+  if (DART_CODEGEN_SUFFIX.test(name)) return true;
   return segments.slice(0, -1).includes("generated");
 }
 
