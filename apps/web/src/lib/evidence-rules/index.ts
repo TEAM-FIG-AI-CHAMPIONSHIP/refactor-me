@@ -18,6 +18,10 @@
  *    (`needs_confirmation`)로 낮춰 고릅니다(#340 C 의견, `prompt.ts`). 근거 파일이 분석할
  *    8개에 안 뽑혀 `mustShow` 가 안 보인 경우까지 `notEnough` 에 적으면 진짜 경험이
  *    사라집니다.
+ *    - 예: `package.json`, `pubspec.yaml` 의 의존성 줄이나 `app.config.js` 의 플러그인
+ *      선언만 보이는 것은 `notEnough` 에 넣지 않습니다. Flutter 점검에서 의존성 줄만
+ *      인용한 후보 3개(QR 스캔, 권한, 푸시)는 기능이 코드에 실제로 있었고, 근거 파일이
+ *      8칸에 안 들어온 경우였습니다(#380 리뷰).
  *  - **짧게 씁니다.** 규칙은 분석할 때마다 보내는 글에 붙습니다.
  *  - **규칙을 넣거나 고치면 `PROMPT_VERSION`(`repository-analysis/types.ts`)을 1
  *    올립니다.** 그래야 예전 규칙으로 낸 분석 결과가 캐시와 세션에서 버려집니다.
