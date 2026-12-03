@@ -4,7 +4,7 @@ import type { EvidenceRule } from "./types";
  * "직무와 상관없이 해본 것" 묶음의 읽는 규칙 (#372).
  *
  * 적는 법은 `index.ts` 의 주석을 봅니다. 잘못 읽은 예는 #339 다은님 검토, #340 예령님
- * 웹 프론트엔드와 모바일 점검, #340 D 의 refactor-me 확인에서 가져왔습니다.
+ * 웹 프론트엔드와 모바일 점검, #340 예령님과 D 의 refactor-me 확인에서 가져왔습니다.
  *
  * `notEnough` 에는 점검에서 "틀림" 으로 본 것 가운데, 받은 파일만 보고도 이 경험이
  * 아니라고 가를 수 있는 것만 옮겼습니다.
@@ -47,11 +47,15 @@ export const FOUNDATION_RULES: readonly EvidenceRule[] = [
     notEnough: [],
   },
   {
-    /* 자체 백엔드: WooriZip-FE 의 TTS 호출(B 웹), Expo 앱의 자기 API 서버(B 모바일). */
+    /* 자체 백엔드: WooriZip-FE 의 TTS 호출(B 웹), Expo 앱의 자기 API 서버(B 모바일).
+       두 경우 모두 자기 서버 주소 변수나 서비스와 같은 도메인으로 불렀습니다. 바깥 API 도
+       주소 변수를 쓰므로 "자기 서버" 를 같이 적습니다(#383 리뷰). */
     experienceId: "third-party-api",
     mustShow:
       "다른 회사나 기관이 운영하는 API 나 SDK(결제, 지도, 소셜, 공공 데이터, GitHub 등)를 부르고, 응답을 이 서비스에 맞게 바꾸거나 실패를 다루는 코드",
-    notEnough: ["같은 서비스의 자체 백엔드를 부르는 요청"],
+    notEnough: [
+      "같은 서비스의 자체 백엔드를 부르는 요청(서비스와 같은 도메인이나 자기 서버 주소를 담은 변수(`API_BASE_URL` 등)로 부르는 것)",
+    ],
   },
   {
     /* 한 모듈 안의 단계 나눔: refactor-me(B 웹). */
@@ -62,14 +66,16 @@ export const FOUNDATION_RULES: readonly EvidenceRule[] = [
   },
   {
     /* 코드 상수: job-trend-mcp(#339), refactor-me 의 `github-repository.ts`(D 확인).
-       학습 옵션 인수: TrafficLens(#339). SDK 등록: Android 와 iOS 앱(B 모바일). */
+       학습 옵션 인수: TrafficLens(#339). SDK 등록: Android 플러그인 선언과 iOS 분석
+       클라이언트 등록(B 모바일). 키를 환경변수에서 읽어 SDK 에 넘기는 refactor-me 의
+       `client.ts` 는 애매(B 확인)라서, 환경과 상관없는 등록만 적습니다(#383 리뷰). */
     experienceId: "environment-config",
     mustShow:
       "개발, 테스트, 운영 환경마다 설정이나 비밀값을 다르게 넣는 구조(환경별 설정 파일이나 프로필, 실행 환경에 따라 값을 고르는 코드)",
     notEnough: [
       "코드 안에 둔 상수",
       "명령어 인수나 학습 옵션(하이퍼파라미터)",
-      "외부 SDK 를 초기화하거나 키를 등록하는 코드",
+      "환경과 상관없이 외부 SDK 를 붙이는 초기화나 클라이언트 등록 코드",
     ],
   },
   {
@@ -98,9 +104,11 @@ export const FOUNDATION_RULES: readonly EvidenceRule[] = [
     notEnough: [],
   },
   {
+    /* 채점 스크립트: refactor-me 의 `score.py`(B 확인, #383 리뷰). 파일 첫 줄 설명만
+       봐도 품질 검사가 아니라 실험 채점이라는 것을 가를 수 있습니다. */
     experienceId: "quality-automation",
     mustShow:
       "린트, 포맷, 정적 분석을 자동으로 돌리는 설정(CI 의 검사 단계, husky 나 pre-commit 같은 커밋 전 훅, 빌드 단계에 건 검사)",
-    notEnough: [],
+    notEnough: ["결과물을 채점하거나 지표를 계산하는 실험 스크립트"],
   },
 ];
