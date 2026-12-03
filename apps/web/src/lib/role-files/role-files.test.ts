@@ -28,6 +28,36 @@ describe("matchesRoleFile", () => {
     expect(matchesRoleFile("app/report.scheduler", RULES)).toBe(false);
   });
 
+  it("matches a file name ending only at a word boundary (#384)", () => {
+    const rules: RoleFileRule[] = [
+      {
+        experience: "공유 상태 설계",
+        folders: [],
+        fileNames: [],
+        fileNameEndings: ["store"],
+      },
+    ];
+    for (const path of [
+      "src/store.ts",
+      "src/cartStore.ts",
+      "src/useCartStore.ts",
+      "src/cart-store.ts",
+      "src/cart_store.dart",
+      "src/cart.store.ts",
+    ]) {
+      expect(matchesRoleFile(path, rules), path).toBe(true);
+    }
+    for (const path of [
+      "src/restore.ts",
+      "src/useRestore.ts",
+      "src/StorePage.tsx",
+      "src/restoreSession.ts",
+      "src/storefront.ts",
+    ]) {
+      expect(matchesRoleFile(path, rules), path).toBe(false);
+    }
+  });
+
   it("matches nothing when the list is empty", () => {
     expect(matchesRoleFile("src/routes/user.ts", [])).toBe(false);
   });
@@ -48,6 +78,8 @@ describe("FRONTEND_FILES", () => {
     "src/shared/api/http-client.ts",
     "src/features/api/participantApi.ts",
     "src/lib/stores/useAuthStore.ts",
+    "src/store/useCartStore.ts",
+    "src/features/cart/cartStore.ts",
     "apps/web/src/lib/match-flow-store.ts",
     "shared/api/queries/capsule.ts",
   ])("matches %s", (path) => {
@@ -60,6 +92,8 @@ describe("FRONTEND_FILES", () => {
     "src/app/create/CreatePageClient.tsx",
     "src/pages/StorePage.tsx",
     "src/features/session/restoreSession.ts",
+    "src/utils/restore.ts",
+    "src/hooks/useRestore.ts",
     "src/components/atoms/Button.tsx",
     "src/layouts/AtomicLayout.tsx",
     "src/hooks/useMediaQuery.ts",

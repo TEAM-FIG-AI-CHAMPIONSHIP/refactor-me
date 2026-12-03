@@ -690,6 +690,66 @@ export function detectPlatformShells(
   return rootManifest && folders.size >= 2 ? folders : NO_SHELLS;
 }
 
+/** 제품 코드가 아닌 것이 사는 폴더. 경로 어디에 있든 봅니다. */
+const SIDE_FOLDERS = new Set([
+  "example",
+  "examples",
+  "sample",
+  "samples",
+  "fixture",
+  "fixtures",
+  // 문서 폴더 안의 코드는 설명용 예제입니다. 문서 자체(.md)는 확장자에서
+  // 이미 걸리지만, docs/alerts.js 나 controller/docs/ItemControllerApi.kt
+  // 처럼 코드 확장자를 단 것은 크기까지 커서 구현을 밀어냅니다.
+  "docs",
+  "doc",
+  // 에이전트·훅 설정 폴더. 저장소 주인이 만든 제품 코드가 아닙니다.
+  ".specify",
+  ".claude",
+  ".cursor",
+  ".husky",
+]);
+
+/**
+ * 파일이 놓인 자리 때문에 깎는 점수. 제품 코드가 아닌 자리마다 30점씩 깎습니다.
+ *
+ * 점수(`rankEvidenceFile`)와 직무 칸 후보 조건이 같은 판단을 쓰도록 한곳에 둡니다.
+ * 0 이 아니면 직무 칸 후보가 되지 못합니다(#384).
+ */
+function locationPenalty(
+  path: string,
+  kind: EvidenceFileKind,
+  platformShells: ReadonlySet<string>,
+): number {
+  const segments = pathSegments(path);
+  let penalty = 0;
+  if (segments.some((segment) => SIDE_FOLDERS.has(segment))) penalty -= 30;
+  // `.github` 아래 배포 설정(workflows)은 배포 근거라 그대로 두고, 나머지는 저장소
+  // 운영 자동화입니다 — 배포·프로젝트 동기화 스크립트가 .py·.js·.sh 라 소스로 잡히고
+  // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
+  // 복사해 오는 경우가 많아(automate_playstore.py) 저장소 주인의 구현도 아닙니다.
+  if (kind !== "delivery" && segments[0] === ".github") penalty -= 30;
+  if (kind !== "delivery" && platformShells.has(segments[0])) penalty -= 30;
+  return penalty;
+}
+
+/**
+ * Next.js 가 서버에서 돌리는 핸들러 자리(`pages/api/` · `app/api/`)인가 (#384).
+ *
+ * 웹 프론트엔드 목록은 통신 계층을 폴더 `api` 로 찾는데, `pages/api/auth.ts` 도 바로 위
+ * 폴더가 `api` 입니다. 서버 코드가 프론트엔드 통신 계층의 근거로 들어가지 않도록
+ * 웹 프론트엔드를 골랐을 때만 직무 칸 후보에서 뺍니다. 점수는 건드리지 않습니다.
+ */
+function isNextServerHandler(path: string): boolean {
+  const segments = pathSegments(path);
+  return segments.some(
+    (segment, index) =>
+      segment === "api" &&
+      index > 0 &&
+      (segments[index - 1] === "pages" || segments[index - 1] === "app"),
+  );
+}
+
 export function rankEvidenceFile(
   file: RepositoryTreeFile,
   roleId: string,
@@ -716,37 +776,7 @@ export function rankEvidenceFile(
 
   if (lower.startsWith("src/") || lower.includes("/src/")) score += 8;
   if (/^(?:app|index|main|server)\.[^.]+$/.test(name)) score += 8;
-  if (
-    pathSegments(lower).some((segment) =>
-      [
-        "example",
-        "examples",
-        "sample",
-        "samples",
-        "fixture",
-        "fixtures",
-        // 문서 폴더 안의 코드는 설명용 예제입니다. 문서 자체(.md)는 확장자에서
-        // 이미 걸리지만, docs/alerts.js 나 controller/docs/ItemControllerApi.kt
-        // 처럼 코드 확장자를 단 것은 크기까지 커서 구현을 밀어냅니다.
-        "docs",
-        "doc",
-        // 에이전트·훅 설정 폴더. 저장소 주인이 만든 제품 코드가 아닙니다.
-        ".specify",
-        ".claude",
-        ".cursor",
-        ".husky",
-      ].includes(segment),
-    )
-  ) {
-    score -= 30;
-  }
-  // `.github` 아래 배포 설정(workflows)은 배포 근거라 그대로 두고, 나머지는 저장소
-  // 운영 자동화입니다 — 배포·프로젝트 동기화 스크립트가 .py·.js·.sh 라 소스로 잡히고
-  // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
-  // 복사해 오는 경우가 많아(automate_playstore.py) 저장소 주인의 구현도 아닙니다.
-  if (kind !== "delivery" && pathSegments(lower)[0] === ".github") score -= 30;
-  if (kind !== "delivery" && platformShells.has(pathSegments(lower)[0]))
-    score -= 30;
+  score += locationPenalty(file.path, kind, platformShells);
   if (kind === "readme" || kind === "manifest" || kind === "delivery")
     score -= depth * 3;
 
@@ -866,6 +896,11 @@ export function selectRepositoryEvidenceFiles(
    * `frontend/src/routes/` 의 파일이 감점을 받고도 후보 안에서 1등이 되어 서버·백엔드
    * 칸을 가져갔습니다(chongchong-backend 재현율 4/7 → 3/7, #371 리뷰).
    *
+   * 놓인 자리 때문에 점수가 깎인 파일도 뺍니다(#384). `.specify/` 의 에이전트 도구
+   * 스크립트(`update-agent-context.sh`)나 Flutter 가 만들어 둔 `ios/Runner/
+   * AppDelegate.swift` 가 목록 낱말에만 맞으면 감점을 받고도 칸을 가져갔습니다.
+   * 웹 프론트엔드에서는 Next.js 서버 핸들러(`pages/api/` · `app/api/`)도 뺍니다.
+   *
    * 목록이 비어 있거나 맞는 파일이 없으면 아무것도 넣지 않아, 결과가 전과 같습니다.
    */
   fill(
@@ -873,6 +908,8 @@ export function selectRepositoryEvidenceFiles(
       (candidate) =>
         canHoldQuota(candidate) &&
         subProjectPenalty(candidate.path, roleId, subProjects) === 0 &&
+        locationPenalty(candidate.path, candidate.kind, platformShells) === 0 &&
+        !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
         matchesRoleFile(candidate.path, roleFileRules),
     ),
     ROLE_FILE_SLOTS,
