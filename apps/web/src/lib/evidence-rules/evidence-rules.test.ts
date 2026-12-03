@@ -83,6 +83,38 @@ describe("읽는 규칙 목록", () => {
     }
   });
 
+  it("웹 프론트엔드 9개 · 모바일 6개에 모두 규칙이 있고, 그 직무의 프롬프트에만 실린다 (#340 B)", () => {
+    const idsOf = (groupId: string) =>
+      (catalog.groups.find((group) => group.id === groupId)?.items ?? [])
+        .filter((item) => item.githubAnalysis !== false)
+        .map((item) => item.id);
+    const frontend = idsOf("frontend");
+    const mobile = idsOf("mobile");
+    expect(frontend).toHaveLength(9);
+    expect(mobile).toHaveLength(6);
+    expect(EVIDENCE_RULES_BY_GROUP.frontend.map((r) => r.experienceId).sort()).toEqual(
+      [...frontend].sort(),
+    );
+    expect(EVIDENCE_RULES_BY_GROUP.mobile.map((r) => r.experienceId).sort()).toEqual(
+      [...mobile].sort(),
+    );
+
+    const prompts = Object.fromEntries(
+      ROLES.map((roleId) => [roleId, buildSystemPrompt(catalog, roleId)]),
+    );
+    for (const [groupId, ids] of [
+      ["frontend", frontend],
+      ["mobile", mobile],
+    ] as const) {
+      for (const roleId of ROLES) {
+        for (const id of ids) {
+          if (roleId === groupId) expect(prompts[roleId]).toContain(`- \`${id}\``);
+          else expect(prompts[roleId]).not.toContain(`- \`${id}\``);
+        }
+      }
+    }
+  });
+
   it("다른 묶음의 id, 없는 id, 모델에게 보내지 않는 id, 같은 id 두 번, 빈 mustShow 를 잡는다", () => {
     const problems = ruleProblems(catalog, {
       foundation: [
