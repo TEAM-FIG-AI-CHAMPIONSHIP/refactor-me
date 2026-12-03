@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   detectPlatformShells,
-  detectShadcnRoots,
+  detectShadcnFolders,
   detectSubProjects,
   evidenceExclusionReason,
   outlineContent,
@@ -854,19 +854,48 @@ describe("selectRepositoryEvidenceFiles", () => {
 });
 
 describe("shadcn/ui 부품 (#340)", () => {
-  it("components.json 이 있는 폴더를 뿌리로 찾는다", () => {
+  const registry = (folder: string, size = 2_000) =>
+    ["button", "card", "dialog"].map((name) =>
+      treeFile(`${folder}${name}.tsx`, size),
+    );
+
+  it("components.json 이 있는 프로젝트에서 레지스트리 이름 파일이 3개 이상 모인 폴더를 찾는다", () => {
     expect(
-      detectShadcnRoots([
+      detectShadcnFolders([
         treeFile("components.json"),
-        treeFile("apps/web/components.json"),
-        treeFile("src/app.ts"),
+        ...registry("src/components/ui/"),
+        // 기능마다 ui/ 를 두는 구조(FSD)의 직접 짠 파일은 한 폴더에 한두 개입니다(#388 리뷰).
+        treeFile("src/features/login/ui/form.tsx"),
+        treeFile("src/entities/product/ui/card.tsx"),
+        treeFile("src/widgets/chat/ui/message.tsx"),
+        treeFile("src/widgets/chat/ui/item.tsx"),
       ]),
-    ).toEqual(["", "apps/web/"]);
-    expect(detectShadcnRoots([treeFile("src/app.ts")])).toEqual([]);
+    ).toEqual(new Set(["src/components/ui/"]));
+
+    // shadcn 모노레포 템플릿은 부품을 packages/ui/src/components/ 에 둡니다(#388 리뷰).
+    // components.json 이 없는 다른 앱의 폴더는 보지 않습니다.
+    expect(
+      detectShadcnFolders([
+        treeFile("packages/ui/components.json"),
+        ...registry("packages/ui/src/components/"),
+        ...registry("apps/admin/src/components/ui/"),
+      ]),
+    ).toEqual(new Set(["packages/ui/src/components/"]));
+
+    // components.json 이 없거나(refactor-me), 부품이 둘뿐이면 찾지 않습니다.
+    expect(detectShadcnFolders(registry("src/components/ui/"))).toEqual(
+      new Set(),
+    );
+    expect(
+      detectShadcnFolders([
+        treeFile("components.json"),
+        ...registry("src/components/ui/").slice(0, 2),
+      ]),
+    ).toEqual(new Set());
   });
 
-  it("뿌리 아래 ui 폴더에서 레지스트리 이름과 같은 파일만 깎는다", () => {
-    const roots = ["apps/web/"];
+  it("찾은 폴더 안에서 레지스트리 이름과 같은 파일만 깎는다", () => {
+    const folders = new Set(["apps/web/src/shared/ui/"]);
     const score = (path: string) =>
       rankEvidenceFile(
         treeFile(path, 5_400),
@@ -874,25 +903,18 @@ describe("shadcn/ui 부품 (#340)", () => {
         undefined,
         [],
         undefined,
-        roots,
+        folders,
       )!.score;
 
-    // 기본 자리와, dpm-team1-fe 처럼 `shared/ui` 로 바꾼 자리 모두 깎습니다.
-    expect(score("apps/web/src/components/ui/alert-dialog.tsx")).toBe(
-      score("apps/web/src/components/ui/my-dialog.tsx") - 40,
-    );
     expect(score("apps/web/src/shared/ui/dialog.tsx")).toBe(
       score("apps/web/src/shared/ui/my-dialog.tsx") - 40,
     );
-    // 직접 짠 대문자 이름, ui 밖의 같은 이름, 뿌리 밖의 프로젝트는 그대로입니다.
-    expect(score("apps/web/src/components/ui/Button.tsx")).toBe(
-      score("apps/web/src/components/ui/MyButton.tsx"),
+    // 같은 폴더의 직접 짠 대문자 이름, 찾은 폴더 밖의 같은 이름은 그대로입니다.
+    expect(score("apps/web/src/shared/ui/Button.tsx")).toBe(
+      score("apps/web/src/shared/ui/MyButton.tsx"),
     );
-    expect(score("apps/web/src/components/alert-dialog.tsx")).toBe(
-      score("apps/web/src/components/my-dialog.tsx"),
-    );
-    expect(score("apps/admin/src/components/ui/card.tsx")).toBe(
-      score("apps/admin/src/components/ui/my-card.tsx"),
+    expect(score("apps/web/src/features/login/ui/form.tsx")).toBe(
+      score("apps/web/src/features/login/ui/my-form.tsx"),
     );
   });
 
@@ -907,6 +929,8 @@ describe("shadcn/ui 부품 (#340)", () => {
             treeFile(`src/features/feature${index}/Screen.tsx`, 4_000 + index),
           ),
           treeFile(dialog, 5_400),
+          treeFile("src/components/ui/button.tsx", 600),
+          treeFile("src/components/ui/badge.tsx", 600),
           ...extra,
         ],
         "frontend",
