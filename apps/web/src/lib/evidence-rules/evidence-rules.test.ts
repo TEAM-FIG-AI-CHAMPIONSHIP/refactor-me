@@ -99,15 +99,19 @@ describe("읽는 규칙 목록", () => {
       [...mobile].sort(),
     );
 
-    const frontendPrompt = buildSystemPrompt(catalog, "frontend");
-    const mobilePrompt = buildSystemPrompt(catalog, "mobile");
-    for (const id of frontend) {
-      expect(frontendPrompt).toContain(`- \`${id}\``);
-      expect(mobilePrompt).not.toContain(`- \`${id}\``);
-    }
-    for (const id of mobile) {
-      expect(mobilePrompt).toContain(`- \`${id}\``);
-      expect(frontendPrompt).not.toContain(`- \`${id}\``);
+    const prompts = Object.fromEntries(
+      ROLES.map((roleId) => [roleId, buildSystemPrompt(catalog, roleId)]),
+    );
+    for (const [groupId, ids] of [
+      ["frontend", frontend],
+      ["mobile", mobile],
+    ] as const) {
+      for (const roleId of ROLES) {
+        for (const id of ids) {
+          if (roleId === groupId) expect(prompts[roleId]).toContain(`- \`${id}\``);
+          else expect(prompts[roleId]).not.toContain(`- \`${id}\``);
+        }
+      }
     }
   });
 
