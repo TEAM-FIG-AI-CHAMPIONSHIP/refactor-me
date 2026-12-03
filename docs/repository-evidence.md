@@ -49,6 +49,23 @@ npm run bench:evidence
 
 선별 버전과 별개입니다. 선별기를 안 건드리고 **재는 자만** 바꾼 기록입니다.
 
+### labelVersion 7 — 푸시 정답을 실제로 푸시를 처리하는 파일로 맞춤
+
+B 모바일 첫 점검(#340)에서 푸시 정답 두 곳이 설정 화면이었습니다. "알림을 보내고 받는 것을
+붙여 봤다" 의 정답은 알림을 받거나 토큰 · 권한을 처리하는 파일로 두기로 하고, 같은
+요구사항이 있는 표본 셋을 맞췄습니다(#387). 모두 표본 커밋에서 파일을 열어 확인했습니다.
+
+| 표본 | 바꾼 것 | 이유 |
+| --- | --- | --- |
+| `dpm-team6-android` | 정답 `PushNotificationViewModel.kt` 를 `background/.../fcm/FcmService.kt` 로 | 앞 파일은 TODO 5개짜리 설정 화면이고, 뒤 파일이 수신 · 토큰 갱신 · 알림 채널 · 딥링크를 처리 |
+| `dpm-team5-ios` | 정답 `NotificationSettingsFeature.swift` 를 `AppDelegate.swift` · `NotificationClientImpl.swift` 로. 설정 화면과 `NotificationRepositoryImpl.swift`(설정 API · FCM 토픽 구독)는 `alsoFine` | 설정 화면은 토글과 권한 상태 조회. `AppDelegate` 는 APNs 토큰 연결과 알림 표시 · 탭, `NotificationClientImpl` 은 권한 요청과 원격 알림 등록 |
+| `chongchong-app` | 알림 요구사항을 빼고 `notifications.tsx` · `ReminderSheet.tsx` 는 `alsoFine` | 앞 파일은 mock 데이터로 그리는 알림 목록, 뒤 파일은 리마인더 날짜 · 시간 선택 시트. `app/` 에 푸시 코드가 없고 푸시 토큰은 `backend/` 에서만 다룸 |
+
+같은 선별기(v15)로 쟀을 때 전체 재현율 73.0% · 낭비율 15.0% 에서 72.9% · 15.0% 가
+됐습니다. Android · iOS 는 고치기 전 파일도 고친 뒤 파일도 8칸에 들지 않아 그대로이고,
+chongchong-app 이 4/5 에서 3/4 가 된 몫입니다. 선별기는 그대로이고 자가 바뀐 것이라
+버전 6 숫자와 나란히 놓을 때는 이 차이를 빼고 봅니다.
+
 ### labelVersion 6 — 공동 작업 앱 하나와 Flutter 표본 넷을 넣음
 
 표본 42개 → 47개. 모바일이 iOS·Android 네이티브로만 차 있어, 팀 모바일 저장소가 전부
