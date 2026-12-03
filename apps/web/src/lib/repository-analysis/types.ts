@@ -191,5 +191,5 @@ export type AnalysisVersions = {
 };
 
 /** 프롬프트를 고치면 올립니다. 이전 결과와 섞이지 않게 하는 값입니다. */
-export const PROMPT_VERSION = 6;
+export const PROMPT_VERSION = 7;
 export const ANALYSIS_VERSION = 1;

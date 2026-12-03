@@ -3,6 +3,104 @@ import type { EvidenceRule } from "./types";
 /**
  * "직무와 상관없이 해본 것" 묶음의 읽는 규칙 (#372).
  *
- * 적는 법은 `index.ts` 의 주석을 봅니다.
+ * 적는 법은 `index.ts` 의 주석을 봅니다. 잘못 읽은 예는 #339 다은님 검토, #340 예령님
+ * 웹 프론트엔드와 모바일 점검, #340 D 의 refactor-me 확인에서 가져왔습니다.
+ *
+ * `notEnough` 에는 점검에서 "틀림" 으로 본 것 가운데, 받은 파일만 보고도 이 경험이
+ * 아니라고 가를 수 있는 것만 옮겼습니다.
+ *
+ *  - "애매" 로 본 것(로그인 여부만 확인, 환경변수 한 줄, 패키지 목록 파일 하나)은 적지
+ *    않았습니다. `mustShow` 가 안 보이니 모델이 `needs_confirmation` 으로 낮춰 고르고,
+ *    사용자가 확인 질문에 답합니다.
+ *  - 손으로 돌리는 스크립트(스케줄 작업, 배포 자동화), 인증 마무리 호출 한 줄(외부 인증
+ *    연동), 부르는 곳을 못 찾은 함수(인증과 권한 분리)는 틀림이었지만 적지 않았습니다.
+ *    주기를 정한 워크플로나 나머지 코드가 8칸에 안 들어왔을 수도 있어서, 받은 파일만으로는
+ *    틀렸다고 가를 수 없습니다.
  */
-export const FOUNDATION_RULES: readonly EvidenceRule[] = [];
+export const FOUNDATION_RULES: readonly EvidenceRule[] = [
+  {
+    experienceId: "write-tests",
+    mustShow:
+      "테스트 프레임워크로 동작을 확인하는 테스트 코드(단언문이 있는 `*.test.*`, `test_*.py`, `*Test.kt` 같은 파일)",
+    notEnough: [],
+  },
+  {
+    /* 봇 차단 우회: job-trend-mcp(#339). 예외만 던지는 함수: Flutter 서버 교환(B 모바일). */
+    experienceId: "external-idp-auth",
+    mustShow:
+      "외부 인증 제공자(Google, Kakao, Apple, GitHub 등)로 로그인을 요청하고, 돌아온 코드나 토큰을 받아 이 서비스의 로그인으로 잇는 코드",
+    notEnough: [
+      "봇 차단을 피하려고 요청 헤더나 쿠키를 꾸미는 클라이언트",
+      "본문 없이 예외만 던지는 인증 함수(`UnimplementedError`, `TODO`)",
+    ],
+  },
+  {
+    experienceId: "auth-access",
+    mustShow:
+      "로그인한 사람의 역할이나 권한에 따라 접근을 나누는 코드(역할 검사, 권한별 라우트 가드나 미들웨어, 자원 주인 확인)",
+    notEnough: [],
+  },
+  {
+    experienceId: "error-contract",
+    mustShow:
+      "여러 곳의 실패를 한 형식으로 모아 원인을 구분해 돌려주는 코드(공통 오류 타입이나 오류 코드 목록, 전역 예외 처리기, 실패 이유를 담는 결과 타입)",
+    notEnough: [],
+  },
+  {
+    /* 자체 백엔드: WooriZip-FE 의 TTS 호출(B 웹), Expo 앱의 자기 API 서버(B 모바일). */
+    experienceId: "third-party-api",
+    mustShow:
+      "다른 회사나 기관이 운영하는 API 나 SDK(결제, 지도, 소셜, 공공 데이터, GitHub 등)를 부르고, 응답을 이 서비스에 맞게 바꾸거나 실패를 다루는 코드",
+    notEnough: ["같은 서비스의 자체 백엔드를 부르는 요청"],
+  },
+  {
+    /* 한 모듈 안의 단계 나눔: refactor-me(B 웹). */
+    experienceId: "layer-boundary",
+    mustShow:
+      "핵심 로직이 구현체 대신 인터페이스나 추상 타입에 기대고, 구현체를 바깥에서 넣어 주는 코드(저장소 인터페이스, 포트와 어댑터, 의존성 주입)",
+    notEnough: ["한 파일이나 모듈 안에서 처리 단계를 함수로 나눈 것"],
+  },
+  {
+    /* 코드 상수: job-trend-mcp(#339), refactor-me 의 `github-repository.ts`(D 확인).
+       학습 옵션 인수: TrafficLens(#339). SDK 등록: Android 와 iOS 앱(B 모바일). */
+    experienceId: "environment-config",
+    mustShow:
+      "개발, 테스트, 운영 환경마다 설정이나 비밀값을 다르게 넣는 구조(환경별 설정 파일이나 프로필, 실행 환경에 따라 값을 고르는 코드)",
+    notEnough: [
+      "코드 안에 둔 상수",
+      "명령어 인수나 학습 옵션(하이퍼파라미터)",
+      "외부 SDK 를 초기화하거나 키를 등록하는 코드",
+    ],
+  },
+  {
+    /* 데이터 수집 스크립트: refactor-me 의 `run_incremental.py`(D 확인). */
+    experienceId: "deploy-pipeline",
+    mustShow:
+      "푸시나 머지에 걸려 빌드, 테스트, 배포를 자동으로 돌리는 CI/CD 설정(배포 단계가 있는 GitHub Actions 워크플로, GitLab CI, Jenkinsfile 등)",
+    notEnough: ["데이터를 모으거나 가공하는 파이프라인 스크립트"],
+  },
+  {
+    experienceId: "container-env",
+    mustShow:
+      "다른 사람이 같은 실행 환경을 다시 만들 수 있게 하는 정의(`Dockerfile`, `docker-compose.yml`, devcontainer 설정 등)",
+    notEnough: [],
+  },
+  {
+    experienceId: "scheduled-job",
+    mustShow:
+      "실행 주기나 시각을 정한 코드(크론 식, `@Scheduled` 같은 스케줄러 등록, `schedule:` 이 있는 워크플로, 작업 큐의 반복 작업)",
+    notEnough: [],
+  },
+  {
+    experienceId: "rule-engine",
+    mustShow:
+      "여러 조건과 우선순위를 따져 결과를 정하는 도메인 규칙 코드(규칙 표, 조건마다 나눈 전략 객체, 우선순위대로 평가하는 로직)",
+    notEnough: [],
+  },
+  {
+    experienceId: "quality-automation",
+    mustShow:
+      "린트, 포맷, 정적 분석을 자동으로 돌리는 설정(CI 의 검사 단계, husky 나 pre-commit 같은 커밋 전 훅, 빌드 단계에 건 검사)",
+    notEnough: [],
+  },
+];

@@ -68,6 +68,21 @@ describe("읽는 규칙 목록", () => {
     expect(ruleProblems(catalog, EVIDENCE_RULES_BY_GROUP)).toEqual([]);
   });
 
+  it("직무와 상관없이 해본 것 12개에 모두 규칙이 있고, 모든 직무의 프롬프트에 실린다 (#372)", () => {
+    const foundation = catalog.groups.find((group) => group.id === "foundation");
+    const ids = (foundation?.items ?? []).map((item) => item.id);
+    expect(ids).toHaveLength(12);
+    expect(
+      EVIDENCE_RULES_BY_GROUP.foundation.map((r) => r.experienceId).sort(),
+    ).toEqual([...ids].sort());
+
+    for (const roleId of ROLES) {
+      const prompt = buildSystemPrompt(catalog, roleId);
+      expect(prompt).toContain("## 고르기 전에 확인할 것");
+      for (const id of ids) expect(prompt).toContain(`- \`${id}\``);
+    }
+  });
+
   it("다른 묶음의 id, 없는 id, 모델에게 보내지 않는 id, 같은 id 두 번, 빈 mustShow 를 잡는다", () => {
     const problems = ruleProblems(catalog, {
       foundation: [
