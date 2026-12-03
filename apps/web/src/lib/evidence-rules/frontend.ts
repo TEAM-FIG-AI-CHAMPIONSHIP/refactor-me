@@ -14,8 +14,15 @@ import type { EvidenceRule } from "./types";
  *    `next.config.ts`)에 있어 "애매" 였습니다. 호출만 보이면 `mustShow` 가 안 보이니
  *    "직접 판단해 주세요" 로 내려갑니다.
  *  - context 를 꺼내 쓰는 쪽(공유 상태 설계), 계산 중 상태값 표시(실시간 데이터 화면),
+ *    공용 부품을 가져다 쓰는 한 화면 전용 컴포넌트(재사용 컴포넌트 설계),
  *    `package.json` 의존성 줄(서버 통신 계층, 서버 상태 캐시)도 "애매" 이거나 의존성
  *    줄이라 적지 않았습니다.
+ *
+ * 기준의 예외가 하나 있습니다. 렌더링 성능 최적화의 "useMemo · useCallback ·
+ * React.memo 를 쓴 것" 은 받은 파일만으로는 측정을 거쳤는지 가를 수 없습니다. 측정은
+ * 보통 브라우저 개발자 도구로 해서 코드에 남지 않습니다. 그래도 빼면 이 훅이 있는
+ * 저장소마다 확인 질문이 하나씩 나와서 넣어 둡니다. 측정 코드가 같이 보이면
+ * `mustShow` 에 맞아 그대로 고릅니다(#385 리뷰).
  */
 export const FRONTEND_RULES: readonly EvidenceRule[] = [
   {
@@ -54,7 +61,7 @@ export const FRONTEND_RULES: readonly EvidenceRule[] = [
   {
     experienceId: "navigation-rule",
     mustShow:
-      "라우트를 정의하고 이동 규칙을 정한 코드(중첩 라우트와 Outlet, 리다이렉트, 로그인이나 조건에 따른 가드, 허용 경로 제한)",
+      "라우트를 정의하고 이동 규칙을 정한 코드(중첩 라우트와 Outlet, Next.js 의 중첩 layout · middleware.ts · redirect(), 로그인이나 조건에 따른 가드, 허용 경로 제한)",
     notEnough: [],
   },
   {
@@ -69,7 +76,7 @@ export const FRONTEND_RULES: readonly EvidenceRule[] = [
     mustShow:
       "느린 곳을 재고 고친 흔적(성능 측정 코드나 기록, 그 측정을 근거로 한 코드 분할 · 지연 로딩 · 가상 스크롤 · 메모이제이션)",
     notEnough: [
-      "측정 없이 쓴 useMemo · useCallback · React.memo",
+      "useMemo · useCallback · React.memo 를 쓴 것",
       "목록을 몇 개씩 잘라 보여 주는 페이지네이션",
     ],
   },
