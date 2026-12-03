@@ -136,6 +136,23 @@ export function RepositoryForm({
     }),
   ).filter((candidate) => selectable.has(candidate.experienceId));
 
+  /* 아이디 없이 낸 분석에서 이 직무 후보가 나왔는지(#372). 그러면 카드 위에
+     팀원 코드가 섞였을 수 있다고 한 번 알립니다. 지금 칸의 아이디가 아니라
+     분석에 남은 `authorship` 을 봅니다. 세션에 남은 분석과 이번에 받은 결과가
+     같이 보이는데, 어느 쪽이든 실제로 걸렀는지는 분석이 알고 있습니다. */
+  const unfilteredCandidates = repositories.some((repository) => {
+    const url = repository.trim();
+    const status = url ? statusOf(url) : undefined;
+    return (
+      status?.kind === "done" &&
+      (status.analysis.authorship?.status ?? "not_requested") ===
+        "not_requested" &&
+      status.analysis.candidates.some((candidate) =>
+        selectable.has(candidate.experienceId),
+      )
+    );
+  });
+
   const itemIds = picked ?? experience?.itemIds ?? [];
 
   /* 고르는 즉시 경험 입력에 담습니다. 다음 화면 목록에서 켜진 채로 보이고,
@@ -210,13 +227,6 @@ export function RepositoryForm({
     (repository) =>
       repository.trim() !== "" && !parseGithubUrl(repository.trim()),
   );
-
-  /* 저장소를 넣었으면 아이디가 있어야 분석합니다(#372). 비워 둔 채 분석하면
-     팀 저장소에서 팀원이 짠 코드가 내 경험으로 나옵니다. 막는 것은 분석
-     버튼뿐이고, 분석 없이 `경험 입력` 으로 넘어가는 길은 그대로 둡니다.
-     분석하지 않으면 코드에서 찾은 경험도 없어서 섞일 것이 없습니다. 서버는
-     아이디를 선택으로 받으므로 개발용 진단과 측정은 그대로 씁니다. */
-  const loginMissing = !nothingToAnalyze && login === "";
 
   const updateField = (index: number, next: string) => {
     setDraft(
@@ -375,11 +385,16 @@ export function RepositoryForm({
           title={`refactor.me — ${role}/repository — bash`}
           bodyClassName="flex flex-col gap-4 p-5 font-sans sm:p-6"
         >
-          {/* GitHub 아이디(#372). 저장소를 넣었으면 이 칸이 있어야 분석합니다.
+          {/* GitHub 아이디(#372). 넣으면 저장소마다 그 사람이 짠 파일만 봅니다.
               팀원이 짠 코드가 내 경험으로 나오지 않게 하려는 것이고, 무엇을 하는
               칸인지 저장소를 넣기 전에 알아야 해서 맨 위에 둡니다. 저장소 칸과 같은
               줄 모양으로 두고, 아이디는 사람 하나에 하나라 저장소마다 두지
-              않습니다. 저장소 없이 넘어갈 때는 받지 않습니다. */}
+              않습니다.
+
+              비워도 분석합니다(#379 리뷰). 꼭 받으면 커밋 이메일을 계정에 등록하지
+              않은 사람과 남의 저장소를 보여 주는 시연에서 분석을 아예 할 수
+              없습니다. 대신 비운 채 낸 후보에는 카드 위에 팀원 코드가 섞였을 수
+              있다고 알립니다(`unfilteredCandidates`). */}
           <div className="flex flex-col gap-2">
             <p className="flex gap-3 text-body-sm text-comment">
               <span aria-hidden="true" className="shrink-0 font-mono">
@@ -491,10 +506,12 @@ export function RepositoryForm({
                       ))}
                     {/* 아이디를 넣었는데 GitHub 쪽 사정으로 가려내지 못한 경우입니다.
                         후보는 그대로 쓸 수 있어서 막지 않고, 팀원 코드가 섞였을 수
-                        있다는 것만 알립니다(#372). */}
+                        있다는 것만 알립니다(#372). 오류 문구의 경고 색(`text-warn`)을
+                        쓰면 분석이 실패한 것처럼 읽혀서 본문 색으로 둡니다(#379
+                        리뷰). */}
                     {status?.kind === "done" &&
                       status.analysis.authorship?.status === "unavailable" && (
-                        <span className="text-caption text-warn">
+                        <span className="text-caption text-ink">
                           팀원이 짠 코드를 가려내지 못했어요. 후보에 섞여 있을 수 있어요
                         </span>
                       )}
@@ -519,7 +536,7 @@ export function RepositoryForm({
               variant="secondary"
               onClick={runAnalysis}
               disabled={
-                invalid || loginInvalid || loginMissing || analyzing || nothingToAnalyze
+                invalid || loginInvalid || analyzing || nothingToAnalyze
               }
             >
               <span aria-hidden="true" className="font-mono text-accent">
@@ -531,12 +548,6 @@ export function RepositoryForm({
                   ? "다시 살펴보기"
                   : "저장소 분석하기"}
             </Button>
-            {/* 꺼진 버튼만 두면 왜 못 누르는지 알 길이 없습니다. */}
-            {loginMissing && !analyzing && (
-              <span className="text-body-sm text-ink-soft">
-                분석하려면 GitHub 아이디를 넣어 주세요
-              </span>
-            )}
             {analyzed && !analyzing && candidates.length > 0 && (
               <span className="text-body-sm text-ink-soft">
                 찾은 경험은 아래에서 골라 주세요
@@ -553,6 +564,11 @@ export function RepositoryForm({
           candidates={candidates}
           checkedIds={new Set(itemIds)}
           onToggle={toggleCandidate}
+          notice={
+            unfilteredCandidates
+              ? "팀 저장소면 팀원이 짠 코드가 섞여 있을 수 있어요. 아이디를 넣으면 내가 짠 파일만 봐요"
+              : undefined
+          }
         />
       )}
 

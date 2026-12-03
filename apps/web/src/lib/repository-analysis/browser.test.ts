@@ -178,10 +178,21 @@ describe("analyzeRepository", () => {
     if (outcome.ok) return;
     expect(outcome.reason).toBe(reason);
     expect(outcome.message).toContain(phrase);
-    /* 저장소 탓이 아니라서 건너뛴다고 하지 않습니다. 화면은 저장소를 넣으면
-       아이디가 있어야 분석하므로, 아이디를 비우라고도 하지 않습니다. */
+    /* 저장소 탓이 아니라서 건너뛴다고 하지 않습니다. */
     expect(outcome.message).not.toContain("건너뛸게요");
-    expect(outcome.message).not.toContain("비우고");
+  });
+
+  it("커밋이 계정과 이어지지 않았을 때만 아이디를 비우고 다시 보라고 한다 (#379 리뷰)", async () => {
+    /* 본인 저장소라 비우면 분석을 이어 갈 수 있습니다. 짠 파일이 0개인 경우는
+       아이디가 틀렸거나 남의 저장소라, 비우라고 하면 남의 코드를 보게 됩니다. */
+    const messageOf = async (reason: string) => {
+      mockFetch({ ok: false, reason }, false, {}, 422);
+      const outcome = await analyzeRepository("https://github.com/a/b", "backend", "meteorqz6");
+      return outcome.ok ? "" : outcome.message;
+    };
+
+    expect(await messageOf("unlinked_commit_email")).toContain("아이디를 비우고");
+    expect(await messageOf("no_authored_files")).not.toContain("비우고");
   });
 
   it("실패 이유를 사람이 읽을 문구로 바꾼다", async () => {

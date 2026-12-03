@@ -92,10 +92,11 @@ registered on their account. Results with unreadable files are not cached, and
 login. A malformed login is answered with `invalid_github_login`. When the filter
 keeps nothing the route answers `unlinked_commit_email` if at least half of the
 lines have no linked account, and `no_authored_files` otherwise, instead of the
-generic `no_usable_evidence`. The repository screen asks for the login before it
-analyzes any repository (the API itself keeps it optional), sends one login for
-all repositories, keeps it in the session, and analyzes a repository again when
-the login changes.
+generic `no_usable_evidence`. The repository screen offers the login as an
+optional field above the repositories, sends one login for all repositories, keeps
+it in the session, and analyzes a repository again when the login changes. Without
+a login the screen analyzes the whole repository and tells the user above the
+candidates that teammates' code may be mixed in.
 
 Token counting uses `count_tokens`, which is not billed. When it cannot run, the
 reply carries `inputTokens: null` together with a `tokenCountError` saying why —
