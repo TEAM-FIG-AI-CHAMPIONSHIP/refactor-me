@@ -115,6 +115,26 @@ describe("읽는 규칙 목록", () => {
     }
   });
 
+  it("서버·백엔드 10개에 모두 규칙이 있고, 서버·백엔드 프롬프트에만 실린다 (#340 A)", () => {
+    const backend = (
+      catalog.groups.find((group) => group.id === "backend")?.items ?? []
+    )
+      .filter((item) => item.githubAnalysis !== false)
+      .map((item) => item.id);
+    expect(backend).toHaveLength(10);
+    expect(
+      EVIDENCE_RULES_BY_GROUP.backend.map((r) => r.experienceId).sort(),
+    ).toEqual([...backend].sort());
+
+    for (const roleId of ROLES) {
+      const prompt = buildSystemPrompt(catalog, roleId);
+      for (const id of backend) {
+        if (roleId === "backend") expect(prompt).toContain(`- \`${id}\``);
+        else expect(prompt).not.toContain(`- \`${id}\``);
+      }
+    }
+  });
+
   it("다른 묶음의 id, 없는 id, 모델에게 보내지 않는 id, 같은 id 두 번, 빈 mustShow 를 잡는다", () => {
     const problems = ruleProblems(catalog, {
       foundation: [
