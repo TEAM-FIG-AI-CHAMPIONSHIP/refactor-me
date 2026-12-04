@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { matchesRoleFile, roleFileRulesFor, type RoleFileRule } from "./index";
+import { BACKEND_HTTP_FILES } from "./backend";
+import {
+  matchesRoleFile,
+  roleFileRulesFor,
+  roleFileSlotsFor,
+  type RoleFileRule,
+} from "./index";
 
 const RULES: RoleFileRule[] = [
   { experience: "라우터", folders: ["routes", "Controllers"], fileNames: [] },
@@ -180,6 +186,44 @@ describe("DATA_AI_FILES", () => {
     "backend/services/retrieval.py",
   ])("does not match %s", (path) => {
     expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
+describe("BACKEND_HTTP_FILES", () => {
+  it.each([
+    "src/api/app.py",
+    "backend/src/main/java/withoutc/chongchong/notice/controller/NoticeController.java",
+    "src/main/kotlin/depromeet/hotsix/obrit/home/HomeController.kt",
+    "src/users/userRouter.ts",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, BACKEND_HTTP_FILES)).toBe(true);
+  });
+
+  it.each([
+    // Swagger 설명만 담은 인터페이스는 엔드포인트 구현이 아닙니다.
+    "src/main/java/com/example/smartair/controller/deviceController/ThinQControllerDocs.java",
+    // 재현율은 같고 낭비만 늘어 넣지 않은 폴더입니다.
+    "src/routes/users.js",
+    // `server` 를 넣지 않은 이유입니다. `api/app.py` 를 이깁니다.
+    "src/mcp_server/server.py",
+    "src/api/v1/handlers/users.py",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, BACKEND_HTTP_FILES)).toBe(false);
+  });
+});
+
+describe("roleFileSlotsFor", () => {
+  it("gives backend a second slot for HTTP endpoint files", () => {
+    expect(roleFileSlotsFor("backend")).toEqual([
+      roleFileRulesFor("backend"),
+      BACKEND_HTTP_FILES,
+    ]);
+  });
+
+  it("gives every other role one slot with its own list", () => {
+    for (const roleId of ["frontend", "mobile", "data-ai", "unknown"]) {
+      expect(roleFileSlotsFor(roleId)).toEqual([roleFileRulesFor(roleId)]);
+    }
   });
 });
 

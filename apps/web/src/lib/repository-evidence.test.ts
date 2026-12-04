@@ -688,6 +688,39 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
   });
 
+  it("gives backend one slot for endpoint files and one for the rest of its list (#340)", () => {
+    // job-trend-mcp 의 모습입니다. 큰 수집 파일이 8칸을 채우고, 작은 REST API 와
+    // 스케줄러는 크기 점수로는 들어오지 못합니다.
+    const files = [
+      ...["jobkorea", "saramin", "wanted", "rallit", "jumpit", "adzuna"].flatMap(
+        (site, index) => [
+          treeFile(`src/crawlers/${site}/parser.py`, 25_000 + index),
+          treeFile(`src/crawlers/${site}/crawler.py`, 20_000 + index),
+        ],
+      ),
+      treeFile("src/api/app.py", 3_800),
+      treeFile("src/scheduler/collect_scheduler.py", 3_000),
+      treeFile("pyproject.toml", 900),
+      treeFile("tests/test_parser.py", 9_000),
+    ];
+
+    const backend = selectRepositoryEvidenceFiles(files, "backend").map(
+      (file) => file.path,
+    );
+    expect(backend).toHaveLength(8);
+    expect(backend).toContain("src/api/app.py");
+    expect(backend).toContain("src/scheduler/collect_scheduler.py");
+    // 설정 · 테스트 자리는 그대로이고, 줄어드는 것은 소스 자리입니다.
+    expect(backend).toContain("pyproject.toml");
+    expect(backend).toContain("tests/test_parser.py");
+
+    // 둘째 칸은 서버·백엔드에만 있습니다.
+    const dataAi = selectRepositoryEvidenceFiles(files, "data-ai").map(
+      (file) => file.path,
+    );
+    expect(dataAi).not.toContain("src/api/app.py");
+  });
+
   describe("role file slot (#340)", () => {
     const ROUTER_RULES = [
       { experience: "라우터", folders: ["routes"], fileNames: [] },

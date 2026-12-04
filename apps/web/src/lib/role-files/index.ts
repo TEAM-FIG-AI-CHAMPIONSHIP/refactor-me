@@ -18,7 +18,7 @@
  *
  * 목록이 비어 있는 직무는 고르는 결과가 목록이 없을 때와 같습니다.
  */
-import { BACKEND_FILES } from "./backend";
+import { BACKEND_FILES, BACKEND_HTTP_FILES } from "./backend";
 import { DATA_AI_FILES } from "./data-ai";
 import { FRONTEND_FILES } from "./frontend";
 import { MOBILE_FILES } from "./mobile";
@@ -39,6 +39,34 @@ export function roleFileRulesFor(roleId: string): readonly RoleFileRule[] {
   return Object.hasOwn(RULES_BY_ROLE, roleId)
     ? RULES_BY_ROLE[roleId]
     : NO_RULES;
+}
+
+/**
+ * 첫째 칸과 따로 쓰는 직무 칸의 목록입니다. 지금은 서버·백엔드에만 있습니다.
+ *
+ * 한 목록에서 두 개를 뽑는 것이 아닙니다. 그렇게 재 봤을 때는 같은 경험의 큰 파일
+ * 둘이 들어와 재현율이 내려갔습니다(전체 72.9% → 72.3%, #390). 여기 적는 것은 첫째
+ * 목록과 **경험이 다르고**, 한 목록에 합치면 서로 칸을 빼앗는 파일입니다.
+ */
+const EXTRA_RULES_BY_ROLE: Readonly<
+  Record<string, readonly (readonly RoleFileRule[])[]>
+> = {
+  backend: [BACKEND_HTTP_FILES],
+};
+
+/**
+ * 직무 칸마다 쓸 목록을 차례로 돌려줍니다. 칸 수는 이 배열의 길이입니다.
+ *
+ * 파일 고르기는 목록 하나에서 점수가 가장 높은 파일 하나를 뽑습니다. 맞는 파일이
+ * 없는 칸은 비워 두고 다른 종류의 자리로 돌려줍니다.
+ */
+export function roleFileSlotsFor(
+  roleId: string,
+): readonly (readonly RoleFileRule[])[] {
+  const extra = Object.hasOwn(EXTRA_RULES_BY_ROLE, roleId)
+    ? EXTRA_RULES_BY_ROLE[roleId]
+    : [];
+  return [roleFileRulesFor(roleId), ...extra];
 }
 
 /** 경로가 목록의 어느 줄에든 맞으면 true. 대소문자는 가리지 않습니다. */
