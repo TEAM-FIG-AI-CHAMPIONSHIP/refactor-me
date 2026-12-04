@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_SELECTION_LIMITS,
   detectPlatformShells,
   detectShadcnFolders,
   detectSubProjects,
@@ -561,6 +562,94 @@ describe("selectRepositoryEvidenceFiles", () => {
       "mobile",
     );
     expect(selected.map((file) => file.path)).toContain("Tuist/Package.swift");
+  });
+
+  it("does not penalize Next.js server handlers in a frontend sub-project for backend (#340)", () => {
+    const files = [
+      treeFile("apps/web/package.json"),
+      treeFile("apps/web/src/app/api/analysis/route.ts", 9_000),
+      treeFile("apps/web/src/components/Form.tsx", 9_000),
+      treeFile("pipeline/src/convert.py", 9_000),
+    ];
+    const subProjects = detectSubProjects(files);
+    expect(subProjects).toEqual([
+      { directory: "apps/web", roleId: "frontend" },
+    ]);
+    const score = (path: string, roleId: string) =>
+      rankEvidenceFile(
+        treeFile(path, 9_000),
+        roleId,
+        DEFAULT_SELECTION_LIMITS,
+        subProjects,
+      )!.score;
+
+    const handler = "apps/web/src/app/api/analysis/route.ts";
+    const screen = "apps/web/src/components/Form.tsx";
+    // 서버·백엔드: 핸들러는 깎지 않고, 같은 프로젝트의 화면 파일은 그대로 깎습니다.
+    expect(score(handler, "backend") - score(screen, "backend")).toBe(30);
+    // 데이터·AI 는 전처럼 둘 다 깎습니다.
+    expect(score(handler, "data-ai")).toBe(score(screen, "data-ai"));
+    // 웹 프론트엔드에서는 자기 프로젝트라 둘 다 깎지 않습니다.
+    expect(score(handler, "frontend")).toBe(score(screen, "frontend"));
+  });
+
+  it("treats a pipeline folder with its own manifest as a data-ai sub-project (#340)", () => {
+    const files = [
+      treeFile("apps/web/package.json", 600),
+      treeFile("apps/web/src/components/Form.tsx", 9_000),
+      treeFile("pipeline/pyproject.toml", 600),
+      treeFile("pipeline/src/convert.py", 9_000),
+      // Android 의 저장소 계층 모듈은 데이터·AI 프로젝트가 아닙니다.
+      treeFile("core/data/build.gradle.kts", 600),
+    ];
+    const subProjects = detectSubProjects(files);
+    expect(subProjects).toEqual([
+      { directory: "apps/web", roleId: "frontend" },
+      { directory: "pipeline", roleId: "data-ai" },
+    ]);
+
+    const score = (path: string, roleId: string) =>
+      rankEvidenceFile(
+        files.find((file) => file.path === path)!,
+        roleId,
+        DEFAULT_SELECTION_LIMITS,
+        subProjects,
+      )!.score;
+    const screen = "apps/web/src/components/Form.tsx";
+    const script = "pipeline/src/convert.py";
+    // 웹 프론트엔드: pipeline 의 소스와 설정 파일이 화면 쪽보다 뒤로 갑니다.
+    expect(score(screen, "frontend") - score(script, "frontend")).toBe(30);
+    expect(score("apps/web/package.json", "frontend")).toBeGreaterThan(
+      score("pipeline/pyproject.toml", "frontend"),
+    );
+    // 서버·백엔드와 데이터·AI 는 서로의 폴더를 깎지 않습니다.
+    expect(score(script, "backend")).toBe(score(script, "data-ai"));
+    expect(score(script, "backend") - score(screen, "backend")).toBe(30);
+  });
+
+  it("does not treat a local Swift package as a sub-project (#394 리뷰)", () => {
+    // iOS 앱이 모듈을 로컬 Swift 패키지로 나눈 모습입니다. `API` 는 하위 프로젝트 힌트
+    // 낱말이지만, 이 모듈은 서버가 아니라 앱의 통신 계층입니다.
+    const files = [
+      treeFile("Tuist/Package.swift", 600),
+      treeFile("Modules/API/Package.swift", 600),
+      treeFile("Modules/API/Sources/APIClient.swift", 9_000),
+      treeFile("Modules/Core/Package.swift", 600),
+      treeFile("Modules/Core/Sources/Store.swift", 9_000),
+      treeFile("App/Sources/HomeView.swift", 9_000),
+    ];
+    const subProjects = detectSubProjects(files);
+    expect(subProjects).toEqual([]);
+    const score = (path: string) =>
+      rankEvidenceFile(
+        files.find((file) => file.path === path)!,
+        "mobile",
+        DEFAULT_SELECTION_LIMITS,
+        subProjects,
+      )!.score;
+    expect(score("Modules/API/Sources/APIClient.swift")).toBe(
+      score("Modules/Core/Sources/Store.swift"),
+    );
   });
 
   describe("role file slot (#340)", () => {
