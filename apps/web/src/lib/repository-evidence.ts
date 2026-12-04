@@ -7,7 +7,7 @@
 
 import {
   matchesRoleFile,
-  roleFileRulesFor,
+  roleFileSlotsFor,
   type RoleFileRule,
 } from "./role-files";
 
@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 20;
+export const EVIDENCE_SELECTION_VERSION = 21;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -251,7 +251,10 @@ const KIND_BASE_SCORE: Record<EvidenceFileKind, number> = {
  */
 const SIBLING_DECAY = 8;
 
-/** 고른 직무의 파일에 떼어 두는 자리 수. `role-files/` 의 목록에 맞는 파일이 씁니다. */
+/**
+ * 직무 파일 목록 하나에 떼어 두는 자리 수. `role-files/` 의 목록에 맞는 파일이 씁니다.
+ * 목록이 둘인 직무(서버·백엔드)는 목록마다 한 칸씩 씁니다(`roleFileSlotsFor`).
+ */
 const ROLE_FILE_SLOTS = 1;
 
 const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
@@ -1059,7 +1062,10 @@ export function rankEvidenceFile(
 
 /** `selectRepositoryEvidenceFiles` 의 선택 입력. 모두 안 넘겨도 됩니다. */
 export type EvidenceSelectionOptions = {
-  /** 직무 파일 목록. 안 넘기면 `roleId` 에 맞는 목록(`role-files/`)을 씁니다. */
+  /**
+   * 직무 파일 목록. 넘기면 이 목록 하나로 직무 칸 한 칸만 씁니다. 안 넘기면 `roleId` 에
+   * 맞는 목록들(`roleFileSlotsFor`)을 쓰고, 목록마다 한 칸씩 씁니다.
+   */
   roleFileRules?: readonly RoleFileRule[];
   /**
    * 사용자가 짠 파일의 경로 (#372). 넘기면 이 안에 있는 파일만 고릅니다.
@@ -1076,7 +1082,7 @@ export type EvidenceSelectionOptions = {
 /**
  * 분석에 보낼 파일을 고른다. 순서는 세 단계다.
  *
- *  1. 고른 직무의 파일 한 칸(`ROLE_FILE_SLOTS`) — 목록에 맞는 파일이 있을 때만
+ *  1. 고른 직무의 파일 칸(목록마다 `ROLE_FILE_SLOTS`) — 목록에 맞는 파일이 있을 때만
  *  2. 종류별로 떼어 둔 자리(`KIND_QUOTAS`) — 소스, 설정, 테스트
  *  3. 남은 자리는 `FALLBACK_KIND_ORDER` 순서로, 소스부터 채운다
  */
@@ -1087,7 +1093,9 @@ export function selectRepositoryEvidenceFiles(
   options: EvidenceSelectionOptions = {},
 ): SelectedEvidenceFile[] {
   if (limits.maxFiles <= 0 || limits.maxFileBytes <= 0) return [];
-  const roleFileRules = options.roleFileRules ?? roleFileRulesFor(roleId);
+  const roleFileSlots = options.roleFileRules
+    ? [options.roleFileRules]
+    : roleFileSlotsFor(roleId);
   const { authoredPaths } = options;
 
   const subProjects = detectSubProjects(files);
@@ -1185,18 +1193,25 @@ export function selectRepositoryEvidenceFiles(
    * 웹 프론트엔드에서는 Next.js 서버 핸들러(`pages/api/` · `app/api/`)도 뺍니다.
    *
    * 목록이 비어 있거나 맞는 파일이 없으면 아무것도 넣지 않아, 결과가 전과 같습니다.
+   *
+   * 목록이 둘인 직무는 목록마다 한 칸씩 뽑습니다. 서버·백엔드는 엔드포인트 파일을
+   * 따로 뽑습니다 — 한 목록에 합치면 큰 컨트롤러가 워커 · 스케줄러의 칸을 가져갑니다
+   * (`role-files/backend.ts`).
    */
-  fill(
-    ranked.filter(
-      (candidate) =>
-        canHoldQuota(candidate) &&
-        subProjectPenalty(candidate.path, roleId, subProjects) === 0 &&
-        locationPenalty(candidate.path, candidate.kind, platformShells) === 0 &&
-        !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
-        matchesRoleFile(candidate.path, roleFileRules),
-    ),
-    ROLE_FILE_SLOTS,
-  );
+  for (const roleFileRules of roleFileSlots) {
+    fill(
+      ranked.filter(
+        (candidate) =>
+          canHoldQuota(candidate) &&
+          subProjectPenalty(candidate.path, roleId, subProjects) === 0 &&
+          locationPenalty(candidate.path, candidate.kind, platformShells) ===
+            0 &&
+          !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
+          matchesRoleFile(candidate.path, roleFileRules),
+      ),
+      ROLE_FILE_SLOTS,
+    );
+  }
   const roleFileKinds = selected.map((file) => file.kind);
   const quotaLeft = (kind: EvidenceFileKind, quota: number) => {
     const reserved = new Set(KIND_QUOTAS.map(([quotaKind]) => quotaKind));
