@@ -257,7 +257,7 @@ describe("collectRepositoryEvidence", () => {
       },
     );
 
-    expect(evidence.selectionVersion).toBe(18);
+    expect(evidence.selectionVersion).toBe(19);
     expect(evidence.repository.commitSha).toBe("commit-sha");
     expect(evidence.selectedFileCount).toBe(1);
     expect(evidence.omittedFileCount).toBe(0);
