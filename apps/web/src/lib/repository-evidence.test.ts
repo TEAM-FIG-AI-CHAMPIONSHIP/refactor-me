@@ -524,6 +524,45 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
   });
 
+  it("ranks mock data tables below implementation of the same size (#340)", () => {
+    const score = (path: string) =>
+      rankEvidenceFile(treeFile(path, 13_000), "mobile")!.score;
+    const implementation = score("data/repository/LocationRepository.kt");
+
+    expect(score("data/repository/mock/MockLocationData.kt")).toBe(
+      implementation - 25,
+    );
+    expect(score("lib/mock/mock_user_data.dart")).toBe(implementation - 25);
+    // MSW 핸들러와 가짜 구현은 사람이 짠 코드라 깎지 않습니다.
+    expect(score("src/features/study/mocks/handlers.ts")).toBe(
+      score("src/features/study/api/handlers.ts"),
+    );
+    expect(score("data/source/remote/MockAuthDataSource.kt")).toBe(
+      score("data/source/remote/RealAuthDataSource.kt"),
+    );
+  });
+
+  it("treats Package.swift as a manifest so iOS repositories fill the manifest slot (#340)", () => {
+    expect(
+      rankEvidenceFile(treeFile("Tuist/Package.swift", 900), "mobile")!.kind,
+    ).toBe("manifest");
+    expect(
+      rankEvidenceFile(treeFile("Projects/App/Project.swift", 500), "mobile")!
+        .kind,
+    ).toBe("source");
+
+    const selected = selectRepositoryEvidenceFiles(
+      [
+        treeFile("Tuist/Package.swift", 900),
+        ...Array.from({ length: 8 }, (_, index) =>
+          treeFile(`Projects/App/Sources/Screen${index}.swift`, 9_000 + index),
+        ),
+      ],
+      "mobile",
+    );
+    expect(selected.map((file) => file.path)).toContain("Tuist/Package.swift");
+  });
+
   describe("role file slot (#340)", () => {
     const ROUTER_RULES = [
       { experience: "라우터", folders: ["routes"], fileNames: [] },

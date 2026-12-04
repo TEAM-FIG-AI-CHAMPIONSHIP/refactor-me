@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 16;
+export const EVIDENCE_SELECTION_VERSION = 17;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -94,6 +94,10 @@ const MANIFEST_NAMES = new Set([
   "gemfile",
   "composer.json",
   "pubspec.yaml",
+  // Swift Package Manager 와 Tuist 의 의존성 선언입니다(#340). 없으면 iOS 저장소는
+  // 설정 칸이 늘 비었습니다. Tuist 의 모듈별 `Project.swift` 는 넣지 않았습니다 —
+  // iOS 표본 두 곳 모두 `Tuist/Package.swift` 가 더 위에 있어 넣어도 결과가 같습니다.
+  "package.swift",
 ]);
 
 const LOCKFILE_NAMES = new Set([
@@ -753,6 +757,11 @@ function looksLikeDataFile(path: string): boolean {
   const name = basename(path.toLowerCase());
   const stem = name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name;
   if (DATA_FILE_MARKERS.some((marker) => stem.includes(marker))) return true;
+  // `MockLocationData.kt` 처럼 이름이 mock 으로 시작해 data 로 끝나는 파일은 화면을
+  // 채우려고 넣어 둔 값의 표입니다(#340). 17th-team6-android 에서 좌표 배열뿐인
+  // 13.6KB 파일이 크기 점수로 한 칸을 가져갔습니다. `mocks/handlers.ts`(MSW 핸들러)나
+  // `MockAuthDataSource.kt`(가짜 구현)는 이름이 data 로 끝나지 않아 걸리지 않습니다.
+  if (/^mock[a-z0-9_-]*data\d*$/.test(stem)) return true;
   return /(?:^|[-_.])data(?:[-_.]|$)|[-_.]data\d*$/.test(stem);
 }
 
