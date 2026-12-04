@@ -129,6 +129,31 @@ describe("MOBILE_FILES", () => {
   });
 });
 
+describe("BACKEND_FILES", () => {
+  const rules = roleFileRulesFor("backend");
+
+  it.each([
+    "src/main/java/liveklass/notification/dispatch/NotificationDispatchWorker.java",
+    "apps/server/src/model/queue.ts",
+    "src/main/java/com/example/smartair/service/airQualityService/scheduler/ReportGenerationScheduler.java",
+    "backend/src/main/java/withoutc/chongchong/auth/config/SecurityConfig.java",
+    "src/main/kotlin/depromeet/hotsix/obrit/global/config/AdminSecurityConfig.kt",
+    "src/main/java/com/example/smartair/service/mqttService/MqttReceiveService.java",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(true);
+  });
+
+  it.each([
+    "backend/sokdak/src/test/java/com/wooteco/sokdak/member/controller/MemberControllerTest.java",
+    "src/routes/index.js",
+    "apps/server/migrations/0001_init.sql",
+    "src/main/kotlin/depromeet/hotsix/obrit/global/exception/GlobalExceptionHandler.kt",
+    "src/jobs/posting_parser.py",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
 describe("roleFileRulesFor", () => {
   it("returns a list for every role and an empty one for unknown roles", () => {
     for (const roleId of ["backend", "frontend", "mobile", "data-ai"]) {
