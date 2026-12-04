@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_SELECTION_LIMITS,
   detectPlatformShells,
   detectShadcnFolders,
   detectSubProjects,
@@ -522,6 +523,40 @@ describe("selectRepositoryEvidenceFiles", () => {
     ).toBeLessThan(
       rankEvidenceFile(treeFile("lib/router.ts"), "backend")!.score,
     );
+  });
+
+  it("treats a pipeline folder with its own manifest as a data-ai sub-project (#340)", () => {
+    const files = [
+      treeFile("apps/web/package.json", 600),
+      treeFile("apps/web/src/components/Form.tsx", 9_000),
+      treeFile("pipeline/pyproject.toml", 600),
+      treeFile("pipeline/src/convert.py", 9_000),
+      // Android 의 저장소 계층 모듈은 데이터·AI 프로젝트가 아닙니다.
+      treeFile("core/data/build.gradle.kts", 600),
+    ];
+    const subProjects = detectSubProjects(files);
+    expect(subProjects).toEqual([
+      { directory: "apps/web", roleId: "frontend" },
+      { directory: "pipeline", roleId: "data-ai" },
+    ]);
+
+    const score = (path: string, roleId: string) =>
+      rankEvidenceFile(
+        files.find((file) => file.path === path)!,
+        roleId,
+        DEFAULT_SELECTION_LIMITS,
+        subProjects,
+      )!.score;
+    const screen = "apps/web/src/components/Form.tsx";
+    const script = "pipeline/src/convert.py";
+    // 웹 프론트엔드: pipeline 의 소스와 설정 파일이 화면 쪽보다 뒤로 갑니다.
+    expect(score(screen, "frontend") - score(script, "frontend")).toBe(30);
+    expect(score("apps/web/package.json", "frontend")).toBeGreaterThan(
+      score("pipeline/pyproject.toml", "frontend"),
+    );
+    // 서버·백엔드와 데이터·AI 는 서로의 폴더를 깎지 않습니다.
+    expect(score(script, "backend")).toBe(score(script, "data-ai"));
+    expect(score(script, "backend") - score(screen, "backend")).toBe(30);
   });
 
   describe("role file slot (#340)", () => {
