@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 17;
+export const EVIDENCE_SELECTION_VERSION = 18;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -456,6 +456,18 @@ export function evidenceExclusionReason(
 /** 서로의 폴더를 나눠 쓰는 직무들. 이 사이에는 하위 프로젝트 벌점을 주지 않습니다. */
 const SERVER_SIDE_ROLES = new Set(["backend", "data-ai"]);
 
+/**
+ * 하위 프로젝트의 폴더 이름이 알려 주는 직무.
+ *
+ * `pipeline` · `pipelines` 는 데이터·AI 입니다(#340). refactor-me 를 웹 프론트엔드로
+ * 넣으면 `pipeline/` 이 하위 프로젝트로 잡히지 않아, 파이썬 변환 스크립트와
+ * `pipeline/pyproject.toml` 이 감점 없이 8칸에 들어왔습니다.
+ *
+ * `data` 는 넣지 않습니다. Android 의 저장소 계층 모듈 이름이라(`core/data`,
+ * `data/auth`) 모바일 재현율이 69.5% 에서 66.9% 로 내려갑니다. `ml` · `etl` · `models`
+ * · `notebooks` · `dags` 같은 이름은 표본 47개에 걸리는 저장소가 없어 재지 못했고,
+ * 그래서 넣지 않았습니다.
+ */
 const PROJECT_ROLE_HINTS: Record<string, string> = {
   api: "backend",
   backend: "backend",
@@ -467,6 +479,8 @@ const PROJECT_ROLE_HINTS: Record<string, string> = {
   app: "mobile",
   ios: "mobile",
   mobile: "mobile",
+  pipeline: "data-ai",
+  pipelines: "data-ai",
 };
 
 const PROJECT_MANIFEST_NAMES = new Set([
@@ -952,9 +966,15 @@ function locationPenalty(
 /**
  * Next.js 가 서버에서 돌리는 핸들러 자리(`pages/api/` · `app/api/`)인가 (#384).
  *
- * 웹 프론트엔드 목록은 통신 계층을 폴더 `api` 로 찾는데, `pages/api/auth.ts` 도 바로 위
- * 폴더가 `api` 입니다. 서버 코드가 프론트엔드 통신 계층의 근거로 들어가지 않도록
- * 웹 프론트엔드를 골랐을 때만 직무 칸 후보에서 뺍니다. 점수는 건드리지 않습니다.
+ * 두 곳에서 씁니다.
+ *
+ * - 직무 칸: 웹 프론트엔드 목록은 통신 계층을 폴더 `api` 로 찾는데, `pages/api/auth.ts` 도
+ *   바로 위 폴더가 `api` 입니다. 서버 코드가 프론트엔드 통신 계층의 근거로 들어가지 않도록
+ *   웹 프론트엔드를 골랐을 때 직무 칸 후보에서 뺍니다.
+ * - 점수: 서버·백엔드를 골랐을 때 프론트엔드 하위 프로젝트 안의 핸들러는
+ *   `subProjectPenalty` 로 깎지 않습니다 (#340). 다른 직무의 점수는 건드리지 않습니다.
+ *
+ * 경로만 보므로 Next.js 가 아닌 프로젝트의 `app/api/` 폴더도 같은 대접을 받습니다.
  */
 function isNextServerHandler(path: string): boolean {
   const segments = pathSegments(path);
