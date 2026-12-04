@@ -224,8 +224,9 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 
 | 표본 · 저장소 | 바뀐 것 |
 | --- | --- |
-| chongchong-backend | 4/7 → 5/7. `NoticeController.java` 가 들어옴 |
-| sokdak | 2/5 → 3/5. `PostController.java` 가 들어옴 |
+| chongchong-backend (조정용) | 4/7 → 5/7. `NoticeController.java` 가 들어오고 `Assignment.java` 가 나감 |
+| sokdak (조정용) | 2/5 → 3/5. `PostController.java` 가 들어오고 `LikeService.java` 가 나감 |
+| rpchat-backend (확인용) | 5/10 그대로. `bench/retired/triggerSupply/retiredRouter.ts` 가 들어오고 중복이던 `prompt/composeBeat.ts` 가 나감 |
 | job-trend-mcp | `src/api/app.py` 가 들어오고 `crawlers/rallit/parser.py` 가 나감 |
 | SmartAir-BE | Swagger 설명용 `AirQualityReportControllerDocs.java` 가 나가고 `AirQualityReportController.java` 가 들어옴 |
 | refactor-me | 그대로 |
@@ -235,10 +236,17 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 후보에서 테스트 파일을 빼는 것(#390 리뷰)도 재 봤는데 재현율은 그대로이고 전체 낭비율이
 14.2% 로 올라 넣지 않았습니다.
 
-**남은 한계.** 오른 표본 둘은 모두 조정용이고 확인용 20개는 고르는 결과가 같습니다.
+**남은 한계.** 오른 표본 둘은 모두 조정용입니다. 확인용 20개는 숫자가 그대로인데,
+이 칸이 쓰인 곳은 rpchat-backend 하나이고 거기서는 엔드포인트가 아닌 파일이
+들어왔습니다(#399 리뷰). `retiredRouter.ts` 는 `bench/retired/` 아래의 쓰지 않는 벤치
+코드입니다. 이 저장소의 엔드포인트는 `apps/server/src/routes/` 에 있어 목록에 걸리지
+않고, `Router` 로 끝나는 파일 셋은 모두 `apps/server/` 밖에 있습니다. 나간 파일이
+중복이고 들어온 파일이 정답지에 없어 재현율은 같습니다.
 job-trend-mcp 의 크롤러는 아직 5칸이고, 마이그레이션(`0001_init.sql`, 102점)은 들어오지
 않습니다. 폴더 `api` 는 그 폴더에서 가장 큰 파일을 고르므로, 라우터가 여럿이면 진입점이
-아닌 파일이 들어올 수 있습니다.
+아닌 파일이 들어올 수 있습니다. FastAPI 공식 템플릿처럼 `app/api/` 바로 아래에
+`deps.py` · `main.py` 를 두고 엔드포인트를 `app/api/routes/` 에 두는 구조에서는 `deps.py`
+가 들어옵니다(#399 리뷰). 표본에는 이런 저장소가 없습니다.
 
 ### v17 — 데이터·AI 직무 칸 목록을 채우고 `pipeline` 을 데이터·AI 하위 프로젝트로 봄
 
