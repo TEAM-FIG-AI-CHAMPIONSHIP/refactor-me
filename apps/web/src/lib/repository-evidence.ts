@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 16;
+export const EVIDENCE_SELECTION_VERSION = 17;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -522,6 +522,17 @@ function subProjectPenalty(
   // 대개 `backend/` 아래 있는데, 폴더 이름만 보고 data-ai 사용자에게 깎으면 그
   // 저장소의 본론이 통째로 뒤로 밀립니다(documind-rag 재현율 29% → 43%).
   if (SERVER_SIDE_ROLES.has(owner.roleId) && SERVER_SIDE_ROLES.has(roleId))
+    return 0;
+  // Next.js 앱은 화면과 서버 핸들러가 한 프로젝트에 삽니다. `apps/web` 처럼 이름으로는
+  // 프론트엔드 하위 프로젝트여도 `app/api/` · `pages/api/` 아래는 서버 코드라,
+  // 서버·백엔드를 골랐을 때는 깎지 않습니다. refactor-me 를 서버·백엔드로 넣으면
+  // 분석 API(`apps/web/src/app/api/repository-analysis/route.ts`)가 30점 깎여
+  // 8칸이 모두 `pipeline` 으로 찼습니다(#340 A 점검).
+  if (
+    roleId === "backend" &&
+    owner.roleId === "frontend" &&
+    isNextServerHandler(path)
+  )
     return 0;
   return -30;
 }
