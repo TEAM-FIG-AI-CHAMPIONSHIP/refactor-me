@@ -525,6 +525,42 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
   });
 
+  it("does not treat a package named example as an examples folder (#340)", () => {
+    const packaged = "src/main/java/com/example/smartair/service/RoomService.java";
+    expect(rankEvidenceFile(treeFile(packaged), "backend")!.score).toBe(
+      rankEvidenceFile(
+        treeFile("src/main/java/com/smartair/shop/service/RoomService.java"),
+        "backend",
+      )!.score,
+    );
+    expect(
+      rankEvidenceFile(
+        treeFile("src/main/java/example/RoomService.java"),
+        "backend",
+      )!.score,
+    ).toBeLessThan(rankEvidenceFile(treeFile(packaged), "backend")!.score);
+
+    const selected = selectRepositoryEvidenceFiles(
+      [
+        treeFile("src/main/java/com/example/app/service/BigService.java", 9_000),
+        treeFile(
+          "src/main/java/com/example/app/scheduler/ReportScheduler.java",
+          600,
+        ),
+      ],
+      "backend",
+      { maxFiles: 1, maxFileBytes: 100_000 },
+      {
+        roleFileRules: [
+          { experience: "스케줄 작업", folders: ["scheduler"], fileNames: [] },
+        ],
+      },
+    );
+    expect(selected.map((file) => file.path)).toEqual([
+      "src/main/java/com/example/app/scheduler/ReportScheduler.java",
+    ]);
+  });
+
   it("ranks mock data tables below implementation of the same size (#340)", () => {
     const score = (path: string) =>
       rankEvidenceFile(treeFile(path, 13_000), "mobile")!.score;

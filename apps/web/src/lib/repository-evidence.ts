@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 19;
+export const EVIDENCE_SELECTION_VERSION = 20;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -956,6 +956,26 @@ const SIDE_FOLDERS = new Set([
   ".husky",
 ]);
 
+/** 역순 도메인 패키지의 맨 앞 조각 (`com.example.demo` 의 `com`). */
+const PACKAGE_ROOTS = new Set(["com", "org", "net", "io", "kr", "dev"]);
+
+/**
+ * 경로의 이 조각이 제품 코드가 아닌 폴더인가.
+ *
+ * `com/example/` 처럼 패키지 이름으로 쓰인 `example` · `sample` 은 예제 폴더가
+ * 아닙니다(#340). Spring Initializr 의 기본 패키지가 `com.example` 이라, 그대로 둔
+ * 저장소는 소스 전체가 깎였고 직무 칸 후보도 하나도 남지 않았습니다(SmartAir-BE
+ * `src/main/java/com/example/smartair/`).
+ */
+function isSideFolder(segments: readonly string[], index: number): boolean {
+  if (!SIDE_FOLDERS.has(segments[index])) return false;
+  const usedAsPackageName =
+    (segments[index] === "example" || segments[index] === "sample") &&
+    index > 0 &&
+    PACKAGE_ROOTS.has(segments[index - 1]);
+  return !usedAsPackageName;
+}
+
 /**
  * 파일이 놓인 자리 때문에 깎는 점수. 제품 코드가 아닌 자리마다 30점씩 깎습니다.
  *
@@ -969,7 +989,8 @@ function locationPenalty(
 ): number {
   const segments = pathSegments(path);
   let penalty = 0;
-  if (segments.some((segment) => SIDE_FOLDERS.has(segment))) penalty -= 30;
+  if (segments.some((segment, index) => isSideFolder(segments, index)))
+    penalty -= 30;
   // `.github` 아래 배포 설정(workflows)은 배포 근거라 그대로 두고, 나머지는 저장소
   // 운영 자동화입니다 — 배포·프로젝트 동기화 스크립트가 .py·.js·.sh 라 소스로 잡히고
   // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
