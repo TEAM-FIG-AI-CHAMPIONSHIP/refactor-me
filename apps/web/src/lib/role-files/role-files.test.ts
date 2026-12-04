@@ -154,6 +154,35 @@ describe("BACKEND_FILES", () => {
   });
 });
 
+describe("DATA_AI_FILES", () => {
+  const rules = roleFileRulesFor("data-ai");
+
+  it.each([
+    "pipeline/src/career_compass_pipeline/analysis_validation.py",
+    "scripts/quality_gate.py",
+    "scripts/data_quality_report.py",
+    "src/locoagent/prompt_prefix.py",
+    "app/prompts/system.py",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(true);
+  });
+
+  it.each([
+    // 이미 크기 점수로 들어오는 수집 파일은 목록에 넣지 않았습니다.
+    "src/crawlers/jobkorea/crawler.py",
+    "src/extract/get_players.py",
+    // movie-recsys 에서 정답 `models.py` 를 밀어낸 학습 스크립트입니다.
+    "src/train.py",
+    // `gate` 를 넣지 않은 이유입니다.
+    "src/components/navigate.ts",
+    "src/aggregate.py",
+    // documind-rag 에서 재현율이 같아 넣지 않았습니다.
+    "backend/services/retrieval.py",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
 describe("roleFileRulesFor", () => {
   it("returns a list for every role and an empty one for unknown roles", () => {
     for (const roleId of ["backend", "frontend", "mobile", "data-ai"]) {
