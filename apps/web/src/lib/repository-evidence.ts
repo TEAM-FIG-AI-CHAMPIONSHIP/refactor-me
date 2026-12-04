@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 16;
+export const EVIDENCE_SELECTION_VERSION = 17;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
