@@ -152,7 +152,6 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 | 버전 | PR | 바꾼 것 |
 | --- | --- | --- |
 | v15 | #371 · #374 | 직무 칸(#371 은 버전을 올리지 않고 머지됨), README 따로 보내기 |
-| v16 | #382 · #386 · #388 | 웹 프론트엔드 · 모바일 직무 칸 목록, 직무 칸 후보 정리, 도구가 만든 파일 감점 |
 | v18 | #392 | 서버·백엔드에서 프론트엔드 하위 프로젝트의 Next.js 서버 핸들러를 깎지 않음 |
 | v19 | #394 | 목 데이터 파일 감점, `Package.swift` 를 설정 파일로 봄 |
 
@@ -208,6 +207,78 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 표본 47개에는 자기 설정 파일을 둔 `pipeline/` 폴더가 없어 #393 은 bench 숫자를 바꾸지 않습니다.
 바꾼 것 1 의 표 숫자가 두 PR 을 합친 v17 의 값이기도 합니다(#397 리뷰에서 `33669bd`, `b9d4a48`
 모두 전체 73.2% / 14.7%, 데이터·AI 79.3% / 8.0% 로 확인).
+
+### v16 — 웹 프론트엔드 · 모바일 직무 칸 목록과 도구가 만든 파일 감점
+
+세 PR 에 걸친 변경입니다. #382 와 #386 이 고르는 파일을 바꾸고도 버전을 올리지 않은 채
+머지돼서, #388 에서 함께 올렸습니다.
+
+| | v15 | v16 |
+| --- | ---: | ---: |
+| 웹 프론트엔드 (9) | 72.8% · 16.7% | 73.9% · 18.1% |
+| 모바일 (13) | 62.0% · 20.2% | **69.5% · 18.3%** |
+| 서버·백엔드 (12) · 데이터·AI (13) | 그대로 | 그대로 |
+| 전체 (47) | 70.6% · 15.2% | **72.9% · 15.0%** |
+
+재현율 · 낭비율입니다. v15 코드(`3433c22`)와 v16 코드(`8626712`)를 정답지 7판 하나로 다시
+잰 값입니다. #382 본문의 70.7% → 73.0% 는 6판으로 잰 값이라 다릅니다. 조정용은
+66.4% → 69.6%, 확인용은 76.3% → 77.3% 입니다. 8칸 숫자가 움직인 몫은 모두 #382 이고,
+#386 · #388 은 8칸 숫자를 바꾸지 않습니다.
+
+**바꾼 것 1 — 웹 프론트엔드 · 모바일 직무 칸 목록(#382).** #371 이 만든 직무 칸(8칸 중
+1칸)에 쓸 목록을 채웠습니다. #340 B 첫 점검에서 웹은 8칸이 큰 화면 컴포넌트로 차고 통신
+계층 · 상태 저장소가 하나도 없었고, 모바일은 푸시 · 권한 · 기기 저장소 파일이 빠졌습니다.
+
+| 직무 | 목록의 경험 |
+| --- | --- |
+| 웹 프론트엔드 | 서버 통신 계층, 공유 상태 설계, 서버 상태 캐시 · 동기화 |
+| 모바일 | 런타임 권한 흐름, 푸시 알림 처리, 로컬 데이터 · 오프라인 처리, 서버 통신 · 의존성 구성 |
+
+폴더 · 파일명 낱말과, 재 보고 뺀 낱말은 `role-files/frontend.ts` · `mobile.ts` 주석에
+있습니다. 8칸이 바뀐 표본은 14개입니다. 그중 8개는 충족한 요구사항이 하나씩 늘었습니다
+(`httpBase.ts`, `http-client.ts`, `CalendarRecordRepositoryImpl.swift`,
+`HedgeRepositoryImpl.kt`, `NetworkModule.kt`, `RunningSessionRepositoryImpl.kt`,
+`film_roll_repository_impl.dart`, `api_service.dart`). ssolv-web 하나는 줄었습니다.
+직무 칸이 정답지에 없는 통신 계층 `_lib/api/fetchWithToken.ts` 를 데려오면서 정답
+`TopNavigation.tsx` 를 밀어냈습니다. 웹 낭비율이 16.7% → 18.1% 로 오른 것은 이
+표본 하나 때문입니다.
+
+**바꾼 것 2 — 직무 칸 후보 조건(#386, #384).** 놓인 자리 때문에 점수가 깎인 파일
+(`examples/` · `docs/` · `.specify/` · `.claude/` 같은 폴더 아래, `.github/` 아래 배포
+설정이 아닌 파일), 크로스플랫폼 앱의 플랫폼 껍데기(`platformShells`), 웹 프론트엔드를
+골랐을 때의 Next.js 서버 핸들러(`pages/api/` · `app/api/`)는 직무 칸 후보가 되지
+못합니다. 자리 감점은 `locationPenalty` 하나로 모아 점수와 후보 조건이 같이 씁니다.
+목록 한 줄에 파일명 끝 낱말(`fileNameEndings`)을 적을 수 있게 하고, 웹 프론트엔드 공유
+상태 설계에 `store` 를 넣었습니다(`cartStore.ts` 는 맞고 `restore.ts` 는 안 맞음).
+
+표본에서 고르는 파일이 바뀐 곳은 rpchat-frontend 하나입니다. 끝 낱말 `store` 에 맞는
+`lib/characterDraftStore.ts` 가 직무 칸에 들어와, 8칸에서는 `bench/longRp/run-long-rp-v2.ts`
+를(둘 다 미표시라 숫자 그대로), 4칸에서는 `alsoFine` 인 `pages/ChatDrawer.tsx` 를
+밀어냈습니다. 4칸 낭비율 11.7% → 12.2% 가 이것입니다.
+
+**바꾼 것 3 — 도구가 만든 파일(#388).** 사람이 고치지 않는 파일은 빼고, 고쳐 쓰기도 하는
+파일은 감점만 합니다.
+
+| 무엇 | 다루는 법 |
+| --- | --- |
+| Dart 생성 코드: `*.g.dart` · `*.freezed.dart` · `*.mocks.dart` · `*.gr.dart` · `*.gen.dart` · `*.pb*.dart`, `generated/` 아래 `.dart` | 근거에서 뺌(`generated_or_binary`) |
+| create-expo-app 템플릿 파일: `ThemedText` · `HelloWave` · `ParallaxScrollView` 등 | 템플릿 크기(`TEMPLATE_UNTIL_BYTES`)보다 작을 때만 -40, 예약 자리를 못 씀 |
+| shadcn/ui 부품 | `components.json` 이 있는 프로젝트에서 레지스트리 이름 파일이 3개 이상 모인 폴더 안의 레지스트리 이름 파일에 -40, 예약 자리를 못 씀 |
+
+표본 47개는 4 · 8 · 12 · 16칸 모두 고르는 파일이 그대로입니다. 표본의 `*.g.dart`
+(romrom-fe 26개)는 원래 칸 밖이었습니다. 효과는 #340 B 점검 저장소를 점검 때 커밋으로
+받아 8칸으로 확인했습니다.
+
+- trouble-painter `7e71e2a`: 생성 코드 5칸(`l10n.dart`, `messages_ko.dart`, `*.freezed.dart` 3개)이 `home_page_model.dart` 등 직접 짠 파일로 바뀜
+- Took-APP `547442e`: 템플릿 테스트 `ThemedText-test.tsx` 대신 `utils/deepLinkHandler.ts`
+- meetlink-fe `1b43f84`: `components/ui/alert-dialog.tsx` 가 전에는 10칸부터 들어왔는데, 16칸까지 들어오지 않음
+
+**남은 한계.** 직무 칸은 한 칸이라, 공용 부품이 `components/` 에 몰린 저장소
+(WooriZip-FE)는 목록으로 바뀌지 않습니다. 직무마다 칸 수를 다르게 둘지는 정하지
+않았습니다. 목록이 노린 파일인데 정답지에 없는 것(ssolv-web `fetchWithToken.ts`,
+aimi-flutter `permission_service.dart`)은 미표시로 셉니다. 정답지에서 다시 판정할
+몫입니다. shadcn 부품을 한두 개만 받아 쓴 저장소는 놓치고, 고쳐 쓴 부품도 이름이 같으면
+깎입니다.
 
 ### v14 — 저장소 운영 스크립트와 크로스플랫폼 껍데기를 내림
 
