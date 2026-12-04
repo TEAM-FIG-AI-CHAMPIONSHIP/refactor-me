@@ -21,7 +21,7 @@ export const DATA_AI_RULES: readonly EvidenceRule[] = [
   {
     experienceId: "ingest-load",
     mustShow:
-      "외부 소스(API, 웹 페이지, 파일)에서 데이터를 받아 저장하는 코드가 다시 돌려도 같은 방식으로 돌게 짜인 흔적",
+      "외부 소스(API, 웹 페이지, 파일)에서 데이터를 받아 저장하는 코드가 다시 돌려도 같은 방식으로 돌게 짜인 흔적(설정 파일로 받는 소스 목록, 중복을 막는 id, 실행 인자)",
     notEnough: [],
   },
   {
@@ -33,7 +33,7 @@ export const DATA_AI_RULES: readonly EvidenceRule[] = [
   {
     experienceId: "analytics-model",
     mustShow:
-      "집계와 분석을 위해 설계한 테이블·스키마 정의(DDL, 모델 클래스, 스키마 파일)",
+      "집계와 분석을 위해 설계한 테이블·스키마 정의(DDL, ORM 테이블 클래스, 스키마 파일)",
     notEnough: [],
   },
   {
@@ -79,7 +79,7 @@ export const DATA_AI_RULES: readonly EvidenceRule[] = [
        어떻게 다룰지는 12/5 중간 점검에서 정하므로 아직 적지 않았습니다(#340). */
     experienceId: "model-architecture",
     mustShow:
-      "모델의 계층, 모듈, 연결 구조를 정의하거나 바꾼 코드(모델 클래스, 레이어 구성)",
+      "모델의 계층, 모듈, 연결 구조를 정의하거나 바꾼 코드(`nn.Module` 같은 모델 클래스, 레이어 구성)",
     notEnough: [],
   },
   {
@@ -91,7 +91,7 @@ export const DATA_AI_RULES: readonly EvidenceRule[] = [
   {
     experienceId: "experiment-compare",
     mustShow:
-      "실험 조건, 파라미터, 데이터, 결과를 기록해 같은 실험을 다시 돌리거나 비교하는 코드(실험 추적 도구, 결과 기록 파일, 시드 고정)",
+      "실험 조건, 파라미터, 데이터, 결과를 기록해 같은 실험을 다시 돌리거나 비교하는 코드(실험 추적 도구, 결과 기록 파일, 조건 · 결과 기록과 함께 둔 시드 고정)",
     notEnough: [],
   },
 ];

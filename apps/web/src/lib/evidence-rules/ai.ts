@@ -35,7 +35,9 @@ export const AI_RULES: readonly EvidenceRule[] = [
     experienceId: "tool-calling",
     mustShow:
       "모델이 부를 함수나 API 의 입력 규격을 정의하고, 모델이 요청하면 그것을 실행해 결과를 다시 모델에 돌려주는 코드",
-    notEnough: ["모델 출력 형식을 스키마(Pydantic, JSON 스키마)로 고정하는 구조화 출력"],
+    notEnough: [
+      "도구 없이 응답 형식만 스키마(Pydantic, JSON 스키마)로 고정하는 구조화 출력(`messages.parse` 의 `output_format` 등)",
+    ],
   },
   {
     experienceId: "agent-loop",
