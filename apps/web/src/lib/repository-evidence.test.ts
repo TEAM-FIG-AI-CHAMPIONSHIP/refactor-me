@@ -525,6 +525,35 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
   });
 
+  it("does not penalize Next.js server handlers in a frontend sub-project for backend (#340)", () => {
+    const files = [
+      treeFile("apps/web/package.json"),
+      treeFile("apps/web/src/app/api/analysis/route.ts", 9_000),
+      treeFile("apps/web/src/components/Form.tsx", 9_000),
+      treeFile("pipeline/src/convert.py", 9_000),
+    ];
+    const subProjects = detectSubProjects(files);
+    expect(subProjects).toEqual([
+      { directory: "apps/web", roleId: "frontend" },
+    ]);
+    const score = (path: string, roleId: string) =>
+      rankEvidenceFile(
+        treeFile(path, 9_000),
+        roleId,
+        DEFAULT_SELECTION_LIMITS,
+        subProjects,
+      )!.score;
+
+    const handler = "apps/web/src/app/api/analysis/route.ts";
+    const screen = "apps/web/src/components/Form.tsx";
+    // 서버·백엔드: 핸들러는 깎지 않고, 같은 프로젝트의 화면 파일은 그대로 깎습니다.
+    expect(score(handler, "backend") - score(screen, "backend")).toBe(30);
+    // 데이터·AI 는 전처럼 둘 다 깎습니다.
+    expect(score(handler, "data-ai")).toBe(score(screen, "data-ai"));
+    // 웹 프론트엔드에서는 자기 프로젝트라 둘 다 깎지 않습니다.
+    expect(score(handler, "frontend")).toBe(score(screen, "frontend"));
+  });
+
   it("treats a pipeline folder with its own manifest as a data-ai sub-project (#340)", () => {
     const files = [
       treeFile("apps/web/package.json", 600),
