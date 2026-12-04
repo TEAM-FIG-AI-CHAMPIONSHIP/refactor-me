@@ -13,8 +13,8 @@ import type { RoleFileRule } from "./types";
  * 서버·백엔드 표본 12개에서 하나씩 넣어 재 보고 뺀 것입니다(고치기 전 70.1%).
  *
  * 넣지 않은 낱말
- *  - 폴더 `controller` · `controllers` · `routes` · `routers`: 68.5% 로 내려갔습니다.
- *    컨트롤러와 라우터는 크기가 커서 이미 8칸에 들어옵니다. 폴더 이름으로 맞추면
+ *  - 폴더 `controller` · `controllers` · `routes` · `routers`: 아래 끝 낱말과 함께
+ *    넣었을 때 68.5% 로 내려갔습니다. 폴더 이름으로 맞추면
  *    `controller/` 아래 테스트(`MemberControllerTest.java`)가 칸을 가져가 정답이던
  *    서비스 테스트를 밀어냈습니다(sokdak 2/5 → 1/5).
  *  - 파일명 끝 `Controller` · `Router`: 이것만 넣으면 71.8% 로 오르지만(sokdak 3/5),
