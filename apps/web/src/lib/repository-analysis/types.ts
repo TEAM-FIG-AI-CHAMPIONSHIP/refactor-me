@@ -191,7 +191,7 @@ export type AnalysisVersions = {
 };
 
 /** 프롬프트를 고치면 올립니다. 이전 결과와 섞이지 않게 하는 값입니다. */
-export const PROMPT_VERSION = 10;
+export const PROMPT_VERSION = 11;
 /**
  * 서버가 모델 응답을 거르고 등급을 정하는 규칙(`candidates.ts`)을 고치면 올립니다.
  * 같은 응답이어도 등급이 달라지므로, 옛 규칙으로 낸 결과가 캐시와 세션에 남지

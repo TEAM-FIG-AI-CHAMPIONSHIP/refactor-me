@@ -21,7 +21,7 @@ export const DATA_AI_RULES: readonly EvidenceRule[] = [
   {
     experienceId: "ingest-load",
     mustShow:
-      "외부 소스(API, 웹 페이지, 파일)에서 데이터를 받아 저장하는 코드가 다시 돌려도 같은 방식으로 돌게 짜인 흔적(설정 파일로 받는 소스 목록, 중복을 막는 id, 실행 인자)",
+      "외부 소스(API, 웹 페이지, 파일)에서 데이터를 받아 저장하는 코드가 다시 돌려도 같은 방식으로 돌게 짜인 흔적(설정 파일로 받는 소스 목록, 중복을 막는 id)",
     notEnough: [],
   },
   {
