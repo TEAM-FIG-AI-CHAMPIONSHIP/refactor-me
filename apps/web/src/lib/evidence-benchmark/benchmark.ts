@@ -110,6 +110,10 @@ export type SampleResult = {
    * 좋은 근거인지 boilerplate 인지 이 자는 구분하지 못합니다.
    */
   unlabeled: string[];
+  /** `maxFiles` 밖에서 따로 보낸 파일(배포 설정). 낭비율에는 들어가지 않습니다. */
+  extra: string[];
+  /** 그 가운데 정답지(요구사항 · alsoFine) 어디에도 없는 것. */
+  extraUnlabeled: string[];
   selectedCount: number;
   wasteRate: number;
   missed: Requirement[];
@@ -138,8 +142,18 @@ export function measureSample(
   limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
 ): SampleResult {
   const roleId = labels.roleId ?? sample.roleId;
-  const selected = selectRepositoryEvidenceFiles(sample.files, roleId, limits);
-  const selectedPaths = new Set(selected.map((file) => file.path));
+  const picked = selectRepositoryEvidenceFiles(sample.files, roleId, limits);
+  /**
+   * 따로 보내는 배포 설정 파일은 README 처럼 셉니다 (#340).
+   *
+   * 모델이 볼 수 있으니 재현율에는 넣고, `maxFiles` 칸을 쓰지 않으니 낭비율에는 넣지
+   * 않습니다. 대신 `extra` 와 `extraUnlabeled` 로 따로 남겨, 몇 개 표본에 파일이 하나
+   * 더 가고 그 가운데 몇 개가 정답지에 없는지 볼 수 있게 합니다. 그 파일도 입력 토큰
+   * 값으로 나가기 때문입니다.
+   */
+  const selected = picked.filter((file) => !file.extra);
+  const extra = picked.filter((file) => file.extra).map((file) => file.path);
+  const selectedPaths = new Set(picked.map((file) => file.path));
 
   /**
    * 따로 보내는 README 도 "봤다" 로 셉니다 (#340).
@@ -191,6 +205,10 @@ export function measureSample(
     (inSomeRequirement.has(file.path) ? redundant : unlabeled).push(file.path);
   }
 
+  const extraUnlabeled = extra.filter(
+    (path) => !inSomeRequirement.has(path) && !alsoFine.has(path),
+  );
+
   const selectedByKind = { ...EMPTY_KIND_COUNTS };
   for (const file of selected) selectedByKind[file.kind] += 1;
 
@@ -205,6 +223,8 @@ export function measureSample(
     wasted,
     redundant,
     unlabeled,
+    extra,
+    extraUnlabeled,
     selectedCount: selected.length,
     wasteRate: selected.length === 0 ? 0 : wasted.length / selected.length,
     missed,

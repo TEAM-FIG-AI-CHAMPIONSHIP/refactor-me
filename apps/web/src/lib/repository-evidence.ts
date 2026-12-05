@@ -33,6 +33,11 @@ export type EvidenceExclusionReason =
 export type SelectedEvidenceFile = RepositoryTreeFile & {
   kind: EvidenceFileKind;
   score: number;
+  /**
+   * `maxFiles` 밖에서 따로 보내는 파일이면 true (#340). 지금은 배포 설정 파일 하나입니다
+   * (`pickExtraDeliveryFile`). 내용 한도도 따로 씁니다(`EXTRA_FILE_CONTENT_LIMITS`).
+   */
+  extra?: true;
 };
 
 export type RepositoryTextFile = SelectedEvidenceFile & {
@@ -70,8 +75,19 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
   maxCharactersPerFile: 12_000,
 };
 
+/**
+ * 따로 보내는 파일(`extra`)의 내용 한도 (#340).
+ *
+ * 근거 파일 8개의 한도(`DEFAULT_CONTENT_LIMITS`, 합쳐 40,000자)에서 덜어 내지 않습니다.
+ * 같은 한도에 넣으면 파일이 하나 늘어난 만큼 나머지 8개가 더 잘려 갑니다.
+ */
+export const EXTRA_FILE_CONTENT_LIMITS: EvidenceContentLimits = {
+  maxTotalCharacters: 6_000,
+  maxCharactersPerFile: 6_000,
+};
+
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 21;
+export const EVIDENCE_SELECTION_VERSION = 23;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -1085,6 +1101,9 @@ export type EvidenceSelectionOptions = {
  *  1. 고른 직무의 파일 칸(목록마다 `ROLE_FILE_SLOTS`) — 목록에 맞는 파일이 있을 때만
  *  2. 종류별로 떼어 둔 자리(`KIND_QUOTAS`) — 소스, 설정, 테스트
  *  3. 남은 자리는 `FALLBACK_KIND_ORDER` 순서로, 소스부터 채운다
+ *
+ * 그 뒤에 `maxFiles` 와 별도로 배포 설정 파일 하나를 덧붙입니다(`extra: true`,
+ * `pickExtraDeliveryFile`). 그래서 돌려주는 개수는 `maxFiles + 1` 까지입니다.
  */
 export function selectRepositoryEvidenceFiles(
   files: readonly RepositoryTreeFile[],
@@ -1236,7 +1255,95 @@ export function selectRepositoryEvidenceFiles(
     );
   }
 
-  return selected.sort(compareFiles);
+  const extraDelivery = selected.some((file) => file.kind === "delivery")
+    ? []
+    : pickExtraDeliveryFile(ranked);
+  return [...selected.sort(compareFiles), ...extraDelivery];
+}
+
+/**
+ * 8칸 밖에서 따로 보내는 배포 설정 파일 하나 (#340).
+ *
+ * 배포 설정(워크플로, Dockerfile, docker-compose)에는 떼어 둔 자리가 없어서 소스와
+ * 테스트가 8칸을 채우면 들어오지 못합니다. 워크플로가 있는 표본 26개 가운데 8칸에 든
+ * 곳은 1개였고, #340 A 첫 점검의 세 저장소도 `cd.yml`(SmartAir-BE, 252줄) 같은 파일이
+ * 한 번도 가지 않았습니다. 그래서 "배포 자동화" · "코드 품질 자동화" · "실행 환경 재현" 은
+ * 보통 크기의 저장소에서 근거가 모델에게 가지 않았습니다.
+ *
+ * 자리를 다시 떼면(소스 6 → 5) 전체 재현율이 72.9% → 72.0%, 웹 프론트엔드가 73.9% →
+ * 68.8% 로 내려갑니다. 8칸은 그대로 두고 한 개를 더 보냅니다. README 를 저장소 설명으로
+ * 따로 보내는 것과 달리 **근거 파일로** 보내서, 모델이 인용할 수 있습니다.
+ *
+ *  - 8칸에 배포 설정이 이미 있으면 더 보내지 않습니다(작은 저장소).
+ *  - 워크플로를 먼저 봅니다. 배포 자동화와 코드 품질 자동화 두 경험의 근거가 되고,
+ *    점검에서 빠진 것도 워크플로였습니다. 워크플로 가운데서는 배포하는 것, 빌드 ·
+ *    테스트를 돌리는 것 순으로 고르고 저장소 운영용은 보내지 않습니다(`workflowTier`).
+ *    보낼 워크플로가 없으면 Dockerfile · compose 등을 봅니다.
+ *  - 둘 다 보내면 4개를 채우지만 정답지에 없는 파일이 26개에서 35개로 늘어 한 개만
+ *    보냅니다.
+ *  - `ranked` 는 이미 본인 파일로 걸러져 있어(`authoredPaths`), 팀원이 짠 워크플로는
+ *    가지 않습니다.
+ */
+function pickExtraDeliveryFile(
+  ranked: readonly SelectedEvidenceFile[],
+): SelectedEvidenceFile[] {
+  const pool = ranked.filter(
+    (candidate) =>
+      candidate.kind === "delivery" &&
+      (candidate.size ?? 0) >= QUOTA_MIN_BYTES,
+  );
+  const workflows = pool
+    .filter((candidate) => workflowTier(candidate.path) !== null)
+    // 같은 단계에서는 큰 것을 먼저 봅니다. 배포 설정은 점수에 크기가 들어가지 않아
+    // (`rankEvidenceFile`), 그대로 두면 이름순으로 맨 앞 파일이 뽑힙니다.
+    .sort(
+      (a, b) =>
+        workflowTier(a.path)! - workflowTier(b.path)! ||
+        (b.size ?? 0) - (a.size ?? 0) ||
+        a.path.localeCompare(b.path),
+    );
+  const picked =
+    workflows[0] ?? pool.find((candidate) => !isWorkflowPath(candidate.path));
+  return picked ? [{ ...picked, extra: true }] : [];
+}
+
+function isWorkflowPath(path: string): boolean {
+  return path.toLowerCase().startsWith(".github/workflows/");
+}
+
+/** 배포를 하는 워크플로의 이름. `ci-cd.yml` `prod-deploy.yml` `ROMROM-IOS-CICD.yaml` */
+const DEPLOY_WORKFLOW = /(?:^|[-_.])(?:cd|cicd|deploy|release|publish)(?:[-_.]|$)/;
+/** 빌드 · 테스트 · 린트를 돌리는 워크플로의 이름. `ci.yml` `be-ci.yml` `build-check.yml` */
+const CHECK_WORKFLOW = /(?:^|[-_.])(?:ci|build|test|tests|lint|check)(?:[-_.]|$)/;
+/**
+ * 저장소 운영을 돕는 워크플로의 이름. 이슈 · PR 을 정리하거나 알림을 보내는 것이라
+ * 배포 자동화나 코드 품질 자동화의 근거가 되지 못합니다. 표본에서 이름순으로 맨 앞에
+ * 와서 뽑히던 것들입니다(`add-project-to-issue.yml`, `Auto_Issue_Setting.yml`,
+ * `Auto_PR_Setting.yml`, `set-reviewers.yaml`, `chuseok22-issue-helper.yml`, `claude.yml`).
+ */
+const HOUSEKEEPING_WORKFLOW =
+  /issue|label|reviewer|assign|noti|slack|comment|changelog|metadata|policy|project|sync|bot|helper|claude|(?:^|[-_.])pr(?:[-_.]|$)/;
+
+/**
+ * 따로 보낼 워크플로의 순서. 작을수록 먼저이고, 보내지 않을 파일은 null 입니다.
+ *
+ *  0. 배포를 하는 워크플로 — 배포 자동화의 근거
+ *  1. 빌드 · 테스트 · 린트를 돌리는 워크플로 — 코드 품질 자동화의 근거
+ *  2. 이름으로 알 수 없는 나머지(`main.yml`, `backend.yml`)
+ *
+ * YAML 이 아닌 파일(`.DS_Store`)과 저장소 운영용 워크플로는 보내지 않습니다.
+ */
+function workflowTier(path: string): number | null {
+  if (!isWorkflowPath(path)) return null;
+  const name = basename(path.toLowerCase());
+  if (!/\.ya?ml$/.test(name)) return null;
+  const stem = name.replace(/\.ya?ml$/, "");
+  // 운영용 낱말보다 먼저 봅니다. `ROMROM-ANDROID-PR-BUILD.yaml` · `PROJECT-CHECK-
+  // FLUTTER.yml` 처럼 `pr` · `project` 가 들어 있어도 빌드 · 검사를 돌리는 워크플로입니다.
+  if (DEPLOY_WORKFLOW.test(stem)) return 0;
+  if (CHECK_WORKFLOW.test(stem)) return 1;
+  if (HOUSEKEEPING_WORKFLOW.test(stem)) return null;
+  return 2;
 }
 
 /**

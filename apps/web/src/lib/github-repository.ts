@@ -3,6 +3,7 @@ import "server-only";
 import { parseGithubUrl } from "@/lib/repo-keywords";
 import {
   DEFAULT_CONTENT_LIMITS,
+  EXTRA_FILE_CONTENT_LIMITS,
   DEFAULT_SELECTION_LIMITS,
   evidenceExclusionReason,
   prepareEvidenceFiles,
@@ -669,7 +670,18 @@ async function collectFromSnapshot(
     }),
     descriptionPromise,
   ]);
-  const prepared = prepareEvidenceFiles(fetched, options.contentLimits ?? DEFAULT_CONTENT_LIMITS);
+  // 따로 보내는 파일(배포 설정)은 내용 한도도 따로 씁니다. 같은 한도에 넣으면 파일이
+  // 하나 늘어난 만큼 근거 파일 8개가 더 잘려 갑니다.
+  const prepared = [
+    ...prepareEvidenceFiles(
+      fetched.filter((file) => !file.extra),
+      options.contentLimits ?? DEFAULT_CONTENT_LIMITS,
+    ),
+    ...prepareEvidenceFiles(
+      fetched.filter((file) => file.extra),
+      EXTRA_FILE_CONTENT_LIMITS,
+    ),
+  ];
   const files = prepared.map((file) => ({
     ...file,
     // 개요일 때 이 구간은 "원문의 1~N 번째 줄" 이 아니라 "보낸 내용의 길이" 입니다.
