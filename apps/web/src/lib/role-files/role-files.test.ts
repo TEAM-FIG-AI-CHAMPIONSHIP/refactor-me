@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { matchesRoleFile, roleFileRulesFor, type RoleFileRule } from "./index";
+import { BACKEND_HTTP_FILES } from "./backend";
+import {
+  matchesRoleFile,
+  roleFileRulesFor,
+  roleFileSlotsFor,
+  type RoleFileRule,
+} from "./index";
 
 const RULES: RoleFileRule[] = [
   { experience: "라우터", folders: ["routes", "Controllers"], fileNames: [] },
@@ -126,6 +132,98 @@ describe("MOBILE_FILES", () => {
     "app/src/main/java/com/example/settings/PushSettingsScreen.kt",
   ])("does not match %s", (path) => {
     expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
+describe("BACKEND_FILES", () => {
+  const rules = roleFileRulesFor("backend");
+
+  it.each([
+    "src/main/java/liveklass/notification/dispatch/NotificationDispatchWorker.java",
+    "apps/server/src/model/queue.ts",
+    "src/main/java/com/example/smartair/service/airQualityService/scheduler/ReportGenerationScheduler.java",
+    "backend/src/main/java/withoutc/chongchong/auth/config/SecurityConfig.java",
+    "src/main/kotlin/depromeet/hotsix/obrit/global/config/AdminSecurityConfig.kt",
+    "src/main/java/com/example/smartair/service/mqttService/MqttReceiveService.java",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(true);
+  });
+
+  it.each([
+    "backend/sokdak/src/test/java/com/wooteco/sokdak/member/controller/MemberControllerTest.java",
+    "src/routes/index.js",
+    "apps/server/migrations/0001_init.sql",
+    "src/main/kotlin/depromeet/hotsix/obrit/global/exception/GlobalExceptionHandler.kt",
+    "src/jobs/posting_parser.py",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
+describe("DATA_AI_FILES", () => {
+  const rules = roleFileRulesFor("data-ai");
+
+  it.each([
+    "pipeline/src/career_compass_pipeline/analysis_validation.py",
+    "scripts/quality_gate.py",
+    "scripts/data_quality_report.py",
+    "src/locoagent/prompt_prefix.py",
+    "app/prompts/system.py",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(true);
+  });
+
+  it.each([
+    // 이미 크기 점수로 들어오는 수집 파일은 목록에 넣지 않았습니다.
+    "src/crawlers/jobkorea/crawler.py",
+    "src/extract/get_players.py",
+    // movie-recsys 에서 정답 `models.py` 를 밀어낸 학습 스크립트입니다.
+    "src/train.py",
+    // `gate` 를 넣지 않은 이유입니다.
+    "src/components/navigate.ts",
+    "src/aggregate.py",
+    // documind-rag 에서 재현율이 같아 넣지 않았습니다.
+    "backend/services/retrieval.py",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(false);
+  });
+});
+
+describe("BACKEND_HTTP_FILES", () => {
+  it.each([
+    "src/api/app.py",
+    "backend/src/main/java/withoutc/chongchong/notice/controller/NoticeController.java",
+    "src/main/kotlin/depromeet/hotsix/obrit/home/HomeController.kt",
+    "src/users/userRouter.ts",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, BACKEND_HTTP_FILES)).toBe(true);
+  });
+
+  it.each([
+    // Swagger 설명만 담은 인터페이스는 엔드포인트 구현이 아닙니다.
+    "src/main/java/com/example/smartair/controller/deviceController/ThinQControllerDocs.java",
+    // 재현율은 같고 낭비만 늘어 넣지 않은 폴더입니다.
+    "src/routes/users.js",
+    // `server` 를 넣지 않은 이유입니다. `api/app.py` 를 이깁니다.
+    "src/mcp_server/server.py",
+    "src/api/v1/handlers/users.py",
+  ])("does not match %s", (path) => {
+    expect(matchesRoleFile(path, BACKEND_HTTP_FILES)).toBe(false);
+  });
+});
+
+describe("roleFileSlotsFor", () => {
+  it("gives backend a second slot for HTTP endpoint files", () => {
+    expect(roleFileSlotsFor("backend")).toEqual([
+      roleFileRulesFor("backend"),
+      BACKEND_HTTP_FILES,
+    ]);
+  });
+
+  it("gives every other role one slot with its own list", () => {
+    for (const roleId of ["frontend", "mobile", "data-ai", "unknown"]) {
+      expect(roleFileSlotsFor(roleId)).toEqual([roleFileRulesFor(roleId)]);
+    }
   });
 });
 

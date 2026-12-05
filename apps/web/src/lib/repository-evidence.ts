@@ -7,7 +7,7 @@
 
 import {
   matchesRoleFile,
-  roleFileRulesFor,
+  roleFileSlotsFor,
   type RoleFileRule,
 } from "./role-files";
 
@@ -71,7 +71,7 @@ export const DEFAULT_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 16;
+export const EVIDENCE_SELECTION_VERSION = 21;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -94,6 +94,10 @@ const MANIFEST_NAMES = new Set([
   "gemfile",
   "composer.json",
   "pubspec.yaml",
+  // Swift Package Manager 와 Tuist 의 의존성 선언입니다(#340). 없으면 iOS 저장소는
+  // 설정 칸이 늘 비었습니다. Tuist 의 모듈별 `Project.swift` 는 넣지 않았습니다 —
+  // iOS 표본 두 곳 모두 `Tuist/Package.swift` 가 더 위에 있어 넣어도 결과가 같습니다.
+  "package.swift",
 ]);
 
 const LOCKFILE_NAMES = new Set([
@@ -247,7 +251,10 @@ const KIND_BASE_SCORE: Record<EvidenceFileKind, number> = {
  */
 const SIBLING_DECAY = 8;
 
-/** 고른 직무의 파일에 떼어 두는 자리 수. `role-files/` 의 목록에 맞는 파일이 씁니다. */
+/**
+ * 직무 파일 목록 하나에 떼어 두는 자리 수. `role-files/` 의 목록에 맞는 파일이 씁니다.
+ * 목록이 둘인 직무(서버·백엔드)는 목록마다 한 칸씩 씁니다(`roleFileSlotsFor`).
+ */
 const ROLE_FILE_SLOTS = 1;
 
 const KIND_QUOTAS: readonly [EvidenceFileKind, number][] = [
@@ -456,6 +463,18 @@ export function evidenceExclusionReason(
 /** 서로의 폴더를 나눠 쓰는 직무들. 이 사이에는 하위 프로젝트 벌점을 주지 않습니다. */
 const SERVER_SIDE_ROLES = new Set(["backend", "data-ai"]);
 
+/**
+ * 하위 프로젝트의 폴더 이름이 알려 주는 직무.
+ *
+ * `pipeline` · `pipelines` 는 데이터·AI 입니다(#340). refactor-me 를 웹 프론트엔드로
+ * 넣으면 `pipeline/` 이 하위 프로젝트로 잡히지 않아, 파이썬 변환 스크립트와
+ * `pipeline/pyproject.toml` 이 감점 없이 8칸에 들어왔습니다.
+ *
+ * `data` 는 넣지 않습니다. Android 의 저장소 계층 모듈 이름이라(`core/data`,
+ * `data/auth`) 모바일 재현율이 69.5% 에서 66.9% 로 내려갑니다. `ml` · `etl` · `models`
+ * · `notebooks` · `dags` 같은 이름은 표본 47개에 걸리는 저장소가 없어 재지 못했고,
+ * 그래서 넣지 않았습니다.
+ */
 const PROJECT_ROLE_HINTS: Record<string, string> = {
   api: "backend",
   backend: "backend",
@@ -467,10 +486,19 @@ const PROJECT_ROLE_HINTS: Record<string, string> = {
   app: "mobile",
   ios: "mobile",
   mobile: "mobile",
+  pipeline: "data-ai",
+  pipelines: "data-ai",
 };
 
+/**
+ * 하위 프로젝트의 뿌리로 보는 설정 파일입니다.
+ *
+ * `Package.swift` 는 뺍니다(#394 리뷰). iOS 앱은 모듈을 로컬 Swift 패키지로 나누는
+ * 일이 흔해서, `Modules/API/Package.swift` 를 뿌리로 보면 모바일을 골라도 앱의 통신
+ * 계층이 서버·백엔드 하위 프로젝트가 되어 30점 깎입니다.
+ */
 const PROJECT_MANIFEST_NAMES = new Set([
-  ...MANIFEST_NAMES,
+  ...[...MANIFEST_NAMES].filter((name) => name !== "package.swift"),
   "settings.gradle",
   "settings.gradle.kts",
 ]);
@@ -522,6 +550,17 @@ function subProjectPenalty(
   // 대개 `backend/` 아래 있는데, 폴더 이름만 보고 data-ai 사용자에게 깎으면 그
   // 저장소의 본론이 통째로 뒤로 밀립니다(documind-rag 재현율 29% → 43%).
   if (SERVER_SIDE_ROLES.has(owner.roleId) && SERVER_SIDE_ROLES.has(roleId))
+    return 0;
+  // Next.js 앱은 화면과 서버 핸들러가 한 프로젝트에 삽니다. `apps/web` 처럼 이름으로는
+  // 프론트엔드 하위 프로젝트여도 `app/api/` · `pages/api/` 아래는 서버 코드라,
+  // 서버·백엔드를 골랐을 때는 깎지 않습니다. refactor-me 를 서버·백엔드로 넣으면
+  // 분석 API(`apps/web/src/app/api/repository-analysis/route.ts`)가 30점 깎여
+  // 8칸이 모두 `pipeline` 으로 찼습니다(#340 A 점검).
+  if (
+    roleId === "backend" &&
+    owner.roleId === "frontend" &&
+    isNextServerHandler(path)
+  )
     return 0;
   return -30;
 }
@@ -753,6 +792,11 @@ function looksLikeDataFile(path: string): boolean {
   const name = basename(path.toLowerCase());
   const stem = name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : name;
   if (DATA_FILE_MARKERS.some((marker) => stem.includes(marker))) return true;
+  // `MockLocationData.kt` 처럼 이름이 mock 으로 시작해 data 로 끝나는 파일은 화면을
+  // 채우려고 넣어 둔 값의 표입니다(#340). 17th-team6-android 에서 좌표 배열뿐인
+  // 13.6KB 파일이 크기 점수로 한 칸을 가져갔습니다. `mocks/handlers.ts`(MSW 핸들러)나
+  // `MockAuthDataSource.kt`(가짜 구현)는 이름이 data 로 끝나지 않아 걸리지 않습니다.
+  if (/^mock[a-z0-9_-]*data\d*$/.test(stem)) return true;
   return /(?:^|[-_.])data(?:[-_.]|$)|[-_.]data\d*$/.test(stem);
 }
 
@@ -915,6 +959,26 @@ const SIDE_FOLDERS = new Set([
   ".husky",
 ]);
 
+/** 역순 도메인 패키지의 맨 앞 조각 (`com.example.demo` 의 `com`). */
+const PACKAGE_ROOTS = new Set(["com", "org", "net", "io", "kr", "dev"]);
+
+/**
+ * 경로의 이 조각이 제품 코드가 아닌 폴더인가.
+ *
+ * `com/example/` 처럼 패키지 이름으로 쓰인 `example` · `sample` 은 예제 폴더가
+ * 아닙니다(#340). Spring Initializr 의 기본 패키지가 `com.example` 이라, 그대로 둔
+ * 저장소는 소스 전체가 깎였고 직무 칸 후보도 하나도 남지 않았습니다(SmartAir-BE
+ * `src/main/java/com/example/smartair/`).
+ */
+function isSideFolder(segments: readonly string[], index: number): boolean {
+  if (!SIDE_FOLDERS.has(segments[index])) return false;
+  const usedAsPackageName =
+    (segments[index] === "example" || segments[index] === "sample") &&
+    index > 0 &&
+    PACKAGE_ROOTS.has(segments[index - 1]);
+  return !usedAsPackageName;
+}
+
 /**
  * 파일이 놓인 자리 때문에 깎는 점수. 제품 코드가 아닌 자리마다 30점씩 깎습니다.
  *
@@ -928,7 +992,8 @@ function locationPenalty(
 ): number {
   const segments = pathSegments(path);
   let penalty = 0;
-  if (segments.some((segment) => SIDE_FOLDERS.has(segment))) penalty -= 30;
+  if (segments.some((segment, index) => isSideFolder(segments, index)))
+    penalty -= 30;
   // `.github` 아래 배포 설정(workflows)은 배포 근거라 그대로 두고, 나머지는 저장소
   // 운영 자동화입니다 — 배포·프로젝트 동기화 스크립트가 .py·.js·.sh 라 소스로 잡히고
   // 크기까지 커서, RomRom-FE 에서는 8칸 중 5칸을 가져갔습니다. 템플릿에서 그대로
@@ -941,9 +1006,15 @@ function locationPenalty(
 /**
  * Next.js 가 서버에서 돌리는 핸들러 자리(`pages/api/` · `app/api/`)인가 (#384).
  *
- * 웹 프론트엔드 목록은 통신 계층을 폴더 `api` 로 찾는데, `pages/api/auth.ts` 도 바로 위
- * 폴더가 `api` 입니다. 서버 코드가 프론트엔드 통신 계층의 근거로 들어가지 않도록
- * 웹 프론트엔드를 골랐을 때만 직무 칸 후보에서 뺍니다. 점수는 건드리지 않습니다.
+ * 두 곳에서 씁니다.
+ *
+ * - 직무 칸: 웹 프론트엔드 목록은 통신 계층을 폴더 `api` 로 찾는데, `pages/api/auth.ts` 도
+ *   바로 위 폴더가 `api` 입니다. 서버 코드가 프론트엔드 통신 계층의 근거로 들어가지 않도록
+ *   웹 프론트엔드를 골랐을 때 직무 칸 후보에서 뺍니다.
+ * - 점수: 서버·백엔드를 골랐을 때 프론트엔드 하위 프로젝트 안의 핸들러는
+ *   `subProjectPenalty` 로 깎지 않습니다 (#340). 다른 직무의 점수는 건드리지 않습니다.
+ *
+ * 경로만 보므로 Next.js 가 아닌 프로젝트의 `app/api/` 폴더도 같은 대접을 받습니다.
  */
 function isNextServerHandler(path: string): boolean {
   const segments = pathSegments(path);
@@ -991,7 +1062,10 @@ export function rankEvidenceFile(
 
 /** `selectRepositoryEvidenceFiles` 의 선택 입력. 모두 안 넘겨도 됩니다. */
 export type EvidenceSelectionOptions = {
-  /** 직무 파일 목록. 안 넘기면 `roleId` 에 맞는 목록(`role-files/`)을 씁니다. */
+  /**
+   * 직무 파일 목록. 넘기면 이 목록 하나로 직무 칸 한 칸만 씁니다. 안 넘기면 `roleId` 에
+   * 맞는 목록들(`roleFileSlotsFor`)을 쓰고, 목록마다 한 칸씩 씁니다.
+   */
   roleFileRules?: readonly RoleFileRule[];
   /**
    * 사용자가 짠 파일의 경로 (#372). 넘기면 이 안에 있는 파일만 고릅니다.
@@ -1008,7 +1082,7 @@ export type EvidenceSelectionOptions = {
 /**
  * 분석에 보낼 파일을 고른다. 순서는 세 단계다.
  *
- *  1. 고른 직무의 파일 한 칸(`ROLE_FILE_SLOTS`) — 목록에 맞는 파일이 있을 때만
+ *  1. 고른 직무의 파일 칸(목록마다 `ROLE_FILE_SLOTS`) — 목록에 맞는 파일이 있을 때만
  *  2. 종류별로 떼어 둔 자리(`KIND_QUOTAS`) — 소스, 설정, 테스트
  *  3. 남은 자리는 `FALLBACK_KIND_ORDER` 순서로, 소스부터 채운다
  */
@@ -1019,7 +1093,9 @@ export function selectRepositoryEvidenceFiles(
   options: EvidenceSelectionOptions = {},
 ): SelectedEvidenceFile[] {
   if (limits.maxFiles <= 0 || limits.maxFileBytes <= 0) return [];
-  const roleFileRules = options.roleFileRules ?? roleFileRulesFor(roleId);
+  const roleFileSlots = options.roleFileRules
+    ? [options.roleFileRules]
+    : roleFileSlotsFor(roleId);
   const { authoredPaths } = options;
 
   const subProjects = detectSubProjects(files);
@@ -1117,18 +1193,25 @@ export function selectRepositoryEvidenceFiles(
    * 웹 프론트엔드에서는 Next.js 서버 핸들러(`pages/api/` · `app/api/`)도 뺍니다.
    *
    * 목록이 비어 있거나 맞는 파일이 없으면 아무것도 넣지 않아, 결과가 전과 같습니다.
+   *
+   * 목록이 둘인 직무는 목록마다 한 칸씩 뽑습니다. 서버·백엔드는 엔드포인트 파일을
+   * 따로 뽑습니다 — 한 목록에 합치면 큰 컨트롤러가 워커 · 스케줄러의 칸을 가져갑니다
+   * (`role-files/backend.ts`).
    */
-  fill(
-    ranked.filter(
-      (candidate) =>
-        canHoldQuota(candidate) &&
-        subProjectPenalty(candidate.path, roleId, subProjects) === 0 &&
-        locationPenalty(candidate.path, candidate.kind, platformShells) === 0 &&
-        !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
-        matchesRoleFile(candidate.path, roleFileRules),
-    ),
-    ROLE_FILE_SLOTS,
-  );
+  for (const roleFileRules of roleFileSlots) {
+    fill(
+      ranked.filter(
+        (candidate) =>
+          canHoldQuota(candidate) &&
+          subProjectPenalty(candidate.path, roleId, subProjects) === 0 &&
+          locationPenalty(candidate.path, candidate.kind, platformShells) ===
+            0 &&
+          !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
+          matchesRoleFile(candidate.path, roleFileRules),
+      ),
+      ROLE_FILE_SLOTS,
+    );
+  }
   const roleFileKinds = selected.map((file) => file.kind);
   const quotaLeft = (kind: EvidenceFileKind, quota: number) => {
     const reserved = new Set(KIND_QUOTAS.map(([quotaKind]) => quotaKind));
