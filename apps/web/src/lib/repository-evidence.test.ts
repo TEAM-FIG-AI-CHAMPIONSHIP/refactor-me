@@ -721,6 +721,32 @@ describe("selectRepositoryEvidenceFiles", () => {
     expect(dataAi).not.toContain("src/api/app.py");
   });
 
+  it("does not give a role file slot to a file under a bench folder (#399 리뷰)", () => {
+    // rpchat-backend 의 모습입니다. 엔드포인트는 목록에 없는 `routes/` 에 있고,
+    // `Router` 로 끝나는 파일은 쓰지 않는 벤치 코드뿐입니다.
+    const files = [
+      ...Array.from({ length: 8 }, (_, index) =>
+        // 폴더를 나눠 형제 감쇠가 걸리지 않게 합니다.
+        treeFile(`apps/server/src/feature${index}/service.ts`, 20_000 + index),
+      ),
+      treeFile("bench/retired/triggerSupply/retiredRouter.ts", 6_000),
+      treeFile("bench/partyBench/run-bench-latency.ts", 6_000),
+    ];
+    const bench = "bench/retired/triggerSupply/retiredRouter.ts";
+
+    const selected = selectRepositoryEvidenceFiles(files, "backend").map(
+      (file) => file.path,
+    );
+    expect(selected).not.toContain(bench);
+
+    // 점수는 깎지 않습니다. 벤치 코드는 재고 고쳐 봤다는 근거라 나머지 칸에서는
+    // 지금처럼 점수로 겨룹니다.
+    expect(rankEvidenceFile(treeFile(bench, 6_000), "backend")!.score).toBe(
+      rankEvidenceFile(treeFile("tools/retiredRouter.ts", 6_000), "backend")!
+        .score,
+    );
+  });
+
   describe("extra delivery file (#340)", () => {
     const sources = Array.from({ length: 10 }, (_, index) =>
       // 폴더를 나눠 형제 감쇠가 걸리지 않게 합니다.

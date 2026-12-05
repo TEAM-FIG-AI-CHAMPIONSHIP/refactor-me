@@ -975,6 +975,26 @@ const SIDE_FOLDERS = new Set([
   ".husky",
 ]);
 
+/**
+ * 성능 · 품질을 재는 코드가 사는 폴더. 직무 칸 후보에서만 뺍니다 (#399 리뷰).
+ *
+ * rpchat-backend 에서 서버·백엔드의 엔드포인트 칸에 `bench/retired/triggerSupply/
+ * retiredRouter.ts`(쓰지 않는 벤치 코드)가 들어왔습니다. 이름이 `Router` 로 끝났을
+ * 뿐 서버 엔드포인트가 아닙니다. 직무 칸은 크기와 상관없이 이름으로 자리를 주므로,
+ * 제품 코드가 아닌 폴더의 파일이 이름만 맞아 들어오면 칸을 쓴 뜻이 없습니다.
+ *
+ * `SIDE_FOLDERS` 에 넣어 점수를 깎지는 않습니다. 벤치 코드는 "측정하고 개선해 봤다" 의
+ * 근거라서, 같은 표본의 정답지에 `bench/` 아래 파일이 다섯 개 있습니다. 깎으면 12칸
+ * 재현율이 80.3% 에서 80.0% 로 내려갑니다. 나머지 칸에서는 지금처럼 점수로 겨룹니다.
+ */
+const BENCH_FOLDERS = new Set(["bench", "benchmark", "benchmarks"]);
+
+function isUnderBenchFolder(path: string): boolean {
+  return pathSegments(path)
+    .slice(0, -1)
+    .some((segment) => BENCH_FOLDERS.has(segment));
+}
+
 /** 역순 도메인 패키지의 맨 앞 조각 (`com.example.demo` 의 `com`). */
 const PACKAGE_ROOTS = new Set(["com", "org", "net", "io", "kr", "dev"]);
 
@@ -1210,6 +1230,7 @@ export function selectRepositoryEvidenceFiles(
    * 스크립트(`update-agent-context.sh`)나 Flutter 가 만들어 둔 `ios/Runner/
    * AppDelegate.swift` 가 목록 낱말에만 맞으면 감점을 받고도 칸을 가져갔습니다.
    * 웹 프론트엔드에서는 Next.js 서버 핸들러(`pages/api/` · `app/api/`)도 뺍니다.
+   * 벤치 폴더(`bench/` 등) 아래 파일도 뺍니다(`BENCH_FOLDERS`).
    *
    * 목록이 비어 있거나 맞는 파일이 없으면 아무것도 넣지 않아, 결과가 전과 같습니다.
    *
@@ -1226,6 +1247,7 @@ export function selectRepositoryEvidenceFiles(
           locationPenalty(candidate.path, candidate.kind, platformShells) ===
             0 &&
           !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
+          !isUnderBenchFolder(candidate.path) &&
           matchesRoleFile(candidate.path, roleFileRules),
       ),
       ROLE_FILE_SLOTS,
