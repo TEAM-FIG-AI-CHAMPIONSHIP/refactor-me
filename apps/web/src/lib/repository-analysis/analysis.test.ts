@@ -159,6 +159,17 @@ describe("프롬프트", () => {
     expect(system).toContain("최대 8개");
     expect(system).toContain("1~2개");
   });
+
+  it("후보 문장에서 누가 처음 만들었는지 단정하지 않게 한다 (#340 C)", () => {
+    // TrafficLens 에서 공개 STGCN 구현과 같은 파일이 "직접 설계 · 구현함" 으로
+    // 나왔습니다. 가져온 코드도 경험으로 인정하되(#340 C 의견), 문장은 코드에
+    // 보이는 일만 적게 합니다.
+    for (const roleId of ["backend", "frontend", "mobile", "data-ai"]) {
+      const system = buildSystemPrompt(catalog, roleId);
+      expect(system).toContain("누가 처음 만들었는지 단정하는 말");
+      expect(system).toContain("공개 구현을 가져와 쓴 것인지");
+    }
+  });
 });
 
 /**
