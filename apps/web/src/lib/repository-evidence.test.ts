@@ -747,6 +747,89 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
   });
 
+  describe("extra delivery file (#340)", () => {
+    const sources = Array.from({ length: 10 }, (_, index) =>
+      // 폴더를 나눠 형제 감쇠가 걸리지 않게 합니다.
+      treeFile(`src/feature${index}/service.ts`, 20_000 + index),
+    );
+    const extraOf = (files: RepositoryTreeFile[], options = {}) =>
+      selectRepositoryEvidenceFiles(
+        files,
+        "backend",
+        DEFAULT_SELECTION_LIMITS,
+        options,
+      ).filter((file) => file.extra);
+
+    it("sends one delivery file on top of the eight slots", () => {
+      const selected = selectRepositoryEvidenceFiles(
+        [...sources, treeFile(".github/workflows/ci.yml", 1_200)],
+        "backend",
+      );
+
+      expect(selected).toHaveLength(DEFAULT_SELECTION_LIMITS.maxFiles + 1);
+      expect(selected.filter((file) => !file.extra)).toHaveLength(8);
+      expect(selected.at(-1)).toMatchObject({
+        path: ".github/workflows/ci.yml",
+        kind: "delivery",
+        extra: true,
+      });
+    });
+
+    it("prefers a deploy workflow, then a check workflow, over file name order", () => {
+      const deploy = treeFile(".github/workflows/prod-deploy.yml", 900);
+      const check = treeFile(".github/workflows/be-ci.yml", 5_000);
+      const housekeeping = treeFile(
+        ".github/workflows/add-project-to-issue.yml",
+        9_000,
+      );
+
+      expect(
+        extraOf([...sources, housekeeping, check, deploy]).map(
+          (file) => file.path,
+        ),
+      ).toEqual([".github/workflows/prod-deploy.yml"]);
+      expect(
+        extraOf([...sources, housekeeping, check]).map((file) => file.path),
+      ).toEqual([".github/workflows/be-ci.yml"]);
+    });
+
+    it("does not send housekeeping workflows or non-YAML files, and falls back to a container file", () => {
+      const noise = [
+        treeFile(".github/workflows/.DS_Store", 6_148),
+        treeFile(".github/workflows/set-reviewers.yaml", 2_600),
+        treeFile(".github/workflows/Auto_PR_Setting.yml", 2_500),
+      ];
+
+      expect(extraOf([...sources, ...noise])).toEqual([]);
+      expect(
+        extraOf([...sources, ...noise, treeFile("Dockerfile", 800)]).map(
+          (file) => file.path,
+        ),
+      ).toEqual(["Dockerfile"]);
+    });
+
+    it("sends nothing extra when a delivery file is already in the eight slots", () => {
+      const selected = selectRepositoryEvidenceFiles(
+        [
+          treeFile("src/server.ts", 3_000),
+          treeFile("Dockerfile", 800),
+          treeFile(".github/workflows/deploy.yml", 900),
+        ],
+        "backend",
+      );
+
+      expect(selected.some((file) => file.kind === "delivery")).toBe(true);
+      expect(selected.filter((file) => file.extra)).toEqual([]);
+    });
+
+    it("skips a workflow the user did not write", () => {
+      const workflow = treeFile(".github/workflows/deploy.yml", 900);
+      const authoredPaths = new Set(sources.map((file) => file.path));
+
+      expect(extraOf([...sources, workflow], { authoredPaths })).toEqual([]);
+    });
+  });
+
   describe("role file slot (#340)", () => {
     const ROUTER_RULES = [
       { experience: "라우터", folders: ["routes"], fileNames: [] },

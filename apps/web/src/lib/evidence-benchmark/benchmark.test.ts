@@ -215,6 +215,9 @@ describe("현재 수집기 성능 (기준선)", () => {
         `  그중 중복 ${result.samples.reduce((n, s) => n + s.redundant.length, 0)}건` +
           ` · 미표시 ${result.samples.reduce((n, s) => n + s.unlabeled.length, 0)}건` +
           ` — 미표시는 쓸모없다는 뜻이 아니라 정답지가 말해 주지 않는다는 뜻입니다`,
+        `  따로 보낸 배포 설정 ${result.samples.filter((s) => s.extra.length > 0).length}개 표본` +
+          ` · 그중 정답지에 없는 것 ${result.samples.reduce((n, s) => n + s.extraUnlabeled.length, 0)}건` +
+          ` — 8칸 밖이라 낭비율에는 넣지 않습니다`,
         "",
       ].join("\n"),
     );

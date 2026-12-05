@@ -221,6 +221,47 @@ describe("fetchPublicRepositorySnapshot", () => {
 });
 
 describe("collectRepositoryEvidence", () => {
+  it("sends the extra delivery file with its own content budget (#340)", async () => {
+    const source = (index: number): MockFile => ({
+      // 폴더를 나눠 형제 감쇠가 걸리지 않게 합니다.
+      path: `src/feature${index}/service.ts`,
+      sha: `source-sha-${index}`,
+      size: 20_000 + index,
+      type: "blob",
+      content: `export const value${index} = ${index};\n`.repeat(40),
+    });
+    // 근거 파일 하나의 한도(100자)보다 훨씬 깁니다.
+    const workflow = `name: deploy\non: push\n${"      - run: ./deploy.sh\n".repeat(100)}`;
+    const files: MockFile[] = [
+      ...Array.from({ length: 9 }, (_, index) => source(index)),
+      {
+        path: ".github/workflows/deploy.yml",
+        sha: "workflow-sha",
+        size: 900,
+        type: "blob",
+        content: workflow,
+      },
+    ];
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "backend",
+      {
+        fetcher: githubFixture(files),
+        // 근거 파일 8개가 한도를 다 써도 배포 설정은 따로 갑니다.
+        contentLimits: { maxTotalCharacters: 800, maxCharactersPerFile: 100 },
+      },
+    );
+
+    expect(evidence.selectedFileCount).toBe(9);
+    expect(evidence.files).toHaveLength(9);
+    expect(evidence.files.at(-1)).toMatchObject({
+      path: ".github/workflows/deploy.yml",
+      content: workflow,
+      truncated: false,
+    });
+  });
+
   it("returns bounded, masked evidence with commit-pinned line links", async () => {
     const files: MockFile[] = [
       {
@@ -257,7 +298,7 @@ describe("collectRepositoryEvidence", () => {
       },
     );
 
-    expect(evidence.selectionVersion).toBe(22);
+    expect(evidence.selectionVersion).toBe(23);
     expect(evidence.repository.commitSha).toBe("commit-sha");
     expect(evidence.selectedFileCount).toBe(1);
     expect(evidence.omittedFileCount).toBe(0);
