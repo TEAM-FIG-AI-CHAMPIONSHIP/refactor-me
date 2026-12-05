@@ -135,6 +135,38 @@ describe("읽는 규칙 목록", () => {
     }
   });
 
+  it("데이터·AI 11개 · 언어 모델 6개에 모두 규칙이 있고, 언어 모델 규칙은 서버·백엔드에도 실린다 (#378)", () => {
+    const idsOf = (groupId: string) =>
+      (catalog.groups.find((group) => group.id === groupId)?.items ?? [])
+        .filter((item) => item.githubAnalysis !== false)
+        .map((item) => item.id);
+    const dataAi = idsOf("data-ai");
+    const ai = idsOf("ai");
+    expect(dataAi).toHaveLength(11);
+    expect(ai).toHaveLength(6);
+    expect(EVIDENCE_RULES_BY_GROUP["data-ai"].map((r) => r.experienceId).sort()).toEqual(
+      [...dataAi].sort(),
+    );
+    expect(EVIDENCE_RULES_BY_GROUP.ai.map((r) => r.experienceId).sort()).toEqual(
+      [...ai].sort(),
+    );
+
+    // 언어 모델 묶음은 `appliesTo` 가 서버·백엔드와 데이터·AI 라 두 직무에 실립니다.
+    for (const [ids, roles] of [
+      [dataAi, ["data-ai"]],
+      [ai, ["backend", "data-ai"]],
+    ] as const) {
+      for (const roleId of ROLES) {
+        const prompt = buildSystemPrompt(catalog, roleId);
+        for (const id of ids) {
+          if ((roles as readonly string[]).includes(roleId))
+            expect(prompt).toContain(`- \`${id}\``);
+          else expect(prompt).not.toContain(`- \`${id}\``);
+        }
+      }
+    }
+  });
+
   it("다른 묶음의 id, 없는 id, 모델에게 보내지 않는 id, 같은 id 두 번, 빈 mustShow 를 잡는다", () => {
     const problems = ruleProblems(catalog, {
       foundation: [
