@@ -87,7 +87,7 @@ export const EXTRA_FILE_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 23;
+export const EVIDENCE_SELECTION_VERSION = 24;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -837,6 +837,11 @@ function versionedStem(path: string): string | null {
  * 예산만 먹습니다.
  *
  * 구분자를 요구하는 이유는 `user` 가 `users` 를 삼키지 않게 하기 위해서입니다.
+ *
+ * 테스트 파일과 본체는 변종으로 보지 않습니다(#340). `github-repository.test.ts` 는
+ * `github-repository` 뒤에 `.` 이 붙은 이름이라 접두 관계에 걸리는데, 테스트 자리에서
+ * 먼저 뽑히면 본체가 남은 칸에 들어오지 못했습니다. 본체는 구현을, 테스트는 검증을
+ * 보여 줘서 하나가 다른 하나를 대신하지 못합니다.
  */
 function isVariantOfChosen(
   path: string,
@@ -845,8 +850,10 @@ function isVariantOfChosen(
   const stem = fileStem(path);
   const directory = path.slice(0, path.lastIndexOf("/") + 1);
   const base = versionedStem(path);
+  const isTest = isTestFile(path);
 
   return chosen.some((file) => {
+    if (isTestFile(file.path) !== isTest) return false;
     if (!file.path.startsWith(directory)) return false;
     if (file.path.slice(directory.length).includes("/")) return false;
     const other = fileStem(file.path);
@@ -1301,6 +1308,9 @@ export function selectRepositoryEvidenceFiles(
  *    점검에서 빠진 것도 워크플로였습니다. 워크플로 가운데서는 배포하는 것, 빌드 ·
  *    테스트를 돌리는 것 순으로 고르고 저장소 운영용은 보내지 않습니다(`workflowTier`).
  *    보낼 워크플로가 없으면 Dockerfile · compose 등을 봅니다.
+ *  - `Makefile` 은 보내지 않습니다. 손으로 돌리는 명령 모음이라 자동화의 근거가 되지
+ *    못하는데, trouble-painter 에서는 `make deploy` 와 `build_runner watch` 를 배포 ·
+ *    코드 품질 자동화로 읽은 틀린 후보 2개만 만들었습니다(#340 B 다시 점검).
  *  - 둘 다 보내면 4개를 채우지만 정답지에 없는 파일이 26개에서 35개로 늘어 한 개만
  *    보냅니다.
  *  - `ranked` 는 이미 본인 파일로 걸러져 있어(`authoredPaths`), 팀원이 짠 워크플로는
@@ -1312,6 +1322,7 @@ function pickExtraDeliveryFile(
   const pool = ranked.filter(
     (candidate) =>
       candidate.kind === "delivery" &&
+      !isMakefilePath(candidate.path) &&
       (candidate.size ?? 0) >= QUOTA_MIN_BYTES,
   );
   const workflows = pool
@@ -1327,6 +1338,10 @@ function pickExtraDeliveryFile(
   const picked =
     workflows[0] ?? pool.find((candidate) => !isWorkflowPath(candidate.path));
   return picked ? [{ ...picked, extra: true }] : [];
+}
+
+function isMakefilePath(path: string): boolean {
+  return basename(path).toLowerCase() === "makefile";
 }
 
 function isWorkflowPath(path: string): boolean {
