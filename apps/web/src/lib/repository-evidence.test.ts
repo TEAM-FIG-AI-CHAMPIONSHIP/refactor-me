@@ -783,6 +783,30 @@ describe("selectRepositoryEvidenceFiles", () => {
     );
   });
 
+  it("테스트 파일이 뽑혀도 같은 이름의 본체를 변종으로 거르지 않는다 (#340)", () => {
+    // refactor-me 에서 `github-repository.test.ts` 가 테스트 자리에 먼저 들어가자
+    // 본체 `github-repository.ts` 가 상위 40개 후보에서 빠졌습니다.
+    const body = "src/lib/github-repository.ts";
+    const test = "src/lib/github-repository.test.ts";
+    const selected = selectRepositoryEvidenceFiles(
+      [
+        ...Array.from({ length: 10 }, (_, index) =>
+          treeFile(`src/feature${index}/service.ts`, 20_000 + index),
+        ),
+        treeFile(body, 9_000),
+        treeFile(test, 5_000),
+        // 판본 꼬리표만 다른 파일은 지금처럼 하나만 뽑습니다.
+        treeFile("src/lib/github-repository_old.ts", 8_000),
+      ],
+      "backend",
+      { ...DEFAULT_SELECTION_LIMITS, maxFiles: 40 },
+    ).map((file) => file.path);
+
+    expect(selected).toContain(test);
+    expect(selected).toContain(body);
+    expect(selected).not.toContain("src/lib/github-repository_old.ts");
+  });
+
   describe("extra delivery file (#340)", () => {
     const sources = Array.from({ length: 10 }, (_, index) =>
       // 폴더를 나눠 형제 감쇠가 걸리지 않게 합니다.
@@ -839,6 +863,18 @@ describe("selectRepositoryEvidenceFiles", () => {
       expect(extraOf([...sources, ...noise])).toEqual([]);
       expect(
         extraOf([...sources, ...noise, treeFile("Dockerfile", 800)]).map(
+          (file) => file.path,
+        ),
+      ).toEqual(["Dockerfile"]);
+    });
+
+    it("does not send a Makefile, which only lists commands run by hand", () => {
+      // trouble-painter 에서 `make deploy` 를 배포 자동화로 읽었습니다(#340 B 다시 점검).
+      const makefile = treeFile("Makefile", 1_500);
+
+      expect(extraOf([...sources, makefile])).toEqual([]);
+      expect(
+        extraOf([...sources, makefile, treeFile("Dockerfile", 800)]).map(
           (file) => file.path,
         ),
       ).toEqual(["Dockerfile"]);
