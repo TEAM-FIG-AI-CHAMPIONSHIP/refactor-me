@@ -298,7 +298,7 @@ describe("collectRepositoryEvidence", () => {
       },
     );
 
-    expect(evidence.selectionVersion).toBe(24);
+    expect(evidence.selectionVersion).toBe(25);
     expect(evidence.repository.commitSha).toBe("commit-sha");
     expect(evidence.selectedFileCount).toBe(1);
     expect(evidence.omittedFileCount).toBe(0);
@@ -653,6 +653,39 @@ describe("collectRepositoryEvidence: 사용자가 짠 파일만 고르기 (#372)
 
     expect(blameBatches.map((batch) => batch.length)).toEqual([20, 20]);
     expect(evidence.authorship).toMatchObject({ checkedFileCount: 40, authoredFileCount: 40 });
+    expect(evidence.files).toHaveLength(8);
+  });
+
+  it("팀원 파일이 직무 칸 1등이어도, 상위 후보 밖에 있는 본인의 직무 칸 파일을 묻고 고른다 (#410)", async () => {
+    /* 큰 화면 파일 45개가 상위 후보 40개를 채우는 모바일 팀 저장소입니다. 직무 칸
+       목록(`repositoryimpl`)에 맞는 파일은 둘인데, 점수 1등은 팀원이 짠 큰 파일이고
+       본인이 짠 것은 작아서 점수로는 40위 안에 들지 못합니다. */
+    const sized = (path: string, size: number) => ({ ...sourceFile(path), size });
+    const screens = Array.from({ length: 45 }, (_, index) =>
+      sized(`src/s${index}/Screen.kt`, 20_000),
+    );
+    const theirs = sized("src/data/FeedRepositoryImpl.kt", 9_000);
+    const mine = sized("src/data/AuthRepositoryImpl.kt", 600);
+    const { fetcher, blameBatches } = githubFixtureWithBlame(
+      [...screens, theirs, mine],
+      {
+        ...Object.fromEntries(screens.map((file) => [file.path, [["me", 10]] as LineAuthors])),
+        [theirs.path]: [["teammate", 10]],
+        [mine.path]: [["me", 10]],
+      },
+    );
+
+    const evidence = await collectRepositoryEvidence(
+      "https://github.com/acme/demo",
+      "mobile",
+      { fetcher, githubLogin: "me" },
+    );
+
+    expect(blameBatches.flat()).toContain(mine.path);
+    /* 상위 후보 40개(팀원의 직무 칸 파일 포함)에 본인의 직무 칸 파일 하나를 더 물었습니다. */
+    expect(evidence.authorship).toMatchObject({ checkedFileCount: 41, authoredFileCount: 40 });
+    expect(selectedPaths(evidence)).toContain(mine.path);
+    expect(selectedPaths(evidence)).not.toContain(theirs.path);
     expect(evidence.files).toHaveLength(8);
   });
 });
