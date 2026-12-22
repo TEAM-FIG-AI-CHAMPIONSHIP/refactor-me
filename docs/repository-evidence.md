@@ -180,6 +180,33 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 | v19 | #394 | 목 데이터 파일 감점, `Package.swift` 를 설정 파일로 봄 |
 | v20 | #390 | 서버·백엔드 직무 칸 목록(워커 · 스케줄러 · 접근 설정 · 실시간 통신), 패키지 이름으로 쓰인 `example` 감점 예외 |
 
+### v24 — 테스트 파일과 본체를 변종으로 보지 않고, `Makefile` 은 따로 보내지 않음
+
+벤치 숫자는 v23 과 같습니다(전체 75.9% · 13.9%). 표본 47개의 8칸 선별은 하나도 바뀌지
+않았고, 상위 40개 후보는 두 곳에서 파일이 하나씩 바뀌었습니다(yapp27-web2-fe 에
+정답지 파일 `dateUtils.ts`, chongchong-frontend 에 정답지에 없는 `shared/api/error.ts`).
+둘 다 #340 다시 점검에서 나온 것입니다.
+
+**테스트 파일이 같은 이름의 본체를 후보에서 지웠습니다.** `isVariantOfChosen` 은 같은
+폴더에서 이름이 구분자까지 접두 관계면 변종으로 봅니다. `github-repository.test.ts` 는
+`github-repository` 뒤에 `.` 이 붙은 이름이라 여기에 걸렸습니다. 상위 40개 후보를 고를
+때 소스 6칸이 먼저 차고 테스트 자리에서 테스트 파일이 뽑히면, 본체는 남은 칸에 들어오지
+못했습니다. refactor-me(웹 프론트엔드)에서 138점인 `github-repository.ts` 가 후보 40개에
+없어 blame 을 묻지 않았고, 아이디를 넣은 분석에서 8칸 후보가 되지 못했습니다
+([D 다시 점검](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/340#issuecomment-7579620625)).
+한쪽만 테스트 파일이면 변종으로 보지 않습니다. 본체는 구현을, 테스트는 검증을 보여 줘서
+하나가 다른 하나를 대신하지 못합니다. `_v2` · `_old` 같은 판본과 `mailer` /
+`mailer_targeted` 는 지금처럼 하나만 뽑습니다.
+
+**`Makefile` 이 9번째 파일로 가서 틀린 후보를 만들었습니다.** 워크플로가 없는
+trouble-painter 에서 `Makefile` 이 갔고, 손으로 돌리는 `make deploy` 와 코드 생성기
+`build_runner watch` 를 배포 자동화 · 코드 품질 자동화로 읽었습니다(둘 다 틀림,
+[B 다시 점검](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/340#issuecomment-7580828340)).
+`Makefile` 은 손으로 돌리는 명령 모음이라 따로 보내는 파일에서 뺍니다
+(`pickExtraDeliveryFile`). 워크플로가 없으면 Dockerfile · compose 등을 보는 것은 그대로
+입니다. 8칸 안에서 점수로 뽑히는 것은 막지 않았습니다. 표본 47개에서 `Makefile` 이 따로
+간 곳은 없어 벤치 숫자로는 확인되지 않습니다.
+
 ### v23 — 배포 설정 파일 하나를 8칸 밖에서 따로 보냄
 
 | | v22 | v23 |
