@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BACKEND_HTTP_FILES } from "./backend";
+import { MOBILE_DEVICE_FILES } from "./mobile";
 import {
   matchesRoleFile,
   roleFileRulesFor,
@@ -115,9 +116,6 @@ describe("MOBILE_FILES", () => {
   const rules = roleFileRulesFor("mobile");
 
   it.each([
-    "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/BackgroundPermissionHandler.kt",
-    "background/src/main/java/com/dpm/sixpack/fcm/FcmService.kt",
-    "utils/registerForPushNotificationsAsync.ts",
     "data/src/main/java/com/dpm/sixpack/data/repository/RunningSessionRepositoryImpl.kt",
     "lib/features/film_roll/data/repository/film_roll_repository_impl.dart",
     "src/api/client.ts",
@@ -125,13 +123,34 @@ describe("MOBILE_FILES", () => {
     expect(matchesRoleFile(path, rules)).toBe(true);
   });
 
+  // 권한 · 푸시는 둘째 칸 목록에만 있습니다(#408).
+  it.each([
+    "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/BackgroundPermissionHandler.kt",
+    "background/src/main/java/com/dpm/sixpack/fcm/FcmService.kt",
+  ])("leaves %s to MOBILE_DEVICE_FILES", (path) => {
+    expect(matchesRoleFile(path, rules)).toBe(false);
+    expect(matchesRoleFile(path, MOBILE_DEVICE_FILES)).toBe(true);
+  });
+});
+
+describe("MOBILE_DEVICE_FILES", () => {
+  it.each([
+    "presentation/src/main/java/com/dpm/sixpack/presentation/common/util/BackgroundPermissionHandler.kt",
+    "background/src/main/java/com/dpm/sixpack/fcm/FcmService.kt",
+    "utils/registerForPushNotificationsAsync.ts",
+    "Projects/Data/Sources/Repository/PicturePermissionClientImpl.swift",
+  ])("matches %s", (path) => {
+    expect(matchesRoleFile(path, MOBILE_DEVICE_FILES)).toBe(true);
+  });
+
   it.each([
     "lib/screens/notification_screen.dart",
     "ios/Runner/AppDelegate.swift",
     "lib/features/chat/messaging_screen.dart",
     "app/src/main/java/com/example/settings/PushSettingsScreen.kt",
+    "data/src/main/java/com/dpm/sixpack/data/repository/RunningSessionRepositoryImpl.kt",
   ])("does not match %s", (path) => {
-    expect(matchesRoleFile(path, rules)).toBe(false);
+    expect(matchesRoleFile(path, MOBILE_DEVICE_FILES)).toBe(false);
   });
 });
 
@@ -220,8 +239,15 @@ describe("roleFileSlotsFor", () => {
     ]);
   });
 
+  it("gives mobile a second slot for permission and push files (#408)", () => {
+    expect(roleFileSlotsFor("mobile")).toEqual([
+      roleFileRulesFor("mobile"),
+      MOBILE_DEVICE_FILES,
+    ]);
+  });
+
   it("gives every other role one slot with its own list", () => {
-    for (const roleId of ["frontend", "mobile", "data-ai", "unknown"]) {
+    for (const roleId of ["frontend", "data-ai", "unknown"]) {
       expect(roleFileSlotsFor(roleId)).toEqual([roleFileRulesFor(roleId)]);
     }
   });

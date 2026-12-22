@@ -21,7 +21,7 @@
 import { BACKEND_FILES, BACKEND_HTTP_FILES } from "./backend";
 import { DATA_AI_FILES } from "./data-ai";
 import { FRONTEND_FILES } from "./frontend";
-import { MOBILE_FILES } from "./mobile";
+import { MOBILE_DEVICE_FILES, MOBILE_FILES } from "./mobile";
 import type { RoleFileRule } from "./types";
 
 export type { RoleFileRule } from "./types";
@@ -42,7 +42,8 @@ export function roleFileRulesFor(roleId: string): readonly RoleFileRule[] {
 }
 
 /**
- * 첫째 칸과 따로 쓰는 직무 칸의 목록입니다. 지금은 서버·백엔드에만 있습니다.
+ * 첫째 칸과 따로 쓰는 직무 칸의 목록입니다. 서버·백엔드(엔드포인트, #399)와
+ * 모바일(권한 · 푸시, #408)에 있습니다.
  *
  * 한 목록에서 두 개를 뽑는 것이 아닙니다. 그렇게 재 봤을 때는 같은 경험의 큰 파일
  * 둘이 들어와 재현율이 내려갔습니다(전체 72.9% → 72.3%, #390). 여기 적는 것은 첫째
@@ -52,6 +53,7 @@ const EXTRA_RULES_BY_ROLE: Readonly<
   Record<string, readonly (readonly RoleFileRule[])[]>
 > = {
   backend: [BACKEND_HTTP_FILES],
+  mobile: [MOBILE_DEVICE_FILES],
 };
 
 /**

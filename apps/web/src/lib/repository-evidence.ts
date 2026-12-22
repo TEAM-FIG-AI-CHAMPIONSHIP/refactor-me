@@ -87,7 +87,7 @@ export const EXTRA_FILE_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 23;
+export const EVIDENCE_SELECTION_VERSION = 25;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -269,7 +269,7 @@ const SIBLING_DECAY = 8;
 
 /**
  * 직무 파일 목록 하나에 떼어 두는 자리 수. `role-files/` 의 목록에 맞는 파일이 씁니다.
- * 목록이 둘인 직무(서버·백엔드)는 목록마다 한 칸씩 씁니다(`roleFileSlotsFor`).
+ * 목록이 둘인 직무(서버·백엔드, 모바일)는 목록마다 한 칸씩 씁니다(`roleFileSlotsFor`).
  */
 const ROLE_FILE_SLOTS = 1;
 
