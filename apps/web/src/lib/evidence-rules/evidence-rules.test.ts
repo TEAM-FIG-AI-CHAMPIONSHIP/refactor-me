@@ -236,13 +236,27 @@ describe("읽는 규칙을 프롬프트에 넣기", () => {
       prompt.indexOf("## 무엇을 고르나"),
     );
 
+    /* 잘못 읽은 것만 보이면 고르지 않습니다. 낮춰서 고르는 것도 아닙니다. */
+    expect(section).toContain("`이것만으로는 아님` 에 적힌 것뿐이면 그 경험은 고르지 않습니다");
+    expect(section).toContain("`needs_confirmation` 으로도 고르지 않습니다");
     /* `보여야 하는 것` 이 보이면 분명함으로 고릅니다. */
-    expect(section).toContain("`보여야 하는 것` 이 보일 때만 `strong_signal` 로 고릅니다");
+    expect(section).toContain("`보여야 하는 것` 이 보이면 `strong_signal` 로 고릅니다");
     /* 안 보여도 관련 코드가 보이면 버리지 않고 낮춰서 고릅니다. 근거 파일이
        8개에 안 들어왔을 수 있습니다. */
-    expect(section).toContain("관련된 코드가 보이면 `needs_confirmation` 으로 고릅니다");
-    /* 잘못 읽은 것만 보이면 고르지 않습니다. */
-    expect(section).toContain("`이것만으로는 아님` 에 적힌 것만 보이면 관련 코드로 보지 않고 고르지 않습니다");
+    expect(section).toContain("1번에 해당하지 않는 관련 코드가 보이면 `needs_confirmation` 으로 고릅니다");
+  });
+
+  it("notEnough 를 needs_confirmation 갈래보다 먼저 확인하게 한다 (#406)", () => {
+    // 뒤에 두면 모델이 notEnough 에 적은 코드도 "관련된 코드" 로 보고 낮춰 고릅니다.
+    const prompt = buildSystemPrompt(catalog, "backend", {
+      foundation: [rule("environment-config", ["코드 안에 둔 상수"])],
+    });
+    const excludeAt = prompt.indexOf("1. 근거로 인용하려는 코드가 `이것만으로는 아님`");
+    const strongAt = prompt.indexOf("2. 받은 파일에서 `보여야 하는 것`");
+    const confirmAt = prompt.indexOf("3. `보여야 하는 것` 은 안 보이지만");
+    expect(excludeAt).toBeGreaterThan(-1);
+    expect(strongAt).toBeGreaterThan(excludeAt);
+    expect(confirmAt).toBeGreaterThan(strongAt);
   });
 
   it("규칙 구역은 경험 목록 뒤, 고르는 법 앞에 온다", () => {

@@ -41,6 +41,53 @@
 
 v6 ~ v11 은 아직 적지 않았습니다.
 
+## v14 — `이것만으로는 아님` 을 맨 먼저 확인하게 함
+
+`2026-12-22` · [#406](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/406).
+
+### 왜
+
+#340 다시 점검에서 읽는 규칙의 `notEnough` 에 저장소 이름까지 예로 적어 둔 경우 7건이 그대로
+다시 나왔습니다([C 다시 점검](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/340#issuecomment-7838879829) 3건,
+[B 다시 점검](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/340#issuecomment-7580828340) 4건).
+3건은 `needs_confirmation`, 4건은 `strong_signal` 이었습니다. v13 에서 `environment-config` 의
+예를 늘린 뒤에도 TrafficLens 의 학습 옵션 인수가 다시 나와, 문구보다 모델이 규칙을 적용하는
+순서의 문제로 봤습니다.
+
+"고르기 전에 확인할 것" 의 세 문장이 서로 겹쳤습니다.
+
+1. `보여야 하는 것` 이 보일 때만 `strong_signal`
+2. 안 보이지만 **"이 경험과 관련된 코드"** 가 보이면 `needs_confirmation`
+3. `이것만으로는 아님` 에 적힌 것만 보이면 고르지 않음
+
+`notEnough` 에 적은 코드도 모델에게는 "관련된 코드" 라서 2번에 먼저 걸린 것으로 봅니다. 3번은
+2번 뒤에 있었고, 2번의 예외라는 말이 없었습니다.
+
+### 바꾼 것
+
+세 문장을 번호를 매긴 네 단계로 바꿨습니다.
+
+1. 인용하려는 코드가 `이것만으로는 아님` 에 적힌 것뿐이면 고르지 않음. **`needs_confirmation`
+   으로도 고르지 않음**
+2. `보여야 하는 것` 이 보이면 `strong_signal`
+3. 안 보이지만 1번에 해당하지 않는 관련 코드가 보이면 `needs_confirmation`
+4. 셋 다 아니면 고르지 않음
+
+머리에 "아래 '무엇을 고르나' 보다 이 순서가 먼저" 를 붙였습니다. "무엇을 고르나" 의 "실제 구현
+코드나 테스트에서 행동이 드러날 때만 `strong_signal`" 이 `mustShow` 를 채우지 못한 후보(TrafficLens
+의 `models.py` import)를 `strong_signal` 로 올리는 근거가 되지 않게 하려는 것입니다.
+
+규칙 파일(`evidence-rules/*.ts`)은 건드리지 않았습니다. 시스템 프롬프트는 네 직무 모두 159자씩
+늘었습니다(서버·백엔드 8,696 → 8,855자).
+
+### 확인할 것
+
+이 변경의 효과는 다시 돌려 봐야 압니다. #406 의 7건을 같은 조건(커밋 · 직무 · 아이디 없음)으로
+저장소마다 두 번 이상 돌려, `notEnough` 근거로 나오는 후보가 줄었는지와 맞던 후보(refactor-me
+데이터 품질 검증, TrafficLens 지표·집계)가 함께 빠지지 않았는지 봅니다. 그래도 `strong_signal` 로
+나오면 모델 한계를 의심하고, 후보마다 확인한 규칙을 출력에 적게 하는 방법(#406 두 번째 후보)을
+봅니다.
+
 ## v13 - 다른 직무 점검에서 넘어온 공통 경험 오류를 읽는 규칙에 반영
 
 `2026-12-10` · [#372](https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me/issues/372) D.
