@@ -1,0 +1,283 @@
+{
+  "slug": "refactor-me",
+  "roleId": "data-ai",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 3,
+  "promptVersion": 14,
+  "seconds": 22.51,
+  "ok": true,
+  "usage": {
+    "inputTokens": 14158,
+    "outputTokens": 2365,
+    "cacheReadTokens": 7458,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "ingest-load",
+      "statement": "기술 블로그에서 RSS와 사이트맵을 통해 외부 소스의 글을 수집하고 저장소에 반복 가능하게 적재하는 구조를 구현했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "RSS 수집, 사이트맵 파싱, 중복 제거를 통해 새 글만 반복적으로 적재하는 증분 수집 파이프라인",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "RSS와 사이트맵에서 블로그 글을 수집하는 이 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "incremental-load",
+      "statement": "이미 처리한 글의 article_id를 기록해 두고, 다음 실행에서 그 뒤의 새 글만 골라 처리하는 증분 적재 방식을 적용했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "Git에 있는 영역 근거(1,044건)에서 article_id로 이미 본 글을 대조하고 새 글만 처리하는 로직",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "지난 수집 이후 새로 생기거나 바뀐 글만 찾아 처리하는 체크포인트 로직을 직접 만드셨나요?"
+    },
+    {
+      "experienceId": "analytics-model",
+      "statement": "기술 블로그 글들을 회사×직무 조합별로 집계하고 분석하기 위해 Domain, Area, Evidence 구조로 테이블을 설계했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/tests/test_aggregate.py",
+          "startLine": 1,
+          "endLine": 171,
+          "summary": "Domain 타입으로 article_id를 증명 단위로 역할별로 집계하고, 출처별 counts를 분리 관리하는 스키마",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 Domain, Area, Evidence 데이터 구조를 직접 설계하셨나요?"
+    },
+    {
+      "experienceId": "metric-definition",
+      "statement": "회사별로 각 엔지니어링 영역이 얼마나 다루어지는지를 분자(근거 개수), 분모(역할별 필터링), 출처별 가중치로 정의하고 일관되게 집계했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/tests/test_aggregate.py",
+          "startLine": 1,
+          "endLine": 171,
+          "summary": "역할별 필터링, 출처별 counts 집계, min_evidence 임계값으로 일관된 지표를 정의하고 검증",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "근거 개수와 역할별 필터링으로 엔지니어링 영역의 중요도를 측정하는 지표를 정의하셨나요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "원본 블로그 글의 제목과 engineering_focus를 임베딩 모델로 변환하고, 계층적 군집화를 통해 의미적으로 가까운 글들을 묶어 피처를 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/tech_blog_engineering_focus_29/scripts/build_areas_per_company.py",
+          "startLine": 1,
+          "endLine": 145,
+          "summary": "SentenceTransformer로 제목·요약을 임베딩하고 AgglomerativeClustering으로 의미적 군집을 형성",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "블로그 글의 텍스트를 임베딩으로 변환하고 군집화해서 의미적 피처를 만드셨나요?"
+    },
+    {
+      "experienceId": "output-guard",
+      "statement": "LLM이 생성한 영역 병합 결과의 형식, 근거 완전성, 중복 배정을 Pydantic 스키마로 검증하고, 무결성 오류는 게시 전에 차단했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/src/career_compass_pipeline/analysis_validation.py",
+          "startLine": 1,
+          "endLine": 102,
+          "summary": "Analysis 구조·참조 무결성을 검증하고, id 참조 닫힘, 제안 개수 하한을 게시 전에 코드로 확인",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "LLM 출력이 화면 계약을 만족하는지 검증하고 실패 시 게시를 차단하는 로직을 만드셨나요?"
+    },
+    {
+      "experienceId": "write-tests",
+      "statement": "도메인 생성, 역할 필터링, 중복 제거, 출처별 집계, 임계값 적용 등 핵심 동작을 단위 테스트로 직접 작성하고 변경 시 다시 실행하는 구조를 갖췄다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/tests/test_aggregate.py",
+          "startLine": 1,
+          "endLine": 171,
+          "summary": "build_domains() 동작을 60개 이상 단위 테스트로 검증하는 test 모듈",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 pytest 테스트들을 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "deploy-pipeline",
+      "statement": "웹 앱의 변경, 데이터 발행, 경험 카탈로그 수정 시 자동으로 Vercel에 빌드·배포하는 CI/CD 파이프라인을 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": ".github/workflows/vercel-deploy.yml",
+          "startLine": 1,
+          "endLine": 83,
+          "summary": "푸시 시 Vercel 환경 결정, 빌드, 배포 단계를 자동화하고 실패 시 Discord 알림"
+        }
+      ],
+      "confirmationQuestion": "이 GitHub Actions 배포 워크플로를 직접 구성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "ingest-load",
+        "statement": "기술 블로그에서 RSS와 사이트맵을 통해 외부 소스의 글을 수집하고 저장소에 반복 가능하게 적재하는 구조를 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "RSS 수집, 사이트맵 파싱, 중복 제거를 통해 새 글만 반복적으로 적재하는 증분 수집 파이프라인"
+          }
+        ],
+        "confirmationQuestion": "RSS와 사이트맵에서 블로그 글을 수집하는 이 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "incremental-load",
+        "statement": "이미 처리한 글의 article_id를 기록해 두고, 다음 실행에서 그 뒤의 새 글만 골라 처리하는 증분 적재 방식을 적용했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "Git에 있는 영역 근거(1,044건)에서 article_id로 이미 본 글을 대조하고 새 글만 처리하는 로직"
+          }
+        ],
+        "confirmationQuestion": "지난 수집 이후 새로 생기거나 바뀐 글만 찾아 처리하는 체크포인트 로직을 직접 만드셨나요?"
+      },
+      {
+        "experienceId": "pipeline-flow",
+        "statement": "기술 블로그에서 글 수집, 메타데이터 추출, 임베딩 기반 군집화, 영역 병합, 제안 생성까지 여러 단계를 순서와 의존관계에 맞게 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "수집, 영역 추출, 제안 생성, 검증을 거친 결과만 `data/published/`에 올리는 파이프라인 구조"
+          }
+        ],
+        "confirmationQuestion": "이 데이터 수집에서 게시까지의 전체 파이프라인을 설계하고 구현하셨나요?"
+      },
+      {
+        "experienceId": "analytics-model",
+        "statement": "기술 블로그 글들을 회사×직무 조합별로 집계하고 분석하기 위해 Domain, Area, Evidence 구조로 테이블을 설계했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/tests/test_aggregate.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "Domain 타입으로 article_id를 증명 단위로 역할별로 집계하고, 출처별 counts를 분리 관리하는 스키마"
+          }
+        ],
+        "confirmationQuestion": "이 Domain, Area, Evidence 데이터 구조를 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "metric-definition",
+        "statement": "회사별로 각 엔지니어링 영역이 얼마나 다루어지는지를 분자(근거 개수), 분모(역할별 필터링), 출처별 가중치로 정의하고 일관되게 집계했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/tests/test_aggregate.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "역할별 필터링, 출처별 counts 집계, min_evidence 임계값으로 일관된 지표를 정의하고 검증"
+          }
+        ],
+        "confirmationQuestion": "근거 개수와 역할별 필터링으로 엔지니어링 영역의 중요도를 측정하는 지표를 정의하셨나요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "원본 블로그 글의 제목과 engineering_focus를 임베딩 모델로 변환하고, 계층적 군집화를 통해 의미적으로 가까운 글들을 묶어 피처를 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/tech_blog_engineering_focus_29/scripts/build_areas_per_company.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "SentenceTransformer로 제목·요약을 임베딩하고 AgglomerativeClustering으로 의미적 군집을 형성"
+          }
+        ],
+        "confirmationQuestion": "블로그 글의 텍스트를 임베딩으로 변환하고 군집화해서 의미적 피처를 만드셨나요?"
+      },
+      {
+        "experienceId": "output-guard",
+        "statement": "LLM이 생성한 영역 병합 결과의 형식, 근거 완전성, 중복 배정을 Pydantic 스키마로 검증하고, 무결성 오류는 게시 전에 차단했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/src/career_compass_pipeline/analysis_validation.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "Analysis 구조·참조 무결성을 검증하고, id 참조 닫힘, 제안 개수 하한을 게시 전에 코드로 확인"
+          }
+        ],
+        "confirmationQuestion": "LLM 출력이 화면 계약을 만족하는지 검증하고 실패 시 게시를 차단하는 로직을 만드셨나요?"
+      },
+      {
+        "experienceId": "write-tests",
+        "statement": "도메인 생성, 역할 필터링, 중복 제거, 출처별 집계, 임계값 적용 등 핵심 동작을 단위 테스트로 직접 작성하고 변경 시 다시 실행하는 구조를 갖췄다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/tests/test_aggregate.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "build_domains() 동작을 60개 이상 단위 테스트로 검증하는 test 모듈"
+          }
+        ],
+        "confirmationQuestion": "이 pytest 테스트들을 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "deploy-pipeline",
+        "statement": "웹 앱의 변경, 데이터 발행, 경험 카탈로그 수정 시 자동으로 Vercel에 빌드·배포하는 CI/CD 파이프라인을 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/vercel-deploy.yml",
+            "startLine": 1,
+            "endLine": 83,
+            "summary": "푸시 시 Vercel 환경 결정, 빌드, 배포 단계를 자동화하고 실패 시 Discord 알림"
+          }
+        ],
+        "confirmationQuestion": "이 GitHub Actions 배포 워크플로를 직접 구성하셨나요?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+  "selectionVersion": 23,
+  "files": [
+    {
+      "path": "pipeline/src/career_compass_pipeline/analysis_validation.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "pipeline/experiments/c_an_generation/export_prompts.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "pipeline/experiments/job_postings_crawler/scripts/build_keyword_audit.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "pipeline/experiments/tech_blog_areas/scripts/collect.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "pipeline/experiments/tech_blog_engineering_focus_29/scripts/build_areas_per_company.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "pipeline/tests/test_aggregate.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "pipeline/pyproject.toml",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    },
+    {
+      "path": ".github/workflows/vercel-deploy.yml",
+      "outlined": false,
+      "truncated": false,
+      "extra": true
+    }
+  ]
+}

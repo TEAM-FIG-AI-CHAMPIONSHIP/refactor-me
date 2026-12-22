@@ -1,0 +1,60 @@
+{
+  "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+  "selectionVersion": 23,
+  "files": [
+    {
+      "path": "src/features/Time/TimeHeatMap.tsx",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "src/pages/meeting/JoinPage.tsx",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "src/pages/meeting/MainPage.tsx",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "src/pages/create/CreatePage.tsx",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "src/pages/meeting/recommend/PlaceRecommendPage.tsx",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "src/features/api/participantApi.ts",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    },
+    {
+      "path": "package.json",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "outlined": false,
+      "truncated": false,
+      "extra": true
+    }
+  ]
+}

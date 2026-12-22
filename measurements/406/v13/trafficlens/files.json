@@ -1,0 +1,54 @@
+{
+  "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+  "selectionVersion": 23,
+  "files": [
+    {
+      "path": "model/layers.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "run_model.py",
+      "outlined": true,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "ipynb/analyze.ipynb",
+      "outlined": false,
+      "truncated": true,
+      "extra": false
+    },
+    {
+      "path": "script/opt.py",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    },
+    {
+      "path": "script/utility.py",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    },
+    {
+      "path": "model/models.py",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    },
+    {
+      "path": "script/dataloader.py",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    },
+    {
+      "path": "requirements.txt",
+      "outlined": false,
+      "truncated": false,
+      "extra": false
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "slug": "woorizip-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 1,
+  "promptVersion": 14,
+  "seconds": 20.389,
+  "ok": true,
+  "usage": {
+    "inputTokens": 19871,
+    "outputTokens": 2239,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 6495,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "component-split",
+      "statement": "재사용 가능한 UI 컴포넌트를 props로 커스터마이징하여 여러 페이지에서 활용했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 1,
+          "endLine": 10,
+          "summary": "CommentInputBar, CommentItem, MoreMenuBox, ConfirmModal 등 재사용 컴포넌트를 임포트하여 페이지 구성"
+        }
+      ],
+      "confirmationQuestion": "이 프로젝트에서 버튼, 모달, 카드, 입력창 같은 공용 UI 컴포넌트를 직접 만드셨나요?"
+    },
+    {
+      "experienceId": "api-client-layer",
+      "statement": "환경변수로 API 기본 URL을 관리하고, 인증 헤더를 별도 함수로 추상화하여 여러 화면에서 재사용하는 구조를 구성했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 55,
+          "summary": "API_BASE_URL을 환경변수로 관리하고, getAuthHeaders() 헬퍼로 Authorization 헤더를 중앙집중식으로 처리"
+        }
+      ],
+      "confirmationQuestion": "API 요청 시 사용하는 기본 URL, 인증 헤더, 에러 처리 로직을 별도 계층이나 함수로 분리하셨나요?"
+    },
+    {
+      "experienceId": "form-submit",
+      "statement": "댓글 작성·수정 및 프로필 이미지 업로드 등 여러 단계의 입력값을 검증하고 로딩·오류 상태를 함께 관리했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/mypage/ProfileSettingsPage.jsx",
+          "startLine": 108,
+          "endLine": 156,
+          "summary": "파일 선택, 미리보기 URL 갱신, FormData 생성, 로딩/오류 상태 관리, 업로드 후 정리 등 폼 제출의 전 과정을 체계적으로 처리"
+        }
+      ],
+      "confirmationQuestion": "복수의 입력값을 받아 검증하고 제출 중/성공/오류 상태를 함께 다루는 폼이나 입력 흐름을 만드셨나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "댓글 작성·수정·삭제 후 reloadComments() 함수로 최신 댓글 목록을 재요청하여 서버 상태를 동기화했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 138,
+          "endLine": 160,
+          "summary": "댓글 목록을 다시 불러오는 reloadComments() 함수를 정의하고, 작성/수정 후 호출하여 서버 상태를 최신으로 유지"
+        }
+      ],
+      "confirmationQuestion": "서버 데이터를 수정한 후 최신 상태를 다시 가져오거나, 무효화하고 재요청하는 로직을 구현하셨나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "로컬스토리지에 액세스 토큰을 저장하고, 여러 페이지에서 조회하여 공유 상태로 관리했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/daily/DailyRecords.jsx",
+          "startLine": 60,
+          "endLine": 68,
+          "summary": "localStorage.getItem('accessToken')으로 여러 페이지에서 토큰을 조회하고, 없으면 로그인 페이지로 리다이렉트하는 공유 인증 상태 관리"
+        }
+      ],
+      "confirmationQuestion": "로컬스토리지, Context, 또는 전역 상태 관리를 통해 여러 화면이 함께 사용하는 데이터를 중앙에서 관리하셨나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "라우터를 설정하고 로그인 여부, 토큰 만료, 권한에 따라 페이지 이동을 제어했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 67,
+          "endLine": 142,
+          "summary": "JWT 토큰 유효성을 검증하고, 로그인 상태에 따라 splash 또는 week-answer로 라우팅하는 Navigate 컴포넌트 사용. Routes와 Route로 중첩 경로 구성"
+        }
+      ],
+      "confirmationQuestion": "로그인 여부, 역할, 조건에 따라 접근 가능한 경로를 제한하거나 자동으로 리다이렉트하는 라우팅 규칙을 만드셨나요?"
+    },
+    {
+      "experienceId": "auth-access",
+      "statement": "JWT 토큰의 exp 필드를 검증하여 만료 여부를 판단하고, 만료 시 토큰 삭제 및 로그인 페이지로 리다이렉트하는 인증·권한 처리를 구현했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 74,
+          "endLine": 109,
+          "summary": "JWT payload를 디코딩하여 exp(만료 시각)를 검증하고, 현재 시각과 비교하여 토큰 유효성 판단. 만료 시 토큰·플래그 삭제 후 false 반환"
+        }
+      ],
+      "confirmationQuestion": "JWT 토큰의 유효성을 검증하거나, 역할·권한에 따라 접근을 제한하는 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "VITE_API_BASE_URL 환경변수를 사용하여 개발·운영 환경의 API 주소를 분리하고 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 15,
+          "summary": "import.meta.env.VITE_API_BASE_URL로 환경변수를 읽고, 없을 경우 로컬 개발 주소 기본값 사용"
+        }
+      ],
+      "confirmationQuestion": "개발, 테스트, 운영 환경마다 다른 설정(API 주소, 인증 정보 등)을 환경변수나 설정 파일로 분리하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 UI 컴포넌트를 props로 커스터마이징하여 여러 페이지에서 활용했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 1,
+            "endLine": 10,
+            "summary": "CommentInputBar, CommentItem, MoreMenuBox, ConfirmModal 등 재사용 컴포넌트를 임포트하여 페이지 구성"
+          }
+        ],
+        "confirmationQuestion": "이 프로젝트에서 버튼, 모달, 카드, 입력창 같은 공용 UI 컴포넌트를 직접 만드셨나요?"
+      },
+      {
+        "experienceId": "api-client-layer",
+        "statement": "환경변수로 API 기본 URL을 관리하고, 인증 헤더를 별도 함수로 추상화하여 여러 화면에서 재사용하는 구조를 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 55,
+            "summary": "API_BASE_URL을 환경변수로 관리하고, getAuthHeaders() 헬퍼로 Authorization 헤더를 중앙집중식으로 처리"
+          }
+        ],
+        "confirmationQuestion": "API 요청 시 사용하는 기본 URL, 인증 헤더, 에러 처리 로직을 별도 계층이나 함수로 분리하셨나요?"
+      },
+      {
+        "experienceId": "form-submit",
+        "statement": "댓글 작성·수정 및 프로필 이미지 업로드 등 여러 단계의 입력값을 검증하고 로딩·오류 상태를 함께 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/mypage/ProfileSettingsPage.jsx",
+            "startLine": 108,
+            "endLine": 156,
+            "summary": "파일 선택, 미리보기 URL 갱신, FormData 생성, 로딩/오류 상태 관리, 업로드 후 정리 등 폼 제출의 전 과정을 체계적으로 처리"
+          }
+        ],
+        "confirmationQuestion": "복수의 입력값을 받아 검증하고 제출 중/성공/오류 상태를 함께 다루는 폼이나 입력 흐름을 만드셨나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "댓글 작성·수정·삭제 후 reloadComments() 함수로 최신 댓글 목록을 재요청하여 서버 상태를 동기화했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 138,
+            "endLine": 160,
+            "summary": "댓글 목록을 다시 불러오는 reloadComments() 함수를 정의하고, 작성/수정 후 호출하여 서버 상태를 최신으로 유지"
+          }
+        ],
+        "confirmationQuestion": "서버 데이터를 수정한 후 최신 상태를 다시 가져오거나, 무효화하고 재요청하는 로직을 구현하셨나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "로컬스토리지에 액세스 토큰을 저장하고, 여러 페이지에서 조회하여 공유 상태로 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/daily/DailyRecords.jsx",
+            "startLine": 60,
+            "endLine": 68,
+            "summary": "localStorage.getItem('accessToken')으로 여러 페이지에서 토큰을 조회하고, 없으면 로그인 페이지로 리다이렉트하는 공유 인증 상태 관리"
+          }
+        ],
+        "confirmationQuestion": "로컬스토리지, Context, 또는 전역 상태 관리를 통해 여러 화면이 함께 사용하는 데이터를 중앙에서 관리하셨나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "라우터를 설정하고 로그인 여부, 토큰 만료, 권한에 따라 페이지 이동을 제어했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 67,
+            "endLine": 142,
+            "summary": "JWT 토큰 유효성을 검증하고, 로그인 상태에 따라 splash 또는 week-answer로 라우팅하는 Navigate 컴포넌트 사용. Routes와 Route로 중첩 경로 구성"
+          }
+        ],
+        "confirmationQuestion": "로그인 여부, 역할, 조건에 따라 접근 가능한 경로를 제한하거나 자동으로 리다이렉트하는 라우팅 규칙을 만드셨나요?"
+      },
+      {
+        "experienceId": "auth-access",
+        "statement": "JWT 토큰의 exp 필드를 검증하여 만료 여부를 판단하고, 만료 시 토큰 삭제 및 로그인 페이지로 리다이렉트하는 인증·권한 처리를 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 74,
+            "endLine": 109,
+            "summary": "JWT payload를 디코딩하여 exp(만료 시각)를 검증하고, 현재 시각과 비교하여 토큰 유효성 판단. 만료 시 토큰·플래그 삭제 후 false 반환"
+          }
+        ],
+        "confirmationQuestion": "JWT 토큰의 유효성을 검증하거나, 역할·권한에 따라 접근을 제한하는 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "VITE_API_BASE_URL 환경변수를 사용하여 개발·운영 환경의 API 주소를 분리하고 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 15,
+            "summary": "import.meta.env.VITE_API_BASE_URL로 환경변수를 읽고, 없을 경우 로컬 개발 주소 기본값 사용"
+          }
+        ],
+        "confirmationQuestion": "개발, 테스트, 운영 환경마다 다른 설정(API 주소, 인증 정보 등)을 환경변수나 설정 파일로 분리하셨나요?"
+      }
+    ]
+  }
+}

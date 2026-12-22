@@ -1,0 +1,251 @@
+{
+  "slug": "meetlink-fe",
+  "roleId": "frontend",
+  "model": "claude-sonnet-5-6",
+  "rep": 3,
+  "promptVersion": 13,
+  "seconds": 16.646,
+  "ok": true,
+  "usage": {
+    "inputTokens": 13407,
+    "outputTokens": 2823,
+    "cacheReadTokens": 6640,
+    "cacheWriteTokens": 0,
+    "model": "claude-sonnet-5-6"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "공통 axios 인스턴스를 사용하는 참가자 도메인 API 함수들을 화면과 분리된 모듈로 구성했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/api/participantApi.ts",
+          "startLine": 13,
+          "endLine": 47,
+          "summary": "공통 axiosInstance로 모임 참여, 참가자 목록, 내 상태 요청을 타입이 지정된 함수로 감쌉니다."
+        }
+      ],
+      "confirmationQuestion": "공통 axios 인스턴스의 설정과 도메인별 API 함수 분리를 직접 작업하셨나요?"
+    },
+    {
+      "experienceId": "third-party-api",
+      "statement": "카카오 지도 SDK의 좌표-주소 변환을 호출해 응답을 화면의 도로명·지번 주소로 연결했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+          "startLine": 1,
+          "endLine": 93,
+          "summary": "Geocoder의 coord2Address를 호출하고, 실패 상태를 걸러낸 뒤 도로명·지번 주소를 추출합니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "카카오 지도 SDK 연동과 주소 변환 처리를 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "component-split",
+      "statement": "입력 모드와 결과 표시 모드를 props로 바꿔 쓰는 시간 히트맵 컴포넌트를 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/Time/TimeHeatMap.tsx",
+          "startLine": 1,
+          "endLine": 162,
+          "summary": "mode, 시간 범위, 선택 목록, 선택 변경 함수 등을 props로 받는 히트맵 컴포넌트를 정의합니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 히트맵을 입력 화면과 결과 화면에서 함께 쓰도록 만드는 작업을 직접 하셨나요?"
+    },
+    {
+      "experienceId": "quality-automation",
+      "statement": "Pull Request와 main 브랜치 푸시 때 린트와 빌드가 자동으로 실행되도록 CI를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": ".github/workflows/ci.yml",
+          "startLine": 3,
+          "endLine": 29,
+          "summary": "GitHub Actions에서 의존성 설치 후 린트와 빌드를 실행합니다."
+        }
+      ],
+      "confirmationQuestion": "이 CI 검사 워크플로를 직접 구성하셨나요?"
+    },
+    {
+      "experienceId": "form-submit",
+      "statement": "모임 참여 화면에서 닉네임 검증, 제출 중 상태, 서버 오류 응답을 처리하는 제출 흐름을 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "닉네임 제출 가능 여부, 여러 요청의 진행 상태, 오류의 status와 code를 다룹니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "닉네임·시간·출발지의 검증과 오류 표시, 제출 상태 관리를 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "모임 정보와 입력 중인 시간·장소 값을 여러 화면이 공유하는 컨텍스트를 사용했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useMeetingContext에서 모임 정보, 선택한 시간·장소, 상태 변경 함수를 가져옵니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "MeetingContext의 상태 범위와 변경 흐름을 직접 설계하셨나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "TanStack Query를 도입한 프로젝트에서 서버 조회와 변경 요청을 커스텀 훅으로 사용했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 24,
+          "endLine": 24,
+          "summary": "TanStack Query 의존성이 선언되어 있습니다."
+        },
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/recommend/PlaceRecommendPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useRecommendPlace 훅에서 추천 데이터와 로딩 상태를 받습니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "쿼리 키, 캐시 무효화, 재요청 시점을 정하는 코드를 직접 작성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "api-client-layer",
+        "statement": "공통 axios 인스턴스를 사용하는 참가자 도메인 API 함수들을 화면과 분리된 모듈로 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/features/api/participantApi.ts",
+            "startLine": 13,
+            "endLine": 47,
+            "summary": "공통 axiosInstance로 모임 참여, 참가자 목록, 내 상태 요청을 타입이 지정된 함수로 감쌉니다."
+          }
+        ],
+        "confirmationQuestion": "공통 axios 인스턴스의 설정과 도메인별 API 함수 분리를 직접 작업하셨나요?"
+      },
+      {
+        "experienceId": "third-party-api",
+        "statement": "카카오 지도 SDK의 좌표-주소 변환을 호출해 응답을 화면의 도로명·지번 주소로 연결했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "Geocoder의 coord2Address를 호출하고, 실패 상태를 걸러낸 뒤 도로명·지번 주소를 추출합니다."
+          }
+        ],
+        "confirmationQuestion": "카카오 지도 SDK 연동과 주소 변환 처리를 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "component-split",
+        "statement": "입력 모드와 결과 표시 모드를 props로 바꿔 쓰는 시간 히트맵 컴포넌트를 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/features/Time/TimeHeatMap.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "mode, 시간 범위, 선택 목록, 선택 변경 함수 등을 props로 받는 히트맵 컴포넌트를 정의합니다."
+          }
+        ],
+        "confirmationQuestion": "이 히트맵을 입력 화면과 결과 화면에서 함께 쓰도록 만드는 작업을 직접 하셨나요?"
+      },
+      {
+        "experienceId": "quality-automation",
+        "statement": "Pull Request와 main 브랜치 푸시 때 린트와 빌드가 자동으로 실행되도록 CI를 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "startLine": 3,
+            "endLine": 29,
+            "summary": "GitHub Actions에서 의존성 설치 후 린트와 빌드를 실행합니다."
+          }
+        ],
+        "confirmationQuestion": "이 CI 검사 워크플로를 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "form-submit",
+        "statement": "모임 참여 화면에서 닉네임 검증, 제출 중 상태, 서버 오류 응답을 처리하는 제출 흐름을 구현했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "닉네임 제출 가능 여부, 여러 요청의 진행 상태, 오류의 status와 code를 다룹니다."
+          }
+        ],
+        "confirmationQuestion": "닉네임·시간·출발지의 검증과 오류 표시, 제출 상태 관리를 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "모임 정보와 입력 중인 시간·장소 값을 여러 화면이 공유하는 컨텍스트를 사용했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useMeetingContext에서 모임 정보, 선택한 시간·장소, 상태 변경 함수를 가져옵니다."
+          }
+        ],
+        "confirmationQuestion": "MeetingContext의 상태 범위와 변경 흐름을 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "TanStack Query를 도입한 프로젝트에서 서버 조회와 변경 요청을 커스텀 훅으로 사용했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 24,
+            "endLine": 24,
+            "summary": "TanStack Query 의존성이 선언되어 있습니다."
+          },
+          {
+            "path": "src/pages/meeting/recommend/PlaceRecommendPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useRecommendPlace 훅에서 추천 데이터와 로딩 상태를 받습니다."
+          }
+        ],
+        "confirmationQuestion": "쿼리 키, 캐시 무효화, 재요청 시점을 정하는 코드를 직접 작성하셨나요?"
+      }
+    ]
+  }
+}

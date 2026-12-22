@@ -1,0 +1,249 @@
+{
+  "slug": "meetlink-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 2,
+  "promptVersion": 14,
+  "seconds": 21.193,
+  "ok": true,
+  "usage": {
+    "inputTokens": 10749,
+    "outputTokens": 2240,
+    "cacheReadTokens": 6495,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "서버 통신 로직을 별도 모듈에서 감싸 여러 화면이 가져다 쓰는 API 클라이언트 계층을 구성했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/api/participantApi.ts",
+          "startLine": 1,
+          "endLine": 27,
+          "summary": "axiosInstance를 통해 공통 HTTP 클라이언트를 사용하고, 도메인별 API 함수(joinMeeting, getParticipantList, getMyStatus 등)를 별도 모듈에서 정의하고 타입을 지정함"
+        }
+      ],
+      "confirmationQuestion": "participantApi.ts, timeApi.ts 등 도메인별 API 모듈들을 직접 구성하셨나요?"
+    },
+    {
+      "experienceId": "form-submit",
+      "statement": "닉네임 입력값 검증, 제출 중 상태, 서버 응답 오류를 함께 다루며 여러 입력값의 검증과 제출 흐름을 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "JoinPage에서 tempNickName 검증(canSubmit), onSubmit 핸들러에서 joinAsync와 saveTimeAsync를 순차 호출하고 에러 처리, 토스트 메시지를 통해 폼 제출 전체 흐름을 관리함",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "JoinPage의 닉네임 검증과 제출 흐름, 그리고 에러 처리 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "TanStack Query의 queryKey와 invalidateQueries를 사용해 서버 데이터를 캐시하고 무효화·재요청 흐름을 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 24,
+          "endLine": 24,
+          "summary": "@tanstack/react-query 라이브러리가 의존성에 포함되어 있으며, 여러 페이지(MainPage, JoinPage)에서 useRecommendResult, useUpdateMyAvailableTime 등의 커스텀 훅으로 서버 상태를 관리하는 구조가 보임"
+        }
+      ],
+      "confirmationQuestion": "React Query를 활용해 서버 데이터의 캐싱, 무효화, 재요청 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "여러 화면이 공유하는 모임 상태(meetingName, participantStatusList, selectedTimeList 등)를 MeetingContext로 중앙 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useMeetingContext 훅을 통해 meetingName, participantStatusList, selectedTimeList, selectedPlace 등 여러 화면이 공유하는 상태를 한곳에서 가져다 쓰는 구조가 보임",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "MeetingContext와 useMeetingContext 훅을 통해 여러 페이지가 공유하는 상태를 직접 설계하고 관리하셨나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "React Router를 사용해 중첩 라우트와 조건부 리다이렉트를 포함한 모임 참여·입력·결과 화면의 라우팅 규칙을 설계했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+          "startLine": 1,
+          "endLine": 93,
+          "summary": "useNavigate와 useParams를 통해 `/meeting/${code}/input/place`와 `/meeting/${code}/input/place/confirm` 같은 중첩 경로 간 이동을 다루고, navigate의 replace 옵션으로 뒤로가기 흐름을 제어함",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "라우트 경로 설계와 모임 코드 기반의 중첩 라우팅 구조를 직접 구성하셨나요?"
+    },
+    {
+      "experienceId": "visual-tokens",
+      "statement": "TailwindCSS와 shadcn/ui의 테마 체계를 활용해 색·타이포그래피·간격을 토큰화해 공용 컴포넌트에 적용했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 42,
+          "endLine": 42,
+          "summary": "tailwindcss와 tailwind-merge가 의존성에 포함되고, README에서 TailwindCSS 프레임워크와 shadcn/ui 기반 UI 컴포넌트를 사용한다고 명시됨"
+        }
+      ],
+      "confirmationQuestion": "TailwindCSS 테마 설정이나 shadcn/ui 컴포넌트의 variant를 통해 디자인 토큰 시스템을 구성하셨나요?"
+    },
+    {
+      "experienceId": "quality-automation",
+      "statement": "ESLint와 Prettier를 git hook(husky, lint-staged)으로 자동 실행하고 CI 파이프라인에서 린트 검사를 돌리도록 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 13,
+          "endLine": 20,
+          "summary": "lint-staged 설정으로 커밋 전 ESLint와 Prettier를 자동 실행하고, prepare 스크립트로 husky를 초기화하는 구조가 보임"
+        }
+      ],
+      "confirmationQuestion": "husky와 lint-staged를 사용한 커밋 전 자동화 검사 설정을 직접 구성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 UI 컴포넌트를 설계하고 props로 내용과 동작을 바꿔 여러 화면에서 가져다 썼다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "폴더 구조에서 src/components/common과 src/components/ui에 재사용 컴포넌트가 체계적으로 분리되어 있음을 보여줌"
+          }
+        ],
+        "confirmationQuestion": "README에 나열된 공통 레이아웃 컴포넌트(AppLayout, Header, FixedBottomButton)와 shadcn/ui 기반 UI 컴포넌트들을 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "api-client-layer",
+        "statement": "서버 통신 로직을 별도 모듈에서 감싸 여러 화면이 가져다 쓰는 API 클라이언트 계층을 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/features/api/participantApi.ts",
+            "startLine": 1,
+            "endLine": 27,
+            "summary": "axiosInstance를 통해 공통 HTTP 클라이언트를 사용하고, 도메인별 API 함수(joinMeeting, getParticipantList, getMyStatus 등)를 별도 모듈에서 정의하고 타입을 지정함"
+          }
+        ],
+        "confirmationQuestion": "participantApi.ts, timeApi.ts 등 도메인별 API 모듈들을 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "form-submit",
+        "statement": "닉네임 입력값 검증, 제출 중 상태, 서버 응답 오류를 함께 다루며 여러 입력값의 검증과 제출 흐름을 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "JoinPage에서 tempNickName 검증(canSubmit), onSubmit 핸들러에서 joinAsync와 saveTimeAsync를 순차 호출하고 에러 처리, 토스트 메시지를 통해 폼 제출 전체 흐름을 관리함"
+          }
+        ],
+        "confirmationQuestion": "JoinPage의 닉네임 검증과 제출 흐름, 그리고 에러 처리 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "TanStack Query의 queryKey와 invalidateQueries를 사용해 서버 데이터를 캐시하고 무효화·재요청 흐름을 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 24,
+            "endLine": 24,
+            "summary": "@tanstack/react-query 라이브러리가 의존성에 포함되어 있으며, 여러 페이지(MainPage, JoinPage)에서 useRecommendResult, useUpdateMyAvailableTime 등의 커스텀 훅으로 서버 상태를 관리하는 구조가 보임"
+          }
+        ],
+        "confirmationQuestion": "React Query를 활용해 서버 데이터의 캐싱, 무효화, 재요청 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "여러 화면이 공유하는 모임 상태(meetingName, participantStatusList, selectedTimeList 등)를 MeetingContext로 중앙 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useMeetingContext 훅을 통해 meetingName, participantStatusList, selectedTimeList, selectedPlace 등 여러 화면이 공유하는 상태를 한곳에서 가져다 쓰는 구조가 보임"
+          }
+        ],
+        "confirmationQuestion": "MeetingContext와 useMeetingContext 훅을 통해 여러 페이지가 공유하는 상태를 직접 설계하고 관리하셨나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "React Router를 사용해 중첩 라우트와 조건부 리다이렉트를 포함한 모임 참여·입력·결과 화면의 라우팅 규칙을 설계했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useNavigate와 useParams를 통해 `/meeting/${code}/input/place`와 `/meeting/${code}/input/place/confirm` 같은 중첩 경로 간 이동을 다루고, navigate의 replace 옵션으로 뒤로가기 흐름을 제어함"
+          }
+        ],
+        "confirmationQuestion": "라우트 경로 설계와 모임 코드 기반의 중첩 라우팅 구조를 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "visual-tokens",
+        "statement": "TailwindCSS와 shadcn/ui의 테마 체계를 활용해 색·타이포그래피·간격을 토큰화해 공용 컴포넌트에 적용했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 42,
+            "endLine": 42,
+            "summary": "tailwindcss와 tailwind-merge가 의존성에 포함되고, README에서 TailwindCSS 프레임워크와 shadcn/ui 기반 UI 컴포넌트를 사용한다고 명시됨"
+          }
+        ],
+        "confirmationQuestion": "TailwindCSS 테마 설정이나 shadcn/ui 컴포넌트의 variant를 통해 디자인 토큰 시스템을 구성하셨나요?"
+      },
+      {
+        "experienceId": "quality-automation",
+        "statement": "ESLint와 Prettier를 git hook(husky, lint-staged)으로 자동 실행하고 CI 파이프라인에서 린트 검사를 돌리도록 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 13,
+            "endLine": 20,
+            "summary": "lint-staged 설정으로 커밋 전 ESLint와 Prettier를 자동 실행하고, prepare 스크립트로 husky를 초기화하는 구조가 보임"
+          }
+        ],
+        "confirmationQuestion": "husky와 lint-staged를 사용한 커밋 전 자동화 검사 설정을 직접 구성하셨나요?"
+      }
+    ]
+  }
+}

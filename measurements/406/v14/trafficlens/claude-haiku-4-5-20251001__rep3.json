@@ -1,0 +1,265 @@
+{
+  "slug": "trafficlens",
+  "roleId": "data-ai",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 3,
+  "promptVersion": 14,
+  "seconds": 19.853,
+  "ok": true,
+  "usage": {
+    "inputTokens": 13328,
+    "outputTokens": 2163,
+    "cacheReadTokens": 7458,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "model-architecture",
+      "statement": "STGCN 모델의 시공간 그래프 합성곱 계층, 시간 합성곱 계층, 그래프 합성곱 계층 등 모델 구조를 정의하고 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "model/layers.py",
+          "startLine": 1,
+          "endLine": 105,
+          "summary": "CausalConv1d, CausalConv2d, TemporalConvLayer, ChebGraphConv, GraphConv, STConvBlock, OutputBlock 등 모델의 계층 구조를 정의한 모듈",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "STGCN 모델의 계층과 구조를 직접 설계하고 구현하셨나요?"
+    },
+    {
+      "experienceId": "train-compare",
+      "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 등 평가 지표로 성능을 측정했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/utility.py",
+          "startLine": 133,
+          "endLine": 162,
+          "summary": "evaluate_metric 함수에서 MAE, RMSE, WMAPE 등 평가 지표를 계산하고 모델 성능을 측정하는 코드"
+        }
+      ],
+      "confirmationQuestion": "README에 명시된 WMAPE 16.7%, MSE 0.463 등의 성능 지표를 계산하고 비교한 과정에 직접 참여하셨나요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "원본 교통사고 데이터를 시계열 슬라이싱과 정규화를 통해 모델 학습에 적합한 형태로 변환했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/dataloader.py",
+          "startLine": 81,
+          "endLine": 112,
+          "summary": "data_transform 함수에서 시계열 데이터를 n_his 과거 시간 단계와 n_pred 예측 시간 단계로 슬라이싱하여 모델 입력 형태로 변환"
+        }
+      ],
+      "confirmationQuestion": "README에서 언급한 '시계열 슬라이싱, 정규화' 전처리 과정을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "analytics-model",
+      "statement": "지역 교통사고 위치를 센서에 매핑하고 시간 단계별로 집계하는 분석용 데이터 모델을 설계했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 62,
+          "endLine": 76,
+          "summary": "geopy를 사용하여 교통사고 위도·경도에서 가장 가까운 센서를 찾아 센서 ID를 매핑하고, 사고 시간 전후로 속도 데이터를 시간 윈도우로 집계"
+        }
+      ],
+      "confirmationQuestion": "센서 매핑과 시간 윈도우 기반의 데이터 모델 설계가 단순 조회 외 분석을 위한 의도적인 모델링인가요?"
+    },
+    {
+      "experienceId": "metric-definition",
+      "statement": "교통사고 전후 평균 속도, 속도 변화, 표준편차 등 사고의 교통 영향을 측정하는 지표를 정의하고 집계했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 98,
+          "endLine": 157,
+          "summary": "get_speed_changes와 calculate_speed_change 함수에서 사고 전후 1시간 윈도우 내 평균 속도, 표준편차, 속도 변화량을 일관되게 계산하는 지표 정의"
+        }
+      ],
+      "confirmationQuestion": "README의 '분석 결과 기반 정책 고안' 과정에서 사용한 이 지표들을 직접 정의하셨나요?"
+    },
+    {
+      "experienceId": "predict-serve",
+      "statement": "학습한 STGCN 모델의 예측 결과를 역정규화하여 실제 속도 단위로 변환하고 평가 메트릭을 계산하는 추론 파이프라인을 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/utility.py",
+          "startLine": 133,
+          "endLine": 162,
+          "summary": "evaluate_metric에서 모델 출력을 scaler.inverse_transform으로 역정규화하여 실제 속도로 변환한 후 에러를 계산하는 추론 처리 파이프라인"
+        }
+      ],
+      "confirmationQuestion": "모델 예측을 실제 사용 단위로 변환하여 결과를 내보내는 추론 파이프라인을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "명령어 인수로 데이터셋, 학습 파라미터, 모델 설정 등을 외부에서 주입받도록 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "get_parameters 함수에서 argparse를 사용해 --dataset, --seed, --batch_size, --epochs, --lr 등 실행 환경별 파라미터를 명령어 인수로 받도록 설정",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 파라미터 구조가 개발·테스트·운영 환경을 의도적으로 분리하기 위한 것인가요, 아니면 실험 조정용 하이퍼파라미터인가요?"
+    },
+    {
+      "experienceId": "scheduled-job",
+      "statement": "정해진 주기나 시각에 실행되는 배치 작업으로 모델 훈련과 예측을 자동화했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "run_model.py의 train, test, save_predictions 함수들이 순차적으로 실행되는 배치 작업 구조로, 주기적 실행 가능하게 구성된 것으로 보임",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 모델 훈련과 예측 과정이 정해진 주기에 자동으로 실행되도록 스케줄되어 있나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "model-architecture",
+        "statement": "STGCN 모델의 시공간 그래프 합성곱 계층, 시간 합성곱 계층, 그래프 합성곱 계층 등 모델 구조를 정의하고 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "model/layers.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "CausalConv1d, CausalConv2d, TemporalConvLayer, ChebGraphConv, GraphConv, STConvBlock, OutputBlock 등 모델의 계층 구조를 정의한 모듈"
+          }
+        ],
+        "confirmationQuestion": "STGCN 모델의 계층과 구조를 직접 설계하고 구현하셨나요?"
+      },
+      {
+        "experienceId": "train-compare",
+        "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 등 평가 지표로 성능을 측정했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "script/utility.py",
+            "startLine": 133,
+            "endLine": 162,
+            "summary": "evaluate_metric 함수에서 MAE, RMSE, WMAPE 등 평가 지표를 계산하고 모델 성능을 측정하는 코드"
+          }
+        ],
+        "confirmationQuestion": "README에 명시된 WMAPE 16.7%, MSE 0.463 등의 성능 지표를 계산하고 비교한 과정에 직접 참여하셨나요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "원본 교통사고 데이터를 시계열 슬라이싱과 정규화를 통해 모델 학습에 적합한 형태로 변환했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "script/dataloader.py",
+            "startLine": 81,
+            "endLine": 112,
+            "summary": "data_transform 함수에서 시계열 데이터를 n_his 과거 시간 단계와 n_pred 예측 시간 단계로 슬라이싱하여 모델 입력 형태로 변환"
+          }
+        ],
+        "confirmationQuestion": "README에서 언급한 '시계열 슬라이싱, 정규화' 전처리 과정을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "analytics-model",
+        "statement": "지역 교통사고 위치를 센서에 매핑하고 시간 단계별로 집계하는 분석용 데이터 모델을 설계했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 62,
+            "endLine": 76,
+            "summary": "geopy를 사용하여 교통사고 위도·경도에서 가장 가까운 센서를 찾아 센서 ID를 매핑하고, 사고 시간 전후로 속도 데이터를 시간 윈도우로 집계"
+          }
+        ],
+        "confirmationQuestion": "센서 매핑과 시간 윈도우 기반의 데이터 모델 설계가 단순 조회 외 분석을 위한 의도적인 모델링인가요?"
+      },
+      {
+        "experienceId": "metric-definition",
+        "statement": "교통사고 전후 평균 속도, 속도 변화, 표준편차 등 사고의 교통 영향을 측정하는 지표를 정의하고 집계했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 98,
+            "endLine": 157,
+            "summary": "get_speed_changes와 calculate_speed_change 함수에서 사고 전후 1시간 윈도우 내 평균 속도, 표준편차, 속도 변화량을 일관되게 계산하는 지표 정의"
+          }
+        ],
+        "confirmationQuestion": "README의 '분석 결과 기반 정책 고안' 과정에서 사용한 이 지표들을 직접 정의하셨나요?"
+      },
+      {
+        "experienceId": "predict-serve",
+        "statement": "학습한 STGCN 모델의 예측 결과를 역정규화하여 실제 속도 단위로 변환하고 평가 메트릭을 계산하는 추론 파이프라인을 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "script/utility.py",
+            "startLine": 133,
+            "endLine": 162,
+            "summary": "evaluate_metric에서 모델 출력을 scaler.inverse_transform으로 역정규화하여 실제 속도로 변환한 후 에러를 계산하는 추론 처리 파이프라인"
+          }
+        ],
+        "confirmationQuestion": "모델 예측을 실제 사용 단위로 변환하여 결과를 내보내는 추론 파이프라인을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "명령어 인수로 데이터셋, 학습 파라미터, 모델 설정 등을 외부에서 주입받도록 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "get_parameters 함수에서 argparse를 사용해 --dataset, --seed, --batch_size, --epochs, --lr 등 실행 환경별 파라미터를 명령어 인수로 받도록 설정"
+          }
+        ],
+        "confirmationQuestion": "이 파라미터 구조가 개발·테스트·운영 환경을 의도적으로 분리하기 위한 것인가요, 아니면 실험 조정용 하이퍼파라미터인가요?"
+      },
+      {
+        "experienceId": "scheduled-job",
+        "statement": "정해진 주기나 시각에 실행되는 배치 작업으로 모델 훈련과 예측을 자동화했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "run_model.py의 train, test, save_predictions 함수들이 순차적으로 실행되는 배치 작업 구조로, 주기적 실행 가능하게 구성된 것으로 보임"
+          }
+        ],
+        "confirmationQuestion": "이 모델 훈련과 예측 과정이 정해진 주기에 자동으로 실행되도록 스케줄되어 있나요?"
+      }
+    ]
+  }
+}

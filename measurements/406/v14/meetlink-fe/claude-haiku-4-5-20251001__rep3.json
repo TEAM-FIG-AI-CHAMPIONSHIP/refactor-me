@@ -1,0 +1,250 @@
+{
+  "slug": "meetlink-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 3,
+  "promptVersion": 14,
+  "seconds": 21.57,
+  "ok": true,
+  "usage": {
+    "inputTokens": 10749,
+    "outputTokens": 2246,
+    "cacheReadTokens": 6495,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "서버 통신 로직을 화면 코드와 분리하여 별도 모듈에서 관리하고, 여러 화면이 공통 클라이언트를 가져다 썼다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/api/participantApi.ts",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "axiosInstance를 사용한 공통 API 클라이언트 모듈로 joinMeeting, getParticipantList, getMyStatus, transferHost, leaveMeeting, 푸시 토큰 등록/삭제 등 여러 도메인 함수를 타입과 함께 제공"
+        }
+      ],
+      "confirmationQuestion": "participantApi.ts 같은 API 모듈들이 여러 페이지(JoinPage, MainPage 등)에서 직접 import되어 사용되고 있나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "TanStack Query를 사용해 서버 데이터를 캐시하고 무효화·재요청 흐름을 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 24,
+          "endLine": 24,
+          "summary": "의존성에 '@tanstack/react-query': '^5.90.21'이 포함되어 있어 React Query 사용이 확인됨"
+        }
+      ],
+      "confirmationQuestion": "useRecommendResult, useRecommendPlace, useJoinMeeting 등의 훅에서 queryKey를 정의하고 invalidateQueries나 mutate를 통해 캐시를 관리하고 있나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "여러 페이지가 함께 사용하는 모임 상태를 MeetingContext로 중앙 관리하고, 상태 변경 함수를 제공했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace, dateType 등 공유 상태와 setTempNickName, resetGuestDraft 등 상태 변경 함수를 사용하고 있음",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "MeetingContext가 MeetingLayout에서 정의되어 여러 페이지(JoinPage, MainPage)에서 useMeetingContext로 공유 상태에 접근하고 있나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "React Router를 사용해 중첩 경로와 라우트를 설계하고, 페이지 이동 흐름을 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useNavigate와 useParams로 '/meeting/{code}/input/place', '/meeting/{code}/recommend' 등 중첩된 경로 구조를 사용하고 있음",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "React Router 설정에서 중첩 라우트 구조와 리다이렉트, 접근 제한 같은 라우팅 규칙을 정의한 라우터 파일이 있나요?"
+    },
+    {
+      "experienceId": "form-submit",
+      "statement": "닉네임 입력, 여러 단계의 폼 제출 시 검증, 로딩 상태, 서버 오류를 함께 다루는 흐름을 구현했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "tempNickName 검증(trim 길이 확인), canSubmit 조건 체크, joinAsync/saveTimeAsync 등 여러 비동기 작업의 로딩 상태 관리, 에러 핸들링으로 필드 검증부터 서버 응답 오류까지 일관되게 처리",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "CreatePage, JoinPage 같은 폼 페이지에서 사용하는 검증 로직이 직접 작성된 함수들인가요, 아니면 라이브러리를 사용하고 있나요?"
+    },
+    {
+      "experienceId": "live-view",
+      "statement": "useRecommendResult 훅으로 추천 결과를 폴링하거나 실시간으로 갱신되는 데이터를 화면에 반영했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/MainPage.tsx",
+          "startLine": 1,
+          "endLine": 98,
+          "summary": "useRecommendResult()로 받은 resultData에서 calculationStatus를 확인해 'CALCULATING' 상태를 판별하고 실시간으로 화면을 갱신하는 로직이 보임",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "useRecommendResult나 다른 훅에서 refetchInterval, setInterval, WebSocket 같은 방식으로 주기적 갱신이나 실시간 구독을 구현하고 있나요?"
+    },
+    {
+      "experienceId": "quality-automation",
+      "statement": "ESLint와 Prettier를 자동으로 실행하는 CI 파이프라인과 커밋 전 훅을 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": ".github/workflows/ci.yml",
+          "startLine": 25,
+          "endLine": 29,
+          "summary": "GitHub Actions 워크플로에서 'npm run lint'와 'npm run build'를 자동 실행하고, package.json의 lint-staged와 prepare 스크립트로 커밋 전 husky를 통한 검사 설정"
+        }
+      ],
+      "confirmationQuestion": "이 CI/CD 파이프라인과 husky 설정이 팀의 기존 규약을 따른 것인지, 아니면 직접 구성한 것인지 알려주시겠어요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 UI 컴포넌트를 설계하고 props로 내용과 동작을 바꿔 여러 화면에서 가져다 썼다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "폴더 구조에서 components/common과 components/ui에 AppLayout, Header, FixedBottomButton, Button, Input, Toast 등 공용 컴포넌트를 분리해 관리하고 있음"
+          }
+        ],
+        "confirmationQuestion": "README에 나열된 공용 컴포넌트들(AppLayout, Header, FixedBottomButton 등)을 실제로 여러 페이지에서 props를 바꿔 재사용하고 있나요?"
+      },
+      {
+        "experienceId": "api-client-layer",
+        "statement": "서버 통신 로직을 화면 코드와 분리하여 별도 모듈에서 관리하고, 여러 화면이 공통 클라이언트를 가져다 썼다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/features/api/participantApi.ts",
+            "startLine": 1,
+            "endLine": 89,
+            "summary": "axiosInstance를 사용한 공통 API 클라이언트 모듈로 joinMeeting, getParticipantList, getMyStatus, transferHost, leaveMeeting, 푸시 토큰 등록/삭제 등 여러 도메인 함수를 타입과 함께 제공"
+          }
+        ],
+        "confirmationQuestion": "participantApi.ts 같은 API 모듈들이 여러 페이지(JoinPage, MainPage 등)에서 직접 import되어 사용되고 있나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "TanStack Query를 사용해 서버 데이터를 캐시하고 무효화·재요청 흐름을 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 24,
+            "endLine": 24,
+            "summary": "의존성에 '@tanstack/react-query': '^5.90.21'이 포함되어 있어 React Query 사용이 확인됨"
+          }
+        ],
+        "confirmationQuestion": "useRecommendResult, useRecommendPlace, useJoinMeeting 등의 훅에서 queryKey를 정의하고 invalidateQueries나 mutate를 통해 캐시를 관리하고 있나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "여러 페이지가 함께 사용하는 모임 상태를 MeetingContext로 중앙 관리하고, 상태 변경 함수를 제공했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace, dateType 등 공유 상태와 setTempNickName, resetGuestDraft 등 상태 변경 함수를 사용하고 있음"
+          }
+        ],
+        "confirmationQuestion": "MeetingContext가 MeetingLayout에서 정의되어 여러 페이지(JoinPage, MainPage)에서 useMeetingContext로 공유 상태에 접근하고 있나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "React Router를 사용해 중첩 경로와 라우트를 설계하고, 페이지 이동 흐름을 구성했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useNavigate와 useParams로 '/meeting/{code}/input/place', '/meeting/{code}/recommend' 등 중첩된 경로 구조를 사용하고 있음"
+          }
+        ],
+        "confirmationQuestion": "React Router 설정에서 중첩 라우트 구조와 리다이렉트, 접근 제한 같은 라우팅 규칙을 정의한 라우터 파일이 있나요?"
+      },
+      {
+        "experienceId": "form-submit",
+        "statement": "닉네임 입력, 여러 단계의 폼 제출 시 검증, 로딩 상태, 서버 오류를 함께 다루는 흐름을 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "tempNickName 검증(trim 길이 확인), canSubmit 조건 체크, joinAsync/saveTimeAsync 등 여러 비동기 작업의 로딩 상태 관리, 에러 핸들링으로 필드 검증부터 서버 응답 오류까지 일관되게 처리"
+          }
+        ],
+        "confirmationQuestion": "CreatePage, JoinPage 같은 폼 페이지에서 사용하는 검증 로직이 직접 작성된 함수들인가요, 아니면 라이브러리를 사용하고 있나요?"
+      },
+      {
+        "experienceId": "live-view",
+        "statement": "useRecommendResult 훅으로 추천 결과를 폴링하거나 실시간으로 갱신되는 데이터를 화면에 반영했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/MainPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useRecommendResult()로 받은 resultData에서 calculationStatus를 확인해 'CALCULATING' 상태를 판별하고 실시간으로 화면을 갱신하는 로직이 보임"
+          }
+        ],
+        "confirmationQuestion": "useRecommendResult나 다른 훅에서 refetchInterval, setInterval, WebSocket 같은 방식으로 주기적 갱신이나 실시간 구독을 구현하고 있나요?"
+      },
+      {
+        "experienceId": "quality-automation",
+        "statement": "ESLint와 Prettier를 자동으로 실행하는 CI 파이프라인과 커밋 전 훅을 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "startLine": 25,
+            "endLine": 29,
+            "summary": "GitHub Actions 워크플로에서 'npm run lint'와 'npm run build'를 자동 실행하고, package.json의 lint-staged와 prepare 스크립트로 커밋 전 husky를 통한 검사 설정"
+          }
+        ],
+        "confirmationQuestion": "이 CI/CD 파이프라인과 husky 설정이 팀의 기존 규약을 따른 것인지, 아니면 직접 구성한 것인지 알려주시겠어요?"
+      }
+    ]
+  }
+}

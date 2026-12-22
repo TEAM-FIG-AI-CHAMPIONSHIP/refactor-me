@@ -1,0 +1,234 @@
+{
+  "slug": "trafficlens",
+  "roleId": "data-ai",
+  "model": "claude-sonnet-5-6",
+  "rep": 3,
+  "promptVersion": 13,
+  "seconds": 13.654,
+  "ok": true,
+  "usage": {
+    "inputTokens": 16495,
+    "outputTokens": 2286,
+    "cacheReadTokens": 7606,
+    "cacheWriteTokens": 0,
+    "model": "claude-sonnet-5-6"
+  },
+  "candidates": [
+    {
+      "experienceId": "model-architecture",
+      "statement": "시간축 게이트 합성곱과 그래프 합성곱을 쌓은 STGCN 구조를 PyTorch 모듈로 구성했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "model/models.py",
+          "startLine": 28,
+          "endLine": 53,
+          "summary": "STConvBlock을 여러 개 쌓고 남은 시간 길이에 따라 출력층을 달리 구성하는 모델 클래스"
+        },
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "model/layers.py",
+          "startLine": 1,
+          "endLine": 105,
+          "summary": "CausalConv, TemporalConvLayer, ChebGraphConv, STConvBlock 등의 계층 정의",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "STGCN의 계층과 연결 구조 중 직접 작성하거나 수정한 부분은 어디인가요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "속도 시계열을 과거 구간 입력과 미래 시점 정답으로 나누는 슬라이딩 윈도우 변환을 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/dataloader.py",
+          "startLine": 81,
+          "endLine": 112,
+          "summary": "n_his 길이의 입력 텐서와 n_pred 뒤 시점의 타깃 텐서를 만드는 함수"
+        }
+      ],
+      "confirmationQuestion": "이 시계열 윈도우 변환 코드를 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "metric-definition",
+      "statement": "교통사고가 속도에 준 영향을 사고 전후 1시간 평균 속도의 차이로 정의해 사고별로 계산했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 132,
+          "endLine": 157,
+          "summary": "사고 시각 전후 1시간의 센서 평균 속도와 그 변화량을 계산"
+        }
+      ],
+      "confirmationQuestion": "사고 전후 1시간이라는 기준과 속도 변화 지표는 직접 정하셨나요?"
+    },
+    {
+      "experienceId": "train-compare",
+      "statement": "STGCN 모델을 학습시키고 MAE, RMSE, WMAPE로 평가하는 코드를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/utility.py",
+          "startLine": 133,
+          "endLine": 162,
+          "summary": "정규화를 되돌린 뒤 MAE, RMSE, WMAPE를 계산"
+        },
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "train, evaluate, test 함수와 학습 옵션 정의",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "학습한 모델의 성능을 기준 모델이나 다른 설정과 비교해 보셨나요?"
+    },
+    {
+      "experienceId": "predict-serve",
+      "statement": "학습한 모델로 테스트 데이터의 속도를 예측해 결과를 저장하는 흐름을 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "모델, 데이터 반복자, 스케일러, 출력 경로를 받는 save_predictions 함수 정의",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "저장해 둔 모델을 불러와 예측 결과를 만드는 부분도 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "experiment-compare",
+      "statement": "난수 시드를 고정하고 모델·학습 파라미터를 명령줄 인수로 바꿔 실행할 수 있게 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "set_env의 시드 고정과 argparse 기반 실험 파라미터 정의",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "실험별 파라미터와 결과를 기록해 두고 서로 비교해 보셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "model-architecture",
+        "statement": "시간축 게이트 합성곱과 그래프 합성곱을 쌓은 STGCN 구조를 PyTorch 모듈로 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "model/models.py",
+            "startLine": 28,
+            "endLine": 53,
+            "summary": "STConvBlock을 여러 개 쌓고 남은 시간 길이에 따라 출력층을 달리 구성하는 모델 클래스"
+          },
+          {
+            "path": "model/layers.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "CausalConv, TemporalConvLayer, ChebGraphConv, STConvBlock 등의 계층 정의"
+          }
+        ],
+        "confirmationQuestion": "STGCN의 계층과 연결 구조 중 직접 작성하거나 수정한 부분은 어디인가요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "속도 시계열을 과거 구간 입력과 미래 시점 정답으로 나누는 슬라이딩 윈도우 변환을 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "script/dataloader.py",
+            "startLine": 81,
+            "endLine": 112,
+            "summary": "n_his 길이의 입력 텐서와 n_pred 뒤 시점의 타깃 텐서를 만드는 함수"
+          }
+        ],
+        "confirmationQuestion": "이 시계열 윈도우 변환 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "metric-definition",
+        "statement": "교통사고가 속도에 준 영향을 사고 전후 1시간 평균 속도의 차이로 정의해 사고별로 계산했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 132,
+            "endLine": 157,
+            "summary": "사고 시각 전후 1시간의 센서 평균 속도와 그 변화량을 계산"
+          }
+        ],
+        "confirmationQuestion": "사고 전후 1시간이라는 기준과 속도 변화 지표는 직접 정하셨나요?"
+      },
+      {
+        "experienceId": "train-compare",
+        "statement": "STGCN 모델을 학습시키고 MAE, RMSE, WMAPE로 평가하는 코드를 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "script/utility.py",
+            "startLine": 133,
+            "endLine": 162,
+            "summary": "정규화를 되돌린 뒤 MAE, RMSE, WMAPE를 계산"
+          },
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "train, evaluate, test 함수와 학습 옵션 정의"
+          }
+        ],
+        "confirmationQuestion": "학습한 모델의 성능을 기준 모델이나 다른 설정과 비교해 보셨나요?"
+      },
+      {
+        "experienceId": "predict-serve",
+        "statement": "학습한 모델로 테스트 데이터의 속도를 예측해 결과를 저장하는 흐름을 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "모델, 데이터 반복자, 스케일러, 출력 경로를 받는 save_predictions 함수 정의"
+          }
+        ],
+        "confirmationQuestion": "저장해 둔 모델을 불러와 예측 결과를 만드는 부분도 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "experiment-compare",
+        "statement": "난수 시드를 고정하고 모델·학습 파라미터를 명령줄 인수로 바꿔 실행할 수 있게 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "set_env의 시드 고정과 argparse 기반 실험 파라미터 정의"
+          }
+        ],
+        "confirmationQuestion": "실험별 파라미터와 결과를 기록해 두고 서로 비교해 보셨나요?"
+      }
+    ]
+  }
+}

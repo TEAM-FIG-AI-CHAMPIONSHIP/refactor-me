@@ -1,0 +1,250 @@
+{
+  "slug": "meetlink-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 3,
+  "promptVersion": 13,
+  "seconds": 19.36,
+  "ok": true,
+  "usage": {
+    "inputTokens": 10749,
+    "outputTokens": 2058,
+    "cacheReadTokens": 6350,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "서버 통신 로직을 별도 모듈에서 감싸 여러 화면이 가져다 쓰는 API 클라이언트 계층을 구성했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/api/participantApi.ts",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "axiosInstance를 사용하여 참가자 관련 API 요청들(joinMeeting, getParticipantList, transferHost 등)을 모듈화하고 타입 정의와 함께 export"
+        }
+      ],
+      "confirmationQuestion": "axiosInstance를 중앙에서 설정하고 여러 API 함수들을 별도 파일에서 도메인별로 모아 관리하셨나요?"
+    },
+    {
+      "experienceId": "form-submit",
+      "statement": "닉네임 입력 검증, 모임 설정값 여러 개 관리, 서버 응답 오류를 함께 다루는 폼 제출 로직을 구현했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/create/CreatePage.tsx",
+          "startLine": 1,
+          "endLine": 59,
+          "summary": "CreatePage에서 meetingName, dateType, timeRange, placeType 등 여러 입력값 검증과 모임 생성 요청 처리",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "여러 입력 필드의 검증, 제출 중 상태, 서버 응답 오류를 종합적으로 관리하는 로직을 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "TanStack Query를 사용하여 서버에서 받은 데이터를 캐시하고 갱신·무효화 흐름을 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 24,
+          "endLine": 24,
+          "summary": "@tanstack/react-query 의존성이 있고, 훅들(useJoinMeeting, useUpdateMyAvailableTime, useRecommendResult)을 통해 서버 상태를 관리하는 것으로 보임"
+        }
+      ],
+      "confirmationQuestion": "React Query의 queryKey와 invalidateQueries를 사용하여 데이터 캐시와 재요청을 관리하는 커스텀 훅들을 작성하셨나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "MeetingContext를 통해 여러 페이지가 함께 사용하는 모임 상태와 변경 함수를 중앙에서 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace, tempNickName 등 여러 페이지가 공유하는 상태를 접근",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "MeetingContext Provider를 통해 모임 정보, 참여자 상태, 선택된 시간/장소를 여러 페이지가 공유하도록 설계하셨나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "React Router DOM을 사용하여 중첩 라우트와 페이지 이동 규칙을 설계했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+          "startLine": 1,
+          "endLine": 93,
+          "summary": "useNavigate와 useParams를 통해 `/meeting/{code}/input/place` 등 중첩된 경로를 다루고 뒤로가기 등 라우팅 로직 구현",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "모임 코드 기반의 중첩 라우트(/meeting/{code}/input/time, /meeting/{code}/input/place 등)를 설계하고 조건부 리다이렉트를 구현하셨나요?"
+    },
+    {
+      "experienceId": "render-performance",
+      "statement": "TimeHeatMap에서 useMemo를 활용하여 불필요한 계산을 최적화했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/Time/TimeHeatMap.tsx",
+          "startLine": 1,
+          "endLine": 162,
+          "summary": "hours, timeSlots, weekdays, timeDataMap, dragBounds 등 복잡한 계산들을 useMemo로 감싸 렌더링 성능 최적화",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "성능 측정을 통해 느린 부분을 찾고, 메모이제이션이나 지연 로딩으로 개선한 구체적인 사례가 있나요?"
+    },
+    {
+      "experienceId": "quality-automation",
+      "statement": "ESLint와 Prettier를 자동으로 실행하는 CI/CD 파이프라인과 커밋 전 훅을 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": ".github/workflows/ci.yml",
+          "startLine": 1,
+          "endLine": 29,
+          "summary": "pull_request와 push 시 자동으로 lint와 build를 실행하는 GitHub Actions 워크플로 설정"
+        }
+      ],
+      "confirmationQuestion": "package.json의 lint-staged와 husky를 사용하여 커밋 전에 ESLint와 Prettier를 자동 실행하도록 구성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 컴포넌트 단위로 UI를 설계하여 여러 화면에서 가져다 썼다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "폴더 구조에서 components/common과 components/ui로 공통 레이아웃과 순수 UI 컴포넌트를 분리하여 재사용 가능하게 구성"
+          }
+        ],
+        "confirmationQuestion": "AppLayout, Header, FixedBottomButton, Button, Input 같은 공통 컴포넌트들을 만들어 여러 페이지에서 재사용하셨나요?"
+      },
+      {
+        "experienceId": "api-client-layer",
+        "statement": "서버 통신 로직을 별도 모듈에서 감싸 여러 화면이 가져다 쓰는 API 클라이언트 계층을 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/features/api/participantApi.ts",
+            "startLine": 1,
+            "endLine": 89,
+            "summary": "axiosInstance를 사용하여 참가자 관련 API 요청들(joinMeeting, getParticipantList, transferHost 등)을 모듈화하고 타입 정의와 함께 export"
+          }
+        ],
+        "confirmationQuestion": "axiosInstance를 중앙에서 설정하고 여러 API 함수들을 별도 파일에서 도메인별로 모아 관리하셨나요?"
+      },
+      {
+        "experienceId": "form-submit",
+        "statement": "닉네임 입력 검증, 모임 설정값 여러 개 관리, 서버 응답 오류를 함께 다루는 폼 제출 로직을 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/create/CreatePage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "CreatePage에서 meetingName, dateType, timeRange, placeType 등 여러 입력값 검증과 모임 생성 요청 처리"
+          }
+        ],
+        "confirmationQuestion": "여러 입력 필드의 검증, 제출 중 상태, 서버 응답 오류를 종합적으로 관리하는 로직을 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "TanStack Query를 사용하여 서버에서 받은 데이터를 캐시하고 갱신·무효화 흐름을 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 24,
+            "endLine": 24,
+            "summary": "@tanstack/react-query 의존성이 있고, 훅들(useJoinMeeting, useUpdateMyAvailableTime, useRecommendResult)을 통해 서버 상태를 관리하는 것으로 보임"
+          }
+        ],
+        "confirmationQuestion": "React Query의 queryKey와 invalidateQueries를 사용하여 데이터 캐시와 재요청을 관리하는 커스텀 훅들을 작성하셨나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "MeetingContext를 통해 여러 페이지가 함께 사용하는 모임 상태와 변경 함수를 중앙에서 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace, tempNickName 등 여러 페이지가 공유하는 상태를 접근"
+          }
+        ],
+        "confirmationQuestion": "MeetingContext Provider를 통해 모임 정보, 참여자 상태, 선택된 시간/장소를 여러 페이지가 공유하도록 설계하셨나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "React Router DOM을 사용하여 중첩 라우트와 페이지 이동 규칙을 설계했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useNavigate와 useParams를 통해 `/meeting/{code}/input/place` 등 중첩된 경로를 다루고 뒤로가기 등 라우팅 로직 구현"
+          }
+        ],
+        "confirmationQuestion": "모임 코드 기반의 중첩 라우트(/meeting/{code}/input/time, /meeting/{code}/input/place 등)를 설계하고 조건부 리다이렉트를 구현하셨나요?"
+      },
+      {
+        "experienceId": "render-performance",
+        "statement": "TimeHeatMap에서 useMemo를 활용하여 불필요한 계산을 최적화했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/features/Time/TimeHeatMap.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "hours, timeSlots, weekdays, timeDataMap, dragBounds 등 복잡한 계산들을 useMemo로 감싸 렌더링 성능 최적화"
+          }
+        ],
+        "confirmationQuestion": "성능 측정을 통해 느린 부분을 찾고, 메모이제이션이나 지연 로딩으로 개선한 구체적인 사례가 있나요?"
+      },
+      {
+        "experienceId": "quality-automation",
+        "statement": "ESLint와 Prettier를 자동으로 실행하는 CI/CD 파이프라인과 커밋 전 훅을 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "startLine": 1,
+            "endLine": 29,
+            "summary": "pull_request와 push 시 자동으로 lint와 build를 실행하는 GitHub Actions 워크플로 설정"
+          }
+        ],
+        "confirmationQuestion": "package.json의 lint-staged와 husky를 사용하여 커밋 전에 ESLint와 Prettier를 자동 실행하도록 구성하셨나요?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "slug": "woorizip-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 2,
+  "promptVersion": 13,
+  "seconds": 21.868,
+  "ok": true,
+  "usage": {
+    "inputTokens": 19871,
+    "outputTokens": 2376,
+    "cacheReadTokens": 6350,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "백엔드 API 호출을 화면과 분리한 별도 모듈이나 함수로 관리하고, 여러 페이지에서 재사용하는 구조를 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 55,
+          "summary": "API 호출을 위한 기본 URL, 토큰 조회, 헤더 생성 등을 화면 코드 위에 헬퍼 함수로 정의해 재사용 가능하게 구성"
+        }
+      ],
+      "confirmationQuestion": "API 호출 로직을 별도 파일(예: src/apis/)로 분리해 여러 페이지에서 가져다 쓰는 구조를 갖추고 계신가요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "여러 화면이 함께 사용하는 상태(예: 로그인 상태, 토큰)를 로컬스토리지를 통해 관리하고, 필요한 페이지에서 조회·갱신하는 구조를 적용했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 17,
+          "endLine": 55,
+          "summary": "로컬스토리지의 accessToken을 여러 함수에서 조회하고, 토큰 만료 시 로그인 페이지로 리다이렉트하는 공통 로직 구현"
+        }
+      ],
+      "confirmationQuestion": "로그인 토큰이나 사용자 정보처럼 여러 페이지에서 접근하는 상태를 로컬스토리지나 Context로 중앙 관리하셨나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "로그인 여부와 토큰 유효성에 따라 화면 이동 규칙을 정하고, 인증 실패 시 로그인 페이지로 리다이렉트하는 접근 제한 로직을 구현했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 67,
+          "endLine": 109,
+          "summary": "JWT 토큰을 디코딩해 만료 여부를 확인하고, 로그인 상태에 따라 루트(/)를 주차별 답변 페이지 또는 스플래시 화면으로 리다이렉트"
+        }
+      ],
+      "confirmationQuestion": "로그인 상태 확인, 토큰 검증, 인증 실패 시 로그인 페이지로의 리다이렉트 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "error-contract",
+      "statement": "API 응답이 실패하거나 인증 오류가 발생했을 때 상태 코드(401, 403)를 확인해 일관된 형식으로 처리하고, 호출자가 실패 원인을 구분할 수 있게 구현했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/daily/DailyRecords.jsx",
+          "startLine": 83,
+          "endLine": 88,
+          "summary": "401, 403 상태코드를 확인해 토큰 삭제 후 로그인 페이지로 이동하는 공통 오류 처리 로직"
+        }
+      ],
+      "confirmationQuestion": "HTTP 상태 코드나 API 응답 형식에 따라 오류를 구분하고 일관되게 처리하는 규약을 정하셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "환경별 API 기본 URL을 Vite 환경변수(VITE_API_BASE_URL)로 관리하고, 로컬 개발 시 기본값을 제공하는 구조를 적용했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 15,
+          "summary": "VITE_API_BASE_URL 환경변수를 조회하고 없으면 로컬호스트 주소를 기본값으로 설정"
+        }
+      ],
+      "confirmationQuestion": ".env.local 파일을 통해 개발/테스트/운영 환경별로 API 주소와 비밀값을 관리하고 계신가요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "api-client-layer",
+        "statement": "백엔드 API 호출을 화면과 분리한 별도 모듈이나 함수로 관리하고, 여러 페이지에서 재사용하는 구조를 구성했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 55,
+            "summary": "API 호출을 위한 기본 URL, 토큰 조회, 헤더 생성 등을 화면 코드 위에 헬퍼 함수로 정의해 재사용 가능하게 구성"
+          }
+        ],
+        "confirmationQuestion": "API 호출 로직을 별도 파일(예: src/apis/)로 분리해 여러 페이지에서 가져다 쓰는 구조를 갖추고 계신가요?"
+      },
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 UI 컴포넌트를 props로 내용과 동작을 받아 여러 화면에서 가져다 쓰는 구조를 적용했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "프로젝트 구조에 src/components/ 폴더에 CommentInputBar, CommentItem, MoreMenuBox, ConfirmModal 등 재사용 컴포넌트를 보관하고 있음"
+          }
+        ],
+        "confirmationQuestion": "컴포넌트들이 props로 텍스트, 콜백, 상태를 받아 여러 페이지에서 재사용되도록 설계하셨나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "여러 화면이 함께 사용하는 상태(예: 로그인 상태, 토큰)를 로컬스토리지를 통해 관리하고, 필요한 페이지에서 조회·갱신하는 구조를 적용했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 17,
+            "endLine": 55,
+            "summary": "로컬스토리지의 accessToken을 여러 함수에서 조회하고, 토큰 만료 시 로그인 페이지로 리다이렉트하는 공통 로직 구현"
+          }
+        ],
+        "confirmationQuestion": "로그인 토큰이나 사용자 정보처럼 여러 페이지에서 접근하는 상태를 로컬스토리지나 Context로 중앙 관리하셨나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "로그인 여부와 토큰 유효성에 따라 화면 이동 규칙을 정하고, 인증 실패 시 로그인 페이지로 리다이렉트하는 접근 제한 로직을 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 67,
+            "endLine": 109,
+            "summary": "JWT 토큰을 디코딩해 만료 여부를 확인하고, 로그인 상태에 따라 루트(/)를 주차별 답변 페이지 또는 스플래시 화면으로 리다이렉트"
+          }
+        ],
+        "confirmationQuestion": "로그인 상태 확인, 토큰 검증, 인증 실패 시 로그인 페이지로의 리다이렉트 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "error-contract",
+        "statement": "API 응답이 실패하거나 인증 오류가 발생했을 때 상태 코드(401, 403)를 확인해 일관된 형식으로 처리하고, 호출자가 실패 원인을 구분할 수 있게 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/daily/DailyRecords.jsx",
+            "startLine": 83,
+            "endLine": 88,
+            "summary": "401, 403 상태코드를 확인해 토큰 삭제 후 로그인 페이지로 이동하는 공통 오류 처리 로직"
+          }
+        ],
+        "confirmationQuestion": "HTTP 상태 코드나 API 응답 형식에 따라 오류를 구분하고 일관되게 처리하는 규약을 정하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "환경별 API 기본 URL을 Vite 환경변수(VITE_API_BASE_URL)로 관리하고, 로컬 개발 시 기본값을 제공하는 구조를 적용했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 15,
+            "summary": "VITE_API_BASE_URL 환경변수를 조회하고 없으면 로컬호스트 주소를 기본값으로 설정"
+          }
+        ],
+        "confirmationQuestion": ".env.local 파일을 통해 개발/테스트/운영 환경별로 API 주소와 비밀값을 관리하고 계신가요?"
+      },
+      {
+        "experienceId": "third-party-api",
+        "statement": "카카오 소셜 로그인과 AI 얼굴 정렬 서버, 백엔드 REST API 같은 외부 서비스를 호출하고 응답을 화면 형식으로 변환해 통합했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "기술 스택에서 외부 API로 백엔드 REST API, AI 서버(얼굴 정렬), 카카오 소셜 로그인을 명시하고 있으며, 핵심 구현에서 AI 서버 폴링 파이프라인을 설명"
+          }
+        ],
+        "confirmationQuestion": "카카오 로그인, AI 얼굴 정렬 서버 같은 외부 서비스의 응답을 받아 앱의 로직에 맞게 변환하는 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "live-view",
+        "statement": "AI 서버로부터 450ms 주기로 프레임을 폴링해 실시간 얼굴 정렬 안내를 화면에 반영하는 구조를 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "핵심 구현 섹션에서 'MediaRecorder → Canvas 프레임 캡처 → AI 서버 폴링(450ms)' 파이프라인을 명시하고, 요청 중복 방지와 메모리 누수 방지 로직을 설명"
+          }
+        ],
+        "confirmationQuestion": "주기적인 폴링, WebSocket, 또는 다른 실시간 메커니즘으로 서버 데이터를 화면에 계속 반영하는 기능을 구현하셨나요?"
+      }
+    ]
+  }
+}

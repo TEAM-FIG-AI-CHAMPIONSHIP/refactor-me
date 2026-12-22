@@ -1,0 +1,268 @@
+{
+  "slug": "refactor-me",
+  "roleId": "data-ai",
+  "model": "claude-sonnet-5-6",
+  "rep": 3,
+  "promptVersion": 13,
+  "seconds": 18.018,
+  "ok": true,
+  "usage": {
+    "inputTokens": 16970,
+    "outputTokens": 2953,
+    "cacheReadTokens": 7606,
+    "cacheWriteTokens": 0,
+    "model": "claude-sonnet-5-6"
+  },
+  "candidates": [
+    {
+      "experienceId": "ingest-load",
+      "statement": "설정 파일의 회사 목록을 바탕으로 기술 블로그 글을 RSS와 sitemap에서 수집하고, URL 해시 ID를 붙여 저장하는 수집기를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "회사 설정을 읽어 RSS·sitemap으로 글을 모으고 본문을 추출해 레코드로 저장하는 흐름을 보여 준다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 블로그 수집·적재 코드를 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "incremental-load",
+      "statement": "기존에 처리한 글의 ID를 기준선과 대조해 새 글만 본문을 추출하고, 확인한 게시일은 캐시해 다음 실행에 활용하는 증분 수집을 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "article_id 기준선 대조로 새 글을 가려내고 게시일 캐시를 두는 구조를 보여 준다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "새 글만 골라 처리하는 증분 수집 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "data-validation",
+      "statement": "게시 전 분석 결과의 필드 타입, id 중복과 참조 무결성, 제안 개수 범위를 검사하는 결정적 검증 코드를 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/src/career_compass_pipeline/analysis_validation.py",
+          "startLine": 1,
+          "endLine": 102,
+          "summary": "타입·중복·참조·개수 검사 함수와 전용 검증 예외를 정의한다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "게시 전 검증 규칙을 직접 정하고 구현하셨나요?"
+    },
+    {
+      "experienceId": "context-assembly",
+      "statement": "회사·직무별 영역 근거, 기존 제안, 글 본문, 경험 목록을 조합해 제안 생성용 프롬프트를 만드는 스크립트를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/c_an_generation/export_prompts.py",
+          "startLine": 1,
+          "endLine": 87,
+          "summary": "입력 묶음과 본문 캐시를 합쳐 조합별 프롬프트 파일을 생성하는 흐름을 보여 준다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "프롬프트에 어떤 자료를 넣을지 정하고 조합하는 부분을 직접 작업하셨나요?"
+    },
+    {
+      "experienceId": "pipeline-flow",
+      "statement": "글 목록 수집, 신규 판별, 본문 추출, 레코드와 요약 저장을 순서대로 실행하는 데이터 파이프라인을 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "수집부터 저장까지 여섯 단계의 실행 흐름과 단계별 함수를 보여 준다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 파이프라인의 단계 구성과 연결을 직접 작업하셨나요?"
+    },
+    {
+      "experienceId": "write-tests",
+      "statement": "영역 집계 로직의 id 생성, 직무 필터링, 중복 제거, 임계값 등을 확인하는 pytest 테스트를 작성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/tests/test_aggregate.py",
+          "startLine": 1,
+          "endLine": 171,
+          "summary": "build_domains와 헬퍼의 동작을 단언문으로 확인하는 테스트 모음이다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 테스트들을 직접 작성하고 변경할 때 다시 실행하셨나요?"
+    },
+    {
+      "experienceId": "deploy-pipeline",
+      "statement": "푸시와 PR에 따라 웹을 빌드해 Vercel 프로덕션 또는 미리보기 환경에 배포하는 GitHub Actions 워크플로를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": ".github/workflows/vercel-deploy.yml",
+          "startLine": 60,
+          "endLine": 77,
+          "summary": "Vercel 환경을 가져와 빌드하고 배포하는 자동화 단계다."
+        }
+      ],
+      "confirmationQuestion": "이 배포 워크플로를 직접 구성하셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "이벤트 종류에 따라 프로덕션과 미리보기 환경을 나누고, 비밀값은 GitHub Secrets에서 주입하도록 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": ".github/workflows/vercel-deploy.yml",
+          "startLine": 49,
+          "endLine": 74,
+          "summary": "실행 환경별 값을 선택하고 시크릿과 환경 이름을 빌드에 전달한다."
+        }
+      ],
+      "confirmationQuestion": "환경별 설정과 비밀값 관리 방식을 직접 구성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "ingest-load",
+        "statement": "설정 파일의 회사 목록을 바탕으로 기술 블로그 글을 RSS와 sitemap에서 수집하고, URL 해시 ID를 붙여 저장하는 수집기를 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "회사 설정을 읽어 RSS·sitemap으로 글을 모으고 본문을 추출해 레코드로 저장하는 흐름을 보여 준다."
+          }
+        ],
+        "confirmationQuestion": "이 블로그 수집·적재 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "incremental-load",
+        "statement": "기존에 처리한 글의 ID를 기준선과 대조해 새 글만 본문을 추출하고, 확인한 게시일은 캐시해 다음 실행에 활용하는 증분 수집을 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "article_id 기준선 대조로 새 글을 가려내고 게시일 캐시를 두는 구조를 보여 준다."
+          }
+        ],
+        "confirmationQuestion": "새 글만 골라 처리하는 증분 수집 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "data-validation",
+        "statement": "게시 전 분석 결과의 필드 타입, id 중복과 참조 무결성, 제안 개수 범위를 검사하는 결정적 검증 코드를 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/src/career_compass_pipeline/analysis_validation.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "타입·중복·참조·개수 검사 함수와 전용 검증 예외를 정의한다."
+          }
+        ],
+        "confirmationQuestion": "게시 전 검증 규칙을 직접 정하고 구현하셨나요?"
+      },
+      {
+        "experienceId": "context-assembly",
+        "statement": "회사·직무별 영역 근거, 기존 제안, 글 본문, 경험 목록을 조합해 제안 생성용 프롬프트를 만드는 스크립트를 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/c_an_generation/export_prompts.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "입력 묶음과 본문 캐시를 합쳐 조합별 프롬프트 파일을 생성하는 흐름을 보여 준다."
+          }
+        ],
+        "confirmationQuestion": "프롬프트에 어떤 자료를 넣을지 정하고 조합하는 부분을 직접 작업하셨나요?"
+      },
+      {
+        "experienceId": "pipeline-flow",
+        "statement": "글 목록 수집, 신규 판별, 본문 추출, 레코드와 요약 저장을 순서대로 실행하는 데이터 파이프라인을 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "수집부터 저장까지 여섯 단계의 실행 흐름과 단계별 함수를 보여 준다."
+          }
+        ],
+        "confirmationQuestion": "이 파이프라인의 단계 구성과 연결을 직접 작업하셨나요?"
+      },
+      {
+        "experienceId": "write-tests",
+        "statement": "영역 집계 로직의 id 생성, 직무 필터링, 중복 제거, 임계값 등을 확인하는 pytest 테스트를 작성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/tests/test_aggregate.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "build_domains와 헬퍼의 동작을 단언문으로 확인하는 테스트 모음이다."
+          }
+        ],
+        "confirmationQuestion": "이 테스트들을 직접 작성하고 변경할 때 다시 실행하셨나요?"
+      },
+      {
+        "experienceId": "deploy-pipeline",
+        "statement": "푸시와 PR에 따라 웹을 빌드해 Vercel 프로덕션 또는 미리보기 환경에 배포하는 GitHub Actions 워크플로를 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/vercel-deploy.yml",
+            "startLine": 60,
+            "endLine": 77,
+            "summary": "Vercel 환경을 가져와 빌드하고 배포하는 자동화 단계다."
+          }
+        ],
+        "confirmationQuestion": "이 배포 워크플로를 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "이벤트 종류에 따라 프로덕션과 미리보기 환경을 나누고, 비밀값은 GitHub Secrets에서 주입하도록 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/vercel-deploy.yml",
+            "startLine": 49,
+            "endLine": 74,
+            "summary": "실행 환경별 값을 선택하고 시크릿과 환경 이름을 빌드에 전달한다."
+          }
+        ],
+        "confirmationQuestion": "환경별 설정과 비밀값 관리 방식을 직접 구성하셨나요?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "slug": "meetlink-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 2,
+  "promptVersion": 13,
+  "seconds": 18.36,
+  "ok": true,
+  "usage": {
+    "inputTokens": 10749,
+    "outputTokens": 1930,
+    "cacheReadTokens": 6350,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "서버 통신을 담당하는 별도의 API 클라이언트 모듈을 만들어 화면 코드와 분리했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/api/participantApi.ts",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "joinMeeting, getParticipantList, getMyStatus, transferHost 등 참가자 관련 API를 한곳에 정의하고 axiosInstance를 통해 공통으로 호출하는 구조"
+        }
+      ],
+      "confirmationQuestion": "axiosInstance에 인증 헤더나 오류 변환 같은 공통 로직을 설정해 두셨나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "TanStack Query를 사용해 서버 데이터를 캐시하고 무효화 및 재요청 흐름을 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 24,
+          "endLine": 24,
+          "summary": "@tanstack/react-query 의존성이 포함되어 있고, 여러 페이지에서 useQuery/useMutation 훅을 사용하고 있음"
+        }
+      ],
+      "confirmationQuestion": "useRecommendResult, useUpdateMyAvailableTime 같은 훅들에서 queryKey와 invalidateQueries를 사용해 캐시를 관리하시나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "여러 화면이 함께 사용하는 모임 상태를 Context로 만들어 중앙에서 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace, tempNickName 등 여러 상태를 한곳에서 가져오고 있음",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "MeetingContext에서 이런 상태들을 정의하고 Context Provider로 감싸서 하위 페이지들에 제공하시나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "React Router를 사용해 중첩 경로와 화면 이동 규칙을 설계했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+          "startLine": 1,
+          "endLine": 93,
+          "summary": "useParams로 code를 받고, useNavigate로 /meeting/{code}/input/place 등 중첩된 라우트 경로로 이동하는 구조",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "라우트 정의 시 중첩 경로, 리다이렉트, 접근 제한 같은 규칙들을 설정해 두셨나요?"
+    },
+    {
+      "experienceId": "quality-automation",
+      "statement": "eslint와 prettier를 lint-staged와 husky로 자동화해 커밋 전에 코드 품질을 검사했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 11,
+          "endLine": 20,
+          "summary": "husky와 lint-staged 설정에서 커밋 전에 eslint --fix와 prettier --write를 자동으로 실행하도록 구성"
+        }
+      ],
+      "confirmationQuestion": "이 설정이 모든 팀 멤버의 개발 환경에서 적용되고 있나요?"
+    },
+    {
+      "experienceId": "deploy-pipeline",
+      "statement": "GitHub Actions로 pull_request와 main 브랜치 푸시 시 자동으로 린트와 빌드를 실행하는 CI 파이프라인을 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": ".github/workflows/ci.yml",
+          "startLine": 1,
+          "endLine": 29,
+          "summary": "pull_request와 push to main에 걸려 Checkout, Setup Node, Install deps, Lint, Build 단계가 순차적으로 실행되는 CI 워크플로"
+        }
+      ],
+      "confirmationQuestion": "이 파이프라인에 테스트나 배포 단계도 포함되어 있나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 UI 컴포넌트를 설계하고 props로 내용과 동작을 바꿔 여러 화면에서 사용했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "폴더 구조에서 components/common과 components/ui에 AppLayout, Header, FixedBottomButton 등 공통 레이아웃과 shadcn/ui 기반의 순수 UI 컴포넌트들을 분리해 관리하고 있음"
+          }
+        ],
+        "confirmationQuestion": "TimeHeatMap, MeetingInfoCard, NickNameInput 같은 컴포넌트들을 직접 설계하신 건가요?"
+      },
+      {
+        "experienceId": "api-client-layer",
+        "statement": "서버 통신을 담당하는 별도의 API 클라이언트 모듈을 만들어 화면 코드와 분리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/features/api/participantApi.ts",
+            "startLine": 1,
+            "endLine": 89,
+            "summary": "joinMeeting, getParticipantList, getMyStatus, transferHost 등 참가자 관련 API를 한곳에 정의하고 axiosInstance를 통해 공통으로 호출하는 구조"
+          }
+        ],
+        "confirmationQuestion": "axiosInstance에 인증 헤더나 오류 변환 같은 공통 로직을 설정해 두셨나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "TanStack Query를 사용해 서버 데이터를 캐시하고 무효화 및 재요청 흐름을 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 24,
+            "endLine": 24,
+            "summary": "@tanstack/react-query 의존성이 포함되어 있고, 여러 페이지에서 useQuery/useMutation 훅을 사용하고 있음"
+          }
+        ],
+        "confirmationQuestion": "useRecommendResult, useUpdateMyAvailableTime 같은 훅들에서 queryKey와 invalidateQueries를 사용해 캐시를 관리하시나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "여러 화면이 함께 사용하는 모임 상태를 Context로 만들어 중앙에서 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace, tempNickName 등 여러 상태를 한곳에서 가져오고 있음"
+          }
+        ],
+        "confirmationQuestion": "MeetingContext에서 이런 상태들을 정의하고 Context Provider로 감싸서 하위 페이지들에 제공하시나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "React Router를 사용해 중첩 경로와 화면 이동 규칙을 설계했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useParams로 code를 받고, useNavigate로 /meeting/{code}/input/place 등 중첩된 라우트 경로로 이동하는 구조"
+          }
+        ],
+        "confirmationQuestion": "라우트 정의 시 중첩 경로, 리다이렉트, 접근 제한 같은 규칙들을 설정해 두셨나요?"
+      },
+      {
+        "experienceId": "live-view",
+        "statement": "주최자가 모임 옵션을 변경할 때 참여자 화면에 실시간으로 반영되도록 구현했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "README의 주요 기능에서 '실시간 옵션 변경' - 모임이 진행 중이더라도 주최자/참여자가 옵션을 유연하게 변경할 수 있다고 설명"
+          }
+        ],
+        "confirmationQuestion": "이 실시간 반영을 Polling, WebSocket, SSE 중 어떤 방식으로 구현하셨나요?"
+      },
+      {
+        "experienceId": "quality-automation",
+        "statement": "eslint와 prettier를 lint-staged와 husky로 자동화해 커밋 전에 코드 품질을 검사했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 11,
+            "endLine": 20,
+            "summary": "husky와 lint-staged 설정에서 커밋 전에 eslint --fix와 prettier --write를 자동으로 실행하도록 구성"
+          }
+        ],
+        "confirmationQuestion": "이 설정이 모든 팀 멤버의 개발 환경에서 적용되고 있나요?"
+      },
+      {
+        "experienceId": "deploy-pipeline",
+        "statement": "GitHub Actions로 pull_request와 main 브랜치 푸시 시 자동으로 린트와 빌드를 실행하는 CI 파이프라인을 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "startLine": 1,
+            "endLine": 29,
+            "summary": "pull_request와 push to main에 걸려 Checkout, Setup Node, Install deps, Lint, Build 단계가 순차적으로 실행되는 CI 워크플로"
+          }
+        ],
+        "confirmationQuestion": "이 파이프라인에 테스트나 배포 단계도 포함되어 있나요?"
+      }
+    ]
+  }
+}

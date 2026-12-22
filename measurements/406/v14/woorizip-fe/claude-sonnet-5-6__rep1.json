@@ -1,0 +1,246 @@
+{
+  "slug": "woorizip-fe",
+  "roleId": "frontend",
+  "model": "claude-sonnet-5-6",
+  "rep": 1,
+  "promptVersion": 14,
+  "seconds": 18.944,
+  "ok": true,
+  "usage": {
+    "inputTokens": 23659,
+    "outputTokens": 2990,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 6789,
+    "model": "claude-sonnet-5-6"
+  },
+  "candidates": [
+    {
+      "experienceId": "navigation-rule",
+      "statement": "React Router로 화면 경로를 정의하고, 로그인 상태에 따라 루트 경로를 리다이렉트하거나 스플래시 화면을 보여 주도록 구성했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 134,
+          "endLine": 155,
+          "summary": "라우트를 정의하고, 루트 경로에서 로그인 여부에 따라 Navigate 리다이렉트와 Splash 화면을 나눈다."
+        }
+      ],
+      "confirmationQuestion": "로그인 여부에 따른 이동 규칙과 라우트 구성을 직접 만드셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "백엔드 API 주소를 Vite 환경 변수로 주입받고, 값이 없으면 로컬 개발 주소를 쓰도록 구성했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/WeekAnswer.jsx",
+          "startLine": 13,
+          "endLine": 17,
+          "summary": "VITE_API_BASE_URL을 우선 사용하고, 없으면 localhost 주소를 사용한다."
+        }
+      ],
+      "confirmationQuestion": "개발 환경과 배포 환경의 설정값을 직접 나눠 관리하셨나요?"
+    },
+    {
+      "experienceId": "component-split",
+      "statement": "헤더 같은 공용 컴포넌트를 props로 설정해 화면에서 가져다 쓰도록 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/mypage/ProfileSettingsPage.jsx",
+          "startLine": 203,
+          "endLine": 211,
+          "summary": "공용 Header에 variant, 제목, 아이콘, 클릭 동작을 props로 넘긴다."
+        }
+      ],
+      "confirmationQuestion": "Header, Button, ConfirmModal 같은 공용 컴포넌트를 직접 설계하셨나요?"
+    },
+    {
+      "experienceId": "external-idp-auth",
+      "statement": "카카오 로그인 콜백 경로를 두어 외부 인증 로그인 흐름을 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 154,
+          "endLine": 155,
+          "summary": "카카오 로그인 콜백 경로를 전용 페이지에 연결한다."
+        }
+      ],
+      "confirmationQuestion": "카카오 인가 코드를 받아 서비스 로그인으로 잇는 부분을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "auth-access",
+      "statement": "서버 응답의 소유자 정보를 바탕으로 영상 답변과 댓글이 본인 것인지 구분하도록 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 109,
+          "endLine": 111,
+          "summary": "답변의 isMine 값으로 본인이 올린 답변인지 판별한다."
+        },
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 134,
+          "endLine": 135,
+          "summary": "댓글의 owner 값을 본인 여부로 변환한다."
+        }
+      ],
+      "confirmationQuestion": "본인 여부에 따라 수정·삭제 같은 기능의 접근을 나누는 부분을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "visual-tokens",
+      "statement": "Tailwind CSS 기반 화면에서 bg-app, bg-gray-20 같은 색상 클래스를 사용해 스타일을 적용했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/mypage/ProfileSettingsPage.jsx",
+          "startLine": 201,
+          "endLine": 213,
+          "summary": "화면 배경에 bg-app 클래스를 쓰고 공용 Header에 variant를 지정한다."
+        }
+      ],
+      "confirmationQuestion": "색상·글자 크기 같은 디자인 토큰과 공용 컴포넌트의 스타일 규칙을 직접 정의하셨나요?"
+    },
+    {
+      "experienceId": "quality-automation",
+      "statement": "ESLint와 React 관련 플러그인을 의존성에 두고 린트 실행 스크립트를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "package.json",
+          "startLine": 6,
+          "endLine": 11,
+          "summary": "eslint를 실행하는 lint 스크립트가 있다."
+        }
+      ],
+      "confirmationQuestion": "린트 검사가 커밋 전이나 CI에서 자동으로 실행되도록 구성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "navigation-rule",
+        "statement": "React Router로 화면 경로를 정의하고, 로그인 상태에 따라 루트 경로를 리다이렉트하거나 스플래시 화면을 보여 주도록 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 134,
+            "endLine": 155,
+            "summary": "라우트를 정의하고, 루트 경로에서 로그인 여부에 따라 Navigate 리다이렉트와 Splash 화면을 나눈다."
+          }
+        ],
+        "confirmationQuestion": "로그인 여부에 따른 이동 규칙과 라우트 구성을 직접 만드셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "백엔드 API 주소를 Vite 환경 변수로 주입받고, 값이 없으면 로컬 개발 주소를 쓰도록 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/WeekAnswer.jsx",
+            "startLine": 13,
+            "endLine": 17,
+            "summary": "VITE_API_BASE_URL을 우선 사용하고, 없으면 localhost 주소를 사용한다."
+          }
+        ],
+        "confirmationQuestion": "개발 환경과 배포 환경의 설정값을 직접 나눠 관리하셨나요?"
+      },
+      {
+        "experienceId": "component-split",
+        "statement": "헤더 같은 공용 컴포넌트를 props로 설정해 화면에서 가져다 쓰도록 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/mypage/ProfileSettingsPage.jsx",
+            "startLine": 203,
+            "endLine": 211,
+            "summary": "공용 Header에 variant, 제목, 아이콘, 클릭 동작을 props로 넘긴다."
+          }
+        ],
+        "confirmationQuestion": "Header, Button, ConfirmModal 같은 공용 컴포넌트를 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "external-idp-auth",
+        "statement": "카카오 로그인 콜백 경로를 두어 외부 인증 로그인 흐름을 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 154,
+            "endLine": 155,
+            "summary": "카카오 로그인 콜백 경로를 전용 페이지에 연결한다."
+          }
+        ],
+        "confirmationQuestion": "카카오 인가 코드를 받아 서비스 로그인으로 잇는 부분을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "auth-access",
+        "statement": "서버 응답의 소유자 정보를 바탕으로 영상 답변과 댓글이 본인 것인지 구분하도록 구현했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 109,
+            "endLine": 111,
+            "summary": "답변의 isMine 값으로 본인이 올린 답변인지 판별한다."
+          },
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 134,
+            "endLine": 135,
+            "summary": "댓글의 owner 값을 본인 여부로 변환한다."
+          }
+        ],
+        "confirmationQuestion": "본인 여부에 따라 수정·삭제 같은 기능의 접근을 나누는 부분을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "visual-tokens",
+        "statement": "Tailwind CSS 기반 화면에서 bg-app, bg-gray-20 같은 색상 클래스를 사용해 스타일을 적용했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/mypage/ProfileSettingsPage.jsx",
+            "startLine": 201,
+            "endLine": 213,
+            "summary": "화면 배경에 bg-app 클래스를 쓰고 공용 Header에 variant를 지정한다."
+          }
+        ],
+        "confirmationQuestion": "색상·글자 크기 같은 디자인 토큰과 공용 컴포넌트의 스타일 규칙을 직접 정의하셨나요?"
+      },
+      {
+        "experienceId": "quality-automation",
+        "statement": "ESLint와 React 관련 플러그인을 의존성에 두고 린트 실행 스크립트를 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 6,
+            "endLine": 11,
+            "summary": "eslint를 실행하는 lint 스크립트가 있다."
+          }
+        ],
+        "confirmationQuestion": "린트 검사가 커밋 전이나 CI에서 자동으로 실행되도록 구성하셨나요?"
+      }
+    ]
+  }
+}

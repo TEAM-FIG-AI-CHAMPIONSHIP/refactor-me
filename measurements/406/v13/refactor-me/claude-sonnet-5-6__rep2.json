@@ -1,0 +1,269 @@
+{
+  "slug": "refactor-me",
+  "roleId": "data-ai",
+  "model": "claude-sonnet-5-6",
+  "rep": 2,
+  "promptVersion": 13,
+  "seconds": 18.377,
+  "ok": true,
+  "usage": {
+    "inputTokens": 16970,
+    "outputTokens": 3052,
+    "cacheReadTokens": 7606,
+    "cacheWriteTokens": 0,
+    "model": "claude-sonnet-5-6"
+  },
+  "candidates": [
+    {
+      "experienceId": "ingest-load",
+      "statement": "설정 파일의 회사 목록을 따라 기술 블로그 글을 RSS·sitemap으로 수집하고, URL 해시 id를 붙여 저장하는 수집 스크립트를 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "회사 설정을 읽어 RSS·sitemap으로 글 목록을 받고, URL 해시 id로 대조해 새 글의 본문을 추출·저장하는 흐름이 보입니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "블로그 글을 수집해 저장하는 이 스크립트를 직접 만드셨나요?"
+    },
+    {
+      "experienceId": "incremental-load",
+      "statement": "이미 근거로 쓴 글의 id를 기준선으로 삼아 새 글만 골라 본문을 추출하고, 확인한 게시일은 캐시해 다음 실행에 다시 쓰도록 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "기준선 로딩(load_baseline)으로 이미 본 글과 새 글을 나누고, 날짜 캐시 파일을 두는 구성이 보입니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "새 글만 골라 처리하는 증분 수집 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "data-validation",
+      "statement": "게시 전에 분석 결과의 타입, id 참조 무결성, 제안 개수 범위를 검사하고 위반 시 오류를 내는 검증 모듈을 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/src/career_compass_pipeline/analysis_validation.py",
+          "startLine": 1,
+          "endLine": 102,
+          "summary": "필드·타입 검사, id 중복 검사, 제안 개수 상하한과 AnalysisValidationError를 정의한 검증 코드입니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "게시 직전 검증 규칙과 검사 코드를 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "게시글의 엔지니어링 초점 텍스트를 임베딩으로 바꾸고 계층적 군집화를 적용해 기술 영역으로 묶는 처리를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/tech_blog_engineering_focus_29/scripts/build_areas_per_company.py",
+          "startLine": 1,
+          "endLine": 145,
+          "summary": "SentenceTransformer 임베딩 모델, AgglomerativeClustering, 군집 탐색과 글-영역 매칭 함수가 보입니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "임베딩과 군집화로 글을 영역별로 묶는 부분을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "context-assembly",
+      "statement": "회사×직무별 영역 근거, 글 본문, 경험 카탈로그를 조합해 제안 생성용 프롬프트를 만드는 스크립트를 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/c_an_generation/export_prompts.py",
+          "startLine": 1,
+          "endLine": 87,
+          "summary": "입력 묶음과 본문 캐시, 경험 항목을 불러와 build_prompt_text로 프롬프트를 조립합니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "프롬프트에 어떤 정보를 넣을지 정하고 조립하는 코드를 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "write-tests",
+      "statement": "pytest로 영역 집계 함수의 id 생성, 직무 필터링, 중복 제거, 빈 입력 처리를 검증하는 테스트를 작성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/tests/test_aggregate.py",
+          "startLine": 1,
+          "endLine": 171,
+          "summary": "build_domains와 헬퍼 함수의 동작을 단언문으로 확인하는 테스트 모음입니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 집계 로직의 테스트를 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "deploy-pipeline",
+      "statement": "푸시와 PR에 따라 웹 앱을 빌드해 Vercel 프로덕션 또는 미리보기에 배포하는 GitHub Actions 워크플로를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": ".github/workflows/vercel-deploy.yml",
+          "startLine": 49,
+          "endLine": 83,
+          "summary": "이벤트에 따라 대상 환경을 정하고 빌드·배포한 뒤 실패하면 Discord로 알립니다."
+        }
+      ],
+      "confirmationQuestion": "이 배포 워크플로를 직접 구성하셨나요?"
+    },
+    {
+      "experienceId": "pipeline-flow",
+      "statement": "글 목록 수집, 새 글 분류, 본문 추출, 결과 저장을 순서대로 잇는 데이터 처리 흐름을 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/TEAM-FIG-AI-CHAMPIONSHIP/refactor-me",
+          "commitSha": "bd08519e8cbb8df900e1d6a159d156ea8f1eb5e8",
+          "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+          "startLine": 1,
+          "endLine": 104,
+          "summary": "설정 읽기부터 수집, 분류, 본문 추출, 레코드·요약 저장까지 단계별 흐름과 해당 함수들이 보입니다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "수집부터 저장까지의 단계 흐름을 직접 구성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "ingest-load",
+        "statement": "설정 파일의 회사 목록을 따라 기술 블로그 글을 RSS·sitemap으로 수집하고, URL 해시 id를 붙여 저장하는 수집 스크립트를 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "회사 설정을 읽어 RSS·sitemap으로 글 목록을 받고, URL 해시 id로 대조해 새 글의 본문을 추출·저장하는 흐름이 보입니다."
+          }
+        ],
+        "confirmationQuestion": "블로그 글을 수집해 저장하는 이 스크립트를 직접 만드셨나요?"
+      },
+      {
+        "experienceId": "incremental-load",
+        "statement": "이미 근거로 쓴 글의 id를 기준선으로 삼아 새 글만 골라 본문을 추출하고, 확인한 게시일은 캐시해 다음 실행에 다시 쓰도록 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "기준선 로딩(load_baseline)으로 이미 본 글과 새 글을 나누고, 날짜 캐시 파일을 두는 구성이 보입니다."
+          }
+        ],
+        "confirmationQuestion": "새 글만 골라 처리하는 증분 수집 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "data-validation",
+        "statement": "게시 전에 분석 결과의 타입, id 참조 무결성, 제안 개수 범위를 검사하고 위반 시 오류를 내는 검증 모듈을 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/src/career_compass_pipeline/analysis_validation.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "필드·타입 검사, id 중복 검사, 제안 개수 상하한과 AnalysisValidationError를 정의한 검증 코드입니다."
+          }
+        ],
+        "confirmationQuestion": "게시 직전 검증 규칙과 검사 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "게시글의 엔지니어링 초점 텍스트를 임베딩으로 바꾸고 계층적 군집화를 적용해 기술 영역으로 묶는 처리를 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/tech_blog_engineering_focus_29/scripts/build_areas_per_company.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "SentenceTransformer 임베딩 모델, AgglomerativeClustering, 군집 탐색과 글-영역 매칭 함수가 보입니다."
+          }
+        ],
+        "confirmationQuestion": "임베딩과 군집화로 글을 영역별로 묶는 부분을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "context-assembly",
+        "statement": "회사×직무별 영역 근거, 글 본문, 경험 카탈로그를 조합해 제안 생성용 프롬프트를 만드는 스크립트를 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/c_an_generation/export_prompts.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "입력 묶음과 본문 캐시, 경험 항목을 불러와 build_prompt_text로 프롬프트를 조립합니다."
+          }
+        ],
+        "confirmationQuestion": "프롬프트에 어떤 정보를 넣을지 정하고 조립하는 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "write-tests",
+        "statement": "pytest로 영역 집계 함수의 id 생성, 직무 필터링, 중복 제거, 빈 입력 처리를 검증하는 테스트를 작성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/tests/test_aggregate.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "build_domains와 헬퍼 함수의 동작을 단언문으로 확인하는 테스트 모음입니다."
+          }
+        ],
+        "confirmationQuestion": "이 집계 로직의 테스트를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "deploy-pipeline",
+        "statement": "푸시와 PR에 따라 웹 앱을 빌드해 Vercel 프로덕션 또는 미리보기에 배포하는 GitHub Actions 워크플로를 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": ".github/workflows/vercel-deploy.yml",
+            "startLine": 49,
+            "endLine": 83,
+            "summary": "이벤트에 따라 대상 환경을 정하고 빌드·배포한 뒤 실패하면 Discord로 알립니다."
+          }
+        ],
+        "confirmationQuestion": "이 배포 워크플로를 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "pipeline-flow",
+        "statement": "글 목록 수집, 새 글 분류, 본문 추출, 결과 저장을 순서대로 잇는 데이터 처리 흐름을 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "pipeline/experiments/incremental_collect/scripts/run_incremental.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "설정 읽기부터 수집, 분류, 본문 추출, 레코드·요약 저장까지 단계별 흐름과 해당 함수들이 보입니다."
+          }
+        ],
+        "confirmationQuestion": "수집부터 저장까지의 단계 흐름을 직접 구성하셨나요?"
+      }
+    ]
+  }
+}

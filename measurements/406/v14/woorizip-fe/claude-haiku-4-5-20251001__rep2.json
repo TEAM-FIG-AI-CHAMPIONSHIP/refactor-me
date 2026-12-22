@@ -1,0 +1,230 @@
+{
+  "slug": "woorizip-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 2,
+  "promptVersion": 14,
+  "seconds": 19.576,
+  "ok": true,
+  "usage": {
+    "inputTokens": 19871,
+    "outputTokens": 2145,
+    "cacheReadTokens": 6495,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "백엔드 REST API 호출 로직을 여러 페이지에서 재사용하는 형태로 구성했으며, 인증 헤더와 토큰 관리를 공통 함수로 처리했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 55,
+          "summary": "API_BASE_URL 상수, TOKEN_STORAGE_KEY, getAuthHeaders() 함수로 인증 헤더를 중앙화하여 여러 fetch 호출에서 재사용하는 패턴"
+        }
+      ],
+      "confirmationQuestion": "이 인증 헤더와 토큰 관리 로직을 직접 만드셨나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "localStorage를 활용하여 여러 페이지에서 접근할 수 있는 토큰, 로그인 상태, 즐겨찾기 목록을 중앙에서 관리했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/archive/DailyArchivePage.jsx",
+          "startLine": 9,
+          "endLine": 23,
+          "summary": "DAILY_FAVORITES_KEY 상수로 로컬스토리지 키를 정의하고 loadDailyFavorites() 함수로 여러 페이지가 공유하는 즐겨찾기 상태를 관리"
+        }
+      ],
+      "confirmationQuestion": "localStorage를 통한 이 공유 상태 관리 패턴을 설계하셨나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "로그인 여부에 따라 라우트를 분기하고, 토큰 만료 시 로그인 페이지로 리다이렉트하는 접근 제한 로직을 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 67,
+          "endLine": 109,
+          "summary": "checkIsLoggedIn() 함수에서 JWT 토큰을 디코딩하여 만료 여부를 확인하고, 만료된 토큰은 제거 후 로그아웃 처리하는 로직"
+        }
+      ],
+      "confirmationQuestion": "JWT 토큰 검증과 라우팅 분기 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "auth-access",
+      "statement": "로그인 여부를 확인하여 페이지 접근을 제한하고, 401/403 응답 시 토큰을 삭제하고 로그인 페이지로 이동하는 권한 검사를 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/WeekAnswer.jsx",
+          "startLine": 93,
+          "endLine": 102,
+          "summary": "handleAuthError() 함수에서 401/403 상태 코드를 감지하여 토큰 삭제 후 로그인 페이지로 리다이렉트하는 접근 제한 처리"
+        }
+      ],
+      "confirmationQuestion": "인증 오류 처리와 권한 검사 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "error-contract",
+      "statement": "백엔드 응답의 다양한 필드명 변형(isMine, owner, writerProfile, profileImage 등)을 정규화하여 화면에서 일관된 데이터 모델로 사용할 수 있게 처리했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 125,
+          "endLine": 136,
+          "summary": "mapComment() 함수에서 백엔드 응답의 여러 필드명(profileImageUrl, writerProfile, profileImage)을 처리하고 owner 값 보정 로직으로 일관성 확보"
+        }
+      ],
+      "confirmationQuestion": "백엔드 응답 데이터의 불일치를 처리하는 정규화 함수를 직접 만드셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "VITE_API_BASE_URL 환경 변수를 사용하여 개발/배포 환경마다 다른 백엔드 주소를 설정할 수 있도록 구성했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/WeekAnswer.jsx",
+          "startLine": 13,
+          "endLine": 17,
+          "summary": "VITE_API_BASE_URL 환경 변수 확인 후 없으면 로컬 개발 주소 사용하는 조건부 설정"
+        }
+      ],
+      "confirmationQuestion": "환경별 API 엔드포인트 설정을 직접 구성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "api-client-layer",
+        "statement": "백엔드 REST API 호출 로직을 여러 페이지에서 재사용하는 형태로 구성했으며, 인증 헤더와 토큰 관리를 공통 함수로 처리했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 55,
+            "summary": "API_BASE_URL 상수, TOKEN_STORAGE_KEY, getAuthHeaders() 함수로 인증 헤더를 중앙화하여 여러 fetch 호출에서 재사용하는 패턴"
+          }
+        ],
+        "confirmationQuestion": "이 인증 헤더와 토큰 관리 로직을 직접 만드셨나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "localStorage를 활용하여 여러 페이지에서 접근할 수 있는 토큰, 로그인 상태, 즐겨찾기 목록을 중앙에서 관리했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/archive/DailyArchivePage.jsx",
+            "startLine": 9,
+            "endLine": 23,
+            "summary": "DAILY_FAVORITES_KEY 상수로 로컬스토리지 키를 정의하고 loadDailyFavorites() 함수로 여러 페이지가 공유하는 즐겨찾기 상태를 관리"
+          }
+        ],
+        "confirmationQuestion": "localStorage를 통한 이 공유 상태 관리 패턴을 설계하셨나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "로그인 여부에 따라 라우트를 분기하고, 토큰 만료 시 로그인 페이지로 리다이렉트하는 접근 제한 로직을 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 67,
+            "endLine": 109,
+            "summary": "checkIsLoggedIn() 함수에서 JWT 토큰을 디코딩하여 만료 여부를 확인하고, 만료된 토큰은 제거 후 로그아웃 처리하는 로직"
+          }
+        ],
+        "confirmationQuestion": "JWT 토큰 검증과 라우팅 분기 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "auth-access",
+        "statement": "로그인 여부를 확인하여 페이지 접근을 제한하고, 401/403 응답 시 토큰을 삭제하고 로그인 페이지로 이동하는 권한 검사를 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/WeekAnswer.jsx",
+            "startLine": 93,
+            "endLine": 102,
+            "summary": "handleAuthError() 함수에서 401/403 상태 코드를 감지하여 토큰 삭제 후 로그인 페이지로 리다이렉트하는 접근 제한 처리"
+          }
+        ],
+        "confirmationQuestion": "인증 오류 처리와 권한 검사 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "error-contract",
+        "statement": "백엔드 응답의 다양한 필드명 변형(isMine, owner, writerProfile, profileImage 등)을 정규화하여 화면에서 일관된 데이터 모델로 사용할 수 있게 처리했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 125,
+            "endLine": 136,
+            "summary": "mapComment() 함수에서 백엔드 응답의 여러 필드명(profileImageUrl, writerProfile, profileImage)을 처리하고 owner 값 보정 로직으로 일관성 확보"
+          }
+        ],
+        "confirmationQuestion": "백엔드 응답 데이터의 불일치를 처리하는 정규화 함수를 직접 만드셨나요?"
+      },
+      {
+        "experienceId": "third-party-api",
+        "statement": "카카오 소셜 로그인 콜백을 처리하고, 다양한 외부 서버 주소(AI 서버, 백엔드)를 환경 변수로 통합하여 외부 API를 서비스 흐름에 연동했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "카카오 소셜 로그인과 AI 서버 기반 실시간 얼굴 정렬 안내, 백엔드 REST API 연동 명시"
+          }
+        ],
+        "confirmationQuestion": "카카오 OAuth와 AI 서버 통합을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "VITE_API_BASE_URL 환경 변수를 사용하여 개발/배포 환경마다 다른 백엔드 주소를 설정할 수 있도록 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/WeekAnswer.jsx",
+            "startLine": 13,
+            "endLine": 17,
+            "summary": "VITE_API_BASE_URL 환경 변수 확인 후 없으면 로컬 개발 주소 사용하는 조건부 설정"
+          }
+        ],
+        "confirmationQuestion": "환경별 API 엔드포인트 설정을 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "live-view",
+        "statement": "AI 서버로부터 450ms 주기로 프레임 분석 결과를 폴링하면서 backpressure 플래그로 중복 요청을 방지하고, 언마운트 시 cancelled 플래그로 루프를 정리하는 실시간 데이터 처리를 구현했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "AI 서버 폴링(450ms)을 조합해 실시간 얼굴 정렬 파이프라인 구현, analyzing 플래그로 backpressure 처리, cancelled 플래그로 메모리 누수 방지"
+          }
+        ],
+        "confirmationQuestion": "AI 서버 폴링과 backpressure 처리를 직접 구현하셨나요?"
+      }
+    ]
+  }
+}

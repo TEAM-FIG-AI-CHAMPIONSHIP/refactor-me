@@ -1,0 +1,246 @@
+{
+  "slug": "woorizip-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 3,
+  "promptVersion": 13,
+  "seconds": 21.857,
+  "ok": true,
+  "usage": {
+    "inputTokens": 19871,
+    "outputTokens": 2378,
+    "cacheReadTokens": 6350,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "component-split",
+      "statement": "재사용 가능한 UI 컴포넌트를 props로 내용과 동작을 바꿔 여러 페이지에서 가져다 사용하는 구조로 설계했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 1,
+          "endLine": 10,
+          "summary": "CommentInputBar, CommentItem, MoreMenuBox, ConfirmModal 등 재사용 컴포넌트를 import하여 사용하고 있으며, 이들이 props로 상태와 콜백을 받아 동작을 조정함"
+        }
+      ],
+      "confirmationQuestion": "이 프로젝트의 재사용 컴포넌트들(Button, VideoAnswerCard, DailyRecordCard 등)은 어떻게 설계하셨나요?"
+    },
+    {
+      "experienceId": "api-client-layer",
+      "statement": "화면 컴포넌트와 분리된 별도 모듈에서 서버 API 호출을 관리하고, 인증 헤더와 오류 처리를 중앙화했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 55,
+          "summary": "API_BASE_URL, getAuthHeaders() 등 공통 상수와 인증 로직을 모듈 상단에 정의하고, 모든 fetch 호출에서 재사용하는 패턴을 보여줌"
+        }
+      ],
+      "confirmationQuestion": "이 프로젝트에서 API 요청을 관리하는 별도의 계층이나 utils 모듈이 있나요, 아니면 각 페이지에서 직접 fetch를 호출하고 있나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "Promise.all로 여러 서버 데이터를 동시에 요청하고, 댓글 작성 후 reloadComments를 호출해 최신 상태로 동기화하는 방식으로 서버 상태를 관리했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 182,
+          "endLine": 193,
+          "summary": "Promise.all로 영상 상세, 댓글 목록, 현재 주차 질문을 병렬 요청하여 초기 로딩 성능을 최적화하고 있음"
+        }
+      ],
+      "confirmationQuestion": "댓글 작성이나 삭제 후 목록을 다시 불러올 때, 캐시 무효화 패턴(예: React Query의 invalidateQueries)을 사용하고 있나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "여러 컴포넌트가 공유하는 상태(답변 목록, 댓글, 필터 등)를 useState로 관리하고, 콜백 함수를 통해 상태 변경을 중앙화했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/daily/DailyRecords.jsx",
+          "startLine": 32,
+          "endLine": 56,
+          "summary": "게시글 목록(records), 메뉴 상태(openRecordMenuId), 댓글 상태 등 여러 UI 상태를 한 페이지의 useState로 관리하고 자식 컴포넌트에 전달"
+        }
+      ],
+      "confirmationQuestion": "이 프로젝트에서 Context API나 전역 상태 관리 라이브러리(Zustand, Redux 등)를 사용하고 있나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "React Router의 Routes와 Navigate를 사용해 로그인 여부에 따른 라우팅과 중첩 경로, 리다이렉트 흐름을 설계했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 134,
+          "endLine": 157,
+          "summary": "Routes 내에서 로그인 여부(isLoggedIn)에 따라 Navigate를 사용해 조건부 리다이렉트를 구현하고, 회원가입·주차별 답변·아카이브·메시지 등 다양한 중첩 경로를 정의함"
+        }
+      ],
+      "confirmationQuestion": "로그인 여부나 권한에 따라 접근을 제한하는 ProtectedRoute나 PrivateRoute 같은 래퍼 컴포넌트를 사용하고 있나요?"
+    },
+    {
+      "experienceId": "auth-access",
+      "statement": "로컬스토리지의 액세스 토큰을 확인하여 로그인 여부를 판단하고, 토큰 만료 시 로그인 페이지로 리다이렉트하는 인증 흐름을 구현했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 67,
+          "endLine": 109,
+          "summary": "checkIsLoggedIn() 함수에서 JWT 토큰을 디코딩하여 만료 시각(exp)을 확인하고, 만료되면 토큰을 삭제한 뒤 로그아웃 처리하는 로직을 구현"
+        }
+      ],
+      "confirmationQuestion": "역할(role)이나 권한(permission)에 따라 특정 기능이나 페이지에 대한 접근을 제한하는 로직이 있나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "VITE_API_BASE_URL 환경 변수를 사용해 개발·운영 환경의 API 주소를 분리하여 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 15,
+          "summary": "import.meta.env.VITE_API_BASE_URL으로 환경 변수를 읽고, 없을 경우 로컬 개발 주소를 기본값으로 사용하는 패턴"
+        }
+      ],
+      "confirmationQuestion": ".env.local 파일에 카카오 API 키나 AI 서버 주소 같은 다른 환경 설정값도 함께 관리하고 있나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 UI 컴포넌트를 props로 내용과 동작을 바꿔 여러 페이지에서 가져다 사용하는 구조로 설계했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 1,
+            "endLine": 10,
+            "summary": "CommentInputBar, CommentItem, MoreMenuBox, ConfirmModal 등 재사용 컴포넌트를 import하여 사용하고 있으며, 이들이 props로 상태와 콜백을 받아 동작을 조정함"
+          }
+        ],
+        "confirmationQuestion": "이 프로젝트의 재사용 컴포넌트들(Button, VideoAnswerCard, DailyRecordCard 등)은 어떻게 설계하셨나요?"
+      },
+      {
+        "experienceId": "api-client-layer",
+        "statement": "화면 컴포넌트와 분리된 별도 모듈에서 서버 API 호출을 관리하고, 인증 헤더와 오류 처리를 중앙화했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 55,
+            "summary": "API_BASE_URL, getAuthHeaders() 등 공통 상수와 인증 로직을 모듈 상단에 정의하고, 모든 fetch 호출에서 재사용하는 패턴을 보여줌"
+          }
+        ],
+        "confirmationQuestion": "이 프로젝트에서 API 요청을 관리하는 별도의 계층이나 utils 모듈이 있나요, 아니면 각 페이지에서 직접 fetch를 호출하고 있나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "Promise.all로 여러 서버 데이터를 동시에 요청하고, 댓글 작성 후 reloadComments를 호출해 최신 상태로 동기화하는 방식으로 서버 상태를 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 182,
+            "endLine": 193,
+            "summary": "Promise.all로 영상 상세, 댓글 목록, 현재 주차 질문을 병렬 요청하여 초기 로딩 성능을 최적화하고 있음"
+          }
+        ],
+        "confirmationQuestion": "댓글 작성이나 삭제 후 목록을 다시 불러올 때, 캐시 무효화 패턴(예: React Query의 invalidateQueries)을 사용하고 있나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "여러 컴포넌트가 공유하는 상태(답변 목록, 댓글, 필터 등)를 useState로 관리하고, 콜백 함수를 통해 상태 변경을 중앙화했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/daily/DailyRecords.jsx",
+            "startLine": 32,
+            "endLine": 56,
+            "summary": "게시글 목록(records), 메뉴 상태(openRecordMenuId), 댓글 상태 등 여러 UI 상태를 한 페이지의 useState로 관리하고 자식 컴포넌트에 전달"
+          }
+        ],
+        "confirmationQuestion": "이 프로젝트에서 Context API나 전역 상태 관리 라이브러리(Zustand, Redux 등)를 사용하고 있나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "React Router의 Routes와 Navigate를 사용해 로그인 여부에 따른 라우팅과 중첩 경로, 리다이렉트 흐름을 설계했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 134,
+            "endLine": 157,
+            "summary": "Routes 내에서 로그인 여부(isLoggedIn)에 따라 Navigate를 사용해 조건부 리다이렉트를 구현하고, 회원가입·주차별 답변·아카이브·메시지 등 다양한 중첩 경로를 정의함"
+          }
+        ],
+        "confirmationQuestion": "로그인 여부나 권한에 따라 접근을 제한하는 ProtectedRoute나 PrivateRoute 같은 래퍼 컴포넌트를 사용하고 있나요?"
+      },
+      {
+        "experienceId": "auth-access",
+        "statement": "로컬스토리지의 액세스 토큰을 확인하여 로그인 여부를 판단하고, 토큰 만료 시 로그인 페이지로 리다이렉트하는 인증 흐름을 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 67,
+            "endLine": 109,
+            "summary": "checkIsLoggedIn() 함수에서 JWT 토큰을 디코딩하여 만료 시각(exp)을 확인하고, 만료되면 토큰을 삭제한 뒤 로그아웃 처리하는 로직을 구현"
+          }
+        ],
+        "confirmationQuestion": "역할(role)이나 권한(permission)에 따라 특정 기능이나 페이지에 대한 접근을 제한하는 로직이 있나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "VITE_API_BASE_URL 환경 변수를 사용해 개발·운영 환경의 API 주소를 분리하여 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 15,
+            "summary": "import.meta.env.VITE_API_BASE_URL으로 환경 변수를 읽고, 없을 경우 로컬 개발 주소를 기본값으로 사용하는 패턴"
+          }
+        ],
+        "confirmationQuestion": ".env.local 파일에 카카오 API 키나 AI 서버 주소 같은 다른 환경 설정값도 함께 관리하고 있나요?"
+      },
+      {
+        "experienceId": "live-view",
+        "statement": "AI 서버에 450ms 간격으로 프레임을 폴링하여 실시간 얼굴 정렬 안내를 화면에 반영하고, analyzing 플래그로 backpressure를 처리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "README의 '핵심 구현' 섹션에서 'Canvas 프레임 캡처 → AI 서버 폴링(450ms)' 및 'analyzing 플래그로 backpressure 처리' 패턴이 기술되어 있음"
+          }
+        ],
+        "confirmationQuestion": "VideoCapturePage.jsx에서 이 폴링 로직을 직접 구현하셨나요? 코드에서 450ms 간격과 analyzing 플래그 부분을 보여줄 수 있나요?"
+      }
+    ]
+  }
+}

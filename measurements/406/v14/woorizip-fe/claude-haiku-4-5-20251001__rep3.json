@@ -1,0 +1,246 @@
+{
+  "slug": "woorizip-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 3,
+  "promptVersion": 14,
+  "seconds": 20.516,
+  "ok": true,
+  "usage": {
+    "inputTokens": 19871,
+    "outputTokens": 2224,
+    "cacheReadTokens": 6495,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "백엔드 REST API 호출을 화면 코드와 분리하여 환경 변수 기반 주소, 인증 헤더, 오류 처리를 일관되게 관리했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 13,
+          "endLine": 55,
+          "summary": "API_BASE_URL 환경 변수 사용, getAuthHeaders() 함수로 토큰 헤더 생성, 로컬스토리지 토큰 조회 로직을 중앙화하여 여러 API 호출에서 재사용"
+        }
+      ],
+      "confirmationQuestion": "이 토큰 관리와 API 기본 주소 설정 패턴을 프로젝트 전반에 적용하셨나요?"
+    },
+    {
+      "experienceId": "auth-access",
+      "statement": "로그인 여부를 JWT 토큰으로 판단하고, 401/403 응답 시 토큰을 삭제하고 로그인 페이지로 리다이렉트하는 접근 제어를 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 67,
+          "endLine": 109,
+          "summary": "checkIsLoggedIn() 함수에서 JWT 토큰을 디코딩하여 exp(만료시간) 검증, 만료 시 토큰·플래그 삭제 처리"
+        }
+      ],
+      "confirmationQuestion": "JWT 토큰의 만료 시간을 직접 검증하는 로직을 구현하셨나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "로그인 여부에 따라 루트 경로를 조건부로 라우팅하고(로그인 시 /week-answer, 비로그인 시 /splash), 여러 페이지를 중첩 경로로 조직했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/App.jsx",
+          "startLine": 134,
+          "endLine": 157,
+          "summary": "Route로 로그인 상태에 따라 Navigate 사용해 조건부 리다이렉트, 회원가입 플로우(TermsConsent → KakaoEmailConfirm → ... → Welcome) 순차 경로 정의"
+        }
+      ],
+      "confirmationQuestion": "앱 진입 시 로그인 상태를 확인하고 그에 따라 경로를 나누는 로직을 직접 구성하셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "VITE_API_BASE_URL 환경 변수로 개발·운영 환경의 백엔드 주소를 분리하고, 로컬스토리지 토큰 키를 상수로 중앙화했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/daily/DailyRecords.jsx",
+          "startLine": 10,
+          "endLine": 10,
+          "summary": "import.meta.env.VITE_API_BASE_URL로 Vite 환경 변수 사용, .env.example에 설정값 명시"
+        }
+      ],
+      "confirmationQuestion": "프로젝트 초기 설정 시 환경별 API 주소를 환경 변수로 분리하셨나요?"
+    },
+    {
+      "experienceId": "component-split",
+      "statement": "재사용 컴포넌트(Button, Header, BottomNav, MoreMenuBox, ConfirmModal 등)를 props로 내용과 동작을 받아 여러 페이지에서 조립했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 1,
+          "endLine": 8,
+          "summary": "Header, CommentInputBar, CommentItem, MoreMenuBox, ConfirmModal 등 공용 컴포넌트를 import해 조합"
+        }
+      ],
+      "confirmationQuestion": "Button, Header, Modal 같은 UI 컴포넌트를 props 기반으로 재사용 가능하게 설계하셨나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "로컬스토리지를 공유 저장소로 사용해 로그인 상태, 토큰, 즐겨찾기 등을 여러 페이지가 함께 관리하도록 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/archive/DailyArchivePage.jsx",
+          "startLine": 9,
+          "endLine": 23,
+          "summary": "DAILY_FAVORITES_KEY 상수로 로컬스토리지 키 정의, loadDailyFavorites() 함수로 저장된 즐겨찾기 ID 목록 로드, toggleFavorite()에서 상태 변경 후 저장"
+        }
+      ],
+      "confirmationQuestion": "로컬스토리지를 여러 페이지가 공유하는 상태로 활용하셨나요?"
+    },
+    {
+      "experienceId": "live-view",
+      "statement": "Promise.all로 영상 상세, 댓글 목록, 현재 주차 질문을 병렬로 조회하고, 댓글 작성 후 reloadComments로 최신 목록을 갱신하는 실시간 데이터 반영 흐름을 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/Woori-zip/WooriZip-FE",
+          "commitSha": "8d5c92c669f242044d29013f43f59a3005ec2d0a",
+          "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+          "startLine": 182,
+          "endLine": 193,
+          "summary": "Promise.all로 세 개 API 동시 요청, reloadComments() 함수로 댓글 작성/수정 후 최신 목록 재조회"
+        }
+      ],
+      "confirmationQuestion": "댓글 작성 후 최신 목록을 갱신하는 로직을 직접 구현하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "api-client-layer",
+        "statement": "백엔드 REST API 호출을 화면 코드와 분리하여 환경 변수 기반 주소, 인증 헤더, 오류 처리를 일관되게 관리했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 13,
+            "endLine": 55,
+            "summary": "API_BASE_URL 환경 변수 사용, getAuthHeaders() 함수로 토큰 헤더 생성, 로컬스토리지 토큰 조회 로직을 중앙화하여 여러 API 호출에서 재사용"
+          }
+        ],
+        "confirmationQuestion": "이 토큰 관리와 API 기본 주소 설정 패턴을 프로젝트 전반에 적용하셨나요?"
+      },
+      {
+        "experienceId": "auth-access",
+        "statement": "로그인 여부를 JWT 토큰으로 판단하고, 401/403 응답 시 토큰을 삭제하고 로그인 페이지로 리다이렉트하는 접근 제어를 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 67,
+            "endLine": 109,
+            "summary": "checkIsLoggedIn() 함수에서 JWT 토큰을 디코딩하여 exp(만료시간) 검증, 만료 시 토큰·플래그 삭제 처리"
+          }
+        ],
+        "confirmationQuestion": "JWT 토큰의 만료 시간을 직접 검증하는 로직을 구현하셨나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "로그인 여부에 따라 루트 경로를 조건부로 라우팅하고(로그인 시 /week-answer, 비로그인 시 /splash), 여러 페이지를 중첩 경로로 조직했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/App.jsx",
+            "startLine": 134,
+            "endLine": 157,
+            "summary": "Route로 로그인 상태에 따라 Navigate 사용해 조건부 리다이렉트, 회원가입 플로우(TermsConsent → KakaoEmailConfirm → ... → Welcome) 순차 경로 정의"
+          }
+        ],
+        "confirmationQuestion": "앱 진입 시 로그인 상태를 확인하고 그에 따라 경로를 나누는 로직을 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "VITE_API_BASE_URL 환경 변수로 개발·운영 환경의 백엔드 주소를 분리하고, 로컬스토리지 토큰 키를 상수로 중앙화했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/daily/DailyRecords.jsx",
+            "startLine": 10,
+            "endLine": 10,
+            "summary": "import.meta.env.VITE_API_BASE_URL로 Vite 환경 변수 사용, .env.example에 설정값 명시"
+          }
+        ],
+        "confirmationQuestion": "프로젝트 초기 설정 시 환경별 API 주소를 환경 변수로 분리하셨나요?"
+      },
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 컴포넌트(Button, Header, BottomNav, MoreMenuBox, ConfirmModal 등)를 props로 내용과 동작을 받아 여러 페이지에서 조립했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 1,
+            "endLine": 8,
+            "summary": "Header, CommentInputBar, CommentItem, MoreMenuBox, ConfirmModal 등 공용 컴포넌트를 import해 조합"
+          }
+        ],
+        "confirmationQuestion": "Button, Header, Modal 같은 UI 컴포넌트를 props 기반으로 재사용 가능하게 설계하셨나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "로컬스토리지를 공유 저장소로 사용해 로그인 상태, 토큰, 즐겨찾기 등을 여러 페이지가 함께 관리하도록 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/archive/DailyArchivePage.jsx",
+            "startLine": 9,
+            "endLine": 23,
+            "summary": "DAILY_FAVORITES_KEY 상수로 로컬스토리지 키 정의, loadDailyFavorites() 함수로 저장된 즐겨찾기 ID 목록 로드, toggleFavorite()에서 상태 변경 후 저장"
+          }
+        ],
+        "confirmationQuestion": "로컬스토리지를 여러 페이지가 공유하는 상태로 활용하셨나요?"
+      },
+      {
+        "experienceId": "live-view",
+        "statement": "Promise.all로 영상 상세, 댓글 목록, 현재 주차 질문을 병렬로 조회하고, 댓글 작성 후 reloadComments로 최신 목록을 갱신하는 실시간 데이터 반영 흐름을 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/week-answer/VideoAnswerDetail.jsx",
+            "startLine": 182,
+            "endLine": 193,
+            "summary": "Promise.all로 세 개 API 동시 요청, reloadComments() 함수로 댓글 작성/수정 후 최신 목록 재조회"
+          }
+        ],
+        "confirmationQuestion": "댓글 작성 후 최신 목록을 갱신하는 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "render-performance",
+        "statement": "README에서 AI 얼굴 정렬 파이프라인에서 analyzing 플래그로 backpressure를 처리하고, cancelled 플래그로 언마운트 시 메모리 누수를 방지하는 성능 최적화를 했다고 명시했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "핵심 구현 섹션에서 analyzing/cancelled 플래그로 메모리 누수 방지, 450ms 폴링과 backpressure 처리 설명"
+          }
+        ],
+        "confirmationQuestion": "AI 얼굴 정렬 API 폴링에서 analyzing 플래그로 요청 쌓임을 방지하고, cancelled 플래그로 메모리 누수를 방지하는 코드를 직접 작성하셨나요?"
+      }
+    ]
+  }
+}

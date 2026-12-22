@@ -1,0 +1,264 @@
+{
+  "slug": "trafficlens",
+  "roleId": "data-ai",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 1,
+  "promptVersion": 13,
+  "seconds": 18.992,
+  "ok": true,
+  "usage": {
+    "inputTokens": 13328,
+    "outputTokens": 2074,
+    "cacheReadTokens": 7313,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "model-architecture",
+      "statement": "STGCN 모델의 계층과 모듈 구조를 정의하여 시공간 그래프 합성곱 네트워크를 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "model/models.py",
+          "startLine": 1,
+          "endLine": 103,
+          "summary": "STGCNChebGraphConv와 STGCNGraphConv 클래스에서 T(시간 합성곱) G(그래프 합성곱) N(정규화) D(드롭아웃) 계층을 조합한 모델 구조를 정의했다."
+        }
+      ],
+      "confirmationQuestion": "STGCN 모델의 계층 구조(ST blocks, output block)를 직접 설계하셨나요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "원본 교통사고 데이터를 geopy로 센서 위치에 매핑하고 시계열 슬라이싱과 정규화를 통해 모델 입력 형태로 변환했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 62,
+          "endLine": 76,
+          "summary": "geopy.distance.geodesic을 사용하여 사고 위치에서 가장 가까운 센서를 찾아 센서 ID로 매핑했다."
+        }
+      ],
+      "confirmationQuestion": "지리적 거리를 기반으로 센서 매핑 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "train-compare",
+      "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 평가 지표를 계산하여 성능을 측정했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/utility.py",
+          "startLine": 133,
+          "endLine": 162,
+          "summary": "evaluate_metric 함수에서 MAE, RMSE, WMAPE 메트릭을 계산하고 역정규화된 예측값과 실제값으로 평가했다."
+        }
+      ],
+      "confirmationQuestion": "README에 명시된 WMAPE 16.7%, MSE 0.463 등의 성능 지표를 계산하는 평가 과정을 직접 수행하셨나요?"
+    },
+    {
+      "experienceId": "metric-definition",
+      "statement": "사고 전후 속도 변화를 측정 가능한 지표로 정의하여 평균 속도, 표준편차, 속도 변화량을 집계했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 98,
+          "endLine": 117,
+          "summary": "get_speed_changes 함수에서 센서별로 사고 시간 전후 1시간 내 속도 데이터를 집계하여 평균과 표준편차를 계산했다."
+        }
+      ],
+      "confirmationQuestion": "사고 발생 전후의 속도 변화를 분석하기 위한 지표(시간 윈도우, 집계 기준) 정의를 직접 하셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "명령어 인수로 데이터셋, 학습 파라미터, 모델 설정 등을 환경에 따라 다르게 받도록 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "argparse를 사용하여 dataset, n_his, n_pred, Kt, stblock_num, lr, epochs, batch_size 등 하이퍼파라미터를 명령어 인수로 받는 구조를 구성했다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "명령어 인수 기반 설정 시스템을 직접 구축하셨나요?"
+    },
+    {
+      "experienceId": "scheduled-job",
+      "statement": "주기적으로 데이터를 수집하고 모델을 훈련할 수 있도록 스케줄 작업 구조를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "run_model.py 스크립트가 반복 실행되는 형태이나, 명시적인 스케줄러 등록이나 크론 식의 증거가 없다.",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 모델 훈련 파이프라인을 정해진 주기나 시각에 자동으로 실행하도록 설정하셨나요?"
+    },
+    {
+      "experienceId": "container-env",
+      "statement": "requirements.txt에 모든 의존성을 명시하여 다른 환경에서도 같은 실행 환경을 재현할 수 있게 했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "requirements.txt",
+          "startLine": 1,
+          "endLine": 30,
+          "summary": "PyTorch, pandas, scikit-learn 등 프로젝트의 모든 패키지 의존성과 버전을 명시했으나, Dockerfile이나 docker-compose.yml은 제공되지 않았다."
+        }
+      ],
+      "confirmationQuestion": "Docker나 다른 컨테이너 도구로 실행 환경을 정의하셨나요?"
+    },
+    {
+      "experienceId": "predict-serve",
+      "statement": "학습한 STGCN 모델을 불러와 입력 데이터를 전처리하고 속도 예측 결과를 반환하는 추론 함수를 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/dataloader.py",
+          "startLine": 81,
+          "endLine": 112,
+          "summary": "data_transform 함수에서 시계열 데이터를 모델 입력 형태로 전처리하고 텐서로 변환했으나, 모델 로딩 및 예측 결과 반환 함수의 명시적 증거는 제한적이다."
+        }
+      ],
+      "confirmationQuestion": "학습한 모델을 저장했다가 불러와서 새 데이터에 대한 추론을 수행하는 별도의 추론 파이프라인을 만드셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "model-architecture",
+        "statement": "STGCN 모델의 계층과 모듈 구조를 정의하여 시공간 그래프 합성곱 네트워크를 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "model/models.py",
+            "startLine": 1,
+            "endLine": 103,
+            "summary": "STGCNChebGraphConv와 STGCNGraphConv 클래스에서 T(시간 합성곱) G(그래프 합성곱) N(정규화) D(드롭아웃) 계층을 조합한 모델 구조를 정의했다."
+          }
+        ],
+        "confirmationQuestion": "STGCN 모델의 계층 구조(ST blocks, output block)를 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "원본 교통사고 데이터를 geopy로 센서 위치에 매핑하고 시계열 슬라이싱과 정규화를 통해 모델 입력 형태로 변환했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 62,
+            "endLine": 76,
+            "summary": "geopy.distance.geodesic을 사용하여 사고 위치에서 가장 가까운 센서를 찾아 센서 ID로 매핑했다."
+          }
+        ],
+        "confirmationQuestion": "지리적 거리를 기반으로 센서 매핑 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "train-compare",
+        "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 평가 지표를 계산하여 성능을 측정했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "script/utility.py",
+            "startLine": 133,
+            "endLine": 162,
+            "summary": "evaluate_metric 함수에서 MAE, RMSE, WMAPE 메트릭을 계산하고 역정규화된 예측값과 실제값으로 평가했다."
+          }
+        ],
+        "confirmationQuestion": "README에 명시된 WMAPE 16.7%, MSE 0.463 등의 성능 지표를 계산하는 평가 과정을 직접 수행하셨나요?"
+      },
+      {
+        "experienceId": "metric-definition",
+        "statement": "사고 전후 속도 변화를 측정 가능한 지표로 정의하여 평균 속도, 표준편차, 속도 변화량을 집계했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 98,
+            "endLine": 117,
+            "summary": "get_speed_changes 함수에서 센서별로 사고 시간 전후 1시간 내 속도 데이터를 집계하여 평균과 표준편차를 계산했다."
+          }
+        ],
+        "confirmationQuestion": "사고 발생 전후의 속도 변화를 분석하기 위한 지표(시간 윈도우, 집계 기준) 정의를 직접 하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "명령어 인수로 데이터셋, 학습 파라미터, 모델 설정 등을 환경에 따라 다르게 받도록 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 50,
+            "summary": "argparse를 사용하여 dataset, n_his, n_pred, Kt, stblock_num, lr, epochs, batch_size 등 하이퍼파라미터를 명령어 인수로 받는 구조를 구성했다."
+          }
+        ],
+        "confirmationQuestion": "명령어 인수 기반 설정 시스템을 직접 구축하셨나요?"
+      },
+      {
+        "experienceId": "scheduled-job",
+        "statement": "주기적으로 데이터를 수집하고 모델을 훈련할 수 있도록 스케줄 작업 구조를 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "run_model.py 스크립트가 반복 실행되는 형태이나, 명시적인 스케줄러 등록이나 크론 식의 증거가 없다."
+          }
+        ],
+        "confirmationQuestion": "이 모델 훈련 파이프라인을 정해진 주기나 시각에 자동으로 실행하도록 설정하셨나요?"
+      },
+      {
+        "experienceId": "container-env",
+        "statement": "requirements.txt에 모든 의존성을 명시하여 다른 환경에서도 같은 실행 환경을 재현할 수 있게 했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "requirements.txt",
+            "startLine": 1,
+            "endLine": 30,
+            "summary": "PyTorch, pandas, scikit-learn 등 프로젝트의 모든 패키지 의존성과 버전을 명시했으나, Dockerfile이나 docker-compose.yml은 제공되지 않았다."
+          }
+        ],
+        "confirmationQuestion": "Docker나 다른 컨테이너 도구로 실행 환경을 정의하셨나요?"
+      },
+      {
+        "experienceId": "predict-serve",
+        "statement": "학습한 STGCN 모델을 불러와 입력 데이터를 전처리하고 속도 예측 결과를 반환하는 추론 함수를 구현했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "script/dataloader.py",
+            "startLine": 81,
+            "endLine": 112,
+            "summary": "data_transform 함수에서 시계열 데이터를 모델 입력 형태로 전처리하고 텐서로 변환했으나, 모델 로딩 및 예측 결과 반환 함수의 명시적 증거는 제한적이다."
+          }
+        ],
+        "confirmationQuestion": "학습한 모델을 저장했다가 불러와서 새 데이터에 대한 추론을 수행하는 별도의 추론 파이프라인을 만드셨나요?"
+      }
+    ]
+  }
+}

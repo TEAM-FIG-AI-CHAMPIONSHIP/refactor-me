@@ -1,0 +1,186 @@
+{
+  "slug": "trafficlens",
+  "roleId": "data-ai",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 3,
+  "promptVersion": 13,
+  "seconds": 15.574,
+  "ok": true,
+  "usage": {
+    "inputTokens": 13328,
+    "outputTokens": 1629,
+    "cacheReadTokens": 7313,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "model-architecture",
+      "statement": "STGCN 모델의 계층 구조를 Temporal Convolution, Graph Convolution, 정규화, 드롭아웃으로 구성하고 ChebGraphConv와 GraphConv 두 가지 그래프 합성곱 방식을 구현했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "model/models.py",
+          "startLine": 6,
+          "endLine": 103,
+          "summary": "STGCN 모델 클래스들이 STConvBlock과 OutputBlock을 조합하여 'TGTND TGTND TNFF' 구조로 정의되어 있고, ChebGraphConv와 GraphConv 두 가지 구현이 모두 포함됨"
+        }
+      ],
+      "confirmationQuestion": "이 STGCN 모델 구조(계층 배치, Temporal/Graph Convolution 조합)를 직접 설계하셨나요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "교통 사고 데이터를 geopy로 센서에 매핑하고, 시계열 데이터를 슬라이싱 및 정규화하여 모델 입력에 적합한 형태로 변환했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 62,
+          "endLine": 76,
+          "summary": "geopy.distance.geodesic을 사용하여 충돌 위치에서 가장 가까운 센서를 찾아 센서 ID를 매핑하고 거리를 계산하는 변환 작업"
+        }
+      ],
+      "confirmationQuestion": "센서 매핑, 시계열 슬라이싱, 정규화 작업을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "predict-serve",
+      "statement": "학습한 STGCN 모델을 불러와 입력을 전처리하고 속도 예측 결과를 계산하는 추론 파이프라인을 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/utility.py",
+          "startLine": 133,
+          "endLine": 162,
+          "summary": "evaluate_metric 함수에서 모델의 추론 결과(y_pred)를 역정규화하고 평가 지표를 계산하는 추론 파이프라인"
+        }
+      ],
+      "confirmationQuestion": "모델 추론, 전처리, 역정규화를 포함한 추론 파이프라인 코드를 직접 작성하셨나요?"
+    },
+    {
+      "experienceId": "analytics-model",
+      "statement": "교통 속도 분석과 사고 영향 분석을 위해 시간 윈도우 기반 데이터 모델을 설계하여 사고 전후 속도 변화를 측정할 수 있도록 구조화했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 98,
+          "endLine": 157,
+          "summary": "사고 시간 기준으로 ±1시간 윈도우에서 사전·사후 속도 평균과 표준편차, 속도 변화를 계산하는 분석 모델 구조"
+        }
+      ],
+      "confirmationQuestion": "이 분석용 데이터 모델(시간 윈도우, 집계 기준)을 직접 설계하셨나요?"
+    },
+    {
+      "experienceId": "metric-definition",
+      "statement": "사고 전후 속도 변화를 측정하기 위해 사전/사후 평균 속도, 속도 변화량, 표준편차 등 지표를 정의하고 일관되게 집계했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 132,
+          "endLine": 157,
+          "summary": "pre_speed_mean, post_speed_mean, speed_change를 정의하고 모든 사고에 대해 일관된 기준(±1시간 윈도우, 센서별 데이터)으로 계산"
+        }
+      ],
+      "confirmationQuestion": "사고 영향 분석을 위한 이 지표들(사전/사후 속도, 변화량)을 직접 정의하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "model-architecture",
+        "statement": "STGCN 모델의 계층 구조를 Temporal Convolution, Graph Convolution, 정규화, 드롭아웃으로 구성하고 ChebGraphConv와 GraphConv 두 가지 그래프 합성곱 방식을 구현했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "model/models.py",
+            "startLine": 6,
+            "endLine": 103,
+            "summary": "STGCN 모델 클래스들이 STConvBlock과 OutputBlock을 조합하여 'TGTND TGTND TNFF' 구조로 정의되어 있고, ChebGraphConv와 GraphConv 두 가지 구현이 모두 포함됨"
+          }
+        ],
+        "confirmationQuestion": "이 STGCN 모델 구조(계층 배치, Temporal/Graph Convolution 조합)를 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "교통 사고 데이터를 geopy로 센서에 매핑하고, 시계열 데이터를 슬라이싱 및 정규화하여 모델 입력에 적합한 형태로 변환했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 62,
+            "endLine": 76,
+            "summary": "geopy.distance.geodesic을 사용하여 충돌 위치에서 가장 가까운 센서를 찾아 센서 ID를 매핑하고 거리를 계산하는 변환 작업"
+          }
+        ],
+        "confirmationQuestion": "센서 매핑, 시계열 슬라이싱, 정규화 작업을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "train-compare",
+        "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 평가 지표로 성능을 측정했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 15,
+            "summary": "WMAPE 16.7% / MSE 0.463 / MAE 9.98 / RMSE 11.27 성능 지표가 명시되어 있음"
+          }
+        ],
+        "confirmationQuestion": "이 성능 지표들을 계산하고 모델을 평가하는 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "predict-serve",
+        "statement": "학습한 STGCN 모델을 불러와 입력을 전처리하고 속도 예측 결과를 계산하는 추론 파이프라인을 구현했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "script/utility.py",
+            "startLine": 133,
+            "endLine": 162,
+            "summary": "evaluate_metric 함수에서 모델의 추론 결과(y_pred)를 역정규화하고 평가 지표를 계산하는 추론 파이프라인"
+          }
+        ],
+        "confirmationQuestion": "모델 추론, 전처리, 역정규화를 포함한 추론 파이프라인 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "analytics-model",
+        "statement": "교통 속도 분석과 사고 영향 분석을 위해 시간 윈도우 기반 데이터 모델을 설계하여 사고 전후 속도 변화를 측정할 수 있도록 구조화했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 98,
+            "endLine": 157,
+            "summary": "사고 시간 기준으로 ±1시간 윈도우에서 사전·사후 속도 평균과 표준편차, 속도 변화를 계산하는 분석 모델 구조"
+          }
+        ],
+        "confirmationQuestion": "이 분석용 데이터 모델(시간 윈도우, 집계 기준)을 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "metric-definition",
+        "statement": "사고 전후 속도 변화를 측정하기 위해 사전/사후 평균 속도, 속도 변화량, 표준편차 등 지표를 정의하고 일관되게 집계했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 132,
+            "endLine": 157,
+            "summary": "pre_speed_mean, post_speed_mean, speed_change를 정의하고 모든 사고에 대해 일관된 기준(±1시간 윈도우, 센서별 데이터)으로 계산"
+          }
+        ],
+        "confirmationQuestion": "사고 영향 분석을 위한 이 지표들(사전/사후 속도, 변화량)을 직접 정의하셨나요?"
+      }
+    ]
+  }
+}

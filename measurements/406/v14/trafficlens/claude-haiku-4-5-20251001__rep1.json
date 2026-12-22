@@ -1,0 +1,219 @@
+{
+  "slug": "trafficlens",
+  "roleId": "data-ai",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 1,
+  "promptVersion": 14,
+  "seconds": 16.91,
+  "ok": true,
+  "usage": {
+    "inputTokens": 13328,
+    "outputTokens": 1771,
+    "cacheReadTokens": 7458,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "model-architecture",
+      "statement": "STGCN 모델의 시공간 그래프 합성곱 계층, 시간 합성곱 계층, 그래프 합성곱 계층을 정의하고 조합해 모델 구조를 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "model/layers.py",
+          "startLine": 1,
+          "endLine": 105,
+          "summary": "TemporalConvLayer, ChebGraphConv, GraphConv, STConvBlock, OutputBlock 등 모델의 계층 구조를 nn.Module 클래스로 직접 정의",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 계층들을 직접 구현하셨나요, 아니면 기존 논문이나 공개 구현을 참고하셨나요?"
+    },
+    {
+      "experienceId": "train-compare",
+      "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 등 평가 지표를 계산해 성능을 측정했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/utility.py",
+          "startLine": 133,
+          "endLine": 162,
+          "summary": "evaluate_metric 함수에서 MAE, RMSE, WMAPE를 계산하는 평가 지표 구현"
+        }
+      ],
+      "confirmationQuestion": "README에 나타난 성능(WMAPE 16.7%, MSE 0.463, MAE 9.98, RMSE 11.27)을 직접 계산하셨나요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "원본 충돌 데이터와 속도 데이터를 시간 슬라이싱하고 센서 거리 계산 후 정규화해 모델 입력 형태로 변환했다.",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 62,
+          "endLine": 76,
+          "summary": "geopy.distance.geodesic을 사용해 사고 위치에서 가장 가까운 센서를 매핑하고 거리 계산"
+        }
+      ],
+      "confirmationQuestion": "README에 명시된 '시계열 슬라이싱, 정규화'를 포함해 전체 전처리 과정을 직접 구성하셨나요?"
+    },
+    {
+      "experienceId": "predict-serve",
+      "statement": "학습한 STGCN 모델을 불러와 입력 데이터를 전처리하고 속도 예측 결과를 출력하는 추론 파이프라인을 구현했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "script/dataloader.py",
+          "startLine": 81,
+          "endLine": 112,
+          "summary": "data_transform 함수에서 시계열 데이터를 모델 입력 형태(x, y 텐서)로 변환하는 전처리 단계"
+        }
+      ],
+      "confirmationQuestion": "학습 후 모델을 불러와 새로운 입력에 대해 예측을 수행하는 추론 코드가 있나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "명령어 인수로 데이터셋, 학습 에포크, 배치 크기, 최적화기 종류 등 실험 설정을 환경별로 구분해 받도록 구성했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "argparse를 사용해 --dataset, --epochs, --batch_size, --opt, --seed 등 모든 실험 파라미터를 명령어 인수로 관리",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "이 설정 구조로 개발/테스트/운영 환경을 다르게 실행하셨나요?"
+    },
+    {
+      "experienceId": "experiment-compare",
+      "statement": "seed를 고정하고 여러 최적화기(adamw, nadamw, lion)와 하이퍼파라미터를 조절해 실험을 반복하고 결과를 기록했다.",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "set_env 함수에서 seed를 고정해 재현성 보장, --opt 인수로 여러 최적화기 선택 가능",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "서로 다른 하이퍼파라미터 조합의 실험 결과를 비교해 최적 설정을 선택하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "model-architecture",
+        "statement": "STGCN 모델의 시공간 그래프 합성곱 계층, 시간 합성곱 계층, 그래프 합성곱 계층을 정의하고 조합해 모델 구조를 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "model/layers.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "TemporalConvLayer, ChebGraphConv, GraphConv, STConvBlock, OutputBlock 등 모델의 계층 구조를 nn.Module 클래스로 직접 정의"
+          }
+        ],
+        "confirmationQuestion": "이 계층들을 직접 구현하셨나요, 아니면 기존 논문이나 공개 구현을 참고하셨나요?"
+      },
+      {
+        "experienceId": "train-compare",
+        "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 등 평가 지표를 계산해 성능을 측정했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "script/utility.py",
+            "startLine": 133,
+            "endLine": 162,
+            "summary": "evaluate_metric 함수에서 MAE, RMSE, WMAPE를 계산하는 평가 지표 구현"
+          }
+        ],
+        "confirmationQuestion": "README에 나타난 성능(WMAPE 16.7%, MSE 0.463, MAE 9.98, RMSE 11.27)을 직접 계산하셨나요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "원본 충돌 데이터와 속도 데이터를 시간 슬라이싱하고 센서 거리 계산 후 정규화해 모델 입력 형태로 변환했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 62,
+            "endLine": 76,
+            "summary": "geopy.distance.geodesic을 사용해 사고 위치에서 가장 가까운 센서를 매핑하고 거리 계산"
+          }
+        ],
+        "confirmationQuestion": "README에 명시된 '시계열 슬라이싱, 정규화'를 포함해 전체 전처리 과정을 직접 구성하셨나요?"
+      },
+      {
+        "experienceId": "predict-serve",
+        "statement": "학습한 STGCN 모델을 불러와 입력 데이터를 전처리하고 속도 예측 결과를 출력하는 추론 파이프라인을 구현했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "script/dataloader.py",
+            "startLine": 81,
+            "endLine": 112,
+            "summary": "data_transform 함수에서 시계열 데이터를 모델 입력 형태(x, y 텐서)로 변환하는 전처리 단계"
+          }
+        ],
+        "confirmationQuestion": "학습 후 모델을 불러와 새로운 입력에 대해 예측을 수행하는 추론 코드가 있나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "명령어 인수로 데이터셋, 학습 에포크, 배치 크기, 최적화기 종류 등 실험 설정을 환경별로 구분해 받도록 구성했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "argparse를 사용해 --dataset, --epochs, --batch_size, --opt, --seed 등 모든 실험 파라미터를 명령어 인수로 관리"
+          }
+        ],
+        "confirmationQuestion": "이 설정 구조로 개발/테스트/운영 환경을 다르게 실행하셨나요?"
+      },
+      {
+        "experienceId": "experiment-compare",
+        "statement": "seed를 고정하고 여러 최적화기(adamw, nadamw, lion)와 하이퍼파라미터를 조절해 실험을 반복하고 결과를 기록했다.",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "set_env 함수에서 seed를 고정해 재현성 보장, --opt 인수로 여러 최적화기 선택 가능"
+          }
+        ],
+        "confirmationQuestion": "서로 다른 하이퍼파라미터 조합의 실험 결과를 비교해 최적 설정을 선택하셨나요?"
+      },
+      {
+        "experienceId": "scheduled-job",
+        "statement": "정해진 시간 주기마다 자동으로 돌아가는 데이터 처리 또는 모델 업데이트 작업을 구성했다.",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "팀 프로젝트로 웹기반시스템이라고 설명되어 있으나 주기 실행 작업의 구현 세부 사항이 제공된 파일에 없음"
+          }
+        ],
+        "confirmationQuestion": "웹 대시보드에서 주기적으로 실행되는 데이터 갱신이나 모델 재학습 작업이 있나요?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "slug": "meetlink-fe",
+  "roleId": "frontend",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 1,
+  "promptVersion": 14,
+  "seconds": 20.479,
+  "ok": true,
+  "usage": {
+    "inputTokens": 10749,
+    "outputTokens": 2158,
+    "cacheReadTokens": 6495,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "api-client-layer",
+      "statement": "서버 통신 로직을 별도 모듈에서 관리하고 axios 인스턴스를 통해 여러 화면이 공통으로 사용하는 구조를 구현했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/features/api/participantApi.ts",
+          "startLine": 1,
+          "endLine": 27,
+          "summary": "axiosInstance를 통해 HTTP 요청을 감싸고 여러 참가자 관련 API 함수를 도메인별로 모아 제공하는 구조"
+        }
+      ],
+      "confirmationQuestion": "axiosInstance에 인증 헤더나 오류 변환 같은 공통 처리 로직이 설정되어 있나요?"
+    },
+    {
+      "experienceId": "form-submit",
+      "statement": "닉네임 입력값 검증, 제출 중 상태, 서버 응답 오류를 함께 다루는 폼 제출 로직을 구현했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "tempNickName 검증(trim, 길이 제한), canSubmit 플래그, joinPending 등 여러 입력값과 서버 응답 상태를 함께 관리하여 폼 제출을 처리",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "JoinPage의 onSubmit 함수에서 여러 입력값 검증과 서버 오류 처리가 함께 이루어지고 있나요?"
+    },
+    {
+      "experienceId": "server-state-sync",
+      "statement": "TanStack Query(React Query)를 사용하여 서버 데이터를 캐시하고 무효화·재요청 흐름을 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 24,
+          "endLine": 24,
+          "summary": "@tanstack/react-query 패키지가 의존성에 포함되어 있어 서버 상태 관리 도구가 적용되었음을 보여줌"
+        }
+      ],
+      "confirmationQuestion": "useRecommendResult, useRecommendPlace 같은 커스텀 훅에서 queryKey와 invalidateQueries를 사용하여 캐시를 관리하고 있나요?"
+    },
+    {
+      "experienceId": "shared-state",
+      "statement": "MeetingContext를 통해 여러 화면이 공유하는 모임 상태(meetingName, selectedTimeList 등)와 그 상태를 바꾸는 함수를 중앙에서 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/JoinPage.tsx",
+          "startLine": 1,
+          "endLine": 89,
+          "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace 등 여러 화면이 함께 사용하는 상태와 setTempNickName, resetGuestDraft 같은 변경 함수를 가져옴",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "MeetingContext에서 여러 화면이 함께 사용하는 상태의 범위와 변경 흐름을 설계하고 구현하셨나요?"
+    },
+    {
+      "experienceId": "navigation-rule",
+      "statement": "React Router를 사용하여 중첩 경로(/meeting/:code/input/place, /meeting/:code/recommend 등)와 조건에 따른 이동 규칙을 설계했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+          "startLine": 1,
+          "endLine": 93,
+          "summary": "useNavigate와 useParams를 통해 라우트 이동 및 경로 매개변수를 다루고 있으며, 중첩된 라우트 구조를 사용함을 보여줌",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "라우팅 설정 파일(예: Router 설정)에서 중첩 경로, 리다이렉트, 접근 제한 같은 라우팅 규칙을 모두 정의하고 있나요?"
+    },
+    {
+      "experienceId": "live-view",
+      "statement": "실시간으로 변경되는 추천 결과와 참가자 상태를 화면에 반영하는 폴링 또는 구독 방식의 데이터 동기화를 구현했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "src/pages/meeting/MainPage.tsx",
+          "startLine": 1,
+          "endLine": 98,
+          "summary": "useRecommendResult 훅으로 추천 결과 데이터를 받아오고 calculationStatus를 확인하여 실시간 계산 상태를 화면에 반영하는 구조",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "useRecommendResult 훅에서 refetchInterval이나 폴링으로 실시간 데이터를 주기적으로 갱신하고 있나요?"
+    },
+    {
+      "experienceId": "quality-automation",
+      "statement": "ESLint, Prettier, husky pre-commit 훅을 설정하여 린트, 포맷, 정적 분석을 커밋 전에 자동으로 실행하도록 구성했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/greedy-team/meetlink-fe",
+          "commitSha": "1b43f84e23b385bc48659a59786682872a91eee1",
+          "path": "package.json",
+          "startLine": 13,
+          "endLine": 20,
+          "summary": "lint-staged 설정에서 *.ts, *.tsx 파일에 대해 eslint --fix와 prettier --write를 자동 실행하고, husky prepare 스크립트가 있음"
+        }
+      ],
+      "confirmationQuestion": "husky 설정 파일에서 커밋 전 훅이 lint-staged를 실행하도록 설정되어 있나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "component-split",
+        "statement": "재사용 가능한 컴포넌트 단위로 UI를 설계하여 여러 화면에서 가져다 쓰는 구조를 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "폴더 구조에서 components/common과 components/ui로 공통 레이아웃과 순수 UI 컴포넌트를 분리하여 재사용성을 갖춘 설계를 보여줌"
+          }
+        ],
+        "confirmationQuestion": "components/common과 components/ui에서 만든 공용 컴포넌트들이 여러 페이지에서 실제로 재사용되고 있나요?"
+      },
+      {
+        "experienceId": "api-client-layer",
+        "statement": "서버 통신 로직을 별도 모듈에서 관리하고 axios 인스턴스를 통해 여러 화면이 공통으로 사용하는 구조를 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/features/api/participantApi.ts",
+            "startLine": 1,
+            "endLine": 27,
+            "summary": "axiosInstance를 통해 HTTP 요청을 감싸고 여러 참가자 관련 API 함수를 도메인별로 모아 제공하는 구조"
+          }
+        ],
+        "confirmationQuestion": "axiosInstance에 인증 헤더나 오류 변환 같은 공통 처리 로직이 설정되어 있나요?"
+      },
+      {
+        "experienceId": "form-submit",
+        "statement": "닉네임 입력값 검증, 제출 중 상태, 서버 응답 오류를 함께 다루는 폼 제출 로직을 구현했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "tempNickName 검증(trim, 길이 제한), canSubmit 플래그, joinPending 등 여러 입력값과 서버 응답 상태를 함께 관리하여 폼 제출을 처리"
+          }
+        ],
+        "confirmationQuestion": "JoinPage의 onSubmit 함수에서 여러 입력값 검증과 서버 오류 처리가 함께 이루어지고 있나요?"
+      },
+      {
+        "experienceId": "server-state-sync",
+        "statement": "TanStack Query(React Query)를 사용하여 서버 데이터를 캐시하고 무효화·재요청 흐름을 관리했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 24,
+            "endLine": 24,
+            "summary": "@tanstack/react-query 패키지가 의존성에 포함되어 있어 서버 상태 관리 도구가 적용되었음을 보여줌"
+          }
+        ],
+        "confirmationQuestion": "useRecommendResult, useRecommendPlace 같은 커스텀 훅에서 queryKey와 invalidateQueries를 사용하여 캐시를 관리하고 있나요?"
+      },
+      {
+        "experienceId": "shared-state",
+        "statement": "MeetingContext를 통해 여러 화면이 공유하는 모임 상태(meetingName, selectedTimeList 등)와 그 상태를 바꾸는 함수를 중앙에서 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/JoinPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useMeetingContext 훅으로 meetingName, selectedTimeList, selectedPlace 등 여러 화면이 함께 사용하는 상태와 setTempNickName, resetGuestDraft 같은 변경 함수를 가져옴"
+          }
+        ],
+        "confirmationQuestion": "MeetingContext에서 여러 화면이 함께 사용하는 상태의 범위와 변경 흐름을 설계하고 구현하셨나요?"
+      },
+      {
+        "experienceId": "navigation-rule",
+        "statement": "React Router를 사용하여 중첩 경로(/meeting/:code/input/place, /meeting/:code/recommend 등)와 조건에 따른 이동 규칙을 설계했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/input/ConfirmOnMapPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useNavigate와 useParams를 통해 라우트 이동 및 경로 매개변수를 다루고 있으며, 중첩된 라우트 구조를 사용함을 보여줌"
+          }
+        ],
+        "confirmationQuestion": "라우팅 설정 파일(예: Router 설정)에서 중첩 경로, 리다이렉트, 접근 제한 같은 라우팅 규칙을 모두 정의하고 있나요?"
+      },
+      {
+        "experienceId": "live-view",
+        "statement": "실시간으로 변경되는 추천 결과와 참가자 상태를 화면에 반영하는 폴링 또는 구독 방식의 데이터 동기화를 구현했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "src/pages/meeting/MainPage.tsx",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "useRecommendResult 훅으로 추천 결과 데이터를 받아오고 calculationStatus를 확인하여 실시간 계산 상태를 화면에 반영하는 구조"
+          }
+        ],
+        "confirmationQuestion": "useRecommendResult 훅에서 refetchInterval이나 폴링으로 실시간 데이터를 주기적으로 갱신하고 있나요?"
+      },
+      {
+        "experienceId": "quality-automation",
+        "statement": "ESLint, Prettier, husky pre-commit 훅을 설정하여 린트, 포맷, 정적 분석을 커밋 전에 자동으로 실행하도록 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "package.json",
+            "startLine": 13,
+            "endLine": 20,
+            "summary": "lint-staged 설정에서 *.ts, *.tsx 파일에 대해 eslint --fix와 prettier --write를 자동 실행하고, husky prepare 스크립트가 있음"
+          }
+        ],
+        "confirmationQuestion": "husky 설정 파일에서 커밋 전 훅이 lint-staged를 실행하도록 설정되어 있나요?"
+      }
+    ]
+  }
+}

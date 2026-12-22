@@ -1,0 +1,249 @@
+{
+  "slug": "trafficlens",
+  "roleId": "data-ai",
+  "model": "claude-haiku-4-5-20251001",
+  "rep": 2,
+  "promptVersion": 14,
+  "seconds": 18.793,
+  "ok": true,
+  "usage": {
+    "inputTokens": 13328,
+    "outputTokens": 2057,
+    "cacheReadTokens": 7458,
+    "cacheWriteTokens": 0,
+    "model": "claude-haiku-4-5-20251001"
+  },
+  "candidates": [
+    {
+      "experienceId": "model-architecture",
+      "statement": "STGCN 모델의 계층·모듈·연결 구조를 정의하고 시간적·공간적 그래프 합성곱 블록을 구성했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "model/models.py",
+          "startLine": 6,
+          "endLine": 53,
+          "summary": "STGCNChebGraphConv 클래스에서 STConvBlock과 OutputBlock을 조합해 TGTND 구조의 모델 아키텍처를 정의하고 forward 메서드로 계층 흐름을 구현"
+        }
+      ],
+      "confirmationQuestion": "STGCN 모델의 계층 구조(temporal·graph convolution 블록 구성)를 직접 설계하셨나요?"
+    },
+    {
+      "experienceId": "feature-transform",
+      "statement": "원본 교통사고 데이터를 geopy로 센서에 매핑하고, 시계열을 슬라이싱하고 정규화해 모델 입력 형태로 변환했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 62,
+          "endLine": 76,
+          "summary": "geopy.distance.geodesic을 사용해 교통사고 위치에서 가장 가까운 센서를 찾아 센서 ID를 매핑하는 변환 함수"
+        }
+      ],
+      "confirmationQuestion": "센서 매핑, 시계열 슬라이싱, 정규화 같은 데이터 변환 로직을 직접 구현하셨나요?"
+    },
+    {
+      "experienceId": "data-validation",
+      "statement": "속도 데이터의 누락, 범위, 형식을 검사하고 유효한 데이터만 분석에 반영하는 검증 로직을 적용했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 108,
+          "endLine": 116,
+          "summary": "센서 데이터 존재 여부와 길이를 확인해 유효한 경우만 평균과 표준편차를 계산하고 None으로 처리"
+        }
+      ],
+      "confirmationQuestion": "데이터 품질 검증(누락·형식·범위 체크)을 위한 별도의 검증 함수나 모듈을 만드셨나요?"
+    },
+    {
+      "experienceId": "metric-definition",
+      "statement": "교통사고 전후의 평균 속도와 속도 변화를 비즈니스 지표로 정의하고 일관되게 계산했다",
+      "evidenceLevel": "strong_signal",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "ipynb/analyze.ipynb",
+          "startLine": 132,
+          "endLine": 157,
+          "summary": "사고 전 1시간, 사고 후 1시간의 평균 속도를 계산하고 차이를 도출하는 지표 정의 함수"
+        }
+      ],
+      "confirmationQuestion": "속도 변화를 비즈니스 의사결정용 지표로 정의하고 계산하는 과정에 참여하셨나요?"
+    },
+    {
+      "experienceId": "predict-serve",
+      "statement": "학습한 STGCN 모델을 불러와 시계열 입력을 전처리하고 예측 결과를 출력하는 추론 파이프라인을 구현했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "모델 학습·평가·테스트 주요 함수들을 포함한 실행 스크립트(save_predictions, evaluate, test 함수 정의)",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "학습 완료 후 모델을 불러와 예측을 수행하고 결과를 저장하는 추론 코드를 작성하셨나요?"
+    },
+    {
+      "experienceId": "environment-config",
+      "statement": "STGCN 모델 학습을 위해 명령행 인수로 하이퍼파라미터, 데이터셋, 최적화 옵션을 설정하고 관리했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "argparse로 seed, dataset, Kt, stblock_num, learning_rate, batch_size, epochs 등 모든 실험 파라미터를 명령행에서 설정 가능하게 구성",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "모델 하이퍼파라미터와 실험 설정을 명령행 인수나 설정 파일로 외부에서 관리하도록 구성하셨나요?"
+    },
+    {
+      "experienceId": "experiment-compare",
+      "statement": "STGCN 학습 실험의 파라미터, 데이터 분할, 평가 결과를 기록하고 같은 조건으로 재현할 수 있도록 시드를 고정했다",
+      "evidenceLevel": "needs_confirmation",
+      "evidence": [
+        {
+          "repositoryUrl": "https://github.com/DaeunSon/TrafficLens",
+          "commitSha": "7620572116c56aaa19409338887f4b36fe5a91bc",
+          "path": "run_model.py",
+          "startLine": 1,
+          "endLine": 77,
+          "summary": "set_env 함수에서 random seed, numpy seed, torch seed를 모두 고정하고 cudnn deterministic 모드 활성화해 재현성 보장",
+          "outlined": true
+        }
+      ],
+      "confirmationQuestion": "같은 실험을 다시 돌릴 때 동일한 결과를 얻도록 시드 고정과 재현성 관련 코드를 직접 작성하셨나요?"
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "experienceId": "model-architecture",
+        "statement": "STGCN 모델의 계층·모듈·연결 구조를 정의하고 시간적·공간적 그래프 합성곱 블록을 구성했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "model/models.py",
+            "startLine": 6,
+            "endLine": 53,
+            "summary": "STGCNChebGraphConv 클래스에서 STConvBlock과 OutputBlock을 조합해 TGTND 구조의 모델 아키텍처를 정의하고 forward 메서드로 계층 흐름을 구현"
+          }
+        ],
+        "confirmationQuestion": "STGCN 모델의 계층 구조(temporal·graph convolution 블록 구성)를 직접 설계하셨나요?"
+      },
+      {
+        "experienceId": "train-compare",
+        "statement": "STGCN 모델을 학습시키고 WMAPE, MSE, MAE, RMSE 평가 지표로 성능을 측정했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "README.md",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "레포지토리 설명에서 모델 성능을 WMAPE 16.7%, MSE 0.463, MAE 9.98, RMSE 11.27로 보고"
+          }
+        ],
+        "confirmationQuestion": "이 성능 지표들을 계산하고 모델 학습·평가 코드를 직접 작성하셨나요?"
+      },
+      {
+        "experienceId": "feature-transform",
+        "statement": "원본 교통사고 데이터를 geopy로 센서에 매핑하고, 시계열을 슬라이싱하고 정규화해 모델 입력 형태로 변환했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 62,
+            "endLine": 76,
+            "summary": "geopy.distance.geodesic을 사용해 교통사고 위치에서 가장 가까운 센서를 찾아 센서 ID를 매핑하는 변환 함수"
+          }
+        ],
+        "confirmationQuestion": "센서 매핑, 시계열 슬라이싱, 정규화 같은 데이터 변환 로직을 직접 구현하셨나요?"
+      },
+      {
+        "experienceId": "data-validation",
+        "statement": "속도 데이터의 누락, 범위, 형식을 검사하고 유효한 데이터만 분석에 반영하는 검증 로직을 적용했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 108,
+            "endLine": 116,
+            "summary": "센서 데이터 존재 여부와 길이를 확인해 유효한 경우만 평균과 표준편차를 계산하고 None으로 처리"
+          }
+        ],
+        "confirmationQuestion": "데이터 품질 검증(누락·형식·범위 체크)을 위한 별도의 검증 함수나 모듈을 만드셨나요?"
+      },
+      {
+        "experienceId": "metric-definition",
+        "statement": "교통사고 전후의 평균 속도와 속도 변화를 비즈니스 지표로 정의하고 일관되게 계산했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "ipynb/analyze.ipynb",
+            "startLine": 132,
+            "endLine": 157,
+            "summary": "사고 전 1시간, 사고 후 1시간의 평균 속도를 계산하고 차이를 도출하는 지표 정의 함수"
+          }
+        ],
+        "confirmationQuestion": "속도 변화를 비즈니스 의사결정용 지표로 정의하고 계산하는 과정에 참여하셨나요?"
+      },
+      {
+        "experienceId": "predict-serve",
+        "statement": "학습한 STGCN 모델을 불러와 시계열 입력을 전처리하고 예측 결과를 출력하는 추론 파이프라인을 구현했다",
+        "evidenceLevel": "needs_confirmation",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "모델 학습·평가·테스트 주요 함수들을 포함한 실행 스크립트(save_predictions, evaluate, test 함수 정의)"
+          }
+        ],
+        "confirmationQuestion": "학습 완료 후 모델을 불러와 예측을 수행하고 결과를 저장하는 추론 코드를 작성하셨나요?"
+      },
+      {
+        "experienceId": "environment-config",
+        "statement": "STGCN 모델 학습을 위해 명령행 인수로 하이퍼파라미터, 데이터셋, 최적화 옵션을 설정하고 관리했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "argparse로 seed, dataset, Kt, stblock_num, learning_rate, batch_size, epochs 등 모든 실험 파라미터를 명령행에서 설정 가능하게 구성"
+          }
+        ],
+        "confirmationQuestion": "모델 하이퍼파라미터와 실험 설정을 명령행 인수나 설정 파일로 외부에서 관리하도록 구성하셨나요?"
+      },
+      {
+        "experienceId": "experiment-compare",
+        "statement": "STGCN 학습 실험의 파라미터, 데이터 분할, 평가 결과를 기록하고 같은 조건으로 재현할 수 있도록 시드를 고정했다",
+        "evidenceLevel": "strong_signal",
+        "evidence": [
+          {
+            "path": "run_model.py",
+            "startLine": 1,
+            "endLine": 1,
+            "summary": "set_env 함수에서 random seed, numpy seed, torch seed를 모두 고정하고 cudnn deterministic 모드 활성화해 재현성 보장"
+          }
+        ],
+        "confirmationQuestion": "같은 실험을 다시 돌릴 때 동일한 결과를 얻도록 시드 고정과 재현성 관련 코드를 직접 작성하셨나요?"
+      }
+    ]
+  }
+}
