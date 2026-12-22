@@ -11,6 +11,7 @@ import {
   rankEvidenceFile,
   prepareRepositoryDescription,
   selectRepositoryDescriptionFile,
+  listRoleFileCandidates,
   selectRepositoryEvidenceFiles,
   type RepositoryTextFile,
   type RepositoryTreeFile,
@@ -1084,6 +1085,57 @@ describe("selectRepositoryEvidenceFiles", () => {
       ).map((file) => file.path);
 
       expect(selected).not.toContain("src/routes/index.ts");
+    });
+  });
+
+  describe("listRoleFileCandidates (#410)", () => {
+    // 큰 화면 파일이 상위를 채우고, 직무 칸 목록(`repositoryimpl`)에 맞는 파일은 작은 저장소.
+    const files = [
+      ...Array.from({ length: 10 }, (_, index) =>
+        treeFile(`src/s${index}/Screen.kt`, 20_000),
+      ),
+      treeFile("src/data/FeedRepositoryImpl.kt", 9_000),
+      treeFile("src/data/AuthRepositoryImpl.kt", 600),
+      treeFile("src/data/UserRepositoryImpl.kt", 3_000),
+      // 예약 자리를 쓰기에는 너무 작은 파일은 직무 칸 후보가 아닙니다.
+      treeFile("src/data/EmptyRepositoryImpl.kt", 100),
+    ];
+
+    it("직무 칸 후보를 점수 순으로 칸마다 정한 개수까지 돌려준다", () => {
+      expect(listRoleFileCandidates(files, "mobile", 2)).toEqual([
+        "src/data/FeedRepositoryImpl.kt",
+        "src/data/UserRepositoryImpl.kt",
+      ]);
+      expect(listRoleFileCandidates(files, "mobile", 20)).toEqual([
+        "src/data/FeedRepositoryImpl.kt",
+        "src/data/UserRepositoryImpl.kt",
+        "src/data/AuthRepositoryImpl.kt",
+      ]);
+    });
+
+    it("첫 후보는 직무 칸이 실제로 고르는 파일이다", () => {
+      const [first] = listRoleFileCandidates(files, "mobile", 1);
+      expect(
+        selectRepositoryEvidenceFiles(files, "mobile").map((file) => file.path),
+      ).toContain(first);
+    });
+
+    it("목록이 둘인 직무는 칸마다 따로 센다", () => {
+      const backend = [
+        treeFile("src/worker/MailWorker.java", 5_000),
+        treeFile("src/worker/SmsWorker.java", 4_000),
+        treeFile("src/controller/UserController.java", 3_000),
+        treeFile("src/controller/OrderController.java", 2_000),
+      ];
+      expect(listRoleFileCandidates(backend, "backend", 1)).toEqual([
+        "src/worker/MailWorker.java",
+        "src/controller/UserController.java",
+      ]);
+    });
+
+    it("개수가 0 이거나 직무 목록이 없으면 비어 있다", () => {
+      expect(listRoleFileCandidates(files, "mobile", 0)).toEqual([]);
+      expect(listRoleFileCandidates(files, "unknown-role", 20)).toEqual([]);
     });
   });
 

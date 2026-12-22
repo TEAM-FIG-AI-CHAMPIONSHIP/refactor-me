@@ -10,6 +10,7 @@ import {
   prepareRepositoryDescription,
   rankEvidenceFile,
   selectRepositoryDescriptionFile,
+  listRoleFileCandidates,
   selectRepositoryEvidenceFiles,
   type EvidenceExclusionReason,
   type EvidenceContentLimits,
@@ -32,6 +33,20 @@ const DEFAULT_TIMEOUT_MS = 8_000;
  * 중 본인 파일이 5개뿐인 사람도 있었습니다.
  */
 const AUTHORSHIP_CANDIDATE_FILES = 40;
+
+/**
+ * 상위 후보와 따로, 직무 칸마다 blame 으로 더 물어보는 파일 수 (#410).
+ *
+ * 상위 후보에는 직무 칸 파일이 목록마다 점수 1등 하나만 들어갑니다. 그 파일이 팀원
+ * 것이면 본인이 짠 직무 칸 파일이 있어도 묻지 않아 칸이 비었습니다
+ * (`listRoleFileCandidates`).
+ *
+ * 12/22 에 표본 47개와 점검 저장소 2곳의 팀 저장소 작성자 72명으로 쟀습니다. 직무 칸
+ * 파일을 모두 물었을 때와 고른 결과가 다른 사람이 0개(지금)일 때 23명, 3개 17명,
+ * 5개 13명, 10개 8명, 20개 0명이었습니다. 20개까지 물어도 파일 수는 가장 많은
+ * 저장소가 59개라 blame 요청은 3번을 넘지 않았습니다.
+ */
+const ROLE_FILE_BLAME_CANDIDATES = 20;
 
 /**
  * blame 요청 하나에 묻는 파일 수. 40개를 한 번에 물으면 4.1~5.6초가 걸려 요청
@@ -554,7 +569,8 @@ async function findIntegrationBranch(
  *
  * 저장소 전체가 아니라 파일 고르기가 매긴 상위 후보만 blame 으로 묻습니다. 고를
  * 8칸은 어차피 상위 후보에서 나오고, 전체를 물으면 큰 저장소에서 호출이 수십 번으로
- * 늘어납니다. 상위 후보 밖의 파일은 사용자가 짰어도 고르지 않습니다.
+ * 늘어납니다. 상위 후보 밖의 파일은 사용자가 짰어도 고르지 않습니다. 직무 칸 파일만
+ * 칸마다 몇 개 더 묻습니다(`ROLE_FILE_BLAME_CANDIDATES`).
  *
  * 받지 못한 파일이 몇 개뿐이면 그 파일만 사용자가 짠 파일로 치지 않습니다. 팀원
  * 코드가 내 경험으로 나오는 쪽을 막는 장치라서, 모를 때는 빼는 쪽으로 틀립니다.
@@ -575,10 +591,15 @@ async function findAuthoredPaths(
   const login = options.githubLogin;
   if (!login) return { authorship: { status: "not_requested" } };
 
-  const candidates = selectRepositoryEvidenceFiles(snapshot.files, roleId, {
-    ...limits,
-    maxFiles: Math.max(limits.maxFiles, AUTHORSHIP_CANDIDATE_FILES),
-  }).map((file) => file.path);
+  const candidates = [
+    ...new Set([
+      ...selectRepositoryEvidenceFiles(snapshot.files, roleId, {
+        ...limits,
+        maxFiles: Math.max(limits.maxFiles, AUTHORSHIP_CANDIDATE_FILES),
+      }).map((file) => file.path),
+      ...listRoleFileCandidates(snapshot.files, roleId, ROLE_FILE_BLAME_CANDIDATES, limits),
+    ]),
+  ];
   const batches: string[][] = [];
   for (let start = 0; start < candidates.length; start += BLAME_BATCH_SIZE) {
     batches.push(candidates.slice(start, start + BLAME_BATCH_SIZE));

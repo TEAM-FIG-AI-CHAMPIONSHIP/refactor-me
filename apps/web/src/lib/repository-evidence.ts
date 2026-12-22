@@ -87,7 +87,7 @@ export const EXTRA_FILE_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 24;
+export const EVIDENCE_SELECTION_VERSION = 25;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -1122,6 +1122,115 @@ export type EvidenceSelectionOptions = {
   authoredPaths?: ReadonlySet<string>;
 };
 
+/** 저장소 전체 파일 목록에서 한 번만 찾아 두는 것들. 점수와 직무 칸 후보가 같이 봅니다. */
+type RankingContext = {
+  subProjects: ReturnType<typeof detectSubProjects>;
+  platformShells: ReturnType<typeof detectPlatformShells>;
+  shadcnFolders: ReturnType<typeof detectShadcnFolders>;
+};
+
+function rankingContext(files: readonly RepositoryTreeFile[]): RankingContext {
+  return {
+    subProjects: detectSubProjects(files),
+    platformShells: detectPlatformShells(files),
+    shadcnFolders: detectShadcnFolders(files),
+  };
+}
+
+/** 고를 수 있는 파일에 점수를 매깁니다. 순서는 정하지 않습니다. */
+function rankCandidates(
+  files: readonly RepositoryTreeFile[],
+  roleId: string,
+  limits: EvidenceSelectionLimits,
+  context: RankingContext,
+): SelectedEvidenceFile[] {
+  return (
+    files
+      .map((file) =>
+        rankEvidenceFile(
+          file,
+          roleId,
+          limits,
+          context.subProjects,
+          context.platformShells,
+          context.shadcnFolders,
+        ),
+      )
+      .filter((file): file is SelectedEvidenceFile => file !== null)
+      // README 는 근거 파일 자리를 쓰지 않습니다. 설계 §11.2 대로 README 만 인용한
+      // 후보는 강한 근거가 되지 못하는데, 구현 파일이 적은 저장소에서는 남는 칸에
+      // 들어와 근거로 인용됐습니다. `selectRepositoryDescriptionFile` 이 따로 골라
+      // "저장소 설명" 으로 보냅니다 (#340).
+      .filter((file) => file.kind !== "readme")
+  );
+}
+
+/** 예약 자리를 쓸 수 있는 파일인가 — 너무 작거나 도구가 만들어 준 파일은 못 씁니다. */
+function canHoldReservedSlot(
+  candidate: SelectedEvidenceFile,
+  shadcnFolders: RankingContext["shadcnFolders"],
+): boolean {
+  return (
+    (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
+    !isFrameworkBoilerplate(candidate, shadcnFolders)
+  );
+}
+
+/**
+ * 직무 칸 하나의 후보가 될 수 있는 파일인가. 이유는 `selectRepositoryEvidenceFiles`
+ * 안의 "직무 파일 자리" 설명에 있습니다.
+ */
+function canTakeRoleFileSlot(
+  candidate: SelectedEvidenceFile,
+  roleId: string,
+  roleFileRules: readonly RoleFileRule[],
+  context: RankingContext,
+): boolean {
+  return (
+    canHoldReservedSlot(candidate, context.shadcnFolders) &&
+    subProjectPenalty(candidate.path, roleId, context.subProjects) === 0 &&
+    locationPenalty(candidate.path, candidate.kind, context.platformShells) ===
+      0 &&
+    !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
+    !isUnderBenchFolder(candidate.path) &&
+    matchesRoleFile(candidate.path, roleFileRules)
+  );
+}
+
+/**
+ * 직무 칸마다 후보가 될 수 있는 파일을 점수 순으로 `perSlot` 개까지 돌려줍니다 (#410).
+ *
+ * 사용자가 짠 파일을 가려낼 때 씁니다(`github-repository.ts` 의 `findAuthoredPaths`).
+ * blame 은 상위 후보만 묻는데, 거기에는 직무 칸 파일이 목록마다 점수 1등 하나만
+ * 들어갑니다. 직무 칸은 작아서 점수로는 못 들어오는 파일을 위한 자리라, 나머지는
+ * 상위 후보에 들지 못합니다. 그래서 1등이 팀원 파일이면 본인이 짠 직무 칸 파일이
+ * 있어도 blame 을 묻지 않아 칸이 비었습니다. 팀 저장소 표본에서 모바일 18명 중 8명,
+ * 웹 프론트엔드 15명 중 4명이 그랬습니다.
+ *
+ * 여기서는 고르지 않고 물어볼 후보만 늘립니다. 형제 감쇠와 판본 걸러내기는 실제로
+ * 고를 때(`selectRepositoryEvidenceFiles`) 걸립니다.
+ */
+export function listRoleFileCandidates(
+  files: readonly RepositoryTreeFile[],
+  roleId: string,
+  perSlot: number,
+  limits: EvidenceSelectionLimits = DEFAULT_SELECTION_LIMITS,
+): string[] {
+  if (perSlot <= 0 || limits.maxFileBytes <= 0) return [];
+  const context = rankingContext(files);
+  const ranked = rankCandidates(files, roleId, limits, context).sort(compareFiles);
+  const paths = new Set<string>();
+  for (const roleFileRules of roleFileSlotsFor(roleId)) {
+    ranked
+      .filter((candidate) =>
+        canTakeRoleFileSlot(candidate, roleId, roleFileRules, context),
+      )
+      .slice(0, perSlot)
+      .forEach((candidate) => paths.add(candidate.path));
+  }
+  return [...paths];
+}
+
 /**
  * 분석에 보낼 파일을 고른다. 순서는 세 단계다.
  *
@@ -1144,26 +1253,9 @@ export function selectRepositoryEvidenceFiles(
     : roleFileSlotsFor(roleId);
   const { authoredPaths } = options;
 
-  const subProjects = detectSubProjects(files);
-  const platformShells = detectPlatformShells(files);
-  const shadcnFolders = detectShadcnFolders(files);
-  const ranked = files
-    .map((file) =>
-      rankEvidenceFile(
-        file,
-        roleId,
-        limits,
-        subProjects,
-        platformShells,
-        shadcnFolders,
-      ),
-    )
-    .filter((file): file is SelectedEvidenceFile => file !== null)
-    // README 는 근거 파일 자리를 쓰지 않습니다. 설계 §11.2 대로 README 만 인용한
-    // 후보는 강한 근거가 되지 못하는데, 구현 파일이 적은 저장소에서는 남는 칸에
-    // 들어와 근거로 인용됐습니다. `selectRepositoryDescriptionFile` 이 따로 골라
-    // "저장소 설명" 으로 보냅니다 (#340).
-    .filter((file) => file.kind !== "readme")
+  const context = rankingContext(files);
+  const { shadcnFolders } = context;
+  const ranked = rankCandidates(files, roleId, limits, context)
     // 팀원이 짠 파일은 후보에서만 뺍니다. 파일 목록에서 미리 지우고 넘기면 팀원이
     // 만든 `package.json` 도 같이 빠져, 위의 하위 프로젝트 찾기가 `frontend/`
     // `backend/` 를 못 찾고 감점과 직무 칸 제외가 함께 꺼집니다. 그래서 하위
@@ -1211,8 +1303,7 @@ export function selectRepositoryEvidenceFiles(
 
   /** 예약 자리를 쓸 수 있는 파일인가 — 너무 작거나 도구가 만들어 준 파일은 못 씁니다. */
   const canHoldQuota = (candidate: SelectedEvidenceFile) =>
-    (candidate.size ?? 0) >= QUOTA_MIN_BYTES &&
-    !isFrameworkBoilerplate(candidate, shadcnFolders);
+    canHoldReservedSlot(candidate, shadcnFolders);
 
   /**
    * 직무 파일 자리 (#340). 고른 직무의 목록에 맞는 파일 가운데 점수가 가장 높은 것
@@ -1247,15 +1338,8 @@ export function selectRepositoryEvidenceFiles(
    */
   for (const roleFileRules of roleFileSlots) {
     fill(
-      ranked.filter(
-        (candidate) =>
-          canHoldQuota(candidate) &&
-          subProjectPenalty(candidate.path, roleId, subProjects) === 0 &&
-          locationPenalty(candidate.path, candidate.kind, platformShells) ===
-            0 &&
-          !(roleId === "frontend" && isNextServerHandler(candidate.path)) &&
-          !isUnderBenchFolder(candidate.path) &&
-          matchesRoleFile(candidate.path, roleFileRules),
+      ranked.filter((candidate) =>
+        canTakeRoleFileSlot(candidate, roleId, roleFileRules, context),
       ),
       ROLE_FILE_SLOTS,
     );
