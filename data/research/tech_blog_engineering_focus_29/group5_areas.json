@@ -4904,7 +4904,7 @@
   },
   {
     "company": "컬리",
-    "article_count": 19,
+    "article_count": 14,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.135,
@@ -4951,32 +4951,6 @@
               "frontend"
             ],
             "engineering_focus": "Nx의 미성숙한 Bun 지원으로 발생한 패키지 매니저 오인식과 bun.lockb 파싱 실패를 해결하기 위해 Nx 18→21.4+, Bun 1.0→1.2와 텍스트 bun.lock으로 마이그레이션해 모노레포 빌드 호환성을 확보했다.",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "8710b6fe9bbf6e6d",
-            "title": "디자인 컴포넌트 라이브러리를 ‘실제 사용 방식’에 맞게 다시 설계한 이야기",
-            "url": "https://helloworld.kurly.com/blog/klds-web-structure-refactor/",
-            "similarity": 0.8659,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "UMD/CommonJS와 전체 re-export 때문에 트리셰이킹이 되지 않던 React 디자인 시스템을 ESM-only와 package exports 기반 구조로 재설계해 실제 사용 컴포넌트만 번들링되도록 하고 포함 코드 크기를 약 90% 줄였다.",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "02d6ae58ace5a00a",
-            "title": "빌드가 터졌다: 5년 된 CMS 프로젝트의 Webpack4 → Vite 전환",
-            "url": "https://helloworld.kurly.com/blog/cms-vite-%EC%A0%84%ED%99%98%EA%B8%B0/",
-            "similarity": 0.8817,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "5년 된 Webpack 4 CMS의 CI OOM과 느린 피드백 루프를 해결하기 위해 Vite 6·Node.js 22로 마이그레이션해 빌드 시간 48%, 번들 크기 81%를 줄이고 개발 서버 시작을 약 460배 단축했다.",
             "title_only_roles": [
               "frontend"
             ]
@@ -5122,45 +5096,6 @@
               "backend"
             ],
             "engineering_focus": "외부 입고 데이터의 DB 저장과 Kafka 발행 원자성 및 선행 데이터 지연 문제를 해결하기 위해 Namastack Outbox 기반 Outbox Pattern과 10분 간격·최대 144회 Kafka retry topic/DLT 자가 치유 흐름을 적용했다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "2e83f687543a1a91",
-            "title": "Kafka Streams 윈도우 도입기",
-            "url": "https://helloworld.kurly.com/blog/2025-kafka-streams-window/",
-            "similarity": 0.8758,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "특정 시간대 재고 이벤트의 스파이크로 인한 DB 부하를 줄이기 위해 Kafka Streams 5분 Tumbling Window와 grace, reduce, Suppress를 사용해 상품별 최종 집계만 한 번 발행하도록 설계했다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "0841ba1d0bac23a7",
-            "title": "배송 완료 사진 속 객체 탐지를 통한 수기 검수 비용 줄이기",
-            "url": "https://helloworld.kurly.com/blog/2025-delivery-photo-object-detection/",
-            "similarity": 0.8924,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "배송 완료 사진의 퍼플 박스·종이봉투·비닐 상태 수기 검수 비용을 줄이기 위해 pseudo label 생성→사람의 오류 라벨만 수정→재학습을 반복하는 Data-Centric 객체 탐지 파이프라인을 구축했다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "c71736f602da0310",
-            "title": "nginx 설정 없이 우아하게 서비스 점검하기 (下)",
-            "url": "https://helloworld.kurly.com/blog/access-block-2/",
-            "similarity": 0.8604,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "nginx나 업무 RDBMS에 의존하지 않는 서비스 점검 제어를 위해 Google Spreadsheet·BigQuery를 운영 메타데이터 저장소로 사용하고 3분 주기 Redis 캐시 동기화로 빠른 path·사용자 조건 기반 AccessBlock을 구현했다.",
             "title_only_roles": [
               "backend"
             ]
