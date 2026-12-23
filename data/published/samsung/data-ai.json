@@ -7,7 +7,7 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T12:04:31Z",
+  "generatedAt": "2026-12-23T12:38:39Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,7 +17,7 @@
       "id": "dom-samsung-01",
       "label": "환각 차단형 멀티 에이전트·RAG 아키텍처",
       "counts": {
-        "blog": 23
+        "blog": 21
       },
       "evidenceIds": [
         "ev-e5e2f9ed77417740",
@@ -29,8 +29,6 @@
         "ev-646c5b0645783f5f",
         "ev-757949a60495c88a",
         "ev-ad46bb5fa01860f9",
-        "ev-c239bf2a8232b571",
-        "ev-5869213276df5caf",
         "ev-ec649527483ea25d",
         "ev-2146508ce4523962",
         "ev-42f6a69f87065fa3",
@@ -446,20 +444,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.samsung.com/blog/article/76"
-    },
-    {
-      "id": "ev-c239bf2a8232b571",
-      "title": "파인튜닝으로 LLM 편향 개선하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.samsung.com/blog/article/75"
-    },
-    {
-      "id": "ev-5869213276df5caf",
-      "title": "Agentic AI는 어떻게 '생각하는 동료'가 되었나?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.samsung.com/blog/article/73"
     },
     {
       "id": "ev-ec649527483ea25d",

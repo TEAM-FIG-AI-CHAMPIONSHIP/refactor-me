@@ -2430,7 +2430,7 @@
   },
   {
     "company": "삼성",
-    "article_count": 37,
+    "article_count": 35,
     "areas": [
       {
         "area_name": "신뢰 가능한 에이전틱 AI 시스템 설계",
@@ -2571,32 +2571,6 @@
               "data-ai"
             ],
             "engineering_focus": "긴 문서를 LLM에 그대로 넣을 때 발생하는 위치 편향(Lost in the Middle) 문제를 청크 임베딩과 클러스터링 기반 계층적 요약으로 해결하고, Query Rewrite와 Document Profiling을 결합한 Coordinator·Gatekeeper·Output Agent 구조의 멀티 에이전트 아키텍처로 다중 문서 심층 분석 보고서 작성 서비스를 구축함.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "c239bf2a8232b571",
-            "title": "파인튜닝으로 LLM 편향 개선하기",
-            "url": "https://techblog.samsung.com/blog/article/75",
-            "similarity": 0.8716,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "기술 비교 LLM이 기능적 목적·기술적 차별성보다 전략적 가치(SV)에 편중된 판단을 내리는 편향을 확인하고, QLoRA(4bit 양자화+LoRA) 파인튜닝으로 기술 중심 판단 근거를 재작성하도록 학습시켜 어텐션 스코어 변화로 편향 완화를 검증함.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "5869213276df5caf",
-            "title": "Agentic AI는 어떻게 '생각하는 동료'가 되었나?",
-            "url": "https://techblog.samsung.com/blog/article/73",
-            "similarity": 0.8947,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "사람이 조건문으로 워크플로우 분기를 미리 설계해야 했던 LangChain/LangGraph 기반 RAG 시스템의 한계를, 스스로 함수 호출·쿼리 재구성·재시도를 판단하는 Agentic AI로 전환하여 NL2SQL 서비스에 적용하고 에이전트별 LLM 선택과 온디맨드 context 보강으로 비용·응답속도를 최적화함.",
             "title_only_roles": [
               "data-ai"
             ]
