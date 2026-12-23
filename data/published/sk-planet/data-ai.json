@@ -7,10 +7,10 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:19:07Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -27,23 +27,26 @@
       "id": "dom-sk-planet-02",
       "label": "Text2SQL 에이전트와 RAG·벡터 검색 기반 데이터 조회",
       "counts": {
-        "blog": 3
+        "blog": 5
       },
       "evidenceIds": [
         "ev-b11ea943a5059f09",
         "ev-c0184f23ba89d782",
-        "ev-54074a67e41f7667"
+        "ev-54074a67e41f7667",
+        "ev-6ec9ba70bac528e5",
+        "ev-f1719bbf9288b463"
       ]
     },
     {
       "id": "dom-sk-planet-03",
       "label": "외부 LLM 활용 서비스와 음성 변환 파이프라인",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-bf70edc62cc5bb94",
-        "ev-d07b08a6f92f2f17"
+        "ev-d07b08a6f92f2f17",
+        "ev-8704011d98451a74"
       ]
     }
   ],
@@ -135,6 +138,46 @@
         ],
         "evidenceIds": [
           "ev-d07b08a6f92f2f17"
+        ]
+      },
+      {
+        "id": "sg-eeaf309b4c95a783",
+        "title": "검증된 쿼리만 승인 뒤에 실행하고 멈췄다 이어가는 SQL 에이전트 만들기",
+        "body": "Chat DIC Pro는 LLM이 SQL을 새로 만들지 않고 사람이 검증한 쿼리의 ID와 인자만 도구로 넘기고, 실행 직전에 그래프를 멈춰 사용자 승인을 받는다. 대기 상태는 체크포인터에 저장해 새로고침 뒤에도 이어지게 했다. 처음 쓴 Redis 체크포인터는 다중 워커에서 문제가 생겨 MongoDB로 바꿨다. 로컬 SQLite 위에서 같은 구조를 만들면, 승인을 기다리는 도중 프로세스가 죽어도 이어서 실행되는지 직접 확인할 수 있다.",
+        "steps": [
+          "SQLite에 가짜 주문 데이터를 넣고, 미리 검증해 둔 쿼리를 ID와 인자 형태로 등록한다",
+          "질문에서 알맞은 쿼리 ID와 인자를 골라 도구로 넘기는 에이전트를 만들고, 모델이 만든 SQL은 실행 경로에 넣지 않는다",
+          "실행 직전에 LangGraph의 interrupt()로 그래프를 멈추고, 어떤 데이터를 어떤 조건으로 조회할지 보여 준 뒤 승인을 기다린다",
+          "대기 상태를 체크포인터에 저장해, 프로세스를 재시작해도 같은 승인 대기 지점에서 이어 실행되게 한다",
+          "여러 달을 조회하는 질문을 기간 범위 쿼리 하나로 묶어 승인을 한 번만 받게 한다"
+        ],
+        "domainId": "dom-sk-planet-02",
+        "coversItemIds": [
+          "agent-loop",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-6ec9ba70bac528e5"
+        ]
+      },
+      {
+        "id": "sg-ff00f9476a755243",
+        "title": "리랭커 점수를 로그 스케일로 펼쳐 검색 신뢰도를 매기는 근거 검증기 만들기",
+        "body": "QUBA는 임베딩 코사인 유사도가 정답 문서와 엉뚱한 문서를 같은 구간(0.75~0.82)에 놓아 구분하지 못한다는 것을 실측으로 확인했다. 반면 리랭커 점수는 두 쪽이 16~23배 벌어졌지만 값이 0 근처에 몰려 있어서, 선형 0~1로 쓰면 신뢰도가 바닥에 붙었다. 공개 문서 코퍼스에서 정답이 정해진 소규모 평가 묶음을 만들어 두 점수의 분포를 직접 재 보고, 점수를 신뢰도로 바꾸는 규칙을 세운다. 표본이 작은 값은 확률이 아니라 운영 기준이라는 점도 함께 기록한다.",
+        "steps": [
+          "공개 문서 코퍼스에서 질문마다 정답 문서가 정해진 평가 묶음과, 엉뚱하게 검색된 오답 문서 사례를 만든다",
+          "정답 문서와 오답 문서 각각에 대해 임베딩 코사인 유사도와 리랭커 관련도 점수를 재고, 두 점수의 구간이 겹치는지 표로 정리한다",
+          "리랭커 점수가 0 근처에 몰리는 구간을 로그 스케일로 0~1에 펼쳐 검색 신뢰도로 바꾼다",
+          "재보정한 관련도에 근거 문서 수를 가중해 합산하고, 근거가 하나뿐인 경우와 여러 개인 경우의 신뢰도를 비교한다",
+          "리랭커 호출이 실패하면 벡터·BM25 원점수를 섞지 않고 중립값을 쓰도록 폴백을 넣고, 이 폴백이 쓰였다는 사실을 로그로 남긴다"
+        ],
+        "domainId": "dom-sk-planet-02",
+        "coversItemIds": [
+          "retrieval-grounding",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-f1719bbf9288b463"
         ]
       }
     ],
@@ -294,6 +337,20 @@
       "url": "https://techtopic.skplanet.com/chatdic-ai-text2sql/"
     },
     {
+      "id": "ev-6ec9ba70bac528e5",
+      "title": "Chat DIC 1년, 무엇이 바뀌었나: Basic 개선과 Pro 런칭",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/chatdic-1year-pro/"
+    },
+    {
+      "id": "ev-f1719bbf9288b463",
+      "title": "버그 티켓, AI에게 맡겨봤습니다 — QUBA 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/quba/"
+    },
+    {
       "id": "ev-bf70edc62cc5bb94",
       "title": "'우리는 이미 만들고 있었다' - 개발조직 AI 리얼스토리(2025년판)",
       "publishedAt": "",
@@ -306,6 +363,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techtopic.skplanet.com/speech2sing-ai/"
+    },
+    {
+      "id": "ev-8704011d98451a74",
+      "title": "Oozie/Sqoop에서 Airflow/Spark로: 데이터 파이프라인 전환기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techtopic.skplanet.com/spark-airflow-migration/"
     }
   ]
 }

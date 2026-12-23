@@ -513,7 +513,7 @@
   },
   {
     "company": "SK플래닛",
-    "article_count": 13,
+    "article_count": 16,
     "areas": [
       {
         "area_name": "멀티모달 센싱과 웹 기반 실시간 렌더링",
@@ -719,6 +719,32 @@
               "backend",
               "data-ai"
             ]
+          },
+          {
+            "article_id": "6ec9ba70bac528e5",
+            "title": "Chat DIC 1년, 무엇이 바뀌었나: Basic 개선과 Pro 런칭",
+            "url": "https://techtopic.skplanet.com/chatdic-1year-pro/",
+            "similarity": 0.9074,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "LLM과 RAG를 활용하여 SQL 모르는 사용자도 자연어로 데이터를 조회할 수 있도록 하되, 메타데이터 기반 검색 최적화와 LangGraph의 interrupt()로 사용자 승인 흐름을 구현하고 MongoDB 체크포인터로 상태 지속성을 보장하여 대화형 Text-to-SQL 에이전트 구축.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "f1719bbf9288b463",
+            "title": "버그 티켓, AI에게 맡겨봤습니다 — QUBA 개발기",
+            "url": "https://techtopic.skplanet.com/quba/",
+            "similarity": 0.8729,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "LangGraph와 MCP를 활용하여 Jira 버그 티켓에서 원인 분석과 수정안을 자동으로 도출하는 AI Agent를 구축하되, 벡터/BM25/하이브리드 검색 전략과 청킹·리랭킹을 통해 RAG 품질을 최적화하고 신뢰도 계산으로 에이전트의 근거 기반성을 확보.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -901,6 +927,18 @@
               "frontend"
             ],
             "engineering_focus": "기술 블로그의 지속적인 개발자 유입을 확보하기 위해 포스팅 주기를 주 1회로 바꾼 구간별 반응 실험과 GA4 유입 경로 분석을 진행하고, 접속 속도 개선과 헤딩 구조화·요약문·스키마 마크업 등 SEO/AEO 최적화를 병행 적용한 사례",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "8704011d98451a74",
+            "title": "Oozie/Sqoop에서 Airflow/Spark로: 데이터 파이프라인 전환기",
+            "url": "https://techtopic.skplanet.com/spark-airflow-migration/",
+            "similarity": 0.869,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "1,200개 데이터 파이프라인을 Oozie/Sqoop에서 Airflow/Spark로 전환하면서 Parquet 포맷과 Two-Pass 병렬 추출로 입수 성능을 개선하고, Executor 메모리의 Execution/User 영역 분리와 Row Group Pruning으로 쿼리 응답 속도를 최적화.",
             "title_only_roles": []
           }
         ],
