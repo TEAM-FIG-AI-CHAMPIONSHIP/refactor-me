@@ -7,17 +7,17 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:10:28Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-toss-01",
       "label": "LLM 프로덕션 적용과 서빙 엔지니어링",
       "counts": {
-        "blog": 6
+        "blog": 14
       },
       "evidenceIds": [
         "ev-9bb8e6b96e74d36e",
@@ -25,30 +25,42 @@
         "ev-1aed3551b553f04e",
         "ev-fd707c368cc0b2c5",
         "ev-b5b6b1b14b30f290",
-        "ev-47bf9aa9c5c21614"
+        "ev-47bf9aa9c5c21614",
+        "ev-77c921f4414263ca",
+        "ev-62bf04b0d42992c8",
+        "ev-7ecb2221c396cfc6",
+        "ev-0dbd2fd1a674872c",
+        "ev-bb2369aa8ac3a010",
+        "ev-45976efbcb25f9b2",
+        "ev-ae9b4b0a79ed865d",
+        "ev-038abdb224604c1e"
       ]
     },
     {
       "id": "dom-toss-02",
       "label": "AI 에이전트 API 자동화 MCP 서버",
       "counts": {
-        "blog": 1
+        "blog": 3
       },
       "evidenceIds": [
-        "ev-3755653e9731090b"
+        "ev-3755653e9731090b",
+        "ev-6dc8af96609e74f4",
+        "ev-43449c926d28cf31"
       ]
     },
     {
       "id": "dom-toss-03",
       "label": "생체인증·연합학습과 AI 기반 실험·테스트",
       "counts": {
-        "blog": 4
+        "blog": 6
       },
       "evidenceIds": [
         "ev-61df834c4c3deaa8",
         "ev-0edd0241285f160c",
         "ev-5215549ca0263048",
-        "ev-f82270fa6977082b"
+        "ev-f82270fa6977082b",
+        "ev-57b60c0d6282f4e8",
+        "ev-18d955999d2a1684"
       ]
     },
     {
@@ -194,6 +206,48 @@
         ],
         "evidenceIds": [
           "ev-306dc8138da3748c"
+        ]
+      },
+      {
+        "id": "sg-588f244217d27e62",
+        "title": "LLM 호출 로그를 시스템 프롬프트 해시로 묶어 반복 작업을 소형 분류 모델로 대체하기",
+        "body": "LLM 호출이 늘면 비용과 지연이 문제가 되는데, 모든 호출이 범용 LLM의 능력을 필요로 하지는 않습니다. 같은 역할을 부여한 시스템 프롬프트 앞부분의 해시로 가상 호출 로그를 작업 단위로 묶고, 비용이 큰 작업부터 소형 분류 모델을 학습해 보세요. Confidence가 기준 이상인 요청만 소형 모델이 처리하고 나머지는 LLM으로 넘기면, 목표 일치율을 높일수록 처리 비율(coverage)이 얼마나 줄어드는지 수치로 보여줄 수 있습니다.",
+        "steps": [
+          "Few-shot 예제만 다르고 역할 정의는 같은 시스템 프롬프트를 쓰는 작업 여러 개의 가상 LLM 호출 로그를 생성한다",
+          "시스템 프롬프트 앞부분을 해시한 값으로 로그를 작업 단위로 묶고 작업별 호출량과 추정 토큰 비용을 집계한다",
+          "비용 상위 작업 중 응답에서 레이블을 안정적으로 뽑을 수 있는 작업을 골라 소형 분류 모델을 학습한다",
+          "목표 일치율별로 Confidence 최소 점수를 바꿔 가며 채택 비율과 기존 LLM 판단과의 일치율을 표로 정리한다",
+          "Confidence가 기준 이상이면 소형 모델 결과를 쓰고 미만이면 LLM 호출로 넘기는 분기를 구현해 줄어든 토큰 수를 센다"
+        ],
+        "domainId": "dom-toss-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "train-compare",
+          "metric-definition"
+        ],
+        "evidenceIds": [
+          "ev-ae9b4b0a79ed865d"
+        ]
+      },
+      {
+        "id": "sg-de97cb878097c36f",
+        "title": "시간별 피처 파티션과 업로드 지연을 흉내 내 학습·서빙 피처 값 불일치를 재현하고 없애기",
+        "body": "추천 모델은 같은 쿼리로 만든 피처를 쓰더라도, 테이블마다 업로드가 끝나는 시점이 달라 학습 때와 서빙 때 서로 다른 파티션 값을 볼 수 있습니다. 시간별 파티션이 쌓이는 피처 테이블을 가짜 데이터로 만들고 요청이 실제로 쓴 파티션을 로그에 남겨, 요청 시각으로 파티션을 고르는 방식과 기록으로 고르는 방식이 서빙 값을 얼마나 재현하는지 비교해 보세요. 업로드 중 행별 갱신과 집계에서 빠진 키가 남는 문제까지 재현해 블루/그린 전환으로 해결하면 Training-Serving Skew를 직접 설명할 수 있습니다.",
+        "steps": [
+          "사용자 피처와 상품 피처 테이블을 시간별 파티션으로 만들고 테이블마다 업로드 완료 시각을 다르게 지연시킨다",
+          "추천 요청 로그를 생성하면서 요청이 실제로 사용한 파티션을 테이블별로 함께 기록한다",
+          "요청 시각으로 파티션을 고른 학습 데이터와 기록한 파티션으로 고른 학습 데이터를 각각 만들어 서빙 당시 값과 일치하는 비율을 비교한다",
+          "업로드 도중 일부 행만 새 값으로 갱신된 상태를 만들어 파티션 정보와 실제 값이 어긋나는 요청을 찾아낸다",
+          "집계 대상에서 빠진 사용자·상품 조합이 TTL 만료 전까지 계속 조회되는 경우를 재현하고 새 영역에 적재한 뒤 빠진 행을 삭제하고 전환하는 방식으로 없앤다"
+        ],
+        "domainId": "dom-toss-01",
+        "coversItemIds": [
+          "feature-transform",
+          "incremental-load",
+          "data-validation"
+        ],
+        "evidenceIds": [
+          "ev-45976efbcb25f9b2"
         ]
       }
     ],
@@ -372,11 +426,81 @@
       "url": "https://toss.tech/article/vulnerability-analysis-automation-1"
     },
     {
+      "id": "ev-77c921f4414263ca",
+      "title": "페이퍼 제로 #2: 개발 없이 만드는 접수 화면",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/paper-zero-2"
+    },
+    {
+      "id": "ev-62bf04b0d42992c8",
+      "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/securities-llm-gateway"
+    },
+    {
+      "id": "ev-7ecb2221c396cfc6",
+      "title": "목적마다, 상품마다 늘던 모델을 하나로: 금융 도메인에 멀티태스크 학습 적용하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/multi-task-learning-in-finance"
+    },
+    {
+      "id": "ev-0dbd2fd1a674872c",
+      "title": "디자인 시스템 만들던 디자이너가 3D 그래픽을 그린다면",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/bankbook_graphic"
+    },
+    {
+      "id": "ev-bb2369aa8ac3a010",
+      "title": "판단에만 집중하세요: 토스 타겟팅 모델 개발 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/targeting-model-automation"
+    },
+    {
+      "id": "ev-45976efbcb25f9b2",
+      "title": "같은 모델, 다른 예측",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/training-serving-skew"
+    },
+    {
+      "id": "ev-ae9b4b0a79ed865d",
+      "title": "손가락 튕기기로 LLM 비용 줄이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/snap-llm-cost-reduction"
+    },
+    {
+      "id": "ev-038abdb224604c1e",
+      "title": "서비스 개발에 집중할 수 있는 AI 플랫폼 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/ai-platform-foundation"
+    },
+    {
       "id": "ev-3755653e9731090b",
       "title": "API 연동 자동화를 위한 여정: 토스는 왜 사내 MCP 서버를 개발하였는가? with Spring-AI",
       "publishedAt": "",
       "source": "blog",
       "url": "https://toss.tech/article/internal-mcp-server"
+    },
+    {
+      "id": "ev-6dc8af96609e74f4",
+      "title": "페이퍼 제로 #4: 스캐너에 올리면 끝, 버튼 한 번으로 OCR까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/paper-zero-4"
+    },
+    {
+      "id": "ev-43449c926d28cf31",
+      "title": "지표 뒤에 숨은 맥락을 한눈에: New20 Timeline Hub 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/new20-timeline-hub"
     },
     {
       "id": "ev-61df834c4c3deaa8",
@@ -405,6 +529,20 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://toss.tech/article/data-analyst-ab-test"
+    },
+    {
+      "id": "ev-57b60c0d6282f4e8",
+      "title": "페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/paper-zero-3"
+    },
+    {
+      "id": "ev-18d955999d2a1684",
+      "title": "TASTE, 토스의 추천 파운데이션 플랫폼",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://toss.tech/article/taste"
     },
     {
       "id": "ev-306dc8138da3748c",

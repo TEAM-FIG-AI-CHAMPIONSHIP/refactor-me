@@ -1236,7 +1236,7 @@
   },
   {
     "company": "비바리퍼블리카 / 토스",
-    "article_count": 39,
+    "article_count": 57,
     "areas": [
       {
         "area_name": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
@@ -1415,6 +1415,110 @@
               "backend"
             ],
             "engineering_focus": "20년 PG 레거시를 중단 없이 현대화하기 위해 AWS 기반 신규 개발과 IDC 레거시 점진 개선을 Two Track으로 병행하고 HTTP/3·TLS 1.3·Multi-Layer Cache 등 공통 플랫폼 기능을 단계적으로 도입했다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "77c921f4414263ca",
+            "title": "페이퍼 제로 #2: 개발 없이 만드는 접수 화면",
+            "url": "https://toss.tech/article/paper-zero-2",
+            "similarity": 0.8766,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "JSON 스키마 기반 블록 조립으로 개발 없이 접수 화면을 만드는 고객접수메이커를 개발했고, 공통 렌더링 엔진으로 어드민 프로토타입과 고객 앱의 동작 일관성을 보장했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "62bf04b0d42992c8",
+            "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
+            "url": "https://toss.tech/article/securities-llm-gateway",
+            "similarity": 0.8897,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "내부 GPU 모델과 클라우드 모델을 통합하는 LLM 게이트웨이를 구축하고, 원인별 실패 분류·재시도·서킷 브레이커·시도별 타임아웃으로 클라우드 모델 호출의 최종 성공률 99.99%를 달성했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "7ecb2221c396cfc6",
+            "title": "목적마다, 상품마다 늘던 모델을 하나로: 금융 도메인에 멀티태스크 학습 적용하기",
+            "url": "https://toss.tech/article/multi-task-learning-in-finance",
+            "similarity": 0.8689,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "멀티태스크 학습으로 목적과 상품별로 증가하던 수십~수백 개의 개별 예측 모델을 하나의 모델로 통합하여 운영 효율성을 높이고 성능을 개선",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "0dbd2fd1a674872c",
+            "title": "디자인 시스템 만들던 디자이너가 3D 그래픽을 그린다면",
+            "url": "https://toss.tech/article/bankbook_graphic",
+            "similarity": 0.8752,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "AI와 협력하여 디자인 시스템 기반의 UI 디자이너가 WebGL 셰이더와 3D 모델링 코드를 작성하고 반복 개선하여 새로운 비주얼을 구현",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "bb2369aa8ac3a010",
+            "title": "판단에만 집중하세요: 토스 타겟팅 모델 개발 자동화",
+            "url": "https://toss.tech/article/targeting-model-automation",
+            "similarity": 0.878,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "타겟팅 모델 개발 파이프라인에서 피쳐 선택·모델 평가·비교·모니터링을 자동화하여 ML 엔지니어가 모델 판단에 집중할 수 있도록 개선",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "45976efbcb25f9b2",
+            "title": "같은 모델, 다른 예측",
+            "url": "https://toss.tech/article/training-serving-skew",
+            "similarity": 0.8633,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "추천 모델의 학습 시점과 서빙 시점에서 피처 값이 달라지는 Training-Serving Skew를 Point-in-Time 조인과 블루/그린 배포를 통해 해결하고, 파티션 정보 기록으로 불일치를 감지하는 방식으로 개선.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "ae9b4b0a79ed865d",
+            "title": "손가락 튕기기로 LLM 비용 줄이기",
+            "url": "https://toss.tech/article/snap-llm-cost-reduction",
+            "similarity": 0.8827,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "LLM 호출 로그를 자동으로 분석하여 내재화 후보를 발굴하고 소형 분류 모델을 학습·배포하는 SNAP(Selective Native AI Processing)으로 LLM 호출과 비용을 선택적으로 절감.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "038abdb224604c1e",
+            "title": "서비스 개발에 집중할 수 있는 AI 플랫폼 만들기",
+            "url": "https://toss.tech/article/ai-platform-foundation",
+            "similarity": 0.8999,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "생성형 AI 모델 호출을 위한 GenAI Portal과 LLM Gateway, MCP Gateway를 통해 모델 선택·권한·비용 관리, 보안 검사(프롬프트 인젝션·개인정보 탐지), 사용량 제한, PTU와 PAYG 경로 최적화를 통합 관리하기",
             "title_only_roles": []
           }
         ],
@@ -1680,6 +1784,34 @@
               "backend",
               "data-ai"
             ]
+          },
+          {
+            "article_id": "6dc8af96609e74f4",
+            "title": "페이퍼 제로 #4: 스캐너에 올리면 끝, 버튼 한 번으로 OCR까지",
+            "url": "https://toss.tech/article/paper-zero-4",
+            "similarity": 0.8838,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend",
+              "mobile"
+            ],
+            "engineering_focus": "스캐너 SDK 콜백과 자체 OCR을 활용하여 종이 서류 뭉치의 자동 스캔·업로드·접수 파이프라인을 구축하고, 스텁 기반 테스트와 HTTP 연결 제한 튜닝으로 안정성을 확보했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "43449c926d28cf31",
+            "title": "지표 뒤에 숨은 맥락을 한눈에: New20 Timeline Hub 만들기",
+            "url": "https://toss.tech/article/new20-timeline-hub",
+            "similarity": 0.8698,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend",
+              "mobile"
+            ],
+            "engineering_focus": "배포·PR·정책 문서·회의록 등 흩어진 제품 변경 기록을 자동으로 수집하여 시간축 중심으로 정리하고 질문별 맥락 보기를 제공하는 대시보드 구축",
+            "title_only_roles": []
           }
         ],
         "id": "toss-02",
@@ -1890,6 +2022,30 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "57b60c0d6282f4e8",
+            "title": "페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지",
+            "url": "https://toss.tech/article/paper-zero-3",
+            "similarity": 0.8757,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "외부 송수신 시스템을 대체하는 자체 웹팩스 시스템을 구축하여 팩스 도착 감지와 업무 시스템 자동 등록을 실현했고, PDF-TIFF 변환 및 콜백 보정 배치로 데이터 유실을 방지했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "18d955999d2a1684",
+            "title": "TASTE, 토스의 추천 파운데이션 플랫폼",
+            "url": "https://toss.tech/article/taste",
+            "similarity": 0.8764,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "다양한 사용자 행동을 멀티태스크 학습으로 함께 모델링하여 공통 사용자 임베딩을 생성하고, 이를 추천 모델과 IM Auto Targeting에 활용하는 추천 파운데이션 플랫폼 구축.",
+            "title_only_roles": []
           }
         ],
         "id": "toss-03",
@@ -2065,6 +2221,78 @@
             "similarity": 0.8636,
             "roles": [],
             "engineering_focus": "가맹점 호환성과 결제 무중단을 유지하면서 결제창·SDK·Open API·원장·정산·인프라·보안을 영역별로 점진 현대화한 PG 레거시 개편 프로그램의 전체 방향을 소개한다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "b68469568aa857a7",
+            "title": "은행 망 안에서 WebRTC로 영상 인증 시스템 만들기",
+            "url": "https://toss.tech/article/webrtc-video-verification",
+            "similarity": 0.8668,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "은행 망 분리 환경에서 WebRTC P2P와 LiveKit SFU 미디어 서버를 활용하여 영상 인증 시스템을 구축했고, 무중단 배포와 트랙 단위 녹화로 안정성을 확보했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "240c9b7875df77b4",
+            "title": "실행은 격리하고, 세션은 이어간다: 망분리 환경의 Agent Platform 설계기",
+            "url": "https://toss.tech/article/agent-platform-foundation",
+            "similarity": 0.8734,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "망분리 환경에서 에이전트 코드 실행을 Linux namespace와 프로세스 격리로 샌드박스화하고, 작업 파일과 대화 상태를 분리 관리하여 세션 연속성을 유지하는 Agent Platform 설계.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "20d38d50bbb831d3",
+            "title": "머릿속에 있던 로그 정의 기준을 모두의 AI 스킬로 만들기",
+            "url": "https://toss.tech/article/dataops-log-definition-skill",
+            "similarity": 0.8639,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "로그 정의의 규칙과 도메인 맥락을 AI 스킬로 체계화하여 DataOps Manager들이 일관되고 표준화된 방식으로 앱로그 명세를 정의하고 관리할 수 있도록 개선.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "fb81b442df2fad5b",
+            "title": "토스뱅크가 패키지를 관리하는 방식 #2: 토스뱅크 패키지의 세 가지 기준",
+            "url": "https://toss.tech/article/package-management-2",
+            "similarity": 0.8623,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "패키지 개발 시 원본 문법과 모듈 구조를 유지하고 최종 트랜스파일링과 번들링을 호스트에 위임하며, declaration sourcemap으로 원본 코드 디버깅을 가능하게 하는 패키지 관리 기준 정립.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "9f15c37bdfdc099a",
+            "title": "토스뱅크가 패키지를 관리하는 방식 #1: 패키지를 ESM으로만 제공하기로 했어요",
+            "url": "https://toss.tech/article/package-management-1",
+            "similarity": 0.8671,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "패키지를 Dual package(ESM과 CJS 동시 제공)에서 ESM-only로 전환하여 모듈 상태 분열(Dual package hazard)과 타입 연결 복잡성을 제거하고 개발 운영 비용을 단순화하기",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "2e7f5b177740710c",
+            "title": "Spark Connect on Kubernetes #2: Operator로 만드는 Control Plane",
+            "url": "https://toss.tech/article/spark-connect-on-kubernetes-2",
+            "similarity": 0.8849,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "Kubernetes에서 Spark Connect 서버의 생명주기를 관리하기 위해 Apache Spark Operator와 Spark Tenant Operator를 계층화하고, Blue-Green 배포와 메모리 관리(MALLOC_ARENA_MAX 최적화)로 장기 실행 안정성을 확보하기",
             "title_only_roles": []
           }
         ],

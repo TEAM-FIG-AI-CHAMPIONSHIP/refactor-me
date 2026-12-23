@@ -698,6 +698,188 @@
         "loop_id": "first-1223-buzzvil"
       }
     },
+    "비바리퍼블리카 / 토스": {
+      "42faf4355acc5ebf": {
+        "title": "CPU 뼛속까지 써먹고, Milvus 사이징 기준을 만들기까지",
+        "url": "https://toss.tech/article/milvus-optimization-and-sizing",
+        "published_at": "2026-10-12T01:00:00+00:00",
+        "engineering_focus": "Milvus 벡터 검색에서 HNSW 인덱스의 CPU 캐시 효율성(IPC, SIMD/AVX-512 활용)과 NUMA 메모리 배치를 최적화하고, 검색 조건·벡터 차원·서버 구성을 연결한 사이징 시뮬레이터를 구축하여 처리량 41% 향상 달성하기",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "toss-04",
+            "area_name": "인프라 운영과 대규모 설정 관리",
+            "similarity": 0.8602
+          },
+          {
+            "area_id": "toss-02",
+            "area_name": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+            "similarity": 0.8581
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "4d9fa8f7b66f3014": {
+        "title": "디자인 시스템이 있는데도 화면은 왜 제각각일까?",
+        "url": "https://toss.tech/article/loan_review",
+        "published_at": "2026-11-25T08:06:00+00:00",
+        "engineering_focus": "업무 도구의 반복되는 화면 구조를 패턴으로 정의하고 문서화하여 상품별로 흩어진 디자인 기준을 플랫폼 차원에서 통일",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "toss-02",
+            "area_name": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+            "similarity": 0.8585
+          },
+          {
+            "area_id": "toss-01",
+            "area_name": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+            "similarity": 0.8559
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "61414758e9cf1a74": {
+        "title": "같은 파일을 몇 ms 차이로 열고 닫았을 뿐인데: 2년 묵은 NFS 타임아웃 추적기",
+        "url": "https://toss.tech/article/nfs-open-close-timeout",
+        "published_at": "2026-12-15T01:57:00+00:00",
+        "engineering_focus": "NFSv4.1 클라이언트와 서버 간 파일 열림 상태 동기화의 경쟁 조건을 커널 타임아웃 메커니즘과 NFS 프로토콜 분석으로 추적하여 해결",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "toss-04",
+            "area_name": "인프라 운영과 대규모 설정 관리",
+            "similarity": 0.85
+          },
+          {
+            "area_id": "toss-02",
+            "area_name": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+            "similarity": 0.8488
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "a080a28ff461b323": {
+        "title": "추천 후보는 많을수록 좋을까? TopK를 최적화해 전환율을 높인 방법",
+        "url": "https://toss.tech/article/53545",
+        "published_at": "2026-10-01T01:26:00+00:00",
+        "engineering_focus": "추천 시스템에서 리트리벌 모델별 TopK를 정수계획법으로 최적화하여 모델별 가치 곡선을 반영하고 전체 후보 수를 절반 감소시키면서 사용자 전환율 7.55% 향상하기",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "toss-05",
+            "area_name": "비즈니스 지표 설계와 데이터 리터러시",
+            "similarity": 0.8565
+          },
+          {
+            "area_id": "toss-01",
+            "area_name": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+            "similarity": 0.8505
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "a0ffe9da4bda811e": {
+        "title": "실행은 도메인별로, 문맥은 한 레포에",
+        "url": "https://toss.tech/article/dw-airflow-migration",
+        "published_at": "2026-10-16T06:15:00+00:00",
+        "engineering_focus": "dbt와 Cosmos를 활용하여 도메인별 Airflow 클러스터로 DW 파이프라인을 분산하고, 선언적 SQL 모델과 메타데이터로 DAG 코드를 간소화하며 파이프라인 실행 시간을 단축.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "toss-04",
+            "area_name": "인프라 운영과 대규모 설정 관리",
+            "similarity": 0.8578
+          },
+          {
+            "area_id": "toss-02",
+            "area_name": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+            "similarity": 0.8567
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "c46c624fd55cad38": {
+        "title": "평균 CPU는 여유로운데, 커밋은 왜 느릴까?",
+        "url": "https://toss.tech/article/nic-interrupt-bottleneck",
+        "published_at": "2026-10-19T03:07:00+00:00",
+        "engineering_focus": "Oracle 커밋 지연 원인을 NIC 인터럽트가 특정 CPU 소켓에 몰려 있는 문제로 파악하고, 본딩을 Active-Standby에서 Active-Active로 변경하여 인터럽트를 두 소켓으로 분산.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "toss-04",
+            "area_name": "인프라 운영과 대규모 설정 관리",
+            "similarity": 0.8525
+          },
+          {
+            "area_id": "toss-02",
+            "area_name": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+            "similarity": 0.8482
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "c8868dfb5f77b267": {
+        "title": "더 빠르고 안전하게: 토스증권 셀프서비스 ML 플랫폼 구축기",
+        "url": "https://toss.tech/article/securities-ml-platform",
+        "published_at": "2026-12-16T05:07:00+00:00",
+        "engineering_focus": "Kubeflow 기반 ML 플랫폼 MLHub에서 사용자 직접 실행을 위해 프리셋·자동 검증·소유자 추적·조건부 GPU 회수 안전장치를 구현했습니다.",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "toss-03",
+            "area_name": "보안·테스트 자동화와 데이터 기반 실험",
+            "similarity": 0.8749
+          },
+          {
+            "area_id": "toss-01",
+            "area_name": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+            "similarity": 0.8743
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "cc6a5a9f6808a297": {
+        "title": "사람 손을 덜 타는 데이터 파이프라인",
+        "url": "https://toss.tech/article/dw-pipeline-automation",
+        "published_at": "2026-12-21T08:08:00+00:00",
+        "engineering_focus": "단일 Airflow를 도메인별 클러스터로 분리하면서 dbt 기반 선언적 파이프라인으로 전환하고, 자동 Source 동기화·Deferrable Sensor·의존성 추적을 통해 사람의 수동 개입을 최소화했습니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "toss-02",
+            "area_name": "SDK·API 연동 생태계와 QA 플랫폼 구축",
+            "similarity": 0.8559
+          },
+          {
+            "area_id": "toss-04",
+            "area_name": "인프라 운영과 대규모 설정 관리",
+            "similarity": 0.8559
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      },
+      "e01215418d789ebd": {
+        "title": "그냥 넘기던 약관, 제대로 이해하게 만들 수 있을까?",
+        "url": "https://toss.tech/article/terms",
+        "published_at": "2026-12-04T06:52:00+00:00",
+        "engineering_focus": "금융 약관을 사용자가 제대로 이해하도록 종이 서류의 시각적 위계와 스크롤 경험을 모바일 화면에 옮겨 구현하여 법적 설명의무를 지키면서 전환율을 개선",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "toss-01",
+            "area_name": "레거시 시스템 재설계와 AI/LLM 엔지니어링 적용",
+            "similarity": 0.8671
+          },
+          {
+            "area_id": "toss-03",
+            "area_name": "보안·테스트 자동화와 데이터 기반 실험",
+            "similarity": 0.8662
+          }
+        ],
+        "loop_id": "first-1223-toss"
+      }
+    },
     "삼성": {
       "4b838fc6e163f22c": {
         "title": "DynamoDB Export를 BigQuery CDC로 처리하기까지",

@@ -384,23 +384,23 @@
       "mark": "토",
       "logoSrc": "/companies/toss.png",
       "careersUrl": "https://toss.im/career/jobs",
-      "evidenceCount": 29,
+      "evidenceCount": 47,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 9
+          "evidenceCount": 27
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 8
+          "evidenceCount": 24
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 13
+          "evidenceCount": 25
         }
       ]
     },
