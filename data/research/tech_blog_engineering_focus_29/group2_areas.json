@@ -6644,7 +6644,7 @@
   },
   {
     "company": "컴투스",
-    "article_count": 31,
+    "article_count": 29,
     "areas": [
       {
         "area_name": "게임 데이터 애널리틱스 플랫폼(Hive 애널리틱스)",
@@ -7083,32 +7083,6 @@
               "backend"
             ],
             "engineering_focus": "일반 로드밸런서가 NIC 수신 패킷을 커널 네트워크 스택과 유저 영역으로 복사하면서 발생하는 컨텍스트 전환 비용 문제를, eBPF/XDP로 NIC 단에서 제로카피 방식으로 패킷을 포워딩하도록 구현하고 veth 환경에서 Nginx 기반 L4/L7 로드밸런서와 레이턴시·RPS·CPU 사용량을 비교 측정함.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "482d5334b647fa0f",
-            "title": "Argo CD로 확장하는 GitOps 운영 전략: 멀티 클러스터 환경에서 App of Apps와 ApplicationSet의 조합",
-            "url": "https://on.com2us.com/tech/kubernetes-gitops-argocd-multi-cluster-deployment/",
-            "similarity": 0.8831,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "서비스와 클러스터가 늘어나며 Application YAML을 개별 작성해야 하는 관리 부담 문제를, Argo CD의 App of Apps 패턴과 Generator/Template 기반 ApplicationSet을 하이브리드로 결합하고 AppProject로 RBAC·네임스페이스 범위를 통제해 멀티 클러스터 GitOps 배포를 자동화함.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "06b74089b194441c",
-            "title": "IDC 기반 게임 백엔드 플랫폼의 클라우드 전환 여정: 인프라 기획자의 고민과 성공 전략",
-            "url": "https://on.com2us.com/tech/cloud/",
-            "similarity": 0.8835,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "물리 서버 기반 IDC 인프라의 높은 초기 비용과 트래픽 변화 대응 한계를, 퍼블릭 클라우드로 전환하며 IaC 기반 자동화 배포, 전용선을 통한 IDC-클라우드 간 안정적 통신, 통합 로그 시스템 구축, Multi-AZ·Multi-리전 운영으로 해결함.",
             "title_only_roles": [
               "backend"
             ]
