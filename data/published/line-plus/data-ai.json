@@ -7,45 +7,48 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:27:21Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-line-plus-01",
       "label": "대규모 데이터 레이크와 콘텐츠 모더레이션",
       "counts": {
-        "blog": 5
+        "blog": 6
       },
       "evidenceIds": [
         "ev-23cf6350ff5eb6c3",
         "ev-c11b5345951a8b7b",
         "ev-61b374ee9d7ece39",
         "ev-3e331a33fd4c18ba",
-        "ev-c05502800f7d06e0"
+        "ev-c05502800f7d06e0",
+        "ev-9443799cf2504c00"
       ]
     },
     {
       "id": "dom-line-plus-02",
       "label": "LLM 활용 개발 도구와 온디바이스 AI 모델",
       "counts": {
-        "blog": 5
+        "blog": 7
       },
       "evidenceIds": [
         "ev-468431b8d6341b94",
         "ev-d79b592842b1ef3a",
         "ev-06db977f83407f24",
         "ev-55240cda3659fef2",
-        "ev-ff858639672af3af"
+        "ev-ff858639672af3af",
+        "ev-55b0990238b2424c",
+        "ev-0da15a0a39a9f646"
       ]
     },
     {
       "id": "dom-line-plus-03",
       "label": "LLM 에이전트·MCP 기반 사내 개발 자동화",
       "counts": {
-        "blog": 17
+        "blog": 21
       },
       "evidenceIds": [
         "ev-c7d00573c02ce3e7",
@@ -64,14 +67,18 @@
         "ev-80a653d5f3b7f721",
         "ev-3bfa0d87bfb39ff2",
         "ev-ebd12886f6888a58",
-        "ev-4304943751d9463a"
+        "ev-4304943751d9463a",
+        "ev-c2be9651f4683a34",
+        "ev-898baa550c141ad9",
+        "ev-6094d55f616e9303",
+        "ev-ff03b999c30df661"
       ]
     },
     {
       "id": "dom-line-plus-05",
       "label": "AI 에이전트 보안과 가드레일 모델 고도화",
       "counts": {
-        "blog": 7
+        "blog": 8
       },
       "evidenceIds": [
         "ev-9cf6399309a56819",
@@ -80,7 +87,8 @@
         "ev-a1dc6e658ae1888b",
         "ev-46d2696d24341575",
         "ev-cfc971c40af32324",
-        "ev-91f7d0703240603d"
+        "ev-91f7d0703240603d",
+        "ev-2bb7c457816dd370"
       ]
     }
   ],
@@ -189,6 +197,48 @@
         ],
         "evidenceIds": [
           "ev-a1dc6e658ae1888b"
+        ]
+      },
+      {
+        "id": "sg-3caca98d63dcd6c2",
+        "title": "검수 끝난 텍스트와 비슷한 글을 MinHash로 찾아 k-NN으로 분류하기",
+        "body": "라인플러스는 콘텐츠 모더레이션에서 이미 검수한 글과 표기만 조금 다른 텍스트를 사람이 반복 확인하는 부담을 줄이려고, MinHash 검색과 k-NN 분류를 결합한 유사 텍스트 필터를 만들었습니다. 공개 채팅 말뭉치나 직접 만든 가짜 데이터로 같은 구조를 만들어 보세요. 단어 bigram shingle과 MinHash 시그니처로 후보를 빠르게 찾고, 상위 후보만 정확한 Jaccard 유사도로 다시 순위를 매깁니다. 1-NN과 5-NN의 분류 정확도를 비교하고, 반복 패턴이 만드는 거짓 양성을 가중 Jaccard로 줄이는 데까지 가면 유사도 임계값에 따른 처리 비율과 정확도의 맞바꿈을 숫자로 설명할 수 있습니다.",
+        "steps": [
+          "검수 완료 텍스트와 표기만 다른 변형 텍스트를 섞은 가짜 데이터셋을 만든다",
+          "텍스트를 단어 bigram shingle로 나누고 해시 40개의 MinHash 시그니처로 바꿔 근사 유사도를 계산한다",
+          "근사 유사도 상위 30개 후보에 정확한 Jaccard 유사도를 다시 계산해 순위를 재조정한다",
+          "유사도 상위 5개 사례의 유사도를 정책별로 합산하는 5-NN 분류와 1-NN 분류의 정확도를 비교한다",
+          "같은 이모티콘을 수십 번 반복한 텍스트가 반복 횟수 기준을 넘으면 유사 쌍에서 제외하도록 가중 Jaccard 유사도를 구현한다",
+          "유사도 임계값을 0.5부터 0.9까지 바꿔 가며 처리 비율과 분류 정확도가 어떻게 맞바뀌는지 표로 정리한다"
+        ],
+        "domainId": "dom-line-plus-01",
+        "coversItemIds": [
+          "feature-transform",
+          "train-compare"
+        ],
+        "evidenceIds": [
+          "ev-9443799cf2504c00"
+        ]
+      },
+      {
+        "id": "sg-051024b34a6a4c29",
+        "title": "LLM이 만든 SQL의 접근 테이블과 노출 컬럼을 실행 전에 검증하고 수정 힌트 돌려주기",
+        "body": "라인플러스 대화형 BI는 LLM이 만든 SQL이 권한 밖 리소스를 조회하거나 민감 컬럼을 노출하는 위험을 프롬프트가 아니라 실행 직전의 Query Guardrail로 막았습니다. 로컬 SQLite 같은 작은 DB에 가짜 판매 테이블과 개인정보 컬럼을 만들고 같은 구조를 직접 구현해 보세요. SELECT * 확장, 별칭, 서브쿼리까지 따라가 최종 노출 컬럼 집합을 계산하면 문자열 매칭이 놓치는 우회 쿼리를 직접 확인할 수 있습니다. 차단만 하지 않고 어떤 정책의 어떤 컬럼이 문제인지 수정 힌트를 구조화해 돌려주면, LLM이 SQL을 스스로 고치는 루프까지 닫을 수 있습니다.",
+        "steps": [
+          "가짜 주문 테이블과 개인 식별자 컬럼을 가진 사용자 테이블을 만들고 사용자별 접근 가능 테이블 목록과 금지 컬럼 목록을 정의한다",
+          "SQL을 파싱해 쿼리가 접근하는 테이블 목록을 뽑고 사용자 권한과 대조한다",
+          "SELECT * 확장, 별칭, 서브쿼리를 따라가 최종 노출 컬럼 집합을 계산하고 금지 컬럼이 포함되면 차단한다",
+          "위반한 정책 종류, 문제가 된 테이블이나 컬럼, 수정 방향 힌트를 담은 구조화된 응답을 반환한다",
+          "LLM이 만든 SQL이 차단되면 힌트를 읽고 SQL을 다시 쓰는 재시도 루프를 구현하고 재시도 횟수에 상한을 둔다",
+          "문자열 매칭 방식과 파싱 방식이 우회 쿼리 20개를 각각 얼마나 막는지 비교한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "coversItemIds": [
+          "output-guard",
+          "auth-access"
+        ],
+        "evidenceIds": [
+          "ev-6094d55f616e9303"
         ]
       }
     ],
@@ -357,6 +407,13 @@
       "url": "https://techblog.lycorp.co.jp/ko/the-evolution-of-the-ly-observability-platform"
     },
     {
+      "id": "ev-9443799cf2504c00",
+      "title": "수동 모니터링을 줄이는 유사 텍스트 필터: MinHash 기반 검색부터 k-NN 분류까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/similar-text-filter-minhash-knn"
+    },
+    {
       "id": "ev-468431b8d6341b94",
       "title": "LLM Wiki: 코드 기준으로 자동 최신화되는 도메인 지식 SSOT 만들기",
       "publishedAt": "",
@@ -390,6 +447,20 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/on-device-image-model-trainer-for-messenger-2"
+    },
+    {
+      "id": "ev-55b0990238b2424c",
+      "title": "녹화 버튼 뒤에서 일어나는 일: LINE 프리미엄콜 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/line-premium-call-recording"
+    },
+    {
+      "id": "ev-0da15a0a39a9f646",
+      "title": "AI로 E2E 회귀 테스트 자동화하기: ‘딸깍’을 파이프라인으로 바꾸기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/ai-e2e-test-automation"
     },
     {
       "id": "ev-c7d00573c02ce3e7",
@@ -511,6 +582,34 @@
       "url": "https://techblog.lycorp.co.jp/ko/building-an-llm-service-for-enterprise-1-context-engineering"
     },
     {
+      "id": "ev-c2be9651f4683a34",
+      "title": "DEF CON CTF 2026 본선 참가기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/defcon-ctf-2026-finals"
+    },
+    {
+      "id": "ev-898baa550c141ad9",
+      "title": "Flava MCP Hub가 걸어온 길: AI 시대를 위한 배관 공사",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/flava-mcp-hub-ai-infrastructure"
+    },
+    {
+      "id": "ev-6094d55f616e9303",
+      "title": "LLM이 만든 SQL을 믿고 실행하기까지: A2A 기반의 대화형 BI 애플리케이션 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/a2a-conversational-bi-app"
+    },
+    {
+      "id": "ev-ff03b999c30df661",
+      "title": "LLM에게 어디까지 맡길 것인가: AI 에이전트 기반 광고 분석 리포트 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/ai-agent-ad-report-automation"
+    },
+    {
       "id": "ev-9cf6399309a56819",
       "title": "프롬프트 튜닝을 수작업에서 AI 튜닝으로: 유전 알고리즘 기반 자동 최적화와 고속화",
       "publishedAt": "",
@@ -558,6 +657,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/safety-and-cost-saving-why-separate-guardrails-are-necessary"
+    },
+    {
+      "id": "ev-2bb7c457816dd370",
+      "title": "AI 시대 필수 보안: 외부 가드레일 완벽 가이드",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/external-guardrails-for-ai-security"
     }
   ]
 }

@@ -2940,7 +2940,7 @@
   },
   {
     "company": "라인플러스",
-    "article_count": 68,
+    "article_count": 76,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.13,
@@ -3058,6 +3058,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "9443799cf2504c00",
+            "title": "수동 모니터링을 줄이는 유사 텍스트 필터: MinHash 기반 검색부터 k-NN 분류까지",
+            "url": "https://techblog.lycorp.co.jp/ko/similar-text-filter-minhash-knn",
+            "similarity": 0.8622,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "콘텐츠 모더레이션에서 수동 검수 부담을 줄이기 위해 MinHash 기반 검색과 k-NN 분류를 결합하고 반복 패턴을 고려한 유사도 보정을 적용한 텍스트 유사성 필터링 시스템",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -3454,6 +3466,32 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "55b0990238b2424c",
+            "title": "녹화 버튼 뒤에서 일어나는 일: LINE 프리미엄콜 개발기",
+            "url": "https://techblog.lycorp.co.jp/ko/line-premium-call-recording",
+            "similarity": 0.8642,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "VoIP 통화 중 음성과 영상을 선택적으로 혼합하여 기록하면서 음성 통화에서 영상 통화로 전환 시에도 단일 파일에 연속 녹화를 유지하고, 온디바이스 STT 모델을 활용해 기기 성능과 통화 품질의 균형을 맞춘 프리미엄콜 녹음/녹화 시스템",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "0da15a0a39a9f646",
+            "title": "AI로 E2E 회귀 테스트 자동화하기: ‘딸깍’을 파이프라인으로 바꾸기까지",
+            "url": "https://techblog.lycorp.co.jp/ko/ai-e2e-test-automation",
+            "similarity": 0.8708,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "AI로 생성한 E2E 테스트 코드의 신뢰성을 확보하기 위해 추적성 있는 명세 구조, 모호한 부분에 대한 명시적 질문 게이트, 위양성 검증, 사람의 판단 리뷰 패킷을 포함한 다단계 파이프라인을 구축한 회귀 테스트 자동화 시스템",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -3823,6 +3861,58 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "c2be9651f4683a34",
+            "title": "DEF CON CTF 2026 본선 참가기",
+            "url": "https://techblog.lycorp.co.jp/ko/defcon-ctf-2026-finals",
+            "similarity": 0.8672,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "DEF CON CTF 본선에서 AI 에이전트를 활용해 취약점 분석과 익스플로잇 갱신을 자동화하고, 실제 공격 가능성 검증과 패치 신뢰성 판단을 위한 운영 도구 파이프라인 구축",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "898baa550c141ad9",
+            "title": "Flava MCP Hub가 걸어온 길: AI 시대를 위한 배관 공사",
+            "url": "https://techblog.lycorp.co.jp/ko/flava-mcp-hub-ai-infrastructure",
+            "similarity": 0.8789,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "LLM이 외부 도구와 데이터에 접근할 수 있도록 MCP 표준과 사내 인증 체계 간의 프로토콜 간격을 stdio 프록시를 통해 해소하고, 오픈소스 Gateway 대신 자체 Gateway를 구축하여 전사 공통 MCP 플랫폼을 운영",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "6094d55f616e9303",
+            "title": "LLM이 만든 SQL을 믿고 실행하기까지: A2A 기반의 대화형 BI 애플리케이션 개발기",
+            "url": "https://techblog.lycorp.co.jp/ko/a2a-conversational-bi-app",
+            "similarity": 0.8895,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "자연어 질문을 SQL로 변환하는 대화형 BI에서 에이전트 역할 분리, 온톨로지 기반 RAG로 도메인 메타데이터와 지식을 보강하고, Query Guardrail로 권한과 민감정보 위반을 실행 전에 검증하는 운영 가능한 신뢰 구조",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "ff03b999c30df661",
+            "title": "LLM에게 어디까지 맡길 것인가: AI 에이전트 기반 광고 분석 리포트 자동화",
+            "url": "https://techblog.lycorp.co.jp/ko/ai-agent-ad-report-automation",
+            "similarity": 0.903,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "LLM의 해석 역할과 코드 기반 계산을 분리하고 tool use 기반 에이전트 루프에 가드레일을 적용하여 광고 성과 데이터의 자동 원인 분석 및 리포트 생성 시스템을 구축",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -4281,6 +4371,18 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "2bb7c457816dd370",
+            "title": "AI 시대 필수 보안: 외부 가드레일 완벽 가이드",
+            "url": "https://techblog.lycorp.co.jp/ko/external-guardrails-for-ai-security",
+            "similarity": 0.9169,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "LLM 기반 AI 서비스의 안전성을 보장하기 위해 텍스트 모더레이션, 프롬프트 인젝션 디텍션, PII 필터, 토픽 컨트롤, 할루시네이션 디텍션을 입출력 계층에서 독립적으로 검증하는 외부 가드레일 시스템",
+            "title_only_roles": []
           }
         ],
         "roles": [
