@@ -7,17 +7,17 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:16:16Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-kt-cloud-04",
       "label": "RAG 파이프라인과 LLM 추론·에이전트 최적화",
       "counts": {
-        "blog": 14
+        "blog": 21
       },
       "evidenceIds": [
         "ev-8749e98b95bb45a4",
@@ -32,35 +32,20 @@
         "ev-1966041b2446f656",
         "ev-26ce9a97e0b684f8",
         "ev-9b20e6d4c1054585",
-        "ev-ecbed11408abfd8b",
-        "ev-1fbe75cda20535b9"
+        "ev-adbb7ce392a0c924",
+        "ev-1138841a1113a534",
+        "ev-a1c923d608ef4e43",
+        "ev-cc9de40a0e6af396",
+        "ev-ae9751c3af4721f2",
+        "ev-819fd89161b48581",
+        "ev-cedde8f75ea4421b",
+        "ev-0c6e2de5625145aa",
+        "ev-9c2a1a4d7c868c2b"
       ]
     }
   ],
   "suggestions": {
     "new": [
-      {
-        "id": "sg-5f0c859677b720c9",
-        "title": "표가 깨지지 않게 PDF를 잘라 메타데이터를 붙이는 문서 전처리기 만들기",
-        "body": "RAG 답변이 틀리는 원인은 검색보다 입력 단계에 있을 때가 많다. kt cloud가 RAG 전처리에서 짚은 것처럼 PDF의 표·머리글·페이지 번호가 뒤섞인 채 벡터로 들어가면 뒤에서 아무리 리랭킹을 해도 근거 문장이 복원되지 않는다. 공개된 기술 매뉴얼 PDF 수십 건을 재료로, 파싱 결과를 사람이 읽을 수 있는 중간 포맷으로 내보내고 표의 행·열이 살아 있는지, 반복 머리글이 제거됐는지 자동으로 확인하는 전처리기를 만든다. 결과물은 검색기가 아니라 '원본 문서 → 정규화된 청크 + 메타데이터'까지의 단계이고, 이 단계만으로도 품질 차이를 숫자로 보여 줄 수 있다.",
-        "steps": [
-          "공개 기술 매뉴얼 PDF 30건을 내려받아 원본 그대로 저장하는 적재 스크립트를 만든다",
-          "PDF에서 본문·표·머리글·꼬리말을 구분해 추출하고 표는 행·열 구조가 유지되는 형태로 뽑는다",
-          "페이지 번호, 반복되는 머리글, 목차 점선 같은 불필요한 요소를 지우는 정규화 규칙을 정의한다",
-          "문서명·챕터·페이지·개정일을 청크마다 메타데이터로 붙여 저장한다",
-          "표가 셀 단위로 깨졌는지, 문장이 페이지 경계에서 잘렸는지 자동으로 탐지하는 검사를 추가한다",
-          "원본 텍스트와 전처리 결과를 나란히 보여 주는 비교 화면을 만들어 눈으로 확인한 오류 유형을 기록한다"
-        ],
-        "domainId": "dom-kt-cloud-04",
-        "coversItemIds": [
-          "ingest-load",
-          "feature-transform",
-          "pipeline-flow"
-        ],
-        "evidenceIds": [
-          "ev-ecbed11408abfd8b"
-        ]
-      },
       {
         "id": "sg-642c21e10584aae6",
         "title": "질문 기준으로 컨텍스트를 깎아 넣는 사내 규정 질의응답기 만들기",
@@ -102,7 +87,8 @@
           "third-party-api"
         ],
         "evidenceIds": [
-          "ev-8749e98b95bb45a4"
+          "ev-8749e98b95bb45a4",
+          "ev-819fd89161b48581"
         ]
       },
       {
@@ -124,7 +110,68 @@
           "experiment-compare"
         ],
         "evidenceIds": [
-          "ev-108294394ed0362d"
+          "ev-108294394ed0362d",
+          "ev-9c2a1a4d7c868c2b"
+        ]
+      },
+      {
+        "id": "sg-f5d897bc5c644e41",
+        "title": "요청 간 공유 접두사 비율별로 접두사 트리 캐시가 줄이는 재계산 토큰 수 측정하기",
+        "body": "kt cloud의 SGLang 측정 글은 같은 공유 접두사 워크로드에서 RadixAttention을 끄면 전체 처리 시간이 2.6배 늘고, vLLM의 prefix caching과 비교하면 반드시 앞서지는 않았다고 정리한다. GPU 없이도 접두사 트리 캐시와 요청 전체를 통째로 보관하는 LRU 캐시를 파이썬으로 구현해, 공유 접두사 비율과 캐시 용량을 바꿔 가며 재계산 토큰 수와 적중률을 비교할 수 있다. 이득이 생기고 사라지는 조건을 숫자로 남기는 것이 핵심이다.",
+        "steps": [
+          "토큰 ID 시퀀스를 경로로 저장하고 가장 길게 일치하는 접두사를 찾는 접두사 트리 캐시를 구현한다",
+          "요청 전체를 통째로 보관하거나 버리는 LRU 캐시를 같은 인터페이스로 구현한다",
+          "그룹 수, 그룹당 요청 수, 시스템 프롬프트 길이를 인자로 받는 공유 접두사 요청 생성기를 만든다",
+          "공유 접두사 비율을 0%부터 90%까지 바꿔 가며 두 캐시의 재계산 토큰 수와 적중률을 CSV로 기록한다",
+          "캐시 용량을 줄였을 때 접두사 트리 캐시의 이점이 사라지는 지점을 표로 정리한다"
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "coversItemIds": [
+          "perf-tuning",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-1138841a1113a534"
+        ]
+      },
+      {
+        "id": "sg-38a2d06ed8692c84",
+        "title": "에이전트 간 전달 과정에서 출처를 붙여 간접 프롬프트 인젝션을 차단하는 3단 에이전트 체인 만들기",
+        "body": "kt cloud 참관기가 소개한 Check Point 시나리오는 고객 문의의 디버그 로그에 숨은 지시가 문의 분석, 개발 요청 생성, 코드 변경 에이전트를 거치며 내부 요청처럼 보이게 되는 공격이다. 모델 호출은 규칙 기반 스텁으로 대체해도 되므로 노트북 하나로 가짜 문의 데이터를 만들어 재현할 수 있다. 단계별 입력 검사와 최초 출처까지 거슬러 올라가는 검사의 탐지율 차이를 직접 재 보는 것이 핵심이다.",
+        "steps": [
+          "문의 분석, 개발 요청 생성, 코드 변경 세 단계를 함수로 나눠 메시지를 주고받는 에이전트 체인을 만든다",
+          "디버그 로그에 악의적 지시를 숨긴 가짜 고객 문의 20건과 정상 문의 20건을 작성한다",
+          "모든 메시지에 최초 입력의 출처와 거쳐 온 단계를 기록하는 프로비넌스 필드를 붙인다",
+          "외부 출처에서 시작된 요청이 인증이나 알림 관련 파일을 바꾸려 하면 실행 전에 차단하는 검사를 구현한다",
+          "단계별 입력만 검사하는 방식과 전체 전달 이력을 보는 방식의 탐지율과 오탐 수를 비교한다"
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "coversItemIds": [
+          "agent-loop",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-cc9de40a0e6af396"
+        ]
+      },
+      {
+        "id": "sg-31cb01c4cdefbee8",
+        "title": "반복 업무 요청을 하위 작업으로 쪼개 도구로 실행하고 실패한 단계만 다시 돌리는 업무 자동화 에이전트 만들기",
+        "body": "kt cloud의 Dev Agent 사례는 반복되는 개발·운영 업무를 에이전트가 코드와 도구를 써서 작업 단위로 분해하고 실행하게 구성해 자동화 가능성을 검증했다. 로그 정리, 설정 파일 검사, 보고서 생성 같은 가짜 업무 목록과 로컬 스크립트를 도구로 삼으면 노트북 하나로 재현된다. 작업 분해가 잘못됐을 때 어느 단계에서 멈추고 어디부터 재시도하는지를 기록으로 남기는 것이 핵심이다.",
+        "steps": [
+          "업무 요청 한 문장을 입력받아 하위 작업 목록으로 분해하는 계획 단계를 구현한다",
+          "로그 압축, 설정 파일 검사, 요약 보고서 생성을 수행하는 로컬 스크립트를 도구로 등록한다",
+          "하위 작업마다 실행 결과와 성공 여부를 기록하고 실패한 단계에서 멈추는 실행 루프를 만든다",
+          "실패한 단계만 다시 실행하고 이미 성공한 단계는 건너뛰는 재시도 로직을 추가한다",
+          "일부러 잘못된 분해 결과를 주입했을 때 실행 기록으로 원인 단계를 찾을 수 있는지 확인한다"
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "coversItemIds": [
+          "agent-loop",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-1966041b2446f656"
         ]
       }
     ],
@@ -214,7 +261,8 @@
           "llm-in-service"
         ],
         "evidenceIds": [
-          "ev-f984811c3e0359c6"
+          "ev-f984811c3e0359c6",
+          "ev-0c6e2de5625145aa"
         ]
       },
       {
@@ -327,18 +375,67 @@
       "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-ai-chatbot-%EC%B1%97%EB%B4%87%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95"
     },
     {
-      "id": "ev-ecbed11408abfd8b",
-      "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #2 : 데이터 파싱과 전처리 최적화",
+      "id": "ev-adbb7ce392a0c924",
+      "title": "[기술 분석] 사용률은 낮은데 왜 느릴까? Kubernetes PSI 메트릭으로 자원 경합 찾기",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-09-ktcloud-ai-rag-parsing-%EC%A0%84%EC%B2%98%EB%A6%AC-%EC%B5%9C%EC%A0%81%ED%99%94"
+      "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-kubernetes-psi-resource-contention"
     },
     {
-      "id": "ev-1fbe75cda20535b9",
-      "title": "[분석] NVIDIA H200으로 업그레이드된 kt cloud AI Train: 더 빠른 추론, 더 효율적인 학습 성능 실측",
+      "id": "ev-1138841a1113a534",
+      "title": "[기술 분석] SGLang RadixAttention의 캐시 효과 측정과 vLLM 성능 비교",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-09-ktcloud-aitrain-nvidia-ai%EC%84%B1%EB%8A%A5-%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C"
+      "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-sglang-radixattention-vllm-benchmark"
+    },
+    {
+      "id": "ev-a1c923d608ef4e43",
+      "title": "[인사이트] AI가 작업복을 입었다: 1.4조 원 피지컬AI 프로젝트와 클라우드 인프라",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-physical-ai-manufacturing-cloud-infrastructure"
+    },
+    {
+      "id": "ev-cc9de40a0e6af396",
+      "title": "[현장 스케치] AI 에이전트 시대, 사이버보안은 어떻게 달라지고 있을까? - GovWare 2026",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-govware-2026-agentic-ai-cybersecurity"
+    },
+    {
+      "id": "ev-ae9751c3af4721f2",
+      "title": "[인사이트] 로봇은 왜 챗봇과 GPU 수요가 다를까? 피지컬 AI 시대의 인프라 전략",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-physical-ai-rfm-gpu-infrastructure"
+    },
+    {
+      "id": "ev-819fd89161b48581",
+      "title": "[AI활용] AI가 만든 코드, 팀은 어떻게 관리하나?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ai-code-governance-harness"
+    },
+    {
+      "id": "ev-cedde8f75ea4421b",
+      "title": "[기술해설] Agentic AI 시대의 Kubernetes 인프라 활용: Agent Sandbox 입문",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-kubernetes-agent-sandbox-crd"
+    },
+    {
+      "id": "ev-0c6e2de5625145aa",
+      "title": "[AI활용] AI 자동화, 어디서부터 시작해야 할까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ai-automation-maintainable-design"
+    },
+    {
+      "id": "ev-9c2a1a4d7c868c2b",
+      "title": "[기술분석] AI 추론 메모리 병목과 서버 아키텍처 변화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-ai-inference-memory-bottleneck"
     }
   ]
 }
