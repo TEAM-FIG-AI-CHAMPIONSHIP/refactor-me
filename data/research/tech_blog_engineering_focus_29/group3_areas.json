@@ -4192,7 +4192,7 @@
   },
   {
     "company": "어피닛",
-    "article_count": 37,
+    "article_count": 32,
     "areas": [
       {
         "area_name": "사내 AI 에이전트 업무 위임 구조와 데이터 거버넌스",
@@ -4352,33 +4352,6 @@
             "roles": [],
             "engineering_focus": "DB 변경 제3자 승인 정책처럼 민감한 정책을 Markdown+Git 버전관리로 살아있는 문서화하고, 코드를 모르는 CS팀이 n8n으로 앱 리뷰 답변 자동화를 직접 만들고, PM이 Claude Code로 Jupyter SQL 결과를 파싱해 40% 이상 지표 급락을 감지하는 슬랙 모니터링 봇을 바이브 코딩으로 직접 구축했으며, 정책 문서를 Neo4j 지식 그래프에 저장해 자연어 질의로 검색 가능하게 만든 사례",
             "title_only_roles": []
-          },
-          {
-            "article_id": "20dfc9a97d1928ec",
-            "title": "통합 데이터 허브로 가는 길 - Part 2",
-            "url": "https://blog.afinit.com/tech-data-integration-hub-2",
-            "similarity": 0.8693,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "여러 사용자가 같은 서버·파일시스템을 공유해 작업이 서로 간섭되던 JupyterHub 환경을, DockerSpawner로 사용자별 컨테이너와 전용 볼륨·UID/GID를 부여해 격리하고, Athena 연결 불안정·Spark Livy 세션 중복·Zombie Container·OAuth Redirect 충돌 등을 하나씩 해결해 IAM Role과 Secrets Manager 기반 보안 모델로 완성한 사례",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "bca09b6f1f0d0dd7",
-            "title": "사내 AI Agent와 MCP 서버로 시작한 업무 자동화",
-            "url": "https://blog.afinit.com/ai-agent-mcp-server-automation",
-            "similarity": 0.9309,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "사내 여러 AI 에이전트(Slack, Cursor, Jupyter)가 각기 다른 방식으로 사내 도구에 접근하던 문제를, 인증·권한·라우팅을 메인 MCP가 전담하고 서비스별 MCP는 실행만 위임받는 허브-스포크 구조로 표준화하고, LangGraph로 Prompt-LLM-Tools-Fallback-Approval 순환 그래프를 구성해 SQL 실행 같은 민감 작업은 사용자 승인을 거치도록 설계한 사례",
-            "title_only_roles": [
-              "data-ai"
-            ]
           },
           {
             "article_id": "bda359053d70b5e7",
@@ -4618,32 +4591,6 @@
             ]
           },
           {
-            "article_id": "b52b320850007002",
-            "title": "어피닛 AI 엔진이 고객의 EMI를 추정하는 방법",
-            "url": "https://blog.afinit.com/ai-engine-emi-estimation",
-            "similarity": 0.8998,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "인도 신용조회기관 데이터의 약 36%만 EMI(월 상환액) 정보가 제공되는 문제를, Scheduled Amortization(계획된 원금 상각) 개념으로 대출 잔액·상환 이력에서 상환기간과 금리를 역산하는 해석적·수치해석적 방법론(특허 출원)을 개발하고, 그 추정값을 ML 모델의 초기값으로 결합해 ACS 모델 성능을 끌어올린 사례",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "4a48f56690f499fa",
-            "title": "어피닛에서 GenAI를 금융 심사에 활용해보기",
-            "url": "https://blog.afinit.com/ai-loan-screening",
-            "similarity": 0.8877,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "GenAI의 대출 심사 답변이 텍스트(승인/거절)로만 나와 위험도를 정량적으로 구분하지 못하는 문제를, 응답 토큰의 로그확률(logprobs)을 시그모이드로 거절 확률(PoN)로 변환하고 실제 연체 데이터로 보정(calibration)해 도메인에 맞는 연체확률(PD)을 산출하는 6단계 프로세스(특허 출원)를 개발한 사례",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
             "article_id": "f85cb931d3354b2c",
             "title": "ACM ICAIF '26 구두 발표 후기: 금융 LLM 답변 속 출처 추적 가능성",
             "url": "https://blog.afinit.com/financial-llm-traceability",
@@ -4824,19 +4771,6 @@
               "data-ai"
             ],
             "engineering_focus": "80TB 규모 사용자 신용 데이터의 실시간 단건 조회를 DynamoDB보다 저렴하게 제공하기 위해, Parquet Rowgroup을 32MB로 잘게 쪼개고 사용자 ID 기준 버킷팅과 5분 단위 Compaction으로 당일 테이블을 관리하며, 연도별·전체·당일 테이블을 합쳐 유저 한 명 조회 시 최대 11개 파일만 병렬로 읽도록 설계한 S3/Iceberg 마이그레이션 사례",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "cc18cfcc5fb08e6f",
-            "title": "통합 데이터 허브로 가는 길 - Part 3",
-            "url": "https://blog.afinit.com/tech-data-integration-hub-3",
-            "similarity": 0.8743,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "Zeppelin 사용자의 %sql 문법을 유지하면서 대용량 쿼리의 OOM을 막기 위해 결과를 LIMIT 1000 단위로 스트리밍하는 %%sql 매직을 PyAthena 기반으로 재구현하고, 쿼리 실행 전 예상 스캔 비용을 계산해 Slack으로 알리는 기능과, 개별 GitHub 계정 없이 OAuth 이메일 기반으로 브랜치·PR을 자동 생성하는 협업 구조를 JupyterHub 위에 만든 사례",
             "title_only_roles": [
               "data-ai"
             ]

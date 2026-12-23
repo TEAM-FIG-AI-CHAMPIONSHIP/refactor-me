@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:21:45Z",
+  "generatedAt": "2026-12-23T12:42:17Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,11 +17,10 @@
       "id": "dom-afinit-01",
       "label": "사내 AI 에이전트 업무 위임 구조와 데이터 거버넌스",
       "counts": {
-        "blog": 2
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-a6ae8dae0a407190",
-        "ev-bca09b6f1f0d0dd7"
+        "ev-a6ae8dae0a407190"
       ]
     },
     {
@@ -151,13 +150,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.afinit.com/236710"
-    },
-    {
-      "id": "ev-bca09b6f1f0d0dd7",
-      "title": "사내 AI Agent와 MCP 서버로 시작한 업무 자동화",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.afinit.com/ai-agent-mcp-server-automation"
     },
     {
       "id": "ev-d36fd5e2d1a53d69",
