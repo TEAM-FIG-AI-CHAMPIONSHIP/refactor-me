@@ -7,7 +7,7 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T12:16:16Z",
+  "generatedAt": "2026-12-23T12:44:49Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,7 +17,7 @@
       "id": "dom-kt-cloud-04",
       "label": "RAG 파이프라인과 LLM 추론·에이전트 최적화",
       "counts": {
-        "blog": 21
+        "blog": 19
       },
       "evidenceIds": [
         "ev-8749e98b95bb45a4",
@@ -30,8 +30,6 @@
         "ev-2b7e3ef87391c43e",
         "ev-a5ad4d6b61ee20d1",
         "ev-1966041b2446f656",
-        "ev-26ce9a97e0b684f8",
-        "ev-9b20e6d4c1054585",
         "ev-adbb7ce392a0c924",
         "ev-1138841a1113a534",
         "ev-a1c923d608ef4e43",
@@ -199,28 +197,6 @@
         ]
       },
       {
-        "id": "sg-8ae3772379b9bd51",
-        "from": "문서를 일정 길이로 잘라 벡터 DB에 넣어 봤다면",
-        "to": "고정 길이·문장·의미 기반 청킹을 같은 문서에 각각 적용하고, overlap과 메타데이터 설계를 바꿔 가며 검색 재현율 변화를 측정하기",
-        "body": "kt cloud의 청킹 전략 글은 청크 크기와 overlap, 메타데이터 설계가 검색 정확도와 문맥 보존을 동시에 흔든다고 정리한다. 자르는 방식을 바꾸면 임베딩 모델을 바꾸는 것만큼 결과가 달라지는데, 보통은 한 방식만 써 보고 넘어간다. 문서 집합과 임베딩 모델을 고정한 채 청킹만 바꾸는 실험으로 통제 조건을 만들면, 어느 구간에서 재현율이 꺾이는지 자기 데이터로 확인할 수 있다.",
-        "steps": [
-          "문서 집합과 임베딩 모델을 고정해 청킹 방식만 바뀌도록 실험 조건을 정리한다",
-          "고정 길이 청킹, 문장 경계 청킹, 의미 단위 청킹을 각각 구현해 같은 문서에 적용한다",
-          "청크 크기를 여러 구간으로 바꿔 가며 정답 청크가 검색되는 비율을 기록한다",
-          "overlap 비율을 0부터 단계별로 올려 가며 문맥이 잘리는 사례가 줄어드는지 확인한다",
-          "제목·챕터 같은 메타데이터를 청크 본문 앞에 덧붙인 경우와 아닌 경우의 검색 결과를 비교한다",
-          "방식별 청크 개수와 저장 용량을 함께 적어 정확도와 비용을 한 표에서 본다"
-        ],
-        "domainId": "dom-kt-cloud-04",
-        "fromItemIds": [
-          "retrieval-grounding",
-          "feature-transform"
-        ],
-        "evidenceIds": [
-          "ev-26ce9a97e0b684f8"
-        ]
-      },
-      {
         "id": "sg-313c56b366041995",
         "from": "임베딩 모델을 골라 벡터 검색을 붙여 봤다면",
         "to": "ANN 인덱스의 탐색 파라미터를 바꿔 가며 정확도·속도·메모리가 어디서 꺾이는지 한 장의 표로 정리하기",
@@ -285,6 +261,27 @@
         ],
         "evidenceIds": [
           "ev-87377dbd4021c62b"
+        ]
+      },
+      {
+        "id": "sg-957378b0920ea5b2",
+        "from": "LLM이 짜 준 코드로 반복 입력 업무를 자동화하는 스크립트를 만들어 봤다면",
+        "to": "환경별 매핑 규칙을 코드 밖 CSV 룰셋으로 분리하고 룰셋만 읽어 매핑하는 순수 함수로 바꾸기",
+        "body": "kt cloud는 AI가 처음 짜 준 자동화 코드에 환경·비용부서·태그 매핑이 if-else로 하드코딩돼 있어, 새 환경이 생길 때마다 전체 코드를 다시 고쳐야 하는 자동화 부채를 겪었다. 그래서 암묵지를 CSV 룰셋으로 꺼내고 코드는 룰셋을 읽어 매핑만 하는 순수 함수로 바꿨다. 같은 업무 스크립트를 룰셋 분리 전후로 나란히 두고, 새 환경을 추가할 때 코드 수정이 필요한지를 비교해 보면 구조 차이가 바로 드러난다.",
+        "steps": [
+          "환경 코드별 비용부서와 태그명을 담은 CSV 룰셋 파일을 만든다",
+          "if-else로 박혀 있던 매핑 분기를 지우고 룰셋 행을 읽어 비용부서와 태그를 돌려주는 순수 함수로 바꾼다",
+          "룰셋에 없는 환경 코드가 들어오면 기본값으로 넘기지 않고 명시적 오류를 내도록 한다",
+          "중복된 환경 코드나 빈 칸이 있는 룰셋 행을 파일을 읽는 시점에 걸러 낸다",
+          "새 환경 행만 CSV에 추가하고 매핑 코드는 그대로 둔 채 결과가 맞는지 테스트로 확인한다"
+        ],
+        "domainId": "dom-kt-cloud-04",
+        "fromItemIds": [
+          "rule-engine",
+          "devex-tooling"
+        ],
+        "evidenceIds": [
+          "ev-0c6e2de5625145aa"
         ]
       }
     ]
@@ -359,20 +356,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.ktcloud.com/entry/%EA%B3%B5%EB%AA%A8%EC%A0%84-%ED%9B%84%EA%B8%B0-Dev-Agent-kt-cloud%EC%9D%98-%EC%97%85%EB%AC%B4-%EB%B0%A9%EC%8B%9D%EC%9D%84-%ED%98%81%EC%8B%A0%ED%95%98%EB%8B%A4"
-    },
-    {
-      "id": "ev-26ce9a97e0b684f8",
-      "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #3 : 청킹(Chunking) 전략과 최적화",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-rag-ai-%EC%B2%AD%ED%82%B9%EC%A0%84%EB%9E%B5-%EC%B5%9C%EC%A0%81%ED%99%94"
-    },
-    {
-      "id": "ev-9b20e6d4c1054585",
-      "title": "[후기] Opensource Summit 2025에서 AI Foundry를 만나다: kt cloud 미니 챗봇 구축기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-ai-chatbot-%EC%B1%97%EB%B4%87%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95"
     },
     {
       "id": "ev-adbb7ce392a0c924",

@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:16:16Z",
+  "generatedAt": "2026-12-23T12:44:49Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,7 +17,7 @@
       "id": "dom-kt-cloud-01",
       "label": "클라우드 네이티브 가용성·재해복구·보안 아키텍처",
       "counts": {
-        "blog": 17
+        "blog": 15
       },
       "evidenceIds": [
         "ev-012b6229c8e06378",
@@ -30,8 +30,6 @@
         "ev-0f353d19155aa2e3",
         "ev-0ad252dbac93377d",
         "ev-f829e3b5378d01f5",
-        "ev-e0481c44110bc487",
-        "ev-8d3e61f36cb2a444",
         "ev-d4f238143e776465",
         "ev-9559eacffd6ebe81",
         "ev-781c21f285bf2874",
@@ -43,7 +41,7 @@
       "id": "dom-kt-cloud-02",
       "label": "컨테이너·프라이빗 클라우드 플랫폼 운영과 GitOps 자동화",
       "counts": {
-        "blog": 38
+        "blog": 35
       },
       "evidenceIds": [
         "ev-19ccd5ae75efd448",
@@ -71,9 +69,6 @@
         "ev-7a6c66b1001306de",
         "ev-8d86d7134b6dc2ff",
         "ev-cbc7a5f1a762f0f8",
-        "ev-10d9e05e61c92240",
-        "ev-5cf5c7f0cde0eaa6",
-        "ev-8eef0e22f92b4af6",
         "ev-bbbc1c95ecaedc57",
         "ev-bd68cbbcc338d4fc",
         "ev-18fbdb8139bf7f9b",
@@ -163,8 +158,7 @@
           "observability"
         ],
         "evidenceIds": [
-          "ev-6d2c736813e72fc1",
-          "ev-e0481c44110bc487"
+          "ev-6d2c736813e72fc1"
         ]
       },
       {
@@ -299,7 +293,6 @@
         ],
         "evidenceIds": [
           "ev-29351cf95c163245",
-          "ev-8d3e61f36cb2a444",
           "ev-781c21f285bf2874"
         ]
       },
@@ -490,20 +483,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-cloud-native-%EA%B0%80%EC%9A%A9%EC%84%B1-%EC%84%A4%EA%B3%84"
-    },
-    {
-      "id": "ev-e0481c44110bc487",
-      "title": "[kt cloud CDN] #1 보안 혁신의 출발: 글로벌 엣지 기반 올인원 제로 트러스트 전략",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-cdn-zerotrust-%EB%B3%B4%EC%95%88%EC%A0%84%EB%9E%B5-%EA%B5%AC%EC%B6%95"
-    },
-    {
-      "id": "ev-8d3e61f36cb2a444",
-      "title": "[기술리포트] kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-10-ktcloud-backup-dr-%EB%B3%B5%EC%9B%90%EC%A0%84%EB%9E%B5-%EC%84%A4%EA%B3%84"
     },
     {
       "id": "ev-d4f238143e776465",
@@ -714,27 +693,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-openstack-helm-gitops-%EB%B0%B0%ED%8F%AC-%EC%A0%84%ED%99%98"
-    },
-    {
-      "id": "ev-10d9e05e61c92240",
-      "title": "[kt cloud] OpenStack과 Kubernetes의 통합, 그리고 NEXT 플랫폼의 탄생",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-openstack-kubernetes-next-%ED%94%8C%EB%9E%AB%ED%8F%BC"
-    },
-    {
-      "id": "ev-5cf5c7f0cde0eaa6",
-      "title": "[세션 리포트] OpenInfra Summit Europe 2025:kt cloud의 OpenStack-Kubernetes 클라우드 네이티브 CSP 구축 사례",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-openstack-kubernetes-%ED%96%89%EC%82%AC-%ED%9B%84%EA%B8%B0"
-    },
-    {
-      "id": "ev-8eef0e22f92b4af6",
-      "title": "[가이드] kt cloud에서 사용하는 Umbrella Helm Chart 설계 전략",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-umbrella-helm-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C"
     },
     {
       "id": "ev-bbbc1c95ecaedc57",

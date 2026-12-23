@@ -1157,7 +1157,7 @@
   },
   {
     "company": "kt cloud",
-    "article_count": 148,
+    "article_count": 141,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.125,
@@ -1386,32 +1386,6 @@
               "backend"
             ],
             "engineering_focus": "서비스 중단 가능성을 줄이기 위해 단일 장애 지점을 제거하고 이중화·자동 복구·분산 배치를 결합하는 Cloud Native 가용성 설계 원칙을 다룬다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "e0481c44110bc487",
-            "title": "[kt cloud CDN] #1 보안 혁신의 출발: 글로벌 엣지 기반 올인원 제로 트러스트 전략",
-            "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-cdn-zerotrust-%EB%B3%B4%EC%95%88%EC%A0%84%EB%9E%B5-%EA%B5%AC%EC%B6%95",
-            "similarity": 0.8732,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "분산 클라우드와 SaaS 환경에서 경계 보안의 한계를 보완하기 위해 CDN·글로벌 엣지와 Zero Trust·SASE 관점을 결합한 통합 보안 전략을 설명한다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "8d3e61f36cb2a444",
-            "title": "[기술리포트] kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지",
-            "url": "https://tech.ktcloud.com/entry/2025-10-ktcloud-backup-dr-%EB%B3%B5%EC%9B%90%EC%A0%84%EB%9E%B5-%EC%84%A4%EA%B3%84",
-            "similarity": 0.8967,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지를 중심으로 문제 배경과 기술적 구성, 실제 적용 또는 운영 시 고려해야 할 사항을 설명한다.",
             "title_only_roles": [
               "backend"
             ]
@@ -1945,45 +1919,6 @@
               "backend"
             ],
             "engineering_focus": "OpenStack Helm의 수동·절차형 배포를 FluxCD와 Argo CD 기반 GitOps로 전환해 선언형 구성, 변경 이력, 자동 동기화와 운영 책임을 체계화한다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "10d9e05e61c92240",
-            "title": "[kt cloud] OpenStack과 Kubernetes의 통합, 그리고 NEXT 플랫폼의 탄생",
-            "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-openstack-kubernetes-next-%ED%94%8C%EB%9E%AB%ED%8F%BC",
-            "similarity": 0.9083,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "OpenStack의 IaaS 자원 관리와 Kubernetes의 Cloud Native 운영 모델을 통합해 인프라와 플랫폼을 하나의 자동화 체계로 제공하는 NEXT 플랫폼 아키텍처를 설명한다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "5cf5c7f0cde0eaa6",
-            "title": "[세션 리포트] OpenInfra Summit Europe 2025:kt cloud의 OpenStack-Kubernetes 클라우드 네이티브 CSP 구축 사례",
-            "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-openstack-kubernetes-%ED%96%89%EC%82%AC-%ED%9B%84%EA%B8%B0",
-            "similarity": 0.9031,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "OpenStack과 Kubernetes를 결합해 Cloud Native CSP를 구축한 실제 아키텍처와 운영 경험을 OpenInfra Summit 세션 중심으로 정리한다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "8eef0e22f92b4af6",
-            "title": "[가이드] kt cloud에서 사용하는 Umbrella Helm Chart 설계 전략",
-            "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-umbrella-helm-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C",
-            "similarity": 0.8766,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "여러 Kubernetes 애플리케이션과 하위 Helm Chart의 버전·의존성·설정 배포를 일관되게 관리하기 위한 Umbrella Helm Chart 설계 전략을 다룬다.",
             "title_only_roles": [
               "backend"
             ]
@@ -2950,32 +2885,6 @@
             "roles": [],
             "engineering_focus": "산업별 AI 활용 사례를 바탕으로 데이터·모델·인프라·업무 프로세스를 단계적으로 전환하는 AX 로드맵과 도입 조건을 정리한다.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "26ce9a97e0b684f8",
-            "title": "[Tech Series] kt cloud AI 검색 증강 생성(RAG) #3 : 청킹(Chunking) 전략과 최적화",
-            "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-rag-ai-%EC%B2%AD%ED%82%B9%EC%A0%84%EB%9E%B5-%EC%B5%9C%EC%A0%81%ED%99%94",
-            "similarity": 0.8852,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "RAG 검색 정확도와 문맥 보존을 개선하기 위해 고정 길이·문장·의미 기반 청킹과 overlap·메타데이터 설계를 비교하고 최적화 기준을 설명한다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "9b20e6d4c1054585",
-            "title": "[후기] Opensource Summit 2025에서 AI Foundry를 만나다: kt cloud 미니 챗봇 구축기",
-            "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-ai-chatbot-%EC%B1%97%EB%B4%87%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95",
-            "similarity": 0.9012,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI 모델 선택부터 데이터 연결, 애플리케이션 개발·배포·운영까지 AI 서비스 구축에 필요한 단계를 AI Foundry 흐름으로 연결해 설명한다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
           },
           {
             "article_id": "f12ee3d76c8015ae",
