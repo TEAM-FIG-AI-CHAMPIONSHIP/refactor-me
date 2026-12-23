@@ -6,7 +6,7 @@
     159
   ],
   "threshold": 2,
-  "pairCount": 79,
+  "pairCount": 74,
   "companies": [
     {
       "slug": "oliveyoung",
@@ -135,18 +135,13 @@
       "mark": "가",
       "logoSrc": "/companies/gabia.png",
       "careersUrl": "https://careers.gabia.com/recruit/jobs",
-      "evidenceCount": 17,
+      "evidenceCount": 14,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
           "evidenceCount": 14
-        },
-        {
-          "slug": "data-ai",
-          "name": "데이터·AI",
-          "evidenceCount": 3
         }
       ]
     },
@@ -285,23 +280,13 @@
       "mark": "라",
       "logoSrc": "/companies/rapportlabs.png",
       "careersUrl": "https://rapportlabs.kr/jobs",
-      "evidenceCount": 8,
+      "evidenceCount": 4,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
           "evidenceCount": 4
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 2
-        },
-        {
-          "slug": "data-ai",
-          "name": "데이터·AI",
-          "evidenceCount": 2
         }
       ]
     },
@@ -576,17 +561,12 @@
       "name": "우아한형제들 / 배달의민족",
       "mark": "배",
       "logoSrc": "/companies/baemin.png",
-      "evidenceCount": 26,
+      "evidenceCount": 20,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 7
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
           "evidenceCount": 7
         },
         {
@@ -696,14 +676,9 @@
       "mark": "컬",
       "logoSrc": "/companies/kurly.png",
       "careersUrl": "https://kurly.career.greetinghr.com/ko/recruiting",
-      "evidenceCount": 8,
+      "evidenceCount": 5,
       "status": "published",
       "jobs": [
-        {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 3
-        },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
