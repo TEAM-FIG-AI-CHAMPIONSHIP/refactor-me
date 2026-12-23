@@ -7,7 +7,7 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-12-23T08:28:29Z",
+  "generatedAt": "2026-12-23T12:41:22Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,13 +17,12 @@
       "id": "dom-buzzvil-01",
       "label": "에이전트용 컴포넌트 매니페스트와 디자인 토큰 체계",
       "counts": {
-        "blog": 4
+        "blog": 3
       },
       "evidenceIds": [
         "ev-aebb24fd7db559df",
         "ev-1fa7bc081ce7fbd7",
-        "ev-5b5f698f88ac0d4f",
-        "ev-0170a1f812bcecc7"
+        "ev-5b5f698f88ac0d4f"
       ]
     },
     {
@@ -212,13 +211,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.buzzvil.com/blog/ai-native-design-workflow"
-    },
-    {
-      "id": "ev-0170a1f812bcecc7",
-      "title": "2026년 버즈빌 디자인 스택, AI 전환을 준비하며",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.buzzvil.com/blog/2026-buzzvil-design-stack"
     },
     {
       "id": "ev-286b3c0031e1d113",

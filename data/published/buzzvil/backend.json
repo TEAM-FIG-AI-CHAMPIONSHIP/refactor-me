@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T08:28:29Z",
+  "generatedAt": "2026-12-23T12:41:22Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,11 +17,10 @@
       "id": "dom-buzzvil-02",
       "label": "메시지 스트리밍 파이프라인과 기능 플래그 API 성능 개선",
       "counts": {
-        "blog": 3
+        "blog": 2
       },
       "evidenceIds": [
         "ev-1902e54789bee9a1",
-        "ev-10ddf547ed7881af",
         "ev-899d8c89f6ff7c8b"
       ]
     },
@@ -29,13 +28,12 @@
       "id": "dom-buzzvil-03",
       "label": "인메모리 캐시·NoSQL DB 병목 분석과 CI 파이프라인 단축",
       "counts": {
-        "blog": 8
+        "blog": 7
       },
       "evidenceIds": [
         "ev-2fd0d64cfa6f6ee1",
         "ev-e2a43d483c7533ca",
         "ev-32a868eadf656705",
-        "ev-a3d036d236268e4a",
         "ev-83248e9ca7c2cdba",
         "ev-cf267422217ee4b4",
         "ev-28524d96a65e34a7",
@@ -63,27 +61,6 @@
         ],
         "evidenceIds": [
           "ev-1902e54789bee9a1"
-        ]
-      },
-      {
-        "id": "sg-d08c858182a2f025",
-        "title": "두 서비스의 DB를 CDC로 맞춘 뒤 주기 집계로 랭킹 만들기",
-        "body": "버즈베네핏 모임통장 미션 챌린지는 광고 참여 서버가 랭킹 서버 DB에만 있는 모임통장 정보를 알아야 했고, 이를 Kafka 기반 CDC 로 복제한 뒤 참여 이벤트를 S3 에 쌓아 Argo Workflow 로 주기 집계했습니다. 서비스 두 개와 DB 두 개를 로컬에 띄워 같은 문제를 직접 풀어 봅니다.",
-        "steps": [
-          "docker compose 로 서비스별 MySQL 두 개를 띄우고 랭킹 서비스 DB에만 모임 테이블을 둔다",
-          "Kafka Connect 의 JDBC Source Connector 와 Sink Connector 로 모임 테이블 변경이 다른 DB에 복제되게 한다",
-          "참여 이벤트를 Kafka 토픽에 발행하고 파일 저장소에 적재하는 Sink 를 붙인다",
-          "적재된 이벤트를 주기 배치로 읽어 모임별 랭킹을 집계해 DB 테이블에 저장하는 스케줄 작업을 만든다",
-          "실시간 집계 컨슈머 방식과 주기 집계 방식의 유지보수 비용과 지연 시간을 표로 비교한다"
-        ],
-        "domainId": "dom-buzzvil-02",
-        "coversItemIds": [
-          "data-model",
-          "scheduled-job",
-          "async-queue"
-        ],
-        "evidenceIds": [
-          "ev-10ddf547ed7881af"
         ]
       },
       {
@@ -129,25 +106,6 @@
         ]
       },
       {
-        "id": "sg-d92970c3e6113476",
-        "from": "환경 변수나 설정 파일로 기능을 켜고 끄는 분기를 넣어 봤다면",
-        "to": "플래그를 평가하는 Client 인터페이스와 등록하는 Manager 인터페이스를 분리하고, 특정 고객사에만 켜는 Test in Production을 구현하기",
-        "body": "버즈베네핏은 평가와 등록을 분리해 구현체를 따로 교체할 수 있게 했습니다. 인터페이스 경계를 실제로 바꿔 끼워 보며 그 효과를 확인합니다.",
-        "steps": [
-          "flag key 와 고객사 id 를 받아 boolean 을 돌려주는 Client 인터페이스를 정의한다",
-          "flag 와 대상 고객사 목록을 저장하는 Manager 인터페이스를 따로 정의한다",
-          "Manager 의 메모리 구현과 Redis 구현을 만들고 Client 코드를 바꾸지 않은 채 교체되는지 확인한다",
-          "특정 고객사 id 에만 신규 기능이 열리는지 검증하는 테스트를 작성한다"
-        ],
-        "domainId": "dom-buzzvil-02",
-        "fromItemIds": [
-          "layer-boundary"
-        ],
-        "evidenceIds": [
-          "ev-10ddf547ed7881af"
-        ]
-      },
-      {
         "id": "sg-ab98ab2753ddec93",
         "from": "Go API 서버를 만들고 응답 시간만 재 봤다면",
         "to": "pprof로 flame graph를 떠서 reflection 기반 역직렬화의 CPU 비중을 찾고, 타입별 switch로 바꿔 요청당 CPU를 비교하기",
@@ -186,26 +144,6 @@
         ]
       },
       {
-        "id": "sg-d86dd8a3524bc172",
-        "from": "GitHub Actions로 테스트를 자동 실행하는 CI를 만들어 봤다면",
-        "to": "컨테이너 job에서 $GITHUB_WORKSPACE 하위로 APT·pip 캐시 경로를 옮기고, 설치된 site-packages 자체를 캐싱해 테스트 시간을 줄이기",
-        "body": "버즈빌 Python 2.7 서버의 CI 는 컨테이너 내부 경로와 호스트 캐시가 분리돼 캐시가 적중하지 않았고, 워크스페이스 공유 경로로 옮겨 13분을 3분까지 줄였습니다. 다운로드 캐시와 설치 결과 캐시의 차이를 직접 재 봅니다.",
-        "steps": [
-          "python 컨테이너에서 pytest 를 돌리는 GitHub Actions 워크플로우를 만든다",
-          "기본 pip 캐시 경로로 actions/cache 를 걸었을 때 캐시가 적중하지 않는 것을 로그로 확인한다",
-          "pip 캐시 경로를 $GITHUB_WORKSPACE 하위로 바꿔 적중하는지 확인한다",
-          "다운로드 캐시와 설치된 site-packages 캐시의 단계별 소요 시간을 비교한다",
-          "MySQL 서비스 컨테이너 데이터 디렉토리를 tmpfs 로 마운트해 테스트 시간 변화를 기록한다"
-        ],
-        "domainId": "dom-buzzvil-03",
-        "fromItemIds": [
-          "deploy-pipeline"
-        ],
-        "evidenceIds": [
-          "ev-a3d036d236268e4a"
-        ]
-      },
-      {
         "id": "sg-da5b5d2b1a812e0d",
         "from": "Go 서버의 메모리 사용량을 프로파일로 확인해 봤다면",
         "to": "embed.FS.ReadFile로 읽는 바이너리와 []byte로 직접 embed한 바이너리를 따로 만들어 GC 후 heap 증가량을 비교하기",
@@ -226,6 +164,46 @@
         "evidenceIds": [
           "ev-516a943f32df9e49"
         ]
+      },
+      {
+        "id": "sg-e3090886fe868fae",
+        "from": "Redis 클라이언트 사이드 캐싱을 키를 읽을 때마다 추적하는 기본 방식으로 붙여 봤다면",
+        "to": "prefix를 구독하는 BCAST 방식으로 바꿔 존재하지 않는 키를 읽어도 tracking item이 늘지 않고 연결이 끊기면 명부가 지워지는지 확인하기",
+        "body": "버즈빌은 유령 키 읽기로 쌓인 tracking item이 쓰기 없이는 회수되지 않는 구조를 확인하고, 키 단위 기록 대신 연결 시점에 prefix를 구독하는 BCAST로 전환해 재누적을 막았습니다. 기본 방식과 BCAST의 tracking_total_items 변화와 쓰기 시 알림 비용을 로컬 Redis 하나로 직접 비교하는 데 초점을 둡니다.",
+        "steps": [
+          "로컬 Redis에서 클라이언트 추적을 기본 방식으로 켠 연결로 존재하지 않는 키 10만 개를 읽고 INFO의 tracking_total_items를 기록한다",
+          "같은 읽기를 CLIENT TRACKING ON BCAST PREFIX w: 로 연결한 클라이언트로 반복해 tracking_total_items가 늘지 않는지 확인한다",
+          "연결을 끊었다 다시 맺으며 두 방식의 tracking_total_items와 tracking_total_prefixes가 어떻게 달라지는지 기록한다",
+          "구독 prefix에 속한 키 3,000개를 한꺼번에 갱신해 읽은 적 없는 클라이언트에게까지 가는 무효화 알림의 네트워크 송신량을 측정한다",
+          "캐싱하는 키가 구독 중인 prefix 목록에 모두 포함되는지 대조하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-28524d96a65e34a7"
+        ]
+      },
+      {
+        "id": "sg-aaee42ae969d7548",
+        "from": "하루 한 번 대량 데이터를 DynamoDB에 25건씩 묶어 덮어쓰는 배치 작업을 만들어 봤다면",
+        "to": "입력을 gzip 파일로 나눠 S3에 올린 뒤 Bulk Put으로 한 번에 적재하고 거절된 쓰기 수와 소요 시간을 비교하기",
+        "body": "버즈빌은 4,000만 건을 쓰는 배치가 초당 쓰기 용량 상한에 걸려 거절과 10초 대기를 반복하자, 파일을 S3에 올려 Bulk Put Items로 맡겨 쓰기 시간을 2시간 36분에서 37분으로 줄였습니다. 거절 후 재시도로 낭비되는 대기 시간을 먼저 재고, 같은 데이터를 파일 적재로 바꿔 어떻게 달라지는지 확인하는 데 초점을 둡니다.",
+        "steps": [
+          "가짜 항목 100만 건을 DynamoDB JSON 형식으로 한 줄에 항목 하나씩 쓰고 gzip 파일 여러 개로 나눠 만든다",
+          "쓰기 용량을 낮게 둔 테이블에 25건씩 묶어 보내는 워커 16개로 쓰면서 거절된 요청 수와 대기 시간 비율을 기록한다",
+          "같은 파일을 S3에 올리고 StartBulkPutItems로 적재한 뒤 DescribeBulkOperation을 30초마다 확인해 소요 시간을 비교한다",
+          "적재가 끝나면 실패 항목이 0건인지 확인하고 표본을 뽑아 파일에 적은 값과 테이블 값이 같은지 비교한다",
+          "한 테이블에는 Bulk Put을 한 번에 하나만 실행할 수 있으므로 시작 전에 진행 중인 작업이 있는지 확인하고 끝날 때까지 기다리는 단계를 넣는다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [
+          "scheduled-job"
+        ],
+        "evidenceIds": [
+          "ev-83248e9ca7c2cdba"
+        ]
       }
     ]
   },
@@ -236,13 +214,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.buzzvil.com/blog/feature-flag-api-p99-latency-improvement"
-    },
-    {
-      "id": "ev-10ddf547ed7881af",
-      "title": "5대 금융사를 품은 버즈베네핏의 백엔드 팀은 무슨 일을 할까요?",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.buzzvil.com/blog/buzzvil-supply-product-backend-team"
     },
     {
       "id": "ev-899d8c89f6ff7c8b",
@@ -271,13 +242,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.buzzvil.com/blog/dynamo-query-limit-rcu-optimization"
-    },
-    {
-      "id": "ev-a3d036d236268e4a",
-      "title": "Python 2.7 서버의 CI Test 개선 - 13분에서 3분으로",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.buzzvil.com/blog/python2-ci-test"
     },
     {
       "id": "ev-83248e9ca7c2cdba",
