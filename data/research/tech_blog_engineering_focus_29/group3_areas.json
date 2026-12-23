@@ -2225,7 +2225,7 @@
   },
   {
     "company": "당근마켓 / 당근",
-    "article_count": 17,
+    "article_count": 14,
     "areas": [
       {
         "area_name": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
@@ -2276,19 +2276,6 @@
               "backend"
             ],
             "engineering_focus": "중단이 어려운 Job 워크로드 때문에 전용 EKS Node Group을 고정 노드 수로 운영하며 비용과 처리 지연 사이에서 균형을 잡아야 했던 문제를, Bin-packing으로 Job Pod를 소수 노드에 집중시켜 Scale-in이 가능하게 만들고 실행 중인 Job이 강제 중단되지 않도록 보호하는 방식으로 오토스케일링을 적용한 사례",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "0e4d257161a6ccd5",
-            "title": "Our Journey to Using Host Network in Kubernetes Pods",
-            "url": "https://medium.com/daangn/our-journey-to-using-host-network-in-kubernetes-pods-c87e19b63c78",
-            "similarity": 0.9101,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "Pod마다 클러스터 네트워크에서 IP를 할당받느라 IP가 고갈되고 Job Pod 생성이 느려지던 문제를, DaemonSet과 Job Pod에 hostNetwork와 dnsPolicy ClusterFirstWithHostNet을 적용해 수천 개 IP를 절약하고 생성 속도를 높이되 호스트 포트 충돌 가능성이라는 트레이드오프를 함께 검토한 사례",
             "title_only_roles": [
               "backend"
             ]
@@ -2620,30 +2607,6 @@
             "engineering_focus": "송금 서비스가 프로모션·빌링·포인트로 확장되며 Service 계층 간 순환 참조와 강한 결합, Spring 기술의 코드베이스 침투가 생긴 문제를, 계층형 아키텍처에서 헥사고날 아키텍처로 옮겨 유스케이스 경계와 의존성 역전을 세우고 이후 클린 아키텍처·모노레포로 수십 개 서비스를 한 프로젝트에서 운영하도록 확장한 사례",
             "title_only_roles": [
               "backend"
-            ]
-          },
-          {
-            "article_id": "e1e59a0b88c24bcb",
-            "title": "오늘도 엔지니어가 된다고 말했다 — 당근페이 이용 내역 개편기",
-            "url": "https://medium.com/daangn/%EC%98%A4%EB%8A%98%EB%8F%84-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EA%B0%80-%EB%90%9C%EB%8B%A4%EA%B3%A0-%EB%A7%90%ED%96%88%EB%8B%A4-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EA%B0%9C%ED%8E%B8%EA%B8%B0-89ca764ef5eb",
-            "similarity": 0.9114,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "카드·통장 출시로 표시 정보가 늘어나면서 서버 드리븐 UI가 디자인 변경마다 서버 인터페이스 협의를 요구하던 문제를, 클라이언트가 필요한 데이터를 스키마에서 직접 선택하는 GraphQL 기반 구조로 전환하되 금융 서비스 안정성을 위해 처음에는 GraphQL을 REST처럼 쓰는 단계적 도입 방식을 택한 사례",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "c547f9471257e079",
-            "title": "Karrot's Generative AI Platform",
-            "url": "https://medium.com/daangn/karrots-genai-platform-5cf6e813838e",
-            "similarity": 0.8841,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "팀마다 제공 업체 계정과 API 키를 따로 발급받아 프로비저닝 병목·불균등한 rate limit·분산된 비용 가시성이 생긴 문제를, 서비스 ID만으로 인증하고 모든 호출을 단일 게이트웨이로 모으는 LLM Router와 Prompt Studio, KarrotChat으로 구성된 사내 GenAI 플랫폼을 구축해 여러 제공 업체와 vLLM 자체 호스팅 모델을 하나의 인터페이스로 추상화한 사례",
-            "title_only_roles": [
-              "data-ai"
             ]
           },
           {

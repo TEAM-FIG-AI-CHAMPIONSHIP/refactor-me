@@ -7,7 +7,7 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T08:35:21Z",
+  "generatedAt": "2026-12-23T12:39:52Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -39,10 +39,9 @@
       "id": "dom-daangn-03",
       "label": "사내 생성형 AI 플랫폼과 LLM Router",
       "counts": {
-        "blog": 4
+        "blog": 3
       },
       "evidenceIds": [
-        "ev-c547f9471257e079",
         "ev-b97823b13f4c5c4a",
         "ev-806687c8848fbc15",
         "ev-718829c8776e2922"
@@ -137,27 +136,6 @@
         ]
       },
       {
-        "id": "sg-995fb5bbbcfbd720",
-        "from": "LLM API 하나를 직접 호출하는 기능을 붙여 봤다면",
-        "to": "서비스 ID만으로 호출하는 단일 게이트웨이를 두고 여러 모델을 갈아 끼우며, 재시도·리전 폴백·모델 폴백·서킷 브레이커를 쌓기",
-        "body": "당근 LLM Router는 API 키를 중앙에서 관리하고 서비스별 사용량을 기록하며, Prompt Studio는 exponential backoff, 리전 폴백, 다른 프로바이더로의 모델 폴백, 서킷 브레이커를 계층으로 제공합니다. 에러를 인위적으로 주입해 각 계층이 실제로 동작하는지 확인합니다.",
-        "steps": [
-          "OpenAI SDK 형식 요청을 받아 model 이름에 따라 서로 다른 프로바이더 API로 변환하는 프록시를 만든다",
-          "요청마다 서비스 ID를 받아 호출 횟수와 토큰 사용량을 서비스별로 기록한다",
-          "일시 오류에 exponential backoff 재시도를, 특정 리전 실패에 다른 리전 재시도를 적용한다",
-          "모든 재시도가 실패하면 미리 지정한 다른 프로바이더 모델로 넘기고, 연속 실패 시 서킷 브레이커로 해당 모델 호출을 차단한다",
-          "레이트리밋 에러를 주입해 폴백과 서킷 브레이커가 문서대로 작동하는지 로그로 확인한다"
-        ],
-        "domainId": "dom-daangn-03",
-        "fromItemIds": [
-          "llm-in-service",
-          "third-party-api"
-        ],
-        "evidenceIds": [
-          "ev-c547f9471257e079"
-        ]
-      },
-      {
         "id": "sg-c035a3edf18f8145",
         "from": "분류 모델의 정확도를 사람이 붙인 정답 라벨로 측정해 봤다면",
         "to": "여러 LLM의 다수결로 ground truth를 만들고, primary 모델의 카테고리 정확도와 속성 precision/recall을 모델·프롬프트 변경 때마다 비교하기",
@@ -176,6 +154,26 @@
         ],
         "evidenceIds": [
           "ev-ce03502e6754a9c3"
+        ]
+      },
+      {
+        "id": "sg-000685acd70b9952",
+        "from": "일별 행 수에 고정 임계값 알림을 걸어 봤다면",
+        "to": "요일 패턴을 학습한 Prophet 예상 범위로 이상을 탐지해 규칙 기반 검사와 감지 시점을 비교하기",
+        "body": "당근 데이터가치화팀은 앱 새 버전의 이벤트가 12일간 조금씩 누락됐는데, 전날과 비교하는 기준으로는 주말·공휴일마다 알림이 울리고 점진적 감소는 놓치기 쉬웠습니다. 그래서 규칙 기반 검사와 함께 Prophet으로 추세와 요일 패턴을 학습해 예상 범위를 벗어나면 실패로 처리하는 이상 탐지를 병행했습니다. 가짜 일별 적재 데이터를 만들어 두 방식이 점진적 누락을 각각 얼마나 빨리, 얼마나 정확하게 잡는지 직접 비교합니다.",
+        "steps": [
+          "평일·주말 패턴이 있는 일별 이벤트 건수 합성 데이터를 만들고, 며칠에 걸쳐 조금씩 줄어드는 누락 구간을 심는다",
+          "전날 대비 N% 이상 차이 나면 실패로 처리하는 규칙 기반 검사를 구현한다",
+          "Prophet으로 최근 추세와 요일별 패턴을 학습해 예상 범위를 계산하고, 범위를 벗어난 지점을 실패로 기록한다",
+          "주말·공휴일 구간에서 두 방식의 오탐 횟수를 각각 센다",
+          "점진적 누락이 시작된 날부터 각 방식이 처음 알림을 낸 날까지의 지연을 비교해 표로 정리한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "fromItemIds": [
+          "data-validation"
+        ],
+        "evidenceIds": [
+          "ev-806687c8848fbc15"
         ]
       }
     ]
@@ -208,13 +206,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-200-%EA%B0%9C-db-%EB%A5%BC-%EC%98%AE%EA%B8%B0%EB%8A%94-elt-%ED%94%8C%EB%9E%AB%ED%8F%BC-dt-platform-%EC%9D%84-%EB%A7%8C%EB%93%A0-%EC%9D%B4%EC%95%BC%EA%B8%B0-65a499b4967a?source=rss----4505f82a2dbd---4"
-    },
-    {
-      "id": "ev-c547f9471257e079",
-      "title": "Karrot's Generative AI Platform",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/karrots-genai-platform-5cf6e813838e"
     },
     {
       "id": "ev-b97823b13f4c5c4a",

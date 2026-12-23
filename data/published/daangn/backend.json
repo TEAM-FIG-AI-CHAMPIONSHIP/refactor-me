@@ -7,7 +7,7 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T08:35:21Z",
+  "generatedAt": "2026-12-23T12:39:52Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,11 +17,10 @@
       "id": "dom-daangn-01",
       "label": "배치 작업용 컨테이너 클러스터 운영과 오토스케일링",
       "counts": {
-        "blog": 3
+        "blog": 2
       },
       "evidenceIds": [
         "ev-905ea0bb68b92abf",
-        "ev-0e4d257161a6ccd5",
         "ev-cc9bc39ec781c31b"
       ]
     },
@@ -201,25 +200,6 @@
     ],
     "deepen": [
       {
-        "id": "sg-303bfa7d074c9c0d",
-        "from": "kind 클러스터에 CronJob과 DaemonSet을 올려 파드마다 클러스터 IP를 하나씩 받는 것을 확인해 봤다면",
-        "to": "Job 파드에 hostNetwork를 자동으로 넣는 admission webhook을 만들고, DaemonSet 적용 전후 파드 IP 소비량과 Job 파드 시작 시간을 비교하기",
-        "body": "당근은 DaemonSet에 hostNetwork를 켜 2,000개 넘는 IP를 아꼈고, Job 파드에는 어드미션 컨트롤러로 자동 주입해 IP 할당 지연을 없앴습니다. 대신 리스닝 포트를 여는 잡은 포트 충돌이 나서 예외 처리가 필요했습니다. 이 트레이드오프를 멀티 노드 kind 클러스터에서 재현해 보세요.",
-        "steps": [
-          "멀티 노드 kind 클러스터에서 DaemonSet에 hostNetwork를 켜기 전과 후의 파드 IP 소비량을 각각 세어 비교한다",
-          "파드가 Job에서 만들어졌는지 확인해 hostNetwork와 dnsPolicy를 넣어 주는 mutating admission webhook을 직접 작성한다",
-          "주입 제외를 표시하는 어노테이션을 정의하고 이 표시가 있는 파드에는 설정이 들어가지 않는지 테스트한다",
-          "리스닝 포트를 여는 Job 두 개를 같은 노드에 띄워 Address already in use 로그가 나는지 확인하고 로그로 충돌을 감지하는 검사를 만든다"
-        ],
-        "domainId": "dom-daangn-01",
-        "fromItemIds": [
-          "orchestration-ops"
-        ],
-        "evidenceIds": [
-          "ev-0e4d257161a6ccd5"
-        ]
-      },
-      {
         "id": "sg-ac413ae7d4ad4062",
         "from": "게시글·댓글 API를 한 애플리케이션으로 만들고 저장 시 여러 테이블을 하나의 트랜잭션으로 묶어 봤다면",
         "to": "같은 코드베이스를 api와 worker 두 실행 단위로 나눠 띄우고, 게시글 저장 커밋 뒤 이벤트로 검색 색인·알림을 처리하기",
@@ -258,6 +238,27 @@
         "evidenceIds": [
           "ev-7c4adef4ea09dfd8"
         ]
+      },
+      {
+        "id": "sg-4ab554088f49f733",
+        "from": "쿠버네티스에 서비스를 배포하고 Prometheus 대시보드로 상태를 확인해 봤다면",
+        "to": "kube-proxy 로그의 첫 규칙 동기화 시간을 CronJob으로 뽑아 메트릭으로 내보내고 iptables와 nftables를 같은 지표로 비교하기",
+        "body": "당근은 새 노드에서 kube-proxy가 첫 규칙 동기화에 걸린 시간을 기존 지표로는 따로 볼 수 없어서, 로그의 SyncProxyRules complete 줄에 찍힌 elapsed 값을 메트릭으로 바꿨습니다. 반복 동기화 지표는 histogram의 마지막 bucket 경계인 16.384초에서 값이 멈추기 때문에 첫 동기화는 로그 기반 값으로 따로 확인해야 합니다. 로그가 메트릭으로 바뀌는 과정을 직접 구현하면, 전환 전후를 같은 지표로 비교하는 방법을 익힐 수 있습니다.",
+        "steps": [
+          "1분마다 실행되는 CronJob이 최근 120초 이내에 생성된 kube-proxy 파드를 조회하게 만든다",
+          "각 kube-proxy 파드 로그에서 처음 등장하는 SyncProxyRules complete 줄의 elapsed 값을 추출한다",
+          "추출한 elapsed 값을 kubeproxy_first_sync_seconds 메트릭으로 노출해 Prometheus가 노드별로 수집하게 한다",
+          "kube-proxy를 iptables 모드와 nftables 모드로 각각 재시작하고 첫 동기화 시간을 같은 대시보드 패널에서 비교한다",
+          "반복 동기화 histogram이 마지막 bucket 경계인 16.384초에서 멈추는지 확인하고, 첫 동기화 시간은 로그 기반 값으로 따로 기록한다"
+        ],
+        "domainId": "dom-daangn-01",
+        "fromItemIds": [
+          "observability",
+          "orchestration-ops"
+        ],
+        "evidenceIds": [
+          "ev-cc9bc39ec781c31b"
+        ]
       }
     ]
   },
@@ -268,13 +269,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/our-journey-to-autoscaling-eks-node-groups-for-job-workloads-e8a6a7ed845e"
-    },
-    {
-      "id": "ev-0e4d257161a6ccd5",
-      "title": "Our Journey to Using Host Network in Kubernetes Pods",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://medium.com/daangn/our-journey-to-using-host-network-in-kubernetes-pods-c87e19b63c78"
     },
     {
       "id": "ev-cc9bc39ec781c31b",
