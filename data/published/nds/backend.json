@@ -7,17 +7,17 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:33:25Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-nds-01",
       "label": "관리형 컨테이너 클러스터 운영과 백업·권한 보안",
       "counts": {
-        "blog": 6
+        "blog": 9
       },
       "evidenceIds": [
         "ev-6187f401ea1e6254",
@@ -25,17 +25,23 @@
         "ev-a3292085a8820e0b",
         "ev-b7a3da6ae8f71e85",
         "ev-d3b1fb88b6e0bf73",
-        "ev-47f918e3c8d9d73f"
+        "ev-47f918e3c8d9d73f",
+        "ev-eaa8df47e850a3fa",
+        "ev-0c2be1f050903eea",
+        "ev-3f927646ed65d384"
       ]
     },
     {
       "id": "dom-nds-02",
       "label": "하이브리드 클라우드 네트워크 연동과 라우팅 설계",
       "counts": {
-        "blog": 1
+        "blog": 4
       },
       "evidenceIds": [
-        "ev-324a24399832c58f"
+        "ev-324a24399832c58f",
+        "ev-1405b30b2b2c249e",
+        "ev-1d80eed2e8c5401c",
+        "ev-146968588b63d160"
       ]
     },
     {
@@ -156,6 +162,49 @@
         "evidenceIds": [
           "ev-324a24399832c58f"
         ]
+      },
+      {
+        "id": "sg-07b64df0ff215528",
+        "title": "에이전트의 이체 도구 호출을 역할·한도·선행 승인으로 거르는 정책 게이트 만들기",
+        "body": "로그인만 통과한 요청이라도 이체를 실행해도 되는지는 별개의 문제입니다. 모델이 도구를 잘못 고르더라도 막히도록, 인가를 모델 바깥의 정책 계층에 두는 구조를 직접 만듭니다. 가짜 은행 도구 다섯 개와 로컬 정책 평가기만 있으면 노트북에서 시작할 수 있습니다. 정책은 역할별 허용(permit), 5,000달러 한도 금지(forbid), 1시간 이내 동일 계좌·금액 승인 이력 확인으로 나눕니다.",
+        "steps": [
+          "조회·승인·이체 등 모의 은행 도구 다섯 개를 함수로 만들고 호출 요청을 받는 게이트웨이 엔드포인트를 만든다",
+          "분석가는 조회만, 관리자는 승인과 이체까지 허용하는 역할별 허용 규칙을 만들고 기본은 거부로 둔다",
+          "허용 규칙이 있어도 금지 규칙에 걸리면 거부되도록, 5,000달러를 넘는 이체를 막는 규칙을 만든다",
+          "같은 세션에서 최근 1시간 안에 출금 계좌·입금 계좌·금액이 모두 일치하는 승인 응답이 있을 때만 이체를 허용하는 규칙을 만든다",
+          "정책을 로그만 남기는 관찰 모드에서 먼저 돌려 판정 결과를 확인한 뒤 실제로 차단하는 강제 모드로 전환하는 스위치를 만든다",
+          "분석가의 이체, 한도 초과 이체, 승인 없는 이체, 정상 승인 후 이체를 각각 요청해 기대한 허용·거부 결과가 나오는지 확인하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-nds-01",
+        "coversItemIds": [
+          "auth-access",
+          "rule-engine",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-0c2be1f050903eea"
+        ]
+      },
+      {
+        "id": "sg-cdd7c1b9db49fb6d",
+        "title": "컨트롤러가 워커 여러 대에 부하를 나눠 쏘고 요청 건별 결과를 모아 집계하는 부하 생성기 만들기",
+        "body": "대국민서비스의 접속 급증을 재현하려면 부하기 한 대로는 부족하고, Controller가 Worker 여러 대에 같은 시나리오를 나눠 실행시키는 구조가 필요합니다. 이때 전체 부하는 스레드 수에 Worker 수를 곱한 값이 되고, 분석에는 집계값이 아니라 요청 건별 원시 결과(jtl 형태)가 필요합니다. 로컬 프로세스 4개를 Worker로 쓰고 간단한 목업 서버를 대상으로 삼으면 노트북 하나로 이 구조를 만들 수 있습니다.",
+        "steps": [
+          "부하 대상이 될 목업 HTTP 서버를 만들고 일부 요청에 지연과 오류를 섞는다",
+          "시나리오 파일을 읽어 Worker 프로세스 4개에 실행을 지시하고 결과를 회신받는 Controller를 만든다",
+          "전체 부하가 시나리오의 스레드 수에 Worker 수를 곱한 값이 되도록 계산해 실행 전에 출력한다",
+          "Worker가 요청 건별 시각·URL·응답시간·응답 크기·성공 여부를 jtl 형태의 CSV로 남기게 한다",
+          "적은 부하로 짧게 실행하는 스모크 테스트를 통과한 뒤에만 본 테스트가 시작되도록 단계를 나눈다",
+          "Worker별 응답시간 비교, URL별 응답 크기 분포, 실패 사유별 건수를 원시 결과에서 집계해 리포트로 출력한다"
+        ],
+        "domainId": "dom-nds-02",
+        "coversItemIds": [
+          "perf-tuning",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-146968588b63d160"
+        ]
       }
     ],
     "deepen": [
@@ -213,7 +262,8 @@
           "scheduled-job"
         ],
         "evidenceIds": [
-          "ev-47f918e3c8d9d73f"
+          "ev-47f918e3c8d9d73f",
+          "ev-eaa8df47e850a3fa"
         ]
       },
       {
@@ -300,11 +350,53 @@
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3285/"
     },
     {
+      "id": "ev-eaa8df47e850a3fa",
+      "title": "랜섬웨어 시뮬레이션에서 복구까지, AWS Backup 데이터 보호 실습 – AWS re:Invent 2026 현장 리뷰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4726/"
+    },
+    {
+      "id": "ev-0c2be1f050903eea",
+      "title": "AI 에이전트 다계층 보안, 프롬프트에서 도구 실행까지 – AWS re:Invent 2026 현장 리뷰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4808/"
+    },
+    {
+      "id": "ev-3f927646ed65d384",
+      "title": "Agent Toolkit for AWS를 활용한 바이브코딩 앱 배포 실습",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4631/"
+    },
+    {
       "id": "ev-324a24399832c58f",
       "title": "Direct Connect Gateway와 Transit Gateway 연결 – 동일 리전 TGW는 1개의 제약",
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3398/"
+    },
+    {
+      "id": "ev-1405b30b2b2c249e",
+      "title": "AI 시대 클라우드 운영, 표준화와 검증이 먼저다 – AWS re:Invent 2026 Meetup 후기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4711/"
+    },
+    {
+      "id": "ev-1d80eed2e8c5401c",
+      "title": "re:Invent 2026 키노트 리뷰: 에이전트가 슈퍼 유저가 됐다 – AWS re:Invent 2026 현장 리뷰",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4776/"
+    },
+    {
+      "id": "ev-146968588b63d160",
+      "title": "매월 수천만 명이 쓰는 대국민서비스 성능테스트, Amazon EC2 기반 JMeter 분산 부하 환경 설계와 운영",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4647/"
     },
     {
       "id": "ev-ed1b9769df7ea359",

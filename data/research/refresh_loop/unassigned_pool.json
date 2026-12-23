@@ -186,6 +186,108 @@
         "loop_id": "first-1223-nhn-cloud"
       }
     },
+    "농심데이터시스템(NDS)": {
+      "3d2f36b23e1ba27f": {
+        "title": "AI 에이전트로 유전체 분석 59→14.6시간 | AWS re:Invent 2026 현장스케치",
+        "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4828/",
+        "published_at": "2026-12-23T01:45:26+00:00",
+        "engineering_focus": "AI 에이전트를 이용해 유전체 분석 파이프라인을 자동으로 구축, 검토, 최적화하여 AWS HealthOmics에서 수작업 59시간의 작업을 14.6시간으로 단축하고 파일럿 데이터로 실행 시간 38%, 비용 23%를 개선.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nds-01",
+            "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
+            "similarity": 0.8572
+          },
+          {
+            "area_id": "nds-02",
+            "area_name": "AWS 네트워크 아키텍처 설계",
+            "similarity": 0.8549
+          }
+        ],
+        "loop_id": "first-1223-nds"
+      },
+      "6ea5859f2db0050a": {
+        "title": "항체 후보 설계, 6개월에서 6주로 – AWS re:Invent 2026 현장 리뷰",
+        "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4653/",
+        "published_at": "2026-12-03T06:47:11+00:00",
+        "engineering_focus": "Amazon Bio Discovery에서 5개의 바이오 파운데이션 모델을 조합해 항체 후보 5만 개를 생성하고 구조 예측·적합도 채점으로 3천 개로 선별하여 신약 개발 초기 단계를 기존 6개월에서 6주로 단축.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nds-02",
+            "area_name": "AWS 네트워크 아키텍처 설계",
+            "similarity": 0.8521
+          },
+          {
+            "area_id": "nds-01",
+            "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
+            "similarity": 0.8439
+          }
+        ],
+        "loop_id": "first-1223-nds"
+      },
+      "eb8c9e37ec3987e0": {
+        "title": "Amazon Bio Discovery 사용법: AI 항체 설계 실습",
+        "url": "https://tech.cloud.nongshim.co.kr/blog/bioinformatics/4374/",
+        "published_at": "2026-10-07T01:06:48+00:00",
+        "engineering_focus": "Amazon Bio Discovery 플랫폼에서 40개 이상의 AI 모델을 Recipe로 조합하여 항체·단백질 후보를 In Silico로 설계·평가하고, 실험실 검증 결과를 다시 AI 모델에 반영하는 Lab-in-the-Loop 방식의 반복적 생물의약품 연구 환경 구현.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nds-01",
+            "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
+            "similarity": 0.8576
+          },
+          {
+            "area_id": "nds-02",
+            "area_name": "AWS 네트워크 아키텍처 설계",
+            "similarity": 0.8568
+          }
+        ],
+        "loop_id": "first-1223-nds"
+      },
+      "f204479c2b725de0": {
+        "title": "의료 AI 도입과 활용, 병원이 준비해야 할 세 가지 기반 – IHF 2026 현장 리뷰",
+        "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4565/",
+        "published_at": "2026-10-22T02:28:33+00:00",
+        "engineering_focus": "의료 AI를 임상 진료에 도입하기 위해 FHIR 표준으로 병원 간 의료정보를 호환 가능하게 정합하고, 데이터 파이프라인으로 여러 시스템의 정보를 통합한 후, 도입 전 검증부터 운영 중 성능 모니터링까지 포함하는 AI 거버넌스 체계를 구축하는 방법.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nds-02",
+            "area_name": "AWS 네트워크 아키텍처 설계",
+            "similarity": 0.856
+          },
+          {
+            "area_id": "nds-01",
+            "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
+            "similarity": 0.8479
+          }
+        ],
+        "loop_id": "first-1223-nds"
+      },
+      "fbcb786e768c8e76": {
+        "title": "AI FinOps로 EKS 비용 최적화, 월 $291에서 $29로 – AWS re:Invent 2026 현장 리뷰",
+        "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4660/",
+        "published_at": "2026-12-02T06:14:59+00:00",
+        "engineering_focus": "EKS 기반 AI 워크로드의 비용을 Kiro AI 에이전트를 통해 requests 조정·HPA·CronJob 전환·Spot 인스턴스 활용으로 월 $291에서 $29로 90% 단축(연간 $3,141 절감).",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nds-01",
+            "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
+            "similarity": 0.8536
+          },
+          {
+            "area_id": "nds-02",
+            "area_name": "AWS 네트워크 아키텍처 설계",
+            "similarity": 0.8402
+          }
+        ],
+        "loop_id": "first-1223-nds"
+      }
+    },
     "버즈빌": {
       "055a44c84e65e165": {
         "title": "같은 연출, 다른 CLS: transform을 제외한 설계 의도를 찾아서",
