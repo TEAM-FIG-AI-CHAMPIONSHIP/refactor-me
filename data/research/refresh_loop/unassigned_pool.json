@@ -786,6 +786,48 @@
         "loop_id": "first-1223-kurly"
       }
     },
+    "컴투스": {
+      "1ad3d0e4787bf869": {
+        "title": "코딩만 시키기엔 아까운 AI 활용기: Jira 일감부터 PR 검토까지",
+        "url": "https://on.com2us.com/tech/ai-agent-developer-workflow-beyond-coding/",
+        "published_at": "2026-11-16T00:00:00+00:00",
+        "engineering_focus": "Jira 일감 선택부터 코드 구현, 검증, PR 생성까지 이어지는 로컬 웹 기반 자동화 도구와 복잡한 코드베이스의 실행 경로를 추적 분석하는 AI 에이전트 활용",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "com2us-03",
+            "area_name": "행사·커뮤니티 소개성 콘텐츠",
+            "similarity": 0.8564
+          },
+          {
+            "area_id": "com2us-01",
+            "area_name": "게임 데이터 애널리틱스 플랫폼(Hive 애널리틱스)",
+            "similarity": 0.8479
+          }
+        ],
+        "loop_id": "first-1223-com2us"
+      },
+      "1eab4460a459feb9": {
+        "title": "AI와 Playwright로 구축한 E2E 테스트 자동화: 적용 경험과 확장 방향",
+        "url": "https://on.com2us.com/tech/hive-playwright-e2e-test-automation/",
+        "published_at": "2026-11-19T00:00:00+00:00",
+        "engineering_focus": "Playwright를 활용해 E2E 테스트 스펙 파일과 테스트 실행·관리 도구를 AI로 구축하여 사용자 흐름을 자동화하고 권한별 테스트 결과를 비교 분석하는 시스템",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "com2us-01",
+            "area_name": "게임 데이터 애널리틱스 플랫폼(Hive 애널리틱스)",
+            "similarity": 0.8569
+          },
+          {
+            "area_id": "com2us-02",
+            "area_name": "백엔드 인프라·시스템 엔지니어링",
+            "similarity": 0.8387
+          }
+        ],
+        "loop_id": "first-1223-com2us"
+      }
+    },
     "한컴": {
       "6ce45f4e04916458": {
         "title": "왜 다들 Rust로 다시 만드는 걸까?",
