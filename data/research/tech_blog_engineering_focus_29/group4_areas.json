@@ -3893,7 +3893,7 @@
   },
   {
     "company": "카카오엔터프라이즈 / 카카오클라우드",
-    "article_count": 19,
+    "article_count": 22,
     "areas": [
       {
         "area_name": "클라우드 보안 및 인프라 자동화(IaC)",
@@ -3977,6 +3977,18 @@
             "similarity": 0.8959,
             "roles": [],
             "engineering_focus": "판교 데이터센터 화재 경험을 바탕으로 Multi-AZ 다중화 아키텍처와 업무 등급별 RTO/RPO에 맞춘 4가지 DR 유형(Active-Active/Warm Standby/Pilot Light/Backup&Restore) 선택 가이드 제시",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "ee3abf06b0aaa739",
+            "title": "<현장 스케치> ️ 공공기관 민간 클라우드 전환을 위한 '민간 클라우드 서비스 설명회'",
+            "url": "https://blog.kakaocloud.com/293",
+            "similarity": 0.8969,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "공공기관의 클라우드 네이티브 전환과 재해복구 요구사항을 충족하기 위해 Kubernetes, Kafka, GPU 클러스터(B200·A100), Kubeflow 기반 AI 플랫폼을 갖춘 보안 강화 클라우드 인프라를 구축합니다.",
             "title_only_roles": []
           }
         ],
@@ -4197,6 +4209,30 @@
             "similarity": 0.9313,
             "roles": [],
             "engineering_focus": "GPU 인프라 도입의 초기비용·유연성 문제를 해결하기 위해 온프레미스 대비 TCO 효율을 33% 개선한 하이브리드 GPUaaS(고객 소유 GPU 서버와 클라우드 자원 결합) 모델 공개",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "c7c8a85c90ab114e",
+            "title": "<인사이트> 데이터센터 공급난, 앞으로도 계속? — 글로벌 부동산 투자사들이 본 한국 데이터센터 시장 현황과 중장기 전망",
+            "url": "https://blog.kakaocloud.com/294",
+            "similarity": 0.9228,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "GPU 인프라 부족 현상을 해결하기 위해 온프레미스와 클라우드을 결합한 하이브리드 GPUaaS 아키텍처를 제안하여 기업의 AI 서버 확보 전략을 개선합니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "3b992b1c39fbba5a",
+            "title": "<인사이트> 에이전틱 AI 도입 격차, 어떻게 좁힐까? 맥킨지가 제시하는 일하는 방식의 변화",
+            "url": "https://blog.kakaocloud.com/292",
+            "similarity": 0.8701,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트 도입 성공을 위해 기술 대비 프로세스 재설계와 역량 구축 투자 비율을 1:3:5로 조정하고, 조직의 일하는 방식과 의사결정 체계를 근본적으로 재설계하는 변화 리더십 프레임워크를 제시합니다.",
             "title_only_roles": []
           }
         ],

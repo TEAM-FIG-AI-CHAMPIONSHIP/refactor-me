@@ -7,32 +7,35 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:22:13Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-kakao-cloud-01",
       "label": "피지컬 AI 센서·영상 스트림 데이터 수집 파이프라인",
       "counts": {
-        "blog": 1
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-f9a7d43badf338ad"
+        "ev-f9a7d43badf338ad",
+        "ev-ee3abf06b0aaa739"
       ]
     },
     {
       "id": "dom-kakao-cloud-02",
       "label": "GPU 기반 AI 모델 서빙·데이터 처리 최적화",
       "counts": {
-        "blog": 3
+        "blog": 5
       },
       "evidenceIds": [
         "ev-24bc67191715dc03",
         "ev-f79ac40e1375abde",
-        "ev-80a8c545fddc26a1"
+        "ev-80a8c545fddc26a1",
+        "ev-c7c8a85c90ab114e",
+        "ev-3b992b1c39fbba5a"
       ]
     },
     {
@@ -108,6 +111,48 @@
         "evidenceIds": [
           "ev-80a8c545fddc26a1"
         ]
+      },
+      {
+        "id": "sg-76d14cc61ae8bae6",
+        "title": "소유 GPU와 임차 GPU를 섞을 때 누적 비용이 갈리는 시점 계산하기",
+        "body": "GPU를 직접 사서 쓰면 장기 TCO에 유리하지만 공간·전력 확보가 막히고, GPUaaS만 쓰면 초기 비용은 낮아도 누적 이용료가 쌓입니다. 카카오클라우드가 제안한 하이브리드 GPUaaS는 꾸준한 연산은 소유 GPU로, 늘어나는 수요는 클라우드 GPU로 받는 구조입니다. 가상의 월별 GPU 수요 곡선을 만들어 세 가지 확보 방식의 누적 비용을 계산하고, 하이브리드가 가장 싸지는 수요 패턴을 찾아봅니다.",
+        "steps": [
+          "월별 GPU 수요량을 꾸준히 늘어나는 곡선, 계절 변동 곡선, 갑자기 치솟는 곡선 세 가지로 가짜 데이터를 생성한다",
+          "GPU 구매가·설치비·월 운영비와 클라우드 GPU 시간당 단가를 변수로 둔 누적 TCO 계산 코드를 작성한다",
+          "전부 소유, 전부 임차, 소유 GPU로 기본 수요를 받고 초과분만 임차하는 하이브리드 세 가지 방식의 누적 비용을 월별 그래프로 그린다",
+          "소유 GPU 대수를 바꿔 가며 하이브리드 총비용이 최저가 되는 대수를 수요 곡선별로 찾는다",
+          "GPU 세대교체 주기를 2~3년으로 두고 소유 GPU의 잔존 가치를 깎았을 때 손익분기 시점이 어떻게 움직이는지 비교한다"
+        ],
+        "domainId": "dom-kakao-cloud-02",
+        "coversItemIds": [
+          "metric-definition",
+          "cost-reduction"
+        ],
+        "evidenceIds": [
+          "ev-c7c8a85c90ab114e"
+        ]
+      },
+      {
+        "id": "sg-0f8d6139346c24cb",
+        "title": "센서 이벤트 스트림을 Kafka 두 곳에 이중 적재하고 장애 시 절체 시간 측정하기",
+        "body": "공공 클라우드 전환에서는 재해복구(DR) 기준으로 RPO 0과 RTO 1시간이 요구되고, 이를 Kubernetes와 Kafka 기반 데이터 파이프라인이 받쳐야 합니다. 센서·영상 메타데이터 수집 파이프라인에도 같은 문제가 생깁니다. 한쪽 저장 경로가 끊겼을 때 이벤트를 잃지 않고 얼마나 빨리 다른 쪽으로 넘어가는지 노트북의 컨테이너 환경에서 직접 재현해 봅니다.",
+        "steps": [
+          "가짜 센서 값과 프레임 메타데이터를 초당 수백 건씩 만들어 내는 생성기를 작성한다",
+          "Kafka 클러스터 두 개를 컨테이너로 띄우고 같은 토픽을 두 곳에 복제하도록 구성한다",
+          "이벤트마다 일련번호를 붙이고 소비자가 중복·누락 없이 적재했는지 확인하는 검증 로직을 만든다",
+          "주 클러스터를 강제로 중단하고 소비자가 보조 클러스터로 넘어가는 데 걸린 시간을 측정한다",
+          "절체 전후에 유실된 이벤트 수를 세고 동기 복제와 비동기 복제 설정을 바꿔 결과를 비교한다",
+          "복제 지연과 컨슈머 랙을 대시보드로 시각화해 장애 구간을 한눈에 확인한다"
+        ],
+        "domainId": "dom-kakao-cloud-01",
+        "coversItemIds": [
+          "ingest-load",
+          "pipeline-flow",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-ee3abf06b0aaa739"
+        ]
       }
     ],
     "deepen": [
@@ -179,6 +224,13 @@
       "url": "https://blog.kakaocloud.com/257"
     },
     {
+      "id": "ev-ee3abf06b0aaa739",
+      "title": "<현장 스케치> ️ 공공기관 민간 클라우드 전환을 위한 '민간 클라우드 서비스 설명회'",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/293"
+    },
+    {
       "id": "ev-24bc67191715dc03",
       "title": "현장 스케치 I 증권사 AI 도입 가속화를 위한 AI 인프라 전략 세미나",
       "publishedAt": "",
@@ -198,6 +250,20 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.kakaocloud.com/253"
+    },
+    {
+      "id": "ev-c7c8a85c90ab114e",
+      "title": "<인사이트> 데이터센터 공급난, 앞으로도 계속? — 글로벌 부동산 투자사들이 본 한국 데이터센터 시장 현황과 중장기 전망",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/294"
+    },
+    {
+      "id": "ev-3b992b1c39fbba5a",
+      "title": "<인사이트> 에이전틱 AI 도입 격차, 어떻게 좁힐까? 맥킨지가 제시하는 일하는 방식의 변화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.kakaocloud.com/292"
     },
     {
       "id": "ev-b8f414b5da3e01ed",

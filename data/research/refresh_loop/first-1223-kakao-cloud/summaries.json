@@ -1,0 +1,74 @@
+[
+  {
+    "article_id": "9af858a195271c9d",
+    "company": "카카오엔터프라이즈 / 카카오클라우드",
+    "title": "<인사이트> 2026 Cloud RECAP: 카클로그로 다시 읽어보는 2026년 클라우드 4대 키워드",
+    "url": "https://blog.kakaocloud.com/295",
+    "published_at": "2026-12-14T08:18:01+00:00",
+    "content_hash": "f42b26ee09a81e0851f4197daba25edccb35a54331e73895f93ec5653f5d9b5c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "c7c8a85c90ab114e",
+    "company": "카카오엔터프라이즈 / 카카오클라우드",
+    "title": "<인사이트> 데이터센터 공급난, 앞으로도 계속? — 글로벌 부동산 투자사들이 본 한국 데이터센터 시장 현황과 중장기 전망",
+    "url": "https://blog.kakaocloud.com/294",
+    "published_at": "2026-11-26T08:23:48+00:00",
+    "content_hash": "85660f1ac288c9464727e60273fa35458118ee7f8583e7ea9785dcfbd3699090",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "GPU 인프라 부족 현상을 해결하기 위해 온프레미스와 클라우드을 결합한 하이브리드 GPUaaS 아키텍처를 제안하여 기업의 AI 서버 확보 전략을 개선합니다."
+  },
+  {
+    "article_id": "ee3abf06b0aaa739",
+    "company": "카카오엔터프라이즈 / 카카오클라우드",
+    "title": "<현장 스케치> ️ 공공기관 민간 클라우드 전환을 위한 '민간 클라우드 서비스 설명회'",
+    "url": "https://blog.kakaocloud.com/293",
+    "published_at": "2026-10-26T05:22:26+00:00",
+    "content_hash": "0c9b9d5f40fa36a61de4b83bf0fd385d64f18566a3e9817e9fe0a17503e54210",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "공공기관의 클라우드 네이티브 전환과 재해복구 요구사항을 충족하기 위해 Kubernetes, Kafka, GPU 클러스터(B200·A100), Kubeflow 기반 AI 플랫폼을 갖춘 보안 강화 클라우드 인프라를 구축합니다."
+  },
+  {
+    "article_id": "3b992b1c39fbba5a",
+    "company": "카카오엔터프라이즈 / 카카오클라우드",
+    "title": "<인사이트> 에이전틱 AI 도입 격차, 어떻게 좁힐까? 맥킨지가 제시하는 일하는 방식의 변화",
+    "url": "https://blog.kakaocloud.com/292",
+    "published_at": "2026-10-26T02:00:48+00:00",
+    "content_hash": "5700c67cf44b669648cb2cb8a5ef49b4b2b8826b5976e2891536352b35ac022a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트 도입 성공을 위해 기술 대비 프로세스 재설계와 역량 구축 투자 비율을 1:3:5로 조정하고, 조직의 일하는 방식과 의사결정 체계를 근본적으로 재설계하는 변화 리더십 프레임워크를 제시합니다."
+  },
+  {
+    "article_id": "9eece7caa3c061b0",
+    "company": "카카오엔터프라이즈 / 카카오클라우드",
+    "title": "<뉴스썰> AI 게임, 이러다가는 다 죽어!? ‘속도조절론’ vs ‘가속론’",
+    "url": "https://blog.kakaocloud.com/291",
+    "published_at": "2026-10-23T09:32:35+00:00",
+    "content_hash": "a29eeb8ae1886d64b4929a204c7768ad3e2890be63a28f3a0d7fa6de0add95e5",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  }
+]
