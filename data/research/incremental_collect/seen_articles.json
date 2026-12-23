@@ -4,6 +4,10 @@
       "run_id": "first-1223m",
       "as_of": "2026-12-23T06:25:33+00:00"
     },
+    "쏘카": {
+      "run_id": "first-1223m",
+      "as_of": "2026-12-23T06:25:33+00:00"
+    },
     "한컴": {
       "run_id": "first-1223m",
       "as_of": "2026-12-23T06:25:33+00:00"
@@ -920,6 +924,11 @@
     "440bff61e673610d": {
       "run_id": "baseline"
     },
+    "4457f245683366bc": {
+      "company": "쏘카",
+      "run_id": "first-1223m",
+      "extraction": "ok"
+    },
     "44edcca98018409b": {
       "run_id": "baseline"
     },
@@ -1288,6 +1297,11 @@
     },
     "61b374ee9d7ece39": {
       "run_id": "baseline"
+    },
+    "61ba2be37bd3d1fa": {
+      "company": "쏘카",
+      "run_id": "first-1223m",
+      "extraction": "ok"
     },
     "61c9d548c205437c": {
       "run_id": "baseline"

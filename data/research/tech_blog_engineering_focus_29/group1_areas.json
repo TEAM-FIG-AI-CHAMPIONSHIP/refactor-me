@@ -1,7 +1,7 @@
 [
   {
     "company": "쏘카",
-    "article_count": 9,
+    "article_count": 10,
     "areas": [
       {
         "area_name": "디자인 시스템과 크로스플랫폼 앱 프레임워크 설계",
@@ -397,6 +397,17 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "61ba2be37bd3d1fa",
+            "title": "쏘픽 PM이 AI 에이전트로 풀어 본 여섯 가지 문제 — 초안은 AI가, 판단은 사람이",
+            "url": "https://tech.socar.kr/product/2026/11/16/sopick-pm-ai",
+            "similarity": 0.8922,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "LLM 기반 AI 에이전트를 Jira, Slack, 정책 문서에 연동하여 업무 요청 분류, 진행 상황 추적, 정책 조회, 초안 작성을 자동화하되 금액 계산과 최종 판단은 사람이 수행하도록 경계를 도구 구조로 구현.",
+            "title_only_roles": []
           }
         ],
         "id": "socar-03",
