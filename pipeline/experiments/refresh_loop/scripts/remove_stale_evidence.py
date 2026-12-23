@@ -1,9 +1,15 @@
 """⑦ 12개월 지난 근거를 영역 파일에서 뺀다 (#274 B).
 
 `check_freshness.py`는 측정만 하고 영역 파일을 고치지 않는다(meteorqz6
-리뷰, #274) — 이 스크립트가 실제로 뺀다. "오늘 기준"(`status`, #240
-완료 기준 문장 그대로) 12개월이 지난 근거만 뺀다 — window 기준은 수집
-규칙 검사용이라 여기서는 안 본다.
+리뷰, #274) — 이 스크립트가 실제로 뺀다. "오늘 기준"(#240 완료 기준 문장
+그대로) 12개월이 지난 근거만 뺀다 — window 기준은 수집 규칙 검사용이라
+여기서는 안 본다.
+
+날짜는 freshness_check.json 에 적힌 게시일(date)로 실행하는 날(--as-of, 기본 오늘)과
+견준다. 그 파일의 status 는 기록한 날(10/10) 기준 판정이라, status 를 읽으면 10/10 에
+이미 지났던 근거만 빠진다(첫 갱신 12/23 에 27건만 빠지고 114건이 남았다, #341).
+12개월은 ⑥ 게시 기간과 같은 365일이다. 날짜를 모르는 근거는 남긴다.
+갱신 루프가 새로 붙인 근거는 이 파일에 없어 빠지지 않는다 — 날짜를 남기는 일은 후속.
 
 ⑤(제안 재생성) 앞에 돌려야 한다 — 빠진 근거를 인용한 제안이 남아있는
 채로 ⑤를 돌리면 없는 근거를 인용하게 된다(ehlung 리뷰, #274).
@@ -18,6 +24,7 @@ steps.json(run_refresh_loop.py)의 ⑦ 칸이 부르는 명령이다.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 from pathlib import Path
@@ -58,6 +65,7 @@ def main() -> None:
     )
     parser.add_argument("--company", default=os.getenv("REFRESH_COMPANY"), help="기본: REFRESH_COMPANY")
     parser.add_argument("--areas-file", required=True)
+    parser.add_argument("--as-of", help="이 날짜 기준으로 12개월을 센다 (YYYY-MM-DD, 기본 오늘)")
     args = parser.parse_args()
 
     if not args.loop_dir or not args.company:
@@ -69,6 +77,8 @@ def main() -> None:
     areas_doc = load_json(areas_path)
     company_entry = find_company(areas_doc, args.company)
     valid_roles = published_roles(args.company)
+    as_of = dt.date.fromisoformat(args.as_of) if args.as_of else dt.date.today()
+    cutoff = as_of - dt.timedelta(days=365)
 
     removed_total = 0
     affected: dict[tuple[str, str], set[str]] = {}
@@ -77,8 +87,9 @@ def main() -> None:
         evidence = area.get("evidence", [])
         kept, removed = [], []
         for ev in evidence:
-            status = freshness.get(ev["article_id"], {}).get("status")
-            (removed if status == "fail" else kept).append(ev)
+            date = (freshness.get(ev["article_id"]) or {}).get("date")
+            stale = bool(date) and dt.date.fromisoformat(date[:10]) < cutoff
+            (removed if stale else kept).append(ev)
         if not removed:
             continue
 
