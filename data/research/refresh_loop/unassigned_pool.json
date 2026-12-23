@@ -22,6 +22,28 @@
         "loop_id": "first-1223-socar"
       }
     },
+    "인프랩 / 인프런": {
+      "6b12201bbdfd9715": {
+        "title": "운영 DB master 권한을 회수하기까지",
+        "url": "https://tech.inflab.com/20261128-db-schema-auto-migration/",
+        "published_at": "2026-12-08T10:00:00+00:00",
+        "engineering_focus": "데이터베이스 스키마 변경을 git-based workflow(Flyway)로 자동화하면서 운영 DB 마스터 권한을 회수하고, lock_timeout과 statement_timeout 설정으로 DDL 실행 시 서비스 가용성 보장.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "inflab-02",
+            "area_name": "LLM 서비스 구축과 미디어 처리 파이프라인",
+            "similarity": 0.8446
+          },
+          {
+            "area_id": "inflab-01",
+            "area_name": "프런트엔드 UI 구조 설계와 렌더링 제약 대응",
+            "similarity": 0.84
+          }
+        ],
+        "loop_id": "first-1223-inflab"
+      }
+    },
     "한컴": {
       "6ce45f4e04916458": {
         "title": "왜 다들 Rust로 다시 만드는 걸까?",

@@ -3920,7 +3920,7 @@
   },
   {
     "company": "인프랩 / 인프런",
-    "article_count": 11,
+    "article_count": 13,
     "areas": [
       {
         "area_name": "프런트엔드 UI 구조 설계와 렌더링 제약 대응",
@@ -4137,6 +4137,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "f5ddbe48c122b67e",
+            "title": "카드 롤링 애니메이션 최적화 삽질기",
+            "url": "https://tech.inflab.com/20261108-animation-optimization/",
+            "similarity": 0.8624,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "requestAnimationFrame과 단일 마스터 클럭을 활용하여 카드 롤링 애니메이션의 타이밍 드리프트를 해결하고, transform/opacity 애니메이션과 visibilityState 감지로 렌더링 성능 최적화.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -4299,6 +4311,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "f67d298556b0613b",
+            "title": "Jenkins 배치 220개를 Temporal로 옮기며 고민한 것들",
+            "url": "https://tech.inflab.com/20261009-jenkins-to-temporal/",
+            "similarity": 0.8673,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "Jenkins의 디스크 관리와 플러그인 의존성 문제를 해결하기 위해 Temporal 워크플로 엔진과 Kubernetes Job으로 배치 시스템 이관하면서, 공용 라이브러리로 스케줄 정의, 실행, 알림을 통일.",
+            "title_only_roles": []
           }
         ],
         "roles": [

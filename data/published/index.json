@@ -602,23 +602,23 @@
       "mark": "인",
       "logoSrc": "/companies/inflab.png",
       "careersUrl": "https://www.inflearn.com/pages?type=withus",
-      "evidenceCount": 11,
+      "evidenceCount": 13,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 5
+          "evidenceCount": 7
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 4
+          "evidenceCount": 5
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 4
+          "evidenceCount": 5
         }
       ]
     },

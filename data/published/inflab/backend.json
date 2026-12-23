@@ -7,33 +7,35 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:19:55Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-inflab-02",
       "label": "LLM 게이트웨이·SSE 스트리밍과 미디어 전송 최적화",
       "counts": {
-        "blog": 3
+        "blog": 4
       },
       "evidenceIds": [
         "ev-256f073fb240b1e8",
         "ev-bf8d35d06e55dca0",
-        "ev-4dc891a90dc184ed"
+        "ev-4dc891a90dc184ed",
+        "ev-f5ddbe48c122b67e"
       ]
     },
     {
       "id": "dom-inflab-03",
       "label": "PR 프리뷰 환경 구축과 시스템콜 동시성 디버깅",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-6e4cc639b7967b6a",
-        "ev-f3de48af92e5da7d"
+        "ev-f3de48af92e5da7d",
+        "ev-f67d298556b0613b"
       ]
     }
   ],
@@ -129,6 +131,29 @@
         ],
         "evidenceIds": [
           "ev-bf8d35d06e55dca0"
+        ]
+      },
+      {
+        "id": "sg-fe437417135df7b2",
+        "title": "스케줄을 코드로 정의하고 실패 알림이 빠지지 않는 배치 실행 라이브러리 만들기",
+        "body": "인프랩은 Jenkins 잡 220개가 각자 알림을 설정하다 알림이 누락되고, 디스크가 차거나 플러그인이 충돌하면 배치 전체가 멈추는 문제를 겪었습니다. 이를 Temporal과 Kubernetes Job으로 옮기고, 스케줄 정의·실행·실패 알림을 공용 라이브러리 하나로 묶어 해결했습니다. 같은 문제를 노트북 위에서 컨테이너 몇 개와 작은 워커로 재현하는 프로젝트입니다. 스케줄을 코드로 선언하고, 실행과 알림을 분리하고, 워커가 죽어도 같은 배치가 두 번 돌지 않는지를 직접 확인합니다.",
+        "steps": [
+          "스케줄 ID, cron 식, 시간대, 이전 실행이 끝나지 않았을 때 건너뛸지 여부를 선언하는 스케줄 정의 함수를 만든다",
+          "배치 명령을 컨테이너로 실행하는 단계에 타임아웃과 최대 재시도 횟수를 건다",
+          "실행 ID와 시도 번호로 컨테이너 이름을 만들고, 같은 이름이 이미 돌고 있으면 새로 띄우지 않고 그 컨테이너를 이어서 지켜보게 한다",
+          "최종 실패했을 때만 웹훅으로 알림을 보내는 래퍼로 모든 배치를 감싼다",
+          "알림 발송을 배치 실행과 별도 단계로 두어, 웹훅이 응답하지 않아도 배치는 다시 돌지 않고 알림만 재시도되게 한다",
+          "배치 실행 중 워커 프로세스를 강제로 종료한 뒤 다른 워커가 이어받아도 같은 배치가 두 번 실행되지 않는지 확인한다",
+          "배치가 도는 모든 단계의 로그에 같은 실행 ID를 붙여, 한 번의 검색으로 재시도 로그까지 모아 본다"
+        ],
+        "domainId": "dom-inflab-03",
+        "coversItemIds": [
+          "scheduled-job",
+          "job-recovery",
+          "concurrency-guard"
+        ],
+        "evidenceIds": [
+          "ev-f67d298556b0613b"
         ]
       }
     ],
@@ -246,6 +271,13 @@
       "url": "https://tech.inflab.com/20251029-optimize-s3/"
     },
     {
+      "id": "ev-f5ddbe48c122b67e",
+      "title": "카드 롤링 애니메이션 최적화 삽질기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20261108-animation-optimization/"
+    },
+    {
       "id": "ev-6e4cc639b7967b6a",
       "title": "strace 추적으로 8μs 차이의 동시성 버그 찾기",
       "publishedAt": "",
@@ -258,6 +290,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.inflab.com/20251121-pr-preview/"
+    },
+    {
+      "id": "ev-f67d298556b0613b",
+      "title": "Jenkins 배치 220개를 Temporal로 옮기며 고민한 것들",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20261009-jenkins-to-temporal/"
     }
   ]
 }

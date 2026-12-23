@@ -7,10 +7,10 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:19:55Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -28,11 +28,12 @@
       "id": "dom-inflab-03",
       "label": "패키지 매니저 공급망 방어와 디자인시스템 마이그레이션",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-6515bc5cfe94f94f",
-        "ev-fa91e90d0c65243d"
+        "ev-fa91e90d0c65243d",
+        "ev-f67d298556b0613b"
       ]
     }
   ],
@@ -229,6 +230,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.inflab.com/20260606-ds-migration-ai/"
+    },
+    {
+      "id": "ev-f67d298556b0613b",
+      "title": "Jenkins 배치 220개를 Temporal로 옮기며 고민한 것들",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20261009-jenkins-to-temporal/"
     }
   ]
 }

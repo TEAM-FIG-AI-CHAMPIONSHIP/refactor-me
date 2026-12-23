@@ -12,6 +12,10 @@
       "run_id": "first-1223m",
       "as_of": "2026-12-23T06:25:33+00:00"
     },
+    "인프랩 / 인프런": {
+      "run_id": "first-1223m",
+      "as_of": "2026-12-23T06:25:33+00:00"
+    },
     "한컴": {
       "run_id": "first-1223m",
       "as_of": "2026-12-23T06:25:33+00:00"
@@ -1434,6 +1438,11 @@
     },
     "6ad6afb00ba0c517": {
       "run_id": "baseline"
+    },
+    "6b12201bbdfd9715": {
+      "company": "인프랩 / 인프런",
+      "run_id": "first-1223m",
+      "extraction": "ok"
     },
     "6b161f20f0ceb821": {
       "run_id": "baseline"
@@ -3072,8 +3081,18 @@
     "f4f64e29c603aaa6": {
       "run_id": "baseline"
     },
+    "f5ddbe48c122b67e": {
+      "company": "인프랩 / 인프런",
+      "run_id": "first-1223m",
+      "extraction": "ok"
+    },
     "f60c745f7e035f87": {
       "run_id": "baseline"
+    },
+    "f67d298556b0613b": {
+      "company": "인프랩 / 인프런",
+      "run_id": "first-1223m",
+      "extraction": "ok"
     },
     "f688aa4c5e100f8b": {
       "run_id": "baseline"
