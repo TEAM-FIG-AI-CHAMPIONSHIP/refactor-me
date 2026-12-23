@@ -581,7 +581,7 @@
   },
   {
     "company": "라포랩스 / 퀸",
-    "article_count": 23,
+    "article_count": 21,
     "areas": [
       {
         "area_name": "AI 기반 업무 자동화 및 개발 생산성 도구",
@@ -869,19 +869,6 @@
             "title_only_roles": [
               "data-ai"
             ]
-          },
-          {
-            "article_id": "13c6ea8bc9305c75",
-            "title": "광고로 유입된 순간, 추천이 시작됩니다.",
-            "url": "https://blog.rapportlabs.kr/77744",
-            "similarity": 0.884,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "광고로 유입된 신규 유저가 행동 데이터 부재로 개인화 추천에서 배제되어 구매 전환율이 낮은 문제를, 광고 소재 상품 ID를 쿼리 파라미터로 전달해 단기 취향으로 반영하고 ad_tag 기반 세션 추천 풀을 구성해 첫 구매 전환율을 +33.86% 개선",
-            "title_only_roles": [
-              "data-ai"
-            ]
           }
         ],
         "id": "rapportlabs-02",
@@ -1076,17 +1063,6 @@
               "frontend"
             ],
             "engineering_focus": "React Native 웹뷰 환경에서 기기 글자 크기 설정이 앱에 반영되지 않아 FOUT 현상까지 발생하던 문제를, 웹뷰-Cookie 전달과 Next.js SSR getServerSideProps에서 fontScale을 읽어 서버 렌더링 단계부터 텍스트 접근성을 구조적으로 해결해 거래액과 CTR을 동시에 개선",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "3a0446c210a3b8cb",
-            "title": "입사 2일차에 앱 기능 배포하며 만들어가는 임팩트",
-            "url": "https://blog.rapportlabs.kr/80968",
-            "similarity": 0.8922,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "사내 상태 관리 라이브러리를 Tanstack Query로 이관하며 강결합된 레거시 구조를 리팩터링하고, Sentry·Grafana 기반 에러 로그 가시화를 개선해 배포 안정성과 대응 속도를 높인 프론트엔드 플랫폼 작업",
             "title_only_roles": []
           }
         ],
@@ -5518,7 +5494,7 @@
   },
   {
     "company": "가비아",
-    "article_count": 29,
+    "article_count": 27,
     "areas": [
       {
         "area_name": "AI/클라우드 인프라 자원 운영",
@@ -6055,32 +6031,6 @@
               "data-ai"
             ],
             "engineering_focus": "서영엔지니어링이 725만 건 설계 자료를 하이웍스 AI채팅으로 검색 가능하게 만든 RAG형 구축 사례를 다룬다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "cc969456aefc48b9",
-            "title": "하이웍스 AI채팅으로 활용하는 ChatGPT, Gemini, Claude",
-            "url": "https://library.gabia.com/contents/groupware/14394/",
-            "similarity": 0.9012,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "하이웍스 AI채팅에서 ChatGPT·Gemini·Claude를 사내 업무 맥락과 연결해 쓰는 구성을 다룬다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "c897683708b1c9bc",
-            "title": "우리 회사 데이터를 바로 이해하는 대화형 서비스, 하이웍스 AI채팅",
-            "url": "https://library.gabia.com/contents/groupware/14343/",
-            "similarity": 0.917,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "회사 데이터를 바로 이해하는 대화형 검색을 하이웍스 AI채팅으로 제공하는 서비스 구성을 다룬다.",
             "title_only_roles": [
               "data-ai"
             ]
