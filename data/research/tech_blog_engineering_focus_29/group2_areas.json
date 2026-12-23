@@ -5194,7 +5194,7 @@
   },
   {
     "company": "가비아",
-    "article_count": 21,
+    "article_count": 29,
     "areas": [
       {
         "area_name": "AI/클라우드 인프라 자원 운영",
@@ -5316,17 +5316,70 @@
             ]
           },
           {
-            "article_id": "c07a24b97ff26bb8",
-            "title": "RTO vs RPO: 재해 복구를 위한 AWS DR 전략 가이드",
-            "url": "https://library.gabia.com/contents/14141/",
-            "similarity": 0.8698,
+            "article_id": "fddba2cdd7dca414",
+            "title": "AI 에이전트 운영 복잡성을 해결하는 Amazon Bedrock AgentCore",
+            "url": "https://library.gabia.com/contents/16174/",
+            "similarity": 0.8781,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "RTO·RPO 목표에 맞춰 AWS에서 백업·파일럿 라이트·핫 스탠바이 등 DR 전략을 고르는 가이드를 다룬다.",
-            "title_only_roles": [
+            "engineering_focus": "LangGraph·CrewAI 등 다양한 프레임워크와 Claude·Gemini·OpenAI 모델을 프레임워크와 모델에 종속되지 않게 배포하고 세션 격리·RTR·거버넌스로 프로토타입에서 프로덕션으로 에이전트 운영을 확장하는 Amazon Bedrock AgentCore 플랫폼",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "5cd04ca6b330a73b",
+            "title": "[데이터센터 입문 시리즈] 데이터센터 전력은 어떻게 끌어올까? 발전소에서 서버까지",
+            "url": "https://library.gabia.com/contents/infrahosting/16140/",
+            "similarity": 0.8635,
+            "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "1만kW 이상 데이터센터가 송전망·변전소·수전·변전설비·배전을 거쳐 154kV 송전선으로 전기를 받고 UPS·발전기와 예비 선으로 정전 없는 이중 경로 공급을 구성하는 전력 인프라 체계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "93ccaa70aa577e61",
+            "title": "[데이터센터 입문 시리즈] 6가지 조건이 정하는 입지 선택",
+            "url": "https://library.gabia.com/contents/infrahosting/16132/",
+            "similarity": 0.8681,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "데이터센터 입지를 전력·통신망·지반·물·부지·고객거리의 여섯 조건으로 평가하되 전력 확보 가능성을 1순위로 판단하고 시설 조건과 사용자 접근성이 대도시·지방 간 상충하는 트레이드오프를 고려해 선정하는 입지 전략",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "db89226004bb96a7",
+            "title": "쿠버네티스 Cilium부터 AIOps까지 | Cloud Club 9기 클라우드 스터디 후기",
+            "url": "https://library.gabia.com/contents/infrahosting/15975/",
+            "similarity": 0.868,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "쿠버네티스의 eBPF 기반 CNI인 Cilium을 통한 커널 레벨 네트워킹 성능 향상, 모의 장애 시나리오 기반 모니터링 및 장애 대응 프로세스 습득, 그리고 로드밸런서·컨테이너 레지스트리·AI 기반 모니터링을 통합한 클라우드 네이티브 서비스 아키텍처 구축 및 운영.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "ac8fe766802a228c",
+            "title": "GPUaaS란? 서비스형 GPU의 개념·구조·과금 방식 정리",
+            "url": "https://library.gabia.com/contents/infrahosting/16112/",
+            "similarity": 0.8999,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "GPU 인스턴스와 베어메탈 서버의 가상화 계층 선택, GPU 클러스터 네트워크 구성, 그리고 종량제·약정형·스팟 과금 모델을 통해 AI 모델 학습과 추론 워크로드에 최적화된 GPU 자원 할당 및 비용 최적화.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "3fd9d1a986b1cd5e",
+            "title": "[데이터센터 입문 시리즈] 같은 GPU인데 왜 성능이 다를까? 보관 장소가 만드는 차이",
+            "url": "https://library.gabia.com/contents/infrahosting/15962/",
+            "similarity": 0.9,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "데이터센터의 냉각 용량, 전력 이중화, GPU 간 고속 연결, 랙 배치, 장애 복구 체계가 GPU 성능에 미치는 영향을 분석하고 열 스로틀링과 클럭 감속 최소화를 위한 시설 설계 및 모니터링.",
+            "title_only_roles": []
           }
         ],
         "id": "gabia-01",
@@ -5497,6 +5550,39 @@
             "similarity": 0.8612,
             "roles": [],
             "engineering_focus": "공개 WHOIS의 개인정보 한계를 ICANN Registration Data Policy로 바꾸며 접근과 보호의 균형을 맞추는 전환을 다룬다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "510e928624dc5e80",
+            "title": "침해사고 사전점검이란? 지금 내부에 침투한 공격자가 있는지 알아보기",
+            "url": "https://library.gabia.com/contents/infrahosting/16252/",
+            "similarity": 0.8933,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "탈취된 자격증명과 웹셸 감염, 악성 프로세스 등 이미 발생한 침해 흔적을 프로세스·파일·계정·네트워크·로그 종합 분석으로 탐지하고 판별하는 사후 침해사고 진단 방식",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "457a1c0b2e99a14a",
+            "title": "EDR 보안관제란? 엔드포인트에서 시작하는 실시간 위협 탐지·대응",
+            "url": "https://library.gabia.com/contents/infrahosting/16232/",
+            "similarity": 0.8677,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "엔드포인트 활동을 실시간 기록·분석해 행위 기반으로 위협을 탐지하고 RTR로 원격 대응하며 AI 활용 환경에서 정상 업무와 섞인 침해·권한남용을 구분하는 EDR 보안관제 체계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "0ffffb752fe0bbdf",
+            "title": "VDI로 시작하는 병원 정보 보안 | KHISC 2026 후기",
+            "url": "https://library.gabia.com/contents/infrahosting/16158/",
+            "similarity": 0.8673,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "환자 정보가 직원 PC에 남지 않는 VDI 구조로 진료망과 인터넷망을 논리적으로 분리해 악성코드 확산을 차단하고 개인정보보호법의 접근통제·암호화·자동잠금 요건을 충족하는 병원 의료정보 보안 방식",
             "title_only_roles": []
           }
         ],

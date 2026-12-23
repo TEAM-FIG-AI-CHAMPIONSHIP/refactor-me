@@ -186,6 +186,28 @@
         "loop_id": "first-1223-nhn-cloud"
       }
     },
+    "가비아": {
+      "a5723f602d42ded6": {
+        "title": "데이터센터 보안 | ISMS 인증이 지키는 것과 인증 범위",
+        "url": "https://library.gabia.com/contents/infrahosting/16186/",
+        "published_at": "2026-11-26T05:39:36+00:00",
+        "engineering_focus": "데이터센터 사업자가 ISMS 인증으로 시설·장비·계정·접속경로·장애·보안사고를 관리체계로 심사받으며 인증 범위와 사후심사를 통해 운영 관리 기준을 유지하는 법정 의무 보안 인증 체계",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "gabia-02",
+            "area_name": "보안 위협 탐지 및 인증·정책 대응",
+            "similarity": 0.8541
+          },
+          {
+            "area_id": "gabia-01",
+            "area_name": "AI/클라우드 인프라 자원 운영",
+            "similarity": 0.848
+          }
+        ],
+        "loop_id": "first-1223-gabia"
+      }
+    },
     "농심데이터시스템(NDS)": {
       "3d2f36b23e1ba27f": {
         "title": "AI 에이전트로 유전체 분석 59→14.6시간 | AWS re:Invent 2026 현장스케치",
