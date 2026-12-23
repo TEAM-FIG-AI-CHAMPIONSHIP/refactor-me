@@ -625,7 +625,7 @@
   },
   {
     "company": "농심데이터시스템(NDS)",
-    "article_count": 20,
+    "article_count": 12,
     "areas": [
       {
         "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
@@ -684,58 +684,6 @@
             ],
             "engineering_focus": "탈취된 AWS credential을 통한 Bedrock API 대량 호출(LLMjacking)로 인한 비용 피해를 막기 위해 IAM 권한을 모델 단위로 최소화하고 CloudTrail·Model Invocation Logging·CloudWatch로 호출을 추적하는 보안 거버넌스 체계를 정리한 글",
             "title_only_roles": []
-          },
-          {
-            "article_id": "a3292085a8820e0b",
-            "title": "EKS에서 EBS 볼륨의 AZ 종속성으로 인해 발생하는 파드 장애 사례",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3395/",
-            "similarity": 0.8731,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "멀티 AZ EKS 클러스터에서 EBS 볼륨이 단일 AZ에 종속되어 파드가 다른 AZ 노드로 스케줄될 때 볼륨 어태치가 실패하는 문제를 Node Affinity로 파드를 특정 AZ에 고정하거나 멀티 AZ 접근이 가능한 EFS로 전환해 해결한 RabbitMQ 운영 사례",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "b7a3da6ae8f71e85",
-            "title": "Amazon EKS에서 Amazon Linux 지원 종료 대응하기",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/container/3388/",
-            "similarity": 0.8956,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "EKS에서 Amazon Linux 1 지원 종료에 대응해 기존 클러스터의 RBAC, IRSA, Addon, CI/CD 구조와 DNS·엔드포인트를 유지한 채 NodeGroup만 교체해 OS를 최신화하는 방식과 아키텍처 재설계가 필요할 때 신규 클러스터를 생성하는 방식을 비교한 운영 전략 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "d3b1fb88b6e0bf73",
-            "title": "AWS CloudWatch Agent .json 이슈",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/management-governance/3369/",
-            "similarity": 0.8648,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "CloudWatch Agent가 사용자 작성한 .json 설정이 아니라 fetch-config 실행 시 생성되는 .toml 파일을 기준으로 동작한다는 구조를 설명하고 설정이 반영되지 않는 것처럼 보이는 문제를 .json 원본 백업과 fetch-config 재실행 절차로 해결하는 방법을 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "47f918e3c8d9d73f",
-            "title": "AWS Backup 기술 소개 – 클라우드 시대의 생존 전략과 데이터 복원 체계",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3285/",
-            "similarity": 0.8934,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "RPO·RTO 지표를 기준으로 백업 주기와 보존 정책을 설계하고 Backup Vault, Backup Plan, Resource Assignment 세 요소와 태그 기반 자동 리소스 할당, Cross-Region 및 Cross-Account 복제를 통해 EC2 등 다양한 리소스의 중앙집중식 백업·복원 체계를 구축하는 AWS Backup 활용법을 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
           },
           {
             "article_id": "eaa8df47e850a3fa",
@@ -871,19 +819,6 @@
         "role_counts": {},
         "evidence": [
           {
-            "article_id": "324a24399832c58f",
-            "title": "Direct Connect Gateway와 Transit Gateway 연결 – 동일 리전 TGW는 1개의 제약",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3398/",
-            "similarity": 0.9045,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "Direct Connect Gateway가 문서상 최대 3개의 Transit Gateway와 연결 가능하다고 안내되지만 실제로는 리전당 1개의 TGW만 라우팅이 활성화된다는 제약을 발견하고 나머지 계정은 해당 TGW에 VPC Attachment로만 연결하는 방식으로 멀티계정 온프레미스 통신 아키텍처를 재설계한 사례",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
             "article_id": "1405b30b2b2c249e",
             "title": "AI 시대 클라우드 운영, 표준화와 검증이 먼저다 – AWS re:Invent 2026 Meetup 후기",
             "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4711/",
@@ -977,45 +912,6 @@
               "backend"
             ],
             "engineering_focus": "여러 개의 S3 Lifecycle 규칙이 동일 객체에 겹칠 때 규칙 순서나 이름이 아니라 필터 조건의 구체성과 비용 절감 효과에 따라 적용 규칙이 결정된다는 동작 원리를 실제 사례로 검증한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "cfa8fb21402fe4a6",
-            "title": "AWS S3 복제 (선택 기준 & 비용)",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3330/",
-            "similarity": 0.913,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "대규모·교차계정 및 리전 간 S3 객체 복제 시 AWS CLI와 S3 Batch Operations의 적합한 사용 시나리오를 비교하고 Job 요청 요금과 객체당 요금으로 구성된 Batch Operations의 비용 구조를 예시로 계산해 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "9a683a35dfb0ac1f",
-            "title": "AWS S3 교차계정/리전 간 복제 및 배치",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3352/",
-            "similarity": 0.9135,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "S3 복제 규칙이 신규 객체부터만 적용되는 한계를 해결하기 위해 교차계정·교차리전 환경에서 IAM Role의 신뢰관계와 권한, 소스/대상/매니페스트 버킷 정책을 구성하고 Batch Operations로 기존 객체까지 일괄 복제하는 절차를 JSON 설정 예시와 함께 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "390d6955f83e6cda",
-            "title": "AWS S3 버킷 삭제 작업 (수명 주기 정책)",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3322/",
-            "similarity": 0.9028,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "객체가 대량으로 누적된 S3 버킷을 삭제할 때 CLI나 콘솔의 Empty Bucket 방식이 세션 유지 문제로 비효율적인 점을 지적하고 현재 버전 만료, 이전 버전 영구 삭제, 삭제 마커 삭제를 분리한 두 개의 Lifecycle 규칙을 구성해 버킷을 자동으로 비우는 방법을 정리한 글",
             "title_only_roles": [
               "backend"
             ]
