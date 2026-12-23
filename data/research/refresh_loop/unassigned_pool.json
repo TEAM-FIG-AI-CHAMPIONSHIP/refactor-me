@@ -1236,6 +1236,148 @@
         "loop_id": "first-1223-inflab"
       }
     },
+    "채널코퍼레이션 / 채널톡": {
+      "40fd483c7a02d501": {
+        "title": "채널톡의 FDE는 어떤 일을 할까?",
+        "url": "https://tech.channel.io/kr/articles/forward-deployed-engineer-1-850fcc83",
+        "published_at": "2026-10-15T08:44:21+00:00",
+        "engineering_focus": "고객 특화 마케팅 PoC와 콜 캠페인을 FDE가 기존 제품 기능으로 조합해 구현하되, 중복 발신 방지와 회선 점유 계산을 우선하고 단순한 상태 관리로 초기 범위를 제약한 후 고객 피드백으로 제품화 방향 도출",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "channel-02",
+            "area_name": "Kubernetes 서비스 메시와 모니터링 인프라 운영",
+            "similarity": 0.8432
+          },
+          {
+            "area_id": "channel-03",
+            "area_name": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+            "similarity": 0.8415
+          }
+        ],
+        "loop_id": "first-1223-channel"
+      },
+      "45b2b4afdf834a77": {
+        "title": "LLM의 다음 변곡점: 루프 트랜스포머",
+        "url": "https://tech.channel.io/kr/articles/llm-looped-transformers-978765a4",
+        "published_at": "2026-11-27T04:51:54+00:00",
+        "engineering_focus": "루프 트랜스포머로 같은 가중치를 반복 통과시켜 추가 파라미터 없이 유효 깊이를 늘리는 모델 구조를 분석하고, Inkling-2-mini의 채널톡 벤치마크 성능을 평가.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "channel-03",
+            "area_name": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+            "similarity": 0.8423
+          },
+          {
+            "area_id": "channel-01",
+            "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
+            "similarity": 0.8365
+          }
+        ],
+        "loop_id": "first-1223-channel"
+      },
+      "6578fa2afc194f34": {
+        "title": "사람이 기억하던 보안을 시스템이 기억하게",
+        "url": "https://tech.channel.io/kr/articles/security-number-verification-93316251",
+        "published_at": "2026-12-17T11:55:22+00:00",
+        "engineering_focus": "통신서비스 제공자의 보안 의무를 충족하기 위해 개인정보 처리와 권한 검증을 사람에서 시스템으로 옮기고, 필요한 서류 확인은 사람이 판단하도록 역할을 분리하여 설계.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "channel-01",
+            "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
+            "similarity": 0.8438
+          },
+          {
+            "area_id": "channel-03",
+            "area_name": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+            "similarity": 0.84
+          }
+        ],
+        "loop_id": "first-1223-channel"
+      },
+      "b1be7551781799aa": {
+        "title": "Module Federation: singleton이면 당연히 하나겠죠?",
+        "url": "https://tech.channel.io/kr/articles/module-federation-singleton-c33a7784",
+        "published_at": "2026-10-21T06:43:49+00:00",
+        "engineering_focus": "Module Federation 도입 시 host와 remote가 서로 다른 React 인스턴스를 갖는 문제를 singleton 설정, shared 범위 최소화, 런타임 병합을 통해 단계적으로 해결하고, 기준을 명확히 정립",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "channel-03",
+            "area_name": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+            "similarity": 0.8458
+          },
+          {
+            "area_id": "channel-02",
+            "area_name": "Kubernetes 서비스 메시와 모니터링 인프라 운영",
+            "similarity": 0.8422
+          }
+        ],
+        "loop_id": "first-1223-channel"
+      },
+      "d5a9488b0023071f": {
+        "title": "아이폰 듀오, 일주일만에 대응 완료한 이야기",
+        "url": "https://tech.channel.io/kr/articles/supporting-iphone-duo-oneweek-734f3b31",
+        "published_at": "2026-11-13T10:06:43+00:00",
+        "engineering_focus": "iPhone 16 Pro 폴더블 화면의 Reserved Region과 Vertical Controls, Safe Area 대응을 위해 실기기 테스트를 통해 커스텀 UINavigationController와 UITabBar의 레이아웃 처리를 1주일 내에 완료",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "channel-03",
+            "area_name": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+            "similarity": 0.8474
+          },
+          {
+            "area_id": "channel-01",
+            "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
+            "similarity": 0.8436
+          }
+        ],
+        "loop_id": "first-1223-channel"
+      },
+      "e664f0e0488e1168": {
+        "title": "엔지니어 1명이 레포 170여 개를 pnpm 11로",
+        "url": "https://tech.channel.io/kr/articles/170-repos-to-pnpm11-db0bc143",
+        "published_at": "2026-10-28T03:48:37+00:00",
+        "engineering_focus": "npm·yarn 170여 개 레포를 pnpm 11로 마이그레이션할 때 AI 실행과 독립적인 AI 채점을 조합한 검증 하네스로 버전 고정, 허용 목록, 빌드 산출물, 린트·테스트 결과를 계층별로 확인",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "channel-03",
+            "area_name": "대규모 트래픽 처리와 데이터 저장소·성능 엔지니어링",
+            "similarity": 0.85
+          },
+          {
+            "area_id": "channel-01",
+            "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
+            "similarity": 0.8476
+          }
+        ],
+        "loop_id": "first-1223-channel"
+      },
+      "fa93cdd4d4937690": {
+        "title": "Swift 6 어때요? (2): executor, job, hop_to_executor",
+        "url": "https://tech.channel.io/kr/articles/swift-6-executor-job-32542254",
+        "published_at": "2026-09-28T08:17:28+00:00",
+        "engineering_focus": "Swift Concurrency의 executor가 job을 큐에 enqueue하여 스레드 증가 없이 처리하는 메커니즘과 hop_to_executor가 목적지 executor의 상태에 따라 스레드 전환 없이 같은 스레드에서 job을 실행할 수 있는 최적화 방식",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "channel-02",
+            "area_name": "Kubernetes 서비스 메시와 모니터링 인프라 운영",
+            "similarity": 0.8485
+          },
+          {
+            "area_id": "channel-01",
+            "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
+            "similarity": 0.8434
+          }
+        ],
+        "loop_id": "first-1223-channel"
+      }
+    },
     "카카오": {
       "27c543fa0f04e8d8": {
         "title": "같은 GPU로 더 많은 AI 요청을 처리할 수 있을까? ― KV 캐시 오프로딩 × EPP 라우팅: 계산 결과를 오래 남기고, 다음 요청이 그 결과를 찾아가게 하기",

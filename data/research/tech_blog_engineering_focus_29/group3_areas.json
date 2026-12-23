@@ -4716,7 +4716,7 @@
   },
   {
     "company": "채널코퍼레이션 / 채널톡",
-    "article_count": 45,
+    "article_count": 59,
     "areas": [
       {
         "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
@@ -4930,6 +4930,102 @@
             "similarity": 0.8682,
             "roles": [],
             "engineering_focus": "채널톡 프로덕트 디자이너들이 마케팅 통계 UI를 만들 때 핵심 지표를 못 정한 고객군을 인터뷰로 검증하고, 프론트엔드 리디자인 시 Mom 테스트로 '메인 챗' 개념과 CTA 시인성 문제를 발견해 개선한 사용성 검증 프로세스를 소개하는 인터뷰",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "41677b845fbc95f1",
+            "title": "B2B 채널톡에서 A/B Test를 시작한 이유",
+            "url": "https://tech.channel.io/kr/articles/ai-agent-ab-testing-1737122e",
+            "similarity": 0.8769,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "비결정론적 AI 에이전트의 배포 영향을 정량적으로 측정하기 위해 무작위 사용자챗 분할을 통한 A/B 테스트 플랫폼을 구축하고, Thompson Sampling으로 실시간 배포 범위 최적화.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "c398a0c1dbda78ef",
+            "title": "봇이 이렇게까지 대답한다고요?",
+            "url": "https://tech.channel.io/kr/articles/dont-ask-me-ask-my-bot-889375d3",
+            "similarity": 0.8828,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "팀챗 검색 기반 폴링으로 Claude 세션을 호출하는 사내 AI 봇을 구축하되, 호출 기록 데이터로 느린 단계와 오답을 파악하고 모델·effort 설정과 권한 규칙을 반복 개선.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "b871f94f4d8fe8af",
+            "title": "하루 150만건의 에러, AI로 자동 사냥하기",
+            "url": "https://tech.channel.io/kr/articles/frontend-observability-ai-10bb47e3",
+            "similarity": 0.8862,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "웹 제품의 성능 기준을 정의하고 에러 수집 구조를 재설계하여 노이즈를 제거한 후, AI 에이전트가 Datadog과 사용자 제보 이슈를 자동 분류·수정하고 배포까지 실행하는 시스템 구축.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "230a82e3359e49ab",
+            "title": "백엔드 개발자 한 명이 팀처럼 일하는 법",
+            "url": "https://tech.channel.io/kr/articles/how-to-work-like-a-team-of-one-d87a6773",
+            "similarity": 0.9046,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "AI 에이전트를 활용하여 단일 개발자가 여러 세션을 병렬로 운영하면서 Linear 이슈 처리부터 CI/CD, 코드 리뷰, E2E 테스트, 머지 후 검증까지 자동화하는 하네스 시스템 구축",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "ada256cb677ff85c",
+            "title": "베지어 다시 짓기 (2) : 클로드 코드로 컴포넌트 만들기",
+            "url": "https://tech.channel.io/kr/articles/figma-library-with-claude-code-92cd237e",
+            "similarity": 0.8832,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "Claude Code와 함께 피그마 라이브러리에서 웹/모바일 컴포넌트 70종을 제작하면서 decision-log.md, plugin-api-workaround.md, figma-safety-gate.sh, bezier-figma-auditor 등의 문서와 도구로 AI의 메모리 부족과 기획 변경 추적 문제를 해결",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "fbb19c6ed1a77679",
+            "title": "베지어 다시 짓기 (1) : 사람과 AI를 위한 디자인 시스템",
+            "url": "https://tech.channel.io/kr/articles/humans-and-ai-design-system-8029b017",
+            "similarity": 0.8915,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "ProseMirror 기반 디자인 시스템을 Readable/Extensible/Clear by Default 원칙으로 재설계하면서 각 컴포넌트별 spec.md 기준 문서, 피그마 슬롯과 Base.md를 통해 AI와 개발자 모두 활용 가능한 구조 구축",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "9b37004ca4173dad",
+            "title": "라이브러리만 붙이면 동시편집은 끝일까요?",
+            "url": "https://tech.channel.io/kr/articles/collaborative-editing-2-client-4a41f407",
+            "similarity": 0.8681,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "기존 ProseMirror 에디터에 Yjs와 y-prosemirror 바인딩으로 동시편집을 연결하면서 문서 모델 동기화 흐름, mutex를 통한 재진입 방지, origin을 이용한 로컬/원격 변경 구분, ProseMirror 공통 패키지와 external 설정으로 의존성 중복 문제 해결",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "74cf24a4d0def062",
+            "title": "채널톡 Open API 뜯어고치기",
+            "url": "https://tech.channel.io/kr/articles/from-docs-to-api-design-629d01b2",
+            "similarity": 0.8724,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "OpenAPI 명세 관리를 Code-first에서 Design-first로 전환하고 OAS를 단일 소스로 삼아 문서 생성, 번역 검수, 내부 모델과 공개 리소스 모델을 분리한 별도의 Open API 서버 구축",
             "title_only_roles": []
           }
         ],
@@ -5374,6 +5470,19 @@
             "title_only_roles": [
               "frontend"
             ]
+          },
+          {
+            "article_id": "85ecd7b0fe6e9616",
+            "title": "동시편집 중 서버에서 일어나는 일",
+            "url": "https://tech.channel.io/kr/articles/collaborative-editing-1-server-92aef2a0",
+            "similarity": 0.8692,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "기존 버전 관리 문서 시스템을 Yjs CRDT 기반 동시편집 구조로 마이그레이션하면서 Yjs Doc과 Yjs update를 중심으로 클라이언트 동기화, 주기적 스냅샷 저장, Yjs-ProseMirror-blocks 형식 간 변환으로 RAG와 웹사이트 호환성 유지",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -5616,6 +5725,61 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "6466f66f04ab16f7",
+            "title": "상담 대화가 쌓이면 AI도 똑똑해질까?",
+            "url": "https://tech.channel.io/kr/articles/ai-customer-support-knowledge-1bfbd426",
+            "similarity": 0.8787,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "상담사의 답변 대화에서 Knowledge Gap을 자동 추출하고 기존 지식 문서와 매칭하여 아티클 생성·수정 제안을 만들되, 운영자 승인으로 검증한 후에만 반영하는 LLM Wiki 구조.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "c136479f7a58d856",
+            "title": "VoiceALF E2E 벤치마크 구축기",
+            "url": "https://tech.channel.io/kr/articles/voice-agent-real-phone-calls-29e36f7a",
+            "similarity": 0.8927,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "음성 상담 에이전트가 실제 전화에서 업무 수행과 대화 관리를 동시에 얼마나 잘하는지 측정하기 위해 SIP 기반 E2E 벤치마크를 구축하고 한국어 고객 페르소나와 합성 고객사로 테스트.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "9689942621f8a017",
+            "title": "요즘 뜬다는 FDE, 왜 Voice AI랑 싸우고 있을까?",
+            "url": "https://tech.channel.io/kr/articles/field-asks-for-hundreds-call-e3ec1e4b",
+            "similarity": 0.888,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Voice AI 상담 흐름의 반복 검증 문제를 자동 QA 도구로 해결하되, 텍스트 기반 테스트에서 음성 완료 신호를 시뮬레이션하고 AI 평가로 대화 정확성을 검증하는 방식으로 구현",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "7c99c269df7af39d",
+            "title": "AI가 먼저 거는 전화는 어떻게 만들까?",
+            "url": "https://tech.channel.io/kr/articles/when-ai-makes-the-first-call-e7597f39",
+            "similarity": 0.8779,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "아웃바운드 AI 전화의 응답 지연을 줄이기 위해 LLM을 발화 생성 대신 답변 분류에 사용하고, 의미론적 완결성 판단(SVAD)으로 고객 발화 종료 시점을 정확히 감지하며, TypeSafe AI의 Jev 모델로 LLM 응답 시간을 65% 단축",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "70f0cc3c27319a28",
+            "title": "프론티어 모델 대신, 우리 모델이 모든 상담을 분석합니다",
+            "url": "https://tech.channel.io/kr/articles/small-model-beats-llm-f70a8f22",
+            "similarity": 0.8797,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "상담 분석을 프론티어 LLM에서 자체 미세조정 모델로 전환하면서 Knowledge Distillation의 분포 차이 문제를 선택적 데이터 학습으로 극복하고, 세 작업을 Multi-task 단일 모델로 통합하여 비용 99.4% 절감과 상용 LLM 이상의 성능 달성",
+            "title_only_roles": []
           }
         ],
         "roles": [
