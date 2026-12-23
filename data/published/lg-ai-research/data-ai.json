@@ -7,17 +7,17 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:25:21Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-lg-ai-research-01",
       "label": "멀티모달 파운데이션 모델 사전학습·사후학습 설계",
       "counts": {
-        "blog": 7
+        "blog": 9
       },
       "evidenceIds": [
         "ev-fd2d00a4481851e1",
@@ -26,7 +26,9 @@
         "ev-1cf4e103826407b0",
         "ev-11abd1ab5b0c3359",
         "ev-0291d102b8166554",
-        "ev-29796be1ccf980c8"
+        "ev-1846f6ec68388e4e",
+        "ev-86ccdd360d7a84fd",
+        "ev-157e85abece5bec1"
       ]
     },
     {
@@ -43,26 +45,30 @@
       "id": "dom-lg-ai-research-03",
       "label": "Agentic AI 기반 산업 현장 자율 판단·재학습 루프",
       "counts": {
-        "blog": 4
+        "blog": 5
       },
       "evidenceIds": [
         "ev-d9e90089a591356e",
         "ev-aa1cedacf540772a",
         "ev-0beaff7410ed7e06",
-        "ev-5b03d6e5cf04f745"
+        "ev-5b03d6e5cf04f745",
+        "ev-d3fdb5dd610d07af"
       ]
     },
     {
       "id": "dom-lg-ai-research-04",
       "label": "LLM 학습·추론 정확도 개선 알고리즘 연구",
       "counts": {
-        "blog": 4
+        "blog": 7
       },
       "evidenceIds": [
         "ev-2780c8e7b47d60f7",
         "ev-eab1d44e332af55f",
         "ev-74edea99cbcc4d77",
-        "ev-e3b14a608bf8ed0a"
+        "ev-e3b14a608bf8ed0a",
+        "ev-f34b5cbd79506201",
+        "ev-40d760e24ec477ed",
+        "ev-6a4fcfe1aa611024"
       ]
     }
   ],
@@ -198,6 +204,26 @@
         "evidenceIds": [
           "ev-0bcbe65d58e4edfb"
         ]
+      },
+      {
+        "id": "sg-7b43eaa859a0883a",
+        "title": "학습 곡선으로 최종 성능을 예측해 유망한 하이퍼파라미터 후보에 학습 예산을 몰아주는 탐색기 만들기",
+        "body": "LOAM-Race는 LLM이 만든 설계 후보를 하나하나 끝까지 학습하면 시간이 너무 든다는 문제를, 짧게 학습한 뒤 Learning Curve로 최종 성능을 예측해 유망한 후보에 다음 학습 구간을 배분하는 방식으로 풀었습니다. 이 구조는 소형 CNN의 하이퍼파라미터 후보 8~16개를 공개 이미지 데이터의 일부로 학습하는 실험에서 노트북 한 대로 재현할 수 있습니다. 현재 성능이 가장 높은 후보만 고르면 초반에 느리지만 나중에 앞서는 후보를 놓치므로, 예측값과 함께 Bayesian Ridge Regression이 주는 불확실성까지 반영해 후보를 고르는 것이 이 프로젝트의 핵심입니다. 같은 총 학습 예산에서 모든 후보를 균등하게 학습한 경우, 현재 성능 1등만 따라가는 경우와 최종 정확도를 나란히 비교해야 설계가 의미 있는지 갈립니다.",
+        "steps": [
+          "소형 CNN의 학습률·너비·정규화 조합 후보 12개를 정의하고 에폭마다 검증 정확도를 기록한다",
+          "후보마다 앞부분 학습 곡선으로 최종 검증 정확도와 그 예측의 불확실성을 Bayesian Ridge Regression으로 추정한다",
+          "예측 성능과 불확실성이 모두 높은 후보에 다음 학습 구간을 배분하고 매 라운드마다 전체 후보의 가능성을 다시 평가한다",
+          "총 학습 에폭 예산을 고정한 채 균등 배분과 현재 성능 1등 선택 방식의 최종 정확도를 같은 표에 비교한다",
+          "예측 정확도가 낮은 초기 라운드 수를 바꿔 가며 유망 후보를 놓치는 비율을 측정한다"
+        ],
+        "domainId": "dom-lg-ai-research-04",
+        "coversItemIds": [
+          "train-compare",
+          "experiment-compare"
+        ],
+        "evidenceIds": [
+          "ev-40d760e24ec477ed"
+        ]
       }
     ],
     "deepen": [
@@ -327,6 +353,26 @@
         "evidenceIds": [
           "ev-74edea99cbcc4d77"
         ]
+      },
+      {
+        "id": "sg-18248e5fc9a586bc",
+        "from": "같은 질문에 여러 번 답을 뽑아 다수결로 합치는 LLM 추론을 만들어 봤다면",
+        "to": "첫 답변의 최저 로그확률과 최대 엔트로피가 불안할 때만 Supporter를 단계적으로 불러 정확도와 토큰 사용량을 다수결과 비교하기",
+        "body": "LASE는 항상 여러 에이전트를 돌리는 대신, Leader가 혼자 푼 뒤 답변 토큰의 최저 로그확률과 최대 엔트로피가 불안할 때만 Supporter가 한 명씩 개입합니다. Leader의 확신이 회복되면 바로 끝나므로 전면 토론의 비용이 O(Tn²)에서 O(T)로 줄어듭니다. 로그확률을 돌려주는 로컬 오픈웨이트 모델과 수학 문제 세트가 있으면 재현할 수 있습니다. 핵심은 불확실성 값이 실제 오답과 연결되는지 구간별 정답률로 먼저 확인하는 것입니다.",
+        "steps": [
+          "수학 문제 세트에서 단일 답변과 7개 독립 답변 다수결의 정확도와 평균 토큰 수를 잰다",
+          "답변 토큰의 최저 로그확률과 최대 엔트로피를 기록하고 구간별 정답률을 확인해 Supporter 호출 기준값을 정한다",
+          "기준을 넘는 문제에서만 반박 역할, 동료 힌트 역할, 전문가 역할 순으로 Supporter를 한 명씩 호출하고 Leader의 확신이 회복되면 즉시 멈춘다",
+          "모든 에이전트가 서로의 답을 보는 전면 토론 방식을 같은 문제 세트에 돌려 정확도와 토큰 비용을 비교한다"
+        ],
+        "domainId": "dom-lg-ai-research-04",
+        "fromItemIds": [
+          "llm-in-service",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-f34b5cbd79506201"
+        ]
       }
     ]
   },
@@ -374,11 +420,25 @@
       "url": "https://www.lgresearch.ai/blog/view?seq=600"
     },
     {
-      "id": "ev-29796be1ccf980c8",
-      "title": "AI가 기업을 간파하는 방법",
+      "id": "ev-1846f6ec68388e4e",
+      "title": "뇌파를 보고 잠들기까지 남은 시간을 예측할 수 있을까? NeurIPS 2026 EEG/EMG Foundation Challenge 참가기 - LG AI Research BLOG",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://www.lgresearch.ai/blog/view?seq=585"
+      "url": "https://www.lgresearch.ai/blog/view?seq=763"
+    },
+    {
+      "id": "ev-86ccdd360d7a84fd",
+      "title": "[ICML2026] 정형 데이터를 위한 파운데이션 모델, 그리고 시계열 딥러닝의 현재 - LG AI Research BLOG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=733"
+    },
+    {
+      "id": "ev-157e85abece5bec1",
+      "title": "[ICML2026] 무기 소재 생성 AI의 새로운 통합 모델, MCFlow - LG AI Research BLOG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=687"
     },
     {
       "id": "ev-0bcbe65d58e4edfb",
@@ -416,6 +476,13 @@
       "url": "https://www.lgresearch.ai/blog/view?seq=624"
     },
     {
+      "id": "ev-d3fdb5dd610d07af",
+      "title": "[ICLR2026] 정적 벤치마크를 넘어: LLM 추론 능력 평가를 위한 에이전트 중심의 동적 평가 프로토콜(ATAD) - LG AI Research BLOG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=741"
+    },
+    {
       "id": "ev-2780c8e7b47d60f7",
       "title": "[ACL 2026] ReSQL: RAG 기반 오류 추론을 통한 자가 개선형 Text-to-SQL 시스템",
       "publishedAt": "",
@@ -442,6 +509,27 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://www.lgresearch.ai/blog/view?seq=650"
+    },
+    {
+      "id": "ev-f34b5cbd79506201",
+      "title": "[ICML2026] 신뢰도 기반 적응형 토론을 통한 효율적인 멀티에이전트 추론 - LG AI Research BLOG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=745"
+    },
+    {
+      "id": "ev-40d760e24ec477ed",
+      "title": "[ICML2026] LLM을 활용한 강화학습의 관측과 행동 설계 - LG AI Research BLOG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=722"
+    },
+    {
+      "id": "ev-6a4fcfe1aa611024",
+      "title": "[ICML2026] 리만기하학으로 해결하는 데이터 부족 문제 - LG AI Research BLOG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.lgresearch.ai/blog/view?seq=714"
     }
   ]
 }

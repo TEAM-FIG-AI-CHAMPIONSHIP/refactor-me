@@ -1,5 +1,47 @@
 {
   "companies": {
+    "LG AI연구원": {
+      "c2bef24e756a2776": {
+        "title": "그리는 설계에서 말하는 설계로 LG AI연구원의 CAD Agent를 소개합니다 - LG AI Research BLOG",
+        "url": "https://www.lgresearch.ai/blog/view?seq=765",
+        "published_at": "2026-12-17T00:00:00+00:00",
+        "engineering_focus": "LLM 기반 CAD Agent가 텍스트 명령으로부터 KiCad를 직접 조작하여 PCB 부품 배치, 배선, 검증을 자동화하되, 강화학습 기반 배치 모델과 MCTS 및 확산 모델 RouteDiff를 활용한 배선 생성으로 설계 반복을 가속화",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "lg-ai-research-03",
+            "area_name": "Agentic AI 기반 산업 자동화 시스템",
+            "similarity": 0.8751
+          },
+          {
+            "area_id": "lg-ai-research-04",
+            "area_name": "LLM 알고리즘 및 서빙 인프라 연구",
+            "similarity": 0.8737
+          }
+        ],
+        "loop_id": "first-1223-lg-ai-research"
+      },
+      "d7637c1323ce7d0f": {
+        "title": "[ICML2026] 기계론적 해석 적용: 그래프 트랜스포머(TokenGT) 이해 - LG AI Research BLOG",
+        "url": "https://www.lgresearch.ai/blog/view?seq=708",
+        "published_at": "2026-10-02T00:00:00+00:00",
+        "engineering_focus": "Graph Transformer의 추론 과정을 기계론적 해석(Mechanistic Interpretability)으로 분석하여, 노드 차수 계산 태스크에서 초기 레이어의 어텐션이 간선-노드 연결을 식별하고 선형 프로브로 차수 방향을 추출·검증하는 회로 메커니즘 규명",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "lg-ai-research-04",
+            "area_name": "LLM 알고리즘 및 서빙 인프라 연구",
+            "similarity": 0.8543
+          },
+          {
+            "area_id": "lg-ai-research-02",
+            "area_name": "도메인 특화 예측 모델링",
+            "similarity": 0.8508
+          }
+        ],
+        "loop_id": "first-1223-lg-ai-research"
+      }
+    },
     "NHN Cloud": {
       "4e6fcc656bf2985f": {
         "title": "나는 하네스 깎는 노인이 되었다 시리즈 2: 안녕, 실버불릿",

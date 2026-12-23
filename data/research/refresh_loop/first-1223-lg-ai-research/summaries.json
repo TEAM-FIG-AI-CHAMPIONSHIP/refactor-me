@@ -1,0 +1,128 @@
+[
+  {
+    "article_id": "c2bef24e756a2776",
+    "company": "LG AI연구원",
+    "title": "그리는 설계에서 말하는 설계로 LG AI연구원의 CAD Agent를 소개합니다 - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=765",
+    "published_at": "2026-12-17T00:00:00+00:00",
+    "content_hash": "c86e20967f7d5e5fb081fd413de296b2e92908c089c797069710877a8c4a16cd",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM 기반 CAD Agent가 텍스트 명령으로부터 KiCad를 직접 조작하여 PCB 부품 배치, 배선, 검증을 자동화하되, 강화학습 기반 배치 모델과 MCTS 및 확산 모델 RouteDiff를 활용한 배선 생성으로 설계 반복을 가속화"
+  },
+  {
+    "article_id": "1846f6ec68388e4e",
+    "company": "LG AI연구원",
+    "title": "뇌파를 보고 잠들기까지 남은 시간을 예측할 수 있을까? NeurIPS 2026 EEG/EMG Foundation Challenge 참가기 - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=763",
+    "published_at": "2026-12-12T00:00:00+00:00",
+    "content_hash": "470fc85210a0dff2defa37f7857054daaaf0fece02ef0fa7d14e01d0487d40c2",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "웨어러블 EEG 신호에서 뇌파 기반 파운데이션 모델을 활용하여 N2 수면 진입까지의 남은 시간을 예측하되, 구간별 비용 가중치를 반영한 손실 함수와 오차 패턴 분석을 통해 조기 예측 편향과 장기 불확실성 문제를 완화"
+  },
+  {
+    "article_id": "f34b5cbd79506201",
+    "company": "LG AI연구원",
+    "title": "[ICML2026] 신뢰도 기반 적응형 토론을 통한 효율적인 멀티에이전트 추론 - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=745",
+    "published_at": "2026-11-17T00:00:00+00:00",
+    "content_hash": "b079e7f34daeddca052fda7ddcaf5d3bb556ea9e4efa374bdde1562b21174aa6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "다중 LLM 에이전트의 토론을 신뢰도 기반으로 선택적으로 작동시키는 LASE 프레임워크로, Leader 에이전트의 불확실성에 따라서만 Supporter와의 상호작용을 Trigger하여 All-to-All 토론의 계산 비용 O(Tn²)를 O(T)로 감소"
+  },
+  {
+    "article_id": "d3fdb5dd610d07af",
+    "company": "LG AI연구원",
+    "title": "[ICLR2026] 정적 벤치마크를 넘어: LLM 추론 능력 평가를 위한 에이전트 중심의 동적 평가 프로토콜(ATAD) - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=741",
+    "published_at": "2026-11-05T00:00:00+00:00",
+    "content_hash": "32aa128ce391d16b7f3a9e63f0f2651bae4810d594602a4c422f925b62436101",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "정적 벤치마크의 성능 포화와 데이터 오염 문제를 해결하기 위해 Teacher-Orchestrator-Student 에이전트 구조로 평가 문제를 동적으로 생성·검증하면서, 난이도 상향 중 명확성 저하를 방지하고 Student의 실패 지점을 기준으로 고품질 테스트 케이스를 최종화"
+  },
+  {
+    "article_id": "86ccdd360d7a84fd",
+    "company": "LG AI연구원",
+    "title": "[ICML2026] 정형 데이터를 위한 파운데이션 모델, 그리고 시계열 딥러닝의 현재 - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=733",
+    "published_at": "2026-11-03T00:00:00+00:00",
+    "content_hash": "44a4183c32b467b0ac77313a576b024ee2f11bc0823e2e40700a9f65c0518035",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "TabPFN 등 정형 데이터 파운데이션 모델이 클래스 불균형(Label Shift) 상황에서 소수 클래스 재현율이 저하되는 문제를 추론 시점의 Bayesian Ridge Regression 기반 후처리로 보정"
+  },
+  {
+    "article_id": "40d760e24ec477ed",
+    "company": "LG AI연구원",
+    "title": "[ICML2026] LLM을 활용한 강화학습의 관측과 행동 설계 - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=722",
+    "published_at": "2026-10-26T00:00:00+00:00",
+    "content_hash": "fd0d3bbb6904a54b71b81509e1fe8d7dac969af94ae6f5516f5db2b44c21398b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM이 강화학습 환경의 Observation Space와 Action Space를 직접 설계하는 LOAM 프레임워크로, 한정된 계산 예산 내에서 여러 설계 후보의 Learning Curve를 추적하여 Bayesian Ridge Regression으로 최종 성능을 예측·선택하는 LOAM-Race 메커니즘 적용"
+  },
+  {
+    "article_id": "6a4fcfe1aa611024",
+    "company": "LG AI연구원",
+    "title": "[ICML2026] 리만기하학으로 해결하는 데이터 부족 문제 - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=714",
+    "published_at": "2026-10-13T00:00:00+00:00",
+    "content_hash": "9aea57888617687df17ea808bcc012a6d18b332bc3eb128fe78411c884781a53",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "과학 데이터의 부족 문제를 해결하기 위해 Ricci Scalar를 활용한 Transfer Learning으로, 데이터 풍부한 Source Task의 Latent Space 기하학적 구조를 Target Model에 전달하되, 고차 미분 계산 최적화를 통해 GPU 메모리 효율성 확보"
+  },
+  {
+    "article_id": "d7637c1323ce7d0f",
+    "company": "LG AI연구원",
+    "title": "[ICML2026] 기계론적 해석 적용: 그래프 트랜스포머(TokenGT) 이해 - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=708",
+    "published_at": "2026-10-02T00:00:00+00:00",
+    "content_hash": "f13854a72eb158a8b9c6dd88eee9ec2cdd9f1357ac34b6f25152f6e3b3d7fa81",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Graph Transformer의 추론 과정을 기계론적 해석(Mechanistic Interpretability)으로 분석하여, 노드 차수 계산 태스크에서 초기 레이어의 어텐션이 간선-노드 연결을 식별하고 선형 프로브로 차수 방향을 추출·검증하는 회로 메커니즘 규명"
+  },
+  {
+    "article_id": "157e85abece5bec1",
+    "company": "LG AI연구원",
+    "title": "[ICML2026] 무기 소재 생성 AI의 새로운 통합 모델, MCFlow - LG AI Research BLOG",
+    "url": "https://www.lgresearch.ai/blog/view?seq=687",
+    "published_at": "2026-09-22T00:00:00+00:00",
+    "content_hash": "99a7340f5684c6d0815636932a2f61752044fe9b9bd0caa25055c52de999dc12",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Flow 기반 생성 모델을 사용하여 원자 종류와 결정 구조를 멀티모달로 학습함으로써 조성 기반 구조 생성, 신규 조성·구조 생성, 원자 타입 생성, 원소 치환 등 다양한 무기 소재 생성 과제를 하나의 통합 모델에서 수행하는 MCFlow 개발"
+  }
+]
