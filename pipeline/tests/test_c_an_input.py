@@ -26,10 +26,12 @@ GROUP5_COMPANIES = {
     "우아한형제들 / 배달의민족",
     "컬리",
 }
-GROUP5_PAIR_COUNT = 15
-"""재라벨·재집계 뒤 선언에 남은 group5 조합 수 (#140: 팩 기준을 published/index.json 으로 옮김)."""
+GROUP5_PAIR_COUNT = 13
+"""재라벨·재집계 뒤 선언에 남은 group5 조합 수 (#140: 팩 기준을 published/index.json 으로 옮김).
 
-DECLARED_PAIR_COUNT = 79
+첫 갱신(#341)에서 근거가 1편으로 준 우아한형제들 웹 프론트엔드 · 컬리 서버·백엔드를 내려 15 → 13."""
+
+DECLARED_PAIR_COUNT = 74
 """``data/published/index.json`` 의 선언 조합 수. 재생성될 때마다 바뀝니다."""
 
 
