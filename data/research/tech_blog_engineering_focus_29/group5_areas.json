@@ -1,7 +1,7 @@
 [
   {
     "company": "CJ올리브영",
-    "article_count": 46,
+    "article_count": 38,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.135,
@@ -356,108 +356,6 @@
             "engineering_focus": "개발·운영 앱의 동일 식별자로 인한 동시 설치 불가와 환경 혼입 위험을 Android Product Flavor·Build Variant 및 iOS Scheme·xcconfig로 식별자와 설정을 분리하고 이를 CI/CD에 고정해 해결했다.",
             "title_only_roles": [
               "mobile"
-            ]
-          },
-          {
-            "article_id": "634c660e49e7a9fa",
-            "title": "Kafka Streams 기반 EDA 구축 사례: 올리브영 품절 시스템 현대화 프로젝트",
-            "url": "https://oliveyoung.tech/2025-12-15/kafka-streams-for-out-of-stock/",
-            "similarity": 0.8687,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "Oracle 함수와 배치에 의존한 품절 판정의 DB 부하와 지연을 줄이기 위해 GoldenGate CDC→AWS MSK→Kafka Streams EDA로 재고 변경 이벤트를 실시간 필터링·가공하는 구조로 현대화했다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "efb264d9e5f58c9d",
-            "title": "올영세일 선착순 쿠폰, 미발급 0%를 향한 여정",
-            "url": "https://oliveyoung.tech/2025-12-15/fcfs-coupon/",
-            "similarity": 0.8777,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "선착순 쿠폰의 비동기 MQ 처리에서 Redis 검증과 DB 발급 사이 Race Condition으로 발생하던 미발급을 발급 수량 선차감과 Redis 이중 카운터로 차단하고 Lua 원자화 방식은 부하 테스트에서의 성능 저하를 근거로 제외했다.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "23c075bca8763b3d",
-            "title": "배달대행사 API 연동과 장애 대응 - 오늘드림 서비스 개발기",
-            "url": "https://oliveyoung.tech/2025-12-01/o2o_delivery/",
-            "similarity": 0.8749,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "배달대행사 API 연동에서 Timeout·5xx·4xx를 재시도 가능성에 따라 분류하고 Read Timeout 후 재요청에서 발생하는 중복 주문 응답을 성공으로 처리하는 멱등성과 제한 재시도로 외부 장애를 제어했다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "6970678e1b6f1b4e",
-            "title": "SDUI의 성능 병목을 넘어: 올리브영 로컬 캐시 기반 백엔드 최적화 성공기",
-            "url": "https://oliveyoung.tech/2025-11-11/sdui_with_caffein/",
-            "similarity": 0.8777,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "SDUI Backend의 고트래픽 환경에서 Redis 왕복이 응답시간 병목이 된 문제를 Caffeine 로컬 캐시→Redis→Oracle 다단 캐시와 캐시 무효화 전략으로 최적화했다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "4383843a6f09baad",
-            "title": "대규모 프론트엔드 아키텍처의 새로운 패러다임 - Part 3. Nx를 활용한 마이크로프론트엔드",
-            "url": "https://oliveyoung.tech/2025-11-10/what-is-MFE-part3/",
-            "similarity": 0.8668,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "대규모 프론트엔드 코드베이스에서 도메인별 독립 개발·배포와 의존성 관리를 지원하기 위해 Nx 모노레포의 Affected·캐시·프로젝트 그래프와 Module Federation을 결합한 마이크로프론트엔드 구조를 검증했다.",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "94fc4afb0e7713b5",
-            "title": "7,000줄 PL/SQL 프로시저와의 결별: 클레임 로직 Java 모듈 이관기",
-            "url": "https://oliveyoung.tech/2025-11-06/claim-Procedure/",
-            "similarity": 0.8636,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "주문·교환·반품 등이 얽힌 약 7,000줄 PL/SQL의 변경·디버깅 위험을 줄이기 위해 도메인 경계를 재정의해 기능별 Java 모듈로 점진 이관하고 Shadow Traffic·Feature Toggle·Fallback으로 신구 로직을 검증했다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "49c86c1127091f88",
-            "title": "대규모 프론트엔드 아키텍처의 새로운 패러다임 - Part 2. 모듈 페더레이션 PoC",
-            "url": "https://oliveyoung.tech/2025-11-06/what-is-MFE-part2/",
-            "similarity": 0.8659,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "독립 프론트엔드 앱의 런타임 코드 공유 가능성을 검증하기 위해 Next.js·Webpack Module Federation으로 Host·Remote·공통 UI PoC를 구성하고 원격 모듈 설정과 타입 관리의 운영상 한계를 확인했다.",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "c831b9ec6541118f",
-            "title": "Spring Cloud Config & Bus-Refresh 도입기",
-            "url": "https://oliveyoung.tech/2025-11-04/spring-cloud-config-server/",
-            "similarity": 0.8784,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "분산 Spring Boot 서비스의 설정 변경을 재배포 없이 일괄 반영하기 위해 Git 기반 Spring Cloud Config Server와 Spring Cloud Bus bus-refresh를 TeamCity·Amazon MQ와 연결해 동적 설정 전파를 구현했다.",
-            "title_only_roles": [
-              "backend"
             ]
           },
           {
