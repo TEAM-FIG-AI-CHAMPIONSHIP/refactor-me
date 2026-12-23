@@ -1234,6 +1234,128 @@
         "loop_id": "first-1223-afinit"
       }
     },
+    "여기어때": {
+      "00a55e012ddb53ca": {
+        "title": "이런건어때 파일 용량을 줄여도 LCP가 줄어들지 않는 이유?",
+        "url": "https://techblog.gccompany.co.kr/%EC%9D%B4%EB%9F%B0%EA%B1%B4%EC%96%B4%EB%95%8C-%ED%8C%8C%EC%9D%BC-%EC%9A%A9%EB%9F%89%EC%9D%84-%EC%A4%84%EC%97%AC%EB%8F%84-lcp%EA%B0%80-%EC%A4%84%EC%96%B4%EB%93%A4%EC%A7%80-%EC%95%8A%EB%8A%94-%EC%9D%B4%EC%9C%A0-72410d5b8985?source=rss----18356045d353---4",
+        "published_at": "2026-11-20T00:01:02+00:00",
+        "engineering_focus": "LCP 개선에서 이미지 용량 최적화보다 렌더링을 블로킹하는 JavaScript hydration이 병목임을 Lighthouse의 LCP 구간 분석으로 파악하고 이미지 컴포넌트 코드 2줄 수정으로 해결",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "yeogi-03",
+            "area_name": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
+            "similarity": 0.8641
+          },
+          {
+            "area_id": "yeogi-01",
+            "area_name": "흩어진 기록·로그의 지식화와 비정상 동작 원인 규명",
+            "similarity": 0.8632
+          }
+        ],
+        "loop_id": "first-1223-yeogieotdae"
+      },
+      "49ff42616a7ef5c1": {
+        "title": "새로운 팀에 기여하기, 그리고 기여의 확장 (feat. 전시개발팀 옵저버빌리티 향상 시키기)",
+        "url": "https://techblog.gccompany.co.kr/%EC%83%88%EB%A1%9C%EC%9A%B4-%ED%8C%80%EC%97%90-%EA%B8%B0%EC%97%AC%ED%95%98%EA%B8%B0-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EA%B8%B0%EC%97%AC%EC%9D%98-%ED%99%95%EC%9E%A5-feat-%EC%A0%84%EC%8B%9C%EA%B0%9C%EB%B0%9C%ED%8C%80-%EC%98%B5%EC%A0%80%EB%B2%84%EB%B9%8C%EB%A6%AC%ED%8B%B0-%ED%96%A5%EC%83%81-%EC%8B%9C%ED%82%A4%EA%B8%B0-c39614694661?source=rss----18356045d353---4",
+        "published_at": "2026-10-10T00:01:03+00:00",
+        "engineering_focus": "고트래픽 전시 서비스의 장애 대응 시 의사결정 흐름에 맞춰 OpenTelemetry, Grafana(Mimir/Tempo/Loki)를 활용한 옵저버빌리티 대시보드를 설계해 상황 파악, 자체/연동 서비스 구분, 근본 원인 파악을 직관적으로 가능하게 함.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "yeogi-03",
+            "area_name": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
+            "similarity": 0.8556
+          },
+          {
+            "area_id": "yeogi-02",
+            "area_name": "웹·웹뷰 단일 코드베이스 프론트엔드 아키텍처와 도메인 설계",
+            "similarity": 0.8545
+          }
+        ],
+        "loop_id": "first-1223-yeogieotdae"
+      },
+      "7f521fb709ec0afc": {
+        "title": "사내 지식으로 Agentic RAG 만들기 (2/3) : 검색을 얹기, LightRAG와 Navigator",
+        "url": "https://techblog.gccompany.co.kr/%EC%82%AC%EB%82%B4-%EC%A7%80%EC%8B%9D%EC%9C%BC%EB%A1%9C-agentic-rag-%EB%A7%8C%EB%93%A4%EA%B8%B0-2-3-%EA%B2%80%EC%83%89%EC%9D%84-%EC%96%B9%EA%B8%B0-lightrag%EC%99%80-navigator-9f3119060242?source=rss----18356045d353---4",
+        "published_at": "2026-10-10T00:01:04+00:00",
+        "engineering_focus": "벡터 검색만으로는 부족한 사내 문서 검색 문제를 LightRAG의 지식 그래프 추출과 Navigator의 문서 계층 구조 탐색을 결합해 의미 관계와 위치 정보를 모두 반영한 하이브리드 리트리버로 해결.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "yeogi-03",
+            "area_name": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
+            "similarity": 0.8594
+          },
+          {
+            "area_id": "yeogi-01",
+            "area_name": "흩어진 기록·로그의 지식화와 비정상 동작 원인 규명",
+            "similarity": 0.8582
+          }
+        ],
+        "loop_id": "first-1223-yeogieotdae"
+      },
+      "c04ac3241f91decb": {
+        "title": "검색의 90%는 30일 안에 있었다",
+        "url": "https://techblog.gccompany.co.kr/%EA%B2%80%EC%83%89%EC%9D%98-90-%EB%8A%94-30%EC%9D%BC-%EC%95%88%EC%97%90-%EC%9E%88%EC%97%88%EB%8B%A4-63021d3f2a75?source=rss----18356045d353---4",
+        "published_at": "2026-12-10T00:06:01+00:00",
+        "engineering_focus": "Elasticsearch 색인을 입실일 기준 30일 경계로 분할하고 데이터 노드 역할을 재배치하여 색인 크기를 74% 감소시키고 색인 갱신 주기를 단축하며 검색 응답 시간을 52% 개선",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "yeogi-01",
+            "area_name": "흩어진 기록·로그의 지식화와 비정상 동작 원인 규명",
+            "similarity": 0.843
+          },
+          {
+            "area_id": "yeogi-02",
+            "area_name": "웹·웹뷰 단일 코드베이스 프론트엔드 아키텍처와 도메인 설계",
+            "similarity": 0.8381
+          }
+        ],
+        "loop_id": "first-1223-yeogieotdae"
+      },
+      "cbfae3b40090677c": {
+        "title": "복잡한 앱 URL Scheme, 딸-깍 한 번에 끝내기",
+        "url": "https://techblog.gccompany.co.kr/%EB%B3%B5%EC%9E%A1%ED%95%9C-%EC%95%B1-url-scheme-%EB%94%B8-%EA%B9%8D-%ED%95%9C-%EB%B2%88%EC%97%90-%EB%81%9D%EB%82%B4%EA%B8%B0-ac7823e8fb47?source=rss----18356045d353---4",
+        "published_at": "2026-11-20T00:01:03+00:00",
+        "engineering_focus": "URL Scheme 생성·검증 작업을 자동화하는 웹 도구, API, MCP를 구축하여 복잡한 파라미터 조합과 형식 검증 단계를 없애고 비개발자도 한 문장으로 스킴을 생성·확인할 수 있게 함",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "yeogi-03",
+            "area_name": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
+            "similarity": 0.8617
+          },
+          {
+            "area_id": "yeogi-01",
+            "area_name": "흩어진 기록·로그의 지식화와 비정상 동작 원인 규명",
+            "similarity": 0.8597
+          }
+        ],
+        "loop_id": "first-1223-yeogieotdae"
+      },
+      "d697c9dc5fc46838": {
+        "title": "투어 상품 검색을 색인하며 뒤집은 두 가지 판단",
+        "url": "https://techblog.gccompany.co.kr/%ED%88%AC%EC%96%B4-%EC%83%81%ED%92%88-%EA%B2%80%EC%83%89%EC%9D%84-%EC%83%89%EC%9D%B8%ED%95%98%EB%A9%B0-%EB%92%A4%EC%A7%91%EC%9D%80-%EB%91%90-%EA%B0%80%EC%A7%80-%ED%8C%90%EB%8B%A8-8f4dfbdab567?source=rss----18356045d353---4",
+        "published_at": "2026-12-10T00:11:01+00:00",
+        "engineering_focus": "Elasticsearch 색인 배치에서 API 수집 실패와 증분 반영 조건의 성질 차이를 운영 경험으로 파악하여 Fail-Skip 정책과 시간 조건을 쿼리로 이동시키는 구조로 개선",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "yeogi-03",
+            "area_name": "AI 에이전트 기반 개발 자동화와 클라우드 플랫폼 운영",
+            "similarity": 0.8732
+          },
+          {
+            "area_id": "yeogi-01",
+            "area_name": "흩어진 기록·로그의 지식화와 비정상 동작 원인 규명",
+            "similarity": 0.8721
+          }
+        ],
+        "loop_id": "first-1223-yeogieotdae"
+      }
+    },
     "우아한형제들 / 배달의민족": {
       "09e94e92fb7fa328": {
         "title": "지우지 않고 버리기: DocumentDB 롤링 컬렉션 적용기",

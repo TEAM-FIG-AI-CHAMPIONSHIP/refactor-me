@@ -7,35 +7,44 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:25:00Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-yeogi-01",
       "label": "검색 로그·업무 기록의 임베딩·LLM 위키 자산화",
       "counts": {
-        "blog": 3
+        "blog": 5
       },
       "evidenceIds": [
         "ev-90d1a9f36c984ee1",
         "ev-18963507d9c62414",
-        "ev-8c9c58ea08549ab4"
+        "ev-8c9c58ea08549ab4",
+        "ev-34305bb0b659bf69",
+        "ev-ff8832cd430f0a4b"
       ]
     },
     {
       "id": "dom-yeogi-03",
       "label": "RAG·벡터DB·데이터레이크와 ML 모델 학습 파이프라인",
       "counts": {
-        "blog": 4
+        "blog": 11
       },
       "evidenceIds": [
         "ev-ea19ae16f3d3b70e",
         "ev-68840bda5f8465d1",
         "ev-df4c154c2026f79c",
-        "ev-9fbce1d9807802ff"
+        "ev-9fbce1d9807802ff",
+        "ev-f698b5696b7040f9",
+        "ev-770ae1e4375a0179",
+        "ev-e5a093308b691f6e",
+        "ev-be6644d924946403",
+        "ev-c8be8a5085babb20",
+        "ev-361d8e1cc1d44f3b",
+        "ev-f7fac4d1d66ceeb5"
       ]
     }
   ],
@@ -130,6 +139,50 @@
         ],
         "evidenceIds": [
           "ev-df4c154c2026f79c"
+        ]
+      },
+      {
+        "id": "sg-c286b7f7a897c80c",
+        "title": "렉시컬 일치 숙소를 위층에, 임베딩 유사 숙소를 아래층에 두는 하이브리드 숙소 검색 만들기",
+        "body": "검색어와 글자가 맞아야만 결과가 나오는 렉시컬 검색은 '발코니'와 '야외테라스'처럼 표현이 다르면 결과가 비는 NR(No Result)이 생깁니다. 임베딩과 KNN으로 이 빈자리를 채우되, 두 점수를 한 점수로 더하면 의미만 가까운 숙소가 검색어와 일치하는 숙소보다 위로 올라올 수 있습니다. 그래서 렉시컬에 걸린 숙소를 위층에 고정하고 의미로만 걸린 숙소는 아래층에 유사도 순으로 놓는 구조를 직접 만듭니다. 가짜 숙소 데이터만으로 시작할 수 있고, 점수 합산 방식과 두 층 방식을 같은 질의로 비교하면 설계 선택의 근거가 결과물로 남습니다.",
+        "steps": [
+          "가짜 숙소 문서 수천 건과 지역명·숙소명 위주의 검색어 묶음을 생성하고, 결과가 없는 검색어 비율을 기준선으로 측정한다",
+          "숙소 설명을 임베딩해 KNN으로 가까운 숙소를 찾는 색인을 만든다",
+          "키워드가 일치한 숙소는 위층에, 의미로만 걸린 숙소는 유사도 순의 아래층에 두는 정렬을 구현한다",
+          "검색어에서 지역 조건을 먼저 떼어 필터로 걸고, 그 필터 안에서만 유사도 검색을 하도록 한다",
+          "응답의 숙소마다 키워드로 나왔는지 의미로 나왔는지 구분하는 표시를 남긴다",
+          "렉시컬 점수와 유사도를 더한 방식과 두 층 방식을 같은 검색어 묶음으로 돌려, 상위 결과에 엉뚱한 숙소가 섞이는 비율을 비교해 기록한다"
+        ],
+        "domainId": "dom-yeogi-01",
+        "coversItemIds": [
+          "feature-transform",
+          "retrieval-grounding",
+          "metric-definition"
+        ],
+        "evidenceIds": [
+          "ev-34305bb0b659bf69"
+        ]
+      },
+      {
+        "id": "sg-cb94ee990717cc97",
+        "title": "결과를 보기 전에 정한 기준으로 새 임베딩 모델의 승격 여부를 가리는 판정 게이트 만들기",
+        "body": "모델을 자주 다시 학습하다 보면 점수가 오른 모델이 정말 나아진 것인지, 다른 축의 성능을 깎아 얻은 점수인지 구분하기 어렵습니다. 임베딩 모델 학습 하네스는 현재 최고 모델과의 비교, 숙소명·오타·범위 밖 검색어 같은 가드레일 지표, 절대 하한을 순서대로 통과해야 승격하도록 판정 기준을 고정합니다. 작은 임베딩 모델과 가짜 질의-문서 쌍만 있어도 이 게이트를 직접 구현할 수 있습니다. 판정 기준을 코드와 설정에 맡기고 사람은 기준 변경과 배포만 결정하게 하는 설계까지가 핵심입니다.",
+        "steps": [
+          "작은 문장 임베딩 모델을 가짜 질의-문서 쌍으로 설정을 바꿔 가며 학습해 후보 모델 여러 개를 만든다",
+          "주요 지표 우월 조건, 가드레일 동등 이상 조건, 절대 하한을 첫 실행 전에 설정 파일로 고정하고 실행 중에는 바꾸지 못하게 한다",
+          "숙소명 검색어, 오타 검색어, 범위 밖 검색어를 축별 가드레일 평가셋으로 따로 만든다",
+          "랜덤 시드만 바꿔 두 번 학습하고 1차 결과가 임곗값에 못 미치면 조기 기각한다",
+          "판정에 쓰지 않은 테스트셋은 최고 모델을 바꾸기 직전에 한 번만 열도록 제한한다",
+          "기각된 후보의 사유를 실험 기록에 남기고 다음 후보 선정에 읽어 쓰게 한다"
+        ],
+        "domainId": "dom-yeogi-03",
+        "coversItemIds": [
+          "train-compare",
+          "experiment-compare",
+          "metric-definition"
+        ],
+        "evidenceIds": [
+          "ev-770ae1e4375a0179"
         ]
       }
     ],
@@ -248,6 +301,20 @@
       "url": "https://techblog.gccompany.co.kr/ai가-내-하루를-기억하게-하는-법-2-2-오늘이-위키로-들어오기까지-데일리-루프-595f8a2a7c3a"
     },
     {
+      "id": "ev-34305bb0b659bf69",
+      "title": "여기어때 시멘틱 검색 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%97%AC%EA%B8%B0%EC%96%B4%EB%95%8C-%EC%8B%9C%EB%A9%98%ED%8B%B1-%EA%B2%80%EC%83%89-%EB%8F%84%EC%9E%85%EA%B8%B0-4416d71c22b3?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-ff8832cd430f0a4b",
+      "title": "“종로3가역 근처 모텔”은 왜 차단됐을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%A2%85%EB%A1%9C3%EA%B0%80%EC%97%AD-%EA%B7%BC%EC%B2%98-%EB%AA%A8%ED%85%94-%EC%9D%80-%EC%99%9C-%EC%B0%A8%EB%8B%A8%EB%90%90%EC%9D%84%EA%B9%8C-fd48b8c5ff3f?source=rss----18356045d353---4"
+    },
+    {
       "id": "ev-ea19ae16f3d3b70e",
       "title": "우리 팀 코드 스타일을 아는 AI 만들기: 테스트코드 작성, GitLab MR 리뷰 만들기",
       "publishedAt": "",
@@ -274,6 +341,55 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.gccompany.co.kr/하나의-데이터-멀티-엔진-apache-iceberg로-구축하는-데이터레이크-8b8e54042233"
+    },
+    {
+      "id": "ev-f698b5696b7040f9",
+      "title": "AI를 함께 쓰는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/ai%EB%A5%BC-%ED%95%A8%EA%BB%98-%EC%93%B0%EB%8A%94-%EB%B2%95-eae734f02d59?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-770ae1e4375a0179",
+      "title": "LLM 에이전트로 임베딩 모델 학습 자동화하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/llm-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A1%9C-%EC%9E%84%EB%B2%A0%EB%94%A9-%EB%AA%A8%EB%8D%B8-%ED%95%99%EC%8A%B5-%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0-2e174d5e0d80?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-e5a093308b691f6e",
+      "title": "에이전트가 읽는 디자인시스템 MCP 구축기 1편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EC%9D%BD%EB%8A%94-%EB%94%94%EC%9E%90%EC%9D%B8%EC%8B%9C%EC%8A%A4%ED%85%9C-mcp-%EA%B5%AC%EC%B6%95%EA%B8%B0-1%ED%8E%B8-fd09c55145d9?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-be6644d924946403",
+      "title": "에이전트가 읽는 디자인시스템 MCP 구축기 2편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EC%9D%BD%EB%8A%94-%EB%94%94%EC%9E%90%EC%9D%B8%EC%8B%9C%EC%8A%A4%ED%85%9C-mcp-%EA%B5%AC%EC%B6%95%EA%B8%B0-2%ED%8E%B8-23602a08d9e2?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-c8be8a5085babb20",
+      "title": "60개 컴포넌트를 만들었는데 잘 쓰이고 있는지 모르겠어서 만든 디자인 시스템 디버깅 도구 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/60%EA%B0%9C-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EB%A5%BC-%EB%A7%8C%EB%93%A4%EC%97%88%EB%8A%94%EB%8D%B0-%EC%9E%98-%EC%93%B0%EC%9D%B4%EA%B3%A0-%EC%9E%88%EB%8A%94%EC%A7%80-%EB%AA%A8%EB%A5%B4%EA%B2%A0%EC%96%B4%EC%84%9C-%EB%A7%8C%EB%93%A0-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EB%94%94%EB%B2%84%EA%B9%85-%EB%8F%84%EA%B5%AC-%EC%9D%B4%EC%95%BC%EA%B8%B0-ce0949d2c643?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-361d8e1cc1d44f3b",
+      "title": "쉐도잉 검증 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%89%90%EB%8F%84%EC%9E%89-%EA%B2%80%EC%A6%9D-%EA%B0%9C%EC%84%A0%EA%B8%B0-cef1ddc8318d?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-f7fac4d1d66ceeb5",
+      "title": "사내 지식으로 Agentic RAG 만들기 (3/3) : 관측 가능한 RAG, 운영되는 도구로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%82%AC%EB%82%B4-%EC%A7%80%EC%8B%9D%EC%9C%BC%EB%A1%9C-agentic-rag-%EB%A7%8C%EB%93%A4%EA%B8%B0-3-3-%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%ED%95%9C-rag-%EC%9A%B4%EC%98%81%EB%90%98%EB%8A%94-%EB%8F%84%EA%B5%AC%EB%A1%9C-dbac813832db?source=rss----18356045d353---4"
     }
   ]
 }

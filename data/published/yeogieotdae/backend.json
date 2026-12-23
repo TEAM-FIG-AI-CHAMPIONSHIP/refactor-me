@@ -7,20 +7,22 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:25:00Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-yeogi-01",
       "label": "DB 커넥션 풀 유휴 연결 타임아웃 추적",
       "counts": {
-        "blog": 1
+        "blog": 3
       },
       "evidenceIds": [
-        "ev-a29d742da2f8f738"
+        "ev-a29d742da2f8f738",
+        "ev-34305bb0b659bf69",
+        "ev-ff8832cd430f0a4b"
       ]
     },
     {
@@ -39,7 +41,7 @@
       "id": "dom-yeogi-03",
       "label": "백엔드 성능 최적화와 클라우드 인프라·플랫폼 운영",
       "counts": {
-        "blog": 11
+        "blog": 18
       },
       "evidenceIds": [
         "ev-a97546794239a78a",
@@ -52,7 +54,14 @@
         "ev-185ff82ab601e39c",
         "ev-a8f3aae8cc48b476",
         "ev-4abe9ac53dd238ab",
-        "ev-2d7f9f2d4a97b32b"
+        "ev-2d7f9f2d4a97b32b",
+        "ev-f698b5696b7040f9",
+        "ev-770ae1e4375a0179",
+        "ev-e5a093308b691f6e",
+        "ev-be6644d924946403",
+        "ev-c8be8a5085babb20",
+        "ev-361d8e1cc1d44f3b",
+        "ev-f7fac4d1d66ceeb5"
       ]
     }
   ],
@@ -145,6 +154,29 @@
         ],
         "evidenceIds": [
           "ev-2d7f9f2d4a97b32b"
+        ]
+      },
+      {
+        "id": "sg-af12d3141e6ac880",
+        "title": "실제 요청을 기존·신규 API에 함께 보내 일치율 대시보드로 확인하는 쉐도잉 검증 만들기",
+        "body": "내부 구조를 바꾸는 작업은 겉으로 달라진 게 없어야 정상이라 QA를 요청하기 애매합니다. 테스트 케이스로 만들 수 있는 숙소·날짜·인원·회원 등급 조합도 실제 요청의 극히 일부입니다. 이 문제를 노트북 하나에서 재현합니다. 가격·할인율을 계산하는 기존 구현과 신규 구현을 가짜 요청으로 돌리고, 두 응답을 비교한 결과를 MATCH·DIFF·ERROR 판정과 메트릭으로 남깁니다. 일치한 요청까지 세어 분모를 확보하고, 필드별 불일치를 Grafana와 Loki 로그로 바로 좁혀 보는 것이 핵심입니다. 요청 단위 집계와 노이즈 제거 기준을 어떻게 정하는지가 숫자의 신뢰도를 좌우합니다.",
+        "steps": [
+          "같은 요청으로 숙소 가격과 할인율을 계산하는 기존 구현과 신규 구현을 만들고, 신규 쪽에 반올림 차이와 누락 필드를 일부러 심는다",
+          "사용자에게는 기존 응답만 내려주고, 샘플링에 걸린 요청만 별도 스레드에서 신규 로직에 다시 보내 두 응답을 비교하는 실행기를 만든다",
+          "비교 결과를 MATCH·DIFF·ERROR로 판정해 실행 건수와 판정별 건수를 메트릭으로 기록하고, 비교하지 못한 ERROR는 제외하고 일치율을 계산한다",
+          "응답 하나에 객실 여러 개가 달라도 불일치는 요청 한 건으로 세고, 어느 객실의 어느 필드가 달랐는지는 diff 목록에 따로 담는다",
+          "필드 경로에서 객실·상품 ID 같은 대괄호 부분을 지워 필드별 불일치 수를 세고, 종류 수 상한을 넘는 필드는 기타 칸 한 곳으로 묶는다",
+          "불일치 이벤트에 요청 URI·쿼리·헤더를 그대로 담은 JSON 로그를 남겨, 그 URI를 복사해 호출하면 같은 조건이 재현되게 한다",
+          "실행마다 달라지는 쿠폰 문서 ID 같은 값은 비교에서 빼고, 1원 반올림 차이는 조건부로 흡수하되 흡수한 건수를 별도 메트릭으로 센다",
+          "docker compose로 Prometheus·Loki·Grafana를 띄워 일치율, 필드별 불일치 순위, 기존 대 신규 소요 시간, 불일치 요청 목록을 한 화면에 구성한다"
+        ],
+        "domainId": "dom-yeogi-03",
+        "coversItemIds": [
+          "legacy-migration",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-361d8e1cc1d44f3b"
         ]
       }
     ],
@@ -287,6 +319,20 @@
       "url": "https://techblog.gccompany.co.kr/aurora-mysql의-숨겨진-idle-close-동작-hikaricp-failed-to-validate-connection-추적기-fed647664332"
     },
     {
+      "id": "ev-34305bb0b659bf69",
+      "title": "여기어때 시멘틱 검색 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%97%AC%EA%B8%B0%EC%96%B4%EB%95%8C-%EC%8B%9C%EB%A9%98%ED%8B%B1-%EA%B2%80%EC%83%89-%EB%8F%84%EC%9E%85%EA%B8%B0-4416d71c22b3?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-ff8832cd430f0a4b",
+      "title": "“종로3가역 근처 모텔”은 왜 차단됐을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%A2%85%EB%A1%9C3%EA%B0%80%EC%97%AD-%EA%B7%BC%EC%B2%98-%EB%AA%A8%ED%85%94-%EC%9D%80-%EC%99%9C-%EC%B0%A8%EB%8B%A8%EB%90%90%EC%9D%84%EA%B9%8C-fd48b8c5ff3f?source=rss----18356045d353---4"
+    },
+    {
       "id": "ev-ecbc6a46fbf8a161",
       "title": "전시 도메인에 Kotlin DSL적용하기",
       "publishedAt": "",
@@ -383,6 +429,55 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.gccompany.co.kr/여기쏙-figma-plugin-제작기-1-프록시-서버-ce91b6756e96"
+    },
+    {
+      "id": "ev-f698b5696b7040f9",
+      "title": "AI를 함께 쓰는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/ai%EB%A5%BC-%ED%95%A8%EA%BB%98-%EC%93%B0%EB%8A%94-%EB%B2%95-eae734f02d59?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-770ae1e4375a0179",
+      "title": "LLM 에이전트로 임베딩 모델 학습 자동화하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/llm-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A1%9C-%EC%9E%84%EB%B2%A0%EB%94%A9-%EB%AA%A8%EB%8D%B8-%ED%95%99%EC%8A%B5-%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0-2e174d5e0d80?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-e5a093308b691f6e",
+      "title": "에이전트가 읽는 디자인시스템 MCP 구축기 1편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EC%9D%BD%EB%8A%94-%EB%94%94%EC%9E%90%EC%9D%B8%EC%8B%9C%EC%8A%A4%ED%85%9C-mcp-%EA%B5%AC%EC%B6%95%EA%B8%B0-1%ED%8E%B8-fd09c55145d9?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-be6644d924946403",
+      "title": "에이전트가 읽는 디자인시스템 MCP 구축기 2편",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EA%B0%80-%EC%9D%BD%EB%8A%94-%EB%94%94%EC%9E%90%EC%9D%B8%EC%8B%9C%EC%8A%A4%ED%85%9C-mcp-%EA%B5%AC%EC%B6%95%EA%B8%B0-2%ED%8E%B8-23602a08d9e2?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-c8be8a5085babb20",
+      "title": "60개 컴포넌트를 만들었는데 잘 쓰이고 있는지 모르겠어서 만든 디자인 시스템 디버깅 도구 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/60%EA%B0%9C-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EB%A5%BC-%EB%A7%8C%EB%93%A4%EC%97%88%EB%8A%94%EB%8D%B0-%EC%9E%98-%EC%93%B0%EC%9D%B4%EA%B3%A0-%EC%9E%88%EB%8A%94%EC%A7%80-%EB%AA%A8%EB%A5%B4%EA%B2%A0%EC%96%B4%EC%84%9C-%EB%A7%8C%EB%93%A0-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EB%94%94%EB%B2%84%EA%B9%85-%EB%8F%84%EA%B5%AC-%EC%9D%B4%EC%95%BC%EA%B8%B0-ce0949d2c643?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-361d8e1cc1d44f3b",
+      "title": "쉐도잉 검증 개선기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%89%90%EB%8F%84%EC%9E%89-%EA%B2%80%EC%A6%9D-%EA%B0%9C%EC%84%A0%EA%B8%B0-cef1ddc8318d?source=rss----18356045d353---4"
+    },
+    {
+      "id": "ev-f7fac4d1d66ceeb5",
+      "title": "사내 지식으로 Agentic RAG 만들기 (3/3) : 관측 가능한 RAG, 운영되는 도구로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.gccompany.co.kr/%EC%82%AC%EB%82%B4-%EC%A7%80%EC%8B%9D%EC%9C%BC%EB%A1%9C-agentic-rag-%EB%A7%8C%EB%93%A4%EA%B8%B0-3-3-%EA%B4%80%EC%B8%A1-%EA%B0%80%EB%8A%A5%ED%95%9C-rag-%EC%9A%B4%EC%98%81%EB%90%98%EB%8A%94-%EB%8F%84%EA%B5%AC%EB%A1%9C-dbac813832db?source=rss----18356045d353---4"
     }
   ]
 }
