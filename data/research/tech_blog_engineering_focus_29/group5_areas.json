@@ -5132,7 +5132,7 @@
   },
   {
     "company": "우아한형제들 / 배달의민족",
-    "article_count": 45,
+    "article_count": 30,
     "areas": [
       {
         "area_name": "AI·LLM 서비스 개발 및 플랫폼화",
@@ -5169,20 +5169,6 @@
               "frontend"
             ],
             "engineering_focus": "리서치 분석을 LLM에 위임할 때 분류 기준이 흔들리는 문제를 단계별 프롬프트 분해와 Agentic RAG 기반 유저골 선별, Langfuse 추적으로 개선하고, 장시간 분석 결과 전달 문제를 SSE 기반 진행률 스트리밍과 Web Audio API 알림음, React 외부 세션 관리로 해결했다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "80cc45c68e7c005f",
-            "title": "복잡한 LLM 연동, GenAI SDK 하나로 끝내기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23667/",
-            "similarity": 0.9053,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "여러 LLM 프로바이더의 API 스펙과 키 관리가 제각각이라 생기는 통합 부담을, LiteLLM 기반 단일 호출 인터페이스와 Langfuse 연동 키 중앙화·자동 로깅·프롬프트 버전 관리·Router fallback 전략으로 해결했다.",
             "title_only_roles": [
               "data-ai"
             ]
@@ -5267,20 +5253,6 @@
               "data-ai"
             ],
             "engineering_focus": "여러 저장소에 흩어진 프롬프트·스킬 등 AI 자산의 버전 불일치 문제를, npm 패키지로 배포하고 stdio 기반 MCP 서버로 노출해 각 IDE가 실행 시점에 항상 최신 버전을 로드하도록 하는 중앙화 구조로 해결했다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "709a407f2bb1ff3f",
-            "title": "AI 데이터 분석가 '물어보새'- 3부. Agent로 더 넓고 깊은 지식 공유하기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23273/",
-            "similarity": 0.8812,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "단일 응답 구조로는 감당할 수 없는 사내 지식 통합·멀티턴 대화·답변 품질 관리 문제를, BM25s 기반 고속 검색과 대화 메모리 시스템, Langfuse Tracing, ReAct 기반 에이전틱 워크플로로 해결하고, PCSO 구조화와 단계적 검색을 적용한 Slack 서포트 채널 자동 응답 시스템까지 확장했다.",
             "title_only_roles": [
               "data-ai"
             ]
@@ -5469,20 +5441,6 @@
         },
         "evidence": [
           {
-            "article_id": "644c85d190688071",
-            "title": "웹과 네이티브, 조화로운 공존은 가능한가? 플로팅웹뷰 도입으로 찾은 희망",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/24165/",
-            "similarity": 0.899,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "네이티브 UI 영역과 겹쳐 팝업이 가려지는 문제를, 최상위 투명 웹뷰(플로팅웹뷰)에 팝업을 분리하는 Caller/Callee 중개 컴포넌트 구조와 앱 내부 스토리지 기반 페이지 간 데이터 교환 방식으로 해결했다.",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
             "article_id": "bbc3a7096110b868",
             "title": "배포 없이 앱과 로컬 웹을 잇다",
             "company": "우아한형제들",
@@ -5493,20 +5451,6 @@
             ],
             "engineering_focus": "하이브리드 앱의 웹뷰 코드 변경을 확인하려면 매번 베타 배포가 필요했던 문제를, CloudFront Function 기반 302 redirect와 WebSocket 터널링으로 특정 프로파일의 요청만 개발자 로컬 서버로 우회시키는 프록시 시스템(ITDA)으로 해결했다.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "1fd94c6f399f4472",
-            "title": "우리 팀엔 자바스크립트 상차만 하는 프런트엔드가 있었다",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/24066/",
-            "similarity": 0.8955,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "index.html과 정적 리소스가 백엔드 리포지터리에 종속돼 프런트엔드가 배포와 캐시 정책을 통제할 수 없었던 문제를, 프런트엔드·백엔드 도메인 완전 분리와 Lambda@Edge 기반 MPA 라우팅, 쿠키 제거 및 비대칭 키 암호화 전환으로 해결해 로딩 시간을 70%대로 줄였다.",
-            "title_only_roles": [
-              "frontend"
-            ]
           },
           {
             "article_id": "38e0a526a41b1ed4",
@@ -5520,34 +5464,6 @@
             "engineering_focus": "여러 플랫폼별로 개별 개발해야 했던 주문접수 앱을 Flutter+Clean Architecture 단일 코드베이스로 통합하고, 플랫폼 차이는 공통 인터페이스 추상화로, 상태 관리는 BLoC(Presenter 역할 한정)+UseCase 분리로 다루었으며, 이후 웹뷰 컨테이너 앱 전환 시 Infrastructure 계층을 그대로 재사용해 배포 속도 문제까지 해결했다.",
             "title_only_roles": [
               "mobile"
-            ]
-          },
-          {
-            "article_id": "3fbb71e3eb3326d0",
-            "title": "우아한 디버깅 툴 1부: 웹뷰/웹페이지 원격으로 디버깅하기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23343/",
-            "similarity": 0.8848,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "간헐적으로만 재현되는 프론트엔드 버그를 원인 분석하기 어려운 문제를, 오픈소스 devtools-frontend를 독립 실행하고 Chrome DevTools Protocol 메시지를 웹소켓 서버에 저장했다가 재생하는 원격 디버깅 플랫폼으로 해결했다.",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "5810faa416a6eb3d",
-            "title": "Vite에서 CSS 우선순위를 지키는 법: 우아한공방의 문제 해결기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23866/",
-            "similarity": 0.8747,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "Vite에서 CSS 모듈이 import 순서대로 순차 결합되어 컴포넌트 추가 시 스타일 우선순위가 뒤바뀌는 문제를, VanillaExtract 청크에 식별자를 삽입하는 BangCommentPlugin과 빌드 후 우선순위 목록 기준으로 재정렬하는 ReorderPlugin을 직접 구현해 해결했다.",
-            "title_only_roles": [
-              "frontend"
             ]
           }
         ],
@@ -5667,20 +5583,6 @@
             ],
             "engineering_focus": "헥사고날 아키텍처 레이어 의존성 등 팀 컨벤션이 코드 리뷰만으로는 지켜지지 않는 문제를, ArchUnit과 FreezingArchRule을 이용해 기존 레거시 위반은 동결하고 신규 위반만 CI에서 차단하는 방식으로 코드 레벨에서 강제했으며, 바이트코드에 남지 않는 Lombok 어노테이션은 소스 파일 직접 스캔으로 보완했다.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "fbb189ec36d31981",
-            "title": "AI와 함께하는 테스트 자동화: 플러그인 개발기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/24568/",
-            "similarity": 0.8939,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "IntelliJ PSI 분석으로 컴파일이 보장된 테스트 템플릿을 생성하고 Amazon Q가 TODO만 구현하도록 역할을 분리해, LLM 단독 코드 생성 시 발생하는 import 오류·존재하지 않는 심볼 참조 등 컴파일 실패를 구조적으로 제거한 테스트 자동화 아키텍처.",
-            "title_only_roles": [
-              "data-ai"
-            ]
           },
           {
             "article_id": "94b5964c8450f2fc",
@@ -5831,34 +5733,6 @@
         },
         "evidence": [
           {
-            "article_id": "387e2726318ee170",
-            "title": "“함께 구매하면 좋은 상품” 추천 모델 고도화",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/24434/",
-            "similarity": 0.9069,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "Node2Vec 그래프 임베딩과 causal-masked Transformer를 결합한 2-stage 파이프라인으로 장바구니 추천의 대체재 편향과 시퀀스 맥락 부재 문제를 해결하고, Category-Category 엣지와 Bayesian Smoothing으로 롱테일·Cold Start 데이터 희소성을 완화한 추천 모델 고도화.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "9acd24079499f3ca",
-            "title": "안녕하세요! AI UX라이터 제민희입니다. 무엇을 도와드릴까요?",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23836/",
-            "similarity": 0.8893,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "규칙 기반 형태소 분석 접근(Khaiii)의 한계를 확인한 뒤 Vector DB 없이 시스템 프롬프트에 텍스트화된 가이드를 직접 검색 증강하는 경량 RAG와 컨텍스트 엔지니어링으로 UX라이팅 검수 자동화 도구를 구축한 사례.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
             "article_id": "a40265b56b70f1d5",
             "title": "별점 뒤에 숨겨진 리뷰의 온도, LLM으로 한 끗 차이가 다른 추천 만들기",
             "company": "우아한형제들",
@@ -5871,18 +5745,6 @@
             "title_only_roles": [
               "data-ai"
             ]
-          },
-          {
-            "article_id": "df297d0c769d15f4",
-            "title": "우아한형제들이 장애를 놓치지 않고 탐지하는 방법",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/24488/",
-            "similarity": 0.8774,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "모든 시스템 지표 대신 예측 가능한 패턴을 가진 소수의 서비스 지표를 중앙값 기반 예측과 실적 비교로 모니터링하고, 임계 도달 횟수로 오탐을 제어하며 경보 후 대응 프로세스까지 자동화한 이상 탐지 시스템.",
-            "title_only_roles": []
           },
           {
             "article_id": "97fa5cda82cd9ac1",
@@ -6083,34 +5945,6 @@
             "title_only_roles": []
           },
           {
-            "article_id": "b5af9f1b5a1fb82d",
-            "title": "Server-Sent Events로 실시간 알림 전달하기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23199/",
-            "similarity": 0.8875,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "MQTT의 방화벽 차단·Webview 미지원 문제를 SSE로 대체하면서 Kafka 브로커로 메시지 순서·유실 방지를 확보하고, Last-Event-ID 재전송과 CommitEvent 수신 확인으로 정확히 한 번 전달을 보장하며 코루틴 채널 backpressure와 재배포 시 Thundering herd를 해결한 실시간 알림 아키텍처 전환.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "d05f0d535ea21593",
-            "title": "장시간 비동기 작업, Kafka 대신 RDB 기반 Task Queue로 해결하기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23625/",
-            "similarity": 0.8816,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "장시간 비동기 작업에서 Kafka의 poll 타임아웃으로 인한 중복 처리 문제를, RDB 상태 컬럼과 Heartbeat 갱신·Fallback 스케줄러(ShedLock)로 대체해 Graceful Shutdown 없이도 작업 유실과 중복을 방지하는 Task Queue 아키텍처로 재설계한 사례.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
             "article_id": "49a00bb9ceed0ef7",
             "title": "BFF 서버에 SSE를 도입한 이유: 전시 서버의 통신 구조 재설계",
             "company": "우아한형제들",
@@ -6135,48 +5969,6 @@
             ],
             "engineering_focus": "약 70건의 장애 사례 분석으로 초동 조치(롤백 vs 핫픽스)가 복구 시간에 미치는 영향을 정량화하고, 이를 조직 전체가 공통 기준으로 관찰할 수 있도록 7단계 장애 라이프사이클과 MTTFA/MTTEA 등 세분화된 시간 기반 메트릭 체계로 구조화한 장애 대응 프로세스 설계.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "605382df5bf1557a",
-            "title": "100만 TPS 로그 시스템, KEDA를 이용한 오토스케일링 적용기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/24405/",
-            "similarity": 0.8703,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "상태를 가진 로그 파이프라인 컴포넌트(Fluentd, Loki Ingester)에서 기본 HPA의 평균 기반 스케일링이 갖는 한계(불균일한 Pod 리소스, OOM 직후 평균 왜곡)를 KEDA의 Prometheus 커스텀 메트릭과 HPA behavior 정책으로 보완해 오버프로비저닝 없이 실시간 오토스케일링을 구현한 사례.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "ab8a559d149be065",
-            "title": "Redis New Connection 증가 이슈 돌아보기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23121/",
-            "similarity": 0.8679,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "Redis 커넥션 풀의 LIFO 반환 전략과 ElastiCache의 idle timeout(100초)이 상호작용해 유휴 커넥션이 주기적으로 재연결되는 현상을 규명하고, Commons Pool2의 minEvictableIdleDuration/timeBetweenEvictionRuns 설정으로 유휴 커넥션을 능동 제거해 해결한 Lettuce 커넥션 관리 트러블슈팅.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "f45f4225b02174fa",
-            "title": "이제 Redis를 멈춰보겠습니다: @CacheEvict 파헤치기",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/23138/",
-            "similarity": 0.8674,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "Spring @CacheEvict(allEntries=true)가 내부적으로 O(N) KEYS 명령을 기본 전략으로 사용해 Redis 이벤트 루프를 블로킹하는 구조를 소스 코드 추적으로 규명하고, BatchStrategy를 Scan으로 교체하거나 인프라 단에서 KEYS를 차단하는 대응 방안을 실측으로 검증한 캐시 무효화 트러블슈팅.",
-            "title_only_roles": [
-              "backend"
-            ]
           },
           {
             "article_id": "e867aec890cd3904",
