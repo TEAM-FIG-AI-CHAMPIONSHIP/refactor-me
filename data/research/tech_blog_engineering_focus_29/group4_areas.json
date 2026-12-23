@@ -993,7 +993,7 @@
   },
   {
     "company": "마이리얼트립",
-    "article_count": 47,
+    "article_count": 46,
     "areas": [
       {
         "area_name": "AI 에이전트 기반 사내 업무 자동화",
@@ -1108,19 +1108,6 @@
             ],
             "engineering_focus": "월 7만5천 건 CS 인입 중 자동화 후보를 문의 로그 분포 기반으로 선별해 기존 상담 툴 위에 AI 응대 레이어를 얹고, 단순→복잡 케이스 순으로 단계적 도입해 상담 인력을 절반 줄이면서 만족도를 유지한 사례.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "976b8fe833b13559",
-            "title": "PR인의 글빨(?)로 회사 소개 사이트 개발·배포 도전기",
-            "url": "https://blog.myrealtrip.com/pepe-pr-builds-corp-site/",
-            "similarity": 0.8636,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "PR 담당자가 개발 경험 없이 Lovable(초안)과 Cursor(정교화)를 조합해 흩어진 채용/블로그/보도자료 페이지를 하나의 기업 허브 웹사이트로 2주 만에 직접 개발·배포하고 git 기반 리뷰·배포 구조로 운영권을 확보.",
-            "title_only_roles": [
-              "frontend"
-            ]
           },
           {
             "article_id": "31b698ef4efe719f",
@@ -1447,17 +1434,6 @@
             "title_only_roles": []
           },
           {
-            "article_id": "983d3f5fc335773b",
-            "title": "끊기던 자동화 위에 다리를 놓다: 셀프힐링 로케이터로 유지보수의 벽을 넘다",
-            "url": "https://blog.myrealtrip.com/pepe-self-healing-locator/",
-            "similarity": 0.8685,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "UI 변경마다 끊기던 QA 회귀 테스트 자동화를, 요소 탐색 실패 시 AI가 DOM을 다시 읽어 로케이터를 재탐색·검증·갱신하는 셀프힐링 로케이터 구조로 개선해 테스트 작성 방식을 XPath 수집에서 자연어 설명(description) 기반으로 전환.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "966287395c8c46c7",
             "title": "사용자가 찾아오는 제품: AI로 만든 항공가 스캐너 '럭키글라이드'의 한 달",
             "url": "https://blog.myrealtrip.com/lucky-glide-1-month-results/",
@@ -1516,6 +1492,20 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "3ede1074984b4bad",
+            "title": "첫 커리어를 창업가처럼: 마이리얼트립 신입 두 사람의 20개월",
+            "url": "https://blog.myrealtrip.com/ceos-keorieoreul-cangeobgaceoreom-mairieolteurib-sinib-du-saramyi-20gaeweol/",
+            "similarity": 0.8696,
+            "roles": [
+              "backend",
+              "data-ai",
+              "frontend",
+              "mobile"
+            ],
+            "engineering_focus": "해외 렌터카 서비스와 여행 기획 서비스를 직접 구축하고, 보험 정책과 안내 문구를 AI로 표준화하여 고객 경험을 개선하는 사업 기획 및 프로덕트 개발 경험.",
+            "title_only_roles": []
           }
         ],
         "id": "myrealtrip-02",
