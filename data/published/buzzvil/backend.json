@@ -7,34 +7,39 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:28:29Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-buzzvil-02",
       "label": "메시지 스트리밍 파이프라인과 기능 플래그 API 성능 개선",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-1902e54789bee9a1",
-        "ev-10ddf547ed7881af"
+        "ev-10ddf547ed7881af",
+        "ev-899d8c89f6ff7c8b"
       ]
     },
     {
       "id": "dom-buzzvil-03",
       "label": "인메모리 캐시·NoSQL DB 병목 분석과 CI 파이프라인 단축",
       "counts": {
-        "blog": 4
+        "blog": 8
       },
       "evidenceIds": [
         "ev-2fd0d64cfa6f6ee1",
         "ev-e2a43d483c7533ca",
         "ev-32a868eadf656705",
-        "ev-a3d036d236268e4a"
+        "ev-a3d036d236268e4a",
+        "ev-83248e9ca7c2cdba",
+        "ev-cf267422217ee4b4",
+        "ev-28524d96a65e34a7",
+        "ev-516a943f32df9e49"
       ]
     }
   ],
@@ -98,7 +103,8 @@
           "incident-diagnosis"
         ],
         "evidenceIds": [
-          "ev-2fd0d64cfa6f6ee1"
+          "ev-2fd0d64cfa6f6ee1",
+          "ev-28524d96a65e34a7"
         ]
       }
     ],
@@ -198,6 +204,28 @@
         "evidenceIds": [
           "ev-a3d036d236268e4a"
         ]
+      },
+      {
+        "id": "sg-da5b5d2b1a812e0d",
+        "from": "Go 서버의 메모리 사용량을 프로파일로 확인해 봤다면",
+        "to": "embed.FS.ReadFile로 읽는 바이너리와 []byte로 직접 embed한 바이너리를 따로 만들어 GC 후 heap 증가량을 비교하기",
+        "body": "버즈빌은 Pyroscope inuse_space에서 GeoIP DB를 읽는 embed.FS.ReadFile이 보유 heap의 큰 비중을 차지하는 것을 발견했습니다. ReadFile이 바이너리에 포함된 DB를 []byte로 한 번 더 복사했기 때문이고, 72MB DB 기준 보유 heap 증가가 72,107,496B에서 1,512B로 줄었습니다. 가짜 바이너리 파일 하나로 같은 복사를 재현하고, 두 방식을 별도 프로세스로 나눠 측정하는 데 초점을 둡니다.",
+        "steps": [
+          "72MB 정도의 임의 바이트 파일을 만들어 //go:embed로 포함하는 Go 프로그램을 작성한다",
+          "embed.FS의 ReadFile로 읽어 쓰는 바이너리와 []byte 변수에 직접 embed하는 바이너리를 각각 따로 빌드한다",
+          "각 프로세스에서 데이터를 읽기 전후로 강제 GC를 실행하고 runtime.MemStats의 heap 증가량을 기록한다",
+          "측정 도중 데이터가 회수되지 않도록 runtime.KeepAlive로 참조를 유지한다",
+          "pprof의 inuse_space 프로파일에서 embed.FS.ReadFile 경로가 보유 heap 비중으로 나타나는지 확인한다",
+          "두 방식에서 같은 위치를 읽은 결과의 SHA256 해시가 일치하는지 검증한다"
+        ],
+        "domainId": "dom-buzzvil-03",
+        "fromItemIds": [
+          "perf-tuning",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-516a943f32df9e49"
+        ]
       }
     ]
   },
@@ -215,6 +243,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.buzzvil.com/blog/buzzvil-supply-product-backend-team"
+    },
+    {
+      "id": "ev-899d8c89f6ff7c8b",
+      "title": "[인터뷰] “PR이 새로운 Figma 파일입니다”",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/the-pr-is-the-new-figma-file"
     },
     {
       "id": "ev-2fd0d64cfa6f6ee1",
@@ -243,6 +278,34 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.buzzvil.com/blog/python2-ci-test"
+    },
+    {
+      "id": "ev-83248e9ca7c2cdba",
+      "title": "DynamoDB Bulk Put 도입기 : 매일 4,000만 건을 더 빠르고 싸게 쓰기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/dynamodb-bulk-put-items"
+    },
+    {
+      "id": "ev-cf267422217ee4b4",
+      "title": "영상 최적화의 대상은 영상만이 아니었다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/playhub-webview-video-optimization"
+    },
+    {
+      "id": "ev-28524d96a65e34a7",
+      "title": "Memory DB는 무엇으로 가득 차 있었을까 - 2부 : BCAST 전환과 Failover",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/memorydb-tracking-items-2"
+    },
+    {
+      "id": "ev-516a943f32df9e49",
+      "title": "Go embed: 최소 변경으로 불필요한 메모리 사용 줄이기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.buzzvil.com/blog/geoip-embedded-db-memory"
     }
   ]
 }

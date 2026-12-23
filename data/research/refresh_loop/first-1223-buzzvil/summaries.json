@@ -1,0 +1,143 @@
+[
+  {
+    "article_id": "83248e9ca7c2cdba",
+    "company": "버즈빌",
+    "title": "DynamoDB Bulk Put 도입기 : 매일 4,000만 건을 더 빠르고 싸게 쓰기",
+    "url": "https://tech.buzzvil.com/blog/dynamodb-bulk-put-items",
+    "published_at": "2026-12-20T00:00:00+00:00",
+    "content_hash": "aac8177f978b7bb576f93fefb0751804519ba396ab72d93f35b1e1375f0e7307",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "DynamoDB의 새로운 Bulk Put Items 기능을 도입하여 배치 쓰기 작업의 쓰기 용량 병목을 우회하고 작업 시간과 비용을 대폭 단축했습니다."
+  },
+  {
+    "article_id": "8ea65b381ad8a184",
+    "company": "버즈빌",
+    "title": "웹뷰의 악마, iframe 광고 길들이기",
+    "url": "https://tech.buzzvil.com/blog/webview-iframe-ad-clicks",
+    "published_at": "2026-12-17T00:00:00+00:00",
+    "content_hash": "9748144a2728972f3ae02eb328a5f0528b94ef1ffb8c616f58a74cdaf8f25187",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Android WebView의 iframe 광고에서 커스텀 스킴 링크 처리 문제를 해결하기 위해 웹뷰 콜백 체인(onCreateWindow, shouldOverrideUrlLoading)을 활용하여 SDK 배포 없이 광고 공급사 검수 단계에서 처리하도록 아키텍처를 변경했습니다."
+  },
+  {
+    "article_id": "899d8c89f6ff7c8b",
+    "company": "버즈빌",
+    "title": "[인터뷰] “PR이 새로운 Figma 파일입니다”",
+    "url": "https://tech.buzzvil.com/blog/the-pr-is-the-new-figma-file",
+    "published_at": "2026-12-08T01:00:00+00:00",
+    "content_hash": "3e23c4911e129a47171731c72c6d2a56b8bb24904e29a3a556134a7e02f82c2d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "디자이너가 프로덕션 저장소에 직접 PR을 올릴 수 있도록 모든 PR에 미리보기 URL을 자동으로 첨부하는 Kubernetes와 ArgoCD 기반의 임시 배포 환경을 구축했습니다."
+  },
+  {
+    "article_id": "055a44c84e65e165",
+    "company": "버즈빌",
+    "title": "같은 연출, 다른 CLS: transform을 제외한 설계 의도를 찾아서",
+    "url": "https://tech.buzzvil.com/blog/same-animation-different-cls",
+    "published_at": "2026-11-03T00:00:00+00:00",
+    "content_hash": "b8028df5750b06168fdaf448f6ed1ae198afeb7517b108e203eeabe2ba2d8752",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "CSS transform을 이용하여 Cumulative Layout Shift(CLS) 측정 대상에서 제외되면서도 같은 시각적 연출을 유지하고 브라우저 레이아웃 계산 비용을 감소시켰습니다."
+  },
+  {
+    "article_id": "1817dbb4c02b6d80",
+    "company": "버즈빌",
+    "title": "사진 속 별자리 찾기: 7년 걸린 Plate Solver 만들기",
+    "url": "https://tech.buzzvil.com/blog/star-byb-kr-plate-solver",
+    "published_at": "2026-10-27T01:00:00+00:00",
+    "content_hash": "18e38fece908fe2f839ead32a940932225cb979160d955864ee24b9eae0f5353",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "천체 사진에서 별자리를 자동 인식하는 Plate Solver를 7년에 걸쳐 개발하였으며, 삼각형과 사각형 패턴 매칭, KD-tree 기반 별 지도 검색, 통계적 유사도 검증을 통해 실제 별 사진에서 좌표를 결정합니다."
+  },
+  {
+    "article_id": "727adef2779d598a",
+    "company": "버즈빌",
+    "title": "프리로드 API 없는 광고 SDK에 프리로딩을 적용하며 배운 것",
+    "url": "https://tech.buzzvil.com/blog/playhub-ad-preloading",
+    "published_at": "2026-10-15T00:00:00+00:00",
+    "content_hash": "272853628fd713a5b0d5f8591840cdddaa5454c219db137badf1ecc92f96746b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "프리로드 API를 미지원하는 광고 SDK에서 숨김 상태로 미리 광고 실행을 시작하고, 노출 신호 보류 및 세션 관리를 통해 프리로딩 없이 반복되는 광고 대기 시간을 단축했습니다."
+  },
+  {
+    "article_id": "cf267422217ee4b4",
+    "company": "버즈빌",
+    "title": "영상 최적화의 대상은 영상만이 아니었다",
+    "url": "https://tech.buzzvil.com/blog/playhub-webview-video-optimization",
+    "published_at": "2026-10-15T00:00:00+00:00",
+    "content_hash": "7cdb5fcac23549d84904170e56e09d445f328b06c6a4202c257d400ff5cb04df",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "웹뷰 환경에서 거위 애니메이션의 로딩 지연과 재생 실패 문제를 스틸 이미지, 스프라이트 시트, 해상도 선택 로직, 형식 최적화를 조합하여 해결하고 대체 경로를 설계했습니다."
+  },
+  {
+    "article_id": "060cbfc32f7f23b8",
+    "company": "버즈빌",
+    "title": "Figma, 더 가볍게.",
+    "url": "https://tech.buzzvil.com/blog/figma-downgrade",
+    "published_at": "2026-10-12T01:00:00+00:00",
+    "content_hash": "1c7efc858b687e94c4f0b98b9173085b73052a851cde49578dafa0af6d2a56e1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "28524d96a65e34a7",
+    "company": "버즈빌",
+    "title": "Memory DB는 무엇으로 가득 차 있었을까 - 2부 : BCAST 전환과 Failover",
+    "url": "https://tech.buzzvil.com/blog/memorydb-tracking-items-2",
+    "published_at": "2026-09-23T00:00:00+00:00",
+    "content_hash": "fcdf2eb935e30e24bee16d7138018e40b7720e89e50a4fb96e8c9ebb16e89b94",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Redis 클라이언트 캐싱에서 존재하지 않는 키의 tracking_items가 무효화되지 않아 메모리가 누적되는 문제를 BCAST 모드로 전환하여 해결하고, 연결 종료 시점에 명부를 정리하는 방식으로 최적화"
+  },
+  {
+    "article_id": "516a943f32df9e49",
+    "company": "버즈빌",
+    "title": "Go embed: 최소 변경으로 불필요한 메모리 사용 줄이기",
+    "url": "https://tech.buzzvil.com/blog/geoip-embedded-db-memory",
+    "published_at": "2026-09-21T00:00:00+00:00",
+    "content_hash": "bb9f769f3cb6edb7ab07eaf2fb3af55f2eca5a576e21a83b4dfa8885cd515b0f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Go embed.FS로 로드한 GeoIP DB가 매 초기화마다 heap에 복사되는 문제를 []byte 타입 직접 embed로 변경하여 불필요한 메모리 할당을 제거하고 단일 바이너리 배포 구조 유지"
+  }
+]

@@ -84,6 +84,88 @@
         "loop_id": "first-1223-nhn-cloud"
       }
     },
+    "버즈빌": {
+      "055a44c84e65e165": {
+        "title": "같은 연출, 다른 CLS: transform을 제외한 설계 의도를 찾아서",
+        "url": "https://tech.buzzvil.com/blog/same-animation-different-cls",
+        "published_at": "2026-11-03T00:00:00+00:00",
+        "engineering_focus": "CSS transform을 이용하여 Cumulative Layout Shift(CLS) 측정 대상에서 제외되면서도 같은 시각적 연출을 유지하고 브라우저 레이아웃 계산 비용을 감소시켰습니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "buzzvil-03",
+            "area_name": "인프라 성능 최적화 및 비용 절감",
+            "similarity": 0.8429
+          },
+          {
+            "area_id": "buzzvil-01",
+            "area_name": "AI 에이전트 기반 디자인 시스템",
+            "similarity": 0.836
+          }
+        ],
+        "loop_id": "first-1223-buzzvil"
+      },
+      "1817dbb4c02b6d80": {
+        "title": "사진 속 별자리 찾기: 7년 걸린 Plate Solver 만들기",
+        "url": "https://tech.buzzvil.com/blog/star-byb-kr-plate-solver",
+        "published_at": "2026-10-27T01:00:00+00:00",
+        "engineering_focus": "천체 사진에서 별자리를 자동 인식하는 Plate Solver를 7년에 걸쳐 개발하였으며, 삼각형과 사각형 패턴 매칭, KD-tree 기반 별 지도 검색, 통계적 유사도 검증을 통해 실제 별 사진에서 좌표를 결정합니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "buzzvil-02",
+            "area_name": "개발 플랫폼 운영 및 백엔드 아키텍처",
+            "similarity": 0.8467
+          },
+          {
+            "area_id": "buzzvil-03",
+            "area_name": "인프라 성능 최적화 및 비용 절감",
+            "similarity": 0.8303
+          }
+        ],
+        "loop_id": "first-1223-buzzvil"
+      },
+      "727adef2779d598a": {
+        "title": "프리로드 API 없는 광고 SDK에 프리로딩을 적용하며 배운 것",
+        "url": "https://tech.buzzvil.com/blog/playhub-ad-preloading",
+        "published_at": "2026-10-15T00:00:00+00:00",
+        "engineering_focus": "프리로드 API를 미지원하는 광고 SDK에서 숨김 상태로 미리 광고 실행을 시작하고, 노출 신호 보류 및 세션 관리를 통해 프리로딩 없이 반복되는 광고 대기 시간을 단축했습니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "buzzvil-03",
+            "area_name": "인프라 성능 최적화 및 비용 절감",
+            "similarity": 0.8553
+          },
+          {
+            "area_id": "buzzvil-02",
+            "area_name": "개발 플랫폼 운영 및 백엔드 아키텍처",
+            "similarity": 0.8446
+          }
+        ],
+        "loop_id": "first-1223-buzzvil"
+      },
+      "8ea65b381ad8a184": {
+        "title": "웹뷰의 악마, iframe 광고 길들이기",
+        "url": "https://tech.buzzvil.com/blog/webview-iframe-ad-clicks",
+        "published_at": "2026-12-17T00:00:00+00:00",
+        "engineering_focus": "Android WebView의 iframe 광고에서 커스텀 스킴 링크 처리 문제를 해결하기 위해 웹뷰 콜백 체인(onCreateWindow, shouldOverrideUrlLoading)을 활용하여 SDK 배포 없이 광고 공급사 검수 단계에서 처리하도록 아키텍처를 변경했습니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "buzzvil-03",
+            "area_name": "인프라 성능 최적화 및 비용 절감",
+            "similarity": 0.8574
+          },
+          {
+            "area_id": "buzzvil-02",
+            "area_name": "개발 플랫폼 운영 및 백엔드 아키텍처",
+            "similarity": 0.854
+          }
+        ],
+        "loop_id": "first-1223-buzzvil"
+      }
+    },
     "쏘카": {
       "4457f245683366bc": {
         "title": "쏘카의 Live Activity 도입기",

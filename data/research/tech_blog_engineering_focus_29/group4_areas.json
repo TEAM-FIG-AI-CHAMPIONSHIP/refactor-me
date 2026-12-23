@@ -1841,7 +1841,7 @@
   },
   {
     "company": "버즈빌",
-    "article_count": 14,
+    "article_count": 19,
     "areas": [
       {
         "area_name": "AI 에이전트 기반 디자인 시스템",
@@ -2066,6 +2066,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "899d8c89f6ff7c8b",
+            "title": "[인터뷰] “PR이 새로운 Figma 파일입니다”",
+            "url": "https://tech.buzzvil.com/blog/the-pr-is-the-new-figma-file",
+            "similarity": 0.8712,
+            "roles": [
+              "backend",
+              "frontend"
+            ],
+            "engineering_focus": "디자이너가 프로덕션 저장소에 직접 PR을 올릴 수 있도록 모든 PR에 미리보기 URL을 자동으로 첨부하는 Kubernetes와 ArgoCD 기반의 임시 배포 환경을 구축했습니다.",
+            "title_only_roles": []
           }
         ],
         "id": "buzzvil-02",
@@ -2226,6 +2238,50 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "83248e9ca7c2cdba",
+            "title": "DynamoDB Bulk Put 도입기 : 매일 4,000만 건을 더 빠르고 싸게 쓰기",
+            "url": "https://tech.buzzvil.com/blog/dynamodb-bulk-put-items",
+            "similarity": 0.8701,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "DynamoDB의 새로운 Bulk Put Items 기능을 도입하여 배치 쓰기 작업의 쓰기 용량 병목을 우회하고 작업 시간과 비용을 대폭 단축했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "cf267422217ee4b4",
+            "title": "영상 최적화의 대상은 영상만이 아니었다",
+            "url": "https://tech.buzzvil.com/blog/playhub-webview-video-optimization",
+            "similarity": 0.863,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "웹뷰 환경에서 거위 애니메이션의 로딩 지연과 재생 실패 문제를 스틸 이미지, 스프라이트 시트, 해상도 선택 로직, 형식 최적화를 조합하여 해결하고 대체 경로를 설계했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "28524d96a65e34a7",
+            "title": "Memory DB는 무엇으로 가득 차 있었을까 - 2부 : BCAST 전환과 Failover",
+            "url": "https://tech.buzzvil.com/blog/memorydb-tracking-items-2",
+            "similarity": 0.8966,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "Redis 클라이언트 캐싱에서 존재하지 않는 키의 tracking_items가 무효화되지 않아 메모리가 누적되는 문제를 BCAST 모드로 전환하여 해결하고, 연결 종료 시점에 명부를 정리하는 방식으로 최적화",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "516a943f32df9e49",
+            "title": "Go embed: 최소 변경으로 불필요한 메모리 사용 줄이기",
+            "url": "https://tech.buzzvil.com/blog/geoip-embedded-db-memory",
+            "similarity": 0.8685,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "Go embed.FS로 로드한 GeoIP DB가 매 초기화마다 heap에 복사되는 문제를 []byte 타입 직접 embed로 변경하여 불필요한 메모리 할당을 제거하고 단일 바이너리 배포 구조 유지",
+            "title_only_roles": []
           }
         ],
         "id": "buzzvil-03",
