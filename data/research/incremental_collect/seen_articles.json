@@ -1,5 +1,9 @@
 {
   "last_runs": {
+    "GS리테일": {
+      "run_id": "first-1223m",
+      "as_of": "2026-12-23T06:25:33+00:00"
+    },
     "한컴": {
       "run_id": "first-1223m",
       "as_of": "2026-12-23T06:25:33+00:00"
@@ -528,6 +532,11 @@
     "256f073fb240b1e8": {
       "run_id": "baseline"
     },
+    "25b210e359a579b5": {
+      "company": "GS리테일",
+      "run_id": "first-1223m",
+      "extraction": "ok"
+    },
     "261f28c64c87bccc": {
       "run_id": "baseline"
     },
@@ -791,6 +800,11 @@
     },
     "3da7ae42d8e3ba5f": {
       "run_id": "baseline"
+    },
+    "3e21e20e22a07042": {
+      "company": "GS리테일",
+      "run_id": "first-1223m",
+      "extraction": "ok"
     },
     "3e331a33fd4c18ba": {
       "run_id": "baseline"

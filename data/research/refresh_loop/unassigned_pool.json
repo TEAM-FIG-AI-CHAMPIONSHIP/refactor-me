@@ -1,0 +1,26 @@
+{
+  "companies": {
+    "한컴": {
+      "6ce45f4e04916458": {
+        "title": "왜 다들 Rust로 다시 만드는 걸까?",
+        "url": "https://tech.hancom.com/cpp-to-rust-guide/",
+        "published_at": "2026-12-01T01:13:50+00:00",
+        "engineering_focus": "메모리 안전성 취약점 감소를 위해 C++에서 Rust로 마이그레이션할 때 모듈 단위 점진적 이식, 기존 테스트 기반 검증, 부분 교체 전략 중 적절한 방식을 선택하는 의사결정 프레임워크.",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "hancom-03",
+            "area_name": "AI 협업 개발 도구 및 워크플로 자동화",
+            "similarity": 0.8617
+          },
+          {
+            "area_id": "hancom-01",
+            "area_name": "에이전틱 AI 시스템 아키텍처 설계",
+            "similarity": 0.8614
+          }
+        ],
+        "loop_id": "first-1223-hancom"
+      }
+    }
+  }
+}

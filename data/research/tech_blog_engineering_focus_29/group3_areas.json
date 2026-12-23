@@ -1,7 +1,7 @@
 [
   {
     "company": "GS리테일",
-    "article_count": 11,
+    "article_count": 13,
     "areas": [
       {
         "area_name": "사내 지식 RAG 파이프라인과 권한 기반 벡터 검색",
@@ -247,6 +247,18 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "3e21e20e22a07042",
+            "title": "AI 개발 도구와 세션 기반 아이템 그래프를 활용한 i2i 추천 모델 개선",
+            "url": "https://gsretail.tistory.com/99",
+            "similarity": 0.8721,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "세션 기반 아이템 그래프와 ItemCF 알고리즘을 사용하여 view·cart·order 신호를 통합 처리함으로써 기존 통계 기반 i2i 추천 모델의 성능과 커버리지를 개선하고 비인기 아이템 편향을 해결.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -386,6 +398,17 @@
             "similarity": 0.8697,
             "roles": [],
             "engineering_focus": "비개발자가 노코드 GEN AI 워크플로우 플랫폼(MISO)으로 설계봇·진행봇·분석봇 3단 에이전트를 구성해 인터뷰 기반 정성 리서치의 질문 설계·진행·분석 전 과정을 자동화한 사례",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "25b210e359a579b5",
+            "title": "GS리테일의 AI 코드 리뷰 도입기",
+            "url": "https://gsretail.tistory.com/100",
+            "similarity": 0.8689,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "AI 에이전트를 활용한 소스코드 리뷰 자동화로 트랜잭션 롤백 시 로그 손실, Redis와 DB 간 데이터 불일치 같은 분산 시스템 버그를 사전에 감지하고 증분 리뷰를 통해 반복적 검토 수행.",
             "title_only_roles": []
           }
         ],
