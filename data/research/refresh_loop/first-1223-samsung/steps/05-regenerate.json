@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "affected": 1,
+    "combos": 1,
+    "generated": 1,
+    "new": 2,
+    "deepen": 0,
+    "new_article_evidence": 2,
+    "summary_only": 0,
+    "held": 0,
+    "kept": 12,
+    "trimmed": 0,
+    "removed": 0,
+    "cited_more": 1,
+    "no_call": 0
+  },
+  "tokens": {
+    "input": 112791,
+    "output": 5956,
+    "cache_read": 4622,
+    "cache_write": 0
+  },
+  "human_touches": 0,
+  "note": "claude-sonnet-5-5 · 1/1조합 생성"
+}

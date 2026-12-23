@@ -576,6 +576,88 @@
         "loop_id": "first-1223-buzzvil"
       }
     },
+    "삼성": {
+      "4b838fc6e163f22c": {
+        "title": "DynamoDB Export를 BigQuery CDC로 처리하기까지",
+        "url": "https://techblog.samsung.com/blog/article/110",
+        "published_at": "2026-11-20T05:28:21+00:00",
+        "engineering_focus": "AWS DynamoDB Incremental Export 데이터를 BigQuery CDC 기능으로 처리하기 위해 max_staleness와 Tie Breaker 설정을 활용하고, 100억 건 이상의 대용량 데이터를 Dataflow로 적재할 때 워커 사양 선정 기준을 수립했습니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "samsung-02",
+            "area_name": "통신·미디어 신호처리 AI 최적화",
+            "similarity": 0.8487
+          },
+          {
+            "area_id": "samsung-01",
+            "area_name": "신뢰 가능한 에이전틱 AI 시스템 설계",
+            "similarity": 0.846
+          }
+        ],
+        "loop_id": "first-1223-samsung"
+      },
+      "549deb63ac942a4e": {
+        "title": "TV 앱 실행 시간 측정 자동화 개발기",
+        "url": "https://techblog.samsung.com/blog/article/108",
+        "published_at": "2026-11-16T08:39:53+00:00",
+        "engineering_focus": "TV 앱 실행 시간 측정을 USB IR 송신기와 웹캠으로 자동화하면서 판정 단계는 OpenCV 기반 결정적 영상 처리 알고리즘으로 구현해 재현성과 속도를 보장했고, 여러 세션의 개발 맥락을 마크다운 파일로 유지했습니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "samsung-02",
+            "area_name": "통신·미디어 신호처리 AI 최적화",
+            "similarity": 0.8582
+          },
+          {
+            "area_id": "samsung-03",
+            "area_name": "자율 진단 및 복구 시스템 엔지니어링",
+            "similarity": 0.8486
+          }
+        ],
+        "loop_id": "first-1223-samsung"
+      },
+      "be1dcc4466d8f055": {
+        "title": "JEV의 판정 계약을 사내 LLM에 적용하기",
+        "url": "https://techblog.samsung.com/blog/article/101",
+        "published_at": "2026-10-19T05:45:03+00:00",
+        "engineering_focus": "JEV의 판정 계약(타입이 정의된 선택지 강제) 패턴을 사내 LLM Gateway에 구현하여 출력 토큰 55% 감소, 판정 지연 48% 단축, CodeReviewWar에서 라벨 오류 후보만 재판정하는 기능 추가.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "samsung-01",
+            "area_name": "신뢰 가능한 에이전틱 AI 시스템 설계",
+            "similarity": 0.8503
+          },
+          {
+            "area_id": "samsung-02",
+            "area_name": "통신·미디어 신호처리 AI 최적화",
+            "similarity": 0.8405
+          }
+        ],
+        "loop_id": "first-1223-samsung"
+      },
+      "e006dbda841ac55c": {
+        "title": "개발 대가의 원칙을 설계와 코드 리뷰에 적용한 AI 스킬: Software Council로 설계 결정을 구현과 검증으로 연결한 과정",
+        "url": "https://techblog.samsung.com/blog/article/113",
+        "published_at": "2026-12-01T07:51:31+00:00",
+        "engineering_focus": "마틴 파울러와 마이클 페더스의 개발 원칙을 설계 단계에 적용하고 테스트·코드 리뷰 단계까지 연결하는 Codex 스킬을 구현해, 설계 기준이 테스트 조건과 리뷰 판단으로 일관되도록 구조화했습니다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "samsung-01",
+            "area_name": "신뢰 가능한 에이전틱 AI 시스템 설계",
+            "similarity": 0.8505
+          },
+          {
+            "area_id": "samsung-02",
+            "area_name": "통신·미디어 신호처리 AI 최적화",
+            "similarity": 0.8457
+          }
+        ],
+        "loop_id": "first-1223-samsung"
+      }
+    },
     "쏘카": {
       "4457f245683366bc": {
         "title": "쏘카의 Live Activity 도입기",
