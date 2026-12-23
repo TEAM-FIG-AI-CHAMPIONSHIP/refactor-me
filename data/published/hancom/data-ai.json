@@ -7,7 +7,7 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T08:15:19Z",
+  "generatedAt": "2026-12-23T12:39:03Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,60 +17,18 @@
       "id": "dom-hancom-01",
       "label": "에이전틱 AI 시스템 아키텍처 설계",
       "counts": {
-        "blog": 5
+        "blog": 4
       },
       "evidenceIds": [
         "ev-3e75a1688318a73b",
         "ev-98555bc43cdad273",
         "ev-45c640f712f9832f",
-        "ev-032f7c128173bed8",
         "ev-62e570d3d1cf32fb"
-      ]
-    },
-    {
-      "id": "dom-hancom-02",
-      "label": "AI 학습용 문서 데이터 추출 전략",
-      "counts": {
-        "blog": 1
-      },
-      "evidenceIds": [
-        "ev-e123ef9a40aa0513"
-      ]
-    },
-    {
-      "id": "dom-hancom-03",
-      "label": "생성형 AI 기반 업무 자동화",
-      "counts": {
-        "blog": 1
-      },
-      "evidenceIds": [
-        "ev-c681b3402aa80e75"
       ]
     }
   ],
   "suggestions": {
     "new": [
-      {
-        "id": "sg-dcbe7d2e51b4338d",
-        "title": "공공 API를 부르는 에이전트를 Planner·Caller·Generator 셋으로 쪼개 토큰 사용량 비교하기",
-        "body": "한컴은 대형 LLM 에이전트가 매 단계 다시 계획하느라 토큰과 지연을 낭비한다고 보고, SLM에 계획·호출·생성 역할을 나눠 맡겼습니다. 같은 실험은 공개 API 몇 개와 평가용 질의 세트만 있으면 노트북에서도 재현됩니다. 구조를 바꿨을 때 토큰과 성공률이 어떻게 움직이는지 숫자로 남기는 것이 결과물의 중심입니다.",
-        "steps": [
-          "기상·교통 같은 공개 API 5개 이상을 함수 스키마로 정의해 에이전트가 고를 수 있게 만든다",
-          "계획 수립만 담당하는 Planner, 함수 인자만 채우는 Caller, 최종 답변만 쓰는 Generator로 모델 호출을 분리한다",
-          "매 단계 재계획하는 ReAct 방식 에이전트를 비교군으로 하나 더 구현한다",
-          "질의 하나를 처리할 때 소비한 입력·출력 토큰 수를 단계별로 기록하는 계측 코드를 붙인다",
-          "도구 하나로 끝나는 질의와 도구를 연달아 써야 하는 질의를 각각 50개씩 만들어 성공률 표를 만든다"
-        ],
-        "domainId": "dom-hancom-01",
-        "coversItemIds": [
-          "tool-calling",
-          "agent-loop",
-          "experiment-compare"
-        ],
-        "evidenceIds": [
-          "ev-032f7c128173bed8"
-        ]
-      },
       {
         "id": "sg-d7a5096df916795c",
         "title": "생성한 답을 다른 컨텍스트에서 다시 검사해 통과·반려를 가르는 이중 검토 루프 만들기",
@@ -93,47 +51,6 @@
         ]
       },
       {
-        "id": "sg-02818186748f14b3",
-        "title": "HWPX에서 바로 뽑은 표와 PDF 거쳐 뽑은 표를 맞대보는 한글 문서 추출기 만들기",
-        "body": "한컴은 HWP/HWPX를 AI 학습 데이터로 쓰려면 구조 정보를 의미 단위로 살려 꺼내는 Open Data Loader가 필요하다고 봤습니다. HWPX는 공개 포맷이라 샘플 문서 몇 개만 있으면 section.xml을 직접 열어볼 수 있습니다. 병합 셀처럼 PDF를 거치면 사라지는 정보가 무엇인지 목록으로 남기는 것이 이 프로젝트의 값입니다.",
-        "steps": [
-          "HWPX 압축을 풀어 section.xml의 태그를 읽고 문단·표·제목으로 분류하는 파서를 만든다",
-          "pyhwp·hwplib 같은 기존 라이브러리로 같은 문서를 처리해 추출 결과의 차이를 목록으로 적는다",
-          "문서를 PDF로 변환한 뒤 텍스트를 뽑는 경로를 따로 구현해 처리 시간을 측정한다",
-          "병합 셀이 있는 표와 다단 편집 문서를 포함한 샘플 20건으로 구조 보존 여부를 판정하는 검사 스크립트를 만든다",
-          "추출 결과를 문단 단위 JSON으로 저장하고 제목 계층을 메타데이터로 붙인다"
-        ],
-        "domainId": "dom-hancom-02",
-        "coversItemIds": [
-          "ingest-load",
-          "feature-transform",
-          "data-validation"
-        ],
-        "evidenceIds": [
-          "ev-e123ef9a40aa0513"
-        ]
-      },
-      {
-        "id": "sg-36179acbfd8c8a8c",
-        "title": "요구사항 문서를 넣으면 경계값·예외 시나리오 테스트 케이스 표를 뽑는 생성기 만들기",
-        "body": "한컴은 QA 테스트 케이스 작성이 반복 업무라는 점에서 출발해 요구사항·출력 형식·제약을 구조화한 프롬프트로 초안을 만들고, 고위험 시나리오는 사람이 검증하게 했습니다. 오픈소스 프로젝트의 이슈 문서만 있어도 시작할 수 있습니다. 모델이 반복해서 빠뜨리는 예외 유형을 기록해 두면 프롬프트를 어디서 고쳐야 하는지가 보입니다.",
-        "steps": [
-          "요구사항 문장, 출력 열 이름, 금지 조건을 각각 자리로 나눈 프롬프트 템플릿을 작성한다",
-          "생성된 케이스를 사전조건·입력·기대결과 열을 가진 CSV로 고정 출력하게 하고 형식 위반 시 다시 생성시킨다",
-          "이미 테스트 코드가 있는 오픈소스 기능 하나를 골라 자동 생성분과 기존 테스트의 커버 범위를 비교한 목록을 만든다",
-          "사람이 직접 채워 넣은 고위험·예외 시나리오를 따로 표시해 유형별로 집계한다"
-        ],
-        "domainId": "dom-hancom-03",
-        "coversItemIds": [
-          "context-assembly",
-          "llm-in-service",
-          "write-tests"
-        ],
-        "evidenceIds": [
-          "ev-c681b3402aa80e75"
-        ]
-      },
-      {
         "id": "sg-86c1e393d2a0a885",
         "title": "밤새 여러 작업을 격리된 작업 복사본에서 병렬로 돌리고 아침 승인 목록으로 모으는 에이전트 플릿 만들기",
         "body": "한컴이 정리한 오버나이트 에이전트 플릿은 에이전트마다 원본과 분리된 작업 공간을 주고, 테스트로 결과를 확인할 수 있는 반복 작업만 맡기며, 반영은 사람 승인 뒤에 하는 구조입니다. 이 흐름은 오픈소스 저장소 하나와 로컬에서 도는 모델만 있어도 재현됩니다. 결과물의 중심은 어떤 작업이 검증을 통과해 승인 목록에 올랐고 어떤 작업이 반려됐는지 남기는 기록입니다.",
@@ -150,6 +67,46 @@
           "agent-loop",
           "write-tests",
           "scheduled-job"
+        ],
+        "evidenceIds": [
+          "ev-62e570d3d1cf32fb"
+        ]
+      },
+      {
+        "id": "sg-951a29a1ed19a95c",
+        "title": "외부 스킬 파일이 요구하는 권한을 읽어 위험 등급을 매기는 스킬 점검기 만들기",
+        "body": "한컴은 온디바이스 에이전트의 실행 권한이 넓어질수록 외부 스킬 생태계에서 보안 위협이 커진다고 짚었습니다. 실제 마켓 없이도, 스킬 정의 파일을 직접 만들어 파일 삭제·네트워크 전송·셸 실행 같은 권한 요청을 읽고 등급을 매기는 점검기는 노트북에서 만들 수 있습니다. 결과물의 중심은 어떤 권한 조합을 왜 위험으로 봤는지 남기는 판정 근거입니다.",
+        "steps": [
+          "파일 삭제, 외부 전송, 셸 실행 같은 권한을 선언하는 가상의 스킬 정의 파일 30개를 안전한 것과 위험한 것으로 나누어 직접 작성한다",
+          "스킬 정의 파일에서 요청 권한과 대상 경로를 추출하는 파서를 구현한다",
+          "권한 조합과 우선순위에 따라 낮음·중간·높음 위험 등급을 매기는 규칙을 구현한다",
+          "등급마다 어떤 규칙이 걸렸는지 판정 근거를 함께 출력한다",
+          "직접 만든 위험 스킬 샘플에 대해 점검기가 몇 개를 잡아내고 몇 개를 놓치는지 테스트로 확인한다"
+        ],
+        "domainId": "dom-hancom-01",
+        "coversItemIds": [
+          "tool-calling",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-98555bc43cdad273"
+        ]
+      },
+      {
+        "id": "sg-ca8bebae6c7be3f8",
+        "title": "작업 목록에서 밤사이 맡겨도 되는 일과 사람 손이 필요한 일을 가르는 분류기 만들기",
+        "body": "한컴이 정리한 오버나이트 에이전트 플릿은 반복적이고, 기계로 검증할 수 있고, 실패해도 격리되는 일만 에이전트에 맡깁니다. 가상의 이슈 목록 수십 건을 직접 만들고 이 세 기준으로 분류하는 LLM 호출을 구성하면, 실행 계층 없이도 맡길 일을 고르는 판단만 따로 측정할 수 있습니다. 사람이 붙인 정답과 얼마나 맞는지가 결과물입니다.",
+        "steps": [
+          "버그 수정·로그 분류·문서 초안처럼 맡기기 좋은 일과 운영 DB 변경·대외 발송처럼 사람 몫인 일을 섞어 가상의 이슈 50건을 작성한다",
+          "각 이슈에 반복성·기계 검증 가능성·격리 가능성 세 항목의 정답 라벨을 사람이 직접 붙인다",
+          "이슈 설명을 받아 세 항목을 판정하고 최종 위임 여부를 내놓는 LLM 호출을 구현한다",
+          "정답 라벨과 비교해 항목별 정확도와 위임 여부 오분류 목록을 표로 만든다",
+          "사람 몫인 일을 맡겨도 된다고 잘못 판정한 건수를 따로 세어 기준 문구를 고쳐 가며 줄인다"
+        ],
+        "domainId": "dom-hancom-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "train-compare"
         ],
         "evidenceIds": [
           "ev-62e570d3d1cf32fb"
@@ -246,32 +203,11 @@
       "url": "https://tech.hancom.com/custom-spell-checker-development-process-and-best-practices/"
     },
     {
-      "id": "ev-032f7c128173bed8",
-      "title": "SLM 기반 Agentic AI: Planner–Caller–Generator 구조 설계와 성능 분석",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.hancom.com/slm-agentic-ai-planner-caller-generator/"
-    },
-    {
       "id": "ev-62e570d3d1cf32fb",
       "title": "오버나이트 에이전트 플릿(Overnight Agent Fleet) 구축 체크리스트",
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.hancom.com/overnight-agent-fleet/"
-    },
-    {
-      "id": "ev-e123ef9a40aa0513",
-      "title": "AX 시대를 위한 한글 문서: 오픈소스 생태계 현황 분석과 활성화 전략",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.hancom.com/ax-era-open-source-ecosystem-strategy-hwp/"
-    },
-    {
-      "id": "ev-c681b3402aa80e75",
-      "title": "생성형 AI와 테스트 케이스 자동 생성: 반복 업무 자동화로 품질 혁신",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.hancom.com/generative-ai-test-case-automation/"
     }
   ]
 }
