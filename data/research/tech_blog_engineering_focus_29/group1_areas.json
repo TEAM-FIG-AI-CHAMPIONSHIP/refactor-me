@@ -503,7 +503,7 @@
   },
   {
     "company": "카카오",
-    "article_count": 71,
+    "article_count": 69,
     "areas": [
       {
         "area_name": "파운데이션 모델 학습·서빙과 AI 안전성",
@@ -699,41 +699,37 @@
             ]
           },
           {
-            "article_id": "63abf166800ded06",
-            "title": "AI의 자기 보호 시스템: AI 가드레일",
-            "url": "https://tech.kakao.com/posts/741",
-            "similarity": 0.9075,
+            "article_id": "02ac6bca6a58604b",
+            "title": "자체 멀티모달 기술을 하나로, 온디바이스 옴니모달 AI 모델 Kanana-2-o-1.3b 개발기",
+            "url": "https://tech.kakao.com/posts/853",
+            "similarity": 0.8728,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "규칙 기반 필터가 단어 변형만으로 쉽게 우회되는 문제를 해결하기 위해 LLM 기반 AI 가드레일 Kanana Safeguard 시리즈를 자체 개발해 사용자 입력과 AI 출력을 모두 검사하고, 한국어 특화 데이터를 직접 구축하며 난이도별(Pass Required~Challenge) 평가셋으로 성능을 검증.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "8cc59976dbf84e53",
-            "title": "AI 윤리 원칙과 AI 리스크 관리 프레임워크",
-            "url": "https://tech.kakao.com/posts/759",
-            "similarity": 0.8942,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI 윤리 원칙과 리스크 관리 프레임워크(카카오 ASI)를 4단계 생명주기·7개 항목 체크리스트로 구성하고, 공정성 지표(Fairness Metrics)와 반사실적 설명(Counterfactual Explanations) 등 XAI 기법으로 편향성을 검증·교정하는 거버넌스 체계를 정리.",
+            "engineering_focus": "자체 언어모델, 비전·오디오 인코더를 통합해 온디바이스에서 실행 가능하도록 지식 망각 감소, 모달리티 간 성능 격차 개선, 가중치 양자화(W4A16), 추측 디코딩을 적용한 옴니모달 AI 모델 개발.",
             "title_only_roles": []
           },
           {
-            "article_id": "bd4eab33c640d25c",
-            "title": "유해 이미지 분류 시스템 구축기",
-            "url": "https://tech.kakao.com/posts/740",
-            "similarity": 0.871,
+            "article_id": "32c7be17a4795ef5",
+            "title": "실시간 대화부터 긴 녹음 처리까지 지원하는 Kanana-2-audio-encoder 개발기",
+            "url": "https://tech.kakao.com/posts/851",
+            "similarity": 0.8757,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "수동 검토 부담을 줄이기 위한 유해 이미지 분류 시스템을, 유사 이미지 KNN 검색으로 반복 이미지를 먼저 걸러내고 CNN 앙상블에서 EfficientNet으로 발전시켰으며, 위원회 기반 질의 대신 엔트로피 샘플링 액티브러닝으로 리소스 효율과 처리 속도의 균형을 찾고 인지부하 이론에 기반해 라벨링 UI를 재설계한 구축기.",
-            "title_only_roles": [
+            "engineering_focus": "실시간 대화부터 긴 녹음 처리까지 지원하도록 하이브리드 학습으로 청크 크기를 조절 가능한 오디오 인코더 개발, 한국어 음성 인식에 경쟁력 있는 성능 달성.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "0c558893870acefe",
+            "title": "글로벌 최고 수준의 자체 비전 인코더, Kanana-2-vision-encoder 개발기",
+            "url": "https://tech.kakao.com/posts/840",
+            "similarity": 0.89,
+            "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Kanana-2 LLM 기반으로 한국어와 한글을 이해하면서 고해상도 이미지를 효율적으로 처리하는 비전 인코더를 밑바닥부터 개발하고, 프루닝과 지식 증류로 9억 파라미터에서 1억 파라미터까지 경량화한 모델 라인업 제공",
+            "title_only_roles": []
           }
         ],
         "id": "kakao-01",
@@ -1178,36 +1174,60 @@
             "title_only_roles": []
           },
           {
-            "article_id": "b286a66f4111ca8d",
-            "title": "실시간 코드 리뷰 및 품질 관리: AI 도입의 필요성과 기대 효과",
-            "url": "https://tech.kakao.com/posts/730",
-            "similarity": 0.8783,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "PR 기반 코드 리뷰가 평균 수 시간 지연되고 리뷰 기준이 사람마다 달라 SQL 인젝션 같은 결함을 놓치는 문제를, 커밋 즉시 정적 분석과 LLM 리뷰를 실행해 인라인 코멘트로 제공하고 순환 복잡도 등 정량 지표로 품질을 리포트하는 실시간 AI 코드 리뷰 체계로 해결하려는 접근을 정리.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "11ae5396ab547107",
-            "title": "[칼럼] 오픈소스기술의 AI 네이티브 전환 성공 사례",
-            "url": "https://tech.kakao.com/posts/766",
-            "similarity": 0.8774,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "오픈소스 라이선스 관리 시스템 올리브(OLIVE)에서 수동으로 처리하던 미매핑 오픈소스 항목을 AI 에이전트가 처리해 수동 개입을 평균 95% 줄이고, LLM으로 미검토 라이선스 1,350여 건의 법적 의무사항을 분석해 리뷰 시간을 60분에서 10분으로 단축한 사례.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "89529b0429a4cac6",
             "title": "AI 에디터 활용 사례 및 개발 생산성",
             "url": "https://tech.kakao.com/posts/728",
             "similarity": 0.882,
             "roles": [],
             "engineering_focus": "GitHub Copilot 자동완성에서 에이전틱 코딩 도구로 이어진 AI 에디터 발전 과정을 정리하며, Copilot 도입 시 코드 작성 시간 11%·웹 검색 시간 12% 감소라는 정량 연구 결과와 스택오버플로우 트래픽 급감을 근거로 개발 방식 자체의 변화를 짚은 글.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "9277aedb235e6c99",
+            "title": "지갑 속에 남는 행사, AI 에이전트와 만든 if(kakao)26 디지털카드",
+            "url": "https://tech.kakao.com/posts/856",
+            "similarity": 0.8605,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트를 활용해 행사 기획·운영·QA 작업에서 반복적인 문서 검증·수정·생성을 자동화하되, 비가역적인 변경과 최종 승인은 사람이 직접 수행하도록 역할을 분담하는 방식.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "39bcff4dfd53fcd3",
+            "title": "if(kakao)26 기술 발표를 숏츠 자동화로 만들며 배운 AI 편집과 검토의 경계",
+            "url": "https://tech.kakao.com/posts/852",
+            "similarity": 0.8643,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "기술 발표 영상에서 음성 인식·OCR·언어모델로 후보 클립을 자동 생성하되, 발표 맥락 손상 여부를 사람이 검증하고 원본·버전·편집 범위를 추적하는 AI 편집 시스템 구축.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "cbb96e86650bd908",
+            "title": "잘 만들었다면, 잘 배운 것일까? : 카카오테크 캠퍼스가 고민한 주니어 개발자의 성장",
+            "url": "https://tech.kakao.com/posts/847",
+            "similarity": 0.8696,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "코딩 에이전트 시대에 멘토의 질문과 대화를 통해 학생이 작성한 코드의 이유를 스스로 이해하고 실제 서비스 관점으로 사용자 경험을 고려하도록 하는 학습 방식 설계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "b4f3207a2bd6aa51",
+            "title": "팀이 신뢰할 수 있는 AI 분석 환경 만들기: 추천팀의 컨텍스트 설계",
+            "url": "https://tech.kakao.com/posts/844",
+            "similarity": 0.8743,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트를 팀 단위로 사용할 때 개인별 암묵지를 Data Catalog와 Analyst Persona, 과제 브리핑으로 명시화하여 같은 기준으로 분석하고 결과의 일관성과 신뢰성을 확보",
             "title_only_roles": []
           }
         ],
@@ -1324,19 +1344,6 @@
           "data-ai": 2
         },
         "evidence": [
-          {
-            "article_id": "e0d304f4472a1444",
-            "title": "MySQL Json 데이터 타입의 저장 구조와 성능 비교",
-            "url": "https://tech.kakao.com/posts/774",
-            "similarity": 0.944,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "MySQL JSON 데이터 타입이 Type/Key Count/Value Size/Key Entry 등으로 구성된 바이너리 구조로 저장되는 방식을 TEXT 타입과 비교 분석하고, JSON_EXTRACT() 같은 함수 처리 시에는 JSON 타입이, 단순 조회·저장에는 TEXT 타입이 유리하다는 사용 기준을 제시.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
           {
             "article_id": "1d60a50e125e4117",
             "title": "MySQL DATETIME, TIMESTAMP 데이터 타입에 대한 분석",
@@ -1510,19 +1517,6 @@
             ]
           },
           {
-            "article_id": "ae1df0fb24c9e059",
-            "title": "DeviceFarm AI를 사용한 QA 테스트 자동화",
-            "url": "https://tech.kakao.com/posts/737",
-            "similarity": 0.8945,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "element ID 변경이나 팝업 등으로 쉽게 깨지는 기존 Appium 스크립트 자동화의 한계를 넘기 위해, 접근성 API와 스크린샷·OCR로 화면을 인식하고 LLM이 다음 행동을 판단해 실행하는 인식-결정-실행 루프의 QA 에이전트를 구축하고, APK 정적분석(상향식)과 RAG 기반 도메인 지식(하향식)을 결합해 테스트 시나리오를 자동 생성하는 방향을 제시.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
             "article_id": "d25f29fbbb6699fc",
             "title": "PostgreSQL to ES: (1) Kafka Connect CDC 파이프라인 구성",
             "url": "https://tech.kakao.com/posts/776",
@@ -1531,19 +1525,6 @@
               "backend"
             ],
             "engineering_focus": "PostgreSQL 데이터를 ES에 동기화하던 복잡한 배치+RabbitMQ 파이프라인을, Debezium과 ByLogicalTableRouter로 여러 테이블의 CDC 이벤트를 단일 토픽으로 라우팅하는 Kafka Connect 기반 파이프라인으로 대체해 장애 지점을 줄이고 인덱싱 속도를 47% 개선한 구성기.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "b4a0736a84633543",
-            "title": "MySQL Orchestrator 기반의 새로운 HA 표준 개발기",
-            "url": "https://tech.kakao.com/posts/775",
-            "similarity": 0.8795,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "10년 넘게 유지보수되지 않은 Perl 기반 MHA를 대체하기 위해 Raft 합의 알고리즘 기반 Orchestrator로 MySQL 고가용성 표준을 전환하고, 카카오 DBaaS 연동 솔루션 Protego를 자체 개발했으며 slave_net_timeout 값 조정으로 네트워크 장애 시 페일오버 시간을 5~10초로 단축.",
             "title_only_roles": [
               "backend"
             ]
@@ -1571,28 +1552,16 @@
             "title_only_roles": []
           },
           {
-            "article_id": "72ee1caf988ab3b7",
-            "title": "실시간 코드 리뷰 및 품질 관리: 단위 테스트 자동 생성을 통한 코드 품질 향상",
-            "url": "https://tech.kakao.com/posts/733",
-            "similarity": 0.8914,
+            "article_id": "c509d8e467fc75c6",
+            "title": "옮기는 것보다 증명이 어렵다",
+            "url": "https://tech.kakao.com/posts/845",
+            "similarity": 0.8658,
             "roles": [
+              "backend",
               "data-ai"
             ],
-            "engineering_focus": "메소드 시그니처와 제어 흐름을 분석해 경계값·예외 케이스를 포함한 JUnit 테스트를 LLM이 자동 생성하고, 실패 로그를 재분석해 생성된 테스트를 스스로 수정하는 루프를 구축했으며, 코드 변경 감지부터 여러 품질 에이전트가 협업하는 에이전틱 워크플로로 Jira·카카오워크·카카오릴리즈와 연동한 자동화 파이프라인을 설계.",
+            "engineering_focus": "커머스 클레임 검색 색인을 알림 기반 아키텍처에서 CDC 기반으로 전환하면서 전수 대조, 지연 측정, 자동화된 검증을 통해 누락·값·지연 세 축에서 새 색인의 정확성을 입증",
             "title_only_roles": []
-          },
-          {
-            "article_id": "8918c21fb0889b0f",
-            "title": "AI 기반 API 테스트 자동화의 필요성과 TestLAB AI",
-            "url": "https://tech.kakao.com/posts/736",
-            "similarity": 0.8874,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "API 스펙 변경마다 반복되는 테스트 코드 유지보수 부담을 줄이기 위해, 자연어 프롬프트와 실제 요청·응답 예시를 LLM에 결합해 API 검증 코드를 자동 생성하고 스펙 변경 시 기존 테스트를 자동 패치하는 TestLAB AI의 동작 흐름을 설계.",
-            "title_only_roles": [
-              "data-ai"
-            ]
           }
         ],
         "id": "kakao-05",

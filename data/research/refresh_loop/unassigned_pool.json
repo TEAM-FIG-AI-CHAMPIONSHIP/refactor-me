@@ -702,6 +702,28 @@
         "loop_id": "first-1223-ahnlab-cloudmate"
       }
     },
+    "어피닛": {
+      "96e9944fccce16c6": {
+        "title": "2026년 9월 인도 핀테크 뉴스",
+        "url": "https://blog.afinit.com/2026년-9월-인도-핀테크-뉴스-317411",
+        "published_at": "2026-09-21T04:28:00+00:00",
+        "engineering_focus": "UPI 기반 에이전틱 결제 프로토콜을 구현하여 AI가 소액 반복 거래의 선승인으로 사용자 승인 없이 결제를 실행할 수 있게 하는 인프라 개선",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "afinit-02",
+            "area_name": "신용 심사 모델링과 금융 플랫폼 아키텍처",
+            "similarity": 0.8561
+          },
+          {
+            "area_id": "afinit-01",
+            "area_name": "사내 AI 에이전트 업무 위임 구조와 데이터 거버넌스",
+            "similarity": 0.8477
+          }
+        ],
+        "loop_id": "first-1223-afinit"
+      }
+    },
     "우아한형제들 / 배달의민족": {
       "09e94e92fb7fa328": {
         "title": "지우지 않고 버리기: DocumentDB 롤링 컬렉션 적용기",
@@ -784,6 +806,88 @@
           }
         ],
         "loop_id": "first-1223-inflab"
+      }
+    },
+    "카카오": {
+      "27c543fa0f04e8d8": {
+        "title": "같은 GPU로 더 많은 AI 요청을 처리할 수 있을까? ― KV 캐시 오프로딩 × EPP 라우팅: 계산 결과를 오래 남기고, 다음 요청이 그 결과를 찾아가게 하기",
+        "url": "https://tech.kakao.com/posts/848",
+        "published_at": "2026-11-17T15:00:00+00:00",
+        "engineering_focus": "LLM 추론에서 계산 결과(KV 캐시)를 CPU·디스크에 오프로딩하고 같은 문서 요청을 같은 서버로 라우팅해 중복 계산을 줄이는 방식으로 처리량 2.58배 향상.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "kakao-05",
+            "area_name": "서비스 백엔드·데이터 인프라 운영과 테스트 자동화",
+            "similarity": 0.8569
+          },
+          {
+            "area_id": "kakao-03",
+            "area_name": "개발자 대상 기술 공유와 문제 출제",
+            "similarity": 0.847
+          }
+        ],
+        "loop_id": "first-1223-kakao"
+      },
+      "52663831996b320a": {
+        "title": "AI 에이전트를 위한 멀티모달 의사결정 모델 ‘Kanana-2-v-decide’ 오픈소스 공개",
+        "url": "https://tech.kakao.com/posts/846",
+        "published_at": "2026-11-05T15:00:00+00:00",
+        "engineering_focus": "텍스트와 이미지를 함께 받아 확률·선택·점수로 판단 결과를 빠르게 반환하는 3B 규모의 임베딩 기반 멀티모달 의사결정 모델을 개발하여 AI 에이전트의 반복 호출 효율성과 선택지 확장성을 개선",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "kakao-01",
+            "area_name": "파운데이션 모델 학습·서빙과 AI 안전성",
+            "similarity": 0.8766
+          },
+          {
+            "area_id": "kakao-03",
+            "area_name": "개발자 대상 기술 공유와 문제 출제",
+            "similarity": 0.8755
+          }
+        ],
+        "loop_id": "first-1223-kakao"
+      },
+      "562aa207696a54b6": {
+        "title": "AI Native 조직으로 가는 길 ― 오늘의 문서가 내일 AI의 지식이 되기까지",
+        "url": "https://tech.kakao.com/posts/855",
+        "published_at": "2026-12-14T15:00:00+00:00",
+        "engineering_focus": "조직의 문서를 Knowledge Base로 자동 변환하고 AI가 활용할 수 있게 정책화하며, DBaaS 운영 업무를 AI가 먼저 분석·선조치하는 시스템 구축.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "kakao-03",
+            "area_name": "개발자 대상 기술 공유와 문제 출제",
+            "similarity": 0.8516
+          },
+          {
+            "area_id": "kakao-05",
+            "area_name": "서비스 백엔드·데이터 인프라 운영과 테스트 자동화",
+            "similarity": 0.8491
+          }
+        ],
+        "loop_id": "first-1223-kakao"
+      },
+      "69c9931a5a80d59e": {
+        "title": "문자를 보냈다는데 왜 안 오죠? 길 잃은 국제 MO 메시지 구출 작전",
+        "url": "https://tech.kakao.com/posts/843",
+        "published_at": "2026-10-21T15:00:00+00:00",
+        "engineering_focus": "글로벌 통신망에서 경로 고정으로 인한 MO 메시지 손실을 추적 불가능한 상태에서 Two-Phase MO 구조로 발송 시점부터 선제 추적하고, 동적 룩백 윈도우와 Win-Stay Lose-Shift 라우팅으로 전환율을 90%대로 개선",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "kakao-02",
+            "area_name": "PO/PM 교육 과정 설계",
+            "similarity": 0.8452
+          },
+          {
+            "area_id": "kakao-05",
+            "area_name": "서비스 백엔드·데이터 인프라 운영과 테스트 자동화",
+            "similarity": 0.8451
+          }
+        ],
+        "loop_id": "first-1223-kakao"
       }
     },
     "컬리": {

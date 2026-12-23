@@ -3257,7 +3257,7 @@
   },
   {
     "company": "어피닛",
-    "article_count": 30,
+    "article_count": 37,
     "areas": [
       {
         "area_name": "사내 AI 에이전트 업무 위임 구조와 데이터 거버넌스",
@@ -3444,6 +3444,50 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "bda359053d70b5e7",
+            "title": "100% 커스터마이징 시대, 하나로 통합한 AI 업무 환경",
+            "url": "https://blog.afinit.com/integrated-ai-workspace",
+            "similarity": 0.885,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Claude와 Codex를 중심으로 Slack, GitHub, Jira, 캘린더 등의 서비스를 하나의 AI 작업 환경에 통합하되, 세션 간 협력, 계정 한도 관리, 엔진 자동 전환을 통해 AI 에이전트의 중단 없는 운영과 확장성을 구현.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "277109c69d8bbf45",
+            "title": "AIOps로 가는 세 가지 질문",
+            "url": "https://blog.afinit.com/aiops-agent-architecture",
+            "similarity": 0.8874,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Airflow, Jenkins, AWS, Tableau 등의 데이터 플랫폼 운영 시스템에 대해 OpenClaw 기반 AI 에이전트가 Context, Interface, Governance를 통해 장애 진단과 후속 추적을 담당하도록 설계.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "5ce0ea9b13c4548f",
+            "title": "클로드(Claude)로 만든 AI 에이전트 활용 사례: 웹사이트 관리 자동화부터 AI 비용 절감까지",
+            "url": "https://blog.afinit.com/claude-ai-agent-automation",
+            "similarity": 0.8719,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Wix 웹사이트의 금융 정보 업데이트 작업을 Claude 에이전트로 자동화하되, 허용목록과 테스트 사이트 검증으로 AI의 행동을 제약하고 관리자 승인 단계를 유지하여 규정 준수.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "dca86ce245368512",
+            "title": "[AI-Native AFINIT] 5분 안에 데이터 분석 질문을 답해주는 AI 데이터 분석가를 만든 이야기",
+            "url": "https://blog.afinit.com/ai-native-data-analyst",
+            "similarity": 0.8797,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트가 과거 SQL 쿼리와 분석 코드, 지표 정의 문서를 학습하여 자연어 질문으로 데이터 분석을 5분 내에 자동 처리하도록 구현한 경험",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -3663,6 +3707,30 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "f85cb931d3354b2c",
+            "title": "ACM ICAIF '26 구두 발표 후기: 금융 LLM 답변 속 출처 추적 가능성",
+            "url": "https://blog.afinit.com/financial-llm-traceability",
+            "similarity": 0.8656,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "금융 LLM의 답변에서 숫자의 출처를 추적 가능하게 하기 위해 허용목록과 하네스 메커니즘으로 AI의 계산을 제약하고, 목록 밖 숫자를 탐지하여 금융 신뢰성을 확보.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "bee5b0969526cf9d",
+            "title": "[뉴스레터] Cover Story - 6호",
+            "url": "https://blog.afinit.com/뉴스레터-cover-story-6호-334301",
+            "similarity": 0.8767,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "인도의 디지털 금융 인프라(Jan Dhan, UPI, Account Aggregator)를 기반으로 거래 데이터와 대안 데이터를 활용한 AI 신용평가로 신용 기록이 부족한 중소 영세 사업자에게 담보 부담 적은 대출을 제공하는 기술적 접근",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -3837,6 +3905,17 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "3ab2cc07e9f04639",
+            "title": "우버 등 글로벌 기업서 나와 어피닛 CAIO가 된 까닭은? 데바르야 두타 인터뷰",
+            "url": "https://blog.afinit.com/우버-등-글로벌-기업서-나와-어피닛-caio가-된-까닭은-데바르야-두타-인터뷰-319027",
+            "similarity": 0.8627,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "일일 2,000억 건의 거래 데이터에서 사용자당 9만 개 데이터 포인트와 5,000개 특성 신호를 추출하여 대안신용평가를 수행하고, 규제 준수를 AI 아키텍처에 내재화하여 신흥시장 금융 의사결정 플랫폼으로 확장하는 기술 전략",
+            "title_only_roles": []
           }
         ],
         "roles": [

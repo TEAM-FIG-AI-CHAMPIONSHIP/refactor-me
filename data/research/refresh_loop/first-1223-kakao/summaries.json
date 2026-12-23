@@ -1,0 +1,230 @@
+[
+  {
+    "article_id": "9277aedb235e6c99",
+    "company": "카카오",
+    "title": "지갑 속에 남는 행사, AI 에이전트와 만든 if(kakao)26 디지털카드",
+    "url": "https://tech.kakao.com/posts/856",
+    "published_at": "2026-12-16T15:00:00+00:00",
+    "content_hash": "a084e0c2a87557ae23c3de8a25b814ddbdb8f0a805a6296f2b1d7050c0499546",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트를 활용해 행사 기획·운영·QA 작업에서 반복적인 문서 검증·수정·생성을 자동화하되, 비가역적인 변경과 최종 승인은 사람이 직접 수행하도록 역할을 분담하는 방식."
+  },
+  {
+    "article_id": "562aa207696a54b6",
+    "company": "카카오",
+    "title": "AI Native 조직으로 가는 길 ― 오늘의 문서가 내일 AI의 지식이 되기까지",
+    "url": "https://tech.kakao.com/posts/855",
+    "published_at": "2026-12-14T15:00:00+00:00",
+    "content_hash": "e22badd659108497698685ce61343a58f78d40093a5c9deae2b9cc2ff5399140",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "조직의 문서를 Knowledge Base로 자동 변환하고 AI가 활용할 수 있게 정책화하며, DBaaS 운영 업무를 AI가 먼저 분석·선조치하는 시스템 구축."
+  },
+  {
+    "article_id": "7213455a54d04918",
+    "company": "카카오",
+    "title": "AI Native 조직으로 가는 길 ― 변화하기 위한 준비과정",
+    "url": "https://tech.kakao.com/posts/854",
+    "published_at": "2026-12-14T15:00:00+00:00",
+    "content_hash": "91ad1057df9d4210fcfaccb8ae44860f7053877cd7341471c4379f7d2d253716",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "02ac6bca6a58604b",
+    "company": "카카오",
+    "title": "자체 멀티모달 기술을 하나로, 온디바이스 옴니모달 AI 모델 Kanana-2-o-1.3b 개발기",
+    "url": "https://tech.kakao.com/posts/853",
+    "published_at": "2026-12-10T15:00:00+00:00",
+    "content_hash": "4212aa8900a3df1cc08823f7077f4b66a5023faeda16c32d040b19127d5d3436",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "자체 언어모델, 비전·오디오 인코더를 통합해 온디바이스에서 실행 가능하도록 지식 망각 감소, 모달리티 간 성능 격차 개선, 가중치 양자화(W4A16), 추측 디코딩을 적용한 옴니모달 AI 모델 개발."
+  },
+  {
+    "article_id": "39bcff4dfd53fcd3",
+    "company": "카카오",
+    "title": "if(kakao)26 기술 발표를 숏츠 자동화로 만들며 배운 AI 편집과 검토의 경계",
+    "url": "https://tech.kakao.com/posts/852",
+    "published_at": "2026-12-08T15:00:00+00:00",
+    "content_hash": "e5db4dd0df17f2931eedfdfac92ae261e06fa9bd15ac5b7828b32b3838adf2f3",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "기술 발표 영상에서 음성 인식·OCR·언어모델로 후보 클립을 자동 생성하되, 발표 맥락 손상 여부를 사람이 검증하고 원본·버전·편집 범위를 추적하는 AI 편집 시스템 구축."
+  },
+  {
+    "article_id": "32c7be17a4795ef5",
+    "company": "카카오",
+    "title": "실시간 대화부터 긴 녹음 처리까지 지원하는 Kanana-2-audio-encoder 개발기",
+    "url": "https://tech.kakao.com/posts/851",
+    "published_at": "2026-12-03T15:00:00+00:00",
+    "content_hash": "ff911ba6d0efa016b3a919efd016a81c11c39fc82a1f0d91ac3e02e0b2744b55",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "실시간 대화부터 긴 녹음 처리까지 지원하도록 하이브리드 학습으로 청크 크기를 조절 가능한 오디오 인코더 개발, 한국어 음성 인식에 경쟁력 있는 성능 달성."
+  },
+  {
+    "article_id": "dfed530417ffc499",
+    "company": "카카오",
+    "title": "행사 순간을 함께 나누는 한마디, if(kakao)26 네트워킹 스크린 제작기",
+    "url": "https://tech.kakao.com/posts/850",
+    "published_at": "2026-11-25T15:00:00+00:00",
+    "content_hash": "9462acda7098cb8f58a6ca3292c8df06952b520d9391414eaddfb698c3534371",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "27c543fa0f04e8d8",
+    "company": "카카오",
+    "title": "같은 GPU로 더 많은 AI 요청을 처리할 수 있을까? ― KV 캐시 오프로딩 × EPP 라우팅: 계산 결과를 오래 남기고, 다음 요청이 그 결과를 찾아가게 하기",
+    "url": "https://tech.kakao.com/posts/848",
+    "published_at": "2026-11-17T15:00:00+00:00",
+    "content_hash": "cfdb00a0b1e348a9971bd2047c7ed6174457424f73d79c089083639e678efdcd",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM 추론에서 계산 결과(KV 캐시)를 CPU·디스크에 오프로딩하고 같은 문서 요청을 같은 서버로 라우팅해 중복 계산을 줄이는 방식으로 처리량 2.58배 향상."
+  },
+  {
+    "article_id": "de350d2a8412dc4b",
+    "company": "카카오",
+    "title": "if(kakao)26 현장 스케치",
+    "url": "https://tech.kakao.com/posts/849",
+    "published_at": "2026-11-16T15:00:00+00:00",
+    "content_hash": "b241d152acc33606995f11a991b537b24c871e38491cd57cbaf8f23194c06ae6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "cbb96e86650bd908",
+    "company": "카카오",
+    "title": "잘 만들었다면, 잘 배운 것일까? : 카카오테크 캠퍼스가 고민한 주니어 개발자의 성장",
+    "url": "https://tech.kakao.com/posts/847",
+    "published_at": "2026-11-08T15:00:00+00:00",
+    "content_hash": "449b5b18f5ac96cf912d743cf061f83a91aa2b8dcbe2aa31be57fc1315243e30",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "코딩 에이전트 시대에 멘토의 질문과 대화를 통해 학생이 작성한 코드의 이유를 스스로 이해하고 실제 서비스 관점으로 사용자 경험을 고려하도록 하는 학습 방식 설계"
+  },
+  {
+    "article_id": "52663831996b320a",
+    "company": "카카오",
+    "title": "AI 에이전트를 위한 멀티모달 의사결정 모델 ‘Kanana-2-v-decide’ 오픈소스 공개",
+    "url": "https://tech.kakao.com/posts/846",
+    "published_at": "2026-11-05T15:00:00+00:00",
+    "content_hash": "709bda87faa3589e48439f18f09bad7b30146529092835c1e5c1138c9d264860",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "텍스트와 이미지를 함께 받아 확률·선택·점수로 판단 결과를 빠르게 반환하는 3B 규모의 임베딩 기반 멀티모달 의사결정 모델을 개발하여 AI 에이전트의 반복 호출 효율성과 선택지 확장성을 개선"
+  },
+  {
+    "article_id": "c509d8e467fc75c6",
+    "company": "카카오",
+    "title": "옮기는 것보다 증명이 어렵다",
+    "url": "https://tech.kakao.com/posts/845",
+    "published_at": "2026-11-02T15:00:00+00:00",
+    "content_hash": "b7eeefd4a2a198dd3bb60fc7ea94c7ccdbdd2492f915a39c8088f49447afa7a4",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "커머스 클레임 검색 색인을 알림 기반 아키텍처에서 CDC 기반으로 전환하면서 전수 대조, 지연 측정, 자동화된 검증을 통해 누락·값·지연 세 축에서 새 색인의 정확성을 입증"
+  },
+  {
+    "article_id": "b4f3207a2bd6aa51",
+    "company": "카카오",
+    "title": "팀이 신뢰할 수 있는 AI 분석 환경 만들기: 추천팀의 컨텍스트 설계",
+    "url": "https://tech.kakao.com/posts/844",
+    "published_at": "2026-10-27T15:00:00+00:00",
+    "content_hash": "53bc11f3f1c97b7aca4dc4899952fe925c2756184bf851a8e2a6bf89b2428cf0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트를 팀 단위로 사용할 때 개인별 암묵지를 Data Catalog와 Analyst Persona, 과제 브리핑으로 명시화하여 같은 기준으로 분석하고 결과의 일관성과 신뢰성을 확보"
+  },
+  {
+    "article_id": "69c9931a5a80d59e",
+    "company": "카카오",
+    "title": "문자를 보냈다는데 왜 안 오죠? 길 잃은 국제 MO 메시지 구출 작전",
+    "url": "https://tech.kakao.com/posts/843",
+    "published_at": "2026-10-21T15:00:00+00:00",
+    "content_hash": "4acaa61793de5ce284b2cc06a627ccd1c09af5202defa25620b94caa1e59bbbb",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "글로벌 통신망에서 경로 고정으로 인한 MO 메시지 손실을 추적 불가능한 상태에서 Two-Phase MO 구조로 발송 시점부터 선제 추적하고, 동적 룩백 윈도우와 Win-Stay Lose-Shift 라우팅으로 전환율을 90%대로 개선"
+  },
+  {
+    "article_id": "5c5a1a59f2ede869",
+    "company": "카카오",
+    "title": "카카오 AI 돛 Summit 26 다시보기 공개 — AI 인프라부터 서비스 적용, 개발과 창업까지",
+    "url": "https://tech.kakao.com/posts/842",
+    "published_at": "2026-10-21T15:00:00+00:00",
+    "content_hash": "07079e529f87ce789e1856e31f9cb0c2c34e009ec456d4b231955802021a9e5b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "0c558893870acefe",
+    "company": "카카오",
+    "title": "글로벌 최고 수준의 자체 비전 인코더, Kanana-2-vision-encoder 개발기",
+    "url": "https://tech.kakao.com/posts/840",
+    "published_at": "2026-10-20T15:00:00+00:00",
+    "content_hash": "a71a39fe24e9e0910d8fd3454d470dd02a5b63bf8afbedebf0b6a65d77581e85",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kanana-2 LLM 기반으로 한국어와 한글을 이해하면서 고해상도 이미지를 효율적으로 처리하는 비전 인코더를 밑바닥부터 개발하고, 프루닝과 지식 증류로 9억 파라미터에서 1억 파라미터까지 경량화한 모델 라인업 제공"
+  }
+]
