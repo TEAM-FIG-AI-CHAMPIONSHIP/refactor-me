@@ -3857,7 +3857,7 @@
   },
   {
     "company": "안랩클라우드메이트",
-    "article_count": 15,
+    "article_count": 14,
     "areas": [
       {
         "area_name": "AI 에이전트 기반 데이터 인프라 관리 및 검색 시스템",
@@ -4258,19 +4258,6 @@
               "backend"
             ],
             "engineering_focus": "ECS 서비스의 기본 제공 블루/그린 배포 전략을 ALB 연동 환경에서 롤링 업데이트 대신 구성하고, Docker 이미지를 빌드해 ECR에 푸시한 뒤 배포 시 curl로 트래픽이 단절·혼합 없이 그린 버전으로 단일 시점 스위칭되는지 직접 검증함.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "a403e67c67f75f6d",
-            "title": "Sprint Boot 에서 HTTP/3(QUIC) 적용 및 성능 비교",
-            "url": "https://techblog.ahnlabcloudmate.com/sprint-boot-eseo-http-3-quic-jeogyong-mic-seongneung-bigyo/",
-            "similarity": 0.8895,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "API 게이트웨이 성능 최적화를 위해 Spring Cloud Gateway(Netty)에 HTTP/3(QUIC) 프로토콜을 netty-incubator-codec-http3와 SSL bundle 설정으로 적용하고, 기존 HTTP/1.1·HTTP/2 대비 데이터 용량이 클수록 QUIC 통신이 더 빠름을 실측 비교함.",
             "title_only_roles": [
               "backend"
             ]
