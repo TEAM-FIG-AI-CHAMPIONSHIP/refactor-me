@@ -292,6 +292,68 @@
         "loop_id": "first-1223-ahnlab-cloudmate"
       }
     },
+    "우아한형제들 / 배달의민족": {
+      "09e94e92fb7fa328": {
+        "title": "지우지 않고 버리기: DocumentDB 롤링 컬렉션 적용기",
+        "url": "https://techblog.woowahan.com/29127/",
+        "published_at": "2026-12-22T08:24:25+00:00",
+        "engineering_focus": "DocumentDB의 MVCC 방식에서 TTL 삭제로 인한 가비지 컬렉션 오버헤드를 줄이기 위해 월별 롤링 컬렉션 구조로 전환하여 문서 단위 삭제 대신 컬렉션 통째로 drop하는 방식 도입",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "baemin-03",
+            "area_name": "개발 프로세스·품질 자동화",
+            "similarity": 0.8444
+          },
+          {
+            "area_id": "baemin-04",
+            "area_name": "데이터·추천·실험 기반 프로덕트 개선",
+            "similarity": 0.8437
+          }
+        ],
+        "loop_id": "first-1223-baemin"
+      },
+      "4d2c7e180e1ebaf0": {
+        "title": "세 번 그리던 화면을 한 번에: CLAYDesign이 디자인시스템으로 화면을 생성하는 방법",
+        "url": "https://techblog.woowahan.com/28538/",
+        "published_at": "2026-11-20T07:26:29+00:00",
+        "engineering_focus": "디자인시스템의 컴포넌트, 토큰, 가이드를 AI 프롬프트에 체계적으로 통합하고 유효성 검사와 코드 변환을 자동화하여 프롬프트 입력으로부터 Figma, React, SwiftUI, Compose 코드까지 일관되게 생성.",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "baemin-03",
+            "area_name": "개발 프로세스·품질 자동화",
+            "similarity": 0.8781
+          },
+          {
+            "area_id": "baemin-01",
+            "area_name": "AI·LLM 서비스 개발 및 플랫폼화",
+            "similarity": 0.8766
+          }
+        ],
+        "loop_id": "first-1223-baemin"
+      },
+      "79ccacb2f9599613": {
+        "title": "켜져만 있던 린트가 다시 일하게 되기까지: ESLint에서 oxlint로",
+        "url": "https://techblog.woowahan.com/28843/",
+        "published_at": "2026-12-01T06:09:25+00:00",
+        "engineering_focus": "ESLint 8의 성능 한계와 airbnb 설정 종료로 인해 Rust 기반의 oxlint로 마이그레이션하고 AI 작업 중간에 린트 검사를 가능하게 하기 위해 린트 규칙과 AI 룰을 분류하며 기존 위반은 허용하고 새로운 위반만 차단하는 점진적 적용 방식 도입",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "baemin-03",
+            "area_name": "개발 프로세스·품질 자동화",
+            "similarity": 0.8512
+          },
+          {
+            "area_id": "baemin-01",
+            "area_name": "AI·LLM 서비스 개발 및 플랫폼화",
+            "similarity": 0.8496
+          }
+        ],
+        "loop_id": "first-1223-baemin"
+      }
+    },
     "인프랩 / 인프런": {
       "6b12201bbdfd9715": {
         "title": "운영 DB master 권한을 회수하기까지",

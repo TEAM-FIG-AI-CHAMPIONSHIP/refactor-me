@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:31:24Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -39,7 +39,7 @@
       "id": "dom-baemin-05",
       "label": "실시간 통신·캐시·장애 대응 인프라",
       "counts": {
-        "blog": 8
+        "blog": 9
       },
       "evidenceIds": [
         "ev-e02cb48b618b689f",
@@ -49,7 +49,8 @@
         "ev-d465743a504e7ddf",
         "ev-605382df5bf1557a",
         "ev-ab8a559d149be065",
-        "ev-f45f4225b02174fa"
+        "ev-f45f4225b02174fa",
+        "ev-e867aec890cd3904"
       ]
     }
   ],
@@ -156,6 +157,26 @@
         ],
         "evidenceIds": [
           "ev-33c060269b1af502"
+        ]
+      },
+      {
+        "id": "sg-5c28b96aedcd1204",
+        "title": "캐시 값 크기별로 직렬화 포맷과 압축 조합을 측정해 압축 적용 기준 정하기",
+        "body": "캐시 값이 커지면 Redis 메모리와 네트워크 대역폭이 먼저 한계에 닿고, 값을 읽을 때마다 역직렬화 CPU도 늘어납니다. 같은 객체를 JSON과 Protobuf로 직렬화하고 gzip, zstd, snappy를 적용해 크기와 CPU 시간을 재 봅니다. 작은 값은 압축해도 거의 줄지 않거나 오히려 커지므로, 값 크기별로 압축이 이득이 되는 경계를 직접 찾는 것이 목표입니다. 로컬 Redis와 가짜 상품 데이터만으로 할 수 있습니다.",
+        "steps": [
+          "필드 이름이 반복되는 가짜 상품 객체를 단건, 200건 묶음, 중간 크기 세 가지로 만든다",
+          "JSON과 Protobuf로 직렬화한 바이트 크기와 직렬화·역직렬화 CPU 시간을 측정한다",
+          "각 직렬화 결과에 gzip, zstd, snappy를 적용해 압축 전후의 크기와 CPU 시간을 비교한다",
+          "압축 후 크기가 압축 전의 몇 %인지 값 크기별로 표로 정리해 압축이 이득이 되는 경계를 찾는다",
+          "저장된 값의 첫 바이트로 압축 여부를 구분해 읽는 로직을 만들고 왕복 테스트로 검증한다"
+        ],
+        "domainId": "dom-baemin-05",
+        "coversItemIds": [
+          "perf-tuning",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-e867aec890cd3904"
         ]
       }
     ],
@@ -361,6 +382,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.woowahan.com/23138/"
+    },
+    {
+      "id": "ev-e867aec890cd3904",
+      "title": "직렬화와 압축 기술 선택으로 Redis 비용 낮추기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.woowahan.com/28276/"
     }
   ]
 }

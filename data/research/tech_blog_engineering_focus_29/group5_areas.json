@@ -5078,7 +5078,7 @@
   },
   {
     "company": "우아한형제들 / 배달의민족",
-    "article_count": 42,
+    "article_count": 45,
     "areas": [
       {
         "area_name": "AI·LLM 서비스 개발 및 플랫폼화",
@@ -5104,20 +5104,6 @@
           "mobile": 2
         },
         "evidence": [
-          {
-            "article_id": "00e15b41a24f5d63",
-            "title": "LLMOps로 확장하는 AI플랫폼 2.0",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/22839/",
-            "similarity": 0.9266,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "LLM 서비스가 늘어나며 발생한 멀티 프로바이더 호출 복잡성, 프롬프트 버전 관리 부재, 응답 지연·장애, 비용 추적 불가, 실험 재현성 부족 문제를 Langfuse 기반 프롬프트/Trace 관리(Studio), LiteLLM 기반 통합 호출 SDK, OpenAI 호환 API Gateway, 자체 실험 도구 Labs로 구성된 LLMOps 플랫폼으로 해결했다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
           {
             "article_id": "e2f31b92a471dc06",
             "title": "AI가 분석한 리서치 결과, 어떻게 만들고 전달할까요?",
@@ -5258,6 +5244,50 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "09a92207abf26300",
+            "title": "날 부르지 마세요, 제가 먼저 봤어요: 에러 분석 AI 에이전트를 개발하며",
+            "url": "https://techblog.woowahan.com/28592/",
+            "similarity": 0.8855,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "LLM 에이전트가 에러를 자동 분석할 때 단일 에이전트의 편향을 보완하기 위해 가설별 조사자, 평가자, 검증자로 역할을 분리하고 도구 호출 예산을 단계별로 제한하는 구조 적용",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "d12a746011314f48",
+            "title": "AI에게 일머리 가르치기 ① 지식저장소: AI는 왜 자꾸 그럴듯하게 틀릴까?",
+            "url": "https://techblog.woowahan.com/28663/",
+            "similarity": 0.8935,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "AI가 팀의 맥락 없이 그럴듯한 답을 제시하는 문제를 해결하기 위해 기획서, 캔버스, 정본으로 구성된 중앙집중식 지식저장소를 구축하고 배포 후 자동으로 코드 변경을 정본에 반영하는 AI 에이전트 도입",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "446b208a56e1e83e",
+            "title": "AI에게 일머리 가르치기 ② 에이전틱 코딩: AI는 왜 자꾸 개발자를 찾을까?",
+            "url": "https://techblog.woowahan.com/28696/",
+            "similarity": 0.8928,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트가 개발 중 반복적으로 개발자에게 의사결정을 미루는 문제를 해결하기 위해 사람의 판단이 필요한 경계를 정하고 CI 스크립트와 공통 스킬로 강제하며 판단 기준을 한곳에 모아 AI가 독립적으로 개발을 진행하도록 하는 에이전틱 코딩 도입",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "630393e41626dd80",
+            "title": "[🎤인터뷰] 월 천만 명 방문 페이지, AI와 알잘딱하게 마이그레이션하기",
+            "url": "https://techblog.woowahan.com/28589/",
+            "similarity": 0.8859,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "월 천만 명 방문 프로모션 페이지를 AI와 협업하여 7만 줄의 코드를 4주 안에 구조적으로 마이그레이션하면서 운영 환경과 기획서의 차이를 감지하도록 AI 스킬을 개선하고 디자인 QA와 테스트를 자동화하여 무중단 전환 달성",
+            "title_only_roles": []
           }
         ],
         "id": "baemin-01",
@@ -5999,18 +6029,6 @@
             "title_only_roles": []
           },
           {
-            "article_id": "8d9c863490978f38",
-            "title": "우아한 Cloud FinOps 여정",
-            "company": "우아한형제들",
-            "url": "https://techblog.woowahan.com/22855/",
-            "similarity": 0.8936,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "CUR·CMDB·비즈니스 지표를 통합한 자체 FinOps 데이터 플랫폼을 구축해 단위경제 기반 KPI(트래픽당 처리 비용 등)로 비용 최적화를 측정하고, 탄력성 지표와 Custom Cost 배분 로직으로 RI/SP 할인 귀속 문제와 사용량 최적화 판단 기준을 해결한 클라우드 비용관리 체계.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "b5af9f1b5a1fb82d",
             "title": "Server-Sent Events로 실시간 알림 전달하기",
             "company": "우아한형제들",
@@ -6105,6 +6123,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "e867aec890cd3904",
+            "title": "직렬화와 압축 기술 선택으로 Redis 비용 낮추기",
+            "url": "https://techblog.woowahan.com/28276/",
+            "similarity": 0.8732,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "JSON, Protobuf, Fory 직렬화 포맷과 zstd 압축을 비교 측정하여 Redis 메모리와 네트워크 대역폭 비용을 감소시키는 최적 조합 선택.",
+            "title_only_roles": []
           }
         ],
         "id": "baemin-05",
