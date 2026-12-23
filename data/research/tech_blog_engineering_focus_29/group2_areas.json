@@ -581,7 +581,7 @@
   },
   {
     "company": "라포랩스 / 퀸",
-    "article_count": 24,
+    "article_count": 23,
     "areas": [
       {
         "area_name": "AI 기반 업무 자동화 및 개발 생산성 도구",
@@ -1088,20 +1088,6 @@
             ],
             "engineering_focus": "사내 상태 관리 라이브러리를 Tanstack Query로 이관하며 강결합된 레거시 구조를 리팩터링하고, Sentry·Grafana 기반 에러 로그 가시화를 개선해 배포 안정성과 대응 속도를 높인 프론트엔드 플랫폼 작업",
             "title_only_roles": []
-          },
-          {
-            "article_id": "8a6845de2a5b8cca",
-            "title": "라포랩스 직무인터뷰 시리즈 Colon : Frontend Engineer",
-            "url": "https://blog.rapportlabs.kr/70748",
-            "similarity": 0.8768,
-            "roles": [
-              "backend",
-              "frontend"
-            ],
-            "engineering_focus": "0부터 1까지 사내 카페 주문 시스템(서버 구성, UI, 라벨 프린트 연동 포함)과 4050 타겟 GPT 앱 '토킷'을 프론트엔드 엔지니어가 직접 풀스택으로 구현하며 최소 스펙 가설 검증 위주의 빠른 개발-재시도 사이클을 운영",
-            "title_only_roles": [
-              "frontend"
-            ]
           }
         ],
         "id": "rapportlabs-03",

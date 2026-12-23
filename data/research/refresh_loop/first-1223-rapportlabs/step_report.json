@@ -2,11 +2,11 @@
   "loop_id": "first-1223-rapportlabs",
   "company": "라포랩스 / 퀸",
   "collect_run": "first-1223m",
-  "started_at": "2026-12-23T08:17:03+00:00",
-  "finished_at": "2026-12-23T08:17:12+00:00",
-  "status": "failed",
+  "started_at": "2026-12-23T12:21:46+00:00",
+  "finished_at": "2026-12-23T12:22:09+00:00",
+  "status": "completed",
   "token_budget": 600000,
-  "tokens_used": 6771,
+  "tokens_used": 28349,
   "ship": false,
   "steps": [
     {
@@ -33,30 +33,47 @@
       "step": "③",
       "name": "새 글 요약 · 기술 글 판정",
       "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
       "command": [
         "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
-        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
-        "--collect-run",
-        "first-1223m",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-rapportlabs",
         "--company",
         "라포랩스 / 퀸",
-        "--loop-dir",
-        "data/research/refresh_loop/first-1223-rapportlabs"
+        "--areas-file",
+        "group2_areas.json"
       ],
-      "started_at": "2026-12-23T08:17:03+00:00",
-      "seconds": 3.3,
-      "ended_at": "2026-12-23T08:17:06+00:00",
+      "started_at": "2026-12-23T12:21:46+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:21:46+00:00",
       "returncode": 0,
       "report": {
         "counts": {
-          "input": 2,
-          "processed": 2,
-          "engineering": 0,
-          "not_engineering": 2
+          "removed": 1
         },
         "tokens": {
-          "input": 6687,
-          "output": 84,
+          "input": 0,
+          "output": 0,
           "cache_read": 0
         },
         "human_touches": 0,
@@ -65,53 +82,122 @@
       "status": "ok"
     },
     {
-      "key": "attach",
-      "step": "④",
-      "name": "기존 영역에 붙이기",
-      "owner": "B",
-      "command": [
-        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
-        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
-        "--loop-dir",
-        "data/research/refresh_loop/first-1223-rapportlabs",
-        "--company",
-        "라포랩스 / 퀸",
-        "--areas-file",
-        "group2_areas.json"
-      ],
-      "started_at": "2026-12-23T08:17:06+00:00",
-      "seconds": 5.7,
-      "ended_at": "2026-12-23T08:17:12+00:00",
-      "returncode": 1,
-      "status": "failed"
-    },
-    {
-      "key": "drop_stale",
-      "step": "⑦",
-      "name": "12개월 지난 근거 빼기",
-      "owner": "B",
-      "status": "not_run"
-    },
-    {
       "key": "regenerate",
       "step": "⑤",
       "name": "영향받은 조합 제안 재생성",
       "owner": "C",
-      "status": "not_run"
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-rapportlabs",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:21:46+00:00",
+      "seconds": 23.2,
+      "ended_at": "2026-12-23T12:22:09+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 2,
+          "combos": 2,
+          "generated": 2,
+          "new": 0,
+          "deepen": 1,
+          "new_article_evidence": 0,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 10,
+          "trimmed": 0,
+          "removed": 3,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 16192,
+          "output": 2913,
+          "cache_read": 9244,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 2/2조합 생성"
+      },
+      "status": "ok"
     },
     {
       "key": "publish",
       "step": "⑥",
       "name": "게시 파일 만들기",
       "owner": "C",
-      "status": "not_run"
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-rapportlabs",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:22:09+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:22:09+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 2,
+          "published": 2,
+          "new_article_evidence": 0,
+          "removed_evidence": 2,
+          "suggestions_after": 11,
+          "suggestions_unchanged": 10,
+          "cards_citing_new": 0
+        },
+        "human_touches": 0,
+        "note": "rapportlabs/backend 게시; rapportlabs/frontend 게시"
+      },
+      "status": "ok"
     },
     {
       "key": "update_seen",
       "step": "⑧",
       "name": "본 글 장부 갱신",
       "owner": "A",
-      "status": "not_run"
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "first-1223m",
+        "--only",
+        "라포랩스 / 퀸"
+      ],
+      "started_at": "2026-12-23T12:22:09+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:22:09+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "first-1223m",
+          "companies": 1,
+          "records": 663,
+          "baseline": 0,
+          "settled": 2,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 0,
+          "other_company": 661,
+          "seen_before": 1446,
+          "seen_after": 1448,
+          "retry_after": 0,
+          "last_runs": {
+            "라포랩스 / 퀸": {
+              "run_id": "first-1223m",
+              "as_of": "2026-12-23T06:25:33+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
     }
   ]
 }

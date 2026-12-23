@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:22:09Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -27,13 +27,12 @@
       "id": "dom-rapportlabs-03",
       "label": "검색·데이터 인프라 및 사내 시스템 백엔드 구축",
       "counts": {
-        "blog": 4
+        "blog": 3
       },
       "evidenceIds": [
         "ev-8adff0a01e6dcf8f",
         "ev-41abc453c8b56930",
-        "ev-a0057ec5a1c2f8ac",
-        "ev-8a6845de2a5b8cca"
+        "ev-a0057ec5a1c2f8ac"
       ]
     }
   ],
@@ -175,24 +174,24 @@
         ]
       },
       {
-        "id": "sg-010b5ecbf347e3a5",
-        "from": "CRUD API를 가진 토이 서비스를 혼자 하나 만들어 봤다면",
-        "to": "사내 카페 주문처럼 쓰는 사람이 정해진 시스템을 서버 구성부터 화면·라벨 출력 연동까지 0에서 1로 붙이고, 최소 스펙만 먼저 내보낸 뒤 고쳐 나가는 사이클로 운영하기",
-        "body": "라포랩스에서는 프론트엔드 엔지니어가 사내 카페 주문 시스템을 서버 구성과 라벨 프린트 연동까지 직접 만들었습니다. 토이 CRUD와 갈리는 지점은 기능 수가 아니라 '쓰는 사람이 있다'는 점입니다. 기능을 다 갖추고 내보내는 대신 최소 스펙으로 먼저 굴려 보고 불편한 곳만 다시 고치는 사이클을 따라 해 보세요. 라벨 프린터가 없다면 ESC/POS 출력 결과를 파일로 저장하는 어댑터로 대체해도 실패 처리와 재출력 설계는 그대로 해 볼 수 있습니다.",
+        "id": "sg-4c8dd7d4350c6379",
+        "from": "Feign Client로 다른 서비스 API를 호출하는 Spring Boot 앱을 만들어 봤다면",
+        "to": "JPA DEFERRED 모드에서 Feign Client의 Child Context가 지연 초기화를 깨뜨리는 현상을 최소 프로젝트로 재현하고 No-op 빈으로 우회하기",
+        "body": "라포랩스는 부팅 시간을 줄이려고 DEFERRED 모드를 적용하다가, 설정만으로는 지연이 먹히지 않는 경우를 만났고 그 원인이 Spring Data Commons 쪽 버그였습니다. Feign Client가 만드는 Child Context도 ContextRefreshedEvent를 발생시키고, 다중 인터페이스를 상속한 Repository는 Lazy Proxy 대상에서 빠지는 식입니다. 옵션을 켜는 데서 멈추지 말고, 켰는데도 왜 효과가 없는지를 디버거로 따라가 보는 것이 핵심입니다. 부팅 시간 전후 비교는 기존 부팅 시간 측정 실습과 달리 이 우회 패치의 효과를 확인하는 용도로만 쓰세요.",
         "steps": [
-          "주문 접수부터 제조 완료·픽업까지의 흐름과 첫 버전에 넣을 최소 스펙을 한 장으로 적는다",
-          "주문 API와 주문 현황 화면만 있는 첫 버전을 만들어 실제로 주문을 받아 본다",
-          "라벨 출력 연동을 붙여 주문 내용이 인쇄 가능한 형식으로 나오게 만든다",
-          "프린터가 꺼져 있거나 응답하지 않을 때 주문이 사라지지 않도록 출력 실패를 다시 보낼 수 있게 만든다",
-          "첫 버전을 써 본 사람에게서 나온 불편 두 가지를 골라 다음 버전에 반영하고 무엇을 빼기로 했는지 기록한다"
+          "JPA Repository와 Feign Client를 함께 쓰는 최소 Spring Boot 프로젝트를 만들고 bootstrapMode를 DEFERRED로 설정한다",
+          "부팅 로그에서 Repository 초기화가 Child Context의 ContextRefreshedEvent 시점으로 앞당겨지는지 확인한다",
+          "디버거로 DeferredRepositoryInitializationListener가 Child Context 이벤트에 반응하는 지점을 추적한다",
+          "CrudRepository와 다중 인터페이스를 상속한 Repository가 LazyRepositoryInjectionPointResolver의 Lazy Proxy 대상에서 빠지는지 확인한다",
+          "No-op 빈을 등록하는 우회 패치를 적용하고 적용 전후 부팅 시간을 같은 조건에서 비교한다"
         ],
         "domainId": "dom-rapportlabs-03",
         "fromItemIds": [
-          "http-contract",
-          "third-party-api"
+          "third-party-api",
+          "incident-diagnosis"
         ],
         "evidenceIds": [
-          "ev-8a6845de2a5b8cca"
+          "ev-a0057ec5a1c2f8ac"
         ]
       }
     ]
@@ -225,13 +224,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.rapportlabs.kr/159385"
-    },
-    {
-      "id": "ev-8a6845de2a5b8cca",
-      "title": "라포랩스 직무인터뷰 시리즈 Colon : Frontend Engineer",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.rapportlabs.kr/70748"
     }
   ]
 }
