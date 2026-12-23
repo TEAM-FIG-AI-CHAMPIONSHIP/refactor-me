@@ -4370,7 +4370,7 @@
   },
   {
     "company": "컬리",
-    "article_count": 18,
+    "article_count": 19,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.135,
@@ -4446,6 +4446,18 @@
             "title_only_roles": [
               "frontend"
             ]
+          },
+          {
+            "article_id": "71d1963e1085ed27",
+            "title": "Argo Workflows와 SageMaker로 추천 ML 파이프라인 구축기",
+            "url": "https://helloworld.kurly.com/blog/recommend-ml-pipeline/",
+            "similarity": 0.8698,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "Argo Workflows와 SageMaker로 추천 모델 학습·배포·서빙을 자동화하면서, 세대 기반 아키텍처와 가중치 제어로 무중단 모델 교체를 구현하고 멱등성으로 운영 복구력 확보",
+            "title_only_roles": []
           }
         ],
         "roles": [

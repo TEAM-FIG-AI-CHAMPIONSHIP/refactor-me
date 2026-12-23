@@ -44,6 +44,48 @@
         "loop_id": "first-1223-inflab"
       }
     },
+    "컬리": {
+      "05006294d6aa4896": {
+        "title": "코드에서 화면 지도를 그리고, AI와 함께 회귀 테스트의 빈 곳을 채우다",
+        "url": "https://helloworld.kurly.com/blog/web-e2e-coverage-map/",
+        "published_at": "2026-11-08T15:00:00+00:00",
+        "engineering_focus": "서비스 화면의 테스트 커버리지 맵을 AI 코드 분석과 담당자 검증으로 구축한 뒤, 467개 화면을 분류해 미충분한 회귀 테스트 영역 104개를 자동화로 채우기",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "kurly-02",
+            "area_name": "물류·검수 자동화 및 이벤트 기반 백엔드 시스템",
+            "similarity": 0.8556
+          },
+          {
+            "area_id": "kurly-03",
+            "area_name": "AI 코딩 에이전트 활용 생산성 워크플로우",
+            "similarity": 0.8497
+          }
+        ],
+        "loop_id": "first-1223-kurly"
+      },
+      "148eaa2be5b56a90": {
+        "title": "기획서 하나로 결함 등록까지, QA AI Hub를 만들며 배운 것",
+        "url": "https://helloworld.kurly.com/blog/ai-qa-from-spec-to-defect/",
+        "published_at": "2026-11-03T06:00:00+00:00",
+        "engineering_focus": "기획서를 입력으로 AI가 테스트 케이스 70%를 자동 생성하되, 정답 TC 자산 축적과 다단계 검증 게이트를 통해 품질을 보장하고 QA의 테스트 설계 공수를 절반으로 단축",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "kurly-03",
+            "area_name": "AI 코딩 에이전트 활용 생산성 워크플로우",
+            "similarity": 0.8595
+          },
+          {
+            "area_id": "kurly-02",
+            "area_name": "물류·검수 자동화 및 이벤트 기반 백엔드 시스템",
+            "similarity": 0.8461
+          }
+        ],
+        "loop_id": "first-1223-kurly"
+      }
+    },
     "한컴": {
       "6ce45f4e04916458": {
         "title": "왜 다들 Rust로 다시 만드는 걸까?",

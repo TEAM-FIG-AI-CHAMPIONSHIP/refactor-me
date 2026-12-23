@@ -7,22 +7,23 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:20:35Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-kurly-01",
       "label": "빌드 도구 마이그레이션과 번들 트리셰이킹 최적화",
       "counts": {
-        "blog": 3
+        "blog": 4
       },
       "evidenceIds": [
         "ev-9c71b26a1550ca56",
         "ev-8710b6fe9bbf6e6d",
-        "ev-02d6ae58ace5a00a"
+        "ev-02d6ae58ace5a00a",
+        "ev-71d1963e1085ed27"
       ]
     }
   ],
@@ -172,6 +173,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://helloworld.kurly.com/blog/cms-vite-%EC%A0%84%ED%99%98%EA%B8%B0/"
+    },
+    {
+      "id": "ev-71d1963e1085ed27",
+      "title": "Argo Workflows와 SageMaker로 추천 ML 파이프라인 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://helloworld.kurly.com/blog/recommend-ml-pipeline/"
     }
   ]
 }
