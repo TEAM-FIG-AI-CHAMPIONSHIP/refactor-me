@@ -546,28 +546,28 @@
       "mark": "여",
       "logoSrc": "/companies/yeogieotdae.png",
       "careersUrl": "https://gccompany.career.greetinghr.com/ko/apply",
-      "evidenceCount": 48,
+      "evidenceCount": 36,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 24
+          "evidenceCount": 17
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 22
+          "evidenceCount": 21
         },
         {
           "slug": "mobile",
           "name": "모바일",
-          "evidenceCount": 11
+          "evidenceCount": 10
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 16
+          "evidenceCount": 13
         }
       ]
     },
