@@ -7,17 +7,17 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:30:02Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-imweb-02",
       "label": "멀티에이전트·RAG 기반 사내 AI 자동화 시스템",
       "counts": {
-        "blog": 6
+        "blog": 13
       },
       "evidenceIds": [
         "ev-e230219a37c5ce13",
@@ -25,7 +25,14 @@
         "ev-4c32a0d061cb8d16",
         "ev-f4b2eb415f22dbcc",
         "ev-61c9d548c205437c",
-        "ev-2fd0d3d20337c2ec"
+        "ev-2fd0d3d20337c2ec",
+        "ev-36f5ac5c8ba6674c",
+        "ev-7df15b6b6c36cbdc",
+        "ev-5740f5d2f95f0774",
+        "ev-9171be9742aa9ecf",
+        "ev-33e644d44428c5bf",
+        "ev-5783093aa37c30b0",
+        "ev-d15ff1447bbeeb61"
       ]
     }
   ],
@@ -99,7 +106,51 @@
           "context-assembly"
         ],
         "evidenceIds": [
-          "ev-f4b2eb415f22dbcc"
+          "ev-f4b2eb415f22dbcc",
+          "ev-d15ff1447bbeeb61"
+        ]
+      },
+      {
+        "id": "sg-60dafc9d4ff70ec4",
+        "title": "재발 횟수로 에이전트 규칙의 개요 노출과 상시 규칙 승격을 정하는 수명 관리기 만들기",
+        "body": "아임웹은 에이전트 지침 파일에 규칙을 한 줄씩 손으로 얹다 보니 중복 엔트리, 개요에서 뺄 기준, 상시 규칙으로 올릴 경로가 모두 없다는 문제를 겪었습니다. 그래서 JVM 세대별 가비지 컬렉션처럼 재발 횟수(age)로 엔트리의 생명 주기를 관리했습니다. 설계에서 눈여겨볼 점은 30일 동안 재발하지 않은 규칙을 지우지 않고 개요에서만 뺀다는 것입니다. 재발이 없는 이유가 필요 없어서인지 잘 지켜져서인지 기록만으로는 구분할 수 없기 때문입니다. 가짜 세션 기록 몇 개만 있으면 노트북 하나에서 전부 구현하고 상태 전이를 테스트할 수 있습니다.",
+        "steps": [
+          "세션에서 겪은 실수를 근거 한 줄과 함께 prompt·memory 엔트리로 기록하고, 변경마다 전후 스냅샷을 남겨 id 하나로 되돌릴 수 있게 한다",
+          "같은 실수가 다시 기록될 때만 엔트리의 age를 1씩 올리고 문구 수정에는 올리지 않는다",
+          "종류별 엔트리가 6개를 넘으면 age가 높은 순, 같으면 최근 생성 순으로 6개만 매 세션 개요에 싣는다",
+          "age 1인 채 30일 동안 재발하지 않은 엔트리는 삭제하지 않고 개요에서만 제외한다",
+          "age 4 이상이고 첫 기록과 마지막 기록이 14일 이상 떨어진 엔트리를 승격 후보로 보고하고, 사람이 승인하면 상시 규칙 파일로 옮긴다",
+          "eden·survivor·cold·승격 후보 사이의 상태 전이와 rollback을 테스트로 검증한다"
+        ],
+        "domainId": "dom-imweb-02",
+        "coversItemIds": [
+          "rule-engine",
+          "context-assembly"
+        ],
+        "evidenceIds": [
+          "ev-33e644d44428c5bf"
+        ]
+      },
+      {
+        "id": "sg-7d827a5c4fb18a90",
+        "title": "지난 요청을 매일 밤 다시 돌려 사람이 처리한 결과와 대조하는 에이전트 채점기 만들기",
+        "body": "아임웹 인프라팀은 에이전트 답변이 도움이 돼도 느리거나 빠뜨리는 내용이 있어, 사람이 답을 다시 검증하는 시간이 오히려 늘어나는 문제를 겪었습니다. 그래서 전략분석실이 매일 밤 지난 요청을 당시 맥락과 요청 시각까지 넣어 다시 실행하고, 새 답과 옛 답을 비교했습니다. 답이 달라졌다고 틀린 것은 아니므로 처리 방향의 적절성과 사실 정확성을 나눠 평가하고, 3일이 지난 요청은 사람이 실제로 처리한 결과와 대조해 틀린 답에 피드백을 보냈습니다. 가짜 문의 로그와 사람의 처리 결과 몇 건만 직접 만들면 노트북에서 전부 돌려 볼 수 있고, 피드백이 쌓일수록 같은 실수가 줄어드는지까지 수치로 확인할 수 있습니다.",
+        "steps": [
+          "슬랙 문의와 에이전트 답변, 사람이 실제로 처리한 결과를 담은 가짜 문의 로그 수십 건을 만든다",
+          "매일 밤 실행되는 작업이 지난 요청을 당시 대화 맥락과 요청 시각까지 함께 에이전트에 다시 보낸다",
+          "처리 방향이 적절했는지와 답에 담긴 사실이 정확한지를 나눠 새 답과 옛 답을 채점한다",
+          "답한 지 3일이 지난 요청은 스레드 답글과 티켓 처리 결과를 읽어 사람의 실제 처리와 대조해 정오를 판정한다",
+          "틀린 답은 \"다음부터는 …\" 형식의 피드백으로 저장해 비슷한 요청의 프롬프트에 주입한다",
+          "피드백을 주입하기 전과 후에 같은 요청 묶음의 통과율을 비교한다"
+        ],
+        "domainId": "dom-imweb-02",
+        "coversItemIds": [
+          "llm-in-service",
+          "experiment-compare",
+          "scheduled-job"
+        ],
+        "evidenceIds": [
+          "ev-36f5ac5c8ba6674c"
         ]
       }
     ],
@@ -242,6 +293,55 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.imweb.me/posts/ai-mistake-guardrail/"
+    },
+    {
+      "id": "ev-36f5ac5c8ba6674c",
+      "title": "DevOps 에이전트를 축구팀처럼 운영하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/devops-bot-to-ai-agent-team/"
+    },
+    {
+      "id": "ev-7df15b6b6c36cbdc",
+      "title": "공격이 4배 늘어도 버티는 서비스 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/infra-security-ai-response/"
+    },
+    {
+      "id": "ev-5740f5d2f95f0774",
+      "title": "해커톤에서 탄생한 AI 회의 비서 ‘아임타임’",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/slack-meeting-scheduler-bot/"
+    },
+    {
+      "id": "ev-9171be9742aa9ecf",
+      "title": "서버 터질까 봐 만든 도구, 돈 내고 쓰는 기능이 되기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/event-traffic-autoscaling-imturbo/"
+    },
+    {
+      "id": "ev-33e644d44428c5bf",
+      "title": "에이전트 하네스 규칙의 수명 관리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/agent-rule-lifecycle-gc/"
+    },
+    {
+      "id": "ev-5783093aa37c30b0",
+      "title": "에이전트도 읽는 디자인 시스템, Clay 개편기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/design-system-with-ai/"
+    },
+    {
+      "id": "ev-d15ff1447bbeeb61",
+      "title": "인프라팀에 업무 요청이 들어오면 5분동안 벌어지는 일",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/ai-triage-oncall-automation/"
     }
   ]
 }

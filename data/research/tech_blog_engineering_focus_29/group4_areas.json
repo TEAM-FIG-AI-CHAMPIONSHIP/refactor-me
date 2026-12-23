@@ -2949,7 +2949,7 @@
   },
   {
     "company": "아임웹",
-    "article_count": 26,
+    "article_count": 33,
     "areas": [
       {
         "area_name": "데이터베이스/캐시 성능 및 동시성 최적화",
@@ -3274,6 +3274,90 @@
               "backend"
             ],
             "engineering_focus": "6명의 인프라팀이 하나의 CLAUDE.md와 26개 파트별 정책 파일을 공유해 setup.sh 스크립트만으로 신규 합류자가 3분 만에 팀 전체 AI 컨텍스트를 습득하게 만들고, 장애 포스트모템 자동 생성과 VPC 연결 체크리스트 같은 반복 작업을 정책 파일로 표준화한 사례",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "36f5ac5c8ba6674c",
+            "title": "DevOps 에이전트를 축구팀처럼 운영하기",
+            "url": "https://tech.imweb.me/posts/devops-bot-to-ai-agent-team/",
+            "similarity": 0.8865,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "각자 역할을 가진 AI 에이전트들(라이스, 라야)이 협력하고 팀 지식을 공유하며 사람의 피드백을 반영해 반복적으로 성장하는 DevOps 운영 자동화 시스템",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "7df15b6b6c36cbdc",
+            "title": "공격이 4배 늘어도 버티는 서비스 만들기",
+            "url": "https://tech.imweb.me/posts/infra-security-ai-response/",
+            "similarity": 0.8739,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "웹 방화벽·DDoS v2·AI 에이전트가 협력하고 사람이 최종 판단을 하는 구조로 공격이 4배 늘어도 정상 처리 비율 99.9985%를 유지하면서 취약점을 2시간 반 안에 대응하는 보안 방어 체계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "5740f5d2f95f0774",
+            "title": "해커톤에서 탄생한 AI 회의 비서 ‘아임타임’",
+            "url": "https://tech.imweb.me/posts/slack-meeting-scheduler-bot/",
+            "similarity": 0.8787,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "Claude가 자연어 요청을 해석하고 Google Calendar API로 참석자와 회의실 빈 시간을 조회해 후보를 제안하되, 모델의 오류를 팀의 실제 업무 요청으로부터 발견해 슬랙 사용자 그룹·팀별 구성원 조회·취소·일정 변경·웹 UI를 단계적으로 개선하는 AI 회의 비서",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "9171be9742aa9ecf",
+            "title": "서버 터질까 봐 만든 도구, 돈 내고 쓰는 기능이 되기까지",
+            "url": "https://tech.imweb.me/posts/event-traffic-autoscaling-imturbo/",
+            "similarity": 0.8721,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "고객사 이벤트 시 Lambda로 전용 풀 전환·증설·원복하고 사내 에이전트가 과거 지표로 필요 서버 대수를 계산하며 매 이벤트마다 회고를 쌓아 판단을 개선하다가 고객이 직접 예약하는 상품 아임터보로 상품화한 이벤트 용량 자동화",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "33e644d44428c5bf",
+            "title": "에이전트 하네스 규칙의 수명 관리",
+            "url": "https://tech.imweb.me/posts/agent-rule-lifecycle-gc/",
+            "similarity": 0.8699,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "/refine으로 에이전트 하네스의 보조 프롬프트·메모리·스킬 설명을 세션 근거로 기록하고, JVM 세대별 가비지 컬렉션처럼 재발 빈도로 엔트리의 생명 주기(eden→survivor→승격)를 관리해 중복을 제거하고 상시 규칙으로 승격하는 체계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "5783093aa37c30b0",
+            "title": "에이전트도 읽는 디자인 시스템, Clay 개편기",
+            "url": "https://tech.imweb.me/posts/design-system-with-ai/",
+            "similarity": 0.8828,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트가 디자인 시스템을 해석하고 사용하기 위해 컴포넌트 API를 일관된 패턴으로 정규화하고 가이드라인을 체계화하여 디자인-코드 양방향 변환 정확성을 높임",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "d15ff1447bbeeb61",
+            "title": "인프라팀에 업무 요청이 들어오면 5분동안 벌어지는 일",
+            "url": "https://tech.imweb.me/posts/ai-triage-oncall-automation/",
+            "similarity": 0.9116,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "증가하는 인프라 업무 요청을 자동화하기 위해 지식DB, 창구, 가드레일을 정리하고 AI 에이전트에게 단계적으로 권한을 위임하면서 응답 속도와 팀 생산성을 개선",
             "title_only_roles": []
           }
         ],

@@ -188,6 +188,68 @@
         "loop_id": "first-1223-socar"
       }
     },
+    "아임웹": {
+      "58fcc94fd2bab8ba": {
+        "title": "Jev로 판단하고 AWS DevOps Agent로 조사하는 AI 팀원 만들기",
+        "url": "https://tech.imweb.me/posts/devops-bot-aws-devops-agent-jev/",
+        "published_at": "2026-10-02T00:00:00+00:00",
+        "engineering_focus": "Jev 판정 모델로 요청을 먼저 분류하고 AWS DevOps Agent에게 조회를 맡기되 읽기 권한만 허용하고 리소스 생성·수정은 사람 승인을 거치면서, 에이전트에게는 간결한 규칙만 제공하고 배경과 근거는 사람 저장소에 별도 관리하는 DevOps 봇 운영 구조",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "imweb-02",
+            "area_name": "AI 에이전트 기반 운영 자동화",
+            "similarity": 0.858
+          },
+          {
+            "area_id": "imweb-01",
+            "area_name": "데이터베이스/캐시 성능 및 동시성 최적화",
+            "similarity": 0.8379
+          }
+        ],
+        "loop_id": "first-1223-imweb"
+      },
+      "5a4857b29184d7cf": {
+        "title": "Human out of the loop: 판정 하네스에서 사람이 빠지는 기준",
+        "url": "https://tech.imweb.me/posts/human-out-of-the-loop/",
+        "published_at": "2026-11-30T00:00:00+00:00",
+        "engineering_focus": "CS 에이전트의 판정 정확도를 유지하기 위해 Jev 판정 모델과 대리 판정기의 합의 구간은 자동 확정하고 예외 구간만 사람이 레이블링하다가, 예외 비율이 재실행 노이즈보다 작아지면 사람을 루프 밖으로 빼는 Human out of the loop 운영 체계",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "imweb-02",
+            "area_name": "AI 에이전트 기반 운영 자동화",
+            "similarity": 0.8399
+          },
+          {
+            "area_id": "imweb-01",
+            "area_name": "데이터베이스/캐시 성능 및 동시성 최적화",
+            "similarity": 0.8271
+          }
+        ],
+        "loop_id": "first-1223-imweb"
+      },
+      "c2b66cb01fe8c277": {
+        "title": "봇이 검수하고 수정하는 QA 자동화 프로세스",
+        "url": "https://tech.imweb.me/posts/qa-bot-dev-handoff/",
+        "published_at": "2026-12-07T00:00:00+00:00",
+        "engineering_focus": "브라우저와 Figma 시안의 디자인 차이를 자동으로 측정하고 Jira에 재현 조건·현재값·기대값을 명시해 개발봇이 수정·재검수를 반복하도록 하는 QA 자동화 프로세스",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "imweb-02",
+            "area_name": "AI 에이전트 기반 운영 자동화",
+            "similarity": 0.8655
+          },
+          {
+            "area_id": "imweb-01",
+            "area_name": "데이터베이스/캐시 성능 및 동시성 최적화",
+            "similarity": 0.8645
+          }
+        ],
+        "loop_id": "first-1223-imweb"
+      }
+    },
     "안랩클라우드메이트": {
       "a7c50b1d0b39e729": {
         "title": "근로자명부 작성 의무, 네이버웍스로 간편하게 관리하기",
