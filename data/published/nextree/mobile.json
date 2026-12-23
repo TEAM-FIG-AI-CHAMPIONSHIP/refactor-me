@@ -7,17 +7,17 @@
     "slug": "mobile",
     "name": "모바일"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:40:20Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-nextree-02",
       "label": "크로스플랫폼 앱과 모바일 UI 대응",
       "counts": {
-        "blog": 7
+        "blog": 10
       },
       "evidenceIds": [
         "ev-72ba6a32e7d42a27",
@@ -26,7 +26,10 @@
         "ev-6072b7579776441a",
         "ev-404744f7a617532b",
         "ev-b776a6133e841323",
-        "ev-895a10744bdab7e1"
+        "ev-895a10744bdab7e1",
+        "ev-579855e538f63017",
+        "ev-1b3fcd9168c082bb",
+        "ev-4deea1f31e93335b"
       ]
     }
   ],
@@ -97,6 +100,27 @@
         ],
         "evidenceIds": [
           "ev-895a10744bdab7e1"
+        ]
+      },
+      {
+        "id": "sg-fd0948abf63d8d6d",
+        "title": "한 글자마다 화면 전체가 다시 그려지는 댓글 입력창을 비제어 입력으로 바꿔 타이핑 지연 줄이기",
+        "body": "입력값이 상세 화면 최상위 state에 있으면 키 하나마다 본문·목록·버튼까지 전부 다시 그려지고, 렌더링마다 호출되는 번역 함수가 무거우면 타이핑이 멈춘 듯 보이고 한글 조합도 깨집니다. 가짜 라벨 사전을 매번 JSON.parse하는 함수를 직접 만들면 노트북에서 같은 증상을 재현할 수 있습니다. 입력값을 자식 컴포넌트로 내리는 방식과 ref로 드는 비제어 방식을 같은 조건에서 재 보면, 입력값을 어디에 두느냐가 렌더링 범위를 정한다는 점이 숫자로 남습니다. 모바일 입력창에도 똑같이 적용되는 문제입니다.",
+        "steps": [
+          "화면 최상위 state에 입력값을 두고 렌더링마다 JSON.parse를 부르는 번역 함수 label()을 수십 곳에 쓴 상세 화면을 만들어 타이핑 지연을 재현한다",
+          "키 입력 1회당 label() 호출 횟수와 JSON.parse가 차지하는 시간 비중을 측정해 기록한다",
+          "입력값 state를 댓글 작성 영역 자식 컴포넌트 안으로 내린 버전을 만들어 같은 조건에서 키 입력 시간을 잰다",
+          "입력값을 ref로 들고 등록 버튼을 누를 때만 읽는 비제어 버전으로 바꾼다",
+          "빈 칸이면 등록 버튼을 비활성화하고 등록에 성공했을 때만 입력칸을 비우는 동작이 유지되는지 확인한다",
+          "라벨 사전 크기를 키워 가며 세 방식의 키 입력 1회 시간을 표로 비교한다"
+        ],
+        "domainId": "dom-nextree-02",
+        "coversItemIds": [
+          "perf-tuning",
+          "mvvm-structure"
+        ],
+        "evidenceIds": [
+          "ev-579855e538f63017"
         ]
       }
     ],
@@ -240,6 +264,27 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://www.nextree.io/jotai-mmkvro-react-native-sangtae-gwanri-mic-yeongsoghwa-guhyeongi-hanyiweon-mobail-aeb-peurojegteu-jeogyong-sarye/"
+    },
+    {
+      "id": "ev-579855e538f63017",
+      "title": "React 비제어 입력으로 타이핑 지연 해결하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/react-bijeeo-ibryeogeuro-taiping-jiyeon-haegyeolhagi/"
+    },
+    {
+      "id": "ev-1b3fcd9168c082bb",
+      "title": "React와 Day.js를 활용한 공수 캘린더 직접 구현하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/reactwa-day-jsreul-hwalyonghan-gongsu-kaelrindeo-jigjeob-guhyeonhagi/"
+    },
+    {
+      "id": "ev-4deea1f31e93335b",
+      "title": "Spring Boot와 JPA로 시작하는 데이터베이스 멀티테넌시",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/spring-bootwa-jparo-sijaghaneun-deiteobeiseu-meoltiteneonsi/"
     }
   ]
 }

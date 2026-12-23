@@ -208,6 +208,48 @@
         "loop_id": "first-1223-gabia"
       }
     },
+    "넥스트리": {
+      "13cfed70e447108c": {
+        "title": "에이전트의 도구 실행 경로를 native tool calling으로 전환하다",
+        "url": "https://www.nextree.io/eijeonteuyi-dogu-silhaeng-gyeongroreul-native-tool-callingeuro-jeonhwanhada/",
+        "published_at": "2026-10-26T07:42:55+00:00",
+        "engineering_focus": "프롬프트 JSON 파싱 방식의 도구 호출 루프를 OpenAI native tool calling과 Spring AI 2.0으로 전환하면서 MCP 서버와의 통제 계층은 유지하고 실행 계층만 교체",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "nextree-04",
+            "area_name": "AI 에이전트 기반 개발 워크플로우 및 도구 활용",
+            "similarity": 0.8667
+          },
+          {
+            "area_id": "nextree-02",
+            "area_name": "프론트엔드 아키텍처, 디자인 시스템 및 모바일/폼 상태관리",
+            "similarity": 0.8637
+          }
+        ],
+        "loop_id": "first-1223-nextree"
+      },
+      "515b60489f2a3be1": {
+        "title": "S3 기반 데이터 티어링 도입기",
+        "url": "https://www.nextree.io/s3-giban-deiteo-tieoring-doibgi/",
+        "published_at": "2026-10-23T06:53:42+00:00",
+        "engineering_focus": "마이크로서비스 환경에서 MongoDB의 메모리 압박으로 인한 쿼리 지연 문제를 2-Tier 아키텍처로 해결하기 위해 30일 경과 로그를 S3로 자동 티어링하고 커서 페이징과 배치 삭제 전략으로 메모리 부하 없이 대규모 데이터 마이그레이션 구현",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "nextree-05",
+            "area_name": "인프라 운영 안정성 및 데이터 파이프라인 관리",
+            "similarity": 0.8662
+          },
+          {
+            "area_id": "nextree-01",
+            "area_name": "백엔드 기능 구현 및 시스템 안정성 트러블슈팅",
+            "similarity": 0.8632
+          }
+        ],
+        "loop_id": "first-1223-nextree"
+      }
+    },
     "농심데이터시스템(NDS)": {
       "3d2f36b23e1ba27f": {
         "title": "AI 에이전트로 유전체 분석 59→14.6시간 | AWS re:Invent 2026 현장스케치",
