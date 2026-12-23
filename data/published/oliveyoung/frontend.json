@@ -7,23 +7,24 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:32:25Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-oliveyoung-02",
       "label": "마이크로프론트엔드·모듈 페더레이션 아키텍처",
       "counts": {
-        "blog": 4
+        "blog": 5
       },
       "evidenceIds": [
         "ev-d6e59f8e2a2fce9a",
         "ev-4383843a6f09baad",
         "ev-49c86c1127091f88",
-        "ev-406b459df2131062"
+        "ev-2a97237b63a62547",
+        "ev-cc29a6b64d25e37e"
       ]
     }
   ],
@@ -71,27 +72,6 @@
         ],
         "evidenceIds": [
           "ev-49c86c1127091f88"
-        ]
-      },
-      {
-        "id": "sg-d7230160a85bf54a",
-        "title": "바코드 스캐너 키 입력을 가로채 재고를 세는 PDA용 실사 화면 만들기",
-        "body": "물류 현장 PDA는 스캐너가 키보드처럼 문자열을 쏟아내고 마지막에 엔터를 찍습니다. 입력창에 포커스가 없으면 스캔이 그냥 사라지고, 물리 키패드만 있는 단말에서는 탭 순서가 곧 작업 속도입니다. PWA standalone 모드로 띄워 주소창을 지우고 좁은 해상도에서 눌러 보면 어떤 버튼이 안 눌리는지 바로 드러납니다.",
-        "steps": [
-          "문서 전역 keydown을 모아 짧은 간격으로 들어온 문자열과 엔터를 하나의 스캔으로 판정하는 로직을 만든다",
-          "사람이 손으로 친 입력과 스캐너 입력을 키 간격 기준으로 구분해 처리한다",
-          "포커스가 어느 요소에 있든 스캔 결과가 실사 목록에 반영되게 만든다",
-          "물리 키패드의 방향키와 엔터만으로 실사 등록을 끝까지 마칠 수 있게 탭 순서를 정리한다",
-          "manifest와 서비스워커를 붙여 PWA standalone 모드로 화면을 띄운다",
-          "가로 320px 해상도에서 버튼 터치 영역이 겹치지 않는지 확인하고 레이아웃을 고친다"
-        ],
-        "domainId": "dom-oliveyoung-02",
-        "coversItemIds": [
-          "form-submit",
-          "shared-state"
-        ],
-        "evidenceIds": [
-          "ev-406b459df2131062"
         ]
       }
     ],
@@ -186,11 +166,18 @@
       "url": "https://oliveyoung.tech/2025-11-06/what-is-MFE-part2/"
     },
     {
-      "id": "ev-406b459df2131062",
-      "title": "\"이 버튼 왜 안 눌려요?\" 물류 현장의 목소리로 PDA 시스템 완성하기",
+      "id": "ev-2a97237b63a62547",
+      "title": "고객의 취소할 권리를 보장하다",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://oliveyoung.tech/2025-09-24/wms-pda-web-app/"
+      "url": "https://oliveyoung.tech/2026-09-23/order-cancellation-shipping-ready/"
+    },
+    {
+      "id": "ev-cc29a6b64d25e37e",
+      "title": "때로는 오버엔지니어링이 필요합니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://oliveyoung.tech/2026-09-23/overengineering-message-system/"
     }
   ]
 }
