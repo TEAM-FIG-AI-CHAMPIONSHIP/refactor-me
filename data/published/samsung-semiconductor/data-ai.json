@@ -7,31 +7,42 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:07:48Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-samsung-semiconductor-01",
       "label": "LLM 추론 KV 캐시 메모리 오프로딩과 확장",
       "counts": {
-        "blog": 1
+        "blog": 9
       },
       "evidenceIds": [
-        "ev-64e83341d726e313"
+        "ev-64e83341d726e313",
+        "ev-1ca74cc78fe9429c",
+        "ev-75f7c14bfda4da18",
+        "ev-e966e74ec0b90cde",
+        "ev-9719b2468b6637b2",
+        "ev-acc41ced3772594f",
+        "ev-616fc15b3436365d",
+        "ev-8be0fa63611ef490",
+        "ev-cf840d419724beb5"
       ]
     },
     {
       "id": "dom-samsung-semiconductor-03",
       "label": "온디바이스 AI 모델 변환·추론 최적화",
       "counts": {
-        "blog": 2
+        "blog": 5
       },
       "evidenceIds": [
         "ev-f3d3131f80278321",
-        "ev-5eaeb3f65b85c770"
+        "ev-5eaeb3f65b85c770",
+        "ev-20e39a94594ff119",
+        "ev-8e0065ba56378c29",
+        "ev-acbd3119de177b20"
       ]
     }
   ],
@@ -57,7 +68,8 @@
           "experiment-compare"
         ],
         "evidenceIds": [
-          "ev-64e83341d726e313"
+          "ev-64e83341d726e313",
+          "ev-75f7c14bfda4da18"
         ]
       },
       {
@@ -104,6 +116,27 @@
         ],
         "evidenceIds": [
           "ev-5eaeb3f65b85c770"
+        ]
+      },
+      {
+        "id": "sg-1bbc67b797749bc9",
+        "title": "배치 크기와 컨텍스트 길이에 따라 디코드가 메모리 대역폭에 묶이는 지점 찾기",
+        "body": "프리필은 연산이 병목이지만, 배치가 작은 디코드에서는 모델 가중치와 KV 캐시를 읽어오는 속도가 응답 시간을 좌우합니다. 작은 오픈 모델을 노트북 CPU로 돌려 토큰당 지연을 재고, 가중치 크기와 KV 캐시 크기로 계산한 이론적 읽기량과 맞춰 보면 병목이 바뀌는 지점이 드러납니다. 이 경계를 알아야 KV 캐시를 어느 메모리 계층에 둘지, 오프로딩이 언제 비싸지는지를 숫자로 판단할 수 있습니다.",
+        "steps": [
+          "모델 가중치 크기와 컨텍스트 길이별 KV 캐시 크기를 계산하는 스크립트를 작성한다",
+          "작은 오픈 모델로 프리필 시간과 토큰당 디코드 시간을 따로 측정한다",
+          "배치 크기를 1부터 늘려 가며 토큰당 지연과 처리량 변화를 기록한다",
+          "컨텍스트 길이를 늘려 가며 디코드 지연이 KV 캐시 크기에 비례해 늘어나는지 확인한다",
+          "측정한 읽기량을 메모리 대역폭으로 나눈 이론값과 실측값을 한 그래프에 겹쳐 그린다",
+          "디코드가 대역폭에 묶이는 구간과 연산에 묶이는 구간의 경계를 표로 정리한다"
+        ],
+        "domainId": "dom-samsung-semiconductor-01",
+        "coversItemIds": [
+          "predict-serve",
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-e966e74ec0b90cde"
         ]
       }
     ],
@@ -185,6 +218,62 @@
       "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/breaking-ai-memory-limits-with-cxl-memory-pooling/"
     },
     {
+      "id": "ev-1ca74cc78fe9429c",
+      "title": "맞춤형 Foundry 로직-메모리 통합으로 고성능 컴퓨팅의 미래를 앞당기다 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/advancing-high-performance-compute-with-customized-foundry-logic-memory-integration/"
+    },
+    {
+      "id": "ev-75f7c14bfda4da18",
+      "title": "OCP Global Summit 2026: AI 시대를 향한 혁신의 확장 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ocp-global-summit-2026-scaling-innovation-for-the-ai-era/"
+    },
+    {
+      "id": "ev-e966e74ec0b90cde",
+      "title": "1편: 인공지능의 발전과 AI Chip, 이를 뒷받침하는 HBM | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/part-1-the-evolution-of-ai-and-ai-chips-and-the-hbm-that-powers-them/"
+    },
+    {
+      "id": "ev-9719b2468b6637b2",
+      "title": "삼성전자 BM1773: AI 데이터센터를 위한 초고밀도 스토리지 솔루션 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-bm1773-ultra-high-density-storage-solution-for-ai-data-centers/"
+    },
+    {
+      "id": "ev-acc41ced3772594f",
+      "title": "Defect Agent: AI로 진화하는 반도체 결함 제어 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/defect-agent-advancing-semiconductor-defect-control-through-ai/"
+    },
+    {
+      "id": "ev-616fc15b3436365d",
+      "title": "2편: Data Movement 시대를 여는 차세대 메모리 zHBM | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/part-2-zhbm-next-generation-memory-for-the-data-movement-era/"
+    },
+    {
+      "id": "ev-8be0fa63611ef490",
+      "title": "차세대 저전력 메모리, 삼성 LPDDR6 — Qualcomm Technologies 신규 Snapdragon® 플랫폼에서 업계 최초 검증 완료 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-lpddr6-advancing-low-power-memory-for-ai-with-industry-first-validation-on-qualcomm-technologies-new-snapdragon-platform/"
+    },
+    {
+      "id": "ev-cf840d419724beb5",
+      "title": "NVMe SSD 가상화의 표준화: PCIe Exported NVM Subsystem Migration의 도입 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/standardizing-nvme-ssd-virtualization-introducing-pcie-exported-nvm-subsystem-migration-feature/"
+    },
+    {
       "id": "ev-f3d3131f80278321",
       "title": "ENSS™: 모바일 AI 그래픽스의 새로운 기준",
       "publishedAt": "",
@@ -197,6 +286,27 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/unpacking-samsungs-comprehensive-on-device-ai-sdk-toolchain-strategy/"
+    },
+    {
+      "id": "ev-20e39a94594ff119",
+      "title": "CES 2025 혁신상 수상 인터뷰 1편. LPDDR5X | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2025-honoree-interview-lpddr5x/"
+    },
+    {
+      "id": "ev-8e0065ba56378c29",
+      "title": "[CES 2027 혁신상 수상작] UFS 5.0: 차세대 온디바이스 AI를 위해 설계된 업계 최초 솔루션 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovation-awards-2027-honoree-ufs-5-0-the-industrys-first-solution-optimized-for-next-generation-on-device-ai/"
+    },
+    {
+      "id": "ev-acbd3119de177b20",
+      "title": "미세 픽셀의 한계를 다시 설계하다, DeepPix 1편 | 삼성반도체",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/redesigning-the-limits-of-small-pixels-deeppix-part-1/"
     }
   ]
 }

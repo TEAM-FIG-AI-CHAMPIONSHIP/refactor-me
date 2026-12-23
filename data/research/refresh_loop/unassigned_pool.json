@@ -780,6 +780,48 @@
         "loop_id": "first-1223-samsung"
       }
     },
+    "삼성반도체": {
+      "7e3accbab2407778": {
+        "title": "Agentic AI 시대의 시스템 메모리 재설계, SOCAMM2 | 삼성반도체",
+        "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/rethinking-system-memory-for-the-agentic-ai-era-with-socamm2/",
+        "published_at": "2026-11-19T00:00:00+00:00",
+        "engineering_focus": "Agentic AI의 반복적 추론과 긴 문맥 처리로 인한 시스템 메모리 용량·대역폭·전력·공간 제약을 LPDDR을 모듈형으로 구현한 SOCAMM2를 통해 해결",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "samsung-semiconductor-02",
+            "area_name": "반도체 분야 개방형 협업과 AI 연구 동향 공유",
+            "similarity": 0.8811
+          },
+          {
+            "area_id": "samsung-semiconductor-01",
+            "area_name": "AI 인프라용 메모리·스토리지 아키텍처와 첨단 패키징",
+            "similarity": 0.8808
+          }
+        ],
+        "loop_id": "first-1223-samsung-semiconductor"
+      },
+      "da5800a0efdfc13f": {
+        "title": "삼성전자, NVIDIA AI Day Seoul 2026에서 AI 기반 반도체 엔지니어링 협업 성과 소개 | 삼성반도체",
+        "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-showcases-ai-driven-semiconductor-engineering-research-and-collaboration-with-nvidia-at-nvidia-ai-day-seoul-2026/",
+        "published_at": "2026-11-10T00:00:00+00:00",
+        "engineering_focus": "반도체 열·기계 멀티물리 시뮬레이션의 계산량 폭증 문제를 Domain Decomposition과 AI Homogenization 기반 SciML을 GPU 가속과 결합해 1600배 속도 향상과 99% 정확도를 달성하면서 AI 엔지니어링 자동화 구현",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "samsung-semiconductor-02",
+            "area_name": "반도체 분야 개방형 협업과 AI 연구 동향 공유",
+            "similarity": 0.8906
+          },
+          {
+            "area_id": "samsung-semiconductor-01",
+            "area_name": "AI 인프라용 메모리·스토리지 아키텍처와 첨단 패키징",
+            "similarity": 0.8896
+          }
+        ],
+        "loop_id": "first-1223-samsung-semiconductor"
+      }
+    },
     "쏘카": {
       "4457f245683366bc": {
         "title": "쏘카의 Live Activity 도입기",
