@@ -2057,7 +2057,7 @@
   },
   {
     "company": "당근마켓 / 당근",
-    "article_count": 14,
+    "article_count": 17,
     "areas": [
       {
         "area_name": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
@@ -2137,6 +2137,18 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "cc9bc39ec781c31b",
+            "title": "파드는 떴는데 왜 통신이 안 될까? kube-proxy nftables 전환 여정",
+            "url": "https://medium.com/daangn/%ED%8C%8C%EB%93%9C%EB%8A%94-%EB%96%B4%EB%8A%94%EB%8D%B0-%EC%99%9C-%ED%86%B5%EC%8B%A0%EC%9D%B4-%EC%95%88-%EB%90%A0%EA%B9%8C-kube-proxy-nftables-%EC%A0%84%ED%99%98-%EC%97%AC%EC%A0%95-545dfd2cfc4f?source=rss----4505f82a2dbd---4",
+            "similarity": 0.8784,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "kube-proxy의 iptables 모드에서 nftables 모드로 전환하여 대규모 클러스터에서 Service 규칙 동기화 지연을 14.6초에서 100ms 이하로 개선했다.",
+            "title_only_roles": []
           }
         ],
         "id": "daangn-01",
@@ -2467,14 +2479,42 @@
             ]
           },
           {
-            "article_id": "520a54257b136b7a",
-            "title": "QR을 찍으면 무슨 일이 벌어질까? 당근페이 현장 결제의 모든 것",
-            "url": "https://medium.com/daangn/qr%EC%9D%84-%EC%B0%8D%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%8A%A8-%EC%9D%BC%EC%9D%B4-%EB%B2%8C%EC%96%B4%EC%A7%88%EA%B9%8C-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%ED%98%84%EC%9E%A5%EA%B2%B0%EC%A0%9C%EC%9D%98-%EB%AA%A8%EB%93%A0-%EA%B2%83-c311780b9b75",
-            "similarity": 0.8908,
+            "article_id": "b97823b13f4c5c4a",
+            "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
+            "url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd?source=rss----4505f82a2dbd---4",
+            "similarity": 0.8719,
             "roles": [
-              "backend"
+              "backend",
+              "data-ai",
+              "mobile"
             ],
-            "engineering_focus": "별도 단말기나 VAN사 개별 연동 없이 오프라인 결제를 빠르게 출시하기 위해, 고객이 QR을 제시하는 CPM 방식을 택하고 기존 카드 결제망(단말기→VAN→카드사→자사 서버)을 경유하도록 흐름을 설계했으며 단말기 수정 없이 인식되도록 TLV 구조의 EMV QR 표준 포맷을 채택해 최종 승인 판단만 자사 서버가 맡게 한 사례",
+            "engineering_focus": "DNS 조회 실패와 도메인 등록 상태(hold/만료)를 직접 모니터링하기 위해 public/private 리졸버별 질의와 RDAP 프로토콜을 수집하는 Prometheus exporter를 구축했다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "806687c8848fbc15",
+            "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+            "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4",
+            "similarity": 0.8656,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "데이터 품질 문제를 조기 감지하기 위해 BigQuery에서 주기적으로 검사 쿼리를 실행하고 Slack 알림으로 보내는 모니터링 시스템을 구축한 뒤, 사용자가 MCP 에이전트로 쉽게 모니터링을 생성할 수 있도록 개선했다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "718829c8776e2922",
+            "title": "당근 동네걷기 위에서 동시에 쏟아지는 오버레이들을 우아하게 제어하기",
+            "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4",
+            "similarity": 0.8601,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "웹뷰와 네이티브 환경에서 여러 조건으로 독립 발화하는 오버레이들의 충돌을 Promise deferred 패턴과 queueMicrotask를 활용한 우선순위 큐로 조율하여 한 번에 하나씩 순서대로 표시하기",
             "title_only_roles": []
           }
         ],

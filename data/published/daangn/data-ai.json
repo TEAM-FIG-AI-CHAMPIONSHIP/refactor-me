@@ -7,21 +7,22 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:35:21Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-daangn-01",
       "label": "활동 상태 데이터 레이어와 LLM 카테고리 분류",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-ce03502e6754a9c3",
-        "ev-6891e53d7432d54d"
+        "ev-6891e53d7432d54d",
+        "ev-cc9bc39ec781c31b"
       ]
     },
     {
@@ -38,10 +39,13 @@
       "id": "dom-daangn-03",
       "label": "사내 생성형 AI 플랫폼과 LLM Router",
       "counts": {
-        "blog": 1
+        "blog": 4
       },
       "evidenceIds": [
-        "ev-c547f9471257e079"
+        "ev-c547f9471257e079",
+        "ev-b97823b13f4c5c4a",
+        "ev-806687c8848fbc15",
+        "ev-718829c8776e2922"
       ]
     }
   ],
@@ -86,6 +90,28 @@
         ],
         "evidenceIds": [
           "ev-a5c45c0e9e861f45"
+        ]
+      },
+      {
+        "id": "sg-ee4b6f58f7bbdae8",
+        "title": "자연어 요청에서 검사 쿼리 템플릿을 골라 모니터링을 만드는 MCP 서버 만들기",
+        "body": "당근 데이터가치화팀은 검사 쿼리를 직접 쓰기 어렵고 메타데이터 입력이 피곤해서 다른 팀이 모니터링을 잘 만들지 않는 문제를, 데이터 품질 MCP와 템플릿 선택 에이전트로 풀었습니다. 가짜 이벤트 테이블을 DuckDB나 SQLite에 만들어 두고, freshness·not_null·uniqueness 검사 템플릿을 에이전트가 고르게 하는 MCP 서버를 직접 만듭니다. 맞는 템플릿이 없으면 쿼리를 새로 작성하게 하고, 확정 전에 미리 실행해 보게 합니다.",
+        "steps": [
+          "freshness, not_null, uniqueness 검사를 값만 채우면 SQL이 되는 템플릿으로 정의한다",
+          "검사 쿼리가 passed 컬럼과 위반 건수를 돌려주도록 규격을 정한다",
+          "모니터링 생성·조회·수정·미리 실행하기를 MCP 도구로 노출한다",
+          "'평소보다 40% 적게 들어왔다' 같은 문장을 받아 알맞은 템플릿을 고르고 실행 주기와 임계값 초안을 채운다",
+          "맞는 템플릿이 없을 때 에이전트가 검사 쿼리를 새로 작성하게 한다",
+          "사용자가 승인하기 전에는 모니터링을 저장하지 않고, 미리 실행한 결과만 보여 준다",
+          "일부러 행을 누락시킨 가짜 이벤트 데이터로 검사가 실패하는지 확인한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "coversItemIds": [
+          "data-validation",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-806687c8848fbc15"
         ]
       }
     ],
@@ -170,6 +196,13 @@
       "url": "https://medium.com/daangn/standardizing-user-activation-how-we-built-a-shared-data-layer-at-karrot-342ed895508f"
     },
     {
+      "id": "ev-cc9bc39ec781c31b",
+      "title": "파드는 떴는데 왜 통신이 안 될까? kube-proxy nftables 전환 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%ED%8C%8C%EB%93%9C%EB%8A%94-%EB%96%B4%EB%8A%94%EB%8D%B0-%EC%99%9C-%ED%86%B5%EC%8B%A0%EC%9D%B4-%EC%95%88-%EB%90%A0%EA%B9%8C-kube-proxy-nftables-%EC%A0%84%ED%99%98-%EC%97%AC%EC%A0%95-545dfd2cfc4f?source=rss----4505f82a2dbd---4"
+    },
+    {
       "id": "ev-a5c45c0e9e861f45",
       "title": "당근 200+개 DB 를 옮기는 ELT 플랫폼, DT Platform 을 만든 이야기",
       "publishedAt": "",
@@ -182,6 +215,27 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/karrots-genai-platform-5cf6e813838e"
+    },
+    {
+      "id": "ev-b97823b13f4c5c4a",
+      "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-806687c8848fbc15",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-718829c8776e2922",
+      "title": "당근 동네걷기 위에서 동시에 쏟아지는 오버레이들을 우아하게 제어하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4"
     }
   ]
 }

@@ -7,21 +7,24 @@
     "slug": "mobile",
     "name": "모바일"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:35:21Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-daangn-03",
       "label": "인앱 웹뷰·GraphQL 렌더링 구조 전환",
       "counts": {
-        "blog": 2
+        "blog": 5
       },
       "evidenceIds": [
         "ev-9428f45e8013a873",
-        "ev-e1e59a0b88c24bcb"
+        "ev-e1e59a0b88c24bcb",
+        "ev-b97823b13f4c5c4a",
+        "ev-806687c8848fbc15",
+        "ev-718829c8776e2922"
       ]
     }
   ],
@@ -66,6 +69,28 @@
         ],
         "evidenceIds": [
           "ev-9428f45e8013a873"
+        ]
+      },
+      {
+        "id": "sg-ddd31b999e66d6f6",
+        "title": "마운트되자마자 스스로 뜨는 모달·바텀시트·권한 팝업을 우선순위 큐로 한 번에 하나씩 띄우는 앱 만들기",
+        "body": "웹뷰 홈 화면에서 권한 안내, 알림 설정 유도, 온보딩, 프로모션이 서로를 모른 채 각자 조건이 맞으면 발화하면, onClose 체이닝과 준비 상태 플래그가 계속 늘어납니다. OS 권한 팝업은 웹뷰가 닫거나 조회할 수 없고, 브릿지가 돌려주는 Promise가 pending인 동안만 떠 있다는 걸 알 수 있다는 점이 특히 까다롭습니다. 가짜 브릿지로 pending Promise를 흉내 내고, 오버레이를 데이터가 아니라 '끝날 때까지 기다리는 함수'로 줄 세우는 큐를 직접 만들어 보세요. 큐에 넣을 대상과 흐름 안에서 await로 이을 대상을 가르는 기준까지 정해 보면 좋습니다.",
+        "steps": [
+          "마운트 직후 서로 다른 조건으로 스스로 뜨는 모달, 바텀시트, 가짜 OS 권한 팝업을 한 화면에 구성한다",
+          "사용자가 응답할 때까지 pending 상태로 남는 Promise를 돌려주는 가짜 네이티브 브릿지 함수를 만든다",
+          "critical·high·normal·low 우선순위와 같은 우선순위 안의 호출 순서(FIFO)로 정렬하는 오버레이 예약 함수를 구현한다",
+          "같은 동기 태스크에서 쌓인 예약을 queueMicrotask로 모아 한 번에 정렬한 뒤 처리해, 호출 순서와 무관하게 우선순위 순으로 뜨는지 확인한다",
+          "권한 거부 같은 critical 예약이 진행 중인 웹 오버레이를 강제로 닫고 먼저 뜨게 하며, 밀려난 호출은 에러가 아니라 취소 사유가 담긴 결과값으로 돌려받게 한다",
+          "한 흐름이 뒤따르는 오버레이를 이미 아는 보상 시퀀스는 큐 대신 await 체이닝으로 묶고, 그 시퀀스 전체를 큐에 엔트리 하나로 예약한다",
+          "우선순위 순서 처리와 close 없는 언마운트 후 다음 엔트리 진행을 검증하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "coversItemIds": [
+          "runtime-permission",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-718829c8776e2922"
         ]
       }
     ],
@@ -124,6 +149,27 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/%EC%98%A4%EB%8A%98%EB%8F%84-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EA%B0%80-%EB%90%9C%EB%8B%A4%EA%B3%A0-%EB%A7%90%ED%96%88%EB%8B%A4-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EA%B0%9C%ED%8E%B8%EA%B8%B0-89ca764ef5eb"
+    },
+    {
+      "id": "ev-b97823b13f4c5c4a",
+      "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-806687c8848fbc15",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-718829c8776e2922",
+      "title": "당근 동네걷기 위에서 동시에 쏟아지는 오버레이들을 우아하게 제어하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4"
     }
   ]
 }

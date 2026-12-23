@@ -288,6 +288,148 @@
         "loop_id": "first-1223-nds"
       }
     },
+    "당근마켓 / 당근": {
+      "1dc20ce5ce419340": {
+        "title": "당근의 Inbound Traffic 안정성 향상기: HAProxy → NLB → Istio Ingress Gateway 구간의 타임아웃 트러블슈팅",
+        "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-inbound-traffic-%EC%95%88%EC%A0%95%EC%84%B1-%ED%96%A5%EC%83%81%EA%B8%B0-haproxy-nlb-istio-ingress-gateway-%EA%B5%AC%EA%B0%84%EC%9D%98-%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-ca60c01af1f1?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-12-14T01:50:20+00:00",
+        "engineering_focus": "HAProxy와 Istio Ingress Gateway 사이에서 발생하는 타임아웃 문제를 HAProxy의 max-reuse 설정과 NLB의 client IP preservation을 조정하여 해결했다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "daangn-03",
+            "area_name": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+            "similarity": 0.8498
+          },
+          {
+            "area_id": "daangn-01",
+            "area_name": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
+            "similarity": 0.8449
+          }
+        ],
+        "loop_id": "first-1223-daangn"
+      },
+      "26ba779a92e0fc2e": {
+        "title": "배포 중 503에서 시작한 Istio xDS 전파 지연 개선기",
+        "url": "https://medium.com/daangn/%EB%B0%B0%ED%8F%AC-%EC%A4%91-503%EC%97%90%EC%84%9C-%EC%8B%9C%EC%9E%91%ED%95%9C-istio-xds-%EC%A0%84%ED%8C%8C-%EC%A7%80%EC%97%B0-%EA%B0%9C%EC%84%A0%EA%B8%B0-b134d4a80b01?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-12-03T07:16:35+00:00",
+        "engineering_focus": "배포 중 503 응답이 발생하는 원인을 Istio xDS 전파 지연으로 파악하고, 사이드카 컨트롤러의 중복 호스트 정렬 문제와 메트릭 수집용 Service 불필요한 푸시를 제거하여 설정 전송 시간을 1초 이상에서 10ms로 단축했다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "daangn-03",
+            "area_name": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+            "similarity": 0.8561
+          },
+          {
+            "area_id": "daangn-01",
+            "area_name": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
+            "similarity": 0.8431
+          }
+        ],
+        "loop_id": "first-1223-daangn"
+      },
+      "3149f7c49f6961b0": {
+        "title": "Aurora MySQL 인덱스 DDL이 Reader 버퍼풀을 비운다?",
+        "url": "https://medium.com/daangn/aurora-mysql-%EC%9D%B8%EB%8D%B1%EC%8A%A4-ddl%EC%9D%B4-reader-%EB%B2%84%ED%8D%BC%ED%92%80%EC%9D%84-%EB%B9%84%EC%9A%B4%EB%8B%A4-16c6328dea50?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-10-06T10:41:52+00:00",
+        "engineering_focus": "Aurora MySQL 인덱스 DDL 작업 시 Reader의 버퍼풀이 무효화되는 엔진 결함을 INFORMATION_SCHEMA 쿼리와 재현 테스트로 진단하고 AWS에 리포트한 경험",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "daangn-03",
+            "area_name": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+            "similarity": 0.8544
+          },
+          {
+            "area_id": "daangn-02",
+            "area_name": "서비스 확장에 따른 내부 플랫폼화와 경계 설계",
+            "similarity": 0.8508
+          }
+        ],
+        "loop_id": "first-1223-daangn"
+      },
+      "873eae5fdd5bc804": {
+        "title": "GitHub Actions 모니터링의 빈칸: Exporter로 ARC Runner 관측하기",
+        "url": "https://medium.com/daangn/github-actions-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%EC%9D%98-%EB%B9%88%EC%B9%B8-exporter%EB%A1%9C-arc-runner-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B8%B0-cbe1a46a9e71?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-11-17T09:49:10+00:00",
+        "engineering_focus": "GitHub Actions의 Job 대기 현황을 GitHub Webhook과 S3 기반 상태 저장소로 추적하고, ARC Runner의 메트릭을 Prometheus exporter로 수집하여 Runner 스케줄링 병목을 파악하고 개선했다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "daangn-01",
+            "area_name": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
+            "similarity": 0.8501
+          },
+          {
+            "area_id": "daangn-03",
+            "area_name": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+            "similarity": 0.8461
+          }
+        ],
+        "loop_id": "first-1223-daangn"
+      },
+      "a22e0a21d5496385": {
+        "title": "Slipper: 에이전트로 모바일 앱을 디버깅하고 테스트하기",
+        "url": "https://medium.com/daangn/slipper-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A1%9C-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EC%95%B1%EC%9D%84-%EB%94%94%EB%B2%84%EA%B9%85%ED%95%98%EA%B3%A0-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0-042a562b9938?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-11-30T07:26:54+00:00",
+        "engineering_focus": "모바일 에이전트 테스트를 가속화하기 위해 스크린샷 대신 UI 요소 목록과 네트워크/이벤트/데이터 로그를 MCP로 제공하고, 에이전트가 조건부 대기와 판정을 앱 신호로 수행할 수 있도록 하는 Slipper 도구를 개발했다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "daangn-03",
+            "area_name": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+            "similarity": 0.8518
+          },
+          {
+            "area_id": "daangn-02",
+            "area_name": "서비스 확장에 따른 내부 플랫폼화와 경계 설계",
+            "similarity": 0.8399
+          }
+        ],
+        "loop_id": "first-1223-daangn"
+      },
+      "e0fd0c20f572f5fb": {
+        "title": "한 문장으로 앱을 테스트하기까지",
+        "url": "https://medium.com/daangn/%ED%95%9C-%EB%AC%B8%EC%9E%A5%EC%9C%BC%EB%A1%9C-%EC%95%B1%EC%9D%84-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0%EA%B9%8C%EC%A7%80-5340546886b5?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-10-06T02:55:29+00:00",
+        "engineering_focus": "흩어진 테스트 기록을 중앙화하고 Appium/Selenium 기반 코드 스텝과 AI 스텝을 결합하며 Self-healing으로 테스트 안정성을 높여 한 문장 명령어로 실제 기기 테스트를 실행하는 QAHub 시스템 구축",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "daangn-03",
+            "area_name": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+            "similarity": 0.8608
+          },
+          {
+            "area_id": "daangn-02",
+            "area_name": "서비스 확장에 따른 내부 플랫폼화와 경계 설계",
+            "similarity": 0.8603
+          }
+        ],
+        "loop_id": "first-1223-daangn"
+      },
+      "f8182d170526342f": {
+        "title": "모델만 바꿨는데 LLM 비용이 3배가 된 이유",
+        "url": "https://medium.com/daangn/%EB%AA%A8%EB%8D%B8%EB%A7%8C-%EB%B0%94%EA%BF%A8%EB%8A%94%EB%8D%B0-llm-%EB%B9%84%EC%9A%A9%EC%9D%B4-3%EB%B0%B0%EA%B0%80-%EB%90%9C-%EC%9D%B4%EC%9C%A0-5ae60ab5108b?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-10-21T09:28:26+00:00",
+        "engineering_focus": "LLM 모델 마이그레이션 시 프롬프트 캐싱 정책 변화로 인한 비용 증가 문제를 진단하고, 명시적 캐시 구분점을 통해 고정부와 가변부를 분리하여 해결하기",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "daangn-03",
+            "area_name": "결제·인증 도메인 아키텍처와 클라이언트 렌더링 구조",
+            "similarity": 0.8502
+          },
+          {
+            "area_id": "daangn-02",
+            "area_name": "서비스 확장에 따른 내부 플랫폼화와 경계 설계",
+            "similarity": 0.8479
+          }
+        ],
+        "loop_id": "first-1223-daangn"
+      }
+    },
     "버즈빌": {
       "055a44c84e65e165": {
         "title": "같은 연출, 다른 CLS: transform을 제외한 설계 의도를 찾아서",
