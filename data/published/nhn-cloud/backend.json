@@ -7,41 +7,44 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:21:09Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-nhn-cloud-02",
       "label": "GPU 멀티테넌시 컨테이너 오케스트레이션 플랫폼",
       "counts": {
-        "blog": 1
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-a87ea5c8c8ab3536"
+        "ev-a87ea5c8c8ab3536",
+        "ev-de298bc4e6d63c43"
       ]
     },
     {
       "id": "dom-nhn-cloud-03",
       "label": "컨테이너 CPU 제한과 커널 CPU 스로틀링",
       "counts": {
-        "blog": 1
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-a6ae8ed9561e2329"
+        "ev-a6ae8ed9561e2329",
+        "ev-360cbe3f846f7fef"
       ]
     },
     {
       "id": "dom-nhn-cloud-05",
       "label": "인메모리 스토어 취약점과 DB 쿼리 성능 비교",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-57ace3c961b6f955",
-        "ev-baec0be2f091530e"
+        "ev-baec0be2f091530e",
+        "ev-eddc17633ab70467"
       ]
     }
   ],
@@ -177,11 +180,25 @@
       "url": "https://meetup.nhncloud.com/posts/417"
     },
     {
+      "id": "ev-de298bc4e6d63c43",
+      "title": "AI 번역의 시대1: 세태(世態)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://meetup.nhncloud.com/posts/422"
+    },
+    {
       "id": "ev-a6ae8ed9561e2329",
       "title": "Kubernetes CPU Limit을 사용하면 벌어지는 일",
       "publishedAt": "",
       "source": "blog",
       "url": "https://meetup.nhncloud.com/posts/395"
+    },
+    {
+      "id": "ev-360cbe3f846f7fef",
+      "title": "AI 학습부터 GPU 운영까지 한 곳에서, GPU Live",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://meetup.nhncloud.com/posts/424"
     },
     {
       "id": "ev-57ace3c961b6f955",
@@ -196,6 +213,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://meetup.nhncloud.com/posts/414"
+    },
+    {
+      "id": "ev-eddc17633ab70467",
+      "title": "AI 번역의 시대2: 오착(誤錯)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://meetup.nhncloud.com/posts/425"
     }
   ]
 }

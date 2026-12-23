@@ -1,5 +1,47 @@
 {
   "companies": {
+    "NHN Cloud": {
+      "4e6fcc656bf2985f": {
+        "title": "나는 하네스 깎는 노인이 되었다 시리즈 2: 안녕, 실버불릿",
+        "url": "https://meetup.nhncloud.com/posts/426",
+        "published_at": "2026-10-20T06:02:08+00:00",
+        "engineering_focus": "RAG 기반 AI 에이전트에 권한 격리와 감사 로그를 적용하여 멀티테넌트 운영 환경에서 안전하게 사용할 수 있는 대화형 도구로 전환",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nhn-cloud-02",
+            "area_name": "데이터 분석 및 AI 활용",
+            "similarity": 0.8585
+          },
+          {
+            "area_id": "nhn-cloud-01",
+            "area_name": "모바일/프론트엔드 앱 아키텍처 및 개발환경",
+            "similarity": 0.8535
+          }
+        ],
+        "loop_id": "first-1223-nhn-cloud"
+      },
+      "f04ef5f76722e2ca": {
+        "title": "나는 하네스 깎는 노인이 되었다 시리즈 1: 은총알은 없다",
+        "url": "https://meetup.nhncloud.com/posts/423",
+        "published_at": "2026-09-27T23:07:37+00:00",
+        "engineering_focus": "LLM을 팀 운영 도구로 활용하기 위해 디렉터리 구조·문서 분류·기록 추적·자동 반영 방지 등의 하네스를 점진적으로 구축하여 맥락 기반 의사결정 능력을 갖춘 에이전트로 개선",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "nhn-cloud-05",
+            "area_name": "시스템 성능 및 네트워크 튜닝",
+            "similarity": 0.8478
+          },
+          {
+            "area_id": "nhn-cloud-01",
+            "area_name": "모바일/프론트엔드 앱 아키텍처 및 개발환경",
+            "similarity": 0.84
+          }
+        ],
+        "loop_id": "first-1223-nhn-cloud"
+      }
+    },
     "쏘카": {
       "4457f245683366bc": {
         "title": "쏘카의 Live Activity 도입기",

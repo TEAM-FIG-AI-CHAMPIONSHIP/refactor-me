@@ -677,7 +677,7 @@
   },
   {
     "company": "NHN Cloud",
-    "article_count": 7,
+    "article_count": 10,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.135,
@@ -773,6 +773,18 @@
             "similarity": 0.8758,
             "roles": [],
             "engineering_focus": "Claude Code의 --dangerously-skip-permissions(YOLO) 모드에서 발생한 시스템 파일 손상·의도치 않은 파일 삭제 등 실제 AI 코딩 도구 보안 사고 사례를 분석하고, Dev Container와 iptables·ipset 기반 화이트리스트 방화벽(init-firewall.sh)으로 AI 에이전트의 파일시스템·네트워크 접근을 격리해 최소 권한으로 AI 코딩 도구를 안전하게 사용하는 환경을 구축하는 방법을 제시.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "de298bc4e6d63c43",
+            "title": "AI 번역의 시대1: 세태(世態)",
+            "url": "https://meetup.nhncloud.com/posts/422",
+            "similarity": 0.8629,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "트랜스포머 기반 LLM의 Decoder-Only 구조가 Encoder-Decoder 구조의 기존 신경망 기계번역 대비 처리 단위·지시 반영 방식·속도·문서 일관성에서 갖는 차이와 그에 따른 실무 활용 패턴 분석",
             "title_only_roles": []
           }
         ],
@@ -894,6 +906,17 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "360cbe3f846f7fef",
+            "title": "AI 학습부터 GPU 운영까지 한 곳에서, GPU Live",
+            "url": "https://meetup.nhncloud.com/posts/424",
+            "similarity": 0.8717,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "GPU 클러스터의 자원 할당·워크로드 실행·멀티테넌트 격리를 하나의 콘솔에서 관리하기 위해 동적 할당·RBAC·감사 로그·실시간 모니터링을 통합한 올인원 플랫폼 구현",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -969,6 +992,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "eddc17633ab70467",
+            "title": "AI 번역의 시대2: 오착(誤錯)",
+            "url": "https://meetup.nhncloud.com/posts/425",
+            "similarity": 0.8747,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "LLM의 토큰화·자기회귀·손실함수 설계 메커니즘으로 인한 번역 환각 문제를 분석하고 검증 계층 부재와 신뢰도 신호 미노출이 오류를 사용자에게 그대로 전달하는 구조적 한계 설명",
+            "title_only_roles": []
           }
         ],
         "roles": [

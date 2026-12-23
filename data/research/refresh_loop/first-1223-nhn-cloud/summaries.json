@@ -1,0 +1,72 @@
+[
+  {
+    "article_id": "4e6fcc656bf2985f",
+    "company": "NHN Cloud",
+    "title": "나는 하네스 깎는 노인이 되었다 시리즈 2: 안녕, 실버불릿",
+    "url": "https://meetup.nhncloud.com/posts/426",
+    "published_at": "2026-10-20T06:02:08+00:00",
+    "content_hash": "0264dd819ba95a8c0a1c54b5a09553b776716c995140d359caa026f557205fdd",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "RAG 기반 AI 에이전트에 권한 격리와 감사 로그를 적용하여 멀티테넌트 운영 환경에서 안전하게 사용할 수 있는 대화형 도구로 전환"
+  },
+  {
+    "article_id": "eddc17633ab70467",
+    "company": "NHN Cloud",
+    "title": "AI 번역의 시대2: 오착(誤錯)",
+    "url": "https://meetup.nhncloud.com/posts/425",
+    "published_at": "2026-10-12T00:13:50+00:00",
+    "content_hash": "0508a657549fadb3d0e90bde8fa5d0fe1dac8000363d1cd126fb32799b4ec354",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM의 토큰화·자기회귀·손실함수 설계 메커니즘으로 인한 번역 환각 문제를 분석하고 검증 계층 부재와 신뢰도 신호 미노출이 오류를 사용자에게 그대로 전달하는 구조적 한계 설명"
+  },
+  {
+    "article_id": "360cbe3f846f7fef",
+    "company": "NHN Cloud",
+    "title": "AI 학습부터 GPU 운영까지 한 곳에서, GPU Live",
+    "url": "https://meetup.nhncloud.com/posts/424",
+    "published_at": "2026-10-08T00:36:39+00:00",
+    "content_hash": "2101068bbc56932283220faeccc41592a4570fe1655ef6d0a830b429b4f14b90",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "GPU 클러스터의 자원 할당·워크로드 실행·멀티테넌트 격리를 하나의 콘솔에서 관리하기 위해 동적 할당·RBAC·감사 로그·실시간 모니터링을 통합한 올인원 플랫폼 구현"
+  },
+  {
+    "article_id": "f04ef5f76722e2ca",
+    "company": "NHN Cloud",
+    "title": "나는 하네스 깎는 노인이 되었다 시리즈 1: 은총알은 없다",
+    "url": "https://meetup.nhncloud.com/posts/423",
+    "published_at": "2026-09-27T23:07:37+00:00",
+    "content_hash": "6b5944e7c83d13899d792e0eb808166394a7ca653240fe5a7c8599e526f9d90b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM을 팀 운영 도구로 활용하기 위해 디렉터리 구조·문서 분류·기록 추적·자동 반영 방지 등의 하네스를 점진적으로 구축하여 맥락 기반 의사결정 능력을 갖춘 에이전트로 개선"
+  },
+  {
+    "article_id": "de298bc4e6d63c43",
+    "company": "NHN Cloud",
+    "title": "AI 번역의 시대1: 세태(世態)",
+    "url": "https://meetup.nhncloud.com/posts/422",
+    "published_at": "2026-09-14T01:40:45+00:00",
+    "content_hash": "e8b59f34a53347596a61ba35ecca3032df046b748bc7f8d5b13c93c59c3c2687",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "트랜스포머 기반 LLM의 Decoder-Only 구조가 Encoder-Decoder 구조의 기존 신경망 기계번역 대비 처리 단위·지시 반영 방식·속도·문서 일관성에서 갖는 차이와 그에 따른 실무 활용 패턴 분석"
+  }
+]
