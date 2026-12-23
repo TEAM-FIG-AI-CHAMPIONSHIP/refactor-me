@@ -7,7 +7,7 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-12-23T08:19:55Z",
+  "generatedAt": "2026-12-23T12:40:07Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -17,11 +17,10 @@
       "id": "dom-inflab-01",
       "label": "MFE 공통 헤더 통합과 선언적 모달 퍼널 설계",
       "counts": {
-        "blog": 2
+        "blog": 1
       },
       "evidenceIds": [
-        "ev-0764139f4ca20e67",
-        "ev-f691508707d3b92f"
+        "ev-0764139f4ca20e67"
       ]
     },
     {
@@ -60,29 +59,6 @@
         ],
         "evidenceIds": [
           "ev-0764139f4ca20e67"
-        ]
-      },
-      {
-        "id": "sg-e5e20585bd752398",
-        "title": "완강·결제 안내 모달을 순서대로 띄우는 선언적 퍼널 훅 만들기",
-        "body": "학습 진도율 달성, 완강, 쿠폰 만료처럼 여러 안내 모달이 조건에 따라 연달아 떠야 하는 화면을 만들고, 그 순서를 관리하는 useFunnel 훅을 직접 설계한다. 모달의 handleClose에서 다음 모달을 직접 호출하면 모달끼리 강하게 결합되어 순서를 바꿀 때마다 여러 컴포넌트를 함께 고쳐야 한다. condition과 fire/cleanup을 가진 FunnelStep 배열을 선언하고 startFunnel·nextStep API로만 진행을 제어하면, 개별 모달은 자기가 언제 떠야 하는지 몰라도 되게 만들 수 있다. 모달 타입과 함수 타입 스텝을 한 배열에 섞어도 순서가 보장되는지가 설계의 승부처다.",
-        "steps": [
-          "condition·fire·cleanup 필드를 갖는 FunnelStep 타입을 정의한다",
-          "스텝 배열을 받아 조건을 통과한 스텝만 차례대로 실행하는 useFunnel 훅을 구현한다",
-          "모달 컴포넌트 안에서 다음 모달을 직접 여는 코드를 걷어내고 nextStep 호출로 대체한다",
-          "모달을 띄우는 스텝과 함수만 실행하는 스텝을 한 배열에 섞어 선언해도 순서가 지켜지는지 확인한다",
-          "진도율 달성과 완강처럼 조건이 동시에 만족될 때의 우선순위 규칙을 코드로 옮긴다",
-          "퍼널 실행 도중 새로고침이 일어났을 때 남은 스텝을 어떻게 처리할지 정해 구현한다",
-          "선언한 스텝이 기대한 순서로 노출되는지 검증하는 테스트를 작성한다"
-        ],
-        "domainId": "dom-inflab-01",
-        "coversItemIds": [
-          "shared-state",
-          "rule-engine",
-          "component-split"
-        ],
-        "evidenceIds": [
-          "ev-f691508707d3b92f"
         ]
       },
       {
@@ -130,29 +106,6 @@
         ],
         "evidenceIds": [
           "ev-0764139f4ca20e67"
-        ]
-      },
-      {
-        "id": "sg-a33ea1b817444b21",
-        "from": "이메일·프로필·약관 동의를 나눠 받는 다단계 회원가입 폼을 단계 번호 상태로 만들어 봤다면",
-        "to": "각 단계를 FunnelStep으로 선언해 nextStep 호출만으로 진행되게 바꾸고, 약관 동의 퍼널을 회원가입 퍼널의 한 스텝에서 중첩 실행하기",
-        "body": "단계 번호를 증감시키는 방식은 단계가 늘거나 조건부로 건너뛰는 단계가 생기는 순간 분기문이 폼 컴포넌트 안에 쌓인다. 각 단계를 선언적인 FunnelStep 배열로 바꾸면 진행 로직이 한곳에 모이고, 퍼널 안에서 다른 퍼널을 중첩 실행하는 것도 스텝 목록 조합 문제로 바뀐다. 중첩 시 즉시 실행할 스텝과 제외할 스텝을 선언으로 다루는 부분이 이 실습에서 가장 까다롭다.",
-        "steps": [
-          "다단계 회원가입 폼의 각 단계를 condition·fire·cleanup을 가진 FunnelStep 선언으로 옮긴다",
-          "단계 이동을 컴포넌트 내부 상태 변경 대신 nextStep 호출 하나로 통일한다",
-          "입력값 검증 결과를 condition에 연결해 조건에 맞지 않는 단계는 건너뛰게 만든다",
-          "약관 동의 퍼널을 회원가입 퍼널의 한 스텝에서 중첩 실행하도록 구현한다",
-          "중첩 실행되는 퍼널에서 즉시 실행할 스텝과 제외할 스텝을 선언하는 옵션을 만든다",
-          "브라우저 뒤로가기로 이전 단계에 돌아왔을 때 cleanup이 한 번만 호출되는지 확인한다",
-          "기대한 단계 실행 순서를 적어 두고 실제 호출 순서와 비교하는 테스트를 작성한다"
-        ],
-        "domainId": "dom-inflab-01",
-        "fromItemIds": [
-          "form-submit",
-          "shared-state"
-        ],
-        "evidenceIds": [
-          "ev-f691508707d3b92f"
         ]
       },
       {
@@ -209,13 +162,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.inflab.com/20260305-new-header/"
-    },
-    {
-      "id": "ev-f691508707d3b92f",
-      "title": "강의실 모달 지옥에서 탈출하기: React useFunnel hook 설계",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.inflab.com/20250921-react-funnel-hook/"
     },
     {
       "id": "ev-6515bc5cfe94f94f",

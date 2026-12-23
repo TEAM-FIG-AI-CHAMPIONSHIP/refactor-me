@@ -4974,7 +4974,7 @@
   },
   {
     "company": "인프랩 / 인프런",
-    "article_count": 13,
+    "article_count": 10,
     "areas": [
       {
         "area_name": "프런트엔드 UI 구조 설계와 렌더링 제약 대응",
@@ -5000,19 +5000,6 @@
               "frontend"
             ],
             "engineering_focus": "여러 앱이 리버스 프록시로 묶인 MFE 환경에서 공통 헤더를 앱쉘 한 벌로 통합하면서, Module Federation fallback 스켈레톤이 req에 접근할 수 없고 쿠키 기반 조건부 렌더링이 하이드레이션 에러를 유발하는 제약을 html data attribute와 CSS 변수·속성 셀렉터로 우회해 스냅샷 스켈레톤을 구현하고 스크롤 모션을 reflow 대신 GPU composite 기반으로 바꾼 사례",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "f691508707d3b92f",
-            "title": "강의실 모달 지옥에서 탈출하기: React useFunnel hook 설계",
-            "url": "https://tech.inflab.com/20250921-react-funnel-hook/",
-            "similarity": 0.9058,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "강의실에서 진도율·완강 시점에 연쇄 실행되는 모달들이 handleClose에서 다음 모달을 직접 호출해 강하게 결합되던 문제를, condition과 fire/cleanup을 갖는 FunnelStep 배열과 startFunnel·nextStep API의 React useFunnel hook으로 선언적 순차 실행 구조로 리팩터링한 사례",
             "title_only_roles": [
               "frontend"
             ]
@@ -5180,19 +5167,6 @@
             ]
           },
           {
-            "article_id": "4dc891a90dc184ed",
-            "title": "Amazon S3 보관 비용과 이미지 CDN 트래픽 최적화",
-            "url": "https://tech.inflab.com/20251029-optimize-s3/",
-            "similarity": 0.8726,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "VOD 파이프라인 산출물과 로그 누적으로 증가하는 S3 보관 비용을 PutObject·CopyObject·Lifecycle rule로 Intelligent-Tiering을 점진 적용(S3 Inventory와 Athena로 객체 크기 분포 분석)해 38% 절감하고, Lambda@Edge 리사이저에 AVIF 변환과 GIF→MP4 변환을 추가해 이미지 응답 크기 P90과 LCP를 개선한 CDN 트래픽 최적화 사례",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
             "article_id": "f5ddbe48c122b67e",
             "title": "카드 롤링 애니메이션 최적화 삽질기",
             "url": "https://tech.inflab.com/20261108-animation-optimization/",
@@ -5349,19 +5323,6 @@
               "backend"
             ],
             "engineering_focus": "shaka-packager가 여러 입력 파일을 스레드로 병렬 패키징할 때 간헐적으로 발생하던 Cannot open file to write 오류를 strace로 시스템콜(newfstatat·mkdirat)을 추적해 8μs 차이의 디렉토리 생성 경합과 create_directories의 EEXIST 반환값을 에러로 처리하는 코드 결함으로 규명하고, 출력 디렉토리 사전 생성으로 우회한 디버깅 사례",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "f3de48af92e5da7d",
-            "title": "Argo CD, Linkerd 기반 QA 병목 제거: PR Preview 환경 구축",
-            "url": "https://tech.inflab.com/20251121-pr-preview/",
-            "similarity": 0.9326,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "develop 브랜치 단일 QA 환경 때문에 생기던 배포 순번 대기와 병목을 없애기 위해, Kubernetes 전환 기반 위에서 Argo CD가 GitHub PR 웹훅과 preview 라벨을 감지해 PR별 Application을 생성하도록 하고 Helm 템플릿으로 Ingress 제외·리소스 축소를 적용하며 HTTPRoute 쿠키 값 라우팅으로 동일 URL에서 병렬 Preview 환경에 접속하게 한 사례",
             "title_only_roles": [
               "backend"
             ]
