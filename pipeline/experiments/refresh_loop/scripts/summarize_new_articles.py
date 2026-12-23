@@ -208,6 +208,25 @@ def extract_focus_batch(client: Anthropic, articles: list[dict]) -> tuple[list[F
     return results, usage
 
 
+def extract_focus_split(client: Anthropic, articles: list[dict]) -> tuple[list[FocusResult], dict]:
+    """응답의 article_id 가 어긋나면 그 묶음만 반으로 나눠 다시 부른다 (#341).
+
+    첫 갱신(12/23)에서 여기어때 19건 · 메가존 145건이 묶음 하나의 id 불일치로 회사 전체가
+    멈췄다. 한 건까지 나눠도 어긋나면 그때는 멈춘다.
+    """
+    try:
+        return extract_focus_batch(client, articles)
+    except ValueError as err:
+        if len(articles) == 1:
+            raise
+        print(f"  ! {err} — {len(articles)}건 묶음을 나눠 다시 부릅니다")
+    half = len(articles) // 2
+    first, first_usage = extract_focus_split(client, articles[:half])
+    second, second_usage = extract_focus_split(client, articles[half:])
+    usage = {k: first_usage[k] + second_usage[k] for k in ("input_tokens", "output_tokens")}
+    return first + second, usage
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -258,7 +277,7 @@ def main() -> None:
             break
         budget_used += batch_tokens
 
-        focus_results, usage = extract_focus_batch(client, batch)
+        focus_results, usage = extract_focus_split(client, batch)
         usage_totals["input_tokens"] += usage["input_tokens"]
         usage_totals["output_tokens"] += usage["output_tokens"]
         by_id = {r.article_id: r for r in focus_results}
