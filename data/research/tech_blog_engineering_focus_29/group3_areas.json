@@ -5444,7 +5444,7 @@
   },
   {
     "company": "채널코퍼레이션 / 채널톡",
-    "article_count": 59,
+    "article_count": 56,
     "areas": [
       {
         "area_name": "AI 에이전트를 전제로 한 디자인 시스템과 비개발 직군 실행 환경",
@@ -6174,32 +6174,6 @@
             ]
           },
           {
-            "article_id": "831bcec5f9a6db12",
-            "title": "WebGL 활용한 화상회의 배경 블러 처리 개선",
-            "url": "https://tech.channel.io/kr/articles/68510682",
-            "similarity": 0.8692,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "화상회의 배경 블러 기능이 저사양 기기에서 CPU 50~60%를 잡아먹던 문제를, MediaPipe 세그멘테이션 마스크를 CPU 픽셀 순회 대신 WebGL 프래그먼트 쉐이더로 병렬 처리하고 GPU 텍스처를 CPU로 복사하지 않고 직접 접근하도록 바꿔 CPU 사용률을 5~15%로 낮춘 사례",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "f42494a07ccbe533",
-            "title": "화상회의 참여자 화면 최적 배치 알고리즘 개발기",
-            "url": "https://tech.channel.io/kr/articles/c1b9c86c",
-            "similarity": 0.8741,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "동적으로 변하는 참여자 수·화면 공유·디바이스 비율 조건에서 화면 표시 인원과 총 면적을 최대화하는 화상회의 레이아웃을, 그리드 조합 완전 탐색과 화면 공유를 별도 처리하는 재귀적 FlexNode 트리 구조로 설계하고 횡/종 배치를 시뮬레이션해 최적해를 선택하는 알고리즘을 구현한 사례",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
             "article_id": "85ecd7b0fe6e9616",
             "title": "동시편집 중 서버에서 일어나는 일",
             "url": "https://tech.channel.io/kr/articles/collaborative-editing-1-server-92aef2a0",
@@ -6437,19 +6411,6 @@
               "data-ai"
             ],
             "engineering_focus": "외부 벤치마크 점수가 ALF 성능 향상을 보장하지 않는다는 문제의식으로 자체 리트리벌 벤치마크를 구축하며, 실제 고객 쿼리에서 후보 문서를 뽑아 LLM이 cue sentence로 silver label을 만들고 사람이 보정한 데이터셋으로 Hit@k/Recall@k/nDCG@k를 측정해 hybrid search가 vector·BM25 단독보다 우수함을 검증한 사례",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "29751e7437fb43bd",
-            "title": "상담사향 TTS 만들기",
-            "url": "https://tech.channel.io/kr/articles/406f203b",
-            "similarity": 0.8781,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "상용 TTS의 상담사향 프로소디 일관성 부족과 한국어 특화 발화 처리 한계를 풀기 위해, 오픈소스 모델에 한국어 continual pre-training을 하고 실제 상담사 16시간 음성으로 화자 일관성을 확보한 뒤 CER 기반 GRPO로 명료도를, 선호쌍 기반 Iterative DPO로 단조로운 발화를 개선한 자체 TTS(Channel-TTS) 개발 사례",
             "title_only_roles": [
               "data-ai"
             ]
