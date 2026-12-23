@@ -259,23 +259,23 @@
       "mark": "라",
       "logoSrc": "/companies/line-plus.png",
       "careersUrl": "https://careers.linecorp.com/ko/jobs",
-      "evidenceCount": 60,
+      "evidenceCount": 53,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 28
+          "evidenceCount": 24
         },
         {
           "slug": "mobile",
           "name": "모바일",
-          "evidenceCount": 9
+          "evidenceCount": 8
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 42
+          "evidenceCount": 40
         }
       ]
     },

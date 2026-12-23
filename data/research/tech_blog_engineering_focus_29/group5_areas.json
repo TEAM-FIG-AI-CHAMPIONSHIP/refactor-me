@@ -3246,7 +3246,7 @@
   },
   {
     "company": "라인플러스",
-    "article_count": 76,
+    "article_count": 69,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.13,
@@ -3338,17 +3338,6 @@
             "similarity": 0.8777,
             "roles": [],
             "engineering_focus": "복잡하게 얽힌 변수·데이터 의존성을 이상적인 중간 데이터 구조로 재구성해 처리 단계를 분리하고 가독성·테스트 가능성을 높이는 방법을 설명한다.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "053eae56df51295d",
-            "title": "동적 사용자 분할을 활용한 새로운 A/B 테스트 시스템을 소개합니다",
-            "url": "https://techblog.lycorp.co.jp/ko/advanced-ab-test-system-with-dynamic-user-segmentation",
-            "similarity": 0.8929,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "고정 사용자 분할의 한계를 해결하기 위해 사용자 속성을 실시간 평가하는 동적 세그먼테이션을 A/B 테스트 할당 과정에 결합해 특정 사용자군별 실험을 지원했다.",
             "title_only_roles": []
           },
           {
@@ -3712,17 +3701,6 @@
             "similarity": 0.882,
             "roles": [],
             "engineering_focus": "ChatGPT·Cursor를 요구사항→설계→구현→리뷰 워크플로로 연결해 프로토타입 개발 기간을 단축하되 도메인 모델·보안·운영 요구는 사람의 별도 검증이 필요함을 확인했다.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "cf27cabaf659cd52",
-            "title": "앱 성공을 위한 필수 요소: 장애모니터링",
-            "url": "https://techblog.lycorp.co.jp/ko/outage-monitoring-for-app-success",
-            "similarity": 0.8878,
-            "roles": [
-              "mobile"
-            ],
-            "engineering_focus": "Flutter 앱 장애 분석을 위해 Sentry에 release·environment·trace·breadcrumb·구조화 태그를 수집하고 beforeSend로 민감정보를 제거해 배포·기능 맥락까지 추적 가능한 모니터링 체계를 구축했다.",
             "title_only_roles": []
           },
           {
@@ -4402,32 +4380,6 @@
             "roles": [],
             "engineering_focus": "Kubernetes 운영·개발·보안 지식을 체계화하기 위해 CKA·CKAD·CKS·KCNA·KCSA를 학습하며 Athenz 엔지니어의 클러스터·보안 실무 이해 범위를 확장한 경험을 정리했다.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "87b9bb66ba4ebb4a",
-            "title": "Pushsphere: LINE 메신저를 빠르고 신뢰할 수 있는 대량 푸시 알림 비법",
-            "url": "https://techblog.lycorp.co.jp/ko/pushsphere-reliable-and-prompt-high-volume-push-notification",
-            "similarity": 0.8726,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "대량 푸시 전송의 장애·재시도 폭주를 줄이기 위해 Kotlin·Armeria 기반 Pushsphere에 client-side LB, quota-aware retry, circuit breaker와 Central Dogma xDS proxyless routing을 적용했다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "c16cd0c4b15bdfb6",
-            "title": "Central Dogma 컨트롤 플레인으로 LY Corporation의 수천 개 서비스를 연결하기",
-            "url": "https://techblog.lycorp.co.jp/ko/connecting-thousands-of-services-with-central-dogma-control-plane",
-            "similarity": 0.8818,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "수천 개 서비스의 디스커버리·가중치·카나리 정책을 일관되게 관리하기 위해 Central Dogma 기반 xDS control plane과 클라이언트 측 proxyless load balancing을 구축했다.",
-            "title_only_roles": [
-              "backend"
-            ]
           }
         ],
         "roles": [
@@ -4637,43 +4589,6 @@
               "data-ai"
             ],
             "engineering_focus": "NeurIPS 2025의 정책 문서 연결형 가드레일·추론 안전성·환각 평가 연구를 비교해 감사 가능한 근거와 다층 안전 설계가 필요한 이유를 분석했다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "cfc971c40af32324",
-            "title": "AI 제품 개발 중 마주칠 수 있는 보안 위협 사례와 대응 방안",
-            "url": "https://techblog.lycorp.co.jp/ko/risks-and-mitigations-in-ai-products-development",
-            "similarity": 0.9057,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI 제품의 package hallucination·prompt injection·생성 코드 실행 위험을 줄이기 위해 의존성 검증, sandbox, 최소 도구 권한과 입력·출력 가드레일을 다층으로 적용하는 대응책을 설명한다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "f3c7f0078025d943",
-            "title": "커뮤니티와 함께 성장하는 실무 보안 지식, LINE CTF",
-            "url": "https://techblog.lycorp.co.jp/ko/line-ctf-practical-security-knowledge-that-grows-with-community",
-            "similarity": 0.8662,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "실서비스와 최신 취약점에서 착안한 CTF 문제를 직접 설계·공격·검증하며 웹·시스템·암호·리버싱 보안 지식을 커뮤니티 학습과 실무 연구로 연결했다.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "91f7d0703240603d",
-            "title": "안전 기본, 비용 절감은 덤: AI 서비스에 별도 가드레일이 필요한 이유",
-            "url": "https://techblog.lycorp.co.jp/ko/safety-and-cost-saving-why-separate-guardrails-are-necessary",
-            "similarity": 0.9239,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "시스템 프롬프트만으로 부족한 AI 안전성을 보완하기 위해 입력 차단·재작성과 출력 정책·사실성 검사를 별도 가드레일로 분리해 defense-in-depth를 구성하고 불필요한 LLM 호출 비용도 줄인다.",
             "title_only_roles": [
               "data-ai"
             ]

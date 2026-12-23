@@ -7,7 +7,7 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T08:27:21Z",
+  "generatedAt": "2026-12-23T12:45:58Z",
   "window": {
     "from": "2025-12-23",
     "to": "2026-12-23"
@@ -78,7 +78,7 @@
       "id": "dom-line-plus-05",
       "label": "AI 에이전트 보안과 가드레일 모델 고도화",
       "counts": {
-        "blog": 8
+        "blog": 6
       },
       "evidenceIds": [
         "ev-9cf6399309a56819",
@@ -86,8 +86,6 @@
         "ev-b2d7ebfb743a97fe",
         "ev-a1dc6e658ae1888b",
         "ev-46d2696d24341575",
-        "ev-cfc971c40af32324",
-        "ev-91f7d0703240603d",
         "ev-2bb7c457816dd370"
       ]
     }
@@ -643,20 +641,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/journey-to-perfect-ai-guardrails-neurips-2025-recap"
-    },
-    {
-      "id": "ev-cfc971c40af32324",
-      "title": "AI 제품 개발 중 마주칠 수 있는 보안 위협 사례와 대응 방안",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/risks-and-mitigations-in-ai-products-development"
-    },
-    {
-      "id": "ev-91f7d0703240603d",
-      "title": "안전 기본, 비용 절감은 덤: AI 서비스에 별도 가드레일이 필요한 이유",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/safety-and-cost-saving-why-separate-guardrails-are-necessary"
     },
     {
       "id": "ev-2bb7c457816dd370",
