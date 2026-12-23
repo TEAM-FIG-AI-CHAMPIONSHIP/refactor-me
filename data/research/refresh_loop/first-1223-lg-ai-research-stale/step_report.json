@@ -1,0 +1,203 @@
+{
+  "loop_id": "first-1223-lg-ai-research-stale",
+  "company": "LG AI연구원",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T12:32:51+00:00",
+  "finished_at": "2026-12-23T12:33:11+00:00",
+  "status": "completed",
+  "token_budget": 1000000,
+  "tokens_used": 35580,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 3,
+          "new": 18,
+          "needs_review": 0,
+          "older": 5,
+          "validation_pass": 9,
+          "validation_fail": 0,
+          "validation_unknown": 9
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-lg-ai-research-stale",
+        "--company",
+        "LG AI연구원",
+        "--areas-file",
+        "group4_areas.json"
+      ],
+      "started_at": "2026-12-23T12:32:51+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:32:51+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 1
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-lg-ai-research-stale",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:32:51+00:00",
+      "seconds": 19.7,
+      "ended_at": "2026-12-23T12:33:11+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "combos": 1,
+          "generated": 1,
+          "new": 0,
+          "deepen": 1,
+          "new_article_evidence": 1,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 13,
+          "trimmed": 0,
+          "removed": 1,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 28421,
+          "output": 2537,
+          "cache_read": 4622,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 1/1조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-lg-ai-research-stale",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:33:11+00:00",
+      "seconds": 0.2,
+      "ended_at": "2026-12-23T12:33:11+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "published": 1,
+          "new_article_evidence": 7,
+          "removed_evidence": 1,
+          "suggestions_after": 14,
+          "suggestions_unchanged": 13,
+          "cards_citing_new": 3
+        },
+        "human_touches": 0,
+        "note": "lg-ai-research/data-ai 게시"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "first-1223m",
+        "--only",
+        "LG AI연구원"
+      ],
+      "started_at": "2026-12-23T12:33:11+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:33:11+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "first-1223m",
+          "companies": 1,
+          "records": 663,
+          "baseline": 0,
+          "settled": 0,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 18,
+          "other_company": 645,
+          "seen_before": 1612,
+          "seen_after": 1612,
+          "retry_after": 0,
+          "last_runs": {
+            "LG AI연구원": {
+              "run_id": "first-1223m",
+              "as_of": "2026-12-23T06:25:33+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}
