@@ -7,10 +7,10 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:06:40Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -30,7 +30,7 @@
       "id": "dom-naver-02",
       "label": "AI 에이전트 자동화와 GPU·LLM 서빙 인프라",
       "counts": {
-        "blog": 14
+        "blog": 25
       },
       "evidenceIds": [
         "ev-ba2630374af70b64",
@@ -46,29 +46,43 @@
         "ev-5c3bccda349c5fde",
         "ev-1d4fd3b6f78ab213",
         "ev-42e28aa06ee7b27c",
-        "ev-aca18fd9fae6433d"
+        "ev-aca18fd9fae6433d",
+        "ev-136d55900933ebe8",
+        "ev-04e5bb9e09f20bf6",
+        "ev-c12df918688dab02",
+        "ev-1e233871daad1f14",
+        "ev-d35a6517ce79daa5",
+        "ev-043994e0282055e1",
+        "ev-1e29689340effa87",
+        "ev-36ba2de335cf805a",
+        "ev-8157cbca16036f51",
+        "ev-b53124f30b6a8a28",
+        "ev-0c9bc27a0d07f027"
       ]
     },
     {
       "id": "dom-naver-03",
       "label": "워크플로 스케줄러의 멀티프로세싱 성능 분석",
       "counts": {
-        "blog": 1
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-57837176f27ed4e7"
+        "ev-57837176f27ed4e7",
+        "ev-c5d7db8de0b80128"
       ]
     },
     {
       "id": "dom-naver-04",
       "label": "데이터 파이프라인과 LLM 활용 사례",
       "counts": {
-        "blog": 3
+        "blog": 5
       },
       "evidenceIds": [
         "ev-35bbd26c591463a2",
         "ev-eaa27ba5c7b19f6c",
-        "ev-c741ed9c5f22ffdc"
+        "ev-c741ed9c5f22ffdc",
+        "ev-1f61e924bcc19617",
+        "ev-9a796dfd53597ea4"
       ]
     }
   ],
@@ -133,7 +147,8 @@
           "experiment-compare"
         ],
         "evidenceIds": [
-          "ev-037151ef501fe071"
+          "ev-037151ef501fe071",
+          "ev-b53124f30b6a8a28"
         ]
       },
       {
@@ -153,7 +168,8 @@
           "context-assembly"
         ],
         "evidenceIds": [
-          "ev-ba2630374af70b64"
+          "ev-ba2630374af70b64",
+          "ev-043994e0282055e1"
         ]
       },
       {
@@ -175,6 +191,26 @@
         ],
         "evidenceIds": [
           "ev-35bbd26c591463a2"
+        ]
+      },
+      {
+        "id": "sg-00dc60a2fd1087ed",
+        "title": "도구 응답은 요약부터 주고 원본은 요청할 때만 돌려주는 로그 조회 MCP 서버 만들기",
+        "body": "운영 문의에 답하는 에이전트에서 도구 응답 하나가 모델 입력 한도를 넘어, 필요한 정보가 있는데도 원인을 확정하지 못하는 문제에서 출발합니다. 가짜 OpenSearch 로그와 메트릭으로 같은 상황을 만들고, 원본 전체를 반환하는 도구와 요약 우선 도구를 비교합니다. 모델은 탐색과 판단을 맡고, 인용한 근거 값이 실제 로그에 있는지는 코드가 검증해 최종 판정하도록 나눕니다.",
+        "steps": [
+          "가짜 OpenSearch 클러스터 로그와 메트릭 수천 줄을 생성해 도구 응답 하나가 모델 입력 한도를 넘는 상황을 만든다",
+          "원본 전체를 그대로 반환하는 MCP 도구와, 요약만 반환하고 원본은 인자로 요청할 때만 돌려주는 MCP 도구를 각각 구현한다",
+          "모델이 원인을 추정하면 코드가 인용된 근거 값이 실제 로그에 존재하는지 대조해 최종 판정을 내리도록 역할을 나눈다",
+          "같은 문의 24건을 두 방식으로 평가해 정답 횟수와 토큰 사용량을 표로 비교한다"
+        ],
+        "domainId": "dom-naver-02",
+        "coversItemIds": [
+          "tool-calling",
+          "agent-loop",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-04e5bb9e09f20bf6"
         ]
       }
     ],
@@ -295,6 +331,26 @@
         ],
         "evidenceIds": [
           "ev-c741ed9c5f22ffdc"
+        ]
+      },
+      {
+        "id": "sg-4d001b8269d280ac",
+        "from": "여러 단계의 배치 파이프라인을 만들고 로그로 느린 단계를 찾아봤다면",
+        "to": "Spark 잡 코드를 고치지 않고 OpenTelemetry 플러그인으로 스테이지를 span으로 남겨, 상위 호출과 한 트레이스로 잇고 가장 오래 걸린 구간을 줄이기",
+        "body": "Spark는 분산 추적을 기본으로 지원하지 않아, 배치 잡이 연관된 애플리케이션과 끊겨 보입니다. 비즈니스 로직을 건드리지 않고 플러그인으로 추적을 붙이면 어느 스테이지가 병목인지 트레이스 한 장으로 확인할 수 있습니다.",
+        "steps": [
+          "Spark 플러그인 인터페이스로 잡과 스테이지의 시작·종료를 OpenTelemetry span으로 내보내는 플러그인을 작성한다",
+          "잡 코드는 한 줄도 수정하지 않고 spark-submit 설정에만 플러그인을 추가해 span이 나오는지 확인한다",
+          "상위 HTTP 호출이 전달한 traceparent를 잡이 이어받아 호출부터 배치까지 하나의 트레이스로 보이게 한다",
+          "로컬 Jaeger에서 가장 긴 스테이지 span을 찾아 파티션 수를 바꾼 뒤 소요 시간을 비교한다"
+        ],
+        "domainId": "dom-naver-04",
+        "fromItemIds": [
+          "pipeline-flow",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-9a796dfd53597ea4"
         ]
       }
     ]
@@ -427,11 +483,95 @@
       "url": "https://d2.naver.com/helloworld/3088532"
     },
     {
+      "id": "ev-136d55900933ebe8",
+      "title": "에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3643442"
+    },
+    {
+      "id": "ev-04e5bb9e09f20bf6",
+      "title": "운영자의 시간을 아끼는 AI 에이전트 2부 - MCP 부터 Agent 설계까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/5073599"
+    },
+    {
+      "id": "ev-c12df918688dab02",
+      "title": "운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&A 운영 지식그래프",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/6934862"
+    },
+    {
+      "id": "ev-1e233871daad1f14",
+      "title": "AI 신입사원을 뉴스 데이터 시니어로 키우는 레포, news-data",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/3284900"
+    },
+    {
+      "id": "ev-d35a6517ce79daa5",
+      "title": "새벽 3시 54분, Agent가 먼저 분석하고 처리했습니다",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/1126768"
+    },
+    {
+      "id": "ev-043994e0282055e1",
+      "title": "뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/5087915"
+    },
+    {
+      "id": "ev-1e29689340effa87",
+      "title": "GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/7131556"
+    },
+    {
+      "id": "ev-36ba2de335cf805a",
+      "title": "온톨로지, 구축에서 활용까지. 질문이 답을 설계한다.",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/5037527"
+    },
+    {
+      "id": "ev-8157cbca16036f51",
+      "title": "부족한 건 모델이 아니라 팀 문서였다: 팀 공유 지식층 Third Brain 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/2622882"
+    },
+    {
+      "id": "ev-b53124f30b6a8a28",
+      "title": "노트북을 닫아도 개발은 계속된다: 자율 그래프 주도 개발",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/5976687"
+    },
+    {
+      "id": "ev-0c9bc27a0d07f027",
+      "title": "Image AI 서빙 최적화: CPU와 GPU의 빈 시간을 줄여 H100 67장을 절감하기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/9994827"
+    },
+    {
       "id": "ev-57837176f27ed4e7",
       "title": "Python의 멀티프로세싱과 Airflow, 그리고 관련된 문제 해결기 1편",
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/4452165"
+    },
+    {
+      "id": "ev-c5d7db8de0b80128",
+      "title": "Jetpack Compose 기반 커스텀 3D 캐러셀 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/7426315"
     },
     {
       "id": "ev-35bbd26c591463a2",
@@ -453,6 +593,20 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/8992409"
+    },
+    {
+      "id": "ev-1f61e924bcc19617",
+      "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/8385956"
+    },
+    {
+      "id": "ev-9a796dfd53597ea4",
+      "title": "Spark 배치 파이프라인 Distributed Tracing 도입",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/2526679"
     }
   ]
 }

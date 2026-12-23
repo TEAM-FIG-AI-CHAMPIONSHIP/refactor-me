@@ -1,0 +1,88 @@
+{
+  "loop_id": "first-1223-yeogieotdae",
+  "company": "여기어때",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T12:04:31+00:00",
+  "finished_at": "2026-12-23T12:04:45+00:00",
+  "status": "failed",
+  "token_budget": 600000,
+  "tokens_used": 0,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 19,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 19,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
+        "--collect-run",
+        "first-1223m",
+        "--company",
+        "여기어때",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-yeogieotdae"
+      ],
+      "started_at": "2026-12-23T12:04:31+00:00",
+      "seconds": 14.0,
+      "ended_at": "2026-12-23T12:04:45+00:00",
+      "returncode": 1,
+      "status": "failed"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "status": "not_run"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "status": "not_run"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "status": "not_run"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "status": "not_run"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "status": "not_run"
+    }
+  ]
+}

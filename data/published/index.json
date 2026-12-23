@@ -156,18 +156,18 @@
       "mark": "네",
       "logoSrc": "/companies/naver.png",
       "careersUrl": "https://recruit.navercorp.com/rcrt/list.do",
-      "evidenceCount": 38,
+      "evidenceCount": 52,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 9
+          "evidenceCount": 12
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 6
+          "evidenceCount": 17
         },
         {
           "slug": "mobile",
@@ -177,7 +177,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 22
+          "evidenceCount": 36
         }
       ]
     },

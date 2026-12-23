@@ -1,0 +1,312 @@
+[
+  {
+    "article_id": "1f61e924bcc19617",
+    "company": "네이버",
+    "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
+    "url": "https://d2.naver.com/helloworld/8385956",
+    "published_at": "2026-12-15T07:49:16+00:00",
+    "content_hash": "2b26235afa9c647fa540389941b11876635b9bf702b10f592f64a4a4b161956a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "대규모 엣지 인프라에서 양자내성암호로 전환하여 미래의 암호학적 위협에 대응하는 보안 아키텍처 구축"
+  },
+  {
+    "article_id": "ea07f10a18100165",
+    "company": "네이버",
+    "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
+    "url": "https://d2.naver.com/helloworld/3951194",
+    "published_at": "2026-12-14T04:33:37+00:00",
+    "content_hash": "5d2bef88ffe8a39b2a7b888b28ef65ca683e82c0295484bb8a56de8f0dbddc0b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "bbe4786079e0d9d9",
+    "company": "네이버",
+    "title": "Kubernetes에서 HBase WAL 저장소 고르기",
+    "url": "https://d2.naver.com/helloworld/0483461",
+    "published_at": "2026-12-10T08:23:50+00:00",
+    "content_hash": "d68f1840e9036cb8cde44c630785128c0a744457ee3582a09fdcc07d2717dfff",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "HBase를 Kubernetes에서 운영하기 위해 WAL과 HFile을 서로 다른 저장소(HDFS와 JuiceFS)에 분리하여 성능과 가용성을 최적화"
+  },
+  {
+    "article_id": "560d9cfdfe61e0f3",
+    "company": "네이버",
+    "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
+    "url": "https://d2.naver.com/helloworld/1793962",
+    "published_at": "2026-12-10T01:43:24+00:00",
+    "content_hash": "2b2a67418d2b6c40e8ad27aa8c50b2f692e5d9f1388dc250eac52cb4dbe2cdff",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Cilium 포크의 유지보수 부담을 해결하기 위해 eBPF 기반 독립된 Egress Gateway를 tcx multi-prog으로 재구현하여 CNI로부터 분리"
+  },
+  {
+    "article_id": "136d55900933ebe8",
+    "company": "네이버",
+    "title": "에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구",
+    "url": "https://d2.naver.com/helloworld/3643442",
+    "published_at": "2026-12-10T08:35:56+00:00",
+    "content_hash": "dc625050feb21108f80a5072feb4929c59358200c75959852123280e45c1d444",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM 기반 에이전트 시스템에서 워크플로와의 경계를 명확히 하고 하네스 설계, 도구 정의, MCP/A2A 프로토콜을 통해 효과적인 에이전트 아키텍처 구현"
+  },
+  {
+    "article_id": "589711807508b3fb",
+    "company": "네이버",
+    "title": "JuiceFS P2P 워밍업 — GPU 노드들이 캐시를 서로 나눠 채우게 하기",
+    "url": "https://d2.naver.com/helloworld/9583491",
+    "published_at": "2026-12-10T08:37:11+00:00",
+    "content_hash": "58b10b5d38da78d2aa01a7aea608b22e8d793e176f3ff372d46aaad411f956cf",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "여러 GPU 노드가 동시에 JuiceFS 캐시를 워밍업할 때 P2P 기반 블록 공유로 오브젝트 스토리지 중복 전송을 줄이고 워밍업 속도를 향상"
+  },
+  {
+    "article_id": "8d858b0678e34cb1",
+    "company": "네이버",
+    "title": "FE News 26년 12월 소식을 전해드립니다.",
+    "url": "https://d2.naver.com/news/4996935",
+    "published_at": "2026-12-02T05:47:55+00:00",
+    "content_hash": "0dff5f343e01f1d59ad1e0bc0d5c3c5173168b960b559d33b71ed66423a9d80f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "c5d7db8de0b80128",
+    "company": "네이버",
+    "title": "Jetpack Compose 기반 커스텀 3D 캐러셀 개발기",
+    "url": "https://d2.naver.com/helloworld/7426315",
+    "published_at": "2026-12-10T08:26:57+00:00",
+    "content_hash": "f48f3012392daa654289ce5db0a4f8eafec902b24fcc9706bb4de4dca1e5b412",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Jetpack Compose에서 LazyRow의 한계를 넘기 위해 graphicsLayer와 3D 변환으로 커스텀 캐러셀을 구현하면서 발생한 터치 영역 계산 문제를 해결"
+  },
+  {
+    "article_id": "04e5bb9e09f20bf6",
+    "company": "네이버",
+    "title": "운영자의 시간을 아끼는 AI 에이전트 2부 - MCP 부터 Agent 설계까지",
+    "url": "https://d2.naver.com/helloworld/5073599",
+    "published_at": "2026-11-25T07:01:41+00:00",
+    "content_hash": "20b8baa1986739cf9bb7255a8435ed3eba202736c77bed55699876586fed2130",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM 에이전트가 OpenSearch 운영 문의에 자동 답변하도록 MCP 서버 응답 설계, 모델 판단과 코드 검증 역할 분리, 답변 형식 최적화를 통해 정확도를 높이고 토큰 사용량을 줄인 운영 자동화 시스템 구축."
+  },
+  {
+    "article_id": "c12df918688dab02",
+    "company": "네이버",
+    "title": "운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&A 운영 지식그래프",
+    "url": "https://d2.naver.com/helloworld/6934862",
+    "published_at": "2026-11-25T06:35:15+00:00",
+    "content_hash": "8c7ea6bcbc92c1522aab4e50549e68440f1a531a0801636d16158b6a76fd0214",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM으로 운영 이슈의 근본 원인 분석(RCA)과 Q&A를 추출하여 Neo4j 지식 그래프로 구축하고, 하이브리드 검색과 LLM 리랭킹을 활용해 반복되는 운영 문의에 자동으로 답변하는 에이전트 개발."
+  },
+  {
+    "article_id": "c45089f5ed5f1c95",
+    "company": "네이버",
+    "title": "AI가 만든 결과를 그대로 믿고 계신가요?",
+    "url": "https://d2.naver.com/helloworld/5512498",
+    "published_at": "2026-11-25T05:19:42+00:00",
+    "content_hash": "bae07ea55c44d7d12e22d9ca34fadbbf7011b7820fed4891888486ff70cbe314",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI가 생성한 코드와 테스트의 신뢰성을 검증하기 위해 돌연변이 테스팅, 훅 기반 규칙 강제, 에이전트 팀 분리 등 세 가지 메커니즘을 적용해 자기검증 한계를 극복하는 접근 방식."
+  },
+  {
+    "article_id": "1802317d576a813e",
+    "company": "네이버",
+    "title": "OmniEvaluator: AI 모델과 에이전트를 위한 통합 평가 프레임워크",
+    "url": "https://d2.naver.com/helloworld/4331341",
+    "published_at": "2026-11-25T04:38:18+00:00",
+    "content_hash": "6b1d78243033bb4585bdd006328c4e67fd3ef28ca0405306ffd6811dc17a4a0a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "텍스트, 이미지, 비디오, 오디오 모달리티를 지원하는 통합 평가 프레임워크 OmniEvaluator로 HF Transformers, vLLM, SGLang 등 추론 엔진과 lm-eval-harness, lmms-eval 등 평가 도구를 하나의 중간 스키마로 연결해 1,000개 이상 벤치마크를 단일 인터페이스에서 실행 및 재현 가능하게 구축."
+  },
+  {
+    "article_id": "1e233871daad1f14",
+    "company": "네이버",
+    "title": "AI 신입사원을 뉴스 데이터 시니어로 키우는 레포, news-data",
+    "url": "https://d2.naver.com/helloworld/3284900",
+    "published_at": "2026-11-23T07:51:06+00:00",
+    "content_hash": "f676738304cd29ab773a0f68a1d8032542e6eedb7c7963255576b31042561db4",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트가 뉴스 데이터 추출·분석 업무를 반복하며 도메인 지식을 습득하도록 회고와 PR 루프를 적용하여, 초기 에이전트를 조직 맥락을 이해하는 데이터 분석 수준으로 발전시키는 하네스 레포 구축."
+  },
+  {
+    "article_id": "d35a6517ce79daa5",
+    "company": "네이버",
+    "title": "새벽 3시 54분, Agent가 먼저 분석하고 처리했습니다",
+    "url": "https://d2.naver.com/helloworld/1126768",
+    "published_at": "2026-11-23T07:03:24+00:00",
+    "content_hash": "10b2c59346530b61e36939cd4d17956c1cf3f087c6c636418d0c786c0f1e4683",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "온콜 운영 업무에서 AI 에이전트가 알림 수집, 조사, 판정, 자동 조치까지 수행하도록 역량 정의, 실행 조건 설정, 안전망 구조화를 통해 사람의 개입을 최소화하는 무인 운영 자동화 시스템 개발."
+  },
+  {
+    "article_id": "043994e0282055e1",
+    "company": "네이버",
+    "title": "뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG",
+    "url": "https://d2.naver.com/helloworld/5087915",
+    "published_at": "2026-11-23T06:19:13+00:00",
+    "content_hash": "30a37c84dd3e8960647be514c6475a62f928ecd002bef07f46dc798da807eb24",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "기존 RAG의 토큰 낭비 문제를 해결하기 위해 계층 구조, 작업 메모리, 판정 게이트를 갖춘 Haema 메모리 아키텍처로 질문별 불필요한 토큰 로드를 제거하면서 99% 재현율을 달성하는 차세대 에이전트 메모리 시스템 설계."
+  },
+  {
+    "article_id": "1e29689340effa87",
+    "company": "네이버",
+    "title": "GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지",
+    "url": "https://d2.naver.com/helloworld/7131556",
+    "published_at": "2026-11-23T05:33:36+00:00",
+    "content_hash": "46c91beb645eee4d670eaddc7a293dd17bac053acad6bde2976d237ac241bcf2",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes Operator로 GPU 노드의 하드웨어 결함을 워크로드 시작 전에 자동으로 탐지하도록 상시 점검과 부하 검증 기능을 구현해 대규모 학습 중 노드 장애로 인한 성능 저하를 사전에 방지하는 검증 자동화 시스템."
+  },
+  {
+    "article_id": "9a796dfd53597ea4",
+    "company": "네이버",
+    "title": "Spark 배치 파이프라인 Distributed Tracing 도입",
+    "url": "https://d2.naver.com/helloworld/2526679",
+    "published_at": "2026-11-23T05:02:11+00:00",
+    "content_hash": "a8a8ade598f175ce5f3507cecf66118f42bd622633a9ba0afdd142379dc859ba",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Apache Spark 배치 파이프라인의 native distributed tracing 미지원 문제를 OpenTelemetry 플러그인으로 해결하여 비즈니스 로직 수정 없이 분산 추적 가능하게 만들고 성능 개선과 AI Agent 진단에 활용."
+  },
+  {
+    "article_id": "36ba2de335cf805a",
+    "company": "네이버",
+    "title": "온톨로지, 구축에서 활용까지. 질문이 답을 설계한다.",
+    "url": "https://d2.naver.com/helloworld/5037527",
+    "published_at": "2026-11-19T06:57:02+00:00",
+    "content_hash": "28f431c745b92a07ef23738bbd018da8957cefa2f824d8f6cc0e8a448102a1cf",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "온톨로지를 사용하여 분산된 레거시 데이터(DB, Open API, MCP)를 통합하고 자연어 쿼리를 함수 호출로 변환함으로써 LLM 단독이나 RAG 대비 정확한 상태 조회와 쓰기 작업을 모두 지원하는 에이전트 시스템 구축."
+  },
+  {
+    "article_id": "d3b1092de6fb15a3",
+    "company": "네이버",
+    "title": "Devops Agent 리포트 오이데~ 평가 야호~",
+    "url": "https://d2.naver.com/helloworld/0118355",
+    "published_at": "2026-11-19T06:47:44+00:00",
+    "content_hash": "6154e378222949b97000b59c3bc7b46f21bcea9a0d75fc2868d928707e3f99d1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "통합검색 알람 발생 시 LLM 기반 Devops Agent가 1분 내 장애 진단 리포트를 자동 생성하되, LLM 출력의 불확실성을 평가 프레임워크로 정량화하여 시스템 정확도를 도출하는 방법 구현."
+  },
+  {
+    "article_id": "8157cbca16036f51",
+    "company": "네이버",
+    "title": "부족한 건 모델이 아니라 팀 문서였다: 팀 공유 지식층 Third Brain 구축기",
+    "url": "https://d2.naver.com/helloworld/2622882",
+    "published_at": "2026-11-19T05:36:19+00:00",
+    "content_hash": "e780adfc4d96e2d7f439727bd8a0ce9e5875d238f5d29e12b93b616995556b0f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트가 팀 작업을 정확히 수행하지 못하는 근본 원인이 모델 성능이 아니라 팀 도메인 문서 부재임을 파악하고, 팀 위키를 AI가 읽고 쓰는 공유 지식층(Third Brain)으로 구축하여 에이전트 성능 향상."
+  },
+  {
+    "article_id": "b53124f30b6a8a28",
+    "company": "네이버",
+    "title": "노트북을 닫아도 개발은 계속된다: 자율 그래프 주도 개발",
+    "url": "https://d2.naver.com/helloworld/5976687",
+    "published_at": "2026-11-16T09:04:47+00:00",
+    "content_hash": "5013e051f9c28fe098049774a0dd1ffbf59bc993a5dcfdc0010ac878fb1f7490",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "기획서 변경을 자동으로 요구사항으로 변환하고 스펙 작성, 코드 구현, E2E 검증, 논리 감사를 AI Agent 루프로 자동화하는 Autonomous Graph-Driven Development로 개발 공수 86% 절감과 전체 비용 71% 절감 달성."
+  },
+  {
+    "article_id": "0c9bc27a0d07f027",
+    "company": "네이버",
+    "title": "Image AI 서빙 최적화: CPU와 GPU의 빈 시간을 줄여 H100 67장을 절감하기까지",
+    "url": "https://d2.naver.com/helloworld/9994827",
+    "published_at": "2026-11-16T08:52:31+00:00",
+    "content_hash": "2804edecb0c5ad0b2a1bb5545afc2ddaef2c169d344c09a4319b74dcd1a262c6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LitServe 전환과 함께 Image AI 서빙에서 불필요한 인코딩/디코딩 제거, CPU·GPU 대기 시간 최소화, 여러 서비스의 GPU 공유를 통해 H100 환산 67장 절감과 응답 속도 및 처리량 개선 달성."
+  }
+]

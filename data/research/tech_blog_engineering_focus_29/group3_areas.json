@@ -1046,7 +1046,7 @@
   },
   {
     "company": "네이버",
-    "article_count": 49,
+    "article_count": 63,
     "areas": [
       {
         "area_name": "서비스 클라이언트 성능·품질과 로그 처리 파이프라인",
@@ -1500,6 +1500,138 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "136d55900933ebe8",
+            "title": "에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구",
+            "url": "https://d2.naver.com/helloworld/3643442",
+            "similarity": 0.8625,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "LLM 기반 에이전트 시스템에서 워크플로와의 경계를 명확히 하고 하네스 설계, 도구 정의, MCP/A2A 프로토콜을 통해 효과적인 에이전트 아키텍처 구현",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "04e5bb9e09f20bf6",
+            "title": "운영자의 시간을 아끼는 AI 에이전트 2부 - MCP 부터 Agent 설계까지",
+            "url": "https://d2.naver.com/helloworld/5073599",
+            "similarity": 0.8814,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "LLM 에이전트가 OpenSearch 운영 문의에 자동 답변하도록 MCP 서버 응답 설계, 모델 판단과 코드 검증 역할 분리, 답변 형식 최적화를 통해 정확도를 높이고 토큰 사용량을 줄인 운영 자동화 시스템 구축.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "c12df918688dab02",
+            "title": "운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&A 운영 지식그래프",
+            "url": "https://d2.naver.com/helloworld/6934862",
+            "similarity": 0.8825,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "LLM으로 운영 이슈의 근본 원인 분석(RCA)과 Q&A를 추출하여 Neo4j 지식 그래프로 구축하고, 하이브리드 검색과 LLM 리랭킹을 활용해 반복되는 운영 문의에 자동으로 답변하는 에이전트 개발.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "1e233871daad1f14",
+            "title": "AI 신입사원을 뉴스 데이터 시니어로 키우는 레포, news-data",
+            "url": "https://d2.naver.com/helloworld/3284900",
+            "similarity": 0.8665,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "AI 에이전트가 뉴스 데이터 추출·분석 업무를 반복하며 도메인 지식을 습득하도록 회고와 PR 루프를 적용하여, 초기 에이전트를 조직 맥락을 이해하는 데이터 분석 수준으로 발전시키는 하네스 레포 구축.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "d35a6517ce79daa5",
+            "title": "새벽 3시 54분, Agent가 먼저 분석하고 처리했습니다",
+            "url": "https://d2.naver.com/helloworld/1126768",
+            "similarity": 0.8628,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "온콜 운영 업무에서 AI 에이전트가 알림 수집, 조사, 판정, 자동 조치까지 수행하도록 역량 정의, 실행 조건 설정, 안전망 구조화를 통해 사람의 개입을 최소화하는 무인 운영 자동화 시스템 개발.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "043994e0282055e1",
+            "title": "뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG",
+            "url": "https://d2.naver.com/helloworld/5087915",
+            "similarity": 0.8693,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "기존 RAG의 토큰 낭비 문제를 해결하기 위해 계층 구조, 작업 메모리, 판정 게이트를 갖춘 Haema 메모리 아키텍처로 질문별 불필요한 토큰 로드를 제거하면서 99% 재현율을 달성하는 차세대 에이전트 메모리 시스템 설계.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "1e29689340effa87",
+            "title": "GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지",
+            "url": "https://d2.naver.com/helloworld/7131556",
+            "similarity": 0.8671,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "Kubernetes Operator로 GPU 노드의 하드웨어 결함을 워크로드 시작 전에 자동으로 탐지하도록 상시 점검과 부하 검증 기능을 구현해 대규모 학습 중 노드 장애로 인한 성능 저하를 사전에 방지하는 검증 자동화 시스템.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "36ba2de335cf805a",
+            "title": "온톨로지, 구축에서 활용까지. 질문이 답을 설계한다.",
+            "url": "https://d2.naver.com/helloworld/5037527",
+            "similarity": 0.8766,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "온톨로지를 사용하여 분산된 레거시 데이터(DB, Open API, MCP)를 통합하고 자연어 쿼리를 함수 호출로 변환함으로써 LLM 단독이나 RAG 대비 정확한 상태 조회와 쓰기 작업을 모두 지원하는 에이전트 시스템 구축.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "8157cbca16036f51",
+            "title": "부족한 건 모델이 아니라 팀 문서였다: 팀 공유 지식층 Third Brain 구축기",
+            "url": "https://d2.naver.com/helloworld/2622882",
+            "similarity": 0.8667,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "AI 에이전트가 팀 작업을 정확히 수행하지 못하는 근본 원인이 모델 성능이 아니라 팀 도메인 문서 부재임을 파악하고, 팀 위키를 AI가 읽고 쓰는 공유 지식층(Third Brain)으로 구축하여 에이전트 성능 향상.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "b53124f30b6a8a28",
+            "title": "노트북을 닫아도 개발은 계속된다: 자율 그래프 주도 개발",
+            "url": "https://d2.naver.com/helloworld/5976687",
+            "similarity": 0.8786,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "기획서 변경을 자동으로 요구사항으로 변환하고 스펙 작성, 코드 구현, E2E 검증, 논리 감사를 AI Agent 루프로 자동화하는 Autonomous Graph-Driven Development로 개발 공수 86% 절감과 전체 비용 71% 절감 달성.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "0c9bc27a0d07f027",
+            "title": "Image AI 서빙 최적화: CPU와 GPU의 빈 시간을 줄여 H100 67장을 절감하기까지",
+            "url": "https://d2.naver.com/helloworld/9994827",
+            "similarity": 0.8693,
+            "roles": [
+              "data-ai",
+              "frontend"
+            ],
+            "engineering_focus": "LitServe 전환과 함께 Image AI 서빙에서 불필요한 인코딩/디코딩 제거, CPU·GPU 대기 시간 최소화, 여러 서비스의 GPU 공유를 통해 H100 환산 67장 절감과 응답 속도 및 처리량 개선 달성.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -1704,6 +1836,18 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "c5d7db8de0b80128",
+            "title": "Jetpack Compose 기반 커스텀 3D 캐러셀 개발기",
+            "url": "https://d2.naver.com/helloworld/7426315",
+            "similarity": 0.8625,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "Jetpack Compose에서 LazyRow의 한계를 넘기 위해 graphicsLayer와 3D 변환으로 커스텀 캐러셀을 구현하면서 발생한 터치 영역 계산 문제를 해결",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -1917,6 +2061,30 @@
             "title_only_roles": [
               "backend"
             ]
+          },
+          {
+            "article_id": "1f61e924bcc19617",
+            "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
+            "url": "https://d2.naver.com/helloworld/8385956",
+            "similarity": 0.8641,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "대규모 엣지 인프라에서 양자내성암호로 전환하여 미래의 암호학적 위협에 대응하는 보안 아키텍처 구축",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "9a796dfd53597ea4",
+            "title": "Spark 배치 파이프라인 Distributed Tracing 도입",
+            "url": "https://d2.naver.com/helloworld/2526679",
+            "similarity": 0.8752,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "Apache Spark 배치 파이프라인의 native distributed tracing 미지원 문제를 OpenTelemetry 플러그인으로 해결하여 비즈니스 로직 수정 없이 분산 추적 가능하게 만들고 성능 개선과 AI Agent 진단에 활용.",
+            "title_only_roles": []
           }
         ],
         "roles": [

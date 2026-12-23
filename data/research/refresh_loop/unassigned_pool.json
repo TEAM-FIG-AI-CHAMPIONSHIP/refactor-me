@@ -208,6 +208,128 @@
         "loop_id": "first-1223-gabia"
       }
     },
+    "네이버": {
+      "1802317d576a813e": {
+        "title": "OmniEvaluator: AI 모델과 에이전트를 위한 통합 평가 프레임워크",
+        "url": "https://d2.naver.com/helloworld/4331341",
+        "published_at": "2026-11-25T04:38:18+00:00",
+        "engineering_focus": "텍스트, 이미지, 비디오, 오디오 모달리티를 지원하는 통합 평가 프레임워크 OmniEvaluator로 HF Transformers, vLLM, SGLang 등 추론 엔진과 lm-eval-harness, lmms-eval 등 평가 도구를 하나의 중간 스키마로 연결해 1,000개 이상 벤치마크를 단일 인터페이스에서 실행 및 재현 가능하게 구축.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "naver-02",
+            "area_name": "AI 에이전트 개발 환경과 GPU·LLM 서빙 인프라",
+            "similarity": 0.8499
+          },
+          {
+            "area_id": "naver-04",
+            "area_name": "대규모 데이터 파이프라인과 시계열 모니터링 저장소 운영",
+            "similarity": 0.8432
+          }
+        ],
+        "loop_id": "first-1223-naver"
+      },
+      "560d9cfdfe61e0f3": {
+        "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
+        "url": "https://d2.naver.com/helloworld/1793962",
+        "published_at": "2026-12-10T01:43:24+00:00",
+        "engineering_focus": "Cilium 포크의 유지보수 부담을 해결하기 위해 eBPF 기반 독립된 Egress Gateway를 tcx multi-prog으로 재구현하여 CNI로부터 분리",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "naver-04",
+            "area_name": "대규모 데이터 파이프라인과 시계열 모니터링 저장소 운영",
+            "similarity": 0.8542
+          },
+          {
+            "area_id": "naver-01",
+            "area_name": "서비스 클라이언트 성능·품질과 로그 처리 파이프라인",
+            "similarity": 0.8369
+          }
+        ],
+        "loop_id": "first-1223-naver"
+      },
+      "589711807508b3fb": {
+        "title": "JuiceFS P2P 워밍업 — GPU 노드들이 캐시를 서로 나눠 채우게 하기",
+        "url": "https://d2.naver.com/helloworld/9583491",
+        "published_at": "2026-12-10T08:37:11+00:00",
+        "engineering_focus": "여러 GPU 노드가 동시에 JuiceFS 캐시를 워밍업할 때 P2P 기반 블록 공유로 오브젝트 스토리지 중복 전송을 줄이고 워밍업 속도를 향상",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "naver-03",
+            "area_name": "언어 런타임 동작과 저수준 코드 정합성",
+            "similarity": 0.8605
+          },
+          {
+            "area_id": "naver-01",
+            "area_name": "서비스 클라이언트 성능·품질과 로그 처리 파이프라인",
+            "similarity": 0.858
+          }
+        ],
+        "loop_id": "first-1223-naver"
+      },
+      "bbe4786079e0d9d9": {
+        "title": "Kubernetes에서 HBase WAL 저장소 고르기",
+        "url": "https://d2.naver.com/helloworld/0483461",
+        "published_at": "2026-12-10T08:23:50+00:00",
+        "engineering_focus": "HBase를 Kubernetes에서 운영하기 위해 WAL과 HFile을 서로 다른 저장소(HDFS와 JuiceFS)에 분리하여 성능과 가용성을 최적화",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "naver-02",
+            "area_name": "AI 에이전트 개발 환경과 GPU·LLM 서빙 인프라",
+            "similarity": 0.8326
+          },
+          {
+            "area_id": "naver-04",
+            "area_name": "대규모 데이터 파이프라인과 시계열 모니터링 저장소 운영",
+            "similarity": 0.8303
+          }
+        ],
+        "loop_id": "first-1223-naver"
+      },
+      "c45089f5ed5f1c95": {
+        "title": "AI가 만든 결과를 그대로 믿고 계신가요?",
+        "url": "https://d2.naver.com/helloworld/5512498",
+        "published_at": "2026-11-25T05:19:42+00:00",
+        "engineering_focus": "AI가 생성한 코드와 테스트의 신뢰성을 검증하기 위해 돌연변이 테스팅, 훅 기반 규칙 강제, 에이전트 팀 분리 등 세 가지 메커니즘을 적용해 자기검증 한계를 극복하는 접근 방식.",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "naver-02",
+            "area_name": "AI 에이전트 개발 환경과 GPU·LLM 서빙 인프라",
+            "similarity": 0.8779
+          },
+          {
+            "area_id": "naver-03",
+            "area_name": "언어 런타임 동작과 저수준 코드 정합성",
+            "similarity": 0.8758
+          }
+        ],
+        "loop_id": "first-1223-naver"
+      },
+      "d3b1092de6fb15a3": {
+        "title": "Devops Agent 리포트 오이데~ 평가 야호~",
+        "url": "https://d2.naver.com/helloworld/0118355",
+        "published_at": "2026-11-19T06:47:44+00:00",
+        "engineering_focus": "통합검색 알람 발생 시 LLM 기반 Devops Agent가 1분 내 장애 진단 리포트를 자동 생성하되, LLM 출력의 불확실성을 평가 프레임워크로 정량화하여 시스템 정확도를 도출하는 방법 구현.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "naver-01",
+            "area_name": "서비스 클라이언트 성능·품질과 로그 처리 파이프라인",
+            "similarity": 0.8588
+          },
+          {
+            "area_id": "naver-02",
+            "area_name": "AI 에이전트 개발 환경과 GPU·LLM 서빙 인프라",
+            "similarity": 0.854
+          }
+        ],
+        "loop_id": "first-1223-naver"
+      }
+    },
     "넥스트리": {
       "13cfed70e447108c": {
         "title": "에이전트의 도구 실행 경로를 native tool calling으로 전환하다",
