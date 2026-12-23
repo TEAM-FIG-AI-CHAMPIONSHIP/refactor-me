@@ -5770,7 +5770,7 @@
   },
   {
     "company": "한컴",
-    "article_count": 20,
+    "article_count": 17,
     "areas": [
       {
         "area_name": "에이전틱 AI 시스템 아키텍처 설계",
@@ -5847,17 +5847,15 @@
             ]
           },
           {
-            "article_id": "4e3bc98c48f41740",
-            "title": "Post-LLM 시대: 조합형 AI 생태계에 대한 아키텍처 분석",
-            "url": "https://tech.hancom.com/post-llm/",
-            "similarity": 0.9028,
+            "article_id": "62e570d3d1cf32fb",
+            "title": "오버나이트 에이전트 플릿(Overnight Agent Fleet) 구축 체크리스트",
+            "url": "https://tech.hancom.com/overnight-agent-fleet/",
+            "similarity": 0.8884,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "단일 거대 LLM의 비용·지연·환각·보안 한계를 해결하기 위해 LLM·LAM·MoE·SLM·MLM·VLM·LCM·SAM을 작업 특성별로 선택·오케스트레이션하는 Composable AI 아키텍처를 분석한다.",
-            "title_only_roles": [
-              "data-ai"
-            ]
+            "engineering_focus": "LLM과 MCP 표준 기반 자율 에이전트를 밤사이 병렬로 운영하여 반복 작업을 처리하되, 격리·검증·사람 승인을 갖춘 오케스트레이션 계층과 사내 지식 베이스 구축으로 비동기 작업 플릿을 안전하게 확장하는 아키텍처.",
+            "title_only_roles": []
           }
         ],
         "id": "hancom-01",
@@ -5995,32 +5993,6 @@
             ],
             "engineering_focus": "HWP/HWPX 문서를 AI 학습 데이터로 활용하기 위해 공개 포맷과 HWPReader·H2Orestart·pyhwp·hwplib 생태계를 비교하고 구조 정보를 의미 단위로 추출하는 Open Data Loader와 공식 오픈소스 확장 전략을 제안한다.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "11ca269361b712d7",
-            "title": "한/글 문서 파일 형식: Python을 통한 HWPX 포맷 파싱하기 (2)",
-            "url": "https://tech.hancom.com/python-hwpx-parsing-2/",
-            "similarity": 0.8998,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "HWPX의 본문·서식을 Python으로 복원하기 위해 section.xml의 p/run/t 계층과 paraPrIDRef·charPrIDRef를 파싱하고 header.xml refList의 문단·글자 모양을 ID로 연결하는 XML 파서를 구현한다.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "a5642372abe3d77e",
-            "title": "한/글 문서 파일 형식: Python을 통한 HWP 포맷 파싱하기 (2)",
-            "url": "https://tech.hancom.com/python-hwp-parsing-2/",
-            "similarity": 0.8869,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "바이너리 HWP 본문을 Python에서 추출하기 위해 OLE BodyText/Section 스트림을 zlib로 해제하고 HWPTAG_PARA_* 레코드와 제어문자를 해석해 Document–Section–Para–Control 구조로 복원한다.",
-            "title_only_roles": [
-              "backend"
-            ]
           }
         ],
         "id": "hancom-02",
@@ -6193,18 +6165,6 @@
             "similarity": 0.8625,
             "roles": [],
             "engineering_focus": "Kubernetes에서 Running 상태만으로 감지하기 어려운 애플리케이션 장애에 자동 대응하기 위해 Liveness·Readiness·Startup Probe와 HTTP·exec·gRPC Health Check를 조합해 재시작·트래픽 차단·기동 보호를 구현한다.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "655f591fd59c0607",
-            "title": "워크플로 자동화 도구(n8n)의 서비스 자동화 전략",
-            "url": "https://tech.hancom.com/workflow-n8n-service/",
-            "similarity": 0.8786,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "워크플로 자동화에서 REST API의 고정 구조와 LLM 활용 한계를 보완하기 위해 n8n의 정형 작업은 API로 처리하고 복잡한 작업은 기존 API를 tool/resource로 감싼 MCP Wrapping Layer와 AI Agent에 위임하는 하이브리드 구조를 제안한다.",
             "title_only_roles": []
           },
           {
