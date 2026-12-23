@@ -503,7 +503,7 @@
   },
   {
     "company": "카카오",
-    "article_count": 69,
+    "article_count": 62,
     "areas": [
       {
         "area_name": "파운데이션 모델 학습·서빙과 AI 안전성",
@@ -642,58 +642,6 @@
               "data-ai"
             ],
             "engineering_focus": "추론/비추론 응답이 한 모델에 공존하는 하이브리드 멀티모달 모델 Kanana-v-4b-hybrid 개발에서, 한국어 답변의 의미론적 동치를 판정하는 검증기를 설계하고, 온라인 강화학습 시 vLLM 추론 엔진과 FSDP 학습 엔진 간 토큰 확률 분포 불일치를 Truncated Importance Sampling(TIS)으로 보정한 사례.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "5f148222e8a29941",
-            "title": "더 똑똑하고 효율적인 Kanana-2 오픈소스 공개",
-            "url": "https://tech.kakao.com/posts/804",
-            "similarity": 0.8918,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "Agentic AI 구현에 최적화된 언어모델 Kanana-2를 오픈소스로 공개하며, MLA(Multi-head Latent Attention)와 MoE 아키텍처 도입으로 메모리 사용량을 줄여 Long Context·대규모 동시 요청 처리량을 높이고 Multi-turn Tool Calling 성능을 기존 대비 3배 이상 개선.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "7713e7a014117e21",
-            "title": "더욱 똑똑하게 답하며, 더욱 풍부한 감정표현을 향한 Kanana-o의 진화 과정",
-            "url": "https://tech.kakao.com/posts/802",
-            "similarity": 0.8743,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "Kanana-o의 발화 표현력을 개선하기 위해 DPO 학습을 적용하고, 감정·음색별 표현력 변화를 모델 기반(Gemini) 자동 평가와 사람 평가 간 상관관계(Pearson 0.577 vs 사람 간 0.688)로 검증했으며 화자 유사도(ERes2Net-v2)까지 정량 측정한 과정.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "29fe17bdaed75bc7",
-            "title": "한국어와 이미지를 한 번에, 카카오의 멀티모달 임베딩 모델 개발기",
-            "url": "https://tech.kakao.com/posts/801",
-            "similarity": 0.883,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "텍스트-이미지 검색을 위한 멀티모달 임베딩 모델 Kanana-v-embedding 개발에서, 정답과의 유사도 임계값을 기준으로 적절한 난이도의 샘플만 골라내는 Positive-aware Hard Negative Mining 기법과 한국어 특화 데이터셋 KoEmbed를 구축한 과정.",
-            "title_only_roles": [
-              "data-ai"
-            ]
-          },
-          {
-            "article_id": "c45a0acd3f77e596",
-            "title": "Agentic AI를 향한 카나나 모델의 진화",
-            "url": "https://tech.kakao.com/posts/779",
-            "similarity": 0.8978,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "카나나 모델군의 Agentic AI 진화 방향을 소개하며, MLA(Multi-head Latent Attention)와 MoE를 적용해 추론 처리량을 높인 Kanana-2와, Kanana-v(비전)·Kanana-a(음성) 서브모델을 결합해 만든 Any-to-Any 옴니모델 Kanana-o의 개발 접근을 정리.",
             "title_only_roles": [
               "data-ai"
             ]
@@ -1343,21 +1291,7 @@
           "backend": 2,
           "data-ai": 2
         },
-        "evidence": [
-          {
-            "article_id": "1d60a50e125e4117",
-            "title": "MySQL DATETIME, TIMESTAMP 데이터 타입에 대한 분석",
-            "url": "https://tech.kakao.com/posts/778",
-            "similarity": 0.9427,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "MySQL의 DATETIME·TIMESTAMP 데이터 타입이 정수부/소수부(Fractional Seconds)를 나눠 바이너리로 패킹해 저장하는 내부 구조와, 타임존 반영 여부 차이에 따른 저장 범위·용도 선택 기준을 분석.",
-            "title_only_roles": [
-              "backend"
-            ]
-          }
-        ],
+        "evidence": [],
         "id": "kakao-04",
         "proposals": {
           "new": [
@@ -1512,32 +1446,6 @@
               "backend"
             ],
             "engineering_focus": "비동기로 분리된 컴포넌트(API 서버-Report 서버) 간 상태 갱신 시점이 어긋나며 발생한 SMS 전송 리포트 유실(Dual Write) 문제를, 읽기/쓰기 트랜잭션 격리가 실제로 필요한지 재검토하고 Single Writer Principle로 쓰기를 직렬화해 경쟁 조건 자체를 제거하는 아키텍처로 전환한 사례.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "d25f29fbbb6699fc",
-            "title": "PostgreSQL to ES: (1) Kafka Connect CDC 파이프라인 구성",
-            "url": "https://tech.kakao.com/posts/776",
-            "similarity": 0.8932,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "PostgreSQL 데이터를 ES에 동기화하던 복잡한 배치+RabbitMQ 파이프라인을, Debezium과 ByLogicalTableRouter로 여러 테이블의 CDC 이벤트를 단일 토픽으로 라우팅하는 Kafka Connect 기반 파이프라인으로 대체해 장애 지점을 줄이고 인덱싱 속도를 47% 개선한 구성기.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "2d6f4a0c9f5d6cac",
-            "title": "PostgreSQL to ES: (2) Kafka Connect 트러블슈팅",
-            "url": "https://tech.kakao.com/posts/777",
-            "similarity": 0.8825,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "PostgreSQL to ES CDC 파이프라인 운영 중 Debezium이 변경 없는 테이블에서 LSN 피드백을 보내지 않아 WAL이 쌓여 Disk Full이 발생하는 문제를 heartbeat 설정과 커스텀 스냅샷 쿼리(SnapshotQuery SPI)로 해결하고, ES Sink Connector의 버전 충돌 원인을 디버그 로그 레벨 전환으로 추적한 트러블슈팅기.",
             "title_only_roles": [
               "backend"
             ]

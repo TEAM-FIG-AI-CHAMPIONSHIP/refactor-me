@@ -654,18 +654,18 @@
       "mark": "카",
       "logoSrc": "/companies/kakao.png",
       "careersUrl": "https://careers.kakao.com/jobs",
-      "evidenceCount": 30,
+      "evidenceCount": 23,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 13
+          "evidenceCount": 10
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 22
+          "evidenceCount": 18
         }
       ]
     },
