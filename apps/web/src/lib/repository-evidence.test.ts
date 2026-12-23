@@ -714,11 +714,47 @@ describe("selectRepositoryEvidenceFiles", () => {
     expect(backend).toContain("pyproject.toml");
     expect(backend).toContain("tests/test_parser.py");
 
-    // 둘째 칸은 서버·백엔드에만 있습니다.
+    // 엔드포인트 칸은 서버·백엔드에만 있습니다.
     const dataAi = selectRepositoryEvidenceFiles(files, "data-ai").map(
       (file) => file.path,
     );
     expect(dataAi).not.toContain("src/api/app.py");
+  });
+
+  it("gives mobile one slot for push and permission files besides repository implementations (#408)", () => {
+    // 17th-team6-android 의 모습입니다. 저장소 구현 파일이 푸시 · 권한 파일보다 커서,
+    // 한 목록일 때는 직무 칸을 늘 저장소 구현이 가져갔습니다.
+    const repository = "data/src/main/java/app/data/repository";
+    const fcm = "background/src/main/java/app/fcm/FcmService.kt";
+    const files = [
+      ...Array.from({ length: 6 }, (_, index) =>
+        treeFile(
+          `presentation/src/main/java/app/feature${index}/Screen.kt`,
+          30_000 + index,
+        ),
+      ),
+      treeFile(`${repository}/RunningSessionRepositoryImpl.kt`, 9_000),
+      treeFile(`${repository}/FeedRepositoryImpl.kt`, 8_000),
+      treeFile(fcm, 6_000),
+      treeFile("build.gradle.kts", 900),
+      treeFile("app/src/test/java/app/FeedViewModelTest.kt", 5_000),
+    ];
+
+    const mobile = selectRepositoryEvidenceFiles(files, "mobile").map(
+      (file) => file.path,
+    );
+    expect(mobile).toHaveLength(8);
+    expect(mobile).toContain(`${repository}/RunningSessionRepositoryImpl.kt`);
+    expect(mobile).toContain(fcm);
+    // 설정 · 테스트 자리는 그대로이고, 줄어드는 것은 소스 자리입니다.
+    expect(mobile).toContain("build.gradle.kts");
+    expect(mobile).toContain("app/src/test/java/app/FeedViewModelTest.kt");
+
+    // 둘째 칸은 모바일에서만 이 파일을 받습니다.
+    const frontend = selectRepositoryEvidenceFiles(files, "frontend").map(
+      (file) => file.path,
+    );
+    expect(frontend).not.toContain(fcm);
   });
 
   it("does not give a role file slot to a file under a bench folder (#399 리뷰)", () => {

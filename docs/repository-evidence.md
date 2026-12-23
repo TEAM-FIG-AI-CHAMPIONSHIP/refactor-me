@@ -180,6 +180,58 @@ src/engine/interpretation/registry.ts (73KB 판정표)
 | v19 | #394 | 목 데이터 파일 감점, `Package.swift` 를 설정 파일로 봄 |
 | v20 | #390 | 서버·백엔드 직무 칸 목록(워커 · 스케줄러 · 접근 설정 · 실시간 통신), 패키지 이름으로 쓰인 `example` 감점 예외 |
 
+### v25 — 모바일에 권한 · 푸시 파일용 직무 칸을 하나 더 둠
+
+| | v24 | v25 |
+| --- | ---: | ---: |
+| 모바일 (13) | 70.4% · 17.3% | **73.8% · 15.4%** |
+| 웹 프론트엔드 (9) · 서버·백엔드 (12) · 데이터·AI (13) | 그대로 | 그대로 |
+| 전체 (47) | 75.9% · 13.9% | **76.8% · 13.4%** |
+
+재현율 · 낭비율이고 정답지는 8판입니다. 조정용은 74.0% → 75.6%, 확인용은 78.5% 그대로
+입니다. 10칸은 78.3% → 79.2%, 12칸은 81.2% → 82.1% 입니다. 4칸은 재현율 51.4% → 51.6%,
+낭비율 11.7% → 12.8% 입니다. v24(#405)는 표본에서 고르는 파일을 바꾸지 않아 v23 과 같은
+값입니다.
+
+**무엇이 문제였나.** #340 B 다시 점검에서 모바일 4곳 모두 푸시 · 권한 후보가 나오지
+않았습니다. 모바일 직무 칸은 한 칸이고 목록에 맞는 파일 가운데 점수 1등이 들어가는데,
+"로컬 데이터 · 오프라인 처리" 의 파일명 낱말 `repositoryimpl` 이 저장소 구현 파일을 모두
+잡아 늘 이겼습니다. 17th-team6-android 는 목록에 맞는 파일 1~4등이 모두
+`…RepositoryImpl.kt` 였고 `FcmService.kt` 는 5등, 18th-team5-iOS 는
+`PicturePermissionClientImpl.swift` 가 11등이었습니다(#408).
+
+**바꾼 것.** v21 의 서버·백엔드 엔드포인트 칸과 같은 방식입니다. 런타임 권한 · 푸시 알림
+줄을 모바일 목록에서 떼어 둘째 칸 목록(`MOBILE_DEVICE_FILES`)으로 옮겼습니다. 칸은 소스
+자리에서 가져옵니다(직무 칸 2 + 소스 4 + 설정 1 + 테스트 1). 맞는 파일이 없으면 칸을 쓰지
+않아 전과 같습니다.
+
+| 고치는 법 | 전체 | 모바일 |
+| --- | --- | --- |
+| 지금(v24) | 75.9% · 13.9% | 70.4% · 17.3% |
+| `repositoryimpl` 을 목록에서 뺌 | 75.0% · 14.7% | 67.1% · 20.2% |
+| 권한 · 푸시를 둘째 칸으로(v25) | 76.8% · 13.4% | 73.8% · 15.4% |
+| 둘 다 | 75.5% · 14.4% | 69.1% · 19.2% |
+
+`repositoryimpl` 을 빼지 않은 이유는, 그 낱말로 들어오던 파일 4개
+(`CalendarRecordRepositoryImpl.swift`, `HedgeRepositoryImpl.kt`,
+`RunningSessionRepositoryImpl.kt`, `film_roll_repository_impl.dart`)가 모두 정답지
+파일이기 때문입니다.
+
+| 표본 · 저장소 | 바뀐 것 |
+| --- | --- |
+| dpm-team5-ios (조정용) | 5/8 → 6/8. `PicturePermissionClientImpl.swift`(사진 접근 권한)가 들어옴 |
+| dpm-team6-android (조정용) | 3/6 → 4/6. `fcm/FcmService.kt`(푸시 수신)가 들어옴 |
+| chaerok-fe (조정용) | 4/7 → 5/7. `location_permission_service.dart`(위치 권한)가 들어옴 |
+| 17th-team6-android(#340 점검) | `MyPageScreen.kt` 대신 `FcmService.kt` |
+| 18th-team5-iOS(#340 점검) | `FreeRecordDateSelectionSheet.swift` 대신 `PicturePermissionClientImpl.swift` |
+| trouble-painter(#340 점검) | `routes_setting.dart` 대신 `notification_request_permission_usecase.dart` |
+| Took-APP(#340 점검) | `app.config.js` 대신 `api/notification.ts` |
+
+**남은 한계.** 오른 표본 셋이 모두 조정용이고 확인용은 그대로입니다(v21 과 같은 한계).
+Took-APP 에서는 권한 선언과 환경 분기가 든 `app.config.js` 가 빠져, 이 파일로 나오던
+런타임 권한 · 환경별 설정 분리 후보(둘 다 다시 점검에서 애매)가 사라질 수 있습니다.
+#402 에서 데이터·AI · 공통 경험에는 칸을 더 두지 않기로 했는데, 그때는 칸을 둬도
+재현율이 오르지 않았고 이번에는 표본 셋에서 오릅니다.
 ### v24 — 테스트 파일과 본체를 변종으로 보지 않고, `Makefile` 은 따로 보내지 않음
 
 벤치 숫자는 v23 과 같습니다(전체 75.9% · 13.9%). 표본 47개의 8칸 선별은 하나도 바뀌지
