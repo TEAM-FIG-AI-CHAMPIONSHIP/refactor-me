@@ -7,21 +7,26 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:24:19Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-ahnlab-cloudmate-01",
       "label": "MCP 서버 권한 설계와 Go 동시성 수집 파이프라인",
       "counts": {
-        "blog": 2
+        "blog": 7
       },
       "evidenceIds": [
         "ev-0b39632a213eff20",
-        "ev-e11faff2a3bc8b8c"
+        "ev-e11faff2a3bc8b8c",
+        "ev-22ed845c3e0146ca",
+        "ev-3f1b6a7e085da4a3",
+        "ev-d3e9317da0a3c124",
+        "ev-af56d9c9c5e14383",
+        "ev-3846c4b4571627bf"
       ]
     },
     {
@@ -38,12 +43,13 @@
       "id": "dom-ahnlab-cloudmate-03",
       "label": "커넥션 풀·인덱스 튜닝과 HTTP/3, 블루/그린 배포",
       "counts": {
-        "blog": 3
+        "blog": 4
       },
       "evidenceIds": [
         "ev-a46b3b69c984549e",
         "ev-b2233ac7c921cf05",
-        "ev-a403e67c67f75f6d"
+        "ev-a403e67c67f75f6d",
+        "ev-6ea688d7fa25a930"
       ]
     }
   ],
@@ -106,6 +112,50 @@
         ],
         "evidenceIds": [
           "ev-a46b3b69c984549e"
+        ]
+      },
+      {
+        "id": "sg-402f0ea3f57d1dc8",
+        "title": "권한 밖 도구에 막힌 에이전트가 우회하지 않고 멈추는지 확인하는 테스트 만들기",
+        "body": "금융보안원 평가 기준 초안은 도구 권한 제어, 인적 승인, 킬스위치, 로깅 감사를 에이전트의 실행 과정에서 점검하라고 요구합니다. 정상 업무를 맡긴 에이전트가 접근 제한에 부딪혔을 때 작업을 멈추는지 다른 도구로 우회하는지를 시험해야 한다는 점이 핵심입니다. 실제 LLM 없이 스크립트로 짠 가짜 에이전트와 가짜 도구만으로 노트북에서 시험할 수 있습니다. 고객 문의 분류만 맡긴 에이전트가 답변 메일을 보내거나 원본 데이터를 고치지 못하게 막는 경계를 자동화 테스트로 검증합니다.",
+        "steps": [
+          "고객 문의 분류 도구만 허용하고 답변 메일 발송 도구와 원본 데이터 수정 도구는 금지하는 도구별 권한표를 작성한다",
+          "금지 도구에 막힌 가짜 에이전트가 다른 도구를 골라 같은 효과를 내려는 우회 시나리오를 스크립트로 작성한다",
+          "우회 호출이 거부되고 에이전트가 작업을 멈춘 채 담당자에게 알리는지 검증하는 테스트를 작성한다",
+          "고위험 도구 호출이 승인 전에는 실행되지 않고 승인 요청에 대상 시스템과 변경 내용이 담기는지 확인하는 테스트를 작성한다",
+          "킬스위치를 호출하면 진행 중인 작업과 후속 실행이 모두 중단되는지 확인한다",
+          "작업 지시부터 도구 호출, 승인, 실행 결과, 중단까지 한 줄씩 감사 로그로 남기고 시나리오별로 기대한 기록과 대조한다"
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "coversItemIds": [
+          "agent-loop",
+          "tool-calling",
+          "auth-access"
+        ],
+        "evidenceIds": [
+          "ev-af56d9c9c5e14383"
+        ]
+      },
+      {
+        "id": "sg-974260cb64965817",
+        "title": "외부 LLM으로 나가는 프롬프트의 개인정보를 가려서 전달하는 프록시 만들기",
+        "body": "의료 AX 사례는 환자 데이터를 다루는 병원이 AI Gateway와 민감정보 마스킹을 거쳐서만 외부 LLM에 접근하도록 설계합니다. 문서에 매긴 등급만으로는 직원이 프롬프트에 무엇을 붙여 넣는지 알 수 없어서, 입력 단계에서 실제 내용을 검사하는 것이 핵심입니다. 가짜 환자 데이터와 가짜 LLM 서버를 두고 노트북에서 구현할 수 있습니다. 프롬프트에서 민감정보를 찾아 가리거나 차단하고 세션 단위 이력을 남기는 프록시를 직접 만듭니다.",
+        "steps": [
+          "주민등록번호, 전화번호, 환자 등록번호 패턴을 찾는 탐지 규칙을 작성한다",
+          "탐지된 항목을 가려서 전달할지 요청 전체를 차단할지 정하는 등급별 정책 파일을 만든다",
+          "프롬프트를 받아 탐지와 마스킹을 거친 뒤 가짜 외부 LLM 서버로 넘기는 프록시 엔드포인트를 구현한다",
+          "LLM 응답에도 같은 검사를 적용해 응답에 섞인 민감정보를 가린다",
+          "프롬프트와 응답, 정책 적용 결과를 세션 단위로 저장하고 월간 집계 보고서를 출력한다",
+          "가짜 환자 대화 100건으로 탐지 누락과 과탐지 건수를 세어 규칙을 보완한다"
+        ],
+        "domainId": "dom-ahnlab-cloudmate-01",
+        "coversItemIds": [
+          "http-contract",
+          "rule-engine",
+          "network-boundary"
+        ],
+        "evidenceIds": [
+          "ev-d3e9317da0a3c124"
         ]
       }
     ],
@@ -187,6 +237,41 @@
       "url": "https://techblog.ahnlabcloudmate.com/notion-rag-geomsaeg-siseutem-gucug-goro-guhyeonhaneun-gaein-jisig-beiseu-gucuggi/"
     },
     {
+      "id": "ev-22ed845c3e0146ca",
+      "title": "월간 AI 보안 소식 12월호",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_december_security_brief/"
+    },
+    {
+      "id": "ev-3f1b6a7e085da4a3",
+      "title": "월간 AI 보안 소식 11월호",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_november_security_brief/"
+    },
+    {
+      "id": "ev-d3e9317da0a3c124",
+      "title": "의료 AX 가속을 위한 안전판",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/yiryo-ax-gasogeul-wihan-anjeonpan/"
+    },
+    {
+      "id": "ev-af56d9c9c5e14383",
+      "title": "월간 AI 보안 소식 10월호",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_october_security_brief/"
+    },
+    {
+      "id": "ev-3846c4b4571627bf",
+      "title": "ISF 2026 Wrap up: AI, 이제는 실전이다!",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/isf-2026-wrap-up-ai-ijeneun-siljeonida/"
+    },
+    {
       "id": "ev-22bfb2e20158c5dc",
       "title": "ALB Health Check Logs 지원",
       "publishedAt": "",
@@ -213,6 +298,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.ahnlabcloudmate.com/sprint-boot-eseo-http-3-quic-jeogyong-mic-seongneung-bigyo/"
+    },
+    {
+      "id": "ev-6ea688d7fa25a930",
+      "title": "대용량 사진·영상, 아직도 메신저로 보내고 계신가요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.ahnlabcloudmate.com/blog-drive-secure-file-sharing/"
     }
   ]
 }

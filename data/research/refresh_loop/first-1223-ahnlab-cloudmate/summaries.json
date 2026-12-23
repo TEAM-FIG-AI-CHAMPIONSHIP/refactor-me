@@ -1,0 +1,114 @@
+[
+  {
+    "article_id": "d839392df7beedd7",
+    "company": "안랩클라우드메이트",
+    "title": "대화에 집중하고 기록은 간편하게 클로바노트로 업무 효율 상승 비법",
+    "url": "https://techblog.ahnlabcloudmate.com/clovanote-meeting-productivity/",
+    "published_at": "2026-12-17T00:08:14+00:00",
+    "content_hash": "ef8908f216ab4e58802dd103766ac767ac24e4faef6a344664a8446695ff075c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "음성 녹음을 텍스트로 변환하고 화자 분리 및 AI 요약 기능으로 회의록을 자동 생성하는 음성 인식 기반 협업 도구 구현"
+  },
+  {
+    "article_id": "22ed845c3e0146ca",
+    "company": "안랩클라우드메이트",
+    "title": "월간 AI 보안 소식 12월호",
+    "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_december_security_brief/",
+    "published_at": "2026-12-15T01:53:32+00:00",
+    "content_hash": "65f07c77e35cb4882e980b2109dcb2e5765d2e788ed7718345383b13e90fcaec",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "금융권 AI 활용 시 데이터 등급별로 온프레미스 AI 팩토리와 외부 클라우드 AI 서비스를 분리하고 AI Gateway와 AI Detector로 프롬프트 입력 시 민감정보를 탐지·보호하는 다층 보안 아키텍처 설계"
+  },
+  {
+    "article_id": "6ea688d7fa25a930",
+    "company": "안랩클라우드메이트",
+    "title": "대용량 사진·영상, 아직도 메신저로 보내고 계신가요?",
+    "url": "https://techblog.ahnlabcloudmate.com/blog-drive-secure-file-sharing/",
+    "published_at": "2026-12-11T09:24:50+00:00",
+    "content_hash": "4bb95277128fc918707c73cb7bb33d47a8bf1c49440a7733ddc2dea873ee6523",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "메일 인증번호 기반 보안 OTP와 링크 접근 기록 추적을 통해 대용량 고화질 사진·영상을 안전하게 공유하고 관리하는 클라우드 드라이브 시스템"
+  },
+  {
+    "article_id": "a7c50b1d0b39e729",
+    "company": "안랩클라우드메이트",
+    "title": "근로자명부 작성 의무, 네이버웍스로 간편하게 관리하기",
+    "url": "https://techblog.ahnlabcloudmate.com/naverworks/",
+    "published_at": "2026-12-08T08:25:56+00:00",
+    "content_hash": "2bab6a815f9c054738fb4af9c1f1aada1f2aca4c35660f997ce7196957bf50b3",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "전자결재 시스템에서 카테고리·서식명·항목 구조화를 통해 근로자명부를 체계적으로 작성·관리하고 버전 추적 및 감사 대응을 가능하게 하는 디지털 문서 관리 프로세스"
+  },
+  {
+    "article_id": "3f1b6a7e085da4a3",
+    "company": "안랩클라우드메이트",
+    "title": "월간 AI 보안 소식 11월호",
+    "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_november_security_brief/",
+    "published_at": "2026-11-17T04:51:58+00:00",
+    "content_hash": "34e5272284220ca576a23546a6520de4b2fc9ecd914ac0d714ae2d290a73efe9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 서비스 공급망에서 발생한 데이터 노출 사고에 대응하기 위해 계약 검증, 데이터 미보존 확인, 입력 단계의 민감정보 탐지·차단, 공급사 감사 체계를 통합한 엔터프라이즈 AI 보안 아키텍처"
+  },
+  {
+    "article_id": "d3e9317da0a3c124",
+    "company": "안랩클라우드메이트",
+    "title": "의료 AX 가속을 위한 안전판",
+    "url": "https://techblog.ahnlabcloudmate.com/yiryo-ax-gasogeul-wihan-anjeonpan/",
+    "published_at": "2026-11-11T05:48:22+00:00",
+    "content_hash": "c84de89809508b0162006c3e92a9266db6c866bf7a8a5f2896ec2666a5311373",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "의료 AI 도입 시 환자 데이터 처리 기준(국내 서버 원칙, 저장·학습 금지)을 준수하면서 AI Gateway와 민감정보 마스킹을 통해 진료 프로세스 전체에서 외부 LLM 접근을 안전하게 관리하는 보안 솔루션"
+  },
+  {
+    "article_id": "af56d9c9c5e14383",
+    "company": "안랩클라우드메이트",
+    "title": "월간 AI 보안 소식 10월호",
+    "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_october_security_brief/",
+    "published_at": "2026-10-14T00:28:26+00:00",
+    "content_hash": "79a846ddfcb4f186fcd39ffcea80ff10eb5c09da7b9ba406ccf56feee8e0806c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "에이전트의 도구 호출·실행 과정에서 목표 무결성, 취약 도구 금지, 도구별 권한 제어, 샌드박스 격리, 메모리 오염 방지, 킬스위치 구현, 로깅 감사 등 17개 평가 항목으로 에이전틱 워크플로우의 예측 불가능한 행동을 통제하는 보안 평가 기준"
+  },
+  {
+    "article_id": "3846c4b4571627bf",
+    "company": "안랩클라우드메이트",
+    "title": "ISF 2026 Wrap up: AI, 이제는 실전이다!",
+    "url": "https://techblog.ahnlabcloudmate.com/isf-2026-wrap-up-ai-ijeneun-siljeonida/",
+    "published_at": "2026-10-02T07:14:35+00:00",
+    "content_hash": "25c5d71d76e5cf148421962d3ff7e03efd7aefc72d5325ab1ce1980d2b50ded0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "에이전트가 데스크톱 파일과 업무 애플리케이션, 사내 시스템에 접근하여 도구를 호출·작업을 실행하는 과정에서 URL 기반 접근 통제에서 벗어나 프롬프트·데이터·도구 호출·시스템 접근·실행 결과를 추적하는 엔드-투-엔드 에이전트 워크스페이스 보안"
+  }
+]
