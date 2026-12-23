@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:21:45Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -28,11 +28,13 @@
       "id": "dom-afinit-02",
       "label": "파트너 룰 엔진을 병렬 실행하는 대출 오퍼 생성 서버",
       "counts": {
-        "blog": 2
+        "blog": 4
       },
       "evidenceIds": [
         "ev-d36fd5e2d1a53d69",
-        "ev-108c814f97c24a99"
+        "ev-108c814f97c24a99",
+        "ev-f85cb931d3354b2c",
+        "ev-bee5b0969526cf9d"
       ]
     }
   ],
@@ -78,6 +80,26 @@
         "evidenceIds": [
           "ev-d36fd5e2d1a53d69"
         ]
+      },
+      {
+        "id": "sg-12f0bb63e3b174a6",
+        "title": "오퍼 설명 답변에서 계산 코드가 준 적 없는 숫자 걸러내기",
+        "body": "대출 오퍼의 승인 금액·금리·월 상환액은 서버 코드가 계산하고, LLM은 그 값을 풀어서 설명만 하게 만들어 봅니다. 답이 맞더라도 계산 코드가 건네지 않은 숫자는 출처를 댈 수 없으므로, 답변 속 숫자를 허용목록과 대조해 목록 밖 숫자를 잡아내는 것이 핵심입니다. 실제 고객 데이터 없이 가짜 오퍼로 시험할 수 있습니다.",
+        "steps": [
+          "가짜 대출 오퍼의 승인 금액·금리·월 상환액을 일반 코드로 계산해 허가 숫자 목록으로 만든다",
+          "두 오퍼의 월 상환액 차이처럼 답에 필요한 파생값은 코드가 미리 계산해 목록에 넣고, 모델에는 목록의 값만 쓰고 직접 계산하지 말라고 지시한다",
+          "모델 답변에서 숫자를 모두 추출해 허가 숫자 목록과 대조하고 목록 밖 숫자를 표시한다",
+          "목록 밖 숫자를 계산이 맞은 경우와 틀린 경우로 나눠 세는 평가 스크립트를 작성한다",
+          "목록 밖 숫자가 든 답변을 사용자에게 내보내기 전에 차단하고, 막힌 답변 중 계산이 맞았던 비율을 측정한다"
+        ],
+        "domainId": "dom-afinit-02",
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-f85cb931d3354b2c"
+        ]
       }
     ],
     "deepen": [
@@ -116,7 +138,8 @@
           "rule-engine"
         ],
         "evidenceIds": [
-          "ev-d36fd5e2d1a53d69"
+          "ev-d36fd5e2d1a53d69",
+          "ev-bee5b0969526cf9d"
         ]
       }
     ]
@@ -149,6 +172,20 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.afinit.com/ai-financial-platform-architecture"
+    },
+    {
+      "id": "ev-f85cb931d3354b2c",
+      "title": "ACM ICAIF '26 구두 발표 후기: 금융 LLM 답변 속 출처 추적 가능성",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/financial-llm-traceability"
+    },
+    {
+      "id": "ev-bee5b0969526cf9d",
+      "title": "[뉴스레터] Cover Story - 6호",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.afinit.com/뉴스레터-cover-story-6호-334301"
     }
   ]
 }
