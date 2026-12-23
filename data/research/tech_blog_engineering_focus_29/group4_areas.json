@@ -1113,7 +1113,7 @@
   },
   {
     "company": "마이리얼트립",
-    "article_count": 46,
+    "article_count": 39,
     "areas": [
       {
         "area_name": "AI 에이전트 기반 사내 업무 자동화",
@@ -1230,45 +1230,12 @@
             "title_only_roles": []
           },
           {
-            "article_id": "31b698ef4efe719f",
-            "title": "반복은 줄이고, 가능성을 넓히다: AI 플러그인이 만든 디자인의 새로운 전환",
-            "url": "https://blog.myrealtrip.com/pepe-ai-plugin-design/",
-            "similarity": 0.8668,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "반복되는 프로모션 카드 제작을 Make 노코드 자동화로 시도했다가 맥락 불일치로 한계를 겪은 뒤, 디자인 규칙을 JSON 구조(픽셀·여백·타이포)로 수치화하고 Figma 플러그인+프록시 서버로 상품 URL 한 줄에서 카드 10장을 1분 30초 만에 자동 생성.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "2219ccf6bb4a7c8a",
             "title": "'이번 달의 코딩왕'이 전하는 Claude Code 실전 활용기",
             "url": "https://blog.myrealtrip.com/pepe-claude-code-coding-king/",
             "similarity": 0.861,
             "roles": [],
             "engineering_focus": "Claude Code를 Git 워크플로우(사전 PR 리뷰, CodeRabbit과 병행 리뷰)와 코드-문서 변환 파이프라인, 구조화된 프롬프트 템플릿에 통합해 리뷰 대기 시간을 약 40% 단축.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "9309c73f7feb7c1c",
-            "title": "고객에게 '찐 정보'를 전하기 위한 CRM의 혁신을 그리다",
-            "url": "https://blog.myrealtrip.com/pepe-crm-real-info-innovation/",
-            "similarity": 0.863,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "CRM 발송을 위해 다섯 개 플랫폼(시트·Airbridge·Braze·Figma·NHN Cloud)을 수작업으로 오가던 과정을, Braze 템플릿 사전 생성+Connected Content 주입 구조와 n8n 워크플로우로 연결해 캠페인당 작업시간을 20분에서 5분 이내로 단축.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "42b0b042dd701985",
-            "title": "누구나 만드는 시대, 마케터가 한 달 만에 만든 영상 자동화 시스템",
-            "url": "https://blog.myrealtrip.com/pepe-marketer-video-automation/",
-            "similarity": 0.8608,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "마케터가 디스플레이 광고 영상 소재를 자동 생성하기 위해 Streamlit 프로토타입을 버리고 Lovable(UX 설계)-Cursor(구현)-Claude(디버깅/프롬프트 설계) 역할을 재배치했으며, 엔진별 문법이 다른 프롬프트를 자동 변환하는 로직과 포지티브 가이던스 중심 프롬프트 설계로 한국어 한 문장 입력만으로 안정적인 영상 생성을 구현.",
             "title_only_roles": []
           },
           {
@@ -1551,53 +1518,6 @@
               "frontend"
             ],
             "engineering_focus": "연동사 상품 ID 입력만으로 번역·상세페이지 HTML 생성(11개 컬러 테마·2개 레이아웃 자동 선택)·카테고리 자동 분류까지 처리하는 상품 자동 등록 시스템을 구축해 하루 20개였던 등록 한도를 5,000개 이상으로 확장.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "966287395c8c46c7",
-            "title": "사용자가 찾아오는 제품: AI로 만든 항공가 스캐너 '럭키글라이드'의 한 달",
-            "url": "https://blog.myrealtrip.com/lucky-glide-1-month-results/",
-            "similarity": 0.8663,
-            "roles": [
-              "backend",
-              "data-ai",
-              "frontend"
-            ],
-            "engineering_focus": "마케팅 실장이 항공 캘린더 API를 직접 분석해 6개월치 노선별 가격 분포(제1사분위수 기준 특가 플래그)를 계산하고 Supabase 캐시와 D3.js 시각화로 구성한 항공가 발견형 서비스(럭키글라이드)를 8시간 만에 프로토타입으로 완성하고 소스를 파트너에 공개.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "c5e719033a92aeea",
-            "title": "AICX: AI로 5초 만에 항공권 환불 수수료 계산하기",
-            "url": "https://blog.myrealtrip.com/aicx-air-refund-fee-5sec/",
-            "similarity": 0.9001,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "항공권 환불 수수료 계산을 위해 LLM에 규정 전문과 예약 정보를 통째로 맡겼을 때 정확도·속도 문제가 발생하자, LLM(규정 파싱)과 Python 서버(날짜 계산·수수료 합산)의 역할을 분리하고, 비동기(Redis/Celery) 구조가 챗봇 경험을 해친다는 것을 확인한 뒤 입력 데이터 최소화와 모델 조합 실험으로 동기 구조에서 응답시간을 25초→5초로 단축.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "702ab303802d5b39",
-            "title": "AICX: 수작업의 한계를 넘다. AI 기반 여행 상품 운영 자동화 구축기",
-            "url": "https://blog.myrealtrip.com/aicx-product-ops-automation/",
-            "similarity": 0.8887,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "여러 공급사에서 들어오는 여행 상품 데이터를 통합 적재하는 파이프라인 성능을 개선(2.6배 단축)하고, 생성형 LLM으로 신규 상품-카테고리(약 1,213개) 자동 매칭 로직을 설계하며 1차+2차 카테고리 통합 매칭 방식이 정확도를 높인다는 것을 검증.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "c2df188edaff4093",
-            "title": "숙소 후기를 읽지 않아도 되는 세계, AI로 만든 새로운 탐색 방식",
-            "url": "https://blog.myrealtrip.com/ai-stay-discovery-no-reviews/",
-            "similarity": 0.8739,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "여러 언어로 흩어져 저장되지 않던 숙소 후기 텍스트를 비용 문제로 방문 시점에만 생성하는 On-Demand 요약 구조로 설계하고, 부정 피드백 노출 기준(반복 횟수 조건)을 두고 실험한 끝에 억제 없이 사실 그대로 노출하는 정책으로 전환하며 프롬프트/후처리 설계에 프로젝트의 절반을 투입.",
             "title_only_roles": []
           },
           {

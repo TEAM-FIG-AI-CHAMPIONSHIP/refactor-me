@@ -311,18 +311,18 @@
       "mark": "마",
       "logoSrc": "/companies/myrealtrip.png",
       "careersUrl": "https://myrealtrip.career.greetinghr.com/ko/home",
-      "evidenceCount": 29,
+      "evidenceCount": 22,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 17
+          "evidenceCount": 13
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 12
+          "evidenceCount": 11
         },
         {
           "slug": "mobile",
@@ -332,7 +332,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 13
+          "evidenceCount": 8
         }
       ]
     },
