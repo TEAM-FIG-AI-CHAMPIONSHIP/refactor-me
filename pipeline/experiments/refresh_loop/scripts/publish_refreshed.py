@@ -35,7 +35,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "src"))
 
 from career_compass_pipeline.analysis_converter import convert_to_analysis  # noqa: E402
-from career_compass_pipeline.analysis_validation import AnalysisValidationError, validate_analysis  # noqa: E402
+from career_compass_pipeline.analysis_validation import (  # noqa: E402
+    REFRESH_MAX_SUGGESTIONS,
+    AnalysisValidationError,
+    validate_analysis,
+)
 from career_compass_pipeline.c_an_input import load_area_companies_by_name  # noqa: E402
 from career_compass_pipeline.publish import publish_result  # noqa: E402
 from career_compass_pipeline.publishing_gate import check_gate  # noqa: E402
@@ -46,7 +50,6 @@ FIXTURES_INDEX_PATH = PROJECT_ROOT / "data" / "fixtures" / "index.json"
 PUBLISHED_ROOT = PROJECT_ROOT / "data" / "published"
 RUNS_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
 WORK_DIR = PROJECT_ROOT / "data" / "work" / "refresh_loop"
-REFRESH_MAX_SUGGESTIONS = 10  # regenerate_proposals.py 와 같은 값
 
 
 def load_json(path: Path):

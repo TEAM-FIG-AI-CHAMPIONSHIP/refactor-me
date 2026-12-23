@@ -44,6 +44,13 @@ MAX_NEW_SUGGESTIONS = 6
 MIN_DEEPEN_SUGGESTIONS = 3
 MAX_DEEPEN_SUGGESTIONS = 6
 
+# 갱신(refresh_loop ⑤ incremental)이 게시본에 허용하는 종류별 카드 수입니다(#274).
+# 갱신은 맞는 기존 카드를 자리 때문에 빼지 않고 6장을 넘어 더하고, 위의 읽기
+# 기준(6)은 화면이 묶음마다 4장만 보이고 나머지를 접어서 지킵니다(#286).
+# 갱신마다 최대 2장씩 늘고 근거가 12개월을 넘으면 빠지니, 이 수는 그 흐름이
+# 깨졌을 때 멈추는 자리입니다.
+REFRESH_MAX_SUGGESTIONS = 10
+
 
 class AnalysisValidationError(ValueError):
     """Analysis가 화면·게시 계약상 참조 무결성을 만족하지 못할 때 발생합니다."""

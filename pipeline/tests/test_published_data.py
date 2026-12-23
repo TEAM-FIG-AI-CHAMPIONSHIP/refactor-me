@@ -7,6 +7,9 @@
 `validate_analysis` 는 만들 때와 같은 설정(개수 하한 0)으로 부릅니다. 함수
 기본값(신규 ≥2 · 심화 ≥3)으로 부르면 심화 제안이 2개인 정상 조합 10개가
 걸립니다. 개수 기준은 `check_gate` 가 맡습니다(`analysis_converter` 모듈 설명).
+
+상한은 갱신 상한(`REFRESH_MAX_SUGGESTIONS`)으로 봅니다. 갱신은 기존 카드를
+그대로 두고 6장을 넘어 더하고, 화면이 묶음마다 4장만 보이고 접습니다(#274 · #286).
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ import json
 from pathlib import Path
 
 from career_compass_pipeline.analysis_validation import (
+    REFRESH_MAX_SUGGESTIONS,
     AnalysisValidationError,
     validate_analysis,
 )
@@ -44,6 +48,8 @@ def test_published_analyses_keep_reference_integrity() -> None:
                 catalog,
                 min_new_suggestions=0,
                 min_deepen_suggestions=0,
+                max_new_suggestions=REFRESH_MAX_SUGGESTIONS,
+                max_deepen_suggestions=REFRESH_MAX_SUGGESTIONS,
             )
         except AnalysisValidationError as exc:
             found.append(f"{path.parent.name}/{path.stem}: {exc}")

@@ -71,6 +71,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "pipeline" / "src"))
 sys.path.insert(0, str(EXPERIMENTS / "c_an_generation"))
 sys.path.insert(0, str(EXPERIMENTS / "tech_blog_engineering_focus_29" / "scripts"))
 
+from career_compass_pipeline.analysis_validation import REFRESH_MAX_SUGGESTIONS  # noqa: E402
 from career_compass_pipeline.c_an_input import build_input_packs  # noqa: E402
 from career_compass_pipeline.proposal_validator import build_corpus_index, is_quote_grounded  # noqa: E402
 from export_prompts import (  # noqa: E402
@@ -98,10 +99,6 @@ MAX_OUTPUT_TOKENS = 16_000
 DEFAULT_BUDGET_TOKENS = 200_000
 # 갱신(incremental)에서 새 글 몫으로 더하는 제안 수 — 새 글 1 ~ 2건이 페이지를 통째로 바꾸지 않게
 MAX_ADDED_FOR_NEW = 2
-# 갱신에서 한 종류(신규 · 심화)의 카드 수 안전 상한. 9월 상한 6 은 화면이 2열이라 읽기 위해 둔 수인데,
-# 화면이 기본 4장만 보이고 나머지를 접으면 데이터는 그보다 많아도 된다. 갱신마다 최대 2장씩 늘고
-# 근거가 12개월을 넘으면 빠지니 크게 쌓이지 않는다 — 이 수는 그것이 깨졌을 때 멈추는 자리다
-REFRESH_MAX_SUGGESTIONS = 10
 RUNS_DIR = PROJECT_ROOT / "data" / "work" / "incremental_collect" / "runs"
 WORK_DIR = PROJECT_ROOT / "data" / "work" / "refresh_loop"
 PUBLISHED_INDEX = PROJECT_ROOT / "data" / "published" / "index.json"
