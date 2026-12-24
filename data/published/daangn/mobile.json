@@ -7,23 +7,24 @@
     "slug": "mobile",
     "name": "모바일"
   },
-  "generatedAt": "2026-12-23T12:39:52Z",
+  "generatedAt": "2026-12-24T14:59:42Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-daangn-03",
       "label": "인앱 웹뷰·GraphQL 렌더링 구조 전환",
       "counts": {
-        "blog": 4
+        "blog": 5
       },
       "evidenceIds": [
         "ev-9428f45e8013a873",
         "ev-b97823b13f4c5c4a",
         "ev-806687c8848fbc15",
-        "ev-718829c8776e2922"
+        "ev-718829c8776e2922",
+        "ev-14294c96669cbdd1"
       ]
     }
   ],
@@ -122,6 +123,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-14294c96669cbdd1",
+      "title": "국내 최초 광고 MCP를 출시하며, 개발자의 역할은 어디까지 넓어졌을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EA%B4%91%EA%B3%A0-mcp%EB%A5%BC-%EC%B6%9C%EC%8B%9C%ED%95%98%EB%A9%B0-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EB%84%93%EC%96%B4%EC%A1%8C%EC%9D%84%EA%B9%8C-8dea7fe41c07?source=rss----4505f82a2dbd---4"
     }
   ]
 }

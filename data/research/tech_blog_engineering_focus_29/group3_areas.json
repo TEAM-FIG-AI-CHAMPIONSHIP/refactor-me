@@ -2122,7 +2122,7 @@
   },
   {
     "company": "당근마켓 / 당근",
-    "article_count": 14,
+    "article_count": 15,
     "areas": [
       {
         "area_name": "Kubernetes 클러스터 운영과 데이터 표준 레이어",
@@ -2543,6 +2543,19 @@
               "mobile"
             ],
             "engineering_focus": "웹뷰와 네이티브 환경에서 여러 조건으로 독립 발화하는 오버레이들의 충돌을 Promise deferred 패턴과 queueMicrotask를 활용한 우선순위 큐로 조율하여 한 번에 하나씩 순서대로 표시하기",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "14294c96669cbdd1",
+            "title": "국내 최초 광고 MCP를 출시하며, 개발자의 역할은 어디까지 넓어졌을까?",
+            "url": "https://medium.com/daangn/%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EA%B4%91%EA%B3%A0-mcp%EB%A5%BC-%EC%B6%9C%EC%8B%9C%ED%95%98%EB%A9%B0-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EB%84%93%EC%96%B4%EC%A1%8C%EC%9D%84%EA%B9%8C-8dea7fe41c07?source=rss----4505f82a2dbd---4",
+            "similarity": 0.8713,
+            "roles": [
+              "backend",
+              "data-ai",
+              "mobile"
+            ],
+            "engineering_focus": "광고주가 Claude 같은 AI 서비스에서 계정·광고·성과 데이터를 조회할 수 있도록, 위험이 낮은 조회 기능부터 범위를 좁혀 광고 MCP를 출시하면서 API를 그대로 옮기지 않고 광고주 질문(계정 선택·대상 탐색·성과 조회) 기준의 3개 도구로 재설계하고, 사내 SSO 인증 서버를 MCP 표준인 OAuth 2.1에 맞춰 연동해 외부 AI 클라이언트 연결 시 호환성 문제와 호출 한도를 다룬 과정.",
             "title_only_roles": []
           }
         ],
