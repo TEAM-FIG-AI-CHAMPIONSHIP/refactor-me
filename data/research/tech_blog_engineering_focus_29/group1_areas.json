@@ -1603,7 +1603,7 @@
   },
   {
     "company": "삼성반도체",
-    "article_count": 54,
+    "article_count": 49,
     "areas": [
       {
         "area_name": "AI 인프라용 메모리·스토리지 아키텍처와 첨단 패키징",
@@ -1823,28 +1823,6 @@
             "title_only_roles": []
           },
           {
-            "article_id": "1ca74cc78fe9429c",
-            "title": "맞춤형 Foundry 로직-메모리 통합으로 고성능 컴퓨팅의 미래를 앞당기다 | 삼성반도체",
-            "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/advancing-high-performance-compute-with-customized-foundry-logic-memory-integration/",
-            "similarity": 0.898,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI/HPC 워크로드의 메모리 병목을 해결하기 위해 고대역폭 메모리(HBM)와 Foundry 로직 베이스 다이를 적층 통합하는 로직-메모리 공동 설계(Co-design) 방식으로 대역폭, 용량, 지연시간, 전력 효율성을 동시에 최적화하는 기술.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "75f7c14bfda4da18",
-            "title": "OCP Global Summit 2026: AI 시대를 향한 혁신의 확장 | 삼성반도체",
-            "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ocp-global-summit-2026-scaling-innovation-for-the-ai-era/",
-            "similarity": 0.9126,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI 추론 워크로드의 Tokenization과 KV Cache 단계에서 요구되는 메모리 대역폭, 용량, 스토리지 성능을 HBM, PIM, CXL 메모리 풀링, SSD 기반 KV Cache Offloading 등으로 계층화하여 메모리-스토리지 Co-design을 통해 에이전틱 AI 인프라를 최적화.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "e966e74ec0b90cde",
             "title": "1편: 인공지능의 발전과 AI Chip, 이를 뒷받침하는 HBM | 삼성반도체",
             "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/part-1-the-evolution-of-ai-and-ai-chips-and-the-hbm-that-powers-them/",
@@ -1853,17 +1831,6 @@
               "data-ai"
             ],
             "engineering_focus": "AI 모델의 KV 캐시 데이터 공급 병목을 해결하기 위해 고성능 AI 칩과 HBM 메모리의 대역폭과 용량을 동시에 확대하고, 직접 수직 적층(zHBM)으로 데이터 이동 경로를 최단화하여 전력 효율성을 높이는 메모리 아키텍처 진화.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "9719b2468b6637b2",
-            "title": "삼성전자 BM1773: AI 데이터센터를 위한 초고밀도 스토리지 솔루션 | 삼성반도체",
-            "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-bm1773-ultra-high-density-storage-solution-for-ai-data-centers/",
-            "similarity": 0.883,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "에이전틱 AI의 거대 컨텍스트와 RAG 기반 고빈도 랜덤 액세스 요구에 대응하기 위해 9세대 V9Q 낸드와 고성능 컨트롤러, Die Failure Recovery 기술을 조합하여 E3.S 폼팩터에서 최대 245.76TB 용량, 0.6 DWPD 내구성, 고성능을 동시에 구현하는 QLC SSD 솔루션.",
             "title_only_roles": []
           },
           {
@@ -1886,17 +1853,6 @@
               "data-ai"
             ],
             "engineering_focus": "AI 시스템의 데이터 이동 효율을 높이기 위해 zHBM 메모리를 연산 장치 위에 직접 적층하고 Wafer-on-Wafer 방식과 하이브리드 카퍼 본딩, 고밀도 TSV 설계를 통해 높은 대역폭과 저전력을 동시에 구현했다.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "8be0fa63611ef490",
-            "title": "차세대 저전력 메모리, 삼성 LPDDR6 — Qualcomm Technologies 신규 Snapdragon® 플랫폼에서 업계 최초 검증 완료 | 삼성반도체",
-            "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-lpddr6-advancing-low-power-memory-for-ai-with-industry-first-validation-on-qualcomm-technologies-new-snapdragon-platform/",
-            "similarity": 0.8838,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "온디바이스 AI와 멀티모달 AI 처리 시 메모리 대역폭 병목과 전력 효율 요구를 해결하기 위해 최대 114GB/s 대역폭, DVFS·DEM 기반 세밀한 전력 제어, PRAC 신뢰성 기술을 적용한 LPDDR6 개발 및 Snapdragon 플랫폼에서 10.7Gbps 검증",
             "title_only_roles": []
           },
           {
@@ -2304,17 +2260,6 @@
             "similarity": 0.9006,
             "roles": [],
             "engineering_focus": "0.5㎛ 초미세 픽셀에서 2억 화소를 구현하며 발생하는 감도 저하와 노이즈 문제를, FDTI·D-VTG로 전하 용량을 확장하고 DCC 구조로 컨버전 게인을 10~20% 높여 저조도 노이즈를 개선했으며, End-to-End AI 리모자이크로 2초 이내 처리 속도를 달성한 아이소셀 HP5 기술 딥다이브.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "20e39a94594ff119",
-            "title": "CES 2025 혁신상 수상 인터뷰 1편. LPDDR5X | 삼성반도체",
-            "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2025-honoree-interview-lpddr5x/",
-            "similarity": 0.8827,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "저전력 모바일 디바이스의 슬림화와 고성능 온디바이스 AI를 동시에 지원하기 위해 F-DVFS 기술과 웨이퍼 백랩, EMC 최적화, 멀티스택 패키징을 조합하여 업계 최고 속도 10.7Gbps와 최소 두께 0.65mm의 LPDDR5X를 구현.",
             "title_only_roles": []
           },
           {
