@@ -7,24 +7,23 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:43:23Z",
+  "generatedAt": "2026-12-24T15:00:02Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-kakao-03",
       "label": "신입 백엔드 개발자의 DB 설계와 TDD 온보딩 회고",
       "counts": {
-        "blog": 6
+        "blog": 5
       },
       "evidenceIds": [
         "ev-cbde7c31ac0afec8",
         "ev-15d5cd7aeeeeeda7",
         "ev-9277aedb235e6c99",
         "ev-39bcff4dfd53fcd3",
-        "ev-cbb96e86650bd908",
         "ev-b4f3207a2bd6aa51"
       ]
     },
@@ -250,13 +249,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.kakao.com/posts/852"
-    },
-    {
-      "id": "ev-cbb96e86650bd908",
-      "title": "잘 만들었다면, 잘 배운 것일까? : 카카오테크 캠퍼스가 고민한 주니어 개발자의 성장",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.kakao.com/posts/847"
     },
     {
       "id": "ev-b4f3207a2bd6aa51",
