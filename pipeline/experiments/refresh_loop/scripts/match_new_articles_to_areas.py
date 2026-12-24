@@ -148,6 +148,11 @@ def main() -> None:
     parser.add_argument(
         "--pool-only", action="store_true", help="영역 파일 · affected.json 은 그대로 두고 못 붙은 글 대기 목록만 채운다"
     )
+    parser.add_argument(
+        "--allow-empty",
+        action="store_true",
+        help="기술 글이 없으면 멈추지 않고 0건으로 끝낸다 (③' 다시 판정 뒤처럼 붙일 글이 없을 수 있을 때, #341)",
+    )
     args = parser.parse_args()
 
     if not args.loop_dir or not args.company:
@@ -160,7 +165,16 @@ def main() -> None:
         s for s in summaries if s["company"] == args.company and s["engineering"]["status"] == "ok"
     ]
     if not new_articles:
-        raise SystemExit(f"기술 글이 없습니다 (loop_dir={args.loop_dir}, company={args.company})")
+        if not args.allow_empty:
+            raise SystemExit(f"기술 글이 없습니다 (loop_dir={args.loop_dir}, company={args.company})")
+        print(f"붙일 기술 글이 없습니다 ({args.company}) — 0건으로 끝냅니다")
+        step_report_path = os.getenv("REFRESH_STEP_REPORT")
+        if step_report_path:
+            save_json(
+                Path(step_report_path),
+                {"counts": {"input": 0, "assigned": 0}, "tokens": {"input": 0, "output": 0, "cache_read": 0}, "human_touches": 0, "note": ""},
+            )
+        return
 
     areas_path = EVIDENCE_DIR / args.areas_file
     areas_doc = load_json(areas_path)
