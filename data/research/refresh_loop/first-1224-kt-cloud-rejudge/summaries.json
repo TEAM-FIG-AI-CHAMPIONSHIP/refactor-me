@@ -1,0 +1,17 @@
+[
+  {
+    "article_id": "f64aed630bd1f67c",
+    "company": "kt cloud",
+    "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out",
+    "published_at": "2026-10-08T00:00:00+00:00",
+    "content_hash": "55f2196bf2f2a1bccdcd6ea0fc298e697f4681f70c23d40181d3ad3e5937d405",
+    "focus_version": "refresh-loop-v1-rejudge",
+    "model": "claude-sonnet-5-5",
+    "engineering": {
+      "status": "ok",
+      "by": "rejudge"
+    },
+    "engineering_focus": "대규모 GPU 클러스터에서 학습 효율을 좌우하는 네트워크 병목 문제를, 서버 내부 NVLink/NVSwitch scale-up과 서버 간 InfiniBand·RoCE·고속 Ethernet scale-out 연결 구조로 구분해 비교·분석하며 GPUaaS 인프라의 연결 설계 요건을 정리한 글."
+  }
+]

@@ -7,17 +7,17 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:44:49Z",
+  "generatedAt": "2026-12-24T15:04:20Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-kt-cloud-01",
       "label": "클라우드 네이티브 가용성·재해복구·보안 아키텍처",
       "counts": {
-        "blog": 15
+        "blog": 14
       },
       "evidenceIds": [
         "ev-012b6229c8e06378",
@@ -30,7 +30,6 @@
         "ev-0f353d19155aa2e3",
         "ev-0ad252dbac93377d",
         "ev-f829e3b5378d01f5",
-        "ev-d4f238143e776465",
         "ev-9559eacffd6ebe81",
         "ev-781c21f285bf2874",
         "ev-2ec6c0842ae8e333",
@@ -41,7 +40,7 @@
       "id": "dom-kt-cloud-02",
       "label": "컨테이너·프라이빗 클라우드 플랫폼 운영과 GitOps 자동화",
       "counts": {
-        "blog": 35
+        "blog": 36
       },
       "evidenceIds": [
         "ev-19ccd5ae75efd448",
@@ -78,7 +77,8 @@
         "ev-4d23f8c1e7195af9",
         "ev-09df52f65ce86483",
         "ev-b10c52163dbd4517",
-        "ev-445e775646c40e1d"
+        "ev-445e775646c40e1d",
+        "ev-f64aed630bd1f67c"
       ]
     },
     {
@@ -485,13 +485,6 @@
       "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-cloud-native-%EA%B0%80%EC%9A%A9%EC%84%B1-%EC%84%A4%EA%B3%84"
     },
     {
-      "id": "ev-d4f238143e776465",
-      "title": "[트렌드 리포트] AI 인프라 경쟁부터 클라우드 장애까지, 2026 하반기 IT 이슈 총정리",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-ittrendreport"
-    },
-    {
       "id": "ev-9559eacffd6ebe81",
       "title": "[사례연구] Harbor와 Gitea를 멀티 AZ Active-Active로 바꾸기",
       "publishedAt": "",
@@ -763,6 +756,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-devops-mcp-integration"
+    },
+    {
+      "id": "ev-f64aed630bd1f67c",
+      "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out"
     },
     {
       "id": "ev-b8ba4e766f711aef",

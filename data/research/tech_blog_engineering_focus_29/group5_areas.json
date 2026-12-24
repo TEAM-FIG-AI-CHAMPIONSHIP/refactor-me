@@ -1055,7 +1055,7 @@
   },
   {
     "company": "kt cloud",
-    "article_count": 141,
+    "article_count": 136,
     "clustering": {
       "linkage": "complete",
       "threshold": 0.125,
@@ -1287,17 +1287,6 @@
             "title_only_roles": [
               "backend"
             ]
-          },
-          {
-            "article_id": "d4f238143e776465",
-            "title": "[트렌드 리포트] AI 인프라 경쟁부터 클라우드 장애까지, 2026 하반기 IT 이슈 총정리",
-            "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-ittrendreport",
-            "similarity": 0.9265,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "멀티 AZ/멀티 리전 아키텍처와 RTO/RPO 기반 복구 체계를 통해 클라우드 장애 영향을 최소화하고, 에이전틱 AI와 피지컬 AI를 비즈니스 환경에서 안정적으로 운영하기 위한 인프라 설계 및 보안 관리 방식.",
-            "title_only_roles": []
           },
           {
             "article_id": "9559eacffd6ebe81",
@@ -1930,6 +1919,17 @@
             ],
             "engineering_focus": "MCP 표준을 통해 Claude가 Kubernetes, GitHub, ArgoCD, Slack에 타입 안전하고 인증된 방식으로 접근하여 DevOps 트러블슈팅 시간 단축 및 배포 거버넌스 강화",
             "title_only_roles": []
+          },
+          {
+            "article_id": "f64aed630bd1f67c",
+            "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
+            "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out",
+            "similarity": 0.8942,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "대규모 GPU 클러스터에서 학습 효율을 좌우하는 네트워크 병목 문제를, 서버 내부 NVLink/NVSwitch scale-up과 서버 간 InfiniBand·RoCE·고속 Ethernet scale-out 연결 구조로 구분해 비교·분석하며 GPUaaS 인프라의 연결 설계 요건을 정리한 글.",
+            "title_only_roles": []
           }
         ],
         "roles": [
@@ -2373,24 +2373,6 @@
             "title_only_roles": []
           },
           {
-            "article_id": "45beb1d58a97d032",
-            "title": "[현장 스케치] AI 인프라의 경쟁력, 이제는 '통합'이다! - 2026 OCP Global Summit",
-            "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-ocp-2026-ai-infrastructure-integration",
-            "similarity": 0.9277,
-            "roles": [],
-            "engineering_focus": "AI 데이터센터의 GPU 성능을 극대화하기 위해 800V 직류 배전, 액체냉각(CDU 기반 D2C), NPO·CPO 광통신을 전력·냉각·네트워크 계층에서 통합 설계하는 오픈 표준 기반 인프라.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "a650e68adc8a15ac",
-            "title": "[기술 트렌드] 2026 아태지역 데이터센터 지형도: AI 수요 폭발과 전력망의 한계",
-            "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-apac-ai-data-centers-power-grid",
-            "similarity": 0.9055,
-            "roles": [],
-            "engineering_focus": "아태지역 AI 데이터센터 수요 급증에 따른 전력망 부족, 고밀도 GPU 냉각 요구사항, 모듈러 구축을 통한 리드타임 단축 및 100MW 이상 하이퍼스케일 캠퍼스 확보의 지정학적·공학적 과제.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "470151b9b703cf88",
             "title": "[기술 분석] 고조파가 역률개선용 커패시터에 미치는 영향과 대책",
             "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-harmonics-capacitor-resonance",
@@ -2822,39 +2804,6 @@
               "data-ai"
             ],
             "engineering_focus": "SGLang의 RadixAttention을 접두사 트리 구조로 구현하여 멀티턴 대화와 공유 프롬프트 워크로드에서 KV 캐시 재사용을 최적화하고 vLLM의 prefix caching과 비교 측정하여 LLM 추론 엔진의 캐싱 효율을 정량적으로 검증.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "a1c923d608ef4e43",
-            "title": "[인사이트] AI가 작업복을 입었다: 1.4조 원 피지컬AI 프로젝트와 클라우드 인프라",
-            "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-physical-ai-manufacturing-cloud-infrastructure",
-            "similarity": 0.8782,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "피지컬AI 현장의 데이터를 24시간 이내에 수집·정제·학습·검증·재배포하는 Real→Sim→Real 폐루프 자동화를 위해 데이터 파이프라인, GPU·NPU 연산, 5G 통신망을 통합한 하이브리드 에지-클라우드 인프라 구축.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "cc9de40a0e6af396",
-            "title": "[현장 스케치] AI 에이전트 시대, 사이버보안은 어떻게 달라지고 있을까? - GovWare 2026",
-            "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-govware-2026-agentic-ai-cybersecurity",
-            "similarity": 0.8815,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "AI 에이전트가 여러 단계를 거쳐 실행하는 작업에서 간접 프롬프트 인젝션 공격을 방어하기 위해 개별 입력/출력 검사를 넘어 전체 실행 맥락과 도구 호출 이력을 함께 검증하는 Context-aware Runtime Security 접근",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "ae9751c3af4721f2",
-            "title": "[인사이트] 로봇은 왜 챗봇과 GPU 수요가 다를까? 피지컬 AI 시대의 인프라 전략",
-            "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-physical-ai-rfm-gpu-infrastructure",
-            "similarity": 0.8853,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "Robot Foundation Model이 LLM과 달리 Omniverse/Cosmos 시뮬레이션을 통한 synthetic 데이터 생성, 대규모 학습, 엣지 추론을 동시에 요구하여 GPU를 학습·시뮬레이션·엣지 세 단계에서 사용하는 구조적 차이와 데이터 주권을 고려한 on-premise 클라우드 인프라의 필요성.",
             "title_only_roles": []
           },
           {
