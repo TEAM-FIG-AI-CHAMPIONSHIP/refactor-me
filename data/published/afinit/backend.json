@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:42:17Z",
+  "generatedAt": "2026-12-24T15:00:40Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
@@ -27,13 +27,12 @@
       "id": "dom-afinit-02",
       "label": "파트너 룰 엔진을 병렬 실행하는 대출 오퍼 생성 서버",
       "counts": {
-        "blog": 4
+        "blog": 3
       },
       "evidenceIds": [
         "ev-d36fd5e2d1a53d69",
         "ev-108c814f97c24a99",
-        "ev-f85cb931d3354b2c",
-        "ev-bee5b0969526cf9d"
+        "ev-f85cb931d3354b2c"
       ]
     }
   ],
@@ -137,8 +136,7 @@
           "rule-engine"
         ],
         "evidenceIds": [
-          "ev-d36fd5e2d1a53d69",
-          "ev-bee5b0969526cf9d"
+          "ev-d36fd5e2d1a53d69"
         ]
       }
     ]
@@ -171,13 +169,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.afinit.com/financial-llm-traceability"
-    },
-    {
-      "id": "ev-bee5b0969526cf9d",
-      "title": "[뉴스레터] Cover Story - 6호",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.afinit.com/뉴스레터-cover-story-6호-334301"
     }
   ]
 }

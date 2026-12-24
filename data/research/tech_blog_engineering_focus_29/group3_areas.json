@@ -4102,7 +4102,7 @@
   },
   {
     "company": "어피닛",
-    "article_count": 32,
+    "article_count": 30,
     "areas": [
       {
         "area_name": "사내 AI 에이전트 업무 위임 구조와 데이터 거버넌스",
@@ -4511,18 +4511,6 @@
             ],
             "engineering_focus": "금융 LLM의 답변에서 숫자의 출처를 추적 가능하게 하기 위해 허용목록과 하네스 메커니즘으로 AI의 계산을 제약하고, 목록 밖 숫자를 탐지하여 금융 신뢰성을 확보.",
             "title_only_roles": []
-          },
-          {
-            "article_id": "bee5b0969526cf9d",
-            "title": "[뉴스레터] Cover Story - 6호",
-            "url": "https://blog.afinit.com/뉴스레터-cover-story-6호-334301",
-            "similarity": 0.8767,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "인도의 디지털 금융 인프라(Jan Dhan, UPI, Account Aggregator)를 기반으로 거래 데이터와 대안 데이터를 활용한 AI 신용평가로 신용 기록이 부족한 중소 영세 사업자에게 담보 부담 적은 대출을 제공하는 기술적 접근",
-            "title_only_roles": []
           }
         ],
         "roles": [
@@ -4684,17 +4672,6 @@
             "title_only_roles": [
               "data-ai"
             ]
-          },
-          {
-            "article_id": "3ab2cc07e9f04639",
-            "title": "우버 등 글로벌 기업서 나와 어피닛 CAIO가 된 까닭은? 데바르야 두타 인터뷰",
-            "url": "https://blog.afinit.com/우버-등-글로벌-기업서-나와-어피닛-caio가-된-까닭은-데바르야-두타-인터뷰-319027",
-            "similarity": 0.8627,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "일일 2,000억 건의 거래 데이터에서 사용자당 9만 개 데이터 포인트와 5,000개 특성 신호를 추출하여 대안신용평가를 수행하고, 규제 준수를 AI 아키텍처에 내재화하여 신흥시장 금융 의사결정 플랫폼으로 확장하는 기술 전략",
-            "title_only_roles": []
           }
         ],
         "roles": [
