@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T14:59:42Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
@@ -21,7 +21,7 @@
       },
       "evidenceIds": [
         "ev-905ea0bb68b92abf",
-        "ev-0e4d257161a6ccd5"
+        "ev-cc9bc39ec781c31b"
       ]
     },
     {
@@ -40,12 +40,15 @@
       "id": "dom-daangn-03",
       "label": "결제·인증 도메인 백엔드 아키텍처",
       "counts": {
-        "blog": 3
+        "blog": 6
       },
       "evidenceIds": [
         "ev-75d1f9653594bba8",
         "ev-7c4adef4ea09dfd8",
-        "ev-520a54257b136b7a"
+        "ev-b97823b13f4c5c4a",
+        "ev-806687c8848fbc15",
+        "ev-718829c8776e2922",
+        "ev-14294c96669cbdd1"
       ]
     }
   ],
@@ -133,46 +136,70 @@
         ]
       },
       {
-        "id": "sg-27d1b5dae2fe03a4",
-        "title": "만료되는 QR 결제 코드를 발급하고 승인 요청에서 사용자를 찾아 잔액을 차감하는 모의 결제 서버 만들기",
-        "body": "카드 결제 전문에는 회원 정보가 없어서, QR을 발급할 때 미리 저장해 둔 값과 승인 요청의 QR 데이터를 맞춰 사용자를 찾아야 합니다. Tag-Length-Value 구조로 QR 페이로드를 만들고 Base64로 인코딩해 만료 시각과 함께 내려주는 발급 API, 그리고 모의 단말기가 보내는 승인 요청을 처리하는 서버를 만들어 보세요. 한 QR이 두 번 승인되지 않게 막는 것이 핵심 난점입니다.",
+        "id": "sg-f2b7f042b8535b8d",
+        "title": "가짜 Service와 EndpointSlice 수만 개로 kube-proxy 규칙 동기화 지연 측정하기",
+        "body": "Karpenter로 노드가 빠르게 늘면서 새 노드의 첫 규칙 동기화가 늦어지고, 그 사이 Pod 통신이 실패하는 문제가 드러났습니다. 당근은 selector 없는 Service와 EndpointSlice로 부하를 만들었습니다. 그 결과 NAT 규칙이 약 29,000개일 때 1.7초이던 p99가 약 79,000개에서 14.6초로 늘었습니다. 총 Endpoint 수가 같아도 한 번에 250개씩 추가할 때 지연이 더 컸습니다. 이 부하 생성기를 직접 만들어 규모와 변경 패턴 중 무엇이 지연을 키우는지 숫자로 확인해 보세요. 규모는 노트북 클러스터에 맞게 줄여도 곡선의 모양은 볼 수 있습니다. kube-proxy 메트릭의 마지막 histogram bucket 때문에 값이 16.4초에서 멈춘다는 점도 직접 확인해 볼 만합니다.",
         "steps": [
-          "태그·길이·값 구조를 중첩까지 지원하는 TLV 인코더와 디코더를 만들고 라운드트립 테스트를 쓴다",
-          "발급 API가 TLV 페이로드를 Base64로 인코딩해 만료 시각과 함께 응답하도록 만들고 발급 정보는 키-값 저장소에 만료 시간을 걸어 넣는다",
-          "모의 단말기가 QR 데이터를 TCP나 HTTP로 보내면 저장된 값과 대조해 사용자를 찾고 잔액을 차감하는 승인 서버를 구현한다",
-          "같은 QR로 승인 요청 두 개를 동시에 보내도 잔액이 한 번만 차감되도록 중복 승인을 막는다",
-          "만료된 QR, 잔액 부족, 알 수 없는 태그 같은 실패를 서로 다른 승인 응답 코드로 구분한다"
+          "selector 없는 Service와 EndpointSlice를 수천 개 만드는 부하 생성기를 직접 작성한다",
+          "Service 수와 Endpoint 수를 단계별로 늘리며 iptables 모드의 규칙 동기화 지연 p99를 기록한다",
+          "총 Endpoint 수는 같게 두고 한 번에 추가하는 개수만 바꿔 동기화 지연과 쌓이는 변경량을 비교한다",
+          "kube-proxy 재시작 직후의 첫 동기화 시간을 로그의 elapsed 값에서 뽑아 지표로 내보낸다",
+          "같은 부하를 nftables 모드에서 반복해 첫 동기화 시간과 변경 반영 지연을 비교한다"
+        ],
+        "domainId": "dom-daangn-01",
+        "coversItemIds": [
+          "orchestration-ops",
+          "perf-tuning",
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-cc9bc39ec781c31b"
+        ]
+      },
+      {
+        "id": "sg-009cb4aefd156156",
+        "title": "테이블 신선도·NULL·중복을 주기 검사해 실패를 인시던트로 남기는 데이터 품질 검사 서버 만들기",
+        "body": "당근에서는 iOS 앱 새 버전의 행동 이벤트가 12일 동안 누락됐는데도 파이프라인은 성공으로 표시되어 알아채지 못했습니다. 이후 쿼리로 검사를 표현하고, 주기적으로 실행하고, 실패하면 인시던트를 만들어 알림을 보내는 구조로 모니터링을 만들었습니다. 이 구조를 로컬 DB와 가짜 이벤트 데이터로 직접 구현해 보세요. 파이프라인의 성공 여부가 아니라 데이터가 의도대로 들어왔는지를 검사하는 것이 핵심입니다. 검사 템플릿(freshness, not_null, uniqueness)과 평소 적재량 대비 이상 탐지를 함께 다루면 규칙 기반 검사와 패턴 기반 검사의 차이도 보입니다.",
+        "steps": [
+          "최신 적재 시각, NULL 비율, 중복 키를 확인하는 SQL 검사 템플릿을 만들고 임계값을 채워 등록하는 API를 만든다",
+          "정해진 주기마다 등록된 검사를 실행해 통과·실패 결과를 결과 테이블에 저장하는 스케줄러를 만든다",
+          "검사가 실패하면 인시던트를 한 건 만들고 실패한 테이블과 검사 이름을 담은 알림을 웹훅으로 보낸다",
+          "요일별 평균 적재량으로 예상 범위를 계산해 범위를 벗어나면 실패 처리하는 검사를 추가한다",
+          "이벤트를 일부러 빼먹은 가짜 데이터를 넣어 적재 작업은 성공인데 검사만 실패하는 상황을 재현한다"
         ],
         "domainId": "dom-daangn-03",
         "coversItemIds": [
-          "state-flow",
-          "concurrency-guard"
+          "scheduled-job",
+          "observability",
+          "http-contract"
         ],
         "evidenceIds": [
-          "ev-520a54257b136b7a"
+          "ev-806687c8848fbc15"
+        ]
+      },
+      {
+        "id": "sg-fa9904f47b776ce7",
+        "title": "서비스 두 개의 흩어진 토큰 처리를 하나의 OIDC 로그인 서버로 모으기",
+        "body": "서비스마다 토큰을 따로 발급하고 검증하면 인증 코드가 도메인별로 흩어져 변경과 점검이 어려워집니다. 당근은 이런 토큰 처리를 OAuth 2.0/OIDC 표준 기반의 accounts 단일 인증 도메인으로 통합했습니다. 서로 다른 방식으로 로그인을 처리하는 샘플 서비스 두 개를 만든 뒤, 인가 코드 흐름을 지원하는 인증 서버로 통합해 보세요. 두 서비스에서 토큰 검증 코드가 사라지고 서명 키 하나만 신뢰하도록 바뀌는지가 확인 포인트입니다.",
+        "steps": [
+          "서로 다른 토큰 방식으로 로그인을 처리하는 샘플 서비스 두 개를 만들어 중복되는 인증 코드를 확인한다",
+          "authorization code 흐름으로 인가 코드와 ID 토큰, 액세스 토큰을 발급하는 인증 서버를 만든다",
+          "서명 공개 키를 내려주는 엔드포인트를 만들고 두 서비스가 그 키로 토큰 서명을 검증하게 바꾼다",
+          "액세스 토큰이 만료되면 refresh 토큰으로 재발급하고, 이미 사용한 refresh 토큰은 거부한다",
+          "두 서비스에서 자체 토큰 검증 코드를 제거하고 인증 관련 코드가 인증 서버에만 남는지 확인한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "coversItemIds": [
+          "auth-access",
+          "http-contract",
+          "external-idp-auth"
+        ],
+        "evidenceIds": [
+          "ev-75d1f9653594bba8"
         ]
       }
     ],
     "deepen": [
-      {
-        "id": "sg-303bfa7d074c9c0d",
-        "from": "kind 클러스터에 CronJob과 DaemonSet을 올려 파드마다 클러스터 IP를 하나씩 받는 것을 확인해 봤다면",
-        "to": "Job 파드에 hostNetwork를 자동으로 넣는 admission webhook을 만들고, DaemonSet 적용 전후 파드 IP 소비량과 Job 파드 시작 시간을 비교하기",
-        "body": "당근은 DaemonSet에 hostNetwork를 켜 2,000개 넘는 IP를 아꼈고, Job 파드에는 어드미션 컨트롤러로 자동 주입해 IP 할당 지연을 없앴습니다. 대신 리스닝 포트를 여는 잡은 포트 충돌이 나서 예외 처리가 필요했습니다. 이 트레이드오프를 멀티 노드 kind 클러스터에서 재현해 보세요.",
-        "steps": [
-          "멀티 노드 kind 클러스터에서 DaemonSet에 hostNetwork를 켜기 전과 후의 파드 IP 소비량을 각각 세어 비교한다",
-          "파드가 Job에서 만들어졌는지 확인해 hostNetwork와 dnsPolicy를 넣어 주는 mutating admission webhook을 직접 작성한다",
-          "주입 제외를 표시하는 어노테이션을 정의하고 이 표시가 있는 파드에는 설정이 들어가지 않는지 테스트한다",
-          "리스닝 포트를 여는 Job 두 개를 같은 노드에 띄워 Address already in use 로그가 나는지 확인하고 로그로 충돌을 감지하는 검사를 만든다"
-        ],
-        "domainId": "dom-daangn-01",
-        "fromItemIds": [
-          "orchestration-ops"
-        ],
-        "evidenceIds": [
-          "ev-0e4d257161a6ccd5"
-        ]
-      },
       {
         "id": "sg-ac413ae7d4ad4062",
         "from": "게시글·댓글 API를 한 애플리케이션으로 만들고 저장 시 여러 테이블을 하나의 트랜잭션으로 묶어 봤다면",
@@ -212,6 +239,47 @@
         "evidenceIds": [
           "ev-7c4adef4ea09dfd8"
         ]
+      },
+      {
+        "id": "sg-4ab554088f49f733",
+        "from": "쿠버네티스에 서비스를 배포하고 Prometheus 대시보드로 상태를 확인해 봤다면",
+        "to": "kube-proxy 로그의 첫 규칙 동기화 시간을 뽑아 메트릭으로 내보내고, iptables와 nftables를 같은 지표로 비교하기",
+        "body": "당근은 새 노드에서 kube-proxy가 첫 규칙 동기화에 걸린 시간을 기존 지표로는 따로 볼 수 없어서, 로그의 SyncProxyRules complete 줄에 찍힌 elapsed 값을 메트릭으로 바꿨습니다. 반복 동기화 지표는 histogram의 마지막 bucket 경계인 16.384초에서 값이 멈추기 때문에 첫 동기화는 로그 기반 값으로 따로 확인해야 합니다. 로그가 메트릭으로 바뀌는 과정을 직접 구현하면, 전환 전후를 같은 지표로 비교하는 방법을 익힐 수 있습니다.",
+        "steps": [
+          "1분마다 실행되는 CronJob이 최근 120초 이내에 생성된 kube-proxy 파드를 조회하게 만든다",
+          "각 kube-proxy 파드 로그에서 처음 등장하는 SyncProxyRules complete 줄의 elapsed 값을 추출한다",
+          "추출한 elapsed 값을 kubeproxy_first_sync_seconds 메트릭으로 노출해 Prometheus가 노드별로 수집하게 한다",
+          "kube-proxy를 iptables 모드와 nftables 모드로 각각 재시작하고 첫 동기화 시간을 같은 대시보드 패널에서 비교한다",
+          "반복 동기화 histogram이 마지막 bucket 경계인 16.384초에서 멈추는지 확인하고, 첫 동기화 시간은 로그 기반 값으로 따로 기록한다"
+        ],
+        "domainId": "dom-daangn-01",
+        "fromItemIds": [
+          "observability",
+          "orchestration-ops"
+        ],
+        "evidenceIds": [
+          "ev-cc9bc39ec781c31b"
+        ]
+      },
+      {
+        "id": "sg-589e04f29ebe6e42",
+        "from": "OAuth 소셜 로그인을 내 서비스에 붙여 봤다면",
+        "to": "조회 API를 광고주 질문 단계별 도구 세 개로 묶고 OAuth 2.1 동의를 거친 토큰으로만 호출되게 하는 MCP 서버 만들기",
+        "body": "당근 광고 MCP는 API를 하나씩 도구로 옮기지 않고 계정 선택, 대상 탐색, 성과 조회라는 광고주의 질문 순서에 맞춘 3개 도구로 다시 설계했습니다. 인증은 사내 SSO 인증 서버를 MCP 표준인 OAuth 2.1에 맞춰 연동했고, 외부 AI 클라이언트마다 연결 방식이 달라 호환성 문제가 생겼으며, 기존 서버를 보호하기 위해 호출 한도도 두었습니다. 로그인을 붙여 본 경험에서 한 걸음 나아가, 토큰을 받아 검증하고 호출량을 제한하는 보호 대상 서버 쪽까지 직접 만들어 보세요.",
+        "steps": [
+          "광고 계정·캠페인·성과를 돌려주는 가짜 데이터 기반 조회 API를 만든다",
+          "API 엔드포인트마다 도구를 만들지 않고 계정 선택, 대상 탐색, 성과 조회 세 도구로 묶어 노출한다",
+          "인가 코드 흐름과 사용자 동의 화면을 거쳐 발급된 액세스 토큰이 있을 때만 도구 호출을 허용한다",
+          "토큰별 분당 호출 한도를 두고 한도를 넘으면 호출자가 원인을 구분할 수 있는 오류를 돌려준다",
+          "서로 다른 두 클라이언트로 연결해 보고 한쪽에서 로그인이 끊기는 경우 원인이 되는 응답을 찾아 고친다"
+        ],
+        "domainId": "dom-daangn-03",
+        "fromItemIds": [
+          "external-idp-auth"
+        ],
+        "evidenceIds": [
+          "ev-14294c96669cbdd1"
+        ]
       }
     ]
   },
@@ -224,11 +292,11 @@
       "url": "https://medium.com/daangn/our-journey-to-autoscaling-eks-node-groups-for-job-workloads-e8a6a7ed845e"
     },
     {
-      "id": "ev-0e4d257161a6ccd5",
-      "title": "Our Journey to Using Host Network in Kubernetes Pods",
+      "id": "ev-cc9bc39ec781c31b",
+      "title": "파드는 떴는데 왜 통신이 안 될까? kube-proxy nftables 전환 여정",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://medium.com/daangn/our-journey-to-using-host-network-in-kubernetes-pods-c87e19b63c78"
+      "url": "https://medium.com/daangn/%ED%8C%8C%EB%93%9C%EB%8A%94-%EB%96%B4%EB%8A%94%EB%8D%B0-%EC%99%9C-%ED%86%B5%EC%8B%A0%EC%9D%B4-%EC%95%88-%EB%90%A0%EA%B9%8C-kube-proxy-nftables-%EC%A0%84%ED%99%98-%EC%97%AC%EC%A0%95-545dfd2cfc4f?source=rss----4505f82a2dbd---4"
     },
     {
       "id": "ev-6d0b51f2ec0f5077",
@@ -266,11 +334,32 @@
       "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EB%B0%B1%EC%97%94%EB%93%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EA%B0%80-%EA%B1%B8%EC%96%B4%EC%98%A8-%EC%97%AC%EC%A0%95-98615d5a6b06"
     },
     {
-      "id": "ev-520a54257b136b7a",
-      "title": "QR을 찍으면 무슨 일이 벌어질까? 당근페이 현장 결제의 모든 것",
+      "id": "ev-b97823b13f4c5c4a",
+      "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://medium.com/daangn/qr%EC%9D%84-%EC%B0%8D%EC%9C%BC%EB%A9%B4-%EB%AC%B4%EC%8A%A8-%EC%9D%BC%EC%9D%B4-%EB%B2%8C%EC%96%B4%EC%A7%88%EA%B9%8C-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%ED%98%84%EC%9E%A5%EA%B2%B0%EC%A0%9C%EC%9D%98-%EB%AA%A8%EB%93%A0-%EA%B2%83-c311780b9b75"
+      "url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-806687c8848fbc15",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-718829c8776e2922",
+      "title": "당근 동네걷기 위에서 동시에 쏟아지는 오버레이들을 우아하게 제어하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-14294c96669cbdd1",
+      "title": "국내 최초 광고 MCP를 출시하며, 개발자의 역할은 어디까지 넓어졌을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EA%B4%91%EA%B3%A0-mcp%EB%A5%BC-%EC%B6%9C%EC%8B%9C%ED%95%98%EB%A9%B0-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EB%84%93%EC%96%B4%EC%A1%8C%EC%9D%84%EA%B9%8C-8dea7fe41c07?source=rss----4505f82a2dbd---4"
     }
   ]
 }

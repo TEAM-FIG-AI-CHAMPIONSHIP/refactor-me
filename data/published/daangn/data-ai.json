@@ -7,21 +7,22 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T14:59:42Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-daangn-01",
       "label": "활동 상태 데이터 레이어와 LLM 카테고리 분류",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-ce03502e6754a9c3",
-        "ev-6891e53d7432d54d"
+        "ev-6891e53d7432d54d",
+        "ev-cc9bc39ec781c31b"
       ]
     },
     {
@@ -38,10 +39,13 @@
       "id": "dom-daangn-03",
       "label": "사내 생성형 AI 플랫폼과 LLM Router",
       "counts": {
-        "blog": 1
+        "blog": 4
       },
       "evidenceIds": [
-        "ev-c547f9471257e079"
+        "ev-b97823b13f4c5c4a",
+        "ev-806687c8848fbc15",
+        "ev-718829c8776e2922",
+        "ev-14294c96669cbdd1"
       ]
     }
   ],
@@ -87,6 +91,28 @@
         "evidenceIds": [
           "ev-a5c45c0e9e861f45"
         ]
+      },
+      {
+        "id": "sg-ee4b6f58f7bbdae8",
+        "title": "자연어 요청에서 검사 쿼리 템플릿을 골라 모니터링을 만드는 MCP 서버 만들기",
+        "body": "당근 데이터가치화팀은 검사 쿼리를 직접 쓰기 어렵고 메타데이터 입력이 피곤해서 다른 팀이 모니터링을 잘 만들지 않는 문제를, 데이터 품질 MCP와 템플릿 선택 에이전트로 풀었습니다. 가짜 이벤트 테이블을 DuckDB나 SQLite에 만들어 두고, freshness·not_null·uniqueness 검사 템플릿을 에이전트가 고르게 하는 MCP 서버를 직접 만듭니다. 맞는 템플릿이 없으면 쿼리를 새로 작성하게 하고, 확정 전에 미리 실행해 보게 합니다.",
+        "steps": [
+          "freshness, not_null, uniqueness 검사를 값만 채우면 SQL이 되는 템플릿으로 정의한다",
+          "검사 쿼리가 passed 컬럼과 위반 건수를 돌려주도록 규격을 정한다",
+          "모니터링 생성·조회·수정·미리 실행하기를 MCP 도구로 노출한다",
+          "'평소보다 40% 적게 들어왔다' 같은 문장을 받아 알맞은 템플릿을 고르고 실행 주기와 임계값 초안을 채운다",
+          "맞는 템플릿이 없을 때 에이전트가 검사 쿼리를 새로 작성하게 한다",
+          "사용자가 승인하기 전에는 모니터링을 저장하지 않고, 미리 실행한 결과만 보여 준다",
+          "일부러 행을 누락시킨 가짜 이벤트 데이터로 검사가 실패하는지 확인한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "coversItemIds": [
+          "data-validation",
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-806687c8848fbc15"
+        ]
       }
     ],
     "deepen": [
@@ -111,27 +137,6 @@
         ]
       },
       {
-        "id": "sg-995fb5bbbcfbd720",
-        "from": "LLM API 하나를 직접 호출하는 기능을 붙여 봤다면",
-        "to": "서비스 ID만으로 호출하는 단일 게이트웨이를 두고 여러 모델을 갈아 끼우며, 재시도·리전 폴백·모델 폴백·서킷 브레이커를 쌓기",
-        "body": "당근 LLM Router는 API 키를 중앙에서 관리하고 서비스별 사용량을 기록하며, Prompt Studio는 exponential backoff, 리전 폴백, 다른 프로바이더로의 모델 폴백, 서킷 브레이커를 계층으로 제공합니다. 에러를 인위적으로 주입해 각 계층이 실제로 동작하는지 확인합니다.",
-        "steps": [
-          "OpenAI SDK 형식 요청을 받아 model 이름에 따라 서로 다른 프로바이더 API로 변환하는 프록시를 만든다",
-          "요청마다 서비스 ID를 받아 호출 횟수와 토큰 사용량을 서비스별로 기록한다",
-          "일시 오류에 exponential backoff 재시도를, 특정 리전 실패에 다른 리전 재시도를 적용한다",
-          "모든 재시도가 실패하면 미리 지정한 다른 프로바이더 모델로 넘기고, 연속 실패 시 서킷 브레이커로 해당 모델 호출을 차단한다",
-          "레이트리밋 에러를 주입해 폴백과 서킷 브레이커가 문서대로 작동하는지 로그로 확인한다"
-        ],
-        "domainId": "dom-daangn-03",
-        "fromItemIds": [
-          "llm-in-service",
-          "third-party-api"
-        ],
-        "evidenceIds": [
-          "ev-c547f9471257e079"
-        ]
-      },
-      {
         "id": "sg-c035a3edf18f8145",
         "from": "분류 모델의 정확도를 사람이 붙인 정답 라벨로 측정해 봤다면",
         "to": "여러 LLM의 다수결로 ground truth를 만들고, primary 모델의 카테고리 정확도와 속성 precision/recall을 모델·프롬프트 변경 때마다 비교하기",
@@ -150,6 +155,46 @@
         ],
         "evidenceIds": [
           "ev-ce03502e6754a9c3"
+        ]
+      },
+      {
+        "id": "sg-000685acd70b9952",
+        "from": "일별 행 수에 고정 임계값 알림을 걸어 봤다면",
+        "to": "요일 패턴을 학습한 Prophet 예상 범위로 이상을 탐지해 규칙 기반 검사와 감지 시점을 비교하기",
+        "body": "당근 데이터가치화팀은 앱 새 버전의 이벤트가 12일간 조금씩 누락됐는데, 전날과 비교하는 기준으로는 주말·공휴일마다 알림이 울리고 점진적 감소는 놓치기 쉬웠습니다. 그래서 규칙 기반 검사와 함께 Prophet으로 추세와 요일 패턴을 학습해 예상 범위를 벗어나면 실패로 처리하는 이상 탐지를 병행했습니다. 가짜 일별 적재 데이터를 만들어 두 방식이 점진적 누락을 각각 얼마나 빨리, 얼마나 정확하게 잡는지 직접 비교합니다.",
+        "steps": [
+          "평일·주말 패턴이 있는 일별 이벤트 건수 합성 데이터를 만들고, 며칠에 걸쳐 조금씩 줄어드는 누락 구간을 심는다",
+          "전날 대비 N% 이상 차이 나면 실패로 처리하는 규칙 기반 검사를 구현한다",
+          "Prophet으로 최근 추세와 요일별 패턴을 학습해 예상 범위를 계산하고, 범위를 벗어난 지점을 실패로 기록한다",
+          "주말·공휴일 구간에서 두 방식의 오탐 횟수를 각각 센다",
+          "점진적 누락이 시작된 날부터 각 방식이 처음 알림을 낸 날까지의 지연을 비교해 표로 정리한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "fromItemIds": [
+          "data-validation"
+        ],
+        "evidenceIds": [
+          "ev-806687c8848fbc15"
+        ]
+      },
+      {
+        "id": "sg-cebf385c9a1e5abf",
+        "from": "광고 API 함수를 LLM 도구로 하나씩 감싸 호출하게 만들어 봤다면",
+        "to": "엔드포인트별 도구 대신 계정 선택·대상 탐색·성과 조회 세 단계 도구로 다시 묶어 같은 질문에서 도구 선택 정확도를 비교하기",
+        "body": "당근 광고주플랫폼팀은 광고주센터 뒤의 API를 그대로 MCP 도구로 옮기자 AI가 어떤 도구를 써야 할지 헷갈렸습니다. 예를 들어 \"이 광고 왜 안 나가?\"라는 질문에 광고 정보만 보고 심사에서 막힌 것은 놓쳤습니다. 그래서 광고주 질문을 기준으로 도구 3개로 재설계했고, 위험이 낮은 조회 기능부터 열었습니다. 가짜 광고 데이터로 두 설계를 나란히 만들어 같은 질문 세트에서 도구 선택 오류와 누락을 직접 비교합니다.",
+        "steps": [
+          "가짜 광고 데이터에 계정, 캠페인, 소재, 노출 상태, 심사 결과, 성과 조회 API 여섯 개 이상을 만들고 엔드포인트마다 도구 하나씩 감싼 MCP 서버를 만든다",
+          "\"지난주 성과 분석해 줘\", \"이 광고 왜 안 나가?\" 같은 광고주 질문 20개를 정하고 질문마다 기대하는 도구 호출 순서를 적어 둔다",
+          "같은 API를 계정 선택, 대상 탐색, 성과 조회 세 도구로 묶은 MCP 서버 버전을 따로 만든다",
+          "두 서버에서 LLM이 고른 도구와 최종 답을 기록해 잘못된 도구 선택 횟수와 심사 상태 누락 횟수를 비교한다",
+          "조회 도구만 열고 예산 수정 같은 쓰기 도구는 제외한 채, 분당 호출 한도를 초과하면 AI가 원인을 구분할 수 있는 오류를 반환하게 한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "fromItemIds": [
+          "tool-calling"
+        ],
+        "evidenceIds": [
+          "ev-14294c96669cbdd1"
         ]
       }
     ]
@@ -170,6 +215,13 @@
       "url": "https://medium.com/daangn/standardizing-user-activation-how-we-built-a-shared-data-layer-at-karrot-342ed895508f"
     },
     {
+      "id": "ev-cc9bc39ec781c31b",
+      "title": "파드는 떴는데 왜 통신이 안 될까? kube-proxy nftables 전환 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%ED%8C%8C%EB%93%9C%EB%8A%94-%EB%96%B4%EB%8A%94%EB%8D%B0-%EC%99%9C-%ED%86%B5%EC%8B%A0%EC%9D%B4-%EC%95%88-%EB%90%A0%EA%B9%8C-kube-proxy-nftables-%EC%A0%84%ED%99%98-%EC%97%AC%EC%A0%95-545dfd2cfc4f?source=rss----4505f82a2dbd---4"
+    },
+    {
       "id": "ev-a5c45c0e9e861f45",
       "title": "당근 200+개 DB 를 옮기는 ELT 플랫폼, DT Platform 을 만든 이야기",
       "publishedAt": "",
@@ -177,11 +229,32 @@
       "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-200-%EA%B0%9C-db-%EB%A5%BC-%EC%98%AE%EA%B8%B0%EB%8A%94-elt-%ED%94%8C%EB%9E%AB%ED%8F%BC-dt-platform-%EC%9D%84-%EB%A7%8C%EB%93%A0-%EC%9D%B4%EC%95%BC%EA%B8%B0-65a499b4967a?source=rss----4505f82a2dbd---4"
     },
     {
-      "id": "ev-c547f9471257e079",
-      "title": "Karrot's Generative AI Platform",
+      "id": "ev-b97823b13f4c5c4a",
+      "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://medium.com/daangn/karrots-genai-platform-5cf6e813838e"
+      "url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-806687c8848fbc15",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-718829c8776e2922",
+      "title": "당근 동네걷기 위에서 동시에 쏟아지는 오버레이들을 우아하게 제어하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-14294c96669cbdd1",
+      "title": "국내 최초 광고 MCP를 출시하며, 개발자의 역할은 어디까지 넓어졌을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EA%B4%91%EA%B3%A0-mcp%EB%A5%BC-%EC%B6%9C%EC%8B%9C%ED%95%98%EB%A9%B0-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EB%84%93%EC%96%B4%EC%A1%8C%EC%9D%84%EA%B9%8C-8dea7fe41c07?source=rss----4505f82a2dbd---4"
     }
   ]
 }

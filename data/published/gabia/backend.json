@@ -7,21 +7,24 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T15:03:09Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-gabia-01",
       "label": "클라우드 리소스 구성 추적과 재해복구 전략 설계",
       "counts": {
-        "blog": 2
+        "blog": 5
       },
       "evidenceIds": [
         "ev-92ba969773100041",
-        "ev-c07a24b97ff26bb8"
+        "ev-fddba2cdd7dca414",
+        "ev-5cd04ca6b330a73b",
+        "ev-ac8fe766802a228c",
+        "ev-3fd9d1a986b1cd5e"
       ]
     },
     {
@@ -110,28 +113,29 @@
         "evidenceIds": [
           "ev-8b2e08814220259f"
         ]
+      },
+      {
+        "id": "sg-dbd9e6f912302c57",
+        "title": "스팟 회수로 끊긴 학습 작업을 체크포인트에서 이어 돌리고 과금 방식별 비용 비교하기",
+        "body": "GPUaaS에서 스팟 GPU는 싸지만 회수되면 작업이 중단되므로 학습 진행 상태를 주기적으로 저장해야 합니다. 실제 GPU 없이 가짜 학습 작업과 무작위 회수 시뮬레이터를 만들어, 중단 후 이어 하기와 종량제·약정형·스팟 과금 비용을 함께 계산합니다. 체크포인트 주기가 재작업 시간과 총비용에 어떻게 작용하는지 숫자로 확인하는 것이 핵심입니다.",
+        "steps": [
+          "일정 간격으로 체크포인트 파일을 저장하며 진행되는 가짜 학습 작업 러너를 만든다",
+          "무작위 시점에 작업을 회수하는 스팟 중단 시뮬레이터를 만들고 작업이 마지막 체크포인트에서 이어지는지 확인한다",
+          "작업 상태를 대기·실행·중단·완료로 나누고 허용된 전이만 통과시킨다",
+          "종량제·약정형·스팟의 시간당 단가를 설정해 같은 작업의 총비용을 계산한다",
+          "체크포인트 주기를 바꿔 가며 재작업 시간과 총비용 변화를 표로 비교한다"
+        ],
+        "domainId": "dom-gabia-01",
+        "coversItemIds": [
+          "job-recovery",
+          "state-flow"
+        ],
+        "evidenceIds": [
+          "ev-ac8fe766802a228c"
+        ]
       }
     ],
     "deepen": [
-      {
-        "id": "sg-5128dee5d5852c1d",
-        "from": "토이 애플리케이션을 만들어 한 곳에 백업만 해 봤다면",
-        "to": "같은 토이 애플리케이션에 백업 및 복원·파일럿 라이트·웜 스탠바이 구성을 차례로 적용하고, 장애를 일으켜 단계별 RPO·RTO를 실측해 비교하기",
-        "body": "RTO·RPO 목표를 낮출수록 비용과 기술적 복잡도가 함께 올라갑니다. 로컬 컨테이너로 주 지역과 DR 지역을 흉내 내어 백업 주기, 복제 지연, 대기 인스턴스 수를 바꿔 가며 실제 데이터 손실 범위와 복구 시간을 재 봅니다.",
-        "steps": [
-          "주 지역과 DR 지역을 컨테이너 두 벌로 나누고 데이터를 주기적으로 백업·복원하는 구성을 만든다",
-          "DR 지역에 복제만 유지하고 서비스는 꺼 두는 파일럿 라이트 구성으로 바꾸고 장애 뒤 기동 시간을 잰다",
-          "최소 인스턴스를 항상 띄워 두는 웜 스탠바이 구성으로 바꾸고 전환 시간과 마지막 반영 데이터 시점을 잰다",
-          "단계별 RPO·RTO 실측값과 유지 비용을 한 표로 정리한다"
-        ],
-        "domainId": "dom-gabia-01",
-        "fromItemIds": [
-          "container-env"
-        ],
-        "evidenceIds": [
-          "ev-c07a24b97ff26bb8"
-        ]
-      },
       {
         "id": "sg-968b8ef699dccee7",
         "from": "내 웹 서비스에 린트와 정적 분석을 자동으로 돌려 봤다면",
@@ -181,11 +185,32 @@
       "url": "https://library.gabia.com/contents/14488/"
     },
     {
-      "id": "ev-c07a24b97ff26bb8",
-      "title": "RTO vs RPO: 재해 복구를 위한 AWS DR 전략 가이드",
+      "id": "ev-fddba2cdd7dca414",
+      "title": "AI 에이전트 운영 복잡성을 해결하는 Amazon Bedrock AgentCore",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://library.gabia.com/contents/14141/"
+      "url": "https://library.gabia.com/contents/16174/"
+    },
+    {
+      "id": "ev-5cd04ca6b330a73b",
+      "title": "[데이터센터 입문 시리즈] 데이터센터 전력은 어떻게 끌어올까? 발전소에서 서버까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://library.gabia.com/contents/infrahosting/16140/"
+    },
+    {
+      "id": "ev-ac8fe766802a228c",
+      "title": "GPUaaS란? 서비스형 GPU의 개념·구조·과금 방식 정리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://library.gabia.com/contents/infrahosting/16112/"
+    },
+    {
+      "id": "ev-3fd9d1a986b1cd5e",
+      "title": "[데이터센터 입문 시리즈] 같은 GPU인데 왜 성능이 다를까? 보관 장소가 만드는 차이",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://library.gabia.com/contents/infrahosting/15962/"
     },
     {
       "id": "ev-d0cfda31822bb571",

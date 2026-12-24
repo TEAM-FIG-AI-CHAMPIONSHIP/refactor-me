@@ -1,0 +1,168 @@
+{
+  "loop_id": "first-1223-kurly-stale",
+  "company": "컬리",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T12:42:17+00:00",
+  "finished_at": "2026-12-23T12:42:32+00:00",
+  "status": "failed",
+  "token_budget": 1000000,
+  "tokens_used": 48059,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 3,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 3,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-kurly-stale",
+        "--company",
+        "컬리",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-12-23T12:42:17+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:42:17+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 5
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-kurly-stale",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:42:17+00:00",
+      "seconds": 14.7,
+      "ended_at": "2026-12-23T12:42:32+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 3,
+          "combos": 3,
+          "generated": 3,
+          "new": 0,
+          "deepen": 0,
+          "new_article_evidence": 0,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 11,
+          "trimmed": 0,
+          "removed": 9,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 33051,
+          "output": 1142,
+          "cache_read": 13866,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 3/3조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-kurly-stale",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:42:32+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:42:32+00:00",
+      "returncode": 1,
+      "report": {
+        "counts": {
+          "affected": 3,
+          "published": 2,
+          "new_article_evidence": 2,
+          "removed_evidence": 3,
+          "suggestions_after": 9,
+          "suggestions_unchanged": 9,
+          "cards_citing_new": 1
+        },
+        "human_touches": 0,
+        "note": "kurly/backend 미게시 below_min_blog_evidence; kurly/data-ai 게시; kurly/frontend 게시"
+      },
+      "status": "failed"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "status": "not_run"
+    }
+  ]
+}

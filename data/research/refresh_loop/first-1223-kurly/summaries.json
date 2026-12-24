@@ -1,0 +1,44 @@
+[
+  {
+    "article_id": "05006294d6aa4896",
+    "company": "컬리",
+    "title": "코드에서 화면 지도를 그리고, AI와 함께 회귀 테스트의 빈 곳을 채우다",
+    "url": "https://helloworld.kurly.com/blog/web-e2e-coverage-map/",
+    "published_at": "2026-11-08T15:00:00+00:00",
+    "content_hash": "e4cc65238cd1a2aa24cbf32b9e024311af05928e095c973620afc32a4b177133",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "서비스 화면의 테스트 커버리지 맵을 AI 코드 분석과 담당자 검증으로 구축한 뒤, 467개 화면을 분류해 미충분한 회귀 테스트 영역 104개를 자동화로 채우기"
+  },
+  {
+    "article_id": "148eaa2be5b56a90",
+    "company": "컬리",
+    "title": "기획서 하나로 결함 등록까지, QA AI Hub를 만들며 배운 것",
+    "url": "https://helloworld.kurly.com/blog/ai-qa-from-spec-to-defect/",
+    "published_at": "2026-11-03T06:00:00+00:00",
+    "content_hash": "62e4faa8cfca636a4bfaf5ce4edaf6b55b91db01fdd733a9f1facb4c4dab4d5d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "기획서를 입력으로 AI가 테스트 케이스 70%를 자동 생성하되, 정답 TC 자산 축적과 다단계 검증 게이트를 통해 품질을 보장하고 QA의 테스트 설계 공수를 절반으로 단축"
+  },
+  {
+    "article_id": "71d1963e1085ed27",
+    "company": "컬리",
+    "title": "Argo Workflows와 SageMaker로 추천 ML 파이프라인 구축기",
+    "url": "https://helloworld.kurly.com/blog/recommend-ml-pipeline/",
+    "published_at": "2026-11-03T01:00:00+00:00",
+    "content_hash": "6da6f6aef4c66e756e3a6c86807708473b88d3bef11b2deeaa87faa3b4852970",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Argo Workflows와 SageMaker로 추천 모델 학습·배포·서빙을 자동화하면서, 세대 기반 아키텍처와 가중치 제어로 무중단 모델 교체를 구현하고 멱등성으로 운영 복구력 확보"
+  }
+]

@@ -7,34 +7,42 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T14:58:44Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-channel-01",
       "label": "디자인 시스템 컴포넌트 구조화와 SDK 상태 관리",
       "counts": {
-        "blog": 2
+        "blog": 11
       },
       "evidenceIds": [
         "ev-92a5ba02f1eb3609",
-        "ev-bb28d0e7e479be5b"
+        "ev-bb28d0e7e479be5b",
+        "ev-41677b845fbc95f1",
+        "ev-c398a0c1dbda78ef",
+        "ev-b871f94f4d8fe8af",
+        "ev-230a82e3359e49ab",
+        "ev-ada256cb677ff85c",
+        "ev-fbb19c6ed1a77679",
+        "ev-9b37004ca4173dad",
+        "ev-74cf24a4d0def062",
+        "ev-bc8792d42ee51a79"
       ]
     },
     {
       "id": "dom-channel-03",
       "label": "화상회의·에디터 클라이언트 렌더링 성능 최적화",
       "counts": {
-        "blog": 4
+        "blog": 3
       },
       "evidenceIds": [
         "ev-d9b89cbae2217c68",
         "ev-d36ef86b16167499",
-        "ev-831bcec5f9a6db12",
-        "ev-f42494a07ccbe533"
+        "ev-85ecd7b0fe6e9616"
       ]
     }
   ],
@@ -58,7 +66,8 @@
           "write-tests"
         ],
         "evidenceIds": [
-          "ev-92a5ba02f1eb3609"
+          "ev-92a5ba02f1eb3609",
+          "ev-fbb19c6ed1a77679"
         ]
       },
       {
@@ -83,23 +92,64 @@
         ]
       },
       {
-        "id": "sg-37c428939719ffb6",
-        "title": "CPU 대신 GPU에서 도는 웹캠 이펙트 만들고 CPU 점유율 나란히 재기",
-        "body": "채널톡 화상회의의 배경 블러는 저사양 기기에서 CPU를 50~60%까지 잡아먹었는데, 원인은 세그멘테이션 마스크 픽셀을 CPU로 복사해 하나씩 순회한 데 있었습니다. getUserMedia로 받은 웹캠 영상에 MediaPipe 세그멘테이션을 붙이고, 같은 이펙트를 Canvas 2D 픽셀 순회 버전과 WebGL 프래그먼트 쉐이더 버전으로 각각 만들어 CPU 사용률과 프레임 처리 시간을 나란히 측정합니다. 배경 블러 대신 색 보정이나 가상 배경 합성을 골라도 되고, 어떤 단계를 GPU로 옮기고 어떤 단계를 Canvas 2D에 남길지 스스로 판단한 근거가 결과물의 내용이 됩니다.",
+        "id": "sg-2596c8292874cd7f",
+        "title": "컴포넌트 spec 문서의 prop 표와 실제 TypeScript 타입이 어긋나면 실패하는 검수 스크립트 만들기",
+        "body": "채널톡 베지어 리디자인에서는 기획이 바뀔 때마다 Spec.md와 피그마 한쪽에만 변경이 반영되는 누락이 반복됐고, 그래서 둘을 대조하는 bezier-figma-auditor 같은 검수 도구를 따로 만들었습니다. 같은 문제를 코드 쪽에서 재현해 봅니다. 컴포넌트마다 spec.md를 두고 props 표를 적은 뒤, 실제 TypeScript props 타입과 비교해 빠졌거나 이름이 다른 항목을 찾아내는 CLI를 만듭니다. 결정 이력을 decision-log.md에 시간순으로 남기는 규칙까지 붙이면, 문서와 구현이 따로 놀지 않게 하는 장치가 완성됩니다. 피그마 없이 빈 저장소와 노트북 하나로 시작할 수 있습니다.",
         "steps": [
-          "getUserMedia로 받은 웹캠 영상에 MediaPipe 세그멘테이션 마스크를 붙여 사람과 배경을 분리한다",
-          "마스크 픽셀을 CPU에서 순회해 이펙트를 입히는 Canvas 2D 버전을 먼저 구현한다",
-          "같은 이펙트를 WebGL 프래그먼트 쉐이더로 옮겨 픽셀 연산을 GPU에서 병렬로 돌린다",
-          "마스크 텍스처를 CPU로 내려받지 않고 GPU 메모리에서 바로 읽도록 파이프라인을 고친다",
-          "두 버전을 같은 해상도와 프레임레이트로 돌리며 CPU 사용률과 프레임당 처리 시간을 측정해 비교한다"
+          "컴포넌트 다섯 개를 만들고 각각 사용 목적, 금지 기준, prop 표를 적은 spec.md를 함께 둔다",
+          "TypeScript 컴파일러 API로 컴포넌트의 props 타입에서 이름과 필수 여부를 추출한다",
+          "spec.md의 prop 표를 파싱해 props 타입과 대조하고 누락·불일치 항목을 목록으로 출력하는 CLI를 만든다",
+          "불일치가 하나라도 있으면 종료 코드 1로 끝나게 해서 커밋 훅과 CI에서 막히도록 연결한다",
+          "prop을 추가하거나 삭제한 이유를 시간순으로 기록하는 decision-log.md 양식을 정하고 변경마다 한 줄씩 남긴다",
+          "spec.md만 고친 경우와 코드만 고친 경우를 일부러 만들어 검수 스크립트가 두 경우 모두 잡아내는지 확인한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "component-split",
+          "quality-automation"
+        ],
+        "evidenceIds": [
+          "ev-ada256cb677ff85c"
+        ]
+      },
+      {
+        "id": "sg-61b076ccf7478cba",
+        "title": "연결이 끊겼다 다시 붙어도 두 탭의 문서가 같아지는 ProseMirror 동시편집 에디터 만들기",
+        "body": "채널톡 도큐먼트는 기존 문서 시스템을 Yjs 기반 동시편집 구조로 옮기면서, 클라이언트가 Yjs update를 주고받으며 Yjs Doc을 동기화하게 했습니다. 편집이 쌓일수록 update 행이 늘어나는 문제도 mergeUpdates로 합쳐 풀었습니다. 노트북에서 로컬 웹소켓 릴레이 서버 하나와 브라우저 탭 두 개만 있으면 같은 구조를 직접 만들 수 있습니다. 핵심은 끊긴 동안 쌓인 편집을 state vector로 어떻게 맞추는지, 그리고 update가 쌓인 문서를 여는 시간이 합치기 전후로 얼마나 달라지는지를 숫자로 남기는 것입니다.",
+        "steps": [
+          "로컬 웹소켓 서버가 room별로 Yjs Doc을 메모리에 두고, 받은 Yjs update를 먼저 적용한 뒤 같은 room의 다른 탭에 전달하게 한다",
+          "ProseMirror 에디터를 y-prosemirror로 Yjs Doc에 연결해 한 탭의 입력이 다른 탭에 즉시 반영되게 한다",
+          "네트워크를 끊은 상태에서 두 탭이 서로 다른 위치를 편집한 뒤 재연결하면, state vector를 보내 빠진 Yjs update만 받아 두 문서가 같아지는 것을 확인한다",
+          "수신한 Yjs update를 서버 Doc에 적용해 보고 문제가 없을 때만 저장소에 append하게 한다",
+          "update가 일정 개수 이상 쌓이면 mergeUpdates로 하나로 합치고, 가짜 편집 수만 건을 쌓은 문서의 최초 로딩 시간을 합치기 전후로 측정해 기록한다"
         ],
         "domainId": "dom-channel-03",
         "coversItemIds": [
-          "render-performance",
-          "perf-tuning"
+          "live-view",
+          "shared-state"
         ],
         "evidenceIds": [
-          "ev-831bcec5f9a6db12"
+          "ev-85ecd7b0fe6e9616"
+        ]
+      },
+      {
+        "id": "sg-0b2e92330d021b6b",
+        "title": "코드 에디터·결과 테이블·스키마 트리·차트 패널이 한 화면에 들어가는 분석 화면의 2px 단위 간격 스케일 만들기",
+        "body": "채널톡 노트북은 베지어 컴포넌트만 조합했는데도 화면이 비어 보이고 \"개발자가 한 디자인 같다\"는 평을 들었습니다. 컴포넌트를 쓰는 것과 그 컴포넌트로 밀도를 설계하는 것은 다른 일이었고, 기본 간격 스케일보다 한 단계 아래인 2px 단위 값이 필요했습니다. 같은 문제를 빈 저장소에서 재현해 봅니다. 가짜 SQL 셀과 결과 테이블, 스키마 트리, 차트 설정 패널을 한 화면에 놓고, 기본 스케일 버전과 고밀도 스케일 버전을 나란히 비교합니다. 새 간격 토큰이 기존 화면을 깨뜨리지 않는지 시각 회귀로 확인하고, 셀 위에 겹쳐 쓰는 셀렉트와 텍스트필드에는 shadow 없는 variant를 추가합니다. 토큰을 늘릴 때는 왜 필요한지와 적용 범위를 문서로 남기는 것이 핵심입니다.",
+        "steps": [
+          "SQL 셀, 결과 테이블, 스키마 트리, 차트 설정 패널이 한 화면에 놓인 분석 화면을 기본 간격 스케일로 구현한다",
+          "같은 화면을 2px 단위로 한 단계 촘촘하게 낮춘 간격 토큰으로 다시 구성하고, 두 버전의 정보 밀도를 스크린샷으로 나란히 비교한다",
+          "새 간격 토큰을 추가한 뒤 기존 컴포넌트 화면이 달라지지 않는지 확인하는 시각 회귀 테스트를 작성한다",
+          "셀 위에 겹쳐 쓰거나 오버레이 안에서 쓰는 셀렉트와 텍스트필드에 shadow 없는 variant를 prop으로 추가한다",
+          "고밀도 토큰을 추가한 이유, 적용 범위, 기존 스케일과의 관계를 결정 문서 한 장으로 남긴다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "visual-tokens",
+          "component-split"
+        ],
+        "evidenceIds": [
+          "ev-bc8792d42ee51a79"
         ]
       }
     ],
@@ -147,28 +197,6 @@
         ]
       },
       {
-        "id": "sg-620ce9fc8a9d9253",
-        "from": "CSS Grid로 카드 목록을 화면 크기에 따라 재배치해 봤다면",
-        "to": "참여자 수와 화면 공유 여부가 바뀔 때마다 가능한 그리드 조합을 전부 시뮬레이션해 총 면적이 가장 큰 배치를 고르기",
-        "body": "CSS의 자동 배치는 보기 좋게까지는 해주지만, 화상회의처럼 참여자 수와 디바이스 비율이 계속 변하고 화면 공유 타일만 크게 잡아야 하는 조건에서는 어떤 그리드가 더 나은지 스스로 계산해야 합니다. 채널톡은 그리드 조합을 완전 탐색하고 화면 공유를 별도 노드로 떼어낸 재귀적 FlexNode 트리로 이 문제를 풀었습니다. 참여자 7명에서 3x3과 2x4가 면적과 빈 공간에서 실제로 어떻게 갈리는지 숫자로 확인하는 것이 이 실습의 목표입니다.",
-        "steps": [
-          "참여자 수와 컨테이너 비율을 입력하면 가능한 행·열 조합을 모두 만들어내는 함수를 구현한다",
-          "각 조합마다 타일 한 개의 면적과 남는 빈 공간을 계산해 점수를 매긴다",
-          "화면 공유 타일을 별도 노드로 분리하고 나머지 참여자를 하위 노드로 두는 재귀 트리 구조로 레이아웃을 표현한다",
-          "횡 배치와 종 배치를 각각 시뮬레이션해 총 면적이 큰 쪽을 고르는 비교 로직을 넣는다",
-          "참여자 7명일 때 3x3과 2x4 중 어느 쪽이 선택되는지 단위 테스트로 고정한다",
-          "마지막 행에 남은 타일을 가운데로 모아 넓게 배치하는 마무리 처리를 더한다"
-        ],
-        "domainId": "dom-channel-03",
-        "fromItemIds": [
-          "component-split",
-          "write-tests"
-        ],
-        "evidenceIds": [
-          "ev-f42494a07ccbe533"
-        ]
-      },
-      {
         "id": "sg-05aa4b33c19ea43f",
         "from": "React DevTools Profiler로 어떤 컴포넌트가 다시 그려지는지 확인해 봤다면",
         "to": "Profiler에 잡히지 않는 상태 관리 미들웨어와 Worker postMessage 구간을 Chrome DevTools flame chart로 추적해 메인 스레드를 막는 함수를 짚어내기",
@@ -187,6 +215,27 @@
         ],
         "evidenceIds": [
           "ev-d36ef86b16167499"
+        ]
+      },
+      {
+        "id": "sg-182503e89f77e9e3",
+        "from": "공통 컴포넌트를 npm 패키지로 묶어 앱에서 불러다 써 봤다면",
+        "to": "라이브러리 번들에 들어간 의존성과 앱의 의존성이 두 벌 로딩돼 instanceof 검사가 false가 되는 상황을 재현하고, peerDependencies 선언과 번들러 external 설정으로 한 벌만 쓰게 고치기",
+        "body": "채널톡은 ProseMirror 에디터 툴킷에 Yjs 바인딩을 붙이다가, 툴킷 번들 안의 orderedmap과 바인딩이 쓰는 orderedmap이 서로 다른 생성자로 로딩돼 doc 노드를 찾지 못하는 오류를 만났습니다. 버전이 같아도 모듈이 두 벌이면 instanceof가 실패한다는 점이 핵심입니다. 직접 만든 패키지 두 개와 앱 하나로 같은 상황을 만들고, 의존성 선언만 바꿔서는 번들 안의 코드가 사라지지 않는다는 것을 확인한 뒤 빌드 설정까지 함께 고치면 라이브러리 배포에서 어디를 봐야 하는지 손에 잡힙니다.",
+        "steps": [
+          "패키지 A와 B가 같은 클래스를 가진 의존성 C를 쓰도록 만들고, A는 C를 번들에 포함해 빌드한다",
+          "앱에서 A가 만든 객체를 B가 instanceof로 검사하게 해 false가 나오는 오류를 재현한다",
+          "번들 결과물과 node_modules 구조를 열어 C가 두 벌 로딩되는 경로를 확인한다",
+          "A의 package.json에서 C를 peerDependencies로 옮겨 선언하고, 번들에 그대로 남아 있는지 다시 확인한다",
+          "번들러 설정에서 C를 external로 지정해 다시 빌드한 뒤 instanceof가 true가 되는지 검증한다",
+          "앱의 번들 크기와 C가 로딩되는 횟수를 수정 전후로 나란히 기록한다"
+        ],
+        "domainId": "dom-channel-01",
+        "fromItemIds": [
+          "visual-tokens"
+        ],
+        "evidenceIds": [
+          "ev-9b37004ca4173dad"
         ]
       }
     ]
@@ -207,6 +256,69 @@
       "url": "https://tech.channel.io/kr/articles/8b85a1b8"
     },
     {
+      "id": "ev-41677b845fbc95f1",
+      "title": "B2B 채널톡에서 A/B Test를 시작한 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/ai-agent-ab-testing-1737122e"
+    },
+    {
+      "id": "ev-c398a0c1dbda78ef",
+      "title": "봇이 이렇게까지 대답한다고요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/dont-ask-me-ask-my-bot-889375d3"
+    },
+    {
+      "id": "ev-b871f94f4d8fe8af",
+      "title": "하루 150만건의 에러, AI로 자동 사냥하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/frontend-observability-ai-10bb47e3"
+    },
+    {
+      "id": "ev-230a82e3359e49ab",
+      "title": "백엔드 개발자 한 명이 팀처럼 일하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/how-to-work-like-a-team-of-one-d87a6773"
+    },
+    {
+      "id": "ev-ada256cb677ff85c",
+      "title": "베지어 다시 짓기 (2) : 클로드 코드로 컴포넌트 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/figma-library-with-claude-code-92cd237e"
+    },
+    {
+      "id": "ev-fbb19c6ed1a77679",
+      "title": "베지어 다시 짓기 (1) : 사람과 AI를 위한 디자인 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/humans-and-ai-design-system-8029b017"
+    },
+    {
+      "id": "ev-9b37004ca4173dad",
+      "title": "라이브러리만 붙이면 동시편집은 끝일까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/collaborative-editing-2-client-4a41f407"
+    },
+    {
+      "id": "ev-74cf24a4d0def062",
+      "title": "채널톡 Open API 뜯어고치기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/from-docs-to-api-design-629d01b2"
+    },
+    {
+      "id": "ev-bc8792d42ee51a79",
+      "title": "AI로 만들고, 디자인으로 완성한 3개월",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/AI%EB%A1%9C-%EB%A7%8C%EB%93%A4%EA%B3%A0-%EB%94%94%EC%9E%90%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EC%99%84%EC%84%B1%ED%95%9C-3%EA%B0%9C%EC%9B%94-6e4434b8"
+    },
+    {
       "id": "ev-d9b89cbae2217c68",
       "title": "느려터진 에디터 좀 고쳐줘를 AI에게 시켜봤다",
       "publishedAt": "",
@@ -221,18 +333,11 @@
       "url": "https://tech.channel.io/kr/articles/dc49411c"
     },
     {
-      "id": "ev-831bcec5f9a6db12",
-      "title": "WebGL 활용한 화상회의 배경 블러 처리 개선",
+      "id": "ev-85ecd7b0fe6e9616",
+      "title": "동시편집 중 서버에서 일어나는 일",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/68510682"
-    },
-    {
-      "id": "ev-f42494a07ccbe533",
-      "title": "화상회의 참여자 화면 최적 배치 알고리즘 개발기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.channel.io/kr/articles/c1b9c86c"
+      "url": "https://tech.channel.io/kr/articles/collaborative-editing-1-server-92aef2a0"
     }
   ]
 }

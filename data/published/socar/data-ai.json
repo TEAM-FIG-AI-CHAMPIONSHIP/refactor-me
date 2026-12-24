@@ -7,21 +7,22 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:17:43Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-socar-03",
       "label": "LLM 에이전트 판단 검증과 지식 그래프 구축",
       "counts": {
-        "blog": 2
+        "blog": 3
       },
       "evidenceIds": [
         "ev-a181dba1dfc8bb32",
-        "ev-64039ff2e167648a"
+        "ev-64039ff2e167648a",
+        "ev-61ba2be37bd3d1fa"
       ]
     }
   ],
@@ -68,6 +69,27 @@
         ],
         "evidenceIds": [
           "ev-64039ff2e167648a"
+        ]
+      },
+      {
+        "id": "sg-9756dce9a1aa95de",
+        "title": "정책서를 근거로 답하되 위약금 금액은 계산 도구가 내게 하는 질의 봇 만들기",
+        "body": "쏘픽 PM은 정책 위키 봇이 맞는 정책서와 산식을 보여 주고도 중간 곱셈을 틀려 위약금을 약 417만 원 대신 약 113만 원으로 답한 문제를 겪었습니다. 근거가 붙어 있어 오히려 더 믿을 만해 보였다는 점이 위험했습니다. 가상의 구독 서비스 정책서를 직접 써서 문서 선택과 답변은 LLM이, 금액 계산은 코드 함수가 맡도록 경계를 나눠 보세요. 목표는 근거가 붙은 답과 맞는 금액이 함께 나오는지 확인하는 것입니다.",
+        "steps": [
+          "가상 구독 서비스의 정책서 30개 이상을 제목·상태·요약 목록과 본문으로 나누어 직접 작성한다",
+          "질문이 들어오면 정책서 목록만 보고 관련 문서를 최대 4개 고른 뒤 그 본문만 모델 입력에 넣어 답하게 한다",
+          "답마다 참고한 정책서 제목을 붙이고, 정책서에 없는 내용은 답하지 않고 거절하도록 구현한다",
+          "월 구독료·약정 개월 수·사용 기간을 입력받아 위약금을 계산하는 함수를 도구로 정의하고, 답에 쓰는 금액은 이 도구의 결과만 쓰게 한다",
+          "모델이 직접 계산한 금액과 도구가 계산한 금액을 질문 20개로 비교해 오답 비율을 기록한다"
+        ],
+        "domainId": "dom-socar-03",
+        "coversItemIds": [
+          "retrieval-grounding",
+          "tool-calling",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-61ba2be37bd3d1fa"
         ]
       }
     ],
@@ -128,6 +150,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.socar.kr/dev/2026/07/22/agentic-engineering-in-production"
+    },
+    {
+      "id": "ev-61ba2be37bd3d1fa",
+      "title": "쏘픽 PM이 AI 에이전트로 풀어 본 여섯 가지 문제 — 초안은 AI가, 판단은 사람이",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.socar.kr/product/2026/11/16/sopick-pm-ai"
     }
   ]
 }

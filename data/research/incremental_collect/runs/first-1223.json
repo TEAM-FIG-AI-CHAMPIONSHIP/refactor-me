@@ -1,0 +1,1292 @@
+{
+  "run_id": "first-1223",
+  "as_of": "2026-12-23T06:25:33+00:00",
+  "since": "2026-09-12",
+  "since_source": "default",
+  "no_content": false,
+  "companies": [
+    {
+      "company": "CJ올리브영",
+      "blog_url": "https://oliveyoung.tech/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://oliveyoung.tech/rss.xml",
+        "entry_count": 213,
+        "oldest": "2020-11-09T00:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 11,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 11,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 11,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "GS리테일",
+      "blog_url": "https://gsretail.tistory.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://gsretail.tistory.com/rss",
+        "entry_count": 10,
+        "oldest": "2026-06-30T00:25:26+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 2,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 2,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "LG AI연구원",
+      "blog_url": "https://www.lgresearch.ai/blog",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": null,
+        "entry_count": 0,
+        "oldest": null
+      },
+      "sitemap_candidates": 26,
+      "strategy": "sitemap",
+      "rss_reaches_since": false,
+      "date_checks": 4,
+      "counts": {
+        "seen": 3,
+        "new": 18,
+        "needs_review": 0,
+        "older": 5
+      },
+      "extraction": {
+        "ok": 18,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 9,
+        "fail": 0,
+        "unknown": 9,
+        "reasons": {
+          "non_korean": 9
+        }
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "NHN Cloud",
+      "blog_url": "https://meetup.nhncloud.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://meetup.nhncloud.com/rss",
+        "entry_count": 10,
+        "oldest": "2026-07-13T02:57:40+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 5,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 5,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 5,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 5,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "SK플래닛",
+      "blog_url": "https://techtopic.skplanet.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://techtopic.skplanet.com/rss.xml",
+        "entry_count": 63,
+        "oldest": "2023-01-02T00:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 3,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 3,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 3,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "kt cloud",
+      "blog_url": "https://tech.ktcloud.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.ktcloud.com/feed/",
+        "entry_count": 15,
+        "oldest": "2026-12-03T05:01:22+00:00"
+      },
+      "sitemap_candidates": 63,
+      "strategy": "rss+sitemap",
+      "rss_reaches_since": false,
+      "date_checks": 16,
+      "counts": {
+        "seen": 2,
+        "new": 60,
+        "needs_review": 0,
+        "older": 1
+      },
+      "extraction": {
+        "ok": 60,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 1,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 60,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "가비아",
+      "blog_url": "https://library.gabia.com/tech/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://library.gabia.com/feed/",
+        "entry_count": 10,
+        "oldest": "2026-11-05T01:30:00+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "네이버",
+      "blog_url": "https://d2.naver.com/home",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://d2.naver.com/d2.atom",
+        "entry_count": 20,
+        "oldest": "2026-11-19T05:36:19+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 20,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 20,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 4,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 20,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "넥스트리",
+      "blog_url": "https://www.nextree.io/tag/blog/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://www.nextree.io/feed/",
+        "entry_count": 15,
+        "oldest": "2026-10-20T03:47:30+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 15,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 15,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 15,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "농심데이터시스템(NDS)",
+      "blog_url": "https://tech.cloud.nongshim.co.kr/post/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.cloud.nongshim.co.kr/feed/",
+        "entry_count": 10,
+        "oldest": "2026-10-22T02:28:33+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "당근마켓 / 당근",
+      "blog_url": "https://medium.com/daangn",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://medium.com/feed/daangn",
+        "entry_count": 10,
+        "oldest": "2026-11-30T02:37:30+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 5,
+        "fail": 0,
+        "unknown": 5,
+        "reasons": {
+          "non_korean": 5
+        }
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "라인플러스",
+      "blog_url": "https://techblog.lycorp.co.jp/ko",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://techblog.lycorp.co.jp/ko/feed/index.xml",
+        "entry_count": 50,
+        "oldest": "2026-03-30T06:30:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 9,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 9,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 9,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "라포랩스 / 퀸",
+      "blog_url": "https://blog.rapportlabs.kr/category/engineering",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://blog.rapportlabs.kr/rss",
+        "entry_count": 74,
+        "oldest": "2022-07-22T09:39:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 2,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 2,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "마이리얼트립",
+      "blog_url": "https://blog.myrealtrip.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://blog.myrealtrip.com/feed/",
+        "entry_count": 15,
+        "oldest": "2026-06-19T08:57:47+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 6,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 6,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 6,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "메가존클라우드",
+      "blog_url": "https://blog.megazone.io/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://blog.megazone.io/feed/",
+        "entry_count": 10,
+        "oldest": "2026-12-14T02:41:20+00:00"
+      },
+      "sitemap_candidates": 150,
+      "strategy": "rss+sitemap",
+      "rss_reaches_since": false,
+      "date_checks": 33,
+      "counts": {
+        "seen": 0,
+        "new": 144,
+        "needs_review": 0,
+        "older": 6
+      },
+      "extraction": {
+        "ok": 144,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 1,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 144,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "버즈빌",
+      "blog_url": "https://tech.buzzvil.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.buzzvil.com/feed.xml",
+        "entry_count": 50,
+        "oldest": "2022-06-14T08:57:57+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "비바리퍼블리카 / 토스",
+      "blog_url": "https://toss.tech/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://toss.tech/rss.xml",
+        "entry_count": 20,
+        "oldest": "2026-10-27T07:05:00+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 20,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 20,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 20,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "삼성",
+      "blog_url": "https://techblog.samsung.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://techblog.samsung.com/rss",
+        "entry_count": 112,
+        "oldest": "2023-08-30T15:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 19,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 19,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 19,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "삼성반도체",
+      "blog_url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": null,
+        "entry_count": 0,
+        "oldest": null
+      },
+      "sitemap_candidates": 435,
+      "strategy": "sitemap",
+      "rss_reaches_since": false,
+      "date_checks": 2,
+      "counts": {
+        "seen": 36,
+        "new": 23,
+        "needs_review": 1,
+        "older": 375
+      },
+      "extraction": {
+        "ok": 23,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 22,
+        "fail": 1,
+        "unknown": 1,
+        "reasons": {
+          "needs_review": 1,
+          "no_original": 1,
+          "summary_like": 1
+        }
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "쏘카",
+      "blog_url": "https://tech.socar.kr/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.socar.kr/rss.xml",
+        "entry_count": 30,
+        "oldest": "2023-05-14T15:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 2,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 2,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "아임웹",
+      "blog_url": "https://tech.imweb.me/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.imweb.me/feed.xml",
+        "entry_count": 20,
+        "oldest": "2026-07-06T00:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "안랩클라우드메이트",
+      "blog_url": "https://techblog.ahnlabcloudmate.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://techblog.ahnlabcloudmate.com/feed/",
+        "entry_count": 15,
+        "oldest": "2026-01-26T04:44:25+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 8,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 8,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 8,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "어피닛",
+      "blog_url": "https://blog.afinit.com/category/tech",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://blog.afinit.com/rss",
+        "entry_count": 118,
+        "oldest": "2023-08-10T00:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 16,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 16,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 16,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "업스테이지",
+      "blog_url": "https://www.upstage.ai/blog",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": null,
+        "entry_count": 0,
+        "oldest": null
+      },
+      "sitemap_candidates": 105,
+      "strategy": "sitemap",
+      "rss_reaches_since": false,
+      "date_checks": 94,
+      "counts": {
+        "seen": 11,
+        "new": 0,
+        "needs_review": 94,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 0,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 0,
+        "fail": 0,
+        "unknown": 94,
+        "reasons": {
+          "needs_review": 94,
+          "no_original": 94
+        }
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "여기어때",
+      "blog_url": "https://techblog.gccompany.co.kr/",
+      "since": "2026-09-12",
+      "blog_url_resolved": "https://techblog.gccompany.co.kr/?gi=0355383edfcf",
+      "rss": {
+        "rss_url": "https://techblog.gccompany.co.kr/feed/",
+        "entry_count": 10,
+        "oldest": "2026-11-20T00:01:03+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "우아한형제들 / 배달의민족",
+      "blog_url": "https://techblog.woowahan.com/",
+      "since": "2026-09-12",
+      "rss_by_browser": true,
+      "blocked_status": 403,
+      "rss": {
+        "rss_url": "https://techblog.woowahan.com/feed/",
+        "entry_count": 10,
+        "oldest": "2026-11-20T07:26:29+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 10,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "인프랩 / 인프런",
+      "blog_url": "https://tech.inflab.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.inflab.com/rss.xml",
+        "entry_count": 51,
+        "oldest": "2022-02-01T01:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 3,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 3,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 3,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "채널코퍼레이션 / 채널톡",
+      "blog_url": "https://tech.channel.io/kr",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.channel.io/rss.xml",
+        "entry_count": 50,
+        "oldest": "2026-07-28T11:09:43+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 31,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 31,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 31,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "카카오",
+      "blog_url": "https://tech.kakao.com/blog",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.kakao.com/feed/",
+        "entry_count": 10,
+        "oldest": "2026-11-08T15:00:00+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 10,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "카카오엔터프라이즈 / 카카오클라우드",
+      "blog_url": "https://blog.kakaocloud.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://blog.kakaocloud.com/feed/",
+        "entry_count": 10,
+        "oldest": "2026-08-24T00:00:28+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 5,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 5,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 5,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "컬리",
+      "blog_url": "https://helloworld.kurly.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://helloworld.kurly.com/rss.xml",
+        "entry_count": 123,
+        "oldest": "2019-04-11T03:20:48+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 3,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 3,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 3,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "컴투스",
+      "blog_url": "https://on.com2us.com/tag/기술이야기/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://on.com2us.com/category/tech/feed/",
+        "entry_count": 10,
+        "oldest": "2026-11-11T02:16:30+00:00"
+      },
+      "sitemap_candidates": 0,
+      "strategy": "rss",
+      "rss_reaches_since": false,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 10,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 10,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 6
+      },
+      "validation": {
+        "pass": 10,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    },
+    {
+      "company": "한컴",
+      "blog_url": "https://tech.hancom.com/",
+      "since": "2026-09-12",
+      "rss": {
+        "rss_url": "https://tech.hancom.com/feed/",
+        "entry_count": 10,
+        "oldest": "2026-01-26T00:00:00+00:00"
+      },
+      "strategy": "rss",
+      "rss_reaches_since": true,
+      "date_checks": 0,
+      "counts": {
+        "seen": 0,
+        "new": 2,
+        "needs_review": 0,
+        "older": 0
+      },
+      "extraction": {
+        "ok": 2,
+        "short": 0,
+        "blocked": 0,
+        "gone": 0,
+        "failed": 0,
+        "not_article": 0,
+        "by_browser": 0,
+        "by_next_data": 0,
+        "without_related": 0
+      },
+      "validation": {
+        "pass": 2,
+        "fail": 0,
+        "unknown": 0,
+        "reasons": {}
+      },
+      "new_company": false,
+      "since_source": "default"
+    }
+  ]
+}

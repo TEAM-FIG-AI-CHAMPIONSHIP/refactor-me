@@ -6,7 +6,7 @@
     159
   ],
   "threshold": 2,
-  "pairCount": 79,
+  "pairCount": 74,
   "companies": [
     {
       "slug": "oliveyoung",
@@ -14,18 +14,18 @@
       "mark": "올",
       "logoSrc": "/companies/oliveyoung.png",
       "careersUrl": "https://career.oliveyoung.com/ko/jobs1",
-      "evidenceCount": 23,
+      "evidenceCount": 16,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 19
+          "evidenceCount": 15
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 4
+          "evidenceCount": 3
         }
       ]
     },
@@ -35,18 +35,18 @@
       "mark": "GS",
       "logoSrc": "/companies/gs-retail.png",
       "careersUrl": "https://gsretail.recruiter.co.kr/career/job",
-      "evidenceCount": 9,
+      "evidenceCount": 11,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 6
+          "evidenceCount": 8
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 7
+          "evidenceCount": 8
         }
       ]
     },
@@ -56,18 +56,18 @@
       "mark": "kt",
       "logoSrc": "/companies/kt-cloud.png",
       "careersUrl": "https://career.ktcloud.com/recruit.html",
-      "evidenceCount": 55,
+      "evidenceCount": 67,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 41
+          "evidenceCount": 51
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 14
+          "evidenceCount": 16
         }
       ]
     },
@@ -77,13 +77,13 @@
       "mark": "LG",
       "logoSrc": "/companies/lg-ai-research.png",
       "careersUrl": "https://www.lgresearch.ai/careers",
-      "evidenceCount": 16,
+      "evidenceCount": 21,
       "status": "published",
       "jobs": [
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 16
+          "evidenceCount": 21
         }
       ]
     },
@@ -93,18 +93,18 @@
       "mark": "N",
       "logoSrc": "/companies/nhn-cloud.png",
       "careersUrl": "https://careers.nhn.com/recruits",
-      "evidenceCount": 4,
+      "evidenceCount": 7,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 4
+          "evidenceCount": 7
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 2
+          "evidenceCount": 4
         }
       ]
     },
@@ -114,7 +114,7 @@
       "mark": "SK",
       "logoSrc": "/companies/sk-planet.png",
       "careersUrl": "https://www.skcareers.com/Recruit/Index",
-      "evidenceCount": 9,
+      "evidenceCount": 4,
       "status": "published",
       "jobs": [
         {
@@ -125,7 +125,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 6
+          "evidenceCount": 4
         }
       ]
     },
@@ -141,12 +141,7 @@
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 6
-        },
-        {
-          "slug": "data-ai",
-          "name": "데이터·AI",
-          "evidenceCount": 3
+          "evidenceCount": 9
         }
       ]
     },
@@ -156,18 +151,18 @@
       "mark": "네",
       "logoSrc": "/companies/naver.png",
       "careersUrl": "https://recruit.navercorp.com/rcrt/list.do",
-      "evidenceCount": 38,
+      "evidenceCount": 52,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 9
+          "evidenceCount": 12
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 6
+          "evidenceCount": 17
         },
         {
           "slug": "mobile",
@@ -177,7 +172,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 22
+          "evidenceCount": 36
         }
       ]
     },
@@ -186,148 +181,23 @@
       "name": "넥스트리",
       "mark": "넥",
       "logoSrc": "/companies/nextree.png",
-      "evidenceCount": 115,
+      "evidenceCount": 124,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 73
+          "evidenceCount": 78
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 38
+          "evidenceCount": 42
         },
         {
           "slug": "mobile",
           "name": "모바일",
-          "evidenceCount": 7
-        },
-        {
-          "slug": "data-ai",
-          "name": "데이터·AI",
-          "evidenceCount": 8
-        }
-      ]
-    },
-    {
-      "slug": "nds",
-      "name": "농심데이터시스템(NDS)",
-      "mark": "N",
-      "logoSrc": "/companies/nds.svg",
-      "careersUrl": "https://www.ndscareers.com/nds_recruit/app/notList.jsp",
-      "evidenceCount": 13,
-      "status": "published",
-      "jobs": [
-        {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 13
-        }
-      ]
-    },
-    {
-      "slug": "daangn",
-      "name": "당근마켓 / 당근",
-      "mark": "당",
-      "logoSrc": "/companies/daangn.png",
-      "careersUrl": "https://careers.daangn.com/jobs/",
-      "evidenceCount": 14,
-      "status": "published",
-      "jobs": [
-        {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 8
-        },
-        {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 2
-        },
-        {
-          "slug": "data-ai",
-          "name": "데이터·AI",
-          "evidenceCount": 4
-        }
-      ]
-    },
-    {
-      "slug": "line-plus",
-      "name": "라인플러스",
-      "mark": "라",
-      "logoSrc": "/companies/line-plus.png",
-      "careersUrl": "https://careers.linecorp.com/ko/jobs",
-      "evidenceCount": 52,
-      "status": "published",
-      "jobs": [
-        {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 20
-        },
-        {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 3
-        },
-        {
-          "slug": "data-ai",
-          "name": "데이터·AI",
-          "evidenceCount": 34
-        }
-      ]
-    },
-    {
-      "slug": "rapportlabs",
-      "name": "라포랩스 / 퀸",
-      "mark": "라",
-      "logoSrc": "/companies/rapportlabs.png",
-      "careersUrl": "https://rapportlabs.kr/jobs",
-      "evidenceCount": 9,
-      "status": "published",
-      "jobs": [
-        {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 5
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 3
-        },
-        {
-          "slug": "data-ai",
-          "name": "데이터·AI",
-          "evidenceCount": 2
-        }
-      ]
-    },
-    {
-      "slug": "myrealtrip",
-      "name": "마이리얼트립",
-      "mark": "마",
-      "logoSrc": "/companies/myrealtrip.png",
-      "careersUrl": "https://myrealtrip.career.greetinghr.com/ko/home",
-      "evidenceCount": 30,
-      "status": "published",
-      "jobs": [
-        {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 16
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 13
-        },
-        {
-          "slug": "mobile",
-          "name": "모바일",
-          "evidenceCount": 2
+          "evidenceCount": 11
         },
         {
           "slug": "data-ai",
@@ -337,23 +207,138 @@
       ]
     },
     {
-      "slug": "megazone",
-      "name": "메가존클라우드",
-      "mark": "메",
-      "logoSrc": "/companies/megazone.png",
-      "careersUrl": "https://career.megazone.com/job_posting",
-      "evidenceCount": 6,
+      "slug": "nds",
+      "name": "농심데이터시스템(NDS)",
+      "mark": "N",
+      "logoSrc": "/companies/nds.svg",
+      "careersUrl": "https://www.ndscareers.com/nds_recruit/app/notList.jsp",
+      "evidenceCount": 10,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 3
+          "evidenceCount": 10
+        }
+      ]
+    },
+    {
+      "slug": "daangn",
+      "name": "당근마켓 / 당근",
+      "mark": "당",
+      "logoSrc": "/companies/daangn.png",
+      "careersUrl": "https://careers.daangn.com/jobs/",
+      "evidenceCount": 15,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 11
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 5
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 3
+          "evidenceCount": 8
+        }
+      ]
+    },
+    {
+      "slug": "line-plus",
+      "name": "라인플러스",
+      "mark": "라",
+      "logoSrc": "/companies/line-plus.png",
+      "careersUrl": "https://careers.linecorp.com/ko/jobs",
+      "evidenceCount": 53,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 24
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 8
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 40
+        }
+      ]
+    },
+    {
+      "slug": "rapportlabs",
+      "name": "라포랩스 / 퀸",
+      "mark": "라",
+      "logoSrc": "/companies/rapportlabs.png",
+      "careersUrl": "https://rapportlabs.kr/jobs",
+      "evidenceCount": 4,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 4
+        }
+      ]
+    },
+    {
+      "slug": "myrealtrip",
+      "name": "마이리얼트립",
+      "mark": "마",
+      "logoSrc": "/companies/myrealtrip.png",
+      "careersUrl": "https://myrealtrip.career.greetinghr.com/ko/home",
+      "evidenceCount": 21,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 12
+        },
+        {
+          "slug": "frontend",
+          "name": "웹 프론트엔드",
+          "evidenceCount": 10
+        },
+        {
+          "slug": "mobile",
+          "name": "모바일",
+          "evidenceCount": 2
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 7
+        }
+      ]
+    },
+    {
+      "slug": "megazone",
+      "name": "메가존클라우드",
+      "mark": "메",
+      "logoSrc": "/companies/megazone.png",
+      "careersUrl": "https://career.megazone.com/job_posting",
+      "evidenceCount": 63,
+      "status": "published",
+      "jobs": [
+        {
+          "slug": "backend",
+          "name": "서버·백엔드",
+          "evidenceCount": 60
+        },
+        {
+          "slug": "data-ai",
+          "name": "데이터·AI",
+          "evidenceCount": 27
         }
       ]
     },
@@ -363,13 +348,13 @@
       "mark": "버",
       "logoSrc": "/companies/buzzvil.png",
       "careersUrl": "https://buzzvil.career.greetinghr.com/ko/home",
-      "evidenceCount": 11,
+      "evidenceCount": 13,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 6
+          "evidenceCount": 9
         },
         {
           "slug": "frontend",
@@ -384,23 +369,23 @@
       "mark": "토",
       "logoSrc": "/companies/toss.png",
       "careersUrl": "https://toss.im/career/jobs",
-      "evidenceCount": 29,
+      "evidenceCount": 47,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 9
+          "evidenceCount": 27
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 8
+          "evidenceCount": 24
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 13
+          "evidenceCount": 25
         }
       ]
     },
@@ -410,13 +395,13 @@
       "mark": "삼",
       "logoSrc": "/companies/samsung.png",
       "careersUrl": "https://www.samsungcareers.com/hr/?ty=A",
-      "evidenceCount": 17,
+      "evidenceCount": 30,
       "status": "published",
       "jobs": [
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 17
+          "evidenceCount": 30
         }
       ]
     },
@@ -426,13 +411,13 @@
       "mark": "반",
       "logoSrc": "/companies/samsung-semiconductor.png",
       "careersUrl": "https://www.samsungcareers.com/hr/?ty=A",
-      "evidenceCount": 3,
+      "evidenceCount": 9,
       "status": "published",
       "jobs": [
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 3
+          "evidenceCount": 9
         }
       ]
     },
@@ -442,7 +427,7 @@
       "mark": "쏘",
       "logoSrc": "/companies/socar.png",
       "careersUrl": "https://www.socarcorp.kr/careers/jobs",
-      "evidenceCount": 7,
+      "evidenceCount": 8,
       "status": "published",
       "jobs": [
         {
@@ -458,7 +443,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 2
+          "evidenceCount": 3
         }
       ]
     },
@@ -468,18 +453,18 @@
       "mark": "아",
       "logoSrc": "/companies/imweb.png",
       "careersUrl": "https://team.imweb.me/career",
-      "evidenceCount": 22,
+      "evidenceCount": 29,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 17
+          "evidenceCount": 24
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 6
+          "evidenceCount": 13
         }
       ]
     },
@@ -489,13 +474,13 @@
       "mark": "안",
       "logoSrc": "/companies/ahnlab-cloudmate.png",
       "careersUrl": "https://ahnlabcloudmate.career.greetinghr.com/ko/guide",
-      "evidenceCount": 8,
+      "evidenceCount": 7,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 6
+          "evidenceCount": 5
         },
         {
           "slug": "data-ai",
@@ -546,28 +531,28 @@
       "mark": "여",
       "logoSrc": "/companies/yeogieotdae.png",
       "careersUrl": "https://gccompany.career.greetinghr.com/ko/apply",
-      "evidenceCount": 37,
+      "evidenceCount": 36,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 15
+          "evidenceCount": 17
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 13
+          "evidenceCount": 21
         },
         {
           "slug": "mobile",
           "name": "모바일",
-          "evidenceCount": 2
+          "evidenceCount": 10
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 7
+          "evidenceCount": 13
         }
       ]
     },
@@ -576,23 +561,18 @@
       "name": "우아한형제들 / 배달의민족",
       "mark": "배",
       "logoSrc": "/companies/baemin.png",
-      "evidenceCount": 34,
+      "evidenceCount": 20,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 12
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
           "evidenceCount": 7
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 16
+          "evidenceCount": 14
         }
       ]
     },
@@ -602,7 +582,7 @@
       "mark": "인",
       "logoSrc": "/companies/inflab.png",
       "careersUrl": "https://www.inflearn.com/pages?type=withus",
-      "evidenceCount": 11,
+      "evidenceCount": 10,
       "status": "published",
       "jobs": [
         {
@@ -618,7 +598,7 @@
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 4
+          "evidenceCount": 5
         }
       ]
     },
@@ -628,23 +608,23 @@
       "mark": "채",
       "logoSrc": "/companies/channel.png",
       "careersUrl": "https://channel.io/kr/careers",
-      "evidenceCount": 34,
+      "evidenceCount": 46,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 18
+          "evidenceCount": 28
         },
         {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 6
+          "evidenceCount": 14
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 10
+          "evidenceCount": 15
         }
       ]
     },
@@ -654,18 +634,18 @@
       "mark": "카",
       "logoSrc": "/companies/kakao.png",
       "careersUrl": "https://careers.kakao.com/jobs",
-      "evidenceCount": 32,
+      "evidenceCount": 22,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 10
+          "evidenceCount": 9
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 22
+          "evidenceCount": 17
         }
       ]
     },
@@ -696,18 +676,13 @@
       "mark": "컬",
       "logoSrc": "/companies/kurly.png",
       "careersUrl": "https://kurly.career.greetinghr.com/ko/recruiting",
-      "evidenceCount": 10,
+      "evidenceCount": 5,
       "status": "published",
       "jobs": [
         {
-          "slug": "backend",
-          "name": "서버·백엔드",
-          "evidenceCount": 3
-        },
-        {
           "slug": "frontend",
           "name": "웹 프론트엔드",
-          "evidenceCount": 3
+          "evidenceCount": 2
         },
         {
           "slug": "data-ai",
@@ -722,13 +697,13 @@
       "mark": "컴",
       "logoSrc": "/companies/com2us.png",
       "careersUrl": "https://career.com2us.com/ko/apply",
-      "evidenceCount": 23,
+      "evidenceCount": 19,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 10
+          "evidenceCount": 6
         },
         {
           "slug": "mobile",
@@ -748,18 +723,18 @@
       "mark": "한",
       "logoSrc": "/companies/hancom.png",
       "careersUrl": "https://hancom.career.greetinghr.com/ko/guide",
-      "evidenceCount": 12,
+      "evidenceCount": 5,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
-          "evidenceCount": 5
+          "evidenceCount": 2
         },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
-          "evidenceCount": 8
+          "evidenceCount": 3
         }
       ]
     }

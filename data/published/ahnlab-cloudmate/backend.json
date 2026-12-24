@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T15:03:34Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
@@ -38,12 +38,11 @@
       "id": "dom-ahnlab-cloudmate-03",
       "label": "커넥션 풀·인덱스 튜닝과 HTTP/3, 블루/그린 배포",
       "counts": {
-        "blog": 3
+        "blog": 2
       },
       "evidenceIds": [
         "ev-a46b3b69c984549e",
-        "ev-b2233ac7c921cf05",
-        "ev-a403e67c67f75f6d"
+        "ev-b2233ac7c921cf05"
       ]
     }
   ],
@@ -151,22 +150,23 @@
         ]
       },
       {
-        "id": "sg-7ea6dbf3a9021fa3",
-        "from": "Spring Boot로 REST API 엔드포인트를 만들어 봤다면",
-        "to": "Spring Cloud Gateway에 HTTP/3 엔드포인트를 올리고, HTTP/2와 응답 크기별 전송 속도를 실측하기",
-        "body": "안랩클라우드메이트 AIPD팀은 게이트웨이 성능 최적화 관점에서 QUIC 의 실효성을 확인했고, 데이터 용량이 클수록 QUIC 이 TCP 기반 통신보다 빨랐습니다. 응답 크기를 바꿔 가며 직접 측정해 그 경향이 재현되는지 확인합니다.",
+        "id": "sg-fd17659dc8f92dea",
+        "from": "커넥션 풀 크기를 바꿔 가며 API 응답 시간을 측정해 봤다면",
+        "to": "조회 후 결과 행을 닫지 않는 Go 코드로 커넥션 고갈을 재현하고, 결과가 필요 없는 쿼리를 db.Exec로 바꿔 커넥션이 반환되는지 확인하기",
+        "body": "빌링 서비스 글에서는 풀 설정을 키워도 고갈이 반복됐고, 원인은 Go 서비스의 일부 코드가 조회 후 커넥션을 돌려주지 않는 데 있었습니다. max_connections를 늘리는 임시방편과 코드를 고치는 근본 해결이 결과에서 어떻게 달라지는지 직접 비교해 보는 실습입니다.",
         "steps": [
-          "Spring Cloud Gateway 에 netty-incubator-codec-http3 의존성을 추가하고 PKCS12 키스토어로 SSL bundle 을 구성한다",
-          "Http3NettyWebServerCustomizer 로 HttpProtocol.HTTP3 를 켜고 idleTimeout, maxData, maxStreamsBidirectional 값을 설정한다",
-          "같은 API 를 HTTP/2 로도 띄우고 1KB, 1MB, 50MB 응답을 반복 요청해 전송 시간을 비교표로 정리한다",
-          "idleTimeout 을 바꿔 가며 유휴 연결이 끊어지는 시점이 달라지는지 관찰한다"
+          "MySQL 컨테이너를 띄우고 db.Query로 조회만 하고 rows.Close()를 호출하지 않는 Go 핸들러를 작성한다",
+          "반복 요청을 보내 'Too many connections' 오류가 나올 때까지 걸리는 요청 수를 기록한다",
+          "max_connections를 올렸을 때 고갈 시점이 얼마나 늦춰지는지 측정한다",
+          "결과 행이 필요 없는 쿼리를 db.Exec로 바꾸고 같은 부하에서 사용 중 커넥션 수가 유지되는지 확인한다",
+          "조회가 필요한 쿼리에는 rows.Close()를 defer로 추가한 뒤 사용 중 커넥션 수가 안정되는지 비교한다"
         ],
         "domainId": "dom-ahnlab-cloudmate-03",
         "fromItemIds": [
-          "http-contract"
+          "perf-tuning"
         ],
         "evidenceIds": [
-          "ev-a403e67c67f75f6d"
+          "ev-a46b3b69c984549e"
         ]
       }
     ]
@@ -206,13 +206,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.ahnlabcloudmate.com/amazon-ecs-gibon-jegong-beulru-geurin-baepo-jiweon/"
-    },
-    {
-      "id": "ev-a403e67c67f75f6d",
-      "title": "Sprint Boot 에서 HTTP/3(QUIC) 적용 및 성능 비교",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.ahnlabcloudmate.com/sprint-boot-eseo-http-3-quic-jeogyong-mic-seongneung-bigyo/"
     }
   ]
 }

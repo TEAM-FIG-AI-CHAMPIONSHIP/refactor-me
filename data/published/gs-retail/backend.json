@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:17:03Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -30,20 +30,22 @@
       "id": "dom-gs-retail-02",
       "label": "임베딩 검색과 선호 신호를 결합한 추천 서빙",
       "counts": {
-        "blog": 1
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-3cb9f49e8245015e"
+        "ev-3cb9f49e8245015e",
+        "ev-3e21e20e22a07042"
       ]
     },
     {
       "id": "dom-gs-retail-03",
       "label": "협업 채널 연동과 OIDC/OBO 인증 어댑터 게이트웨이",
       "counts": {
-        "blog": 1
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-f60c745f7e035f87"
+        "ev-f60c745f7e035f87",
+        "ev-25b210e359a579b5"
       ]
     }
   ],
@@ -138,6 +140,28 @@
         ],
         "evidenceIds": [
           "ev-f60c745f7e035f87"
+        ]
+      },
+      {
+        "id": "sg-e83fdbfd57c10b41",
+        "title": "조회·장바구니·구매를 세션 단위 아이템 그래프로 합쳐 비인기 상품까지 추천하는 ItemCF 만들기",
+        "body": "GS SHOP의 기존 i2i 모델은 조회·장바구니·구매 신호를 따로 처리해서 비인기 아이템에 약했고 추천을 만들지 못하는 요청도 남았다. 이를 세션 기반 아이템 그래프 하나로 합쳐 개선했다. 가짜 행동 로그를 직접 생성해 같은 구조를 작은 규모로 만들어 본다. 행동 로그를 시간 구간으로 잘라 세션으로 보고, 같은 세션의 아이템을 간선으로 잇는다. 간선 가중치에는 행동별 점수를 합산한다. 단방향 간선에 역방향 간선을 더하고 두 방향의 가중치를 다르게 주는 비대칭 간선이 지표를 가장 크게 올렸는지는 ablation으로 직접 확인한다. 결과는 {기준 아이템: [추천 아이템]} 형태로 미리 계산해 두고 조회 엔드포인트에서는 키 조회만 한다.",
+        "steps": [
+          "합성 행동 로그 생성기를 만들어 view·cart·order 이벤트와 일부 인기 아이템·다수 비인기 아이템이 섞인 데이터를 만든다",
+          "행동 로그를 시간 구간으로 잘라 세션을 구성하고, 같은 세션에 든 아이템끼리 간선으로 연결하는 그래프를 만든다",
+          "view·cart·order에 서로 다른 점수를 주고 한 쌍의 간선 가중치에 합산해 신호를 단일 간선으로 통합한다",
+          "단방향 간선에 역방향 간선을 추가하고 두 방향에 서로 다른 가중치를 주는 비대칭 간선 변형을 구현한다",
+          "그래프 구축 방식과 집계 방식을 하나씩 바꿔 Recall과 NDCG 변화를 비교하는 ablation 표를 만든다",
+          "비인기 아이템에 대한 추천 생성 비율을 기준 모델과 나란히 측정한다",
+          "기준 아이템별 추천 목록을 key-value로 미리 계산해 저장하고, 기준 아이템 ID로 조회만 하는 엔드포인트를 만든다"
+        ],
+        "domainId": "dom-gs-retail-02",
+        "coversItemIds": [
+          "data-model",
+          "http-contract"
+        ],
+        "evidenceIds": [
+          "ev-3e21e20e22a07042"
         ]
       }
     ],
@@ -272,11 +296,25 @@
       "url": "https://gsretail.tistory.com/88"
     },
     {
+      "id": "ev-3e21e20e22a07042",
+      "title": "AI 개발 도구와 세션 기반 아이템 그래프를 활용한 i2i 추천 모델 개선",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://gsretail.tistory.com/99"
+    },
+    {
       "id": "ev-f60c745f7e035f87",
       "title": "[사내 지식 AI 만들기 ④·채널] 모바일 앱을 또 만들 뻔했다 — 채널은 글로벌 업체를 못 이긴다, 그래서 Thin 플랫폼",
       "publishedAt": "",
       "source": "blog",
       "url": "https://gsretail.tistory.com/94"
+    },
+    {
+      "id": "ev-25b210e359a579b5",
+      "title": "GS리테일의 AI 코드 리뷰 도입기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://gsretail.tistory.com/100"
     }
   ]
 }

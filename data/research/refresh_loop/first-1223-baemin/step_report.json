@@ -1,0 +1,257 @@
+{
+  "loop_id": "first-1223-baemin",
+  "company": "우아한형제들 / 배달의민족",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T08:30:02+00:00",
+  "finished_at": "2026-12-23T08:31:25+00:00",
+  "status": "completed",
+  "token_budget": 600000,
+  "tokens_used": 153851,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 10,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 10,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
+        "--collect-run",
+        "first-1223m",
+        "--company",
+        "우아한형제들 / 배달의민족",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-baemin"
+      ],
+      "started_at": "2026-12-23T08:30:02+00:00",
+      "seconds": 16.2,
+      "ended_at": "2026-12-23T08:30:18+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 10,
+          "processed": 10,
+          "engineering": 8,
+          "not_engineering": 2
+        },
+        "tokens": {
+          "input": 36065,
+          "output": 1158,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-baemin",
+        "--company",
+        "우아한형제들 / 배달의민족",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-12-23T08:30:18+00:00",
+      "seconds": 10.1,
+      "ended_at": "2026-12-23T08:30:29+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 8,
+          "assigned": 5,
+          "assigned_same_roles": 0,
+          "no_role": 0,
+          "unassigned": 3,
+          "pooled_total": 3
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-baemin",
+        "--company",
+        "우아한형제들 / 배달의민족",
+        "--areas-file",
+        "group5_areas.json"
+      ],
+      "started_at": "2026-12-23T08:30:29+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:30:29+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 2
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-baemin",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T08:30:29+00:00",
+      "seconds": 55.7,
+      "ended_at": "2026-12-23T08:31:24+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 2,
+          "combos": 2,
+          "generated": 2,
+          "new": 3,
+          "deepen": 1,
+          "new_article_evidence": 3,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 21,
+          "trimmed": 0,
+          "removed": 2,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 100345,
+          "output": 7039,
+          "cache_read": 9244,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 2/2조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-baemin",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T08:31:24+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:31:24+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 2,
+          "published": 2,
+          "new_article_evidence": 6,
+          "removed_evidence": 2,
+          "suggestions_after": 25,
+          "suggestions_unchanged": 21,
+          "cards_citing_new": 3
+        },
+        "human_touches": 0,
+        "note": "baemin/backend 게시; baemin/data-ai 게시"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "first-1223m",
+        "--only",
+        "우아한형제들 / 배달의민족"
+      ],
+      "started_at": "2026-12-23T08:31:24+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:31:25+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "first-1223m",
+          "companies": 1,
+          "records": 663,
+          "baseline": 0,
+          "settled": 10,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 0,
+          "other_company": 653,
+          "seen_before": 1130,
+          "seen_after": 1140,
+          "retry_after": 0,
+          "last_runs": {
+            "우아한형제들 / 배달의민족": {
+              "run_id": "first-1223m",
+              "as_of": "2026-12-23T06:25:33+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}

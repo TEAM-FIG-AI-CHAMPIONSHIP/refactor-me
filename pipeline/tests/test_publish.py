@@ -20,6 +20,7 @@ from career_compass_pipeline.publish import (
     PublishOutcome,
     ensure_published_index,
     publish_result,
+    unpublish_combo,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -403,3 +404,59 @@ def test_publish_outcome_type_fields() -> None:
     """PublishOutcome의 세 키를 모두 가지는지 확인."""
     outcome: PublishOutcome = {"written": False, "path": None, "reasons": []}
     assert set(outcome.keys()) == {"written", "path", "reasons"}
+
+
+# ── 기준 밑으로 준 조합을 내린다 (#341) ────────────────────────────────────────
+
+
+def _publish_two_acme_jobs(paths: dict[str, Path]) -> None:
+    for job, ids in (("backend", ("ev-1", "ev-2")), ("frontend", ("ev-2", "ev-3"))):
+        result = _conversion_result(analysis=_analysis(evidence_ids=ids))
+        publish_result(result, company_slug="acme", job_slug=job, **paths)
+
+
+def _unpublish(paths: dict[str, Path], company: str, job: str) -> bool:
+    return unpublish_combo(
+        company_slug=company,
+        job_slug=job,
+        published_root=paths["published_root"],
+        published_index_path=paths["published_index_path"],
+    )
+
+
+def test_unpublish_removes_job_and_file_and_recounts(tmp_path: Path) -> None:
+    paths = _publish_paths(tmp_path)
+    _publish_two_acme_jobs(paths)
+
+    assert _unpublish(paths, "acme", "frontend") is True
+
+    assert not (paths["published_root"] / "acme" / "frontend.json").exists()
+    assert (paths["published_root"] / "acme" / "backend.json").exists()
+    index = json.loads(paths["published_index_path"].read_text(encoding="utf-8"))
+    acme = next(c for c in index["companies"] if c["slug"] == "acme")
+    assert [j["slug"] for j in acme["jobs"]] == ["backend"]
+    assert acme["evidenceCount"] == 2
+    assert index["pairCount"] == 2  # acme/backend · other/backend
+
+
+def test_unpublish_last_job_removes_company(tmp_path: Path) -> None:
+    paths = _publish_paths(tmp_path)
+    result = _conversion_result()
+    publish_result(result, company_slug="other", job_slug="backend", **paths)
+
+    assert _unpublish(paths, "other", "backend") is True
+
+    index = json.loads(paths["published_index_path"].read_text(encoding="utf-8"))
+    assert [c["slug"] for c in index["companies"]] == ["acme"]
+    assert not (paths["published_root"] / "other").exists()
+
+
+def test_unpublish_unknown_combo_changes_nothing(tmp_path: Path) -> None:
+    paths = _publish_paths(tmp_path)
+    _publish_two_acme_jobs(paths)
+    before = paths["published_index_path"].read_text(encoding="utf-8")
+
+    assert _unpublish(paths, "acme", "data-ai") is False
+    assert _unpublish(paths, "nobody", "backend") is False
+
+    assert paths["published_index_path"].read_text(encoding="utf-8") == before

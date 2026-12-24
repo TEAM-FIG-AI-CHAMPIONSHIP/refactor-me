@@ -7,37 +7,40 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:06:40Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-naver-03",
       "label": "서버 런타임 최적화와 메시징 인프라 운영",
       "counts": {
-        "blog": 4
+        "blog": 5
       },
       "evidenceIds": [
         "ev-fa27328b742787cc",
         "ev-3350114853f526f7",
         "ev-de3f394feeafa984",
-        "ev-5995d7259ef2d101"
+        "ev-5995d7259ef2d101",
+        "ev-c5d7db8de0b80128"
       ]
     },
     {
       "id": "dom-naver-04",
       "label": "DB 무중단 전환과 시계열 메트릭 저장소 운영",
       "counts": {
-        "blog": 5
+        "blog": 7
       },
       "evidenceIds": [
         "ev-b6f09c98aeb77d09",
         "ev-9b03c20a45c4c5a0",
         "ev-969059796a49f4b7",
         "ev-28c809f1f6d7c582",
-        "ev-3eaa8b102f9f8044"
+        "ev-3eaa8b102f9f8044",
+        "ev-1f61e924bcc19617",
+        "ev-9a796dfd53597ea4"
       ]
     }
   ],
@@ -204,6 +207,26 @@
         "evidenceIds": [
           "ev-b6f09c98aeb77d09"
         ]
+      },
+      {
+        "id": "sg-7114add0e746a61b",
+        "from": "Spring 서비스에 트레이싱을 붙여 요청 흐름을 확인해 봤다면",
+        "to": "분산 추적을 지원하지 않는 Spark 배치 작업에 비즈니스 로직 수정 없이 span을 만들어, 호출한 애플리케이션의 trace와 한 흐름으로 잇기",
+        "body": "Spark 배치 파이프라인은 자체적으로 분산 추적을 지원하지 않아, 앞단 애플리케이션과 배치 구간이 서로 끊어진 채 보였습니다. 이를 OpenTelemetry 플러그인으로 이어 붙이면 배치 코드를 고치지 않고도 전체 흐름에서 느린 구간을 찾을 수 있습니다. 로컬 Spark와 작은 HTTP 애플리케이션으로 같은 구조를 재현해 봅니다.",
+        "steps": [
+          "로컬에서 Spark 배치 작업 하나와 이 작업을 실행시키는 HTTP 애플리케이션을 띄운다",
+          "애플리케이션이 만든 trace context를 배치 작업까지 전달하는 경로를 정한다",
+          "배치 작업의 비즈니스 로직은 그대로 두고 플러그인 형태로 작업 구간별 span을 생성하게 한다",
+          "트레이스 백엔드에서 애플리케이션 요청과 배치 구간이 하나의 trace로 이어지는지 확인한다",
+          "span 소요 시간으로 가장 오래 걸린 구간을 찾아 개선 전후의 시간을 비교한다"
+        ],
+        "domainId": "dom-naver-04",
+        "fromItemIds": [
+          "observability"
+        ],
+        "evidenceIds": [
+          "ev-9a796dfd53597ea4"
+        ]
       }
     ]
   },
@@ -235,6 +258,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/1580651"
+    },
+    {
+      "id": "ev-c5d7db8de0b80128",
+      "title": "Jetpack Compose 기반 커스텀 3D 캐러셀 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/7426315"
     },
     {
       "id": "ev-b6f09c98aeb77d09",
@@ -270,6 +300,20 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://d2.naver.com/helloworld/6388660"
+    },
+    {
+      "id": "ev-1f61e924bcc19617",
+      "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/8385956"
+    },
+    {
+      "id": "ev-9a796dfd53597ea4",
+      "title": "Spark 배치 파이프라인 Distributed Tracing 도입",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://d2.naver.com/helloworld/2526679"
     }
   ]
 }

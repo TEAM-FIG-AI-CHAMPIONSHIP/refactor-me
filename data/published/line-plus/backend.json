@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:45:58Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -20,15 +20,15 @@
         "blog": 2
       },
       "evidenceIds": [
-        "ev-053eae56df51295d",
-        "ev-c05502800f7d06e0"
+        "ev-c05502800f7d06e0",
+        "ev-9443799cf2504c00"
       ]
     },
     {
       "id": "dom-line-plus-02",
       "label": "SRE 신뢰성 관리와 백엔드 인프라 자동화",
       "counts": {
-        "blog": 9
+        "blog": 11
       },
       "evidenceIds": [
         "ev-85ac372029536172",
@@ -39,31 +39,35 @@
         "ev-36d8190c8c8e408e",
         "ev-2c140725c8dd2462",
         "ev-a4ac63c37eb16c78",
-        "ev-0742f8731dd04686"
+        "ev-0742f8731dd04686",
+        "ev-55b0990238b2424c",
+        "ev-0da15a0a39a9f646"
       ]
     },
     {
       "id": "dom-line-plus-03",
       "label": "API Gateway 개발과 빠른 검증 전략",
       "counts": {
-        "blog": 1
+        "blog": 5
       },
       "evidenceIds": [
-        "ev-4c6013a7a5627112"
+        "ev-4c6013a7a5627112",
+        "ev-c2be9651f4683a34",
+        "ev-898baa550c141ad9",
+        "ev-6094d55f616e9303",
+        "ev-ff03b999c30df661"
       ]
     },
     {
       "id": "dom-line-plus-04",
       "label": "메시징·클라우드 인프라와 서비스 메시 아키텍처",
       "counts": {
-        "blog": 5
+        "blog": 3
       },
       "evidenceIds": [
         "ev-57b5d5c29ee22548",
         "ev-16275ef72e55adbc",
-        "ev-9f93d4ffe8d3de12",
-        "ev-87b9bb66ba4ebb4a",
-        "ev-c16cd0c4b15bdfb6"
+        "ev-9f93d4ffe8d3de12"
       ]
     },
     {
@@ -75,34 +79,12 @@
       "evidenceIds": [
         "ev-705232e2bf2451de",
         "ev-b2d7ebfb743a97fe",
-        "ev-f3c7f0078025d943"
+        "ev-2bb7c457816dd370"
       ]
     }
   ],
   "suggestions": {
     "new": [
-      {
-        "id": "sg-7b26759baf83db73",
-        "title": "요청 시점에 사용자 속성을 평가해 실험군을 배정하는 A/B 할당 API 만들기",
-        "body": "실험 시작 시점에 사용자를 한 번 나눠 고정해 두면, 가입한 지 7일이 지난 사용자나 특정 앱 버전 사용자처럼 조건이 나중에 충족되는 사용자군을 실험에 넣을 수 없습니다. 라인플러스는 사용자 속성을 요청 시점에 평가하는 동적 세그먼테이션을 A/B 할당 과정에 붙여 이 한계를 풀었습니다. 같은 구조를 직접 만들어 보면 세그먼트 규칙 평가와 버킷 배정을 분리해 설계하는 감각이 생깁니다. 사용자가 실험 도중 세그먼트를 들락날락할 때 어떤 변형을 보여줄지가 이 프로젝트에서 가장 설명하기 어려운 지점이니, 그 판단 근거를 README에 적어 두면 면접에서 그대로 쓸 수 있습니다.",
-        "steps": [
-          "실험·변형·트래픽 비율을 담는 실험 정의 스키마를 설계한다",
-          "국가·가입 경과일·앱 버전 같은 사용자 속성 조건을 조합해 평가하는 세그먼트 규칙 평가기를 구현한다",
-          "같은 사용자에게 항상 같은 변형이 나오도록 해시 기반 버킷 배정 함수를 만든다",
-          "세그먼트 조건이 실험 도중 바뀐 사용자를 어떻게 처리할지 정책을 코드로 명시한다",
-          "가짜 사용자 10만 명을 생성해 세그먼트별 노출 비율이 설계값과 일치하는지 검증하는 테스트를 작성한다",
-          "할당 조회 엔드포인트의 요청·응답 규약과 실험이 없을 때의 오류 코드를 정리한다"
-        ],
-        "domainId": "dom-line-plus-01",
-        "coversItemIds": [
-          "rule-engine",
-          "http-contract",
-          "data-model"
-        ],
-        "evidenceIds": [
-          "ev-053eae56df51295d"
-        ]
-      },
       {
         "id": "sg-4bb88b0281ebfee9",
         "title": "구현을 교체하기 전에 옛 로직과 새 로직을 같은 입력으로 돌려 결과 차이를 모으는 검증 하네스 만들기",
@@ -147,28 +129,6 @@
         ]
       },
       {
-        "id": "sg-45b99352a9b31e1e",
-        "title": "남은 호출 할당량을 계산해 스스로 재시도를 멈추는 외부 발송 클라이언트 만들기",
-        "body": "외부 푸시·결제 API가 느려질 때 무턱대고 재시도하면 남은 할당량만 태우고 장애를 키웁니다. 라인플러스의 Pushsphere는 클라이언트 쪽 로드 밸런싱과 할당량을 아는 재시도, 엔드포인트별 서킷 브레이커를 묶어 이 문제를 다뤘습니다. 가짜 수신 서버 몇 대만 띄우면 같은 실험을 노트북에서 할 수 있습니다. 정책마다 성공률과 총 재시도 횟수를 숫자로 남겨 두면 '왜 이 재시도 정책인가'를 근거로 말할 수 있게 됩니다.",
-        "steps": [
-          "여러 엔드포인트 목록을 두고 라운드 로빈으로 요청을 나눠 보내는 클라이언트를 구현한다",
-          "직전 시도에서 실패한 엔드포인트를 다음 재시도 후보에서 빼는 선택 로직을 만든다",
-          "응답 헤더의 남은 할당량을 읽어 재시도를 더 할지 판단하는 규칙을 구현한다",
-          "엔드포인트마다 독립된 서킷 브레이커를 붙여 연속 실패 시 일정 시간 차단한다",
-          "5xx와 긴 지연을 돌려주는 가짜 수신 서버를 띄워 장애를 주입한다",
-          "정책을 껐을 때와 켰을 때의 성공률·총 재시도 횟수를 같은 부하에서 측정해 비교한다"
-        ],
-        "domainId": "dom-line-plus-04",
-        "coversItemIds": [
-          "third-party-api",
-          "error-contract",
-          "job-recovery"
-        ],
-        "evidenceIds": [
-          "ev-87b9bb66ba4ebb4a"
-        ]
-      },
-      {
         "id": "sg-f4275306eae4bc2b",
         "title": "개인정보 컬럼을 봉투 암호화로 저장하고 마스터 키를 멈춤 없이 교체하는 저장소 만들기",
         "body": "전화번호나 주소를 평문으로 두지 않으려고 암호화를 붙이면, 그 다음에 반드시 키 교체라는 숙제가 따라옵니다. 라인플러스는 Kafka 메시지를 지킬 때 데이터 키를 다시 마스터 키로 감싸는 봉투 암호화와 무중단 키 회전을 설계했고, 최대 부하에서 오버헤드까지 쟀습니다. 같은 구조를 데이터베이스 컬럼 단위로 옮겨 오면, 암호문마다 어떤 키 버전으로 감쌌는지 기록해 두는 설계가 왜 필요한지 몸으로 알게 됩니다. 암호화를 켠 뒤의 쓰기 지연을 직접 재 보는 것까지 해야 이야기가 완결됩니다.",
@@ -210,6 +170,86 @@
         ],
         "evidenceIds": [
           "ev-b2d7ebfb743a97fe"
+        ]
+      },
+      {
+        "id": "sg-874bbf79351e26df",
+        "title": "표준 입출력으로 들어온 MCP 요청에 사내 인증 토큰을 대신 붙여 주는 프록시 만들기",
+        "body": "MCP 표준은 처음 보는 클라이언트도 바로 붙을 수 있다고 가정하지만, 사내 인증은 미리 등록된 클라이언트만 허용합니다. 라인플러스는 이 간극을 클라이언트와 게이트웨이 사이에 stdio 프록시 한 겹을 두어 메웠습니다. 프록시가 OIDC 흐름, 토큰 캐시, 만료 시 갱신, Bearer 헤더 주입을 맡습니다. 모의 IdP와 간단한 게이트웨이만 있으면 노트북에서 전체 구조를 그대로 만들 수 있습니다. 게이트웨이에서 CORS 처리와 인증 검사의 실행 순서가 어긋나면 preflight 요청이 먼저 거절되는데, 이 순서 문제를 직접 겪어 보고 테스트로 고정해 두는 것이 이 프로젝트의 핵심입니다.",
+        "steps": [
+          "모의 OIDC 서버를 로컬에 띄우고 인가 코드 흐름으로 액세스 토큰과 갱신 토큰을 받는 로그인 명령을 만든다",
+          "받은 토큰을 파일에 캐시하고 만료 직전에 갱신 토큰으로 자동 갱신하게 한다",
+          "표준 입출력으로 들어온 JSON-RPC 메시지에 Authorization Bearer 헤더를 붙여 HTTP 게이트웨이로 전달하는 프록시를 만든다",
+          "게이트웨이에서 토큰 서명과 만료를 검증하고 실패하면 401로 거절하는 미들웨어를 둔다",
+          "CORS 처리를 인증 검사보다 먼저 두었을 때와 나중에 두었을 때 브라우저 preflight 요청의 결과가 어떻게 달라지는지 테스트로 확인한다"
+        ],
+        "domainId": "dom-line-plus-03",
+        "coversItemIds": [
+          "external-idp-auth",
+          "auth-access",
+          "http-contract"
+        ],
+        "evidenceIds": [
+          "ev-898baa550c141ad9"
+        ]
+      },
+      {
+        "id": "sg-a0e5f92e6a552255",
+        "title": "LLM 호출 앞뒤에서 개인정보 마스킹과 주제 이탈을 따로 검사하는 외부 가드레일 만들기",
+        "body": "안전 규칙을 시스템 프롬프트에 몰아넣으면 정상 요청까지 오작동하고, 모델을 바꿀 때마다 프롬프트를 다시 맞춰야 합니다. 라인플러스는 이를 피하려고 PII 필터, 토픽 컨트롤, 할루시네이션 디텍션 같은 검사를 주력 LLM 바깥의 입출력 계층으로 분리했습니다. 모델 호출은 스텁으로 대체해도 되므로 노트북 하나로 충분히 재현됩니다. 이 프로젝트에서 가장 설명하기 어려운 지점은 차단했을 때 어떤 정책의 어느 부분이 문제였는지를 호출자가 알 수 있게 반환하는 방식입니다. 오탐과 미탐 건수를 직접 세어 README에 남기면 판단 근거가 됩니다.",
+        "steps": [
+          "사용자 입력에서 전화번호, 이메일, 계좌번호를 정규식과 주변 문맥으로 찾아 자리표시자로 바꾸는 마스킹 검사를 만든다",
+          "서비스 역할과 허용 주제를 적은 정의를 사용자 메시지와 함께 받아 범위 밖 요청을 걸러 내는 토픽 분류 검사를 만든다",
+          "LLM 호출 전에 입력 검사를 거치게 하고, 차단 시 위반한 정책 종류와 문제 구간과 수정 힌트를 구조화해 반환한다",
+          "모델 답변을 근거 문장 목록과 대조해 뒷받침되지 않는 답변은 통과시키지 않는 출력 검사를 붙인다",
+          "정상 요청과 위반 요청 수십 건을 직접 만들어 오탐과 미탐 건수를 세어 표로 정리한다"
+        ],
+        "domainId": "dom-line-plus-05",
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-2bb7c457816dd370"
+        ]
+      },
+      {
+        "id": "sg-3a23d17f6d8678e4",
+        "title": "표기만 조금 다른 중복 텍스트를 찾아 과거 판정대로 분류하는 유사 텍스트 필터 만들기",
+        "body": "검수가 끝난 텍스트와 거의 같지만 표기만 다른 글을 매번 사람이 다시 보는 것은 낭비입니다. 라인플러스는 MinHash로 후보를 빠르게 찾고, 정확한 Jaccard 유사도로 재순위화한 뒤 k-NN으로 정책을 정했습니다. 이모티콘 도배 같은 반복 패턴 때문에 생긴 거짓 양성은 로그 가중 Jaccard 유사도로 보정했습니다. 가짜 검수 사례 데이터만 있으면 노트북에서 전부 재현할 수 있고, 근사 유사도와 정확한 유사도의 차이를 재현율로 직접 비교해 볼 수 있습니다.",
+        "steps": [
+          "가짜 검수 사례 수천 건과 표기·문장 부호만 바꾼 변형 질의를 생성한다",
+          "토큰 bigram shingle에 해시 함수 40개를 적용해 MinHash 시그니처를 만들고 근사 유사도 상위 30개 후보를 뽑는다",
+          "후보를 정확한 Jaccard 유사도로 재순위화하고 재순위화 전후의 R@10을 비교한다",
+          "유사도 임계값을 넘은 상위 5개 사례의 정책별 유사도를 합산하는 k-NN 분류를 구현하고 1-NN과 정확도를 비교한다",
+          "반복 횟수 기준의 양쪽에 걸친 텍스트 쌍은 -1을 반환하도록 로그 가중 Jaccard 유사도를 구현한다"
+        ],
+        "domainId": "dom-line-plus-01",
+        "coversItemIds": [
+          "rule-engine",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-9443799cf2504c00"
+        ]
+      },
+      {
+        "id": "sg-6fc6da9411336b4c",
+        "title": "테넌트마다 격리하고 선언한 통신만 열어 주는 미니 VPC 만들기",
+        "body": "두 클라우드를 하나로 합치려면 테넌트 간 격리를 지키면서 필요한 통신만 열어 줘야 합니다. 라인플러스는 Flava를 IaC로 재구축하면서 VPC 격리와 자원 수명 주기 자동화를 함께 적용했습니다. 리눅스 네트워크 네임스페이스와 가상 인터페이스만으로 같은 문제를 축소해 볼 수 있습니다. 기본은 차단이고 선언한 경로만 열리는지, 테넌트를 지우면 자원이 남지 않는지를 직접 검증합니다.",
+        "steps": [
+          "테넌트 두 개를 각각 리눅스 네트워크 네임스페이스로 만들고 기본 상태에서 서로 통신이 막히는지 ping으로 확인한다",
+          "허용할 테넌트 쌍과 포트를 YAML로 선언하면 해당 경로만 열리도록 규칙을 적용하는 스크립트를 작성한다",
+          "테넌트를 삭제하면 네임스페이스·가상 인터페이스·규칙이 함께 정리되도록 자원 수명 주기 정리를 구현한다",
+          "같은 선언 파일을 두 번 적용해도 결과가 같은지 확인하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-line-plus-04",
+        "coversItemIds": [
+          "network-boundary",
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-9f93d4ffe8d3de12"
         ]
       }
     ],
@@ -300,28 +340,6 @@
         ]
       },
       {
-        "id": "sg-0d8471ceacd6fe3c",
-        "from": "서버 인스턴스 두 대를 로드밸런서 뒤에 붙여 트래픽을 나눠 봤다면",
-        "to": "엔드포인트 가중치와 카나리 비율을 컨트롤 플레인에서 내려받아 클라이언트가 직접 분산하게 바꾸고, 프록시를 거치는 경로와 지연 시간을 비교하기",
-        "body": "로드밸런서 한 대 뒤에 서버를 붙이는 구조는 서비스 수가 늘면 설정이 여기저기 흩어집니다. 라인플러스는 Central Dogma 기반 xDS 컨트롤 플레인으로 디스커버리·가중치·카나리 정책을 한곳에서 관리하고, 사이드카 없이 클라이언트가 직접 고르게 했습니다. 축소해서 만들어 보면 설정을 Git에 두는 것의 이점과, 컨트롤 플레인이 죽었을 때 클라이언트가 어떻게 버텨야 하는지가 같이 보입니다. 지연 시간 비교 수치를 남겨 두면 이 구조를 고른 이유를 말할 수 있게 됩니다.",
-        "steps": [
-          "서비스 목록과 엔드포인트 가중치를 담은 설정을 Git 저장소에 두고 변경을 커밋으로 남긴다",
-          "설정이 바뀌면 재시작 없이 새 값을 받아 가는 구독 방식을 클라이언트에 구현한다",
-          "xDS 형식으로 엔드포인트와 가중치를 내려 주는 간단한 컨트롤 플레인을 만든다",
-          "가중치를 95대 5로 내려 카나리 트래픽이 실제로 그 비율로 흐르는지 측정한다",
-          "프록시를 거치는 경로와 클라이언트가 직접 고르는 경로의 지연 시간을 같은 부하에서 비교한다",
-          "컨트롤 플레인이 멈췄을 때 클라이언트가 마지막으로 받은 설정으로 계속 동작하는지 확인한다"
-        ],
-        "domainId": "dom-line-plus-04",
-        "fromItemIds": [
-          "container-env",
-          "network-boundary"
-        ],
-        "evidenceIds": [
-          "ev-c16cd0c4b15bdfb6"
-        ]
-      },
-      {
         "id": "sg-831ebf37c5e5fdff",
         "from": "구글이나 카카오 OAuth 로그인을 붙여 사용자 토큰을 받아 봤다면",
         "to": "그 토큰을 다른 서비스용 위임 토큰으로 교환하는 흐름을 세우고, scope와 대상 값을 일부러 틀리게 넣어 어느 단계에서 거절되는지 표로 정리하기",
@@ -341,23 +359,42 @@
         "evidenceIds": [
           "ev-705232e2bf2451de"
         ]
+      },
+      {
+        "id": "sg-a5f580300c41f533",
+        "from": "Docker Compose로 MySQL 컨테이너를 띄우는 스크립트를 만들어 봤다면",
+        "to": "MySQL 클러스터 사양을 커스텀 리소스로 선언하고, 사양과 실제 상태가 일치하도록 계속 조정하는 컨트롤러를 구현하기",
+        "body": "Flava DBaaS는 VM과 네트워크를 Kubernetes Custom Resource로 추상화한 선언형 제어 계층을 두어 IaaS 종속성을 줄였습니다. 사용자가 원하는 상태만 선언하면 매니저가 실제 상태와 비교해 차이를 메우는 reconcile 구조입니다. 로컬 kind 클러스터에서 축소판을 만들면 컨트롤러가 왜 멱등해야 하는지, 역할을 나누면 보안 경계가 어떻게 생기는지 알 수 있습니다.",
+        "steps": [
+          "kind 클러스터에 MySQL 인스턴스 수와 버전을 담은 커스텀 리소스 정의를 등록한다",
+          "리소스 사양과 실제 파드 상태를 비교해 차이를 메우는 reconcile 컨트롤러를 작성한다",
+          "파드를 수동으로 삭제해도 컨트롤러가 사양대로 복구하는지 확인한다",
+          "리소스 변경을 받는 API 서버, 조정을 맡는 매니저, 인스턴스에서 실행되는 에이전트로 프로세스를 나누고 각자의 권한 범위를 정리한다"
+        ],
+        "domainId": "dom-line-plus-04",
+        "fromItemIds": [
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-16275ef72e55adbc"
+        ]
       }
     ]
   },
   "evidence": [
-    {
-      "id": "ev-053eae56df51295d",
-      "title": "동적 사용자 분할을 활용한 새로운 A/B 테스트 시스템을 소개합니다",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/advanced-ab-test-system-with-dynamic-user-segmentation"
-    },
     {
       "id": "ev-c05502800f7d06e0",
       "title": "Scaling to Infinity: 한계를 넘어서는 LY Corporation의 관측 가능성 플랫폼 진화기",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/the-evolution-of-the-ly-observability-platform"
+    },
+    {
+      "id": "ev-9443799cf2504c00",
+      "title": "수동 모니터링을 줄이는 유사 텍스트 필터: MinHash 기반 검색부터 k-NN 분류까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/similar-text-filter-minhash-knn"
     },
     {
       "id": "ev-85ac372029536172",
@@ -423,11 +460,53 @@
       "url": "https://techblog.lycorp.co.jp/ko/solving-slow-queries-optimizing-bitwise-operation-queries-with-functional-indexes"
     },
     {
+      "id": "ev-55b0990238b2424c",
+      "title": "녹화 버튼 뒤에서 일어나는 일: LINE 프리미엄콜 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/line-premium-call-recording"
+    },
+    {
+      "id": "ev-0da15a0a39a9f646",
+      "title": "AI로 E2E 회귀 테스트 자동화하기: ‘딸깍’을 파이프라인으로 바꾸기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/ai-e2e-test-automation"
+    },
+    {
       "id": "ev-4c6013a7a5627112",
       "title": "AI 시대의 개발 능력은 검증력으로 결정된다, Flava API Gateway 개발 중 배운 빠른 검증과 로컬 환경 구성 전략",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.lycorp.co.jp/ko/techverse2026-223"
+    },
+    {
+      "id": "ev-c2be9651f4683a34",
+      "title": "DEF CON CTF 2026 본선 참가기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/defcon-ctf-2026-finals"
+    },
+    {
+      "id": "ev-898baa550c141ad9",
+      "title": "Flava MCP Hub가 걸어온 길: AI 시대를 위한 배관 공사",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/flava-mcp-hub-ai-infrastructure"
+    },
+    {
+      "id": "ev-6094d55f616e9303",
+      "title": "LLM이 만든 SQL을 믿고 실행하기까지: A2A 기반의 대화형 BI 애플리케이션 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/a2a-conversational-bi-app"
+    },
+    {
+      "id": "ev-ff03b999c30df661",
+      "title": "LLM에게 어디까지 맡길 것인가: AI 에이전트 기반 광고 분석 리포트 자동화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.lycorp.co.jp/ko/ai-agent-ad-report-automation"
     },
     {
       "id": "ev-57b5d5c29ee22548",
@@ -451,20 +530,6 @@
       "url": "https://techblog.lycorp.co.jp/ko/ly-corporation-next-generation-cloud-platform-flava-introduction"
     },
     {
-      "id": "ev-87b9bb66ba4ebb4a",
-      "title": "Pushsphere: LINE 메신저를 빠르고 신뢰할 수 있는 대량 푸시 알림 비법",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/pushsphere-reliable-and-prompt-high-volume-push-notification"
-    },
-    {
-      "id": "ev-c16cd0c4b15bdfb6",
-      "title": "Central Dogma 컨트롤 플레인으로 LY Corporation의 수천 개 서비스를 연결하기",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/connecting-thousands-of-services-with-central-dogma-control-plane"
-    },
-    {
       "id": "ev-705232e2bf2451de",
       "title": "ID-JAG The Hard Way: 실패로 배우는 AI 에이전트 보안 핸즈온",
       "publishedAt": "",
@@ -479,11 +544,11 @@
       "url": "https://techblog.lycorp.co.jp/ko/id-jag-next-generation-authentication-ai-era"
     },
     {
-      "id": "ev-f3c7f0078025d943",
-      "title": "커뮤니티와 함께 성장하는 실무 보안 지식, LINE CTF",
+      "id": "ev-2bb7c457816dd370",
+      "title": "AI 시대 필수 보안: 외부 가드레일 완벽 가이드",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.lycorp.co.jp/ko/line-ctf-practical-security-knowledge-that-grows-with-community"
+      "url": "https://techblog.lycorp.co.jp/ko/external-guardrails-for-ai-security"
     }
   ]
 }

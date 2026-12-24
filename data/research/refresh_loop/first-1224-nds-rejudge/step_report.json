@@ -1,0 +1,167 @@
+{
+  "loop_id": "first-1224-nds-rejudge",
+  "company": "농심데이터시스템(NDS)",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-24T15:00:28+00:00",
+  "finished_at": "2026-12-24T15:00:35+00:00",
+  "status": "completed",
+  "token_budget": 1500000,
+  "tokens_used": 0,
+  "ship": false,
+  "steps": [
+    {
+      "key": "rejudge",
+      "step": "③'",
+      "name": "엔지니어링 글 다시 판정 반영 (Sonnet 5.5)",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/rejudge_engineering.py",
+        "--judgments",
+        "data/research/refresh_loop/first-1224-rejudge/judgments.json",
+        "--overrides",
+        "data/research/refresh_loop/first-1224-rejudge/overrides.json",
+        "--source-glob",
+        "data/research/refresh_loop/first-1223-*/summaries.json",
+        "--collect-run",
+        "first-1223m",
+        "--company",
+        "농심데이터시스템(NDS)",
+        "--areas-file",
+        "group4_areas.json",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-nds-rejudge"
+      ],
+      "started_at": "2026-12-24T15:00:28+00:00",
+      "seconds": 1.4,
+      "ended_at": "2026-12-24T15:00:29+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "judged": 6,
+          "removed": 1,
+          "to_attach": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-nds-rejudge",
+        "--company",
+        "농심데이터시스템(NDS)",
+        "--areas-file",
+        "group4_areas.json",
+        "--allow-empty"
+      ],
+      "started_at": "2026-12-24T15:00:29+00:00",
+      "seconds": 4.7,
+      "ended_at": "2026-12-24T15:00:34+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 0,
+          "assigned": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-nds-rejudge",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-24T15:00:34+00:00",
+      "seconds": 1.0,
+      "ended_at": "2026-12-24T15:00:35+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "combos": 1,
+          "generated": 1,
+          "new": 0,
+          "deepen": 0,
+          "new_article_evidence": 0,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 11,
+          "trimmed": 0,
+          "removed": 0,
+          "cited_more": 0,
+          "no_call": 1
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 1/1조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-nds-rejudge",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-24T15:00:35+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-24T15:00:35+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "published": 1,
+          "new_article_evidence": 5,
+          "removed_evidence": 1,
+          "suggestions_after": 11,
+          "suggestions_unchanged": 11,
+          "cards_citing_new": 6
+        },
+        "human_touches": 0,
+        "note": "nds/backend 게시"
+      },
+      "status": "ok"
+    }
+  ]
+}

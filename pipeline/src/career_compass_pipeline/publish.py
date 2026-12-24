@@ -199,3 +199,43 @@ def publish_result(
     _atomic_write_json(published_index_path, index)
 
     return PublishOutcome(written=True, path=str(analysis_path), reasons=[])
+
+
+def unpublish_combo(
+    *,
+    company_slug: str,
+    job_slug: str,
+    published_root: Path,
+    published_index_path: Path,
+) -> bool:
+    """게시된 회사×직무 하나를 화면에서 내립니다(갱신에서 근거가 기준 밑으로 준 조합, #341).
+
+    ``index.json`` 선언에서 그 직무를 빼고 게시 파일을 지웁니다. 라우트가 선언에서
+    나오므로 그 페이지는 404 가 됩니다 — 9월 재집계(``build_index.py``)가 기준 미달
+    조합을 뺀 방식과 같습니다. 회사 근거 수 · ``pairCount`` 는 남은 파일로 다시 세고,
+    직무가 하나도 남지 않은 회사는 목록에서 뺍니다. 다른 조합의 값은 건드리지 않습니다.
+
+    Returns:
+        선언에 있어서 뺐으면 True, 처음부터 없었으면 False(아무것도 바꾸지 않음).
+    """
+    index = _load_json(published_index_path)
+    companies = index.get("companies", [])
+    company = next((c for c in companies if c.get("slug") == company_slug), None)
+    if company is None or not any(j.get("slug") == job_slug for j in company.get("jobs", [])):
+        return False
+
+    company["jobs"] = [j for j in company["jobs"] if j.get("slug") != job_slug]
+    analysis_path = published_root / company_slug / f"{job_slug}.json"
+    if analysis_path.exists():
+        analysis_path.unlink()
+    if company["jobs"]:
+        company["evidenceCount"] = _company_evidence_count(published_root, company_slug)
+    else:
+        index["companies"] = [c for c in companies if c is not company]
+        company_dir = published_root / company_slug
+        if company_dir.exists() and not any(company_dir.iterdir()):
+            company_dir.rmdir()
+    if "pairCount" in index:
+        index["pairCount"] = sum(len(c.get("jobs", [])) for c in index["companies"])
+    _atomic_write_json(published_index_path, index)
+    return True

@@ -1,0 +1,17 @@
+# 갱신 루프 한 바퀴 — first-1223-baemin-stale
+
+회사 우아한형제들 / 배달의민족 · 수집 실행 `first-1223m` · 2026-12-23T12:50:49+00:00 ~ 2026-12-23T12:52:20+00:00 · 결과 **failed**
+
+토큰 합계 **114,947** / 한도 1,000,000 (입력 + 출력 + 캐시 읽기 · 쓰기)
+
+| 단계 | 할 일 | 담당 | 결과 | 시간(초) | 입력 토큰 | 출력 토큰 | 사람 손 | 건수 · 비고 |
+|---|---|---|---|---:|---:|---:|---:|---|
+| ①② | 새 글 수집 · 검증 | A | skipped |  |  |  |  | seen 0, new 10, needs_review 0, older 0, validation_pass 10, validation_fail 0, validation_unknown 0 · 수집 실행 first-1223m 사용 |
+| ③ | 새 글 요약 · 기술 글 판정 | B | skipped |  |  |  |  | --from 이전 |
+| ④ | 기존 영역에 붙이기 | B | skipped |  |  |  |  | --from 이전 |
+| ⑦ | 12개월 지난 근거 빼기 | B | ok | 0.1 | 0 | 0 | 0 | removed 15 |
+| ⑤ | 영향받은 조합 제안 재생성 | C | ok | 91.3 | 88872 | 12209 | 0 | affected 3, combos 3, generated 3, new 3, deepen 4, new_article_evidence 3, summary_only 0, held 0, kept 16, trimmed 0, removed 15, cited_more 0, no_call 0 · claude-sonnet-5-5 · 3/3조합 생성 |
+| ⑥ | 게시 파일 만들기 | C | failed | 0.2 |  |  | 0 | affected 3, published 2, new_article_evidence 6, removed_evidence 11, suggestions_after 22, suggestions_unchanged 15, cards_citing_new 6 · baemin/backend 게시; baemin/data-ai 게시; baemin/frontend 미게시 no_new_suggestions |
+| ⑧ | 본 글 장부 갱신 | A | not_run |  |  |  |  |  |
+
+**멈춘 곳: ⑥ 게시 파일 만들기 (failed)** — 이 단계부터 다음.
