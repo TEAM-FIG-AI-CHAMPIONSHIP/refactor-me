@@ -625,7 +625,7 @@
   },
   {
     "company": "농심데이터시스템(NDS)",
-    "article_count": 12,
+    "article_count": 11,
     "areas": [
       {
         "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
@@ -827,17 +827,6 @@
               "backend"
             ],
             "engineering_focus": "OpenTelemetry 도입과 Terraform IaC의 AI 에이전트 생성 코드 검증에서 구조화된 JSON 출력, READ-ONLY PLAN LOOP, 네거티브 테스트, 다중 모델 합의(Deliberation) 패턴으로 엔터프라이즈 환경의 표준화와 검증 체계 구성.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "1d80eed2e8c5401c",
-            "title": "re:Invent 2026 키노트 리뷰: 에이전트가 슈퍼 유저가 됐다 – AWS re:Invent 2026 현장 리뷰",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4776/",
-            "similarity": 0.8698,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "AWS re:Invent 2026 기조연설에서 에이전트 시대의 인프라 재설계로 Nitro V7, Graviton5, Athena powered by DuckDB, AWS Context의 컨텍스트 그래프를 통해 에이전트 신뢰성, 비용 예측, 보안 통제를 동시에 충족하는 클라우드 기반 제시.",
             "title_only_roles": []
           },
           {

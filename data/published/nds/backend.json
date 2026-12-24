@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:47:49Z",
+  "generatedAt": "2026-12-24T15:00:35Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
@@ -31,11 +31,10 @@
       "id": "dom-nds-02",
       "label": "하이브리드 클라우드 네트워크 연동과 라우팅 설계",
       "counts": {
-        "blog": 3
+        "blog": 2
       },
       "evidenceIds": [
         "ev-1405b30b2b2c249e",
-        "ev-1d80eed2e8c5401c",
         "ev-146968588b63d160"
       ]
     },
@@ -319,13 +318,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4711/"
-    },
-    {
-      "id": "ev-1d80eed2e8c5401c",
-      "title": "re:Invent 2026 키노트 리뷰: 에이전트가 슈퍼 유저가 됐다 – AWS re:Invent 2026 현장 리뷰",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4776/"
     },
     {
       "id": "ev-146968588b63d160",
