@@ -6130,7 +6130,7 @@
   },
   {
     "company": "한컴",
-    "article_count": 14,
+    "article_count": 13,
     "areas": [
       {
         "area_name": "에이전틱 AI 시스템 아키텍처 설계",
@@ -6191,17 +6191,6 @@
               "data-ai"
             ],
             "engineering_focus": "범용 LLM 기반 맞춤법 교정의 일관성 부족과 과교정 문제를 확인하고, 이를 해결하기 위해 규칙 기반 교정과 KoBART(Soyoung97/gec_kr) 모델, 글자 수 기반 검증 필터를 결합한 하이브리드 파이프라인(유효성 검사→규칙 교정→모델 교정→검증 필터)을 설계했다.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "62e570d3d1cf32fb",
-            "title": "오버나이트 에이전트 플릿(Overnight Agent Fleet) 구축 체크리스트",
-            "url": "https://tech.hancom.com/overnight-agent-fleet/",
-            "similarity": 0.8884,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "LLM과 MCP 표준 기반 자율 에이전트를 밤사이 병렬로 운영하여 반복 작업을 처리하되, 격리·검증·사람 승인을 갖춘 오케스트레이션 계층과 사내 지식 베이스 구축으로 비동기 작업 플릿을 안전하게 확장하는 아키텍처.",
             "title_only_roles": []
           }
         ],
