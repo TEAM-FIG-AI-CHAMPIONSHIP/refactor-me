@@ -7,10 +7,10 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T12:44:25Z",
+  "generatedAt": "2026-12-24T15:00:28Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
@@ -31,12 +31,11 @@
       "id": "dom-myrealtrip-02",
       "label": "LLM 기반 여행 데이터 처리 정확도 개선",
       "counts": {
-        "blog": 3
+        "blog": 2
       },
       "evidenceIds": [
         "ev-28e671593f55f163",
-        "ev-c1f3b1f4aeebbda9",
-        "ev-3ede1074984b4bad"
+        "ev-c1f3b1f4aeebbda9"
       ]
     }
   ],
@@ -82,26 +81,6 @@
         ],
         "evidenceIds": [
           "ev-28e671593f55f163"
-        ]
-      },
-      {
-        "id": "sg-5cc1343d17d5c349",
-        "title": "렌터카 보험 약관을 쉬운 안내 문구로 바꾸고 원문 금액과 어긋나면 걸러 내는 변환기 만들기",
-        "body": "마이리얼트립은 해외 렌터카를 새로 내면서 용어가 어려운 보험의 정책과 안내 문구를 AI로 표준화했습니다. 안내 문구가 쉬워져도 면책금이나 보장 범위가 원문과 달라지면 고객에게 오안내가 됩니다. 직접 쓴 가짜 보험 약관으로 문구 변환과 수치 대조를 함께 만들어 볼 수 있고, 어려운 부분은 쉬운 말과 정확한 수치를 동시에 지키는 검증입니다.",
-        "steps": [
-          "자차 면책금, 대인·대물 보장, 보장 제외 사항이 들어간 가짜 렌터카 보험 약관을 5종 이상 직접 작성한다",
-          "안내 문구의 표준 JSON 스키마를 보장 범위, 면책금, 제외 사항, 사고 시 연락 방법 항목으로 정한다",
-          "LLM이 약관 조항을 읽고 표준 스키마에 맞는 쉬운 안내 문구를 만들게 한다",
-          "약관 원문의 금액·기간 숫자가 생성된 안내 문구에 그대로 들어 있는지 코드로 대조하고 어긋나면 다시 생성하게 한다",
-          "약관에 없는 보장을 안내 문구가 약속하면 거절하는 금지 조건 검사를 추가한다"
-        ],
-        "domainId": "dom-myrealtrip-02",
-        "coversItemIds": [
-          "llm-in-service",
-          "output-guard"
-        ],
-        "evidenceIds": [
-          "ev-3ede1074984b4bad"
         ]
       },
       {
@@ -259,13 +238,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.myrealtrip.com/ai-travel-conversation-search/"
-    },
-    {
-      "id": "ev-3ede1074984b4bad",
-      "title": "첫 커리어를 창업가처럼: 마이리얼트립 신입 두 사람의 20개월",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/ceos-keorieoreul-cangeobgaceoreom-mairieolteurib-sinib-du-saramyi-20gaeweol/"
     }
   ]
 }

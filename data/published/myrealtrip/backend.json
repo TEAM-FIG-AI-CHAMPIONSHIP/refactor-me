@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:44:25Z",
+  "generatedAt": "2026-12-24T15:00:28Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
@@ -28,7 +28,7 @@
       "id": "dom-myrealtrip-02",
       "label": "여행 데이터 실시간 연동 서버·인프라 구축",
       "counts": {
-        "blog": 11
+        "blog": 10
       },
       "evidenceIds": [
         "ev-edeadf211c465b87",
@@ -40,8 +40,7 @@
         "ev-c1f3b1f4aeebbda9",
         "ev-431fadc9fe102cd7",
         "ev-7c2e131a247f2518",
-        "ev-58a58e75acd3352c",
-        "ev-3ede1074984b4bad"
+        "ev-58a58e75acd3352c"
       ]
     }
   ],
@@ -357,13 +356,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.myrealtrip.com/sherpa-server-codegen/"
-    },
-    {
-      "id": "ev-3ede1074984b4bad",
-      "title": "첫 커리어를 창업가처럼: 마이리얼트립 신입 두 사람의 20개월",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.myrealtrip.com/ceos-keorieoreul-cangeobgaceoreom-mairieolteurib-sinib-du-saramyi-20gaeweol/"
     }
   ]
 }
