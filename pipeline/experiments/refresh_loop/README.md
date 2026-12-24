@@ -26,6 +26,16 @@
 
 **자기 단계의 명령은 `steps.json` 의 `command` 에 채운다.** `null` 이면 그 자리에서 멈춘다. 실행 명령 코드는 고치지 않아도 된다.
 
+## 기술 글 다시 판정 (`steps_rejudge.json`, #341)
+
+③ 은 Haiku 4.5 가 요약하면서 기술 글인지도 함께 가른다. 첫 갱신(12/23)에서 행사 후기 · 제품 홍보 · 뉴스레터가 기술 글로 붙어서, 판정만 하는 단계를 따로 두고 Sonnet 5.5 로 다시 갈랐다.
+
+1. `scripts/classify_engineering.py`: 영역에 붙은 글과 ③ 이 거른 글을 판정 전용 프롬프트로 가른다. "기술 문제를 어떻게 설계 · 구현 · 운영 · 검증 · 분석했는지 설명하는 글"만 기술 글로 본다. 결과는 `--out` 경로(첫 갱신은 `data/research/refresh_loop/first-1224-rejudge/judgments.json`)에 남고, 끊기면 남은 글부터 이어서 돈다
+2. 사람이 경계에 있는 글을 본문으로 확인하고, 바꿀 판정을 `overrides.json` 에 적는다(`{"article_id": "engineering" | "not_engineering"}`)
+3. 회사마다 `run_refresh_loop.py --steps pipeline/experiments/refresh_loop/steps_rejudge.json` 으로 돌린다. ③' `rejudge_engineering.py` 가 붙어 있던 글 가운데 기술 글이 아닌 것을 영역에서 빼고, 걸러졌던 기술 글은 Sonnet 으로 요약해 ④ 에 넘긴다. 그 뒤 ④(`--allow-empty`: 붙일 글이 없어도 0 으로 끝남) · ⑤ · ⑥ 이 이어 돈다
+
+첫 갱신에서는 405편을 갈라 42편을 빼고 12편을 다시 붙이려 했다(7편 붙음). 판정에 든 비용은 $3.20 이다. 이 단계를 매번 둘지는 #341 에서 정한다.
+
 ## 단계 스크립트가 받는 것
 
 명령 안의 `{자리}` 가 바뀌고, 같은 값이 환경변수로도 들어간다.
