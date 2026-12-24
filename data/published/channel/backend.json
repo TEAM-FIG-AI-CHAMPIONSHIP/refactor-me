@@ -7,17 +7,17 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:13:05Z",
+  "generatedAt": "2026-12-24T14:58:44Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-channel-01",
       "label": "AI 에이전트 실행을 지원하는 백엔드 인프라 구축",
       "counts": {
-        "blog": 15
+        "blog": 16
       },
       "evidenceIds": [
         "ev-ff2fd8377845cdb7",
@@ -34,7 +34,8 @@
         "ev-ada256cb677ff85c",
         "ev-fbb19c6ed1a77679",
         "ev-9b37004ca4173dad",
-        "ev-74cf24a4d0def062"
+        "ev-74cf24a4d0def062",
+        "ev-bc8792d42ee51a79"
       ]
     },
     {
@@ -214,6 +215,26 @@
         ],
         "evidenceIds": [
           "ev-85ecd7b0fe6e9616"
+        ]
+      },
+      {
+        "id": "sg-719e00af2716063e",
+        "title": "셀 간 변수 의존을 추적해 중간 셀 재실행 시 하위 셀을 무효화하는 노트북 실행 서버 만들기",
+        "body": "채널톡 노트북은 셀이 위에서 아래로 나열돼 보이지만 실제로는 의존 관계를 가집니다. 앞 셀이 만든 데이터프레임이 뒤 셀의 입력이 되고, 중간 셀을 다시 실행하면 하위 셀의 상태가 어긋납니다. AI가 셀을 추가하고 다시 실행하는 흐름에서는 이 어긋남이 더 자주 생깁니다. 노트북 하나를 가짜 데이터로 만들고 SQL 셀·Python 셀·인풋 셀을 두면, 변수 공유와 파라미터 주입이 하위 셀에 어떻게 번지는지를 서버 규칙으로 직접 구현할 수 있습니다. 셀 상태 전이와 재계산 범위가 눈으로 드러납니다.",
+        "steps": [
+          "SQL 셀과 Python 셀이 만들거나 읽는 변수 이름을 셀별로 기록해 셀 사이 의존 관계를 그래프로 저장한다",
+          "중간 셀을 다시 실행하면 그 셀에 의존하는 하위 셀을 오래됨 상태로 표시한다",
+          "인풋 셀의 파라미터 값을 바꾸면 영향받는 하위 셀만 의존 순서대로 다시 계산한다",
+          "셀 실행 결과를 성공·실패·오래됨 상태로 나눠 돌려주는 실행 API를 만든다",
+          "순환 참조가 생기는 셀 추가 요청을 거절하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "state-flow",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-bc8792d42ee51a79"
         ]
       }
     ],
@@ -451,6 +472,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.channel.io/kr/articles/from-docs-to-api-design-629d01b2"
+    },
+    {
+      "id": "ev-bc8792d42ee51a79",
+      "title": "AI로 만들고, 디자인으로 완성한 3개월",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/AI%EB%A1%9C-%EB%A7%8C%EB%93%A4%EA%B3%A0-%EB%94%94%EC%9E%90%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EC%99%84%EC%84%B1%ED%95%9C-3%EA%B0%9C%EC%9B%94-6e4434b8"
     },
     {
       "id": "ev-8759bdc3be00844a",

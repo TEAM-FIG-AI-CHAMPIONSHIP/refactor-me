@@ -7,17 +7,17 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-12-23T12:40:45Z",
+  "generatedAt": "2026-12-24T14:58:44Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-channel-01",
       "label": "디자인 시스템 컴포넌트 구조화와 SDK 상태 관리",
       "counts": {
-        "blog": 10
+        "blog": 11
       },
       "evidenceIds": [
         "ev-92a5ba02f1eb3609",
@@ -29,7 +29,8 @@
         "ev-ada256cb677ff85c",
         "ev-fbb19c6ed1a77679",
         "ev-9b37004ca4173dad",
-        "ev-74cf24a4d0def062"
+        "ev-74cf24a4d0def062",
+        "ev-bc8792d42ee51a79"
       ]
     },
     {
@@ -129,6 +130,26 @@
         ],
         "evidenceIds": [
           "ev-85ecd7b0fe6e9616"
+        ]
+      },
+      {
+        "id": "sg-0b2e92330d021b6b",
+        "title": "코드 에디터·결과 테이블·스키마 트리·차트 패널이 한 화면에 들어가는 분석 화면의 2px 단위 간격 스케일 만들기",
+        "body": "채널톡 노트북은 베지어 컴포넌트만 조합했는데도 화면이 비어 보이고 \"개발자가 한 디자인 같다\"는 평을 들었습니다. 컴포넌트를 쓰는 것과 그 컴포넌트로 밀도를 설계하는 것은 다른 일이었고, 기본 간격 스케일보다 한 단계 아래인 2px 단위 값이 필요했습니다. 같은 문제를 빈 저장소에서 재현해 봅니다. 가짜 SQL 셀과 결과 테이블, 스키마 트리, 차트 설정 패널을 한 화면에 놓고, 기본 스케일 버전과 고밀도 스케일 버전을 나란히 비교합니다. 새 간격 토큰이 기존 화면을 깨뜨리지 않는지 시각 회귀로 확인하고, 셀 위에 겹쳐 쓰는 셀렉트와 텍스트필드에는 shadow 없는 variant를 추가합니다. 토큰을 늘릴 때는 왜 필요한지와 적용 범위를 문서로 남기는 것이 핵심입니다.",
+        "steps": [
+          "SQL 셀, 결과 테이블, 스키마 트리, 차트 설정 패널이 한 화면에 놓인 분석 화면을 기본 간격 스케일로 구현한다",
+          "같은 화면을 2px 단위로 한 단계 촘촘하게 낮춘 간격 토큰으로 다시 구성하고, 두 버전의 정보 밀도를 스크린샷으로 나란히 비교한다",
+          "새 간격 토큰을 추가한 뒤 기존 컴포넌트 화면이 달라지지 않는지 확인하는 시각 회귀 테스트를 작성한다",
+          "셀 위에 겹쳐 쓰거나 오버레이 안에서 쓰는 셀렉트와 텍스트필드에 shadow 없는 variant를 prop으로 추가한다",
+          "고밀도 토큰을 추가한 이유, 적용 범위, 기존 스케일과의 관계를 결정 문서 한 장으로 남긴다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "visual-tokens",
+          "component-split"
+        ],
+        "evidenceIds": [
+          "ev-bc8792d42ee51a79"
         ]
       }
     ],
@@ -289,6 +310,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.channel.io/kr/articles/from-docs-to-api-design-629d01b2"
+    },
+    {
+      "id": "ev-bc8792d42ee51a79",
+      "title": "AI로 만들고, 디자인으로 완성한 3개월",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/AI%EB%A1%9C-%EB%A7%8C%EB%93%A4%EA%B3%A0-%EB%94%94%EC%9E%90%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EC%99%84%EC%84%B1%ED%95%9C-3%EA%B0%9C%EC%9B%94-6e4434b8"
     },
     {
       "id": "ev-d9b89cbae2217c68",
