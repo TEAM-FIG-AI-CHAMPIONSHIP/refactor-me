@@ -1,0 +1,93 @@
+{
+  "company": "안랩클라우드메이트",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "articles": [
+    {
+      "article_id": "22ed845c3e0146ca",
+      "company": "안랩클라우드메이트",
+      "title": "월간 AI 보안 소식 12월호",
+      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_december_security_brief/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "뉴스레터",
+      "reason": "월간 AI 보안 뉴스를 모은 소식지로, 후반의 금융권 망분리와 데이터 등급 기반 AI 활용 논의도 일반적인 개념과 제품 소개 수준이다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "6ea688d7fa25a930",
+      "company": "안랩클라우드메이트",
+      "title": "대용량 사진·영상, 아직도 메신저로 보내고 계신가요?",
+      "url": "https://techblog.ahnlabcloudmate.com/blog-drive-secure-file-sharing/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "제품 소개",
+      "reason": "네이버웍스 드라이브의 기능과 요금을 유치원 사례로 안내하는 제품 홍보 글이라 구현 방법이 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "3f1b6a7e085da4a3",
+      "company": "안랩클라우드메이트",
+      "title": "월간 AI 보안 소식 11월호",
+      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_november_security_brief/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "뉴스레터",
+      "reason": "월간 AI 보안 뉴스를 모은 뉴스레터로, Notion 사고 사례와 체크리스트를 다루지만 기술 방법을 설계·구현·검증하는 내용이 중심이 아니다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "d3e9317da0a3c124",
+      "company": "안랩클라우드메이트",
+      "title": "의료 AX 가속을 위한 안전판",
+      "url": "https://techblog.ahnlabcloudmate.com/yiryo-ax-gasogeul-wihan-anjeonpan/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "제품 소개",
+      "reason": "의료 AI 규제 동향을 짚으면서 SecureBridge 솔루션을 홍보하는 글이며 구체적인 구현 방법이 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "af56d9c9c5e14383",
+      "company": "안랩클라우드메이트",
+      "title": "월간 AI 보안 소식 10월호",
+      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_october_security_brief/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "뉴스레터",
+      "reason": "월간 AI 보안 뉴스 모음이며, 금융보안원 평가 기준 17개 항목을 체크리스트로 소개해도 소식과 의견이 중심이라 구현이나 검증 사례가 아니다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "3846c4b4571627bf",
+      "company": "안랩클라우드메이트",
+      "title": "ISF 2026 Wrap up: AI, 이제는 실전이다!",
+      "url": "https://techblog.ahnlabcloudmate.com/isf-2026-wrap-up-ai-ijeneun-siljeonida/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "행사 후기",
+      "reason": "ISF 2026 행사의 부스 분위기와 세션 내용을 정리한 랩업 후기이며 제품 홍보 성격이 강하고 기술 구현 설명이 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    }
+  ]
+}

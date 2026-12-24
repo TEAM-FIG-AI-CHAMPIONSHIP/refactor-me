@@ -7,28 +7,23 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T08:24:19Z",
+  "generatedAt": "2026-12-24T15:03:34Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-ahnlab-cloudmate-01",
       "label": "MCP 연동 자연어 데이터 조회와 임베딩 기반 RAG 검색",
       "counts": {
-        "blog": 9
+        "blog": 4
       },
       "evidenceIds": [
         "ev-440bff61e673610d",
         "ev-15bebabd170db00a",
         "ev-0b39632a213eff20",
-        "ev-e11faff2a3bc8b8c",
-        "ev-22ed845c3e0146ca",
-        "ev-3f1b6a7e085da4a3",
-        "ev-d3e9317da0a3c124",
-        "ev-af56d9c9c5e14383",
-        "ev-3846c4b4571627bf"
+        "ev-e11faff2a3bc8b8c"
       ]
     }
   ],
@@ -52,8 +47,7 @@
           "output-guard"
         ],
         "evidenceIds": [
-          "ev-0b39632a213eff20",
-          "ev-af56d9c9c5e14383"
+          "ev-0b39632a213eff20"
         ]
       },
       {
@@ -96,28 +90,6 @@
         ],
         "evidenceIds": [
           "ev-15bebabd170db00a"
-        ]
-      },
-      {
-        "id": "sg-f12ac6b654f3f883",
-        "title": "임베딩 전에 민감정보를 탐지해 가리는 RAG 전처리 단계 만들기",
-        "body": "AI 서비스에 넣은 입력이 공급사 쪽에 남거나 노출되는 사고가 이어지면서, 내보내기 전에 입력 단계에서 막는 일이 중요해졌습니다. 로컬 메모 폴더에 가짜 전화번호·주민등록번호·API 키를 섞어 두고, 청킹 직후 임베딩과 프롬프트 조립 전에 민감정보를 탐지해 차단·마스킹·통과로 나누는 전처리 단계를 직접 만듭니다. 데이터 등급별로 처리 방식을 달리했을 때 검색 결과와 답변이 어떻게 달라지는지 비교합니다. 임베딩 호출은 가짜 함수로 대체하면 노트북 하나로 시작할 수 있습니다.",
-        "steps": [
-          "가짜 전화번호, 주민등록번호, API 키를 섞은 마크다운 메모 100개를 생성한다",
-          "청킹한 각 조각에서 민감정보를 탐지하는 규칙 기반 탐지기를 구현한다",
-          "탐지 결과를 차단, 마스킹, 통과 세 가지 등급 정책으로 나눠 설정 파일로 분리한다",
-          "임베딩 호출과 프롬프트 조립 직전에 탐지기를 거치도록 RAG 검색 흐름에 연결한다",
-          "같은 질문 20개에 대해 마스킹 전후 검색 결과와 답변을 비교해 정보 누락 정도를 기록한다",
-          "원문 민감정보가 모델 입력에 한 건도 들어가지 않는지 확인하는 테스트를 작성한다"
-        ],
-        "domainId": "dom-ahnlab-cloudmate-01",
-        "coversItemIds": [
-          "retrieval-grounding",
-          "output-guard"
-        ],
-        "evidenceIds": [
-          "ev-3f1b6a7e085da4a3",
-          "ev-22ed845c3e0146ca"
         ]
       }
     ],
@@ -209,41 +181,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.ahnlabcloudmate.com/notion-rag-geomsaeg-siseutem-gucug-goro-guhyeonhaneun-gaein-jisig-beiseu-gucuggi/"
-    },
-    {
-      "id": "ev-22ed845c3e0146ca",
-      "title": "월간 AI 보안 소식 12월호",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_december_security_brief/"
-    },
-    {
-      "id": "ev-3f1b6a7e085da4a3",
-      "title": "월간 AI 보안 소식 11월호",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_november_security_brief/"
-    },
-    {
-      "id": "ev-d3e9317da0a3c124",
-      "title": "의료 AX 가속을 위한 안전판",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.ahnlabcloudmate.com/yiryo-ax-gasogeul-wihan-anjeonpan/"
-    },
-    {
-      "id": "ev-af56d9c9c5e14383",
-      "title": "월간 AI 보안 소식 10월호",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.ahnlabcloudmate.com/monthly_ai_report_october_security_brief/"
-    },
-    {
-      "id": "ev-3846c4b4571627bf",
-      "title": "ISF 2026 Wrap up: AI, 이제는 실전이다!",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://techblog.ahnlabcloudmate.com/isf-2026-wrap-up-ai-ijeneun-siljeonida/"
     }
   ]
 }
