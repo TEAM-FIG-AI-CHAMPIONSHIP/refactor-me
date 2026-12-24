@@ -859,6 +859,26 @@
         ],
         "loop_id": "first-1223-megazone"
       },
+      "0d933f477a419d60": {
+        "title": "Keycloak 설치 및 구성 매뉴얼 (GCP WIF 테스트) – MegazoneCloud TechBlog",
+        "url": "https://blog.megazone.io/2026/10/08/keycloak-%ec%84%a4%ec%b9%98-%eb%b0%8f-%ea%b5%ac%ec%84%b1-%eb%a7%a4%eb%89%b4%ec%96%bc-gcp-wif-%ed%85%8c%ec%8a%a4%ed%8a%b8/",
+        "published_at": "2026-10-08T00:00:00+00:00",
+        "engineering_focus": "GCP Workload Identity Federation의 외부 IdP를 테스트하기 위해 Ubuntu 서버에 Keycloak(OIDC, JDK 17, systemd 서비스)을 설치하고, ngrok으로 퍼블릭 HTTPS 엔드포인트를 노출한 뒤 Realm·Client·테스트 사용자를 구성하는 절차를 다룬다.",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "megazone-01",
+            "area_name": "멀티 클라우드 인프라 구축·운영과 Bedrock 모델 검증",
+            "similarity": 0.8637
+          },
+          {
+            "area_id": "megazone-03",
+            "area_name": "하이브리드 사설망 연결과 경계 보안 아키텍처",
+            "similarity": 0.8608
+          }
+        ],
+        "loop_id": "first-1224-megazone-rejudge"
+      },
       "1126bce134b50fff": {
         "title": "Azure Content Understanding의 Agentic Mode 아키텍처 심층 분석: Standard Mode 대비 동작 원리와 엔터프라이즈 트레이드오프 – MegazoneCloud TechBlog",
         "url": "https://blog.megazone.io/2026/11/11/azure-content-understanding%ec%9d%98-agentic-mode-%ec%95%84%ed%82%a4%ed%85%8d%ec%b2%98-%ec%8b%ac%ec%b8%b5-%eb%b6%84%ec%84%9d-standard-mode-%eb%8c%80%eb%b9%84-%eb%8f%99%ec%9e%91-%ec%9b%90%eb%a6%ac/",
@@ -1058,6 +1078,26 @@
           }
         ],
         "loop_id": "first-1223-megazone"
+      },
+      "3586893a5aa2e668": {
+        "title": "[TypeSafe AI] — Jev와 인지 모델: ‘문장 생성’을 포기하고 ‘즉각적 직관 판단’을 택한 System 1 AI의 등장 – MegazoneCloud TechBlog",
+        "url": "https://blog.megazone.io/2026/09/22/typesafe-ai-jev%ec%99%80-%ec%9d%b8%ec%a7%80-%eb%aa%a8%eb%8d%b8-%eb%ac%b8%ec%9e%a5-%ec%83%9d%ec%84%b1%ec%9d%84-%ed%8f%ac%ea%b8%b0%ed%95%98%ea%b3%a0-%ec%a6%89%ea%b0%81%ec%a0%81/",
+        "published_at": "2026-09-22T00:00:00+00:00",
+        "engineering_focus": "LLM의 순차적 토큰 생성에 따른 지연과 비용, 스키마 밖 출력 문제를 줄이기 위해 텍스트 생성 없이 Choice·Score·참/거짓 확률만 단일 패스로 병렬 평가해 반환하는 Jev(System 1 판단 전용 모델)의 구조를 분석하고, 이를 AI 게이트웨이 시맨틱 라우팅과 에이전트 툴 호출 가드레일, 신뢰도 임계값 기반 에스컬레이션에 적용하는 방안을 다룬다.",
+        "reason": "margin_roles_differ",
+        "nearest": [
+          {
+            "area_id": "megazone-01",
+            "area_name": "멀티 클라우드 인프라 구축·운영과 Bedrock 모델 검증",
+            "similarity": 0.8808
+          },
+          {
+            "area_id": "megazone-02",
+            "area_name": "코딩 에이전트 실행 구조와 에이전트 친화적 코드 설계",
+            "similarity": 0.8805
+          }
+        ],
+        "loop_id": "first-1224-megazone-rejudge"
       },
       "362b5160d0f00cc2": {
         "title": "Microsoft Azure — 모델은 관리자가 아니다: 책임성과 통제력을 갖춘 엔터프라이즈 AI 에이전트 아키텍처 – MegazoneCloud TechBlog",
@@ -1579,6 +1619,26 @@
         ],
         "loop_id": "first-1223-megazone"
       },
+      "b210070d3ce8427c": {
+        "title": "가성비 모델 찾기 2 — GPT-6.2 · Gemini 4 Neon 반영 – MegazoneCloud TechBlog",
+        "url": "https://blog.megazone.io/2026/11/19/claude-gpt-gemini-price-performance-2026-11-part-2/",
+        "published_at": "2026-11-19T00:00:00+00:00",
+        "engineering_focus": "모델 선택 시 성능 대비 비용을 판단하기 위해 Artificial Analysis Intelligence Index 점수 구간별로 추론 강도(reasoning effort) 설정별 과제당 API 비용을 계산해 GPT-6.2, Gemini 4 Neon, Claude 모델의 최저가 조합과 벤치마크별 강점·비용을 비교하고 단가 변경 영향까지 분석한다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "megazone-01",
+            "area_name": "멀티 클라우드 인프라 구축·운영과 Bedrock 모델 검증",
+            "similarity": 0.8579
+          },
+          {
+            "area_id": "megazone-02",
+            "area_name": "코딩 에이전트 실행 구조와 에이전트 친화적 코드 설계",
+            "similarity": 0.8405
+          }
+        ],
+        "loop_id": "first-1224-megazone-rejudge"
+      },
       "c1578d64ccc7da6f": {
         "title": "AWS CloudTrail과 GuardDuty 정리",
         "url": "https://blog.megazone.io/2026/12/14/aws-cloudtrail%ea%b3%bc-guardduty-%ec%a0%95%eb%a6%ac/",
@@ -1638,6 +1698,26 @@
           }
         ],
         "loop_id": "first-1223-megazone"
+      },
+      "d0311f925d13812d": {
+        "title": "Microsoft — 의료 초지능의 서막: MAI-DxO와 순차적 진단 오케스트레이션 아키텍처 – MegazoneCloud TechBlog",
+        "url": "https://blog.megazone.io/2026/10/26/microsoft-%ec%9d%98%eb%a3%8c-%ec%b4%88%ec%a7%80%eb%8a%a5%ec%9d%98-%ec%84%9c%eb%a7%89-mai-dxo%ec%99%80-%ec%88%9c%ec%b0%a8%ec%a0%81-%ec%a7%84%eb%8b%a8-%ec%98%a4%ec%bc%80%ec%8a%a4%ed%8a%b8/",
+        "published_at": "2026-10-26T00:00:00+00:00",
+        "engineering_focus": "정적 객관식 중심의 의료 AI 평가가 단계적 정보 수집과 검사 비용 판단을 측정하지 못하는 문제를 해결하기 위해, 순차 진단 벤치마크 SDBench와 가상 전문의 패널이 토론하며 비용-정확도를 최적화하는 다중 에이전트 오케스트레이터 MAI-DxO를 구성해 NEJM·MIMIC-IV-ED 사례에서 단일 LLM 및 의사와 정확도·검사 비용을 비교 검증한다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "megazone-01",
+            "area_name": "멀티 클라우드 인프라 구축·운영과 Bedrock 모델 검증",
+            "similarity": 0.8538
+          },
+          {
+            "area_id": "megazone-02",
+            "area_name": "코딩 에이전트 실행 구조와 에이전트 친화적 코드 설계",
+            "similarity": 0.8488
+          }
+        ],
+        "loop_id": "first-1224-megazone-rejudge"
       },
       "d174545725f38115": {
         "title": "AWS WAF와 Bedrock AgentCore Payments로 x402 결제 직접 구축하기 (1편) – MegazoneCloud TechBlog",
@@ -1778,6 +1858,26 @@
           }
         ],
         "loop_id": "first-1223-megazone"
+      },
+      "f43e08f2e9bc019f": {
+        "title": "Microsoft AI — MAI Transcribe 2.5: 1시간 오디오 6초 미만 처리 및 시간당 $0.10로 재정의한 엔터프라이즈 음성 인식 프런티어 – MegazoneCloud TechBlog",
+        "url": "https://blog.megazone.io/2026/12/04/microsoft-ai-mai-transcribe-2-5-1%ec%8b%9c%ea%b0%84-%ec%98%a4%eb%94%94%ec%98%a4-6%ec%b4%88-%eb%af%b8%eb%a7%8c-%ec%b2%98%eb%a6%ac-%eb%b0%8f-%ec%8b%9c%ea%b0%84%eb%8b%b9-0-10%eb%a1%9c/",
+        "published_at": "2026-12-04T00:00:00+00:00",
+        "engineering_focus": "정확도와 배치 처리 속도의 트레이드오프, 대규모 도메인 용어 주입, 다자간 회의의 화자 분리 오류라는 ASR 파이프라인의 병목을 다루기 위해, 65개 언어를 지원하는 통합 모델 MAI Transcribe 2.5의 최대 10,000개 키워드 바이어싱, 화자 분리(WDER·cpWER) 개선, 처리 속도와 WER을 Artificial Analysis·FLEURS·David AI 벤치마크로 평가하고 PoC 검증 항목을 제시한다.",
+        "reason": "below_threshold",
+        "nearest": [
+          {
+            "area_id": "megazone-01",
+            "area_name": "멀티 클라우드 인프라 구축·운영과 Bedrock 모델 검증",
+            "similarity": 0.8552
+          },
+          {
+            "area_id": "megazone-02",
+            "area_name": "코딩 에이전트 실행 구조와 에이전트 친화적 코드 설계",
+            "similarity": 0.8506
+          }
+        ],
+        "loop_id": "first-1224-megazone-rejudge"
       }
     },
     "버즈빌": {

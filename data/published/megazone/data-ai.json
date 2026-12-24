@@ -7,17 +7,17 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T12:30:53Z",
+  "generatedAt": "2026-12-24T15:05:01Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-megazone-01",
       "label": "LLM 캐싱·비용 검증과 파이프라인 최적화",
       "counts": {
-        "blog": 29
+        "blog": 27
       },
       "evidenceIds": [
         "ev-e3116cf2381f7d40",
@@ -31,7 +31,6 @@
         "ev-6477b66968507ab8",
         "ev-1531b1fe00c047b9",
         "ev-3cf6e3ab9d923e28",
-        "ev-444e56ca667e8cbf",
         "ev-293a4f6c1221a9c5",
         "ev-326ed4ca9d8d671d",
         "ev-941d51ba9a298bad",
@@ -39,7 +38,6 @@
         "ev-07e5309f11117d57",
         "ev-61447aee23dc943f",
         "ev-07768993af7df89d",
-        "ev-b02be18fa52dae17",
         "ev-faf98661d653b180",
         "ev-d6fab2324a663c98",
         "ev-abefd543bc2a5dd3",
@@ -311,13 +309,6 @@
       "url": "https://blog.megazone.io/2026/10/12/understanding-the-gcp-billing-system-and-analyzing-billing-data/"
     },
     {
-      "id": "ev-444e56ca667e8cbf",
-      "title": "Microsoft Source Signal — Microsoft-Decision-1: 초고속 의사결정 및 구조화된 분류를 위한 엔터프라이즈 AI 모델 공개 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/10/12/microsoft-source-signal-microsoft-decision-1-%ec%b4%88%ea%b3%a0%ec%86%8d-%ec%9d%98%ec%82%ac%ea%b2%b0%ec%a0%95-%eb%b0%8f-%ea%b5%ac%ec%a1%b0%ed%99%94%eb%90%9c-%eb%b6%84%eb%a5%98%eb%a5%bc/"
-    },
-    {
       "id": "ev-293a4f6c1221a9c5",
       "title": "Microsoft — AI 추론 효율성을 극대화하는 Azure Maia 300 시스템 아키텍처 심층 분석 – MegazoneCloud TechBlog",
       "publishedAt": "",
@@ -365,13 +356,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.megazone.io/2026/11/09/%ed%95%a0%eb%8b%b9%eb%9f%89%ec%9d%80-%eb%82%a8%eb%8a%94%eb%8d%b0-llm%ec%9d%80-%ec%99%9c-%eb%8a%90%eb%a6%b4%ea%b9%8c-microsoft-foundry-%ec%9d%91%eb%8b%b5-%ec%a7%80%ec%97%b0%ec%9d%84-%ec%88%ab/"
-    },
-    {
-      "id": "ev-b02be18fa52dae17",
-      "title": "Microsoft Azure AI Foundry — fal AI 파트너십을 통한 멀티모달·비디오 생성 혁신 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/11/09/microsoft-azure-ai-foundry-fal-ai-%ed%8c%8c%ed%8a%b8%eb%84%88%ec%8b%ad%ec%9d%84-%ed%86%b5%ed%95%9c-%eb%a9%80%ed%8b%b0%eb%aa%a8%eb%8b%ac%c2%b7%eb%b9%84%eb%94%94%ec%98%a4-%ec%83%9d%ec%84%b1/"
     },
     {
       "id": "ev-faf98661d653b180",

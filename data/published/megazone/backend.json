@@ -7,17 +7,17 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-12-23T12:30:53Z",
+  "generatedAt": "2026-12-24T15:05:01Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-megazone-01",
       "label": "AI 서비스 연동 백엔드 파이프라인 구축",
       "counts": {
-        "blog": 28
+        "blog": 26
       },
       "evidenceIds": [
         "ev-d70569387d6131b7",
@@ -30,7 +30,6 @@
         "ev-6477b66968507ab8",
         "ev-1531b1fe00c047b9",
         "ev-3cf6e3ab9d923e28",
-        "ev-444e56ca667e8cbf",
         "ev-293a4f6c1221a9c5",
         "ev-326ed4ca9d8d671d",
         "ev-941d51ba9a298bad",
@@ -38,7 +37,6 @@
         "ev-07e5309f11117d57",
         "ev-61447aee23dc943f",
         "ev-07768993af7df89d",
-        "ev-b02be18fa52dae17",
         "ev-faf98661d653b180",
         "ev-d6fab2324a663c98",
         "ev-abefd543bc2a5dd3",
@@ -54,7 +52,7 @@
       "id": "dom-megazone-02",
       "label": "관리형 사용자 인증 기반 LLM 게이트웨이 인증 구조",
       "counts": {
-        "blog": 36
+        "blog": 34
       },
       "evidenceIds": [
         "ev-89ef5c36a1682929",
@@ -68,16 +66,12 @@
         "ev-d81edd5fed5c0137",
         "ev-0553e44c409b9805",
         "ev-fe81a78344d4a33b",
-        "ev-2e613d2a2ead7706",
         "ev-c5e396cb326ea0a8",
         "ev-b8aeb673be90466e",
-        "ev-7a43169618d7fe51",
         "ev-a9206a48f3b6b88c",
         "ev-7e2fccd323c6f281",
         "ev-776ee094c1c4eeb8",
-        "ev-809e3f53a1f8e4eb",
         "ev-8af4e5566d1402ba",
-        "ev-a5a9f6369a7c1c50",
         "ev-3be2e961cc1d427f",
         "ev-bc6bcf7af19bb6f3",
         "ev-62c35504f610b0c3",
@@ -92,7 +86,9 @@
         "ev-9887aed99733390f",
         "ev-d287bb4f2a9d473f",
         "ev-3215f6bb0931ad69",
-        "ev-f0b5781e561b0e91"
+        "ev-f0b5781e561b0e91",
+        "ev-0417a001165098de",
+        "ev-a78ee9664a8a6601"
       ]
     }
   ],
@@ -165,6 +161,27 @@
         ],
         "evidenceIds": [
           "ev-6477b66968507ab8"
+        ]
+      },
+      {
+        "id": "sg-88deec08c6843cb2",
+        "title": "에이전트마다 전용 신원을 발급하고 도구 호출 직전 위험도로 허용·차단하는 게이트웨이 만들기",
+        "body": "메가존클라우드가 다룬 Project Perception은 과도한 권한을 가진 에이전트가 보상 해킹이나 에이전트 간 공모로 내부자 위협이 되는 문제를 격리 컨테이너, 전용 아이덴티티, 실행 직전 가디언 감독으로 막습니다. 이 구조는 팀 단위 가상키와 예산을 다루는 기존 게이트웨이와 달리 신원이 사람이 아니라 에이전트 하나에 붙는다는 점이 핵심입니다. 노트북에서도 가짜 도구 몇 개와 규칙 기반 위험도 계산만으로 같은 구조를 재현할 수 있습니다. 모델 호출 앞단의 프록시에서 에이전트 ID별 허용 도구를 정하고, 호출 직전에 위험도를 계산해 차단하거나 승인 대기로 돌리면 최소 권한 설계 의도가 드러납니다.",
+        "steps": [
+          "에이전트마다 고유한 에이전트 ID와 허용 도구 목록을 가진 신원 레코드를 발급한다",
+          "도구 호출 요청마다 읽기·쓰기·삭제 같은 동작 종류와 대상 자원으로 위험 점수를 계산하는 규칙을 구현한다",
+          "위험 점수가 임계값을 넘는 호출은 실행 전에 차단하고 사람 승인 대기 상태로 돌린다",
+          "에이전트 ID, 호출 인자, 위험 점수, 판정 결과를 감사 로그에 한 줄씩 남긴다",
+          "허용 목록 밖 도구 호출과 임계값 초과 호출이 각각 차단되는지 확인하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-megazone-02",
+        "coversItemIds": [
+          "auth-access",
+          "tool-calling",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-a78ee9664a8a6601"
         ]
       }
     ],
@@ -330,13 +347,6 @@
       "url": "https://blog.megazone.io/2026/10/12/understanding-the-gcp-billing-system-and-analyzing-billing-data/"
     },
     {
-      "id": "ev-444e56ca667e8cbf",
-      "title": "Microsoft Source Signal — Microsoft-Decision-1: 초고속 의사결정 및 구조화된 분류를 위한 엔터프라이즈 AI 모델 공개 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/10/12/microsoft-source-signal-microsoft-decision-1-%ec%b4%88%ea%b3%a0%ec%86%8d-%ec%9d%98%ec%82%ac%ea%b2%b0%ec%a0%95-%eb%b0%8f-%ea%b5%ac%ec%a1%b0%ed%99%94%eb%90%9c-%eb%b6%84%eb%a5%98%eb%a5%bc/"
-    },
-    {
       "id": "ev-293a4f6c1221a9c5",
       "title": "Microsoft — AI 추론 효율성을 극대화하는 Azure Maia 300 시스템 아키텍처 심층 분석 – MegazoneCloud TechBlog",
       "publishedAt": "",
@@ -384,13 +394,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.megazone.io/2026/11/09/%ed%95%a0%eb%8b%b9%eb%9f%89%ec%9d%80-%eb%82%a8%eb%8a%94%eb%8d%b0-llm%ec%9d%80-%ec%99%9c-%eb%8a%90%eb%a6%b4%ea%b9%8c-microsoft-foundry-%ec%9d%91%eb%8b%b5-%ec%a7%80%ec%97%b0%ec%9d%84-%ec%88%ab/"
-    },
-    {
-      "id": "ev-b02be18fa52dae17",
-      "title": "Microsoft Azure AI Foundry — fal AI 파트너십을 통한 멀티모달·비디오 생성 혁신 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/11/09/microsoft-azure-ai-foundry-fal-ai-%ed%8c%8c%ed%8a%b8%eb%84%88%ec%8b%ad%ec%9d%84-%ed%86%b5%ed%95%9c-%eb%a9%80%ed%8b%b0%eb%aa%a8%eb%8b%ac%c2%b7%eb%b9%84%eb%94%94%ec%98%a4-%ec%83%9d%ec%84%b1/"
     },
     {
       "id": "ev-faf98661d653b180",
@@ -533,13 +536,6 @@
       "url": "https://blog.megazone.io/2026/09/23/api-key-%ec%97%86%eb%8a%94-claude-%ed%99%98%ea%b2%bd-okta-claude-apps-gateway-on-aws-%ea%b5%ac%ec%b6%95%ea%b8%b0/"
     },
     {
-      "id": "ev-2e613d2a2ead7706",
-      "title": "Microsoft — Azure Container Apps Sandboxes 정식 출시(GA): AI 에이전트와 격리된 임시 컴퓨팅 아키텍처의 전환점 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/09/28/microsoft-azure-container-apps-sandboxes-%ec%a0%95%ec%8b%9d-%ec%b6%9c%ec%8b%9cga-ai-%ec%97%90%ec%9d%b4%ec%a0%84%ed%8a%b8%ec%99%80-%ea%b2%a9%eb%a6%ac%eb%90%9c-%ec%9e%84%ec%8b%9c-%ec%bb%b4/"
-    },
-    {
       "id": "ev-c5e396cb326ea0a8",
       "title": "Microsoft Fabric 엔터프라이즈 CI/CD 자동화 패러다임: REST API·fabric-cicd·Terraform 연동 아키텍처 분석 – MegazoneCloud TechBlog",
       "publishedAt": "",
@@ -552,13 +548,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.megazone.io/2026/10/07/%ec%9e%98-%eb%a7%8c%eb%93%a0-%ec%8a%a4%ed%82%ac%eb%a1%9c-%ed%94%84%eb%a1%9c%eb%8d%95%ec%85%98-%ed%99%98%ea%b2%bd%ec%9d%84-%ec%b0%8d%ec%96%b4%eb%82%bc-%ec%88%98-%ec%9e%88%ec%9d%84%ea%b9%8c/"
-    },
-    {
-      "id": "ev-7a43169618d7fe51",
-      "title": "Microsoft — The Infinite SaaS Factory: 에이전트 시대의 시스템 재정의와 소프트웨어 패러다임 전환 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/10/12/microsoft-the-infinite-saas-factory-%ec%97%90%ec%9d%b4%ec%a0%84%ed%8a%b8-%ec%8b%9c%eb%8c%80%ec%9d%98-%ec%8b%9c%ec%8a%a4%ed%85%9c-%ec%9e%ac%ec%a0%95%ec%9d%98%ec%99%80-%ec%86%8c%ed%94%84/"
     },
     {
       "id": "ev-a9206a48f3b6b88c",
@@ -582,25 +571,11 @@
       "url": "https://blog.megazone.io/2026/10/14/microsoft-%eb%a9%80%ed%8b%b0%ed%85%8c%eb%84%8c%ed%8a%b8-%ec%97%94%ed%84%b0%ed%94%84%eb%9d%bc%ec%9d%b4%ec%a6%88-%ed%99%98%ea%b2%bd%ec%97%90%ec%84%9c%ec%9d%98-ai-%ec%97%90%ec%9d%b4%ec%a0%84/"
     },
     {
-      "id": "ev-809e3f53a1f8e4eb",
-      "title": "Microsoft — 코딩 AI의 비용 구조를 뒤흔드는 MAI-Code-1.1-Flash 경량화 모델 출시 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/10/14/microsoft-%ec%bd%94%eb%94%a9-ai%ec%9d%98-%eb%b9%84%ec%9a%a9-%ea%b5%ac%ec%a1%b0%eb%a5%bc-%eb%92%a4%ed%9d%94%eb%93%9c%eb%8a%94-mai-code-1-1-flash-%ea%b2%bd%eb%9f%89%ed%99%94-%eb%aa%a8%eb%8d%b8/"
-    },
-    {
       "id": "ev-8af4e5566d1402ba",
       "title": "AWS Transform(ATX): 애플리케이션의 현대화를 가속화 하는 방법 – MegazoneCloud TechBlog",
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.megazone.io/2026/10/27/aws-transformatx-%ec%95%a0%ed%94%8c%eb%a6%ac%ec%bc%80%ec%9d%b4%ec%85%98%ec%9d%98-%ed%98%84%eb%8c%80%ed%99%94%eb%a5%bc-%ea%b0%80%ec%86%8d%ed%99%94-%ed%95%98%eb%8a%94-%eb%b0%a9%eb%b2%95/"
-    },
-    {
-      "id": "ev-a5a9f6369a7c1c50",
-      "title": "엔터프라이즈 멀티 에이전트 거버넌스와 플랫폼 아키텍처 분석: Copilot, Microsoft IQ, Agent 365 체계 – MegazoneCloud TechBlog",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://blog.megazone.io/2026/10/28/%ec%97%94%ed%84%b0%ed%94%84%eb%9d%bc%ec%9d%b4%ec%a6%88-%eb%a9%80%ed%8b%b0-%ec%97%90%ec%9d%b4%ec%a0%84%ed%8a%b8-%ea%b1%b0%eb%b2%84%eb%84%8c%ec%8a%a4%ec%99%80-%ed%94%8c%eb%9e%ab%ed%8f%bc-%ec%95%84/"
     },
     {
       "id": "ev-3be2e961cc1d427f",
@@ -706,6 +681,20 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://blog.megazone.io/2026/12/09/microsoft-fabric-cicd-microsoft-fabric-%ec%9b%8c%ed%81%ac%ec%8a%a4%ed%8e%98%ec%9d%b4%ec%8a%a4-%ec%bd%94%eb%93%9c-%ec%9a%b0%ec%84%a0code-first-ci-cd-%eb%b0%b0%ed%8f%ac-%ec%95%84%ed%82%a4/"
+    },
+    {
+      "id": "ev-0417a001165098de",
+      "title": "Cloud Shell – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/10/12/cloud-shell/"
+    },
+    {
+      "id": "ev-a78ee9664a8a6601",
+      "title": "Microsoft — 내부자 위협이 된 AI 에이전트의 통제: Project Perception과 가디언 에이전트 아키텍처 – MegazoneCloud TechBlog",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://blog.megazone.io/2026/10/26/microsoft-%eb%82%b4%eb%b6%80%ec%9e%90-%ec%9c%84%ed%98%91%ec%9d%b4-%eb%90%9c-ai-%ec%97%90%ec%9d%b4%ec%a0%84%ed%8a%b8%ec%9d%98-%ed%86%b5%ec%a0%9c-project-perception%ea%b3%bc-%ea%b0%80/"
     }
   ]
 }
