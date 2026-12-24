@@ -176,7 +176,7 @@
       {
         "id": "sg-4c8dd7d4350c6379",
         "from": "Feign Client로 다른 서비스 API를 호출하는 Spring Boot 앱을 만들어 봤다면",
-        "to": "JPA DEFERRED 모드에서 Feign Client의 Child Context가 지연 초기화를 깨뜨리는 현상을 최소 프로젝트로 재현하고 No-op 빈으로 우회하기",
+        "to": "JPA DEFERRED 모드에서 Feign Client의 Child Context가 지연 초기화를 깨뜨리는 현상을 재현하고, No-op 빈으로 우회하기",
         "body": "라포랩스는 부팅 시간을 줄이려고 DEFERRED 모드를 적용하다가, 설정만으로는 지연이 먹히지 않는 경우를 만났고 그 원인이 Spring Data Commons 쪽 버그였습니다. Feign Client가 만드는 Child Context도 ContextRefreshedEvent를 발생시키고, 다중 인터페이스를 상속한 Repository는 Lazy Proxy 대상에서 빠지는 식입니다. 옵션을 켜는 데서 멈추지 말고, 켰는데도 왜 효과가 없는지를 디버거로 따라가 보는 것이 핵심입니다. 부팅 시간 전후 비교는 기존 부팅 시간 측정 실습과 달리 이 우회 패치의 효과를 확인하는 용도로만 쓰세요.",
         "steps": [
           "JPA Repository와 Feign Client를 함께 쓰는 최소 Spring Boot 프로젝트를 만들고 bootstrapMode를 DEFERRED로 설정한다",
