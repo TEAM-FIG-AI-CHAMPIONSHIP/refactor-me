@@ -7,17 +7,17 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-12-23T08:40:20Z",
+  "generatedAt": "2026-12-24T15:02:01Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-nextree-01",
       "label": "Text2SQL·RAG·OCR 등 LLM 기능 구축",
       "counts": {
-        "blog": 9
+        "blog": 10
       },
       "evidenceIds": [
         "ev-45d1635c10540c71",
@@ -28,7 +28,8 @@
         "ev-7c042c4826d282bb",
         "ev-3d75f8f05ed7efc2",
         "ev-252951009eea9681",
-        "ev-9aa0038c56908c27"
+        "ev-9aa0038c56908c27",
+        "ev-16df0accb98294fb"
       ]
     },
     {
@@ -270,6 +271,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://www.nextree.io/onrain-siheom-daban-yusil-bangjireul-wihan-gisul-doibgi/"
+    },
+    {
+      "id": "ev-16df0accb98294fb",
+      "title": "모던 백엔드 - Spring Boot 4.0 개관(3)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/modeon-baegendeu-spring-boot-4-0-gaegwan-3/"
     },
     {
       "id": "ev-fac2ff8324472f73",

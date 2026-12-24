@@ -7,10 +7,10 @@
     "slug": "frontend",
     "name": "웹 프론트엔드"
   },
-  "generatedAt": "2026-12-23T08:40:20Z",
+  "generatedAt": "2026-12-24T15:02:01Z",
   "window": {
-    "from": "2025-12-23",
-    "to": "2026-12-23"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
@@ -30,7 +30,7 @@
       "id": "dom-nextree-02",
       "label": "폼·상태관리와 디자인 시스템 아키텍처",
       "counts": {
-        "blog": 35
+        "blog": 36
       },
       "evidenceIds": [
         "ev-5abd4c12d89718ac",
@@ -67,7 +67,8 @@
         "ev-3bea9076fc4699c2",
         "ev-579855e538f63017",
         "ev-1b3fcd9168c082bb",
-        "ev-4deea1f31e93335b"
+        "ev-4deea1f31e93335b",
+        "ev-2d3775af1240feeb"
       ]
     },
     {
@@ -633,6 +634,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://www.nextree.io/spring-bootwa-jparo-sijaghaneun-deiteobeiseu-meoltiteneonsi/"
+    },
+    {
+      "id": "ev-2d3775af1240feeb",
+      "title": "모던 백엔드 _ Spring Boot 4.0 개관(4)",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://www.nextree.io/modeon-baegendeu-_-spring-boot-4-0-gaegwan-4/"
     },
     {
       "id": "ev-c74547bb0a78f83e",
