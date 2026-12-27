@@ -6,7 +6,7 @@
     159
   ],
   "threshold": 2,
-  "pairCount": 74,
+  "pairCount": 71,
   "companies": [
     {
       "slug": "oliveyoung",
@@ -14,18 +14,13 @@
       "mark": "올",
       "logoSrc": "/companies/oliveyoung.png",
       "careersUrl": "https://career.oliveyoung.com/ko/jobs1",
-      "evidenceCount": 16,
+      "evidenceCount": 15,
       "status": "published",
       "jobs": [
         {
           "slug": "backend",
           "name": "서버·백엔드",
           "evidenceCount": 15
-        },
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 3
         }
       ]
     },
@@ -117,11 +112,6 @@
       "evidenceCount": 4,
       "status": "published",
       "jobs": [
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 3
-        },
         {
           "slug": "data-ai",
           "name": "데이터·AI",
@@ -676,14 +666,9 @@
       "mark": "컬",
       "logoSrc": "/companies/kurly.png",
       "careersUrl": "https://kurly.career.greetinghr.com/ko/recruiting",
-      "evidenceCount": 5,
+      "evidenceCount": 4,
       "status": "published",
       "jobs": [
-        {
-          "slug": "frontend",
-          "name": "웹 프론트엔드",
-          "evidenceCount": 2
-        },
         {
           "slug": "data-ai",
           "name": "데이터·AI",

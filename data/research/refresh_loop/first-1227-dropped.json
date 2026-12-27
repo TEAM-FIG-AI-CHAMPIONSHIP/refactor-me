@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-12-27",
+  "threshold": 2,
+  "dropped": [
+    {
+      "combo": "kurly/frontend",
+      "company": "컬리",
+      "job": "웹 프론트엔드",
+      "area_articles": 2,
+      "published_evidence": 2,
+      "reason": "④ 가 새 글에 영역의 직무(서버·데이터 포함)를 그대로 물려줘 웹 프론트엔드 근거로 붙었다. 그 새 글을 빼면 영역 글이 기준(2편) 밑이다 (#413 리뷰)",
+      "unpublished": true
+    },
+    {
+      "combo": "oliveyoung/frontend",
+      "company": "CJ올리브영",
+      "job": "웹 프론트엔드",
+      "area_articles": 3,
+      "published_evidence": 3,
+      "reason": "④ 가 새 글에 영역의 직무(서버·데이터 포함)를 그대로 물려줘 웹 프론트엔드 근거로 붙었다. 그 새 글을 빼면 영역 글이 기준(2편) 밑이다 (#413 리뷰)",
+      "unpublished": true
+    },
+    {
+      "combo": "sk-planet/frontend",
+      "company": "SK플래닛",
+      "job": "웹 프론트엔드",
+      "area_articles": 3,
+      "published_evidence": 3,
+      "reason": "④ 가 새 글에 영역의 직무(서버·데이터 포함)를 그대로 물려줘 웹 프론트엔드 근거로 붙었다. 그 새 글을 빼면 영역 글이 기준(2편) 밑이다 (#413 리뷰)",
+      "unpublished": true
+    }
+  ]
+}

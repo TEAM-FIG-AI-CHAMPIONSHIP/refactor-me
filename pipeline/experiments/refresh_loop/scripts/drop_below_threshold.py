@@ -9,10 +9,14 @@
 받는 고유 글 수가 기준 미만이면 뺀다. 다만 build_index 처럼 index.json 을 통째로 다시 쓰지
 않고, 빠지는 조합만 ``publish.unpublish_combo`` 로 내린다(다른 조합의 근거 수는 ⑥ 이 센 값을 둔다).
 
+기준은 넘었지만 ④ 가 다른 직무 글을 붙여서 넘은 조합처럼, 사람이 확인해 내리기로 한 조합은
+``--combo`` 로 하나씩 주고 ``--reason`` 에 까닭을 적는다. 이때는 기준으로 고르지 않고 준 조합만 내린다.
+
 기본은 미리보기이고, 실제로 내리려면 ``--apply`` 를 준다.
 
     python pipeline/experiments/refresh_loop/scripts/drop_below_threshold.py
     python pipeline/experiments/refresh_loop/scripts/drop_below_threshold.py --apply --out data/research/refresh_loop/<id>/dropped.json
+    python pipeline/experiments/refresh_loop/scripts/drop_below_threshold.py --combo kurly/frontend --reason "..." --apply --out ...
 """
 
 from __future__ import annotations
@@ -34,24 +38,44 @@ GROUP_AREA_DIR = PROJECT_ROOT / "data" / "research" / "tech_blog_engineering_foc
 PUBLISHED_ROOT = PROJECT_ROOT / "data" / "published"
 
 
+def _row(company: dict, job: dict, areas_by_name: dict) -> dict:
+    entry = areas_by_name.get(company["name"])
+    ids = (
+        {ev["article_id"] for area in _areas_for_job(entry[0], job["slug"]) for ev in area["evidence"]}
+        if entry is not None
+        else set()
+    )
+    return {
+        "combo": f"{company['slug']}/{job['slug']}",
+        "company": company["name"],
+        "job": job["name"],
+        "area_articles": len(ids),
+        "published_evidence": job.get("evidenceCount"),
+    }
+
+
 def below_threshold(index: dict, areas_by_name: dict, threshold: int) -> list[dict]:
     rows = []
     for company in index["companies"]:
-        entry = areas_by_name.get(company["name"])
-        if entry is None:
+        if company["name"] not in areas_by_name:
             continue
         for job in company.get("jobs", []):
-            ids = {ev["article_id"] for area in _areas_for_job(entry[0], job["slug"]) for ev in area["evidence"]}
-            if len(ids) < threshold:
-                rows.append(
-                    {
-                        "combo": f"{company['slug']}/{job['slug']}",
-                        "company": company["name"],
-                        "job": job["name"],
-                        "area_articles": len(ids),
-                        "published_evidence": job.get("evidenceCount"),
-                    }
-                )
+            row = _row(company, job, areas_by_name)
+            if row["area_articles"] < threshold:
+                rows.append(row)
+    return rows
+
+
+def picked(index: dict, areas_by_name: dict, combos: list[str], reason: str) -> list[dict]:
+    """``--combo`` 로 준 조합만 고른다. 선언에 없는 조합이 있으면 SystemExit."""
+    rows = []
+    for combo in combos:
+        slug, _, job_slug = combo.partition("/")
+        company = next((c for c in index["companies"] if c["slug"] == slug), None)
+        job = next((j for j in company.get("jobs", []) if j["slug"] == job_slug), None) if company else None
+        if job is None:
+            sys.exit(f"--combo {combo}: index.json 선언에 없는 조합입니다")
+        rows.append({**_row(company, job, areas_by_name), "reason": reason})
     return rows
 
 
@@ -61,13 +85,27 @@ def main() -> int:
     parser.add_argument("--threshold", type=int, default=DEFAULT_MIN_BLOG_EVIDENCE)
     parser.add_argument("--published-root", type=Path, default=PUBLISHED_ROOT)
     parser.add_argument("--out", type=Path, help="내린 목록을 남길 JSON 경로")
+    parser.add_argument(
+        "--combo",
+        action="append",
+        default=[],
+        metavar="SLUG/JOB",
+        help="기준과 별개로 사람이 확인해 내리는 조합. 여러 번 줄 수 있고, 주면 기준으로 고르지 않는다",
+    )
+    parser.add_argument("--reason", help="--combo 로 내리는 까닭. 기록 JSON 에 함께 남긴다")
     args = parser.parse_args()
+    if args.combo and not args.reason:
+        parser.error("--combo 를 주면 --reason 도 주세요")
 
     index_path = args.published_root / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8"))
-    rows = below_threshold(index, load_area_companies_by_name(GROUP_AREA_DIR), args.threshold)
-
-    print(f"기준: 영역의 근거 글 {args.threshold}편 이상 · 내릴 조합 {len(rows)}개")
+    areas_by_name = load_area_companies_by_name(GROUP_AREA_DIR)
+    if args.combo:
+        rows = picked(index, areas_by_name, args.combo, args.reason)
+        print(f"직접 고른 조합 {len(rows)}개 · 까닭: {args.reason}")
+    else:
+        rows = below_threshold(index, areas_by_name, args.threshold)
+        print(f"기준: 영역의 근거 글 {args.threshold}편 이상 · 내릴 조합 {len(rows)}개")
     for r in rows:
         print(f"  - {r['combo']} ({r['company']} {r['job']}) 영역 글 {r['area_articles']}편 · 게시본 근거 {r['published_evidence']}")
     if not args.apply:
