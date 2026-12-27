@@ -2514,7 +2514,7 @@
   },
   {
     "company": "넥스트리",
-    "article_count": 221,
+    "article_count": 220,
     "areas": [
       {
         "area_name": "백엔드 기능 구현 및 시스템 안정성 트러블슈팅",
@@ -3274,18 +3274,6 @@
               "data-ai"
             ],
             "engineering_focus": "시험 종료 시점의 동시 요청 폭주와 패킷 역전으로 인한 답안 유실을 방지하기 위해 Kafka 기반 비동기 자동 저장, 시퀀스 번호 기반 조건부 업데이트, 단방향 상태 머신과 멱등성 제출 API를 도입",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "16df0accb98294fb",
-            "title": "모던 백엔드 - Spring Boot 4.0 개관(3)",
-            "url": "https://www.nextree.io/modeon-baegendeu-spring-boot-4-0-gaegwan-3/",
-            "similarity": 0.8773,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "Spring Boot 4.0 전환 시 Jackson 3 마이그레이션(tools.jackson 패키지, 언체크 JacksonException 전환, 날짜 포맷 기본값 변경과 트레일링 토큰 엄격 검사로 인한 컴파일 단계에서 잡히지 않는 런타임 직렬화 결함)과 JSR 305 대신 JSpecify 기반 널 안전성 표준 도입에 따른 Java·Kotlin 영향 차이를 분석해 대응하는 방법.",
             "title_only_roles": []
           }
         ],
