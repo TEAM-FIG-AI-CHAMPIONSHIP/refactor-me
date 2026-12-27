@@ -2,155 +2,152 @@
   "results": [
     {
       "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-      "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
-      "treeSha": "7f2082c3f2e9ccc0ab819e48aca5563253c818a5",
+      "commitSha": "91616299e8421433df122525a0bc056e549c673d",
+      "treeSha": "97d1ea24a22ddb57d769fb88c6d59ea15e1df486",
       "roleId": "backend",
       "versions": {
-        "analysisVersion": 1,
-        "promptVersion": 5,
+        "analysisVersion": 2,
+        "promptVersion": 14,
         "catalogVersion": 5,
-        "selectionVersion": 14
+        "selectionVersion": 27
       },
       "source": {
-        "runId": "baseline-1",
+        "runId": "demo-1227-2",
         "model": "claude-haiku-4-5-20251001",
         "reviewedBy": "DaeunSon",
-        "note": "#264 — 시연 커밋 f0b8998 코드 대조, 8/8 맞음. #314 — 카탈로그 4→5 는 그룹 제목만 바뀌어(항목 id·라벨·설명 그대로) 다시 재지 않고 catalogVersion 만 옮김"
+        "note": "#417 — 커밋 9161629 재고정. 같은 조건 3회 중 2회차. 코드 대조로 맞음 7 · 애매 1(비동기 작업 분리: 메시지 큐 없이 @Async 리스너)"
       },
       "candidates": [
         {
           "experienceId": "write-tests",
-          "statement": "단위 테스트를 작성하여 서비스 로직의 핵심 동작을 검증했습니다.",
+          "statement": "핵심 동작을 검증하는 단위 테스트를 작성하고 변경 시 다시 실행할 수 있도록 구성했다",
           "evidenceLevel": "needs_confirmation",
           "evidence": [
             {
               "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
               "path": "src/test/java/org/example/sejonglifebe/meeting/MeetingProfileServiceTest.java",
               "startLine": 1,
-              "endLine": 67,
-              "summary": "MeetingProfileService의 다양한 시나리오에 대한 단위 테스트를 Mockito를 사용하여 작성",
+              "endLine": 70,
+              "summary": "MeetingProfileService의 각 기능(GetProfileCountTest, GetAllMeetingProfilesTest, UpdateMeetingProfileTest 등)을 단위 테스트로 작성하여 비즈니스 로직을 검증하는 테스트 클래스",
               "outlined": true
             }
           ],
-          "confirmationQuestion": "MeetingProfileServiceTest에서 직접 작성하신 테스트 케이스가 있으신가요?"
+          "confirmationQuestion": "MeetingProfileServiceTest 외에 다른 서비스나 기능들도 이런 식으로 테스트를 작성하셨나요?"
         },
         {
           "experienceId": "error-contract",
-          "statement": "예외를 일관된 형식으로 처리하고 호출자가 실패 원인을 구분할 수 있도록 구현했습니다.",
-          "evidenceLevel": "strong_signal",
+          "statement": "여러 모듈이 함께 쓰는 공통 오류 처리 규약을 전역 예외 처리기로 구현했다",
+          "evidenceLevel": "needs_confirmation",
           "evidence": [
             {
               "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
               "path": "src/main/java/org/example/sejonglifebe/exception/GlobalExceptionHandler.java",
               "startLine": 1,
-              "endLine": 71,
-              "summary": "다양한 예외 타입별로 @ExceptionHandler를 정의하여 ErrorResponse 형식으로 일관되게 처리",
+              "endLine": 72,
+              "summary": "RestControllerAdvice로 여러 타입의 예외(SejongLifeException, DataIntegrityViolationException, MethodArgumentNotValidException 등)를 일관된 ErrorResponse 형식으로 처리하는 전역 예외 핸들러",
               "outlined": true
             }
           ],
-          "confirmationQuestion": "GlobalExceptionHandler의 예외 처리 로직을 직접 설계하고 구현하셨나요?"
-        },
-        {
-          "experienceId": "data-model",
-          "statement": "엔티티 간 관계와 제약조건을 고려하여 데이터 모델을 설계했습니다.",
-          "evidenceLevel": "strong_signal",
-          "evidence": [
-            {
-              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
-              "path": "src/main/java/org/example/sejonglifebe/place/entity/Place.java",
-              "startLine": 1,
-              "endLine": 111,
-              "summary": "Place 엔티티에서 PlaceImage, PlaceTag, PlaceCategory, Review 등 여러 엔티티 간의 관계를 OneToMany, CascadeType, orphanRemoval 등으로 정의",
-              "outlined": true
-            }
-          ],
-          "confirmationQuestion": "Place 엔티티의 관계 설계와 영속성 관련 설정을 직접 구성하셨나요?"
+          "confirmationQuestion": "GlobalExceptionHandler에서 처리하는 모든 예외 타입들은 프로젝트 전체에서 공통으로 사용되는 규약인가요?"
         },
         {
           "experienceId": "environment-config",
-          "statement": "JWT 토큰 생성·검증과 설정 관리를 통해 환경별 설정을 분리했습니다.",
+          "statement": "개발, 테스트, 운영 환경의 설정과 비밀값을 코드와 분리해 CI/CD 파이프라인에서 관리했다",
           "evidenceLevel": "needs_confirmation",
           "evidence": [
             {
               "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
-              "path": "src/main/java/org/example/sejonglifebe/common/jwt/JwtTokenProvider.java",
-              "startLine": 1,
-              "endLine": 87,
-              "summary": "@Value 어노테이션으로 jwt.secret, jwt.expiration 등 환경별 설정값을 외부화",
-              "outlined": true
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
+              "path": ".github/workflows/deploy-prod.yml",
+              "startLine": 29,
+              "endLine": 60,
+              "summary": "빌드 및 테스트 단계에서 JWT_SECRET, DB_PASSWORD, AWS S3, 외부 API 키 등을 환경 변수로 주입하여 환경별로 다른 설정값을 관리"
             }
           ],
-          "confirmationQuestion": "application.properties나 application.yml에서 JWT 관련 설정을 환경별로 관리하고 계신가요?"
+          "confirmationQuestion": "이 워크플로에서 사용하는 secrets는 GitHub Secrets에 사전에 등록되어 있고, 로컬 개발 환경은 별도의 설정 파일로 관리하시나요?"
         },
         {
           "experienceId": "deploy-pipeline",
-          "statement": "Blue-Green 배포 전략을 적용하여 무중단 배포 자동화를 구현했습니다.",
-          "evidenceLevel": "strong_signal",
+          "statement": "빌드, 테스트, 배포 단계를 CI/CD 파이프라인으로 자동화하여 main 브랜치 푸시 시 자동 배포되도록 구성했다",
+          "evidenceLevel": "needs_confirmation",
           "evidence": [
             {
               "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
-              "path": "deploy/prod/deploy.sh",
-              "startLine": 8,
-              "endLine": 74,
-              "summary": "현재 컨테이너 상태를 확인하여 반대편 프로필로 배포한 후 헬스체크를 통해 검증하고 Nginx 트래픽을 전환하는 Blue-Green 배포 자동화"
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
+              "path": ".github/workflows/deploy-prod.yml",
+              "startLine": 1,
+              "endLine": 90,
+              "summary": "main 브랜치 푸시 시 체크아웃→JDK 설정→테스트 실행→도커 이미지 빌드 및 푸시까지 자동화된 CI 단계와, 라즈베리파이 배포까지의 CD 단계가 순차적으로 실행되는 파이프라인"
             }
           ],
-          "confirmationQuestion": "이 배포 스크립트를 직접 작성하고 운영 환경에서 실행하고 계신가요?"
+          "confirmationQuestion": "이 파이프라인에서 CI 단계가 성공할 때만 CD(라즈베리파이 배포) 단계가 실행되도록 의존성을 설정하셨나요?"
         },
         {
           "experienceId": "container-env",
-          "statement": "Docker Compose와 컨테이너를 통해 개발·실행 환경을 재현 가능하게 구성했습니다.",
+          "statement": "Docker와 docker-compose를 사용하여 개발·테스트 환경의 데이터베이스와 Redis를 컨테이너로 재현 가능하게 구성했다",
           "evidenceLevel": "needs_confirmation",
           "evidence": [
             {
               "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
-              "path": "deploy/prod/deploy.sh",
-              "startLine": 23,
-              "endLine": 31,
-              "summary": "docker compose 명령어로 redis, blue, green 서비스를 관리하는 컨테이너 기반 환경 구성"
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
+              "path": ".github/workflows/deploy-prod.yml",
+              "startLine": 24,
+              "endLine": 27,
+              "summary": "CI 파이프라인에서 docker compose up -d를 사용하여 MySQL과 Redis 컨테이너를 테스트 실행 전에 띄우고, 테스트 후 docker compose down으로 정리"
             }
           ],
-          "confirmationQuestion": "docker-compose.yml 파일을 직접 작성하여 운영 환경을 관리하고 계신가요?"
+          "confirmationQuestion": "프로젝트 루트에 docker-compose.yml 파일이 있어서 로컬 개발자도 같은 환경을 docker-compose로 띄울 수 있도록 구성하셨나요?"
         },
         {
-          "experienceId": "concurrency-guard",
-          "statement": "동시성 제어를 통해 여러 요청이 같은 자원을 동시에 변경할 때 중복을 방지했습니다.",
+          "experienceId": "auth-access",
+          "statement": "로그인 여부와 사용자 역할에 따라 접근 범위를 나눠 구현했다",
           "evidenceLevel": "needs_confirmation",
           "evidence": [
             {
               "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
-              "path": "src/main/java/org/example/sejonglifebe/review/ReviewService.java",
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
+              "path": "src/main/java/org/example/sejonglifebe/place/PlaceController.java",
               "startLine": 1,
-              "endLine": 73,
-              "summary": "ReviewService에서 @Retryable과 ObjectOptimisticLockingFailureException 처리로 낙관적 잠금 기반 동시성 제어 구현",
+              "endLine": 74,
+              "summary": "PlaceController에서 @LoginRequired 어노테이션과 Role 기반 접근 제어가 적용되어 있으며, AuthUser 파라미터로 인증된 사용자 정보를 받아 처리",
               "outlined": true
             }
           ],
-          "confirmationQuestion": "낙관적 잠금이나 비관적 잠금을 직접 구현하여 동시성 문제를 해결하신 경험이 있으신가요?"
+          "confirmationQuestion": "@LoginRequired 어노테이션과 Role 체크는 커스텀 인터셉터나 AOP로 구현되어 있나요?"
         },
         {
-          "experienceId": "layer-boundary",
-          "statement": "의존성 경계를 설계하여 외부 기술 변경 시 핵심 로직 영향을 최소화했습니다.",
+          "experienceId": "realtime-channel",
+          "statement": "서버와 클라이언트가 SSE를 통해 실시간으로 리뷰 생성 이벤트를 주고받도록 구현했다",
           "evidenceLevel": "needs_confirmation",
           "evidence": [
             {
               "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
-              "commitSha": "f0b8998e9c9c7e4d4aaa8175f14acc6de04fbb75",
-              "path": "src/main/java/org/example/sejonglifebe/place/PlaceService.java",
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
+              "path": "src/main/java/org/example/sejonglifebe/review/admin/ReviewLogEventListener.java",
               "startLine": 1,
-              "endLine": 82,
-              "summary": "PlaceService에서 ImageStorage 추상화, PlaceViewService 분리, CategoryRepository·TagRepository 등으로 계층 경계를 명확히 설계",
-              "outlined": true
+              "endLine": 24,
+              "summary": "TransactionalEventListener로 리뷰 생성 이벤트를 비동기로 수신한 후 SseService를 통해 클라이언트에 실시간으로 전송"
             }
           ],
-          "confirmationQuestion": "저장소나 외부 서비스를 인터페이스로 추상화하여 의존성 역전을 적용하신 경험이 있으신가요?"
+          "confirmationQuestion": "SseService의 sendToAll 메서드는 WebSocket이나 SSE 연결을 관리하고 메시지를 브로드캐스트하는 구현이 되어 있나요?"
+        },
+        {
+          "experienceId": "async-queue",
+          "statement": "리뷰 생성 이벤트를 ApplicationEventPublisher로 발행하고 비동기 리스너에서 처리하도록 작업을 분리했다",
+          "evidenceLevel": "needs_confirmation",
+          "evidence": [
+            {
+              "repositoryUrl": "https://github.com/greedy-team/sejong-life-be",
+              "commitSha": "91616299e8421433df122525a0bc056e549c673d",
+              "path": "src/main/java/org/example/sejonglifebe/review/admin/ReviewLogEventListener.java",
+              "startLine": 18,
+              "endLine": 23,
+              "summary": "@Async와 @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)로 비동기 처리를 구현하여 리뷰 생성 후 별도 스레드에서 SSE 메시지 전송"
+            }
+          ],
+          "confirmationQuestion": "ReviewService의 createReview 메서드에서 eventPublisher.publishEvent()를 호출하여 이 이벤트를 발행하고 있나요?"
         }
       ]
     }
