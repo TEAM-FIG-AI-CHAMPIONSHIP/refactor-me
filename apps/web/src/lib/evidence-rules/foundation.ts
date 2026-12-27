@@ -13,10 +13,13 @@ import type { EvidenceRule } from "./types";
  *  - "애매" 로 본 것(로그인 여부만 확인, 환경변수 한 줄, 패키지 목록 파일 하나)은 적지
  *    않았습니다. `mustShow` 가 안 보이니 모델이 `needs_confirmation` 으로 낮춰 고르고,
  *    사용자가 확인 질문에 답합니다.
- *  - 손으로 돌리는 스크립트(스케줄 작업, 배포 자동화), 인증 마무리 호출 한 줄(외부 인증
- *    연동), 부르는 곳을 못 찾은 함수(인증과 권한 분리)는 틀림이었지만 적지 않았습니다.
- *    주기를 정한 워크플로나 나머지 코드가 8칸에 안 들어왔을 수도 있어서, 받은 파일만으로는
- *    틀렸다고 가를 수 없습니다.
+ *  - 손으로 돌리는 스크립트(스케줄 작업), 인증 마무리 호출 한 줄(외부 인증 연동), 부르는
+ *    곳을 못 찾은 함수(인증과 권한 분리)는 틀림이었지만 적지 않았습니다. 주기를 정한
+ *    워크플로나 나머지 코드가 8칸에 안 들어왔을 수도 있어서, 받은 파일만으로는 틀렸다고
+ *    가를 수 없습니다.
+ *  - 배포 자동화는 v14 부터 손으로 돌리는 명령도 적습니다. 처음에는 위와 같은 이유로 적지
+ *    않았는데, 그 뒤 배포 설정 하나를 8칸 밖에서 따로 보내게 됐습니다(#401). 워크플로가
+ *    있으면 이름에 `deploy` · `cd` · `release` 가 든 것을 먼저 보냅니다.
  */
 export const FOUNDATION_RULES: readonly EvidenceRule[] = [
   {
@@ -36,10 +39,12 @@ export const FOUNDATION_RULES: readonly EvidenceRule[] = [
     ],
   },
   {
+    /* 업무 조건: 17th-team6-android 의 `isCertifiable()`(`selectedDate == today` 로 "러닝
+       인증" 을 여는 것, #340 B 다시 점검). 사람의 역할이나 권한이 아니라 날짜를 봅니다. */
     experienceId: "auth-access",
     mustShow:
       "로그인한 사람의 역할이나 권한에 따라 접근을 나누는 코드(역할 검사, 권한별 라우트 가드나 미들웨어, 자원 주인 확인)",
-    notEnough: [],
+    notEnough: ["날짜나 개수 같은 업무 조건으로 기능을 열고 닫는 코드"],
   },
   {
     /* 처리 상태 값: job-trend-mcp 의 `parse_status`(다은 점검). 검증기 하나의 예외:
@@ -92,11 +97,23 @@ export const FOUNDATION_RULES: readonly EvidenceRule[] = [
     ],
   },
   {
-    /* 데이터 수집 스크립트: refactor-me 의 `run_incremental.py`(D 확인). */
+    /* 데이터 수집 스크립트: refactor-me 의 `run_incremental.py`(D 확인).
+       손으로 돌리는 명령: trouble-painter 의 `make deploy`, Took-APP 의 `package.json`
+       `eas build`(#340 B 다시 점검). 배포 단계 없는 워크플로: job-trend-mcp 의 `ci.yml`
+       (pytest 와 커버리지만, #340 A · C 다시 점검).
+       두 줄 모두 배포 설정을 따로 보내게 된 뒤(#401)라 적을 수 있습니다. 표본 44개에서
+       워크플로가 있는 22곳은 모두 하나 이상을 보냈습니다. 다만 이름에 배포 낱말이 없는
+       배포 워크플로는 `ci.yml` 에 밀립니다(cgv-watcher 의 `pages.yml`, ChongChong 의
+       `api-docs-pages.yml`, 둘 다 GitHub Pages 배포). 이 두 곳에서는 배포 자동화가 확인
+       필요로도 나오지 않게 됩니다. */
     experienceId: "deploy-pipeline",
     mustShow:
       "푸시나 머지에 걸려 빌드, 테스트, 배포를 자동으로 돌리는 CI/CD 설정(배포 단계가 있는 GitHub Actions 워크플로, GitLab CI, Jenkinsfile 등)",
-    notEnough: ["데이터를 모으거나 가공하는 파이프라인 스크립트"],
+    notEnough: [
+      "데이터를 모으거나 가공하는 파이프라인 스크립트",
+      "손으로 실행하는 빌드나 배포 명령(`Makefile` 타깃, npm 이나 `eas` 스크립트)",
+      "테스트나 린트만 돌리고 배포 단계가 없는 워크플로",
+    ],
   },
   {
     experienceId: "container-env",
