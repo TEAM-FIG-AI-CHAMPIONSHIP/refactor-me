@@ -145,10 +145,8 @@ def ship(report: dict, loop_dir: Path) -> None:
         print(f"PR(이미 있음): {view.stdout.strip()} — push 로 preview 가 다시 뜹니다")
         return
     body = (
-        "#274 갱신 루프 한 바퀴 결과입니다. `run_refresh_loop.py --ship` 이 만들었습니다. "
-        "**main 에 머지하지 않습니다** — 발표 숫자는 #240 공식 숫자만 씁니다.\n\n"
+        "#274 갱신 루프 한 바퀴 결과입니다. `run_refresh_loop.py --ship` 이 만들었습니다.\n\n"
         f"단계 기록: `{paths[0]}/step_report.md`\n\n{render_markdown(report)}\n"
-        "🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
     )
     create = subprocess.run(
         ["gh", "pr", "create", "--draft", "--base", "main",
