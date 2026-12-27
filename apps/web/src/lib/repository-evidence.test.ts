@@ -854,6 +854,23 @@ describe("selectRepositoryEvidenceFiles", () => {
       ).toEqual([".github/workflows/be-ci.yml"]);
     });
 
+    it("GitHub Pages 배포 워크플로를 검사용 워크플로보다 먼저 보낸다 (#415)", () => {
+      const check = treeFile(".github/workflows/ci.yml", 5_000);
+
+      for (const name of ["pages.yml", "api-docs-pages.yml"]) {
+        const pages = treeFile(`.github/workflows/${name}`, 900);
+        expect(
+          extraOf([...sources, check, pages]).map((file) => file.path),
+        ).toEqual([pages.path]);
+      }
+
+      // 낱말 단위로만 봅니다. `homepages-ci.yml` 은 검사용 워크플로입니다.
+      const lookalike = treeFile(".github/workflows/homepages-ci.yml", 400);
+      expect(
+        extraOf([...sources, lookalike, check]).map((file) => file.path),
+      ).toEqual([check.path]);
+    });
+
     it("does not send housekeeping workflows or non-YAML files, and falls back to a container file", () => {
       const noise = [
         treeFile(".github/workflows/.DS_Store", 6_148),

@@ -87,7 +87,7 @@ export const EXTRA_FILE_CONTENT_LIMITS: EvidenceContentLimits = {
 };
 
 /** 파일 선별 규칙이 바뀌면 분석 결과와 함께 올려 이전 결과와 구분한다. */
-export const EVIDENCE_SELECTION_VERSION = 26;
+export const EVIDENCE_SELECTION_VERSION = 27;
 
 /**
  * "저장소 설명" 으로 보내는 README 앞부분의 글자 수 상한 (#340).
@@ -1432,8 +1432,15 @@ function isWorkflowPath(path: string): boolean {
   return path.toLowerCase().startsWith(".github/workflows/");
 }
 
-/** 배포를 하는 워크플로의 이름. `ci-cd.yml` `prod-deploy.yml` `ROMROM-IOS-CICD.yaml` */
-const DEPLOY_WORKFLOW = /(?:^|[-_.])(?:cd|cicd|deploy|release|publish)(?:[-_.]|$)/;
+/**
+ * 배포를 하는 워크플로의 이름. `ci-cd.yml` `prod-deploy.yml` `ROMROM-IOS-CICD.yaml`
+ *
+ * `pages` 는 GitHub Pages 배포입니다(`pages.yml`, `api-docs-pages.yml`). 이름에 다른 배포
+ * 낱말이 없어 `ci.yml` 에 밀렸고, 배포 단계 없는 워크플로를 배포 자동화로 읽지 않게 한
+ * 뒤로는(#414) 배포 워크플로가 있는 저장소인데도 후보가 나오지 않았습니다(#415).
+ */
+const DEPLOY_WORKFLOW =
+  /(?:^|[-_.])(?:cd|cicd|deploy|release|publish|pages)(?:[-_.]|$)/;
 /** 빌드 · 테스트 · 린트를 돌리는 워크플로의 이름. `ci.yml` `be-ci.yml` `build-check.yml` */
 const CHECK_WORKFLOW = /(?:^|[-_.])(?:ci|build|test|tests|lint|check)(?:[-_.]|$)/;
 /**
