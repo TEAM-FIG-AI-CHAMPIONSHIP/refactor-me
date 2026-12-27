@@ -137,7 +137,7 @@
       },
       {
         "id": "sg-f2b7f042b8535b8d",
-        "title": "가짜 Service와 EndpointSlice 수만 개로 kube-proxy 규칙 동기화 지연 측정하기",
+        "title": "가짜 Service와 EndpointSlice 수천 개로 kube-proxy 규칙 동기화 지연 측정하기",
         "body": "Karpenter로 노드가 빠르게 늘면서 새 노드의 첫 규칙 동기화가 늦어지고, 그 사이 Pod 통신이 실패하는 문제가 드러났습니다. 당근은 selector 없는 Service와 EndpointSlice로 부하를 만들었습니다. 그 결과 NAT 규칙이 약 29,000개일 때 1.7초이던 p99가 약 79,000개에서 14.6초로 늘었습니다. 총 Endpoint 수가 같아도 한 번에 250개씩 추가할 때 지연이 더 컸습니다. 이 부하 생성기를 직접 만들어 규모와 변경 패턴 중 무엇이 지연을 키우는지 숫자로 확인해 보세요. 규모는 노트북 클러스터에 맞게 줄여도 곡선의 모양은 볼 수 있습니다. kube-proxy 메트릭의 마지막 histogram bucket 때문에 값이 16.4초에서 멈춘다는 점도 직접 확인해 볼 만합니다.",
         "steps": [
           "selector 없는 Service와 EndpointSlice를 수천 개 만드는 부하 생성기를 직접 작성한다",
