@@ -1,0 +1,144 @@
+[
+  {
+    "article_id": "09e94e92fb7fa328",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "지우지 않고 버리기: DocumentDB 롤링 컬렉션 적용기",
+    "url": "https://techblog.woowahan.com/29127/",
+    "published_at": "2026-12-22T08:24:25+00:00",
+    "content_hash": "f4b4b3d0d62bb0aad6b01e726138ef16db61c64b545a78a6016b157ebdc9603d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "DocumentDB의 MVCC 방식에서 TTL 삭제로 인한 가비지 컬렉션 오버헤드를 줄이기 위해 월별 롤링 컬렉션 구조로 전환하여 문서 단위 삭제 대신 컬렉션 통째로 drop하는 방식 도입"
+  },
+  {
+    "article_id": "33ddd87f47ce23ef",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "멈추지 않는 도시를 만드는 기술, WOOWACON 2026",
+    "url": "https://techblog.woowahan.com/29098/",
+    "published_at": "2026-12-08T06:56:41+00:00",
+    "content_hash": "94a0d6ee89275b23a589e2bb2784a5538e76ae39a394504974c73e22d13e7042",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "09a92207abf26300",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "날 부르지 마세요, 제가 먼저 봤어요: 에러 분석 AI 에이전트를 개발하며",
+    "url": "https://techblog.woowahan.com/28592/",
+    "published_at": "2026-12-04T05:00:00+00:00",
+    "content_hash": "efc288131d1416f4151f30e4cd444dec1ab66f73789b8300be2e144d77b8e9bf",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM 에이전트가 에러를 자동 분석할 때 단일 에이전트의 편향을 보완하기 위해 가설별 조사자, 평가자, 검증자로 역할을 분리하고 도구 호출 예산을 단계별로 제한하는 구조 적용"
+  },
+  {
+    "article_id": "f3971218e980a029",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "[공지] 우아한형제들 기술블로그 개인정보처리방침 일부 변경에 관한 안내",
+    "url": "https://techblog.woowahan.com/29042/",
+    "published_at": "2026-12-04T01:30:31+00:00",
+    "content_hash": "7dfb7434986efd15e88279cf08d35eff76359fd121f2293a61d48df9da8c8c73",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "79ccacb2f9599613",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "켜져만 있던 린트가 다시 일하게 되기까지: ESLint에서 oxlint로",
+    "url": "https://techblog.woowahan.com/28843/",
+    "published_at": "2026-12-01T06:09:25+00:00",
+    "content_hash": "dcb6309a52d1ccbecb015dd52641e7222f6ee7b98462dca0b4d67959c9c97368",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "ESLint 8의 성능 한계와 airbnb 설정 종료로 인해 Rust 기반의 oxlint로 마이그레이션하고 AI 작업 중간에 린트 검사를 가능하게 하기 위해 린트 규칙과 AI 룰을 분류하며 기존 위반은 허용하고 새로운 위반만 차단하는 점진적 적용 방식 도입"
+  },
+  {
+    "article_id": "d12a746011314f48",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "AI에게 일머리 가르치기 ① 지식저장소: AI는 왜 자꾸 그럴듯하게 틀릴까?",
+    "url": "https://techblog.woowahan.com/28663/",
+    "published_at": "2026-11-30T07:21:11+00:00",
+    "content_hash": "7fe53fd8c9c1a6529613e42df9b3e1460ef20f8b4ea07c8b5eda90754125ef46",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI가 팀의 맥락 없이 그럴듯한 답을 제시하는 문제를 해결하기 위해 기획서, 캔버스, 정본으로 구성된 중앙집중식 지식저장소를 구축하고 배포 후 자동으로 코드 변경을 정본에 반영하는 AI 에이전트 도입"
+  },
+  {
+    "article_id": "446b208a56e1e83e",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "AI에게 일머리 가르치기 ② 에이전틱 코딩: AI는 왜 자꾸 개발자를 찾을까?",
+    "url": "https://techblog.woowahan.com/28696/",
+    "published_at": "2026-11-30T07:20:08+00:00",
+    "content_hash": "40215ef7e81d30b662fcaf32b62e9ad1300a015ea654fb0c617161a10bdaf4f1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트가 개발 중 반복적으로 개발자에게 의사결정을 미루는 문제를 해결하기 위해 사람의 판단이 필요한 경계를 정하고 CI 스크립트와 공통 스킬로 강제하며 판단 기준을 한곳에 모아 AI가 독립적으로 개발을 진행하도록 하는 에이전틱 코딩 도입"
+  },
+  {
+    "article_id": "630393e41626dd80",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "[🎤인터뷰] 월 천만 명 방문 페이지, AI와 알잘딱하게 마이그레이션하기",
+    "url": "https://techblog.woowahan.com/28589/",
+    "published_at": "2026-11-27T06:09:20+00:00",
+    "content_hash": "caec38e0d8807c610cfa44e3d72a2e02b4349aea3b11c251afe0391a1ac5b66b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "월 천만 명 방문 프로모션 페이지를 AI와 협업하여 7만 줄의 코드를 4주 안에 구조적으로 마이그레이션하면서 운영 환경과 기획서의 차이를 감지하도록 AI 스킬을 개선하고 디자인 QA와 테스트를 자동화하여 무중단 전환 달성"
+  },
+  {
+    "article_id": "e867aec890cd3904",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "직렬화와 압축 기술 선택으로 Redis 비용 낮추기",
+    "url": "https://techblog.woowahan.com/28276/",
+    "published_at": "2026-11-24T07:12:15+00:00",
+    "content_hash": "02eed3421217d8aa2432e8e791de144a1778cbc8f66ba29bab47830b866e3973",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "JSON, Protobuf, Fory 직렬화 포맷과 zstd 압축을 비교 측정하여 Redis 메모리와 네트워크 대역폭 비용을 감소시키는 최적 조합 선택."
+  },
+  {
+    "article_id": "4d2c7e180e1ebaf0",
+    "company": "우아한형제들 / 배달의민족",
+    "title": "세 번 그리던 화면을 한 번에: CLAYDesign이 디자인시스템으로 화면을 생성하는 방법",
+    "url": "https://techblog.woowahan.com/28538/",
+    "published_at": "2026-11-20T07:26:29+00:00",
+    "content_hash": "95cce8a640ef53d6d54298ba4fe24c07f9815fcce43ab35944b54bde4df70d9f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "디자인시스템의 컴포넌트, 토큰, 가이드를 AI 프롬프트에 체계적으로 통합하고 유효성 검사와 코드 변환을 자동화하여 프롬프트 입력으로부터 Figma, React, SwiftUI, Compose 코드까지 일관되게 생성."
+  }
+]

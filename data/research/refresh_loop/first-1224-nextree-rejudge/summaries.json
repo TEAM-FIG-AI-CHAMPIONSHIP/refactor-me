@@ -1,0 +1,32 @@
+[
+  {
+    "article_id": "2d3775af1240feeb",
+    "company": "넥스트리",
+    "title": "모던 백엔드 _ Spring Boot 4.0 개관(4)",
+    "url": "https://www.nextree.io/modeon-baegendeu-_-spring-boot-4-0-gaegwan-4/",
+    "published_at": "2026-10-26T08:35:52+00:00",
+    "content_hash": "96d97ba78b0fe2b2e65a55153436b6abe3b5a6dfa5e8f47d11ce121985766d8c",
+    "focus_version": "refresh-loop-v1-rejudge",
+    "model": "claude-sonnet-5-5",
+    "engineering": {
+      "status": "ok",
+      "by": "rejudge"
+    },
+    "engineering_focus": "Spring Boot 4.0 마이그레이션에 앞서 프레임워크 표준으로 통합된 API 버저닝(경로·쿼리 파라미터·요청 헤더·미디어 타입 방식)과 @HttpExchange 기반 선언형 HTTP 클라이언트 및 내장 Retry·동시성 제어(@EnableRetry)를 정리하고, Undertow 지원 중단, javax→jakarta 전환, ListenableFuture 삭제, RestTemplate 유지보수 모드 등 제거·비권장 대상을 확인하는 내용."
+  },
+  {
+    "article_id": "16df0accb98294fb",
+    "company": "넥스트리",
+    "title": "모던 백엔드 - Spring Boot 4.0 개관(3)",
+    "url": "https://www.nextree.io/modeon-baegendeu-spring-boot-4-0-gaegwan-3/",
+    "published_at": "2026-10-20T04:08:53+00:00",
+    "content_hash": "3a36fc268ce728992e99cf3a0802d4f74640509e6d3ec85c7b486df4360afcb1",
+    "focus_version": "refresh-loop-v1-rejudge",
+    "model": "claude-sonnet-5-5",
+    "engineering": {
+      "status": "ok",
+      "by": "rejudge"
+    },
+    "engineering_focus": "Spring Boot 4.0 전환 시 Jackson 3 마이그레이션(tools.jackson 패키지, 언체크 JacksonException 전환, 날짜 포맷 기본값 변경과 트레일링 토큰 엄격 검사로 인한 컴파일 단계에서 잡히지 않는 런타임 직렬화 결함)과 JSR 305 대신 JSpecify 기반 널 안전성 표준 도입에 따른 Java·Kotlin 영향 차이를 분석해 대응하는 방법."
+  }
+]

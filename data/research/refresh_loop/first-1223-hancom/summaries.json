@@ -1,0 +1,30 @@
+[
+  {
+    "article_id": "6ce45f4e04916458",
+    "company": "한컴",
+    "title": "왜 다들 Rust로 다시 만드는 걸까?",
+    "url": "https://tech.hancom.com/cpp-to-rust-guide/",
+    "published_at": "2026-12-01T01:13:50+00:00",
+    "content_hash": "c221df871c0450e25871c44ef3974d392fdf81ac96112befc8f6541ab004bbdd",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "메모리 안전성 취약점 감소를 위해 C++에서 Rust로 마이그레이션할 때 모듈 단위 점진적 이식, 기존 테스트 기반 검증, 부분 교체 전략 중 적절한 방식을 선택하는 의사결정 프레임워크."
+  },
+  {
+    "article_id": "62e570d3d1cf32fb",
+    "company": "한컴",
+    "title": "오버나이트 에이전트 플릿(Overnight Agent Fleet) 구축 체크리스트",
+    "url": "https://tech.hancom.com/overnight-agent-fleet/",
+    "published_at": "2026-11-05T01:10:00+00:00",
+    "content_hash": "ddbae4f823f01fb3caaf9e9aff49ccfc61138ceac4ee02e8fa9ec77ca7120203",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM과 MCP 표준 기반 자율 에이전트를 밤사이 병렬로 운영하여 반복 작업을 처리하되, 격리·검증·사람 승인을 갖춘 오케스트레이션 계층과 사내 지식 베이스 구축으로 비동기 작업 플릿을 안전하게 확장하는 아키텍처."
+  }
+]

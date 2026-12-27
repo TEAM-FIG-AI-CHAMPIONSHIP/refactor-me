@@ -1,0 +1,93 @@
+{
+  "company": "마이리얼트립",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "articles": [
+    {
+      "article_id": "de7a32b703e3c21d",
+      "company": "마이리얼트립",
+      "title": "더 좋은 여행 경험을 위한 기준: 마이리얼트립 우수판매자 프로그램",
+      "url": "https://blog.myrealtrip.com/myrealtrip-partner-program/",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "not_engineering",
+      "category": "제품 소개",
+      "reason": "마이리얼트립 우수판매자 프로그램의 선정 기준 변경과 혜택을 알리는 서비스·제도 소개로, 기술 구현 내용은 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "f2e6728177339902",
+      "company": "마이리얼트립",
+      "title": "마이리얼트립과 크리에이트립, 편입 전 두 회사가 먼저 나눈 이야기",
+      "url": "https://blog.myrealtrip.com/mairieolteuribgwa-keurieiteurib-pyeonib-jeon-du-hoesaga-meonjeo-nanun-iyagi/",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "not_engineering",
+      "category": "조직·문화 소개",
+      "reason": "두 회사의 편입 소식과 경영진의 일하는 방식, 사업 협력 방향을 전하는 글로 구체적인 기술 방법이 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "5aa3acb23a4dc327",
+      "company": "마이리얼트립",
+      "title": "방한 외국인 2천만 시대, 이동건 대표가 말하는 마이리얼트립의 다음 목적지",
+      "url": "https://blog.myrealtrip.com/banghan-oegugin-2ceonman-sidae-idonggeon-daepyoga-malhaneun-mairieolteuribyi-daeum-mogjeogji/",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "not_engineering",
+      "category": "경영·전략 칼럼",
+      "reason": "대표 인터뷰로 방한 외국인 시장 전망과 사업 전략을 다루며 기술 구현 내용은 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "eacd45289a73d800",
+      "company": "마이리얼트립",
+      "title": "우리가 찾는 '창업가처럼 일하는 사람': 신입 공개채용 설명회에서 나눈 이야기",
+      "url": "https://blog.myrealtrip.com/uriga-cajneun-cangeobgaceoreom-ilhaneun-saram-sinib-gonggaecaeyong-seolmyeonghoeeseo-nanun-iyagi/",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "not_engineering",
+      "category": "채용 공고",
+      "reason": "신입 공개채용 설명회와 밋업 내용을 정리한 채용·조직 문화 소개 글이다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "71b63beece223c71",
+      "company": "마이리얼트립",
+      "title": "마이리얼트립 2026 신입 공개채용 지원 가이드: 밋업 '창업가에게 묻다'에 오지 못했다면",
+      "url": "https://blog.myrealtrip.com/mairieolteurib-2026-sinib-gonggaecaeyong-jiweon-gaideu-miseob-cangeobgaege-muddae-oji-moshaessdamyeon/",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "not_engineering",
+      "category": "채용 공고",
+      "reason": "신입 공채 지원 가이드와 밋업 소개, 지원서 작성 팁, FAQ가 중심이라 기술 방법이 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "3ede1074984b4bad",
+      "company": "마이리얼트립",
+      "title": "첫 커리어를 창업가처럼: 마이리얼트립 신입 두 사람의 20개월",
+      "url": "https://blog.myrealtrip.com/ceos-keorieoreul-cangeobgaceoreom-mairieolteurib-sinib-du-saramyi-20gaeweol/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "조직·문화 소개",
+      "reason": "신입 두 사람의 업무 경험과 일하는 방식을 소개하는 채용 홍보성 인터뷰로 기술 구현은 거의 다루지 않는다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    }
+  ]
+}

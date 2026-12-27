@@ -7,50 +7,47 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T15:00:35Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-nds-01",
       "label": "관리형 컨테이너 클러스터 운영과 백업·권한 보안",
       "counts": {
-        "blog": 6
+        "blog": 5
       },
       "evidenceIds": [
         "ev-6187f401ea1e6254",
         "ev-24df3993c73a1c0c",
-        "ev-a3292085a8820e0b",
-        "ev-b7a3da6ae8f71e85",
-        "ev-d3b1fb88b6e0bf73",
-        "ev-47f918e3c8d9d73f"
+        "ev-eaa8df47e850a3fa",
+        "ev-0c2be1f050903eea",
+        "ev-3f927646ed65d384"
       ]
     },
     {
       "id": "dom-nds-02",
       "label": "하이브리드 클라우드 네트워크 연동과 라우팅 설계",
       "counts": {
-        "blog": 1
+        "blog": 2
       },
       "evidenceIds": [
-        "ev-324a24399832c58f"
+        "ev-1405b30b2b2c249e",
+        "ev-146968588b63d160"
       ]
     },
     {
       "id": "dom-nds-03",
       "label": "객체 스토리지 수명주기·교차계정 복제와 정적 호스팅",
       "counts": {
-        "blog": 6
+        "blog": 3
       },
       "evidenceIds": [
         "ev-ed1b9769df7ea359",
         "ev-3aed0a2c4e7da274",
-        "ev-c6927a76e8cdfcda",
-        "ev-cfa8fb21402fe4a6",
-        "ev-9a683a35dfb0ac1f",
-        "ev-390d6955f83e6cda"
+        "ev-c6927a76e8cdfcda"
       ]
     }
   ],
@@ -78,26 +75,6 @@
         ]
       },
       {
-        "id": "sg-bc3e2cbe6849f791",
-        "title": "파드와 볼륨의 AZ 충돌을 배포 전에 예측하기",
-        "body": "EBS는 단일 AZ 리소스라 멀티 AZ 클러스터에서 파드가 다른 AZ 노드로 스케줄되면 attach가 실패합니다. 쿠버네티스 매니페스트만 읽어 이 충돌을 미리 알려 주는 검사기를 만듭니다. 노트북에서 YAML 파일만으로 시작할 수 있습니다.",
-        "steps": [
-          "StatefulSet, PVC, PV의 nodeAffinity, StorageClass 매니페스트를 파싱해 볼륨이 묶인 zone을 추출한다",
-          "파드의 nodeAffinity와 topology.kubernetes.io/zone 라벨을 비교해 볼륨 zone과 어긋나는 스케줄 가능성을 찾아낸다",
-          "volumeBindingMode가 Immediate일 때와 WaitForFirstConsumer일 때의 위험도를 다르게 판정한다",
-          "충돌이 있으면 Node Affinity로 zone을 고정하는 수정안과 EFS로 전환하는 수정안을 함께 제시한다",
-          "kind 클러스터에 zone 라벨을 붙인 노드 3개를 만들어 예측이 실제 Pending 상태와 맞는지 대조한다"
-        ],
-        "domainId": "dom-nds-01",
-        "coversItemIds": [
-          "orchestration-ops",
-          "rule-engine"
-        ],
-        "evidenceIds": [
-          "ev-a3292085a8820e0b"
-        ]
-      },
-      {
         "id": "sg-496bb123e0335d81",
         "title": "겹치는 S3 Lifecycle 규칙 중 적용될 규칙 판정하기",
         "body": "여러 Lifecycle 규칙이 한 객체에 겹치면 규칙 순서가 아니라 필터의 구체성과 비용 절감 효과가 적용 규칙을 정합니다. 이 판정 로직을 코드로 옮기고 테스트로 못박습니다. 규칙 JSON과 가짜 객체 목록만 있으면 됩니다.",
@@ -118,43 +95,86 @@
         ]
       },
       {
-        "id": "sg-c259faaeb39647b1",
-        "title": "교차계정 S3 복제 권한 누락을 정책 JSON에서 찾아내기",
-        "body": "교차계정 복제는 IAM Role 신뢰관계, Role 권한, 대상 버킷 정책, Manifest 버킷 정책이 모두 맞물려야 하고 하나만 빠져도 실패합니다. 네 문서를 입력받아 빠진 Action과 Principal을 짚어 주는 검증기를 만듭니다.",
+        "id": "sg-07b64df0ff215528",
+        "title": "에이전트의 이체 도구 호출을 역할·한도·선행 승인으로 거르는 정책 게이트 만들기",
+        "body": "로그인만 통과한 요청이라도 이체를 실행해도 되는지는 별개의 문제입니다. 모델이 도구를 잘못 고르더라도 막히도록, 인가를 모델 바깥의 정책 계층에 두는 구조를 직접 만듭니다. 가짜 은행 도구 다섯 개와 로컬 정책 평가기만 있으면 노트북에서 시작할 수 있습니다. 정책은 역할별 허용(permit), 5,000달러 한도 금지(forbid), 1시간 이내 동일 계좌·금액 승인 이력 확인으로 나눕니다.",
         "steps": [
-          "Trust Policy, Role Permissions, 대상 버킷 정책, Manifest 버킷 정책 JSON을 읽어 Principal, Action, Resource를 추출한다",
-          "s3:ReplicateObject, s3:ReplicateTags, s3:ObjectOwnerOverrideToBucketOwner 같은 필수 Action이 어느 문서에 빠졌는지 찾아낸다",
-          "Trust Policy에 s3.amazonaws.com과 batchoperations.s3.amazonaws.com이 모두 있는지 확인한다",
-          "소스·대상·Manifest 버킷의 Versioning 상태 입력값이 Disabled면 복제 불가 오류로 보고한다",
-          "정상 세트에서 정책 하나씩을 지워 가며 검증기가 각 누락을 정확히 짚는지 테스트로 확인한다"
+          "조회·승인·이체 등 모의 은행 도구 다섯 개를 함수로 만들고 호출 요청을 받는 게이트웨이 엔드포인트를 만든다",
+          "분석가는 조회만, 관리자는 승인과 이체까지 허용하는 역할별 허용 규칙을 만들고 기본은 거부로 둔다",
+          "허용 규칙이 있어도 금지 규칙에 걸리면 거부되도록, 5,000달러를 넘는 이체를 막는 규칙을 만든다",
+          "같은 세션에서 최근 1시간 안에 출금 계좌·입금 계좌·금액이 모두 일치하는 승인 응답이 있을 때만 이체를 허용하는 규칙을 만든다",
+          "정책을 로그만 남기는 관찰 모드에서 먼저 돌려 판정 결과를 확인한 뒤 실제로 차단하는 강제 모드로 전환하는 스위치를 만든다",
+          "분석가의 이체, 한도 초과 이체, 승인 없는 이체, 정상 승인 후 이체를 각각 요청해 기대한 허용·거부 결과가 나오는지 확인하는 테스트를 작성한다"
         ],
-        "domainId": "dom-nds-03",
+        "domainId": "dom-nds-01",
         "coversItemIds": [
           "auth-access",
-          "network-boundary"
+          "rule-engine",
+          "tool-calling"
         ],
         "evidenceIds": [
-          "ev-9a683a35dfb0ac1f"
+          "ev-0c2be1f050903eea"
         ]
       },
       {
-        "id": "sg-3c2f52f01284ba2b",
-        "title": "DX Gateway·TGW 토폴로지에서 리전당 TGW 1개 위반 검출하기",
-        "body": "DX Gateway는 문서상 TGW 3개와 연결되지만 리전당 1개만 라우팅이 활성화됩니다. 계정·리전·TGW·VPC Attachment를 정의한 토폴로지 파일을 읽어 이 제약 위반을 찾고, 단일 TGW에 VPC Attachment로 모으는 구조로 고쳐 주는 검증기를 만듭니다.",
+        "id": "sg-cdd7c1b9db49fb6d",
+        "title": "컨트롤러가 워커 여러 대에 부하를 나눠 쏘고 요청 건별 결과를 모아 집계하는 부하 생성기 만들기",
+        "body": "대국민서비스의 접속 급증을 재현하려면 부하기 한 대로는 부족하고, Controller가 Worker 여러 대에 같은 시나리오를 나눠 실행시키는 구조가 필요합니다. 이때 전체 부하는 스레드 수에 Worker 수를 곱한 값이 되고, 분석에는 집계값이 아니라 요청 건별 원시 결과(jtl 형태)가 필요합니다. 로컬 프로세스 4개를 Worker로 쓰고 간단한 목업 서버를 대상으로 삼으면 노트북 하나로 이 구조를 만들 수 있습니다.",
         "steps": [
-          "계정, 리전, TGW, DXGW association, VPC Attachment, VLAN별 환경(PROD, EVENT)을 담는 토폴로지 YAML 형식을 정한다",
-          "같은 리전에서 하나의 DXGW에 TGW가 둘 이상 association된 경우를 위반으로 검출한다",
-          "위반 시 나머지 계정을 활성 TGW에 VPC Attachment로 붙이는 수정 토폴로지를 생성한다",
-          "온프레미스 CIDR과 VPC CIDR이 겹치는 prefix 충돌도 함께 경고한다",
-          "수정 전후 토폴로지에서 온프레미스가 도달 가능한 VPC 목록을 계산해 비교 출력한다"
+          "부하 대상이 될 목업 HTTP 서버를 만들고 일부 요청에 지연과 오류를 섞는다",
+          "시나리오 파일을 읽어 Worker 프로세스 4개에 실행을 지시하고 결과를 회신받는 Controller를 만든다",
+          "전체 부하가 시나리오의 스레드 수에 Worker 수를 곱한 값이 되도록 계산해 실행 전에 출력한다",
+          "Worker가 요청 건별 시각·URL·응답시간·응답 크기·성공 여부를 jtl 형태의 CSV로 남기게 한다",
+          "적은 부하로 짧게 실행하는 스모크 테스트를 통과한 뒤에만 본 테스트가 시작되도록 단계를 나눈다",
+          "Worker별 응답시간 비교, URL별 응답 크기 분포, 실패 사유별 건수를 원시 결과에서 집계해 리포트로 출력한다"
         ],
         "domainId": "dom-nds-02",
         "coversItemIds": [
-          "network-boundary",
-          "rule-engine"
+          "perf-tuning",
+          "observability"
         ],
         "evidenceIds": [
-          "ev-324a24399832c58f"
+          "ev-146968588b63d160"
+        ]
+      },
+      {
+        "id": "sg-285c55c7140c3801",
+        "title": "CloudFormation 템플릿에서 퍼블릭 S3와 평문 시크릿을 찾아내는 점검기 만들기",
+        "body": "에이전트가 CDK로 인프라를 만들어도 규칙 파일이 없으면 S3 퍼블릭 차단, 암호화, 시크릿 관리, IAM 최소 권한이 빠질 수 있습니다. 합성된 CloudFormation 템플릿 JSON을 읽어 이런 누락을 잡아내는 점검기를 직접 만듭니다. 위반 템플릿과 통과 템플릿을 손으로 작성하면 AWS 계정 없이 노트북에서 시작할 수 있습니다.",
+        "steps": [
+          "S3 버킷, Lambda 환경변수, IAM 정책을 담은 가짜 CloudFormation 템플릿 JSON을 위반용과 통과용으로 나눠 만든다",
+          "S3 버킷에 BlockPublicAccess 네 항목과 서버 측 암호화가 모두 켜져 있는지 검사하는 규칙을 구현한다",
+          "Lambda 환경변수 값이 Secrets Manager ARN이 아니라 평문으로 보이면 위반으로 보고한다",
+          "IAM 정책의 Action이 와일드카드인지 읽기 전용 권한인지 구분해 최소 권한 위반을 표시한다",
+          "규칙마다 위반 템플릿과 통과 템플릿 한 쌍을 만들어 기대한 결과를 테스트로 고정한다"
+        ],
+        "domainId": "dom-nds-01",
+        "coversItemIds": [
+          "rule-engine",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-3f927646ed65d384"
+        ]
+      },
+      {
+        "id": "sg-ca82ac32503ed018",
+        "title": "S3 정적 웹사이트 설정 JSON에서 접속이 안 되는 원인 찾아내기",
+        "body": "S3 정적 웹사이트가 열리려면 호스팅 활성화, 퍼블릭 액세스 차단 해제, 버킷 정책의 GetObject 허용, 인덱스·오류 문서 업로드가 모두 맞아야 합니다. 이 중 하나만 빠져도 접속이 되지 않는데 콘솔에서는 원인을 짚기 어렵습니다. 버킷 설정과 객체 목록을 JSON으로 넣으면 빠진 단계를 알려 주는 판정기를 만듭니다. 가짜 설정 파일만 있으면 노트북에서 시작할 수 있습니다.",
+        "steps": [
+          "버킷 호스팅 설정, 퍼블릭 액세스 차단 설정, 버킷 정책, 객체 목록을 담은 가짜 설정 JSON 여러 벌을 만든다",
+          "웹사이트 호스팅이 꺼져 있거나 인덱스 문서가 객체 목록에 없으면 각각 다른 원인 코드로 반환하는 판정 함수를 구현한다",
+          "퍼블릭 액세스 차단이 켜져 있으면 버킷 정책이 있어도 접속이 안 된다는 판정을 추가한다",
+          "버킷 정책에서 Principal이 전체이고 Action이 s3:GetObject인 문장이 객체 경로를 덮는지 검사한다",
+          "원인이 한 가지씩 빠진 설정 JSON을 케이스별로 만들어 판정 결과를 테스트로 고정한다"
+        ],
+        "domainId": "dom-nds-03",
+        "coversItemIds": [
+          "rule-engine",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-3aed0a2c4e7da274"
         ]
       }
     ],
@@ -179,25 +199,6 @@
         ]
       },
       {
-        "id": "sg-fb4cf797a9ad5e36",
-        "from": "로컬 쿠버네티스에 서비스를 배포해 운영해 봤다면",
-        "to": "기존 클러스터는 그대로 두고 새 노드 풀을 추가한 뒤 PodDisruptionBudget을 지키며 파드를 옮기고, 새 클러스터를 만드는 편이 나은 조건은 언제인지 표로 정리하기",
-        "body": "NDS는 Amazon Linux 지원 종료에 NodeGroup 교체로 대응해 RBAC, IRSA, Addon, DNS 엔드포인트를 그대로 유지했습니다. kind나 minikube로 노드를 교체하는 절차를 재현하면 서비스 중단 없이 이전되는 원리를 확인할 수 있습니다.",
-        "steps": [
-          "kind에 워커 노드 2개를 만들고 replicas 3개 Deployment와 PodDisruptionBudget을 배포한다",
-          "새 워커 노드를 추가한 뒤 기존 노드에 cordon과 drain을 실행하며 요청이 끊기지 않는지 지속 호출로 확인한다",
-          "drain 중 PodDisruptionBudget 때문에 대기하는 상황을 만들어 이벤트 메시지를 확인한다",
-          "VPC 재설계나 격리 요건처럼 새 클러스터가 더 맞는 경우를 노드그룹 교체와 비교해 표로 정리한다"
-        ],
-        "domainId": "dom-nds-01",
-        "fromItemIds": [
-          "orchestration-ops"
-        ],
-        "evidenceIds": [
-          "ev-b7a3da6ae8f71e85"
-        ]
-      },
-      {
         "id": "sg-eb680debe6eeb126",
         "from": "cron으로 DB 덤프를 주기적으로 떠 봤다면",
         "to": "RPO와 RTO 목표를 먼저 정하고 그에 맞춰 백업 주기와 보존 기간을 정한 뒤, 백업을 실제로 복원해 걸린 시간을 재는 정기 복원 검증을 붙이기",
@@ -213,45 +214,64 @@
           "scheduled-job"
         ],
         "evidenceIds": [
-          "ev-47f918e3c8d9d73f"
+          "ev-eaa8df47e850a3fa"
         ]
       },
       {
-        "id": "sg-f178bb8f2ef3ac11",
-        "from": "삭제 API를 반복 호출해 대량의 객체를 지워 봤다면",
-        "to": "현재 버전 만료·이전 버전 영구 삭제·불완전 멀티파트 삭제 규칙과 삭제 마커 정리 규칙을 나눠 걸어, 수만 개 객체가 쌓인 버킷을 세션 유지 없이 비우기",
-        "body": "NDS 글은 Empty Bucket이나 CLI 반복 삭제가 세션이 끊기면 처음부터 다시 해야 해서, Lifecycle 규칙 두 개로 버킷을 자동으로 비우도록 권합니다. MinIO나 LocalStack 같은 로컬 S3 호환 저장소로 구성해 볼 수 있습니다.",
+        "id": "sg-143607d47a1e0107",
+        "from": "Lambda에 올린 API의 시크릿을 환경변수에 넣어 배포해 봤다면",
+        "to": "시크릿 값은 Secrets Manager에 두고 함수에는 ARN만 넘겨 런타임에 읽도록 바꾸며, 함수 역할에는 읽기 권한만 부여하기",
+        "body": "에이전트가 규칙 파일을 적용한 뒤 생성한 CDK 코드는 평문 시크릿을 환경변수에 넣지 않고, 함수에 ARN만 전달하면서 grantRead로 읽기 권한만 주었습니다. 시크릿 값을 코드에서 직접 조회하지 않는 구조입니다. 로컬에서는 시크릿 저장소를 흉내 내는 모의 서버로 같은 구조를 확인할 수 있습니다.",
         "steps": [
-          "버저닝을 켠 로컬 S3 호환 버킷에 객체 수만 개와 이전 버전, 삭제 마커를 만든다",
-          "반복 삭제 스크립트를 중간에 끊으면 어디까지 지워졌는지 확인해 이어서 지우기의 어려움을 겪어 본다",
-          "현재 버전과 이전 버전 만료, 불완전 멀티파트 업로드 삭제를 담은 규칙 하나와 만료된 삭제 마커 정리 규칙 하나를 나눠 작성한다",
-          "두 규칙이 하나로 합쳐지지 않는 이유를 실제 설정 오류나 문서로 확인해 정리한다"
+          "환경변수에서 평문 API 키를 읽던 핸들러를 환경변수의 ARN으로 값을 조회하는 핸들러로 바꾼다",
+          "시크릿 조회 클라이언트를 모의 객체로 바꿔 로컬에서 핸들러를 실행해 본다",
+          "함수 역할에 시크릿 읽기 권한만 부여하는 IAM 정책 JSON을 작성한다",
+          "시크릿 조회가 실패했을 때 핸들러가 어떤 오류를 반환하는지 테스트로 확인한다"
         ],
-        "domainId": "dom-nds-03",
+        "domainId": "dom-nds-01",
         "fromItemIds": [
-          "job-recovery"
+          "environment-config"
         ],
         "evidenceIds": [
-          "ev-390d6955f83e6cda"
+          "ev-3f927646ed65d384"
         ]
       },
       {
-        "id": "sg-e39f208e884c9d37",
-        "from": "파일 복사 스크립트를 반복문으로 돌려 객체를 옮겨 봤다면",
-        "to": "객체 목록 매니페스트를 입력으로 병렬 복제 작업을 실행하고, Job 요청 요금과 객체당 요금으로 총비용을 계산하기",
-        "body": "NDS는 수천에서 수백만 개 객체를 교차계정·리전으로 옮길 때 CLI 대신 S3 Batch Operations를 권하며 요금 구조를 예시로 계산했습니다. 같은 방식을 로컬 디렉터리 복제 작업에 적용해 병렬 처리·추적·비용 계산을 구현할 수 있습니다.",
+        "id": "sg-dd64324455f92006",
+        "from": "부하 테스트 도구로 API 응답시간을 측정해 봤다면",
+        "to": "부하 테스트 총비용을 인스턴스 사용 시간·EBS·NAT Gateway 데이터 처리 요금으로 나눠 계산하고, 어느 항목이 대부분인지 확인하기",
+        "body": "NDS 글에서는 출발지 IP를 NAT Gateway 하나로 고정한 구성이었고, 이틀 합계 약 128달러 중 NAT Gateway 데이터 처리 요금이 약 105달러로 가장 컸습니다. 부하기를 늘리는 것보다 트래픽 경로가 비용을 좌우한다는 뜻입니다. 단가와 사용량을 입력받는 계산기로 이 구조를 직접 확인할 수 있습니다.",
         "steps": [
-          "복제할 객체 목록을 CSV 매니페스트로 만들고 목록을 읽어 병렬 워커로 복사하는 작업 실행기를 만든다",
-          "실패한 객체를 사유와 함께 완료 리포트 파일에 기록한다",
-          "Job 1건당 0.25달러, 객체 1000개당 0.01달러 요금 모델로 10,000개 복제 비용을 계산하는 함수를 작성한다",
-          "객체 수가 몇 개를 넘으면 단순 복사보다 작업 방식이 유리한지 손익 기준을 표로 정리한다"
+          "c5.4xlarge 시간당 단가, gp3 용량 단가, NAT Gateway 시간당 단가와 GB당 처리 단가를 입력값으로 받는 비용 계산기를 만든다",
+          "부하기 대수와 실제 부하를 건 시간을 바꿔 가며 인스턴스 요금이 어떻게 달라지는지 출력한다",
+          "NAT Gateway를 지나는 총 전송량을 바꿔 가며 처리 요금이 전체 비용에서 차지하는 비율을 계산한다",
+          "Worker마다 Elastic IP를 붙이는 구성과 NAT Gateway 하나로 모으는 구성의 총비용과 허용 목록에 등록할 IP 수를 표로 비교한다"
+        ],
+        "domainId": "dom-nds-02",
+        "fromItemIds": [
+          "perf-tuning"
+        ],
+        "evidenceIds": [
+          "ev-146968588b63d160"
+        ]
+      },
+      {
+        "id": "sg-7d23f3ab080d7606",
+        "from": "정적 HTML 페이지를 서버에 직접 올려 공개해 봤다면",
+        "to": "S3 정적 웹사이트 엔드포인트의 HTTP 전용 한계를 Amplify 배포와 사용자 지정 도메인·SSL 인증서로 풀어 HTTPS로 접속되게 하기",
+        "body": "S3 정적 웹사이트 호스팅은 HTTP만 지원하고 URL에 버킷명이 그대로 드러납니다. NDS 글은 이를 Amplify 배포, Route 53 호스팅 영역의 NS 레코드, 관리형 SSL 인증서로 해결합니다. 도메인과 AWS 계정이 필요한 실습이라 소액 비용이 들 수 있습니다.",
+        "steps": [
+          "정적 사이트를 Amplify 앱으로 배포하고 기본 주소로 접속되는지 확인한다",
+          "Route 53에 호스팅 영역을 만들고 발급된 NS 레코드 네 개를 도메인 등록처에 입력한다",
+          "Amplify 앱에 사용자 지정 도메인을 연결하고 관리형 인증서가 발급될 때까지 걸린 시간을 기록한다",
+          "같은 사이트를 HTTP로 접속했을 때와 HTTPS로 접속했을 때의 결과를 비교해 기록한다"
         ],
         "domainId": "dom-nds-03",
         "fromItemIds": [
-          "async-queue"
+          "deploy-pipeline"
         ],
         "evidenceIds": [
-          "ev-cfa8fb21402fe4a6"
+          "ev-ed1b9769df7ea359"
         ]
       }
     ]
@@ -272,39 +292,39 @@
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/ai/4225/"
     },
     {
-      "id": "ev-a3292085a8820e0b",
-      "title": "EKS에서 EBS 볼륨의 AZ 종속성으로 인해 발생하는 파드 장애 사례",
+      "id": "ev-eaa8df47e850a3fa",
+      "title": "랜섬웨어 시뮬레이션에서 복구까지, AWS Backup 데이터 보호 실습 – AWS re:Invent 2026 현장 리뷰",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3395/"
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4726/"
     },
     {
-      "id": "ev-b7a3da6ae8f71e85",
-      "title": "Amazon EKS에서 Amazon Linux 지원 종료 대응하기",
+      "id": "ev-0c2be1f050903eea",
+      "title": "AI 에이전트 다계층 보안, 프롬프트에서 도구 실행까지 – AWS re:Invent 2026 현장 리뷰",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/container/3388/"
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4808/"
     },
     {
-      "id": "ev-d3b1fb88b6e0bf73",
-      "title": "AWS CloudWatch Agent .json 이슈",
+      "id": "ev-3f927646ed65d384",
+      "title": "Agent Toolkit for AWS를 활용한 바이브코딩 앱 배포 실습",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/management-governance/3369/"
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4631/"
     },
     {
-      "id": "ev-47f918e3c8d9d73f",
-      "title": "AWS Backup 기술 소개 – 클라우드 시대의 생존 전략과 데이터 복원 체계",
+      "id": "ev-1405b30b2b2c249e",
+      "title": "AI 시대 클라우드 운영, 표준화와 검증이 먼저다 – AWS re:Invent 2026 Meetup 후기",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3285/"
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4711/"
     },
     {
-      "id": "ev-324a24399832c58f",
-      "title": "Direct Connect Gateway와 Transit Gateway 연결 – 동일 리전 TGW는 1개의 제약",
+      "id": "ev-146968588b63d160",
+      "title": "매월 수천만 명이 쓰는 대국민서비스 성능테스트, Amazon EC2 기반 JMeter 분산 부하 환경 설계와 운영",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3398/"
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4647/"
     },
     {
       "id": "ev-ed1b9769df7ea359",
@@ -326,27 +346,6 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3463/"
-    },
-    {
-      "id": "ev-cfa8fb21402fe4a6",
-      "title": "AWS S3 복제 (선택 기준 & 비용)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3330/"
-    },
-    {
-      "id": "ev-9a683a35dfb0ac1f",
-      "title": "AWS S3 교차계정/리전 간 복제 및 배치",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3352/"
-    },
-    {
-      "id": "ev-390d6955f83e6cda",
-      "title": "AWS S3 버킷 삭제 작업 (수명 주기 정책)",
-      "publishedAt": "",
-      "source": "blog",
-      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3322/"
     }
   ]
 }

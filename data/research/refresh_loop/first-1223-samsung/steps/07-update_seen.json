@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "run_id": "first-1223m",
+    "companies": 1,
+    "records": 663,
+    "baseline": 0,
+    "settled": 19,
+    "retry": 0,
+    "skipped": 0,
+    "already_seen": 0,
+    "other_company": 644,
+    "seen_before": 1240,
+    "seen_after": 1259,
+    "retry_after": 0,
+    "last_runs": {
+      "삼성": {
+        "run_id": "first-1223m",
+        "as_of": "2026-12-23T06:25:33+00:00"
+      }
+    },
+    "dry_run": false
+  }
+}

@@ -1,7 +1,7 @@
 [
   {
     "company": "LG AI연구원",
-    "article_count": 17,
+    "article_count": 22,
     "areas": [
       {
         "area_name": "파운데이션 모델 및 멀티모달 AI 개발",
@@ -94,30 +94,37 @@
             ]
           },
           {
-            "article_id": "0291d102b8166554",
-            "title": "[CTAD 2025] 불완전한 데이터로 알츠하이머를 더 효과적으로 예측하는 멀티모달 프레임워크 MOIRA",
-            "url": "https://www.lgresearch.ai/blog/view?seq=600",
-            "similarity": 0.8967,
+            "article_id": "1846f6ec68388e4e",
+            "title": "뇌파를 보고 잠들기까지 남은 시간을 예측할 수 있을까? NeurIPS 2026 EEG/EMG Foundation Challenge 참가기 - LG AI Research BLOG",
+            "url": "https://www.lgresearch.ai/blog/view?seq=763",
+            "similarity": 0.8617,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "임상 환경에서 환자마다 검사 종류가 달라 발생하는 불완전 모달리티 문제로 인해 멀티모달 질병 예측 모델의 데이터 활용도가 제한되는 한계를 해결하기 위해, 임의의 인코더·예측 모듈에 적용 가능한 멀티모달 통합 프레임워크(MOIRA)를 제안하고 ROSMAP·ADNI 데이터셋에서 각각 0.920, 0.911의 정확도로 결측 모달리티 상황에서도 최고 수준 알츠하이머 예측 성능을 검증",
-            "title_only_roles": [
-              "data-ai"
-            ]
+            "engineering_focus": "웨어러블 EEG 신호에서 뇌파 기반 파운데이션 모델을 활용하여 N2 수면 진입까지의 남은 시간을 예측하되, 구간별 비용 가중치를 반영한 손실 함수와 오차 패턴 분석을 통해 조기 예측 편향과 장기 불확실성 문제를 완화",
+            "title_only_roles": []
           },
           {
-            "article_id": "29796be1ccf980c8",
-            "title": "AI가 기업을 간파하는 방법",
-            "url": "https://www.lgresearch.ai/blog/view?seq=585",
-            "similarity": 0.8945,
+            "article_id": "86ccdd360d7a84fd",
+            "title": "[ICML2026] 정형 데이터를 위한 파운데이션 모델, 그리고 시계열 딥러닝의 현재 - LG AI Research BLOG",
+            "url": "https://www.lgresearch.ai/blog/view?seq=733",
+            "similarity": 0.8813,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "복잡한 금융 정보를 단순히 LLM에 통째로 입력하는 방식으로는 기업 분석이 어려운 문제를 해결하기 위해, 텍스트·수치·피처엔지니어링 데이터를 통합 활용하는 기업 분석 에이전트(GanphA)를 기반으로 Forecaster·Analyst·Decision-Maker·Journalist 역할의 멀티 에이전트 파이프라인을 구성해 매일 자동으로 주가 전망 점수와 해설 리포트를 생성하는 솔루션(EXAONE BI)을 구축",
-            "title_only_roles": [
+            "engineering_focus": "TabPFN 등 정형 데이터 파운데이션 모델이 클래스 불균형(Label Shift) 상황에서 소수 클래스 재현율이 저하되는 문제를 추론 시점의 Bayesian Ridge Regression 기반 후처리로 보정",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "157e85abece5bec1",
+            "title": "[ICML2026] 무기 소재 생성 AI의 새로운 통합 모델, MCFlow - LG AI Research BLOG",
+            "url": "https://www.lgresearch.ai/blog/view?seq=687",
+            "similarity": 0.8703,
+            "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "Flow 기반 생성 모델을 사용하여 원자 종류와 결정 구조를 멀티모달로 학습함으로써 조성 기반 구조 생성, 신규 조성·구조 생성, 원자 타입 생성, 원소 치환 등 다양한 무기 소재 생성 과제를 하나의 통합 모델에서 수행하는 MCFlow 개발",
+            "title_only_roles": []
           }
         ],
         "id": "lg-ai-research-01",
@@ -314,6 +321,17 @@
             ],
             "engineering_focus": "대규모 로봇 군집을 활용한 산업 자동화 레이아웃·제어 전략 검증에 기존 시뮬레이션 플랫폼이 수 주~수개월의 복잡한 설정 시간을 요구하는 문제를 해결하기 위해, 규칙 기반 로직·MAPPO/QMIX 등 다중 에이전트 강화학습 정책·EXAONE 기반 LLM 플래너를 모두 지원하는 빠른 프로토타이핑 시뮬레이션 플랫폼(RAPID)을 개발",
             "title_only_roles": []
+          },
+          {
+            "article_id": "d3fdb5dd610d07af",
+            "title": "[ICLR2026] 정적 벤치마크를 넘어: LLM 추론 능력 평가를 위한 에이전트 중심의 동적 평가 프로토콜(ATAD) - LG AI Research BLOG",
+            "url": "https://www.lgresearch.ai/blog/view?seq=741",
+            "similarity": 0.8763,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "정적 벤치마크의 성능 포화와 데이터 오염 문제를 해결하기 위해 Teacher-Orchestrator-Student 에이전트 구조로 평가 문제를 동적으로 생성·검증하면서, 난이도 상향 중 명확성 저하를 방지하고 Student의 실패 지점을 기준으로 고품질 테스트 케이스를 최종화",
+            "title_only_roles": []
           }
         ],
         "id": "lg-ai-research-03",
@@ -475,6 +493,42 @@
               "backend",
               "data-ai"
             ]
+          },
+          {
+            "article_id": "f34b5cbd79506201",
+            "title": "[ICML2026] 신뢰도 기반 적응형 토론을 통한 효율적인 멀티에이전트 추론 - LG AI Research BLOG",
+            "url": "https://www.lgresearch.ai/blog/view?seq=745",
+            "similarity": 0.863,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "다중 LLM 에이전트의 토론을 신뢰도 기반으로 선택적으로 작동시키는 LASE 프레임워크로, Leader 에이전트의 불확실성에 따라서만 Supporter와의 상호작용을 Trigger하여 All-to-All 토론의 계산 비용 O(Tn²)를 O(T)로 감소",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "40d760e24ec477ed",
+            "title": "[ICML2026] LLM을 활용한 강화학습의 관측과 행동 설계 - LG AI Research BLOG",
+            "url": "https://www.lgresearch.ai/blog/view?seq=722",
+            "similarity": 0.8864,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "LLM이 강화학습 환경의 Observation Space와 Action Space를 직접 설계하는 LOAM 프레임워크로, 한정된 계산 예산 내에서 여러 설계 후보의 Learning Curve를 추적하여 Bayesian Ridge Regression으로 최종 성능을 예측·선택하는 LOAM-Race 메커니즘 적용",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "6a4fcfe1aa611024",
+            "title": "[ICML2026] 리만기하학으로 해결하는 데이터 부족 문제 - LG AI Research BLOG",
+            "url": "https://www.lgresearch.ai/blog/view?seq=714",
+            "similarity": 0.8836,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "과학 데이터의 부족 문제를 해결하기 위해 Ricci Scalar를 활용한 Transfer Learning으로, 데이터 풍부한 Source Task의 Latent Space 기하학적 구조를 Target Model에 전달하되, 고차 미분 계산 최적화를 통해 GPU 메모리 효율성 확보",
+            "title_only_roles": []
           }
         ],
         "id": "lg-ai-research-04",
@@ -571,7 +625,7 @@
   },
   {
     "company": "농심데이터시스템(NDS)",
-    "article_count": 14,
+    "article_count": 11,
     "areas": [
       {
         "area_name": "AWS 클라우드 인프라 아키텍처 설계 및 운영",
@@ -632,56 +686,37 @@
             "title_only_roles": []
           },
           {
-            "article_id": "a3292085a8820e0b",
-            "title": "EKS에서 EBS 볼륨의 AZ 종속성으로 인해 발생하는 파드 장애 사례",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3395/",
-            "similarity": 0.8731,
+            "article_id": "eaa8df47e850a3fa",
+            "title": "랜섬웨어 시뮬레이션에서 복구까지, AWS Backup 데이터 보호 실습 – AWS re:Invent 2026 현장 리뷰",
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4726/",
+            "similarity": 0.8844,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "멀티 AZ EKS 클러스터에서 EBS 볼륨이 단일 AZ에 종속되어 파드가 다른 AZ 노드로 스케줄될 때 볼륨 어태치가 실패하는 문제를 Node Affinity로 파드를 특정 AZ에 고정하거나 멀티 AZ 접근이 가능한 EFS로 전환해 해결한 RabbitMQ 운영 사례",
-            "title_only_roles": [
-              "backend"
-            ]
+            "engineering_focus": "AWS Backup 기반 데이터 보호 체계에서 Vault Lock, Cross-Region Copy, 태그 기반 리소스 선택을 활용해 금융 환경의 랜섬웨어 공격 시뮬레이션 후 EFS 1분 33초, S3 4분 16초의 복구 시간으로 검증.",
+            "title_only_roles": []
           },
           {
-            "article_id": "b7a3da6ae8f71e85",
-            "title": "Amazon EKS에서 Amazon Linux 지원 종료 대응하기",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/container/3388/",
-            "similarity": 0.8956,
+            "article_id": "0c2be1f050903eea",
+            "title": "AI 에이전트 다계층 보안, 프롬프트에서 도구 실행까지 – AWS re:Invent 2026 현장 리뷰",
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4808/",
+            "similarity": 0.9024,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "EKS에서 Amazon Linux 1 지원 종료에 대응해 기존 클러스터의 RBAC, IRSA, Addon, CI/CD 구조와 DNS·엔드포인트를 유지한 채 NodeGroup만 교체해 OS를 최신화하는 방식과 아키텍처 재설계가 필요할 때 신규 클러스터를 생성하는 방식을 비교한 운영 전략 글",
-            "title_only_roles": [
-              "backend"
-            ]
+            "engineering_focus": "Amazon Bedrock AgentCore Gateway와 Policy Engine을 통해 모델의 판단과 업무 실행 권한을 분리하고, Cedar 정책으로 역할·금액·승인 조건을 검증하며, 호출량 제한과 CloudWatch 기반 탐지로 다계층 보안을 구성.",
+            "title_only_roles": []
           },
           {
-            "article_id": "d3b1fb88b6e0bf73",
-            "title": "AWS CloudWatch Agent .json 이슈",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/management-governance/3369/",
-            "similarity": 0.8648,
+            "article_id": "3f927646ed65d384",
+            "title": "Agent Toolkit for AWS를 활용한 바이브코딩 앱 배포 실습",
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4631/",
+            "similarity": 0.8811,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "CloudWatch Agent가 사용자 작성한 .json 설정이 아니라 fetch-config 실행 시 생성되는 .toml 파일을 기준으로 동작한다는 구조를 설명하고 설정이 반영되지 않는 것처럼 보이는 문제를 .json 원본 백업과 fetch-config 재실행 절차로 해결하는 방법을 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "47f918e3c8d9d73f",
-            "title": "AWS Backup 기술 소개 – 클라우드 시대의 생존 전략과 데이터 복원 체계",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3285/",
-            "similarity": 0.8934,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "RPO·RTO 지표를 기준으로 백업 주기와 보존 정책을 설계하고 Backup Vault, Backup Plan, Resource Assignment 세 요소와 태그 기반 자동 리소스 할당, Cross-Region 및 Cross-Account 복제를 통해 EC2 등 다양한 리소스의 중앙집중식 백업·복원 체계를 구축하는 AWS Backup 활용법을 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
+            "engineering_focus": "AI 에이전트가 MCP 서버, 스킬, 규칙 파일을 통해 AWS CDK 코드를 자동 생성하고 보안 모범 사례를 적용하여 바이브코딩 앱을 AWS(Lambda, DynamoDB, S3, CloudFront)에 배포하며, IAM 조건 키와 CloudTrail로 에이전트 작업을 제어하고 감시하는 방식.",
+            "title_only_roles": []
           }
         ],
         "id": "nds-01",
@@ -784,17 +819,26 @@
         "role_counts": {},
         "evidence": [
           {
-            "article_id": "324a24399832c58f",
-            "title": "Direct Connect Gateway와 Transit Gateway 연결 – 동일 리전 TGW는 1개의 제약",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3398/",
-            "similarity": 0.9045,
+            "article_id": "1405b30b2b2c249e",
+            "title": "AI 시대 클라우드 운영, 표준화와 검증이 먼저다 – AWS re:Invent 2026 Meetup 후기",
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4711/",
+            "similarity": 0.8727,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "Direct Connect Gateway가 문서상 최대 3개의 Transit Gateway와 연결 가능하다고 안내되지만 실제로는 리전당 1개의 TGW만 라우팅이 활성화된다는 제약을 발견하고 나머지 계정은 해당 TGW에 VPC Attachment로만 연결하는 방식으로 멀티계정 온프레미스 통신 아키텍처를 재설계한 사례",
-            "title_only_roles": [
+            "engineering_focus": "OpenTelemetry 도입과 Terraform IaC의 AI 에이전트 생성 코드 검증에서 구조화된 JSON 출력, READ-ONLY PLAN LOOP, 네거티브 테스트, 다중 모델 합의(Deliberation) 패턴으로 엔터프라이즈 환경의 표준화와 검증 체계 구성.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "146968588b63d160",
+            "title": "매월 수천만 명이 쓰는 대국민서비스 성능테스트, Amazon EC2 기반 JMeter 분산 부하 환경 설계와 운영",
+            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4647/",
+            "similarity": 0.8735,
+            "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "Amazon EC2 기반 JMeter 분산 환경을 Private Subnet의 NAT Gateway로 출발지 IP를 고정하고 Controller-Worker 모드로 구성해 대국민서비스의 실제 사용자 접속 경로 재현 및 성능테스트 수행.",
+            "title_only_roles": []
           }
         ],
         "id": "nds-02",
@@ -857,45 +901,6 @@
               "backend"
             ],
             "engineering_focus": "여러 개의 S3 Lifecycle 규칙이 동일 객체에 겹칠 때 규칙 순서나 이름이 아니라 필터 조건의 구체성과 비용 절감 효과에 따라 적용 규칙이 결정된다는 동작 원리를 실제 사례로 검증한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "cfa8fb21402fe4a6",
-            "title": "AWS S3 복제 (선택 기준 & 비용)",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3330/",
-            "similarity": 0.913,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "대규모·교차계정 및 리전 간 S3 객체 복제 시 AWS CLI와 S3 Batch Operations의 적합한 사용 시나리오를 비교하고 Job 요청 요금과 객체당 요금으로 구성된 Batch Operations의 비용 구조를 예시로 계산해 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "9a683a35dfb0ac1f",
-            "title": "AWS S3 교차계정/리전 간 복제 및 배치",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/3352/",
-            "similarity": 0.9135,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "S3 복제 규칙이 신규 객체부터만 적용되는 한계를 해결하기 위해 교차계정·교차리전 환경에서 IAM Role의 신뢰관계와 권한, 소스/대상/매니페스트 버킷 정책을 구성하고 Batch Operations로 기존 객체까지 일괄 복제하는 절차를 JSON 설정 예시와 함께 정리한 글",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "390d6955f83e6cda",
-            "title": "AWS S3 버킷 삭제 작업 (수명 주기 정책)",
-            "url": "https://tech.cloud.nongshim.co.kr/blog/aws/storage/3322/",
-            "similarity": 0.9028,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "객체가 대량으로 누적된 S3 버킷을 삭제할 때 CLI나 콘솔의 Empty Bucket 방식이 세션 유지 문제로 비효율적인 점을 지적하고 현재 버전 만료, 이전 버전 영구 삭제, 삭제 마커 삭제를 분리한 두 개의 Lifecycle 규칙을 구성해 버킷을 자동으로 비우는 방법을 정리한 글",
             "title_only_roles": [
               "backend"
             ]
@@ -993,7 +998,7 @@
   },
   {
     "company": "마이리얼트립",
-    "article_count": 47,
+    "article_count": 38,
     "areas": [
       {
         "area_name": "AI 에이전트 기반 사내 업무 자동화",
@@ -1110,58 +1115,12 @@
             "title_only_roles": []
           },
           {
-            "article_id": "976b8fe833b13559",
-            "title": "PR인의 글빨(?)로 회사 소개 사이트 개발·배포 도전기",
-            "url": "https://blog.myrealtrip.com/pepe-pr-builds-corp-site/",
-            "similarity": 0.8636,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "PR 담당자가 개발 경험 없이 Lovable(초안)과 Cursor(정교화)를 조합해 흩어진 채용/블로그/보도자료 페이지를 하나의 기업 허브 웹사이트로 2주 만에 직접 개발·배포하고 git 기반 리뷰·배포 구조로 운영권을 확보.",
-            "title_only_roles": [
-              "frontend"
-            ]
-          },
-          {
-            "article_id": "31b698ef4efe719f",
-            "title": "반복은 줄이고, 가능성을 넓히다: AI 플러그인이 만든 디자인의 새로운 전환",
-            "url": "https://blog.myrealtrip.com/pepe-ai-plugin-design/",
-            "similarity": 0.8668,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "반복되는 프로모션 카드 제작을 Make 노코드 자동화로 시도했다가 맥락 불일치로 한계를 겪은 뒤, 디자인 규칙을 JSON 구조(픽셀·여백·타이포)로 수치화하고 Figma 플러그인+프록시 서버로 상품 URL 한 줄에서 카드 10장을 1분 30초 만에 자동 생성.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "2219ccf6bb4a7c8a",
             "title": "'이번 달의 코딩왕'이 전하는 Claude Code 실전 활용기",
             "url": "https://blog.myrealtrip.com/pepe-claude-code-coding-king/",
             "similarity": 0.861,
             "roles": [],
             "engineering_focus": "Claude Code를 Git 워크플로우(사전 PR 리뷰, CodeRabbit과 병행 리뷰)와 코드-문서 변환 파이프라인, 구조화된 프롬프트 템플릿에 통합해 리뷰 대기 시간을 약 40% 단축.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "9309c73f7feb7c1c",
-            "title": "고객에게 '찐 정보'를 전하기 위한 CRM의 혁신을 그리다",
-            "url": "https://blog.myrealtrip.com/pepe-crm-real-info-innovation/",
-            "similarity": 0.863,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "CRM 발송을 위해 다섯 개 플랫폼(시트·Airbridge·Braze·Figma·NHN Cloud)을 수작업으로 오가던 과정을, Braze 템플릿 사전 생성+Connected Content 주입 구조와 n8n 워크플로우로 연결해 캠페인당 작업시간을 20분에서 5분 이내로 단축.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "42b0b042dd701985",
-            "title": "누구나 만드는 시대, 마케터가 한 달 만에 만든 영상 자동화 시스템",
-            "url": "https://blog.myrealtrip.com/pepe-marketer-video-automation/",
-            "similarity": 0.8608,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "마케터가 디스플레이 광고 영상 소재를 자동 생성하기 위해 Streamlit 프로토타입을 버리고 Lovable(UX 설계)-Cursor(구현)-Claude(디버깅/프롬프트 설계) 역할을 재배치했으며, 엔진별 문법이 다른 프롬프트를 자동 변환하는 로직과 포지티브 가이던스 중심 프롬프트 설계로 한국어 한 문장 입력만으로 안정적인 영상 생성을 구현.",
             "title_only_roles": []
           },
           {
@@ -1447,64 +1406,6 @@
             "title_only_roles": []
           },
           {
-            "article_id": "983d3f5fc335773b",
-            "title": "끊기던 자동화 위에 다리를 놓다: 셀프힐링 로케이터로 유지보수의 벽을 넘다",
-            "url": "https://blog.myrealtrip.com/pepe-self-healing-locator/",
-            "similarity": 0.8685,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "UI 변경마다 끊기던 QA 회귀 테스트 자동화를, 요소 탐색 실패 시 AI가 DOM을 다시 읽어 로케이터를 재탐색·검증·갱신하는 셀프힐링 로케이터 구조로 개선해 테스트 작성 방식을 XPath 수집에서 자연어 설명(description) 기반으로 전환.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "966287395c8c46c7",
-            "title": "사용자가 찾아오는 제품: AI로 만든 항공가 스캐너 '럭키글라이드'의 한 달",
-            "url": "https://blog.myrealtrip.com/lucky-glide-1-month-results/",
-            "similarity": 0.8663,
-            "roles": [
-              "backend",
-              "data-ai",
-              "frontend"
-            ],
-            "engineering_focus": "마케팅 실장이 항공 캘린더 API를 직접 분석해 6개월치 노선별 가격 분포(제1사분위수 기준 특가 플래그)를 계산하고 Supabase 캐시와 D3.js 시각화로 구성한 항공가 발견형 서비스(럭키글라이드)를 8시간 만에 프로토타입으로 완성하고 소스를 파트너에 공개.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "c5e719033a92aeea",
-            "title": "AICX: AI로 5초 만에 항공권 환불 수수료 계산하기",
-            "url": "https://blog.myrealtrip.com/aicx-air-refund-fee-5sec/",
-            "similarity": 0.9001,
-            "roles": [
-              "backend",
-              "data-ai"
-            ],
-            "engineering_focus": "항공권 환불 수수료 계산을 위해 LLM에 규정 전문과 예약 정보를 통째로 맡겼을 때 정확도·속도 문제가 발생하자, LLM(규정 파싱)과 Python 서버(날짜 계산·수수료 합산)의 역할을 분리하고, 비동기(Redis/Celery) 구조가 챗봇 경험을 해친다는 것을 확인한 뒤 입력 데이터 최소화와 모델 조합 실험으로 동기 구조에서 응답시간을 25초→5초로 단축.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "702ab303802d5b39",
-            "title": "AICX: 수작업의 한계를 넘다. AI 기반 여행 상품 운영 자동화 구축기",
-            "url": "https://blog.myrealtrip.com/aicx-product-ops-automation/",
-            "similarity": 0.8887,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "여러 공급사에서 들어오는 여행 상품 데이터를 통합 적재하는 파이프라인 성능을 개선(2.6배 단축)하고, 생성형 LLM으로 신규 상품-카테고리(약 1,213개) 자동 매칭 로직을 설계하며 1차+2차 카테고리 통합 매칭 방식이 정확도를 높인다는 것을 검증.",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "c2df188edaff4093",
-            "title": "숙소 후기를 읽지 않아도 되는 세계, AI로 만든 새로운 탐색 방식",
-            "url": "https://blog.myrealtrip.com/ai-stay-discovery-no-reviews/",
-            "similarity": 0.8739,
-            "roles": [
-              "data-ai"
-            ],
-            "engineering_focus": "여러 언어로 흩어져 저장되지 않던 숙소 후기 텍스트를 비용 문제로 방문 시점에만 생성하는 On-Demand 요약 구조로 설계하고, 부정 피드백 노출 기준(반복 횟수 조건)을 두고 실험한 끝에 억제 없이 사실 그대로 노출하는 정책으로 전환하며 프롬프트/후처리 설계에 프로젝트의 절반을 투입.",
-            "title_only_roles": []
-          },
-          {
             "article_id": "58a58e75acd3352c",
             "title": "서버 코드 자동 생성 툴: Sherpa는 왜 완전 자동화를 선택하지 않았을까",
             "url": "https://blog.myrealtrip.com/sherpa-server-codegen/",
@@ -1784,7 +1685,7 @@
   },
   {
     "company": "버즈빌",
-    "article_count": 14,
+    "article_count": 16,
     "areas": [
       {
         "area_name": "AI 에이전트 기반 디자인 시스템",
@@ -1841,17 +1742,6 @@
               "frontend"
             ],
             "engineering_focus": "OKLCH 기반 프리미티브·시맨틱·컴포넌트 3계층 디자인 토큰 체계와 커밋 전 검증 훅을 도입해 AI 에이전트가 일관된 디자인 시스템 위에서 코드를 생성하도록 만든 워크플로우 전환을 소개",
-            "title_only_roles": []
-          },
-          {
-            "article_id": "0170a1f812bcecc7",
-            "title": "2026년 버즈빌 디자인 스택, AI 전환을 준비하며",
-            "url": "https://tech.buzzvil.com/blog/2026-buzzvil-design-stack",
-            "similarity": 0.9305,
-            "roles": [
-              "frontend"
-            ],
-            "engineering_focus": "Figma Dev Mode 전사 도입과 MCP 기반 파일 컨텍스트 노출을 축으로, 코드와 연결된 통합 디자인 시스템 위에서 AI 에이전트가 작동할 수 있는 인프라로 디자인 툴스택을 재편",
             "title_only_roles": []
           }
         ],
@@ -1998,17 +1888,16 @@
             "title_only_roles": []
           },
           {
-            "article_id": "10ddf547ed7881af",
-            "title": "5대 금융사를 품은 버즈베네핏의 백엔드 팀은 무슨 일을 할까요?",
-            "url": "https://tech.buzzvil.com/blog/buzzvil-supply-product-backend-team",
-            "similarity": 0.8921,
+            "article_id": "899d8c89f6ff7c8b",
+            "title": "[인터뷰] “PR이 새로운 Figma 파일입니다”",
+            "url": "https://tech.buzzvil.com/blog/the-pr-is-the-new-figma-file",
+            "similarity": 0.8712,
             "roles": [
-              "backend"
+              "backend",
+              "frontend"
             ],
-            "engineering_focus": "Kafka 기반 Confluent Platform의 JDBC Source/Sink Connector로 DB 간 CDC 파이프라인을 구축하고, 참여 이벤트를 S3에 적재해 Argo Workflow로 주기적 랭킹 집계를 자동화했으며 Feature Flag의 평가(Client)와 등록(Manager) 인터페이스를 분리해 Test in Production을 지원",
-            "title_only_roles": [
-              "backend"
-            ]
+            "engineering_focus": "디자이너가 프로덕션 저장소에 직접 PR을 올릴 수 있도록 모든 PR에 미리보기 URL을 자동으로 첨부하는 Kubernetes와 ArgoCD 기반의 임시 배포 환경을 구축했습니다.",
+            "title_only_roles": []
           }
         ],
         "id": "buzzvil-02",
@@ -2158,17 +2047,48 @@
             ]
           },
           {
-            "article_id": "a3d036d236268e4a",
-            "title": "Python 2.7 서버의 CI Test 개선 - 13분에서 3분으로",
-            "url": "https://tech.buzzvil.com/blog/python2-ci-test",
-            "similarity": 0.8906,
+            "article_id": "83248e9ca7c2cdba",
+            "title": "DynamoDB Bulk Put 도입기 : 매일 4,000만 건을 더 빠르고 싸게 쓰기",
+            "url": "https://tech.buzzvil.com/blog/dynamodb-bulk-put-items",
+            "similarity": 0.8701,
             "roles": [
               "backend"
             ],
-            "engineering_focus": "중복 실행되던 ci-test 트리거를 최적화하고 컨테이너-호스트 간 캐시 미스 문제를 $GITHUB_WORKSPACE 경로 기반 pip 패키지 캐싱으로 해결해 Python 2.7 서버의 CI 테스트 시간을 13분에서 3분으로 단축",
-            "title_only_roles": [
+            "engineering_focus": "DynamoDB의 새로운 Bulk Put Items 기능을 도입하여 배치 쓰기 작업의 쓰기 용량 병목을 우회하고 작업 시간과 비용을 대폭 단축했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "cf267422217ee4b4",
+            "title": "영상 최적화의 대상은 영상만이 아니었다",
+            "url": "https://tech.buzzvil.com/blog/playhub-webview-video-optimization",
+            "similarity": 0.863,
+            "roles": [
               "backend"
-            ]
+            ],
+            "engineering_focus": "웹뷰 환경에서 거위 애니메이션의 로딩 지연과 재생 실패 문제를 스틸 이미지, 스프라이트 시트, 해상도 선택 로직, 형식 최적화를 조합하여 해결하고 대체 경로를 설계했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "28524d96a65e34a7",
+            "title": "Memory DB는 무엇으로 가득 차 있었을까 - 2부 : BCAST 전환과 Failover",
+            "url": "https://tech.buzzvil.com/blog/memorydb-tracking-items-2",
+            "similarity": 0.8966,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "Redis 클라이언트 캐싱에서 존재하지 않는 키의 tracking_items가 무효화되지 않아 메모리가 누적되는 문제를 BCAST 모드로 전환하여 해결하고, 연결 종료 시점에 명부를 정리하는 방식으로 최적화",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "516a943f32df9e49",
+            "title": "Go embed: 최소 변경으로 불필요한 메모리 사용 줄이기",
+            "url": "https://tech.buzzvil.com/blog/geoip-embedded-db-memory",
+            "similarity": 0.8685,
+            "roles": [
+              "backend"
+            ],
+            "engineering_focus": "Go embed.FS로 로드한 GeoIP DB가 매 초기화마다 heap에 복사되는 문제를 []byte 타입 직접 embed로 변경하여 불필요한 메모리 할당을 제거하고 단일 바이너리 배포 구조 유지",
+            "title_only_roles": []
           }
         ],
         "id": "buzzvil-03",
@@ -2264,7 +2184,7 @@
   },
   {
     "company": "삼성",
-    "article_count": 22,
+    "article_count": 35,
     "areas": [
       {
         "area_name": "신뢰 가능한 에이전틱 AI 시스템 설계",
@@ -2410,30 +2330,136 @@
             ]
           },
           {
-            "article_id": "c239bf2a8232b571",
-            "title": "파인튜닝으로 LLM 편향 개선하기",
-            "url": "https://techblog.samsung.com/blog/article/75",
-            "similarity": 0.8716,
+            "article_id": "ec649527483ea25d",
+            "title": "AI는 똑똑하지만 우리 팀의 노하우를 모릅니다: 사내 지식 검색과 공용 스킬로 만든 자가 진화 개발 플랫폼",
+            "url": "https://techblog.samsung.com/blog/article/115",
+            "similarity": 0.8904,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "기술 비교 LLM이 기능적 목적·기술적 차별성보다 전략적 가치(SV)에 편중된 판단을 내리는 편향을 확인하고, QLoRA(4bit 양자화+LoRA) 파인튜닝으로 기술 중심 판단 근거를 재작성하도록 학습시켜 어텐션 스코어 변화로 편향 완화를 검증함.",
-            "title_only_roles": [
-              "data-ai"
-            ]
+            "engineering_focus": "팀의 사내 지식을 AI 에이전트에 연결하기 위해 서버 검증 기반의 사내 지식 통합 검색(WHY)과 자동 최신화되는 공용 스킬(WatchAX)을 결합한 플랫폼을 설계하고, 개발자 사용 패턴에 따라 자동으로 개선되는 구조를 구현했습니다.",
+            "title_only_roles": []
           },
           {
-            "article_id": "5869213276df5caf",
-            "title": "Agentic AI는 어떻게 '생각하는 동료'가 되었나?",
-            "url": "https://techblog.samsung.com/blog/article/73",
-            "similarity": 0.8947,
+            "article_id": "2146508ce4523962",
+            "title": "SOTC 7기의 AX 스토리: AI가 정리한 회의록, 어디까지 믿을 수 있을까?",
+            "url": "https://techblog.samsung.com/blog/article/112",
+            "similarity": 0.8732,
             "roles": [
               "data-ai"
             ],
-            "engineering_focus": "사람이 조건문으로 워크플로우 분기를 미리 설계해야 했던 LangChain/LangGraph 기반 RAG 시스템의 한계를, 스스로 함수 호출·쿼리 재구성·재시도를 판단하는 Agentic AI로 전환하여 NL2SQL 서비스에 적용하고 에이전트별 LLM 선택과 온디맨드 context 보강으로 비용·응답속도를 최적화함.",
-            "title_only_roles": [
+            "engineering_focus": "회의록에서 논의 중인 의견과 확정된 결정을 구분하기 위해 JSON Schema 기반 구조화 출력(Structured Output)으로 정보 유형과 상태, 근거를 명시하고, 정밀도와 재현율로 검증 품질을 측정하는 파이프라인을 설계했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "42f6a69f87065fa3",
+            "title": "하루 187건의 테스트 실패, 사람이 보는 건수는 10건 — LLM이 로그를 읽고 담당까지 정하는 파이프라인 구축기",
+            "url": "https://techblog.samsung.com/blog/article/109",
+            "similarity": 0.8811,
+            "roles": [
               "data-ai"
-            ]
+            ],
+            "engineering_focus": "TV 소프트웨어 테스트 로그 분석을 자동화하기 위해 소스 코드에서 분석 지식을 자동 생성하고, LLM이 구조화된 근거 중심 리포트를 작성해 담당자별 할 일과 Jira 이슈으로 정리하는 파이프라인을 구축했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "8f5f3b157395b1ad",
+            "title": "AI의 답에 동료 AI가 질문을 던졌다― weave-agents로 엮은 멀티 벤더 AI 협업",
+            "url": "https://techblog.samsung.com/blog/article/107",
+            "similarity": 0.8736,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "여러 벤더의 LLM(Codex, Claude, Gemini, Cline)을 멀티 에이전트로 조율하여 코드 리뷰 시 구현과 독립 검토를 분담하고, 의견 충돌 시 실제 코드와 테스트 결과로 판정하는 weave-agents 스킬 설계 및 운영.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "7119603604ea8b29",
+            "title": "자동화 테스트부터 Perfetto 분석, 코드 개선안 도출까지 한 번에: 갤럭시 워치 성능 분석 AI 에이전트 개발기",
+            "url": "https://techblog.samsung.com/blog/article/106",
+            "similarity": 0.868,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "갤럭시 워치 홈 앱의 간헐적 프레임 드롭(Jank) 원인 분석을 위해 규칙 기반 자동 시나리오 재현, Perfetto SQL 정형 전처리, 로컬 소스 매칭, 6종 도메인 전문 AI 어드바이저를 직렬 연결하여 분석 리드타임을 1주일에서 30분으로 단축한 하이브리드 성능 분석 플랫폼.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "71229b95806f3797",
+            "title": "1년 차 주니어의 AX 스토리: OS 동적 분석 로직 최적화",
+            "url": "https://techblog.samsung.com/blog/article/104",
+            "similarity": 0.8654,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "TV OS 패키지의 로그 기반 커버리지 측정 중 대형 패키지에서 60시간 이상 지연되는 병목을 Stack Sampling으로 진단하고, 핵심 로직 유지하며 불필요한 반복 제거로 처리 시간을 14분 30초로 단축한 동적 분석 로직 최적화.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "2c8a318c97f7dd61",
+            "title": "“Epoch을 2배로 늘려줘” — 메신저와 LLM Agent로 MLOps Workflow 이어가기",
+            "url": "https://techblog.samsung.com/blog/article/102",
+            "similarity": 0.8922,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "사내 메신저와 LLM Agent를 기존 MLOps 시스템 앞에 붙여 자연어 피드백을 재학습 명령으로 변환하되, Allowlist 검증과 Human-in-the-loop 승인 단계로 안전성을 확보한 AI Command Bridge 설계.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "d86ab029f6386521",
+            "title": "CLI 에이전트를 API 뒤에 세우기 — Claude Code와 Codex를 앱에서 안전하게 활용하기 위한 세 가지 장치",
+            "url": "https://techblog.samsung.com/blog/article/100",
+            "similarity": 0.8649,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Claude Code와 Codex CLI를 OpenAI 호환 LLM Gateway API 뒤에 안전하게 배치하기 위해 에이전트 능력을 끈 격리된 채팅 모드, 등록된 폴더 내에서만 작동하는 작업 폴더 모드, 권한 질문을 앱으로 중계하는 승인 중계 세 가지 장치 구현.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "4e6334454a546483",
+            "title": "AI가 과거 근거를 확인한 44일, 그리고 달라진 결론들",
+            "url": "https://techblog.samsung.com/blog/article/99",
+            "similarity": 0.8704,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "분산된 업무 기록(메일, 문서, 코드, 리뷰)을 출처 유지하는 Wiki로 통합하고 AI가 중요한 설계 판단 전에 과거 근거를 조회·검증하도록 개발 절차 변경하여 89.4%의 업무에서 초기 판단 보완 또는 부정.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "2aa0e8a6656ab2b0",
+            "title": "LLM 하나만 믿지 마세요 — 모든 LLM을 관점별로 싸우게 한 코드리뷰, Code Review War",
+            "url": "https://techblog.samsung.com/blog/article/98",
+            "similarity": 0.883,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "여러 LLM 모델을 페르소나별 리뷰 관점으로 병렬 실행하고 심판 모델의 검증을 거쳐 통합 결과를 도출하며, 정답지 자동 채점으로 모델 구성별 결함 탐지 성능을 정량적으로 검증하는 Code Review War 시스템.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "bd6893ab8248238f",
+            "title": "몇 달 전에 풀었던 문제를 오늘 또 풀고 있었습니다 — AI와의 대화를 팀의 지식으로 자동 축적한 이야기",
+            "url": "https://techblog.samsung.com/blog/article/97",
+            "similarity": 0.8862,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "AI 도구의 실행 생명주기 훅에 기록 스크립트를 자동으로 연결하여 사용자 조작 없이 매 질문과 판단 근거를 개인 지식베이스에 축적하고, 규칙 기반 메타데이터 체계로 검색 가능하게 만든 자동 지식 관리 시스템.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "aa60bfe6bfde13c1",
+            "title": "구독만 하던 Codex와 Claude, LLM 서버로 바꿔 쓰기",
+            "url": "https://techblog.samsung.com/blog/article/96",
+            "similarity": 0.8692,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "Codex와 Claude CLI를 서버로 감싸 OpenAI 호환 API로 통합하고, admission control과 취소 신호 관통으로 프로바이더별 동시성을 조율하며 여러 LLM을 병렬로 라우팅하는 LLM Gateway 중계기.",
+            "title_only_roles": []
           }
         ],
         "id": "samsung-01",
@@ -2626,6 +2652,17 @@
             "title_only_roles": [
               "data-ai"
             ]
+          },
+          {
+            "article_id": "64d6686822c91e77",
+            "title": "AI에게 API를 그대로 열어 주지 마세요 — 원격 TV 팜을 AI 에이전트용 인터페이스로 다시 설계하며 얻은 6가지 원칙",
+            "url": "https://techblog.samsung.com/blog/article/111",
+            "similarity": 0.87,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트가 사용하기 좋도록 원격 TV 팜 API를 도구 설명, 검색 방식, 응답 구조, 작업 분할, 입력 검증, 오류 전달에 관한 6가지 원칙에 따라 MCP 서버와 OpenAPI로 재설계했습니다.",
+            "title_only_roles": []
           }
         ],
         "id": "samsung-02",
@@ -2751,6 +2788,28 @@
             "roles": [],
             "engineering_focus": "스마트홈 기기의 오프라인 상태를 사용자가 수동으로 진단·복구해야 하는 문제를, TV·허브 등 고정형 기기를 Helper로 지정해 BLE·mDNS·OCF Layer 3로 주변 기기 상태를 감지하고 원인 분석 후 자동 재연결·리셋을 수행하는 Calm Connection Care 아키텍처로 해결하여 복구 시간 32.7% 단축과 사용자 개입 75% 이상 감소를 실험으로 입증함.",
             "title_only_roles": []
+          },
+          {
+            "article_id": "071858b5d2f78a65",
+            "title": "두 개발자가 AI와 배포몬을 만든 7주",
+            "url": "https://techblog.samsung.com/blog/article/114",
+            "similarity": 0.8617,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "배포 일정 조회와 담당 결함 필터링이라는 반복 작업을 Windows 위젯으로 자동화하면서 Codex와 이미지 생성 도구로 UI 상태 표현을 구현하고, 사용자 실제 행동을 관찰해 필터 판별 기준을 보정했습니다.",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "a981e5dd08652fe0",
+            "title": "AX를 통한 전사 암호화 서비스의 운영 효율화와 보안성 강화",
+            "url": "https://techblog.samsung.com/blog/article/103",
+            "similarity": 0.8708,
+            "roles": [
+              "data-ai"
+            ],
+            "engineering_focus": "D-KMS 암호화 서비스의 운영 효율화를 위해 MCP 기반 챗봇으로 SDK 에러 자동 진단, UMAP과 HDBSCAN 클러스터링으로 서비스별 특성 반영한 AI 기반 트래픽 이상 탐지, 경량 LLM 파인튜닝으로 컬럼 단위 암호화 여부를 판별하는 세 가지 기능 구현.",
+            "title_only_roles": []
           }
         ],
         "id": "samsung-03",
@@ -2836,7 +2895,7 @@
   },
   {
     "company": "아임웹",
-    "article_count": 26,
+    "article_count": 33,
     "areas": [
       {
         "area_name": "데이터베이스/캐시 성능 및 동시성 최적화",
@@ -3162,6 +3221,90 @@
             ],
             "engineering_focus": "6명의 인프라팀이 하나의 CLAUDE.md와 26개 파트별 정책 파일을 공유해 setup.sh 스크립트만으로 신규 합류자가 3분 만에 팀 전체 AI 컨텍스트를 습득하게 만들고, 장애 포스트모템 자동 생성과 VPC 연결 체크리스트 같은 반복 작업을 정책 파일로 표준화한 사례",
             "title_only_roles": []
+          },
+          {
+            "article_id": "36f5ac5c8ba6674c",
+            "title": "DevOps 에이전트를 축구팀처럼 운영하기",
+            "url": "https://tech.imweb.me/posts/devops-bot-to-ai-agent-team/",
+            "similarity": 0.8865,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "각자 역할을 가진 AI 에이전트들(라이스, 라야)이 협력하고 팀 지식을 공유하며 사람의 피드백을 반영해 반복적으로 성장하는 DevOps 운영 자동화 시스템",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "7df15b6b6c36cbdc",
+            "title": "공격이 4배 늘어도 버티는 서비스 만들기",
+            "url": "https://tech.imweb.me/posts/infra-security-ai-response/",
+            "similarity": 0.8739,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "웹 방화벽·DDoS v2·AI 에이전트가 협력하고 사람이 최종 판단을 하는 구조로 공격이 4배 늘어도 정상 처리 비율 99.9985%를 유지하면서 취약점을 2시간 반 안에 대응하는 보안 방어 체계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "5740f5d2f95f0774",
+            "title": "해커톤에서 탄생한 AI 회의 비서 ‘아임타임’",
+            "url": "https://tech.imweb.me/posts/slack-meeting-scheduler-bot/",
+            "similarity": 0.8787,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "Claude가 자연어 요청을 해석하고 Google Calendar API로 참석자와 회의실 빈 시간을 조회해 후보를 제안하되, 모델의 오류를 팀의 실제 업무 요청으로부터 발견해 슬랙 사용자 그룹·팀별 구성원 조회·취소·일정 변경·웹 UI를 단계적으로 개선하는 AI 회의 비서",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "9171be9742aa9ecf",
+            "title": "서버 터질까 봐 만든 도구, 돈 내고 쓰는 기능이 되기까지",
+            "url": "https://tech.imweb.me/posts/event-traffic-autoscaling-imturbo/",
+            "similarity": 0.8721,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "고객사 이벤트 시 Lambda로 전용 풀 전환·증설·원복하고 사내 에이전트가 과거 지표로 필요 서버 대수를 계산하며 매 이벤트마다 회고를 쌓아 판단을 개선하다가 고객이 직접 예약하는 상품 아임터보로 상품화한 이벤트 용량 자동화",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "33e644d44428c5bf",
+            "title": "에이전트 하네스 규칙의 수명 관리",
+            "url": "https://tech.imweb.me/posts/agent-rule-lifecycle-gc/",
+            "similarity": 0.8699,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "/refine으로 에이전트 하네스의 보조 프롬프트·메모리·스킬 설명을 세션 근거로 기록하고, JVM 세대별 가비지 컬렉션처럼 재발 빈도로 엔트리의 생명 주기(eden→survivor→승격)를 관리해 중복을 제거하고 상시 규칙으로 승격하는 체계",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "5783093aa37c30b0",
+            "title": "에이전트도 읽는 디자인 시스템, Clay 개편기",
+            "url": "https://tech.imweb.me/posts/design-system-with-ai/",
+            "similarity": 0.8828,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "AI 에이전트가 디자인 시스템을 해석하고 사용하기 위해 컴포넌트 API를 일관된 패턴으로 정규화하고 가이드라인을 체계화하여 디자인-코드 양방향 변환 정확성을 높임",
+            "title_only_roles": []
+          },
+          {
+            "article_id": "d15ff1447bbeeb61",
+            "title": "인프라팀에 업무 요청이 들어오면 5분동안 벌어지는 일",
+            "url": "https://tech.imweb.me/posts/ai-triage-oncall-automation/",
+            "similarity": 0.9116,
+            "roles": [
+              "backend",
+              "data-ai"
+            ],
+            "engineering_focus": "증가하는 인프라 업무 요청을 자동화하기 위해 지식DB, 창구, 가드레일을 정리하고 AI 에이전트에게 단계적으로 권한을 위임하면서 응답 속도와 팀 생산성을 개선",
+            "title_only_roles": []
           }
         ],
         "id": "imweb-02",
@@ -3442,7 +3585,7 @@
   },
   {
     "company": "안랩클라우드메이트",
-    "article_count": 9,
+    "article_count": 8,
     "areas": [
       {
         "area_name": "AI 에이전트 기반 데이터 인프라 관리 및 검색 시스템",
@@ -3783,19 +3926,6 @@
               "backend"
             ],
             "engineering_focus": "ECS 서비스의 기본 제공 블루/그린 배포 전략을 ALB 연동 환경에서 롤링 업데이트 대신 구성하고, Docker 이미지를 빌드해 ECR에 푸시한 뒤 배포 시 curl로 트래픽이 단절·혼합 없이 그린 버전으로 단일 시점 스위칭되는지 직접 검증함.",
-            "title_only_roles": [
-              "backend"
-            ]
-          },
-          {
-            "article_id": "a403e67c67f75f6d",
-            "title": "Sprint Boot 에서 HTTP/3(QUIC) 적용 및 성능 비교",
-            "url": "https://techblog.ahnlabcloudmate.com/sprint-boot-eseo-http-3-quic-jeogyong-mic-seongneung-bigyo/",
-            "similarity": 0.8895,
-            "roles": [
-              "backend"
-            ],
-            "engineering_focus": "API 게이트웨이 성능 최적화를 위해 Spring Cloud Gateway(Netty)에 HTTP/3(QUIC) 프로토콜을 netty-incubator-codec-http3와 SSL bundle 설정으로 적용하고, 기존 HTTP/1.1·HTTP/2 대비 데이터 용량이 클수록 QUIC 통신이 더 빠름을 실측 비교함.",
             "title_only_roles": [
               "backend"
             ]

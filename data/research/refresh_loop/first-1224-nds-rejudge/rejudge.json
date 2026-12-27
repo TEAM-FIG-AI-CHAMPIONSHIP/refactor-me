@@ -1,0 +1,93 @@
+{
+  "company": "농심데이터시스템(NDS)",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "articles": [
+    {
+      "article_id": "eaa8df47e850a3fa",
+      "company": "농심데이터시스템(NDS)",
+      "title": "랜섬웨어 시뮬레이션에서 복구까지, AWS Backup 데이터 보호 실습 – AWS re:Invent 2026 현장 리뷰",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4726/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "AWS Backup 플랜 설계, Vault Lock, 랜섬웨어 시뮬레이션과 복구 시간 측정까지 실습 절차와 수치를 단계별로 설명합니다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "0c2be1f050903eea",
+      "company": "농심데이터시스템(NDS)",
+      "title": "AI 에이전트 다계층 보안, 프롬프트에서 도구 실행까지 – AWS re:Invent 2026 현장 리뷰",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4808/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "AgentCore Gateway와 Policy Engine으로 에이전트 도구 실행 권한을 분리하고 정책 적용 전후 결과와 호출량 제어를 설명하는 보안 워크숍 정리입니다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "1405b30b2b2c249e",
+      "company": "농심데이터시스템(NDS)",
+      "title": "AI 시대 클라우드 운영, 표준화와 검증이 먼저다 – AWS re:Invent 2026 Meetup 후기",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4711/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "Meetup 후기 형식이지만 OTel 계측 구성, Terraform 읽기 전용 plan 루프, 네거티브 테스트 등 구체적인 기술 방법과 검증 체계를 다룹니다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "1d80eed2e8c5401c",
+      "company": "농심데이터시스템(NDS)",
+      "title": "re:Invent 2026 키노트 리뷰: 에이전트가 슈퍼 유저가 됐다 – AWS re:Invent 2026 현장 리뷰",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4776/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "행사 후기",
+      "reason": "re:Invent 키노트 현장 리뷰로, 발표된 제품과 고객 사례를 소개하는 행사 후기이며 구체적인 설계·구현 방법은 거의 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "146968588b63d160",
+      "company": "농심데이터시스템(NDS)",
+      "title": "매월 수천만 명이 쓰는 대국민서비스 성능테스트, Amazon EC2 기반 JMeter 분산 부하 환경 설계와 운영",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4647/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "EC2 기반 JMeter 분산 부하 환경의 구성, 고정 IP를 위한 NAT Gateway 설계, 운영 절차, DLT와의 비교를 구체적으로 설명한다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "3f927646ed65d384",
+      "company": "농심데이터시스템(NDS)",
+      "title": "Agent Toolkit for AWS를 활용한 바이브코딩 앱 배포 실습",
+      "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4631/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "Agent Toolkit for AWS로 앱을 실제 배포하며 CDK 코드, IAM 조건 키, CloudTrail 기록, 규칙 파일 전후 비교를 검증한 실습 글이다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    }
+  ]
+}

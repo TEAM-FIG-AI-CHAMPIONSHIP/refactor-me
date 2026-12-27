@@ -1,0 +1,191 @@
+[
+  {
+    "article_id": "e9648b4899c2bce6",
+    "company": "컴투스",
+    "title": "피클·뮤즈·제미나이·버드 뭘 쓸까? 상황별 AI 에이전트 활용법과 프롬프트 [나의 AI 에이전트 활용기 下]",
+    "url": "https://on.com2us.com/tech/ai-agent-experience-part2-prompts/",
+    "published_at": "2026-12-23T00:01:00+00:00",
+    "content_hash": "e490f264f40951c4667b508bb93f3818394e2bb1934c15afce1cee871160ad89",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "7b0e3a46dc098ea2",
+    "company": "컴투스",
+    "title": "AI 에이전트란? 챗봇과 다른 점부터 12월 한국 출시 현황까지 [나의 AI 에이전트 활용기 上]",
+    "url": "https://on.com2us.com/tech/ai-agent-experience-part1/",
+    "published_at": "2026-12-23T00:00:00+00:00",
+    "content_hash": "f1fbd174d3fb84a4a950193810c52617df599274f3d2f298df840ab30cbf3386",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "ff26ce10e943c1f0",
+    "company": "컴투스",
+    "title": "이벤트 원본 데이터를 클라우드 스토리지로 내보내기",
+    "url": "https://on.com2us.com/tech/event-data-export-cloud-storage/",
+    "published_at": "2026-12-01T04:32:52+00:00",
+    "content_hash": "efd8ce93879a2ff9b49014854f13d93ab875f5271e73059c27e24882c821665c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "이벤트 원본 데이터를 AWS S3와 Google Cloud Storage에 CSV/JSON 형식으로 자동 내보내기하여 데이터 적재와 BI 도구 연결을 반복 가능한 작업으로 구성하는 기능"
+  },
+  {
+    "article_id": "66e9d3ee7d16a8ce",
+    "company": "컴투스",
+    "title": "핵심 KPI의 현재값과 변화를 스코어카드로 확인하기",
+    "url": "https://on.com2us.com/tech/chart-scorecard-kpi-check/",
+    "published_at": "2026-12-01T04:29:01+00:00",
+    "content_hash": "10808352933ca00350a5c4df1280815da6d52d257f7791e007fc695c18238871",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "f2b110093e329aec",
+    "company": "컴투스",
+    "title": "자연어로 세그먼트의 구매 리텐션 확인하기: Hive Axyl Plugin 활용 4편",
+    "url": "https://on.com2us.com/tech/hive-axyl-plugin-segment-retention/",
+    "published_at": "2026-11-19T05:22:53+00:00",
+    "content_hash": "5fe99ec9acc1f692fc3329affd8030379db879839ff9d1cecac2514da41d3fe6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "자연어 기반 AI 플러그인으로 Hive 애널리틱스의 세그먼트를 자동 생성하고 해당 세그먼트의 재구매 리텐션을 자연어로 구성하는 기능"
+  },
+  {
+    "article_id": "4ee3f34a614fafdd",
+    "company": "컴투스",
+    "title": "자연어로 대시보드 핵심 변화 요약하기: Hive Axyl Plugin 활용 3편",
+    "url": "https://on.com2us.com/tech/hive-axyl-plugin-dashboard-summary/",
+    "published_at": "2026-11-19T05:21:52+00:00",
+    "content_hash": "f9543f187c7f8c1371c84a9e536b25738644c31f058e392db6ec2621dc2dad60",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "자연어로 Hive 애널리틱스 대시보드의 여러 차트를 한 번에 요약하고 핵심 변화와 기여 대상을 자동 추출하는 AI 플러그인 기능"
+  },
+  {
+    "article_id": "1eab4460a459feb9",
+    "company": "컴투스",
+    "title": "AI와 Playwright로 구축한 E2E 테스트 자동화: 적용 경험과 확장 방향",
+    "url": "https://on.com2us.com/tech/hive-playwright-e2e-test-automation/",
+    "published_at": "2026-11-19T00:00:00+00:00",
+    "content_hash": "2ec2d23d43b335654b2e59b33346a1bfadd00487d092d7e02f673324641a7442",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Playwright를 활용해 E2E 테스트 스펙 파일과 테스트 실행·관리 도구를 AI로 구축하여 사용자 흐름을 자동화하고 권한별 테스트 결과를 비교 분석하는 시스템"
+  },
+  {
+    "article_id": "1ad3d0e4787bf869",
+    "company": "컴투스",
+    "title": "코딩만 시키기엔 아까운 AI 활용기: Jira 일감부터 PR 검토까지",
+    "url": "https://on.com2us.com/tech/ai-agent-developer-workflow-beyond-coding/",
+    "published_at": "2026-11-16T00:00:00+00:00",
+    "content_hash": "434e17df5389986e5ee43355ab1397578455f4868d7aa8356115fbb58cecf2c7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Jira 일감 선택부터 코드 구현, 검증, PR 생성까지 이어지는 로컬 웹 기반 자동화 도구와 복잡한 코드베이스의 실행 경로를 추적 분석하는 AI 에이전트 활용"
+  },
+  {
+    "article_id": "ef0d4fefb4b77b40",
+    "company": "컴투스",
+    "title": "게임은 앞으로 누가, 몇 명이 만들게 될까? ‘유니코드27’에서 만난 AI 시대의 게임 개발",
+    "url": "https://on.com2us.com/tech/unicode27-ai-game-development/",
+    "published_at": "2026-11-12T02:00:00+00:00",
+    "content_hash": "580a741e45275bbe24b2be1dbfacf71603f328893d79a8804c2e015f7e44738c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "53727593c19eecca",
+    "company": "컴투스",
+    "title": "자연어로 차트와 대시보드 구성하기: Hive Axyl Plugin 활용 2편",
+    "url": "https://on.com2us.com/tech/hive-axyl-plugin-chart-dashboard/",
+    "published_at": "2026-11-11T02:16:30+00:00",
+    "content_hash": "2b3e541e2cb2d90d33d12cab75701527011e0f44294117a945e5683abfb67447",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "자연어 처리를 통해 Hive 애널리틱스에서 차트와 대시보드를 자동으로 생성하고 관리하는 플러그인 구현"
+  },
+  {
+    "article_id": "9fd62e94a9cecc00",
+    "company": "컴투스",
+    "title": "컴투스 후원 2026 전국 중등&여자야구 왕중왕전 현장, 수원북중SBC·서울 후라 우승",
+    "url": "https://on.com2us.com/esg/2026-kpbpa-middle-school-womens-baseball-championship/",
+    "published_at": "2026-11-26T00:00:00+00:00",
+    "content_hash": "6eed93755fdd97e57e10674c2f162ef7ffba03b32fde62ec6686801fd55964b1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "d29952a897dd6f5d",
+    "company": "컴투스",
+    "title": "권봉수 이사의 북픽!",
+    "url": "https://on.com2us.com/life/%ea%b6%8c%eb%b4%89%ec%88%98-%ec%9d%b4%ec%82%ac%ec%9d%98-%eb%b6%81%ed%94%bd/",
+    "published_at": "2026-11-25T00:00:00+00:00",
+    "content_hash": "0851aea2bd5f5dcc1eb58deaec8ae3b0459fbb4d059d68c2f166662c68470df9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "c8c72625bff89989",
+    "company": "컴투스",
+    "title": "“일과 삶의 균형, 일상 속 행복으로 잇다” 컴투스 공간문화팀, ‘가족친화제도 이용 공모전’ 우수상",
+    "url": "https://on.com2us.com/company/com2us-family-friendly-contest-award-2026/",
+    "published_at": "2026-11-20T00:00:00+00:00",
+    "content_hash": "a04f03f1f6e65f664a00cc9411aaec74e797515ef4666842ca8cc1ed4741defe",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  }
+]

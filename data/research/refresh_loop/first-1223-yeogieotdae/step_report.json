@@ -1,0 +1,257 @@
+{
+  "loop_id": "first-1223-yeogieotdae",
+  "company": "여기어때",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T12:22:11+00:00",
+  "finished_at": "2026-12-23T12:25:00+00:00",
+  "status": "completed",
+  "token_budget": 600000,
+  "tokens_used": 493491,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 19,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 19,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
+        "--collect-run",
+        "first-1223m",
+        "--company",
+        "여기어때",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-yeogieotdae"
+      ],
+      "started_at": "2026-12-23T12:22:11+00:00",
+      "seconds": 30.5,
+      "ended_at": "2026-12-23T12:22:41+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 19,
+          "processed": 19,
+          "engineering": 17,
+          "not_engineering": 2
+        },
+        "tokens": {
+          "input": 73777,
+          "output": 2199,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-yeogieotdae",
+        "--company",
+        "여기어때",
+        "--areas-file",
+        "group1_areas.json"
+      ],
+      "started_at": "2026-12-23T12:22:41+00:00",
+      "seconds": 13.4,
+      "ended_at": "2026-12-23T12:22:55+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 17,
+          "assigned": 11,
+          "assigned_same_roles": 0,
+          "no_role": 0,
+          "unassigned": 6,
+          "pooled_total": 6
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-yeogieotdae",
+        "--company",
+        "여기어때",
+        "--areas-file",
+        "group1_areas.json"
+      ],
+      "started_at": "2026-12-23T12:22:55+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:22:55+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-yeogieotdae",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:22:55+00:00",
+      "seconds": 125.2,
+      "ended_at": "2026-12-23T12:25:00+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 4,
+          "combos": 4,
+          "generated": 4,
+          "new": 5,
+          "deepen": 1,
+          "new_article_evidence": 6,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 33,
+          "trimmed": 0,
+          "removed": 0,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 383025,
+          "output": 16002,
+          "cache_read": 18488,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 4/4조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-yeogieotdae",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:25:00+00:00",
+      "seconds": 0.2,
+      "ended_at": "2026-12-23T12:25:00+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 4,
+          "published": 4,
+          "new_article_evidence": 36,
+          "removed_evidence": 0,
+          "suggestions_after": 39,
+          "suggestions_unchanged": 33,
+          "cards_citing_new": 6
+        },
+        "human_touches": 0,
+        "note": "yeogieotdae/backend 게시; yeogieotdae/data-ai 게시; yeogieotdae/frontend 게시; yeogieotdae/mobile 게시"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "first-1223m",
+        "--only",
+        "여기어때"
+      ],
+      "started_at": "2026-12-23T12:25:00+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:25:00+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "first-1223m",
+          "companies": 1,
+          "records": 663,
+          "baseline": 0,
+          "settled": 19,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 0,
+          "other_company": 644,
+          "seen_before": 1448,
+          "seen_after": 1467,
+          "retry_after": 0,
+          "last_runs": {
+            "여기어때": {
+              "run_id": "first-1223m",
+              "as_of": "2026-12-23T06:25:33+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}

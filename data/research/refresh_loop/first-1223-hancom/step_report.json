@@ -1,0 +1,257 @@
+{
+  "loop_id": "first-1223-hancom",
+  "company": "한컴",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T08:14:09+00:00",
+  "finished_at": "2026-12-23T08:15:19+00:00",
+  "status": "completed",
+  "token_budget": 300000,
+  "tokens_used": 47627,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 2,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 2,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
+        "--collect-run",
+        "first-1223m",
+        "--company",
+        "한컴",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-hancom"
+      ],
+      "started_at": "2026-12-23T08:14:09+00:00",
+      "seconds": 6.7,
+      "ended_at": "2026-12-23T08:14:16+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 2,
+          "processed": 2,
+          "engineering": 2,
+          "not_engineering": 0
+        },
+        "tokens": {
+          "input": 8128,
+          "output": 281,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-hancom",
+        "--company",
+        "한컴",
+        "--areas-file",
+        "group2_areas.json"
+      ],
+      "started_at": "2026-12-23T08:14:16+00:00",
+      "seconds": 15.8,
+      "ended_at": "2026-12-23T08:14:32+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 2,
+          "assigned": 1,
+          "assigned_same_roles": 0,
+          "no_role": 0,
+          "unassigned": 1,
+          "pooled_total": 1
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-hancom",
+        "--company",
+        "한컴",
+        "--areas-file",
+        "group2_areas.json"
+      ],
+      "started_at": "2026-12-23T08:14:32+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:14:32+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 4
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-hancom",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T08:14:32+00:00",
+      "seconds": 47.1,
+      "ended_at": "2026-12-23T08:15:19+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 2,
+          "combos": 2,
+          "generated": 2,
+          "new": 1,
+          "deepen": 2,
+          "new_article_evidence": 1,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 9,
+          "trimmed": 0,
+          "removed": 6,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 23954,
+          "output": 6020,
+          "cache_read": 4622,
+          "cache_write": 4622
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 2/2조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-hancom",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T08:15:19+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:15:19+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 2,
+          "published": 2,
+          "new_article_evidence": 1,
+          "removed_evidence": 5,
+          "suggestions_after": 12,
+          "suggestions_unchanged": 9,
+          "cards_citing_new": 1
+        },
+        "human_touches": 0,
+        "note": "hancom/backend 게시; hancom/data-ai 게시"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "first-1223m",
+        "--only",
+        "한컴"
+      ],
+      "started_at": "2026-12-23T08:15:19+00:00",
+      "seconds": 0.2,
+      "ended_at": "2026-12-23T08:15:19+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "first-1223m",
+          "companies": 1,
+          "records": 663,
+          "baseline": 1044,
+          "settled": 2,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 0,
+          "other_company": 661,
+          "seen_before": 0,
+          "seen_after": 1046,
+          "retry_after": 0,
+          "last_runs": {
+            "한컴": {
+              "run_id": "first-1223m",
+              "as_of": "2026-12-23T06:25:33+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+[
+  {
+    "article_id": "6dc8af96609e74f4",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "페이퍼 제로 #4: 스캐너에 올리면 끝, 버튼 한 번으로 OCR까지",
+    "url": "https://toss.tech/article/paper-zero-4",
+    "published_at": "2026-12-22T06:52:00+00:00",
+    "content_hash": "f10f8ae6bb0f1743828a15b37caa66c2357db1352815d12f9748df3c5696b0e6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "스캐너 SDK 콜백과 자체 OCR을 활용하여 종이 서류 뭉치의 자동 스캔·업로드·접수 파이프라인을 구축하고, 스텁 기반 테스트와 HTTP 연결 제한 튜닝으로 안정성을 확보했습니다."
+  },
+  {
+    "article_id": "57b60c0d6282f4e8",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지",
+    "url": "https://toss.tech/article/paper-zero-3",
+    "published_at": "2026-12-21T08:48:00+00:00",
+    "content_hash": "78e161bfc5a80cf3f40c451619339dbe1d6fe0c266e3874a4bcb30b839aeda7c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "외부 송수신 시스템을 대체하는 자체 웹팩스 시스템을 구축하여 팩스 도착 감지와 업무 시스템 자동 등록을 실현했고, PDF-TIFF 변환 및 콜백 보정 배치로 데이터 유실을 방지했습니다."
+  },
+  {
+    "article_id": "cc6a5a9f6808a297",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "사람 손을 덜 타는 데이터 파이프라인",
+    "url": "https://toss.tech/article/dw-pipeline-automation",
+    "published_at": "2026-12-21T08:08:00+00:00",
+    "content_hash": "a9960ad8a89f809acba82faec4ca87e648d5d10bd8a598fdf3536c034dd5aebb",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "단일 Airflow를 도메인별 클러스터로 분리하면서 dbt 기반 선언적 파이프라인으로 전환하고, 자동 Source 동기화·Deferrable Sensor·의존성 추적을 통해 사람의 수동 개입을 최소화했습니다."
+  },
+  {
+    "article_id": "77c921f4414263ca",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "페이퍼 제로 #2: 개발 없이 만드는 접수 화면",
+    "url": "https://toss.tech/article/paper-zero-2",
+    "published_at": "2026-12-18T09:22:00+00:00",
+    "content_hash": "052262a9381c72560dedd954b97097d48dd26b59f925c15713b5789eb2c2f78c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "JSON 스키마 기반 블록 조립으로 개발 없이 접수 화면을 만드는 고객접수메이커를 개발했고, 공통 렌더링 엔진으로 어드민 프로토타입과 고객 앱의 동작 일관성을 보장했습니다."
+  },
+  {
+    "article_id": "a3ac9a117675a051",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "페이퍼 제로 #1: 인터넷 은행에 종이 서류가 들어오면",
+    "url": "https://toss.tech/article/paper-zero-1",
+    "published_at": "2026-12-17T10:54:00+00:00",
+    "content_hash": "db65d361a84c96755a6de15ed8262c94b8453567011fe6622e62c34fd0a78422",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "c8868dfb5f77b267",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "더 빠르고 안전하게: 토스증권 셀프서비스 ML 플랫폼 구축기",
+    "url": "https://toss.tech/article/securities-ml-platform",
+    "published_at": "2026-12-16T05:07:00+00:00",
+    "content_hash": "9c6c0917a420598b48f82d8a8d7ca01ed8a33afbba34f20925a1dc4787dd073d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubeflow 기반 ML 플랫폼 MLHub에서 사용자 직접 실행을 위해 프리셋·자동 검증·소유자 추적·조건부 GPU 회수 안전장치를 구현했습니다."
+  },
+  {
+    "article_id": "b68469568aa857a7",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "은행 망 안에서 WebRTC로 영상 인증 시스템 만들기",
+    "url": "https://toss.tech/article/webrtc-video-verification",
+    "published_at": "2026-12-16T01:00:00+00:00",
+    "content_hash": "d7b939a6cc8e95d984e0d8efed32f31bb88ab0f54451629f85d9af23385504d1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "은행 망 분리 환경에서 WebRTC P2P와 LiveKit SFU 미디어 서버를 활용하여 영상 인증 시스템을 구축했고, 무중단 배포와 트랙 단위 녹화로 안정성을 확보했습니다."
+  },
+  {
+    "article_id": "62bf04b0d42992c8",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
+    "url": "https://toss.tech/article/securities-llm-gateway",
+    "published_at": "2026-12-15T08:29:00+00:00",
+    "content_hash": "d94e8337a24eda7dbc00419f6343051e491a6e0298e495f05a9eb6140aa2c0e2",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "내부 GPU 모델과 클라우드 모델을 통합하는 LLM 게이트웨이를 구축하고, 원인별 실패 분류·재시도·서킷 브레이커·시도별 타임아웃으로 클라우드 모델 호출의 최종 성공률 99.99%를 달성했습니다."
+  },
+  {
+    "article_id": "61414758e9cf1a74",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "같은 파일을 몇 ms 차이로 열고 닫았을 뿐인데: 2년 묵은 NFS 타임아웃 추적기",
+    "url": "https://toss.tech/article/nfs-open-close-timeout",
+    "published_at": "2026-12-15T01:57:00+00:00",
+    "content_hash": "679d19f34b18d42ff36015cc785710c58eebd2e31f5d0ebb6ec58ef4d3db5da2",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "NFSv4.1 클라이언트와 서버 간 파일 열림 상태 동기화의 경쟁 조건을 커널 타임아웃 메커니즘과 NFS 프로토콜 분석으로 추적하여 해결"
+  },
+  {
+    "article_id": "a27d0f8becad3453",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "AI 시대, 디자이너의 역량을 평가하는 과제 만들기",
+    "url": "https://toss.tech/article/challenge2026",
+    "published_at": "2026-12-10T04:53:00+00:00",
+    "content_hash": "821319af8b044138431ce57d42343f232c7f0871b4c7e0c619379a2f84f6e166",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "e01215418d789ebd",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "그냥 넘기던 약관, 제대로 이해하게 만들 수 있을까?",
+    "url": "https://toss.tech/article/terms",
+    "published_at": "2026-12-04T06:52:00+00:00",
+    "content_hash": "e4b4fd3895fea92cb6424b3ddc27c249fa8b50dcff7884c3fcb6544bc2c01fc8",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "금융 약관을 사용자가 제대로 이해하도록 종이 서류의 시각적 위계와 스크롤 경험을 모바일 화면에 옮겨 구현하여 법적 설명의무를 지키면서 전환율을 개선"
+  },
+  {
+    "article_id": "4d9fa8f7b66f3014",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "디자인 시스템이 있는데도 화면은 왜 제각각일까?",
+    "url": "https://toss.tech/article/loan_review",
+    "published_at": "2026-11-25T08:06:00+00:00",
+    "content_hash": "deee65639b8924ba84f2815fec1ef8dded1c225c051f478ca369ec62ed1e95d1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "업무 도구의 반복되는 화면 구조를 패턴으로 정의하고 문서화하여 상품별로 흩어진 디자인 기준을 플랫폼 차원에서 통일"
+  },
+  {
+    "article_id": "7ecb2221c396cfc6",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "목적마다, 상품마다 늘던 모델을 하나로: 금융 도메인에 멀티태스크 학습 적용하기",
+    "url": "https://toss.tech/article/multi-task-learning-in-finance",
+    "published_at": "2026-11-23T03:02:00+00:00",
+    "content_hash": "0bc1adae60dc2f7f0324ea01bc7a247e497912b003320b9ea70702672ba32d0b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "멀티태스크 학습으로 목적과 상품별로 증가하던 수십~수백 개의 개별 예측 모델을 하나의 모델로 통합하여 운영 효율성을 높이고 성능을 개선"
+  },
+  {
+    "article_id": "0dbd2fd1a674872c",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "디자인 시스템 만들던 디자이너가 3D 그래픽을 그린다면",
+    "url": "https://toss.tech/article/bankbook_graphic",
+    "published_at": "2026-11-20T08:34:00+00:00",
+    "content_hash": "708ab4d9417793463226a21e851f4680e4c7cac78833e3f52120ba01ca6db251",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI와 협력하여 디자인 시스템 기반의 UI 디자이너가 WebGL 셰이더와 3D 모델링 코드를 작성하고 반복 개선하여 새로운 비주얼을 구현"
+  },
+  {
+    "article_id": "43449c926d28cf31",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "지표 뒤에 숨은 맥락을 한눈에: New20 Timeline Hub 만들기",
+    "url": "https://toss.tech/article/new20-timeline-hub",
+    "published_at": "2026-11-17T09:39:00+00:00",
+    "content_hash": "708d1f9df64e788ae50766a795828599cae8bd3bdeef3bc6990b14f4639c5b85",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "배포·PR·정책 문서·회의록 등 흩어진 제품 변경 기록을 자동으로 수집하여 시간축 중심으로 정리하고 질문별 맥락 보기를 제공하는 대시보드 구축"
+  },
+  {
+    "article_id": "bb2369aa8ac3a010",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "판단에만 집중하세요: 토스 타겟팅 모델 개발 자동화",
+    "url": "https://toss.tech/article/targeting-model-automation",
+    "published_at": "2026-11-17T07:14:00+00:00",
+    "content_hash": "627cdae81d4c06677931518c4cf347a1375898b13ba1027ca9e7816cf3f2d331",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "타겟팅 모델 개발 파이프라인에서 피쳐 선택·모델 평가·비교·모니터링을 자동화하여 ML 엔지니어가 모델 판단에 집중할 수 있도록 개선"
+  },
+  {
+    "article_id": "45976efbcb25f9b2",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "같은 모델, 다른 예측",
+    "url": "https://toss.tech/article/training-serving-skew",
+    "published_at": "2026-11-17T01:00:00+00:00",
+    "content_hash": "2d9939dcbf59dd1f39b4a67c4daa5b33e069d92defdeadca1fed41e9df1c3152",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "추천 모델의 학습 시점과 서빙 시점에서 피처 값이 달라지는 Training-Serving Skew를 Point-in-Time 조인과 블루/그린 배포를 통해 해결하고, 파티션 정보 기록으로 불일치를 감지하는 방식으로 개선."
+  },
+  {
+    "article_id": "240c9b7875df77b4",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "실행은 격리하고, 세션은 이어간다: 망분리 환경의 Agent Platform 설계기",
+    "url": "https://toss.tech/article/agent-platform-foundation",
+    "published_at": "2026-11-10T07:02:00+00:00",
+    "content_hash": "28a8efa0c66bd1fbce88b0461e42acbcd006bdf781117048d974408a17cbb952",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "망분리 환경에서 에이전트 코드 실행을 Linux namespace와 프로세스 격리로 샌드박스화하고, 작업 파일과 대화 상태를 분리 관리하여 세션 연속성을 유지하는 Agent Platform 설계."
+  },
+  {
+    "article_id": "18d955999d2a1684",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "TASTE, 토스의 추천 파운데이션 플랫폼",
+    "url": "https://toss.tech/article/taste",
+    "published_at": "2026-11-09T06:54:00+00:00",
+    "content_hash": "cd93d50153e584aa8b1427b407fa158817b4f5aac39c72b5f929ab3a2e4ed93b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "다양한 사용자 행동을 멀티태스크 학습으로 함께 모델링하여 공통 사용자 임베딩을 생성하고, 이를 추천 모델과 IM Auto Targeting에 활용하는 추천 파운데이션 플랫폼 구축."
+  },
+  {
+    "article_id": "ae9b4b0a79ed865d",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "손가락 튕기기로 LLM 비용 줄이기",
+    "url": "https://toss.tech/article/snap-llm-cost-reduction",
+    "published_at": "2026-10-27T07:05:00+00:00",
+    "content_hash": "79f4a6d0970cfbeb900789d51c14924e7b8fd37e0a175ed5b31c93481044dca7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM 호출 로그를 자동으로 분석하여 내재화 후보를 발굴하고 소형 분류 모델을 학습·배포하는 SNAP(Selective Native AI Processing)으로 LLM 호출과 비용을 선택적으로 절감."
+  },
+  {
+    "article_id": "20d38d50bbb831d3",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "머릿속에 있던 로그 정의 기준을 모두의 AI 스킬로 만들기",
+    "url": "https://toss.tech/article/dataops-log-definition-skill",
+    "published_at": "2026-10-23T01:53:00+00:00",
+    "content_hash": "4a8a82b20457eaf648ce0c2728730e9669f6c455deeb3c79f32e12505112e1c6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "로그 정의의 규칙과 도메인 맥락을 AI 스킬로 체계화하여 DataOps Manager들이 일관되고 표준화된 방식으로 앱로그 명세를 정의하고 관리할 수 있도록 개선."
+  },
+  {
+    "article_id": "c46c624fd55cad38",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "평균 CPU는 여유로운데, 커밋은 왜 느릴까?",
+    "url": "https://toss.tech/article/nic-interrupt-bottleneck",
+    "published_at": "2026-10-19T03:07:00+00:00",
+    "content_hash": "e3ae149bdf59718106e5e869e2c6d0b95659cbac1ffc72e4408d150999d65f7a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Oracle 커밋 지연 원인을 NIC 인터럽트가 특정 CPU 소켓에 몰려 있는 문제로 파악하고, 본딩을 Active-Standby에서 Active-Active로 변경하여 인터럽트를 두 소켓으로 분산."
+  },
+  {
+    "article_id": "a0ffe9da4bda811e",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "실행은 도메인별로, 문맥은 한 레포에",
+    "url": "https://toss.tech/article/dw-airflow-migration",
+    "published_at": "2026-10-16T06:15:00+00:00",
+    "content_hash": "24cfacd96148d5be85d1fb67aa3d66ea75ec8599d497072030dd19612c1c5799",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "dbt와 Cosmos를 활용하여 도메인별 Airflow 클러스터로 DW 파이프라인을 분산하고, 선언적 SQL 모델과 메타데이터로 DAG 코드를 간소화하며 파이프라인 실행 시간을 단축."
+  },
+  {
+    "article_id": "fb81b442df2fad5b",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "토스뱅크가 패키지를 관리하는 방식 #2: 토스뱅크 패키지의 세 가지 기준",
+    "url": "https://toss.tech/article/package-management-2",
+    "published_at": "2026-10-16T01:00:00+00:00",
+    "content_hash": "51321a44b63c1ecb2e1dc958ccf3dcd631948c6981be93428794c2d30d547748",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "패키지 개발 시 원본 문법과 모듈 구조를 유지하고 최종 트랜스파일링과 번들링을 호스트에 위임하며, declaration sourcemap으로 원본 코드 디버깅을 가능하게 하는 패키지 관리 기준 정립."
+  },
+  {
+    "article_id": "9f15c37bdfdc099a",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "토스뱅크가 패키지를 관리하는 방식 #1: 패키지를 ESM으로만 제공하기로 했어요",
+    "url": "https://toss.tech/article/package-management-1",
+    "published_at": "2026-10-15T09:23:00+00:00",
+    "content_hash": "09bfc306e4d8cee3d8a8ce998962971deeddf26a9d37f28ab7f7940a88790c2b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "패키지를 Dual package(ESM과 CJS 동시 제공)에서 ESM-only로 전환하여 모듈 상태 분열(Dual package hazard)과 타입 연결 복잡성을 제거하고 개발 운영 비용을 단순화하기"
+  },
+  {
+    "article_id": "2e7f5b177740710c",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "Spark Connect on Kubernetes #2: Operator로 만드는 Control Plane",
+    "url": "https://toss.tech/article/spark-connect-on-kubernetes-2",
+    "published_at": "2026-10-14T05:06:00+00:00",
+    "content_hash": "dfd492131da43a07316180390de0efa1c30e0aec4dbe19fd28c169ecf5214470",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes에서 Spark Connect 서버의 생명주기를 관리하기 위해 Apache Spark Operator와 Spark Tenant Operator를 계층화하고, Blue-Green 배포와 메모리 관리(MALLOC_ARENA_MAX 최적화)로 장기 실행 안정성을 확보하기"
+  },
+  {
+    "article_id": "bb4442634053b371",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "디자이너의 아이디어가 금융상품이 되기까지",
+    "url": "https://toss.tech/article/rpg-savings",
+    "published_at": "2026-10-13T13:00:00+00:00",
+    "content_hash": "12d0c40b8bd85edefafeb4a17ffafff9fe99a3e67324628e6a78093a03139c94",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "038abdb224604c1e",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "서비스 개발에 집중할 수 있는 AI 플랫폼 만들기",
+    "url": "https://toss.tech/article/ai-platform-foundation",
+    "published_at": "2026-10-13T01:34:00+00:00",
+    "content_hash": "94acf4f1f6768a82ddd733e13e94c4eac8db4c7feb9ee7fd42604cabb292adc0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "생성형 AI 모델 호출을 위한 GenAI Portal과 LLM Gateway, MCP Gateway를 통해 모델 선택·권한·비용 관리, 보안 검사(프롬프트 인젝션·개인정보 탐지), 사용량 제한, PTU와 PAYG 경로 최적화를 통합 관리하기"
+  },
+  {
+    "article_id": "42faf4355acc5ebf",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "CPU 뼛속까지 써먹고, Milvus 사이징 기준을 만들기까지",
+    "url": "https://toss.tech/article/milvus-optimization-and-sizing",
+    "published_at": "2026-10-12T01:00:00+00:00",
+    "content_hash": "e45425c061bbd84f5495389e7f36e411430355a3c39cb7eae6a2e40e112644f2",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Milvus 벡터 검색에서 HNSW 인덱스의 CPU 캐시 효율성(IPC, SIMD/AVX-512 활용)과 NUMA 메모리 배치를 최적화하고, 검색 조건·벡터 차원·서버 구성을 연결한 사이징 시뮬레이터를 구축하여 처리량 41% 향상 달성하기"
+  },
+  {
+    "article_id": "a080a28ff461b323",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "추천 후보는 많을수록 좋을까? TopK를 최적화해 전환율을 높인 방법",
+    "url": "https://toss.tech/article/53545",
+    "published_at": "2026-10-01T01:26:00+00:00",
+    "content_hash": "8ccda6ee90fc9d264e8c54ff96fe057e8d476ffd19f2c2c66ed0a592c5a00e71",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "추천 시스템에서 리트리벌 모델별 TopK를 정수계획법으로 최적화하여 모델별 가치 곡선을 반영하고 전체 후보 수를 절반 감소시키면서 사용자 전환율 7.55% 향상하기"
+  },
+  {
+    "article_id": "7d8b7f68b58ca578",
+    "company": "비바리퍼블리카 / 토스",
+    "title": "9인조 다람쥐 아이돌을 데뷔시켰습니다",
+    "url": "https://toss.tech/article/chipmunk",
+    "published_at": "2026-09-30T01:29:00+00:00",
+    "content_hash": "63d86bcdeafb39b0d0d08369dd6d3d545d000e17e7ce996679317695f1f1d2e0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "loop_id": "first-1223-gabia-stale",
+  "company": "가비아",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T12:33:39+00:00",
+  "finished_at": "2026-12-23T12:33:44+00:00",
+  "status": "failed",
+  "token_budget": 1000000,
+  "tokens_used": 10995,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 13,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 13,
+          "validation_fail": 0,
+          "validation_unknown": 0
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "status": "skipped",
+      "report": {
+        "note": "--from 이전"
+      }
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-gabia-stale",
+        "--company",
+        "가비아",
+        "--areas-file",
+        "group2_areas.json"
+      ],
+      "started_at": "2026-12-23T12:33:39+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:33:39+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 2
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-gabia-stale",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:33:39+00:00",
+      "seconds": 4.9,
+      "ended_at": "2026-12-23T12:33:44+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "combos": 1,
+          "generated": 1,
+          "new": 0,
+          "deepen": 0,
+          "new_article_evidence": 0,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 2,
+          "trimmed": 0,
+          "removed": 3,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 6027,
+          "output": 346,
+          "cache_read": 4622,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 1/1조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-gabia-stale",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T12:33:44+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T12:33:44+00:00",
+      "returncode": 1,
+      "report": {
+        "counts": {
+          "affected": 1,
+          "published": 0,
+          "new_article_evidence": 0,
+          "removed_evidence": 0,
+          "suggestions_after": 0,
+          "suggestions_unchanged": 0,
+          "cards_citing_new": 0
+        },
+        "human_touches": 0,
+        "note": "gabia/data-ai 미게시 below_min_blog_evidence"
+      },
+      "status": "failed"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+[
+  {
+    "article_id": "1ca74cc78fe9429c",
+    "company": "삼성반도체",
+    "title": "맞춤형 Foundry 로직-메모리 통합으로 고성능 컴퓨팅의 미래를 앞당기다 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/advancing-high-performance-compute-with-customized-foundry-logic-memory-integration/",
+    "published_at": "2026-10-12T00:00:00+00:00",
+    "content_hash": "17de0d92de8d717df9b47c7ab3615db48aaa3ce2051a818e5c99364c70694cc0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI/HPC 워크로드의 메모리 병목을 해결하기 위해 고대역폭 메모리(HBM)와 Foundry 로직 베이스 다이를 적층 통합하는 로직-메모리 공동 설계(Co-design) 방식으로 대역폭, 용량, 지연시간, 전력 효율성을 동시에 최적화하는 기술."
+  },
+  {
+    "article_id": "8f694d5621f8ef20",
+    "company": "삼성반도체",
+    "title": "DFT 계산의 한계를 넘어: EquFlashV2가 여는 AI 기반 반도체 소재 시뮬레이션의 미래 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/beyond-dfts-computational-limits-equflashv2-and-the-future-of-ai-driven-semiconductor-materials-simulation/",
+    "published_at": "2026-10-27T00:00:00+00:00",
+    "content_hash": "bdf8fa8b8558b07d024aab81ce36801b4f8bc6ea20c5e5c94c2b7f62086e1c01",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "반도체 소재 R&D의 원자 수준 시뮬레이션에서 DFT 계산의 O(N³) 복잡도 한계를 극복하기 위해 E(3)-등변 그래프 신경망 기반 머신러닝 포스필드(EquFlashV2)를 개발하여 계산 비용을 O(N) 수준으로 낮추고 구조 완화, 결함 평가, 고속 소재 스크리닝의 정확성과 속도를 동시에 향상."
+  },
+  {
+    "article_id": "20e39a94594ff119",
+    "company": "삼성반도체",
+    "title": "CES 2025 혁신상 수상 인터뷰 1편. LPDDR5X | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovations-awards-2025-honoree-interview-lpddr5x/",
+    "published_at": "2026-11-23T00:00:00+00:00",
+    "content_hash": "7fd81527e35173bd1d178d1c915236d7ad6be424585042e7951e2c13d88f36d2",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "저전력 모바일 디바이스의 슬림화와 고성능 온디바이스 AI를 동시에 지원하기 위해 F-DVFS 기술과 웨이퍼 백랩, EMC 최적화, 멀티스택 패키징을 조합하여 업계 최고 속도 10.7Gbps와 최소 두께 0.65mm의 LPDDR5X를 구현."
+  },
+  {
+    "article_id": "58d80cef717ef649",
+    "company": "삼성반도체",
+    "title": "다가올 에이전틱 AI 시대, 변화와 그 영향은? 올해로 개최 10년째 맞은 ‘삼성 AI 포럼’ | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/entering-the-agentic-ai-era-what-changes-will-it-bring-samsung-ai-forum-celebrates-its-10th-anniversary/",
+    "published_at": "2026-10-02T00:00:00+00:00",
+    "content_hash": "1a267e72fa52082988d2d59a08be375cb5fe6a5d4720ebc26c4301ce96e865a7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "e6e5e059529823c7",
+    "company": "삼성반도체",
+    "title": "삼성전자 반도체, 환경부·지자체와 물 재이용 사업 협력 MOU 체결 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/mou-with-ministry-of-environment/",
+    "published_at": "2026-11-02T00:00:00+00:00",
+    "content_hash": "46d14645752faa511e0cd85c2c0845b911a4a20be5ffe6d11f96f1cc577086df",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "75f7c14bfda4da18",
+    "company": "삼성반도체",
+    "title": "OCP Global Summit 2026: AI 시대를 향한 혁신의 확장 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ocp-global-summit-2026-scaling-innovation-for-the-ai-era/",
+    "published_at": "2026-10-22T00:00:00+00:00",
+    "content_hash": "abee6dd08c6c9c3be5858005f12dbf677cc50771725a287d0338ff8740ae7c7c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 추론 워크로드의 Tokenization과 KV Cache 단계에서 요구되는 메모리 대역폭, 용량, 스토리지 성능을 HBM, PIM, CXL 메모리 풀링, SSD 기반 KV Cache Offloading 등으로 계층화하여 메모리-스토리지 Co-design을 통해 에이전틱 AI 인프라를 최적화."
+  },
+  {
+    "article_id": "e966e74ec0b90cde",
+    "company": "삼성반도체",
+    "title": "1편: 인공지능의 발전과 AI Chip, 이를 뒷받침하는 HBM | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/part-1-the-evolution-of-ai-and-ai-chips-and-the-hbm-that-powers-them/",
+    "published_at": "2026-11-06T00:00:00+00:00",
+    "content_hash": "f60757157a264395877bd80339770bf36bf293cd253d630d5b2fe5aa2e06128d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 모델의 KV 캐시 데이터 공급 병목을 해결하기 위해 고성능 AI 칩과 HBM 메모리의 대역폭과 용량을 동시에 확대하고, 직접 수직 적층(zHBM)으로 데이터 이동 경로를 최단화하여 전력 효율성을 높이는 메모리 아키텍처 진화."
+  },
+  {
+    "article_id": "9719b2468b6637b2",
+    "company": "삼성반도체",
+    "title": "삼성전자 BM1773: AI 데이터센터를 위한 초고밀도 스토리지 솔루션 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-bm1773-ultra-high-density-storage-solution-for-ai-data-centers/",
+    "published_at": "2026-09-17T00:00:00+00:00",
+    "content_hash": "41b6b668c35e4cc16215503138556e6244dd83f93672238475381b4a1961868c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "에이전틱 AI의 거대 컨텍스트와 RAG 기반 고빈도 랜덤 액세스 요구에 대응하기 위해 9세대 V9Q 낸드와 고성능 컨트롤러, Die Failure Recovery 기술을 조합하여 E3.S 폼팩터에서 최대 245.76TB 용량, 0.6 DWPD 내구성, 고성능을 동시에 구현하는 QLC SSD 솔루션."
+  },
+  {
+    "article_id": "9bf8cc0d26f72077",
+    "company": "삼성반도체",
+    "title": "삼성전자, 13년 연속 동반성장 평가 최우수 등급 획득 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-has-been-rated-excellent-in-the-shared-growth-index-evaluation/",
+    "published_at": "2026-11-02T00:00:00+00:00",
+    "content_hash": "80ca9eda1a01abe42c3d911c60fe27438b6459cbbca2a621a331086fd06a84ca",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "7f0dfd8eb849a83d",
+    "company": "삼성반도체",
+    "title": "삼성전자 반도체, ‘Samsung Supplier Sustainability Summit’을 개최하며 지속가능한 미래를 위한 협력의 장을 열다 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-supplier-sustainability-summit-2024/",
+    "published_at": "2026-11-02T00:00:00+00:00",
+    "content_hash": "2e4d9a8ca409d56dc44cfa87596a474b1d87e4dc9b5413f1b6a1cb04acf4abbe",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "3b915bd1bf0c5dcc",
+    "company": "삼성반도체",
+    "title": "삼성전자 반도체, 제 3회 ‘Samsung Supplier Sustainability Summit’ 개최: 글로벌 공급망 지속가능성 강화를 위한 협력 방안 모색 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-supplier-sustainability-summit-2026/",
+    "published_at": "2026-11-02T00:00:00+00:00",
+    "content_hash": "af863df47e08a674de5cbb7eae0e76b4b230e3dbf5d263dbffb220ad0360cfba",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "04627705736b3eb6",
+    "company": "삼성반도체",
+    "title": "함께 만들어가는 지속 가능한 반도체 생태계: 세미콘 코리아에서 탄소 중립 전략 및 협력 강화 노력 발표 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsungs-carbon-neutrality-strategy-and-collaboration-for-a-sustainable-semiconductor-ecosystem/",
+    "published_at": "2026-11-02T00:00:00+00:00",
+    "content_hash": "e299845ac41509c388cb463f50398c186c3796f614a321d4ac7a9a3a45d69b29",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "8e0065ba56378c29",
+    "company": "삼성반도체",
+    "title": "[CES 2027 혁신상 수상작] UFS 5.0: 차세대 온디바이스 AI를 위해 설계된 업계 최초 솔루션 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/ces-innovation-awards-2027-honoree-ufs-5-0-the-industrys-first-solution-optimized-for-next-generation-on-device-ai/",
+    "published_at": "2026-12-22T00:00:00+00:00",
+    "content_hash": "9dc5c4fd262abcb73e3a391a5ff8f2c8e3290d13a49ba176abc1c7f82eb66ae5",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "엣지 AI 환경에서 모바일 기기의 온디바이스 AI 처리를 위해 UFS 5.0 스토리지 인터페이스의 데이터 전송 성능과 전력 효율을 M-PHY 6.02, PAM4 신호 전송, UniPro 3.0 프로토콜을 통해 동시에 개선했다."
+  },
+  {
+    "article_id": "acc41ced3772594f",
+    "company": "삼성반도체",
+    "title": "Defect Agent: AI로 진화하는 반도체 결함 제어 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/defect-agent-advancing-semiconductor-defect-control-through-ai/",
+    "published_at": "2026-11-16T00:00:00+00:00",
+    "content_hash": "6f5fc04624c5b09f41ff1fca0abae7372674e6bfa925e7fff35642592e6c9e0b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "반도체 제조 현장의 결함 추적 프로세스를 Vision AI, Multimodal AI, Multimodal Reasoning을 갖춘 Defect Agent로 자동화하여 이미지 분석부터 원인 판정, 대응까지 End-to-End Workflow를 통해 대응 속도를 단축했다."
+  },
+  {
+    "article_id": "5974949c2aca5c91",
+    "company": "삼성반도체",
+    "title": "안전한 보안 환경에서 더 빠르게: Code Mate가 이끄는 반도체 소프트웨어 개발의 변화 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/faster-and-secure-how-code-mate-is-transforming-semiconductor-software-development/",
+    "published_at": "2026-10-29T00:00:00+00:00",
+    "content_hash": "6f543f3b845dc70ab35e87bd0fc0003100c97d6b3caeafc32746b4f61f1d6b9b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "반도체 소프트웨어 개발 환경에서 On-premise 방식의 AI Coding Agent인 Code Mate를 통해 Semantic Code Finder, Model Context Protocol(MCP)을 활용해 사내 보안을 유지하면서 기존 코드 자산과 개발 지식을 개발 Task에 연계했다."
+  },
+  {
+    "article_id": "616fc15b3436365d",
+    "company": "삼성반도체",
+    "title": "2편: Data Movement 시대를 여는 차세대 메모리 zHBM | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/part-2-zhbm-next-generation-memory-for-the-data-movement-era/",
+    "published_at": "2026-11-06T00:00:00+00:00",
+    "content_hash": "03476bfb029312bf1fd4eacd79ffec7176324ab72200daa2d230f97b7cd7df3c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 시스템의 데이터 이동 효율을 높이기 위해 zHBM 메모리를 연산 장치 위에 직접 적층하고 Wafer-on-Wafer 방식과 하이브리드 카퍼 본딩, 고밀도 TSV 설계를 통해 높은 대역폭과 저전력을 동시에 구현했다."
+  },
+  {
+    "article_id": "acbd3119de177b20",
+    "company": "삼성반도체",
+    "title": "미세 픽셀의 한계를 다시 설계하다, DeepPix 1편 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/redesigning-the-limits-of-small-pixels-deeppix-part-1/",
+    "published_at": "2026-10-07T00:00:00+00:00",
+    "content_hash": "7a1ce145e42b75a8b38a30858bf0c22812f3c7c4bd09f4a2a98f677aa5032195",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "초고화소 이미지센서에서 픽셀 미세화로 인한 광량 감소와 HDR 성능 한계를 PD 용량 확대, Dual VTG 전하 전달 개선, FD 용량 확장을 통해 추가 소자 없이 해결하는 DeepPix 픽셀 아키텍처 설계"
+  },
+  {
+    "article_id": "7e3accbab2407778",
+    "company": "삼성반도체",
+    "title": "Agentic AI 시대의 시스템 메모리 재설계, SOCAMM2 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/rethinking-system-memory-for-the-agentic-ai-era-with-socamm2/",
+    "published_at": "2026-11-19T00:00:00+00:00",
+    "content_hash": "8d3aaeda1c5bd8d6090bcc2248ee976eeaf9a37ab529489a87d52ad20c051d4a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Agentic AI의 반복적 추론과 긴 문맥 처리로 인한 시스템 메모리 용량·대역폭·전력·공간 제약을 LPDDR을 모듈형으로 구현한 SOCAMM2를 통해 해결"
+  },
+  {
+    "article_id": "8be0fa63611ef490",
+    "company": "삼성반도체",
+    "title": "차세대 저전력 메모리, 삼성 LPDDR6 — Qualcomm Technologies 신규 Snapdragon® 플랫폼에서 업계 최초 검증 완료 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-lpddr6-advancing-low-power-memory-for-ai-with-industry-first-validation-on-qualcomm-technologies-new-snapdragon-platform/",
+    "published_at": "2026-09-23T00:00:00+00:00",
+    "content_hash": "8a7ec560eb8ffb7cd7b1f1b24b8fb15cd744e15f459ec0d905987723ba0ee7fc",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "온디바이스 AI와 멀티모달 AI 처리 시 메모리 대역폭 병목과 전력 효율 요구를 해결하기 위해 최대 114GB/s 대역폭, DVFS·DEM 기반 세밀한 전력 제어, PRAC 신뢰성 기술을 적용한 LPDDR6 개발 및 Snapdragon 플랫폼에서 10.7Gbps 검증"
+  },
+  {
+    "article_id": "da5800a0efdfc13f",
+    "company": "삼성반도체",
+    "title": "삼성전자, NVIDIA AI Day Seoul 2026에서 AI 기반 반도체 엔지니어링 협업 성과 소개 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-showcases-ai-driven-semiconductor-engineering-research-and-collaboration-with-nvidia-at-nvidia-ai-day-seoul-2026/",
+    "published_at": "2026-11-10T00:00:00+00:00",
+    "content_hash": "4fab3e45bc41664f92492a99e98a65959b3fa524eca00ea82143652c068ff19c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "반도체 열·기계 멀티물리 시뮬레이션의 계산량 폭증 문제를 Domain Decomposition과 AI Homogenization 기반 SciML을 GPU 가속과 결합해 1600배 속도 향상과 99% 정확도를 달성하면서 AI 엔지니어링 자동화 구현"
+  },
+  {
+    "article_id": "c84f8855ae63baef",
+    "company": "삼성반도체",
+    "title": "삼성전자 반도체, 제 2회 'Samsung Supplier Sustainability Summit' 개최: 지속가능한 반도체 공급망 구축을 위한 지속적인 협력 강화 주도 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/samsung-supplier-sustainability-summit-2025/",
+    "published_at": "2026-11-02T00:00:00+00:00",
+    "content_hash": "508e397c5986690ac7c199c9b6a9784fcdb99fbfd9dab477b888879ad08cd262",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "cf840d419724beb5",
+    "company": "삼성반도체",
+    "title": "NVMe SSD 가상화의 표준화: PCIe Exported NVM Subsystem Migration의 도입 | 삼성반도체",
+    "url": "https://semiconductor.samsung.com/kr/news-events/tech-blog/standardizing-nvme-ssd-virtualization-introducing-pcie-exported-nvm-subsystem-migration-feature/",
+    "published_at": "2026-09-17T00:00:00+00:00",
+    "content_hash": "447f0030d7c73f1d8c61691bdb93a760b8483bcad441cdc306ff558f09456e7f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "기존 호스트 소프트웨어 중심의 스토리지 가상화 복잡도와 I/O 지연을 NVMe SSD 내부에서 가상화를 직접 처리하도록 하는 PCIe Exported NVM Subsystem Migration 표준 채택으로 해결"
+  }
+]

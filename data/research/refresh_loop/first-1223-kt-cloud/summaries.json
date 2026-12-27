@@ -1,0 +1,859 @@
+[
+  {
+    "article_id": "bbbc1c95ecaedc57",
+    "company": "kt cloud",
+    "title": "[케클러 인터뷰 시리즈] #8 - AI 추론 시대, 2027년 클라우드 네이티브의 4가지 변화",
+    "url": "https://tech.ktcloud.com/entry/2026-12-cloudnative-outlook",
+    "published_at": "2026-12-23T02:10:28+00:00",
+    "content_hash": "b462d77aba0c88d09d2889709754806f3c36720921a4a244469f8b41bda1b8a0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "오픈 웨이트 모델을 사내 인프라에서 추론하기 위해 GPU 스케줄링, KV 캐시 기반 라우팅, Prefill/Decode 분산 처리, 그리고 AI 에이전트의 권한 관리를 Kubernetes 기반으로 구현하는 방식."
+  },
+  {
+    "article_id": "ac5fc52ddf374a4b",
+    "company": "kt cloud",
+    "title": "케클s피드 12월호｜2026년 IT 이슈 총정리, 2027년 AI 인프라는 어떻게 달라질까?",
+    "url": "https://tech.ktcloud.com/entry/202612-ktcloud-newsletter",
+    "published_at": "2026-12-23T00:45:31+00:00",
+    "content_hash": "3e0cbcafb4cc0b906a8ea222eed0f57d4fcd7f4f5a2abfc7a92e1f15706ab4eb",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "d4f238143e776465",
+    "company": "kt cloud",
+    "title": "[트렌드 리포트] AI 인프라 경쟁부터 클라우드 장애까지, 2026 하반기 IT 이슈 총정리",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-ittrendreport",
+    "published_at": "2026-12-23T00:00:39+00:00",
+    "content_hash": "e67d62a9e7d867d839c520617643ec8a5d9157efb8ce8613c0533c240a58633a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "멀티 AZ/멀티 리전 아키텍처와 RTO/RPO 기반 복구 체계를 통해 클라우드 장애 영향을 최소화하고, 에이전틱 AI와 피지컬 AI를 비즈니스 환경에서 안정적으로 운영하기 위한 인프라 설계 및 보안 관리 방식."
+  },
+  {
+    "article_id": "f3059484dec482aa",
+    "company": "kt cloud",
+    "title": "[기술 분석] 데이터센터 냉각탑, 몇 대를 돌리는 것이 가장 효율적인가?",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-cooling-tower-energy-efficiency-staging-control",
+    "published_at": "2026-12-16T09:24:05+00:00",
+    "content_hash": "8a023e6c47d4869e5fb1eae9d2f267b080e71930c112a6f4dc69a981f7675e98",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "부분 부하 구간에서 냉각탑의 Affinity Law를 활용해 가동 대수를 늘리고 개별 팬 속도를 낮춤으로써 세제곱 비례 특성을 이용한 전력 절감, 단 최소 분사 유량, 펌프 효율점, 동파·레지오넬라 관리, 채터링 제어를 함께 고려한 운영 최적화."
+  },
+  {
+    "article_id": "adbb7ce392a0c924",
+    "company": "kt cloud",
+    "title": "[기술 분석] 사용률은 낮은데 왜 느릴까? Kubernetes PSI 메트릭으로 자원 경합 찾기",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-kubernetes-psi-resource-contention",
+    "published_at": "2026-12-16T08:38:04+00:00",
+    "content_hash": "79fef628f37acfad14257d2a840955f28ebcdcf0e71a2f6ac77b62561fb46328",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes 환경에서 CPU/메모리/I/O 사용률이 낮아도 서비스가 느린 원인을 Linux PSI(Pressure Stall Information)의 some/full 지표를 통해 자원 대기 시간으로 진단하고, 응답 시간과 함께 분석하여 limit·워크로드 경합·메모리 회수·저장장치 지연을 순차적으로 조사하는 방법."
+  },
+  {
+    "article_id": "bd68cbbcc338d4fc",
+    "company": "kt cloud",
+    "title": "[사례연구] CI/CD 러너가 대용량 빌드에서 멈추는 이유: 스토리지 분리와 DinD 버전 함정",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-cicd-runner-dind-storage",
+    "published_at": "2026-12-16T08:30:00+00:00",
+    "content_hash": "ae33b8160cd9664a3a5394a20626665fd8707138f9ffe20ea2b2b458b3c048a6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes 위의 GitHub Actions self-hosted 러너(ARC)에서 DinD를 통해 대용량 이미지 빌드 시, 중첩 OverlayFS 오버레이 마운트 에러와 root 디스크 부족 문제를 Docker 버전 고정, 스토리지 분리, containerMode 대신 pod 스펙 직접 구성으로 해결."
+  },
+  {
+    "article_id": "18fbdb8139bf7f9b",
+    "company": "kt cloud",
+    "title": "[기술 소개] Headlamp 플러그인 생태계: Kubernetes 대시보드의 변화",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-headlamp-kubernetes-dashboard-plugins",
+    "published_at": "2026-12-16T08:11:31+00:00",
+    "content_hash": "da166a7debdd8772ca76fa2e2ead2b81b7511849121b64104cb9722a17319b48",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes Dashboard의 뒤를 잇는 Headlamp 대시보드의 플러그인 시스템을 통해 Karpenter, Volcano, Kubeflow, Knative 등 CRD 기반 오픈소스 프로젝트의 관제 화면을 코어 포크 없이 런타임으로 로드하여 통합 관제 플랫폼으로 구현하는 아키텍처."
+  },
+  {
+    "article_id": "e4887742ede1f945",
+    "company": "kt cloud",
+    "title": "[트렌드 리포트] 클라우드 운영, 우리는 얼마나 잘 보고 있을까?",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-trendreport",
+    "published_at": "2026-12-16T00:00:24+00:00",
+    "content_hash": "b1115487fdc866e0eb6251ec2159e36b457640ac22abc54b6aef21d0a87e5734",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "d31fa5340f8b2b50",
+    "company": "kt cloud",
+    "title": "[기술 분석] AI 데이터센터 전력 운영의 숨은 위험: 배터리 열 폭주(Thermal Runaway)의 화학적 메커니즘과 4대 전조 인자 분석",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-data-center-battery-thermal-runaway",
+    "published_at": "2026-12-09T01:50:55+00:00",
+    "content_hash": "0673b10939b5d6ece94a9e1f946bc54e429f21ad7d53ca04f48d3618669f8fde",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 데이터센터의 고밀도 리튬 배터리 시스템에서 열폭주의 화학적 메커니즘을 분석하고 셀 간 온도 편차, 오프가스 감지, BMS 제어를 통해 임계점 이전에 사전 차단하는 예지보전 아키텍처 구현."
+  },
+  {
+    "article_id": "dd35aa65fdce9a42",
+    "company": "kt cloud",
+    "title": "[사례연구] CI/CD 도구 다섯 개의 접근 권한을 하나의 기준으로",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-cicd-okta-access-control",
+    "published_at": "2026-12-09T01:24:44+00:00",
+    "content_hash": "5ad50d1a0b7856b63dc96b414459380cc79af46f416eaf2adcf0220d8f0bbc7f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "GitHub, ArgoCD, Harbor, Vault, Gitea 등 CI/CD 파이프라인의 다섯 가지 도구에서 중앙 IdP 권한이 없는 제약 하에서 팀 그룹을 공통 기준으로 삼아 각 도구의 그룹-권한 매핑을 일원화하고 멤버십 자동화를 통해 권한 관리를 통합하는 운영 체계 구축."
+  },
+  {
+    "article_id": "d864ff1dbc69b240",
+    "company": "kt cloud",
+    "title": "[가이드] PQC 전환에 따른 웹 최적화 및 0-RTT 보안 설계: HTTP/3·QUIC",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-pqc-quic-0rtt-security",
+    "published_at": "2026-12-09T01:03:55+00:00",
+    "content_hash": "f715475d56d22e62edc2d44af5afaaa355579da2744207eb76a6af718e310ad7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "양자 내성 암호(PQC) 도입으로 증가한 공개키 크기의 패킷 분열 문제를 HTTP/3(QUIC) 프로토콜 도입과 0-RTT 최적화를 통해 완화하고 멱등성 검증으로 보안을 유지하며 엔드-투-엔드 PQC 하이브리드 암호화를 구현하는 웹 아키텍처 설계."
+  },
+  {
+    "article_id": "95dd0f4facc953d1",
+    "company": "kt cloud",
+    "title": "[웨비나 후기] 클라우드 운영, 보이는 만큼 달라진다",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-webinar-review",
+    "published_at": "2026-12-08T04:32:02+00:00",
+    "content_hash": "011a5923513d629c66618f57ac0ad4f595843ae234fe0bd2f64920caf0166722",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "695e0c6df112e4a4",
+    "company": "kt cloud",
+    "title": "[기술 분석] AI 데이터센터가 발전기를 멈추게 할 수 있는 이유: GPU 시대의 비상발전기 설계 기준 변화",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-ai-data-center-generator-transient-response",
+    "published_at": "2026-12-03T05:44:26+00:00",
+    "content_hash": "c14ffa8ebbc387aa9587eb1927e994b253f28b42f91b1949fb5fc2ddd56a133a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI GPU 클러스터의 수 밀리초 단위 급격한 부하 변동이 비상발전기의 주파수/전압 안정화를 초과하는 문제를 발전기의 동적 응답 성능(Transient Capability), 가버너-AVR 제어 협조, UPS의 가상 동기기 제어를 통해 해결하고 스텝 로드 임팩트 테스트로 검증하는 전력 인프라 재설계."
+  },
+  {
+    "article_id": "1138841a1113a534",
+    "company": "kt cloud",
+    "title": "[기술 분석] SGLang RadixAttention의 캐시 효과 측정과 vLLM 성능 비교",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-sglang-radixattention-vllm-benchmark",
+    "published_at": "2026-12-03T05:18:27+00:00",
+    "content_hash": "9a4284cbc399d600aa50974068296942688995a67bae71fe7903ed0ade1d26a9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "SGLang의 RadixAttention을 접두사 트리 구조로 구현하여 멀티턴 대화와 공유 프롬프트 워크로드에서 KV 캐시 재사용을 최적화하고 vLLM의 prefix caching과 비교 측정하여 LLM 추론 엔진의 캐싱 효율을 정량적으로 검증."
+  },
+  {
+    "article_id": "d9b0cf1d65099ed4",
+    "company": "kt cloud",
+    "title": "[인사이트] AI 인프라 5계층 전략 분석",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-ai-infrastructure-five-layer-strategy",
+    "published_at": "2026-12-03T05:01:22+00:00",
+    "content_hash": "94d3b3f8cdddad69b1de6e754c474840833f0f46fc98e2597335c37e590baec7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "e207db135ec41cc9",
+    "company": "kt cloud",
+    "title": "[고객 사례] 경상북도, kt cloud와 함께 지역 공공 클라우드 및 AX의 기반을 마련하다",
+    "url": "https://tech.ktcloud.com/entry/2026-12-gyeongbuk",
+    "published_at": "2026-12-02T00:00:00+00:00",
+    "content_hash": "2740215fcfe04f4e213b592351d0410413fb12bba1fbaac4d3680b1accace696",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "e8669f8e8d88ac73",
+    "company": "kt cloud",
+    "title": "[기술 소개] 서버의 열기를 밖으로 실어 나르는 최종 열 교환기, 냉각탑(Cooling Tower)",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-data-center-cooling-tower-operation",
+    "published_at": "2026-11-26T00:00:00+00:00",
+    "content_hash": "82e3153d42313a71e0da8b40717d53a7b8ddf52bbbe420f23e73afc719f35c3d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "데이터센터 고밀도 GPU 환경에서 증발 잠열을 이용한 직접 냉각과 간접 냉각 방식으로 서버 발열을 대기 중으로 배출하는 냉각탑의 설계·운영 및 수질 관리를 통한 열교환 효율 유지."
+  },
+  {
+    "article_id": "91f40ff0e0785395",
+    "company": "kt cloud",
+    "title": "[인사이트] 엔비디아의 무료 LLM API 공개, 인프라 엔지니어 관점에서 바라본 NIM의 활용 가치",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-nvidia-nim-llm-deployment",
+    "published_at": "2026-11-26T00:00:00+00:00",
+    "content_hash": "f434ac20785feb565e5bc0300d38c674efdc4e3b992d3cc649da67c9b373c0cc",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "NVIDIA NIM 컨테이너를 통해 GPU 드라이버, CUDA, 추론 엔진 등 복잡한 의존성을 단일 Docker/Kubernetes 환경으로 규격화하고, 퍼블릭 API에서 프라이빗 클라우드로의 무중단 전환을 OpenAI 호환 API로 구현."
+  },
+  {
+    "article_id": "a1c923d608ef4e43",
+    "company": "kt cloud",
+    "title": "[인사이트] AI가 작업복을 입었다: 1.4조 원 피지컬AI 프로젝트와 클라우드 인프라",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-physical-ai-manufacturing-cloud-infrastructure",
+    "published_at": "2026-11-26T00:00:00+00:00",
+    "content_hash": "cab29a46ed16372173958694c8361a8e2ff6e1efe0f852928c8c49389685226c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "피지컬AI 현장의 데이터를 24시간 이내에 수집·정제·학습·검증·재배포하는 Real→Sim→Real 폐루프 자동화를 위해 데이터 파이프라인, GPU·NPU 연산, 5G 통신망을 통합한 하이브리드 에지-클라우드 인프라 구축."
+  },
+  {
+    "article_id": "146d054d82060153",
+    "company": "kt cloud",
+    "title": "케클s피드 11월호｜AI 시대의 데이터센터, 짓는 기술부터 운영의 현실까지",
+    "url": "https://tech.ktcloud.com/entry/202611-ktcloud-newsletter",
+    "published_at": "2026-11-25T00:00:00+00:00",
+    "content_hash": "b6e88379869246a995790e0112bd2b96d8c875f1a001d0f84b0ba79d1c1e1b5d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "438583fe31b32fa1",
+    "company": "kt cloud",
+    "title": "[케클러 인터뷰 시리즈] #7 - GPU가 바뀌면 데이터센터도 바뀐다, 2027년 AIDC 6대 변화",
+    "url": "https://tech.ktcloud.com/entry/2026-11-aidc-outlook",
+    "published_at": "2026-11-25T00:00:00+00:00",
+    "content_hash": "246935bfcdfc9e9aa33bc7809790168d5a32f4174238e4f834f9625e6bcd58f1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 서버의 랙당 140kW 이상 전력밀도 증가에 대응하기 위해 액체냉각, 모듈러 구축, 차세대 직류 전력 공급을 함께 설계·검증하고 실제 운영 조건에서 커미셔닝하는 엔지니어링 역량."
+  },
+  {
+    "article_id": "45beb1d58a97d032",
+    "company": "kt cloud",
+    "title": "[현장 스케치] AI 인프라의 경쟁력, 이제는 '통합'이다! - 2026 OCP Global Summit",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-ocp-2026-ai-infrastructure-integration",
+    "published_at": "2026-11-18T00:00:00+00:00",
+    "content_hash": "a06c3d3d3fd1a7f455809fa22892e5e1c298dc9cdd84be9a7507eeefb5195416",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 데이터센터의 GPU 성능을 극대화하기 위해 800V 직류 배전, 액체냉각(CDU 기반 D2C), NPO·CPO 광통신을 전력·냉각·네트워크 계층에서 통합 설계하는 오픈 표준 기반 인프라."
+  },
+  {
+    "article_id": "9559eacffd6ebe81",
+    "company": "kt cloud",
+    "title": "[사례연구] Harbor와 Gitea를 멀티 AZ Active-Active로 바꾸기",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-harbor-gitea-multi-az-active-active",
+    "published_at": "2026-11-18T00:00:00+00:00",
+    "content_hash": "6dae5fc6a51756ca242950655c66b823ba0af92eafdf7c85a7263dfdb3ec1d70",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Harbor와 Gitea의 토큰·세션 같은 Stateful 상태를 AZ 간 공유 또는 분리하고, zone-aware 트래픽 정책과 2단계 무중단 컷오버로 멀티 AZ Active-Active 이중화 구현."
+  },
+  {
+    "article_id": "a650e68adc8a15ac",
+    "company": "kt cloud",
+    "title": "[기술 트렌드] 2026 아태지역 데이터센터 지형도: AI 수요 폭발과 전력망의 한계",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-apac-ai-data-centers-power-grid",
+    "published_at": "2026-11-18T00:00:00+00:00",
+    "content_hash": "74896e4379a09393c8c44d072637714ad6febcc3a24369c60e220b856ae3a4b0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "아태지역 AI 데이터센터 수요 급증에 따른 전력망 부족, 고밀도 GPU 냉각 요구사항, 모듈러 구축을 통한 리드타임 단축 및 100MW 이상 하이퍼스케일 캠퍼스 확보의 지정학적·공학적 과제."
+  },
+  {
+    "article_id": "470151b9b703cf88",
+    "company": "kt cloud",
+    "title": "[기술 분석] 고조파가 역률개선용 커패시터에 미치는 영향과 대책",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-harmonics-capacitor-resonance",
+    "published_at": "2026-11-18T00:00:00+00:00",
+    "content_hash": "d96da3ae8c9c24a383f893c0dc4246aa7567542a71b6c66d4d78a1ce1583cbd1",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "계통의 고조파 환경에서 역률개선 커패시터에 발생하는 병렬공진 현상을 직렬리액터를 통해 방지하고, 커패시터의 과전류·과전압·실효용량 증가를 허용전류/허용전압 기준으로 관리하는 전력 인프라 대책"
+  },
+  {
+    "article_id": "62c994b6733b42ae",
+    "company": "kt cloud",
+    "title": "[활용 사례] AI와 GitOps의 만남: Chkk MCP 기반 쿠버네티스 애드온 업그레이드 실전기",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-kubernetes-addon-upgrade-chkk-mcp",
+    "published_at": "2026-11-11T00:00:00+00:00",
+    "content_hash": "f0244ef29602f8e5195b3b90454ffbf2056163302fccbb98fb2676378ebc4ae7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes 애드온의 대규모 버전 관리 자동화를 위해 MCP와 AI Agent를 결합하고, VDM 엔진으로 values.yaml 구조 변경을 자동 감지하여 GitOps 매니페스트를 자동 생성하는 플랫폼 엔지니어링"
+  },
+  {
+    "article_id": "50238e0142686839",
+    "company": "kt cloud",
+    "title": "[기술 소개] 데이터센터 냉방 인프라의 심장: 펌프(Pump)",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-data-center-cooling-pump-vfd",
+    "published_at": "2026-11-11T00:00:00+00:00",
+    "content_hash": "471332dba56bd300d2c256700013ce7734b85fb2600d1be24dc4626328cbe9b8",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "데이터센터 냉각 시스템에서 대형 펌프의 원심력 기반 유체 순환 원리, 축 정렬·진동 차단·방진 설치 등 시공 품질 관리, 그리고 AI 기반 상태 모니터링과 최적 효율점 운영을 통한 무결점 냉각수 공급"
+  },
+  {
+    "article_id": "29fb4cf2ba5a7c0e",
+    "company": "kt cloud",
+    "title": "[가이드] 2030년 양자 위협에 대비하는 SSL/TLS 전환 전략",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-tls-pqc-migration",
+    "published_at": "2026-11-11T00:00:00+00:00",
+    "content_hash": "e4d61c9fef961c81290091e8a722789874fc09d45ebcb74fb0eacbf857569f31",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "HNDL 공격에 대응하기 위해 2030년까지 TLS 환경을 전통 암호(RSA/ECC)와 양자내성암호(ML-KEM)의 하이브리드 방식으로 단계적 전환하되, 에지 프록시 중심의 초기 도입으로 프로덕션 리스크를 최소화하는 Post-Quantum Cryptography 마이그레이션 전략"
+  },
+  {
+    "article_id": "03e67ce809dcfbbc",
+    "company": "kt cloud",
+    "title": "[kt cloud 웨비나] 클라우드 운영, 보이는 만큼 달라진다",
+    "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-webinar",
+    "published_at": "2026-11-11T00:00:00+00:00",
+    "content_hash": "6f211d7aacb5756baad990d116f4b37494eadf2e00069630e45d536e97515908",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "cc9de40a0e6af396",
+    "company": "kt cloud",
+    "title": "[현장 스케치] AI 에이전트 시대, 사이버보안은 어떻게 달라지고 있을까? - GovWare 2026",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-govware-2026-agentic-ai-cybersecurity",
+    "published_at": "2026-11-04T00:00:00+00:00",
+    "content_hash": "6902f90a3ca1de2699d2c83a52852fe5e29190bfa5e9debe829f0c0e8d7004e8",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트가 여러 단계를 거쳐 실행하는 작업에서 간접 프롬프트 인젝션 공격을 방어하기 위해 개별 입력/출력 검사를 넘어 전체 실행 맥락과 도구 호출 이력을 함께 검증하는 Context-aware Runtime Security 접근"
+  },
+  {
+    "article_id": "4d23f8c1e7195af9",
+    "company": "kt cloud",
+    "title": "[사례연구] 사내 개인용 개발환경 이미지 실험기 3부: 단일 VM 트랙 마무리",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-openstack-sandbox-cinder-nfs",
+    "published_at": "2026-11-04T00:00:00+00:00",
+    "content_hash": "6d8bf85724ab87850c38c8f14a2347fd1e74da102b29ae79158dfec9e8fa02b8",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "단일 VM 환경에서 OpenStack 핵심 컴포넌트를 구동하면서 chart dhcp-agent의 hostPath 누락, 외부 레지스트리 daily build 이미지 버전 불안정성, containerd v2.2 strict validation 등 멀티노드와 동일한 운영 문제를 발견·해결하여 로컬 개발 환경의 GitOps 및 Secret 관리 흐름을 검증"
+  },
+  {
+    "article_id": "09df52f65ce86483",
+    "company": "kt cloud",
+    "title": "[기술 가이드] Kubernetes의 핵심 변화: DRA를 통한 GPU 자원 동적 할당",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-kubernetes-dra-gpu-allocation",
+    "published_at": "2026-11-04T00:00:00+00:00",
+    "content_hash": "3085dac2dec9d21589d93c26e5aaf04e55b94e0c6109eab22fbfc94e6d314584",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes 1.34의 DRA를 통해 GPU 자원을 개수 기반에서 메모리·아키텍처·NVLink 조건 기반으로 동적 할당하고, CDI 스펙 표준화로 MIG 설정을 자동화하며, Device Plugin 방식을 대체하는 GPU 스케줄링 패러다임 전환"
+  },
+  {
+    "article_id": "b7adbb1c797221d1",
+    "company": "kt cloud",
+    "title": "[기술 분석] Ampere부터 Vera Rubin까지, GPU 진화가 바꾼 북미 AIDC 인프라",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-gpu-roadmap-aidc-liquid-cooling",
+    "published_at": "2026-11-04T00:00:00+00:00",
+    "content_hash": "73713d3e47465305023935eb691898572a28bb1ec29b687e2f92d54b4b0bd572",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "GPU 세대 진화(Ampere에서 Vera Rubin)에 따른 단일 칩 TDP 급증으로 인한 AI 데이터센터 인프라의 근본적 재설계: 480V 고압 직결 배전·천장형 트랙 버스웨이·직접액체냉각(DLC) 기술을 적용한 초고밀도 전력·냉각 시스템 구축"
+  },
+  {
+    "article_id": "9390b8356f25457a",
+    "company": "kt cloud",
+    "title": "[프로모션] kt cloud Backup 소산 서비스 프로모션",
+    "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-backup-offsite-promotion",
+    "published_at": "2026-11-02T00:00:00+00:00",
+    "content_hash": "6d39ecd3b8bc25745512344b09dcef550fdbfebfd8d600ea496fea2cd2fec185",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "6058d94f6f5a0034",
+    "company": "kt cloud",
+    "title": "케클s피드 10월호｜기술 경쟁력, 보이지 않는 곳에서 결정된다",
+    "url": "https://tech.ktcloud.com/entry/202610-ktcloud-newsletter",
+    "published_at": "2026-10-28T00:00:00+00:00",
+    "content_hash": "151e63c68e906a635803432273fad48af76127da66d48ba34829b9be157e8469",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "781c21f285bf2874",
+    "company": "kt cloud",
+    "title": "[케클러 인터뷰 시리즈] #6 - 백업만으로는 부족하다, 공공 DR의 새로운 기준",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gov-DR",
+    "published_at": "2026-10-28T00:00:00+00:00",
+    "content_hash": "dea08973172fefee05aae54c426fbba697968689549161e4dbb054b9aba16175",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "공공기관 정보시스템 재해복구(DR)에서 Multi-AZ·Multi-Region 클라우드 아키텍처와 GSLB를 활용한 실시간 서비스 전환·자동화 오케스트레이션으로 데이터 복제뿐 아니라 애플리케이션·네트워크·인증 시스템의 통합 복구 역량 확보"
+  },
+  {
+    "article_id": "5bd916591de9821c",
+    "company": "kt cloud",
+    "title": "[기술해설] 데이터센터를 지키는 마지막 방어선, 소방 설비에 대하여",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-datacenter-fire-safety-systems",
+    "published_at": "2026-10-27T00:00:00+00:00",
+    "content_hash": "731be3ee2ff91e5b99e38764a96b988b4417f65450af16d5d7dfee290e7cc9f0",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 데이터센터 화재 대응에서 서버실·배터리실 등 공간별로 공기흡입형 조기감지설비·가스계/수계 소화설비·방화격벽·내화충전을 조합하고 배터리 열폭주(Thermal Runaway) 대비 설계·시공·운영 체계를 확보하여 서비스 가용성을 보호"
+  },
+  {
+    "article_id": "02491dde665dda3a",
+    "company": "kt cloud",
+    "title": "[인사이트] AI 트랜스포메이션의 진짜 병목은 어디인가? 네트워크 인프라가 맞이한 거대한 지각변동",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ai-network-traffic-wan-architecture",
+    "published_at": "2026-10-27T00:00:00+00:00",
+    "content_hash": "b4577b5d13cedf8069a9cf07b3a6fd305552c98855b79dbc56d0ea95b74ba617",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 워크로드의 대용량 지속 트래픽·장기 세션·높은 업스트림 비중으로 인한 네트워크 병목 현상을 완전 무손실 환경·대역폭 격리·WAN 아키텍처 재편으로 해결하여 GPU 클러스터의 작업 완료 시간(JCT) 최적화"
+  },
+  {
+    "article_id": "8cc94785d05490d8",
+    "company": "kt cloud",
+    "title": "[트렌드 리포트] AI로 데이터센터를 운영하는 시대, 현장은 얼마나 준비됐을까?",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-trendreport",
+    "published_at": "2026-10-27T00:00:00+00:00",
+    "content_hash": "a8bfca81e0fa4be2fcc50a2f5cb2d74cf89962dbc4f8736753d31fa22968b55c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "eb860fc6b96e75b9",
+    "company": "kt cloud",
+    "title": "[현장 스케치] AI 데이터센터의 미래를 만나다! - Tech Week Singapore 2026",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-tech-week-singapore-ai-datacenter-trends",
+    "published_at": "2026-10-21T00:00:00+00:00",
+    "content_hash": "f2523c40c4032e8ae9c059ef7e19638ede08225c1e44780a4cc68895927530a9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "e350e98e5cc969b7",
+    "company": "kt cloud",
+    "title": "[분석] AI 데이터센터 냉방 시스템의 Fail-Safe: 마지막 방어선 래칭릴레이",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-datacenter-cooling-fail-safe-latching-relay",
+    "published_at": "2026-10-21T00:00:00+00:00",
+    "content_hash": "1b43483b3451f1dfb0c0c4f4f28e9d51883299eff0659076f48427c61090770d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 데이터센터 냉방 설비의 signal fail 문제를 래칭릴레이를 통한 pulse control 방식으로 해결하여 PLC 오동작으로 인한 연쇄 셧다운을 차단하는 fail-safe 메커니즘."
+  },
+  {
+    "article_id": "ae9751c3af4721f2",
+    "company": "kt cloud",
+    "title": "[인사이트] 로봇은 왜 챗봇과 GPU 수요가 다를까? 피지컬 AI 시대의 인프라 전략",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-physical-ai-rfm-gpu-infrastructure",
+    "published_at": "2026-10-21T00:00:00+00:00",
+    "content_hash": "3aec68031e410d25d127c99deb6204528e4d7bf7e33b45ced917908542d1a2ed",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Robot Foundation Model이 LLM과 달리 Omniverse/Cosmos 시뮬레이션을 통한 synthetic 데이터 생성, 대규모 학습, 엣지 추론을 동시에 요구하여 GPU를 학습·시뮬레이션·엣지 세 단계에서 사용하는 구조적 차이와 데이터 주권을 고려한 on-premise 클라우드 인프라의 필요성."
+  },
+  {
+    "article_id": "417a1b3abd75cfc6",
+    "company": "kt cloud",
+    "title": "[기술해설] AI 질문 한 줄은 얼마나 많은 에너지를 쓸까? 데이터센터가 지능을 만드는 법",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ai-data-center-power-liquid-cooling",
+    "published_at": "2026-10-21T00:00:00+00:00",
+    "content_hash": "74f958c0cb8fd8d4748831d848c6c715e3620c35214c1c94467f3cd4b6a3f791",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 연산의 토큰 단위 에너지 소비를 역학적으로 분석하고, 30MW급 데이터센터에서 랙당 80kW 고밀도 환경의 열을 direct-to-chip 액체냉각과 버스웨이 고전류 공급으로 해결하여 PUE 1.1 수준의 고효율 운영을 구현하는 설계."
+  },
+  {
+    "article_id": "23ad3f6f16a7acaf",
+    "company": "kt cloud",
+    "title": "[현장 스케치] AI 인프라의 경쟁력은 '운영' - KubeCon China 2026",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-kubecon-china-ai-infrastructure-operations",
+    "published_at": "2026-10-14T00:00:00+00:00",
+    "content_hash": "79c9baab7aeb2f8eab711a296852ca4d0fdd9d03675fcf5fd771a875c030c431",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "805f2df2db194366",
+    "company": "kt cloud",
+    "title": "[분석] DDoS 환경에서 OVS kernel datapath 성능 붕괴",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ovs-ddos-datapath-collapse",
+    "published_at": "2026-10-14T00:00:00+00:00",
+    "content_hash": "8aecc1451dc1c279c371126560385ad3cb4708d52fd5c6b885551fa9b20a1d5a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "무작위 DDoS 공격에서 OVS datapath의 locality 가정이 붕괴되어 upcall storm과 TSS mask explosion이 발생하는 메커니즘을 분석하고 XDP/TC eBPF 필터링 및 하드웨어 flow director를 통한 커널 우회 방식으로 대응하는 성능 복구 전략."
+  },
+  {
+    "article_id": "819fd89161b48581",
+    "company": "kt cloud",
+    "title": "[AI활용] AI가 만든 코드, 팀은 어떻게 관리하나?",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ai-code-governance-harness",
+    "published_at": "2026-10-14T00:00:00+00:00",
+    "content_hash": "1ea714697b51a83b8a1830970c18377d345cd2668b363b32af3ecd8f80333588",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI로 생성된 Terraform 인프라 코드의 팀 거버넌스를 명명 규칙·태그·보안 정책 등을 YAML 룰로 명문화하고 GitHub PR 단계에서 자동 검증하는 Harness 시스템으로 구현하여 사람의 판단을 대체하지 않으면서 기계적 합치성을 강제하는 방식."
+  },
+  {
+    "article_id": "d930aeb380cc81cc",
+    "company": "kt cloud",
+    "title": "[웨비나 후기] AI 시대, 데이터센터 운영의 기준을 높이다",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-webinar-review",
+    "published_at": "2026-10-13T00:00:00+00:00",
+    "content_hash": "5843b8d797e88c8cad94022bbb136a56dcc0abb7a721b7f252c72e0740fbbfac",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "6992621e055f69b9",
+    "company": "kt cloud",
+    "title": "[분석] 보이지 않는 생명줄, 데이터센터 접지(Grounding) 설비",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-data-center-grounding-maintenance",
+    "published_at": "2026-10-08T00:00:00+00:00",
+    "content_hash": "96e1dc644cf497d4238e756a2d4f851b364e886a0c2000add646aaa7528924f3",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "데이터센터 감전·서지 사고를 방지하기 위해 메쉬 접지망과 캐드웰딩 발열용접으로 접지 저항을 극저값으로 유지하고, 토양 노후화에 따른 접지 저항 상승을 접지극 병렬 타설·심타 공법·누설전류 모니터링으로 보강하는 대지 연결 시스템 설계 및 운영."
+  },
+  {
+    "article_id": "cedde8f75ea4421b",
+    "company": "kt cloud",
+    "title": "[기술해설] Agentic AI 시대의 Kubernetes 인프라 활용: Agent Sandbox 입문",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-kubernetes-agent-sandbox-crd",
+    "published_at": "2026-10-08T00:00:00+00:00",
+    "content_hash": "9586e98b035c64b3ef3a72aad6fb66ce498a9d6a2fd2d73e50f41bd75912584d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Kubernetes에서 외부 임의 코드를 안전하게 격리 실행하는 Agentic AI 워크로드를 위해 Agent Sandbox CRD와 gVisor/Kata 런타임을 활용한 강화된 격리 메커니즘 도입"
+  },
+  {
+    "article_id": "f64aed630bd1f67c",
+    "company": "kt cloud",
+    "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out",
+    "published_at": "2026-10-08T00:00:00+00:00",
+    "content_hash": "55f2196bf2f2a1bccdcd6ea0fc298e697f4681f70c23d40181d3ad3e5937d405",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "b10c52163dbd4517",
+    "company": "kt cloud",
+    "title": "[플랫폼설계] DevOps에서 Platform Engineering으로: kt cloud의 여정",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-platform-engineering-developer-portal",
+    "published_at": "2026-10-02T00:00:00+00:00",
+    "content_hash": "43b7b7673abca6a96ecf54f3a9b28676b9b6dcf7be9dc716d190e176d2603e45",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "개발자의 인지 부담을 줄이기 위해 ArgoCD, Kyverno, Harbor, Vault, Prometheus+Grafana를 통합한 Platform Portal과 골든 패스를 구현하여 Kubernetes 복잡성을 추상화"
+  },
+  {
+    "article_id": "0c6e2de5625145aa",
+    "company": "kt cloud",
+    "title": "[AI활용] AI 자동화, 어디서부터 시작해야 할까?",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-ai-automation-maintainable-design",
+    "published_at": "2026-10-02T00:00:00+00:00",
+    "content_hash": "f38a52610a3f47f9bd1a9d560b535ce3491e0384c4b3dce174c049fca57125e9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "암묵지를 CSV, YAML 같은 기계 가독 데이터로 구조화하고 하드코딩을 제거하여 AI 생성 자동화 코드의 유지보수성과 확장성 확보"
+  },
+  {
+    "article_id": "cb2da25dbb558a4c",
+    "company": "kt cloud",
+    "title": "케클s피드 9월호｜kt cloud summit 2026, 고객의 AX를 현실로 만드는 인프라 전략",
+    "url": "https://tech.ktcloud.com/entry/202609-ktcloud-newsletter",
+    "published_at": "2026-09-30T00:00:00+00:00",
+    "content_hash": "58a562b32dca01fc4b2015008412c68494a73180c56573564320e0bc05825e64",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "5c34ef5fe2b10eb4",
+    "company": "kt cloud",
+    "title": "[인사이트] 발전소에서 서버 랙까지, AI 시대 데이터센터 전력의 대장정",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-ai-datacenter-power-grid",
+    "published_at": "2026-09-29T00:00:00+00:00",
+    "content_hash": "021e104336b713427e680ae722f6e23ea429bdbdb4ecb75a2b65a82f7e09a0f5",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 데이터센터 대규모 전력 수요(GW급)를 충족하기 위해 계통 접속 절차, 송배전 용량 제약, 고조파 및 주파수 안정성을 고려한 입지 분산, 800VDC 전력 아키텍처, 액체냉각 등 종합적 전력 인프라 설계"
+  },
+  {
+    "article_id": "445e775646c40e1d",
+    "company": "kt cloud",
+    "title": "[활용사례] DevOps 엔지니어가 주목하는 MCP 생태계와 kt cloud PLATFORM 적용기",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-devops-mcp-integration",
+    "published_at": "2026-09-23T00:00:00+00:00",
+    "content_hash": "2eb9b8efa17629bcb4434b101c0c78390535652e5501d5ea13c7eb01b0b07ce3",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "MCP 표준을 통해 Claude가 Kubernetes, GitHub, ArgoCD, Slack에 타입 안전하고 인증된 방식으로 접근하여 DevOps 트러블슈팅 시간 단축 및 배포 거버넌스 강화"
+  },
+  {
+    "article_id": "9c2a1a4d7c868c2b",
+    "company": "kt cloud",
+    "title": "[기술분석] AI 추론 메모리 병목과 서버 아키텍처 변화",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-ai-inference-memory-bottleneck",
+    "published_at": "2026-09-23T00:00:00+00:00",
+    "content_hash": "22ff4f119f1460d455da846cc149b66b2f476357ec4583a9b61b6d28a787e377",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 추론에서 KV Cache 메모리 병목을 해결하기 위해 GPU HBM, Host DRAM, NVMe SSD, 고성능 스토리지를 계층화하고 CPU, DPU, NIC를 함께 최적화한 멀티메모리 아키텍처 도입"
+  },
+  {
+    "article_id": "59bdf45f8537e775",
+    "company": "kt cloud",
+    "title": "[현장 스케치] 당신의 비즈니스를 위한 AX, kt cloud summit 2026",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-summit",
+    "published_at": "2026-09-23T00:00:00+00:00",
+    "content_hash": "fb6c063b5406c300f6c16fbaa1f079f391d1dd26214c0603c1c99f5cd3ea3b6a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "2ec6c0842ae8e333",
+    "company": "kt cloud",
+    "title": "[구현사례] 신규 프로젝트를 복제 한 번으로 시작하기: 보일러플레이트 템플릿 표준화",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-boilerplate-ai-coding-standards",
+    "published_at": "2026-09-22T00:00:00+00:00",
+    "content_hash": "a66b5e48fa22c1b7b9a50b00e5926c1f2161f5d5d38ab89f1b5089e705077fcc",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "신규 프로젝트 개발 시 반복되는 기반 기능(인증, 권한, 로깅)을 보일러플레이트 템플릿으로 표준화하고, AI 코딩 지침과 AI Skill을 통합해 개발 속도와 코드 품질을 동시에 확보하며, MCP와 Bot으로 협업 워크플로우까지 자동화하는 개발 환경 구축."
+  },
+  {
+    "article_id": "fa1ffc48712d78ca",
+    "company": "kt cloud",
+    "title": "[아키텍처] 이기종 데이터 통합 설계, 모니터링 통합에서 얻은 3가지 경계",
+    "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-data-integration-architecture-boundaries",
+    "published_at": "2026-09-22T00:00:00+00:00",
+    "content_hash": "efafd163597ed2ce4d9ccf5b45044bec8231cb2051d0d1c955819a70342cae1f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "이기종 모니터링 도구에서 발생하는 이벤트를 통합관제하는 시스템에서 수집·식별·소비 계층의 경계를 명확히 설계해 새로운 데이터 소스 추가 시 영향 범위를 격리하고, Read Model 패턴과 공통 약속(인터페이스 계약, 코드값 사전)으로 확장성 있는 이기종 데이터 통합 아키텍처 구현."
+  },
+  {
+    "article_id": "65d06cab72323306",
+    "company": "kt cloud",
+    "title": "[kt cloud 웨비나] AI 시대, 데이터센터 운영의 기준을 높이다",
+    "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-webinar",
+    "published_at": "2026-09-16T00:00:00+00:00",
+    "content_hash": "79fe1ba0d08c5675ef99b3c16c3a34016199279a4e5387a51ef5ff0cac208d2b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  }
+]

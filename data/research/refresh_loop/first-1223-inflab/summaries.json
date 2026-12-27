@@ -1,0 +1,44 @@
+[
+  {
+    "article_id": "6b12201bbdfd9715",
+    "company": "인프랩 / 인프런",
+    "title": "운영 DB master 권한을 회수하기까지",
+    "url": "https://tech.inflab.com/20261128-db-schema-auto-migration/",
+    "published_at": "2026-12-08T10:00:00+00:00",
+    "content_hash": "61b467af3f87b33afa36ce4a4712a33ad1fa5a5f966d413e8e97b482a8c924f5",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "데이터베이스 스키마 변경을 git-based workflow(Flyway)로 자동화하면서 운영 DB 마스터 권한을 회수하고, lock_timeout과 statement_timeout 설정으로 DDL 실행 시 서비스 가용성 보장."
+  },
+  {
+    "article_id": "f5ddbe48c122b67e",
+    "company": "인프랩 / 인프런",
+    "title": "카드 롤링 애니메이션 최적화 삽질기",
+    "url": "https://tech.inflab.com/20261108-animation-optimization/",
+    "published_at": "2026-11-23T13:00:00+00:00",
+    "content_hash": "c5cb74492a90cfc5b751e4b3c8ca0361727a293a2625e5f4a1cf5f53713c2456",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "requestAnimationFrame과 단일 마스터 클럭을 활용하여 카드 롤링 애니메이션의 타이밍 드리프트를 해결하고, transform/opacity 애니메이션과 visibilityState 감지로 렌더링 성능 최적화."
+  },
+  {
+    "article_id": "f67d298556b0613b",
+    "company": "인프랩 / 인프런",
+    "title": "Jenkins 배치 220개를 Temporal로 옮기며 고민한 것들",
+    "url": "https://tech.inflab.com/20261009-jenkins-to-temporal/",
+    "published_at": "2026-10-20T10:00:00+00:00",
+    "content_hash": "803c0567e2b63cc186b15d194910210215d8b01c47e611a3274fe642ecfe126e",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Jenkins의 디스크 관리와 플러그인 의존성 문제를 해결하기 위해 Temporal 워크플로 엔진과 Kubernetes Job으로 배치 시스템 이관하면서, 공용 라이브러리로 스케줄 정의, 실행, 알림을 통일."
+  }
+]

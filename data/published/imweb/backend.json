@@ -7,10 +7,10 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:30:02Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
@@ -30,7 +30,7 @@
       "id": "dom-imweb-02",
       "label": "AI 에이전트 활용 백엔드 자동화 및 안정성 개선",
       "counts": {
-        "blog": 7
+        "blog": 14
       },
       "evidenceIds": [
         "ev-6ff7754aa458f816",
@@ -39,7 +39,14 @@
         "ev-b408c43dd9f91626",
         "ev-e230219a37c5ce13",
         "ev-0e3094410d7d9333",
-        "ev-52298ae6a824a917"
+        "ev-52298ae6a824a917",
+        "ev-36f5ac5c8ba6674c",
+        "ev-7df15b6b6c36cbdc",
+        "ev-5740f5d2f95f0774",
+        "ev-9171be9742aa9ecf",
+        "ev-33e644d44428c5bf",
+        "ev-5783093aa37c30b0",
+        "ev-d15ff1447bbeeb61"
       ]
     },
     {
@@ -191,6 +198,47 @@
         ],
         "evidenceIds": [
           "ev-15abc33fbaa4c1eb"
+        ]
+      },
+      {
+        "id": "sg-9b4f758699fad3e4",
+        "title": "이벤트 트래픽 기록으로 전용 서버 대수를 병목별로 계산하는 산정기 만들기",
+        "body": "이벤트 서버 대수를 평균 지표와 초당 요청 수로 잡으면 크게 틀립니다. 아임웹은 넓은 시간 창의 평균이 피크를 2배에서 3.5배까지 희석했고, 실제 병목이 nginx가 아니라 PHP-FPM 워커라는 점을 뒤늦게 확인했습니다. 가짜 이벤트 트래픽 로그를 만들어 가장 바쁜 5분 기준으로 대수를 계산하고, 워커 점유·서버 포화도·초당 요청 수 중 가장 큰 값을 쓰는 산정기를 직접 만들어 보세요. 같은 입력에는 같은 답이 나오고, 틀렸을 때 어느 계산 줄이 틀렸는지 찾을 수 있게 설계하는 것이 핵심입니다.",
+        "steps": [
+          "이벤트 전후 구간의 접속·응답 시간·워커 점유를 5분 단위로 담은 가짜 트래픽 로그를 생성한다",
+          "넓은 시간 창 평균과 가장 바쁜 5분 기준으로 각각 필요 대수를 구해 피크가 얼마나 희석되는지 비교한다",
+          "풀 전체 워커 점유, 가장 바쁜 서버의 포화도, 초당 요청 수로 필요 대수를 따로 구하고 그중 가장 큰 값을 채택한다",
+          "이벤트 이력이 없는 신규 고객사에는 최소 보장 대수를 적용하고, 회고 기록이 쌓일수록 자기 기록으로 계산한 대수의 비중을 키운다",
+          "같은 입력이 항상 같은 대수를 내는지 테스트하고, 결과마다 어떤 기준이 대수를 정했는지 함께 출력한다"
+        ],
+        "domainId": "dom-imweb-02",
+        "coversItemIds": [
+          "perf-tuning",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-9171be9742aa9ecf"
+        ]
+      },
+      {
+        "id": "sg-e3cd7302f9f2213a",
+        "title": "재발 횟수로 에이전트 규칙의 수명을 관리하는 CLI 만들기",
+        "body": "에이전트가 실수할 때마다 지침 파일에 한 줄씩 추가하면 중복 규칙이 쌓이고, 매 세션 프롬프트에 넣을 규칙을 고르는 기준도 없어집니다. 아임웹은 JVM 세대별 GC에서 착안해 같은 실수가 다시 기록될 때만 age를 올리고, eden→survivor→승격으로 규칙의 생명 주기를 관리했습니다. 규칙 엔트리를 근거와 함께 기록하고 id 하나로 되돌릴 수 있게 하며, 재발 빈도로 개요에 넣을 규칙을 고르는 CLI를 로컬 파일만으로 만들어 보세요. 재발하지 않는 규칙을 삭제하지 않고 개요에서만 빼는 이유를 직접 설계해 보면 좋습니다.",
+        "steps": [
+          "규칙 엔트리를 종류·본문·age·재발 근거 목록과 함께 파일로 저장한다",
+          "같은 실수가 다시 기록될 때만 age를 1 올리고 문구 수정에는 올리지 않는다",
+          "엔트리마다 변경 전후 스냅샷을 이력 파일에 남기고 id 하나로 되돌리는 rollback 명령을 만든다",
+          "종류별 6개까지만 age 내림차순으로 개요에 싣고 age가 같으면 최근에 만든 엔트리를 우선한다",
+          "첫 기록과 마지막 기록 사이가 14일 이상이면서 age가 4 이상인 엔트리를 승격 후보로 보고하고, 승인 없이는 상시 규칙으로 옮기지 않는다",
+          "30일 동안 재발하지 않은 age 1 엔트리는 개요에서만 제외하고 본문은 남기며, 다시 기록되면 survivor로 복귀하는지 테스트로 검증한다"
+        ],
+        "domainId": "dom-imweb-02",
+        "coversItemIds": [
+          "state-flow",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-33e644d44428c5bf"
         ]
       }
     ],
@@ -403,6 +451,55 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.imweb.me/posts/infra-claude-onboarding/"
+    },
+    {
+      "id": "ev-36f5ac5c8ba6674c",
+      "title": "DevOps 에이전트를 축구팀처럼 운영하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/devops-bot-to-ai-agent-team/"
+    },
+    {
+      "id": "ev-7df15b6b6c36cbdc",
+      "title": "공격이 4배 늘어도 버티는 서비스 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/infra-security-ai-response/"
+    },
+    {
+      "id": "ev-5740f5d2f95f0774",
+      "title": "해커톤에서 탄생한 AI 회의 비서 ‘아임타임’",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/slack-meeting-scheduler-bot/"
+    },
+    {
+      "id": "ev-9171be9742aa9ecf",
+      "title": "서버 터질까 봐 만든 도구, 돈 내고 쓰는 기능이 되기까지",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/event-traffic-autoscaling-imturbo/"
+    },
+    {
+      "id": "ev-33e644d44428c5bf",
+      "title": "에이전트 하네스 규칙의 수명 관리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/agent-rule-lifecycle-gc/"
+    },
+    {
+      "id": "ev-5783093aa37c30b0",
+      "title": "에이전트도 읽는 디자인 시스템, Clay 개편기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/design-system-with-ai/"
+    },
+    {
+      "id": "ev-d15ff1447bbeeb61",
+      "title": "인프라팀에 업무 요청이 들어오면 5분동안 벌어지는 일",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.imweb.me/posts/ai-triage-oncall-automation/"
     },
     {
       "id": "ev-fdd543352342f5ac",

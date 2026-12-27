@@ -1,0 +1,167 @@
+{
+  "loop_id": "first-1224-myrealtrip-rejudge",
+  "company": "마이리얼트립",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-24T15:00:02+00:00",
+  "finished_at": "2026-12-24T15:00:28+00:00",
+  "status": "completed",
+  "token_budget": 1500000,
+  "tokens_used": 25140,
+  "ship": false,
+  "steps": [
+    {
+      "key": "rejudge",
+      "step": "③'",
+      "name": "엔지니어링 글 다시 판정 반영 (Sonnet 5.5)",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/rejudge_engineering.py",
+        "--judgments",
+        "data/research/refresh_loop/first-1224-rejudge/judgments.json",
+        "--overrides",
+        "data/research/refresh_loop/first-1224-rejudge/overrides.json",
+        "--source-glob",
+        "data/research/refresh_loop/first-1223-*/summaries.json",
+        "--collect-run",
+        "first-1223m",
+        "--company",
+        "마이리얼트립",
+        "--areas-file",
+        "group4_areas.json",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-myrealtrip-rejudge"
+      ],
+      "started_at": "2026-12-24T15:00:02+00:00",
+      "seconds": 0.8,
+      "ended_at": "2026-12-24T15:00:03+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "judged": 6,
+          "removed": 1,
+          "to_attach": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-myrealtrip-rejudge",
+        "--company",
+        "마이리얼트립",
+        "--areas-file",
+        "group4_areas.json",
+        "--allow-empty"
+      ],
+      "started_at": "2026-12-24T15:00:03+00:00",
+      "seconds": 3.0,
+      "ended_at": "2026-12-24T15:00:06+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 0,
+          "assigned": 0
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-myrealtrip-rejudge",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-24T15:00:06+00:00",
+      "seconds": 22.1,
+      "ended_at": "2026-12-24T15:00:28+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 4,
+          "combos": 4,
+          "generated": 4,
+          "new": 1,
+          "deepen": 0,
+          "new_article_evidence": 0,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 31,
+          "trimmed": 0,
+          "removed": 2,
+          "cited_more": 0,
+          "no_call": 2
+        },
+        "tokens": {
+          "input": 13482,
+          "output": 2414,
+          "cache_read": 9244,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 4/4조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1224-myrealtrip-rejudge",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-24T15:00:28+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-24T15:00:28+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 4,
+          "published": 4,
+          "new_article_evidence": 0,
+          "removed_evidence": 4,
+          "suggestions_after": 32,
+          "suggestions_unchanged": 31,
+          "cards_citing_new": 0
+        },
+        "human_touches": 0,
+        "note": "myrealtrip/backend 게시; myrealtrip/data-ai 게시; myrealtrip/frontend 게시; myrealtrip/mobile 게시"
+      },
+      "status": "ok"
+    }
+  ]
+}

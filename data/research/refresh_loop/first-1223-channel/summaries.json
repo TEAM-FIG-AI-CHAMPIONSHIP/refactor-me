@@ -1,0 +1,446 @@
+[
+  {
+    "article_id": "6578fa2afc194f34",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "사람이 기억하던 보안을 시스템이 기억하게",
+    "url": "https://tech.channel.io/kr/articles/security-number-verification-93316251",
+    "published_at": "2026-12-17T11:55:22+00:00",
+    "content_hash": "2d9895eda47ac4786631f2b23a6867c97c61159f52f8d730cc10a10a0cf4f11a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "통신서비스 제공자의 보안 의무를 충족하기 위해 개인정보 처리와 권한 검증을 사람에서 시스템으로 옮기고, 필요한 서류 확인은 사람이 판단하도록 역할을 분리하여 설계."
+  },
+  {
+    "article_id": "41677b845fbc95f1",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "B2B 채널톡에서 A/B Test를 시작한 이유",
+    "url": "https://tech.channel.io/kr/articles/ai-agent-ab-testing-1737122e",
+    "published_at": "2026-12-17T06:56:08+00:00",
+    "content_hash": "ed846e039e365f35d8c62ce4ea46b32dc3cfafcd56b6e2f93d73c6965db94819",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "비결정론적 AI 에이전트의 배포 영향을 정량적으로 측정하기 위해 무작위 사용자챗 분할을 통한 A/B 테스트 플랫폼을 구축하고, Thompson Sampling으로 실시간 배포 범위 최적화."
+  },
+  {
+    "article_id": "6466f66f04ab16f7",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "상담 대화가 쌓이면 AI도 똑똑해질까?",
+    "url": "https://tech.channel.io/kr/articles/ai-customer-support-knowledge-1bfbd426",
+    "published_at": "2026-12-11T11:23:16+00:00",
+    "content_hash": "952735a2c406afbbb74a7abbc5b5266e70dba447b729bef1fb0f15f9b494be26",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "상담사의 답변 대화에서 Knowledge Gap을 자동 추출하고 기존 지식 문서와 매칭하여 아티클 생성·수정 제안을 만들되, 운영자 승인으로 검증한 후에만 반영하는 LLM Wiki 구조."
+  },
+  {
+    "article_id": "c136479f7a58d856",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "VoiceALF E2E 벤치마크 구축기",
+    "url": "https://tech.channel.io/kr/articles/voice-agent-real-phone-calls-29e36f7a",
+    "published_at": "2026-12-11T10:22:46+00:00",
+    "content_hash": "514693710daba2db0b9441952d343c757af240547d2d7221647f3927bb5884a6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "음성 상담 에이전트가 실제 전화에서 업무 수행과 대화 관리를 동시에 얼마나 잘하는지 측정하기 위해 SIP 기반 E2E 벤치마크를 구축하고 한국어 고객 페르소나와 합성 고객사로 테스트."
+  },
+  {
+    "article_id": "c398a0c1dbda78ef",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "봇이 이렇게까지 대답한다고요?",
+    "url": "https://tech.channel.io/kr/articles/dont-ask-me-ask-my-bot-889375d3",
+    "published_at": "2026-12-10T08:59:35+00:00",
+    "content_hash": "68cb2fc0fe8d4efbd9d4472e21ac06cb349fd4d4a4e60f3e32e3cf71084ac0c9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "팀챗 검색 기반 폴링으로 Claude 세션을 호출하는 사내 AI 봇을 구축하되, 호출 기록 데이터로 느린 단계와 오답을 파악하고 모델·effort 설정과 권한 규칙을 반복 개선."
+  },
+  {
+    "article_id": "b871f94f4d8fe8af",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "하루 150만건의 에러, AI로 자동 사냥하기",
+    "url": "https://tech.channel.io/kr/articles/frontend-observability-ai-10bb47e3",
+    "published_at": "2026-12-02T07:14:16+00:00",
+    "content_hash": "50030074a0e33466531aaf32a8dd067f83c24eb5145d7f9598aa7a712cb97092",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "웹 제품의 성능 기준을 정의하고 에러 수집 구조를 재설계하여 노이즈를 제거한 후, AI 에이전트가 Datadog과 사용자 제보 이슈를 자동 분류·수정하고 배포까지 실행하는 시스템 구축."
+  },
+  {
+    "article_id": "fe2de89719dcd11e",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "[신청 마감] ​AI와 함께한 2026년, 같이 회고해요!",
+    "url": "https://tech.channel.io/kr/articles/2026-year-end-meetup-71f36e1f",
+    "published_at": "2026-11-30T09:06:35+00:00",
+    "content_hash": "19f3e9656ab0b8639a17f33d393133fee9654fd5506d07578e46f1f7a565bfc7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "45b2b4afdf834a77",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "LLM의 다음 변곡점: 루프 트랜스포머",
+    "url": "https://tech.channel.io/kr/articles/llm-looped-transformers-978765a4",
+    "published_at": "2026-11-27T04:51:54+00:00",
+    "content_hash": "57b6c102b9da980470dc46a2029f0dff14b1a3acd332d2969191121659aba299",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "루프 트랜스포머로 같은 가중치를 반복 통과시켜 추가 파라미터 없이 유효 깊이를 늘리는 모델 구조를 분석하고, Inkling-2-mini의 채널톡 벤치마크 성능을 평가."
+  },
+  {
+    "article_id": "230a82e3359e49ab",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "백엔드 개발자 한 명이 팀처럼 일하는 법",
+    "url": "https://tech.channel.io/kr/articles/how-to-work-like-a-team-of-one-d87a6773",
+    "published_at": "2026-11-19T05:05:55+00:00",
+    "content_hash": "b9e007081c6d4664d70e39f7067a05646af78862d78a748ec800f570b3460487",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트를 활용하여 단일 개발자가 여러 세션을 병렬로 운영하면서 Linear 이슈 처리부터 CI/CD, 코드 리뷰, E2E 테스트, 머지 후 검증까지 자동화하는 하네스 시스템 구축"
+  },
+  {
+    "article_id": "ada256cb677ff85c",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "베지어 다시 짓기 (2) : 클로드 코드로 컴포넌트 만들기",
+    "url": "https://tech.channel.io/kr/articles/figma-library-with-claude-code-92cd237e",
+    "published_at": "2026-11-16T07:18:03+00:00",
+    "content_hash": "7f5a7e7b02131caee27086b054bdf2e9c0bd91af887f558bd6681015f3a8cc89",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Claude Code와 함께 피그마 라이브러리에서 웹/모바일 컴포넌트 70종을 제작하면서 decision-log.md, plugin-api-workaround.md, figma-safety-gate.sh, bezier-figma-auditor 등의 문서와 도구로 AI의 메모리 부족과 기획 변경 추적 문제를 해결"
+  },
+  {
+    "article_id": "fbb19c6ed1a77679",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "베지어 다시 짓기 (1) : 사람과 AI를 위한 디자인 시스템",
+    "url": "https://tech.channel.io/kr/articles/humans-and-ai-design-system-8029b017",
+    "published_at": "2026-11-16T06:21:59+00:00",
+    "content_hash": "1c1ccd5251d5ed3d29f6790382a4f6b61c86d511cb1252fe123386828c35cc43",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "ProseMirror 기반 디자인 시스템을 Readable/Extensible/Clear by Default 원칙으로 재설계하면서 각 컴포넌트별 spec.md 기준 문서, 피그마 슬롯과 Base.md를 통해 AI와 개발자 모두 활용 가능한 구조 구축"
+  },
+  {
+    "article_id": "d5a9488b0023071f",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "아이폰 듀오, 일주일만에 대응 완료한 이야기",
+    "url": "https://tech.channel.io/kr/articles/supporting-iphone-duo-oneweek-734f3b31",
+    "published_at": "2026-11-13T10:06:43+00:00",
+    "content_hash": "d4f89066bd371979a3a3c36e6ae6eae1c35fafd9ec1faae8e2641126c7a31cd6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "iPhone 16 Pro 폴더블 화면의 Reserved Region과 Vertical Controls, Safe Area 대응을 위해 실기기 테스트를 통해 커스텀 UINavigationController와 UITabBar의 레이아웃 처리를 1주일 내에 완료"
+  },
+  {
+    "article_id": "9b37004ca4173dad",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "라이브러리만 붙이면 동시편집은 끝일까요?",
+    "url": "https://tech.channel.io/kr/articles/collaborative-editing-2-client-4a41f407",
+    "published_at": "2026-11-12T04:44:34+00:00",
+    "content_hash": "5d890b80d7627fb0abb706cecf9b6e74c4535ac32f40c32848c0da658efa1949",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "기존 ProseMirror 에디터에 Yjs와 y-prosemirror 바인딩으로 동시편집을 연결하면서 문서 모델 동기화 흐름, mutex를 통한 재진입 방지, origin을 이용한 로컬/원격 변경 구분, ProseMirror 공통 패키지와 external 설정으로 의존성 중복 문제 해결"
+  },
+  {
+    "article_id": "85ecd7b0fe6e9616",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "동시편집 중 서버에서 일어나는 일",
+    "url": "https://tech.channel.io/kr/articles/collaborative-editing-1-server-92aef2a0",
+    "published_at": "2026-11-12T04:44:19+00:00",
+    "content_hash": "b0abadb323f91374a4198199f1890fa32e7ea87f36e6ef726f416cb58c1718a6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "기존 버전 관리 문서 시스템을 Yjs CRDT 기반 동시편집 구조로 마이그레이션하면서 Yjs Doc과 Yjs update를 중심으로 클라이언트 동기화, 주기적 스냅샷 저장, Yjs-ProseMirror-blocks 형식 간 변환으로 RAG와 웹사이트 호환성 유지"
+  },
+  {
+    "article_id": "df85b3a4e95846ca",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "데이터로 돌아보는 6번의 Channel Dev Meetup",
+    "url": "https://tech.channel.io/kr/articles/eng-culture-devmeetup-eda834e2",
+    "published_at": "2026-11-10T02:36:24+00:00",
+    "content_hash": "21566d651d870ad305043530576775e4b7be3668988b2fb3b0322358dfd6b8ab",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "1b0ab275ad194d54",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "[신청 마감] ​제품의 변화가 빠를수록 백엔드는 더 견고해야 합니다.",
+    "url": "https://tech.channel.io/kr/articles/backend-meetup-c55dd0c4",
+    "published_at": "2026-11-02T05:20:33+00:00",
+    "content_hash": "32edf483ab426d4e984252835585415e3da759e759a69da4515e030efb4ee61f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "e4b760a8029d9250",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "엔지니어링팀 유튜브까지 해야했을까?",
+    "url": "https://tech.channel.io/kr/articles/engineering-culture-dev-talk-ccd02a62",
+    "published_at": "2026-10-29T10:18:56+00:00",
+    "content_hash": "d808d01ea7cc76c7af8238630452f448f54911b49dbc380630f65ef44f067f40",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "9689942621f8a017",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "요즘 뜬다는 FDE, 왜 Voice AI랑 싸우고 있을까?",
+    "url": "https://tech.channel.io/kr/articles/field-asks-for-hundreds-call-e3ec1e4b",
+    "published_at": "2026-10-29T04:16:17+00:00",
+    "content_hash": "f565961ac9460d5be72f212e08615d28fa5892baf9aadc1ef43e63beec8f7565",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Voice AI 상담 흐름의 반복 검증 문제를 자동 QA 도구로 해결하되, 텍스트 기반 테스트에서 음성 완료 신호를 시뮬레이션하고 AI 평가로 대화 정확성을 검증하는 방식으로 구현"
+  },
+  {
+    "article_id": "e664f0e0488e1168",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "엔지니어 1명이 레포 170여 개를 pnpm 11로",
+    "url": "https://tech.channel.io/kr/articles/170-repos-to-pnpm11-db0bc143",
+    "published_at": "2026-10-28T03:48:37+00:00",
+    "content_hash": "5186c94bc0c75bad4f326cb70a247566845804302644fde61ed953bf095d9757",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "npm·yarn 170여 개 레포를 pnpm 11로 마이그레이션할 때 AI 실행과 독립적인 AI 채점을 조합한 검증 하네스로 버전 고정, 허용 목록, 빌드 산출물, 린트·테스트 결과를 계층별로 확인"
+  },
+  {
+    "article_id": "7624d9da43a392a1",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "우리가 굳이 엔지니어의 고민까지 기록하는 이유",
+    "url": "https://tech.channel.io/kr/articles/engineer-culture-dev-posting-d81e77cf",
+    "published_at": "2026-10-26T08:27:33+00:00",
+    "content_hash": "985373c4e28e0801afe48d2ce27c94bbbf6dd3aa6d3c50d92b53e21d532a8836",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "7c99c269df7af39d",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "AI가 먼저 거는 전화는 어떻게 만들까?",
+    "url": "https://tech.channel.io/kr/articles/when-ai-makes-the-first-call-e7597f39",
+    "published_at": "2026-10-23T04:49:25+00:00",
+    "content_hash": "4004b3cf1e53f844ae46d9c132926ef626b35440d825eb116f0fe0d727c385c5",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "아웃바운드 AI 전화의 응답 지연을 줄이기 위해 LLM을 발화 생성 대신 답변 분류에 사용하고, 의미론적 완결성 판단(SVAD)으로 고객 발화 종료 시점을 정확히 감지하며, TypeSafe AI의 Jev 모델로 LLM 응답 시간을 65% 단축"
+  },
+  {
+    "article_id": "b1be7551781799aa",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "Module Federation: singleton이면 당연히 하나겠죠?",
+    "url": "https://tech.channel.io/kr/articles/module-federation-singleton-c33a7784",
+    "published_at": "2026-10-21T06:43:49+00:00",
+    "content_hash": "a337cc058bb0929c0aa107dd78d919e7816232215bec9e3b5dbaafacec912916",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Module Federation 도입 시 host와 remote가 서로 다른 React 인스턴스를 갖는 문제를 singleton 설정, shared 범위 최소화, 런타임 병합을 통해 단계적으로 해결하고, 기준을 명확히 정립"
+  },
+  {
+    "article_id": "70f0cc3c27319a28",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "프론티어 모델 대신, 우리 모델이 모든 상담을 분석합니다",
+    "url": "https://tech.channel.io/kr/articles/small-model-beats-llm-f70a8f22",
+    "published_at": "2026-10-19T08:28:32+00:00",
+    "content_hash": "7c2110a3c8bec9200995d5d3469708b5ad670c1d8dcb7000530cfb4d4ce3f80a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "상담 분석을 프론티어 LLM에서 자체 미세조정 모델로 전환하면서 Knowledge Distillation의 분포 차이 문제를 선택적 데이터 학습으로 극복하고, 세 작업을 Multi-task 단일 모델로 통합하여 비용 99.4% 절감과 상용 LLM 이상의 성능 달성"
+  },
+  {
+    "article_id": "40fd483c7a02d501",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "채널톡의 FDE는 어떤 일을 할까?",
+    "url": "https://tech.channel.io/kr/articles/forward-deployed-engineer-1-850fcc83",
+    "published_at": "2026-10-15T08:44:21+00:00",
+    "content_hash": "92c91a8c83e314905394cb6c067470cdd035e3bfdee279653166c450c0c73b87",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "고객 특화 마케팅 PoC와 콜 캠페인을 FDE가 기존 제품 기능으로 조합해 구현하되, 중복 발신 방지와 회선 점유 계산을 우선하고 단순한 상태 관리로 초기 범위를 제약한 후 고객 피드백으로 제품화 방향 도출"
+  },
+  {
+    "article_id": "4a9a545fbcb09243",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "기업들은 왜 코어밸류를 중요하게 생각할까?",
+    "url": "https://tech.channel.io/kr/articles/devrel-eng-culture-core-value-ca43da42",
+    "published_at": "2026-10-14T03:06:03+00:00",
+    "content_hash": "73e9f3b6f719d00d93df329eec019f6012ad4de1422df98c50760fe637e0235e",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "a0a376bad800e263",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "우리가 일해온 방식에 이름을 붙였습니다",
+    "url": "https://tech.channel.io/kr/articles/channel-eng-core-value-v2-e190d6d0",
+    "published_at": "2026-10-14T02:59:55+00:00",
+    "content_hash": "8a27dccce5cd1371bf73af1e7413bcea6570bd4a25eccba0960c95bf01042a48",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "74cf24a4d0def062",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "채널톡 Open API 뜯어고치기",
+    "url": "https://tech.channel.io/kr/articles/from-docs-to-api-design-629d01b2",
+    "published_at": "2026-09-30T08:23:32+00:00",
+    "content_hash": "4cad8fe90d289e304ac6e77b400b866ab019f95b98a44d97fcb4f293f7746130",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "OpenAPI 명세 관리를 Code-first에서 Design-first로 전환하고 OAS를 단일 소스로 삼아 문서 생성, 번역 검수, 내부 모델과 공개 리소스 모델을 분리한 별도의 Open API 서버 구축"
+  },
+  {
+    "article_id": "35186da1daf1537f",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "[신청 마감] ​AI 제품을 만들 때, 자체 모델과 검색엔진은 언제 필요할까요?",
+    "url": "https://tech.channel.io/kr/articles/ml-engineer-meetup-2e5b1191",
+    "published_at": "2026-09-28T08:51:04+00:00",
+    "content_hash": "02bc5132208c3f3e7c0ff9c260a6d219e455c3d4f029a1d360d904ff246803d7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "fa93cdd4d4937690",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "Swift 6 어때요? (2): executor, job, hop_to_executor",
+    "url": "https://tech.channel.io/kr/articles/swift-6-executor-job-32542254",
+    "published_at": "2026-09-28T08:17:28+00:00",
+    "content_hash": "57ea40588563f67cde23b390ba6d16f2c00c85d1cb4fcb187815732bc301fd2b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Swift Concurrency의 executor가 job을 큐에 enqueue하여 스레드 증가 없이 처리하는 메커니즘과 hop_to_executor가 목적지 executor의 상태에 따라 스레드 전환 없이 같은 스레드에서 job을 실행할 수 있는 최적화 방식"
+  },
+  {
+    "article_id": "bc8792d42ee51a79",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "AI로 만들고, 디자인으로 완성한 3개월",
+    "url": "https://tech.channel.io/kr/articles/AI%EB%A1%9C-%EB%A7%8C%EB%93%A4%EA%B3%A0-%EB%94%94%EC%9E%90%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EC%99%84%EC%84%B1%ED%95%9C-3%EA%B0%9C%EC%9B%94-6e4434b8",
+    "published_at": "2026-09-23T05:38:51+00:00",
+    "content_hash": "e21a40620cf752c270e00b366d5ab24c7303e58702e00ca4ae05b42cffed7c10",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  },
+  {
+    "article_id": "2ae4c2483d58a82b",
+    "company": "채널코퍼레이션 / 채널톡",
+    "title": "AI와 함께 만든 키비주얼과 시네마틱 오프닝 필름",
+    "url": "https://tech.channel.io/kr/articles/channelcon2026-design-92e158a0",
+    "published_at": "2026-09-18T08:45:14+00:00",
+    "content_hash": "645f3ec9a5bd9b9fd3f4d9d241194fedfab7e705b016c7da1260130662a77458",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "not_engineering",
+      "by": "3"
+    },
+    "engineering_focus": null
+  }
+]

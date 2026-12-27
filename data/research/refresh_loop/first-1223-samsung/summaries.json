@@ -1,0 +1,268 @@
+[
+  {
+    "article_id": "ec649527483ea25d",
+    "company": "삼성",
+    "title": "AI는 똑똑하지만 우리 팀의 노하우를 모릅니다: 사내 지식 검색과 공용 스킬로 만든 자가 진화 개발 플랫폼",
+    "url": "https://techblog.samsung.com/blog/article/115",
+    "published_at": "2026-12-16T21:34:02+00:00",
+    "content_hash": "9de1d22245a5ccf3ed3f2a513519911480a701c9ad2ea2731d5a4b021b82c295",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "팀의 사내 지식을 AI 에이전트에 연결하기 위해 서버 검증 기반의 사내 지식 통합 검색(WHY)과 자동 최신화되는 공용 스킬(WatchAX)을 결합한 플랫폼을 설계하고, 개발자 사용 패턴에 따라 자동으로 개선되는 구조를 구현했습니다."
+  },
+  {
+    "article_id": "071858b5d2f78a65",
+    "company": "삼성",
+    "title": "두 개발자가 AI와 배포몬을 만든 7주",
+    "url": "https://techblog.samsung.com/blog/article/114",
+    "published_at": "2026-12-01T21:52:48+00:00",
+    "content_hash": "6136cd9d0c87da64875b1ca11d436540f0a75f2bf0d29ceb2036c236d8be01b3",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "배포 일정 조회와 담당 결함 필터링이라는 반복 작업을 Windows 위젯으로 자동화하면서 Codex와 이미지 생성 도구로 UI 상태 표현을 구현하고, 사용자 실제 행동을 관찰해 필터 판별 기준을 보정했습니다."
+  },
+  {
+    "article_id": "e006dbda841ac55c",
+    "company": "삼성",
+    "title": "개발 대가의 원칙을 설계와 코드 리뷰에 적용한 AI 스킬: Software Council로 설계 결정을 구현과 검증으로 연결한 과정",
+    "url": "https://techblog.samsung.com/blog/article/113",
+    "published_at": "2026-12-01T07:51:31+00:00",
+    "content_hash": "52b22eb4ce5a0d6693fb5acc98ec78b09423864d87a59c68866e066cdaa6fc83",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "마틴 파울러와 마이클 페더스의 개발 원칙을 설계 단계에 적용하고 테스트·코드 리뷰 단계까지 연결하는 Codex 스킬을 구현해, 설계 기준이 테스트 조건과 리뷰 판단으로 일관되도록 구조화했습니다."
+  },
+  {
+    "article_id": "2146508ce4523962",
+    "company": "삼성",
+    "title": "SOTC 7기의 AX 스토리: AI가 정리한 회의록, 어디까지 믿을 수 있을까?",
+    "url": "https://techblog.samsung.com/blog/article/112",
+    "published_at": "2026-11-30T01:03:00+00:00",
+    "content_hash": "69844fe0c6ff88f4d26e09cebaa9dcd7aea0d4ab022615056f8792ad04de7ec6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "회의록에서 논의 중인 의견과 확정된 결정을 구분하기 위해 JSON Schema 기반 구조화 출력(Structured Output)으로 정보 유형과 상태, 근거를 명시하고, 정밀도와 재현율로 검증 품질을 측정하는 파이프라인을 설계했습니다."
+  },
+  {
+    "article_id": "64d6686822c91e77",
+    "company": "삼성",
+    "title": "AI에게 API를 그대로 열어 주지 마세요 — 원격 TV 팜을 AI 에이전트용 인터페이스로 다시 설계하며 얻은 6가지 원칙",
+    "url": "https://techblog.samsung.com/blog/article/111",
+    "published_at": "2026-11-25T22:58:20+00:00",
+    "content_hash": "f9cd10821df242f614dd8838f23677462c7e49e48f2b6d12fbf9d46d8cf5968b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트가 사용하기 좋도록 원격 TV 팜 API를 도구 설명, 검색 방식, 응답 구조, 작업 분할, 입력 검증, 오류 전달에 관한 6가지 원칙에 따라 MCP 서버와 OpenAPI로 재설계했습니다."
+  },
+  {
+    "article_id": "4b838fc6e163f22c",
+    "company": "삼성",
+    "title": "DynamoDB Export를 BigQuery CDC로 처리하기까지",
+    "url": "https://techblog.samsung.com/blog/article/110",
+    "published_at": "2026-11-20T05:28:21+00:00",
+    "content_hash": "2d588e7133ab3c97f0cd109a13495b30d2c3e9500afca5e003187ec0adbcf733",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AWS DynamoDB Incremental Export 데이터를 BigQuery CDC 기능으로 처리하기 위해 max_staleness와 Tie Breaker 설정을 활용하고, 100억 건 이상의 대용량 데이터를 Dataflow로 적재할 때 워커 사양 선정 기준을 수립했습니다."
+  },
+  {
+    "article_id": "42f6a69f87065fa3",
+    "company": "삼성",
+    "title": "하루 187건의 테스트 실패, 사람이 보는 건수는 10건 — LLM이 로그를 읽고 담당까지 정하는 파이프라인 구축기",
+    "url": "https://techblog.samsung.com/blog/article/109",
+    "published_at": "2026-11-17T21:31:59+00:00",
+    "content_hash": "1acc575adb759f44af2c199e62b528c128d586a11fcfd7559abcb66403240432",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "TV 소프트웨어 테스트 로그 분석을 자동화하기 위해 소스 코드에서 분석 지식을 자동 생성하고, LLM이 구조화된 근거 중심 리포트를 작성해 담당자별 할 일과 Jira 이슈으로 정리하는 파이프라인을 구축했습니다."
+  },
+  {
+    "article_id": "549deb63ac942a4e",
+    "company": "삼성",
+    "title": "TV 앱 실행 시간 측정 자동화 개발기",
+    "url": "https://techblog.samsung.com/blog/article/108",
+    "published_at": "2026-11-16T08:39:53+00:00",
+    "content_hash": "5fbdba18806051d0a74cab547b924beff1cd8a3f613c3461693097fe813bce44",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "TV 앱 실행 시간 측정을 USB IR 송신기와 웹캠으로 자동화하면서 판정 단계는 OpenCV 기반 결정적 영상 처리 알고리즘으로 구현해 재현성과 속도를 보장했고, 여러 세션의 개발 맥락을 마크다운 파일로 유지했습니다."
+  },
+  {
+    "article_id": "8f5f3b157395b1ad",
+    "company": "삼성",
+    "title": "AI의 답에 동료 AI가 질문을 던졌다― weave-agents로 엮은 멀티 벤더 AI 협업",
+    "url": "https://techblog.samsung.com/blog/article/107",
+    "published_at": "2026-11-15T22:27:03+00:00",
+    "content_hash": "b61597e16e65cb2d3a52d7484ffdf08b8e7d05af987b5947319ac290d598fedd",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "여러 벤더의 LLM(Codex, Claude, Gemini, Cline)을 멀티 에이전트로 조율하여 코드 리뷰 시 구현과 독립 검토를 분담하고, 의견 충돌 시 실제 코드와 테스트 결과로 판정하는 weave-agents 스킬 설계 및 운영."
+  },
+  {
+    "article_id": "7119603604ea8b29",
+    "company": "삼성",
+    "title": "자동화 테스트부터 Perfetto 분석, 코드 개선안 도출까지 한 번에: 갤럭시 워치 성능 분석 AI 에이전트 개발기",
+    "url": "https://techblog.samsung.com/blog/article/106",
+    "published_at": "2026-11-12T22:55:01+00:00",
+    "content_hash": "4e954297af103b5b7de223716906635757779465119174250d1b651beca93cc7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "갤럭시 워치 홈 앱의 간헐적 프레임 드롭(Jank) 원인 분석을 위해 규칙 기반 자동 시나리오 재현, Perfetto SQL 정형 전처리, 로컬 소스 매칭, 6종 도메인 전문 AI 어드바이저를 직렬 연결하여 분석 리드타임을 1주일에서 30분으로 단축한 하이브리드 성능 분석 플랫폼."
+  },
+  {
+    "article_id": "71229b95806f3797",
+    "company": "삼성",
+    "title": "1년 차 주니어의 AX 스토리: OS 동적 분석 로직 최적화",
+    "url": "https://techblog.samsung.com/blog/article/104",
+    "published_at": "2026-11-05T01:07:06+00:00",
+    "content_hash": "17ee682abe87e866d67d68376a0ac5140ecd95eed7002228bf7100aa8b371124",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "TV OS 패키지의 로그 기반 커버리지 측정 중 대형 패키지에서 60시간 이상 지연되는 병목을 Stack Sampling으로 진단하고, 핵심 로직 유지하며 불필요한 반복 제거로 처리 시간을 14분 30초로 단축한 동적 분석 로직 최적화."
+  },
+  {
+    "article_id": "a981e5dd08652fe0",
+    "company": "삼성",
+    "title": "AX를 통한 전사 암호화 서비스의 운영 효율화와 보안성 강화",
+    "url": "https://techblog.samsung.com/blog/article/103",
+    "published_at": "2026-11-05T00:53:55+00:00",
+    "content_hash": "01567aa463b162abfea134c2cc363d0ffdf56fdd2d3e91aa7b328eb84d230c33",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "D-KMS 암호화 서비스의 운영 효율화를 위해 MCP 기반 챗봇으로 SDK 에러 자동 진단, UMAP과 HDBSCAN 클러스터링으로 서비스별 특성 반영한 AI 기반 트래픽 이상 탐지, 경량 LLM 파인튜닝으로 컬럼 단위 암호화 여부를 판별하는 세 가지 기능 구현."
+  },
+  {
+    "article_id": "2c8a318c97f7dd61",
+    "company": "삼성",
+    "title": "“Epoch을 2배로 늘려줘” — 메신저와 LLM Agent로 MLOps Workflow 이어가기",
+    "url": "https://techblog.samsung.com/blog/article/102",
+    "published_at": "2026-11-02T22:07:12+00:00",
+    "content_hash": "a53f0cc5e938a346594b3565ab8b1191c06c34ee44a6575f91ba9ad67c1c895b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "사내 메신저와 LLM Agent를 기존 MLOps 시스템 앞에 붙여 자연어 피드백을 재학습 명령으로 변환하되, Allowlist 검증과 Human-in-the-loop 승인 단계로 안전성을 확보한 AI Command Bridge 설계."
+  },
+  {
+    "article_id": "be1dcc4466d8f055",
+    "company": "삼성",
+    "title": "JEV의 판정 계약을 사내 LLM에 적용하기",
+    "url": "https://techblog.samsung.com/blog/article/101",
+    "published_at": "2026-10-19T05:45:03+00:00",
+    "content_hash": "9af1025b901c14678a9c272dd877d1fa4b709db5e676894cbcf010789a7d6efd",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "JEV의 판정 계약(타입이 정의된 선택지 강제) 패턴을 사내 LLM Gateway에 구현하여 출력 토큰 55% 감소, 판정 지연 48% 단축, CodeReviewWar에서 라벨 오류 후보만 재판정하는 기능 추가."
+  },
+  {
+    "article_id": "d86ab029f6386521",
+    "company": "삼성",
+    "title": "CLI 에이전트를 API 뒤에 세우기 — Claude Code와 Codex를 앱에서 안전하게 활용하기 위한 세 가지 장치",
+    "url": "https://techblog.samsung.com/blog/article/100",
+    "published_at": "2026-10-08T08:07:05+00:00",
+    "content_hash": "ca9da4f6fb94e856b600f8080e1b6b8182bcc9bbabe235bbaed6bcfbfd1f6d6d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Claude Code와 Codex CLI를 OpenAI 호환 LLM Gateway API 뒤에 안전하게 배치하기 위해 에이전트 능력을 끈 격리된 채팅 모드, 등록된 폴더 내에서만 작동하는 작업 폴더 모드, 권한 질문을 앱으로 중계하는 승인 중계 세 가지 장치 구현."
+  },
+  {
+    "article_id": "4e6334454a546483",
+    "company": "삼성",
+    "title": "AI가 과거 근거를 확인한 44일, 그리고 달라진 결론들",
+    "url": "https://techblog.samsung.com/blog/article/99",
+    "published_at": "2026-09-29T04:33:43+00:00",
+    "content_hash": "82986efb6175b93910093838a430f4559e504f5ba4d2d05fd19131ae4e710293",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "분산된 업무 기록(메일, 문서, 코드, 리뷰)을 출처 유지하는 Wiki로 통합하고 AI가 중요한 설계 판단 전에 과거 근거를 조회·검증하도록 개발 절차 변경하여 89.4%의 업무에서 초기 판단 보완 또는 부정."
+  },
+  {
+    "article_id": "2aa0e8a6656ab2b0",
+    "company": "삼성",
+    "title": "LLM 하나만 믿지 마세요 — 모든 LLM을 관점별로 싸우게 한 코드리뷰, Code Review War",
+    "url": "https://techblog.samsung.com/blog/article/98",
+    "published_at": "2026-09-23T06:10:18+00:00",
+    "content_hash": "4321d7285201eab8d42ff5ec7f8cf7cb57801370b6b307f5ac6c606f7418fe68",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "여러 LLM 모델을 페르소나별 리뷰 관점으로 병렬 실행하고 심판 모델의 검증을 거쳐 통합 결과를 도출하며, 정답지 자동 채점으로 모델 구성별 결함 탐지 성능을 정량적으로 검증하는 Code Review War 시스템."
+  },
+  {
+    "article_id": "bd6893ab8248238f",
+    "company": "삼성",
+    "title": "몇 달 전에 풀었던 문제를 오늘 또 풀고 있었습니다 — AI와의 대화를 팀의 지식으로 자동 축적한 이야기",
+    "url": "https://techblog.samsung.com/blog/article/97",
+    "published_at": "2026-09-17T05:12:56+00:00",
+    "content_hash": "405c00662a593d8b066fb05db145006f6a80c4f18e1b357e3872b5a246fc033f",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 도구의 실행 생명주기 훅에 기록 스크립트를 자동으로 연결하여 사용자 조작 없이 매 질문과 판단 근거를 개인 지식베이스에 축적하고, 규칙 기반 메타데이터 체계로 검색 가능하게 만든 자동 지식 관리 시스템."
+  },
+  {
+    "article_id": "aa60bfe6bfde13c1",
+    "company": "삼성",
+    "title": "구독만 하던 Codex와 Claude, LLM 서버로 바꿔 쓰기",
+    "url": "https://techblog.samsung.com/blog/article/96",
+    "published_at": "2026-09-14T21:22:06+00:00",
+    "content_hash": "84c73007da55a61734a41d7c80cda190ac4c8ac3baf48a69b5831253f5f8c4f8",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Codex와 Claude CLI를 서버로 감싸 OpenAI 호환 API로 통합하고, admission control과 취소 신호 관통으로 프로바이더별 동시성을 조율하며 여러 LLM을 병렬로 라우팅하는 LLM Gateway 중계기."
+  }
+]

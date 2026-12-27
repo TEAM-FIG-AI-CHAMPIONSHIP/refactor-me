@@ -1,0 +1,30 @@
+[
+  {
+    "article_id": "4457f245683366bc",
+    "company": "쏘카",
+    "title": "쏘카의 Live Activity 도입기",
+    "url": "https://tech.socar.kr/mobile/2026/12/08/interactive-live-activity",
+    "published_at": "2026-12-07T15:00:00+00:00",
+    "content_hash": "5feedf016c77988e61b2916af18c5412b4352fce119643745938602685d0c65c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "iOS Live Activity의 버튼, push-to-start, CarPlay 대시보드 기능을 활용해 앱 실행 없이 잠금 화면과 자동차 대시보드에서 실시간으로 차량 조작과 배달 현황을 제어·확인할 수 있도록 구현."
+  },
+  {
+    "article_id": "61ba2be37bd3d1fa",
+    "company": "쏘카",
+    "title": "쏘픽 PM이 AI 에이전트로 풀어 본 여섯 가지 문제 — 초안은 AI가, 판단은 사람이",
+    "url": "https://tech.socar.kr/product/2026/11/16/sopick-pm-ai",
+    "published_at": "2026-11-15T15:00:00+00:00",
+    "content_hash": "bcea76af2e4acd67b602ecaf2546b762005302c030dfdd3aa6e95b1d36097462",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "LLM 기반 AI 에이전트를 Jira, Slack, 정책 문서에 연동하여 업무 요청 분류, 진행 상황 추적, 정책 조회, 초안 작성을 자동화하되 금액 계산과 최종 판단은 사람이 수행하도록 경계를 도구 구조로 구현."
+  }
+]

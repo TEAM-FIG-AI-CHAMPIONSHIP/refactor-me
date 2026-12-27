@@ -7,17 +7,17 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T14:58:44Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-channel-01",
       "label": "AI 에이전트 실행을 지원하는 백엔드 인프라 구축",
       "counts": {
-        "blog": 7
+        "blog": 16
       },
       "evidenceIds": [
         "ev-ff2fd8377845cdb7",
@@ -26,7 +26,16 @@
         "ev-059d0e0b54903aef",
         "ev-022253ebf0dd90d2",
         "ev-309f0c55753235f1",
-        "ev-40093360baa5299f"
+        "ev-40093360baa5299f",
+        "ev-41677b845fbc95f1",
+        "ev-c398a0c1dbda78ef",
+        "ev-b871f94f4d8fe8af",
+        "ev-230a82e3359e49ab",
+        "ev-ada256cb677ff85c",
+        "ev-fbb19c6ed1a77679",
+        "ev-9b37004ca4173dad",
+        "ev-74cf24a4d0def062",
+        "ev-bc8792d42ee51a79"
       ]
     },
     {
@@ -48,14 +57,15 @@
       "id": "dom-channel-03",
       "label": "대용량 트래픽 처리와 데이터 저장소 엔지니어링",
       "counts": {
-        "blog": 5
+        "blog": 6
       },
       "evidenceIds": [
         "ev-24d02d3e58b26831",
         "ev-e3933c28d1508ec2",
         "ev-62fe0d8e89c5ce8c",
         "ev-0b6290932d145420",
-        "ev-17836ca7cc4860cd"
+        "ev-17836ca7cc4860cd",
+        "ev-85ecd7b0fe6e9616"
       ]
     }
   ],
@@ -166,6 +176,65 @@
         ],
         "evidenceIds": [
           "ev-c11c826ccb4e0433"
+        ]
+      },
+      {
+        "id": "sg-f3a1f109d6d82749",
+        "title": "대화 ID 해시로 두 버전을 무작위 배정하고 채널별 효과를 합산하는 실험 분할기 만들기",
+        "body": "ALF 지표가 갑자기 움직였을 때 채널톡은 배포 전후를 비교하는 방식으로는 원인을 가릴 수 없었습니다. 공휴일처럼 배포와 무관한 요인과 하루 수십 개씩 머지되는 다른 PR이 섞여 있었기 때문입니다. 그래서 같은 기간에 들어온 유저챗을 무작위로 둘로 나누는 방식을 택했습니다. 가짜 대화 로그만 있으면 노트북에서 같은 구조를 만들 수 있습니다. 채널별 해결률 수준이 크게 다르면 합계 비교가 뒤집히는 심슨의 역설이 실제로 나타납니다. 채널 안에서 비교한 뒤 가중 합산하는 이유를 숫자로 확인해 보세요.",
+        "steps": [
+          "대화 ID를 해시해 실험 포함 여부와 기존·새 버전 배정을 서로 다른 값을 섞어 두 번 추첨하는 함수를 만든다",
+          "첫 응답 시점에 배정 결과를 한 번만 기록하고 대화가 끝날 때까지 같은 버전을 유지하는 저장 로직을 만든다",
+          "채널마다 해결률이 크게 다른 가짜 대화 데이터를 생성해 합계 비교가 뒤집히는 심슨의 역설 사례를 재현한다",
+          "채널별 두 버전의 해결률 차이를 구한 뒤 채널 전체 대화 수로 가중 평균하고 95% 신뢰구간으로 유의 개선·유의 악화·증거 불충분을 표시한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "http-contract",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-41677b845fbc95f1"
+        ]
+      },
+      {
+        "id": "sg-8a3ceab72fc5bd71",
+        "title": "편집 업데이트를 로그로 쌓고 개수가 넘으면 병합하는 동시편집 문서 서버 만들기",
+        "body": "채널톡은 동시편집 서버가 유효한 Yjs update를 받을 때마다 DB에 append하고, Yjs Doc 자체는 저장하지 않는 방식을 택했습니다. 스냅샷만 저장하면 서버가 죽었을 때 마지막 스냅샷 이후의 편집이 사라지기 때문입니다. 한편 row가 계속 늘어나므로 일정 개수가 넘으면 작은 업데이트들을 하나로 합치는 로직도 필요합니다. 웹소켓 서버 하나와 SQLite만 있으면 노트북에서 같은 구조를 만들고 서버를 강제로 종료해 복구까지 확인할 수 있습니다.",
+        "steps": [
+          "웹소켓 room마다 메모리에 Yjs Doc을 두고 수신한 update를 먼저 적용해 보고 문제가 없을 때만 다른 클라이언트에 전파한다",
+          "유효한 update를 수신할 때마다 DB에 한 줄씩 append하는 저장 로직을 만든다",
+          "클라이언트가 보낸 state vector 이후의 update만 모아 돌려주는 재연결 동기화를 구현한다",
+          "저장된 update가 일정 개수를 넘으면 mergeUpdates로 하나의 큰 update로 합쳐 기존 행을 대체하는 압축 작업을 만든다",
+          "서버를 강제 종료한 뒤 update 로그만으로 문서를 복원해 마지막 편집까지 남는지, 스냅샷만 저장하는 방식과 비교해 확인한다"
+        ],
+        "domainId": "dom-channel-03",
+        "coversItemIds": [
+          "realtime-channel",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-85ecd7b0fe6e9616"
+        ]
+      },
+      {
+        "id": "sg-719e00af2716063e",
+        "title": "셀 간 변수 의존을 추적해 중간 셀 재실행 시 하위 셀을 무효화하는 노트북 실행 서버 만들기",
+        "body": "채널톡 노트북은 셀이 위에서 아래로 나열돼 보이지만 실제로는 의존 관계를 가집니다. 앞 셀이 만든 데이터프레임이 뒤 셀의 입력이 되고, 중간 셀을 다시 실행하면 하위 셀의 상태가 어긋납니다. AI가 셀을 추가하고 다시 실행하는 흐름에서는 이 어긋남이 더 자주 생깁니다. 노트북 하나를 가짜 데이터로 만들고 SQL 셀·Python 셀·인풋 셀을 두면, 변수 공유와 파라미터 주입이 하위 셀에 어떻게 번지는지를 서버 규칙으로 직접 구현할 수 있습니다. 셀 상태 전이와 재계산 범위가 눈으로 드러납니다.",
+        "steps": [
+          "SQL 셀과 Python 셀이 만들거나 읽는 변수 이름을 셀별로 기록해 셀 사이 의존 관계를 그래프로 저장한다",
+          "중간 셀을 다시 실행하면 그 셀에 의존하는 하위 셀을 오래됨 상태로 표시한다",
+          "인풋 셀의 파라미터 값을 바꾸면 영향받는 하위 셀만 의존 순서대로 다시 계산한다",
+          "셀 실행 결과를 성공·실패·오래됨 상태로 나눠 돌려주는 실행 API를 만든다",
+          "순환 참조가 생기는 셀 추가 요청을 거절하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-channel-01",
+        "coversItemIds": [
+          "state-flow",
+          "data-model"
+        ],
+        "evidenceIds": [
+          "ev-bc8792d42ee51a79"
         ]
       }
     ],
@@ -349,6 +418,69 @@
       "url": "https://tech.channel.io/kr/articles/9fef77a3"
     },
     {
+      "id": "ev-41677b845fbc95f1",
+      "title": "B2B 채널톡에서 A/B Test를 시작한 이유",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/ai-agent-ab-testing-1737122e"
+    },
+    {
+      "id": "ev-c398a0c1dbda78ef",
+      "title": "봇이 이렇게까지 대답한다고요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/dont-ask-me-ask-my-bot-889375d3"
+    },
+    {
+      "id": "ev-b871f94f4d8fe8af",
+      "title": "하루 150만건의 에러, AI로 자동 사냥하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/frontend-observability-ai-10bb47e3"
+    },
+    {
+      "id": "ev-230a82e3359e49ab",
+      "title": "백엔드 개발자 한 명이 팀처럼 일하는 법",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/how-to-work-like-a-team-of-one-d87a6773"
+    },
+    {
+      "id": "ev-ada256cb677ff85c",
+      "title": "베지어 다시 짓기 (2) : 클로드 코드로 컴포넌트 만들기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/figma-library-with-claude-code-92cd237e"
+    },
+    {
+      "id": "ev-fbb19c6ed1a77679",
+      "title": "베지어 다시 짓기 (1) : 사람과 AI를 위한 디자인 시스템",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/humans-and-ai-design-system-8029b017"
+    },
+    {
+      "id": "ev-9b37004ca4173dad",
+      "title": "라이브러리만 붙이면 동시편집은 끝일까요?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/collaborative-editing-2-client-4a41f407"
+    },
+    {
+      "id": "ev-74cf24a4d0def062",
+      "title": "채널톡 Open API 뜯어고치기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/from-docs-to-api-design-629d01b2"
+    },
+    {
+      "id": "ev-bc8792d42ee51a79",
+      "title": "AI로 만들고, 디자인으로 완성한 3개월",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/AI%EB%A1%9C-%EB%A7%8C%EB%93%A4%EA%B3%A0-%EB%94%94%EC%9E%90%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EC%99%84%EC%84%B1%ED%95%9C-3%EA%B0%9C%EC%9B%94-6e4434b8"
+    },
+    {
       "id": "ev-8759bdc3be00844a",
       "title": "Grafana Mimir에 Kafka를 도입하기 전 미리 알았다면",
       "publishedAt": "",
@@ -424,6 +556,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.channel.io/kr/articles/6ace7347"
+    },
+    {
+      "id": "ev-85ecd7b0fe6e9616",
+      "title": "동시편집 중 서버에서 일어나는 일",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.channel.io/kr/articles/collaborative-editing-1-server-92aef2a0"
     }
   ]
 }

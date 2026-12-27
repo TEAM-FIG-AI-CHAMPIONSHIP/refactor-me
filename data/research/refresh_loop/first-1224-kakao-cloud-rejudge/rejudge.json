@@ -1,0 +1,79 @@
+{
+  "company": "카카오엔터프라이즈 / 카카오클라우드",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "articles": [
+    {
+      "article_id": "9af858a195271c9d",
+      "company": "카카오엔터프라이즈 / 카카오클라우드",
+      "title": "<인사이트> 2026 Cloud RECAP: 카클로그로 다시 읽어보는 2026년 클라우드 4대 키워드",
+      "url": "https://blog.kakaocloud.com/295",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "not_engineering",
+      "category": "시장 동향",
+      "reason": "한 해 동안 올라온 블로그 글을 4대 키워드로 묶어 되돌아보는 연말 큐레이션 및 업계 동향 정리이며 구체적인 기술 방법이 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "c7c8a85c90ab114e",
+      "company": "카카오엔터프라이즈 / 카카오클라우드",
+      "title": "<인사이트> 데이터센터 공급난, 앞으로도 계속? — 글로벌 부동산 투자사들이 본 한국 데이터센터 시장 현황과 중장기 전망",
+      "url": "https://blog.kakaocloud.com/294",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "시장 동향",
+      "reason": "부동산 투자사 보고서를 인용해 데이터센터 공급난을 분석하고 하이브리드 GPUaaS 상품으로 연결하는 시장 동향 및 제품 홍보 글이다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "ee3abf06b0aaa739",
+      "company": "카카오엔터프라이즈 / 카카오클라우드",
+      "title": "<현장 스케치> ️ 공공기관 민간 클라우드 전환을 위한 '민간 클라우드 서비스 설명회'",
+      "url": "https://blog.kakaocloud.com/293",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "행사 후기",
+      "reason": "공공기관 대상 클라우드 서비스 설명회의 현장 스케치로, 카카오클라우드의 인증과 서비스를 소개하는 행사 후기이자 홍보 글이다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "3b992b1c39fbba5a",
+      "company": "카카오엔터프라이즈 / 카카오클라우드",
+      "title": "<인사이트> 에이전틱 AI 도입 격차, 어떻게 좁힐까? 맥킨지가 제시하는 일하는 방식의 변화",
+      "url": "https://blog.kakaocloud.com/292",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "경영·전략 칼럼",
+      "reason": "맥킨지 보고서를 바탕으로 AI 도입 투자 비율, 변화 리더십, 경영진 역할을 다루는 경영·조직 전략 글이며 기술 구현 내용이 없다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    },
+    {
+      "article_id": "9eece7caa3c061b0",
+      "company": "카카오엔터프라이즈 / 카카오클라우드",
+      "title": "<뉴스썰> AI 게임, 이러다가는 다 죽어!? ‘속도조절론’ vs ‘가속론’",
+      "url": "https://blog.kakaocloud.com/291",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "not_engineering",
+      "category": "시장 동향",
+      "reason": "AI 개발 속도조절론과 가속론을 둘러싼 업계와 정책 뉴스를 정리한 뉴스 해설이며 기술적 방법을 다루지 않는다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "unchanged"
+    }
+  ]
+}

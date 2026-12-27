@@ -7,17 +7,17 @@
     "slug": "backend",
     "name": "서버·백엔드"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T15:04:20Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-kt-cloud-01",
       "label": "클라우드 네이티브 가용성·재해복구·보안 아키텍처",
       "counts": {
-        "blog": 12
+        "blog": 14
       },
       "evidenceIds": [
         "ev-012b6229c8e06378",
@@ -30,15 +30,17 @@
         "ev-0f353d19155aa2e3",
         "ev-0ad252dbac93377d",
         "ev-f829e3b5378d01f5",
-        "ev-e0481c44110bc487",
-        "ev-8d3e61f36cb2a444"
+        "ev-9559eacffd6ebe81",
+        "ev-781c21f285bf2874",
+        "ev-2ec6c0842ae8e333",
+        "ev-fa1ffc48712d78ca"
       ]
     },
     {
       "id": "dom-kt-cloud-02",
       "label": "컨테이너·프라이빗 클라우드 플랫폼 운영과 GitOps 자동화",
       "counts": {
-        "blog": 28
+        "blog": 36
       },
       "evidenceIds": [
         "ev-19ccd5ae75efd448",
@@ -66,9 +68,17 @@
         "ev-7a6c66b1001306de",
         "ev-8d86d7134b6dc2ff",
         "ev-cbc7a5f1a762f0f8",
-        "ev-10d9e05e61c92240",
-        "ev-5cf5c7f0cde0eaa6",
-        "ev-8eef0e22f92b4af6"
+        "ev-bbbc1c95ecaedc57",
+        "ev-bd68cbbcc338d4fc",
+        "ev-18fbdb8139bf7f9b",
+        "ev-dd35aa65fdce9a42",
+        "ev-91f40ff0e0785395",
+        "ev-62c994b6733b42ae",
+        "ev-4d23f8c1e7195af9",
+        "ev-09df52f65ce86483",
+        "ev-b10c52163dbd4517",
+        "ev-445e775646c40e1d",
+        "ev-f64aed630bd1f67c"
       ]
     },
     {
@@ -148,8 +158,7 @@
           "observability"
         ],
         "evidenceIds": [
-          "ev-6d2c736813e72fc1",
-          "ev-e0481c44110bc487"
+          "ev-6d2c736813e72fc1"
         ]
       },
       {
@@ -218,6 +227,49 @@
         "evidenceIds": [
           "ev-8d86d7134b6dc2ff"
         ]
+      },
+      {
+        "id": "sg-577ae0a53ea78df8",
+        "title": "두 인스턴스가 번갈아 받아도 토큰 401과 로그인 실패가 나지 않는 Active-Active 인증 서버 만들기",
+        "body": "kt cloud는 Harbor와 Gitea를 두 AZ에서 동시에 서비스하면서, 인스턴스만 둘로 늘리면 오히려 깨진다는 것을 확인했습니다. 한쪽에서 발급한 토큰이 서명 키가 달라 다른 쪽에서 거부되어 pull이 가끔 401로 실패했고, 로그인 콜백이 다른 인스턴스로 가면 세션 state를 몰라 로그인이 간헐적으로 실패했습니다. 같은 구조를 노트북에서 재현해 보세요. 토큰 발급과 로그인 세션을 가진 작은 서버를 두 인스턴스로 띄우고 앞단에서 번갈아 분배하면 오류가 어떻게 나타나는지 볼 수 있습니다. 토큰 서명 키는 공유하고 세션은 공유 저장소나 sticky로 풀면서, 상태의 종류마다 처방이 달라지는 이유를 실험 결과로 정리하면 설계 판단 근거가 됩니다.",
+        "steps": [
+          "토큰을 발급하고 검증하는 서버를 인스턴스마다 서로 다른 서명 키로 두 개 띄운 뒤 라운드로빈으로 분배해 간헐적 401을 재현한다",
+          "두 인스턴스가 같은 서명 키 시크릿을 읽도록 바꾸고 한쪽에서 받은 토큰이 반대쪽에서도 200인지 양방향으로 확인한다",
+          "서명 키를 서로 다른 PEM 포맷으로 넣었을 때 인증이 깨지는 경우를 기록하고 시작 시 키 형식을 검증하도록 만든다",
+          "로그인 시작과 콜백이 서로 다른 인스턴스로 가면 state를 몰라 실패하는 두 단계 로그인 흐름을 만들어 재현한다",
+          "로그인 세션을 같은 인스턴스로 고정하는 방식과 공유 저장소에 두는 방식을 각각 적용하고 실패율을 비교한다",
+          "상태 종류별로 공유할 것과 인스턴스마다 나눌 것을 표로 정리해 처방이 갈리는 기준을 문서로 남긴다"
+        ],
+        "domainId": "dom-kt-cloud-01",
+        "coversItemIds": [
+          "auth-access",
+          "container-env"
+        ],
+        "evidenceIds": [
+          "ev-9559eacffd6ebe81"
+        ]
+      },
+      {
+        "id": "sg-047ab55241ae4899",
+        "title": "버전이 바뀌며 이름이 달라지거나 사라진 Helm values 키를 찾아 새 구조로 옮겨 주는 변환기 만들기",
+        "body": "kt cloud는 Kubernetes 애드온을 업그레이드할 때 차트 버전이 오르면서 values.yaml의 키 계층이 통째로 바뀌고, 이미지 레지스트리 주소까지 바뀌는 문제를 겪었습니다. 릴리스 노트를 놓치면 사람이 그대로 누락하는 부분입니다. 이를 values 전체 구조를 비교해 삭제·추가·이름 변경을 매핑으로 뽑아내는 방식으로 풀었습니다. 공개 Helm 차트 두 버전의 기본 values를 받아 같은 일을 하는 변환기를 만들어 보세요. 이름 변경을 단순 삭제와 추가로 오판하지 않게 짝짓는 규칙이 어려운 부분이고, 변환 규칙을 코드가 아닌 데이터로 분리해 두면 새 릴리스마다 규칙 파일만 고치면 됩니다.",
+        "steps": [
+          "두 버전의 기본 values 파일을 키 경로 단위로 평탄화해서 삭제·추가·값 변경 항목으로 분류한다",
+          "삭제된 키와 추가된 키를 값 타입과 기본값의 유사도로 짝지어 이름 변경 후보를 뽑는다",
+          "기존 환경별 override 파일을 읽어 새 구조의 키 경로로 옮겨 쓴 결과 파일을 생성한다",
+          "이미지 레지스트리 주소처럼 릴리스 노트에만 나오는 변경은 별도 치환 규칙 파일에서 읽어 적용한다",
+          "새 구조에 필수로 추가된 키 중 값이 비어 있는 것을 목록으로 출력한다",
+          "이름 변경·삭제·추가가 섞인 샘플 차트 두 버전으로 변환 결과를 검증하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-kt-cloud-02",
+        "coversItemIds": [
+          "environment-config",
+          "schema-change",
+          "write-tests"
+        ],
+        "evidenceIds": [
+          "ev-62c994b6733b42ae"
+        ]
       }
     ],
     "deepen": [
@@ -241,7 +293,7 @@
         ],
         "evidenceIds": [
           "ev-29351cf95c163245",
-          "ev-8d3e61f36cb2a444"
+          "ev-781c21f285bf2874"
         ]
       },
       {
@@ -433,18 +485,32 @@
       "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-cloud-native-%EA%B0%80%EC%9A%A9%EC%84%B1-%EC%84%A4%EA%B3%84"
     },
     {
-      "id": "ev-e0481c44110bc487",
-      "title": "[kt cloud CDN] #1 보안 혁신의 출발: 글로벌 엣지 기반 올인원 제로 트러스트 전략",
+      "id": "ev-9559eacffd6ebe81",
+      "title": "[사례연구] Harbor와 Gitea를 멀티 AZ Active-Active로 바꾸기",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-cdn-zerotrust-%EB%B3%B4%EC%95%88%EC%A0%84%EB%9E%B5-%EA%B5%AC%EC%B6%95"
+      "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-harbor-gitea-multi-az-active-active"
     },
     {
-      "id": "ev-8d3e61f36cb2a444",
-      "title": "[기술리포트] kt cloud로 완성하는 복원력 : 백업·DR·Multi-Region·HA 개념부터 설계 전략까지",
+      "id": "ev-781c21f285bf2874",
+      "title": "[케클러 인터뷰 시리즈] #6 - 백업만으로는 부족하다, 공공 DR의 새로운 기준",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-10-ktcloud-backup-dr-%EB%B3%B5%EC%9B%90%EC%A0%84%EB%9E%B5-%EC%84%A4%EA%B3%84"
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gov-DR"
+    },
+    {
+      "id": "ev-2ec6c0842ae8e333",
+      "title": "[구현사례] 신규 프로젝트를 복제 한 번으로 시작하기: 보일러플레이트 템플릿 표준화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-boilerplate-ai-coding-standards"
+    },
+    {
+      "id": "ev-fa1ffc48712d78ca",
+      "title": "[아키텍처] 이기종 데이터 통합 설계, 모니터링 통합에서 얻은 3가지 경계",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-data-integration-architecture-boundaries"
     },
     {
       "id": "ev-19ccd5ae75efd448",
@@ -622,25 +688,81 @@
       "url": "https://tech.ktcloud.com/entry/2026-01-ktcloud-openstack-helm-gitops-%EB%B0%B0%ED%8F%AC-%EC%A0%84%ED%99%98"
     },
     {
-      "id": "ev-10d9e05e61c92240",
-      "title": "[kt cloud] OpenStack과 Kubernetes의 통합, 그리고 NEXT 플랫폼의 탄생",
+      "id": "ev-bbbc1c95ecaedc57",
+      "title": "[케클러 인터뷰 시리즈] #8 - AI 추론 시대, 2027년 클라우드 네이티브의 4가지 변화",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-12-ktcloud-openstack-kubernetes-next-%ED%94%8C%EB%9E%AB%ED%8F%BC"
+      "url": "https://tech.ktcloud.com/entry/2026-12-cloudnative-outlook"
     },
     {
-      "id": "ev-5cf5c7f0cde0eaa6",
-      "title": "[세션 리포트] OpenInfra Summit Europe 2025:kt cloud의 OpenStack-Kubernetes 클라우드 네이티브 CSP 구축 사례",
+      "id": "ev-bd68cbbcc338d4fc",
+      "title": "[사례연구] CI/CD 러너가 대용량 빌드에서 멈추는 이유: 스토리지 분리와 DinD 버전 함정",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-openstack-kubernetes-%ED%96%89%EC%82%AC-%ED%9B%84%EA%B8%B0"
+      "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-cicd-runner-dind-storage"
     },
     {
-      "id": "ev-8eef0e22f92b4af6",
-      "title": "[가이드] kt cloud에서 사용하는 Umbrella Helm Chart 설계 전략",
+      "id": "ev-18fbdb8139bf7f9b",
+      "title": "[기술 소개] Headlamp 플러그인 생태계: Kubernetes 대시보드의 변화",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://tech.ktcloud.com/entry/2025-11-ktcloud-umbrella-helm-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C"
+      "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-headlamp-kubernetes-dashboard-plugins"
+    },
+    {
+      "id": "ev-dd35aa65fdce9a42",
+      "title": "[사례연구] CI/CD 도구 다섯 개의 접근 권한을 하나의 기준으로",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-12-ktcloud-cicd-okta-access-control"
+    },
+    {
+      "id": "ev-91f40ff0e0785395",
+      "title": "[인사이트] 엔비디아의 무료 LLM API 공개, 인프라 엔지니어 관점에서 바라본 NIM의 활용 가치",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-nvidia-nim-llm-deployment"
+    },
+    {
+      "id": "ev-62c994b6733b42ae",
+      "title": "[활용 사례] AI와 GitOps의 만남: Chkk MCP 기반 쿠버네티스 애드온 업그레이드 실전기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-kubernetes-addon-upgrade-chkk-mcp"
+    },
+    {
+      "id": "ev-4d23f8c1e7195af9",
+      "title": "[사례연구] 사내 개인용 개발환경 이미지 실험기 3부: 단일 VM 트랙 마무리",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-openstack-sandbox-cinder-nfs"
+    },
+    {
+      "id": "ev-09df52f65ce86483",
+      "title": "[기술 가이드] Kubernetes의 핵심 변화: DRA를 통한 GPU 자원 동적 할당",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-11-ktcloud-kubernetes-dra-gpu-allocation"
+    },
+    {
+      "id": "ev-b10c52163dbd4517",
+      "title": "[플랫폼설계] DevOps에서 Platform Engineering으로: kt cloud의 여정",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-platform-engineering-developer-portal"
+    },
+    {
+      "id": "ev-445e775646c40e1d",
+      "title": "[활용사례] DevOps 엔지니어가 주목하는 MCP 생태계와 kt cloud PLATFORM 적용기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-09-ktcloud-devops-mcp-integration"
+    },
+    {
+      "id": "ev-f64aed630bd1f67c",
+      "title": "[인사이트] GPUaaS 네트워크 경쟁 구조 분석",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.ktcloud.com/entry/2026-10-ktcloud-gpuaas-network-scale-up-scale-out"
     },
     {
       "id": "ev-b8ba4e766f711aef",

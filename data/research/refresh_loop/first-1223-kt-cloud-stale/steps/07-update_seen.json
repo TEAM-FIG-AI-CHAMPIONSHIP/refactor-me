@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "run_id": "first-1223m",
+    "companies": 1,
+    "records": 663,
+    "baseline": 0,
+    "settled": 0,
+    "retry": 0,
+    "skipped": 0,
+    "already_seen": 60,
+    "other_company": 603,
+    "seen_before": 1612,
+    "seen_after": 1612,
+    "retry_after": 0,
+    "last_runs": {
+      "kt cloud": {
+        "run_id": "first-1223m",
+        "as_of": "2026-12-23T06:25:33+00:00"
+      }
+    },
+    "dry_run": false
+  }
+}

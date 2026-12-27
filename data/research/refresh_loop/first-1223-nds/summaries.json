@@ -1,0 +1,156 @@
+[
+  {
+    "article_id": "3d2f36b23e1ba27f",
+    "company": "농심데이터시스템(NDS)",
+    "title": "AI 에이전트로 유전체 분석 59→14.6시간 | AWS re:Invent 2026 현장스케치",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4828/",
+    "published_at": "2026-12-23T01:45:26+00:00",
+    "content_hash": "d61d383f894f805382add7e8fda8da3e1f4130fbd3255aba69556cb4e5b40d76",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트를 이용해 유전체 분석 파이프라인을 자동으로 구축, 검토, 최적화하여 AWS HealthOmics에서 수작업 59시간의 작업을 14.6시간으로 단축하고 파일럿 데이터로 실행 시간 38%, 비용 23%를 개선."
+  },
+  {
+    "article_id": "eaa8df47e850a3fa",
+    "company": "농심데이터시스템(NDS)",
+    "title": "랜섬웨어 시뮬레이션에서 복구까지, AWS Backup 데이터 보호 실습 – AWS re:Invent 2026 현장 리뷰",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4726/",
+    "published_at": "2026-12-16T12:29:07+00:00",
+    "content_hash": "3fc575b87d1b0d4ca2f32e6835581dfb96b7e9deba434a5f0d7c9552b0514158",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AWS Backup 기반 데이터 보호 체계에서 Vault Lock, Cross-Region Copy, 태그 기반 리소스 선택을 활용해 금융 환경의 랜섬웨어 공격 시뮬레이션 후 EFS 1분 33초, S3 4분 16초의 복구 시간으로 검증."
+  },
+  {
+    "article_id": "0c2be1f050903eea",
+    "company": "농심데이터시스템(NDS)",
+    "title": "AI 에이전트 다계층 보안, 프롬프트에서 도구 실행까지 – AWS re:Invent 2026 현장 리뷰",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4808/",
+    "published_at": "2026-12-09T06:21:42+00:00",
+    "content_hash": "6d325e189eb2308ff79002109568c2d09666f00ac22e3b42e6c7943694a6b03b",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Amazon Bedrock AgentCore Gateway와 Policy Engine을 통해 모델의 판단과 업무 실행 권한을 분리하고, Cedar 정책으로 역할·금액·승인 조건을 검증하며, 호출량 제한과 CloudWatch 기반 탐지로 다계층 보안을 구성."
+  },
+  {
+    "article_id": "1405b30b2b2c249e",
+    "company": "농심데이터시스템(NDS)",
+    "title": "AI 시대 클라우드 운영, 표준화와 검증이 먼저다 – AWS re:Invent 2026 Meetup 후기",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4711/",
+    "published_at": "2026-12-08T04:39:00+00:00",
+    "content_hash": "b5f72bb6953c41f7990068e3b1a4447f94b32b46be9b15ab936d1e036dc0f456",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "OpenTelemetry 도입과 Terraform IaC의 AI 에이전트 생성 코드 검증에서 구조화된 JSON 출력, READ-ONLY PLAN LOOP, 네거티브 테스트, 다중 모델 합의(Deliberation) 패턴으로 엔터프라이즈 환경의 표준화와 검증 체계 구성."
+  },
+  {
+    "article_id": "1d80eed2e8c5401c",
+    "company": "농심데이터시스템(NDS)",
+    "title": "re:Invent 2026 키노트 리뷰: 에이전트가 슈퍼 유저가 됐다 – AWS re:Invent 2026 현장 리뷰",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4776/",
+    "published_at": "2026-12-07T05:23:14+00:00",
+    "content_hash": "1834fb13444f27a0de5f3954730e21af69f27819e469f6626fdb0e3471e1b2c7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AWS re:Invent 2026 기조연설에서 에이전트 시대의 인프라 재설계로 Nitro V7, Graviton5, Athena powered by DuckDB, AWS Context의 컨텍스트 그래프를 통해 에이전트 신뢰성, 비용 예측, 보안 통제를 동시에 충족하는 클라우드 기반 제시."
+  },
+  {
+    "article_id": "6ea5859f2db0050a",
+    "company": "농심데이터시스템(NDS)",
+    "title": "항체 후보 설계, 6개월에서 6주로 – AWS re:Invent 2026 현장 리뷰",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4653/",
+    "published_at": "2026-12-03T06:47:11+00:00",
+    "content_hash": "02c1c0a6c05d09e793e4d5b657369b6b575790e362533ca26271959b8b877fb6",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Amazon Bio Discovery에서 5개의 바이오 파운데이션 모델을 조합해 항체 후보 5만 개를 생성하고 구조 예측·적합도 채점으로 3천 개로 선별하여 신약 개발 초기 단계를 기존 6개월에서 6주로 단축."
+  },
+  {
+    "article_id": "fbcb786e768c8e76",
+    "company": "농심데이터시스템(NDS)",
+    "title": "AI FinOps로 EKS 비용 최적화, 월 $291에서 $29로 – AWS re:Invent 2026 현장 리뷰",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4660/",
+    "published_at": "2026-12-02T06:14:59+00:00",
+    "content_hash": "d6cd16f47ecfbbfec9d8e5a73d084d64a5fc8cf625b2fe1b52e19ca4ed39a0e7",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "EKS 기반 AI 워크로드의 비용을 Kiro AI 에이전트를 통해 requests 조정·HPA·CronJob 전환·Spot 인스턴스 활용으로 월 $291에서 $29로 90% 단축(연간 $3,141 절감)."
+  },
+  {
+    "article_id": "146968588b63d160",
+    "company": "농심데이터시스템(NDS)",
+    "title": "매월 수천만 명이 쓰는 대국민서비스 성능테스트, Amazon EC2 기반 JMeter 분산 부하 환경 설계와 운영",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4647/",
+    "published_at": "2026-11-17T06:05:49+00:00",
+    "content_hash": "13d53fcc90680c60eeb6da213e94386e97616a31db4bd99883bf4c9236993d24",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Amazon EC2 기반 JMeter 분산 환경을 Private Subnet의 NAT Gateway로 출발지 IP를 고정하고 Controller-Worker 모드로 구성해 대국민서비스의 실제 사용자 접속 경로 재현 및 성능테스트 수행."
+  },
+  {
+    "article_id": "3f927646ed65d384",
+    "company": "농심데이터시스템(NDS)",
+    "title": "Agent Toolkit for AWS를 활용한 바이브코딩 앱 배포 실습",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4631/",
+    "published_at": "2026-11-11T01:05:15+00:00",
+    "content_hash": "2c01fc459f151dcbe9ac2047e2dba83be2483e72260dbc582ad2643b2f4b3452",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트가 MCP 서버, 스킬, 규칙 파일을 통해 AWS CDK 코드를 자동 생성하고 보안 모범 사례를 적용하여 바이브코딩 앱을 AWS(Lambda, DynamoDB, S3, CloudFront)에 배포하며, IAM 조건 키와 CloudTrail로 에이전트 작업을 제어하고 감시하는 방식."
+  },
+  {
+    "article_id": "f204479c2b725de0",
+    "company": "농심데이터시스템(NDS)",
+    "title": "의료 AI 도입과 활용, 병원이 준비해야 할 세 가지 기반 – IHF 2026 현장 리뷰",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/aws/4565/",
+    "published_at": "2026-10-22T02:28:33+00:00",
+    "content_hash": "766a1d7f3819ab1a1d15e5c3d17cfdc2c9ca48a780ab6a8ba3d86110584c03bb",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "의료 AI를 임상 진료에 도입하기 위해 FHIR 표준으로 병원 간 의료정보를 호환 가능하게 정합하고, 데이터 파이프라인으로 여러 시스템의 정보를 통합한 후, 도입 전 검증부터 운영 중 성능 모니터링까지 포함하는 AI 거버넌스 체계를 구축하는 방법."
+  },
+  {
+    "article_id": "eb8c9e37ec3987e0",
+    "company": "농심데이터시스템(NDS)",
+    "title": "Amazon Bio Discovery 사용법: AI 항체 설계 실습",
+    "url": "https://tech.cloud.nongshim.co.kr/blog/bioinformatics/4374/",
+    "published_at": "2026-10-07T01:06:48+00:00",
+    "content_hash": "79d5d2d5b507e86f6324903d7addaad2476c485e9c2ea65287bc572210f5a1a8",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Amazon Bio Discovery 플랫폼에서 40개 이상의 AI 모델을 Recipe로 조합하여 항체·단백질 후보를 In Silico로 설계·평가하고, 실험실 검증 결과를 다시 AI 모델에 반영하는 Lab-in-the-Loop 방식의 반복적 생물의약품 연구 환경 구현."
+  }
+]

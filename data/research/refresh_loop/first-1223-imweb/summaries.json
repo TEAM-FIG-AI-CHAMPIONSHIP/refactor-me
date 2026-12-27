@@ -1,0 +1,142 @@
+[
+  {
+    "article_id": "c2b66cb01fe8c277",
+    "company": "아임웹",
+    "title": "봇이 검수하고 수정하는 QA 자동화 프로세스",
+    "url": "https://tech.imweb.me/posts/qa-bot-dev-handoff/",
+    "published_at": "2026-12-07T00:00:00+00:00",
+    "content_hash": "3678745ed358d78e1648c0288482416eaadddfac6ddab643105c51a5c6836531",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "브라우저와 Figma 시안의 디자인 차이를 자동으로 측정하고 Jira에 재현 조건·현재값·기대값을 명시해 개발봇이 수정·재검수를 반복하도록 하는 QA 자동화 프로세스"
+  },
+  {
+    "article_id": "36f5ac5c8ba6674c",
+    "company": "아임웹",
+    "title": "DevOps 에이전트를 축구팀처럼 운영하기",
+    "url": "https://tech.imweb.me/posts/devops-bot-to-ai-agent-team/",
+    "published_at": "2026-12-04T00:00:00+00:00",
+    "content_hash": "c4a32bd0c41b31b29a501a7da5e94b8f2297e7f67b2ef7d7d3afe2d2800118b9",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "각자 역할을 가진 AI 에이전트들(라이스, 라야)이 협력하고 팀 지식을 공유하며 사람의 피드백을 반영해 반복적으로 성장하는 DevOps 운영 자동화 시스템"
+  },
+  {
+    "article_id": "5a4857b29184d7cf",
+    "company": "아임웹",
+    "title": "Human out of the loop: 판정 하네스에서 사람이 빠지는 기준",
+    "url": "https://tech.imweb.me/posts/human-out-of-the-loop/",
+    "published_at": "2026-11-30T00:00:00+00:00",
+    "content_hash": "d196c8589e3fa08b136c364ac4a74ebaf053e5a94fc387edd9cadd5f5cde0917",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "CS 에이전트의 판정 정확도를 유지하기 위해 Jev 판정 모델과 대리 판정기의 합의 구간은 자동 확정하고 예외 구간만 사람이 레이블링하다가, 예외 비율이 재실행 노이즈보다 작아지면 사람을 루프 밖으로 빼는 Human out of the loop 운영 체계"
+  },
+  {
+    "article_id": "7df15b6b6c36cbdc",
+    "company": "아임웹",
+    "title": "공격이 4배 늘어도 버티는 서비스 만들기",
+    "url": "https://tech.imweb.me/posts/infra-security-ai-response/",
+    "published_at": "2026-11-27T00:00:00+00:00",
+    "content_hash": "1f231865b0c09e13c7c4ebda8ae75923c281ac12086409ab68daa3f67ff68367",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "웹 방화벽·DDoS v2·AI 에이전트가 협력하고 사람이 최종 판단을 하는 구조로 공격이 4배 늘어도 정상 처리 비율 99.9985%를 유지하면서 취약점을 2시간 반 안에 대응하는 보안 방어 체계"
+  },
+  {
+    "article_id": "5740f5d2f95f0774",
+    "company": "아임웹",
+    "title": "해커톤에서 탄생한 AI 회의 비서 ‘아임타임’",
+    "url": "https://tech.imweb.me/posts/slack-meeting-scheduler-bot/",
+    "published_at": "2026-10-26T00:00:00+00:00",
+    "content_hash": "96628e863f9a86e5ebbf71591e678814db98828a2d17ce7d3105b7133a32d291",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Claude가 자연어 요청을 해석하고 Google Calendar API로 참석자와 회의실 빈 시간을 조회해 후보를 제안하되, 모델의 오류를 팀의 실제 업무 요청으로부터 발견해 슬랙 사용자 그룹·팀별 구성원 조회·취소·일정 변경·웹 UI를 단계적으로 개선하는 AI 회의 비서"
+  },
+  {
+    "article_id": "9171be9742aa9ecf",
+    "company": "아임웹",
+    "title": "서버 터질까 봐 만든 도구, 돈 내고 쓰는 기능이 되기까지",
+    "url": "https://tech.imweb.me/posts/event-traffic-autoscaling-imturbo/",
+    "published_at": "2026-10-19T00:00:00+00:00",
+    "content_hash": "16a7681419a4696d09549f86e12e1927f0d414b92d7d18af341de0162ba25e7a",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "고객사 이벤트 시 Lambda로 전용 풀 전환·증설·원복하고 사내 에이전트가 과거 지표로 필요 서버 대수를 계산하며 매 이벤트마다 회고를 쌓아 판단을 개선하다가 고객이 직접 예약하는 상품 아임터보로 상품화한 이벤트 용량 자동화"
+  },
+  {
+    "article_id": "33e644d44428c5bf",
+    "company": "아임웹",
+    "title": "에이전트 하네스 규칙의 수명 관리",
+    "url": "https://tech.imweb.me/posts/agent-rule-lifecycle-gc/",
+    "published_at": "2026-10-06T00:00:00+00:00",
+    "content_hash": "40d0f0a965e798afe6087b73349310ad400ad4acb7bdf6dcc0fb54bf9d214248",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "/refine으로 에이전트 하네스의 보조 프롬프트·메모리·스킬 설명을 세션 근거로 기록하고, JVM 세대별 가비지 컬렉션처럼 재발 빈도로 엔트리의 생명 주기(eden→survivor→승격)를 관리해 중복을 제거하고 상시 규칙으로 승격하는 체계"
+  },
+  {
+    "article_id": "58fcc94fd2bab8ba",
+    "company": "아임웹",
+    "title": "Jev로 판단하고 AWS DevOps Agent로 조사하는 AI 팀원 만들기",
+    "url": "https://tech.imweb.me/posts/devops-bot-aws-devops-agent-jev/",
+    "published_at": "2026-10-02T00:00:00+00:00",
+    "content_hash": "f31c841abfc72f1f14426d47e8a2432e02070d679b17749d396d59d48ec8bb69",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "Jev 판정 모델로 요청을 먼저 분류하고 AWS DevOps Agent에게 조회를 맡기되 읽기 권한만 허용하고 리소스 생성·수정은 사람 승인을 거치면서, 에이전트에게는 간결한 규칙만 제공하고 배경과 근거는 사람 저장소에 별도 관리하는 DevOps 봇 운영 구조"
+  },
+  {
+    "article_id": "5783093aa37c30b0",
+    "company": "아임웹",
+    "title": "에이전트도 읽는 디자인 시스템, Clay 개편기",
+    "url": "https://tech.imweb.me/posts/design-system-with-ai/",
+    "published_at": "2026-10-02T00:00:00+00:00",
+    "content_hash": "d504240a4fce6e3b748e5c086a6b7df83e88bd7e0da4099cec8ccd95b634b43d",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "AI 에이전트가 디자인 시스템을 해석하고 사용하기 위해 컴포넌트 API를 일관된 패턴으로 정규화하고 가이드라인을 체계화하여 디자인-코드 양방향 변환 정확성을 높임"
+  },
+  {
+    "article_id": "d15ff1447bbeeb61",
+    "company": "아임웹",
+    "title": "인프라팀에 업무 요청이 들어오면 5분동안 벌어지는 일",
+    "url": "https://tech.imweb.me/posts/ai-triage-oncall-automation/",
+    "published_at": "2026-09-28T00:00:00+00:00",
+    "content_hash": "d6a3097c05e906c183ecd386f2dd5973c0b693cae29468f3bf916e050f528b0c",
+    "focus_version": "refresh-loop-v1",
+    "model": "claude-haiku-4-5-20251001",
+    "engineering": {
+      "status": "ok"
+    },
+    "engineering_focus": "증가하는 인프라 업무 요청을 자동화하기 위해 지식DB, 창구, 가드레일을 정리하고 AI 에이전트에게 단계적으로 권한을 위임하면서 응답 속도와 팀 생산성을 개선"
+  }
+]

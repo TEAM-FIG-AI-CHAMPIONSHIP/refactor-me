@@ -1,0 +1,257 @@
+{
+  "loop_id": "first-1223-com2us",
+  "company": "컴투스",
+  "collect_run": "first-1223m",
+  "started_at": "2026-12-23T08:36:27+00:00",
+  "finished_at": "2026-12-23T08:38:09+00:00",
+  "status": "completed",
+  "token_budget": 600000,
+  "tokens_used": 151639,
+  "ship": false,
+  "steps": [
+    {
+      "key": "collect",
+      "step": "①②",
+      "name": "새 글 수집 · 검증",
+      "owner": "A",
+      "status": "skipped",
+      "report": {
+        "counts": {
+          "seen": 0,
+          "new": 15,
+          "needs_review": 0,
+          "older": 0,
+          "validation_pass": 13,
+          "validation_fail": 0,
+          "validation_unknown": 2
+        },
+        "note": "수집 실행 first-1223m 사용"
+      }
+    },
+    {
+      "key": "summarize",
+      "step": "③",
+      "name": "새 글 요약 · 기술 글 판정",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/summarize_new_articles.py",
+        "--collect-run",
+        "first-1223m",
+        "--company",
+        "컴투스",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-com2us"
+      ],
+      "started_at": "2026-12-23T08:36:27+00:00",
+      "seconds": 13.2,
+      "ended_at": "2026-12-23T08:36:40+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 13,
+          "processed": 13,
+          "engineering": 6,
+          "not_engineering": 7
+        },
+        "tokens": {
+          "input": 41215,
+          "output": 852,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "attach",
+      "step": "④",
+      "name": "기존 영역에 붙이기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/match_new_articles_to_areas.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-com2us",
+        "--company",
+        "컴투스",
+        "--areas-file",
+        "group2_areas.json"
+      ],
+      "started_at": "2026-12-23T08:36:40+00:00",
+      "seconds": 10.4,
+      "ended_at": "2026-12-23T08:36:51+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "input": 6,
+          "assigned": 4,
+          "assigned_same_roles": 0,
+          "no_role": 1,
+          "unassigned": 2,
+          "pooled_total": 2
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "drop_stale",
+      "step": "⑦",
+      "name": "12개월 지난 근거 빼기",
+      "owner": "B",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/remove_stale_evidence.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-com2us",
+        "--company",
+        "컴투스",
+        "--areas-file",
+        "group2_areas.json"
+      ],
+      "started_at": "2026-12-23T08:36:51+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:36:51+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "removed": 2
+        },
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        },
+        "human_touches": 0,
+        "note": ""
+      },
+      "status": "ok"
+    },
+    {
+      "key": "regenerate",
+      "step": "⑤",
+      "name": "영향받은 조합 제안 재생성",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/regenerate_proposals.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-com2us",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T08:36:51+00:00",
+      "seconds": 77.6,
+      "ended_at": "2026-12-23T08:38:08+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 3,
+          "combos": 3,
+          "generated": 3,
+          "new": 3,
+          "deepen": 3,
+          "new_article_evidence": 6,
+          "summary_only": 0,
+          "held": 0,
+          "kept": 21,
+          "trimmed": 0,
+          "removed": 2,
+          "cited_more": 0,
+          "no_call": 0
+        },
+        "tokens": {
+          "input": 84458,
+          "output": 11248,
+          "cache_read": 13866,
+          "cache_write": 0
+        },
+        "human_touches": 0,
+        "note": "claude-sonnet-5-5 · 3/3조합 생성"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "publish",
+      "step": "⑥",
+      "name": "게시 파일 만들기",
+      "owner": "C",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/refresh_loop/scripts/publish_refreshed.py",
+        "--loop-dir",
+        "data/research/refresh_loop/first-1223-com2us",
+        "--collect-run",
+        "first-1223m"
+      ],
+      "started_at": "2026-12-23T08:38:08+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:38:09+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "affected": 3,
+          "published": 3,
+          "new_article_evidence": 9,
+          "removed_evidence": 2,
+          "suggestions_after": 27,
+          "suggestions_unchanged": 21,
+          "cards_citing_new": 6
+        },
+        "human_touches": 0,
+        "note": "com2us/backend 게시; com2us/data-ai 게시; com2us/mobile 게시"
+      },
+      "status": "ok"
+    },
+    {
+      "key": "update_seen",
+      "step": "⑧",
+      "name": "본 글 장부 갱신",
+      "owner": "A",
+      "command": [
+        "/Users/yeryeong/Documents/FigAIChampionship/refactor-me/.venv/bin/python",
+        "pipeline/experiments/incremental_collect/scripts/update_seen.py",
+        "--run",
+        "first-1223m",
+        "--only",
+        "컴투스"
+      ],
+      "started_at": "2026-12-23T08:38:09+00:00",
+      "seconds": 0.1,
+      "ended_at": "2026-12-23T08:38:09+00:00",
+      "returncode": 0,
+      "report": {
+        "counts": {
+          "run_id": "first-1223m",
+          "companies": 1,
+          "records": 663,
+          "baseline": 0,
+          "settled": 15,
+          "retry": 0,
+          "skipped": 0,
+          "already_seen": 0,
+          "other_company": 648,
+          "seen_before": 1194,
+          "seen_after": 1209,
+          "retry_after": 0,
+          "last_runs": {
+            "컴투스": {
+              "run_id": "first-1223m",
+              "as_of": "2026-12-23T06:25:33+00:00"
+            }
+          },
+          "dry_run": false
+        }
+      },
+      "status": "ok"
+    }
+  ]
+}

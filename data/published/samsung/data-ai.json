@@ -7,17 +7,17 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T12:38:39Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-samsung-01",
       "label": "환각 차단형 멀티 에이전트·RAG 아키텍처",
       "counts": {
-        "blog": 11
+        "blog": 21
       },
       "evidenceIds": [
         "ev-e5e2f9ed77417740",
@@ -29,32 +29,45 @@
         "ev-646c5b0645783f5f",
         "ev-757949a60495c88a",
         "ev-ad46bb5fa01860f9",
-        "ev-c239bf2a8232b571",
-        "ev-5869213276df5caf"
+        "ev-ec649527483ea25d",
+        "ev-2146508ce4523962",
+        "ev-42f6a69f87065fa3",
+        "ev-8f5f3b157395b1ad",
+        "ev-7119603604ea8b29",
+        "ev-71229b95806f3797",
+        "ev-2c8a318c97f7dd61",
+        "ev-d86ab029f6386521",
+        "ev-4e6334454a546483",
+        "ev-2aa0e8a6656ab2b0",
+        "ev-bd6893ab8248238f",
+        "ev-aa60bfe6bfde13c1"
       ]
     },
     {
       "id": "dom-samsung-02",
       "label": "저지연 통신·미디어 신호처리 AI 최적화",
       "counts": {
-        "blog": 5
+        "blog": 6
       },
       "evidenceIds": [
         "ev-a75e395640b6c563",
         "ev-e55c103c78b77a66",
         "ev-91702e7ddf326324",
         "ev-6b4f64cdbf544dc5",
-        "ev-73ab7bd118331db2"
+        "ev-73ab7bd118331db2",
+        "ev-64d6686822c91e77"
       ]
     },
     {
       "id": "dom-samsung-03",
       "label": "도메인 전문가 참여형 자연어-SQL 에이전트 학습 플랫폼",
       "counts": {
-        "blog": 1
+        "blog": 3
       },
       "evidenceIds": [
-        "ev-f27b37a1c3ea4c67"
+        "ev-f27b37a1c3ea4c67",
+        "ev-071858b5d2f78a65",
+        "ev-a981e5dd08652fe0"
       ]
     }
   ],
@@ -190,6 +203,49 @@
         "evidenceIds": [
           "ev-e55c103c78b77a66"
         ]
+      },
+      {
+        "id": "sg-ee19ff109ed4b43b",
+        "title": "논의 중인 제안을 확정 결정으로 요약하지 않는 회의록 정보 추출기 만들기",
+        "body": "삼성 SOTC 7기는 회의록 요약에서 검토 중인 제안이 확정된 결정처럼 정리되는 문제를, 정보마다 유형·상태·원문 근거를 붙이는 구조화 출력으로 풀었습니다. 가상 회의 대화만 있으면 노트북 하나로 같은 구조를 만들 수 있습니다. 스키마 검증은 형식 오류만 잡을 뿐 모델이 제안을 결정으로 일관되게 잘못 분류하는 오류는 통과시킵니다. 그래서 사람이 라벨링한 정답 데이터로 결정 항목의 정밀도를 따로 재야 이 추출기가 믿을 만한지 보입니다.",
+        "steps": [
+          "가상 회의 대화 10편을 만들고 확정·검토 중·추가 조사 필요 발언을 사람이 직접 라벨링한 정답 데이터를 만든다",
+          "type(discussion·decision·action_item·open_issue)과 status(proposed·decided·open), evidence 필드를 가진 JSON Schema로 LLM 구조화 출력을 받는다",
+          "Pydantic 검증기로 type이 decision인데 status가 proposed인 모순 조합을 거부한다",
+          "evidence 문장이 원문 회의록에 문자열로 실제 존재하는지 대조해 없는 발언을 근거로 든 항목을 걸러낸다",
+          "담당자와 마감일이 원문에 없으면 null로 남기게 하고 임의로 채운 건수를 센다",
+          "결정 항목의 정밀도와 재현율을 계산해 일반 요약 프롬프트 결과와 비교한 표를 남긴다"
+        ],
+        "domainId": "dom-samsung-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard"
+        ],
+        "evidenceIds": [
+          "ev-2146508ce4523962"
+        ]
+      },
+      {
+        "id": "sg-2f62b22026de9221",
+        "title": "하루 수백 건 테스트 실패 로그를 에러 패턴으로 묶어 담당자별 할 일 10건으로 줄이기",
+        "body": "삼성 TV 테스트 팜은 하루 180건 안팎의 실패를 모두 LLM에 넘기지 않고, 묶기·급증/신규/재발 판별·대표 건 선택은 코드로 처리하고 LLM은 로그 해석과 리포트 요약에만 썼습니다. 가짜 실패 로그를 직접 생성하면 노트북에서도 같은 구조를 재현할 수 있습니다. 어려운 지점은 메시지 정규화 규칙과 하루 분석 예산의 배분입니다. 묶기 전 건수, 최종 할 일 건수, LLM 호출 수를 나란히 기록하면 이 구조의 효과가 숫자로 드러납니다.",
+        "steps": [
+          "에러 코드와 메시지에서 진행률, IP, 숫자, 해시를 지운 패턴 문자열로 가짜 실패 로그 수천 건을 묶는 코드를 짠다",
+          "직전 7일 평균보다 표준편차 3배 이상 많은 묶음은 급증, 7일간 없다가 장비 2대 이상에서 나온 묶음은 신규, 해결 처리한 유형의 재발은 재발로 표시한다",
+          "하루 분석 예산을 정해 우선순위 높은 묶음의 대표 실패 1건만 LLM에 넘기고 같은 유형은 24시간 안에 다시 분석하지 않게 한다",
+          "LLM 리포트가 결론과 근거 로그 줄을 함께 적게 하고 사전에 없는 단계는 추측하지 않고 참조 미수록으로 쓰게 한다",
+          "담당자별 할 일 목록을 JSON으로 만들고 같은 에러 유형의 열린 이슈가 있으면 새 이슈 대신 재발 댓글을 추가하는 로직을 구현한다",
+          "묶기 전 실패 건수와 최종 할 일 건수, LLM 호출 수를 비교해 기록한다"
+        ],
+        "domainId": "dom-samsung-01",
+        "coversItemIds": [
+          "llm-in-service",
+          "output-guard",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-42f6a69f87065fa3"
+        ]
       }
     ],
     "deepen": [
@@ -255,7 +311,8 @@
           "layer-boundary"
         ],
         "evidenceIds": [
-          "ev-757949a60495c88a"
+          "ev-757949a60495c88a",
+          "ev-aa60bfe6bfde13c1"
         ]
       },
       {
@@ -389,18 +446,88 @@
       "url": "https://techblog.samsung.com/blog/article/76"
     },
     {
-      "id": "ev-c239bf2a8232b571",
-      "title": "파인튜닝으로 LLM 편향 개선하기",
+      "id": "ev-ec649527483ea25d",
+      "title": "AI는 똑똑하지만 우리 팀의 노하우를 모릅니다: 사내 지식 검색과 공용 스킬로 만든 자가 진화 개발 플랫폼",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.samsung.com/blog/article/75"
+      "url": "https://techblog.samsung.com/blog/article/115"
     },
     {
-      "id": "ev-5869213276df5caf",
-      "title": "Agentic AI는 어떻게 '생각하는 동료'가 되었나?",
+      "id": "ev-2146508ce4523962",
+      "title": "SOTC 7기의 AX 스토리: AI가 정리한 회의록, 어디까지 믿을 수 있을까?",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://techblog.samsung.com/blog/article/73"
+      "url": "https://techblog.samsung.com/blog/article/112"
+    },
+    {
+      "id": "ev-42f6a69f87065fa3",
+      "title": "하루 187건의 테스트 실패, 사람이 보는 건수는 10건 — LLM이 로그를 읽고 담당까지 정하는 파이프라인 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/109"
+    },
+    {
+      "id": "ev-8f5f3b157395b1ad",
+      "title": "AI의 답에 동료 AI가 질문을 던졌다― weave-agents로 엮은 멀티 벤더 AI 협업",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/107"
+    },
+    {
+      "id": "ev-7119603604ea8b29",
+      "title": "자동화 테스트부터 Perfetto 분석, 코드 개선안 도출까지 한 번에: 갤럭시 워치 성능 분석 AI 에이전트 개발기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/106"
+    },
+    {
+      "id": "ev-71229b95806f3797",
+      "title": "1년 차 주니어의 AX 스토리: OS 동적 분석 로직 최적화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/104"
+    },
+    {
+      "id": "ev-2c8a318c97f7dd61",
+      "title": "“Epoch을 2배로 늘려줘” — 메신저와 LLM Agent로 MLOps Workflow 이어가기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/102"
+    },
+    {
+      "id": "ev-d86ab029f6386521",
+      "title": "CLI 에이전트를 API 뒤에 세우기 — Claude Code와 Codex를 앱에서 안전하게 활용하기 위한 세 가지 장치",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/100"
+    },
+    {
+      "id": "ev-4e6334454a546483",
+      "title": "AI가 과거 근거를 확인한 44일, 그리고 달라진 결론들",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/99"
+    },
+    {
+      "id": "ev-2aa0e8a6656ab2b0",
+      "title": "LLM 하나만 믿지 마세요 — 모든 LLM을 관점별로 싸우게 한 코드리뷰, Code Review War",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/98"
+    },
+    {
+      "id": "ev-bd6893ab8248238f",
+      "title": "몇 달 전에 풀었던 문제를 오늘 또 풀고 있었습니다 — AI와의 대화를 팀의 지식으로 자동 축적한 이야기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/97"
+    },
+    {
+      "id": "ev-aa60bfe6bfde13c1",
+      "title": "구독만 하던 Codex와 Claude, LLM 서버로 바꿔 쓰기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/96"
     },
     {
       "id": "ev-a75e395640b6c563",
@@ -438,11 +565,32 @@
       "url": "https://techblog.samsung.com/blog/article/79"
     },
     {
+      "id": "ev-64d6686822c91e77",
+      "title": "AI에게 API를 그대로 열어 주지 마세요 — 원격 TV 팜을 AI 에이전트용 인터페이스로 다시 설계하며 얻은 6가지 원칙",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/111"
+    },
+    {
       "id": "ev-f27b37a1c3ea4c67",
       "title": "인간과 AI, 함께 데이터를 탐험하다 - BDA 2.0 서비스의 탄생, 현재 그리고 미래",
       "publishedAt": "",
       "source": "blog",
       "url": "https://techblog.samsung.com/blog/article/81"
+    },
+    {
+      "id": "ev-071858b5d2f78a65",
+      "title": "두 개발자가 AI와 배포몬을 만든 7주",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/114"
+    },
+    {
+      "id": "ev-a981e5dd08652fe0",
+      "title": "AX를 통한 전사 암호화 서비스의 운영 효율화와 보안성 강화",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://techblog.samsung.com/blog/article/103"
     }
   ]
 }

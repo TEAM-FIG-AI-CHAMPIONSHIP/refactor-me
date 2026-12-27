@@ -1,0 +1,79 @@
+{
+  "company": "당근마켓 / 당근",
+  "usage": {
+    "input_tokens": 5185,
+    "output_tokens": 261
+  },
+  "articles": [
+    {
+      "article_id": "b97823b13f4c5c4a",
+      "company": "당근마켓 / 당근",
+      "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
+      "url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd?source=rss----4505f82a2dbd---4",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "도메인 장애를 계기로 DNS 질의 프로브와 RDAP 수집기를 sre-cloud-exporter에 구현해 Prometheus로 모니터링하고 알림을 구성한 설계·운영 방법을 구체적으로 설명한다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "806687c8848fbc15",
+      "company": "당근마켓 / 당근",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "Airflow, BigQuery, 모니터링 서버로 데이터 품질 검사 시스템을 구축하고 MCP와 에이전트로 모니터링 생성을 쉽게 만든 아키텍처와 과정을 상세히 설명한다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "cc9bc39ec781c31b",
+      "company": "당근마켓 / 당근",
+      "title": "파드는 떴는데 왜 통신이 안 될까? kube-proxy nftables 전환 여정",
+      "url": "https://medium.com/daangn/%ED%8C%8C%EB%93%9C%EB%8A%94-%EB%96%B4%EB%8A%94%EB%8D%B0-%EC%99%9C-%ED%86%B5%EC%8B%A0%EC%9D%B4-%EC%95%88-%EB%90%A0%EA%B9%8C-kube-proxy-nftables-%EC%A0%84%ED%99%98-%EC%97%AC%EC%A0%95-545dfd2cfc4f?source=rss----4505f82a2dbd---4",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "kube-proxy 규칙 동기화 지연 문제를 벤치마크 도구와 실험으로 분석하고 iptables에서 nftables로 전환해 효과를 검증한 과정을 구체적으로 설명한다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    },
+    {
+      "article_id": "14294c96669cbdd1",
+      "company": "당근마켓 / 당근",
+      "title": "국내 최초 광고 MCP를 출시하며, 개발자의 역할은 어디까지 넓어졌을까?",
+      "url": "https://medium.com/daangn/%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EA%B4%91%EA%B3%A0-mcp%EB%A5%BC-%EC%B6%9C%EC%8B%9C%ED%95%98%EB%A9%B0-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EB%84%93%EC%96%B4%EC%A1%8C%EC%9D%84%EA%B9%8C-8dea7fe41c07?source=rss----4505f82a2dbd---4",
+      "haiku": "not_engineering",
+      "attached": false,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "광고 MCP를 만들며 API 대신 질문 기준으로 도구를 설계하고 OAuth 2.1 인증을 연동하고 호출 한도와 호환성 문제를 푼 과정을 구체적으로 설명한 개발 사례다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "to_attach"
+    },
+    {
+      "article_id": "718829c8776e2922",
+      "company": "당근마켓 / 당근",
+      "title": "당근 동네걷기 위에서 동시에 쏟아지는 오버레이들을 우아하게 제어하기",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "engineering",
+      "category": "엔지니어링",
+      "reason": "여러 오버레이의 충돌을 Promise deferred와 queueMicrotask 기반 우선순위 큐로 해결한 설계와 구현을 상세히 다룬다.",
+      "final": "engineering",
+      "overridden": false,
+      "action": "unchanged"
+    }
+  ]
+}

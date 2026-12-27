@@ -7,47 +7,29 @@
     "slug": "mobile",
     "name": "모바일"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-24T14:59:42Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-24",
+    "to": "2026-12-24"
   },
   "domains": [
     {
       "id": "dom-daangn-03",
       "label": "인앱 웹뷰·GraphQL 렌더링 구조 전환",
       "counts": {
-        "blog": 2
+        "blog": 5
       },
       "evidenceIds": [
         "ev-9428f45e8013a873",
-        "ev-e1e59a0b88c24bcb"
+        "ev-b97823b13f4c5c4a",
+        "ev-806687c8848fbc15",
+        "ev-718829c8776e2922",
+        "ev-14294c96669cbdd1"
       ]
     }
   ],
   "suggestions": {
     "new": [
-      {
-        "id": "sg-bc4bda7a76d61ac7",
-        "title": "결제 이용 내역 화면을 원자적 필드 GraphQL 스키마로 다시 그리는 앱 만들기",
-        "body": "송금·결제·충전 같은 거래 타입마다 totalAmount가 다른 뜻으로 쓰이면 금액이 잘못 표기되는 버그가 납니다. 가짜 거래 데이터로 이용 내역 앱을 만들되, 금액을 feeAmount·discountAmount처럼 더 쪼갤 수 없는 필드로 나눈 스키마를 먼저 설계하고 화면이 필요한 필드만 골라 조합하게 해 보세요. 새 거래 타입(환불 등)이 생겨도 서버 응답 구조를 건드리지 않고 화면만 바꾸는 경험이 핵심입니다.",
-        "steps": [
-          "송금·결제·충전·환불 거래 타입을 가진 가짜 이용 내역 데이터를 만든다",
-          "금액 관련 필드를 feeAmount·discountAmount·pointAmount처럼 의미가 하나뿐인 필드로 쪼개 GraphQL 스키마를 작성한다",
-          "필드마다 무엇을 포함하고 무엇을 제외하는지 주석으로 적어 스키마만 읽어도 오해가 없게 한다",
-          "수수료가 있는 거래에서만 feeAmount를 쿼리에 넣고 나머지는 생략하는 조회를 앱 화면에 붙인다",
-          "환불 내역을 추가하는 요구사항을 가정하고 스키마에 타입만 더해 화면에 표시해 본다"
-        ],
-        "domainId": "dom-daangn-03",
-        "coversItemIds": [
-          "mvvm-structure",
-          "third-party-api",
-          "layer-boundary"
-        ],
-        "evidenceIds": [
-          "ev-e1e59a0b88c24bcb"
-        ]
-      },
       {
         "id": "sg-8927474146f8f04b",
         "title": "원격 번들로 그린 화면을 캐시하고 실패하면 네이티브 화면으로 되돌리는 앱 만들기",
@@ -67,28 +49,31 @@
         "evidenceIds": [
           "ev-9428f45e8013a873"
         ]
+      },
+      {
+        "id": "sg-ddd31b999e66d6f6",
+        "title": "마운트되자마자 스스로 뜨는 모달·바텀시트·권한 팝업을 우선순위 큐로 한 번에 하나씩 띄우는 앱 만들기",
+        "body": "웹뷰 홈 화면에서 권한 안내, 알림 설정 유도, 온보딩, 프로모션이 서로를 모른 채 각자 조건이 맞으면 발화하면, onClose 체이닝과 준비 상태 플래그가 계속 늘어납니다. OS 권한 팝업은 웹뷰가 닫거나 조회할 수 없고, 브릿지가 돌려주는 Promise가 pending인 동안만 떠 있다는 걸 알 수 있다는 점이 특히 까다롭습니다. 가짜 브릿지로 pending Promise를 흉내 내고, 오버레이를 데이터가 아니라 '끝날 때까지 기다리는 함수'로 줄 세우는 큐를 직접 만들어 보세요. 큐에 넣을 대상과 흐름 안에서 await로 이을 대상을 가르는 기준까지 정해 보면 좋습니다.",
+        "steps": [
+          "마운트 직후 서로 다른 조건으로 스스로 뜨는 모달, 바텀시트, 가짜 OS 권한 팝업을 한 화면에 구성한다",
+          "사용자가 응답할 때까지 pending 상태로 남는 Promise를 돌려주는 가짜 네이티브 브릿지 함수를 만든다",
+          "critical·high·normal·low 우선순위와 같은 우선순위 안의 호출 순서(FIFO)로 정렬하는 오버레이 예약 함수를 구현한다",
+          "같은 동기 태스크에서 쌓인 예약을 queueMicrotask로 모아 한 번에 정렬한 뒤 처리해, 호출 순서와 무관하게 우선순위 순으로 뜨는지 확인한다",
+          "권한 거부 같은 critical 예약이 진행 중인 웹 오버레이를 강제로 닫고 먼저 뜨게 하며, 밀려난 호출은 에러가 아니라 취소 사유가 담긴 결과값으로 돌려받게 한다",
+          "한 흐름이 뒤따르는 오버레이를 이미 아는 보상 시퀀스는 큐 대신 await 체이닝으로 묶고, 그 시퀀스 전체를 큐에 엔트리 하나로 예약한다",
+          "우선순위 순서 처리와 close 없는 언마운트 후 다음 엔트리 진행을 검증하는 테스트를 작성한다"
+        ],
+        "domainId": "dom-daangn-03",
+        "coversItemIds": [
+          "runtime-permission",
+          "rule-engine"
+        ],
+        "evidenceIds": [
+          "ev-718829c8776e2922"
+        ]
       }
     ],
     "deepen": [
-      {
-        "id": "sg-751906246c074b3d",
-        "from": "화면마다 REST 엔드포인트로 이용 내역을 받아 그리는 앱을 만들어 봤다면",
-        "to": "같은 화면을 GraphQL 쿼리로 바꾸되 응답이 이상하면 자동으로 기존 REST 호출로 되돌아가게 만들고, 응답 시간과 에러율을 비교하기",
-        "body": "당근페이는 금융 서비스라 GraphQL을 처음부터 다 바꾸지 않고, GraphQL을 REST처럼 쓰는 단계에서 폴백과 모니터링으로 문제 케이스를 먼저 찾았습니다. 무중단 전환의 순서를 작은 앱에서 재현해 보는 방향입니다.",
-        "steps": [
-          "REST 이용 내역 응답과 같은 모양의 필드만 요청하는 GraphQL 쿼리를 작성해 화면에 연결한다",
-          "GraphQL 응답이 오류이거나 필드가 비어 있으면 기존 REST 호출로 폴백하는 분기를 넣는다",
-          "일부러 깨뜨린 GraphQL 응답을 넣어 폴백이 동작하는지 확인한다",
-          "두 경로의 응답 시간과 에러율을 기록해 비교표로 정리한다"
-        ],
-        "domainId": "dom-daangn-03",
-        "fromItemIds": [
-          "third-party-api"
-        ],
-        "evidenceIds": [
-          "ev-e1e59a0b88c24bcb"
-        ]
-      },
       {
         "id": "sg-cf423838ae222d6d",
         "from": "웹뷰로 화면을 띄우는 앱을 만들고 첫 화면이 뜨기까지 시간을 재 봤다면",
@@ -119,11 +104,32 @@
       "url": "https://medium.com/daangn/%EC%9B%B9%EB%B7%B0-%EB%8B%A4%EC%9D%8C%EC%9D%98-%EB%A0%88%EC%9D%BC%EC%9D%84-%EA%B9%94%EB%8B%A4-%EB%8B%B9%EA%B7%BC%EC%9D%B4-lynx%EB%A5%BC-%EC%84%A0%ED%83%9D%ED%95%9C-%EC%9D%B4%EC%9C%A0-34dd50abbfb7?source=rss----4505f82a2dbd---4"
     },
     {
-      "id": "ev-e1e59a0b88c24bcb",
-      "title": "오늘도 엔지니어가 된다고 말했다 — 당근페이 이용 내역 개편기",
+      "id": "ev-b97823b13f4c5c4a",
+      "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
       "publishedAt": "",
       "source": "blog",
-      "url": "https://medium.com/daangn/%EC%98%A4%EB%8A%98%EB%8F%84-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EA%B0%80-%EB%90%9C%EB%8B%A4%EA%B3%A0-%EB%A7%90%ED%96%88%EB%8B%A4-%EB%8B%B9%EA%B7%BC%ED%8E%98%EC%9D%B4-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EA%B0%9C%ED%8E%B8%EA%B8%B0-89ca764ef5eb"
+      "url": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-806687c8848fbc15",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-718829c8776e2922",
+      "title": "당근 동네걷기 위에서 동시에 쏟아지는 오버레이들을 우아하게 제어하기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-%EB%8F%99%EB%84%A4%EA%B1%B7%EA%B8%B0-%EC%9C%84%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-%EC%8F%9F%EC%95%84%EC%A7%80%EB%8A%94-%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%EB%93%A4%EC%9D%84-%EC%9A%B0%EC%95%84%ED%95%98%EA%B2%8C-%EC%A0%9C%EC%96%B4%ED%95%98%EA%B8%B0-097551289b2a?source=rss----4505f82a2dbd---4"
+    },
+    {
+      "id": "ev-14294c96669cbdd1",
+      "title": "국내 최초 광고 MCP를 출시하며, 개발자의 역할은 어디까지 넓어졌을까?",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://medium.com/daangn/%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EA%B4%91%EA%B3%A0-mcp%EB%A5%BC-%EC%B6%9C%EC%8B%9C%ED%95%98%EB%A9%B0-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EB%84%93%EC%96%B4%EC%A1%8C%EC%9D%84%EA%B9%8C-8dea7fe41c07?source=rss----4505f82a2dbd---4"
     }
   ]
 }

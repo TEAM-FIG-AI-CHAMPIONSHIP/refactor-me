@@ -7,23 +7,24 @@
     "slug": "data-ai",
     "name": "데이터·AI"
   },
-  "generatedAt": "2026-09-20T08:45:23Z",
+  "generatedAt": "2026-12-23T08:19:55Z",
   "window": {
-    "from": "2025-09-18",
-    "to": "2026-09-18"
+    "from": "2025-12-23",
+    "to": "2026-12-23"
   },
   "domains": [
     {
       "id": "dom-inflab-02",
       "label": "LLM 에이전트 컨텍스트 설계와 OCR·VLM 번역 파이프라인",
       "counts": {
-        "blog": 4
+        "blog": 5
       },
       "evidenceIds": [
         "ev-41a775847e7e14c1",
         "ev-256f073fb240b1e8",
         "ev-bf8d35d06e55dca0",
-        "ev-983c86bd67a0a6b2"
+        "ev-983c86bd67a0a6b2",
+        "ev-f5ddbe48c122b67e"
       ]
     }
   ],
@@ -196,6 +197,13 @@
       "publishedAt": "",
       "source": "blog",
       "url": "https://tech.inflab.com/20260621-study-agent/학습에이전트 - The Evolving Shape of Learning/"
+    },
+    {
+      "id": "ev-f5ddbe48c122b67e",
+      "title": "카드 롤링 애니메이션 최적화 삽질기",
+      "publishedAt": "",
+      "source": "blog",
+      "url": "https://tech.inflab.com/20261108-animation-optimization/"
     }
   ]
 }

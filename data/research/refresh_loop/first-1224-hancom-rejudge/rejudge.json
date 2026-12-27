@@ -1,0 +1,23 @@
+{
+  "company": "한컴",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "articles": [
+    {
+      "article_id": "62e570d3d1cf32fb",
+      "company": "한컴",
+      "title": "오버나이트 에이전트 플릿(Overnight Agent Fleet) 구축 체크리스트",
+      "url": "https://tech.hancom.com/overnight-agent-fleet/",
+      "haiku": "engineering",
+      "attached": true,
+      "sonnet": "not_engineering",
+      "category": "시장 동향",
+      "reason": "오버나이트 에이전트 플릿의 개념, 도입 통계, 시장 규모, 로드맵과 한국 기업 대응 전략을 다루는 트렌드·전략 성격의 글이며 구체적인 설계나 구현 방법은 거의 없습니다.",
+      "final": "not_engineering",
+      "overridden": false,
+      "action": "removed"
+    }
+  ]
+}

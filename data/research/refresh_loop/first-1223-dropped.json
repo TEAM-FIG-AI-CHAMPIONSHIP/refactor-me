@@ -1,0 +1,46 @@
+{
+  "as_of": "2026-12-23",
+  "threshold": 2,
+  "dropped": [
+    {
+      "combo": "gabia/data-ai",
+      "company": "가비아",
+      "job": "데이터·AI",
+      "area_articles": 1,
+      "published_evidence": 3,
+      "unpublished": true
+    },
+    {
+      "combo": "rapportlabs/frontend",
+      "company": "라포랩스 / 퀸",
+      "job": "웹 프론트엔드",
+      "area_articles": 1,
+      "published_evidence": 2,
+      "unpublished": true
+    },
+    {
+      "combo": "rapportlabs/data-ai",
+      "company": "라포랩스 / 퀸",
+      "job": "데이터·AI",
+      "area_articles": 1,
+      "published_evidence": 2,
+      "unpublished": true
+    },
+    {
+      "combo": "baemin/frontend",
+      "company": "우아한형제들 / 배달의민족",
+      "job": "웹 프론트엔드",
+      "area_articles": 1,
+      "published_evidence": 7,
+      "unpublished": true
+    },
+    {
+      "combo": "kurly/backend",
+      "company": "컬리",
+      "job": "서버·백엔드",
+      "area_articles": 1,
+      "published_evidence": 3,
+      "unpublished": true
+    }
+  ]
+}
