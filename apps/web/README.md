@@ -64,7 +64,7 @@ committed, and the key is read on the server only.
 
 ```bash
 ANTHROPIC_API_KEY=your_api_key
-ANTHROPIC_MODEL=claude-haiku-4-5-20251001   # optional, this is the default
+ANTHROPIC_MODEL=claude-sonnet-5-6   # optional, this is the default
 ```
 
 Send `dryRun: true` to see what *would* go out without calling the model. Both

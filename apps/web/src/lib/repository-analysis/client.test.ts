@@ -29,7 +29,7 @@ vi.mock("@anthropic-ai/sdk", () => {
   return { default: Anthropic };
 });
 
-const { callAnalysis } = await import("./client");
+const { callAnalysis, DEFAULT_MODEL } = await import("./client");
 
 const catalog = JSON.parse(
   readFileSync(
@@ -161,5 +161,48 @@ describe("callAnalysis — 막힌 이유", () => {
       reason: "llm_unavailable",
       cause: "key_invalid",
     });
+  });
+});
+
+describe("callAnalysis — 보내는 요청", () => {
+  beforeEach(() => {
+    mocks.countTokens.mockResolvedValue({ input_tokens: 10 });
+    mocks.create.mockResolvedValue({
+      usage: { input_tokens: 10, output_tokens: 5 },
+      stop_reason: "end_turn",
+      content: [
+        { type: "thinking", thinking: "", signature: "sig" },
+        { type: "text", text: '{"candidates":[]}' },
+      ],
+    });
+  });
+
+  it("기본 모델로 세고 부르며, thinking 블록은 건너뛰고 답만 읽는다", async () => {
+    vi.stubEnv("ANTHROPIC_MODEL", "");
+
+    const result = await callAnalysis(input);
+
+    expect(DEFAULT_MODEL).toBe("claude-sonnet-5-6");
+    expect(mocks.countTokens.mock.calls[0][0].model).toBe(DEFAULT_MODEL);
+    expect(mocks.create.mock.calls[0][0].model).toBe(DEFAULT_MODEL);
+    expect(result).toMatchObject({
+      ok: true,
+      raw: { candidates: [] },
+      usage: { model: DEFAULT_MODEL },
+    });
+  });
+
+  it("ANTHROPIC_MODEL 로 되돌릴 수 있고, 모델을 가리는 설정은 보내지 않는다", async () => {
+    /* `effort` 는 Haiku 4.5 에서, thinking 끄기와 `temperature` 는 Sonnet 5.6
+       에서 400 입니다. 하나라도 보내면 환경 변수만으로 되돌릴 수 없습니다. */
+    vi.stubEnv("ANTHROPIC_MODEL", "claude-haiku-4-5-20251001");
+
+    await callAnalysis(input);
+
+    const request = mocks.create.mock.calls[0][0];
+    expect(request.model).toBe("claude-haiku-4-5-20251001");
+    expect(request).not.toHaveProperty("output_config");
+    expect(request).not.toHaveProperty("thinking");
+    expect(request).not.toHaveProperty("temperature");
   });
 });

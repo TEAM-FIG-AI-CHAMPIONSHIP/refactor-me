@@ -22,7 +22,7 @@ import { MEASURE_SAMPLES } from "./samples";
  * 같고, 채팅으로는 보이지 않던 `max_tokens` 잘림도 그대로 드러납니다.
  *
  * 표본을 좁히려면: `ONLY=notification-system npm run analysis:measure`
- * 결과 위치를 정하려면: `RUN_ID=haiku-1 npm run analysis:measure`
+ * 결과 위치를 정하려면: `RUN_ID=sonnet56-1 npm run analysis:measure`
  * 모델을 바꾸려면: `ANTHROPIC_MODEL=... npm run analysis:measure`
  */
 
@@ -36,6 +36,7 @@ const PRICES: Record<string, Price> = {
   "claude-haiku-4-5-20251001": { input: 1, output: 5, cacheWrite: 1.25, cacheRead: 0.1 },
   /* 입력 100,000 토큰 이하 단가. 라우트 상한(60,000)이 그 아래입니다. */
   "claude-haiku-5-5": { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 },
+  "claude-sonnet-5-6": { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
   "claude-sonnet-5-5": { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
   "claude-opus-5-5": { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 },
 };
