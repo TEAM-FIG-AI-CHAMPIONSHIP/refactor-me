@@ -59,7 +59,7 @@ Claude Code 서브에이전트로 돌려도 됩니다(조합당 새 에이전트
 `evidence-benchmark/`, `repository-analysis/` 접근을 금지하지 않으면 실험이 오염됩니다.
 
 모델을 지정하려면 서브에이전트의 `model`을 씁니다. 제품 기본값은
-`claude-haiku-4-5-20251001`이라 **Haiku로 도는지가 실제 성적**입니다.
+`claude-sonnet-5-6`이라(#406) **Sonnet으로 돌린 결과가 실제 성적**입니다.
 
 > ⚠️ **읽기 도구가 붙이는 줄 번호를 조심하세요.** 서브에이전트는 프롬프트를 파일로
 > 읽는데, 읽기 도구가 `cat -n` 형식으로 **문서 전체 줄 번호를 앞에 덧붙입니다.** 그러면
@@ -141,10 +141,11 @@ manifest가 본문까지 박제하는 이유가 있습니다. 검증은 "인용�
 ```bash
 ONLY=notification-system RUN_ID=trial-1 npm run analysis:measure   # 하나만 먼저
 RUN_ID=baseline-1 npm run analysis:measure                         # 표본 10개 전부
-ANTHROPIC_MODEL=claude-sonnet-5-5 RUN_ID=sonnet55-1 npm run analysis:measure
+ANTHROPIC_MODEL=claude-haiku-4-5-20251001 RUN_ID=haiku45-1 npm run analysis:measure
 ```
 
-**표본 하나에 한 번씩 과금됩니다.** Haiku 4.5로 10개를 한 번 돌리면 약 $0.25입니다(#264).
+**표본 하나에 한 번씩 과금됩니다.** Haiku 4.5로 10개를 한 번 돌리면 약 $0.25였고(#264),
+Sonnet 5.6은 호출당 약 2.5배입니다(#406).
 결과는 `data/work/repository_analysis/api_runs/<RUN_ID>/`에 프롬프트 · 응답 · `measure_report.json`
 으로 남고, 표는 `analysis:import`와 같은 것에 호출별 토큰 · 비용 · 시간이 붙습니다.
 시간은 모델 호출만 잽니다(GitHub 수집 제외).

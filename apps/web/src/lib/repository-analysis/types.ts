@@ -195,8 +195,10 @@ export const PROMPT_VERSION = 14;
 /**
  * 서버가 모델 응답을 거르고 등급을 정하는 규칙(`candidates.ts`)을 고치면 올립니다.
  * 같은 응답이어도 등급이 달라지므로, 옛 규칙으로 낸 결과가 캐시와 세션에 남지
- * 않게 합니다.
+ * 않게 합니다. 기본 모델(`client.ts` 의 `DEFAULT_MODEL`)을 바꿀 때도 올립니다.
+ * 캐시 키에 모델이 따로 없습니다.
  *
  * 2: 개요로 줄인 파일만 인용한 `strong_signal` 을 낮춤(#340)
+ * 3: 기본 모델을 Haiku 4.5 에서 Sonnet 5.6 으로 바꿈(#406)
  */
-export const ANALYSIS_VERSION = 2;
+export const ANALYSIS_VERSION = 3;
