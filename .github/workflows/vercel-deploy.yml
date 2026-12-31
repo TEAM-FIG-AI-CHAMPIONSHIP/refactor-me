@@ -1,6 +1,20 @@
 name: Deploy to Vercel
 
+# 미리보기와 운영 배포가 같은 단계를 씁니다(#341).
+#   PR, main 에 push, 손으로 실행: 미리보기로만 나갑니다.
+#   운영: `release.yml` 과 `rollback.yml` 이 버전을 넘겨 부를 때만 나갑니다.
+# 그래서 main 에 머지해도 운영은 바뀌지 않습니다. 규칙은 docs/releases.md 에 있습니다.
 on:
+  workflow_call:
+    inputs:
+      version:
+        description: 운영에 올릴 버전 (예 v1.2.0)
+        type: string
+        required: true
+      ref:
+        description: 그 버전의 커밋이나 태그
+        type: string
+        required: true
   push:
     branches: [main]
     paths:
@@ -33,14 +47,16 @@ jobs:
   deploy:
     # 공개 저장소라 누구나 포크해서 PR 을 열 수 있습니다. 포크에서 온 PR 에는
     # 시크릿이 넘어가지 않아 vercel pull 부터 실패하므로, 빨간불 대신 건너뜁니다.
-    # push 와 workflow_dispatch 는 그대로 돕니다(#361).
+    # push 와 workflow_dispatch, 다른 워크플로가 부른 경우는 그대로 돕니다(#361).
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       # checkout 뒤로 원격 git 작업이 없어서 토큰을 러너에 남기지 않습니다.
       # 이 잡은 vercel CLI 와 빌드에서 남의 코드를 돌립니다(#235 리뷰).
+      # `ref` 가 비면(미리보기) 평소처럼 이 실행의 커밋을 받습니다.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install Vercel CLI
@@ -48,14 +64,17 @@ jobs:
 
       - name: Determine target environment
         id: vercel-env
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ -n "$VERSION" ]; then
             echo "environment=production" >> "$GITHUB_OUTPUT"
             echo "prod_flag=--prod" >> "$GITHUB_OUTPUT"
           else
             echo "environment=preview" >> "$GITHUB_OUTPUT"
             echo "prod_flag=" >> "$GITHUB_OUTPUT"
           fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Pull Vercel environment
         run: vercel pull --yes --environment=${{ steps.vercel-env.outputs.environment }} --token=${{ secrets.VERCEL_TOKEN }}
@@ -72,9 +91,32 @@ jobs:
         env:
           NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ steps.vercel-env.outputs.environment }}
           NEXT_PUBLIC_POSTHOG_ENVIRONMENT: ${{ steps.vercel-env.outputs.environment }}
+          # 미리보기에서는 비어 있고, 앱이 `unreleased` 로 읽습니다(app-version.ts).
+          NEXT_PUBLIC_APP_VERSION: ${{ inputs.version }}
+          NEXT_PUBLIC_APP_COMMIT: ${{ steps.vercel-env.outputs.commit }}
 
       - name: Deploy
         run: vercel deploy --prebuilt --archive=tgz ${{ steps.vercel-env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }}
+
+      # 배포 명령이 성공해도 운영 주소가 새 배포를 가리키지 않을 수 있습니다.
+      # Vercel 화면에서 되돌리면 운영 주소 자동 연결이 꺼지기 때문입니다
+      # (docs/releases.md "급할 때"). 그래서 운영 주소가 실제로 이 버전을 내는지
+      # 물어봅니다.
+      - name: Check production serves this version
+        if: inputs.version != ''
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ steps.vercel-env.outputs.commit }}
+          ENDPOINT: https://refactor-me-web.vercel.app/api/version
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            live=$(curl -sS -m 10 "$ENDPOINT" | jq -r '"\(.version) \(.commit)"' 2>/dev/null || true)
+            echo "$attempt: ${live:-응답 없음}"
+            if [ "$live" = "$VERSION $COMMIT" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::배포는 끝났지만 운영 주소가 $VERSION 을 내지 않습니다. docs/releases.md 의 '급할 때' 를 봅니다."
+          exit 1
 
       - name: Notify Discord on failure
         if: failure() && github.event_name != 'pull_request'

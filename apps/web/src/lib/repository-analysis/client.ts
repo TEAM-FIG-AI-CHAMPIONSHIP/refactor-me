@@ -132,7 +132,7 @@ function apiKey(): string | undefined {
   return process.env.ANTHROPIC_API_KEY;
 }
 
-function model(): string {
+export function model(): string {
   return process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
 }
 
