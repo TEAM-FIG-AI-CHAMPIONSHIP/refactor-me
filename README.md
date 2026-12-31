@@ -118,10 +118,12 @@ GitHub 저장소를 넣으면 코드에서 **이미 만들어 본 것**을 찾�
 현재 기본 Next.js 애플리케이션은 Vercel에 배포되어 있습니다.
 
 - Production: https://refactor-me-web.vercel.app
+- 지금 올라간 버전: https://refactor-me-web.vercel.app/api/version
 
-`main`에 push하면 `.github/workflows/vercel-deploy.yml`이 프로덕션으로 올립니다.
-**같은 워크플로를 손으로 돌리면(`workflow_dispatch`) preview로 나갑니다** —
-프로덕션을 갱신하려면 경로 필터에 걸리는 커밋이 `main`에 들어가야 합니다.
+**`main`에 머지해도 프로덕션은 바뀌지 않습니다.** 미리보기만 새로 만들어지고,
+프로덕션에는 GitHub Actions의 Release를 직접 실행할 때 버전 번호를 달고
+올라갑니다. 버전 규칙, 고정하기, 되돌리기는 [`docs/releases.md`](docs/releases.md)에
+있습니다.
 
 저장소 분석(`POST /api/repository-analysis`)은 Vercel 프로젝트 환경변수를 읽습니다.
 
