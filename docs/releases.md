@@ -67,6 +67,15 @@ Releases 에 버전마다 글이 하나씩 생깁니다. 위에는 적은 한 �
 
 3. Release 를 실행할 때 브랜치를 `hotfix/...` 로, 올릴 자리를 `patch` 로 고릅니다. `v1.1.1` 이 올라갑니다.
 
+### 되돌린 뒤에 고칠 때
+
+`v1.1.1` 에 문제가 있어 `v1.1.0` 으로 되돌렸다면, 브랜치는 운영에 있는 `v1.1.0` 이 아니라 **마지막 번호인 `v1.1.1` 에서** 만듭니다. `v1.1.0` 에서 만들면 Release 가 멈춥니다.
+
+1. PR 로 `main` 에서 문제가 된 커밋을 이어서 고칩니다. 아예 없앨 때는 `git revert` 로 되돌립니다.
+2. `v1.1.1` 에서 만든 `hotfix/` 브랜치에 그 커밋을 `git cherry-pick` 으로 옮기고, 위와 같이 올립니다. `v1.1.2` 가 됩니다.
+
+`git revert` 는 `hotfix/` 브랜치가 아니라 `main` 에서 합니다. `hotfix/` 에서 따로 되돌리면 `main` 에서 고친 커밋을 옮길 때 충돌할 수 있습니다.
+
 ## 되돌리기
 
 운영에 문제가 있으면 고치기 전에 먼저 앞 버전으로 되돌립니다.
@@ -91,4 +100,6 @@ Vercel 의 `refactor.me` 프로젝트에서 **Instant Rollback** 을 누르면 �
 
 Release 의 마지막 단계(`record`)만 실패한 경우입니다. 운영에는 새 버전이 올라가 있습니다. 먼저 **Re-run failed jobs** 를 누릅니다.
 
-그래도 실패하면 GitHub 제한일 수 있습니다. 워크플로 파일이 `main` 과 다른 커밋에는 자동 토큰으로 릴리스를 만들 수 없어서, `hotfix/` 브랜치에서 생길 수 있습니다. 실패한 실행의 요약에 있는 글을 `notes.md` 로 저장하고, 오류에 적힌 `gh release create` 명령을 직접 실행합니다. 기록을 만들지 않고 두면 다음 Release 가 같은 번호를 다시 씁니다.
+그래도 실패하면 GitHub 제한일 수 있습니다. 워크플로 파일이 `main` 과 다른 커밋에는 자동 토큰으로 릴리스를 만들 수 없어서, `hotfix/` 브랜치에서 생길 수 있습니다. 실패한 실행의 요약에 있는 글을 `notes.md` 로 저장하고, 오류에 적힌 `gh release create` 명령을 직접 실행합니다. 이때 사람의 토큰에도 `workflow` 권한이 있어야 합니다([GitHub 문서](https://docs.github.com/en/rest/releases/releases#create-a-release)). `gh auth status` 의 권한 목록에 `workflow` 가 없으면 `gh auth refresh -s workflow` 를 먼저 실행합니다.
+
+기록을 만들지 않고 두면 다음 Release 가 같은 번호를 다시 씁니다.
