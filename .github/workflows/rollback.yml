@@ -1,0 +1,65 @@
+name: Rollback
+
+# 이미 있는 버전을 운영에 다시 올립니다(#341). 두 경우에 씁니다.
+#   문제가 생겨 앞 버전으로 되돌릴 때
+#   Vercel 환경변수를 바꿔 지금 버전을 다시 빌드할 때
+# 버전 번호는 새로 매기지 않습니다. 쓰는 법은 docs/releases.md 에 있습니다.
+run-name: "Rollback (${{ inputs.version }}): ${{ inputs.reason }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "다시 올릴 버전 (예 v1.1.0)"
+        type: string
+        required: true
+      reason:
+        description: "이유 한 줄"
+        type: string
+        required: true
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check version exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::버전은 v1.1.0 모양으로 적습니다: $VERSION"
+            exit 1
+          fi
+          if ! gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json tagName; then
+            echo "::error::$VERSION 이라는 버전이 없습니다. 저장소의 Releases 에서 확인합니다."
+            exit 1
+          fi
+
+  deploy:
+    needs: find
+    uses: ./.github/workflows/vercel-deploy.yml
+    with:
+      version: ${{ inputs.version }}
+      ref: refs/tags/${{ inputs.version }}
+    secrets: inherit
+
+  # Releases 목록의 "Latest" 표시가 늘 지금 운영을 가리키게 합니다.
+  mark:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Mark as latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: gh release edit "$VERSION" --repo "$GITHUB_REPOSITORY" --latest
